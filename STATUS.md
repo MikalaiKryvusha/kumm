@@ -28,6 +28,11 @@
 > 07–08.10, Medieval Dynasty up to the pause, Svarog 09.10–10.10 — chronicle, entries 2026-10-10 03:38, 2026-10-10 16:31, 2026-10-11 00:46.
 > 2026-10-28 23:2x (context-budget hook, HOUSE_RULES compacted, documents in English) and 2026-10-29 — chronicle, entry 2026-10-29 18:43;
 > the hub work of 2026-10-29 — "Where to continue" → NOW.
+>
+> **2026-12-05 — the owner's side errand: Vivisector and Far Cry 3 crashed at the 2 GB address-space ceiling of a 32-bit exe** (4K, max settings).
+> Fixed by the Large Address Aware flag on `VIVISECTOR.EXE`, `farcry3_d3d11.exe`, `farcry3.exe` (`tools/laa_flag.py`; the ceiling read from the dumps by
+> `tools/minidump_triage.py`, EXP-0622). Vivisector: the owner's play passed 2162 MB, «работает, не вылетает» (13:05). Far Cry 3: the owner's play — run
+> report `testcases/reports/2026-12-05_vivisector-fc3-crashes.md`; DX9 needs `ExeName=farcry3.exe` in the launcher's `Settings.ini` (`games/FarCry3/`).
 ---
 
 ## Where we are now
@@ -124,6 +129,11 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
+
+> **PARKED: 2026-12-05 13:11 — the owner's Svarog bug batch** (`bugs/svarog/`: 46 screenshots named by their defect + the summary ticket of 2026-11-30)
+> waits behind the Far Cry 3 shadow fix: read every file, look at every picture, file ONE formal ticket per defect under `bugs/svarog/` by the bug canon,
+> with a short code recon of the cause in each; commit the originals verbatim first. Svarog's bugs and ideas live in `bugs/svarog/` and `ideas/svarog/`
+> (`[OWNER]` 2026-12-05 13:09, this chat).
 
 > **CHAT CLOSED 2026-11-23 ≈16:3x (the owner 16:28 «закрывай чат») — the FINAL release 0.9.1 PUBLISHED; the work moves to 1.0.0; no more 0.9.1 updates** (`[OWNER]` 13:47 ·
 > 13:48 · the full release with the parts, launcher 1.1.2, the updated guide and the README, the notes in the RC1 form with every change · 13:51; chronicle

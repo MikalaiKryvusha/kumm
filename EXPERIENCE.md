@@ -67,7 +67,7 @@
      repaint-after-build, rule-half-applied, rule-overapplied, shader-owns-its-own-formula, shared-state-two-owners,
      stale-stand, stand-differs-from-owner-world, text-color-blind-to-background, translator-delay, wrong-api-assumption,
      wrong-model-of-the-frame, wrong-proxy, scope-wider-than-ask, eyeballed-number, visual-proxy-for-mechanic,
-     scripted-edit-anchor-unchecked, cheat-left-on-in-owner-game, test-toggle-left-changed, repro-condition-not-established, environment-assumed-not-probed, guard-not-run, experiment-left-live, bp-post-hook-silent, unguarded-remote-read, known-trap-walked-again, tool-format-assumed, map-not-read-before-probe, comment-wrap-broke-script -->
+     scripted-edit-anchor-unchecked, cheat-left-on-in-owner-game, test-toggle-left-changed, repro-condition-not-established, environment-assumed-not-probed, guard-not-run, experiment-left-live, bp-post-hook-silent, unguarded-remote-read, known-trap-walked-again, tool-format-assumed, map-not-read-before-probe, comment-wrap-broke-script, address-space-ceiling -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -90,6 +90,23 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0622 · 2026-12-05 · ✅ · #crash #memory #32bit #laa #minidump #old-games
+class: address-space-ceiling
+**Context:** two of the owner's 32-bit games crashed the same week — Vivisector (`ABNORMAL_HALT: Memory allocation error` after `E_OUTOFMEMORY`
+in `d3dAllocTexture`) and Far Cry 3 DX11 (access violations at NULL in its loader threads, `memcpy` to NULL + 2 MB) — both at 4K with max settings.
+**Tried / did:** read the minidump's stream 22 (`MINIDUMP_PROCESS_VM_COUNTERS_2`, flag `0x02` = virtual size present): six of seven FC3 dumps sat at
+1939–2039 MB virtual while private memory was only ~750 MB — the 2 GB user address space of a 32-bit exe without Large Address Aware, not RAM, not
+VRAM. Set the LAA bit (`0x20` in the COFF Characteristics) on the exe that starts the process, checksum recomputed; Vivisector then ran past 2023 MB with
+no `E_OUTOFMEMORY` in its log.
+**Result:** ✅ — the cause read from the dumps in minutes; the owner's settings kept.
+**Lesson:** a 32-bit game that crashes on load or mid-level at high resolution: look at the VIRTUAL size at the crash before any theory. Near 2 GB =
+the address space; the fix is the LAA flag on the launching exe (DLL flags do not count), not lower settings and not a driver hunt. A NULL access in a
+loader thread is how a failed allocation looks from the outside.
+**Repro:** `python -I tools/minidump_triage.py %LOCALAPPDATA%/CrashDumps/<game>.exe.*.dmp` (virtual size at the crash; `--stack` for the
+return addresses); `python -I tools/laa_flag.py show|set|clear <exe>`. Proof run: Vivisector with the flag at 2139 MB, no `E_OUTOFMEMORY`.
+**Trigger:** a crash of a 32-bit game (machine `0x14c`) with an out-of-memory text or a NULL access → read the dump's virtual size first.
+**Not for:** 64-bit games (no 2 GB ceiling); a game whose exe is checked by anti-tamper (the flag changes the file).
 
 ### EXP-0621 · 2026-11-23 · ❌ · #launcher #performance #owner-eye #release-notes #measurement
 The notes of the final 0.9.1 were drafted with the plaque line «готовит табличку заранее» and a number slot before the owner's screen was measured; the A-B on
