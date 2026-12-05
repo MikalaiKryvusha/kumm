@@ -53,7 +53,7 @@
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: untracked-worktree-debt, hook-trust-path-spelling, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -90,6 +90,22 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0629 · 2026-12-05 · ❌→✅ · #git #kaif #handoff
+class: untracked-worktree-debt
+**Context:** update and verification commits were complete, but 52 pre-existing untracked files remained when the work was handed back.
+**Result:** the 52 files went into local stash `ad8a54a0`. Their Git blob SHA-256 values matched the original inventory.
+**Lesson:** include untracked files in the release-to-owner check. Preserve owner work separately, and distinguish a clean tree from an unpushed commit.
+**Repro:** `git status --porcelain=v1 --untracked-files=all`. **Trigger:** handing back finished work. [KAIF #212](https://github.com/MikalaiKryvusha/KAIF/issues/212)
+mechanized: `git status --porcelain=v1 --untracked-files=all` in the close check
+
+### EXP-0628 · 2026-12-05 · ✅ · #codex #hooks #windows
+class: hook-trust-path-spelling
+**Context:** Codex hook discovery reported a trust discrepancy on Windows after approval of the project hooks in Settings.
+**Result:** one `hooks/list` request returned 16 trusted registrations for `d:` and 16 untrusted for `D:` with matching hook hashes.
+**Lesson:** compare the exact workspace path spelling before diagnosing a Windows hook trust mismatch.
+**Repro:** compare `hooks/list` for both spellings in one app server, then run `node .kaif/hooks/context-window.mjs --alive` in the approved thread. [KAIF #211](https://github.com/MikalaiKryvusha/KAIF/issues/211)
+subject-lesson
 
 ### EXP-0627 · 2026-12-05 · ❌→✅ · #svarog #xunity #translation #hotreload #side-effect
 class: wrong-api-assumption

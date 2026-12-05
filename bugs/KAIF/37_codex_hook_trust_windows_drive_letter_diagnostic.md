@@ -11,7 +11,7 @@ The Codex wiring instructions tell the agent to review registrations in Settings
 
 ## Field evidence
 
-After the owner approved the 16 project registrations in VS Code, send one `hooks/list` request to a fresh Codex app server with two `cwds` for the same project, changing only `d:` to `D:`. KUMM returned:
+Approve the 16 project registrations in VS Code, then send one `hooks/list` request to a fresh Codex app server with two `cwds` for the same project, changing only `d:` to `D:`. KUMM returned:
 
 ```json
 {"lower":{"trusted":16,"untrusted":0,"modified":0},"upper":{"trusted":0,"untrusted":16,"modified":0},"matchedKeysAndHashes":true,"projectHookCount":16}

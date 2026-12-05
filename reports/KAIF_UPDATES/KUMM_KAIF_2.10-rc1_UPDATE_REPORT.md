@@ -41,7 +41,7 @@ The before/after inventory found zero changes to all 52 pre-existing untracked f
 
 Codex CLI `0.174.0-alpha.17` opened a fresh read-only session on the live tree. `codex exec --ephemeral --json --sandbox read-only` exited 0 in 16.058 s and returned `AGENTS.md 2.10-rc1`. The app server's `skills/list` with `forceReload: true` returned `resume`, `kaif-update` and `strict-code-review` as enabled from `.agents/skills/`. `hooks/list` found 16 entries from `.codex/hooks.json`, all `untrusted`, with no registration errors. The installed `/resume` command was exercised directly from a nested working directory using a `UserPromptSubmit` payload. It returned the resume order for `/resume` and no context for an ordinary prompt. At this first smoke, the project hooks were awaiting review in Codex Settings → Hooks. The other four agent systems were checked for files and mirrors. Their live clients were outside this run.
 
-### Follow-up after the owner approved the hooks
+### Follow-up verification in a trusted Codex thread
 
 At 19:08 +03:00 a fresh read-only Codex thread listed all 16 project registrations as enabled and `trusted`, with zero registration errors. The app server emitted 15 completed calls across 12 distinct registrations on `UserPromptSubmit`, `PostToolUse` and `Stop`. Both the clock and knowledge messages reached the model. `node .kaif/hooks/context-window.mjs --alive` reported `KAIF Codex hook observed in this thread` and exited 0. `SessionStart` on compaction or clear, the write-matched `PreToolUse`, `SubagentStart` and `Interrupt` were covered by the trust check only.
 

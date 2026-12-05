@@ -11,7 +11,7 @@ kaif-fp: .agents/skills/kaif-update/SKILL.md Verify and report :: untracked-work
 
 ## Field evidence
 
-In KUMM, `update-verify` passed and both the update and the follow-up were committed. `git status --porcelain --untracked-files=no` had no entries. `git status --porcelain=v1 --untracked-files=all` still listed 52 pre-existing owner files as `??`. All 52 SHA-256 digests matched the pre-update inventory. The agent omitted that residual state from the first completion reply, and the owner asked why the tree was dirty. The owner's follow-up requires a clean worktree at handoff.
+In KUMM, `update-verify` passed and both the update and the follow-up were committed. `git status --porcelain --untracked-files=no` had no entries. `git status --porcelain=v1 --untracked-files=all` still listed 52 pre-existing files as `??`. All 52 SHA-256 digests matched the pre-update inventory. The first completion reply omitted that residual state. The clean-handoff decision is recorded in `PROJECT_HISTORY.md`, 2026-12-05 19:14 +03:00.
 
 ## Proposed change and acceptance check
 

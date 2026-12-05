@@ -29,10 +29,7 @@
 > 2026-10-28 23:2x (context-budget hook, HOUSE_RULES compacted, documents in English) and 2026-10-29 — chronicle, entry 2026-10-29 18:43;
 > the hub work of 2026-10-29 — "Where to continue" → NOW.
 >
-> **2026-12-05 — the owner's side errand: Vivisector and Far Cry 3 crashed at the 2 GB address-space ceiling of a 32-bit exe** (4K, max settings).
-> Fixed by the Large Address Aware flag on `VIVISECTOR.EXE`, `farcry3_d3d11.exe`, `farcry3.exe` (`tools/laa_flag.py`; the ceiling read from the dumps by
-> `tools/minidump_triage.py`, EXP-0622). Vivisector: the owner's play passed 2162 MB, «работает, не вылетает» (13:05). Far Cry 3: the owner's play — run
-> report `testcases/reports/2026-12-05_vivisector-fc3-crashes.md`; DX9 needs `ExeName=farcry3.exe` in the launcher's `Settings.ini` (`games/FarCry3/`).
+> The 2026-12-05 Vivisector and Far Cry 3 address-space work moved to `PROJECT_HISTORY.md`, STATUS bonsai trim, part 25.
 ---
 
 ## Where we are now
@@ -130,6 +127,9 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
+> **Latest handoff, 2026-12-05.** KAIF update complete. The 52 owner files are in local stash `ad8a54a0`.
+> For the next Svarog pass use items 1–3 below, starting with the second code review and bug 126's live sailing warning.
+>
 > **FIRST in the next chat (2026-12-05 ≈15:1x, the chat of 14:12 closed at 80 % of the context):**
 > 1. **Svarog quick wins — done and tested by the agent in the game** (the owner 14:14: «работай и тестируй автономно … стабильная сборка сварога, в которой
 >    исправлены квик-вин баги»): bugs 119 (231 quest steps), 120 (+18 property lines), 121–125, 148, 151 (also saved records), 152, 154 → DONE; SvarogsDream
@@ -220,5 +220,5 @@ final check, interview #037 Q1), 106 (the climb's stamina — interview #037 Q2)
 ## KAIF — feedback and tickets
 
 KAIF 2.10-rc1 since 2026-12-05. Claude Code and Codex hook registrations live in `.claude/settings.json` and `.codex/hooks.json`.
-See the [update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10-rc1_UPDATE_REPORT.md) and [migration bug #209](https://github.com/MikalaiKryvusha/KAIF/issues/209).
-The section's history is in the chronicle, entry «STATUS bonsai trim, part 18».
+Codex confirmed 16 trusted registrations and `--alive` returned 0 in a fresh thread. See the [field report and follow-ups](https://github.com/MikalaiKryvusha/KAIF/issues/210).
+KNOWLEDGE: Windows drive-letter case can affect Codex hook trust. Full Git status catches residual `??` files. See EXP-0628–0629 and KAIF [#211](https://github.com/MikalaiKryvusha/KAIF/issues/211) and [#212](https://github.com/MikalaiKryvusha/KAIF/issues/212).

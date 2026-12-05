@@ -1,5 +1,18 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-05 19:14 +03:00 — KAIF 2.10-rc1, Codex hook verification and clean handoff
+
+Updated from 2.9 using the verified tagged assets and the rehearsal receipt (`90941d22`). `update-verify` passed. The Windows junction crash in migration went to KAIF [#209](https://github.com/MikalaiKryvusha/KAIF/issues/209). The field report is [#210](https://github.com/MikalaiKryvusha/KAIF/issues/210). After the owner trusted the 16 project hooks, a new Codex thread ran 12 distinct registrations and `--alive` exited 0 (`c853275b`). Improvement requests [#211](https://github.com/MikalaiKryvusha/KAIF/issues/211) and [#212](https://github.com/MikalaiKryvusha/KAIF/issues/212) cover the drive-letter discrepancy and the clean-worktree check (`5c008236`).
+
+[OWNER] 2026-12-05 19:11 +03:00 · «ну так работу нужно оставлять с чистым деревом.» The 52 pre-existing untracked files were saved in local stash `ad8a54a0e0595fc33a0a0e20b23c2fe3d4fb5ee8`. The blob hashes matched the original SHA-256 inventory. The end-of-session Sol Extra High measurement belongs in a comment on field report #210, as requested by the owner at 19:14 +03:00.
+
+## 2026-12-05 19:14 +03:00 — STATUS bonsai trim, part 25, Vivisector and Far Cry 3
+
+> **2026-12-05 — the owner's side errand: Vivisector and Far Cry 3 crashed at the 2 GB address-space ceiling of a 32-bit exe** (4K, max settings).
+> Fixed by the Large Address Aware flag on `VIVISECTOR.EXE`, `farcry3_d3d11.exe`, `farcry3.exe` (`tools/laa_flag.py`; the ceiling read from the dumps by
+> `tools/minidump_triage.py`, EXP-0622). Vivisector: the owner's play passed 2162 MB, «работает, не вылетает» (13:05). Far Cry 3: the owner's play — run
+> report `testcases/reports/2026-12-05_vivisector-fc3-crashes.md`; DX9 needs `ExeName=farcry3.exe` in the launcher's `Settings.ini` (`games/FarCry3/`).
+
 ## 2026-12-05 14:1x +03:00 — STATUS bonsai trim, part 24: the closed block of the chat of 2026-11-23 13:34 (the final 0.9.1 published), moved verbatim at the closure of the chat of 2026-12-05 12:51
 
 > **CHAT CLOSED 2026-11-23 ≈16:3x (the owner 16:28 «закрывай чат») — the FINAL release 0.9.1 PUBLISHED; the work moves to 1.0.0; no more 0.9.1 updates** (`[OWNER]` 13:47 ·
