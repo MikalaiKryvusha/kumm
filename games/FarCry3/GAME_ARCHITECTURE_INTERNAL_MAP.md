@@ -34,7 +34,9 @@
   eye; TweakGuides page 7 notes the same halos) — HDAO restored.
 - **Supersampling does not cure it (13:27–13:30):** NVIDIA DSR 2.25x DL (smoothness 50 %) enabled by the owner globally; the driver counts DSR from
   the TV's EDID cinema mode 4096×2160, so it offers 6144×3240 (not 16:9 5760×3240). The game at 6144×3240 fullscreen, MSAA 4: GPU memory 9614 MB, peak
-  virtual 2128 MB, no crash; the owner: the flicker is the same, FPS dropped hard, the picture a bit crisper. Rolled back to 3840×2160 borderless MSAA 8.
+  virtual 2128 MB, no crash; the owner: the flicker is the same, FPS dropped hard, the picture a bit crisper. Rolled back to 3840×2160 borderless MSAA 8. **Correction 13:45:** the FPS
+  drop was the refresh rate, not the GPU — every DSR mode then existed only at 23/24 Hz (built on the TV's 4096×2160 @ 24 mode). After the owner removed
+  that mode in CRU, DSR offers 5760×3240 (16:9) up to 144 Hz (`HOUSE_RULES.md` dossier, row Screen) — a fair DSR test is still owed.
 - **Verdict (2026-12-05 13:33):** the grass self-shadow flicker is the engine's own (wind-animated alpha-tested blades in the shadow map); none of the five
   levers — shadow-map size, AO type, DSR, MSAA / alpha to coverage, LAA — changes it. The owner's profile is back to his original byte for byte.
 

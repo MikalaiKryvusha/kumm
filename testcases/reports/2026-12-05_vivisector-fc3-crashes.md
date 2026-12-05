@@ -26,6 +26,7 @@ machine, his saves; path — his launch path (Vivisector `VIVISECTOR.EXE`; Far C
 | 5 | 2026-12-05 13:03 +03:00 | `python -I laa.py set farcry3_d3d11.exe farcry3.exe` | 0 · `0x0102` → `0x0122` each, checksums `0x315bf` → `0x315df`, `0x3a828` → `0x3a848` |
 | 6 | 2026-12-05 13:05 +03:00 | `run-sample.ps1 -Exe 'D:\Games\Far Cry 3\bin\FC3Updater.exe' -Seconds 600 -ProcessName farcry3_d3d11` — the owner plays | the save loaded; the game wrote `Save001.sav` at 13:07:32 and ended at t = 107 s; no crash event, no new dump; peak virtual 2031 MB; the owner's word 13:08 «фаркрай запустился» |
 | 7 | 2026-12-05 13:37 +03:00 | `python -I tools/edid_read.py` (read-only) | 0 · the TV's EDID override (CRU): preferred 3840×2160 @ 60, VIC 98 4096×2160 @ 24 is the only 4096 mode, HDMI Forum VSDB Max_FRL 40 Gbps |
+| 8 | 2026-12-05 13:45 +03:00 | `python -I tools/edid_read.py` · `python -I .work/edid/hdmi_vic.py` · `powershell -File tools/display_modes.ps1 -Device \\.\DISPLAY53` after the owner's two CRU edits and `restart64.exe` | 0 · VIC 98 and HDMI VIC 4 (both 4096×2160 @ 24) gone; FRL 40 Gbps and the DisplayID 3840×2160 @ 144 kept; 968 live modes, 5760×3240 and 3840×2160 up to 144 Hz; desktop 3840×2160 @ 144 |
 
 ## 4. Checks
 
