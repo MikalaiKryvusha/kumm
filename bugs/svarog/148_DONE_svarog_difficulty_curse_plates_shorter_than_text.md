@@ -30,6 +30,24 @@ Paths: `KUMM/.work/svarog_decomp/full` is the decompiled game (`AGENT_GUIDE`: ne
 
 1. Plate width = the text's preferred width + padding (a LayoutElement / ContentSizeFitter on the button).
 
+## Fix (2026-12-05)
+
+`NewGame.cs` `FitCursePlates`: each curse button (`InsaneExplanation/AgainstTime|AgainstOds|Unwelcoming World`) keeps the game's centre, its width is
+max(the game's width, the name's width + 0.8 line height on each side), the name is centred on the brush; the game's place, size and alignment are
+stored in `HomeMarker`s, so every difficulty change starts from them (no drift) and the switched-off mod returns them.
+
+## Test
+
+Hygiene: `dotnet build` 0 errors. Functional run: main menu → «Новая Игра» → «Проклятая сложность»: before — the names ran past the brush
+(`SvarogsDream/_harness/qw_148_before.webp`); after — all three inside, centred, even margins (`qw_148_after.webp`); toggling the difficulty off and
+on again did not move them. Report `testcases/reports/2026-12-05_svarog-quickwins.md`, C5.
+
 ## Decisions made without the owner
 
-— filled at closing.
+- `[AI]` Margin 0.8 of the line height per side (the brush's ragged edge eats part of it); plates never shrink below the game's width.
+
+## ✅ STATUS: DONE (2026-12-05 15:1x +03:00)
+
+Hygiene: builds 0 errors; `translation_deploy.sh` strict glossary «ours 0», duplicate keys 0.
+Functional run: walked by the agent in the live game on the owner's save, cases C5 of `testcases/reports/2026-12-05_svarog-quickwins.md` - pass.
+Code: SvarogsDream `5aa447e` (review round 1: 1 defect and 1 risk found and fixed; round 2 on the newest code owed).

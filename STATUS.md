@@ -130,15 +130,18 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **FIRST in the next chat (2026-12-05 ≈13:5x, the chat closed at 80 % of the context):**
-> 1. Svarog quick wins left (the owner: «давай квикфиксы по сварогу сделаем», «без твоих тестов, я сам протестирую», «с твоим ревью независимым кода
->    фиксов» · 13:45–13:46): **151** (`Epitaph.cs:392` — drop the spaces after `\n`, `.TrimStart()`; the edit is written in the ticket; the ui-gate wants
->    `SvarogsDream/docs/UI_RULEBOOK.md` and the arch-gate `researches/svarog-native-mod-architecture/README.md` read first; then build + `tools/deploy-hot.sh`),
->    **148**, **152**, **154**, **119** (quest descriptions — find the column of `quests_en.tsv` the objective lives in), **124** (the tutorial's exact English key).
->    Each fix goes to an independent reviewer, the owner tests in the game himself.
-> 2. Deployed and waiting for the owner's play: 120, 121, 122, 123, 125 (time only), 126 (tip only) — SvarogsDream `e6de64f` (`_config/xunity/zz_krinik.txt`,
->    exact keys where the machine dictionary has them — EXP-0623); two independent review rounds, round 3 not run (closure at 86 %).
->    All Svarog bugs and ideas now live in `bugs/svarog/` (90 files) and `ideas/svarog/` (14) — KUMM `2ccd30a6`.
+> **FIRST in the next chat (2026-12-05 ≈15:1x, the chat of 14:12 closed at 80 % of the context):**
+> 1. **Svarog quick wins — done and tested by the agent in the game** (the owner 14:14: «работай и тестируй автономно … стабильная сборка сварога, в которой
+>    исправлены квик-вин баги»): bugs 119 (231 quest steps), 120 (+18 property lines), 121–125, 148, 151 (also saved records), 152, 154 → DONE; SvarogsDream
+>    `5aa447e`, installed in the game; report `testcases/reports/2026-12-05_svarog-quickwins.md` (C1–C10, R1–R6, N1–N3). **Owed:** review round 2 on
+>    `HoursPlural.cs`, the `ShowLog` postfix of `Epitaph.cs` and the step parity check of `quests_xunity.py`; **126** stays open — the map's sailing warning
+>    («займёт N часов») not walked live (the sellsword popup passed); the reviewer's cosmetic notes: unequal gaps between the curse plates, «?» discs outside
+>    the inventory not re-shot.
+> 2. **Never call XUnity's `ReloadTranslations`** (Alt+R): it rewrites the machine dictionary and the next deploy loses `zz_spells.txt` lines (EXP-0627; restored
+>    from its `.bak` 15:00, 8040 lines). Restart the game after a dictionary deploy.
+> 3. Next Svarog quick-ish items: the date plate of «События» (a twin of 151, the game's prefab), the fishing quality labels «Excellent (5)» / «Legendary (7)»
+>    untranslated (seen in code), the partly-quick 138 and 142 (`bugs/svarog/README.md`).
+>    All Svarog bugs and ideas live in `bugs/svarog/` and `ideas/svarog/`.
 > 3. Far Cry 3: the owner set 5760×3240 fullscreen himself after the 4096 mode removal (his profile — not touched); DSR now runs at up to 144 Hz; the owner
 >    then picked DSR 1.78x DL (5120×2880). Vivisector tried at 5120×2880 and returned to 3840×2160 (the owner: «игра старая, ей бессмыслено такое разрешение»).
 > 4. Space Rangers HD (`D:\Games\Space Rangers HD A War Apart`): the owner — the whole interface is tiny at 4K (pixel-sized UI). Offered: 1920×1080 fullscreen +

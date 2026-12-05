@@ -34,3 +34,9 @@ Paths: `KUMM/.work/svarog_decomp/full` is the decompiled game (`AGENT_GUIDE`: ne
 ## Decisions made without the owner
 
 — filled at closing.
+
+## ✅ STATUS: DONE (2026-12-05 15:1x +03:00)
+
+Hygiene: builds 0 errors; `translation_deploy.sh` strict glossary «ours 0», duplicate keys 0.
+Functional run: walked by the agent in the live game on the owner's save, cases R1, C7 (and 18 more property lines of the class) of `testcases/reports/2026-12-05_svarog-quickwins.md` - pass.
+Code: SvarogsDream `5aa447e` (review round 1: 1 defect and 1 risk found and fixed; round 2 on the newest code owed).
