@@ -73,4 +73,4 @@
 
 ## Links
 
-`bugs/47_svarog_mvp_jumps_bugs.md` (прыжок MVP), идеи 16, 17 (сход с сетки).
+`bugs/svarog/47_svarog_mvp_jumps_bugs.md` (прыжок MVP), идеи 16, 17 (сход с сетки).

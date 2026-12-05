@@ -5,7 +5,7 @@
 ## 1. Work
 
 `[OWNER]` «Проверить листву деревьев и кустов, нету ли такой же проблемы по альфа, как в траве» · 2026-10-11 14:55. Случаи —
-`testcases/TC_svarog_foliage_alpha_melt_2026-10-11.md` (C1–C7). Класс — `bugs/35_DONE_svarog_grass_melts_at_zoom_out.md`.
+`testcases/TC_svarog_foliage_alpha_melt_2026-10-11.md` (C1–C7). Класс — `bugs/svarog/35_DONE_svarog_grass_melts_at_zoom_out.md`.
 
 ## 2. Contour
 

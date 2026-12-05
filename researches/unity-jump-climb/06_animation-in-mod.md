@@ -12,7 +12,7 @@
 
 ## What we already know about the hero's Animator (local)
 TAG: anim.local.hero-animator
-SOURCE: local D:/work/ai_sandbox/KUMM/ideas/17_svarog_pryzhok_na_probel.md (L90-104, clip recon and in-game probe)
+SOURCE: local D:/work/ai_sandbox/KUMM/ideas/svarog/17_svarog_pryzhok_na_probel.md (L90-104, clip recon and in-game probe)
 SOURCE: local D:/work/ai_sandbox/SvarogsDream/src/KrinikFixes/Jump.cs (L59, L105-127, L143, L196)
 SOURCE: local D:/work/ai_sandbox/SvarogsDream/src/KrinikDevHarness/Plugin.cs (L508-535, `clipcurve`)
 SOURCE: local D:/work/ai_sandbox/KUMM/testcases/reports/2026-10-14_svarog-jump-space.md (steps 1, 5; case L0)

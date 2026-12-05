@@ -6,7 +6,7 @@ KrinikDevHarness с полем `cam=` в `comps`
 ## 1. Work
 
 - Жалоба владельца после его игры 16:14–18:45: `[OWNER]` «вдали кликаю по цветку или жителю - герой подбигает и ничего не делает» ·
-  2026-10-10 ≈18:46. Баг `bugs/34_DONE_svarog_far_clicks_ray_150m_short_of_view.md`.
+  2026-10-10 ≈18:46. Баг `bugs/svarog/34_DONE_svarog_far_clicks_ray_150m_short_of_view.md`.
 - Случаи — `testcases/TC_svarog_far_clicks_2026-10-10.md` (K1–K2, C1–C6).
 
 ## 2. Contour

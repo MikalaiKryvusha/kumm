@@ -1,6 +1,6 @@
 # Bug 125 — Svarog: units glued to numbers: «38мин», «1,5с»
 
-> **Status:** 🔴 OPEN · **Kind:** bug · **Severity:** S3 · **Quick win:** yes — dictionary rules
+> **Status:** 🟡 partly — the time played «N мин» deployed 2026-12-05 13:48; the cast bar «1,5с» open · **Kind:** bug · **Severity:** S3 · **Quick win:** yes — dictionary rules
 > **Game:** Svarog's Dream — our mods `D:\work\ai_sandbox\SvarogsDream` · **Filed:** 2026-12-05 from the owner's batch of 2026-11-30
 > **Fixing:** after the owner names the Svarog work order (the game is paused since 2026-10-26, `STATUS.md`)
 

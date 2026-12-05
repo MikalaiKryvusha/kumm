@@ -1,6 +1,6 @@
 # Test cases — Svarog's Dream, баг 28: строки с подстановкой и куски разметки (ключи в форме XUnity)
 
-> **Основание:** `[OWNER]` «в новом чате делаем 28» · 2026-10-10 ≈23:33; баг `bugs/28_svarog_code_strings_outside_all_dictionaries.md`
+> **Основание:** `[OWNER]` «в новом чате делаем 28» · 2026-10-10 ≈23:33; баг `bugs/svarog/28_svarog_code_strings_outside_all_dictionaries.md`
 > (остаток 192 строки: 127 с подстановкой, 65 кусков склеек).
 >
 > **Что проверяем.** Партия `SvarogsDream/translation/code_interp_ru.tsv` (94 строки на первом прогоне — 93 ключа и 1 правило: «Мастерство», куски подсказки баффа, карта и

@@ -2,7 +2,7 @@
 
 **Created:** 2026-10-12 20:33 +03:00 — до запуска игры · **Under test:** `KrinikUIRework/HeroCard.cs` (новое), патч после
 `PlayerActionBar.SetFillAmount` · **Version/build:** SvarogsDream `3e7371f` + рабочая копия
-**Test basis:** `KUMM/ideas/15_svarog_kartochka_geroya_hud.md` — раздел «План», слова владельца там же (вариант А, «Уровень N» под именем,
+**Test basis:** `KUMM/ideas/svarog/15_svarog_kartochka_geroya_hud.md` — раздел «План», слова владельца там же (вариант А, «Уровень N» под именем,
 опыт во всю ширину, фон 50 % настройкой, без каймы, вес текста +200, бережно к CPU); макет `SvarogsDream/gallery/game/2026-10-12_hud-макеты/`.
 **Сейв:** копия до прогона, после `kill` — `bash tools/save-check.sh --restore`, `bash tools/reg-snap.sh restore`. **Время мира не останавливать.**
 **Измерения разделены:** техника (журнал мода, `dump`) ≠ вид (кадр `shot`, глаз агента).

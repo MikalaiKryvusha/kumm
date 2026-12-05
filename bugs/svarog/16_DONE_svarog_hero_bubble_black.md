@@ -57,7 +57,7 @@ found 2 other sites: Letters.cs Letter() (осветляет тёмный тек
 
 ## Links
 
-`ideas/07_svarog_mods.md` п. 23 · `testcases/reports/2026-10-04_svarog-dialogue-dark-paper.md` · `SvarogsDream/gallery/game/2026-10-04_разговоры-и-записки/`
+`ideas/svarog/07_svarog_mods.md` п. 23 · `testcases/reports/2026-10-04_svarog-dialogue-dark-paper.md` · `SvarogsDream/gallery/game/2026-10-04_разговоры-и-записки/`
 
 ## ✅ STATUS: DONE (2026-10-04 23:36 +03:00)
 

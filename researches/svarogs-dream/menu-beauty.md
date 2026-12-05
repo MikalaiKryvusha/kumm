@@ -1,6 +1,6 @@
 # Research — Svarog's Dream: menu windows beauty (epic 10)
 
-> **Created:** 2026-10-04 23:45 +03:00 · **Parent:** `ideas/07_svarog_mods.md` п. 24 · owner approved the plan 2026-10-04
+> **Created:** 2026-10-04 23:45 +03:00 · **Parent:** `ideas/svarog/07_svarog_mods.md` п. 24 · owner approved the plan 2026-10-04
 > ≈23:40 · **Status:** done for the meta-plan; deepen per phase · **Outbound:** — 
 
 Short by the owner's standing order: `[OWNER]` «старайся приносить 80% ценности за 20% усилий. Что будет багами или

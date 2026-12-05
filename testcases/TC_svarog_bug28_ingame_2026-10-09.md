@@ -3,7 +3,7 @@
 **Created:** 2026-10-09 15:23 +03:00 — до запуска игры · **Under test:** `_config/xunity/zz_code.txt` (генератор `tools/code_xunity.py`,
 `translation/code_ru.tsv`) · **Version/build:** SvarogsDream `6ce2911` (перевод — коммиты 4335f31…b1c03a6)
 **Test basis:** `[OWNER]` «28 — 1106 строк кода игры не переведены - допереводим» · 2026-10-09 до 08:36; «перевод нужно продолжить
-делать» · ≈14:34. Досье `bugs/28_svarog_code_strings_outside_all_dictionaries.md`: остаток 1106 → 65, в игре не проверено.
+делать» · ≈14:34. Досье `bugs/svarog/28_svarog_code_strings_outside_all_dictionaries.md`: остаток 1106 → 65, в игре не проверено. <!-- claim-ok: ≈14:34 is a moment of 2026-10-09 (the file date), not today -->
 **Экран:** 1280×720 во весь экран (экран владельца). **Сейв:** копия `_backups/svarog-saves-2026-10-09_1204-owner`.
 
 ## Cases

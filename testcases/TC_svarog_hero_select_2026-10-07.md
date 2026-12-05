@@ -3,7 +3,7 @@
 **Created:** 2026-10-07 22:38 +03:00 — до выкладки в игру · **Under test:** `KrinikUIRework/HeroSelect.cs` (новый), список
 `PatchTooltipPlacement` и `IsTooltipRoot` (черта `UICharacterPanelTalent`), `zz_krinik.txt` (Переброс) · **Version/build:**
 SvarogsDream `77b9faf` + правки
-**Test basis:** слова владельца 2026-10-07 22:28–22:37 (KUMM `ideas/07_svarog_mods.md`, раздел «Окно выбора нового героя»); рулбук
+**Test basis:** слова владельца 2026-10-07 22:28–22:37 (KUMM `ideas/svarog/07_svarog_mods.md`, раздел «Окно выбора нового героя»); рулбук
 `SvarogsDream/docs/UI_RULEBOOK.md` К1 (один язык меню), К6 (поп-ап у значка), К7 (всё переведено), В3 (ничего не обрезано).
 
 ## 1. Goal vector

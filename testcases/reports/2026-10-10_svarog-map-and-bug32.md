@@ -65,7 +65,7 @@ Functional run: игра запущена агентом с сейвом вла�
   - `bor10…bor50`, `fix10…fix50`, `zm10…zm55`;
   - `map1`, `map2`, `map4k`, `map4k_sel`, `mapr_720`, `mapr_1080`, `mapr_1440` (`.webp`).
 - Журнал `BepInEx/LogOutput.log`.
-- Разбор — `bugs/32_DONE_svarog_blue_front_over_world_near_bor.md`.
+- Разбор — `bugs/svarog/32_DONE_svarog_blue_front_over_world_near_bor.md`.
 
 ## 7. Verdict
 

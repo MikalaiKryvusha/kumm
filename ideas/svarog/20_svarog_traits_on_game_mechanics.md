@@ -1,7 +1,7 @@
 # Идея 20 — Сварог: черты героя на механиках игры (прыжок, свет, звук, погода, сезон, вода, еда, опыт)
 
 > **Created:** 2026-10-17 · по слову владельца в чате, 13:41 +03:00 (дословно ниже)
-> **Parent:** идея 19 (`ideas/19_svarog_new_hero_traits_50.md`), разведка `researches/svarog-hero-traits-recon/README.md`, план 27
+> **Parent:** идея 19 (`ideas/svarog/19_svarog_new_hero_traits_50.md`), разведка `researches/svarog-hero-traits-recon/README.md`, план 27
 > **Status:** ❓ 2026-10-17 13:41 записано слово владельца, разобраны его 19 черт и добавлены 32 черты агента — ждут одобрения владельца
 > **Outbound:** —
 

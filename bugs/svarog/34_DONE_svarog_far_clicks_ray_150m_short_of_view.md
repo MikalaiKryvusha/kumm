@@ -58,7 +58,7 @@ sites moved to the far clip, 30 spell/bomb/pet sites kept ×1.5 on purpose (FORK
 
 ## Links
 
-bug 33 (`bugs/33_DONE_svarog_mouse_rays_100m_at_zoom_out.md`) · EXP-0207 · EXP-0209 · plan 18 («Слово владельца 2026-10-10 ≈18:46»)
+bug 33 (`bugs/svarog/33_DONE_svarog_mouse_rays_100m_at_zoom_out.md`) · EXP-0207 · EXP-0209 · plan 18 («Слово владельца 2026-10-10 ≈18:46»)
 
 ## ✅ STATUS: DONE (2026-10-10 19:06 +03:00)
 

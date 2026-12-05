@@ -2,7 +2,7 @@
 
 > **Created:** 2026-10-05 (owner: `[OWNER]` «разведка под это нужна тебе в интернете?» · «сделай, а затем закрываем чат» ·
 > 2026-10-05 ≈02:29)
-> **Parent:** `ideas/10_svarog_bumazhnaya_zhizn.md` (the owner's vision: the world lives fully without the hero) ·
+> **Parent:** `ideas/svarog/10_svarog_bumazhnaya_zhizn.md` (the owner's vision: the world lives fully without the hero) ·
 > `researches/svarogs-dream/simulation.md` (what Svarog's Dream itself does — nothing beyond its 3×3)
 > **Status:** ⛔ SUPERSEDED — a first skim (six searches, search-engine summaries only, no articles read), judged weak by the
 > owner (`[OWNER]` «какая-то разведка у тебя убогая и слабая получилась» · «даже примера архитектуры и кода нет» ·

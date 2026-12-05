@@ -7,7 +7,7 @@
 
 Новый шаг мода идеи 18: перенос еды и зелий мышью из сумки в ячейки еды (Q) и зелья (E) панели быстрых действий и обратно; чужая вещь над
 панелью остаётся в сумке. Плюс два места эпика 26 — делегаты вместо отражения (`Popups.StyleStatus`, `DevotionCards.DevSelected`). Кейсы —
-`testcases/TC_svarog_batch5_refactor_hotbar_2026-10-17.md` (H1–H6, R1–R2, K1–K2). Основа — слово владельца в `ideas/18_svarog_predmety_v_bystryh_yacheykah.md`.
+`testcases/TC_svarog_batch5_refactor_hotbar_2026-10-17.md` (H1–H6, R1–R2, K1–K2). Основа — слово владельца в `ideas/svarog/18_svarog_predmety_v_bystryh_yacheykah.md`.
 
 ## 2. Contour
 

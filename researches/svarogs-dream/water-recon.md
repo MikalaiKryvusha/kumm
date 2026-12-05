@@ -1,6 +1,6 @@
 # Water recon — Svarog's Dream (Lux Water): why the pond looks like "a hole in the ground"
 
-> **Created:** 2026-10-12 · **Parent:** `ideas/13_svarog_otrazheniya_v_vode.md` · **Status:** recon done 11:05; fix in progress ·
+> **Created:** 2026-10-12 · **Parent:** `ideas/svarog/13_svarog_otrazheniya_v_vode.md` · **Status:** recon done 11:05; fix in progress ·
 > **Outbound:** variants (layers × resolution) with frame cost → to the owner as a sheet
 
 Owner: `[OWNER]` «Шейдер воды как - дыра в земле, словно не хватает отражения.... и эффектов поверхности воды» · 2026-10-11;

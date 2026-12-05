@@ -6,7 +6,7 @@
 > **Поиск по прошлым ответам (до вопроса):** о броне 8, клавише превращения, подписях навыков оружия и клипе прыжка решений нет; есть только
 > «баги у автора исправляй в наших модах» (2026-10-13) и «вешаем прыжок на пробел» (2026-10-14).
 
-<!-- archaeology: grep -rniE "броня 8|quality == 8|превращ|звер|Дробящ.*плашк|прыж" interviews/ ideas/17* ideas/18* plans/18* GOAL.md → 4 hits · read: ideas/17_svarog_pryzhok_na_probel.md, plans/18_svarog_backlog_checklist.md -->
+<!-- archaeology: grep -rniE "броня 8|quality == 8|превращ|звер|Дробящ.*плашк|прыж" interviews/ ideas/17* ideas/18* plans/18* GOAL.md → 4 hits · read: ideas/svarog/17_svarog_pryzhok_na_probel.md, plans/18_svarog_backlog_checklist.md -->
 
 ### В1. Броня и бижутерия качества 8: +100 к здоровью и мане — только у 8 или у 8 и выше?
 

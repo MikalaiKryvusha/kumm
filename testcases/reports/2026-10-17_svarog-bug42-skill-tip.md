@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-Проверка в игре правки бага 42 (`bugs/42_DONE_svarog_skill_tip_title_white_then_red.md`): заголовок подсказки навыка в «Мастерстве» после
+Проверка в игре правки бага 42 (`bugs/svarog/42_DONE_svarog_skill_tip_title_white_then_red.md`): заголовок подсказки навыка в «Мастерстве» после
 перехода с навыка на навык не должен ≈0,5 с быть белым. Кейсы — `testcases/TC_svarog_bug42_skill_tip_2026-10-17.md` (N1–N3); прежние K1/K2
 (`testcases/TC_svarog_batch3_smallbugs_2026-10-15.md`) были blocked — путь подсказки не адресуется до первого наведения.
 

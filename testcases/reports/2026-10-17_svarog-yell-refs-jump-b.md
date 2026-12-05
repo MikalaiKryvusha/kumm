@@ -6,7 +6,7 @@
 ## 1. Work
 
 Кейсы `testcases/TC_svarog_yell_refs_jump_b_2026-10-17.md`: D1 — реплики жителей после перевода `Traverse` на делегаты (эпик 26, правило 9);
-B3, B4a, B4b — кейсы бага 47 (`bugs/47_svarog_mvp_jumps_bugs.md`, `testcases/TC_svarog_jump_physics_2026-10-14.md`) по выложенным правкам прыжка.
+B3, B4a, B4b — кейсы бага 47 (`bugs/svarog/47_svarog_mvp_jumps_bugs.md`, `testcases/TC_svarog_jump_physics_2026-10-14.md`) по выложенным правкам прыжка.
 
 ## 2. Contour
 

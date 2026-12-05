@@ -1,6 +1,6 @@
 # Test cases — Svarog's Dream: реплики жителей на делегатах полей, прыжок B3–B4 по выложенным правкам бага 47 (2026-10-17)
 
-> **Created:** 2026-10-17 · **Parent:** эпик 26 (правило 9 разведки — отражение один раз), `bugs/47_svarog_mvp_jumps_bugs.md`, кейсы B3–B4
+> **Created:** 2026-10-17 · **Parent:** эпик 26 (правило 9 разведки — отражение один раз), `bugs/svarog/47_svarog_mvp_jumps_bugs.md`, кейсы B3–B4
 > `testcases/TC_svarog_jump_physics_2026-10-14.md` · **Status:** написаны до прогона
 
 ## Basis

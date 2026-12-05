@@ -55,4 +55,4 @@ dense green (`SvarogsDream/_harness/g_pair.webp`); 55° identical (`g3_pair`), 7
 - `[AI]` default ON (1); `Terrain.GrassTopDown` 0 returns the game's look.
 
 ## Links
-`bugs/35_DONE_svarog_grass_melts_at_zoom_out.md` (grass materials and shaders inventory)
+`bugs/svarog/35_DONE_svarog_grass_melts_at_zoom_out.md` (grass materials and shaders inventory)

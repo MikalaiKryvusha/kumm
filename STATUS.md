@@ -130,6 +130,19 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
+> **FIRST in the next chat (2026-12-05 ≈13:5x, the chat closed at 80 % of the context):**
+> 1. Svarog quick wins left (the owner: «давай квикфиксы по сварогу сделаем», «без твоих тестов, я сам протестирую», «с твоим ревью независимым кода
+>    фиксов» · 13:45–13:46): **151** (`Epitaph.cs:392` — drop the spaces after `\n`, `.TrimStart()`; the edit is written in the ticket; the ui-gate wants
+>    `SvarogsDream/docs/UI_RULEBOOK.md` and the arch-gate `researches/svarog-native-mod-architecture/README.md` read first; then build + `tools/deploy-hot.sh`),
+>    **148**, **152**, **154**, **119** (quest descriptions — find the column of `quests_en.tsv` the objective lives in), **124** (the tutorial's exact English key).
+>    Each fix goes to an independent reviewer, the owner tests in the game himself.
+> 2. Deployed 13:48 and waiting for the owner's play: 120, 121, 122, 123, 125 (time only), 126 (tip only) — SvarogsDream `_config/xunity/zz_krinik*.txt`.
+> 3. Far Cry 3: the owner set 5760×3240 fullscreen himself after the 4096 mode removal (his profile — not touched); DSR now runs at up to 144 Hz; the owner
+>    then picked DSR 1.78x DL (5120×2880). Vivisector tried at 5120×2880 and returned to 3840×2160 (the owner: «игра старая, ей бессмыслено такое разрешение»).
+> 4. Space Rangers HD (`D:\Games\Space Rangers HD A War Apart`): the owner — the whole interface is tiny at 4K (pixel-sized UI). Offered: 1920×1080 fullscreen +
+>    integer 2× scaling (NVIDIA integer scaling or a Lossless Scaling Integer profile, as for Dungeon Siege II); waits for his pick of the way. He plays at 768
+>    lines today (2160 / 768 = 2.81 — a blurred non-integer scale); 1280×720 gives exactly ×3 with the UI near its 768 size.
+>
 > **2026-12-05 — the owner's Svarog batch of 2026-11-30 is filed:** bugs 119–164 in `bugs/svarog/` (46 tickets, each with a code recon of the cause; index and
 > the 12 quick wins in `bugs/svarog/README.md`; HOUSE_RULES 45). Not fixed yet — Svarog stays paused until the owner names its order. The owner's JPGs are
 > still in `bugs/svarog/` untracked (their WebP copies and his file names are committed; the auto-mode refused their deletion — his word decides).

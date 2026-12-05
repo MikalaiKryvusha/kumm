@@ -28,7 +28,7 @@ Game code (full decompile, 2026-10-14): quick-action cells are `UISpellSlot : UI
 `UISlotBase` — bag cells are not of that kind, so bag ↔ bar dragging was never part of the game. Food and potions reach the bar through
 the equipment cells `SlotType.Food` and `Potion1–4` (`PlayerEquipment` → `SpellsActionManager.AssignFood` / potion assign). Weapons: two
 sets — `BackupMainWeapon` / `BackupSecondaryWeapon`, swapped by `ControllsManager.KeyCodes[10]` (X by default) → `SwapWeapons`.
-The owner's wish — bows on quick cells, eating from a quick cell — is a new feature: `ideas/18_svarog_predmety_v_bystryh_yacheykah.md`.
+The owner's wish — bows on quick cells, eating from a quick cell — is a new feature: `ideas/svarog/18_svarog_predmety_v_bystryh_yacheykah.md`.
 
 ## Decisions made without the owner
 

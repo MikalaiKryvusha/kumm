@@ -54,7 +54,7 @@ Avoid: залипшая подсветка ответа. Где хотим бы�
 
 ## Links
 
-`ideas/07_svarog_mods.md` п. 23 (подсветка без мерцания — та же правка ввела `_selected`) ·
+`ideas/svarog/07_svarog_mods.md` п. 23 (подсветка без мерцания — та же правка ввела `_selected`) ·
 `testcases/reports/2026-10-04_svarog-dialogue-dark-paper.md`
 
 ## ✅ STATUS: DONE (2026-10-04 23:19 +03:00)

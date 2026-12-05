@@ -5,7 +5,7 @@ XUnity AutoTranslator этой сборки
 
 ## 1. Work
 
-- `[OWNER]` «в новом чате делаем 28» · 2026-10-10 ≈23:33 (список нового чата, STATUS). Баг `bugs/28_svarog_code_strings_outside_all_dictionaries.md`:
+- `[OWNER]` «в новом чате делаем 28» · 2026-10-10 ≈23:33 (список нового чата, STATUS). Баг `bugs/svarog/28_svarog_code_strings_outside_all_dictionaries.md`:
   остаток 192 строки (127 с подстановкой, 65 кусков склеек).
 - Случаи C1–C11, K1–K3, R1–R10 — `testcases/TC_svarog_bug28_interp_2026-10-10.md` (записаны до прогонов; K3 добавлен по ходу первого
   прогона как контроль правила без цифр).

@@ -1,7 +1,7 @@
 # Test cases — Svarog's Dream: HUD, фаза 2 — ячейки одной строкой по центру низа
 
 **Created:** 2026-10-13 · **Under test:** `SvarogsDream/src/KrinikUIRework/HudRow.cs` (новое), `Hud.cs` (настройка `Hud/ActionRow`,
-подключение) · **Test basis:** KUMM `ideas/15_svarog_kartochka_geroya_hud.md`, критерии приёмки («Справа: ячейки одной строкой по центру
+подключение) · **Test basis:** KUMM `ideas/svarog/15_svarog_kartochka_geroya_hud.md`, критерии приёмки («Справа: ячейки одной строкой по центру
 низа … порядок `1 2 3 4 5 6 7 8 9 0 Q E F G Пробел` … клавиши под ячейками»; «Выключатель … возвращает HUD игры как был»), рулбук В3, В9.
 **Сейв:** копия `_backups/svarog-saves-2026-10-13_1621-before-tips`; после `kill` — `save-check.sh --restore`, `reg-snap.sh restore`.
 

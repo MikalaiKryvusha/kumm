@@ -73,4 +73,4 @@ Pair `w6_pair_171`: streaks gone, stilts dark; `w6_pair_123`: no change, no new 
 - `[AI]` 250 m as «near» — from the zoomed-out camera of the video; the visual verdict is the owner's (taste class).
 
 ## Links
-`bugs/40_svarog_mountain_reflection_pops_with_camera_angle.md` (same family, Lux full reflection) · `researches/svarogs-dream/water-sspr-recon.md`
+`bugs/svarog/40_svarog_mountain_reflection_pops_with_camera_angle.md` (same family, Lux full reflection) · `researches/svarogs-dream/water-sspr-recon.md`

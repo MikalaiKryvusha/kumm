@@ -1,6 +1,6 @@
 # Test cases — путник не исчезает посреди кадра (баг 38, первый симптом)
 
-> **Основание:** `bugs/38_svarog_traveler_runs_lake_bottom_and_vanishes.md` — `[OWNER]` «ИСЧЕЗАНИЕ ЕГО - ПЛОХО» · 2026-10-12.
+> **Основание:** `bugs/svarog/38_svarog_traveler_runs_lake_bottom_and_vanishes.md` — `[OWNER]` «ИСЧЕЗАНИЕ ЕГО - ПЛОХО» · 2026-10-12.
 >
 > **Сборка:** KrinikCameraRework — `PatchTravelerReach`: в `Traveler.Awake/Start/Update` предел 100 м → «Дальность персонажей» (300).
 >

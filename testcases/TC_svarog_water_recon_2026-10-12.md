@@ -1,6 +1,6 @@
 # Test cases — разведка воды (идея 13): чем рисуется пруд, есть ли отражение
 
-> **Основание:** `ideas/13_svarog_otrazheniya_v_vode.md` — `[OWNER]` «Шейдер воды как - дыра в земле, словно не хватает отражения.... и
+> **Основание:** `ideas/svarog/13_svarog_otrazheniya_v_vode.md` — `[OWNER]` «Шейдер воды как - дыра в земле, словно не хватает отражения.... и
 > эффектов поверхности воды» · 2026-10-11; «давай воду красивой сделаем, беремся за воду» · «шейдерами» · 2026-10-12.
 > Код ассета: Lux Water в `Assembly-CSharp-firstpass.dll` (`LuxWater_PlanarReflection`, `LuxWater_WaterVolume`, …).
 >

@@ -1,6 +1,6 @@
 # Test cases — баг 15: матовая земля на участках, подгруженных после перемещения героя
 
-> **Основание:** `bugs/15_svarog_whitish_world_against_low_sun.md` — «Not DONE yet: terrain swap while walking (streaming) not observed»;
+> **Основание:** `bugs/svarog/15_svarog_whitish_world_against_low_sun.md` — «Not DONE yet: terrain swap while walking (streaming) not observed»;
 > `plans/18` — «Баг 15 — подмена земли при ходьбе (новые участки получают матовый шейдер). Кадр после прохода героя». Список владельца
 > 2026-10-10 ≈23:33 («15»).
 >

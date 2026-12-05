@@ -3,7 +3,7 @@
 > **Основание:** `[OWNER]` «нужно научиться тебе вращать камерой более свободно, ходить героем и ИСКАТЬ ракурс, на котором видно репро и
 > потом фикс бага» · «например, так с водой отражения тебе придётся фиксить» · «и шейдеры травы, на которые смотрят вертикально сверху вниз» ·
 > «что угодно с камерой делать, чтобы поставить её так, чтобы видно баг, а потом так, чтобы видно было, что ты пофиксил баг. Именно УВИДЕТЬ,
-> что исправлено» · 2026-10-17; `bugs/44_svarog_grass_loses_volume_top_down.md`; `bugs/51_svarog_water_reflection_flips_with_camera.md`.
+> что исправлено» · 2026-10-17; `bugs/svarog/44_svarog_grass_loses_volume_top_down.md`; `bugs/svarog/51_svarog_water_reflection_flips_with_camera.md`.
 > **Сборки:** KrinikCameraRework (новый `CamDirector.cs`), KrinikDevHarness (команда `walk`), KrinikColorRework (настройка
 > `Terrain.GrassTopDown`) и пакет `krinik.shaders` (`KrinikGrassCommon.cginc`: трава сверху) — 2026-10-17, чистым запуском из `plugins`.
 > **Точка сейва:** `_backups/svarog-saves-2026-10-17_0149-before-cam-run` (10 из 10).

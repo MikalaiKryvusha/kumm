@@ -7,7 +7,7 @@ Svarog's Dream в `D:/Games/Svarog's Dream` (Assembly-CSharp как устано
 
 Выемка реплик `tools/dialogue_extract.py` после правки шаблона вызова (говорящий первым аргументом, выбор литерала условием) и её
 сторож `unread_calls`. Основа: критерий 1 эпика `plans/14_EPIC_svarog_dialogues_translation.md` — «покрытие считает генератор по
-источнику — коду игры»; баг `bugs/22_DONE_svarog_dialogue_census_missed_speaker_calls.md`.
+источнику — коду игры»; баг `bugs/svarog/22_DONE_svarog_dialogue_census_missed_speaker_calls.md`.
 
 ## 2. Contour
 

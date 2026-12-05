@@ -1,6 +1,6 @@
 # Recon — hero trait systems in other games and new trait ideas for Svarog's Dream
 
-> **Created:** 2026-10-17 · **Parent:** ideas/19_svarog_new_hero_traits_50.md, owner's request in chat · **Status:** recon done ·
+> **Created:** 2026-10-17 · **Parent:** ideas/svarog/19_svarog_new_hero_traits_50.md, owner's request in chat · **Status:** recon done ·
 > **Outbound:** new trait ideas → owner via chat
 
 **What this gives.** Other games tie each trait to one system the player already touches: food, sleep, prices, gods, prison and so on.
@@ -377,7 +377,7 @@ earned.
 
 **Our side (read-only):**
 - `KUMM/games/SvarogsDream/GAME_ARCHITECTURE_INTERNAL_MAP.md` (sections 1, 3.1–3.3, 3.6)
-- `KUMM/ideas/19_svarog_new_hero_traits_50.md` · `KUMM/plans/27_svarog_random_hero_traits.md`
+- `KUMM/ideas/svarog/19_svarog_new_hero_traits_50.md` · `KUMM/plans/27_svarog_random_hero_traits.md`
 - `SvarogsDream/translation/talents_en.tsv` (95 talents with descriptions) · `SvarogsDream/translation/glossary_talents.tsv` (Russian names)
 - Decompilation of `Assembly-CSharp.dll` (scratchpad of an earlier session, not in the repo): `TalentsManager.cs`, `PlayerTalent.cs`,
   `ProgressManager.cs`, `WorldDateTime.cs`, `CreditManager.cs`, `SummonsManager.cs`, `Follower.cs`, `FollowerName.cs`, `SailingManager.cs`,

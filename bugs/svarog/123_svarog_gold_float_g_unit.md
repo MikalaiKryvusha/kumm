@@ -1,6 +1,6 @@
 # Bug 123 — Svarog: gold spent or earned floats as «-2000 G»
 
-> **Status:** 🔴 OPEN · **Kind:** bug · **Severity:** S3 · **Quick win:** yes — two dictionary rules
+> **Status:** 🔧 fix deployed 2026-12-05 13:48 (dictionary, SvarogsDream `_config/xunity`), waits for the owner's play · **Kind:** bug · **Severity:** S3 · **Quick win:** yes — two dictionary rules
 > **Game:** Svarog's Dream — our mods `D:\work\ai_sandbox\SvarogsDream` · **Filed:** 2026-12-05 from the owner's batch of 2026-11-30
 > **Fixing:** after the owner names the Svarog work order (the game is paused since 2026-10-26, `STATUS.md`)
 

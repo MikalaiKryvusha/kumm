@@ -30,7 +30,7 @@ of choosing the reflector is wrong (pick per frame in `Camera.onPreCull`, or ref
 (filled at closing)
 
 ## Links
-`ideas/13_svarog_otrazheniya_v_vode.md` · `bugs/39_svarog_frame_hitch_twice_per_second.md` · `researches/svarogs-dream/water-recon.md`
+`ideas/svarog/13_svarog_otrazheniya_v_vode.md` · `bugs/39_svarog_frame_hitch_twice_per_second.md` · `researches/svarogs-dream/water-recon.md`
 
 ## Measured 2026-10-12 22:49–22:54 (pond near Bor, camera orbit at pitch 22°)
 - Frames `SvarogsDream/_harness/r_three.webp` (columns: rule on · rule off · after fix): with «one reflector per material» the land

@@ -1,6 +1,6 @@
 # Research — Svarog's Dream: screen-space planar reflection (SSPR) of houses, people and trees in the water, GPU only
 
-> **Created:** 2026-10-12 · **Parent:** `ideas/13_svarog_otrazheniya_v_vode.md`; `[OWNER]` «да, нужно без нагрузки на процессор, и предметы
+> **Created:** 2026-10-12 · **Parent:** `ideas/svarog/13_svarog_otrazheniya_v_vode.md`; `[OWNER]` «да, нужно без нагрузки на процессор, и предметы
 > отражать - только те, что рядом» · «дома, люди. деревья - они низкие. их далено отдаражть не нужно, как горы» · «всё, что можно и понятно как
 > СЧИТАТь на GPU - нужно на нём считать, а не на CPU. Только где выигрыш реально оправдан» · 2026-10-12 · **Status:** recon done 23:14, no code ·
 > **Outbound:** the plan below — to the owner before code (it replaces the planar camera for near objects)

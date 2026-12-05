@@ -50,4 +50,4 @@
 
 ## Links
 
-Баг 28 (`bugs/28_svarog_code_strings_outside_all_dictionaries.md`); план 31, строка 22.
+Баг 28 (`bugs/svarog/28_svarog_code_strings_outside_all_dictionaries.md`); план 31, строка 22.

@@ -1,7 +1,7 @@
 # `bugs/svarog/` — Svarog's Dream bugs and improvements
 
 Svarog's bugs and ideas live in their own subfolders: `bugs/svarog/` and `ideas/svarog/` (`[OWNER]` 2026-12-05 13:09, chat). One document per
-defect, by the bug canon (`BUG_FIXING_FRAMEWORK.md`); older Svarog bugs (15, 28, 38, 40, 41, 44, 45, 47, 49, 50, 51, 54) stay in `bugs/`.
+defect, by the bug canon (`BUG_FIXING_FRAMEWORK.md`); the older Svarog bugs and ideas were moved here and to `ideas/svarog/` on 2026-12-05 (the owner 13:59).
 
 The owner's batch of 2026-11-30: the summary ticket `сводный_тикет_по_багам_и_импрувментам_от_30_ноября_2026.md` (verbatim) and 46 screenshots — `frames_2026-11-30/s01…s46.webp`, the owner's file
 names verbatim in `frames_2026-11-30/index.tsv`. Filed 2026-12-05 as bugs 119–164.

@@ -71,4 +71,4 @@ TWINS: searched `FindObjectsOfTypeAll` inside periodic code of all mods (`grep -
 - Verified by the agent on the owner's word: `[OWNER]` «твои дела, не мои. Тестить фиксы ты должен» · 2026-10-13.
 
 ## Links
-`ideas/15_svarog_kartochka_geroya_hud.md` (budget 0.1 ms per frame for the card) · `ideas/13_svarog_otrazheniya_v_vode.md` · EXP-0222
+`ideas/svarog/15_svarog_kartochka_geroya_hud.md` (budget 0.1 ms per frame for the card) · `ideas/svarog/13_svarog_otrazheniya_v_vode.md` · EXP-0222
