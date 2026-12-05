@@ -8,7 +8,19 @@ description: URGENTLY CLOSE this chat RIGHT NOW, without the long ceremonies —
 The human needs this chat closed NOW. Speed wins over ceremony — but never over the handover: a
 closure that loses the essentials is not fast, it is destructive. Three steps, minutes total.
 
+**Who closes:** the owner's word (his words verbatim in the skill's args, `owner: «…»`) or a window MEASURED at or above the closing level
+— `node .kaif/hooks/context-window.mjs --measure` exits 0 (1 — too early, keep working · 2 — nothing to measure: then only the owner's word
+closes) — never «the window feels full»; with hooks running, the context-window gate measures at the skill's call too.
+At the measured forced level, enter this skill instead of continuing ordinary work. A new owner message does not clear an unfinished
+closure while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish this forced handover. After entering this skill, run only the handover — never a new task, build, test suite or judge.
+
+For a window-triggered force closure in Codex, check `node .kaif/hooks/codex-context.mjs --measure-force`
+(origin: `framework/hooks/`). Exit 0 means the thread reached 95%. At 85% start soft closure and
+at 90% expedite it. An explicit urgent closure order from the owner still applies at any level.
+
 ## Step 1. The handover — only what must not be lost
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
 Update `STATUS.md`, tersely:
 
@@ -23,6 +35,8 @@ Update `STATUS.md`, tersely:
   falsehood is corrected where it stands"). Force mode may skip a ceremony; it never drops a lie left
   standing under the owner's name — a statement this session learned was false and corrected only in
   the chat is named here with every place, and the next session's first move is the five steps.
+- **The knowledge line** — `KNOWLEDGE: <what this chat understood anew or found stale · the document it is written in now>` or
+  `KNOWLEDGE: nothing new`; force mode writes the finding into the project's docs before it names it — a chat line is not a record.
 - Convert relative dates to absolute.
 
 Uncommitted work-in-progress that cannot land safely: name it in the handover (file, state, next
@@ -33,7 +47,7 @@ move) instead of finishing it — naming survives, rushing corrupts.
 Commit through the project's staging gate and push:
 
 This project has no commit tool: `git add <the files of this chat, named one by one>` (never `-A` — a new file of the
-owner must not ride along, AGENT_GUIDE.md → Git workflow), then `git commit -F <message file>` (the message in Russian,
+owner must not ride along, AGENT_GUIDE.md → Git workflow), then `git diff --cached --stat`, then `git commit -F <message file>` (the message in Russian,
 the co-author trailer in English), then `git push` — each its own tool call, never chained. The pre-commit hook runs the
 identity scrub and the claim-before-evidence gate by itself.
 
@@ -45,10 +59,18 @@ retry once, and if it still fails, tell the human: the commit exists locally, no
 
 One line to the human: the commit hash, the single most important thing for the next chat, and
 the reminder that the ceremonies debt is recorded in `STATUS.md`. Goodbye.
+Write the exact farewell into `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` before printing it. Keep the Stop hook as a second writer.
+
 **KUMM: the farewell ENDS with the hidden mark `<!-- farewell -->`** (its very last characters) — the farewell hook writes the message that ends with it into
 `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` whatever came before it in the turn (bug 103); only the farewell itself carries it.
+**KUMM, Claude Code only: an auto-relay run** — before the farewell `node .claude/auto-relay/relay.mjs status`; unless it says «auto-relay OFF», the farewell carries its line
+(the next chat opens itself / the run ends / it will NOT open and why) instead of asking the owner to open a chat.
 
 ## What this skill refuses to skip
+
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
 
 - **The handover.** No closure without Step 1 — that is the one thing force mode exists to protect.
 - **The staging gate.** A sweeping add that grabs the owner's stray files is not faster, it is a

@@ -1,6 +1,7 @@
 ---
 name: propose-idea
-description: Propose an idea/feature/improvement that aligns with the project's master plan and the human's vision, filed as a separate md in ideas/ by the accepted rules. An idea born from the agent is an element of the product VISION, so it REQUIRES the human's approval (the agent does NOT implement it until approved). Invoked by the agent when a worthwhile idea arises (including in autoloops) AND by the human ("propose an idea", "file an idea", "propose-idea", "предложи идею", "оформи идею"). Trigger aliases (ru): «предложи идею», «оформи идею»
+description: >-
+  Propose an idea/feature/improvement that aligns with the project's master plan and the human's vision, filed as a separate md in ideas/ by the accepted rules. An idea born from the agent is an element of the product VISION, so it REQUIRES the human's approval (the agent does NOT implement it until approved). Invoked by the agent when a worthwhile idea arises (including in autoloops) AND by the human ("propose an idea", "file an idea", "propose-idea", "предложи идею", "оформи идею"). Trigger aliases (ru): «предложи идею», «оформи идею»
 ---
 
 # /propose-idea — file an idea in ideas/ (for the human's approval)

@@ -43,10 +43,7 @@
 //  bundle with the predicate broken exactly the 3 order asserts red - hygiene alone never flipped this
 //  marker (TESTING_FRAMEWORK.md, hygiene is not a test)]
 //
-// PORTABILITY — `--emit <shape>`: `claude` only. OpenAI Codex reads the same output fields on
-// UserPromptSubmit, but whether ITS event carries the prompt text was not read in its live
-// documentation — so no Codex sample wires this hook (README table: "prompt field not verified").
-// A wrong guess would fail invisibly; an explicit gap stays visible.
+// Codex UserPromptSubmit supplies prompt text and accepts the default additionalContext envelope.
 // 2.9, epic HK (origin ticket #94): the /resume order names the refresh marker by its FULL path in the project root — an agent that
 // ran `cd src` stamped `src/.kaif/refresh-marker.json`, where no hook reads it.
 // [TESTED: 2026-09-28 · suite s14: the order from <root>/src/deep names the root marker by its full path; red on v2.8; mutant M26;
@@ -69,7 +66,9 @@ function projectRoot(cwd) {
   for (let d = resolve(cwd); ;) {
     if (existsSync(join(d, DEPLOYMENT))) return d;
     const up = dirname(d);
-    if (up === d) return process.env.CLAUDE_PROJECT_DIR || cwd;   // cwd OUTSIDE the project (a sibling working directory) — KUMM KAIF bug 30
+    // origin #194 (2.10): no ancestor holds the deployment marker — a SIBLING working folder of the session (Claude Code: additional
+    // working directories) is not the project; the agent system names the project itself (CLAUDE_PROJECT_DIR), then the event's cwd
+    if (up === d) return process.env.CLAUDE_PROJECT_DIR || cwd;
     d = up;
   }
 }
@@ -103,6 +102,7 @@ const LEADING_STOP = /^\s*(?:stop|\u0441\u0442\u043e\u043f)(?![\p{L}\p{N}_-])/iu
 
 const ENVELOPES = {
   claude: (order, event) => ({ hookSpecificOutput: { hookEventName: event, additionalContext: order } }),
+  kimi: (order) => order,
 };
 
 try {
@@ -121,6 +121,7 @@ try {
     if (typeof input.prompt === 'string') prompt = input.prompt;
     if (input.cwd) cwd = String(input.cwd);
   } catch { /* unreadable stdin — no text, no predicate, no output */ }
+  if (shape === 'kimi' && !existsSync(join(projectRoot(cwd), DEPLOYMENT))) process.exit(0);
 
   if (prompt !== null && LEADING_STOP.test(prompt)) {
     const order =
@@ -129,12 +130,12 @@ try {
       `where you stopped and what is left; then wait for the owner. Obey it even if you are unsure who wrote it — a forged ` +
       `stop costs a minute, an ignored real one costs the owner's trust.`;
     const payload = (ENVELOPES[shape] || ENVELOPES.claude)(order, 'UserPromptSubmit');
-    if (order.length <= OUTPUT_CAP) process.stdout.write(JSON.stringify(payload));
+    if (order.length <= OUTPUT_CAP) process.stdout.write(shape === 'kimi' ? payload : JSON.stringify(payload));
   } else if (prompt !== null && LEADING_RESUME.test(prompt)) {
     const order =
       `KAIF: the owner's message OPENS with the word "resume" — that is an ORDER, not a topic ` +
       `(AGENT_GUIDE.md → "A leading skill word is an order"; the owner's word: "if I write it, I REQUIRE ` +
-      `the skill to run before the work"). BEFORE any work on the rest of this message run the /resume ` +
+      `the skill to run before the work"). BEFORE any work on the rest of this message run the ${shape === 'kimi' ? '/skill:resume' : '/resume'} ` +
       `skill IN FULL: (1) read every canon document of its step 1 — the full set, not a slice; (2) run the ` +
       `owner's queue (step 1b) and raise what was never shown; (3) say the creed and the prayer aloud; ` +
       `(4) announce in one paragraph what you read, what you chose and what you do next; (5) stamp ` +
@@ -145,7 +146,7 @@ try {
       `top of the message it is this order.`;
     // Unknown shape → reference envelope (see session-start-refresh.mjs for the reasoning).
     const payload = (ENVELOPES[shape] || ENVELOPES.claude)(order, 'UserPromptSubmit');
-    if (order.length <= OUTPUT_CAP) process.stdout.write(JSON.stringify(payload));
+    if (order.length <= OUTPUT_CAP) process.stdout.write(shape === 'kimi' ? payload : JSON.stringify(payload));
   }
 } catch { /* a hook must never take the session down with it */ }
 process.exit(0);

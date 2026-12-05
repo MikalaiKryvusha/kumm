@@ -1,6 +1,7 @@
 ---
 name: guarded-loop
-description: Run an autonomous backlog loop under a WATCHDOG — the agent arranges its own EXTERNAL wake-ups every N minutes (default 10) so a hung chat, a flaky network or a stuck API call can never silently kill the run; a heartbeat file proves real progress, a bounded duration (default 1 hour when none is given) ends the run cleanly, and a restart policy with a cooldown and an escalation cap replaces infinite crash-loops. Use when the human says "run a guarded loop", "work autonomously until 22:00 with alarms every 20 minutes", "work the backlog for 3 hours", "работай в защищённом цикле", "работай автономно с будильниками". Item execution itself follows /autoloop verbatim. Trigger aliases (ru): «защищённый цикл», «работай в защищённом цикле», «цикл с будильниками», «работай автономно с будильниками»
+description: >-
+  Run an autonomous backlog loop under a WATCHDOG — the agent arranges its own EXTERNAL wake-ups every N minutes (default 10) so a hung chat, a flaky network or a stuck API call can never silently kill the run; a heartbeat file proves real progress, a bounded duration (default 1 hour when none is given) ends the run cleanly, and a restart policy with a cooldown and an escalation cap replaces infinite crash-loops. Use when the human says "run a guarded loop", "work autonomously until 22:00 with alarms every 20 minutes", "work the backlog for 3 hours", "работай в защищённом цикле", "работай автономно с будильниками". Item execution itself follows /autoloop verbatim. Trigger aliases (ru): «защищённый цикл», «работай в защищённом цикле», «цикл с будильниками», «работай автономно с будильниками»
 ---
 
 # /guarded-loop — an autonomous loop that survives a hang

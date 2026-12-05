@@ -1,6 +1,7 @@
 ---
 name: revision
-description: (Re)derive the project's MASTER_PLAN.md from GOAL.md and the current state — the high-level, stepwise roadmap from where the project is now to the vision. Run it at deploy (right after GOAL.md is filled) and whenever GOAL.md or the project's state shifts materially. Use when the human says "revise the master plan", "re-derive the roadmap", "update the plan from the goal", "revision", "пересмотри мастер-план", "перестрой план от цели", "ревизия плана". Trigger aliases (ru): «пересмотри мастер-план», «перестрой план от цели», «ревизия плана»
+description: >-
+  (Re)derive the project's MASTER_PLAN.md from GOAL.md and the current state — the high-level, stepwise roadmap from where the project is now to the vision. Run it at deploy (right after GOAL.md is filled) and whenever GOAL.md or the project's state shifts materially. Use when the human says "revise the master plan", "re-derive the roadmap", "update the plan from the goal", "revision", "пересмотри мастер-план", "перестрой план от цели", "ревизия плана". Trigger aliases (ru): «пересмотри мастер-план», «перестрой план от цели», «ревизия плана»
 ---
 
 # /revision — derive the master plan from the vision

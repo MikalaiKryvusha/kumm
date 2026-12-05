@@ -1,5 +1,5 @@
 ---
-description: Daytime autonomous work loop while the human is BUSY and can't attend to the chat. The agent takes ANY task from the backlog (that doesn't need a human architectural decision), writes code, builds, tests on the harness, fixes, periodically commits and PUSHES, and works CONTINUOUSLY (no pauses, no time checks). Unlike nightloop there is NO requirement to stop at a certain time — it works as long as there's a backlog. Stops ONLY when: (1) the human writes in the chat, (2) an insurmountable critical error. Invoked by the human ("run the day loop", "work on your own, I'm busy", "dayloop", "grind the backlog") and by the agent when the human is busy and offline. Trigger aliases (ru): «дневной цикл», «работай сам, я занят», «гринди беклог днём»
+description: Daytime autonomous work loop while the human is BUSY and can't attend to the chat. The agent takes ANY task from the backlog (that doesn't need a human architectural decision), writes code, builds, tests on the harness, fixes, periodically commits and PUSHES, and works CONTINUOUSLY (no pauses, no time checks). Unlike nightloop there is NO requirement to stop at a certain time — it works as long as there's a backlog. Stops ONLY when: (1) the human writes in the chat, (2) an insurmountable critical error. Invoked by the human ("run the day loop", "work on your own, I'm busy", "dayloop", "grind the backlog") and by the agent when the human is busy and offline. Trigger aliases (ru): «дневной цикл», «работай автономно», «работай сам, я занят», «гринди беклог днём»
 ---
 
 # /dayloop — daytime autonomous work while the human is busy
@@ -65,7 +65,8 @@ when the current one is exhausted (see step 8).
    work (step 3), not to "done"; after 3 failed fix-judge cycles on the same item, record it honestly in
    `STATUS.md`/`bugs/` and take another task.
 5. **Document**: a worklog in `plans/`, bug docs in `bugs/`, `STATUS.md` along the way; append the
-   approach-level lesson to `EXPERIENCE.md` after a meaningful success/failure (skill: `/experience`).
+   approach-level lesson to `EXPERIENCE.md` after a meaningful success/failure (skill: `/experience`). Then say the knowledge line:
+   `KNOWLEDGE: <what the item taught about the project · the document it is written in>` or `KNOWLEDGE: nothing new` (2.10, epic MM).
 6. **Commit and PUSH** (per `AGENT_GUIDE.md` git workflow): after each finished task or every ~20–30
    minutes. `git add -A && git commit -m "<msg>" && git push`. **The one-step rule:** one meaningful change = one full gate run = one
    commit — no batch commits of half a day's work (a big diff can't be honestly reviewed; a judged

@@ -64,6 +64,8 @@ by longest common prefix with the name already in the library, tie-broken by clo
 
 ## Invariants & rules of the model
 
+Framework skill source lives in `.kaif/skills-canonical/`. Use `node .kaif/kaif-core.mjs sync` to regenerate the agent mirrors.
+
 1. **The engine is stateless.** No database, no cache, no config of its own. Everything is re-derived
    from the manifest and the library file names on every run. Adding hidden state breaks the model.
 2. **The archive name is the record.** `libraryName()` writes it, `parseArchive()` reads it; the pair must

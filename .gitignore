@@ -72,3 +72,10 @@ tools/hooks/.mod-reconciliation-read.stamp
 .claude/skills/requesting-code-review
 .claude/skills/writing-skills
 .claude/skills/reverse-engineer-anything
+.kaif/subagent-preamble.jsonl
+.kaif/farewell-capture.json
+.kaif/knowledge-moment.json
+.kaif/owner-presence.json
+.kaif/context-window.json
+.kaif/codex-runtime/
+.kaif/kimi-voice.log

@@ -12,6 +12,24 @@ A new session starts with empty context. This skill rebuilds the picture fast an
 > is read only after the Step-2 announcement (`AGENT_GUIDE.md` → "A leading skill word is an
 > order"; the mechanical half is the `prompt-resume-word.mjs` hook of the refresh-hooks module).
 
+## Step 0. The chat's FIRST `/resume` — read the previous chat's farewell
+
+Only on the first `/resume` of this chat (never on an hourly refresh, never on a second `/resume`): if
+`FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` exists at the project root, read it before the canon — the closing chat's own last
+message, written by the `stop-farewell-capture.mjs` hook. Compare its date with the newest commit (`git log -1 --format=%ci`): older →
+say «the farewell predates the last commit — STATUS.md leads» and trust `STATUS.md`. Carry its «show first / do first» items into
+Step 2. No file → go on; the owner may paste the farewell under `resume` as before (origin ticket #181).
+
+**Do this session's hooks run?** In Codex, `--alive` checks the current thread's project monitor. On exit 1 report that its event has yet to be observed and point to Settings → Hooks. Verify skills separately through the client catalog. For other clients follow the interpretation below.
+
+After your first read: `node .kaif/hooks/context-window.mjs --alive` (where the refresh-hooks module is
+deployed). Exit 1 — the agent system ran none of the project's hooks in this session: say so to the owner as the FIRST line of your
+announcement — the project's hooks, skills and `CLAUDE.md` were not given to it — and name his action from the output (Claude Code: the
+window «Trust this folder in Claude Code?» → «Trust folder»). Until then no hook writes the farewell: the message that ends this chat —
+a closing ritual's farewell, or a report that sends the owner to reload or to a new chat — you write into
+`FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` yourself first, then print it. Exit 2 — nothing to judge, go on. Wired is not running: a source session ran a
+whole day with wired hooks that never ran (KAIF 2.10).
+
 ## Step 0. The first `/resume` of a chat — read the previous chat's farewell
 
 **When this is the first `/resume` of this chat** (you have not read the file in this chat yet — an hourly context refresh or a
@@ -113,5 +131,5 @@ Do the work the scope gave — the owner's task, or with a bare `resume` the dir
 
 ## Notes
 
-- Verify the environment before relying on it (build toolchain, devices, services) — see `AGENT_GUIDE.md`.
+- Verify the environment before relying on it (build toolchain, devices, services) — see `HOUSE_RULES.md` → "Stands, environments and devices".
 - Don't re-derive what the docs already state; trust `STATUS.md` and the plans, then verify by doing.

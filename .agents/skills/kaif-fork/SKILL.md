@@ -1,6 +1,7 @@
 ---
 name: kaif-fork
-description: Snapshot this project's evolved KAIF into the user's own GitHub repository and switch version tracking to that fork — so the user develops and versions their own evolution of KAIF independently of the origin. Use when the human says "fork KAIF", "make my own KAIF", "snapshot the framework to my repo", "track my own KAIF", "сделай свой слепок KAIF", "форкни фреймворк под себя". Trigger aliases (ru): «форкни KAIF под себя», «сделай свой слепок KAIF»
+description: >-
+  Snapshot this project's evolved KAIF into the user's own GitHub repository and switch version tracking to that fork — so the user develops and versions their own evolution of KAIF independently of the origin. Use when the human says "fork KAIF", "make my own KAIF", "snapshot the framework to my repo", "track my own KAIF", "сделай свой слепок KAIF", "форкни фреймворк под себя". Trigger aliases (ru): «форкни KAIF под себя», «сделай свой слепок KAIF»
 ---
 
 # /kaif-fork — snapshot KAIF into the user's own repo & track it
@@ -22,7 +23,7 @@ some point the user wants to **own that evolution**: keep developing and version
 > unworkable origin.)
 
 1. **Gather the current KAIF.** Everything that constitutes the deployed framework in this project
-   (guidance docs, `.claude/skills/` or the agent's equivalent, `.kaif/` machinery and manifests) —
+   (guidance docs, `.kaif/skills-canonical/` and its per-system copies, `.kaif/` machinery and manifests) —
    **not** the user's project files and **not** the content artifacts (those stay in the project).
    The transient `KAIF.md` does NOT exist in a deployed project — the fork's copy of the three
    machinery artifacts comes from the CURRENT origin release (`gh release download` from the

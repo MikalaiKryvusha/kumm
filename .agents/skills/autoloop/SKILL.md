@@ -1,6 +1,7 @@
 ---
 name: autoloop
-description: Run the agent in a LONG autonomous series over a pool of AUTONOMOUS tasks (tasks that need no human and no special resources). The agent picks a task from the pool, writes code, builds, tests on the harness, fixes, commits, and takes the next one. Invoked by the human ("run the autonomous loop", "work on your own", "autopilot", "autoloop", "grind the backlog", "work while I step away", "работай сам", "автопилот", "погриндь беклог") AND by the agent on its own initiative when there is an autonomous backlog, no active interactive task, and the environment is ready (the agent enters the mode and self-restarts after each task). Trigger aliases (ru): «работай сам», «автопилот», «погриндь беклог», «запусти автономный цикл»
+description: >-
+  Run the agent in a LONG autonomous series over a pool of AUTONOMOUS tasks (tasks that need no human and no special resources). The agent picks a task from the pool, writes code, builds, tests on the harness, fixes, commits, and takes the next one. Invoked by the human ("run the autonomous loop", "work on your own", "autopilot", "autoloop", "grind the backlog", "work while I step away", "работай сам", "автопилот", "погриндь беклог") AND by the agent on its own initiative when there is an autonomous backlog, no active interactive task, and the environment is ready (the agent enters the mode and self-restarts after each task). Trigger aliases (ru): «работай сам», «автопилот», «погриндь беклог», «запусти автономный цикл»
 ---
 
 # /autoloop — long autonomous work over a task pool
@@ -10,6 +11,13 @@ grind the pool of AUTONOMOUS tasks** one by one, until the pool is empty or a bl
 tasks — short chat reports so the human can glance in and see progress.
 
 ## 🔁 Self-invoke and self-restart (the agent starts itself)
+
+In Codex, arm this thread when entering the authorized loop with
+`node .kaif/hooks/codex-context.mjs --loop-on` (at the KAIF origin use `framework/hooks/`).
+The project's Stop hook returns the next continuation while armed. Run the same script with
+`--loop-off` at completion, at a genuine blocker, on an owner stop, or before handing over
+through a closing skill. An Interrupt also disarms the thread. Manual window measurements
+use `context-window.mjs --measure`; see the project's hook README for the five levels.
 
 The agent may and SHOULD invoke this skill **on its own initiative** (via the Skill tool), without
 waiting for an explicit command, when ALL conditions hold:
@@ -46,7 +54,7 @@ without those resources.
 1. Read: `STATUS.md` (the "🤖 Autonomous backlog pool" section), `PHILOSOPHY.md`, `AGENT_GUIDE.md`,
    `BUG_FIXING_FRAMEWORK.md`, `EXPERIENCE.md` (recall lessons — grep by tag), the relevant `ideas/*`
    and `bugs/*`.
-2. Check the environment is ready (build toolchain, devices/services — see `AGENT_GUIDE.md`).
+2. Check the environment is ready (build toolchain, devices/services — see `HOUSE_RULES.md` → "Stands, environments and devices").
 3. Assemble/refresh the working pool list from STATUS. Tell the human in one paragraph: what's in the
    pool, which task you start with, and why.
 
@@ -70,7 +78,8 @@ without those resources.
    "done"; after 3 failed fix-judge cycles, record it honestly in `STATUS.md`/`bugs/` and take another task.
 9. **Capture knowledge**: for bugs — reflection in `bugs/NN_*.md`; for features — status/date in
    `ideas/*`; update `STATUS.md`. After a meaningful success or failure, append the approach-level lesson
-   to `EXPERIENCE.md` (skill: `/experience`) — don't wait for the human.
+   to `EXPERIENCE.md` (skill: `/experience`) — don't wait for the human. Then say the knowledge line:
+   `KNOWLEDGE: <what the item taught about the project · the document it is written in>` or `KNOWLEDGE: nothing new` (2.10, epic MM).
 10. **Commit** a small commit (don't lose progress): `git add -A && git commit -m "<msg>" && git push` (style from `AGENT_GUIDE.md`,
    with the Co-Authored-By trailer). **The one-step rule:** one meaningful change = one full gate run
    (build + tests + checks) = one commit — never batch half a day of work into one commit: a big diff
@@ -84,7 +93,10 @@ without those resources.
 - The context-refresh rule applies inside the series (`AGENT_GUIDE.md` → Context refresh): more than
   60 minutes since the last refresh, or a HEAVY item next — re-read the core and update the witness
   (`/refresh-context` executes both) before taking the item.
-- If you're waiting on a background operation (a long build) — continue when ready; don't ping the human.
+- Waiting on a background operation (a long build, a test run, a scout) — do NOT end the turn: in the same turn take the next item or
+  step that does not collide with it (a document, a plan, a report, a code read); none — watch it within the turn. Before a named time the
+  turn ends only by "When to STOP the loop" (the KAIF owner, rendered from Russian: "the agent was told to work autonomously — and it stands
+  and does not work!"). Don't ping the human.
 - If you need to "continue on a timer", use the harness's loop mechanism (`ScheduleWakeup`/`/loop`) with
   a reasonable interval, passing this same skill back so the cycle resumes.
 

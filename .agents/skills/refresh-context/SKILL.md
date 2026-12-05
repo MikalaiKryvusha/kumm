@@ -1,6 +1,7 @@
 ---
 name: refresh-context
-description: Refresh the project context — re-read the master plan and project map, the key guidance docs, walk bugs/ and plans/ (open, non-DONE) and rebuild the current backlog, then take something into work. Called by the human ("refresh context", "re-read the docs", "rebuild the backlog", "освежи контекст", "перечитай доки") AND by the agent itself periodically inside long autonomous loops (nightloop/dayloop) so it doesn't lose the big picture between iterations. Trigger aliases (ru): «освежи контекст», «перечитай доки», «пересобери беклог»
+description: >-
+  Refresh the project context — re-read the master plan and project map, the key guidance docs, walk bugs/ and plans/ (open, non-DONE) and rebuild the current backlog, then take something into work. Called by the human ("refresh context", "re-read the docs", "rebuild the backlog", "освежи контекст", "перечитай доки") AND by the agent itself periodically inside long autonomous loops (nightloop/dayloop) so it doesn't lose the big picture between iterations. Trigger aliases (ru): «освежи контекст», «перечитай доки», «пересобери беклог»
 ---
 
 # /refresh-context — refresh context and rebuild the backlog
@@ -9,6 +10,11 @@ Long autonomous loops and context loss between sessions make the agent lose the 
 restores it quickly and forms a current backlog.
 
 ## What to do
+
+For `$refresh-context window` in Codex, run `node .kaif/hooks/context-window.mjs --measure`
+(at the KAIF origin use `framework/hooks/`). Report the measured tokens and percentage.
+Exit 1 means the measurement is below soft closure; exit 2 means no usable measurement.
+Finish this read-only request here.
 
 1. **Re-read strategy & map:**
    - `MASTER_PLAN.md` — the master plan and phases (where we're going).

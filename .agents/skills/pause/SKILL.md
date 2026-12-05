@@ -1,6 +1,7 @@
 ---
 name: pause
-description: SOFT-PARK the current chat — a temporary pause with the intent to CONTINUE IN THIS SAME CHAT. Bring the task in flight to a logical stopping point, verify the tree is green, park neatly WITHOUT the heavy wrap-up (no push, no STATUS/README ceremony) and post a precise parking note in the chat. Use when the human says "pause", "park it", "hold on, back soon", "пауза", "припаркуйся", "прервёмся ненадолго". For the FULL session closure (STATUS, commits, pushes, handoff to other chats) use /end-chat-soft (unhurried) or /end-chat-force (urgent) instead. Trigger aliases (ru): «пауза», «сделаем паузу», «припаркуйся», «прервёмся ненадолго»
+description: >-
+  SOFT-PARK the current chat — a temporary pause with the intent to CONTINUE IN THIS SAME CHAT. Bring the task in flight to a logical stopping point, verify the tree is green, park neatly WITHOUT the heavy wrap-up (no push, no STATUS/README ceremony) and post a precise parking note in the chat. Use when the human says "pause", "park it", "hold on, back soon", "пауза", "припаркуйся", "прервёмся ненадолго". For the FULL session closure (STATUS, commits, pushes, handoff to other chats) use /end-chat-soft (unhurried) or /end-chat-force (urgent) instead. Trigger aliases (ru): «пауза», «сделаем паузу», «припаркуйся», «прервёмся ненадолго»
 ---
 
 # /pause — soft-park the chat (we continue HERE later)

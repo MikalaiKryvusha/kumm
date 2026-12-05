@@ -9,7 +9,20 @@ The human wants this chat closed — but closed WELL, not fast. The work continu
 with OTHER agent sessions that start from an empty context. Two phases: first honor the work,
 then run the full closure ritual. Never rush either phase.
 
+## Step 0. Who closes — the owner's word or a MEASURED window
+
+Close only (a) at the owner's word — pass his words verbatim in the skill's args, `owner: «…»` — or (b) when the window is measured at
+or above the project's closing level: `node .kaif/hooks/context-window.mjs --measure` (exit 0 — may close · 1 — too early, keep working ·
+2 — nothing to measure, and then only the owner's word closes; without the refresh-hooks module the window does not close the chat).
+Run the closing as the skill where the agent system knows it — with hooks running, the context-window gate measures at the call and
+denies an early one; an agent system can withhold the project's hooks and skills from a session (a folder it does not trust), and then
+this step IS the gate. «The window feels full» is not a measurement: a session closed «by the window» at 53 % (KAIF 2.10).
+Once the measured window reaches the closing level, do not take another task in this chat: enter this closure and finish it. A new owner
+message does not clear that obligation while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish the forced handover.
+
 ## Phase A. The advance order — keep working to a natural cut
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
@@ -35,6 +48,9 @@ Update `STATUS.md`:
 - **Current position** — what works, what's in progress, where we are.
 - **The handover ("where to continue")** — a checklist written for a STRANGER: the next session knows
   nothing this chat knew. Commands, file paths, what to verify first, open questions with owners.
+- **The knowledge line** — `KNOWLEDGE: <what this chat understood anew or found stale · the document it is written in now>` or
+  `KNOWLEDGE: nothing new`. A finding that lives only in the chat is not recorded: write it into the project's maps, `STATUS.md`,
+  `EXPERIENCE.md` or the house rules first, then name the place (2.10, epic MM; origin #160 · #159).
 - Convert relative dates to absolute (find today's date from context / `date`).
 
 Reconcile with the active bug docs in `bugs/` and reflect their status. If a reusable lesson
@@ -111,7 +127,7 @@ Run a `/fable-judge` pass over this chat's finished claims before pushing (the c
 precedes every push). Then:
 
 This project has no commit tool: `git add <the files of this chat, named one by one>` (never `-A` — a new file of the
-owner must not ride along, AGENT_GUIDE.md → Git workflow), then `git commit -F <message file>` (the message in Russian,
+owner must not ride along, AGENT_GUIDE.md → Git workflow), then `git diff --cached --stat`, then `git commit -F <message file>` (the message in Russian,
 the co-author trailer in English), then `git push` — each its own tool call, never chained. The pre-commit hook runs the
 identity scrub and the claim-before-evidence gate by itself.
 
@@ -139,12 +155,23 @@ A statement you corrected only in the chat is still standing in the artifact the
 the five steps BEFORE the farewell, never after it — and if a place could not be corrected, name the
 place and its missing retraction command instead of answering `none`.
 
+Write the exact farewell into `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` before printing it. Keep the Stop hook as a second writer.
+
 **KUMM: the farewell message ENDS with the hidden mark `<!-- farewell -->`** (the very last characters of the message). The farewell hook
 (`tools/hooks/farewell-capture.mjs`) writes the message that ends with it into `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md`, whatever came before it in the turn
 (a waiting line, a judge's notification, the owner's words mid-closure — bug 103). Exactly one message carries the mark: the farewell itself, sent after every
 judge and push — never a waiting line, never a later reply.
 
+**KUMM, Claude Code only: an auto-relay run (`/auto-relay`).** Right before the farewell run `node .claude/auto-relay/relay.mjs status`. «auto-relay OFF» — nothing changes.
+Otherwise the farewell says the line it printed — the next chat opens itself, or the run ends with this chat, or the next chat will NOT open and why
+(usually STATUS.md not committed in this chat — fix that first) — instead of asking the owner to open a chat. After the farewell, nothing: the Stop hook
+opens the next chat once this one is quiet.
+
 ## Notes
+
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
 
 - The family in one line: **/pause — the chat continues later; /end-chat-soft — finish properly,
   then say goodbye; /end-chat-force — capture the essentials and say goodbye right now.**

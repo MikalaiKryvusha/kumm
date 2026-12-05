@@ -37,14 +37,14 @@ losing it. It is not code; it is *a process captured in files the agent reads*.
 | `STATUS.md` | Live state — updated after every significant task. |
 | `PROJECT_STRUCTURE_EXTERNAL_MAP.md` / `PROJECT_ARCHITECTURE_INTERNAL_MAP.md` | The external and internal maps. |
 | `plans/ ideas/ bugs/ researches/ interviews/ homeworks/ reports/` | Knowledge directories (each with its own README). |
-| `.claude/skills/` (or your agent system's equivalent) | Repeatable rituals (`/resume`, `/pause`, loops, …). |
+| `.kaif/skills-canonical/` and the generated agent mirrors | Repeatable rituals (`/resume`, `/pause`, loops, …). |
 | `.kaif/kaif.json` | Deployment marker: version, sphere, agent, tracking. |
 
 ## Deployment record
 
 | Field | Value |
 |------|----------|
-| **KAIF version** | 2.9 — updated from 2.7 on 2026-10-16, version 2.8 passed in the same step (bootstrap route; report `reports/KAIF_UPDATES/KUMM_KAIF_2.9_UPDATE_REPORT.md`) |
+| **KAIF version** | 2.10-rc1 · updated from 2.9 on 2026-12-05 using the tagged bootstrap and a rehearsal receipt ([field report](reports/KAIF_UPDATES/KUMM_KAIF_2.10-rc1_UPDATE_REPORT.md)) |
 | **Injected** | 2026-08-15 |
 | **How the injection went** | Mechanically and without failures. `KAIF-LOADER.mjs` fetched the machinery from the origin release, both halves matched by sha256, the core deployed 8 root documents, 7 knowledge directories and 35 skills across five agent systems. One cognitive task of 9 items was left to the agent: study the project, fill the maps and placeholders, derive MASTER_PLAN from GOAL. |
 | **Sphere** | programming |
@@ -57,6 +57,12 @@ skill bodies and the agent's internal documents ship in English (`AGENT_GUIDE.md
 `STATUS.md`, `EXPERIENCE.md`, `MASTER_PLAN.md` and others). That is intentional — models read English more
 reliably. Since 2026-10-28 the owner's decision extends this to all documentation; only the chat stays in Russian:
 `[OWNER]` «ИИ агент продолжает общаться с владельцем на РУССКОМ в чате, но а своих документах рабочих ИИ агент пишет докуметацию проекта и KAIF на английском языке» · 2026-10-28.
+
+## What changed in 2.10-rc1 (2026-12-05)
+
+The KAIF skill sources moved to `.kaif/skills-canonical/`. `node .kaif/kaif-core.mjs sync`
+regenerates the mirrors for the five configured agent systems. The Codex entry uses `AGENTS.md`,
+`.agents/skills/` and `.codex/hooks.json`.
 
 ## What changed in 2.8 and 2.9 for this project (update of 2026-10-16)
 

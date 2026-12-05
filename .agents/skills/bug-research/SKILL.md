@@ -1,6 +1,7 @@
 ---
 name: bug-research
-description: Investigate a bug WITHOUT coding/fixing/builds — web-search the problem and collect a raw knowledge base, read and analyze the code to find the cause, reflect and write hypotheses into the bug document. Use when a bug resists direct attempts (≥3 failed blind fix iterations), OR when the human says "research the bug", "look this up", "figure out the cause", "stop poking blindly", "research", "investigate", "исследуй баг", "разберись в причине". Trigger aliases (ru): «исследуй баг», «разберись в причине», «хватит тыкать вслепую», «погугли проблему»
+description: >-
+  Investigate a bug WITHOUT coding/fixing/builds — web-search the problem and collect a raw knowledge base, read and analyze the code to find the cause, reflect and write hypotheses into the bug document. Use when a bug resists direct attempts (≥3 failed blind fix iterations), OR when the human says "research the bug", "look this up", "figure out the cause", "stop poking blindly", "research", "investigate", "исследуй баг", "разберись в причине". Trigger aliases (ru): «исследуй баг», «разберись в причине», «хватит тыкать вслепую», «погугли проблему»
 ---
 
 # /bug-research — deep bug investigation without coding

@@ -55,7 +55,7 @@ material for a new PlayGround page. Fit criteria:
       `playground_post.txt` (PlayGround folder, copy in the 3-part folder) rewritten for three parts (`[OWNER]` 10:42 «а описание исправить txt не хочешь?»):
       install step 2 names `.001`, `.002`, `.003`; the files block «часть N из 3», 4,24 ГБ each. `github_release_notes.md` keeps the 19 parts (GitHub).
 - 14. **The GitHub release notes rewritten bilingual** (`[OWNER]` 2026-11-03 10:43 «описанние релиз ноутсв для GH у тебя скупое получилось, или изучай
-      описания KATRUN, KAIF» · «они двуязычные»): the layout of the KAIF v2.9 release page (logo, date, RU/EN anchors, sections with icons, a paragraph on one
+      описания KATRUN, KAIF» · «они двуязычные»): the layout of the KAIF v2.9 release page (logo, date, RU/EN anchors, sections with icons, a paragraph on one <!-- KAIF-VERSION-OK: records the historical release page used as a design reference -->
       line); Russian first, as the pack README; the features from the PlayGround post, «Что нового», the known issues and plans verbatim from the guide's
       chapters, install by «all parts from Assets» (no part count, so a re-cut needs no edit). Rendered by `gh api markdown` and seen. Source
       `ConanExiles/docs/guide/github-release-0.9.0.md` (pack `b972a17`), copy in the PlayGround folder. NOT yet put on the release page (`gh release edit

@@ -219,5 +219,6 @@ final check, interview #037 Q1), 106 (the climb's stamina — interview #037 Q2)
 
 ## KAIF — feedback and tickets
 
-KAIF 2.9 since 2026-10-16; the hooks are wired in `.claude/settings.json`; tickets live in `bugs/KAIF/` (the newest: 35 → origin issue #202, 2026-11-22) and go
-to the origin without asking (`AGENT_GUIDE.md` → Notes from the human). The section's history — chronicle, entry «STATUS bonsai trim, part 18».
+KAIF 2.10-rc1 since 2026-12-05. Claude Code and Codex hook registrations live in `.claude/settings.json` and `.codex/hooks.json`.
+See the [update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10-rc1_UPDATE_REPORT.md) and [migration bug #209](https://github.com/MikalaiKryvusha/KAIF/issues/209).
+The section's history is in the chronicle, entry «STATUS bonsai trim, part 18».

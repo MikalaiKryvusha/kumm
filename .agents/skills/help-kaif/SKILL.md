@@ -1,6 +1,7 @@
 ---
 name: help-kaif
-description: Give the human operator a clear, structured user manual for KAIF right here in the chat — what it is (briefly), and mainly HOW to use it — the structure, the conventions, the documents, the directories, and the skills/commands. Use when the human says "help kaif", "how do I use KAIF", "explain KAIF", "KAIF manual", "what can KAIF do", "как пользоваться KAIF", "помощь по KAIF", "мануал KAIF", "что умеет KAIF", "справка KAIF". Trigger aliases (ru): «расскажи про KAIF», «как пользоваться KAIF», «помощь по KAIF»
+description: >-
+  Give the human operator a clear, structured user manual for KAIF right here in the chat — what it is (briefly), and mainly HOW to use it — the structure, the conventions, the documents, the directories, and the skills/commands. Use when the human says "help kaif", "how do I use KAIF", "explain KAIF", "KAIF manual", "what can KAIF do", "как пользоваться KAIF", "помощь по KAIF", "мануал KAIF", "что умеет KAIF", "справка KAIF". Trigger aliases (ru): «расскажи про KAIF», «как пользоваться KAIF», «помощь по KAIF»
 ---
 
 # /help-kaif — explain KAIF to the operator, in chat
@@ -21,7 +22,7 @@ well-structured explanation they can read and act on.
   structure, conventions, documents, directories, and skills.
 - Write in the operator's working language. Keep `/command` names and file names canonical.
 - Base it on the deployed reality of *this* project (the reference + `KAIF_FRAMEWORK.md`,
-  `AGENT_GUIDE.md`, the actual `.claude/skills/` inventory — never a hardcoded list) — not a
+  `AGENT_GUIDE.md`, the actual `.kaif/skills-canonical/` inventory — never a hardcoded list) — not a
   generic pitch. Adapt terminology to the project's sphere.
 
 ## What to output (structure the chat message like this)

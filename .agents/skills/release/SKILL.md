@@ -1,6 +1,7 @@
 ---
 name: release
-description: Build a release candidate and publish it to GitHub Releases — pre-check, refresh README (and bilingual copies), regenerate rendered docs, version bump + build + tag + push + GitHub Release. Use when the human says "make a release", "ship a release", "cut an RC", "publish a new version", "release", "ship it", "сделай релиз", "выпусти релиз". Trigger aliases (ru): «сделай релиз», «выпусти релиз», «опубликуй новую версию», «отгружай»
+description: >-
+  Build a release candidate and publish it to GitHub Releases — pre-check, refresh README (and bilingual copies), regenerate rendered docs, version bump + build + tag + push + GitHub Release. Use when the human says "make a release", "ship a release", "cut an RC", "publish a new version", "release", "ship it", "сделай релиз", "выпусти релиз". Trigger aliases (ru): «сделай релиз», «выпусти релиз», «опубликуй новую версию», «отгружай»
 ---
 
 # /release — publish a release to GitHub
@@ -10,7 +11,9 @@ GitHub Release). Run the routine **in order**; narrate each step in the chat. If
 show the error, do NOT continue blindly.
 
 > ⚠️ **CONFIRMATION REQUIRED.** Before the publish itself, show the human: which version it'll be
-> (current → new), that the tree is clean, that it built. Publish only on their explicit "yes". A release
+> (current → new), that the tree is clean, that it built. Publish only on their explicit "yes"; the work
+> stands until it comes, so the turn's last call is `node .kaif/tools/contour/review.mjs --call "<what you need>"`,
+> then the text (`AGENT_GUIDE.md` → "Decisions the agent must NOT make alone"). A release
 > = a public tag and Release, unpleasant to roll back. **In autonomous mode (`/autoloop`/loops) do NOT
 > publish a release.**
 
@@ -134,7 +137,9 @@ This project has no release tool and no release yet (`gh release list -R Mikalai
 2026-10-16); the version lives in `package.json` → `version`. Do it explicitly:
 ```bash
 # bump version (in version.json or your manifest), then — ONE tool call per line, never chained (AGENT_GUIDE.md → Git workflow):
-git commit -am "release: X.Y"
+git add <each release file by name, including both sides of a rename>
+git diff --cached --stat
+git commit -m "release: X.Y"
 git tag vX.Y
 git push
 git push --tags

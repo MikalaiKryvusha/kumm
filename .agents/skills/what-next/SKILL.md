@@ -1,6 +1,7 @@
 ---
 name: what-next
-description: Propose the next steps when the owner asks "what's next?" — a value-ranked plan of what to do right now toward the owner's vision, derived from GOAL.md, MASTER_PLAN.md, STATUS.md and the open backlog. Use when the human says "what's next", "what now", "what should we do next", "что дальше", "предложи следующие шаги" — especially to pull the agent out of a stalled state where it stopped without proposing anything. Trigger aliases (ru): «что дальше», «что теперь», «предложи следующие шаги»
+description: >-
+  Propose the next steps when the owner asks "what's next?" — a value-ranked plan of what to do right now toward the owner's vision, derived from GOAL.md, MASTER_PLAN.md, STATUS.md and the open backlog. Use when the human says "what's next", "what now", "what should we do next", "что дальше", "предложи следующие шаги" — especially to pull the agent out of a stalled state where it stopped without proposing anything. Trigger aliases (ru): «что дальше», «что теперь», «предложи следующие шаги»
 ---
 
 # /what-next — propose the highest-value next steps
