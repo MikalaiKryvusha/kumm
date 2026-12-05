@@ -136,7 +136,9 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 >    `SvarogsDream/docs/UI_RULEBOOK.md` and the arch-gate `researches/svarog-native-mod-architecture/README.md` read first; then build + `tools/deploy-hot.sh`),
 >    **148**, **152**, **154**, **119** (quest descriptions — find the column of `quests_en.tsv` the objective lives in), **124** (the tutorial's exact English key).
 >    Each fix goes to an independent reviewer, the owner tests in the game himself.
-> 2. Deployed 13:48 and waiting for the owner's play: 120, 121, 122, 123, 125 (time only), 126 (tip only) — SvarogsDream `_config/xunity/zz_krinik*.txt`.
+> 2. Deployed and waiting for the owner's play: 120, 121, 122, 123, 125 (time only), 126 (tip only) — SvarogsDream `e6de64f` (`_config/xunity/zz_krinik.txt`,
+>    exact keys where the machine dictionary has them — EXP-0623); two independent review rounds, round 3 not run (closure at 86 %).
+>    All Svarog bugs and ideas now live in `bugs/svarog/` (90 files) and `ideas/svarog/` (14) — KUMM `2ccd30a6`.
 > 3. Far Cry 3: the owner set 5760×3240 fullscreen himself after the 4096 mode removal (his profile — not touched); DSR now runs at up to 144 Hz; the owner
 >    then picked DSR 1.78x DL (5120×2880). Vivisector tried at 5120×2880 and returned to 3840×2160 (the owner: «игра старая, ей бессмыслено такое разрешение»).
 > 4. Space Rangers HD (`D:\Games\Space Rangers HD A War Apart`): the owner — the whole interface is tiny at 4K (pixel-sized UI). Offered: 1920×1080 fullscreen +
@@ -147,21 +149,7 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > the 12 quick wins in `bugs/svarog/README.md`; HOUSE_RULES 45). Not fixed yet — Svarog stays paused until the owner names its order. The owner's JPGs are
 > still in `bugs/svarog/` untracked (their WebP copies and his file names are committed; the auto-mode refused their deletion — his word decides).
 
-> **CHAT CLOSED 2026-11-23 ≈16:3x (the owner 16:28 «закрывай чат») — the FINAL release 0.9.1 PUBLISHED; the work moves to 1.0.0; no more 0.9.1 updates** (`[OWNER]` 13:47 ·
-> 13:48 · the full release with the parts, launcher 1.1.2, the updated guide and the README, the notes in the RC1 form with every change · 13:51; chronicle
-> entry of that moment). Done: pack `345c905` — packVersion and every shipped Krinik mod at 0.9.1 (`KUMM/.work/rc5/bump_final.mjs`), the launcher 1.1.2
-> (`2808b06`); the texts committed (pack `3d9f478`, `9583f39`: the full notes, the launcher 1.1.2 notes, the guide, the README template; voice-lint 0, the
-> clean read applied); the plaque's slow first open is a KNOWN ISSUE (the owner's eye 14:27 «медленно первое открытие плашки… Выпускм как есть»; #43 open);
-> the KrinikConanUI kit pak rebuilt with «0.9.1» (×4, no «-RC», 8 files = RC4's) and deployed: «74/74 mods · verify 110 present, 0 missing», modinfo 66/66,
-> check-krinik 4/4. **0.9.1 PUBLISHED 2026-11-23 16:04** (`[OWNER]` 14:27 «Выпускм как есть»): GitHub `v0.9.1` Latest, 83 assets, every digest = the local
-> SHA256SUMS; `launcher-v1.1.2` (`--latest=false`); the public repo `0dff3ce` (README 0.9.1, the guide PDF now in `docs/guide/`); the release page and the README
-> read back as frames; `release_checklist.py --published` 0 TODO; kept texts pack `d3c90f2`. Verified on the test copy by the player's path (run report
-> `testcases/reports/2026-11-23_conan-0.9.1-final-release.md`): the RC4 launcher self-updates to 1.1.2, the update downloads 7 files / 39.0 MB, «74 из 74»,
-> the game's 141 pak copies kept by the update and deleted by the uninstaller. Issues #16 #47 #53 closed, #15 closed as #47's duplicate, #43 commented and OPEN.
-> Work dirs removed (`.work/rc5_release` 41 GB, the public tree, browser profiles, launcher frames); the test copy `.work/rc1_install/Conan_311` is the clean 3.1.1
-> plus the three bundle folders (kept for the 1.0.0 tests). **NEXT — 1.0.0** (`MASTER_PLAN.md`): the retest sweep of plan 62 (#21 the real waystone travel, #23,
-> the «fixed, not retested» row), #43 the plaque's first open, the known issues of 0.9.1. Open with the owner: Nexus for 0.9.1 (his word; the page's e-mail
-> BBCode #17 first), the `critical` label of #30.
+> The block «CHAT CLOSED 2026-11-23 ≈16:3x» (the final 0.9.1 published, launcher 1.1.2, the test-copy run) — chronicle, entry «2026-12-05 14:1x — STATUS bonsai trim, part 24»; its open items stand in the FIRST list below.
 >
 > **FIRST in the next chat:**
 > 1. The 1.0.0 work (`MASTER_PLAN.md`, plan 62's «1.0.0» verdicts): the retest sweep by the player's path — #21 the real waystone travel, #23 the wider hunt,
