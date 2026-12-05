@@ -130,10 +130,9 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **PARKED: 2026-12-05 13:11 — the owner's Svarog bug batch** (`bugs/svarog/`: 46 screenshots named by their defect + the summary ticket of 2026-11-30)
-> waits behind the Far Cry 3 shadow fix: read every file, look at every picture, file ONE formal ticket per defect under `bugs/svarog/` by the bug canon,
-> with a short code recon of the cause in each; commit the originals verbatim first. Svarog's bugs and ideas live in `bugs/svarog/` and `ideas/svarog/`
-> (`[OWNER]` 2026-12-05 13:09, this chat).
+> **2026-12-05 — the owner's Svarog batch of 2026-11-30 is filed:** bugs 119–164 in `bugs/svarog/` (46 tickets, each with a code recon of the cause; index and
+> the 12 quick wins in `bugs/svarog/README.md`; HOUSE_RULES 45). Not fixed yet — Svarog stays paused until the owner names its order. The owner's JPGs are
+> still in `bugs/svarog/` untracked (their WebP copies and his file names are committed; the auto-mode refused their deletion — his word decides).
 
 > **CHAT CLOSED 2026-11-23 ≈16:3x (the owner 16:28 «закрывай чат») — the FINAL release 0.9.1 PUBLISHED; the work moves to 1.0.0; no more 0.9.1 updates** (`[OWNER]` 13:47 ·
 > 13:48 · the full release with the parts, launcher 1.1.2, the updated guide and the README, the notes in the RC1 form with every change · 13:51; chronicle

@@ -29,8 +29,14 @@
   inside `<RenderProfile>`, after `</CustomQuality>` (id = the in-game Shadow level, lowercase). The game READS it — GPU memory in play on the same save
   3477 → 4212 MB (+735 MB; `\GPU Process Memory(pid_*)\Dedicated Usage`); the game kept the block in the file. The owner's eye (13:21): the grass shadows
   still flicker, and black squares started to flicker on the ground — the block removed the same minute.
-- **Next hypothesis (2026-12-05 13:21, the owner's look pending):** the flicker is the ambient occlusion on the grass, not its shadow map — HDAO
-  (`SSAOLevel="6"`) switched to HBAO (`3`); the profile differs from the owner's original by that one value (original in `KUMM/.work/fc3/backup/`).
+- The owner specified 13:24–13:25: what flickers is the grass blades' shadow on other blades (self-shadowing), not shadows on the ground.
+- **Ambient occlusion is not the cause (13:21–13:25):** HDAO → HBAO left the flicker as it was and added HBAO's dark halos around people (the owner's
+  eye; TweakGuides page 7 notes the same halos) — HDAO restored.
+- **Supersampling does not cure it (13:27–13:30):** NVIDIA DSR 2.25x DL (smoothness 50 %) enabled by the owner globally; the driver counts DSR from
+  the TV's EDID cinema mode 4096×2160, so it offers 6144×3240 (not 16:9 5760×3240). The game at 6144×3240 fullscreen, MSAA 4: GPU memory 9614 MB, peak
+  virtual 2128 MB, no crash; the owner: the flicker is the same, FPS dropped hard, the picture a bit crisper. Rolled back to 3840×2160 borderless MSAA 8.
+- **Verdict (2026-12-05 13:33):** the grass self-shadow flicker is the engine's own (wind-animated alpha-tested blades in the shadow map); none of the five
+  levers — shadow-map size, AO type, DSR, MSAA / alpha to coverage, LAA — changes it. The owner's profile is back to his original byte for byte.
 
 ## DirectX 9 / 11 — who decides
 
