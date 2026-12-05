@@ -127,8 +127,8 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **Latest handoff, 2026-12-05.** KAIF update complete. The 52 owner files are in local stash `ad8a54a0`.
-> For the next Svarog pass use items 1–3 below, starting with the second code review and bug 126's live sailing warning.
+> **Next chat, 2026-12-06.** Continue the Svarog's Dream build as requested. Use items 1–3 below, starting with the second code review and bug 126's live sailing warning.
+> The 52 owner files from the KAIF RC1 session are in local stash `ad8a54a0`.
 >
 > **FIRST in the next chat (2026-12-05 ≈15:1x, the chat of 14:12 closed at 80 % of the context):**
 > 1. **Svarog quick wins — done and tested by the agent in the game** (the owner 14:14: «работай и тестируй автономно … стабильная сборка сварога, в которой
@@ -219,6 +219,7 @@ final check, interview #037 Q1), 106 (the climb's stamina — interview #037 Q2)
 
 ## KAIF — feedback and tickets
 
-KAIF 2.10-rc1 since 2026-12-05. Claude Code and Codex hook registrations live in `.claude/settings.json` and `.codex/hooks.json`.
-Codex confirmed 16 trusted registrations and `--alive` returned 0 in a fresh thread. See the [field report and follow-ups](https://github.com/MikalaiKryvusha/KAIF/issues/210).
+KAIF 2.10 stable since 2026-12-05. Claude Code and Codex hook registrations live in `.claude/settings.json` and `.codex/hooks.json`. See the [stable update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md).
+The owner accepted the release's context thresholds on 2026-12-05 at 23:58. The active ladders are in `AGENT_GUIDE.md`.
+Codex detected 18 project registrations with no errors and confirmed a live hook event. The two new `codex-context` registrations for `PreToolUse` and automatic `PreCompact` await review under Codex Settings → Hooks. See the [RC1 field report and follow-ups](https://github.com/MikalaiKryvusha/KAIF/issues/210).
 KNOWLEDGE: Windows drive-letter case can affect Codex hook trust. Full Git status catches residual `??` files. See EXP-0628–0629 and KAIF [#211](https://github.com/MikalaiKryvusha/KAIF/issues/211) and [#212](https://github.com/MikalaiKryvusha/KAIF/issues/212).

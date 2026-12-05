@@ -53,7 +53,7 @@
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: untracked-worktree-debt, hook-trust-path-spelling, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -90,6 +90,22 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0631 · 2026-12-05 · ❌→✅ · #kaif #update #claude #hooks
+class: competing-closure-hooks
+**Context:** The RC1 wiring ran both KAIF's context window and KUMM's Claude budget hook on the same thread.
+**Result:** At 90% one hook ordered an urgent closure and the other refused it below 92%. The stable migration makes the generic registration observe liveness and applies the accepted 75/80/85/92 ladder through the local Claude hook.
+**Lesson:** Exercise both registered handlers at the disputed boundary. Check the actual command arguments after re-running the installer.
+**Repro:** Send a Claude usage fixture at 900,000/1,000,000 tokens through `UserPromptSubmit` and `PreToolUse` for `end-chat-force`. See [the update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md).
+mechanized: `.claude/settings.json` passes `--observe-only` to `.kaif/hooks/context-window.mjs`.
+
+### EXP-0630 · 2026-12-05 · ✅ · #kaif #update #codex #hooks
+class: hook-registration-versus-trust
+**Context:** KUMM moved from KAIF 2.10-rc1 to the stable 2.10 release with existing trusted Codex hooks.
+**Result:** `wire-hooks --codex` added two registrations. `hooks/list` found 16 trusted and two untrusted project registrations, while `context-window.mjs --alive` exited 0 in the open thread.
+**Lesson:** A live hook event confirms activity in the thread. Check trust per new registration to establish whether that handler can run in the client.
+**Repro:** Query `hooks/list` for the workspace with the trusted path spelling and filter by the project's `.codex/hooks.json`. Check the status of each new event. See [the update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md).
+subject-lesson
 
 ### EXP-0629 · 2026-12-05 · ❌→✅ · #git #kaif #handoff
 class: untracked-worktree-debt

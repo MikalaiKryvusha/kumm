@@ -1,6 +1,6 @@
 {
   "framework": "KAIF",
-  "version": "2.10-rc1",
+  "version": "2.10",
   "released": "2026-12-05",
   "origin": "https://github.com/MikalaiKryvusha/KAIF",
   "tracking": "origin",
@@ -44,15 +44,16 @@
       "to": "2.10-rc1",
       "route": "bootstrap",
       "date": "2026-12-05T18:54:39+03:00"
+    },
+    {
+      "from": "2.10-rc1",
+      "to": "2.10",
+      "route": "bootstrap",
+      "date": "2026-12-05T23:48:40+03:00"
     }
   ],
-  "build": "796a65dc0973",
+  "build": "8575a2b46fc8",
   "contextWindow": {
-    "warnPct": 70,
-    "cutPct": 75,
-    "closePct": 80,
-    "forcePct": 90,
     "owner": "kimi-krinik"
-  },
-  "prerelease": "2.10"
+  }
 }

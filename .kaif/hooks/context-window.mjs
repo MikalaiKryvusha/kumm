@@ -789,7 +789,9 @@ try {
     const root = process.env.CLAUDE_PROJECT_DIR || projectRoot(ev.cwd);
     const marker = readJson(join(root, DEPLOYMENT)) || {};
     const cw = (marker.contextWindow && typeof marker.contextWindow === 'object') ? marker.contextWindow : {};
-    const lu = ev.transcript_path && existsSync(ev.transcript_path) ? lastUsage(tailOf(ev.transcript_path)) : null;
+    // KUMM's Claude budget hook owns the closure thresholds. These registrations only track liveness.
+    const observeOnly = process.argv[2] === '--observe-only';
+    const lu = !observeOnly && ev.transcript_path && existsSync(ev.transcript_path) ? lastUsage(tailOf(ev.transcript_path)) : null;
     const id = ev.session_id, all = readJson(join(root, STATE)) || {};
     const st = all[id] || { said: [], seen: 0 };
     let d = null;

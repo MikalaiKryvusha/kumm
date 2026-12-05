@@ -373,6 +373,10 @@ try {
     const text = event.last_assistant_message?.trim();
     if (text) c = { root, text, closureId: sid, farewellWritten: true };
   } else c = kimi ? captureKimi(event) : capture(event);
+  if (c && sid && !kimi && existsSync(new URL('./work-area-knowledge.mjs', import.meta.url))) {
+    const { knowledgeDeferred, pendingKnowledge } = await import('./work-area-knowledge.mjs');
+    if (pendingKnowledge(c.root, sid).length && !knowledgeDeferred(c.root, sid)) c = null;
+  }
   if (c) {
     const out = join(c.root, FAREWELL_FILE);
     writeFileSync(out + '.tmp', c.text + '\n', 'utf8');
@@ -392,7 +396,7 @@ try {
     }
     writeFileSync(memoryPath, JSON.stringify({ closureId: c.closureId, at: new Date().toISOString(), closedSessionIds }) + '\n');
     if (handoff && c.closureId === sid) {
-      rmSync(handoff, { force: true });
+      renameSync(handoff, join(dirname(handoff), 'closed'));
       rmSync(join(root, '.kaif', 'codex-runtime', sid, 'handover-start.json'), { force: true });
     }
   }

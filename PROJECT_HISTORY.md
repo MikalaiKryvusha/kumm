@@ -1,5 +1,10 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-05 23:58 +03:00 — KAIF 2.10 context thresholds accepted
+
+`[OWNER]` 2026-12-05 23:58 · «новые пороги схежки за контекстным окном из КАИФ 2.10 принимаем».
+Claude Code uses 75% for the warning, 80% to finish current work, 85% for soft closure and 92% for urgent closure. Codex ends automatic refresh at 75%, finishes current work at 80%, starts soft closure at 85%, expedites it at 90% and starts urgent closure at 95%.
+
 ## 2026-12-05 19:14 +03:00 — KAIF 2.10-rc1, Codex hook verification and clean handoff
 
 Updated from 2.9 using the verified tagged assets and the rehearsal receipt (`90941d22`). `update-verify` passed. The Windows junction crash in migration went to KAIF [#209](https://github.com/MikalaiKryvusha/KAIF/issues/209). The field report is [#210](https://github.com/MikalaiKryvusha/KAIF/issues/210). After the owner trusted the 16 project hooks, a new Codex thread ran 12 distinct registrations and `--alive` exited 0 (`c853275b`). Improvement requests [#211](https://github.com/MikalaiKryvusha/KAIF/issues/211) and [#212](https://github.com/MikalaiKryvusha/KAIF/issues/212) cover the drive-letter discrepancy and the clean-worktree check (`5c008236`).

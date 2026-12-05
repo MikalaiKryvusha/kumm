@@ -33,7 +33,7 @@
 //   --force             overwrite existing non-empty files.
 //
 // Exit code 0 = the step is 100% satisfied; non-zero = incomplete (fix and re-run).
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, readdirSync, rmSync, unlinkSync, mkdtempSync, copyFileSync, cpSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, statSync, lstatSync, realpathSync, readdirSync, rmSync, unlinkSync, mkdtempSync, copyFileSync, cpSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir, homedir } from 'node:os';
 import { execSync, execFileSync, spawnSync } from 'node:child_process';
@@ -514,6 +514,7 @@ function ignoreFirstWanted() {
     '.kaif/heartbeat.log',    // the guarded loop's pulse is runtime state, not history
     '.kaif/guarded-loop.json', // the guarded loop's armed boundary (2.5, CN4) — same class as the pulse; the origin once swept it into a commit
     '.kaif/refresh-marker.json',  // the context-refresh witness is session state, not history (AGENT_GUIDE → Context refresh)
+    '.kaif/work-area-knowledge/', // session witnesses and pending work-area knowledge checks (origin #214)
     '.kaif/voice-marker.json',    // the voice-portrait load witness — the same class (2.7, epic VC: `kaif-voice-lint load`)
     '.kaif/subagent-preamble.jsonl', // the subagent-preamble hook's journal (2.10, epic PT) — session state, the same class
     '/FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md', // the closing chat's farewell (2.10, epic PT, #181) — written AFTER the closing commit, a tracked file would stay dirty
@@ -981,18 +982,35 @@ function systemSkillText(sys, path, content, names) {
   return sys === 'kimi-code' ? kimiSkillText(path, content, names) : content;
 }
 
+// A per-system path can be owned by a third-party symlink or Windows junction.
+function linkedSkillMirror(path) {
+  let at = '.';
+  for (const part of path.split('/')) {
+    at = join(at, part);
+    const entry = lstatSync(at, { throwIfNoEntry: false });
+    if (!entry) return false;
+    if (entry.isSymbolicLink()) return true;
+  }
+  return false;
+}
+
+function deploySkillMirror(path, content) {
+  if (linkedSkillMirror(path)) log(`= kept linked ${path}`);
+  else writeIfNew(path, content);
+}
+
 function deployAgentSystems(skillFiles, refFiles) {
   const names = skillFiles.map((f) => skillName(f.path));
   const copies = { 'claude-code': '.claude/skills', codex: '.agents/skills', 'kimi-code': '.kimi-code/skills', 'grok-build': '.grok/skills', cline: '.cline/skills' };
   for (const [sys, base] of Object.entries(copies)) {
     if (!AGENTS.includes(sys)) continue;
-    for (const { path, content } of skillFiles) writeIfNew(`${base}/${skillName(path)}/SKILL.md`, systemSkillText(sys, path, content, names));
+    for (const { path, content } of skillFiles) deploySkillMirror(`${base}/${skillName(path)}/SKILL.md`, systemSkillText(sys, path, content, names));
     // skill reference files (e.g. fable-method/references/*) travel with their skill
-    for (const { path, content } of refFiles) writeIfNew(path.replace(CANONICAL_SKILLS, base), content);
+    for (const { path, content } of refFiles) deploySkillMirror(path.replace(CANONICAL_SKILLS, base), content);
   }
   if (AGENTS.includes('zoo-code')) {
     for (const { path, content } of skillFiles)
-      writeIfNew(`.roo/commands/${skillName(path)}.md`, content.replace(/^name:[^\n]*\n/m, ''));
+      deploySkillMirror(`.roo/commands/${skillName(path)}.md`, content.replace(/^name:[^\n]*\n/m, ''));
     writeIfNew('.roo/rules/kaif.md', ZOO_POINTER);
   }
   if (AGENTS.includes('cline')) writeIfNew('.clinerules/kaif.md', CONTEXT_POINTER);
@@ -1001,15 +1019,18 @@ function deployAgentSystems(skillFiles, refFiles) {
 }
 
 // Expected per-system artifact list for validation (mirrors deployAgentSystems).
-function expectedAgentArtifacts(skillNames) {
+function expectedAgentArtifacts(skillNames, agents = AGENTS) {
   const want = ['AGENTS.md'];
   const per = { 'claude-code': (n) => `.claude/skills/${n}/SKILL.md`, codex: (n) => `.agents/skills/${n}/SKILL.md`, 'kimi-code': (n) => `.kimi-code/skills/${n}/SKILL.md`,
                 'grok-build': (n) => `.grok/skills/${n}/SKILL.md`, cline: (n) => `.cline/skills/${n}/SKILL.md`,
                 'zoo-code': (n) => `.roo/commands/${n}.md` };
-  for (const sys of AGENTS) if (per[sys]) for (const n of skillNames) want.push(per[sys](n));
-  if (AGENTS.includes('zoo-code')) want.push('.roo/rules/kaif.md');
-  if (AGENTS.includes('cline')) want.push('.clinerules/kaif.md');
-  if (AGENTS.includes('claude-code')) want.push('CLAUDE.md');
+  for (const sys of agents) if (per[sys]) for (const n of skillNames) {
+    const path = per[sys](n);
+    if (!linkedSkillMirror(path)) want.push(path);
+  }
+  if (agents.includes('zoo-code')) want.push('.roo/rules/kaif.md');
+  if (agents.includes('cline')) want.push('.clinerules/kaif.md');
+  if (agents.includes('claude-code')) want.push('CLAUDE.md');
   return want;
 }
 
@@ -1087,7 +1108,7 @@ function backupTree(deploy, fromVer, toVer) {
     }
     if (copied) log(`+ pre-update backup: ${copied} file(s) → ${dir}/ (rollback material; git-ignored, replaced next interval)`);
     if (existsSync(LEGACY_CANONICAL_SKILLS)) {
-      cpSync(LEGACY_CANONICAL_SKILLS, join(dir, LEGACY_CANONICAL_SKILLS), { recursive: true });
+      copyLegacyCanonicalBackup(join(dir, LEGACY_CANONICAL_SKILLS));
       log(`+ pre-update backup: legacy canonical skills → ${join(dir, LEGACY_CANONICAL_SKILLS)}/`);
     }
   } catch (e) { log(`⚠ pre-update backup skipped: ${e.message}`); }
@@ -1119,15 +1140,25 @@ function canonicalMigrationPending() {
 }
 
 function legacyCanonicalFiles() {
-  const out = [];
+  const files = [];
+  let hasUnmanagedEntries = false;
   const walk = (dir, prefix = '') => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const rel = prefix ? `${prefix}/${e.name}` : e.name;
-      if (e.isDirectory()) walk(join(dir, e.name), rel); else out.push(rel);
+      if (e.isDirectory()) walk(join(dir, e.name), rel);
+      else if (e.isFile()) files.push(rel);
+      else hasUnmanagedEntries = true;
     }
   };
   walk(LEGACY_CANONICAL_SKILLS);
-  return out.sort();
+  return { files: files.sort(), hasUnmanagedEntries };
+}
+
+function copyLegacyCanonicalBackup(to) {
+  cpSync(realpathSync(LEGACY_CANONICAL_SKILLS), to, { recursive: true, filter: (from) => {
+    const entry = lstatSync(from);
+    return entry.isFile() || entry.isDirectory();
+  } });
 }
 
 // Move the old canonical source without losing its provenance. When an old core already wrote
@@ -1135,40 +1166,59 @@ function legacyCanonicalFiles() {
 // merge: untouched modules advance, local modules survive, and custom skills cross unchanged.
 // [TESTED: 2026-11-22 · s01 S16 — sync, new-core update and update-verify after v2.9; red with migration disabled;
 //  testcases/reports/2026-11-22_canonical-skills-migration.md]
-function migrateLegacyCanonical(manifest, baseline = null) {
+function migrateLegacyCanonical(manifest, baseline = null, taskFile = null) {
   if (!existsSync(LEGACY_CANONICAL_SKILLS)) return remapCanonicalManifest(manifest);
   let copied = 0, merged = 0;
   const kept = manifest ? new Set(manifest.kept || []) : new Set();
-  for (const rel of legacyCanonicalFiles()) {
+  const { files, hasUnmanagedEntries } = legacyCanonicalFiles();
+  const writes = [], review = [];
+  for (const rel of files) {
     const from = `${LEGACY_CANONICAL_SKILLS}/${rel}`, to = `${CANONICAL_SKILLS}/${rel}`;
     let content = readFileSync(from);
     if (existsSync(to)) {
       if (!baseline) continue;
       const oldTpl = (baseline.templateShas || {})[from];
       if (oldTpl && fileShaNorm(from) === oldTpl) continue;
+      const incoming = readFileSync(to, 'utf8');
+      let merge = null;
       if (from.endsWith('.md') && (baseline.moduleShas || {})[from]) {
         const oldText = (baseline.templateTexts || {})[from];
         const oldTexts = oldText == null ? null : new Map(splitModules(normEol(oldText)).map((m) => [m.signature, modText(m)]));
-        const res = mergeModules(from, readFileSync(to, 'utf8'), baseline.moduleShas[from], false, oldTexts,
+        merge = mergeModules(from, incoming, baseline.moduleShas[from], false, oldTexts,
           manifest && manifest.fills && Object.keys(manifest.fills).length ? manifest.fills : null);
-        if (res && !res.translatedWholesale) { content = Buffer.from(res.merged); merged++; }
-        if (!res || res.translatedWholesale || res.divergedList.length) kept.add(to);
+        if (merge && !merge.translatedWholesale) { content = Buffer.from(merge.merged); merged++; }
+        if (!merge || merge.translatedWholesale || merge.divergedList.length) kept.add(to);
       } else {
         kept.add(to);
         log(`⟳ ${from}: local content crosses as-is (no modular baseline for this file)`);
       }
+      if (taskFile && from.endsWith('.md')) {
+        const differences = merge && !merge.translatedWholesale ? merge.divergedList :
+          normEol(content.toString()) === normEol(incoming) ? [] :
+            [{ signature: rel, note: 'local file kept during canonical migration', diff: lineDiff(content.toString(), incoming) }];
+        if (differences.length) review.push([to, differences]);
+      }
     } else copied++;
+    writes.push({ to, content });
+  }
+  if (review.length) recordCanonicalReview(taskFile, review);
+  for (const { to, content } of writes) {
     mkdirSync(dirname(to), { recursive: true });
     writeFileSync(to, content);
   }
   if (manifest) manifest.kept = [...kept].sort();
   remapCanonicalManifest(manifest);
-  if (!AGENTS.includes('claude-code')) rmSync(LEGACY_CANONICAL_SKILLS, { recursive: true, force: true });
+  // Junctions and other non-file entries belong to the project. Leave their paths in place
+  // even when Claude Code is disabled. The manifest marks the migration as complete.
+  if (!AGENTS.includes('claude-code') && !hasUnmanagedEntries && !linkedSkillMirror(LEGACY_CANONICAL_SKILLS))
+    rmSync(LEGACY_CANONICAL_SKILLS, { recursive: true, force: true });
   log(`↻ canonical skills moved to ${CANONICAL_SKILLS}/ (${copied} file(s) copied, ${merged} file(s) merged; local content and provenance kept)`);
   return manifest;
 }
 
 async function ensureCanonicalSkills() {
+  const taskFile = okOnDisk(UPDATE_TASK) ? UPDATE_TASK : null;
+  if (taskFile) refreshUpdateTaskRouting(taskFile);
   if (!canonicalMigrationPending()) return;
   const manifest = okOnDisk(DEPLOY_MANIFEST) ? readJson(DEPLOY_MANIFEST) : { paths: [], shas: {} };
   if (okOnDisk(KAIF_JSON)) {
@@ -1184,13 +1234,13 @@ async function ensureCanonicalSkills() {
     const backup = `.kaif/backup-${from}-${(receipt && receipt.to) || 'migration'}/${LEGACY_CANONICAL_SKILLS}`;
     if (!existsSync(backup)) {
       mkdirSync(dirname(backup), { recursive: true });
-      cpSync(LEGACY_CANONICAL_SKILLS, backup, { recursive: true });
+      copyLegacyCanonicalBackup(backup);
       log(`+ canonical migration backup: ${backup}/`);
     }
     baseline = await buildSyntheticBaseline({ version: from });
     if (!baseline) die(`canonical skill migration cannot tell local edits from upstream changes without the ${from} templates — the legacy canon is still intact; re-run with --baseline <dir|url> containing that release's artifacts`);
   }
-  migrateLegacyCanonical(manifest, baseline);
+  migrateLegacyCanonical(manifest, baseline, taskFile);
   manifest.shas = manifest.shas || {};
   for (const p of [...(manifest.paths || []), ...(manifest.agents || [])]) if (okOnDisk(p)) manifest.shas[p] = fileSha(p);
   writeFileSync(DEPLOY_MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
@@ -1240,6 +1290,8 @@ function cmdResume() {
   let restored = 0;
   for (const src of walk(backupAbs)) {
     const rel = src.slice(backupAbs.length + 1);
+    const portable = rel.replaceAll('\\', '/');
+    if (portable.startsWith(LEGACY_CANONICAL_SKILLS + '/') && linkedSkillMirror(portable)) continue;
     // A directory squatting on a file path (or vice versa) is an obstruction the crash may have
     // left — clear it rather than die half-way through a restore.
     if (existsSync(rel) && statSync(rel).isDirectory()) rmSync(rel, { recursive: true, force: true });
@@ -1853,11 +1905,9 @@ function writeUpdateTask(diverged, meta, contextLine, opts = {}) {
   // state (ticked boxes, decision rows) — a merge that "cleans them up" erases his record.
   const OWNER_LINES = "Careful: checklists/tables in these files may carry the OWNER'S recorded state (ticked boxes, decision rows) — fold the template changes around them, never reset them.";
   const items = [];
-  // SW (2.9, origin issue #114 — the KAIF owner's word in his field project: what KAIF delivers with an update is accepted without
-  // questions): the rules below were decided by the author of the release and are ACCEPTED with the version — never a round of
-  // questions to the project owner (three field interviews in a row answered "accept all"); what stays is the naming, so no rule is
-  // merged SILENTLY, and one narrow question: a rule that collides with a decision the project owner recorded himself.
-  if (policy.length) items.push(['policy-changes', `⚠ This interval CHANGES RULES of your previous version. The author of KAIF shipped them with this release, and they are ACCEPTED with the version — no question to the project owner about them (the KAIF owner's rule, 2.9). Never merge them silently: name each in the field report and in the farewell. A question to the owner is legal ONLY where a rule collides with a decision he recorded himself (an [OWNER] line), with the address of that decision in it:\n${policy.map((p) => `    · ${p}`).join('\n')}`]);
+  // Compatible release rules come into effect with the version. A real clash with local
+  // behavior goes to the owner, with both behaviors stated in one review document.
+  if (policy.length) items.push(['policy-changes', `⚠ This interval changes earlier KAIF rules. Apply compatible changes and name them in the field report and farewell. If the rule conflicts with local KAIF behavior, keep the local rule pending the owner's decision. See the conflict procedure at the top.\n${policy.map((p) => `    · ${p}`).join('\n')}`]);
   if (modFiles.length) items.push(['merge-modules', `These MODULES need your merge — fold each diff below into your version (for ordinary files the rest was updated mechanically; for i18n-translated files NOTHING was applied — the diffs are the whole delivery; the file as YOUR language deploys it, the oracle of that hand merge: \`node .kaif/kaif-core.mjs diff --source <the receipt's source> --render <file>\`, and the same with the previous release as the source gives the base): ${modFiles.map((p) => `${p} (${divergedModules[p].length})`).join(' · ')}. ${OWNER_LINES}`]);
   // A translated-wholesale file names its upstream path and a READY diff command against the
   // origin's tags (2.5, epic US; field wish plans/73 U2 p.1, asked twice): for i18n deployments
@@ -1951,7 +2001,8 @@ function writeUpdateTask(diverged, meta, contextLine, opts = {}) {
     `# KAIF update task — finish the update to ${meta.version}`,
     '',
     `> ${contextLine}.`,
-    '> Do NOT edit this file. When an item is finished, record it by running the command shown next to',
+    ...UPDATE_ROUTING,
+    '> When an item is finished, record it by running the command shown next to',
     '> it — the machinery appends the checkpoint for you. Then run `node .kaif/kaif-core.mjs update-verify`.',
     '',
     ...items.map(([id, text]) => `- **${id}** — ${text}\n  When done, run: \`node .kaif/kaif-core.mjs checkpoint ${id}${id === 'judge' ? ' --verdict-file <path-to-verdict.md>` (multiline, any language; or `--verdict "<ascii one-liner>"`)' : '`'}`),
@@ -1965,6 +2016,35 @@ function writeUpdateTask(diverged, meta, contextLine, opts = {}) {
     '',
   ].join('\n'));
   log(`+ wrote ${UPDATE_TASK} (${items.length} items${diverged.length ? `, ${diverged.length} diverged files` : ''}${modFiles.length ? `, ${modFiles.length} files with module diffs` : ''})`);
+}
+
+const UPDATE_ROUTING = [
+  '<!-- KAIF-UPDATE-ROUTING -->',
+  '> Follow this procedure for local rule conflicts, including a task generated by an older core. Apply compatible changes. Keep conflicting local behavior pending the owner’s decision.',
+  '> Collect the local rule, incoming rule, and visible result of each choice in one owner review. Append one standalone line `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>` per unresolved conflict. Clear it after recording and applying the owner’s decision.',
+  '> Legacy skill removal lists may name skills moved from `.claude/skills/` to `.kaif/skills-canonical/`. Compare the canonical skill list before removing a reference.',
+];
+
+function refreshUpdateTaskRouting(path) {
+  const task = normEol(readFileSync(path, 'utf8'));
+  if (task.includes(UPDATE_ROUTING[0])) return;
+  const headingEnd = task.indexOf('\n');
+  if (headingEnd < 0) return;
+  writeFileSync(path, task.slice(0, headingEnd) + '\n\n' + UPDATE_ROUTING.join('\n') + '\n' + task.slice(headingEnd));
+}
+
+function recordCanonicalReview(path, review) {
+  const marker = '<!-- KAIF-CANONICAL-MIGRATION-REVIEW -->';
+  if (readFileSync(path, 'utf8').includes(marker)) return;
+  const sections = review.flatMap(([file, differences]) => [
+    `### ${file}`, '',
+    ...differences.flatMap((d) => [`**module:** \`${d.signature}\` — ${d.note}`, '', '\`\`\`diff', d.diff, '\`\`\`', '']),
+  ]);
+  const checklist = ['## Review migrated skills', '', marker, '',
+    'Read the comparisons below. Apply compatible changes. Carry any unresolved local rule conflict into the owner review above.',
+    'When done, run: `node .kaif/kaif-core.mjs checkpoint legacy-skill-review`.', '', ...sections];
+  appendFileSync(path, '\n' + checklist.join('\n'));
+  log(`+ added ${review.length} migrated skill file(s) to ${path} for review`);
 }
 
 // A bare github.com/<owner>/<repo> is the first thing a human passes as --source (three field
@@ -3135,8 +3215,13 @@ function healMarker() {
 //      never as a raw ENOENT thrown out of a final gate, which left the install with nothing at
 //      all to close it (`sync`, both checkpoints and BOTH final gates died on one stacktrace).
 // The canonical skills are never at risk here: this function only propagates them outward.
-function writeMirror(to, content, failures) {
-  try { mkdirSync(dirname(to) || '.', { recursive: true }); writeFileSync(to, content); return true; }
+function writeMirror(to, content, failures, linked) {
+  try {
+    if (linkedSkillMirror(to)) { linked.push(to); log(`= kept linked ${to}`); return false; }
+    mkdirSync(dirname(to) || '.', { recursive: true });
+    writeFileSync(to, content);
+    return true;
+  }
   catch (e) { failures.push(`${to} (${e.code || e.message})`); return false; }
 }
 
@@ -3144,7 +3229,7 @@ function writeMirror(to, content, failures) {
 // (adaptation fills, update merges, owner customizations) lands in the canon only; machinery
 // propagates it so no copy is ever edited by hand (bug 05 and its empty-project tail).
 function resyncCopies() {
-  if (!existsSync(CANONICAL_SKILLS)) return;
+  if (!existsSync(CANONICAL_SKILLS)) return { synced: 0, linked: 0, failed: 0 };
   const agents = okOnDisk(KAIF_JSON) ? (readJson(KAIF_JSON).agents || []) : [];
   const canon = [];
   for (const n of readdirSync(CANONICAL_SKILLS)) {
@@ -3160,18 +3245,19 @@ function resyncCopies() {
   const copies = { 'claude-code': '.claude/skills', codex: '.agents/skills', 'kimi-code': '.kimi-code/skills', 'grok-build': '.grok/skills', cline: '.cline/skills' };
   const names = canon.map((f) => skillName(f.path)).filter(Boolean);
   let synced = 0;
-  const failed = [];
+  const failed = [], linked = [];
   for (const [sys, base] of Object.entries(copies)) {
     if (!agents.includes(sys)) continue;
-    for (const f of canon) if (writeMirror(f.path.replace(CANONICAL_SKILLS, base), systemSkillText(sys, f.path, f.content, names), failed)) synced++;
+    for (const f of canon) if (writeMirror(f.path.replace(CANONICAL_SKILLS, base), systemSkillText(sys, f.path, f.content, names), failed, linked)) synced++;
   }
   if (agents.includes('zoo-code')) for (const f of canon) {
     const n = skillName(f.path);
-    if (n && writeMirror(`.roo/commands/${n}.md`, f.content.replace(/^name:[^\n]*\n/m, ''), failed)) synced++;
+    if (n && writeMirror(`.roo/commands/${n}.md`, f.content.replace(/^name:[^\n]*\n/m, ''), failed, linked)) synced++;
   }
   if (synced) log(`↻ re-synced ${synced} system skill copies from the canon`);
   // The refusal names the right move (bugs/58): what failed, and the one command that retries it.
   if (failed.length) log(`⚠ ${failed.length} system skill cop${failed.length === 1 ? 'y' : 'ies'} could not be written — the canonical skills in ${CANONICAL_SKILLS}/ are intact, only these mirrors lag: ${failed.join(' · ')}. Fix the path or permission, then re-run \`node .kaif/kaif-core.mjs sync\`.`);
+  return { synced, linked: linked.length, failed: failed.length };
 }
 
 // self-clean: the deployment step is done; the project is driven by the skills from here on.
@@ -3234,6 +3320,10 @@ function runFinalGates(taskFile, tag, verb) {
   // checkpoint regexes — JS `$` in multiline mode matches before \n but never before \r, so
   // every recorded checkpoint would read as "missing" and the gate would lie red.
   const task = normEol(readFileSync(taskFile, 'utf8'));
+  if (tag === 'KAIF-UPDATE') {
+    const conflicts = [...task.matchAll(/^KAIF-UPDATE-CONFLICT: (\S+)\s*$/gm)].map((m) => m[1]);
+    if (conflicts.length) die(`${verb} REFUSED: unresolved local KAIF rules — ${conflicts.join(' · ')}. Record the owner's decisions and apply them before clearing these lines.`);
+  }
   let missing = 0;
   // Anchored to the COMMAND form: a bare /checkpoint (\w+)/ scan once matched the word "for"
   // inside the task's own prose ("appends the checkpoint for you") and demanded a bogus tick
@@ -3403,12 +3493,27 @@ function runFinalGates(taskFile, tag, verb) {
   // the manifest asserting pre-merge shas forever). templateShas stay untouched — they are the
   // release's truth, not the disk's.
   if (okOnDisk(DEPLOY_MANIFEST)) {
+    const snapshot = DEPLOY_MANIFEST + '.tmp';
     try {
       const m = readJson(DEPLOY_MANIFEST);
+      // An outgoing core may have recorded the pointers only: it did not recognize the
+      // new canonical skill paths. Rebuild the roster before check loses its live bundle.
+      const markerAgents = readJson(KAIF_JSON).agents;
+      const names = (m.paths || []).map(skillName).filter((n) => n && (!anonDeploy || !ORIGIN_TIED.includes(n)));
+      const agents = expectedAgentArtifacts([...new Set(names)], markerAgents);
+      const absent = agents.filter((p) => !okOnDisk(p));
+      if (absent.length) throw new Error(`missing agent artifacts: ${absent.join(', ')}; fix the named paths and re-run sync`);
+      m.shas ||= {};
+      for (const p of m.agents || []) if (!agents.includes(p)) delete m.shas[p];
+      m.agents = agents;
       for (const p of [...(m.paths || []), ...(m.agents || [])]) if (okOnDisk(p)) m.shas[p] = fileSha(p);
-      writeFileSync(DEPLOY_MANIFEST, JSON.stringify(m, null, 2) + '\n');
+      writeFileSync(snapshot, JSON.stringify(m, null, 2) + '\n');
+      renameSync(snapshot, DEPLOY_MANIFEST);
       log('↻ refreshed the disk snapshot in the deploy manifest (post-merge)');
-    } catch { /* unreadable manifest — check flags it separately */ }
+    } catch (e) {
+      rmSync(snapshot, { force: true });
+      die(`${verb} could not persist ${DEPLOY_MANIFEST}: ${e.message}`);
+    }
   }
   selfCleanArtifacts(taskFile, anonDeploy);
 }
@@ -4141,6 +4246,7 @@ function cmdCheck() {
   // systems on stale skills, a field project). Non-fatal by design: between `update` and `update-verify`
   // the mirrors legitimately lag the canon until the re-sync runs.
   let drifted = 0;
+  let linkedMirrors = 0;
   if (existsSync(CANONICAL_SKILLS)) {
     const skillNames = readdirSync(CANONICAL_SKILLS);
     const mirrors = { 'claude-code': (n) => [`.claude/skills/${n}/SKILL.md`, (t) => t],
@@ -4156,6 +4262,11 @@ function cmdCheck() {
       for (const sys of AGENTS) {
         if (!mirrors[sys]) continue;
         const [p, transform] = mirrors[sys](n);
+        if (linkedSkillMirror(p)) {
+          if (linkedMirrors < 3) console.error(`⚠ linked skill mirror kept: ${p}`);
+          linkedMirrors++;
+          continue;
+        }
         // One line per drifted mirror flooded the mid-update check with 44 warnings (bug 30.5,
         // field: "normal state until re-sync") — show a sample, summarize the rest.
         if (okOnDisk(p) && readFileSync(p, 'utf8') !== transform(canonText)) { if (drifted < 3) console.error(`⚠ mirror drifted from canon: ${p}`); drifted++; }
@@ -4163,6 +4274,7 @@ function cmdCheck() {
     }
     if (drifted) console.error(`⚠ ${drifted} mirror copies lag the canon${drifted > 3 ? ` (${drifted - 3} more not listed)` : ''} — normal until re-sync; run \`node .kaif/kaif-core.mjs sync\` (update-verify re-syncs automatically)`);
   }
+  if (linkedMirrors) console.error(`⚠ ${linkedMirrors} linked skill mirror(s) remain managed by their link target. The agent client may still load its previous skills. Review that target, or use a local mirror and run \`node .kaif/kaif-core.mjs sync\`.`);
   if (AGENTS.includes('kimi-code') && !inGitWorkTree()) console.error('⚠ Kimi Code discovers project skills only under the nearest .git ancestor; this deployment has none — run `git init` before expecting .kimi-code/skills/ in the catalog (KA5).');
   // Language mix (2.5, epic US; field #32 R-C: a ru deployment's own skill directory was already
   // bilingual — 18 of 45 skills English — and no gate said a word). Skills are agent-read and stay
@@ -4300,10 +4412,20 @@ function cmdCheck() {
   const ENTRY_READ_CAP_TOKENS = 25000, ENTRY_GREPPED = new Set(['EXPERIENCE.md']), ENTRY_SKILL = CANONICAL_SKILLS + '/resume/SKILL.md';
   const entryCore = Object.keys(DOC_BUDGETS).filter((d) => okOnDisk(d));
   const entryHouse = okOnDisk('HOUSE_RULES.md');
-  const entryNamed = okOnDisk(ENTRY_SKILL)
-    ? [...new Set([...readFileSync(ENTRY_SKILL, 'utf8').matchAll(/^\s*- `([A-Za-z0-9_./-]+\.md)`/gm)].map((m) => m[1]))] : [];
-  const entryExtra = entryNamed.filter((d) => !entryCore.includes(d) && d !== 'HOUSE_RULES.md' && !ENTRY_GREPPED.has(d) && okOnDisk(d));
   const entrySkill = okOnDisk(ENTRY_SKILL);
+  const entryNamed = new Set();
+  if (entrySkill) {
+    const skill = readFileSync(ENTRY_SKILL, 'utf8').split(/\r?\n/);
+    const start = skill.findIndex((line) => /^##\s+\S+\s+1\.\s/.test(line));
+    const end = skill.findIndex((line, i) => i > start && /^##\s/.test(line));
+    // Older, locally reformatted skills still use the legacy whole-file inventory.
+    const section = start < 0 ? skill : skill.slice(start + 1, end < 0 ? skill.length : end);
+    for (const line of section) {
+      const bullet = /^\s*- `([A-Za-z0-9_./-]+\.md)`/.exec(line);
+      if (bullet) entryNamed.add(bullet[1]);
+    }
+  }
+  const entryExtra = [...entryNamed].filter((d) => !entryCore.includes(d) && d !== 'HOUSE_RULES.md' && !ENTRY_GREPPED.has(d) && okOnDisk(d));
   if (entryCore.length) {
     const tokensOf = (d) => {
       let ascii = 0, other = 0;
@@ -4333,15 +4455,12 @@ function cmdCheck() {
   // GAP:            a document named in the list but skipped by the session is not visible here — the
   //                 refresh-marker witness and the judge's refresh-witness hunt cover the execution half
   // ON-REAL-PATH:   NOT YET — the path is a field deployment's own `check` after the 2.7 update
-  const RESUME_SKILL = CANONICAL_SKILLS + '/resume/SKILL.md';
-  if (okOnDisk(RESUME_SKILL)) {
-    const named = new Set();
-    for (const m of readFileSync(RESUME_SKILL, 'utf8').matchAll(/^\s*- `([A-Za-z0-9_./-]+\.md)`/gm)) named.add(m[1]);
+  if (entrySkill) {
     const core = Object.keys(DOC_BUDGETS);
-    const unnamed = core.filter((d) => !named.has(d));
+    const unnamed = core.filter((d) => !entryNamed.has(d));
     if (unnamed.length)
-      console.error(`⚠ /resume does not name ${unnamed.length} of the ${core.length} re-read core documents: ${unnamed.join(', ')} — add each as a bullet to ${RESUME_SKILL} Step 1 (AGENT_GUIDE → Document taxonomy, tier 1; a field ritual once opened 5 of 9 and nothing said a word)`);
-    const absent = [...named].filter((d) => !okOnDisk(d));
+      console.error(`⚠ /resume does not name ${unnamed.length} of the ${core.length} re-read core documents: ${unnamed.join(', ')} — add each as a bullet to ${ENTRY_SKILL} Step 1 (AGENT_GUIDE → Document taxonomy, tier 1; a field ritual once opened 5 of 9 and nothing said a word)`);
+    const absent = [...entryNamed].filter((d) => !okOnDisk(d));
     if (absent.length)
       console.error(`⚠ /resume names ${absent.length} document(s) missing on disk: ${absent.join(', ')} — restore the file or drop the bullet`);
   }
@@ -4526,8 +4645,8 @@ function cmdCheck() {
 // where the re-sync used to be unreachable (bug 11 facet; asked for by the field report).
 async function cmdSync() {
   await ensureCanonicalSkills();
-  resyncCopies();
-  log(`✅ sync done — the per-system mirrors now equal the canon ${CANONICAL_SKILLS}/`);
+  const { synced, linked, failed } = resyncCopies();
+  log(`${failed ? '⚠' : '✅'} sync done — mirrors written ${synced}, linked copies kept ${linked}, write failures ${failed}`);
 }
 
 // sphere <name> — the file-edit-free way to record the project's sphere (field lesson,
@@ -4718,15 +4837,26 @@ function cmdProjectName() {
 // checkpoint <id> — the file-edit-free way to record a finished task item (field lesson,
 // ДЗ-02 run 4: weak models corrupt files when forced to edit them via diff tools; a shell
 // command they run reliably). Appends the forced line to the live task file itself.
-function cmdCheckpoint() {
+async function cmdCheckpoint() {
   const id = args[1];
   if (!id || id.startsWith('--')) die('usage: kaif-core checkpoint <item-id> [--verdict-file <path> | --verdict "<ascii one-liner>"]');
   const file = okOnDisk(UPDATE_TASK) ? UPDATE_TASK : okOnDisk(TASK_FILE) ? TASK_FILE : null;
   if (!file) die('no task file found — nothing to checkpoint');
   const tag = file === UPDATE_TASK ? 'KAIF-UPDATE' : 'KAIF-ADAPT';
-  const task = normEol(readFileSync(file, 'utf8'));   // bug 24: $-anchors vs a CRLF-resaved task
+  if (tag === 'KAIF-UPDATE') refreshUpdateTaskRouting(file);
+  let task = normEol(readFileSync(file, 'utf8'));   // bug 24: $-anchors vs a CRLF-resaved task
   if (!task.includes(`kaif-core.mjs checkpoint ${id}`) && !task.includes(`${tag}: ${id} done`))
     die(`unknown item id "${id}" — it is not named in ${file}`);
+  // Both checkpoints write mirrors. An outgoing core may have unpacked the new templates
+  // while the only copy of the owner's edits is still in the old Claude canon.
+  if (tag === 'KAIF-UPDATE' && (id === 'recheck' || id === 'placeholders')) {
+    await ensureCanonicalSkills();
+    task = normEol(readFileSync(file, 'utf8'));
+  }
+  if (tag === 'KAIF-UPDATE' && id === 'local-inventories' && task.includes('skills added: none; removed:') &&
+      existsSync(CANONICAL_SKILLS)) {
+    log(`ℹ use the skill list in ${CANONICAL_SKILLS}/ to distinguish moved skills from removals in a task written by the previous core`);
+  }
   // Checkpoints EXECUTE their own gate where one exists (bug 17: recording a tick used to be
   // free — a weak model could stamp all four without doing anything; bug 34 / field report D5: the
   // scanners for placeholders and stale-claims EXISTED and re-running them at tick time costs
@@ -5208,6 +5338,26 @@ const HOOK_SETTINGS_LOCAL = '.claude/settings.local.json';
 const HOOK_SYSTEMS = ['claude-code'];
 const HOOK_SCRIPT_RE = /[\\/]hooks[\\/]([\w.-]+\.mjs)/;
 const hookScriptOf = (h) => { const m = HOOK_SCRIPT_RE.exec([h && h.command, ...(h && Array.isArray(h.args) ? h.args : [])].join(' ')); return m ? m[1] : null; };
+const WORK_AREA_HOOK = 'work-area-knowledge.mjs';
+const hasWorkAreas = marker => Boolean(Object.keys(marker.workAreas || {}).length);
+const sameHook = (entry, expected) => entry && Object.keys(entry).length === Object.keys(expected).length &&
+  Object.entries(expected).every(([key, value]) => JSON.stringify(entry[key]) === JSON.stringify(value));
+const claudeAreaHook = { type: 'command', command: 'node', args: ['${CLAUDE_PROJECT_DIR}/.kaif/hooks/' + WORK_AREA_HOOK], timeout: 15 };
+const codexAreaHook = { type: 'command', command: `node .kaif/hooks/${WORK_AREA_HOOK}`, timeout: 15, statusMessage: 'KAIF: work-area knowledge' };
+function addWorkAreaHooks(fragment, marker, client) {
+  if (!hasWorkAreas(marker)) return;
+  const phases = ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'SubagentStop', 'Stop'];
+  if (client === 'codex') phases.push('PostCompact');
+  for (const phase of phases) {
+    const matcher = phase === 'SessionStart' ? { matcher: 'compact|clear' } : {};
+    (fragment.hooks[phase] ??= []).push({ ...matcher, hooks: [client === 'codex' ? codexAreaHook : claudeAreaHook] });
+  }
+}
+function verifyWorkAreaRegistry(marker, hookDir) {
+  if (!Object.hasOwn(marker, 'workAreas')) return;
+  const validation = spawnSync(process.execPath, [`${hookDir}/work-area-knowledge.mjs`, 'list'], { encoding: 'utf8' });
+  if (validation.status !== 0) die(validation.stderr?.trim() || 'Unable to validate the work-area registry');
+}
 // WH (2.9, origin ticket #144 — the KAIF owner's verdict on the field, rendered from Russian: "remove this from KAIF entirely"): hooks
 // KAIF shipped and RETIRED. An update retires their untouched scripts (DEPRECATIONS of the build); `wire-hooks` removes the entries that
 // run them from .claude/settings.json, `check` names one left — in settings.local.json too, which the machinery never edits. Without its
@@ -5218,15 +5368,15 @@ const hookScriptOf = (h) => { const m = HOOK_SCRIPT_RE.exec([h && h.command, ...
 const RETIRED_HOOKS = ['pretool-owner-word.mjs', 'stop-owner-answer.mjs'];
 const isRetiredHook = (h) => RETIRED_HOOKS.includes(hookScriptOf(h));
 // `event → script` of every entry in a settings object that runs a retired hook
-function retiredIn(settings) {
+function retiredIn(settings, remove = isRetiredHook) {
   const out = [];
   for (const [event, groups] of Object.entries((settings && settings.hooks) || {}))
-    for (const g of (Array.isArray(groups) ? groups : [])) for (const h of (g && Array.isArray(g.hooks) ? g.hooks : [])) if (isRetiredHook(h)) out.push(`${event} → ${hookScriptOf(h)}`);
+    for (const g of (Array.isArray(groups) ? groups : [])) for (const h of (g && Array.isArray(g.hooks) ? g.hooks : [])) if (remove(h)) out.push(`${event} → ${hookScriptOf(h)}`);
   return out;
 }
 // a copy of a settings object without the retired entries; a group or an event emptied BY THIS removal goes too (one the owner left
 // empty stays as he wrote it)
-function withoutRetired(settings) {
+function withoutRetired(settings, remove = isRetiredHook) {
   const next = JSON.parse(JSON.stringify(settings));
   if (!next.hooks || typeof next.hooks !== 'object') return next;
   for (const event of Object.keys(next.hooks)) {
@@ -5234,8 +5384,8 @@ function withoutRetired(settings) {
     if (!Array.isArray(groups)) continue;
     const kept = [];
     for (const g of groups) {
-      if (!g || !Array.isArray(g.hooks) || !g.hooks.some(isRetiredHook)) { kept.push(g); continue; }
-      const hooks = g.hooks.filter((h) => !isRetiredHook(h));
+      if (!g || !Array.isArray(g.hooks) || !g.hooks.some(remove)) { kept.push(g); continue; }
+      const hooks = g.hooks.filter((h) => !remove(h));
       if (hooks.length) kept.push({ ...g, hooks });
     }
     if (kept.length) next.hooks[event] = kept;
@@ -5273,9 +5423,11 @@ function hookWiringState() {
   if (!agents.some((a) => HOOK_SYSTEMS.includes(a))) return { state: 'no-system', agents };
   if (!okOnDisk(HOOK_FRAGMENT)) return { state: 'no-fragment' };
   const fragment = readJson(HOOK_FRAGMENT);
+  addWorkAreaHooks(fragment, marker, 'claude-code');
   const project = readHookSettings(HOOK_SETTINGS), local = readHookSettings(HOOK_SETTINGS_LOCAL);
   for (const [file, s] of [[HOOK_SETTINGS, project], [HOOK_SETTINGS_LOCAL, local]]) if (s.error) return { state: 'unreadable', file, error: s.error };
-  const retired = retiredIn(project.obj);
+  const remove = (h) => isRetiredHook(h) || (!hasWorkAreas(marker) && sameHook(h, claudeAreaHook));
+  const retired = retiredIn(project.obj, remove);
   const missing = [];
   let total = 0;
   for (const [event, groups] of Object.entries(fragment.hooks || {})) {
@@ -5288,7 +5440,7 @@ function hookWiringState() {
     }
   }
   // 'missing' = `wire-hooks` has work: a delivered hook to add or a retired one to remove from the project file
-  return { state: missing.length || retired.length ? 'missing' : 'wired', missing, total, project, retired, retiredLocal };
+  return { state: missing.length || retired.length ? 'missing' : 'wired', missing, total, project, retired, retiredLocal, remove };
 }
 const missingScripts = (st) => st.missing.flatMap(({ event, group }) => group.hooks.map((h) => `${event} → ${hookScriptOf(h)}`));
 // what `wire-hooks` still has to do, in one line for `check` and the checkpoint
@@ -5310,15 +5462,35 @@ function wireCodexFromOlderTask() {
 }
 
 function wireCodexHooks(checkOnly) {
-  if (readJson(KAIF_JSON).hooks === 'off') return log('= Codex hooks opted out');
+  const marker = readJson(KAIF_JSON);
+  if (marker.hooks === 'off') return log('= Codex hooks opted out');
   const file = '.codex/hooks.json';
   const config = existsSync(file) ? readJson(file) : {};
   const object = (value) => value && typeof value === 'object' && !Array.isArray(value);
   if (!object(config) || ('hooks' in config && !object(config.hooks))) die('Invalid ' + file);
   config.hooks ??= {};
   const hookDir = existsSync('.kaif/hooks/sample-codex-hooks.json') ? '.kaif/hooks' : 'framework/hooks';
+  verifyWorkAreaRegistry(marker, hookDir);
   const fragment = readJson(hookDir + '/sample-codex-hooks.json');
+  addWorkAreaHooks(fragment, marker, 'codex');
+  // Resolve the registration's project from the hook process, independently of the tool cwd.
+  const locate = "const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}";
+  const enabled = "if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);";
+  const launcher = (name, checkEnabled = true) => {
+    const load = `import(require('node:url').pathToFileURL(p.join(d,'${hookDir}/${name}')).href)`;
+    const run = name === WORK_AREA_HOOK ? `${load}.then(m=>m.runHook(d))` : load;
+    return `node -e "${locate}${checkEnabled ? enabled : ''}${run}"`;
+  };
   let added = 0;
+  if (!hasWorkAreas(marker)) {
+    const stockArea = { ...codexAreaHook, command: launcher(WORK_AREA_HOOK) };
+    const inactive = (h) => sameHook(h, stockArea);
+    const obsolete = retiredIn(config, inactive).length;
+    if (obsolete) {
+      config.hooks = withoutRetired(config, inactive).hooks;
+      added += obsolete;
+    }
+  }
   // The earlier Codex sample split compact and clear into two groups. Only retire its
   // exact stock handlers; unrelated commands may share either matcher.
   if (Array.isArray(config.hooks.SessionStart)) {
@@ -5346,16 +5518,12 @@ function wireCodexHooks(checkOnly) {
         const name = /^node \.kaif\/hooks\/([a-z-]+\.mjs)$/.exec(hook.command)?.[1];
         const relative = hookDir + '/' + name;
         if (!name || !existsSync(relative)) die('Missing or invalid hook script: ' + relative);
-        // A fixed launcher resolves the project marker from nested working directories. No project path is interpolated into shell code.
-        const locate = "const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}";
-        const launch = `import(require('node:url').pathToFileURL(p.join(d,'${relative}')).href)`;
-        const enabled = "if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);";
-        const command = `node -e "${locate}${enabled}${launch}"`;
+        const command = launcher(name);
         const equivalent = current.filter(g => (g.matcher || '') === (group.matcher || ''));
         if (equivalent.some(g => g.hooks.some(h => h.type === 'command' && h.command === command && !h.commandWindows))) continue;
         // Upgrade the unmodified root-relative sample previously installed by hand.
         const old = equivalent.flatMap(g => g.hooks).find(h => h.type === 'command' && !h.commandWindows &&
-          (h.command === hook.command || h.command === `node -e "${locate}${launch}"`));
+          (h.command === hook.command || h.command === launcher(name, false)));
         if (old) old.command = command;
         else missing.push({ ...hook, command });
         added++;
@@ -5389,11 +5557,12 @@ function cmdWireHooks() {
     console.error(`⚠ ${st.file}: ${st.error} — hooks NOT wired and the file is untouched: fix it, or merge ${HOOK_FRAGMENT} into it by hand`);
     process.exit(1);
   }
+  if (okOnDisk(KAIF_JSON)) verifyWorkAreaRegistry(readJson(KAIF_JSON), '.kaif/hooks');
   if (st.state === 'wired') { log(`= all ${st.total} KAIF hooks already wired — ${HOOK_SETTINGS} untouched`); localNote(st); return; }
   const { raw } = st.project;
   const orig = raw == null ? {} : JSON.parse(raw.replace(/^\uFEFF/, ''));
   // WH: the retired entries go first; the proof below compares against the owner's file WITHOUT them
-  const base = st.retired.length ? withoutRetired(orig) : orig;
+  const base = st.retired.length ? withoutRetired(orig, st.remove) : orig;
   const next = JSON.parse(JSON.stringify(base));
   const createdEvents = [];
   if (!next.hooks) next.hooks = {};
@@ -5417,10 +5586,10 @@ function cmdWireHooks() {
   if (!base.hooks) delete back.hooks;
   if (JSON.stringify(back) !== JSON.stringify(base)) die(`the merged ${HOOK_SETTINGS} would change the owner's own entries — refusing; merge ${HOOK_FRAGMENT} by hand`);
   // …and what was removed is exactly the retired entries: nothing else of the owner's file is gone
-  if (st.retired.length && (JSON.stringify(withoutRetired(orig)) !== JSON.stringify(base) || retiredIn(base).length)) die(`the retired hooks could not be removed from ${HOOK_SETTINGS} without touching other entries — refusing; remove ${st.retired.join(' · ')} by hand`);
+  if (st.retired.length && (JSON.stringify(withoutRetired(orig, st.remove)) !== JSON.stringify(base) || retiredIn(base, st.remove).length)) die(`the obsolete hooks could not be removed from ${HOOK_SETTINGS} without touching other entries — refusing; remove ${st.retired.join(' · ')} by hand`);
   mkdirSync(dirname(HOOK_SETTINGS), { recursive: true });
   writeFileSync(HOOK_SETTINGS, text);
-  for (const s of st.retired) log(`- ${HOOK_SETTINGS}: removed ${s} (retired by KAIF 2.9 — origin ticket #144)`);
+  for (const s of st.retired) log(`- ${HOOK_SETTINGS}: removed ${s} (${s.endsWith(WORK_AREA_HOOK) ? 'no work areas configured' : 'retired by KAIF 2.9 — origin ticket #144'})`);
   for (const s of missingScripts(st)) log(`+ ${HOOK_SETTINGS}: wired ${s}`);
   log(`  ${st.missing.reduce((n, m) => n + m.group.hooks.length, 0)} of ${st.total} KAIF hooks added; ${raw == null ? 'a new file' : 'the owner\'s entries kept'}${raw != null && keepArrayStyle(JSON.stringify(orig, null, indent), raw, new Set()) + '\n' !== raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n') ? ' (the file was re-serialized with its own indent — values unchanged, proven before the write)' : ''}; opt out: "hooks": "off" in .kaif/kaif.json`);
   if (st.retired.length) log(`  ${st.retired.length} entr${st.retired.length === 1 ? 'y' : 'ies'} of retired KAIF hooks removed — the owner's other entries and their order kept, values proven before the write`);
@@ -5606,7 +5775,7 @@ const COMMANDS = {
   resume:          { fn: cmdResume,       mutating: true, desc: 'restore the pre-update tree after a crashed update (per .kaif/update-journal.json)', flags: {}, pos: 0 },
   'update-verify': { fn: cmdUpdateVerify, mutating: true, desc: 'final gates of an update; self-cleans on green; --baseline supplies the previous release when the canon migration runs after an old core', flags: { '--baseline': true }, pos: 0 },
   'verify-final':  { fn: cmdVerifyFinal,  mutating: true, desc: 'final gates of an install; self-cleans on green', flags: {}, pos: 0 },
-  checkpoint:      { fn: cmdCheckpoint,   mutating: true, desc: 'record a finished task item (recheck/placeholders/project-name EXECUTE their gates)', flags: { '--verdict': true, '--verdict-file': true }, pos: 1 },
+  checkpoint:      { fn: cmdCheckpoint,   mutating: true, desc: 'record a finished task item (recheck/placeholders/project-name EXECUTE their gates)', flags: { '--verdict': true, '--verdict-file': true, '--baseline': true }, pos: 1 },
   sphere:          { fn: cmdSphere,       mutating: true, desc: "record the project's sphere in the deploy marker", flags: {}, pos: 1 },
   report:          { fn: cmdReport,       mutating: true, desc: 'deliver a KAIF-defect ticket to the origin via gh (standing authorization, issue #15) and write the URL into it; --dry-run calls nothing', flags: { '--dry-run': false }, pos: 1 },
   'project-name':  { fn: cmdProjectName,  mutating: true, desc: "record the project's CANONICAL name (identity is the owner's; heals the marker and the fill map)", flags: { '--name-file': true }, pos: 1 },

@@ -31,6 +31,8 @@
 
 ## How they interact
 
+Game work uses the pack manifest for deploy inputs and [per-mod notes](HOUSE_RULES.md) for verified behavior, run evidence, and reusable commands. The project requires the mod's notes to be read before work on that mod. For areas registered in `.kaif/kaif.json`, the KAIF work-area hook ties each operation to its notes and tracks the open check through handover. The [external map](PROJECT_STRUCTURE_EXTERNAL_MAP.md#entry-points) points to the entry commands and notes.
+
 Two halves, one contract. Neither calls the other; both read the Manifest.
 
 ```

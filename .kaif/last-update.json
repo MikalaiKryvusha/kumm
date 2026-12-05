@@ -1,13 +1,13 @@
 {
-  "from": "2.9",
-  "to": "2.10-rc1",
+  "from": "2.10-rc1",
+  "to": "2.10",
   "route": "bootstrap",
   "counters": {
-    "replaced": 24,
-    "mergedModules": 23,
-    "added": 12,
-    "kept": 78,
-    "adopted": 19
+    "replaced": 15,
+    "mergedModules": 18,
+    "added": 2,
+    "kept": 98,
+    "adopted": 10
   },
   "classified": true,
   "verdicts": {
@@ -20,46 +20,20 @@
   },
   "divergedModules": {
     "AGENT_GUIDE.md": [
-      "## 🙏 THE PRAYER BEFORE WORK",
-      "## Test harness (how the agent observes & drives the software)",
-      "### The owner's word mid-turn — the system signs its author",
-      "### The storefront — text a stranger reads",
-      "## Decisions the agent must NOT make alone — interviews"
+      "## Git workflow"
     ],
     ".kaif/skills-canonical/end-chat-force/SKILL.md": [
-      "## Step 2. Commit and push",
-      "## Step 3. The one-line farewell"
-    ],
-    ".kaif/skills-canonical/end-chat-soft/SKILL.md": [
-      "### Step 3. (Re)build / regenerate artifacts",
-      "### Step 4. Commit and push (judge first)",
-      "### Step 5. The farewell report"
-    ],
-    ".kaif/skills-canonical/release/SKILL.md": [
-      "## Step 2. Refresh README (all languages)",
-      "## Step 6. Publish (after the human's confirmation)"
+      "## Step 2. Commit and push"
     ]
   },
   "newModules": {
-    "TESTING_FRAMEWORK.md": [
-      "## Red is a claim too — earn it like green"
-    ],
-    ".kaif/KAIF_REFERENCE.md": [
-      "### `TESTING_FRAMEWORK.md` → Red is a claim too — earn it like green"
-    ],
-    ".kaif/skills-canonical/end-chat-soft/SKILL.md": [
-      "## Step 0. Who closes — the owner's word or a MEASURED window"
-    ],
-    ".kaif/skills-canonical/resume/SKILL.md": [
-      "## Step 0. The chat's FIRST `/resume` — read the previous chat's farewell"
-    ],
     ".kaif/hooks/README.md": [
-      "### Codex installation and update"
+      "### Work-area knowledge"
     ]
   },
   "translatedFiles": [],
-  "date": "2026-12-05T18:54:39+03:00",
-  "core": "2246e7761827451989ed022cbe8ecf7a6286c66895106102953fcf6a9531be21",
-  "judgeVerdict": "VERIFIED WITH CAVEATS - The tagged payload and live receipt agree with the rehearsal, the owner fields and anchors are preserved, and all listed agent artifacts pass the manifest gate. The audit was self-run. The exact-line diagnostics require semantic review of the local adaptations. Runtime coverage is recorded separately in the field report.",
-  "verifiedAt": "2026-12-05T18:58:10+03:00"
+  "date": "2026-12-05T23:48:40+03:00",
+  "core": "9a69aed38aeea67bef87b74b5400ad502481ec2d39f0fd8416f9b229e709ae9e",
+  "judgeVerdict": "VERIFIED WITH CAVEATS on final code behavior.",
+  "verifiedAt": "2026-12-06T00:05:30+03:00"
 }

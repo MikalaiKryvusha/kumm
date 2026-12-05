@@ -64,10 +64,13 @@ relies entirely on this document to get to work.
 > conditions. Do not enter a loop if the human just gave a specific interactive task.
 > **In KUMM the owner's order to work autonomously IS the order to enter `/dayloop` at once — after the tasks of the same message, never instead of
 > the loop.** The order is any phrase of the trigger pattern in `tools/hooks/autonomy-guard.mjs` (Stop + UserPromptSubmit), which refuses a voluntary
-> stop while the order stands. The loop ends only by his stop word or by the context-budget closure (from 80 % finish the current work, then
-> `/end-chat-soft` in full; `/end-chat-force` only from 92 %; the farewell hook files the farewell; 70 % and 75 % are warnings only). An interrupt (Esc) or
+> stop while the order stands. The loop ends only by his stop word or by the context-budget closure. An interrupt (Esc) or
 > a task given mid-loop does not end it: do the task, then go back into the loop in the same turn. `[OWNER]` 2026-10-30 · 2026-10-31 21:26 ·
 > 2026-11-14 22:29 · chronicle entries 2026-11-10 01:52, 2026-11-14 22:3x; EXP-0379, EXP-0388.
+> In Claude Code, warn at 75 %, finish the current work at 80 %, start soft closure at 85 %, and start forced closure at 92 %. `.claude/hooks/context-budget.mjs` gives these notices and enforces the closing gate. Its `context-window.mjs` registrations use `--observe-only` for hook liveness.
+> In Codex, follow the current-thread monitor: 75 % ends automatic refresh, 80 % brings work to a cut, 85 % starts soft closure,
+> 90 % expedites the handover, and 95 % starts forced closure.
+> `[OWNER]` 2026-12-05 23:58 · `PROJECT_HISTORY.md` (KAIF 2.10 context thresholds).
 
 > ⏰ **WORKING UNTIL A NAMED TIME — the deadline is the START of the soft closure, not a finish
 > line.** When the human names an end time for autonomous work ("work until 11", "work for an
@@ -203,7 +206,7 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 4. **Ritual points:** `/resume` (the full canon pass), `/refresh-context`, and every iteration of
    the long loops (`/autoloop` · `/dayloop` · `/nightloop` · `/guarded-loop`).
 
-A COMPLETED closure closes the refresh contour too: after the farewell of `/end-chat-soft` or `/end-chat-force`, every automatic trigger above stays dormant for the rest of THAT session (later work, idle, an hour, compaction), with no canon re-read or repeated creed/prayer; new sessions refresh normally, explicit `/resume` and `/refresh-context` remain direct owner orders, and `.kaif/farewell-capture.json` → `closedSessionIds` is preserved across `StopFailure` (KAIF_REFERENCE.md §17).
+A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
 
 A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 
@@ -647,6 +650,7 @@ Work ONLY in `main` — no feature branches. Commit incrementally and often; to 
     public repository; removing it means a rewrite and a force-push, and that is the owner's call.
 - **The owner's originals are inviolable.** A document from the owner is committed verbatim BEFORE any
   edit (checklist step 18) — never "improve" an original that isn't safely in history yet.
+- **Verify the worktree at handoff.** After the final task commit, run `git status --porcelain=v1 --untracked-files=all`. Resolve task leftovers and check again. Preserve pre-existing owner files and report any remaining paths or their authorized disposition. An empty result means the worktree is clean even when the branch is ahead of its remote.
 - **One tool call — one action.** `git add`, `git commit`, `git push` — each its own tool call, never chained with `&&` or `;`:
   an auto-mode permission classifier refuses a chain it passes step by step; a chained commit command filled into a skill runs
   as its steps. Message in `-m`, text the shell mangles in a file (`-F`). A refused single action: no retry, no bypass — tell the owner.

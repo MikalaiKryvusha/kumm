@@ -5,7 +5,7 @@
 //   Stop             — the FAREWELL of an accepted closure (the `<!-- farewell -->` mark + an accepted /end-chat-soft|force, the same test the farewell
 //                      hook and the autonomy guard use) in the run's chat, with STATUS.md committed after the chat started → spawn `relay.mjs open`
 //                      detached: it waits until this chat is quiet and its turn is over, then opens the next chat. Never blocks a stop.
-// The window gauge is NOT here: .claude/hooks/context-budget.mjs is the only one (soft closure from 80 %, forced from 92 %).
+// The relay uses the thresholds of .claude/hooks/context-budget.mjs.
 // Silent while the run is off. Any error → silent exit 0: a hook never breaks a session. Dry run for tests: env AUTO_RELAY_DRY=1 (passed to `open`).
 // [NOT-TESTED] a live Stop of the extension — testcases/TC_auto_relay_2026-11-17.md
 import { readFileSync } from 'node:fs';

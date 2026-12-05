@@ -517,7 +517,7 @@ try {
   check('part J ran to the end', 'crashed: ' + String(e && e.message).split(NL)[0].slice(0, 80), 'completed');
 }
 
-// ---------- K. the autonomy-guard hook (UserPromptSubmit + Stop): «работай автономно» holds until the soft closure (80 % of the window) or a closure skill
+// ---------- K. the autonomy-guard hook (UserPromptSubmit + Stop): «работай автономно» holds through the cut and handover
 // (2026-10-30: агент сам кончил ход при 68 % окна, не вошёл в /dayloop, и чат так и не закрылся — владелец: «Почему так не сработало?»)
 console.log('K. autonomy-guard');
 try {
@@ -539,16 +539,18 @@ try {
     // the class names the skill too (judge round 2): a soft-zone block that named /end-chat-force would loop the agent between the guard and the gate
     return m ? (m[1].includes('/end-chat-force') && !m[1].includes('/end-chat-soft') ? 'block-force'
       : m[1].includes('/end-chat-soft') && !m[1].includes('/end-chat-force') ? 'block-close'
-      : /end-chat/.test(m[1]) ? 'block-mixed' : 'block-work') : 'pass';
+      : /end-chat/.test(m[1]) ? 'block-mixed' : m[1].includes('до логического среза') ? 'block-cut' : 'block-work') : 'pass';
   };
   check('no marker: the stop passes', stop(50), 'pass');
   prompt('работай автономно');
   check('«работай автономно» → a stop at 68 % is blocked: work on', stop(68), 'block-work');
   // 2026-10-31 21:26 the owner: «на 70 и 75 я просил лишь предупреждать, а не закрываться» — 76 % is still work.
-  // 2026-11-14 19:10 / 22:29 the owner: from 80 % finish the work and close softly, the force closure only from 92 %.
+  // KAIF 2.10: finish the current work at 80%, soft closure at 85%, and force closure at 92%.
   check('at 76 % the stop is blocked: work on (75 % only warns)', stop(76), 'block-work');
   check('at 79.9 % the stop is blocked: still work on', stop(79.9), 'block-work');
-  check('at 80.0 % the stop is blocked: finish and close softly', stop(80), 'block-close');
+  check('at 80.0 % the stop is blocked: finish the current work', stop(80), 'block-cut');
+  check('at 84.9 % the stop is blocked: only finish the current work', stop(84.9), 'block-cut');
+  check('at 85.0 % the stop is blocked: start soft closure', stop(85), 'block-close');
   check('at 86 % the stop is blocked: still the soft closure, not the force one', stop(86), 'block-close');
   check('at 91.9 % the stop is blocked: still the soft closure', stop(91.9), 'block-close');
   check('at 92.0 % the stop is blocked: close the chat by force', stop(92), 'block-force');
@@ -583,8 +585,14 @@ try {
     const r = spawnSync(process.execPath, [AG, '--state', st], { input: JSON.stringify({ hook_event_name: 'Stop', transcript_path: tp(76) }), encoding: 'utf8', env });
     return /закры|доде|сверн|мягк|end-chat/i.test(JSON.parse(r.stdout || '{}').reason || 'закры') ? 'closing word' : 'clean';
   })(), 'clean');
-  check('a turn that ran /end-chat-soft passes', stop(80, {}, [JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: 'end-chat-soft' } }] } })]), 'pass');
+  check('a turn that ran /end-chat-soft passes', stop(85, {}, [JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: 'end-chat-soft' } }] } })]), 'pass');
   check('…and the closure switched the mode off', stop(68), 'pass');
+  prompt('работай автономно');
+  check('an accepted slash-prefixed close releases the Stop guard', stop(85, {}, [
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'tu-k-slash', name: 'Skill', input: { skill: '/end-chat-soft' } }] } }),
+    JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'tu-k-slash', is_error: false, content: 'Launching skill: end-chat-soft' }] } }),
+  ]), 'pass');
+  check('…and the slash-prefixed close switched the mode off', stop(68), 'pass');
   prompt('работай сам, я занят');
   prompt('а почему так вышло?');
   check('a question mid-autonomy keeps the mode on', stop(60), 'block-work');

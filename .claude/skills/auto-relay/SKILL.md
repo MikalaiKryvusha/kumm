@@ -1,6 +1,6 @@
 ---
 name: auto-relay
-description: "A long autonomous task that does not fit in one chat: the agent works on its own, closes the chat by the project's own closure when the window fills (/end-chat-soft from 80 %, /end-chat-force from 92 %), and the hook opens a NEW VS Code chat that continues the work from STATUS.md. Use on «работай автономно с созданием новых чатов автоматически», «длинная автономная задача на много чатов», «/auto-relay <task>», «auto-relay», and ALWAYS when a message is «resume auto-relay continue» or starts with «auto-relay continue» (the previous chat's hook sent it). Trigger aliases (ru): «работай автономно с созданием новых чатов», «эстафета чатов», «автоэстафета»"
+description: "A long autonomous task that does not fit in one chat: the agent works on its own, closes the chat by the project's own closure when the window fills (/end-chat-soft from 85 %, /end-chat-force from 92 %), and the hook opens a NEW VS Code chat that continues the work from STATUS.md. Use on «работай автономно с созданием новых чатов автоматически», «длинная автономная задача на много чатов», «/auto-relay <task>», «auto-relay», and ALWAYS when a message is «resume auto-relay continue» or starts with «auto-relay continue» (the previous chat's hook sent it). Trigger aliases (ru): «работай автономно с созданием новых чатов», «эстафета чатов», «автоэстафета»"
 ---
 
 # /auto-relay — autonomous work that hops from chat to chat
@@ -34,8 +34,7 @@ Modes: `/auto-relay <task>` — start · «resume auto-relay continue» — the 
 - Do not stop for a question: write it into the run block, take the next step that does not depend on the answer. Everything rests on the owner →
   `node .claude/auto-relay/relay.mjs stop --reason "waiting for the owner: <what>"`, call him by voice (HOUSE_RULES rule 13), end with
   `<!-- autonomy-pause: <why> -->`.
-- The window: `context-budget` speaks at 70 / 75 % (warnings — work on), orders the soft closure from 80 %, the forced one from 92 %. There is no
-  other threshold.
+- Follow the Claude Code thresholds in `AGENT_GUIDE.md` and the notices from `context-budget`.
 
 ## Handover (the project's closure)
 

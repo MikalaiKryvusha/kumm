@@ -44,7 +44,7 @@ losing it. It is not code; it is *a process captured in files the agent reads*.
 
 | Field | Value |
 |------|----------|
-| **KAIF version** | 2.10-rc1 · updated from 2.9 on 2026-12-05 using the tagged bootstrap and a rehearsal receipt ([field report](reports/KAIF_UPDATES/KUMM_KAIF_2.10-rc1_UPDATE_REPORT.md)) |
+| **KAIF version** | 2.10 stable · updated from 2.10-rc1 using the tagged release and a rehearsal receipt ([field report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md)) |
 | **Injected** | 2026-08-15 |
 | **How the injection went** | Mechanically and without failures. `KAIF-LOADER.mjs` fetched the machinery from the origin release, both halves matched by sha256, the core deployed 8 root documents, 7 knowledge directories and 35 skills across five agent systems. One cognitive task of 9 items was left to the agent: study the project, fill the maps and placeholders, derive MASTER_PLAN from GOAL. |
 | **Sphere** | programming |
@@ -57,6 +57,12 @@ skill bodies and the agent's internal documents ship in English (`AGENT_GUIDE.md
 `STATUS.md`, `EXPERIENCE.md`, `MASTER_PLAN.md` and others). That is intentional — models read English more
 reliably. Since 2026-10-28 the owner's decision extends this to all documentation; only the chat stays in Russian:
 `[OWNER]` «ИИ агент продолжает общаться с владельцем на РУССКОМ в чате, но а своих документах рабочих ИИ агент пишет докуметацию проекта и KAIF на английском языке» · 2026-10-28.
+
+## What changed in 2.10 stable
+
+Codex stops automatic canon refresh at 75% of the current thread. It finishes the current work at 80%, begins the soft handover at 85%, expedites it at 90%, and uses the urgent handover at 95%. Codex carries outstanding tests and registered work-area checks in the handover. Claude Code uses the accepted 75%, 80%, 85% and 92% thresholds through KUMM's budget hook.
+
+The update applies compatible release rules and routes a conflict with local behavior to a single owner review. The handoff status check includes untracked files.
 
 ## What changed in 2.10-rc1 (2026-12-05)
 

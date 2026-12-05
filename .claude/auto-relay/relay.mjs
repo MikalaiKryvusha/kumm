@@ -2,7 +2,7 @@
 // auto-relay — a long autonomous run hops from chat to chat (Claude Code, VS Code extension, Windows 11). KUMM's local build of the KAIF
 // skill from the owner's guide `KAIF/ideas/auto_relay_windows_guide.md` (KAIF e34fd93, decision №160), the owner's task relayed by the KAIF
 // session 2026-11-17 11:02 («в KUMM мне УЖЕ нужен этот навык»). Three field changes against the guide, agreed with the KAIF session the same day:
-//   1. ONE window gauge — `.claude/hooks/context-budget.mjs` (soft closure from 80 %, forced from 92 %). The relay has no threshold of its own.
+//   1. The window gauge is `.claude/hooks/context-budget.mjs`. It owns the Claude Code thresholds.
 //   2. ONE handover — the project's own closure: `/end-chat-soft` writes STATUS.md «Where to continue», the farewell hook files the farewell
 //      (`tools/hooks/farewell-capture.mjs`). No HANDOVER.md: a second handover document is a pair to watch (DRY).
 //   3. ONE entry — the next chat gets «resume auto-relay continue»: the resume-word hook orders /resume in full, `relay-hook.mjs` orders

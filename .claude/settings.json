@@ -50,7 +50,8 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${CLAUDE_PROJECT_DIR}/.kaif/hooks/context-window.mjs"
+              "${CLAUDE_PROJECT_DIR}/.kaif/hooks/context-window.mjs",
+              "--observe-only"
             ],
             "timeout": 15
           }
@@ -131,7 +132,8 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${CLAUDE_PROJECT_DIR}/.kaif/hooks/context-window.mjs"
+              "${CLAUDE_PROJECT_DIR}/.kaif/hooks/context-window.mjs",
+              "--observe-only"
             ],
             "timeout": 15
           }
@@ -188,7 +190,8 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${CLAUDE_PROJECT_DIR}/.kaif/hooks/context-window.mjs"
+              "${CLAUDE_PROJECT_DIR}/.kaif/hooks/context-window.mjs",
+              "--observe-only"
             ],
             "timeout": 15
           }

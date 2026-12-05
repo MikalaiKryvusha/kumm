@@ -79,3 +79,4 @@ tools/hooks/.mod-reconciliation-read.stamp
 .kaif/context-window.json
 .kaif/codex-runtime/
 .kaif/kimi-voice.log
+.kaif/work-area-knowledge/

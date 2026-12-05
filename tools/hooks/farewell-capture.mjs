@@ -32,8 +32,9 @@ export const FAREWELL_FILE = 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md';
 // The mark counts only as the END of the message (judge 2026-11-17: a mark on any line let a code block that shows the convention, mid-chat, overwrite the
 // file), on its own line or after the last words («…До встречи. <!-- farewell -->»), and only in a chat that HAS an accepted closure (closedEver below).
 export const FAREWELL_MARK = /<!--\s*farewell\s*-->\s*$/;
-const CLOSURE_SKILL = /^(?:[\w-]+:)?end-chat-(?:soft|force)$/;
+const CLOSURE_SKILL = /^(?:[^\s:]+:)?end-chat-(?:soft|force)$/;
 const CLOSURE_COMMAND = /<command-name>\/?end-chat-(?:soft|force)<\/command-name>/;
+const isClosureSkill = (input) => CLOSURE_SKILL.test(String(input?.skill || input?.name || '').trim().replace(/^\/+/, '').split(/\s+/, 1)[0]);
 
 // → true when the whole transcript has an accepted closure (the Skill call's result not is_error, or the owner's /end-chat-… command) — the mark's licence.
 export function closedEver(lines) {
@@ -46,7 +47,7 @@ export function closedEver(lines) {
     if (rec.type === 'user' && !rec.isMeta && bs.some((b) => b && b.type === 'text' && CLOSURE_COMMAND.test(b.text || ''))) return true;
     for (const b of bs) {
       if (!b) continue;
-      if (rec.type === 'assistant' && b.type === 'tool_use' && b.name === 'Skill' && b.input && CLOSURE_SKILL.test(String(b.input.skill || '').trim())) pending.add(String(b.id));
+      if (rec.type === 'assistant' && b.type === 'tool_use' && b.name === 'Skill' && isClosureSkill(b.input)) pending.add(String(b.id));
       if (rec.type === 'user' && b.type === 'tool_result' && pending.has(String(b.tool_use_id)) && b.is_error !== true) return true;
     }
   }
@@ -77,7 +78,7 @@ export function readTurn(lines) {
   let start = 0;
   for (let i = recs.length - 1; i >= 0; i--) if (isOwnerPrompt(recs[i])) { start = i; break; }
   const turn = recs.slice(start);
-  // Отклонённый вызов навыка закрытия — не закрытие: ворота хука context-budget отказывают /end-chat-force ниже 92 % (и мягкому ниже 80 %), и такой
+  // Отклонённый вызов навыка закрытия — не закрытие: ворота хука context-budget отказывают /end-chat-force ниже 92 % (и мягкому ниже 85 %), и такой
   // отказ раньше выключал автономный режим и писал ложное прощание (судья 2026-11-14 22:4x, проверено фикстурой на 86 %). Закрытие навыком считается,
   // только пока его tool_result не пришёл с is_error. Отказ гасит ТОЛЬКО свой вызов: принятое раньше мягкое закрытие и отказанное потом срочное — это
   // закрытие (судья, раунд 2: иначе прощание терялось, а страж автономности гнал церемонию заново). Вызов без ответа (нет id) — считается.
@@ -102,7 +103,7 @@ export function readTurn(lines) {
     if (rec.type !== 'assistant') continue;
     for (const b of bs) {
       if (b.type === 'tool_use') {
-        if (b.name === 'Skill' && b.input && CLOSURE_SKILL.test(String(b.input.skill || '').trim())) pending.push(String(b.id || 'skill:' + (rec.uuid || '')));
+        if (b.name === 'Skill' && isClosureSkill(b.input)) pending.push(String(b.id || 'skill:' + (rec.uuid || '')));
         tail = [];
       } else if (b.type === 'text' && b.text && b.text.trim()) tail.push(b.text);
     }

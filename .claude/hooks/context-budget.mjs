@@ -3,7 +3,7 @@
 // На UserPromptSubmit и PreToolUse читает хвост транскрипта сессии (`transcript_path`), берёт `usage` последнего ответа
 // основной сессии (ответы субагентов, `isSidechain`, пропускает) и считает контекст =
 // input_tokens + cache_read_input_tokens + cache_creation_input_tokens. Доля от окна WINDOW:
-//   < PCT_WARN — молчит; ≥ PCT_WARN и ≥ PCT_CLOSE — ТОЛЬКО предупреждения «работай дальше» (слово владельца 2026-10-31 21:26);
+//   < PCT_WARN — молчит; ≥ PCT_WARN — предупреждает; ≥ PCT_CUT — просит довести начатое до среза;
 //   ≥ PCT_SOFT — «доделай текущую работу до среза и закрывай мягко» (/end-chat-soft целиком: судья, передача, коммит, пуш, прощание);
 //   ≥ PCT_FORCE — «срочно закрывай» (/end-chat-force), строка на КАЖДОМ вызове.
 // Шум: на PreToolUse строка уходит только при переходе в новую ступень по 5 % (память ступени — файл сессии в tmp);
@@ -18,12 +18,10 @@ import { join } from 'node:path';
 
 // Размер окна модели в токенах: 200 000 — стандартное окно, 1 000 000 — окно 1M. Переопределение — env CONTEXT_BUDGET_WINDOW.
 export const WINDOW = Number(process.env.CONTEXT_BUDGET_WINDOW) || 200_000;
-export const PCT_WARN = 70;
-export const PCT_CLOSE = 75;
-// С 80 % — доделать текущую работу до среза и запустить мягкое закрытие: при закрытии на 85 % места на его церемонии уже не было (2026-11-14 18:35
-// чат упёрся в 85 % и закрылся принудительно). Срочное закрытие — только с 92 %, не раньше. `[OWNER]` 2026-11-14 19:10 «на 80% начинай доделывать и
-// мягкое закрытие запускать» · 22:29 «быстрое закрытие только при 92%, не раньше» (KUMM PROJECT_HISTORY, запись 2026-11-14 22:3x).
-export const PCT_SOFT = 80;
+// Claude thresholds accepted with KAIF 2.10 (PROJECT_HISTORY, 2026-12-05 23:58).
+export const PCT_WARN = 75;
+export const PCT_CUT = 80;
+export const PCT_SOFT = 85;
 export const PCT_FORCE = 92;
 
 // Что агенту делать при закрытии — ритуалы KUMM (навыки закрытия в .claude/skills/end-chat-*).
@@ -37,7 +35,7 @@ const TAIL_BYTES = 4 * 1024 * 1024; // последний ответ модел�
 
 // Размер контекста по usage одного ответа. Мутант `noCache` — для самопроверки.
 export const contextOf = (u, noCache = false) =>
-  (u.input_tokens || 0) + (noCache ? 0 : u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+  (Number(u.input_tokens) || 0) + (noCache ? 0 : Number(u.cache_read_input_tokens) || 0) + (Number(u.cache_creation_input_tokens) || 0);
 
 // usage последнего ответа основной сессии из хвоста файла транскрипта.
 export function lastUsage(path, tailBytes = TAIL_BYTES) {
@@ -51,7 +49,8 @@ export function lastUsage(path, tailBytes = TAIL_BYTES) {
     for (let i = lines.length - 1; i >= 0; i--) {
       if (!lines[i].includes('"usage"')) continue;
       let o; try { o = JSON.parse(lines[i]); } catch { continue; }
-      if (o.type === 'assistant' && !o.isSidechain && o.message && o.message.usage) return o.message.usage;
+      const { usage, model } = o.message || {};
+      if (o.type === 'assistant' && !o.isSidechain && usage && model !== '<synthetic>' && contextOf(usage) > 0) return usage;
     }
     return null;
   } finally { closeSync(fd); }
@@ -72,9 +71,7 @@ export function message(tokens, pct) {
   // Просьба владельца в заполненном чате — не «новое»: её делают сейчас (`[OWNER]` 2026-10-30 «НЕТ, ТЫ СДЕЛАЕШЬ!!!», память owner-order-beats-budget-hint).
   if (pct >= PCT_SOFT) return `${head} ПОРА ЗАКРЫВАТЬ МЯГКО: доделай текущую работу до логического среза (проверено, закоммичено), `
     + `своего нового не начинай (просьбу владельца — делай сейчас); затем ${CLOSE_SOFT}. Срочное закрытие (/end-chat-force) — только с ${PCT_FORCE} %.`;
-  // 70 % и 75 % — ТОЛЬКО предупреждение, без слов закрытия даже о будущем пороге: `[OWNER]` «на 70 и 75 я просил лишь предупреждать, а не закрываться» ·
-  // «ты слишком рано закрываешься» · 2026-10-31 21:26 (агент свернулся на 70 %, прочитав «на 75 % пора закрывать»; KAIF bug 26).
-  if (pct >= PCT_CLOSE) return `${head} Предупреждение (второе): работай дальше в обычном темпе, держи STATUS.md свежим после каждого среза.`;
+  if (pct >= PCT_CUT) return `${head} Доведи текущую работу до логического среза и запиши результат в STATUS.md. Не бери новой тяжёлой задачи по своей инициативе. Просьбу владельца выполни сейчас.`;
   return `${head} Предупреждение: работай дальше в обычном темпе.`;
 }
 
@@ -83,7 +80,7 @@ export function decide(input, usage, state = {}) {
   if (!usage) return null;
   const tokens = contextOf(usage), pct = (tokens / WINDOW) * 100;
   if (pct < PCT_WARN) return null;
-  const step = Math.floor(pct / 5) * 5;
+  const step = [PCT_FORCE, PCT_SOFT, PCT_CUT, PCT_WARN].find(level => pct >= level);
   // На ≥ PCT_FORCE строка идёт на каждом вызове: срочный приказ не прячется за памятью ступени. Доля упала ниже запомненной ступени (было
   // автосжатие) — память не глушит новые ступени: после сжатия с 95 % до 20 % строки на 80 / 85 / 90 % молчали (судья, раунд 3).
   const prev = state.step || 0;
@@ -98,9 +95,10 @@ export function decide(input, usage, state = {}) {
 export function closeGate(input, usage) {
   if (input.hook_event_name !== 'PreToolUse' || input.tool_name !== 'Skill') return null;
   const ti = input.tool_input || {};
-  const m = /^end-chat-(force|soft)$/.exec(String(ti.skill || ''));
+  const [name, ...inlineArgs] = String(ti.skill || ti.name || '').trim().replace(/^\/+/, '').split(/\s+/);
+  const m = /^(?:[^\s:]+:)?end-chat-(force|soft)$/.exec(name);
   if (!m) return null;
-  if (/owner:\s*«[^»]+»/.test(String(ti.args || ''))) return null;
+  if (/owner:\s*[«"“][^»"”]+[»"”]/.test(`${ti.args || ''} ${inlineArgs.join(' ')}`)) return null;
   if (!usage) return null;                                    // нечем мерить — не мешаем
   const pct = (contextOf(usage) / WINDOW) * 100;
   const deny = (why) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason:
@@ -121,66 +119,75 @@ function selfCheck() {
     message: { usage: { input_tokens: 2, cache_read_input_tokens: Math.round(WINDOW * pct / 100) - 1002, cache_creation_input_tokens: 1000, output_tokens: 50 } } });
   const write = (name, rows) => { const p = join(dir, name); writeFileSync(p, rows.join('\n') + '\n'); return p; };
   const low = write('low.jsonl', [line({ type: 'user' }), asst(33)]);
-  const warn = write('warn.jsonl', [asst(33), line({ type: 'user' }), asst(72)]);
+  const warn = write('warn.jsonl', [asst(33), line({ type: 'user' }), asst(76)]);
   const close = write('close.jsonl', [asst(78)]);
-  const soft = write('soft.jsonl', [asst(82)]);
+  const soft = write('soft.jsonl', [asst(85)]);
   const mid = write('mid.jsonl', [asst(86)]);          // бывший порог срочного закрытия — теперь всё ещё мягкое
   const force = write('force.jsonl', [asst(93)]);
-  // Границы порогов — ровно на них и на десятую ниже: мутанты PCT_FORCE 90 и PCT_SOFT 81 проходили прежние кейсы (судья 2026-11-14)
+  const b749 = write('b749.jsonl', [asst(74.9)]), b750 = write('b750.jsonl', [asst(75)]);
   const b799 = write('b799.jsonl', [asst(79.9)]), b800 = write('b800.jsonl', [asst(80)]);
+  const b849 = write('b849.jsonl', [asst(84.9)]), b850 = write('b850.jsonl', [asst(85)]);
   const b919 = write('b919.jsonl', [asst(91.9)]), b920 = write('b920.jsonl', [asst(92)]), b9196 = write('b9196.jsonl', [asst(91.96)]);
   const gate = (skill, p) => closeGate({ hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill } }, lastUsage(p));
   const side = write('side.jsonl', [asst(33), asst(95, { isSidechain: true })]);
+  const synthetic = write('synthetic.jsonl', [asst(92), line({ type: 'assistant', message: { model: '<synthetic>', usage: { input_tokens: 0 } } })]);
+  const zeroUsage = write('zero.jsonl', [line({ type: 'assistant', message: { usage: { input_tokens: 0, output_tokens: 5 } } })]);
   const pad = 'x'.repeat(200);
   const big = write('big.jsonl', [asst(95), ...Array.from({ length: 30000 }, () => line({ type: 'user', pad })), asst(10)]);
   const pctOf = (p, tail) => contextOf(lastUsage(p, tail)) / WINDOW * 100;
   const U = { hook_event_name: 'UserPromptSubmit' }, P = { hook_event_name: 'PreToolUse' };
   const cases = [
     ['33 % молчит', decide(U, lastUsage(low)) === null],
-    // 2026-10-31 21:26 — слово владельца: на 70 и 75 % только предупреждать; эти два случая раньше требовали «закрывай» на 75 %
-    // Ни одного слова закрытия в предупреждении — и о будущем пороге тоже (KAIF bug 26: «на 75 % пора закрывать» на 70 % свернуло агента)
-    // «срез» запрещать нельзя: «держи STATUS.md свежим после каждого среза» — одобренное владельцем предупреждение 2026-10-31
-    ['72 % предупреждение: работай дальше, без слов закрытия', /работай дальше/.test(decide(U, lastUsage(warn))?.text || '')
+    ['74.9 % молчит', decide(U, lastUsage(b749)) === null],
+    ['75.0 % предупреждение: работай дальше, без слов закрытия', /работай дальше/.test(decide(U, lastUsage(b750))?.text || '')
       && !/закры|доде|довод|заверш|сверн|свора|прощ|мягк|end-chat/i.test(decide(U, lastUsage(warn))?.text || '')],
     ['78 % предупреждение, без слов закрытия', /работай дальше/.test(decide(U, lastUsage(close))?.text || '')
       && !/закры|доде|довод|заверш|сверн|свора|прощ|мягк|end-chat/i.test(decide(U, lastUsage(close))?.text || '')],
     ['93 %: просьба владельца делается и при срочном', /просьбу владельца — сделай коротко, сейчас/.test(decide(U, lastUsage(force))?.text || '')],
-    ['79.9 % — ещё предупреждение', !/ПОРА ЗАКРЫВАТЬ/.test(decide(U, lastUsage(b799))?.text || '')],
-    ['80.0 % — мягкое закрытие', /ПОРА ЗАКРЫВАТЬ МЯГКО/.test(decide(U, lastUsage(b800))?.text || '')],
+    ['79.9 % — ещё предупреждение', /работай дальше/.test(decide(U, lastUsage(b799))?.text || '')],
+    ['80.0 % — довести работу до среза', /Доведи текущую работу/.test(decide(U, lastUsage(b800))?.text || '')],
+    ['84.9 % — довести работу до среза, навыка закрытия нет', /Доведи текущую работу/.test(decide(U, lastUsage(b849))?.text || '')
+      && !/end-chat/.test(decide(U, lastUsage(b849))?.text || '')],
+    ['85.0 % — мягкое закрытие', /ПОРА ЗАКРЫВАТЬ МЯГКО/.test(decide(U, lastUsage(b850))?.text || '')],
     ['91.9 % — ещё мягкое', !/СРОЧНО/.test(decide(U, lastUsage(b919))?.text || '') && /МЯГКО/.test(decide(U, lastUsage(b919))?.text || '')],
     ['92.0 % — срочное', /СРОЧНО ЗАКРЫВАЙ ЧАТ/.test(decide(U, lastUsage(b920))?.text || '')],
     ['91.96 % показывается как 91.9, не 92.0', /= 91\.9 %/.test(decide(U, lastUsage(b9196))?.text || '')
       && /окно 91\.9 %/.test(gate('end-chat-force', b9196)?.hookSpecificOutput?.permissionDecisionReason || '')],
     ['мягкое: просьба владельца делается сейчас', /просьбу владельца — делай сейчас/.test(decide(U, lastUsage(soft))?.text || '')],
-    ['гейт: мягкое на 79.9 % запрещено, на 80.0 % разрешено', gate('end-chat-soft', b799) !== null && gate('end-chat-soft', b800) === null],
+    ['гейт: мягкое на 84.9 % запрещено, на 85.0 % разрешено', gate('end-chat-soft', b849) !== null && gate('end-chat-soft', b850) === null],
     ['гейт: срочное на 91.9 % запрещено, на 92.0 % разрешено', gate('end-chat-force', b919) !== null && gate('end-chat-force', b920) === null],
+    ['гейт: /end-chat-soft и имя с префиксом проверяются как обычный вызов', gate('/end-chat-soft', b849) !== null
+      && gate('prefix:end-chat-force', b919) !== null],
+    ['PreToolUse: 90 % остаётся мягкой ступенью без нового уведомления', decide(P, { input_tokens: WINDOW * 0.9 }, { step: 85 }) === null],
     ['PreToolUse: 86 % в той же ступени 85 молчит', decide(P, lastUsage(mid), { step: 85 }) === null],
     // после автосжатия доля падает ниже памяти ступени — новые ступени снова говорят (судья, раунд 3: с памятью 95 молчали 80 / 85 / 90 %)
-    ['PreToolUse: после сжатия (память 95) 82 % говорит', /МЯГКО/.test(decide(P, lastUsage(soft), { step: 95 })?.text || '')
-      && decide(P, lastUsage(soft), { step: 95 })?.step === 80],
+    ['PreToolUse: после сжатия (память 95) 85 % говорит', /МЯГКО/.test(decide(P, lastUsage(soft), { step: 95 })?.text || '')
+      && decide(P, lastUsage(soft), { step: 95 })?.step === 85],
     ['78 % — ещё не срочно', !/СРОЧНО/.test(decide(U, lastUsage(close))?.text || '')],
-    // 2026-11-14 19:10 / 22:29 — слово владельца: с 80 % доделать работу и мягкое закрытие, срочное — только с 92 %
-    ['82 % мягкое закрытие: доделай и /end-chat-soft', /ПОРА ЗАКРЫВАТЬ МЯГКО/.test(decide(U, lastUsage(soft))?.text || '')
+    ['85 % мягкое закрытие: доделай и /end-chat-soft', /ПОРА ЗАКРЫВАТЬ МЯГКО/.test(decide(U, lastUsage(soft))?.text || '')
       && /доделай/.test(decide(U, lastUsage(soft))?.text || '') && /end-chat-soft/.test(decide(U, lastUsage(soft))?.text || '')],
-    ['82 % — не срочно', !/СРОЧНО/.test(decide(U, lastUsage(soft))?.text || '')],
+    ['85 % — не срочно', !/СРОЧНО/.test(decide(U, lastUsage(soft))?.text || '')],
     ['86 % — всё ещё мягкое, не срочное', /ПОРА ЗАКРЫВАТЬ МЯГКО/.test(decide(U, lastUsage(mid))?.text || '')
       && !/СРОЧНО/.test(decide(U, lastUsage(mid))?.text || '')],
     ['86 % на PreToolUse: новая ступень говорит', decide(P, lastUsage(mid), { step: 80 })?.step === 85],
     ['93 % срочный приказ', /СРОЧНО ЗАКРЫВАЙ ЧАТ/.test(decide(U, lastUsage(force))?.text || '')],
     ['93 % на PreToolUse говорит и в той же ступени', /СРОЧНО/.test(decide(P, lastUsage(force), { step: 90 })?.text || '')],
-    ['последний ответ, а не первый', Math.round(pctOf(warn)) === 72],
+    ['последний ответ, а не первый', Math.round(pctOf(warn)) === 76],
     ['субагент пропущен', Math.round(pctOf(side)) === 33],
+    ['нулевая синтетическая строка не скрывает достигнутые 92 %', /СРОЧНО/.test(decide(U, lastUsage(synthetic))?.text || '')
+      && gate('end-chat-force', synthetic) === null],
+    ['нулевой расход не считается замером', lastUsage(zeroUsage) === null],
     ['хвост большого файла: последний ответ', Math.round(pctOf(big, 64 * 1024)) === 10],
     ['PreToolUse: та же ступень молчит', decide(P, lastUsage(close), { step: 75 }) === null],
-    ['PreToolUse: новая ступень говорит', decide(P, lastUsage(close), { step: 70 })?.step === 75],
+    ['PreToolUse: новая ступень говорит', decide(P, lastUsage(b800), { step: 75 })?.step === 80],
     ['UserPromptSubmit: говорит всегда', decide(U, lastUsage(close), { step: 75 }) !== null],
     ['нет usage — молчит', decide(U, null) === null],
     ['мутант без cache_read краснеет', contextOf(lastUsage(close), true) / WINDOW * 100 < PCT_WARN],
     // 2026-11-01 23:43 — слово владельца: «ты опять слишком рано чат закрыл, 28% еще свободно окна» · «И ХУК ИСПРАВЬ» (я вызвал /end-chat-force на 68 %)
-    ['закрытие на 72 % без слова владельца запрещено', typeof closeGate === 'function'
+    ['закрытие на 76 % без слова владельца запрещено', typeof closeGate === 'function'
       && closeGate({ hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill: 'end-chat-force' } }, lastUsage(warn)) !== null],
     ['мягкое закрытие на 78 % запрещено', closeGate({ hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill: 'end-chat-soft' } }, lastUsage(close)) !== null],
-    ['мягкое закрытие на 82 % разрешено', closeGate({ hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill: 'end-chat-soft' } }, lastUsage(soft)) === null],
+    ['мягкое закрытие на 85 % разрешено', closeGate({ hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill: 'end-chat-soft' } }, lastUsage(soft)) === null],
     ['срочное закрытие на 86 % запрещено — только с 92 %', /end-chat-soft/.test(closeGate({ hook_event_name: 'PreToolUse', tool_name: 'Skill',
       tool_input: { skill: 'end-chat-force' } }, lastUsage(mid))?.hookSpecificOutput?.permissionDecisionReason || '')],
     ['срочное закрытие на 93 % разрешено', closeGate({ hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill: 'end-chat-force' } }, lastUsage(force)) === null],
