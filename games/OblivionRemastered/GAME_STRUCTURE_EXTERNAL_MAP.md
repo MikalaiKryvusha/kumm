@@ -1,0 +1,49 @@
+# Oblivion Remastered — External Structure Map
+
+> **Created:** 2026-12-07
+> **Parent:** KUMM game dossier; paired with GAME_ARCHITECTURE_INTERNAL_MAP.md
+> **Status:** Initial tree and official plugin list observed; new loader stack and game launch are not yet verified.
+> **Outbound:** —
+
+This map names where files and runtime evidence live. The actual owner-local root is kept out of this public map; use <game root> for the directory that contains OblivionRemastered.exe.
+
+## 1. Game root
+
+- <game root>/OblivionRemastered.exe — game launcher.
+- <game root>/MagicLoader/ — MagicLoader.exe and libraries; installed in phase 1.
+- <game root>/Engine/ — Unreal Engine binaries and runtime files.
+- <game root>/OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe — UE5 shipping executable.
+- <game root>/OblivionRemastered/Binaries/Win64/ue4ss/ — UE4SS runtime, Mods, and UE4SS.log.
+- <game root>/OblivionRemastered/Binaries/Win64/OBSE/ — OBSE64 plugins and Address Library.
+- <game root>/OblivionRemastered/Content/Paks/~mods/ — user-installed text and texture paks.
+- <game root>/OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/ and ~mods/ÿÿÿÿ_MagicLoader/ — MagicLoader 2.9b output (MagicLoader_P.* and the string-table pak ML_LocRes_P.pak), observed 2026-12-07.
+- <game root>/OblivionRemastered/Content/Dev/ObvData/Data/ — official and mod .esm/.esp files, Plugins.txt, and MagicLoader configs.
+- The same Data folder contains Oblivion - Voices1.bsa, Oblivion - Voices2.bsa, and DLCShiveringIsles - Voices.bsa. Preserve these before any voice replacement.
+
+Plugins.txt line `AltarESPLocal.esp`: the game's own list carries it, but this copy has no such file in Data. The UORP-RU guide lists it «[Если у вас есть этот файл, он есть не у всех]», and Wrye Bash drops the line for a missing file; since 2026-12-08 01:58 the line is gone (the backup `Plugins.txt.before-wryebash` still has it). Wrye Bash 315 also asks «Активировать Bashed Patch, 0.esp?» on close; answer Да, or the patch stays out of Plugins.txt.
+
+Observed before phase 1: the official Deluxe plugin files and Plugins.txt exist; Plugins.txt contains only official game entries. No ue4ss, OBSE, MagicLoader, or Paks/~mods folders are present yet.
+
+## 2. Player data and logs
+
+| Location | Contents | Handling |
+|---|---|---|
+| Documents/My Games/Oblivion Remastered/Saved/SaveGames | game saves | Preserve existing saves; do not clean them as part of this phase. |
+| Documents/My Games/Oblivion Remastered/Saved/Config/Windows/GameUserSettings.ini | game settings | The current file has no language setting; choose Russian in the game menu as the translator instructs. |
+| OblivionRemastered/Binaries/Win64/ue4ss/UE4SS.log | UE4SS initialization and mod log | Read after launch; no gameplay mods are planned in phase 1. |
+| Documents/My Games/Oblivion Remastered/OBSE/Logs/obse64_loader.txt | OBSE64 loader log (from its readme and strings) | A missing fresh log after a launch means the loader died before logging: read Defender event 1123 (Controlled Folder Access), EXPERIENCE EXP-0632. |
+| MagicLoader/Log.txt | stays empty for `mlcli.exe`; the CLI prints its log to stdout | Capture mlcli output; `mlcli.exe --help` does not print help, it cooks. |
+
+## 3. Installed package sources
+
+| Package | Destination |
+|---|---|
+| UE4SS for Oblivion Remastered | OblivionRemastered/Binaries/Win64/ue4ss/ |
+| OBSE64 and Address Library | OblivionRemastered/Binaries/Win64/ and its OBSE/Plugins/ folder |
+| Unofficial Oblivion Remastered Patch and its Deluxe/Russian plugins | OblivionRemastered/Content/Dev/ObvData/Data/ and Plugins.txt |
+| Segnetofaza Russian text and textures | OblivionRemastered/Content/Paks/~mods/ |
+| Voice package | original voice archives in OblivionRemastered/Content/Dev/ObvData/Data/; preserve the original three BSA files before replacement |
+| OblivionPerfFix 2.0.0 benchmark kit (KUMM `.work/perffix_bench_2.0.0/`, ignored) | installs `Binaries/Win64/version.dll` + `OblivionPerfFix.ini`; while its own games run it swaps our UE4SS for its 4.0.0 (`dwmapi.dll.pre-ue4ss`, `ue4ss.pre-oblvbench`) and puts ours back; reports under its `captures\bench\`. This copy needs `OBLIVION_GAME_DIR` + a direct launch (upstream PR #69); our scenario copy hovers 30 s before the flight (`settle` 30) |
+| Shimon Mood comparison archive | owner's Oblivion download staging folder; it remains separate from the installed voice package |
+
+The outer game path contains additional owner files that are not part of this map. Do not copy or clean them as part of mod installation.

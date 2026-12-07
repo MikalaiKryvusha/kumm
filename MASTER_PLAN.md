@@ -110,7 +110,11 @@ backlog for when there is no game work. Svarog's Dream and Mafia II are paused (
   in a research doc, so the third game is cheaper than the second.
 - **Status:** 🟢 proven — on Conan Exiles Enhanced, with no engine change (slug from the manifest, `game_id` from the
   page; STATUS); Medieval Dynasty became the third game the same way (EXP: the game is recognised by its `gameExe`).
-  Oblivion Remastered stays prepared (manifest of 168 mods) and parked until its patch.
+  Oblivion Remastered is no longer parked: on 2026-12-07 its Russian base (loaders, UORP, Russian text) was installed by
+  hand and benchmarked with the perf fix (plan 63). `[OWNER]` 2026-12-08 01:16: «в будущем буем делать сборку Krinik
+  Oblivion, по аналогии с Конаном» — the next Oblivion stage is a Krinik Oblivion build shaped like the Conan one, on top of
+  that base. The old manifest (171 mods, 138 played in June 2025) lives in the private pack repo; on 2026-12-08 their current
+  versions were downloaded anew from Nexus (the archive library had been removed).
 
 ### Phase 3 — compatibility, the part that hurts 🔲
 - **Goal of the phase:** the engine tells the owner *before* deploying which two mods will fight, and

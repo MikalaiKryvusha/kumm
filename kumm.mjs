@@ -509,7 +509,15 @@ async function library() {
   // resolve, а не join: библиотека скачанного может лежать вне сборки, и тогда
   // "library" в манифесте - абсолютный путь.
   const modsDir = path.resolve(ROOT, manifest.library || 'mods')
-  const files = (await readdir(modsDir, { withFileTypes: true }))
+  // Нет папки библиотеки (её убрали или сборку восстанавливают с нуля) - это пустая
+  // библиотека: check покажет все моды отсутствующими, update скачает их все.
+  let entries = []
+  try { entries = await readdir(modsDir, { withFileTypes: true }) }
+  catch (e) {
+    if (e.code !== 'ENOENT') throw e
+    console.log(`  библиотеки ${modsDir} нет - считаю её пустой`)
+  }
+  const files = entries
     .filter(d => d.isFile())
     .map(d => ({ file: d.name, ...(parseArchive(d.name) || {}) }))
     .filter(x => x.modId)

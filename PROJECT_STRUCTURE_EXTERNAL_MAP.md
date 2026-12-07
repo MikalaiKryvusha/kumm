@@ -18,7 +18,7 @@ private collection, lives in its own folder with its own git, and is reached thr
 
 ```
 D:\work\ai_sandbox\KUMM/          # the engine repo — shipped, public
-├── kumm.mjs                      # Nexus half: CLI, CDP client, version check, downloader (637 lines)
+├── kumm.mjs                      # Nexus half: CLI, CDP client, version check, downloader (801 lines; since 2026-12-08 a missing library folder counts as an empty library, so `update` re-downloads a whole pack from its manifest)
 ├── Deploy-ModPack.ps1            # game half: unpack, deploy into game folders, verify (1003 lines)
 ├── package.json                   # npm bin "kumm"; node>=22; kaif:* handles
 ├── test-parse-archive.mjs · test-archive-roundtrip.mjs · test-pick-card.mjs   # regression of the pure core (reading archive names; write→read round trip; variant pick + upload-date compare) — run with node, exit 0 = green
@@ -36,6 +36,9 @@ D:\work\ai_sandbox\KUMM/          # the engine repo — shipped, public
 ├── tools/                         # project-own tools: farewell-replay.mjs (replays a real chat transcript through the farewell hook stop by stop — bug 103, 2026-11-17), nexus-desc.mjs (a Nexus mod page's description over CDP: open · read · write · save with a stored-text proof · verify · close; 2026-11-16), scrub-identity.mjs + check-claim-before-evidence.mjs (both run by hooks/pre-commit), hooks/*.mjs (Claude Code hooks: no-backslash-heredoc, stamp-gate, style-gate, testcase-gate, voice-reminder, no-permission-question, farewell-capture — the closing message into FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md (git-ignored, read by /resume Step 0), knowledge-hook — the memory hook (since 2026-10-30 also a LOCK: work on a mod waits until its notes games/<Game>/mods/<Mod>.md are read; a study must be written there before Stop), test-after-code — the testing hook from Unliminium: a code edit is a debt until a run of its kind, autonomy-guard — «работай автономно» holds through the current cut and closure, scratch-sweep — SessionStart: scratchpads of sessions idle 24 h are removed file by file, guide-no-raw-voice — PreToolUse + pre-commit: the rulebook (AGENT_GUIDE, HOUSE_RULES, CLAUDE.md) carries no Russian text and no quote under [OWNER], KAIF #196; ru-reply-check — Stop: the turn's Russian text by the owner's stylometric core §8, genre reply, logged to .work/ru-reply-log.jsonl, plan 58; ru-build-text-check — PostToolUse: the build's player text by dash_lint and §8, and since 2026-11-18 the owner's Russian documents (interviews, homeworks, voice, *_ru.md, the core's russian_norms) by genre; contour-page-lock — PreToolUse: no edit of an interview or homework while its contour page holds the lock, 2026-11-18), kaif-update-*.mjs
 ├── krinik-stylometry/             # git-ignored clone of the owner's private stylometric core (MikalaiKryvusha/krinik-stylometry): .kaif/kaif.json voicePortrait points here; edits committed in its own repo (plan 58)
 ├── games/                         # per-game dossiers; games/<Game>/mods/<Mod>.md — one notes file per mod of a build (2026-10-30)
+│   └── OblivionRemastered/        # first local baseline phase, 2026-12-07
+│       ├── GAME_STRUCTURE_EXTERNAL_MAP.md
+│       └── GAME_ARCHITECTURE_INTERNAL_MAP.md
 ├── .kaif/                         # framework core: kaif.json, kaif-core.mjs, spheres/, tools/ (10 lints + contour/), hooks/
 ├── .kaif/skills-canonical/         # canonical KAIF skills
 ├── .claude/skills/ .agents/skills/ .grok/skills/ .cline/skills/ .roo/  # five agent systems with generated KAIF skill mirrors

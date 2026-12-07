@@ -68,10 +68,14 @@
 > работаем дат сборкой конана» · «она 1_ должна работать стабильно 2_ моды не должны конфликтовать, должны быть рабочими 3_ не должно быть
 > явных просадок производительности из-за модов» · 2026-10-26. Work order — "Where to continue", item 0.
 >
+> **2026-12-07 — owner-directed side phase:** prepare a playable Russian Oblivion Remastered base for later modding and a stock benchmark. Install manually with no mod manager; include loaders, script extensions, community patches, and Russian localization. Verify a new game reaches controllable gameplay. Gameplay/UI/visual mods, the performance fix and benchmark runs stay in later phases. Plan 63/64, recon 63, game maps: `games/OblivionRemastered/`.
+> A first Shimon archive download was corrupt and failed 7-Zip verification; automatic review blocked deleting that file in the owner's download folder. It is not to be used. A clean copy is being downloaded under a separate name.
+>
 >
 > The move to 3.1.0 (done; the build runs on 3.1.1) and the 2026-11-18 progress pointer — chronicle, entry «2026-11-20 11:0x — STATUS bonsai trim, part 3».
-> The paused games (Svarog's Dream, Medieval Dynasty, Mafia II, Conan 2.2.3, Oblivion Remastered parked until its patch, Cyberpunk 2077 with no game
+> The paused games (Svarog's Dream, Medieval Dynasty, Mafia II, Conan 2.2.3, Cyberpunk 2077 with no game
 > installed) — their return pointers moved verbatim to the chronicle, entry «2026-11-20 12:2x — STATUS bonsai trim, part 4».
+> The old Oblivion pause is superseded by the owner-directed base phase above; the engine's Oblivion adoption remains separate future work.
 
 The engine works and the owner uses it daily for Palworld. It checks its pure core (the first test since 2026-09-08, four since 2026-10-14):
 `node test-parse-archive.mjs`, `test-archive-roundtrip.mjs`, `test-pick-card.mjs`, `test-help-commands.mjs` (exit 0 = green), and the game
@@ -82,7 +86,7 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 |-------|--------|--------------|
 | Phase 0 — the two halves | ✅ done | v0.1.0 in daily use |
 | Phase 1 — trustworthy unattended | 🟡 in progress | 2026-10-14: four regression tests of the pure core + launch guard + fixture stand; 2026-10-15: the stand deploys and runs `-Verify` (20 checks, bug 46 DONE); Engine.ini runtime-cvar warning — first slice 2026-10-30 |
-| Phase 2 — the second game | 🟢 **proven on Conan** | the engine took Conan Exiles Enhanced **without a single edit**: slug `conanexilesenhanced` from the manifest, `game_id` from the page. Oblivion Remastered stays prepared (manifest of 168 mods), waits for its patch |
+| Phase 2 — the second game | 🟢 **proven on Conan** | the engine took Conan Exiles Enhanced **without a single edit**: slug `conanexilesenhanced` from the manifest, `game_id` from the page. Oblivion Remastered's old 168-entry manifest remains an inventory; the owner-directed manual base is tracked separately in plan 63/64. |
 | Phase 3 — compatibility | 🔲 todo | the conflict source is found: `UnrealPak -List` from the Dev Kit reads any Oodle pak (`researches/conan-devkit/`); the work — phase 3 of epic `plans/06` |
 | Phase 4 — optimization presets | 🔲 todo | |
 
@@ -127,67 +131,19 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **Next chat, 2026-12-06.** Continue the Svarog's Dream build as requested. Use items 1–3 below, starting with the second code review and bug 126's live sailing warning.
-> The 52 owner files from the KAIF RC1 session are in local stash `ad8a54a0`.
+> **NEXT CHAT — the Krinik Oblivion build continues (soft closure 2026-12-08 02:2x at 85 % of the context).** This chat's chronicle: `PROJECT_HISTORY.md` entry «2026-12-07/08 — Oblivion Remastered…». State:
+> - The game (owner-local root, see `games/OblivionRemastered/INSTALL_HISTORY.md` + `_ru`): Russian base (MagicLoader 2.9b, OBSE64 0.2.2, UE4SS 3.0.1.a, UORP 1.0.9 + Deluxe + RU, Segnetofaza text, SynthVoiceRu + All Original Voices — owner: «озвучка норм»), OblivionPerfFix 2.0.0, Krinik batches 1–6 (~40 mods). Shortcut → `launch_obse_hidden.vbs` → `obse64_loader.exe`, no console. Every installed file: `_rollback/2026-12-07_phase1/installed_files.txt`; `rollback.ps1` (dry run, `-Apply`).
+> - Plugins.txt = the original minus the absent `AltarESPLocal.esp` + 21 plugins + `Bashed Patch, 0.esp` last (rebuilt 02:21, 1.98 MB; merges declined — UORP-RU must stay active for MagicLoader). Wrye Bash 315 portable: `D:/work/ai_sandbox/_tools/wrye-bash-315` (`-o <game root>`; driven by mouse, EXP-0634).
+> - Owner verdicts: enemy health bars, third-person camera — OK; Alternative Sprint, Shimon voice, Rebalanced Movement — rejected; DeleteSpells removed 02:23 (OBSE: «incompatible with current version of the game»).
 >
-> **FIRST in the next chat (2026-12-05 ≈15:1x, the chat of 14:12 closed at 80 % of the context):**
-> 1. **Svarog quick wins — done and tested by the agent in the game** (the owner 14:14: «работай и тестируй автономно … стабильная сборка сварога, в которой
->    исправлены квик-вин баги»): bugs 119 (231 quest steps), 120 (+18 property lines), 121–125, 148, 151 (also saved records), 152, 154 → DONE; SvarogsDream
->    `5aa447e`, installed in the game; report `testcases/reports/2026-12-05_svarog-quickwins.md` (C1–C10, R1–R6, N1–N3). **Owed:** review round 2 on
->    `HoursPlural.cs`, the `ShowLog` postfix of `Epitaph.cs` and the step parity check of `quests_xunity.py`; **126** stays open — the map's sailing warning
->    («займёт N часов») not walked live (the sellsword popup passed); the reviewer's cosmetic notes: unequal gaps between the curse plates, «?» discs outside
->    the inventory not re-shot.
-> 2. **Never call XUnity's `ReloadTranslations`** (Alt+R): it rewrites the machine dictionary and the next deploy loses `zz_spells.txt` lines (EXP-0627; restored
->    from its `.bak` 15:00, 8040 lines). Restart the game after a dictionary deploy.
-> 3. Next Svarog quick-ish items: the date plate of «События» (a twin of 151, the game's prefab), the fishing quality labels «Excellent (5)» / «Legendary (7)»
->    untranslated (seen in code), the partly-quick 138 and 142 (`bugs/svarog/README.md`).
->    All Svarog bugs and ideas live in `bugs/svarog/` and `ideas/svarog/`.
-> 3. Far Cry 3: the owner set 5760×3240 fullscreen himself after the 4096 mode removal (his profile — not touched); DSR now runs at up to 144 Hz; the owner
->    then picked DSR 1.78x DL (5120×2880). Vivisector tried at 5120×2880 and returned to 3840×2160 (the owner: «игра старая, ей бессмыслено такое разрешение»).
-> 4. Space Rangers HD (`D:\Games\Space Rangers HD A War Apart`): the owner — the whole interface is tiny at 4K (pixel-sized UI). Offered: 1920×1080 fullscreen +
->    integer 2× scaling (NVIDIA integer scaling or a Lossless Scaling Integer profile, as for Dungeon Siege II); waits for his pick of the way. He plays at 768
->    lines today (2160 / 768 = 2.81 — a blurred non-integer scale); 1280×720 gives exactly ×3 with the UI near its 768 size.
+> **First steps:**
+> 1. Verified 02:25 in the owner's launch: UE4SS started `AAA_EOBHookPad` first, then all 10 Lua mods from `mods.txt` (the `enabled.txt` pass alone starts none here); Mainspring: 6 started, 0 failed. Ask the owner what he saw in play; read OBSE `obse64.txt` (NLTagRemover, uncappers, FasterSleepWait).
+> 2. Not active yet: Even Longer Arrow Duration (needs a Game Settings Loader — po3 OBSE plugin or UE4SS 833) and Respawning Varla's `SyncMap` ini (needs UE4SS TesSyncMapInjector 1272), both in the June 2025 list. White Ayleid Ruins 3985 and GreenerGrass 2279 are ordered: check `_downloads/batch6_qol2`, install. After any plugin change rebuild the Bashed Patch.
+> 3. Resource HUD 5804 stays off (its own check wants the Steam 19115871 exe): `[OWNER]` «мод нужно править, чтобы заработал у нас … но это потом» — a later task on the mod's DLL, never the exe.
+> 4. doordom's Quick Loot Ledger (MSPR): the owner sends its link; Read Books is not wanted.
+> 5. Open: the world-map side-by-side frames (Gold 1C vs Segnetofaza), the colour-grading A/B without ReShade (Lumen Remastered 1129 / Shadows Reworked 1962 / `ShowFlag.ColorGrading 0`), Spell Light Dynamic Shadows 5758, Russian translations per mod (Nexus Translations block), the rest of the June 2025 list (`_downloads/krinik_pack_2025/README.md`; balance mods need a conflict study), KUMM bug 119, the perf-fix author's answers on PR #69 / issue #70. Plan: `plans/63_EPIC_oblivion_russian_base_and_bench.md` (phase 5).
 >
-> **2026-12-05 — the owner's Svarog batch of 2026-11-30 is filed:** bugs 119–164 in `bugs/svarog/` (46 tickets, each with a code recon of the cause; index and
-> the 12 quick wins in `bugs/svarog/README.md`; HOUSE_RULES 45). Not fixed yet — Svarog stays paused until the owner names its order. The owner's JPGs are
-> still in `bugs/svarog/` untracked (their WebP copies and his file names are committed; the auto-mode refused their deletion — his word decides).
-
-> The block «CHAT CLOSED 2026-11-23 ≈16:3x» (the final 0.9.1 published, launcher 1.1.2, the test-copy run) — chronicle, entry «2026-12-05 14:1x — STATUS bonsai trim, part 24»; its open items stand in the FIRST list below.
->
-> **FIRST in the next chat:**
-> 1. The 1.0.0 work (`MASTER_PLAN.md`, plan 62's «1.0.0» verdicts): the retest sweep by the player's path — #21 the real waystone travel, #23 the wider hunt,
->    the «fixed, not retested» row (#3 #22 #29 #31 #32 #34 #36 #38 #39 #40); #43 the plaque's first open — judged by the owner's eye or a 60 fps capture of the
->    first open, never by the log spans (EXP-0621); the known issues of 0.9.1 (the notes' list). Plan 1.0.0 by `/plan-epic` when the owner names its scope.
-> 2. With the owner: Nexus for 0.9.1 (only by his word; issue #17, the page's e-mail as raw BBCode, is fixed first — `build_nexus_description.py` lines 177, 183,
->    `tools/nexus-desc.mjs`); the `critical` label of #30.
-> 3. The working game `D:/Games/Conan Exiles 3.1.1` holds the dev deploy of 0.9.1; the test copy `KUMM/.work/rc1_install/Conan_311` is the clean 3.1.1 plus the
->    bundle folders RC3, RC4 and 0.9.1 (no build installed); `KUMM/.work/rc5/` holds this chat's scripts and logs — remove by
->    `node D:/work/ai_sandbox/ConanExiles/_config/rm-tree.mjs D:/work/ai_sandbox/KUMM/.work/rc5` once the 1.0.0 work no longer reads them.
->
-> The block «CHAT CLOSED 2026-11-23 ≈13:3x» (the RC5 triage and fixes, its FIRST list) — chronicle, entry «2026-11-23 16:3x — STATUS bonsai trim, part 23»; its open items are carried in the block above (the retest sweep, the `critical` label of #30).
->
-> The block «THE CHAT OF 18:55 (2026-11-22)» — chronicle, entry «2026-11-22 23:1x — STATUS bonsai trim, part 19»; its open items are carried in the RC4 block above.
->
-> The blocks «THE CHAT OF 15:18 (2026-11-22) — the RC4 scope, part 1» and «CHAT CLOSED 2026-11-22 ≈15:1x» — chronicle, entry «2026-11-22 21:1x — STATUS bonsai trim, part 17»; their open items are carried in the 18:55 block above and the RC4 list below.
->
-> The working block of the chat of 21:22 and «🎯 FIRST in the next chat — THE RC4 SCOPE» — chronicle, entry «2026-11-22 23:1x — STATUS bonsai trim, part 20»; still owed from them: the comment-only marker commits of the camera's first-person section and the pause's loading-screen block (`[NOT-TESTED]` → `[TESTED: …]`, the addresses are in that entry); `-Verify` clean; #48 closes after the RC4 retest.
->
-> The CHAT CLOSED block of 2026-11-22 ≈11:0x (the chat of 09:34, its FIRST list) — chronicle, entry «STATUS bonsai trim, part 16»; its open items are carried above.
->
-> **Still open from the chat of 16:20** (its closed summary and the done item 1 — chronicle, entry «STATUS bonsai trim, part 7»; item 5 is now issue #17, the
-> «Подтвердить» finding of item 6 is issue #14):
-> 2. **The RC1 checks not run yet** (on the fresh clean copy `KUMM/.work/rc1_install/Conan_311`, 59 GB, kept for this): the uninstall back to the clean game, the
->    update over an older build, a short play of the main features, the menu tab text jitter by a 60 fps video (bug 64 row 6 — decides its known-issue line).
->    Then remove `rc1_install`, `rc1_dl`, `rc1_run` and `save_backup_2026-11-20` by `node D:/work/ai_sandbox/ConanExiles/_config/rm-tree.mjs D:/work/ai_sandbox/KUMM/.work/<dir>`.
-> 4. **Cleanup is the agent's duty** (the owner 16:50–16:51): `KUMM/.work/svarog_cleanup.cmd` (SvarogsDream `_harness` 20.5 GB, review folders, `src/*/bin|obj`) —
->    the auto-mode allow list was widened 17:2x by `node KUMM/.work/automode_rule.mjs` (the owner 16:51, chronicle entry 2026-11-20 16:50): run the cleanup
->    yourself — `node D:/work/ai_sandbox/ConanExiles/_config/rm-tree.mjs <named folders>`, alone in its call; never hand it to the owner.
->    **2026-11-21 18:2x the auto-mode classifier REFUSED `rm-tree.mjs D:/work/ai_sandbox/SvarogsDream/_harness`** (Destructive or Unwanted Actions) — the
->    widened rule does not reach it; not worked around. D: had 44 GB free before the RC3 release; the RC3 check on the copy needs ≈ 30 GB more — asked the owner.
-> 5. **Nexus:** the live 0.9.0 page shows `[email=…]` raw — fix by `tools/nexus-desc.mjs`; the Nexus publication of 0.9.1 only by the owner's word.
-> 6. **RC2 list:** judge 7's deferred risks (`place()` two live windows, `btn` after a failed wrap, the second `forget_old_window()`, dash_lint C# forms), G5, bug 85
->    D2 / D3, the «О проекте» plate (mockup waits for his look), the guide's English pages (asked 14:4x, no answer), the Camera cell look, the three S3 findings of
->    the install report (no log line for «Играть»; «Engine.ini not touched» misleads; «Подтвердить» over its Enter badge).
+> The Svarog's Dream continuation (2026-12-05: quick wins, the second code review, bug 126's sailing warning) moved verbatim to `PROJECT_HISTORY.md`, entry «2026-12-05 — Svarog's Dream continuation guidance»; resume it from there when the owner returns to Svarog.
 
 ## Open bugs
 
@@ -220,6 +176,6 @@ final check, interview #037 Q1), 106 (the climb's stamina — interview #037 Q2)
 ## KAIF — feedback and tickets
 
 KAIF 2.10 stable since 2026-12-05. Claude Code and Codex hook registrations live in `.claude/settings.json` and `.codex/hooks.json`. See the [stable update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md).
-The owner accepted the release's context thresholds on 2026-12-05 at 23:58. The active ladders are in `AGENT_GUIDE.md`.
+The owner accepted the release's context thresholds on 2026-12-05 at 23:58. The active ladders are in `AGENT_GUIDE.md`. <!-- attribution-ok: verbatim in PROJECT_HISTORY.md, entry 2026-12-05 23:58 -->
 Codex detected 18 project registrations with no errors and confirmed a live hook event. The two new `codex-context` registrations for `PreToolUse` and automatic `PreCompact` await review under Codex Settings → Hooks. See the [RC1 field report and follow-ups](https://github.com/MikalaiKryvusha/KAIF/issues/210).
-KNOWLEDGE: Windows drive-letter case can affect Codex hook trust. Full Git status catches residual `??` files. See EXP-0628–0629 and KAIF [#211](https://github.com/MikalaiKryvusha/KAIF/issues/211) and [#212](https://github.com/MikalaiKryvusha/KAIF/issues/212).
+KNOWLEDGE: Defender Controlled Folder Access silently blocked game writes to Documents (EXP-0632, memory) · UE4SS 3.0.1.a starts Lua mods only from mods.txt here, and Wrye Bash is driven by mouse (EXP-0634) · outward reports leak local paths (EXP-0633) · KUMM `update` picks wrong variants (bug 119) and needed a missing-library fix (PROJECT_STRUCTURE map) · AltarESPLocal.esp, MagicLoader output, OBSE log, the bench kit (games/OblivionRemastered maps) · SynthVoiceRu vs Shimon line timing (research 63) · Oblivion is no longer parked (MASTER_PLAN).

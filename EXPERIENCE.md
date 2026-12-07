@@ -91,6 +91,38 @@
 
 ## Entries
 
+### EXP-0634 · 2026-12-08 · ❌→✅ · #oblivion #ue4ss #wryebash #gui #windows
+class: mod-loader-silently-skips
+**Context:** First Krinik Oblivion batch: 7 UE4SS Lua mods placed with `enabled.txt`; a Bashed Patch built in Wrye Bash's window.
+**Result:** UE4SS 3.0.1.a logged «Starting mods (from enabled.txt…)» and started none of them; listing them in `ue4ss/Mods/mods.txt` (`Name : 1`) is the reliable switch. Wrye Bash's window is wxPython: UI Automation sees only panes, so it was driven by mouse at screen coordinates read from full-screen captures (`Graphics.CopyFromScreen` after `SetProcessDPIAware`); a background process gets the foreground only after a synthetic Alt press before `SetForegroundWindow`.
+**Lesson:** Read the loader's own «Starting Lua mod '<name>'» lines after every install, not the files on disk. For a GUI with no CLI: full-screen capture → click by its coordinates → capture again.
+**Repro:** `Select-String -Path <Win64>\ue4ss\UE4SS.log -Pattern "Starting Lua mod"`; `.work/oblivion_phase1/wb_input.ps1` and the Alt + `SetForegroundWindow` snippet in this chat's history.
+**Trigger:** installing UE4SS Lua mods; any task that needs a window without a command line.
+**Not for:** UE4SS builds that list enabled.txt mods in their log (check the log first).
+subject-lesson
+
+### EXP-0633 · 2026-12-08 · ✅ · #oblivion #benchmark #privacy #github #outward
+class: outward-report-carries-local-paths
+**Context:** Sending the OblivionPerfFix kit's stock-vs-fix result to its author as a *Benchmark result* issue.
+**Tried / did:** Scanned `report.md` and `result-*.json` for paths, names and copy-origin words before publishing.
+**Result:** ✅ `report.md` was clean, but `result-fix-*.json` carried a fix-log line with the game folder's absolute path, although the kit promises "no folder names". Scrubbed copies went to a secret gist, because `gh issue create` cannot attach files; an outside reporter cannot add the form's `benchmark` label. The harness refused the gist upload until the owner said «разрешаю опубликовать».
+**Lesson:** A tool's "holds no personal data" is a claim. Grep every file before it leaves the machine, and get the owner's explicit word for anything published under his account.
+**Repro:** `Select-String -Path <dir>\* -Pattern '(?i)krinik|users\\|[a-z]:\\\\|[a-z]:/|_crack|steam_emu'` must print nothing; then `gh gist create` for the files and `gh issue create --body-file` with the gist link.
+**Trigger:** any report, log or result file about to go to a public tracker, gist or forum.
+**Not for:** files that stay on this machine or in the git-ignored `.work/`.
+none-cheap: one grep before each outward post; KUMM's pre-commit scrub covers the repo, not third-party trackers
+
+### EXP-0632 · 2026-12-07 · ❌→✅ · #oblivion #obse #defender #saves #environment
+class: controlled-folder-access-blocks-games
+**Context:** The first launch of the hand-installed Oblivion Remastered base through `obse64_loader.exe`.
+**Tried / did:** Read the loader's crash (0xC000001D at its `ud2` halt, no log written), mapped the halt's callers to the "virus scanner is blocking My Documents" assertion, then read Defender events.
+**Result:** ❌→ cause found: Windows Defender Controlled Folder Access is on and blocks any game exe not on its allow-list from writing to `%userprofile%\Documents`. Event 1123 shows it hit OpenMW (owner's lost Morrowind saves, 2026-12-05), Conan Exiles 3.1.1 (90 blocks), Skyrim RfaD, Far Cry 3, Generals and every Oblivion copy. The folder's antivirus *exclusion* does not lift it. The harness refused the agent's `Add-MpPreference -ControlledFolderAccessAllowedApplications`; the owner adds the exe by hand.
+**Lesson:** A game that crashes at start, loses saves or forgets settings on this machine → read Defender event 1123 first. The fix is one allow-list entry per exe, not a folder exclusion.
+**Repro:** `Get-WinEvent -LogName 'Microsoft-Windows-Windows Defender/Operational' | ? Id -eq 1123 | select -First 10 TimeCreated,Message` · allow-list: `(Get-MpPreference).ControlledFolderAccessAllowedApplications`. See games/OblivionRemastered/INSTALL_HISTORY.md.
+**Trigger:** installing or first launching any game, loader (OBSE, SKSE, MagicLoader) or launcher → check its exe against the allow-list before the smoke.
+**Not for:** writes inside the game folder or `AppData`; Controlled Folder Access protects Documents, Pictures, Videos, Music, Desktop and Favorites.
+none-cheap: a Windows setting the owner controls (he switched it off 2026-12-08); the Repro is one command
+
 ### EXP-0631 · 2026-12-05 · ❌→✅ · #kaif #update #claude #hooks
 class: competing-closure-hooks
 **Context:** The RC1 wiring ran both KAIF's context window and KUMM's Claude budget hook on the same thread.
