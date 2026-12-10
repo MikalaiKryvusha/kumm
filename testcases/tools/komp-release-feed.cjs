@@ -1,0 +1,180 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { createHash } = require('node:crypto');
+const { setTimeout: delay } = require('node:timers/promises');
+const { chromium } = require('../../../KUIPS/node_modules/playwright');
+
+const root = path.resolve(__dirname, '../..');
+const exe = path.resolve(root, '../KrinikOblivionModPack/launcher/bin/Debug/net10.0-windows/Komp.Launcher.exe');
+const work = path.join(root, '.work/komp-native');
+fs.mkdirSync(work, { recursive: true });
+const run = fs.mkdtempSync(path.join(work, 'feed-'));
+const sha = value => createHash('sha256').update(value).digest('hex');
+const data = 'OblivionRemastered/Content/Dev/ObvData/Data';
+const games = path.join(run, 'games');
+function write(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, value);
+}
+function fixture(name, executable, deluxe = true) {
+  const game = path.join(games, name);
+  write(path.join(game, 'OblivionRemastered.exe'), 'bootstrap');
+  write(path.join(game, 'OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe'), executable);
+  write(path.join(game, data, 'Plugins.txt'), 'Oblivion.esm');
+  if (deluxe) write(path.join(game, data, 'AltarDeluxe.esp'), 'deluxe');
+  return game;
+}
+const first = fixture('First', 'first');
+const second = fixture('Second', 'second');
+const unknown = fixture('Unknown', 'unknown');
+const standard = fixture('Missing Deluxe', 'first', false);
+const invalid = path.join(run, 'invalid');
+function snapshot() {
+  return fs.readdirSync(games, { recursive: true, withFileTypes: true })
+    .filter(item => item.isFile()).map(item => {
+      const file = path.join(item.parentPath, item.name);
+      return [file, sha(fs.readFileSync(file))];
+    }).sort();
+}
+function release(version, key, launcher = false) {
+  const tag = (launcher ? 'launcher-v' : 'v') + version;
+  const name = launcher ? `KOMP-Launcher-${version}-win-x64.zip` : `KOMP-Pack-${version}.zip`;
+  return { tag_name: tag, prerelease: false, draft: false,
+    body: 'KOMP-Game: 1.512.105.0 237883 ' + sha(key),
+    assets: [{ name, size: 77, digest: 'sha256:' + sha(name),
+      browser_download_url: `https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/download/${tag}/${name}` }] };
+}
+const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const close = server => new Promise(resolve => server.close(resolve));
+
+async function main() {
+  const before = snapshot();
+  const log = [];
+  let mode = 'delayed';
+  let unblock;
+  const gate = new Promise(resolve => { unblock = resolve; });
+  const server = http.createServer(async (req, res) => {
+    const url = new URL(req.url, 'http://localhost');
+    const page = Number(url.searchParams.get('page'));
+    log.push({ mode, page });
+    if (mode === 'dropped') { req.socket.destroy(); return; }
+    if (mode === '500') { res.writeHead(500).end(); return; }
+    if (mode === 'damaged') { res.end('[{}]'); return; }
+    if (mode === 'empty') { res.end('[]'); return; }
+    if (mode === 'delayed') await gate;
+    const pages = [[release('3.0.0', 'different'), release('1.2.0', 'launcher', true),
+        { ...release('7.0.0', 'broken'), assets: [] }, { ...release('8.0.0', 'broken', true), assets: [] }],
+      [release('1.9.0', 'second'), release('0.2.0', 'first'), release('1.10.0', 'second'),
+        { ...release('9.9.9', 'second'), prerelease: true }]];
+    if (mode === 'reverse') pages.reverse().forEach(items => items.reverse());
+    if (page === 1) res.setHeader('Link', `<http://127.0.0.1:${server.address().port}/releases?page=2>; rel="next"`);
+    res.end(JSON.stringify(pages[page - 1]));
+  });
+  await listen(server);
+  const feed = 'http://127.0.0.1:' + server.address().port + '/releases';
+
+  async function windowTest(label, config, test) {
+    const spare = http.createServer();
+    await listen(spare);
+    const port = spare.address().port;
+    await close(spare);
+    const file = path.join(run, label + '.json');
+    write(file, JSON.stringify({ port, output: path.join(run, label), feed, searchRoots: [first],
+      folders: [], steamRoot: path.join(run, 'empty-steam'), ...config }));
+    const child = spawn(exe, ['--stand', file], { windowsHide: true });
+    let browser;
+    try {
+      const endpoint = 'http://127.0.0.1:' + port;
+      for (let n = 0; !(await fetch(endpoint + '/json/version').catch(() => null))?.ok; n++) {
+        assert.ok(n < 100 && child.exitCode === null, 'WebView2 startup');
+        await delay(200);
+      }
+      browser = await chromium.connectOverCDP(endpoint);
+      const context = browser.contexts()[0];
+      const page = context.pages()[0] ?? await context.waitForEvent('page');
+      page.setDefaultTimeout(12000);
+      await page.locator('.stronghold[data-runtime]').waitFor();
+      await test(page);
+    } finally {
+      if (browser) await browser.close();
+      if (child.exitCode === null) child.kill();
+    }
+  }
+  const notice = (p, state) => p.locator(`.update-notices[data-feed="${state}"]`);
+  try {
+    await windowTest('cold', { folders: [second, first, unknown, standard, invalid] }, async p => {
+      const choose = p.locator('[data-action="folder"]');
+      await p.locator('.stronghold[data-native-status="catalog-missing"]').waitFor();
+      await choose.click();
+      await p.waitForFunction(folder => document.querySelector('.install-status').title === folder, second);
+      unblock();
+      let n = notice(p, 'available');
+      await n.waitFor();
+      assert.match(await n.innerText(), /1\.10\.0/);
+      assert.match(await n.innerText(), /1\.2\.0/);
+      assert.deepEqual(log.map(item => item.page), [1, 2]);
+      const logo = p.locator('.stronghold .brand-logo');
+      assert.equal(await logo.evaluate(img => img.complete && img.naturalWidth), 1884);
+      await p.locator('.stronghold').screenshot({path: path.join(run, 'first-launch.png')});
+      await choose.click();
+      await p.waitForFunction(() => document.querySelector('.update-notices').innerText.includes('0.2.0'));
+      for (const status of ['unsupported', 'deluxe-missing']) {
+        await choose.click(); await notice(p, status).waitFor();
+        assert.equal(await p.locator('[data-action="install"]').isEnabled(), false);
+      }
+      await choose.click(); await p.locator('.stronghold[data-native-status="invalid"]').waitFor();
+    });
+    mode = 'reverse';
+    await windowTest('reordered', { searchRoots: [second] }, async p => {
+      await notice(p, 'available').waitFor();
+      assert.match(await notice(p, 'available').innerText(), /1\.10\.0/);
+    });
+    mode = '500';
+    await windowTest('retry', {}, async p => {
+      for (const [current, next] of [['offline','damaged'], ['invalid','dropped'], ['offline','empty']]) {
+        await notice(p, current).waitFor();
+        mode = next;
+        await p.getByRole('button', {name:'Проверить ещё раз'}).click();
+      }
+      await notice(p, 'empty').waitFor();
+    });
+    mode = 'empty';
+    await windowTest('no-game', { searchRoots: [] }, async p => {
+      await p.locator('.stronghold[data-native-status="unselected"]').waitFor();
+      await notice(p, 'empty').waitFor();
+    });
+    mode = 'dropped';
+    const catalog = path.join(run, 'catalog.json');
+    write(catalog, JSON.stringify({ release:'0.1.0', executableSha256:sha('first'), gameVersion:'1.512.105.0',
+      gameBuild:'237883', stockPlugins:[], artifacts:{ a:{path:data+'/Test.esp', source:'a', sha256:sha('a'), size:1} },
+      profiles:[{id:'fixed',language:'en',artifacts:['a'],plugins:[]}] }));
+    await windowTest('offline-local', { catalog }, async p => {
+      await notice(p, 'offline').waitFor();
+      await p.locator('.stronghold[data-native-status="ready"]').waitFor();
+      assert.equal(await p.locator('[data-action="install"]').isEnabled(), true);
+    });
+    const configured = JSON.parse(fs.readFileSync(catalog));
+    configured.release = '1.0.0';
+    write(catalog, JSON.stringify(configured));
+    const installedRoot = path.join(run, 'installed-game-copy');
+    fs.cpSync(first, installedRoot, {recursive:true});
+    const target = data + '/Test.esp';
+    write(path.join(installedRoot, target), 'a');
+    write(path.join(installedRoot, '.komp/installation.json'), JSON.stringify({profile:'fixed', language:'en',
+      version:'1.0.0', files:[{path:target, sha256:sha('a'), original:null}]}));
+    mode = 'reverse';
+    await windowTest('installed', {catalog, searchRoots:[installedRoot]}, async p => {
+      await p.locator('.stronghold[data-native-status="installed"]').waitFor();
+      await notice(p, 'current').waitFor();
+      assert.doesNotMatch(await notice(p, 'current').innerText(), /Доступна сборка/);
+      assert.match(await notice(p, 'current').innerText(), /Доступен лаунчер 1\.2\.0/);
+    });
+    assert.deepEqual(snapshot(), before);
+    write(path.join(run, 'result.json'), JSON.stringify({log, verdict:'pass'}, null, 2));
+    console.log('PASS release discovery, retries, offline local catalog and game hashes', run);
+  } finally { unblock(); await close(server); }
+}
+main().catch(e => { console.error(e); process.exitCode = 1; });

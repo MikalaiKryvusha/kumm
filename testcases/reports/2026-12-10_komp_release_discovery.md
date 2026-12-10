@@ -1,0 +1,11 @@
+# KOMP — first launch and compatible release selection
+
+**Run:** 2026-12-10 · Windows x64, .NET 10 WinForms, WebView2 158.0.4370.61, desktop DPI 288. **Executable:** Debug launcher 0.1.0 built from this phase. **Operator:** Codex.
+
+1. **Work.** First-run release discovery, independent launcher update notice, retry, offline local installation path and owner-supplied white logo.
+2. **Environment.** Actual Windows executable and local WebView2 window. A loopback server supplied synthetic GitHub release pages, two executable fingerprints and fault responses. Public-channel installation was outside this run.
+3. **Run.** `dotnet build ../KrinikOblivionModPack/launcher/Komp.Launcher.csproj` completed with zero warnings and errors. `node testcases/tools/komp-release-feed.cjs` passed. `node testcases/tools/komp-native-stand.cjs` passed, also with `KOMP_STAND_MULTI=1`.
+4. **Observations.** While the feed was held, changed from the first detected copy to the second. Its newest eligible release was 1.10.0 from page two, alongside launcher 1.2.0. Reordered pages gave the same versions. Missing Deluxe, unknown fingerprint, invalid folder, no game, empty feed, dropped connection, HTTP 500 and malformed metadata produced their expected states. Retry reached a valid response. Local install stayed enabled offline. An installed 1.0.0 copy received no pack offer for 0.2.0. Before/after game file inventories matched.
+5. **Findings.** Review exposed two defects: one malformed release hid valid entries and an installed copy could receive an older pack notice. Both corrections passed the additional native cases and independent reinspection. The first run of the installed-copy test reused its game path as its output path; the existing guard rejected it. The fixture now uses separate directories.
+6. **Evidence.** Final feed log and screenshot in `.work/komp-native/feed-6WvaME/`. Legacy cases in `.work/komp-native/run-2zOQoI/` and final multiple-copy run in `.work/komp-native/run-vGAkCN/`. Decoded logo RGBA equality passed, alpha range 0–255, output 311848 bytes.
+7. **Verdict.** Phase 1 passed on the native stand. Transfer of release contents and update application belong to subsequent phases.
