@@ -64,7 +64,7 @@
 >
 > Note: other projects read the core from `D:/work/ai_sandbox/krinik_voice` (an older clone of the same repo) — it needs a `git pull` by its owner session.
 >
-> 🎯 **The Conan 3.0.1 build is the main work since 2026-10-26 ≈08:30; every other game is out of priority.** `[OWNER]` «все игры пока не в приоритере, мы
+> 🎯 **The Conan 3.0.1 build was the main focus beginning 2026-10-26 ≈08:30.** `[OWNER]` «все игры пока не в приоритере, мы
 > работаем дат сборкой конана» · «она 1_ должна работать стабильно 2_ моды не должны конфликтовать, должны быть рабочими 3_ не должно быть
 > явных просадок производительности из-за модов» · 2026-10-26. Work order — "Where to continue", item 0.
 >
@@ -131,14 +131,18 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **NEXT CHAT — the Krinik Oblivion build continues (soft closure 2026-12-08 02:2x at 85 % of the context).** This chat's chronicle: `PROJECT_HISTORY.md` entry «2026-12-07/08 — Oblivion Remastered…». State:
+> **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** The [public repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack) has its README on main (`c58959c`). Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md):
+> reconcile the corrected vanilla recipe, the private 2025/December inventories and [the owner's 11 additions](ideas/28_oblivion_krinik_additional_mod_candidates.md).
+> House rule 46 governs every mod in both profiles. [Research 65](researches/65_krinik_oblivion_mod_pack.md) records Conan reuse, voice history and the Git LFS limits.
+>
+> **December 8 private installation evidence** — chronicle entry «2026-12-07/08 — Oblivion Remastered…»:
 > - The game (owner-local root, see `games/OblivionRemastered/INSTALL_HISTORY.md` + `_ru`): Russian base (MagicLoader 2.9b, OBSE64 0.2.2, UE4SS 3.0.1.a, UORP 1.0.9 + Deluxe + RU, Segnetofaza text, SynthVoiceRu + All Original Voices — owner: «озвучка норм»), OblivionPerfFix 2.0.0, Krinik batches 1–6 (~40 mods). Shortcut → `launch_obse_hidden.vbs` → `obse64_loader.exe`, no console. Every installed file: `_rollback/2026-12-07_phase1/installed_files.txt`; `rollback.ps1` (dry run, `-Apply`).
 > - Plugins.txt = the original minus the absent `AltarESPLocal.esp` + 21 plugins + `Bashed Patch, 0.esp` last (rebuilt 02:21, 1.98 MB; merges declined — UORP-RU must stay active for MagicLoader). Wrye Bash 315 portable: `D:/work/ai_sandbox/_tools/wrye-bash-315` (`-o <game root>`; driven by mouse, EXP-0634).
 > - Owner verdicts: enemy health bars, third-person camera — OK; Alternative Sprint, Shimon voice, Rebalanced Movement — rejected; DeleteSpells removed 02:23 (OBSE: «incompatible with current version of the game»).
 >
-> **First steps:**
-> 1. Verified 02:25 in the owner's launch: UE4SS started `AAA_EOBHookPad` first, then all 10 Lua mods from `mods.txt` (the `enabled.txt` pass alone starts none here); Mainspring: 6 started, 0 failed. Ask the owner what he saw in play; read OBSE `obse64.txt` (NLTagRemover, uncappers, FasterSleepWait).
-> 2. Not active yet: Even Longer Arrow Duration (needs a Game Settings Loader — po3 OBSE plugin or UE4SS 833) and Respawning Varla's `SyncMap` ini (needs UE4SS TesSyncMapInjector 1272), both in the June 2025 list. White Ayleid Ruins 3985 and GreenerGrass 2279 are ordered: check `_downloads/batch6_qol2`, install. After any plugin change rebuild the Bashed Patch.
+> **Carry into the candidate catalog:**
+> 1. Verified 02:25 in the owner's launch: UE4SS started `AAA_EOBHookPad` first, then all 10 Lua mods from `mods.txt` (the `enabled.txt` pass alone starts none here); Mainspring: 6 started, 0 failed. Check OBSE `obse64.txt` for NLTagRemover, uncappers and FasterSleepWait.
+> 2. Not active yet: Even Longer Arrow Duration (needs a Game Settings Loader, po3 OBSE plugin or UE4SS 833) and Respawning Varla's `SyncMap` ini (needs UE4SS TesSyncMapInjector 1272), both in the June 2025 list. For White Ayleid Ruins 3985 and GreenerGrass 2279, check `_downloads/batch6_qol2`. Account for the Bashed Patch in each plugin change on the stand.
 > 3. Resource HUD 5804 stays off (its own check wants the Steam 19115871 exe): `[OWNER]` «мод нужно править, чтобы заработал у нас … но это потом» — a later task on the mod's DLL, never the exe.
 > 4. doordom's Quick Loot Ledger (MSPR) is NOT installed (no link found; the owner sends it). Read Books is not wanted. Alchemy UI removed 02:26–02:27 at the owner's word («алхимию отключи»), all its files and rollback lines gone.
 > 5. Open: the world-map side-by-side frames (Gold 1C vs Segnetofaza), the colour-grading A/B without ReShade (Lumen Remastered 1129 / Shadows Reworked 1962 / `ShowFlag.ColorGrading 0`), Spell Light Dynamic Shadows 5758, Russian translations per mod (Nexus Translations block), the rest of the June 2025 list (`_downloads/krinik_pack_2025/README.md`; balance mods need a conflict study), KUMM bug 119, the perf-fix author's answers on PR #69 / issue #70. Plan: `plans/63_EPIC_oblivion_russian_base_and_bench.md` (phase 5).

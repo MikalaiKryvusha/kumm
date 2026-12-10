@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-10 · по заданию Николая Кривуши.
 > **Parent:** [MASTER_PLAN](../MASTER_PLAN.md) · [исследование 65](../researches/65_krinik_oblivion_mod_pack.md).
-> **Status:** Эпик открыт. Первой фазе предстоит восстановить проверяемый состав базы и подготовить разбор модов.
+> **Status:** Старт завершён 2026-12-10. Репозиторий и README опубликованы. Первая фаза запланирована.
 > **Outbound:** [Публичный репозиторий](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack), лаунчер, сборка, документация и отчёт о работе сборки.
 > **Descendants:** [План первой фазы](66_epic65_phase1_baseline_and_catalog.md).
 

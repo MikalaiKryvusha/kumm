@@ -91,6 +91,15 @@
 
 ## Entries
 
+### EXP-0635 · 2026-12-10 · ✅ · #github #git-lfs #distribution #oblivion
+class: lfs-file-size-and-player-bandwidth
+**Context:** The Oblivion pack needs to deliver two voice options through Git LFS.
+**Observation:** Both archives found in [research 63](researches/63_oblivion_russian_base.md) exceed the documented 2 GB Free/Pro object limit. [GitHub's billing table](https://docs.github.com/en/billing/concepts/product-billing/git-lfs) also assigns download bandwidth to the repository owner.
+**Lesson:** Compare exact byte counts of each archive with the host's per-object cap and the full download with its quota before choosing chunk sizes. Measure anonymous retrieval, resume and reassembly with substitute data before uploading any real payload. Keep rights evidence and hosting measurements as separate checks.
+**Repro:** Compare both recorded archive sizes with [GitHub's LFS caps](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage). The launcher-side measurement is owed by plan 66.
+**Trigger:** Any new launcher or build that proposes Git LFS for player downloads.
+subject-lesson
+
 ### EXP-0634 · 2026-12-08 · ❌→✅ · #oblivion #ue4ss #wryebash #gui #windows
 class: mod-loader-silently-skips
 **Context:** First Krinik Oblivion batch: 7 UE4SS Lua mods placed with `enabled.txt`; a Bashed Patch built in Wrye Bash's window.
