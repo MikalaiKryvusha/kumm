@@ -2,7 +2,7 @@
 // Codex events: UserPromptSubmit, PreToolUse, PostToolUse, PreCompact, Stop, Interrupt.
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { EXPEDITE, FORCE, SOFT, WARN, closingStage, contextFailed, handoffSaved, handoverTool, markRefreshOff,
+import { CUT, EXPEDITE, FORCE, SOFT, WARN, closingStage, contextFailed, handoffSaved, handoverTool, markRefreshOff,
   measurement, readJson, recordContextFailure, rootOf, runtimeDir, skipCodexRefresh, stageOf, transcriptOf,
   uuid } from './codex-window-state.mjs';
 
@@ -128,13 +128,16 @@ async function main() {
       return 0;
     }
     const stage = stageOf(sample);
-    const closing = closingStage(prior, stage);
+    let closing = closingStage(prior, stage);
     const detail = sample && `KAIF Codex: ${sample.used} / ${sample.win} tokens (${Math.round(100 * sample.used / sample.win)}% used); ${sample.win - sample.used} remaining.`;
+    const handoverReason = closing >= FORCE ? 'Execute $end-chat-force and save the handover.' :
+      'Finish $end-chat-soft and save the handover.';
     if (manualMeasure) {
-      const observed = detail ? detail + (stage ? ' ' + stage[1] : '') : 'Current Codex window measurement unavailable.';
+      const notice = closing >= SOFT && !(stage?.[0] >= SOFT) ? handoverReason : stage?.[1];
+      const observed = detail ? [detail, notice].filter(Boolean).join(' ') : 'Current Codex window measurement unavailable.';
       console.log(observed);
       if (mode === '--measure-force') return closing >= FORCE ? 0 : sample ? 1 : 2;
-      return !sample ? 2 : stage && stage[0] >= SOFT ? 0 : 1;
+      return !sample ? 2 : closing >= SOFT ? 0 : 1;
     }
     if (mode) return 2;
     if (stage?.[0] >= WARN && !existsSync(join(dir, 'refresh-off'))) markRefreshOff(dir);
@@ -142,8 +145,6 @@ async function main() {
     let level = sameWindow ? Math.min(prior.level || 0, stage?.[0] || 0) : 0;
     let msg = '';
     if (stage && stage[0] > level) { level = stage[0]; msg = detail + ' ' + stage[1]; }
-    const handoverReason = closing >= FORCE ? 'Execute $end-chat-force and save the handover.' :
-      'Finish $end-chat-soft and save the handover.';
     if (event === 'PreToolUse') {
       if (closing && (closing >= EXPEDITE || !existsSync(handoverStart)) && !handoverTool(ev, root)) {
         console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: event, permissionDecision: 'deny',
@@ -155,6 +156,11 @@ async function main() {
       if (stage?.[0] >= SOFT) msg = detail + ' ' + stage[1];
       else if (closing || existsSync(handoverStart)) msg = 'KAIF Codex: a handover is pending. ' + handoverReason;
       else if (existsSync(loop)) msg ||= 'Continue the authorized KAIF task from its next executable step. Verify the result. Disarm --loop-off when complete, blocked on the owner, interrupted, or handing over.';
+      else if (stage?.[0] === CUT && sample.used * 100 > sample.win * CUT) {
+        // The owner permits soft closure when the agent would otherwise finish at this cut (KAIF #233).
+        closing = SOFT;
+        msg = detail + ' This interactive turn reached its logical cut. Start $end-chat-soft now.';
+      }
       else { msg = ''; level = Math.min(level, prior.level || 0); }
     }
     const tmp = seen + '.tmp';

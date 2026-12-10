@@ -45,4 +45,6 @@ The Codex `Stop` handler sends a continuation at the soft-close threshold, when 
 
 ## Local remediation
 
-Opened the closure after «Закрывать пора» and began the handoff. Keep the 75% warning behavior and gated 85% branch. Add a test of interactive Stop after the agent records a finished logical cut below 85%, and decide how that state should trigger a handover.
+Opened the field closure after «Закрывать пора». The local KUMM hook now requests and records soft handover when an ordinary interactive Stop would finish above 80%. The manual measurement recognizes that handover. The 85% automatic signal, armed loop behavior and explicit owner stop retain their existing paths.
+
+`node tools/test-codex-logical-cut.mjs` feeds isolated Codex transcripts to the installed hook. Before the fix, a Stop just above 80% returned `{}`. After the fix, the cases for exactly 80%, just above 80%, an armed loop, explicit stop and 85% passed. Codex client observation in a fresh thread remains to verify.
