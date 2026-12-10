@@ -92,6 +92,14 @@
 
 ## Entries
 
+### EXP-0640 · 2026-12-10 · ✅ · #komp #nexus #archive-identity #catalog
+class: refresh-name-mislabeled-as-selected-artifact
+**Context:** The historical pack refresh downloaded some files from projects with several variants under one Nexus ID.
+**Observation:** Its summary printed the requested name and the downloaded version side by side. The original updater log showed that the UORP Deluxe request retrieved base UORP, the Gold 4K map request retrieved Gray 4K, and the Steam OBSE attribute mod request retrieved an Xbox ASI package.
+**Lesson:** A mod ID and version cannot identify an archive variant. Record the selected label and exact file ID or digest, and check its contents before deriving install instructions.
+**Repro:** Compare request → selection for 477, 1843 and 2068 in the [KOMP catalog](games/OblivionRemastered/PACK_CANDIDATES.md) with the archived `_update.log`.
+**Trigger:** Rebuilding a mod library from historical names or selecting a file from a Nexus project with more than one artifact.
+
 ### EXP-0639 · 2026-12-10 · ✅ · #github #storefront #komp #visual-review
 class: repository-source-is-not-the-reader-view
 **Context:** The KOMP GitHub MVP reused a 4K illustration and a Windows launcher test frame in two languages.

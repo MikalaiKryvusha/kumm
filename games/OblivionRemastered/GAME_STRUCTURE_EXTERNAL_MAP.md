@@ -9,6 +9,7 @@ This map names where files and runtime evidence live. The actual owner-local roo
 
 The [public Krinik Oblivion Mod Pack repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack) starts with its release-facing README.
 The [pack epic](../../plans/65_EPIC_krinik_oblivion_mod_pack.md) and [December install history](INSTALL_HISTORY.md) lead to the working evidence for the baseline and catalog.
+The [candidate catalog](PACK_CANDIDATES.md) reconciles the historical library and December evidence by Nexus ID. [Baseline fingerprints and checks](PACK_BASELINE.md) and [distribution evidence](PACK_DISTRIBUTION.md) track exact archive variants and what the launcher can retrieve.
 
 ## 1. Game root
 

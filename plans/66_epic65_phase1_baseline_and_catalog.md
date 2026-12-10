@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-10 · KUMM agent.
 > **Parent:** [Plan 65](65_EPIC_krinik_oblivion_mod_pack.md), phase 1.
-> **Status:** Ready to start with source reconciliation.
+> **Status:** Source catalog and Russian research report prepared 2026-12-10. Baseline admission, exact distribution paths and the clean-copy functional run remain open.
 > **Outbound:** Baseline and candidate cards for Nikolai, fixtures and test evidence for the launcher phases.
 
 ## Goal vector
@@ -19,7 +19,11 @@ The existing hand-built game mixes the corrected vanilla base, translations, gam
 
 ## Work
 
-- [ ] **Reconcile the baseline and catalog.** Phase 1 anchor: «Восстановить проверяемую базу, свести источники в каталог кандидатов и проверить ограничения распространения.» Compare `../OblivionRemastered/modpack.json`, `_config/modlist-2025-06.md`, `_config/state_2026-12-08/`, [install history](../games/OblivionRemastered/INSTALL_HISTORY.md) and idea 28. Compare old/current mod identities by upstream IDs, not display names. Write `games/OblivionRemastered/PACK_CANDIDATES.md`. **Check:** source totals reconcile, each Nexus candidate ID appears once and experiments retain their observed status.
+`[OWNER]` 2026-12-10 16:24 +03:00: «нужно будет провести исследовательскую работу по тому, какие моды у криника были раньше, какие он просит сейчас, как их совместить, и какие моды ещё популярные из нексуса просятся в сборку криника» · «принести это отчетом кринику на согласование».
+
+- [x] **Bring the full-pack report for owner review.** [Russian report](../reports/komp_mod_research_2026_12_10_ru.md) compares historical use, all 49 current owner requests and December evidence by Nexus ID. It gives eight conflict groups and 17 additional candidates, including five from the 5 December download ranking. The contour opened it in the feedback view on 2026-12-10 16:36 +03:00. The proposed sequence awaits remarks. The eventual inclusion decision still belongs to each mod.
+
+- [x] **Reconcile the baseline and catalog.** Phase 1 anchor: «Восстановить проверяемую базу, свести источники в каталог кандидатов и проверить ограничения распространения.» Compared the [catalog sources](../games/OblivionRemastered/PACK_CANDIDATES.md), including exact archive selections from `_update.log`. **Observed:** 179 unique Nexus rows, all 49 owner suggestions, 85 December component observations, and three unresolved historical notes with reasons. The [report](../reports/komp_mod_research_2026_12_10_ru.md) names the unresolved technical decisions giving priority to exact variants.
 - [ ] **Prepare mod decisions in reviewable batches.** Epic decision anchor: «Николай обсуждает и решает, брать ли каждый мод, включая компоненты базы, уже установленные моды и наши собственные.» Start with the minimal baseline cards and capture one explicit decision per candidate. Bring each uncertain choice with a concrete gameplay example or technical report as appropriate. Record previously explicit decisions with the source and confirmed scope. **Check:** the releasable manifest contains only approved entries. Leave pending candidates in the catalog.
 - [ ] **Recover a clean-copy recipe.** Phase 1 anchor: «Восстановить проверяемую базу». Inspect each archive and installed file and write `games/OblivionRemastered/PACK_BASELINE.md`. Document which game build was measured, detection signals, edition differences, plugin ordering, file ownership and what to back up. Run on a separate clean copy, with separate launcher, save and config state. **Check:** launch and control, save and load after restart, loader logs, managed inventory and hashes from two applications. Record the actual format of the game-version identifier.
 - [ ] **Prove the distribution route.** Phase 1 anchor: «проверить ограничения распространения». Inspect author permissions for baseline files, Segnetofaza text and both voice candidates. Use local substitute data for the LFS reproduction until a hosted fixture has an agreed budget and location. Measure expected transfers and free space, and compare the prior voice failure with a focused dialogue test. Write `games/OblivionRemastered/PACK_DISTRIBUTION.md`. **Check:** permissions and limitations have sources, a fixture exposes a corrupt part, and the complete archive can be verified before touching the game.

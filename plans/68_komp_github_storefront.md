@@ -24,6 +24,12 @@ Risk controls. Keep the approved pack names and art. State that the first releas
 
 AUTH: user said «начинаем с красивого MVP оформления репозитория гитхаб».
 
+## About description update
+
+`[OWNER]` 2026-12-10 16:22 +03:00, current chat with the GitHub About frame: «подробнее. Расширяющая игру, приносящая множество QoL фич и погружающая игрока в длительное иследование живого захватывающего мира TES 4 Oblivion».
+
+The About text describes the purpose of the full edition. It expands the game, adds quality-of-life features and invites players to spend time exploring Cyrodiil. It keeps the existing English register. Updated and verified by API readback and by reading the visible anonymous Code page at 1440 pixels in dark mode on 2026-12-10 16:23 +03:00.
+
 ## Decisions made without the owner
 
 - Cropped the approved artwork to 1440 × 672 for the header and linked the 4K master. Used the real native profile and language dialog from the stand.
