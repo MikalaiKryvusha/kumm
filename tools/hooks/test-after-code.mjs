@@ -13,7 +13,7 @@
 //            `h.sh`, `launch-bg.ps1` · `launch-fg.ps1` (the two paths, 2026-10-30), `capture-window.ps1`, `measure-walk.sh`, `tools/test-*.mjs`;
 //   tool   — прочие скрипты (`.mjs .js .py .ps1 .sh`): гасит запуск самого файла (имя файла в команде).
 // `--check`, `--help`, `py_compile` — гигиена, не прогон: долг не гасят (TESTING_FRAMEWORK.md → «What the word "test" means»).
-// Состояние — `.kaif/test-debt.json` (вне git). Stop с долгом — блок; повторная остановка без новых правок — пропуск (от вечного круга).
+// Состояние — `.kaif/kumm-test-debt.json` (вне git). Stop с долгом — блок; повторная остановка без новых правок — пропуск (от вечного круга).
 // Проверить нельзя (нет устройства, игра занята владельцем) — `node tools/hooks/test-after-code.mjs --waive "<почему>"`.
 // Хук что-то сломал — молча выход 0 (сессию не роняет).
 //
@@ -35,7 +35,7 @@
 //                 + 2026-10-26: `cp` в папку игры (ConanSandbox/Mods и др.) — долг раскатки; долг раскатки гасит только ЗАПУСК игры после
 //                 неё (снимок окна и пульт открытого сеанса — нет), кроме горячей выкладки Сварога; мутанты «без проверки запуска» и «без
 //                 разбора цели копии» красные (по 1 и 2 точкам). Дыра --waive (агент сам себе пишет отказ) — остаётся, отказы видны в
-//                 .kaif/test-debt.json → waivers
+//                 .kaif/kumm-test-debt.json → waivers
 // ON-REAL-PATH:   2026-10-25 11:11 — wired mid-session in .claude/settings.local.json; the full order reached the context after the next
 //                 Edit of this very file, and its own --selftest run cleared the debt («прогон засчитан … непроверенного кода нет»);
 //                 2026-10-25 16:4x — живая раскатка `deploy-localization.py` записала `deploy:deploy-localization.py [game]` и полный приказ;
@@ -52,7 +52,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..', '..');   // KUMM — здесь живёт состояние
 const SANDBOX = resolve(ROOT, '..');                                       // D:\work\ai_sandbox — откуда считаются пути долга
-const STATE = '.kaif/test-debt.json';
+const STATE = '.kaif/kumm-test-debt.json';
+const LEGACY_STATE = '.kaif/test-debt.json';
 const SKIP = /\/(node_modules|_catalog|bin|obj|\.kaif|\.git)\//;
 
 /** The kind of a code file (path relative to ai_sandbox), or null for anything that is not code (docs, data, images). */
@@ -174,7 +175,13 @@ function list(debt) {
 }
 
 function load(root) {
-  try { return JSON.parse(readFileSync(join(root, STATE), 'utf8')); } catch { return { debt: {}, waivers: [], lastStopDebt: '' }; }
+  try { return JSON.parse(readFileSync(join(root, STATE), 'utf8')); } catch { /* the first run after migration reads the legacy ledger */ }
+  try {
+    const legacy = JSON.parse(readFileSync(join(root, LEGACY_STATE), 'utf8'));
+    const kinds = new Set(['engine', 'game', 'tool']);
+    const debt = Object.fromEntries(Object.entries(legacy.debt || {}).filter(([, entry]) => kinds.has(entry.kind)));
+    return { debt, waivers: legacy.waivers || [], lastStopDebt: legacy.lastStopDebt || '' };
+  } catch { return { debt: {}, waivers: [], lastStopDebt: '' }; }
 }
 function save(root, s) {
   mkdirSync(dirname(join(root, STATE)), { recursive: true });

@@ -1,5 +1,9 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-10 — KAIF 2.11 stable update
+
+`[OWNER]` 2026-12-10 17:53 +03:00: «обнови KAIF до 2.11 релиз». Updated from the tagged stable release after an isolated rehearsal against the working configuration. The [field report](reports/KAIF_UPDATES/KUMM_KAIF_2.11_UPDATE_REPORT.md) records the release hashes, Claude monitor policy, Codex testing behavior and local test ledger migration. The next KOMP work remains in `STATUS.md`.
+
 ## 2026-12-10 — KOMP launcher design and read-only Windows probe
 
 > **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** The [public repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack) has its README on main (`c58959c`). Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md):

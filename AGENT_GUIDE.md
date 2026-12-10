@@ -206,7 +206,7 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 4. **Ritual points:** `/resume` (the full canon pass), `/refresh-context`, and every iteration of
    the long loops (`/autoloop` · `/dayloop` · `/nightloop` · `/guarded-loop`).
 
-A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
+A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. In Claude Code the first measured 75% also silences the hourly timer for the rest of the session. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
 
 A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 
@@ -407,9 +407,9 @@ observation — the judge hunts that too (the tested-on-hygiene-alone hunt).
 
 **KAIF adds a sixth obligation — at step 4 (act) and step 7 (report), for a claim ALREADY PUBLISHED:
 A FALSEHOOD IS CORRECTED WHERE IT STANDS.** The fifth obligation bounds a claim at its BIRTH; this one
-bounds how long a born falsehood survives once it is known. The trigger is an EVENT, not a step: the minute a
-past statement of yours is identified as false — by the owner's word, by a measurement, by a later run — <!-- attribution-ok: a trigger of the rule, no decision of the owner is claimed -->
-whatever you are doing at the time. Five steps, in this order, BEFORE the work continues:
+bounds how long a confirmed error survives. A challenge starts a check. Read the exact turn, report or test record and cite its location.
+If the record supports the original statement or the evidence is insufficient, report that finding. A confirmed error triggers the steps below.
+Apply the following five steps in order before continuing work.
 
 1. **Stop the current task.** The truth arrives in the middle of something else, and "right after this task"
    is exactly how the falsehood outlives the session.
@@ -588,6 +588,8 @@ PowerShell 5.1 — do not "modernize" it with `??`, `?.`, or `&&`. The npm `file
 
 ## Test harness (how the agent observes & drives the software)
 
+For a Claude handover on the KUMM machine, read `node tools/hooks/test-after-code.mjs --status`. Codex reads `node .kaif/hooks/test-after-code.mjs --status`. Carry any outstanding checks into `STATUS.md`.
+
 Both halves talk to the outside world — one to Nexus through a browser, the other to game folders on disk — so **the
 harness builds downward from the network**: the pure functions first (regression tests of the pure core — the first
 since 2026-09-08, four since 2026-10-14), then a fixture pack (`tools/fixture-pack.mjs`), then the live path; growing it is open backlog work
@@ -719,9 +721,9 @@ nothing in the tree says so.
    "continue" is the kick's word (`/kaif-go`), and an alias shared by two skills is resolved by the
    skill whose rule names it.
 2. **The same word mid-sentence stays prose** ("keep reading resume.log") — position decides; an imperative before it is still
-   the order ("run resume", its Russian mirror — how two field sessions were opened), the Russian noun as a heading ("Summary:"
-   in that language, a colon after it) stays prose. Any other first word from the family fires — one extra entry ritual is
-   cheaper than one skipped.
+   the order ("run resume"). The Russian noun with a colon is a heading. An explicit cancellation
+   such as `resume — cancel` cancels the ritual. The first nonblank line below can also cancel it
+   by naming the skill, as in `cancel resume`. A task instruction such as `Do not run tests` keeps the entry order.
 3. **The mechanical half — `.kaif/hooks/prompt-resume-word.mjs`** (optional refresh-hooks module,
    wiring in its README) reads the first word of every prompt and injects the order; silent on all
    other messages. The rule is complete without it; the hook makes it hard to forget. `/fable-judge`

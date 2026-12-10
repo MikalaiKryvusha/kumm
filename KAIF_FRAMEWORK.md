@@ -44,7 +44,7 @@ losing it. It is not code; it is *a process captured in files the agent reads*.
 
 | Field | Value |
 |------|----------|
-| **KAIF version** | 2.10 stable · updated from 2.10-rc1 using the tagged release and a rehearsal receipt ([field report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md)) |
+| **KAIF version** | 2.11 stable · updated from 2.10 using the tagged release and a rehearsal receipt ([field report](reports/KAIF_UPDATES/KUMM_KAIF_2.11_UPDATE_REPORT.md)) |
 | **Injected** | 2026-08-15 |
 | **How the injection went** | Mechanically and without failures. `KAIF-LOADER.mjs` fetched the machinery from the origin release, both halves matched by sha256, the core deployed 8 root documents, 7 knowledge directories and 35 skills across five agent systems. One cognitive task of 9 items was left to the agent: study the project, fill the maps and placeholders, derive MASTER_PLAN from GOAL. |
 | **Sphere** | programming |
@@ -57,6 +57,12 @@ skill bodies and the agent's internal documents ship in English (`AGENT_GUIDE.md
 `STATUS.md`, `EXPERIENCE.md`, `MASTER_PLAN.md` and others). That is intentional — models read English more
 reliably. Since 2026-10-28 the owner's decision extends this to all documentation; only the chat stays in Russian:
 `[OWNER]` «ИИ агент продолжает общаться с владельцем на РУССКОМ в чате, но а своих документах рабочих ИИ агент пишет докуметацию проекта и KAIF на английском языке» · 2026-10-28.
+
+## What changed in 2.11 stable
+
+Codex delivers testing reminders in the tool context and keeps outstanding tests across turns. KUMM's Claude hook records its game and deployment tests in a separate ledger. `contextWindow.claudePolicy` delegates Claude closure to KUMM, while KAIF records context usage and silences Claude's hourly refresh after the first measured 75%.
+
+`/autoloop` runs the approved queue or a timed run. `/dayloop`, `/nightloop` and `/guarded-loop` select compatible modes. `/sleep-project-consolidation` and `/russian-writing` ship with their local resources.
 
 ## What changed in 2.10 stable
 

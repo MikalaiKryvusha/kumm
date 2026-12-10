@@ -1,13 +1,13 @@
 {
-  "from": "2.10-rc1",
-  "to": "2.10",
+  "from": "2.10",
+  "to": "2.11",
   "route": "bootstrap",
   "counters": {
-    "replaced": 15,
-    "mergedModules": 18,
-    "added": 2,
-    "kept": 98,
-    "adopted": 10
+    "replaced": 13,
+    "mergedModules": 6,
+    "added": 5,
+    "kept": 103,
+    "adopted": 12
   },
   "classified": true,
   "verdicts": {
@@ -18,22 +18,18 @@
       "outcome": "merged"
     }
   },
-  "divergedModules": {
-    "AGENT_GUIDE.md": [
-      "## Git workflow"
-    ],
-    ".kaif/skills-canonical/end-chat-force/SKILL.md": [
-      "## Step 2. Commit and push"
-    ]
-  },
+  "divergedModules": {},
   "newModules": {
-    ".kaif/hooks/README.md": [
-      "### Work-area knowledge"
+    ".kaif/KAIF_REFERENCE.md": [
+      "### Choosing an autonomous run"
+    ],
+    ".kaif/skills-canonical/nightloop/SKILL.md": [
+      "## 🔁 The cycle"
     ]
   },
   "translatedFiles": [],
-  "date": "2026-12-05T23:48:40+03:00",
-  "core": "9a69aed38aeea67bef87b74b5400ad502481ec2d39f0fd8416f9b229e709ae9e",
-  "judgeVerdict": "VERIFIED WITH CAVEATS on final code behavior.",
-  "verifiedAt": "2026-12-06T00:05:30+03:00"
+  "date": "2026-12-10T18:19:55+03:00",
+  "core": "8f2dab6d15591f72e23faf10b1f92526372558101649e11481971552d8754707",
+  "judgeVerdict": "Final verdict: VERIFIED WITH CAVEATS for KAIF 2.11 on KUMM (existing upstream #231 false credit); VERIFIED for the specific Claude compatibility rework.",
+  "verifiedAt": "2026-12-10T18:32:18+03:00"
 }

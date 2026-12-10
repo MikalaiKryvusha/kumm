@@ -15,6 +15,7 @@ mods/
 .kaif/heartbeat.log
 .kaif/refresh-marker.json
 .kaif/test-debt.json
+.kaif/kumm-test-debt.json
 
 # Личные настройки сессии агента: пути к каталогам ЭТОЙ машины и разрешения
 # на команды. У каждого свои - в общий репозиторий не входят. Права, общие

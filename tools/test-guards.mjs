@@ -545,7 +545,7 @@ try {
   prompt('работай автономно');
   check('«работай автономно» → a stop at 68 % is blocked: work on', stop(68), 'block-work');
   // 2026-10-31 21:26 the owner: «на 70 и 75 я просил лишь предупреждать, а не закрываться» — 76 % is still work.
-  // KAIF 2.10: finish the current work at 80%, soft closure at 85%, and force closure at 92%.
+  // KUMM's Claude policy: finish the current work at 80%, soft closure at 85%, and force closure at 92%.
   check('at 76 % the stop is blocked: work on (75 % only warns)', stop(76), 'block-work');
   check('at 79.9 % the stop is blocked: still work on', stop(79.9), 'block-work');
   check('at 80.0 % the stop is blocked: finish the current work', stop(80), 'block-cut');

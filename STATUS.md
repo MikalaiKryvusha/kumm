@@ -133,8 +133,6 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **First task in the next chat:** `[OWNER]` 2026-12-10 17:53 +03:00: «обнови KAIF до 2.11 релиз». After the update, resume the KOMP work below.
-
 > **PRIORITY #1 — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** `[OWNER]` «ЭТО ПРИОРИТЕТ #1».
 > Work autonomously on KOMP and use the voice call for owner-level decisions (`[OWNER]` 2026-12-10 16:01 +03:00, current chat).
 > The [KOMP GitHub storefront](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack#readme) is live at `0b4de8e`. Both languages,
@@ -191,7 +189,6 @@ final check, interview #037 Q1), 106 (the climb's stamina — interview #037 Q2)
 
 ## KAIF — feedback and tickets
 
-KAIF 2.10 stable since 2026-12-05. Claude Code and Codex hook registrations live in `.claude/settings.json` and `.codex/hooks.json`. See the [stable update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md).
-The owner accepted the release's context thresholds on 2026-12-05 at 23:58. The active ladders are in `AGENT_GUIDE.md`. <!-- attribution-ok: verbatim in PROJECT_HISTORY.md, entry 2026-12-05 23:58 -->
-Codex detected 18 project registrations with no errors and confirmed a live hook event. The two new `codex-context` registrations for `PreToolUse` and automatic `PreCompact` await review under Codex Settings → Hooks. See the [RC1 field report and follow-ups](https://github.com/MikalaiKryvusha/KAIF/issues/210).
-KNOWLEDGE: KOMP interview outcomes · PACK_BASELINE, PACK_CANDIDATES and plan 66; first Russian release keeps stock voices · epic 65; main Windows account for KOMP · HOUSE_RULES 47; game-window capture and face matrix debt · partial face run and plan 66; KAIF 2.11 is first in the new chat · Where to continue.
+KAIF 2.11 stable installed from `v2.11` on 2026-12-10. See the [field update report](reports/KAIF_UPDATES/KUMM_KAIF_2.11_UPDATE_REPORT.md).
+Claude closure stays with the KUMM budget hook. KAIF measures context and stops the Claude refresh timer after the first observed 75%. Codex retains the two outstanding KOMP face scripts in its testing ledger.
+KNOWLEDGE: KOMP interview outcomes · PACK_BASELINE, PACK_CANDIDATES and plan 66; first Russian release keeps stock voices · epic 65; main Windows account for KOMP · HOUSE_RULES 47; game-window capture and face matrix debt · partial face run and plan 66; Claude and Codex testing ledgers · HOUSE_RULES_REFERENCE.md.
