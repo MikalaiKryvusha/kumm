@@ -14,7 +14,12 @@ One command assembles, updates and repairs a modded game build — for any game,
 
 ## What matters now
 
-**The Conan 3.0.1 build — the main focus since 2026-10-26; other games are not a priority.** `[OWNER]` «все игры пока не в приоритере, мы работаем дат
+**Krinik Oblivion Mod Pack opened on 2026-12-10.** [Epic 65](plans/65_EPIC_krinik_oblivion_mod_pack.md) builds a standalone public pack and launcher
+from the corrected Oblivion Remastered vanilla baseline, using the Conan work as a reference. There are two pack profiles and EN/RU installation choices.
+The [next phase](plans/66_epic65_phase1_baseline_and_catalog.md) reconstructs the baseline, catalogs the old pack and the new candidates, and checks delivery.
+Nikolai decides on each mod after discussion under [house rule 46](HOUSE_RULES.md).
+
+**The Conan 3.0.1 build line, started as the main focus on 2026-10-26.** `[OWNER]` «все игры пока не в приоритере, мы работаем дат
 сборкой конана» · «она 1_ должна работать стабильно 2_ моды не должны конфликтовать, должны быть рабочими 3_ не должно быть явных просадок
 производительности из-за модов» · 2026-10-26. Acceptance criteria: (1) a long run with no crashes and no new errors in the log; (2) not one
 table row where a mod silently loses its change without the owner's decision, and every mod's in-game function checked; (3) the build vs.

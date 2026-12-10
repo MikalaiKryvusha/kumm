@@ -378,6 +378,10 @@
     in the project's common sequence; the folder's `README.md` keeps the index and the list of quick wins. Screenshots the owner drops there are converted to
     WebP (`frames_<date>/`), his file names kept verbatim in the frames' `index.tsv`. `[OWNER]` 2026-12-05 13:09 · chat of 2026-12-05 (the batch of 2026-11-30, bugs 119–164).
 
+46. **Nikolai Kryvusha decides whether each mod enters either Krinik Oblivion Mod Pack profile after discussing it.** The agent researches what the mod
+    does and the technical work required to integrate it, then records the decision with its source. The rule covers base, historical, new community
+    and project-authored mods. The owner's additions supplement the old Krinik mod list. `[OWNER]` 2026-12-10 · verbatim in idea 28's first commit `5eefed0d`.
+
 The owner's rules in `AGENT_GUIDE.md`: "Notes from the human" (never ask permission for your own work · the independent judge · the guide is a thesis
 handbook · two maps for every game · KAIF feedback without asking), "Git workflow" (anonymisation by code and hook), "Document & text hygiene" (images —
 WebP, never PNG; for the build's own images rule 37 above governs). The context-budget hook's hint is obeyed (`CLAUDE.md`).
