@@ -20,6 +20,7 @@ The [candidate catalog](PACK_CANDIDATES.md) reconciles the historical library an
 - <game root>/OblivionRemastered/Binaries/Win64/ue4ss/ — UE4SS runtime, Mods, and UE4SS.log.
 - <game root>/OblivionRemastered/Binaries/Win64/OBSE/ — OBSE64 plugins and Address Library.
 - <game root>/OblivionRemastered/Content/Paks/~mods/ — user-installed text and texture paks.
+- <game root>/OblivionRemastered/Content/Paks/~mods/KOMP_SKIN_PATCH/ — the local Realistic body-only container and unchanged Young face container. Reproducible builder: `tools/build-oblivion-skin-patch.py`. [Startup check](../../testcases/reports/2026-12-10_komp_skin_patch.md).
 - <game root>/OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/ and ~mods/ÿÿÿÿ_MagicLoader/ — MagicLoader 2.9b output (MagicLoader_P.* and the string-table pak ML_LocRes_P.pak), observed 2026-12-07.
 - <game root>/OblivionRemastered/Content/Dev/ObvData/Data/ — official and mod .esm/.esp files, Plugins.txt, and MagicLoader configs.
 - The same Data folder contains Oblivion - Voices1.bsa, Oblivion - Voices2.bsa, and DLCShiveringIsles - Voices.bsa. Preserve these before any voice replacement.

@@ -37,3 +37,13 @@ Use the owner's main Windows account and existing partial build. Keep all existi
 ## Verdict
 
 Pending the actual game and matching screenshot runs.
+
+## Selected face and body patch
+
+The owner selected all Young 1.4 face textures and the body aspect of Realistic 1.0 in [plan 66](../plans/66_epic65_phase1_baseline_and_catalog.md#skin-and-face-compatibility-patch). The editor and screenshot matrix are deferred.
+
+| ID | Action and result to read | Status |
+|---|---|---|
+| P1 | Build from the pinned inputs. Confirm the two Realistic body packages and their four original chunk hashes. Confirm the complete Young container set by SHA-256 and reject changed source files. | Pass · [run report](reports/2026-12-10_komp_skin_patch.md) |
+| P2 | Install the two container sets in one new managed mod directory on the existing stand. Confirm six exact files, unique mount names and no overlap with installed mod texture paths. | Pass · [run report](reports/2026-12-10_komp_skin_patch.md) |
+| P3 | Start the existing build through OBSE and reach the main menu. Read available mount evidence and close the game. Keep appearance verification pending. | Pass · [run report](reports/2026-12-10_komp_skin_patch.md) |

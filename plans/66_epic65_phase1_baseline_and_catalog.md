@@ -63,6 +63,38 @@ For the follow-up from interview #052, Q1, use direct descriptions and visual ev
 
 `[OWNER]` 2026-12-10 17:55–17:56 +03:00: «не нужно делать отдельный профиль» · «работаем в моем профиле основном» · «я все равно новую игру не начинал неа прохождение» · «и начинать не буду, пока мы сборку не создадим» · «я буду играть в то, что мы разрабатываем» · «поэтому сноси твой профиль нахуй» · «и работай в основном». Use the owner's main Windows account for the game tests. Keep test saves identifiable and preserve the original installation while cycling comparison textures.
 
+## Skin and face compatibility patch
+
+`[OWNER]` 2026-12-10 18:39 +03:00: «берем из **Realistic High Quality Skin 1.0**   только тело» · «из **Young Textures Revamped 1.4**    делем все лица».
+
+`[OWNER]` 2026-12-10 18:44 +03:00: «входить в редактор пока не буду, чтобы ускорить работу. Видишь, мы без этого порешали, что брать» · «текстом обсуждая в чате, когда ты ясно мне поясняешь, что приносят и где конфликт».
+
+`[OWNER]` 2026-12-10 18:50 +03:00: «я проверять буду крупными срезами» · «пока наполняем сборку модами».
+
+Use the entire pinned Young 1.4 archive for supported faces. Generate the body-only patch from the pinned Realistic 1.0 input. Verify the humanoid skin references, package inventory and hashes. The rebuilt container shall omit Realistic's cheek and forehead packages. Test installation and mount behavior through game startup. The character creator and the comparative screenshot matrix are deferred. Wrye Bash 315's Bashed Patch remains the path for `.esp` record reconciliation.
+
+Current focus is adding agreed mods to the build. Accumulate coherent groups for the owner's in-game review. Continue the agent's installation and compatibility checks as each mod enters the build.
+
+`[OWNER]` 2026-12-10 18:51 +03:00: «я там очень много модов тебе накидывал. Давай ставить то, что не конфликтное, что поставил и пошел дальше». Start with the requested candidates in [idea 28](../ideas/28_oblivion_krinik_additional_mod_candidates.md). Check the actual archive against the installed files, active plugin records and runtime dependencies. Add the clear cases in a batch and discuss concrete conflicts when they affect the choice.
+
+`[OWNER]` 2026-12-10 18:52 +03:00: «тоже берем в сборку» · [High Quality Underwear and Color Options](https://www.nexusmods.com/oblivionremastered/mods/1433). Check the main replacement against the selected body and face textures.
+
+`[OWNER]` 2026-12-10 18:57 +03:00: «берём в сборку» · [Staffed - Staves and Weapons Charge Increased](https://www.nexusmods.com/oblivionremastered/mods/256) «x2». Check Staffed x2 and Enchanted x2 separately and against the active plugin stack. Preserve the active patch's other weapon fields where a shared record needs reconciliation.
+
+Batch 7 admits the six checked resource-only mods (1433, 5850, 108, 673, 1206 and 2570) and the agreed Timescale 10 plugin (258). Confirm the exact installed bytes and an unchanged pre-existing load order with the new plugin directly before Bashed Patch. Launch to the main menu and read back the active plugin and opened containers. Keep record overlaps for the next reconciliation pass.
+
+`[OWNER]` 2026-12-10 18:59 +03:00: «выглядит красиво, хочется взять, но нужно понимать, с чем он будет конфликтовать» · [Ultra Plus](https://www.nexusmods.com/oblivionremastered/mods/27). Inspect the 3.2.3 loaders, settings, presets and current build overlaps before an inclusion decision.
+
+`[OWNER]` 2026-12-10 19:03 +03:00: «берем в сборку» · [No Hit Marker](https://www.nexusmods.com/oblivionremastered/mods/18?tab=description). Check the packaged widget against Better HUD and Better Reticle.
+
+`[OWNER]` 2026-12-10 19:04 +03:00: «берем в сборку» · [Fix Persistent Character Glow](https://www.nexusmods.com/oblivionremastered/mods/3987). Keep the existing installation and verify it through BPModLoader at startup.
+
+`[OWNER]` 2026-12-10 19:05 +03:00: «крупный мод, может быть конфликтным, но мне кажется что он был в моей старой сборке» · [Enhanced Goblin Wars](https://www.nexusmods.com/oblivionremastered/mods/2973). The old play notes list the mod as played. Inspect the retained Frequent 1.0.0 archive and its overlaps before placement.
+
+`[OWNER]` 2026-12-10 19:07 +03:00: «берем в сборку» · [Slow Motion Shortcut Wheel](https://www.nexusmods.com/oblivionremastered/mods/1201) · «и похожий мод который замедляет мир при убийстве врага». The matching historical choice is [Kill Slow Motion](https://www.nexusmods.com/oblivionremastered/mods/3354), two-second file 11496. Both scripts set global time dilation to 0.1 and later set it to 1.0 independently. KillSlowMotion also searches for a controller in a blocking loop during startup. The pair needs coordinated slowdown ownership and delayed controller initialization before admission.
+
+`[OWNER]` 2026-12-10 19:08 +03:00: «можем взять? с текстурами не будет конфликтовать?» · [No More Milk Drinkers](https://www.nexusmods.com/oblivionremastered/mods/604). Inspect all-in-one 0.1.9.e, file 4848, against the active skin, face, underwear and eye packages. Check material references as well as replaced paths.
+
 ## Debug harness and face handoff
 
 `[OWNER]` 2026-12-10 18:03–18:04 +03:00: «если ты вступительный ролик не будешь пропускать, мы тут за 100 оет не управимся» · «во вторых, будет здорово, если для отладки ты сможешь быстро открывать игровые сцены, вызввать методы» · «пусть строть как для конана строили».

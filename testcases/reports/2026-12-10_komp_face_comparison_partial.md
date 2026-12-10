@@ -26,6 +26,18 @@ Functional run: the existing modded game returned to the native creator in the m
 
 After the game exited, nine pre-existing entries under `SaveGames` were compared by hash. Eight matched and `saves_meta.sav` changed. No pre-existing character-save file changed.
 
+### Pairwise archive check
+
+`retoc list --hash --path` and `retoc info` on the pinned inputs in `face_inputs/` confirmed the following. The counts group each `.uasset` with its corresponding `.ubulk`. `repak list` returned no entries in the three companion `.pak` files.
+
+| Pair | Shared texture packages | Evidence |
+|---|---:|---|
+| Young 1.4 and Smooth 1.0 | 11 | Female head textures for Bretons, Dunmer, Altmer, Imperials, Nords and Bosmer. All 22 shared chunks (11 exports and 11 bulk payloads) have different hashes. |
+| Realistic 1.0 and Smooth 1.0 | 0 | Both use IoStore container ID `2fe6543b64771299`. The shared container-header chunk ID has different hashes. The authors recommend the pairing. Joint mounting remains an in-game check. |
+| Realistic 1.0 and Young 1.4 | 0 | The inputs have no shared chunk IDs. |
+
+Young has 30 head texture packages, split 15 female and 15 male, including Orcs and Redguards. Its Nexus page describes the young face variants and excludes Argonians and Khajiit. Smooth has 12 female head textures and one shared male face micronormal. Realistic has cheek and forehead detail normals plus two detail normal packages named for Mehrunes Dagon's chest and leg. The Nexus description also advertises broader skin coverage. These are archive observations for the pinned files. The face comparison will measure the rendered effect across races and ages.
+
 ## Found
 
 - The temporary Windows profile caused a fresh shader preloading run. Its game instance produced `EXCEPTION_STACK_OVERFLOW` at 17:57. Cause unconfirmed. The profile was then removed by owner instruction and the existing game was used successfully under the main profile.

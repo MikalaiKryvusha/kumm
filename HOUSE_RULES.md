@@ -381,6 +381,8 @@
 46. **Nikolai Kryvusha decides whether each mod enters either Krinik Oblivion Mod Pack profile after discussing it.** The agent researches what the mod
     does and the technical work required to integrate it, then records the decision with its source. The rule covers base, historical, new community
     and project-authored mods. The owner's additions supplement the old Krinik mod list. `[OWNER]` 2026-12-10 · verbatim in idea 28's first commit `5eefed0d`.
+    Discuss candidate effects and concrete overlaps in chat. `[OWNER]` 2026-12-10 18:44 +03:00 · plan 66, Skin and face compatibility patch.
+    Group agreed changes into larger playable review batches for the owner. `[OWNER]` 2026-12-10 18:50 +03:00 · plan 66, Skin and face compatibility patch.
 
 47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.
     The owner starts his playthrough with the build under development after the pack is assembled. `[OWNER]` 2026-12-10 17:55–17:56 +03:00 · comparison task in plan 66.
