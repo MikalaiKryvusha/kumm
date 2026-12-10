@@ -91,6 +91,15 @@
 
 ## Entries
 
+### EXP-0636 · 2026-12-10 · ✅ · #kuips #mockups #layers
+class: kuips-layer-shared-captures
+**Context:** KOMP's rejected first round and active second round are separate sheets of one KUIPS project.
+**Observation:** Each KUIPS check scans the directories of its own frames. With both layers' captures in one folder, the active sheet listed the four archived frames as unused.
+**Lesson:** Give each independent sheet its own `shoot.out` and link the sheets with identical `layers` declarations. Archive a rejected iteration without mixing its frame set with the current one.
+**Repro:** Run `kuips check` with each of KOMP's two manifest/output pairs. Both report four screens and zero defects or warnings.
+**Trigger:** Adding a second KUIPS sheet with a distinct frame inventory.
+subject-lesson
+
 ### EXP-0635 · 2026-12-10 · ✅ · #github #git-lfs #distribution #oblivion
 class: lfs-file-size-and-player-bandwidth
 **Context:** The Oblivion pack needs to deliver two voice options through Git LFS.
