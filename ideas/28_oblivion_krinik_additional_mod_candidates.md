@@ -28,3 +28,38 @@
 | [Shadows Reworked (with fog reduction)](https://www.nexusmods.com/oblivionremastered/mods/1962) | Углубляет тени в помещениях и на улице и уменьшает туман через настройки игры без ReShade. |
 
 Описания исходят из списка Николая. Версии, зависимости, права на распространение, статус установки и совместимость сверяются по карточкам модов и на стенде.
+
+Сборка Krinik Oblivion Remastered 2027   Ниже моды, которые хочется взять.
+[https://www.nexusmods.com/oblivionremastered/mods/5850](https://www.nexusmods.com/oblivionremastered/mods/5850)
+[**Nexus Mods :: Oblivion Remastered**](https://nexusmods.com/oblivionremastered/mods/5850)
+**Prison Chains Redux**
+This mod improves the very first interactable object in game - Imperial Prison cell chains by reducing their size to fit the wrists and ankles and als...
+[https://www.nexusmods.com/oblivionremastered/mods/5780](https://www.nexusmods.com/oblivionremastered/mods/5780)
+[**Nexus Mods :: Oblivion Remastered**](https://nexusmods.com/oblivionremastered/mods/5780)
+**Invisibility and Chameleon Visuals Fix**
+Fixes body parts, armor, clothing and weapons that stay invisible or see-through after Invisibility or Chameleon ends, or stay visible while it is act...
+[https://www.nexusmods.com/oblivionremastered/mods/5797](https://www.nexusmods.com/oblivionremastered/mods/5797)  x4
+[**Nexus Mods :: Oblivion Remastered**](https://nexusmods.com/oblivionremastered/mods/5797)
+**Loud Nirnroot Range**
+In vanilla, the Nirnroot's hum is only audible from about 20 meters away, so you often have to be nearly on top of one to hear it. This mod stretches how far that sound carries
+[https://www.nexusmods.com/oblivionremastered/mods/5804](https://www.nexusmods.com/oblivionremastered/mods/5804)
+[**Nexus Mods :: Oblivion Remastered**](https://nexusmods.com/oblivionremastered/mods/5804)
+**Resource HUD - MSPR**
+Numbers on the health, magicka and fatigue bars with damage and healing as red -N and green +N, an XP line under the level gauge and a clock above the...
+[https://www.nexusmods.com/oblivionremastered/mods/5809](https://www.nexusmods.com/oblivionremastered/mods/5809)
+[**Nexus Mods :: Oblivion Remastered**](https://nexusmods.com/oblivionremastered/mods/5809)
+**Arena Alive**
+Are you not entertained? Bring the Imperial City Arena back to life. Place your bet, take your seat in the gallery and watch the sand turn red: 16 fig...
+[https://www.nexusmods.com/oblivionremastered/mods/353](https://www.nexusmods.com/oblivionremastered/mods/353)
+[**Nexus Mods :: Oblivion Remastered**](https://nexusmods.com/oblivionremastered/mods/353)
+**Body Type Selector**
+Updates the body type selector to Male / Female, as it was in the original game.
+[https://www.nexusmods.com/oblivionremastered/mods/567](https://www.nexusmods.com/oblivionremastered/mods/567)
+[**Nexus Mods :: Oblivion Remastered**](https://nexusmods.com/oblivionremastered/mods/567)
+**Auto Upgrade Leveled Items**
+Automatically replaces leveled unique items obtained as quest rewards with a version fitting for your level as your character progresses. No more worr...
+[https://www.nexusmods.com/oblivionremastered/mods/445](https://www.nexusmods.com/oblivionremastered/mods/445)
+[**Nexus Mods :: Oblivion Remastered**](https://nexusmods.com/oblivionremastered/mods/445)
+**Young Textures Revamped**
+Retexture of 'young' version of character's face.
+[https://www.nexusmods.com/oblivionremastered/mods/1119](https://www.nexusmods.com/oblivionremastered/mods/1119)
