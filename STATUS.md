@@ -134,8 +134,9 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** The [public repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack) has its README on main (`c58959c`). Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md):
 > reconcile the corrected vanilla recipe, the private 2025/December inventories and [the owner's candidate lists](ideas/28_oblivion_krinik_additional_mod_candidates.md).
 > House rule 46 governs every mod in both profiles. [Research 65](researches/65_krinik_oblivion_mod_pack.md) records Conan reuse, voice history and the Git LFS limits.
-> Nikolai asked to start the launcher design early. **KOMP is registered in KUIPS** with four initial visual directions at `../KrinikOblivionModPack/design/flow-map.html`.
-> Read `design/references.md` there and the [mockup run report](testcases/reports/2026-12-10_komp-kuips-mockups.md). The design choice is pending.
+> **KOMP is registered in KUIPS.** Nikolai declined all four initial visual directions in `../KrinikOblivionModPack/design/flow-map.html` on 2026-12-10.
+> Use a south-to-north Cyrodiil panorama for both the wallpaper and launcher splash. See `design/references.md` in the KOMP checkout for the prompt,
+> the Conan comparison, the transparent ImageGen component workflow and conditional upscaling with Upscayl UltraSharp.
 >
 > **December 8 private installation evidence** — chronicle entry «2026-12-07/08 — Oblivion Remastered…»:
 > - The game (owner-local root, see `games/OblivionRemastered/INSTALL_HISTORY.md` + `_ru`): Russian base (MagicLoader 2.9b, OBSE64 0.2.2, UE4SS 3.0.1.a, UORP 1.0.9 + Deluxe + RU, Segnetofaza text, SynthVoiceRu + All Original Voices — owner: «озвучка норм»), OblivionPerfFix 2.0.0, Krinik batches 1–6 (~40 mods). Shortcut → `launch_obse_hidden.vbs` → `obse64_loader.exe`, no console. Every installed file: `_rollback/2026-12-07_phase1/installed_files.txt`; `rollback.ps1` (dry run, `-Apply`).

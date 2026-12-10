@@ -33,4 +33,4 @@ KUIPS captured four frames, laid them out in two rows, built a self-contained HT
 
 ## Verdict
 
-Pass for the four mockups, their preview controls and KUIPS registration. Final visual direction is awaiting Nikolai's choice.
+Pass for the preview controls and KUIPS registration. On 2026-12-10 Nikolai declined all four visual directions because they do not match Oblivion Remastered.
