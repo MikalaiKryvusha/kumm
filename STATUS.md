@@ -136,6 +136,9 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > House rule 46 governs every mod in both profiles. [Research 65](researches/65_krinik_oblivion_mod_pack.md) records Conan reuse, voice history and the Git LFS limits.
 > **KOMP round two is in KUIPS** at `../KrinikOblivionModPack/design/flow-map.html`. The launcher 1.0.0 artwork chosen by Nikolai is
 > `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`. It is the background for all four layouts. The first round remains available as a declined KUIPS layer.
+> Nikolai chose the minimalist Imperial Stronghold direction. The selected sheet is `../KrinikOblivionModPack/design/flow-map-stronghold.html`.
+> Follow the Conan placement: pack version below the title, launcher version upper right, About lower left, installation controls lower right.
+> About opens a dialog with the author's public email and the two full HTTPS GitHub addresses.
 > Eight source screens and the contact sheet live locally at `../OblivionRemastered/_references/launcher-ui/INDEX.md`.
 > The wallpaper series uses `KOMP_Wallpaper_<1–4>_v1_<digitalart|ultrasharp>` stems, with 1080p, 2K and 4K exports under `../OblivionRemastered/art/wallpapers/`.
 > Read `design/references.md` for the art and asset prompts and the [round-two report](testcases/reports/2026-12-10_komp-kuips-round-two.md) for verification.
