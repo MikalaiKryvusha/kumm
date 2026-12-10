@@ -140,7 +140,7 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > GitHub ruleset `main-no-force-push` (29194318) covers the default branch and matches KUMM's force-push/deletion rule and bypass list. MikalaiKryvusha is subscribed.
 > Continue [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md).
 > The [Russian mod research report](reports/komp_mod_research_2026_12_10_ru.md) covers the earlier pack, all 49 owner suggestions, compatibility and 17 new candidates. The review window was opened 2026-12-10 16:36 +03:00. [Catalog](games/OblivionRemastered/PACK_CANDIDATES.md) has 179 unique Nexus IDs, exact refresh selections and December observations.
-> 1. Apply the owner's report feedback. Use the [fixed-base cards and 11 archive fingerprints](games/OblivionRemastered/PACK_BASELINE.md) to prepare per-mod admission.
+> 1. Record and apply answers from the [ten KOMP interviews](plans/66_epic65_phase1_baseline_and_catalog.md#komp-interviews). The queue was opened and signalled by voice on 2026-12-10. Use the [fixed-base cards and 11 archive fingerprints](games/OblivionRemastered/PACK_BASELINE.md) to prepare per-mod admission.
 >    [Distribution evidence](games/OblivionRemastered/PACK_DISTRIBUTION.md) lists acquisition constraints. Nikolai decides on each mod under house rule 46.
 > 2. Verify the smallest approved base on an isolated clean copy. Capture the executable fingerprint, edition, exact archives and hashes, plugin order,
 >    loader logs and save/reload evidence. The December local build is evidence, while the supported release matrix and distribution rights are still open.

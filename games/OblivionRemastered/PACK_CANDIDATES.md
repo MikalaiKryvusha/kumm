@@ -221,3 +221,10 @@ All rows await an explicit KOMP inclusion decision under [house rule 46](../../H
 | December: Hidden-console OBSE shortcut | — (local modification). `launch_obse_hidden.vbs` and desktop shortcut, owner observed console hidden |
 
 Supporting source for the open local-map entry: [local-map file list](https://www.nexusmods.com/oblivionremastered/mods/1464?tab=files). A matched effect alone does not establish a historical identity.
+
+## Follow-up candidates from the comparison pass
+
+| Source | Evidence for the decision |
+|---|---|
+| [2026, Russian Colored World Map 4K](https://www.nexusmods.com/oblivionremastered/mods/2026) | Standalone Russian map derived from Colored World Map 944. Includes Shivering Isles. Compare one installed map at a time with the observed Gold 4K and Segnetofaza's two map textures. The Russian file for A More Complete World Map 1464 has not been identified. See [map art interview](../../interviews/interview_045_komp_map_art.md). |
+| [5835, no player Chameleon visuals variant](https://www.nexusmods.com/oblivionremastered/mods/5835) | Alternative to the effect-preserving fix. Its author reports disappearing weapons at 100% Chameleon when switching camera. The old 4041 archive replaces `BP_effectChameleon.uasset`. Verify the desired effect and both camera views before admission. See [Chameleon interview](../../interviews/interview_051_komp_invisibility_and_chameleon.md). |

@@ -34,7 +34,7 @@
 | [M To Close Map](https://www.nexusmods.com/oblivionremastered/mods/1212) закрывает карту клавишей M. | Первый прогон вместе с Auto Local Map на входе и выходе из подземелья. |
 | [No Vignettes](https://www.nexusmods.com/oblivionremastered/mods/177) убирает затемнение. | Взять нужный вариант и отдельно сравнить затемнение при малом здоровье и в скрытности. |
 | [No Starting Map Markers](https://www.nexusmods.com/oblivionremastered/mods/259) открывает быстрое перемещение к части мест после их посещения. | Свести отметки с Additional Map Markers. Проверить доступность перемещения на новой игре. |
-| [Colored World Map 8K-4K](https://www.nexusmods.com/oblivionremastered/mods/944) меняет рисунок карты. | Сравнить русские подписи, читаемость карты и размер файла с золотой 4K и A More Complete World Map. |
+| [Colored World Map 8K-4K](https://www.nexusmods.com/oblivionremastered/mods/944) меняет рисунок карты. | Для сравнения найден [самостоятельный русский вариант 4K](https://www.nexusmods.com/oblivionremastered/mods/2026) с Дрожащими островами. Сравнить подписи и дороги с золотой 4K. Русский архив A More Complete World Map уточняется отдельно. |
 | [Essential Quest NPCs](https://www.nexusmods.com/oblivionremastered/mods/1102) защищает выбранных квестовых персонажей. | Сверить поле неуязвимости с UORP и голосовым плагином. Проверить завершение квеста при нападении на NPC. |
 | [Simple Faster Horses](https://www.nexusmods.com/oblivionremastered/mods/286) ускоряет коня. | Проверить скорость, посадку и переход в пеший режим вместе с Horse Whistle и камерой. |
 | [Player Camera](https://www.nexusmods.com/oblivionremastered/mods/2998) добавляет свободную камеру. | Восстановить декабрьскую связку с Centered Camera и проверить вид при прицеливании. |
