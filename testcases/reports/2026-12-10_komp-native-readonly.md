@@ -14,6 +14,8 @@ KOMP `0.1.0` probe, `net10.0-windows` x64 Windows Forms and WebView2 SDK 1.0.437
 - 2026-12-10 15:21 +03:00. Set `KOMP_STAND_DPI_UNAWARE=1` and `KOMP_STAND_MULTI=1` and re-ran `node testcases/tools/komp-native-stand.cjs`. Native window 1280 × 720, runtime startup 410 ms. Driver results are in `run-tyLUJv`.
 - 2026-12-10 15:22 +03:00. Observed the native `CapturePreviewAsync` screenshots at actual viewport size and enlarged chrome/dialog crops. Rechecked the sole selected KUIPS sheet with `kuips check --manifest design/flow-map/stronghold.json --out design/flow-map-stronghold.html`.
 
+- 2026-12-10 15:46–15:47 +03:00. Closure re-run: zero-warning Windows build, native stand passed at 288 DPI (`run-ww3CV4`) and at 96 DPI (`run-i92fSj`), unchanged fixtures, Ivory preview pass, and one KUIPS sheet with zero defects. Both hosts had a 1280 × 720 client. WebView2 reported a 1281 × 720 raster at 288 DPI and 1280 × 720 at 96 DPI. KUMM syntax checks, all four pure-core suites and the npm package inventory also passed.
+
 ## Checks
 
 Hygiene: build has zero warnings/errors. The sole registered KOMP KUIPS sheet has five frames and zero defects. The current installed binary was fingerprinted read-only and its empty version resources and Deluxe plugin were observed. Its fingerprint is preserved privately for reconciliation.

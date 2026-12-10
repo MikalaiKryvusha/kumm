@@ -1,5 +1,39 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-10 — KOMP launcher design and read-only Windows probe
+
+> **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** The [public repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack) has its README on main (`c58959c`). Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md):
+> reconcile the corrected vanilla recipe, the private 2025/December inventories and [the owner's candidate lists](ideas/28_oblivion_krinik_additional_mod_candidates.md).
+> House rule 46 governs every mod in both profiles. [Research 65](researches/65_krinik_oblivion_mod_pack.md) records Conan reuse, voice history and the Git LFS limits.
+> **KOMP's selected KUIPS sheet** is `../KrinikOblivionModPack/design/flow-map-stronghold.html`. Nikolai asked to keep only «Слоновая кость» in KUIPS.
+> Its launcher 1.0.0 artwork is `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`.
+> Follow the Conan placement: pack version below the title, launcher version upper right, About lower left, installation controls lower right.
+> About opens a dialog with the author's public email and the two full HTTPS GitHub addresses.
+> Nikolai chose ImageGen reference 02, Ivory. The first-install action opens the language and fixed-vanilla/full-pack choices. Pack setup appears after installation.
+> The region under the heading is empty until a newer release is available. Pack and launcher notices follow Conan's ordering and eligibility.
+> The Ivory window controls, close buttons and frames were refinished after close-up review. Use the paired 3× crops and the
+> [visual review report](testcases/reports/2026-12-10_komp-kuips-ivory-frame-review.md) before further visual changes.
+> [Plan 67](plans/67_epic65_phase1_komp_launcher_development_entry.md) now has a native read-only executable verified at 96 and 288 DPI. Automatic
+> discovery reuses Conan's Steam parser; the Windows probe checks a catalog fingerprint and calculates install and removal plans. See the [run report](testcases/reports/2026-12-10_komp-native-readonly.md).
+> [Baseline candidates](games/OblivionRemastered/PACK_BASELINE.md) are ready to discuss. Nikolai agreed on game-build detection and chose SynthVoiceRu as the Russian voice default.
+> The four generated references are available at `../OblivionRemastered/_references/launcher-ui/komp-imagegen-round/INDEX.md`.
+> Eight source screens and the contact sheet live locally at `../OblivionRemastered/_references/launcher-ui/INDEX.md`.
+> The wallpaper series uses `KOMP_Wallpaper_<1–4>_v1_<digitalart|ultrasharp>` stems, with 1080p, 2K and 4K exports under `../OblivionRemastered/art/wallpapers/`.
+> Read `design/references.md` for the art and asset prompts and the [round-two report](testcases/reports/2026-12-10_komp-kuips-round-two.md) for verification.
+>
+> **December 8 private installation evidence** — chronicle entry «2026-12-07/08 — Oblivion Remastered…»:
+> - The game (owner-local root, see `games/OblivionRemastered/INSTALL_HISTORY.md` + `_ru`): Russian base (MagicLoader 2.9b, OBSE64 0.2.2, UE4SS 3.0.1.a, UORP 1.0.9 + Deluxe + RU, Segnetofaza text, SynthVoiceRu + All Original Voices — owner: «озвучка норм»), OblivionPerfFix 2.0.0, Krinik batches 1–6 (~40 mods). Shortcut → `launch_obse_hidden.vbs` → `obse64_loader.exe`, no console. Every installed file: `_rollback/2026-12-07_phase1/installed_files.txt`; `rollback.ps1` (dry run, `-Apply`).
+> - Plugins.txt = the original minus the absent `AltarESPLocal.esp` + 21 plugins + `Bashed Patch, 0.esp` last (rebuilt 02:21, 1.98 MB; merges declined — UORP-RU must stay active for MagicLoader). Wrye Bash 315 portable: `D:/work/ai_sandbox/_tools/wrye-bash-315` (`-o <game root>`; driven by mouse, EXP-0634).
+> - Owner verdicts: enemy health bars, third-person camera — OK; Alternative Sprint, Shimon voice, Rebalanced Movement — rejected; DeleteSpells removed 02:23 (OBSE: «incompatible with current version of the game»).
+>
+> **Carry into the candidate catalog:**
+> 1. Verified 02:25 in the owner's launch: UE4SS started `AAA_EOBHookPad` first, then all 10 Lua mods from `mods.txt` (the `enabled.txt` pass alone starts none here); Mainspring: 6 started, 0 failed. Check OBSE `obse64.txt` for NLTagRemover, uncappers and FasterSleepWait.
+> 2. Not active yet: Even Longer Arrow Duration (needs a Game Settings Loader, po3 OBSE plugin or UE4SS 833) and Respawning Varla's `SyncMap` ini (needs UE4SS TesSyncMapInjector 1272), both in the June 2025 list. For White Ayleid Ruins 3985 and GreenerGrass 2279, check `_downloads/batch6_qol2`. Account for the Bashed Patch in each plugin change on the stand.
+> 3. Resource HUD 5804 stays off (its own check wants the Steam 19115871 exe): `[OWNER]` «мод нужно править, чтобы заработал у нас … но это потом» — a later task on the mod's DLL, never the exe.
+> 4. doordom's Quick Loot Ledger (MSPR) is NOT installed (no link found; the owner sends it). Read Books is not wanted. Alchemy UI removed 02:26–02:27 at the owner's word («алхимию отключи»), all its files and rollback lines gone.
+> 5. Open: the world-map side-by-side frames (Gold 1C vs Segnetofaza), the colour-grading A/B without ReShade (Lumen Remastered 1129 / Shadows Reworked 1962 / `ShowFlag.ColorGrading 0`), Spell Light Dynamic Shadows 5758, Russian translations per mod (Nexus Translations block), the rest of the June 2025 list (`_downloads/krinik_pack_2025/README.md`; balance mods need a conflict study), KUMM bug 119, the perf-fix author's answers on PR #69 / issue #70. Plan: `plans/63_EPIC_oblivion_russian_base_and_bench.md` (phase 5).
+>
+
 ## 2026-12-05 — Svarog's Dream continuation guidance (moved from STATUS «Where to continue» at the soft closure, 2026-12-08)
 
 The Svarog continuation below is historical guidance for when that track is resumed; it is not the current task.

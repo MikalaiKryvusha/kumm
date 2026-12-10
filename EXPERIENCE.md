@@ -67,7 +67,8 @@
      repaint-after-build, rule-half-applied, rule-overapplied, shader-owns-its-own-formula, shared-state-two-owners,
      stale-stand, stand-differs-from-owner-world, text-color-blind-to-background, translator-delay, wrong-api-assumption,
      wrong-model-of-the-frame, wrong-proxy, scope-wider-than-ask, eyeballed-number, visual-proxy-for-mechanic,
-     scripted-edit-anchor-unchecked, cheat-left-on-in-owner-game, test-toggle-left-changed, repro-condition-not-established, environment-assumed-not-probed, guard-not-run, experiment-left-live, bp-post-hook-silent, unguarded-remote-read, known-trap-walked-again, tool-format-assumed, map-not-read-before-probe, comment-wrap-broke-script, address-space-ceiling -->
+     scripted-edit-anchor-unchecked, cheat-left-on-in-owner-game, test-toggle-left-changed, repro-condition-not-established, environment-assumed-not-probed, guard-not-run, experiment-left-live, bp-post-hook-silent, unguarded-remote-read, known-trap-walked-again, tool-format-assumed, map-not-read-before-probe, comment-wrap-broke-script, address-space-ceiling,
+     stand-output-aliases-game-root, full-sheet-review-hides-control-scale-defects, kuips-layer-shared-captures, lfs-file-size-and-player-bandwidth -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -90,6 +91,15 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0638 · 2026-12-10 · ❌→✅ · #komp #launcher #steam #readonly #fixture
+class: stand-output-aliases-game-root
+**Context:** The first KOMP native probe opened an isolated WebView2 profile and searched the Steam libraries for the game.
+**Observation:** Checking only manual picker and search roots missed Steam-discovered copies. A maliciously or mistakenly nested stand output would be opened before the discovery result arrived.
+**Lesson:** Validate output directories against game-layout ancestors and reparse points before creating runtime state. A read-only planner cannot inherit its safety from the picker alone.
+**Repro:** `node testcases/tools/komp-native-stand.cjs` launches a negative stand case with output inside a Steam-discovered synthetic game. It asserts the process fails, the output path is absent, and the fixture snapshot matches after all cases.
+**Trigger:** A test or a preview stores state while the product is finding user-owned directories.
+mechanized: node testcases/tools/komp-native-stand.cjs
 
 ### EXP-0637 · 2026-12-10 · ✅ · #komp #ui #kuips #visual-review
 class: full-sheet-review-hides-control-scale-defects

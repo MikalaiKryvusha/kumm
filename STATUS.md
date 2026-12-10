@@ -131,36 +131,20 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** The [public repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack) has its README on main (`c58959c`). Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md):
-> reconcile the corrected vanilla recipe, the private 2025/December inventories and [the owner's candidate lists](ideas/28_oblivion_krinik_additional_mod_candidates.md).
-> House rule 46 governs every mod in both profiles. [Research 65](researches/65_krinik_oblivion_mod_pack.md) records Conan reuse, voice history and the Git LFS limits.
-> **KOMP's selected KUIPS sheet** is `../KrinikOblivionModPack/design/flow-map-stronghold.html`. Nikolai asked to keep only «Слоновая кость» in KUIPS.
-> Its launcher 1.0.0 artwork is `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`.
-> Follow the Conan placement: pack version below the title, launcher version upper right, About lower left, installation controls lower right.
-> About opens a dialog with the author's public email and the two full HTTPS GitHub addresses.
-> Nikolai chose ImageGen reference 02, Ivory. The first-install action opens the language and fixed-vanilla/full-pack choices. Pack setup appears after installation.
-> The region under the heading is empty until a newer release is available. Pack and launcher notices follow Conan's ordering and eligibility.
-> The Ivory window controls, close buttons and frames were refinished after close-up review. Use the paired 3× crops and the
-> [visual review report](testcases/reports/2026-12-10_komp-kuips-ivory-frame-review.md) before further visual changes.
-> [Plan 67](plans/67_epic65_phase1_komp_launcher_development_entry.md) now has a native read-only executable verified at 96 and 288 DPI. Automatic
-> discovery reuses Conan's Steam parser; the Windows probe checks a catalog fingerprint and calculates install and removal plans. See the [run report](testcases/reports/2026-12-10_komp-native-readonly.md).
-> [Baseline candidates](games/OblivionRemastered/PACK_BASELINE.md) are ready to discuss. Nikolai agreed on game-build detection and chose SynthVoiceRu as the Russian voice default.
-> The four generated references are available at `../OblivionRemastered/_references/launcher-ui/komp-imagegen-round/INDEX.md`.
-> Eight source screens and the contact sheet live locally at `../OblivionRemastered/_references/launcher-ui/INDEX.md`.
-> The wallpaper series uses `KOMP_Wallpaper_<1–4>_v1_<digitalart|ultrasharp>` stems, with 1080p, 2K and 4K exports under `../OblivionRemastered/art/wallpapers/`.
-> Read `design/references.md` for the art and asset prompts and the [round-two report](testcases/reports/2026-12-10_komp-kuips-round-two.md) for verification.
+> **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md).
+> 1. Reconcile the December install, the 2025 inventory and [49 candidates](ideas/28_oblivion_krinik_additional_mod_candidates.md) by Nexus ID. Use
+>    [PACK_BASELINE.md](games/OblivionRemastered/PACK_BASELINE.md) to prepare the fixed-base component cards. Nikolai decides on each mod under house rule 46.
+> 2. Verify the smallest approved base on an isolated clean copy. Capture the executable fingerprint, edition, exact archives and hashes, plugin order,
+>    loader logs and save/reload evidence. The December local build is evidence, while the supported release matrix and distribution rights are still open.
+> 3. Use the launcher probe from [plan 67](plans/67_epic65_phase1_komp_launcher_development_entry.md) as the starting point. In the KOMP checkout, build with
+>    `dotnet build launcher/Komp.Launcher.csproj`; from KUMM, run `node testcases/tools/komp-native-stand.cjs`. The [report](testcases/reports/2026-12-10_komp-native-readonly.md)
+>    records native runs at 96 and 288 DPI, automatic discovery and the read-only installation and removal plans. Plan real file application after the baseline gate.
 >
-> **December 8 private installation evidence** — chronicle entry «2026-12-07/08 — Oblivion Remastered…»:
-> - The game (owner-local root, see `games/OblivionRemastered/INSTALL_HISTORY.md` + `_ru`): Russian base (MagicLoader 2.9b, OBSE64 0.2.2, UE4SS 3.0.1.a, UORP 1.0.9 + Deluxe + RU, Segnetofaza text, SynthVoiceRu + All Original Voices — owner: «озвучка норм»), OblivionPerfFix 2.0.0, Krinik batches 1–6 (~40 mods). Shortcut → `launch_obse_hidden.vbs` → `obse64_loader.exe`, no console. Every installed file: `_rollback/2026-12-07_phase1/installed_files.txt`; `rollback.ps1` (dry run, `-Apply`).
-> - Plugins.txt = the original minus the absent `AltarESPLocal.esp` + 21 plugins + `Bashed Patch, 0.esp` last (rebuilt 02:21, 1.98 MB; merges declined — UORP-RU must stay active for MagicLoader). Wrye Bash 315 portable: `D:/work/ai_sandbox/_tools/wrye-bash-315` (`-o <game root>`; driven by mouse, EXP-0634).
-> - Owner verdicts: enemy health bars, third-person camera — OK; Alternative Sprint, Shimon voice, Rebalanced Movement — rejected; DeleteSpells removed 02:23 (OBSE: «incompatible with current version of the game»).
+> KOMP's sole KUIPS sheet is `../KrinikOblivionModPack/design/flow-map-stronghold.html` («Слоновая кость»). The approved launcher artwork is
+> `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`. Preserve the Conan-style notification area and close-up review. SynthVoiceRu is the Russian voice default.
+> The real voice distribution and second voice choice remain open. Local artwork exports and reference sources are indexed in the chronicle below.
 >
-> **Carry into the candidate catalog:**
-> 1. Verified 02:25 in the owner's launch: UE4SS started `AAA_EOBHookPad` first, then all 10 Lua mods from `mods.txt` (the `enabled.txt` pass alone starts none here); Mainspring: 6 started, 0 failed. Check OBSE `obse64.txt` for NLTagRemover, uncappers and FasterSleepWait.
-> 2. Not active yet: Even Longer Arrow Duration (needs a Game Settings Loader, po3 OBSE plugin or UE4SS 833) and Respawning Varla's `SyncMap` ini (needs UE4SS TesSyncMapInjector 1272), both in the June 2025 list. For White Ayleid Ruins 3985 and GreenerGrass 2279, check `_downloads/batch6_qol2`. Account for the Bashed Patch in each plugin change on the stand.
-> 3. Resource HUD 5804 stays off (its own check wants the Steam 19115871 exe): `[OWNER]` «мод нужно править, чтобы заработал у нас … но это потом» — a later task on the mod's DLL, never the exe.
-> 4. doordom's Quick Loot Ledger (MSPR) is NOT installed (no link found; the owner sends it). Read Books is not wanted. Alchemy UI removed 02:26–02:27 at the owner's word («алхимию отключи»), all its files and rollback lines gone.
-> 5. Open: the world-map side-by-side frames (Gold 1C vs Segnetofaza), the colour-grading A/B without ReShade (Lumen Remastered 1129 / Shadows Reworked 1962 / `ShowFlag.ColorGrading 0`), Spell Light Dynamic Shadows 5758, Russian translations per mod (Nexus Translations block), the rest of the June 2025 list (`_downloads/krinik_pack_2025/README.md`; balance mods need a conflict study), KUMM bug 119, the perf-fix author's answers on PR #69 / issue #70. Plan: `plans/63_EPIC_oblivion_russian_base_and_bench.md` (phase 5).
+> The previous handover and the open December observations moved verbatim to `PROJECT_HISTORY.md`, entry «2026-12-10 — KOMP launcher design and read-only Windows probe».
 >
 > The Svarog's Dream continuation (2026-12-05: quick wins, the second code review, bug 126's sailing warning) moved verbatim to `PROJECT_HISTORY.md`, entry «2026-12-05 — Svarog's Dream continuation guidance»; resume it from there when the owner returns to Svarog.
 
@@ -197,4 +181,4 @@ final check, interview #037 Q1), 106 (the climb's stamina — interview #037 Q2)
 KAIF 2.10 stable since 2026-12-05. Claude Code and Codex hook registrations live in `.claude/settings.json` and `.codex/hooks.json`. See the [stable update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md).
 The owner accepted the release's context thresholds on 2026-12-05 at 23:58. The active ladders are in `AGENT_GUIDE.md`. <!-- attribution-ok: verbatim in PROJECT_HISTORY.md, entry 2026-12-05 23:58 -->
 Codex detected 18 project registrations with no errors and confirmed a live hook event. The two new `codex-context` registrations for `PreToolUse` and automatic `PreCompact` await review under Codex Settings → Hooks. See the [RC1 field report and follow-ups](https://github.com/MikalaiKryvusha/KAIF/issues/210).
-KNOWLEDGE: Defender Controlled Folder Access silently blocked game writes to Documents (EXP-0632, memory) · UE4SS 3.0.1.a starts Lua mods only from mods.txt here, and Wrye Bash is driven by mouse (EXP-0634) · outward reports leak local paths (EXP-0633) · KUMM `update` picks wrong variants (bug 119) and needed a missing-library fix (PROJECT_STRUCTURE map) · AltarESPLocal.esp, MagicLoader output, OBSE log, the bench kit (games/OblivionRemastered maps) · SynthVoiceRu vs Shimon line timing (research 63) · Oblivion is no longer parked (MASTER_PLAN).
+KNOWLEDGE: KOMP shows only the chosen Ivory design · selected sheet and EXP-0636/0637; read-only Windows launcher and Conan discovery reuse · plan 67 and native run report; SHA-256 detection and SynthVoiceRu default · PACK_BASELINE.md; two removal destinations · epic 65; redistribution and Git LFS constraints · research 65.
