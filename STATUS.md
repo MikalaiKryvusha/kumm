@@ -139,6 +139,9 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > Nikolai chose the minimalist Imperial Stronghold direction. The selected sheet is `../KrinikOblivionModPack/design/flow-map-stronghold.html`.
 > Follow the Conan placement: pack version below the title, launcher version upper right, About lower left, installation controls lower right.
 > About opens a dialog with the author's public email and the two full HTTPS GitHub addresses.
+> Nikolai asked for four ImageGen design references using the Conan and KOMP launcher frames. The main actions read «Настройка сборки», «Обновления» and
+> «Установить сборку». The top-right language and window controls follow Conan. Pack and language selection move into setup.
+> All four generated frames are available at `../OblivionRemastered/_references/launcher-ui/komp-imagegen-round/INDEX.md` for Nikolai's visual choice.
 > Eight source screens and the contact sheet live locally at `../OblivionRemastered/_references/launcher-ui/INDEX.md`.
 > The wallpaper series uses `KOMP_Wallpaper_<1–4>_v1_<digitalart|ultrasharp>` stems, with 1080p, 2K and 4K exports under `../OblivionRemastered/art/wallpapers/`.
 > Read `design/references.md` for the art and asset prompts and the [round-two report](testcases/reports/2026-12-10_komp-kuips-round-two.md) for verification.
