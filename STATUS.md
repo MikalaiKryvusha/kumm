@@ -134,17 +134,17 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** The [public repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack) has its README on main (`c58959c`). Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md):
 > reconcile the corrected vanilla recipe, the private 2025/December inventories and [the owner's candidate lists](ideas/28_oblivion_krinik_additional_mod_candidates.md).
 > House rule 46 governs every mod in both profiles. [Research 65](researches/65_krinik_oblivion_mod_pack.md) records Conan reuse, voice history and the Git LFS limits.
-> **KOMP round two is in KUIPS** at `../KrinikOblivionModPack/design/flow-map.html`. The launcher 1.0.0 artwork chosen by Nikolai is
-> `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`. It is the background for all four layouts. The first round remains available as a declined KUIPS layer.
-> Nikolai chose the minimalist Imperial Stronghold direction. The selected sheet is `../KrinikOblivionModPack/design/flow-map-stronghold.html`.
+> **KOMP's selected KUIPS sheet** is `../KrinikOblivionModPack/design/flow-map-stronghold.html`. Nikolai asked to keep only «Слоновая кость» in KUIPS.
+> Its launcher 1.0.0 artwork is `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`.
 > Follow the Conan placement: pack version below the title, launcher version upper right, About lower left, installation controls lower right.
 > About opens a dialog with the author's public email and the two full HTTPS GitHub addresses.
 > Nikolai chose ImageGen reference 02, Ivory. The first-install action opens the language and fixed-vanilla/full-pack choices. Pack setup appears after installation.
 > The region under the heading is empty until a newer release is available. Pack and launcher notices follow Conan's ordering and eligibility.
 > The Ivory window controls, close buttons and frames were refinished after close-up review. Use the paired 3× crops and the
 > [visual review report](testcases/reports/2026-12-10_komp-kuips-ivory-frame-review.md) before further visual changes.
-> Nikolai opened development planning. [Plan 67](plans/67_epic65_phase1_komp_launcher_development_entry.md) specifies a native read-only
-> executable and a fixture-driven plan while the baseline is reconciled. Removal targets are Clean and Fixed Vanila from Full, and Clean from Fixed Vanila.
+> [Plan 67](plans/67_epic65_phase1_komp_launcher_development_entry.md) now has a native read-only executable verified at 96 and 288 DPI. Automatic
+> discovery reuses Conan's Steam parser; the Windows probe checks a catalog fingerprint and calculates install and removal plans. See the [run report](testcases/reports/2026-12-10_komp-native-readonly.md).
+> [Baseline candidates](games/OblivionRemastered/PACK_BASELINE.md) are ready to discuss. Nikolai agreed on game-build detection and chose SynthVoiceRu as the Russian voice default.
 > The four generated references are available at `../OblivionRemastered/_references/launcher-ui/komp-imagegen-round/INDEX.md`.
 > Eight source screens and the contact sheet live locally at `../OblivionRemastered/_references/launcher-ui/INDEX.md`.
 > The wallpaper series uses `KOMP_Wallpaper_<1–4>_v1_<digitalart|ultrasharp>` stems, with 1080p, 2K and 4K exports under `../OblivionRemastered/art/wallpapers/`.
