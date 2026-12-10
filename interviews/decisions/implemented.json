@@ -26,5 +26,81 @@
       "at": "2026-11-20T14:32:26+03:00",
       "where": "ConanExiles e416d1e"
     }
+  },
+  "interviews/interview_043_komp_npc_voices.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_BASELINE.md"
+    }
+  },
+  "interviews/interview_044_komp_map_discovery.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
+  },
+  "interviews/interview_045_komp_map_art.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
+  },
+  "interviews/interview_046_komp_loot_and_rewards.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    },
+    "Q2": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
+  },
+  "interviews/interview_047_komp_lighting_and_color.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    },
+    "Q2": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
+  },
+  "interviews/interview_048_komp_hud_and_menus.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    },
+    "Q2": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
+  },
+  "interviews/interview_049_komp_motion_and_time.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:57+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    },
+    "Q2": {
+      "at": "2026-12-10T18:09:58+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
+  },
+  "interviews/interview_050_komp_face_textures.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:58+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
+  },
+  "interviews/interview_051_komp_invisibility_and_chameleon.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:58+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
+  },
+  "interviews/interview_052_komp_living_world.md": {
+    "Q1": {
+      "at": "2026-12-10T18:09:58+03:00",
+      "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
+    }
   }
 }

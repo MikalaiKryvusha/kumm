@@ -382,6 +382,9 @@
     does and the technical work required to integrate it, then records the decision with its source. The rule covers base, historical, new community
     and project-authored mods. The owner's additions supplement the old Krinik mod list. `[OWNER]` 2026-12-10 · verbatim in idea 28's first commit `5eefed0d`.
 
+47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.
+    The owner starts his playthrough with the build under development after the pack is assembled. `[OWNER]` 2026-12-10 17:55–17:56 +03:00 · comparison task in plan 66.
+
 The owner's rules in `AGENT_GUIDE.md`: "Notes from the human" (never ask permission for your own work · the independent judge · the guide is a thesis
 handbook · two maps for every game · KAIF feedback without asking), "Git workflow" (anonymisation by code and hook), "Document & text hygiene" (images —
 WebP, never PNG; for the build's own images rule 37 above governs). The context-budget hook's hint is obeyed (`CLAUDE.md`).

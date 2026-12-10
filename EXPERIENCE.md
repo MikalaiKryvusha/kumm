@@ -92,6 +92,15 @@
 
 ## Entries
 
+### EXP-0641 · 2026-12-10 · ❌→✅ · #oblivion #face-comparison #windows-profile
+class: game-profile-isolation-rebuilds-shaders
+**Context:** The KOMP face comparison first used a separate copied install and a temporary Windows user.
+**Observation:** The new user's game preloaded shaders, then wrote `EXCEPTION_STACK_OVERFLOW`; its cause was undetermined. The owner directed use of his main account. The existing partial build started in that account and reached the character creator. Of nine pre-existing SaveGames entries, only `saves_meta.sav` changed.
+**Lesson:** For KOMP scenes use the owner's existing Windows account, normal launch path and an explicit temporary mod directory. Verify existing character-save hashes and compare only the candidate files and selected scene settings.
+**Repro:** [Partial face comparison report](testcases/reports/2026-12-10_komp_face_comparison_partial.md).
+**Trigger:** Preparing another live Oblivion comparison on the current machine.
+none-cheap: the owner's account requirement is specific to KOMP and the run explicitly checks the game's process owner
+
 ### EXP-0640 · 2026-12-10 · ✅ · #komp #nexus #archive-identity #catalog
 class: refresh-name-mislabeled-as-selected-artifact
 **Context:** The historical pack refresh downloaded some files from projects with several variants under one Nexus ID.
@@ -99,6 +108,7 @@ class: refresh-name-mislabeled-as-selected-artifact
 **Lesson:** A mod ID and version cannot identify an archive variant. Record the selected label and exact file ID or digest, and check its contents before deriving install instructions.
 **Repro:** Compare request → selection for 477, 1843 and 2068 in the [KOMP catalog](games/OblivionRemastered/PACK_CANDIDATES.md) with the archived `_update.log`.
 **Trigger:** Rebuilding a mod library from historical names or selecting a file from a Nexus project with more than one artifact.
+none-cheap: the historical refresh is preserved and corrected from its original selection log, while the pack's acquisition path is still under design
 
 ### EXP-0639 · 2026-12-10 · ✅ · #github #storefront #komp #visual-review
 class: repository-source-is-not-the-reader-view
@@ -107,6 +117,7 @@ class: repository-source-is-not-the-reader-view
 **Lesson:** Take the player path through the live Code tab after push. Decode the artwork, click language and section links at both widths, and check any visible build number against the screenshot's source before publication.
 **Repro:** [Storefront run report](testcases/reports/2026-12-10_komp_github_storefront.md).
 **Trigger:** Reusing stand imagery or adding relative images to a public product README.
+subject-lesson
 
 ### EXP-0638 · 2026-12-10 · ❌→✅ · #komp #launcher #steam #readonly #fixture
 class: stand-output-aliases-game-root

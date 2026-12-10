@@ -133,6 +133,8 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
+> **First task in the next chat:** `[OWNER]` 2026-12-10 17:53 +03:00: «обнови KAIF до 2.11 релиз». After the update, resume the KOMP work below.
+
 > **PRIORITY #1 — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** `[OWNER]` «ЭТО ПРИОРИТЕТ #1».
 > Work autonomously on KOMP and use the voice call for owner-level decisions (`[OWNER]` 2026-12-10 16:01 +03:00, current chat).
 > The [KOMP GitHub storefront](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack#readme) is live at `0b4de8e`. Both languages,
@@ -140,7 +142,9 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > GitHub ruleset `main-no-force-push` (29194318) covers the default branch and matches KUMM's force-push/deletion rule and bypass list. MikalaiKryvusha is subscribed.
 > Continue [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md).
 > The [Russian mod research report](reports/komp_mod_research_2026_12_10_ru.md) covers the earlier pack, all 49 owner suggestions, compatibility and 17 new candidates. The review window was opened 2026-12-10 16:36 +03:00. [Catalog](games/OblivionRemastered/PACK_CANDIDATES.md) has 179 unique Nexus IDs, exact refresh selections and December observations.
-> 1. Record and apply answers from the [ten KOMP interviews](plans/66_epic65_phase1_baseline_and_catalog.md#komp-interviews). The queue was opened and signalled by voice on 2026-12-10. Use the [fixed-base cards and 11 archive fingerprints](games/OblivionRemastered/PACK_BASELINE.md) to prepare per-mod admission.
+> 1. All 14 KOMP interview responses were recorded. [Applied decisions](games/OblivionRemastered/PACK_CANDIDATES.md#applied-owner-decisions-and-outstanding-comparisons) now direct the work. The first Russian release carries Russian text and stock voices. The owner requested visual map and face comparisons, a loot feature matrix and a direct overview of living-world mods. Use the [fixed-base cards and 11 archive fingerprints](games/OblivionRemastered/PACK_BASELINE.md) to prepare per-mod admission.
+>    **PARKED — face comparison.** [Cases](testcases/TC_oblivion_face_mod_comparison.md) · [partial run](testcases/reports/2026-12-10_komp_face_comparison_partial.md). Continue in the owner's primary Windows account and existing partial build. Three exact archives are extracted. The single real frame is a calibration and the live matrix and mod switching still need to run. The temporary Windows account was removed, and the original game was closed gracefully with the machine lock released. The roughly 119 GiB temporary game copy `C:\KUMM_face_stand_20261210` remains because automatic review rejected the cleanup command. Do not launch that copy.
+>    Build a local Oblivion debug harness following Conan's example for direct scene access and calling game methods. Start with the requested intro skip and deterministic return to the face editor. [Handoff steps](plans/66_epic65_phase1_baseline_and_catalog.md#debug-harness-and-face-handoff).
 >    [Distribution evidence](games/OblivionRemastered/PACK_DISTRIBUTION.md) lists acquisition constraints. Nikolai decides on each mod under house rule 46.
 > 2. Verify the smallest approved base on an isolated clean copy. Capture the executable fingerprint, edition, exact archives and hashes, plugin order,
 >    loader logs and save/reload evidence. The December local build is evidence, while the supported release matrix and distribution rights are still open.
@@ -151,7 +155,7 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 >
 > KOMP's sole KUIPS sheet is `../KrinikOblivionModPack/design/flow-map-stronghold.html` («Слоновая кость»). The approved launcher artwork is
 > `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`. Preserve the Conan-style notification area and close-up review. SynthVoiceRu is the Russian voice default.
-> The real voice distribution and second voice choice remain open. Local artwork exports and reference sources are indexed in the chronicle below.
+> Russian voices are planned for a later update. Distribution and the second voice choice remain open. Local artwork exports and reference sources are indexed in the chronicle below.
 >
 > The previous handover and the open December observations moved verbatim to `PROJECT_HISTORY.md`, entry «2026-12-10 — KOMP launcher design and read-only Windows probe».
 >
@@ -190,4 +194,4 @@ final check, interview #037 Q1), 106 (the climb's stamina — interview #037 Q2)
 KAIF 2.10 stable since 2026-12-05. Claude Code and Codex hook registrations live in `.claude/settings.json` and `.codex/hooks.json`. See the [stable update report](reports/KAIF_UPDATES/KUMM_KAIF_2.10_UPDATE_REPORT.md).
 The owner accepted the release's context thresholds on 2026-12-05 at 23:58. The active ladders are in `AGENT_GUIDE.md`. <!-- attribution-ok: verbatim in PROJECT_HISTORY.md, entry 2026-12-05 23:58 -->
 Codex detected 18 project registrations with no errors and confirmed a live hook event. The two new `codex-context` registrations for `PreToolUse` and automatic `PreCompact` await review under Codex Settings → Hooks. See the [RC1 field report and follow-ups](https://github.com/MikalaiKryvusha/KAIF/issues/210).
-KNOWLEDGE: KOMP shows only the chosen Ivory design · selected sheet and EXP-0636/0637; read-only Windows launcher and Conan discovery reuse · plan 67 and native run report; SHA-256 detection and SynthVoiceRu default · PACK_BASELINE.md; two removal destinations · epic 65; redistribution and Git LFS constraints · research 65.
+KNOWLEDGE: KOMP interview outcomes · PACK_BASELINE, PACK_CANDIDATES and plan 66; first Russian release keeps stock voices · epic 65; main Windows account for KOMP · HOUSE_RULES 47; game-window capture and face matrix debt · partial face run and plan 66; KAIF 2.11 is first in the new chat · Where to continue.

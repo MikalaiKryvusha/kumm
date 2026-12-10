@@ -15,7 +15,7 @@ The [installation history](INSTALL_HISTORY.md) documents a locally run Deluxe in
 | OBSE Address Library | v2, including runtime 1.512.105.0. Select with the supported OBSE plugins; check exact runtime match. |
 | UE4SS | 3.0.1.a stable. Runtime for the approved mods that require it. |
 | Russian text and textures | Segnetofaza 1.0.1, with MagicLoader Russian Language Support 1.0 and UORP-RU 1.0.3 for the matching edition. |
-| Russian voice default | Nikolai chose SynthVoiceRu on 2026-12-10 because he prefers it. It is the default choice when a Russian voice is selected by the installation flow. The observed local combination uses All Original Voices 1.0 (file 2995 for Deluxe; file 2993 is the standard candidate). Alternative voice and redistribution permissions remain separate decisions. |
+| Russian release sequence and voice default | [Interview #043, Q1](../../interviews/interview_043_komp_npc_voices.md#q1-выпускать-ли-русскую-озвучку-до-сверки-исправлений-npc) selects Russian menus and subtitles with stock game voices in the first Russian release. SynthVoiceRu stays the future default after voice verification and distribution clearance. The observed local pairing uses All Original Voices 1.0 (file 2995 for Deluxe; file 2993 is the standard candidate). |
 
 Inspect the required archives, obtain per-component inclusion decisions, and capture file hashes, plugin order, and test evidence before describing this as a reproducible baseline. Keep raw copies and original voice backups on the local stand. Full-only gameplay, interface, and rebalancing candidates belong to the full-profile catalog.
 
@@ -53,7 +53,9 @@ Both PerfFix hashes match upstream `SHA256SUMS.txt`. December observed the Steam
 | Segnetofaza 1.0.1 | Test the exact text/texture variant on Russian. Confirm text in the menu, subtitles and language persistence after restart. The known missing translation for the language selector label gets a separate observation. | Author requested this translation. Exact archive hash is pending. |
 | MagicLoader Russian Language Support 1.0 | Add the `ru.lang` input only on Russian installations. Require MagicLoader and verify it resolves the Russian profile when cooking the selected files. | Pending |
 | UORP-RU 1.0.3 | Match the edition, put its plugin after base and Deluxe when present, and verify paired MagicLoader JSON input. Inspect its overlap with the unmodified UORP plugin and translated strings. | Pending |
-| All Original Voices 1.0 | Choose Deluxe file 2995 or standard 2993. Inspect shared NPC fields with UORP and confirm both patch corrections and voice selection survive. A read-only rescan of the current installed pair counted 226 shared `NPC_` records. Recompute on the exact clean-copy inputs before deciding how to preserve both. | Pending |
-| SynthVoiceRu | Existing voice default. Keep the three original voice BSAs recoverable. Verify dialogue duration, load and revert. | Owner selected as default, distribution pending. |
+| All Original Voices 1.0 | Choose Deluxe file 2995 or standard 2993 on a later voice stand. Inspect shared NPC fields with UORP and confirm both patch corrections and voice selection survive. A read-only rescan of the current installed pair counted 226 shared `NPC_` records. Recompute on the exact clean-copy inputs. | Later voice update under interview #043, Q1. Excluded from the first Russian text profile. |
+| SynthVoiceRu | Future voice default. Keep the three original voice BSAs recoverable on the voice stand. Verify dialogue duration, load and revert. | Later voice update under interview #043, Q1. Distribution pending. |
+
+For the first Russian text profile, prove Russian menus, subtitles and language persistence after restart. Compare the stock voice archives before and after the install and removal paths. The selected text-only sequence leaves other component admission decisions open.
 
 The December Bashed Patch covered a much larger load order. Build any new compatibility artifact against the chosen files and verify that it preserves the intended winners. Generated files and optional benchmark tools are tracked as evidence in the catalog.
