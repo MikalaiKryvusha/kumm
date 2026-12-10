@@ -54,12 +54,14 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 1962 | [Shadows Reworked (with fog reduction)](nexus-1962.md) |
 | 1971 | [Enhanced Light Radius (View Distance)](nexus-1971.md) |
 | 2189 | [Unchainned Textures](nexus-2189.md) |
+| 2303 | [Rabbit’s Real Lights and Landscapes](nexus-2303.md) |
 | 2440 | [Delete Spells - OBSE - ASI](nexus-2440.md) |
 | 2520 | [Less Bulky Fur Armor](nexus-2520.md) |
 | 2522 | [Smooth Beautiful Faces](nexus-2522.md) |
 | 2570 | [Reduced Procedural Slope Leaning](nexus-2570.md) |
 | 2792 | [Responsive Combat AI](nexus-2792.md) |
 | 2821 | [Brighter Torches](nexus-2821.md) |
+| 2852 | [Rabbit’s Real Lights Imperial City](nexus-2852.md) |
 | 2973 | [Enhanced Goblin Wars](nexus-2973.md) |
 | 2998 | [Player Camera – Stop Looking at My Back](nexus-2998.md) |
 | 3100 | [Lumière - Lights of Cyrodiil](nexus-3100.md) |
@@ -69,10 +71,15 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 3904 | [HD Reworked Khajiits](nexus-3904.md) |
 | 3965 | [Magic Skill Leveling Fixed](nexus-3965.md) |
 | 3987 | [Fix Character Glow](nexus-3987.md) |
+| 4015 | [Rabbit’s Real Lights West Weald Inn](nexus-4015.md) |
+| 4197 | [Rabbit’s Real Lights Cheydinhal](nexus-4197.md) |
+| 4316 | [Rabbit’s Real Lights Wawnet Inn](nexus-4316.md) |
+| 4460 | [Rabbit’s Real Lights Bruma](nexus-4460.md) |
 | 4475 | [Address Library for OBSE Plugins](nexus-4475.md) |
 | 4518 | [Wider Single Beds](nexus-4518.md) |
 | 4567 | [HD Reworked Leather Armor](nexus-4567.md) |
 | 4991 | [Physical Material Swapper](nexus-4991.md) |
+| 5087 | [Rabbit’s Real Lights Skingrad](nexus-5087.md) |
 | 5780 | [Invisibility and Chameleon Visuals Fix](nexus-5780.md) |
 | 5797 | [Loud Nirnroot Range](nexus-5797.md) |
 | 5804 | [Resource HUD - MSPR](nexus-5804.md) |

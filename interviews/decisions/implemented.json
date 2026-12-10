@@ -158,5 +158,11 @@
       "withdrawn": true,
       "why": "The accepted answer to В1 uses links. The question about a separate item row no longer applies."
     }
+  },
+  "interviews/interview_053_komp_010_baseline.md": {
+    "Q1": {
+      "at": "2026-12-10T21:14:03+03:00",
+      "where": "games/OblivionRemastered/PACK_BASELINE.md"
+    }
   }
 }

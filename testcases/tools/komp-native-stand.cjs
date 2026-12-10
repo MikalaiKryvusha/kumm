@@ -1,14 +1,14 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
+const { spawn, execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const { createRequire } = require('node:module');
 const net = require('node:net');
 const { setTimeout: delay } = require('node:timers/promises');
 
 const kumm = path.resolve(__dirname, '../..');
-const exe = path.resolve(kumm, '../KrinikOblivionModPack/launcher/bin/Debug/net10.0-windows/Komp.Launcher.exe');
+const exe = process.env.KOMP_STAND_EXE ?? path.resolve(kumm, '../KrinikOblivionModPack/launcher/bin/Debug/net10.0-windows/Komp.Launcher.exe');
 const { chromium } = createRequire(path.resolve(kumm, '../KUIPS/package.json'))('playwright');
 const archive = path.join(kumm, '.work/komp-native');
 fs.mkdirSync(archive, { recursive: true });
@@ -48,14 +48,27 @@ const artifacts = Object.fromEntries(Object.entries(payload).map(([id, [target, 
   id, { path: target, source: id + '.fixture', size: Buffer.byteLength(bytes),
     sha256: digest(bytes), original: original ? digest(original) : null },
 ]));
+const payloadRoot = path.join(run, 'payload');
+for (const [id, [, bytes]] of Object.entries(payload))
+  write(path.join(payloadRoot, artifacts[id].source), bytes);
+const sourceZip = 'russian-text.zip';
+const packed = path.join(payloadRoot, sourceZip);
+execFileSync(path.join(process.env.SystemRoot, 'System32', 'tar.exe'),
+  ['-acf', packed, '-C', payloadRoot, artifacts.text.source], { windowsHide: true });
+artifacts.text.entry = artifacts.text.source;
+fs.unlinkSync(path.join(payloadRoot, artifacts.text.source));
+artifacts.text.source = sourceZip;
+const archiveBytes = fs.readFileSync(packed);
+const archives = { [sourceZip]: { title: 'Russian text fixture', size: archiveBytes.length, sha256: digest(archiveBytes),
+  url: 'https://example.invalid/russian-text.zip' } };
 const profiles = ['fixed', 'full'].flatMap(id => ['en', 'ru'].map(language => ({
-  id, language,
+  id, language, voice: language === 'ru' ? 'SynthVoiceRu' : 'original',
   artifacts: [id + '-order', 'base', ...(id === 'full' ? ['full'] : []), ...(language === 'ru' ? ['text', 'voice'] : [])],
   plugins: ['Oblivion.esm', 'KompBase.esp', ...(id === 'full' ? ['KompFull.esp'] : [])],
 })));
 const catalog = path.join(run, 'catalog.json');
 json(catalog, { release: '0.1.0', executableSha256: digest(yes), gameVersion: '1.512.105.0',
-  gameBuild: '237883', stockPlugins: ['Oblivion.esm'], artifacts, profiles });
+  gameBuild: '237883', stockPlugins: ['Oblivion.esm'], archives, artifacts, profiles });
 
 function game(root, executable = yes, installed = null, backup = true) {
   write(path.join(root, 'OblivionRemastered.exe'), executable);
@@ -108,6 +121,39 @@ const lostPlugins = game(path.join(fixtures, 'Нет списка плагино
 fs.unlinkSync(path.join(lostPlugins, plugins));
 const fixed = game(path.join(fixtures, 'Пофикшенная ваниль'), yes, 'fixed');
 
+const applyRoot = path.join(run, 'installation');
+const fresh = game(path.join(applyRoot, 'Установка и удаление'));
+const recovery = game(path.join(applyRoot, 'Прерванная установка'));
+const recoveryMissing = game(path.join(applyRoot, 'Восстановление без копии'));
+const recoveryCorrupt = game(path.join(applyRoot, 'Восстановление с испорченной копией'));
+const damagedRecovery = game(path.join(applyRoot, 'Повреждённое восстановление'));
+json(path.join(damagedRecovery, '.komp/transaction/undo.json'), [null]);
+const missingHashes = game(path.join(applyRoot, 'Нет контрольных сумм восстановления'));
+json(path.join(missingHashes, '.komp/transaction/undo.json'), [{ path: plugins }]);
+const outside = game(path.join(run, 'Чужая папка'));
+
+function assertStock(root) {
+  assert.equal(fs.readFileSync(path.join(root, plugins), 'utf8'), vanilla);
+  assert.equal(fs.readFileSync(path.join(root, voices), 'utf8'), originalVoice);
+  assert.equal(fs.readFileSync(path.join(root, data, 'External.esp'), 'utf8'), 'foreign fixture');
+  assert.equal(fs.readFileSync(path.join(root, 'FixtureSaves/keep.ess'), 'utf8'), 'save fixture');
+  for (const relative of [base, extra, text, '.komp/installation.json', '.komp/transaction'])
+    assert.equal(fs.existsSync(path.join(root, relative)), false, relative);
+}
+
+function interruptedFixture(root, previous) {
+  const work = path.join(root, '.komp/transaction');
+  json(path.join(work, 'undo.json'), [
+    { path: plugins, before: digest(vanilla), after: artifacts['full-order'].sha256 },
+    { path: base, before: null, after: artifacts.base.sha256 },
+    { path: extra, before: null, after: artifacts.full.sha256 },
+  ]);
+  if (previous !== null) write(path.join(work, '0.previous'), previous);
+  write(path.join(work, '2.new'), payload.full[1]);
+  write(path.join(root, plugins), payload['full-order'][1]);
+  write(path.join(root, base), payload.base[1]);
+}
+
 function snapshot(root) {
   return fs.readdirSync(root, { withFileTypes: true })
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -137,8 +183,10 @@ async function main() {
   const config = path.join(run, 'stand.json');
   const multiple = process.env.KOMP_STAND_MULTI === '1';
   json(config, { catalog, port: debug, output, steamRoot: steam,
+    applyRoot,
     dpiUnaware: process.env.KOMP_STAND_DPI_UNAWARE === '1',
-    folders: [invalid, unknown, null, known, conflict, directoryConflict, missingStock, full, broken, malformed, lostPlugins, fixed],
+    folders: [invalid, unknown, null, known, conflict, directoryConflict, missingStock, full, broken,
+      malformed, lostPlugins, fixed, outside, fresh, recovery, recoveryMissing, recoveryCorrupt, damagedRecovery, missingHashes],
     searchRoots: multiple ? [full] : [] });
   const unsafe = path.join(run, 'unsafe-stand.json');
   json(unsafe, { catalog, port: debug, output: path.join(known, 'unsafe'),
@@ -234,7 +282,8 @@ async function main() {
       assert.deepEqual(plan.plugins, profile.plugins);
       const planned = profile.artifacts.map(id => artifacts[id]);
       assert.deepEqual(plan.operations.map(op => op.path).sort(), planned.map(item => item.path).sort());
-      assert.equal(plan.downloadBytes, planned.reduce((size, item) => size + item.size, 0));
+      assert.equal(plan.downloadBytes, planned.reduce((size, item) => size + (item.entry ? archives[item.source].size : item.size), 0));
+      assert.deepEqual(plan.archives, profile.language === 'ru' ? archives : {});
       assert.deepEqual(plan.foreignPlugins, ['External.esp']);
       assert.equal(plan.operations.find(item => item.path === plugins).kind, 'replace');
     }
@@ -297,6 +346,102 @@ async function main() {
     console.log('PASS explicit configuration language, three removal transitions, and damaged installation records');
 
     assert.deepEqual(snapshot(fixtures), before);
+    async function setup(profile, language) {
+      await action.click();
+      await dialog.getByLabel('Язык текста').selectOption(language);
+      await dialog.getByRole('radio', { name: profile === 'fixed' ? /^Исправленная ваниль/ : /^Полная сборка/ }).check();
+      await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+      await page.getByRole('heading', { name: 'План изменений' }).waitFor();
+    }
+
+    async function apply(heading = 'Готово') {
+      await dialog.getByRole('button', { name: 'Применить изменения' }).click();
+      await page.getByRole('heading', { name: heading }).waitFor();
+    }
+
+    await select.click(); await status('ready');
+    await setup('fixed', 'en');
+    await apply('Проверка установки');
+    assert.match(await dialog.innerText(), /только подготовленные копии/);
+    await page.keyboard.press('Escape');
+    assertStock(outside);
+    assert.equal(fs.existsSync(path.join(outside, '.komp')), false);
+
+    await select.click(); await status('ready');
+    await setup('full', 'ru');
+    const source = path.join(payloadRoot, artifacts.text.source);
+    write(source, Buffer.alloc(archiveBytes.length, 0));
+    await apply('Проверка установки');
+    assert.match(await dialog.innerText(), /контрольная сумма/);
+    assertStock(fresh);
+    write(source, archiveBytes);
+    await page.keyboard.press('Escape');
+
+    await setup('full', 'ru');
+    write(path.join(fresh, plugins), 'changed after confirmation');
+    await apply('Проверка установки');
+    assert.match(await dialog.innerText(), /изменились после расчёта/);
+    assert.equal(fs.readFileSync(path.join(fresh, plugins), 'utf8'), 'changed after confirmation');
+    write(path.join(fresh, plugins), vanilla);
+    await page.keyboard.press('Escape');
+
+    await setup('full', 'ru');
+    await apply(); await status('installed');
+    assert.match(await dialog.innerText(), /Выберите русский текст в настройках игры/);
+    assert.equal(fs.readFileSync(path.join(fresh, plugins), 'utf8'), payload['full-order'][1]);
+    assert.equal(fs.readFileSync(path.join(fresh, extra), 'utf8'), payload.full[1]);
+    assert.equal(fs.readFileSync(path.join(fresh, voices), 'utf8'), payload.voice[1]);
+    await page.keyboard.press('Escape');
+
+    async function confirmRemoval(target) {
+      await screen.getByRole('button', { name: 'Удалить сборку' }).click();
+      await dialog.getByLabel('Состояние после удаления').selectOption(target);
+      await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+      await apply();
+      await page.keyboard.press('Escape');
+    }
+    await confirmRemoval('fixed');
+    assert.equal(fs.readFileSync(path.join(fresh, plugins), 'utf8'), payload['fixed-order'][1]);
+    assert.equal(fs.existsSync(path.join(fresh, extra)), false);
+    assert.equal(fs.readFileSync(path.join(fresh, text), 'utf8'), payload.text[1]);
+
+    await setup('fixed', 'en');
+    await apply(); await status('installed');
+    assert.match(await dialog.innerText(), /выбран английский текст/);
+    assert.equal(fs.readFileSync(path.join(fresh, voices), 'utf8'), originalVoice);
+    assert.equal(fs.existsSync(path.join(fresh, text)), false);
+    await page.keyboard.press('Escape');
+    await confirmRemoval('clean'); await status('ready');
+    assertStock(fresh);
+
+    interruptedFixture(recovery, vanilla);
+    await select.click(); await status('interrupted');
+    await action.click();
+    await page.getByRole('heading', { name: 'Готово' }).waitFor();
+    assert.match(await dialog.innerText(), /Восстановлено состояние/);
+    assertStock(recovery);
+    await page.keyboard.press('Escape');
+    for (const [fixture, original] of [[recoveryMissing, null], [recoveryCorrupt, 'corrupt backup']]) {
+      interruptedFixture(fixture, original);
+      await select.click(); await status('interrupted');
+      await action.click();
+      await page.getByRole('heading', { name: 'Проверка установки' }).waitFor();
+      assert.match(await dialog.innerText(), /контрольная сумма/);
+      assert.equal(fs.readFileSync(path.join(fixture, plugins), 'utf8'), payload['full-order'][1]);
+      assert.equal(fs.existsSync(path.join(fixture, '.komp/transaction/undo.json')), true);
+      await page.keyboard.press('Escape');
+    }
+    for (const [fixture, invalidJournal] of [[damagedRecovery, [null]], [missingHashes, [{ path: plugins }]]]) {
+      await select.click(); await status('interrupted');
+      await action.click();
+      await page.getByRole('heading', { name: 'Проверка установки' }).waitFor();
+      assert.match(await dialog.innerText(), /Запись о прерванной установке повреждена/);
+      assert.equal(fs.readFileSync(path.join(fixture, plugins), 'utf8'), vanilla);
+      assert.deepEqual(JSON.parse(fs.readFileSync(path.join(fixture, '.komp/transaction/undo.json'), 'utf8')), invalidJournal);
+      await page.keyboard.press('Escape');
+    }
+    assert.deepEqual(snapshot(fixtures), before);
+    console.log('PASS live apply, profile and language change, clean removal, stale and damaged input refusal, stand boundary and interrupted transaction recovery');
     const native = await screen.evaluate(node => ({ ...node.dataset, width: innerWidth, height: innerHeight, devicePixelRatio }));
     json(path.join(run, 'result.json'), { native, inspectedFixturesUnchanged: true });
     console.log('PASS fixture filesystem unchanged; native evidence:', run, JSON.stringify(native));

@@ -32,7 +32,7 @@ Carry the accepted visual direction into a Windows window that can inspect a gam
 
 Use the [focused KUIPS sheet](../testcases/reports/2026-12-10_komp-kuips-ivory-install-and-updates.md) as the screen reference and the artifact paths above as the evidence for the Windows executable. Keep fixtures and expected file operations prepared independently of the calculation. Inspect the simulated restoration outputs and the before/after inventory of the real test root. This plan covers detection, choice, planning and visual handoff. The next installer phase proves real writes, interrupted transactions and actual restore on a separate clean copy.
 
-Interview #043, Q1 sets the first release to text selection with the original game voices. The prototype's SynthVoiceRu text describes the later voice update. Before release, derive any voice choice from the actual release manifest and verify that the first Russian installation plan has no voice assets or replacements.
+The original answer to interview #043, Q1 informed the prototype. The owner updated the release in [plan 68](68_epic65_komp_first_delivery.md). The release catalog supplies SynthVoiceRu with Russian text for Russian, and stock voices and text for English.
 
 ## Risks
 

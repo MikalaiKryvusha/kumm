@@ -1,7 +1,11 @@
 # KOMP — Fixed Vanila baseline candidates
 
 > **Parent:** [Phase 1](../../plans/66_epic65_phase1_baseline_and_catalog.md).
-> **Status:** December installation observed. Candidate list for owner decisions and a clean-copy run.
+> **Status:** December installation observed. The 0.1.0 inventory is approved. The isolated game run remains pending.
+
+## Approved inventory for 0.1.0
+
+The Deluxe Fixed Vanila profile uses UORP 1.0.9, UORP Deluxe 1.0.2 and OblivionPerfFix 2.0.0. The Full profile adds the approved Timescale 10 and No Hit Marker 1.0.1. Both profiles offer both languages. Russian installs Segnetofaza 1.0.1, SynthVoiceRu and its required All Original Voices Deluxe plugin. English uses stock text and voices. Include a loader only if a chosen voice dependency requires it. `[OWNER]` 2026-12-10 21:13–21:15 +03:00 · [Interview #053, Q1](../../interviews/interview_053_komp_010_baseline.md#q1-что-входит-в-исправленную-ваниль-010) · [Full profile approvals](../../plans/66_epic65_phase1_baseline_and_catalog.md).
 
 The [installation history](INSTALL_HISTORY.md) documents a locally run Deluxe instance that reported runtime `1.512.105.0`, build `237883`. The executable version resources were empty when re-read. Nikolai confirmed that the launcher must identify the game build and select a compatible pack. The probe checks the launcher, shipping executable and game data directory, then resolves the shipping executable's SHA-256 through its supplied catalog. The current local fingerprint and Deluxe presence are in the private `.work/komp-native/observed-game.json`. The product support matrix follows the clean-copy verification.
 
@@ -15,7 +19,7 @@ The [installation history](INSTALL_HISTORY.md) documents a locally run Deluxe in
 | OBSE Address Library | v2, including runtime 1.512.105.0. Select with the supported OBSE plugins; check exact runtime match. |
 | UE4SS | 3.0.1.a stable. Runtime for the approved mods that require it. |
 | Russian text and textures | Segnetofaza 1.0.1, with MagicLoader Russian Language Support 1.0 and UORP-RU 1.0.3 for the matching edition. |
-| Russian release sequence and voice default | [Interview #043, Q1](../../interviews/interview_043_komp_npc_voices.md#q1-выпускать-ли-русскую-озвучку-до-сверки-исправлений-npc) selects Russian menus and subtitles with stock game voices in the first Russian release. SynthVoiceRu stays the future default after voice verification and distribution clearance. The observed local pairing uses All Original Voices 1.0 (file 2995 for Deluxe; file 2993 is the standard candidate). |
+| Russian release sequence and voice default | Nikolai updated interview #043, Q1 on 2026-12-10 at 21:14–21:15. Russian text and SynthVoiceRu ship together once verified. The author's dependency is All Original Voices 1.0 (file 2995 for Deluxe; file 2993 is the standard candidate). |
 
 Inspect the required archives, obtain per-component inclusion decisions, and capture file hashes, plugin order, and test evidence before describing this as a reproducible baseline. Keep raw copies and original voice backups on the local stand. Full-only gameplay, interface, and rebalancing candidates belong to the full-profile catalog.
 
@@ -53,9 +57,9 @@ Both PerfFix hashes match upstream `SHA256SUMS.txt`. December observed the Steam
 | Segnetofaza 1.0.1 | Test the exact text/texture variant on Russian. Confirm text in the menu, subtitles and language persistence after restart. The known missing translation for the language selector label gets a separate observation. | Author requested this translation. Exact archive hash is pending. |
 | MagicLoader Russian Language Support 1.0 | Add the `ru.lang` input only on Russian installations. Require MagicLoader and verify it resolves the Russian profile when cooking the selected files. | Pending |
 | UORP-RU 1.0.3 | Match the edition, put its plugin after base and Deluxe when present, and verify paired MagicLoader JSON input. Inspect its overlap with the unmodified UORP plugin and translated strings. | Pending |
-| All Original Voices 1.0 | Choose Deluxe file 2995 or standard 2993 on a later voice stand. Inspect shared NPC fields with UORP and confirm both patch corrections and voice selection survive. A read-only rescan of the current installed pair counted 226 shared `NPC_` records. Recompute on the exact clean-copy inputs. | Later voice update under interview #043, Q1. Excluded from the first Russian text profile. |
-| SynthVoiceRu | Future voice default. Keep the three original voice BSAs recoverable on the voice stand. Verify dialogue duration, load and revert. | Later voice update under interview #043, Q1. Distribution pending. |
+| All Original Voices 1.0 | Select Deluxe file 2995 for Russian. Activate `AllOriginalVoices.esp`. Inspect shared NPC fields with UORP and confirm both patch corrections and voice selection survive. A read-only rescan of the current installed pair counted 226 shared `NPC_` records. Recompute on the exact clean-copy inputs. | Required by the [SynthVoiceRu install instructions](https://boosty.to/synthvoiceru/posts/5c3776d6-319e-468d-984e-f07d2819a951). |
+| SynthVoiceRu | Keep the three original voice BSAs recoverable. Verify dialogue language and duration, load and revert. | Required for Russian in 0.1.0. Use the author's link. |
 
-For the first Russian text profile, prove Russian menus, subtitles and language persistence after restart. Compare the stock voice archives before and after the install and removal paths. The selected text-only sequence leaves other component admission decisions open.
+For the first Russian profile, prove Russian menus, subtitles and spoken dialogue after restart. Compare the original voice archives before installation and after switching to English or removing the pack. Check that the English profile references no Russian archives.
 
 The December Bashed Patch covered a much larger load order. Build any new compatibility artifact against the chosen files and verify that it preserves the intended winners. Generated files and optional benchmark tools are tracked as evidence in the catalog.

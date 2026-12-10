@@ -1,5 +1,16 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-10 — Handoff from the launcher prototype
+
+Former STATUS checklist preserved for provenance. The file application work and the next startup check are in [the first delivery plan](plans/68_epic65_komp_first_delivery.md).
+
+> 2. Verify the smallest approved base on an isolated clean copy. Capture the executable fingerprint, edition, exact archives and hashes, plugin order,
+>    loader logs and save/reload evidence. The December local build is evidence, while the supported release matrix and distribution rights are still open.
+>    The previously recorded clean-source folder was empty on 2026-12-10. The current modified game occupied 128.2 GiB in logical size. Locate a clean source before copying.
+> 3. Use the launcher probe from [plan 67](plans/67_epic65_phase1_komp_launcher_development_entry.md) as the starting point. In the KOMP checkout, build with
+>    `dotnet build launcher/Komp.Launcher.csproj`; from KUMM, run `node testcases/tools/komp-native-stand.cjs`. The [report](testcases/reports/2026-12-10_komp-native-readonly.md)
+>    records native runs at 96 and 288 DPI, automatic discovery and the read-only installation and removal plans. Plan real file application after the baseline gate.
+
 ## 2026-12-10 — STATUS bonsai trim: Russian base preparation
 
 Historical notes moved verbatim from STATUS. The KOMP release handoff now governs the current work.

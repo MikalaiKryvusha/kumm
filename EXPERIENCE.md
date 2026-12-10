@@ -68,7 +68,8 @@
      stale-stand, stand-differs-from-owner-world, text-color-blind-to-background, translator-delay, wrong-api-assumption,
      wrong-model-of-the-frame, wrong-proxy, scope-wider-than-ask, eyeballed-number, visual-proxy-for-mechanic,
      scripted-edit-anchor-unchecked, cheat-left-on-in-owner-game, test-toggle-left-changed, repro-condition-not-established, environment-assumed-not-probed, guard-not-run, experiment-left-live, bp-post-hook-silent, unguarded-remote-read, known-trap-walked-again, tool-format-assumed, map-not-read-before-probe, comment-wrap-broke-script, address-space-ceiling,
-     stand-output-aliases-game-root, full-sheet-review-hides-control-scale-defects, kuips-layer-shared-captures, lfs-file-size-and-player-bandwidth, future-task-mistaken-for-stop -->
+     stand-output-aliases-game-root, full-sheet-review-hides-control-scale-defects, kuips-layer-shared-captures, lfs-file-size-and-player-bandwidth, future-task-mistaken-for-stop,
+     game-bootstrap-leaves-client-running, game-log-console-and-ambiguous-stand-description -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -91,6 +92,22 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0644 · 2026-12-10 · ❌→✅ · #oblivion #windows #console #owner-language
+class: game-log-console-and-ambiguous-stand-description
+**Observation:** A smoke start passed Unreal's `-log` and raised a terminal on the owner's screen. The owner asked to keep terminals hidden. He also asked what “profile” meant when the report used the term for the stand's separate settings and saves.
+**Lesson:** Start Oblivion without `-log` and hide its bootstrap window. Call the stand directory “папка настроек и сохранений” in owner-facing text. State the actual comparison, such as launching the same copy again after removal.
+**Repro:** The first test opened a console. After it was closed, the hidden bootstrap with no `-log` exposed only the normal game window before Unreal reported the crash.
+**Trigger:** Running or describing an isolated Oblivion startup.
+mechanized: the smoke script now omits `-log` and starts the bootstrap hidden.
+
+### EXP-0643 · 2026-12-10 · ❌→✅ · #oblivion #steam #stand #cleanup
+class: game-bootstrap-leaves-client-running
+**Observation:** Launching the reconstructed Oblivion copy returned 53 and left Steam running. The cleanup checked the game executable and released the machine lock. Nikolai pointed out the still-open client.
+**Lesson:** Before a startup run, record the existing platform-client processes. At exit, close any client that the run opened through its own shutdown command. Verify that its helpers exited before reporting the stand clear.
+**Repro:** The game process was gone while `steam` and `steamwebhelper` remained. Steam's `-shutdown` then removed both; the follow-up printed `STEAM_CLOSED`.
+**Trigger:** An Oblivion startup run from a different game executable or working directory.
+none-cheap: the confirmed game smoke script still needs this check in its exit path.
 
 ### EXP-0642 · 2026-12-10 · ❌→✅ · #komp #handoff #owner-scope
 class: future-task-mistaken-for-stop

@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_053_komp_010_baseline.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T18:13:28.172Z",
+  "atHuman": "10 декабря 2026, 21:13 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "A",
+      "text": "",
+      "comment": "только фиксы, без ненужных лоадеров модов и инжекторов. \nустановка как исправленной ванили так и полной сборки возможна как на русском так и на английском языках. Если для руского голосоа нужны лоадеры - ставим"
+    }
+  },
+  "rev": "aeabb590dcbc0faf26f7a9b30cfafb2cb0363fbcb18b3fb6ae9bc95e14660294",
+  "revAfter": "a7746fed89cb7fde00d0237cac20fa25ac091d68ef72a745b59e41892a52da4b"
+}
