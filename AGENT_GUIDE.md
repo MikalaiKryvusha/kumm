@@ -208,6 +208,8 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 
 A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. In Claude Code the first measured 75% also silences the hourly timer for the rest of the session. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
 
+**Codex at a completed logical cut.** If the agent is about to end the turn on its own and the measured context exceeds 80%, the owner permits entering `/end-chat-soft` at that cut. The ordinary automatic soft-close signal remains at 85%. `[OWNER]` 2026-12-10 19:59 +03:00 · verbatim in `bugs/KAIF/40_codex_logical_cut_can_stop_without_handover.md`.
+
 A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 
 - **The marker** — `.kaif/refresh-marker.json`: `{ "at": "<ISO timestamp>", "docs": [<what was

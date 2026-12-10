@@ -1,5 +1,12 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-10 — STATUS bonsai trim: Russian base preparation
+
+Historical notes moved verbatim from STATUS. The KOMP release handoff now governs the current work.
+
+> **2026-12-07 — owner-directed side phase:** prepare a playable Russian Oblivion Remastered base for later modding and a stock benchmark. Install manually with no mod manager; include loaders, script extensions, community patches, and Russian localization. Verify a new game reaches controllable gameplay. Gameplay/UI/visual mods, the performance fix and benchmark runs stay in later phases. Plan 63/64, recon 63, game maps: `games/OblivionRemastered/`.
+> A first Shimon archive download was corrupt and failed 7-Zip verification; automatic review blocked deleting that file in the owner's download folder. It is not to be used. A clean copy is being downloaded under a separate name.
+
 ## 2026-12-10 — KAIF 2.11 stable update
 
 `[OWNER]` 2026-12-10 17:53 +03:00: «обнови KAIF до 2.11 релиз». Updated from the tagged stable release after an isolated rehearsal against the working configuration. The [field report](reports/KAIF_UPDATES/KUMM_KAIF_2.11_UPDATE_REPORT.md) records the release hashes, Claude monitor policy, Codex testing behavior and local test ledger migration. The next KOMP work remains in `STATUS.md`.
