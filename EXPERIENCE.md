@@ -91,6 +91,15 @@
 
 ## Entries
 
+### EXP-0637 · 2026-12-10 · ✅ · #komp #ui #kuips #visual-review
+class: full-sheet-review-hides-control-scale-defects
+**Context:** The KOMP Ivory sheet looked coherent as a reduced overview. The owner enlarged the controls and found a stretched modal ornament, jagged secondary frame and weak chrome.
+**Observation:** A narrow plate with ornamental pixels crossing its border-image slice stretched those pixels along the dialog rail. A character chevron sat below the language label. The first review had inspected the whole frames at a reduced scale.
+**Lesson:** Compare the reference with actual browser close-ups of the corner, modal edge and actions before showing the sheet. Use dedicated, correctly proportioned artwork and keep ornament inside fixed corners when the panel needs to stretch.
+**Repro:** Inspect `.work/komp-ivory-polish/` from the 3× browser capture. Compare the before and after frames under the scope of the [Ivory visual review report](testcases/reports/2026-12-10_komp-kuips-ivory-frame-review.md).
+**Trigger:** User-facing UI with raster frames, intrinsic-size icons or scalable rail textures.
+subject-lesson
+
 ### EXP-0636 · 2026-12-10 · ✅ · #kuips #mockups #layers
 class: kuips-layer-shared-captures
 **Context:** KOMP's rejected first round and active second round are separate sheets of one KUIPS project.

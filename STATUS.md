@@ -141,6 +141,8 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > About opens a dialog with the author's public email and the two full HTTPS GitHub addresses.
 > Nikolai chose ImageGen reference 02, Ivory. The first-install action opens the language and fixed-vanilla/full-pack choices. Pack setup appears after installation.
 > The region under the heading is empty until a newer release is available. Pack and launcher notices follow Conan's ordering and eligibility.
+> The Ivory window controls, close buttons and frames were refinished after close-up review. Use the paired 3× crops and the
+> [visual review report](testcases/reports/2026-12-10_komp-kuips-ivory-frame-review.md) before further visual changes.
 > The four generated references are available at `../OblivionRemastered/_references/launcher-ui/komp-imagegen-round/INDEX.md`.
 > Eight source screens and the contact sheet live locally at `../OblivionRemastered/_references/launcher-ui/INDEX.md`.
 > The wallpaper series uses `KOMP_Wallpaper_<1–4>_v1_<digitalart|ultrasharp>` stems, with 1080p, 2K and 4K exports under `../OblivionRemastered/art/wallpapers/`.
