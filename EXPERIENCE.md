@@ -92,6 +92,14 @@
 
 ## Entries
 
+### EXP-0639 · 2026-12-10 · ✅ · #github #storefront #komp #visual-review
+class: repository-source-is-not-the-reader-view
+**Context:** The KOMP GitHub MVP reused a 4K illustration and a Windows launcher test frame in two languages.
+**Observation:** A 382,032-byte pair of WebPs showed both visual elements. GitHub served both relative images on the actual Code and English blob pages. The native frame's game version was synthetic and needed a caption that named the test context.
+**Lesson:** Take the player path through the live Code tab after push. Decode the artwork, click language and section links at both widths, and check any visible build number against the screenshot's source before publication.
+**Repro:** [Storefront run report](testcases/reports/2026-12-10_komp_github_storefront.md).
+**Trigger:** Reusing stand imagery or adding relative images to a public product README.
+
 ### EXP-0638 · 2026-12-10 · ❌→✅ · #komp #launcher #steam #readonly #fixture
 class: stand-output-aliases-game-root
 **Context:** The first KOMP native probe opened an isolated WebView2 profile and searched the Steam libraries for the game.

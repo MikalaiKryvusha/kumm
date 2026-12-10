@@ -34,6 +34,8 @@
 
 ## Where we are now
 
+Current priority #1 is **Krinik Oblivion Mod Pack**. The active sequence is under “Where to continue next session”. The Conan shipment notes below preserve its paused queue.
+
 > # 🔥 PRIORITY OF THE COMING DAYS — WE DO NOT REST UNTIL BOTH ARE DONE
 > `[OWNER]` 2026-11-18 09:12–09:13 (verbatim — `PROJECT_HISTORY.md` entry 2026-11-18 08:11, notes 09:12 and 09:13). Autonomous work (/dayloop) on exactly this, in this order:
 >
@@ -131,10 +133,12 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** First, improve the [KOMP GitHub storefront](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack)
-> using the [public Conan repository](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack) as the reference. `[OWNER]` «В новом чате начнем с красивого репо в гитхаде, по аналогии с репой конана. и затем продолжим делать сборку обливиона».
+> **PRIORITY #1 — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** `[OWNER]` «ЭТО ПРИОРИТЕТ #1».
+> Work autonomously on KOMP and use the voice call for owner-level decisions (`[OWNER]` 2026-12-10 16:01 +03:00, current chat).
+> The [KOMP GitHub storefront](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack#readme) is live at `0b4de8e`. Both languages,
+> the approved panorama, Windows prototype capture and topics were read back on GitHub at desktop and mobile widths. [Verification](testcases/reports/2026-12-10_komp_github_storefront.md).
 > GitHub ruleset `main-no-force-push` (29194318) covers the default branch and matches KUMM's force-push/deletion rule and bypass list. MikalaiKryvusha is subscribed.
-> Then resume [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md).
+> Continue [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md).
 > 1. Reconcile the December install, the 2025 inventory and [49 candidates](ideas/28_oblivion_krinik_additional_mod_candidates.md) by Nexus ID. Use
 >    [PACK_BASELINE.md](games/OblivionRemastered/PACK_BASELINE.md) to prepare the fixed-base component cards. Nikolai decides on each mod under house rule 46.
 > 2. Verify the smallest approved base on an isolated clean copy. Capture the executable fingerprint, edition, exact archives and hashes, plugin order,

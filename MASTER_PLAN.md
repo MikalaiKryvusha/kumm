@@ -14,7 +14,8 @@ One command assembles, updates and repairs a modded game build — for any game,
 
 ## What matters now
 
-**Krinik Oblivion Mod Pack opened on 2026-12-10.** [Epic 65](plans/65_EPIC_krinik_oblivion_mod_pack.md) builds a standalone public pack and launcher
+**Krinik Oblivion Mod Pack is priority #1 as of 2026-12-10 16:01 +03:00.** `[OWNER]` «ЭТО ПРИОРИТЕТ #1». The GitHub storefront comes first.
+[Epic 65](plans/65_EPIC_krinik_oblivion_mod_pack.md) builds a standalone public pack and launcher
 from the corrected Oblivion Remastered vanilla baseline, using the Conan work as a reference. There are two pack profiles and EN/RU installation choices.
 The [next phase](plans/66_epic65_phase1_baseline_and_catalog.md) reconstructs the baseline, catalogs the old pack and the new candidates, and checks delivery.
 Nikolai decides on each mod after discussion under [house rule 46](HOUSE_RULES.md).

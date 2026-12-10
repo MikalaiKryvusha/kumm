@@ -57,6 +57,21 @@ Nikolai asked to start development planning after the Ivory visual corrections. 
 
 The KOMP checkout now builds a read-only Windows prototype. The [native run](../testcases/reports/2026-12-10_komp-native-readonly.md) observed the calculated operations on controlled targets. The game archive library and workspace for inspecting the real baseline stay in OblivionRemastered. See [plan 67](../plans/67_epic65_phase1_komp_launcher_development_entry.md).
 
+## GitHub storefront reference
+
+The [public Conan README](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack#readme) leads with project artwork, language navigation, a release action, a cover and screenshots. Its About box identifies the game and has discovery topics. The public KOMP repository already contains launcher source, the selected Ivory design and the approved 4K artwork. GitHub lists no KOMP releases as of 2026-12-10. The art master is 8,289,166 bytes.
+
+| Reference element | KOMP MVP |
+|---|---|
+| Cover | Use the approved Cyrodiil illustration. Publish a smaller WebP crop for the README and link it to the full illustration. |
+| Project entry and language navigation | Put the game and development status at the top. Provide Russian and English README entry points. |
+| Release action | Point to Releases and state that the first release is in development. |
+| Screenshots | Show the profile and language dialog captured from the Windows prototype on synthetic data. Label the prototype. |
+| Player guide and version badges | Revisit with the first published, tested build, using the release's real data. |
+| About | Keep the current game description and add game and modding topics. |
+
+[GitHub README documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) describes branch-aware relative links and images. [GitHub preview documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview) recommends a 1280 × 640 image under 1 MB for its separate sharing preview. Use an image with the same composition if the repository's settings are available in the authenticated browser. The README can be checked independently on the public landing page.
+
 ## Findings and unresolved decisions
 
 1. First prove one reproducible fixed baseline on an isolated clean copy. Then add localizations and approved full-profile modules. Reuse the Conan test scenarios and release sequencing, and verify every Oblivion-specific assumption.
