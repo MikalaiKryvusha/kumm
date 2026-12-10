@@ -8,7 +8,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { chromium } = require('../../../KUIPS/node_modules/playwright');
 
 const root = path.resolve(__dirname, '../..');
-const exe = path.resolve(root, '../KrinikOblivionModPack/launcher/bin/Debug/net10.0-windows/Komp.Launcher.exe');
+const exe = process.env.KOMP_STAND_EXE ?? path.resolve(root, '../KrinikOblivionModPack/launcher/bin/Debug/net10.0-windows/Komp.Launcher.exe');
 const work = path.join(root, '.work/komp-native');
 fs.mkdirSync(work, { recursive: true });
 const run = fs.mkdtempSync(path.join(work, 'feed-'));
@@ -106,9 +106,9 @@ async function main() {
   const notice = (p, state) => p.locator(`.update-notices[data-feed="${state}"]`);
   try {
     await windowTest('cold', { folders: [second, first, unknown, standard, invalid] }, async p => {
-      const choose = p.locator('[data-action="folder"]');
+      const choose = () => require('./komp-select-folder.cjs')(p);
       await p.locator('.stronghold[data-native-status="catalog-missing"]').waitFor();
-      await choose.click();
+      await choose();
       await p.waitForFunction(folder => document.querySelector('.install-status').title === folder, second);
       unblock();
       let n = notice(p, 'available');
@@ -118,14 +118,14 @@ async function main() {
       assert.deepEqual(log.map(item => item.page), [1, 2]);
       const logo = p.locator('.stronghold .brand-logo');
       assert.equal(await logo.evaluate(img => img.complete && img.naturalWidth), 1884);
-      await p.locator('.stronghold').screenshot({path: path.join(run, 'first-launch.png')});
-      await choose.click();
+      await require('./komp-capture.cjs')(p, run, 'first-launch');
+      await choose();
       await p.waitForFunction(() => document.querySelector('.update-notices').innerText.includes('0.2.0'));
       for (const status of ['unsupported', 'deluxe-missing']) {
-        await choose.click(); await notice(p, status).waitFor();
+        await choose(); await notice(p, status).waitFor();
         assert.equal(await p.locator('[data-action="install"]').isEnabled(), false);
       }
-      await choose.click(); await p.locator('.stronghold[data-native-status="invalid"]').waitFor();
+      await choose(); await p.locator('.stronghold[data-native-status="invalid"]').waitFor();
     });
     mode = 'reverse';
     await windowTest('reordered', { searchRoots: [second] }, async p => {
@@ -169,9 +169,11 @@ async function main() {
     await windowTest('installed', {catalog, searchRoots:[installedRoot]}, async p => {
       await p.locator('.stronghold[data-native-status="installed"]').waitFor();
       await notice(p, 'current').waitFor();
-      assert.doesNotMatch(await notice(p, 'current').innerText(), /Доступна сборка/);
-      assert.match(await notice(p, 'current').innerText(), /Доступен лаунчер 1\.2\.0/);
+      assert.doesNotMatch(await notice(p, 'current').innerText(), /Доступна новая версия сборки/);
+      assert.match(await notice(p, 'current').innerText(), /Доступна новая версия лаунчера 1\.2\.0/);
     });
+    if (process.env.KOMP_TRANSFER_CASES === '1')
+      await require('./komp-transfer-cases.cjs')({run, games, first, windowTest, release});
     assert.deepEqual(snapshot(), before);
     write(path.join(run, 'result.json'), JSON.stringify({log, verdict:'pass'}, null, 2));
     console.log('PASS release discovery, retries, offline local catalog and game hashes', run);

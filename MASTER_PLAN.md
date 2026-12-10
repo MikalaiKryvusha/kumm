@@ -14,13 +14,18 @@ One command assembles, updates and repairs a modded game build — for any game,
 
 ## What matters now
 
-**Krinik Oblivion Mod Pack is priority #1 as of 2026-12-10 16:01 +03:00.** `[OWNER]` «ЭТО ПРИОРИТЕТ #1». The GitHub storefront comes first.
+**Krinik Oblivion Mod Pack is priority #1 as of 2026-12-10 16:01 +03:00.** `[OWNER]` «ЭТО ПРИОРИТЕТ #1». The GitHub storefront is live.
 [Epic 65](plans/65_EPIC_krinik_oblivion_mod_pack.md) builds a standalone public pack and launcher
 from the corrected Oblivion Remastered vanilla baseline, using the Conan work as a reference. There are two pack profiles and EN/RU installation choices.
 The [next phase](plans/66_epic65_phase1_baseline_and_catalog.md) reconstructs the baseline, catalogs the old pack and the new candidates, and checks delivery.
 Nikolai decides on each mod after discussion under [house rule 46](HOUSE_RULES.md).
 
-**First official KOMP delivery is launcher 0.1.0 and pack 0.1.0.** Start this work in the next session. Build and verify a minimum playable package and an installer that can apply it. Improve and expand the released build in subsequent iterations. `[OWNER]` 2026-12-10 19:27 +03:00 · [release handoff](plans/65_EPIC_krinik_oblivion_mod_pack.md#first-official-delivery).
+**KOMP delivery order.** Nikolai set the following four milestones on 2026-12-10 at 22:45–22:46 +03:00. Start with the launcher. [KOMP epic and acceptance criteria](plans/65_EPIC_krinik_oblivion_mod_pack.md#first-official-delivery).
+
+1. Finish the [standalone Windows launcher](plans/69_EPIC_komp_launcher.md) to the standard of the Conan launcher. The player can find the game, obtain the compatible release, install it, follow progress, update the launcher and pack, recover and uninstall.
+2. Deliver Fixed Vanilla through the launcher. Verify a clean installation, a playable session, saving, reloading and removal on the supported game.
+3. Offer and verify both Russian and English installations on Fixed Vanilla. The pack language covers game text, dialogue audio and the installed mods. Prepare Russian mod translations and verify localized mod text, menus, subtitles and spoken dialogue, including switching back to English.
+4. Assemble the Full KOMP 0.1.0 MVP from the approved mods and verify it through both Russian and English installation paths.
 
 **The Conan 3.0.1 build line, started as the main focus on 2026-10-26.** `[OWNER]` «все игры пока не в приоритере, мы работаем дат
 сборкой конана» · «она 1_ должна работать стабильно 2_ моды не должны конфликтовать, должны быть рабочими 3_ не должно быть явных просадок

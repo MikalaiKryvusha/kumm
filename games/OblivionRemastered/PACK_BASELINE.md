@@ -1,11 +1,11 @@
 # KOMP — Fixed Vanila baseline candidates
 
 > **Parent:** [Phase 1](../../plans/66_epic65_phase1_baseline_and_catalog.md).
-> **Status:** December installation observed. The 0.1.0 inventory is approved. The isolated game run remains pending.
+> **Status:** December installation observed. The 0.1.0 inventory is approved. The isolated installer run passed for EN and RU. Prison dialogue and subtitles were verified in RU and EN. The test character saved and reloaded. Deluxe dialogue and a fresh language preference remain open.
 
 ## Approved inventory for 0.1.0
 
-The Deluxe Fixed Vanila profile uses UORP 1.0.9, UORP Deluxe 1.0.2 and OblivionPerfFix 2.0.0. The Full profile adds the approved Timescale 10 and No Hit Marker 1.0.1. Both profiles offer both languages. Russian installs Segnetofaza 1.0.1, SynthVoiceRu and its required All Original Voices Deluxe plugin. English uses stock text and voices. Include a loader only if a chosen voice dependency requires it. `[OWNER]` 2026-12-10 21:13–21:15 +03:00 · [Interview #053, Q1](../../interviews/interview_053_komp_010_baseline.md#q1-что-входит-в-исправленную-ваниль-010) · [Full profile approvals](../../plans/66_epic65_phase1_baseline_and_catalog.md).
+The Deluxe Fixed Vanila profile uses UORP 1.0.9, UORP Deluxe 1.0.2 and OblivionPerfFix 2.0.0. The Full profile adds the approved Timescale 10 and No Hit Marker 1.0.1. Both profiles offer both languages. Russian installs Segnetofaza 1.0.1, SynthVoiceRu and its required All Original Voices Deluxe plugin. English uses stock text and voices. The 2026-12-11 Russian scope also includes the Deluxe translation of UORP, MagicLoader 2 and its Russian Language Support. This dependency serves the text introduced by the patch. The complete local ZIP implements this decision and passed both installation paths. [Research and compatibility checks](../../researches/72_komp_fixed_vanilla_russian.md). `[OWNER]` 2026-12-10 21:13–21:15 +03:00 · [Interview #053, Q1](../../interviews/interview_053_komp_010_baseline.md#q1-что-входит-в-исправленную-ваниль-010) · [Full profile approvals](../../plans/66_epic65_phase1_baseline_and_catalog.md).
 
 The [installation history](INSTALL_HISTORY.md) documents a locally run Deluxe instance that reported runtime `1.512.105.0`, build `237883`. The executable version resources were empty when re-read. Nikolai confirmed that the launcher must identify the game build and select a compatible pack. The probe checks the launcher, shipping executable and game data directory, then resolves the shipping executable's SHA-256 through its supplied catalog. The current local fingerprint and Deluxe presence are in the private `.work/komp-native/observed-game.json`. The product support matrix follows the clean-copy verification.
 

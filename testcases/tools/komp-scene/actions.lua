@@ -1,0 +1,148 @@
+local helpers = require("UEHelpers")
+
+local function valid(object)
+    return object and object:IsValid()
+end
+
+local function controller()
+    local pc = helpers.GetPlayerController()
+    assert(valid(pc), "No local player controller")
+    return pc
+end
+
+local function engineCommand(line)
+    local pc = controller()
+    local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+    assert(valid(system) and valid(pc.Player), "No local player context")
+    system:ExecuteConsoleCommand(pc.Player, line, pc, true)
+end
+
+local actions = {}
+
+actions.continue = function()
+    local menu = FindFirstOf("VMainMenuViewModel")
+    assert(valid(menu), "Main menu unavailable")
+    menu:RegisterSendClickedContinue()
+    return menu:GetFullName()
+end
+
+actions.status = function()
+    local pc = controller()
+    local pawn = pc:K2_GetPawn()
+    if not valid(pawn) then return "No player pawn" end
+    local pos = pawn:K2_GetActorLocation()
+    return ("%s (%.0f, %.0f, %.0f)"):format(pawn:GetFullName(), pos.X, pos.Y, pos.Z)
+end
+
+actions.bruma = function() engineCommand("coc BrumaExterior") end
+actions.bow = function() engineCommand("player.additem 00025231 1") end
+actions.arrows = function() engineCommand("player.additem 00017829 20") end
+actions.equipbow = function() engineCommand("player.equipitem 00025231") end
+actions.equiparrows = function() engineCommand("player.equipitem 00017829") end
+actions.quicksave = function()
+    local pc = controller()
+    pc:QuickSaveInput_Pressed()
+    pc:QuickSaveInput_Released()
+end
+
+actions.lighting = function()
+    local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+    local keys = {"r.SkylightIntensityMultiplier", "r.LightMaxDrawDistanceScale", "r.Shadow.MaxResolution"}
+    local lines = {}
+    for _, key in ipairs(keys) do
+        lines[#lines + 1] = key .. "=" .. system:GetConsoleVariableFloatValue(key)
+    end
+    return table.concat(lines, " ")
+end
+
+local function weaponComponent()
+    local pawn = controller():K2_GetPawn()
+    assert(valid(pawn), "No player pawn")
+    local component = pawn:GetComponentByClass(StaticFindObject("/Script/Altar.VWeaponsPairingComponent"))
+    assert(valid(component), "Player has no weapons component")
+    return component
+end
+
+actions.draw = function()
+    local component = weaponComponent()
+    component:SetWeaponDrawn(true)
+    return tostring(component:IsWeaponDrawn())
+end
+
+actions.gear = function()
+    local component = weaponComponent()
+    local weapon = component:GetEquippedWeaponForm()
+    local quiver = component:GetEquippedQuiverForm()
+    local function describe(value)
+        if type(value) == "number" then return ("%08X"):format(value) end
+        if valid(value) then return value:GetFullName() end
+        return "none"
+    end
+    return "weapon=" .. describe(weapon) .. " quiver=" .. describe(quiver)
+        .. " drawn=" .. tostring(component:IsWeaponDrawn())
+end
+
+local function displayed(widget, widgetClass, userWidgetClass)
+    local node = widget
+    for _ = 1, 80 do
+        if not valid(node) or not node:IsA(widgetClass) or not node:IsVisible() then return false end
+        local parent = node:GetParent()
+        if not valid(parent) then
+            if node:IsA(userWidgetClass) and node:IsInViewport() then return true end
+            local tree = node:GetOuter()
+            parent = valid(tree) and tree:GetOuter()
+        end
+        node = parent
+    end
+    return false
+end
+
+actions.widgets = function(selector)
+    local rows = {}
+    local widgetClass = StaticFindObject("/Script/UMG.Widget")
+    local userClass = StaticFindObject("/Script/UMG.UserWidget")
+    local textClass = StaticFindObject("/Script/UMG.TextBlock")
+    local richClass = StaticFindObject("/Script/UMG.RichTextBlock")
+    for _, widget in ipairs(FindAllOf("Widget") or {}) do
+        if valid(widget) then
+            local path = widget:GetFullName()
+            local label = ""
+            if widget:IsA(textClass) or widget:IsA(richClass) then
+                label = widget:GetText():ToString():gsub("[\r\n\t]", " ")
+            end
+            if (path:lower():find(selector:lower(), 1, true) or label:find(selector, 1, true))
+                and displayed(widget, widgetClass, userClass) then
+                rows[#rows + 1] = path .. "\t" .. label
+            end
+        end
+    end
+    table.sort(rows)
+    return table.concat(rows, "\n")
+end
+
+actions.confirmload = function()
+    local ru = actions.widgets("Продолжить с последнего сохранения")
+    local en = actions.widgets("Continue from your last save")
+    assert(ru ~= "" or en ~= "", "Continue-save confirmation is absent")
+    local message = FindFirstOf("VMessageMenuViewModel")
+    assert(valid(message), "Message model unavailable")
+    message:RegisterSendClickedButton(0)
+    return message:GetFullName()
+end
+
+actions.methods = function(selector)
+    assert(#selector >= 3, "Specify a method name fragment")
+    local result = {}
+    for _, fn in ipairs(FindAllOf("Function") or {}) do
+        if valid(fn) then
+            local path = fn:GetFullName()
+            if path:lower():find(selector:lower(), 1, true) then
+                result[#result + 1] = path
+            end
+        end
+    end
+    table.sort(result)
+    return table.concat(result, "\n")
+end
+
+return actions

@@ -1,5 +1,15 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-10 23:28 — KOMP pronunciation
+
+`[OWNER]` «облИвион, правильно в голосе ставь удаление». Silero input: `Обл+ивион`.
+
+## 2026-12-11 — Earlier KOMP candidate status
+
+> **KOMP gameplay acceptance.** The clean stand reached the title and ZeniMax agreement at 3840×2160 borderless with the forced display arguments removed. Full RU reached the main menu, offered Русский (v1.0.1) and started a new game. Use the same private settings and saves directory for repeat runs. Nikolai wants a Conan-style debug tool to load test scenes by calling game methods, so routine checks can return to a named scene. [Startup comparison](bugs/165_komp_010_startup_game_thread_stack_overflow.md).
+> [First delivery work](plans/68_epic65_komp_first_delivery.md): Launcher 0.1.0 passed independent review and both synthetic and actual-file paths. Full RU → Fixed RU → Full EN → clean restored the original hashes. The first windowed gameplay attempt failed. The borderless follow-up is above. The two local ZIPs are in `.work/komp-real-010/release-candidates`. [Run report](testcases/reports/2026-12-10_komp_010_release_candidate.md).
+> Russian also installs UORP-RU Deluxe and prepares its 34 localization keys once using MagicLoader 2.9b and ru.lang. Both installed languages keep one saved launch route. English uses stock text and voices. `[OWNER]` 2026-12-10 21:14–21:15 +03:00. Both original Altar BSAs are unchanged. At the Full MVP stage, add all seven [Rabbit's Real Lights entries](ideas/oblivion/README.md) to the Full build as directed at 21:52, then re-cut the pack. The current ZIP predates that intake.
+
 ## 2026-12-10 — Handoff from the launcher prototype
 
 Former STATUS checklist preserved for provenance. The file application work and the next startup check are in [the first delivery plan](plans/68_epic65_komp_first_delivery.md).

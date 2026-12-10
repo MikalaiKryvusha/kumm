@@ -96,12 +96,14 @@
     1. **The phrase is Cyrillic words only — no Latin letter, no digit, no unit sign.** The project is said in Cyrillic letter names (the voice file's
        phrase «Николай, это Кей Ю Эм Эм»); numbers and units in Russian words; never KUMM or KAIF in Latin, «A-B», a cvar, «31 %» or «140 мс». <!-- verbatim-ok: the spoken phrase itself -->
        The hook `tools/hooks/voice-cyrillic-gate.mjs` (PreToolUse, Bash | PowerShell) refuses a voice call whose phrase file holds any of them. `[OWNER]` 2026-11-09 20:15–20:16.
+    Pronounce Oblivion with stress on the first i. Mark the stressed vowel in Silero input, including inflected forms. `[OWNER]` 2026-12-10 23:28 +03:00 · PROJECT_HISTORY.md, KOMP pronunciation.
     2. **Voice — file first:** Write the phrase into `voice/<YYYY-MM-DD_HH-MM-SS>_<meaning>.txt` (Latin meaning, the folder is committed — the project's history).
     3. Speak it IN THE BACKGROUND with the Glass chime (never the beeps): `D:/work/ai_sandbox/tools/silero_tts/venv/Scripts/python.exe -I
        D:/work/ai_sandbox/tools/silero_tts/say.py --file voice/<…>.txt` with `TEMP`/`TMP` set to `.work/tmp` in the command (rule 15). The voice and its rules —
        `D:/work/ai_sandbox/tools/silero_tts/VOICE_RULES.md` («мягкий голос с Glass», the owner's final pick of 2026-11-09). <!-- verbatim-ok: the name of the voice file -->
        `[OWNER]` 2026-11-09 (memory `owner-voice-and-call-rules`) · 2026-11-13 21:13 (the beeps of `voice-soft.mjs` refused again).
     4. Read its `soft voice:` line and the exit code; a recording starts only after they were read.
+    5. Codex follows the same spoken commentary routine for Krinik Oblivion as for Conan. Play the update on the owner's machine, then repeat it in chat. `[OWNER]` 2026-12-10 22:26–22:28 +03:00.
 14. **In chat the owner is told the MEANING, never a bare number.** Every bug, plan, item, case or interview is named by what the player sees
     or what breaks, in Russian words. A number may follow in parentheses only for lookup. Before sending, scan the reply for «баг NN», «п. NN», «план NN», <!-- verbatim-ok: the patterns the agent greps in its own Russian reply -->
     «#NNN» and case codes (F4, H2) standing without their meaning — rewrite each.
@@ -388,6 +390,11 @@
 
 47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.
     The owner starts his playthrough with the build under development after the pack is assembled. `[OWNER]` 2026-12-10 17:55–17:56 +03:00 · comparison task in plan 66.
+
+48. **Develop and use the KOMP developer remote throughout pack development.** The owner authorizes and expects the agent to work directly with the running game and its internals for pack testing, as on Conan. Extend the remote whenever a repeated manual step slows a test. Use it to load named test scenes, teleport the hero, give and equip items, and set or inspect world state. Choose the engine methods and instrumentation needed for the test.
+    Prepare reusable test environments quickly through the remote, including the scene, equipment and world conditions needed for the check. Query the live UMG widget tree by name, path or text. Wait for locators with a timeout, invoke the game action and read back its effect from the UI or game state. Take screenshots for unfamiliar scenes and checks that need visual judgment. Keep the remote on the development stand and use the named test saves from rule 47. Periodically exercise the real player path, including any interaction whose behavior is being accepted. Invite Nikolai to play or examine a prepared scene when human judgment matters, and tell him which experience or visual detail to assess. `[OWNER]` 2026-12-10 22:31–22:43 +03:00 · [KOMP developer remote](testcases/tools/komp-scene/scene.py).
+
+49. **Design KOMP launcher UI changes on the existing Stronghold sheet in KUIPS.** Use aged paper for the installation and About dialogs. Keep variant titles on one line and describe the overall experience in the short copy. Open that sheet in KUIPS, focus the revised screen and obtain Nikolai's approval there before transferring the design to the working window. The separate KAIF review window is excluded from launcher mockup approval. List each available update on its own plate with the object and version named in plain Russian and its own action. A player with a usable update needs the version and the action. Explain an error when it affects the player's choice. `[OWNER]` 2026-12-10 23:06–23:09 +03:00.
 
 The owner's rules in `AGENT_GUIDE.md`: "Notes from the human" (never ask permission for your own work · the independent judge · the guide is a thesis
 handbook · two maps for every game · KAIF feedback without asking), "Git workflow" (anonymisation by code and hook), "Document & text hygiene" (images —

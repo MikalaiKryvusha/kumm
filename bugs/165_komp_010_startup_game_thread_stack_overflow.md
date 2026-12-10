@@ -1,6 +1,6 @@
 # Bug 165 — KOMP 0.1.0 game startup stack overflow on the isolated copy
 
-**Status:** 🔴 OPEN · **Severity:** S1 for release acceptance
+**Status:** ✅ Release stand passes at 3840×2160 borderless; triggering subcondition at 1280×720 remains unisolated · **Severity:** S1 on the old windowed harness
 
 **Build:** KOMP Full 0.1.0 RU, Oblivion Remastered 1.512.105.0 (237883)
 
@@ -47,4 +47,8 @@ The three minidumps independently resolve `0xc00000fd` to `ucrtbase+0x17645`. Ea
 
 ## Acceptance for the next run
 
+**2026-12-10 22:15–22:20 +03:00.** On the same stock copy and private user directory, the borderless run set the resolution fields to 3840×2160 and both current and confirmed fullscreen modes to 1. It omitted `-windowed -ResX=1280 -ResY=720` and retained the other arguments. It rendered brightness setup, the title and the ZeniMax agreement after keyboard input. The stock run closed with zero changes to the owner's save hashes. The subsequent Full RU run with the same display settings rendered the intro. This comparison identifies a working display configuration. It does not isolate a single flag or resolution field. Frames are in `.work/komp-real-010/game-frames/` (`control_borderless`, `control_title`, `control_main`, `full_first_borderless`).
+
 Keep the game directory, account, original file inventory and private saves directory constant. Match only the display configuration to the working shortcut and omit the forced 1280×720 window. Observe an interactive menu and no new Unreal report, then run Full RU with that same display configuration. Preserve the forensic dumps and the owner's installation and saves.
+
+2026-12-11: Fixed Vanilla RU and EN both reached the prison through the launcher. Saving and reloading worked. See the [gameplay run](../testcases/reports/2026-12-11_komp_fixed_one_click.md).

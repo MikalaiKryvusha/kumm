@@ -60,7 +60,7 @@ fs.unlinkSync(path.join(payloadRoot, artifacts.text.source));
 artifacts.text.source = sourceZip;
 const archiveBytes = fs.readFileSync(packed);
 const archives = { [sourceZip]: { title: 'Russian text fixture', size: archiveBytes.length, sha256: digest(archiveBytes),
-  url: 'https://example.invalid/russian-text.zip' } };
+  bundled:false, downloadUrl:null, url: 'https://example.invalid/russian-text.zip' } };
 const profiles = ['fixed', 'full'].flatMap(id => ['en', 'ru'].map(language => ({
   id, language, voice: language === 'ru' ? 'SynthVoiceRu' : 'original',
   artifacts: [id + '-order', 'base', ...(id === 'full' ? ['full'] : []), ...(language === 'ru' ? ['text', 'voice'] : [])],
@@ -182,7 +182,7 @@ async function main() {
   const debug = await port();
   const config = path.join(run, 'stand.json');
   const multiple = process.env.KOMP_STAND_MULTI === '1';
-  json(config, { catalog, port: debug, output, steamRoot: steam,
+  json(config, { inspectPlans:true, catalog, port: debug, output, steamRoot: steam,
     applyRoot,
     dpiUnaware: process.env.KOMP_STAND_DPI_UNAWARE === '1',
     folders: [invalid, unknown, null, known, conflict, directoryConflict, missingStock, full, broken,
@@ -223,21 +223,11 @@ async function main() {
     assert.ok(page, 'native WebView2 page');
     page.setDefaultTimeout(5000);
     const screen = page.locator('.stronghold');
-    const select = screen.locator('[data-action="folder"]');
+    const chooseFolder = () => require('./komp-select-folder.cjs')(page);
     const action = screen.locator('[data-action="install"]');
     const dialog = page.getByRole('dialog');
     const status = expected => page.locator(`.stronghold[data-native-status="${expected}"]`).waitFor();
-    const capture = frame => page.evaluate(frameName => new Promise((resolve, reject) => {
-      const bridge = window.chrome.webview;
-      const timeout = setTimeout(() => reject(new Error('Native capture timed out')), 5000);
-      bridge.addEventListener('message', function listener({ data }) {
-        if (data.kind !== 'captured' || data.frame !== frameName) return;
-        bridge.removeEventListener('message', listener);
-        clearTimeout(timeout);
-        resolve();
-      });
-      bridge.postMessage({ action: 'stand-capture', frame: frameName });
-    }), frame);
+    const capture = frame => require('./komp-capture.cjs')(page, output, frame);
 
     if (multiple) {
       const picker = page.getByRole('dialog', { name: 'Выберите копию игры' });
@@ -253,10 +243,10 @@ async function main() {
     await capture('native-home');
     console.log(`PASS automatic Steam search, exclusion of unfinished downloads, output guard${multiple ? ' and choice of two copies' : ''}`);
 
-    await select.click(); await status('invalid'); assert.equal(await action.isEnabled(), false);
-    await select.click(); await status('unsupported'); assert.equal(await action.isEnabled(), false);
-    await select.click(); await status('unsupported');
-    await select.click(); await status('ready');
+    await chooseFolder(); await status('invalid'); assert.equal(await action.isEnabled(), false);
+    await chooseFolder(); await status('unsupported'); assert.equal(await action.isEnabled(), false);
+    await chooseFolder(); await status('unsupported');
+    await chooseFolder(); await status('ready');
     console.log('PASS folder picker action: invalid, unknown, cancelled, recognized');
 
     async function readPlan() {
@@ -268,11 +258,11 @@ async function main() {
     for (const profile of profiles) {
       await action.click();
       assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Закрыть');
-      await dialog.getByLabel('Язык текста').selectOption(profile.language);
+      await dialog.getByLabel('Язык сборки').selectOption(profile.language);
       await dialog.getByRole('radio', { name: profile.id === 'fixed' ? /^Исправленная ваниль/ : /^Полная сборка/ }).check();
       if (profile.id === 'fixed' && profile.language === 'ru')
         await capture('native-install-dialog');
-      await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+      await dialog.locator('form button[type="submit"]').click();
       if (profile.language === 'ru')
         assert.match(await dialog.innerText(), /SynthVoiceRu/);
       const plan = await readPlan();
@@ -289,17 +279,17 @@ async function main() {
     }
     console.log('PASS four profile/locale choices and independent fixture expectations');
 
-    await select.click(); await status('ready');
+    await chooseFolder(); await status('ready');
     await action.click();
-    await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+    await dialog.locator('form button[type="submit"]').click();
     const blocked = await readPlan();
     assert.equal(blocked.applicable, false);
     assert.equal(blocked.operations.find(op => op.path === plugins).kind, 'conflict');
     for (const blockedPath of [base, voices]) {
-      await select.click(); await status('ready');
+      await chooseFolder(); await status('ready');
       await action.click();
-      await dialog.getByLabel('Язык текста').selectOption('ru');
-      await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+      await dialog.getByLabel('Язык сборки').selectOption('ru');
+      await dialog.locator('form button[type="submit"]').click();
       const plan = await readPlan();
       assert.equal(plan.applicable, false);
       assert.equal(plan.operations.find(op => op.path === blockedPath).kind, 'conflict');
@@ -307,16 +297,16 @@ async function main() {
     console.log('PASS modified file, directory at destination, and missing expected original are blocked');
 
     async function removal(target) {
-      await screen.getByRole('button', { name: 'Удалить сборку' }).click();
+      await action.click(); await dialog.getByRole('button', { name: 'Удалить сборку' }).click();
       await dialog.getByLabel('Состояние после удаления').selectOption(target);
-      await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+      await dialog.locator('form button[type="submit"]').click();
       return readPlan();
     }
-    await select.click(); await status('installed');
+    await chooseFolder(); await status('installed');
     await action.click();
-    await dialog.getByLabel('Язык текста').selectOption('en');
+    await dialog.getByLabel('Язык сборки').selectOption('en');
     await dialog.getByRole('radio', { name: /^Исправленная ваниль/ }).check();
-    await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+    await dialog.locator('form button[type="submit"]').click();
     assert.equal((await readPlan()).language, 'en');
     const downgrade = await removal('fixed');
     assert.equal(downgrade.applicable, true);
@@ -333,24 +323,24 @@ async function main() {
       assert.equal(plan.operations.find(op => op.path === base).kind, 'remove');
     }
     checkClean(await removal('clean'));
-    await select.click(); await status('installed');
+    await chooseFolder(); await status('installed');
     assert.equal((await removal('clean')).applicable, false);
     for (const brokenState of [malformed, lostPlugins]) {
-      await select.click(); await status('incomplete');
+      await chooseFolder(); await status('incomplete');
       await page.waitForFunction(root => document.querySelector('.install-status').title === root, brokenState);
       assert.equal(await screen.locator('.install-status').getAttribute('title'), brokenState);
       assert.equal(await action.isEnabled(), false);
     }
-    await select.click(); await status('installed');
+    await chooseFolder(); await status('installed');
     checkClean(await removal('clean'));
     console.log('PASS explicit configuration language, three removal transitions, and damaged installation records');
 
     assert.deepEqual(snapshot(fixtures), before);
     async function setup(profile, language) {
       await action.click();
-      await dialog.getByLabel('Язык текста').selectOption(language);
+      await dialog.getByLabel('Язык сборки').selectOption(language);
       await dialog.getByRole('radio', { name: profile === 'fixed' ? /^Исправленная ваниль/ : /^Полная сборка/ }).check();
-      await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+      await dialog.locator('form button[type="submit"]').click();
       await page.getByRole('heading', { name: 'План изменений' }).waitFor();
     }
 
@@ -359,7 +349,7 @@ async function main() {
       await page.getByRole('heading', { name: heading }).waitFor();
     }
 
-    await select.click(); await status('ready');
+    await chooseFolder(); await status('ready');
     await setup('fixed', 'en');
     await apply('Проверка установки');
     assert.match(await dialog.innerText(), /только подготовленные копии/);
@@ -367,7 +357,7 @@ async function main() {
     assertStock(outside);
     assert.equal(fs.existsSync(path.join(outside, '.komp')), false);
 
-    await select.click(); await status('ready');
+    await chooseFolder(); await status('ready');
     await setup('full', 'ru');
     const source = path.join(payloadRoot, artifacts.text.source);
     write(source, Buffer.alloc(archiveBytes.length, 0));
@@ -394,9 +384,9 @@ async function main() {
     await page.keyboard.press('Escape');
 
     async function confirmRemoval(target) {
-      await screen.getByRole('button', { name: 'Удалить сборку' }).click();
+      await action.click(); await dialog.getByRole('button', { name: 'Удалить сборку' }).click();
       await dialog.getByLabel('Состояние после удаления').selectOption(target);
-      await dialog.getByRole('button', { name: 'Рассчитать план' }).click();
+      await dialog.locator('form button[type="submit"]').click();
       await apply();
       await page.keyboard.press('Escape');
     }
@@ -415,7 +405,7 @@ async function main() {
     assertStock(fresh);
 
     interruptedFixture(recovery, vanilla);
-    await select.click(); await status('interrupted');
+    await chooseFolder(); await status('interrupted');
     await action.click();
     await page.getByRole('heading', { name: 'Готово' }).waitFor();
     assert.match(await dialog.innerText(), /Восстановлено состояние/);
@@ -423,7 +413,7 @@ async function main() {
     await page.keyboard.press('Escape');
     for (const [fixture, original] of [[recoveryMissing, null], [recoveryCorrupt, 'corrupt backup']]) {
       interruptedFixture(fixture, original);
-      await select.click(); await status('interrupted');
+      await chooseFolder(); await status('interrupted');
       await action.click();
       await page.getByRole('heading', { name: 'Проверка установки' }).waitFor();
       assert.match(await dialog.innerText(), /контрольная сумма/);
@@ -432,7 +422,7 @@ async function main() {
       await page.keyboard.press('Escape');
     }
     for (const [fixture, invalidJournal] of [[damagedRecovery, [null]], [missingHashes, [{ path: plugins }]]]) {
-      await select.click(); await status('interrupted');
+      await chooseFolder(); await status('interrupted');
       await action.click();
       await page.getByRole('heading', { name: 'Проверка установки' }).waitFor();
       assert.match(await dialog.innerText(), /Запись о прерванной установке повреждена/);

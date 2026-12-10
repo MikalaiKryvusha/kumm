@@ -9,6 +9,8 @@
 - **Maintain.** Both editions offer Russian with text and voices and English with stock text and voices. The run checks Russian menus, subtitles and spoken dialogue and compares stock voice hashes after switching to English or removing the pack. A playable pack reaches the menu, enters the game, saves and reloads on a supported game copy.
 - **Avoid.** A wrong game build, edited destination, invalid payload or interrupted operation cannot leave a partial pack presented as installed. The native stand observes each refusal and recovery. The release inventory traces each dependency to its selected archive and distribution evidence.
 
+The [parent epic](65_EPIC_krinik_oblivion_mod_pack.md#first-official-delivery) sets the work order. The lighting intake below belongs to the Full MVP milestone.
+
 ## Work
 
 - [x] Build and run the read-only prototype on the existing Windows stand.

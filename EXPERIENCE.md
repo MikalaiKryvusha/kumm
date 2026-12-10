@@ -93,6 +93,13 @@
 
 ## Entries
 
+### EXP-0645 · 2026-12-11 · ❌→✅ · #komp #webview2 #dpi #screenshots
+class: native-client-capture-scaled-twice
+**Observation:** Playwright returned 3843×2160 at 300% desktop DPI for a 1281×720 painted client. The owner saw empty space beyond the frame.
+**Lesson:** Capture the physical WebView2 client, encode WebP at quality 90 and compare decoded dimensions to the window. Inspect the result at actual size.
+**Repro:** Run the KOMP native window and capture its home and install dialog.
+mechanized: testcases/tools/komp-capture.cjs asserts encoded format and dimensions; the native and feed stands call it.
+
 ### EXP-0644 · 2026-12-10 · ❌→✅ · #oblivion #windows #console #owner-language
 class: game-log-console-and-ambiguous-stand-description
 **Observation:** A smoke start passed Unreal's `-log` and raised a terminal on the owner's screen. The owner asked to keep terminals hidden. He also asked what “profile” meant when the report used the term for the stand's separate settings and saves.
