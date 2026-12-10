@@ -143,6 +143,8 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > The region under the heading is empty until a newer release is available. Pack and launcher notices follow Conan's ordering and eligibility.
 > The Ivory window controls, close buttons and frames were refinished after close-up review. Use the paired 3× crops and the
 > [visual review report](testcases/reports/2026-12-10_komp-kuips-ivory-frame-review.md) before further visual changes.
+> Nikolai opened development planning. [Plan 67](plans/67_epic65_phase1_komp_launcher_development_entry.md) specifies a native read-only
+> executable and a fixture-driven plan while the baseline is reconciled. Removal targets are Clean and Fixed Vanila from Full, and Clean from Fixed Vanila.
 > The four generated references are available at `../OblivionRemastered/_references/launcher-ui/komp-imagegen-round/INDEX.md`.
 > Eight source screens and the contact sheet live locally at `../OblivionRemastered/_references/launcher-ui/INDEX.md`.
 > The wallpaper series uses `KOMP_Wallpaper_<1–4>_v1_<digitalart|ultrasharp>` stems, with 1080p, 2K and 4K exports under `../OblivionRemastered/art/wallpapers/`.
