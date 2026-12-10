@@ -18,7 +18,7 @@
 >
 > Начинаем с эпик планирвоания, создания репозитория, изучения опыта Конана
 
-The [owner's additional list](../ideas/28_oblivion_krinik_additional_mod_candidates.md) supplements the older Krinik inventory. The verbatim first commit, `5eefed0d`, also records that Nikolai discusses and decides on every mod, and that the agent researches its capabilities and integration effort. The KUMM engine roadmap supplies tooling and prior art. The public pack and launcher are the deliverables of this epic.
+The [owner's additional list](../ideas/oblivion/28_oblivion_krinik_additional_mod_candidates.md) supplements the older Krinik inventory. The verbatim first commit, `5eefed0d`, also records that Nikolai discusses and decides on every mod, and that the agent researches its capabilities and integration effort. The KUMM engine roadmap supplies tooling and prior art. The public pack and launcher are the deliverables of this epic.
 
 ## Local evidence
 

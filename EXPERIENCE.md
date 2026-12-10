@@ -68,7 +68,7 @@
      stale-stand, stand-differs-from-owner-world, text-color-blind-to-background, translator-delay, wrong-api-assumption,
      wrong-model-of-the-frame, wrong-proxy, scope-wider-than-ask, eyeballed-number, visual-proxy-for-mechanic,
      scripted-edit-anchor-unchecked, cheat-left-on-in-owner-game, test-toggle-left-changed, repro-condition-not-established, environment-assumed-not-probed, guard-not-run, experiment-left-live, bp-post-hook-silent, unguarded-remote-read, known-trap-walked-again, tool-format-assumed, map-not-read-before-probe, comment-wrap-broke-script, address-space-ceiling,
-     stand-output-aliases-game-root, full-sheet-review-hides-control-scale-defects, kuips-layer-shared-captures, lfs-file-size-and-player-bandwidth -->
+     stand-output-aliases-game-root, full-sheet-review-hides-control-scale-defects, kuips-layer-shared-captures, lfs-file-size-and-player-bandwidth, future-task-mistaken-for-stop -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -91,6 +91,17 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0642 · 2026-12-10 · ❌→✅ · #komp #handoff #owner-scope
+class: future-task-mistaken-for-stop
+**Context:** During Oblivion work the owner supplied the launcher and pack 0.1.0 target for the next chat.
+**Tried / did:** Recorded the future target and ended the current work turn. The owner clarified that the current task was to continue.
+**Result:** ❌→✅ — current intake stopped early. Restored the active task with the x2 charge reconciliation.
+**Lesson:** A task assigned to the next chat sets the handoff priority. Record it in STATUS and continue the active work. A separate stop, pause or close instruction changes the current task's scope. → link: `STATUS.md` · First task in the next chat.
+**Repro:** When the owner adds a future task during active work, read the current work item and the new handoff line back, then execute the current item's next action.
+**Trigger:** The owner says what the next chat should work on while another item is active.
+**Not for:** An explicit pause or closure request, or a measured context boundary requiring handoff.
+none-cheap: the Stop status hook can measure document freshness and the Codex loop can carry an armed continuation. A phrase-only gate cannot determine the scope of an interactive task reliably.
 
 ### EXP-0641 · 2026-12-10 · ❌→✅ · #oblivion #face-comparison #windows-profile
 class: game-profile-isolation-rebuilds-shaders

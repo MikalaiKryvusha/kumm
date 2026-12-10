@@ -1,7 +1,7 @@
 ﻿# Idea 28 — Additional mod candidates for Krinik Oblivion Mod Pack
 
 > **Created:** 2026-12-10 · список Николая Кривуши.
-> **Parent:** [эпик Krinik Oblivion Mod Pack](../plans/65_EPIC_krinik_oblivion_mod_pack.md).
+> **Parent:** [эпик Krinik Oblivion Mod Pack](../../plans/65_EPIC_krinik_oblivion_mod_pack.md).
 > **Status:** Открыта. Кандидаты к прежней сборке Криника. Итоговый состав согласует Николай.
 > **Outbound:** Карточки модов и результаты проверки для обсуждения с Николаем.
 
@@ -31,7 +31,7 @@
 
 ## Подборка «Krinik Oblivion Remastered 2027»
 
-Продолжение списка Николая от 2026-12-10, включая ссылки со скриншотов. Повторы сверены по номерам Nexus. Отметки об установке взяты из [истории декабрьской проверки](../games/OblivionRemastered/INSTALL_HISTORY.md).
+Продолжение списка Николая от 2026-12-10, включая ссылки со скриншотов. Повторы сверены по номерам Nexus. Отметки об установке взяты из [истории декабрьской проверки](../../games/OblivionRemastered/INSTALL_HISTORY.md).
 
 | Мод | Что меняет и что проверить |
 |---|---|

@@ -11,7 +11,7 @@ The existing hand-built game mixes the corrected vanilla base, translations, gam
 
 ## Acceptance criteria
 
-1. A catalog reconciles the original 2025 inventory, the December snapshot and all entries in [idea 28](../ideas/28_oblivion_krinik_additional_mod_candidates.md). Each source record maps to exactly one candidate or an explained withdrawal/duplicate. The catalog gives the source, tested version and observed install status separately from the owner decision.
+1. A catalog reconciles the original 2025 inventory, the December snapshot and all entries in [idea 28](../ideas/oblivion/28_oblivion_krinik_additional_mod_candidates.md). Each source record maps to exactly one candidate or an explained withdrawal/duplicate. The catalog gives the source, tested version and observed install status separately from the owner decision.
 2. The baseline dossier records a game build, edition, exact archives and digests, dependencies, file destinations, official load order and activation rules. For each required baseline candidate, a decision card gives its purpose, upstream file and version, dependencies, affected files/records, overlap, save impact, estimated integration work, localization, distribution rights and the decision with provenance.
 3. On an isolated copy of the supported build, the baseline recipe reaches control, saves, restarts and loads its save. A repeat run yields the same managed file hashes and plugin order. The report names diagnostics from every required loader, cases and test copy. Compare performance with the prior recorded benchmark or run two stock and two baseline passes on the same route and settings.
 4. The distribution table names each file's source, the applicable permissions and a proposed acquisition path. For the first Russian text profile, prove that game voices stay intact during installation and removal. For the later voice update, confirm the applicable rights and measure any large-file delivery with substitute data before using real voice archives.
@@ -75,11 +75,13 @@ Use the entire pinned Young 1.4 archive for supported faces. Generate the body-o
 
 Current focus is adding agreed mods to the build. Accumulate coherent groups for the owner's in-game review. Continue the agent's installation and compatibility checks as each mod enters the build.
 
-`[OWNER]` 2026-12-10 18:51 +03:00: «я там очень много модов тебе накидывал. Давай ставить то, что не конфликтное, что поставил и пошел дальше». Start with the requested candidates in [idea 28](../ideas/28_oblivion_krinik_additional_mod_candidates.md). Check the actual archive against the installed files, active plugin records and runtime dependencies. Add the clear cases in a batch and discuss concrete conflicts when they affect the choice.
+`[OWNER]` 2026-12-10 18:51 +03:00: «я там очень много модов тебе накидывал. Давай ставить то, что не конфликтное, что поставил и пошел дальше». Start with the requested candidates in [idea 28](../ideas/oblivion/28_oblivion_krinik_additional_mod_candidates.md). Check the actual archive against the installed files, active plugin records and runtime dependencies. Add the clear cases in a batch and discuss concrete conflicts when they affect the choice.
 
 `[OWNER]` 2026-12-10 18:52 +03:00: «тоже берем в сборку» · [High Quality Underwear and Color Options](https://www.nexusmods.com/oblivionremastered/mods/1433). Check the main replacement against the selected body and face textures.
 
 `[OWNER]` 2026-12-10 18:57 +03:00: «берём в сборку» · [Staffed - Staves and Weapons Charge Increased](https://www.nexusmods.com/oblivionremastered/mods/256) «x2». Check Staffed x2 and Enchanted x2 separately and against the active plugin stack. Preserve the active patch's other weapon fields where a shared record needs reconciliation.
+
+`[OWNER]` 2026-12-10 19:38 +03:00 confirmed the implementation: double the charge from the effective current record and preserve its other fields. Use the x2 source plugins as coverage. Install the generated compatibility plugin after the active patch stack.
 
 Batch 7 admits the six checked resource-only mods (1433, 5850, 108, 673, 1206 and 2570) and the agreed Timescale 10 plugin (258). Confirm the exact installed bytes and an unchanged pre-existing load order with the new plugin directly before Bashed Patch. Launch to the main menu and read back the active plugin and opened containers. Keep record overlaps for the next reconciliation pass.
 
@@ -112,6 +114,12 @@ The candidate configuration pairs SLXPCI 4.0.0 ESP (file 14384) with Magic Skill
 `[OWNER]` 2026-12-10 19:21 +03:00: «берем в сборку, но нужно будет выбрать текстуры и показать мне сравнение. Я склоняюсь к высокому качесству, или максимальному.» · [Unchained Textures](https://www.nexusmods.com/oblivionremastered/mods/2189) · «если будут конфликты текстур - вырываем их - показываем мне сравнение».
 
 Compare the high and maximum quality variants on the same game surfaces and conditions. When two mods replace the same texture, extract both versions for a side-by-side comparison and identify the affected object. Keep original downloads intact and resolve each common asset path in the generated build after the owner's selection. Compare the pack's armor, clothing and other matching categories against the selected individual HD replacers.
+
+`[OWNER]` 2026-12-10 19:39 +03:00: use the [Younger Dunmer Lady](https://www.nexusmods.com/oblivionremastered/mods/673) mesh with the selected Young textures. For texture assets that need a higher-resolution variant, «если текстуры нужно будет апскейлить самим - будем апскейлить сами».
+
+`[OWNER]` 2026-12-10 19:38–19:42 +03:00: assess [Less Bulky Fur Armor](https://www.nexusmods.com/oblivionremastered/mods/2520) with HD textures. Include [Physical Material Swapper](https://www.nexusmods.com/oblivionremastered/mods/4991) and [Wider Single Beds](https://www.nexusmods.com/oblivionremastered/mods/4518) after verifying their mesh, material and texture overlaps.
+
+`[OWNER]` 2026-12-10 19:43–19:45 +03:00: «в папке идей делай отдельную папку для обливиона» · «по каждому моду нужно писать свой файл, хоть коротенький, но свой, там писать знания, с чем может конфликтовать, как совместить, какие работы итребуются, какие баги и атк далее». Maintain an individual file for each proposed mod under `ideas/oblivion/`.
 
 ## Debug harness and face handoff
 

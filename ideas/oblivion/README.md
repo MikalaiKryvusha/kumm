@@ -1,0 +1,80 @@
+# Oblivion mod ideas
+
+One note per proposed Nexus mod. Record effects, observed overlaps, the chosen integration path and defects in its note. Keep the current selection and installation state aligned with the [KOMP catalog](../../games/OblivionRemastered/PACK_CANDIDATES.md).
+
+The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) preserves the initial list.
+
+| Nexus ID | Mod notes |
+|---:|---|
+| 18 | [No Hit Marker](nexus-18.md) |
+| 27 | [Ultra Plus for Oblivion](nexus-27.md) |
+| 58 | [Difficulty Slider Fixed](nexus-58.md) |
+| 99 | [Unleveled Item Rewards](nexus-99.md) |
+| 108 | [H.U.E - Handmade Unique Eyes](nexus-108.md) |
+| 157 | [Balanced Unleveled Rewards - Remastered](nexus-157.md) |
+| 164 | [Better Reticle](nexus-164.md) |
+| 177 | [No Vignettes](nexus-177.md) |
+| 182 | [Balanced NPC Level Cap - Remastered](nexus-182.md) |
+| 219 | [Quest NPCs Run OBR](nexus-219.md) |
+| 221 | [Leveled Creature and Item Diversity](nexus-221.md) |
+| 222 | [Better Infoboxes](nexus-222.md) |
+| 256 | [Staffed - Staves and Weapons Charge Increased](nexus-256.md) |
+| 258 | [Adjusted Timescale](nexus-258.md) |
+| 259 | [No Starting Map Markers](nexus-259.md) |
+| 281 | [Valuable Clutter](nexus-281.md) |
+| 286 | [Simple Faster Horses](nexus-286.md) |
+| 304 | [Ayleid Mana Wells](nexus-304.md) |
+| 321 | [Enemy's Weapon Stays on Corpse](nexus-321.md) |
+| 353 | [Body Type Selector](nexus-353.md) |
+| 384 | [Alternative Sprint](nexus-384.md) |
+| 445 | [Young Textures Revamped](nexus-445.md) |
+| 473 | [NL-Tag Remover](nexus-473.md) |
+| 479 | [Additional Map Markers](nexus-479.md) |
+| 524 | [Improved Graveyard](nexus-524.md) |
+| 567 | [Auto Upgrade Leveled Items](nexus-567.md) |
+| 604 | [No More Milk Drinkers](nexus-604.md) |
+| 673 | [Younger Dunmer Lady Head Mesh](nexus-673.md) |
+| 706 | [Ascension Remastered - Vanilla-Plus Loot and Balance](nexus-706.md) |
+| 791 | [Climates Revised](nexus-791.md) |
+| 944 | [Colored World Map 8K-4K](nexus-944.md) |
+| 1102 | [Essential Quest NPCs](nexus-1102.md) |
+| 1119 | [Auto Local Map - Smarter Map Opening](nexus-1119.md) |
+| 1129 | [Lumen Remastered](nexus-1129.md) |
+| 1201 | [Slow Motion Shortcut Wheel](nexus-1201.md) |
+| 1206 | [Press Space To Confirm (Enter Rebind)](nexus-1206.md) |
+| 1212 | [M To Close Map](nexus-1212.md) |
+| 1284 | [Realistic High Quality Skin](nexus-1284.md) |
+| 1414 | [Skill Leveling XP Curvature Increased](nexus-1414.md) |
+| 1433 | [High Quality Underwear and Color Options](nexus-1433.md) |
+| 1464 | [A More Complete World Map 8K - 4K](nexus-1464.md) |
+| 1614 | [Ultra Quality 8K Body Textures - Imperials](nexus-1614.md) |
+| 1659 | [Faster Sleep and Wait – OBSE](nexus-1659.md) |
+| 1671 | [Colovian Cuts - Hairstyles with Physics](nexus-1671.md) |
+| 1846 | [Oblivion Damage Formula And Magicka Cost Skills Scaling Uncapper (OBSE)](nexus-1846.md) |
+| 1962 | [Shadows Reworked (with fog reduction)](nexus-1962.md) |
+| 1971 | [Enhanced Light Radius (View Distance)](nexus-1971.md) |
+| 2189 | [Unchainned Textures](nexus-2189.md) |
+| 2440 | [Delete Spells - OBSE - ASI](nexus-2440.md) |
+| 2520 | [Less Bulky Fur Armor](nexus-2520.md) |
+| 2522 | [Smooth Beautiful Faces](nexus-2522.md) |
+| 2570 | [Reduced Procedural Slope Leaning](nexus-2570.md) |
+| 2792 | [Responsive Combat AI](nexus-2792.md) |
+| 2821 | [Brighter Torches](nexus-2821.md) |
+| 2973 | [Enhanced Goblin Wars](nexus-2973.md) |
+| 2998 | [Player Camera – Stop Looking at My Back](nexus-2998.md) |
+| 3100 | [Lumière - Lights of Cyrodiil](nexus-3100.md) |
+| 3233 | [HD Reworked Iron Armor](nexus-3233.md) |
+| 3354 | [KillSlowMotion](nexus-3354.md) |
+| 3395 | [HD Reworked Ebony Armor](nexus-3395.md) |
+| 3904 | [HD Reworked Khajiits](nexus-3904.md) |
+| 3965 | [Magic Skill Leveling Fixed](nexus-3965.md) |
+| 3987 | [Fix Character Glow](nexus-3987.md) |
+| 4475 | [Address Library for OBSE Plugins](nexus-4475.md) |
+| 4518 | [Wider Single Beds](nexus-4518.md) |
+| 4567 | [HD Reworked Leather Armor](nexus-4567.md) |
+| 4991 | [Physical Material Swapper](nexus-4991.md) |
+| 5780 | [Invisibility and Chameleon Visuals Fix](nexus-5780.md) |
+| 5797 | [Loud Nirnroot Range](nexus-5797.md) |
+| 5804 | [Resource HUD - MSPR](nexus-5804.md) |
+| 5809 | [Arena Alive](nexus-5809.md) |
+| 5850 | [Prison Chains Redux](nexus-5850.md) |

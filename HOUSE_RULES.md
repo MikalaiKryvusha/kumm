@@ -384,6 +384,7 @@
     Discuss candidate effects and concrete overlaps in chat. `[OWNER]` 2026-12-10 18:44 +03:00 · plan 66, Skin and face compatibility patch.
     Group agreed changes into larger playable review batches for the owner. `[OWNER]` 2026-12-10 18:50 +03:00 · plan 66, Skin and face compatibility patch.
     Extract competing KOMP textures from their source archives for a side-by-side owner comparison before selecting the version for each shared asset path. `[OWNER]` 2026-12-10 19:21 +03:00 · plan 66, Progression above 100 and texture intake.
+    Keep one file per KOMP mod proposed by the owner in `ideas/oblivion/`. Record its effect, compatibility, integration steps, remaining work and observed defects. `[OWNER]` 2026-12-10 19:43–19:45 +03:00 · plan 66, Progression above 100 and texture intake.
 
 47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.
     The owner starts his playthrough with the build under development after the pack is assembled. `[OWNER]` 2026-12-10 17:55–17:56 +03:00 · comparison task in plan 66.

@@ -3,6 +3,8 @@
 Detailed ideas about *what* to do — usually a narrow slice of the project, described well enough for the agent to
 implement. Most often written by the **owner**, but the agent proposes ideas too. One `NN_<name>.md` per idea.
 
+[Oblivion mod ideas](oblivion/README.md) contains one file per mod proposed for KOMP, keyed by Nexus ID.
+
 **For the owner:** this is your main directory for authorship. Drop an idea here describing what you want —
 the agent will tidy it into a clean structure and implement it. An idea is part of the product **vision**: the agent
 implements it only after your approval.
