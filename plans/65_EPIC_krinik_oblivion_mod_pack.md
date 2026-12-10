@@ -43,6 +43,12 @@
 
 После проверки крупных планов Николай предложил начать планирование разработки. [Первый шаг](67_epic65_phase1_komp_launcher_development_entry.md) даёт рабочее окно с проверкой игры и расчётом изменений. Реальную установку проверим отдельно на стенде.
 
+## First official delivery
+
+`[OWNER]` 2026-12-10 19:27 +03:00: «в следующем чате будет двигаться к тому, чтобы собрать 0.1.0 лаунчер. и 0.1.0 сборку, чтобы оно уже хоть как-то жило в официальном канале» · «и дальше будем совершенствовать и наполнять».
+
+The next session targets a playable pack 0.1.0 and a working launcher 0.1.0 for the official channel. Start from the read-only Windows probe in plan 67. Establish the initial supported game build, record the exact pack inventory and verify install and removal on the stand. Apply the existing delivery terms in `PACK_DISTRIBUTION.md`. Content expansion and further polish continue after the first delivery.
+
 | Фаза | Работа | Условие завершения |
 |---|---|---|
 | Старт | **Создать публичный репозиторий и README, изучить опыт Conan и зафиксировать первую фазу.** | GitHub возвращает публичный репозиторий с прочитанным README. Исследование и оба уровня плана связаны друг с другом. |

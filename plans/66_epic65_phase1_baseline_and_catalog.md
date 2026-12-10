@@ -95,6 +95,24 @@ Batch 7 admits the six checked resource-only mods (1433, 5850, 108, 673, 1206 an
 
 `[OWNER]` 2026-12-10 19:08 +03:00: «можем взять? с текстурами не будет конфликтовать?» · [No More Milk Drinkers](https://www.nexusmods.com/oblivionremastered/mods/604). Inspect all-in-one 0.1.9.e, file 4848, against the active skin, face, underwear and eye packages. Check material references as well as replaced paths.
 
+## Progression above 100 and texture intake
+
+`[OWNER]` 2026-12-10 19:13–19:14 +03:00: selected [Magic Skill Leveling Fixed](https://www.nexusmods.com/oblivionremastered/mods/3965), [Skill Leveling XP Curvature Increased](https://www.nexusmods.com/oblivionremastered/mods/1414) and [Skill Scaling Uncapper](https://www.nexusmods.com/oblivionremastered/mods/1846). «в целом, у нас нет капа на уровень, атрибуты, сккилы» · «нужно, чтобы это все работало и выше 100» · «и чтобы кривые прокачки были более медленными, и не читерскими, как у магии - в ваниле она ускорялась на высоких уровнях».
+
+The test build shall continue normal character leveling past 100. Skills and attributes shall continue gaining effective points across 100, preserve growth through save and reload, and retain the formula effects supported by the selected uncappers. For the same spell, class and Luck, compare the gain as a fraction of the next rank around 99, 100 and 110. Higher ranks shall require at least as many repetitions across those samples. Compare fixed-condition weapon damage and spell cost at 100 and 110. Reproduce the level-up transition from 100 to 101 as its own test. Installed mods and a startup smoke establish readiness for these checks.
+
+The candidate configuration pairs SLXPCI 4.0.0 ESP (file 14384) with Magic Skill Leveling Fixed 1.2.0 plus its official Uncapper-enabled configuration (15564, 15565). The existing skill and attribute growth mods and native scaling plugins stay active. The two new ESPs share zero record overrides with the active stack. The curve ESP sets `fSkillUseExp` to 1.7 and `fSkillUseFactor` to 0.33. The magic config uses the uncapped effective skill above 100 when computing the experience correction.
+
+`[OWNER]` 2026-12-10 19:16 +03:00: «берем качественные текстуры в сборку» · [Iron](https://www.nexusmods.com/oblivionremastered/mods/3233), [Imperial body](https://www.nexusmods.com/oblivionremastered/mods/1614), [Khajiits](https://www.nexusmods.com/oblivionremastered/mods/3904), [leather armor](https://www.nexusmods.com/oblivionremastered/mods/4567) and [ebony armor](https://www.nexusmods.com/oblivionremastered/mods/3395). Check the main quality files against current assets and against No More Milk Drinkers as a candidate. If the proposed packs replace the same texture, identify the winning source before combining them.
+
+`[OWNER]` 2026-12-10 19:17 +03:00: «берем в сборку» · [Improved Graveyard](https://www.nexusmods.com/oblivionremastered/mods/524). Check the Waterfront cell and Tamriel worldspace fields against active city, lighting and map mods.
+
+`[OWNER]` 2026-12-10 19:19 +03:00: «берем в сборку» · [Climates Revised](https://www.nexusmods.com/oblivionremastered/mods/791). Start with the played 1.0.3 variant and check weather and climate records against the active stack.
+
+`[OWNER]` 2026-12-10 19:21 +03:00: «берем в сборку, но нужно будет выбрать текстуры и показать мне сравнение. Я склоняюсь к высокому качесству, или максимальному.» · [Unchained Textures](https://www.nexusmods.com/oblivionremastered/mods/2189) · «если будут конфликты текстур - вырываем их - показываем мне сравнение».
+
+Compare the high and maximum quality variants on the same game surfaces and conditions. When two mods replace the same texture, extract both versions for a side-by-side comparison and identify the affected object. Keep original downloads intact and resolve each common asset path in the generated build after the owner's selection. Compare the pack's armor, clothing and other matching categories against the selected individual HD replacers.
+
 ## Debug harness and face handoff
 
 `[OWNER]` 2026-12-10 18:03–18:04 +03:00: «если ты вступительный ролик не будешь пропускать, мы тут за 100 оет не управимся» · «во вторых, будет здорово, если для отладки ты сможешь быстро открывать игровые сцены, вызввать методы» · «пусть строть как для конана строили».

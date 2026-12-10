@@ -20,6 +20,8 @@ from the corrected Oblivion Remastered vanilla baseline, using the Conan work as
 The [next phase](plans/66_epic65_phase1_baseline_and_catalog.md) reconstructs the baseline, catalogs the old pack and the new candidates, and checks delivery.
 Nikolai decides on each mod after discussion under [house rule 46](HOUSE_RULES.md).
 
+**First official KOMP delivery is launcher 0.1.0 and pack 0.1.0.** Start this work in the next session. Build and verify a minimum playable package and an installer that can apply it. Improve and expand the released build in subsequent iterations. `[OWNER]` 2026-12-10 19:27 +03:00 · [release handoff](plans/65_EPIC_krinik_oblivion_mod_pack.md#first-official-delivery).
+
 **The Conan 3.0.1 build line, started as the main focus on 2026-10-26.** `[OWNER]` «все игры пока не в приоритере, мы работаем дат
 сборкой конана» · «она 1_ должна работать стабильно 2_ моды не должны конфликтовать, должны быть рабочими 3_ не должно быть явных просадок
 производительности из-за модов» · 2026-10-26. Acceptance criteria: (1) a long run with no crashes and no new errors in the log; (2) not one
