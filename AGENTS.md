@@ -1,5 +1,13 @@
 # Agent rules
 
+In KUMM, use at most one concurrent subagent per session. Every subagent uses `gpt-6.2-astra` with `high` reasoning effort, including independent reviews.
+
+During work, speak progress aloud on the owner's machine using `HOUSE_RULES.md` rule 13. Apply the Conan voice routine to Krinik Oblivion as well.
+
+For KOMP development, maintain and use the in-game developer remote under `HOUSE_RULES.md` rule 48. Drive scenes through engine methods and inspect the live widget tree and game state.
+
+When designing or editing a game UI, start from [the UI manuals](manuals/README.md) and the approved KUIPS sheet. The project UI hook reminds Codex and Claude at the first UI task in each context and again after an hour of work.
+
 This project is KAIF-wrapped. Before every task read `AGENT_GUIDE.md` (the canon) and `STATUS.md` (current state); think per `PHILOSOPHY.md`; write requirements per `REQUIREMENTS_FRAMEWORK.md`; test per `TESTING_FRAMEWORK.md`; debug per `BUG_FIXING_FRAMEWORK.md`; execute tasks per the fable loop (`/fable-method`, `/fable-judge`).
 
 A message that opens with the word `resume` (or the /resume alias of your language) is an ORDER to run /resume in full before the rest of the message (`AGENT_GUIDE.md` → "A leading skill word is an order").

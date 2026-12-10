@@ -56,6 +56,18 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/ui-manual.mjs"
+            ],
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -138,6 +150,18 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/ui-manual.mjs"
+            ],
+            "timeout": 5
+          }
+        ]
       }
     ],
     "Stop": [
@@ -209,6 +233,20 @@
               "${CLAUDE_PROJECT_DIR}/.kaif/hooks/knowledge-moment.mjs"
             ],
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/ui-manual.mjs"
+            ],
+            "timeout": 5
           }
         ]
       }

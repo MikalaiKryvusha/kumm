@@ -13,6 +13,8 @@
 
 ## The tree
 
+For game UI work, start with the [KUMM UI manuals](manuals/README.md). Codex and Claude project hooks bring the local reading guide into context when UI work starts.
+
 The repository holds the ENGINE only. A mod pack (manifest + config + archive library) is the owner's
 private collection, lives in its own folder with its own git, and is reached through `-PackDir` / `--root`.
 
