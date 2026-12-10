@@ -1,0 +1,22 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_048_komp_hud_and_menus.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T14:32:49.705Z",
+  "atHuman": "10 декабря 2026, 17:32 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "D",
+      "text": "Нужно править мод, чтобы работал вне зависимости от версии игры и мейнспринг тоже",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "C",
+      "text": "фузуи не нужно,",
+      "comment": ""
+    }
+  },
+  "rev": "32d0edaf6eb1f6ff5e98a73fe57a40d4652e3896c1e92ae50ab8c3e293d3f05c",
+  "revAfter": "5d93852154d2ba2e15aef39fa3fe6358ea9d03f284c275e85c861a3806d8e0f5"
+}

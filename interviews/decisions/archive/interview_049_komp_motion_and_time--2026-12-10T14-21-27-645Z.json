@@ -1,0 +1,22 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_049_komp_motion_and_time.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T14:21:27.645Z",
+  "atHuman": "10 декабря 2026, 17:21 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "B",
+      "text": "мне нужна красивая анимация бега",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "B",
+      "text": "длиннее дни, быстрее ожидания чуть чуть",
+      "comment": ""
+    }
+  },
+  "rev": "9b6eb5ce3f6181c0f44d34868d7987aa1d61538d0a396bd40615e032bdb1ac3a",
+  "revAfter": "71d5e117b6dea7af1a64b6d2e7b750db9c3dab42890e339fbb1074d7a6756312"
+}

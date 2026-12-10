@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_050_komp_face_textures.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T14:15:02.414Z",
+  "atHuman": "10 декабря 2026, 17:15 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "D",
+      "text": "нужно сравнение",
+      "comment": ""
+    }
+  },
+  "rev": "bf799c175a366cc5ea7f2abf0a2d569c925c67385532df4da05651c8a5b6e042",
+  "revAfter": "fa10c6a8887515f40ccc53091ca2c4ffc1826e8b9ebdf35c11216cbf9362b73c"
+}

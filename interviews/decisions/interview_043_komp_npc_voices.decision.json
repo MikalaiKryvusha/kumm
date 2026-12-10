@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_043_komp_npc_voices.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T14:06:37.560Z",
+  "atHuman": "10 декабря 2026, 17:06 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "C",
+      "text": "",
+      "comment": ""
+    }
+  },
+  "rev": "7f0b047fcdcc46181098cd76519077f811c8f532040d7410b3524a423d2e401e",
+  "revAfter": "954d3c3633f5fcb7758566162ecbbf507ea9b36ea66230302e3ac4ac1c19c7aa"
+}

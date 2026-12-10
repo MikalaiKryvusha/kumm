@@ -40,4 +40,4 @@ Additional Map Markers и No Starting Map Markers затрагивают 16 об
 
 Рекомендую A. Города дают ориентиры, а новые места игрок находит по дороге.
 
-**Answer:**
+**Answer:** A) <!-- owner-review: by Mikalai Kryvusha (KOT KRINIK) · 10 декабря 2026, 17:10 (+03:00) -->

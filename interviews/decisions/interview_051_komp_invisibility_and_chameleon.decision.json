@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_051_komp_invisibility_and_chameleon.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T14:12:34.765Z",
+  "atHuman": "10 декабря 2026, 17:12 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "B",
+      "text": "",
+      "comment": "И я бы сделал его менее сильным"
+    }
+  },
+  "rev": "cba106e26754d3ffc0879a40cf7d9ee0611a22912d321e1dccad33a480fec5e1",
+  "revAfter": "2bbc9f580465c00c9d1c5f8e0d3a360366d94e928996199343e0b3f3151499ad"
+}

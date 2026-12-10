@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_052_komp_living_world.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T14:34:26.499Z",
+  "atHuman": "10 декабря 2026, 17:34 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "C",
+      "text": "Странный вопрос. Показывай какие моды есть, что приносят. Ситуация действие результат проверка ты странно пишешь, мне не понятно",
+      "comment": ""
+    }
+  },
+  "rev": "c099770b1e42664330c70bb59e3db1f193107bf133046bc7564184c824f47f87",
+  "revAfter": "04b24d7732a3eaec388f05ed4eba66bbd471ec617cc355f26cf310fd89768c0d"
+}

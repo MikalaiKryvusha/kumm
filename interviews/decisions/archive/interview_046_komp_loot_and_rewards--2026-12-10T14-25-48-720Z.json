@@ -1,0 +1,22 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_046_komp_loot_and_rewards.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T14:25:48.720Z",
+  "atHuman": "10 декабря 2026, 17:25 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "C",
+      "text": "не вижу детального сравнения фичей",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "B",
+      "text": "",
+      "comment": ""
+    }
+  },
+  "rev": "b26f935ac88be257fd18e5e89366661d3a0f5e9559c70a3a5d38a15a6344904c",
+  "revAfter": "2111d1130b4613040505afb7af2fa8ffd9b93d9c41660bfc11db2902fa9c8787"
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_047_komp_lighting_and_color.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-10T14:28:18.885Z",
+  "atHuman": "10 декабря 2026, 17:28 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "B",
+      "text": "гибрид, смотреть, как их соединить",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "A",
+      "text": "больше источников света из разных модов, больше радиус света всех источников",
+      "comment": ""
+    }
+  },
+  "rev": "14ef6807f4342c20d076324d41997f9d7bc97673edaf69b1506622934e47eb2b",
+  "revAfter": "830260fc1fefe592fccd10f396ae7f7075ffe127fed786c7cd1217b74fc54c6c"
+}
