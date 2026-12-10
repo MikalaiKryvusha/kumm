@@ -131,7 +131,10 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 > A concrete checklist so the next session (empty context) can start immediately: which files, which
 > commands, what to verify first.
 
-> **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md).
+> **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** First, improve the [KOMP GitHub storefront](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack)
+> using the [public Conan repository](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack) as the reference. `[OWNER]` «В новом чате начнем с красивого репо в гитхаде, по аналогии с репой конана. и затем продолжим делать сборку обливиона».
+> GitHub ruleset `main-no-force-push` (29194318) covers the default branch and matches KUMM's force-push/deletion rule and bypass list. MikalaiKryvusha is subscribed.
+> Then resume [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md).
 > 1. Reconcile the December install, the 2025 inventory and [49 candidates](ideas/28_oblivion_krinik_additional_mod_candidates.md) by Nexus ID. Use
 >    [PACK_BASELINE.md](games/OblivionRemastered/PACK_BASELINE.md) to prepare the fixed-base component cards. Nikolai decides on each mod under house rule 46.
 > 2. Verify the smallest approved base on an isolated clean copy. Capture the executable fingerprint, edition, exact archives and hashes, plugin order,
