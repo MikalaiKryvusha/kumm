@@ -102,5 +102,61 @@
       "at": "2026-12-10T18:09:58+03:00",
       "where": "games/OblivionRemastered/PACK_CANDIDATES.md"
     }
+  },
+  "interviews/interview_011_svarog_far_walkers_and_dropdown_mark.md": {
+    "В1": {
+      "at": "2026-12-10T18:21:41+03:00",
+      "where": "PROJECT_HISTORY.md:5679"
+    },
+    "В2": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "PROJECT_HISTORY.md:5679"
+    }
+  },
+  "interviews/interview_012_svarog_names_38.md": {
+    "В1": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "SvarogsDream 26c640e"
+    }
+  },
+  "interviews/interview_013_svarog_colour_taste.md": {
+    "В1": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "testcases/reports/2026-10-13_svarog-colour-tags.md"
+    },
+    "В2": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "testcases/reports/2026-10-13_svarog-colour-tags.md"
+    },
+    "В3": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "testcases/reports/2026-10-13_svarog-colour-tags.md"
+    },
+    "В4": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "testcases/reports/2026-10-13_svarog-colour-tags.md"
+    },
+    "В5": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "testcases/reports/2026-10-13_svarog-colour-tags.md"
+    }
+  },
+  "interviews/interview_019_svarog_trait_contradictions.md": {
+    "В1": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "interviews/interview_019_svarog_trait_contradictions.md:5"
+    }
+  },
+  "interviews/interview_021_svarog_items_on_quick_bar.md": {
+    "В1": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "testcases/reports/2026-10-17_svarog-hotbar-links-popups.md"
+    },
+    "В2": {
+      "at": "2026-12-10T18:21:42+03:00",
+      "where": "withdrawn — The accepted answer to В1 uses links. The question about a separate item row no longer applies.",
+      "withdrawn": true,
+      "why": "The accepted answer to В1 uses links. The question about a separate item row no longer applies."
+    }
   }
 }
