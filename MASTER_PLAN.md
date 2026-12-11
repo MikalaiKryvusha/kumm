@@ -25,7 +25,7 @@ Nikolai decides on each mod after discussion under [house rule 46](HOUSE_RULES.m
 1. Finish the [standalone Windows launcher](plans/69_EPIC_komp_launcher.md) to the standard of the Conan launcher. The player can find the game, obtain the compatible release, install it, follow progress, update the launcher and pack, recover and uninstall.
 2. Deliver Fixed Vanilla through the launcher. Verify a clean installation, a playable session, saving, reloading and removal on the supported game.
 3. Offer and verify both Russian and English installations on Fixed Vanilla. The pack language covers game text, dialogue audio and the installed mods. Prepare Russian mod translations and verify localized mod text, menus, subtitles and spoken dialogue, including switching back to English.
-4. Assemble the Full KOMP 0.1.0 MVP from the approved mods and verify it through both Russian and English installation paths.
+4. Assemble Full KOMP 0.1.0 from the actual modded installation as it stood on 10 December 2026. Verify both Russian and English installation paths. Nikolai selected this state as the release target on 11 December. [Operational plan](plans/74_epic65_full_010_december10.md).
 
 **The Conan 3.0.1 build line, started as the main focus on 2026-10-26.** `[OWNER]` «все игры пока не в приоритере, мы работаем дат
 сборкой конана» · «она 1_ должна работать стабильно 2_ моды не должны конфликтовать, должны быть рабочими 3_ не должно быть явных просадок

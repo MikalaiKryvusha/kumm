@@ -19,6 +19,18 @@ end
 
 local actions = {}
 
+actions.paths = function()
+    local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+    local paths = StaticFindObject("/Script/Engine.Default__BlueprintPathsLibrary")
+    local result = {}
+    for _, query in ipairs({ {system, "GetCommandLine"}, {system, "GetProjectSavedDirectory"},
+                              {paths, "ProjectSavedDir"}, {paths, "ProjectUserDir"} }) do
+        local ok, value = pcall(function() return query[1][query[2]](query[1]):ToString() end)
+        if ok then result[#result + 1] = query[2] .. "=" .. value end
+    end
+    return table.concat(result, "\n")
+end
+
 actions.continue = function()
     local menu = FindFirstOf("VMainMenuViewModel")
     assert(valid(menu), "Main menu unavailable")

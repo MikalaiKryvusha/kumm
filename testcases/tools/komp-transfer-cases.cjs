@@ -157,6 +157,14 @@ module.exports = async function transfers({ run, games, first, windowTest, relea
         const old = JSON.parse(fs.readFileSync(journal));
         assert.equal(old.launch.entry,'OblivionRemastered.exe');
         assert.ok(old.files.every(f=>f.bytes>=0 && f.writeTime>0));
+        const expanded = path.join(run,'same-release-with-full.json');
+        fs.writeFileSync(expanded,JSON.stringify({...catalog, fixedBaseRecipe:old.recipeId,
+          profiles:[...catalog.profiles,{...catalog.profiles[0],id:'full'}]}));
+        await windowTest(label,{...options,catalog:expanded},async p=>{
+          await p.locator('.stronghold[data-native-status="installed"]').waitFor();
+          await p.locator('.stronghold [data-action="install"]').click();
+          assert.ok(await p.getByRole('dialog').getByRole('radio',{name:/^Полная сборка/}).isEnabled());
+        });
         const sameVersion = path.join(run,'other-2.0.0.json');
         fs.writeFileSync(sameVersion,JSON.stringify({...catalog, profiles:[{...catalog.profiles[0],id:'full'}]}));
         const originalPath=path.join(first,data,'Author.esp');
@@ -269,7 +277,12 @@ module.exports = async function transfers({ run, games, first, windowTest, relea
       await p.getByRole('dialog').getByRole('button',{name:'Установить сборку',exact:true}).waitFor();
     });
     const portable = path.join(run, 'portable-launcher');
-    fs.cpSync(path.dirname(exe), portable, {recursive:true});
+    if (fs.existsSync(path.join(path.dirname(exe),'Komp.Launcher.dll'))) {
+      fs.cpSync(path.dirname(exe), portable, {recursive:true});
+    } else {
+      fs.mkdirSync(portable);
+      fs.copyFileSync(exe,path.join(portable,path.basename(exe)));
+    }
     fs.copyFileSync(newer, path.join(portable, 'KOMP-Pack-2.1.0.zip'));
     const vendor = path.join(portable, 'payload/vendor');
     fs.mkdirSync(vendor, {recursive:true});

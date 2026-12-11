@@ -174,6 +174,26 @@ async function main() {
     });
     if (process.env.KOMP_TRANSFER_CASES === '1')
       await require('./komp-transfer-cases.cjs')({run, games, first, windowTest, release, exe});
+    const privateArea = path.join(run, 'private-launch-test');
+    const privateGame = path.join(privateArea,'game');
+    fs.cpSync(first, privateGame, {recursive:true});
+    const obse = 'OblivionRemastered/Binaries/Win64/obse64_loader.exe';
+    const obseCatalog = path.join(run,'private-launch.json');
+    const profile = {id:'full',language:'en',artifacts:['loader'],plugins:[],launch:'obse'};
+    write(obseCatalog, JSON.stringify({...configured, profiles:[profile], artifacts:{
+      loader:{path:obse,source:'loader',size:6,sha256:sha('loader')}
+    }}));
+    write(path.join(privateGame,obse),'loader');
+    write(path.join(privateGame,'.komp/installation.json'), JSON.stringify({profile:'full',language:'en',
+      version:configured.release,files:[{path:obse,sha256:sha('loader'),original:null}]}));
+    const privateUser = path.join(run,'isolated-save-target');
+    await windowTest('obse-private-saves',{catalog:obseCatalog,searchRoots:[privateGame],
+      applyRoot:privateArea,gameUserDirectory:privateUser},async p=>{
+      await p.locator('.stronghold[data-native-status="installed"]').waitFor();
+      await p.getByRole('button',{name:'Играть',exact:true}).click();
+      await p.getByRole('dialog').getByText(/OBSE64 0\.2\.2/).waitFor();
+      assert.equal(fs.existsSync(privateUser), false);
+    });
     assert.deepEqual(snapshot(), before);
     write(path.join(run, 'result.json'), JSON.stringify({log, verdict:'pass'}, null, 2));
     console.log('PASS release discovery, retries, offline local catalog and game hashes', run);

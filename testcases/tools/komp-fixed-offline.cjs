@@ -35,7 +35,9 @@ async function run() {
   // No catalog override, feed, supplied picker files or pre-populated download cache.
   fs.writeFileSync(cfg,JSON.stringify({port,output,applyRoot:games,folders:[],searchRoots:[game],steamRoot:path.join(output,'empty-steam'),
     gameUserDirectory: launch ? path.join(stand,'game-user') : undefined}));
-  const child=spawn(path.join(product,'Komp.Launcher.exe'),['--stand',cfg],{windowsHide:true});
+  const versioned=fs.readdirSync(product).filter(n=>/^KrinikOblivion_\d+\.\d+\.\d+\.exe$/i.test(n));
+  assert.ok(versioned.length<=1,'Ambiguous launcher versions in the extracted offline bundle');
+  const child=spawn(path.join(product,versioned[0] ?? 'Komp.Launcher.exe'),['--stand',cfg],{windowsHide:true});
   let browser;
   try {
     const url='http://127.0.0.1:'+port;
