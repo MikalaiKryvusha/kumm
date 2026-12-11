@@ -95,7 +95,7 @@
 
 ### EXP-0656 · 2026-12-11 · ❌ · #komp #launcher #ui #show #parity
 class: claim-wider-than-observation
-**Context:** Moving launcher 0.3.0 from the Conan metal skin to the 0.2.0 Oblivion look the owner chose (22:16).
+**Context:** Moving launcher 0.3.0 from the Conan metal skin to the 0.2.0 Oblivion look — the owner on the 0.2.0 window, 22:16: «вот это красиво».
 **Tried / did:** I rebuilt the window and opened it for the owner after one snapshot of the main screen, without pressing a single button and without a list of what the reference holds.
 **Result:** ❌ In five minutes the owner found eight defects: the update panel not by the mockup, no contour frame, Guide disabled, the version colour, no approved icon, Feedback opening the Conan aside, no build settings, no About. He: the work was not done and was brought for review anyway; bring it when it is done (22:30).
 **Lesson:** A window ported to a reference is shown only after a written parity table (every element of the reference: present, placed, styled, working) is walked row by row by snapshot AND by pressing each control. The snapshot of one screen proves the paint, not the buttons.
