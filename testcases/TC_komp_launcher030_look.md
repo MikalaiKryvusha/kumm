@@ -13,18 +13,18 @@
 | # | Element | Reference | Check | Status |
 |---|---|---|---|---|
 | L1 | Wallpaper fills the window, 0.2.0 veil | komp020 | snapshot | pass by snapshot 22:26 (snap3) |
-| L2 | White logo top-left, pack number under it in WHITE, engraved divider | sheet · owner 22:29 | snapshot | number white — rebuilt 22:29, not re-read |
+| L2 | White logo top-left, pack number under it in WHITE, engraved divider | sheet · owner 22:29 | snapshot | pass by snapshot 22:34 (snap4) |
 | L3 | RU · — · × in the ivory plates, no frame around RU | sheet · owner 22:20 | snapshot + press RU, —, × | plates pass by snapshot; presses not walked |
-| L4 | «Лаунчер x.y.z» top-right under the window buttons, the RU plate's border | owner 22:17, 22:21 | snapshot | rebuilt 22:29, not re-read |
+| L4 | «Лаунчер x.y.z» top-right under the window buttons, the RU plate's border | owner 22:17, 22:21 | snapshot | **fail (snap4):** place and border pass; the text reads «Лаунчер: 0.3.0» with a colon, the sheet has none |
 | L5 | Bottom-left row «О сборке» · «Руководство» · «Отзыв», dark plates, one row | owner 22:17, 22:21 | snapshot + press each | **fail: «О сборке» does not exist** |
 | L6 | «О сборке» opens the About window of the sheet (author, links, rights) | sheet stronghold-about | press | **fail: no About window** |
-| L7 | «Руководство» active; opens the PDF next to the launcher or in the pack, else the guide on GitHub | owner 22:28 | press, read what opened | rebuilt 22:29, not pressed |
+| L7 | «Руководство» active; opens the PDF next to the launcher or in the pack, else the guide on GitHub | owner 22:28 | press, read what opened | active by snapshot (snap4); not pressed — the GitHub address answers only after the guide commit is pushed |
 | L8 | «Отзыв» opens the KOMP feedback window (0.2.0), not the Conan aside with «Conan-report» | owner 22:29 | press, read the window | **fail 22:32:** the press (`KUMM/.work/launcher030/press_feedback.ps1`, BM_CLICK) opens «Отзыв о сборке — Krinik Oblivion», but its layout is broken at 300 %: the label covers the ZIP buttons, the list overlaps «Написать письмо» (`feedback_window.webp`). The 0.2.0 host was .NET 10 PerMonitorV2; under the .NET Framework host the `visualScale` 1.30 and the DPI of the dialog need the same handling as the Conan report window (EXP on DPI of the CLR4 helper) |
 | L9 | «Играть» bottom-right, ivory | sheet | snapshot + press (OBSE for full, the exe for fixed) | placed by snapshot; press not walked |
 | L10 | «Настройки сборки» above «Играть»: variant, language, uninstall | sheet stronghold-settings · owner 22:30 | press | **fail: no settings window; «Удалить сборку» stands in its place** |
-| L11 | Update notice: ivory panel with its contour frame, dark text, dark «Обновить сборку» | sheet installed-updates · owner 22:27–22:28 | snapshot + press | rebuilt 22:29, not re-read |
+| L11 | Update notice: ivory panel with its contour frame, dark text, dark «Обновить сборку» | sheet installed-updates · owner 22:27–22:28 | snapshot + press | **fail (snap4):** paper, frame and dark button pass; the line is set in the sans `Look.Value`, the sheet uses Georgia 17 px (`.update-notices p`); press not walked |
 | L12 | Approved icon in the title bar and the taskbar | 0.2.0 `Komp.Launcher.ico` · owner 22:29 | look at the taskbar | rebuilt 22:29, not seen |
-| L13 | No Conan words anywhere (Conan, ConanSandbox, Krinik Mod Pack, Conan-report) | owner 22:14 | `Select-String` over the strings + every screen | **fail: report.2 «Conan-report», the ConanSandbox crash folder** |
+| L13 | No Conan words anywhere (Conan, ConanSandbox, Krinik Mod Pack, Conan-report) | owner 22:14 | `Select-String` over the strings + every screen | **fail:** the game sign `ConanSandbox` → `OblivionRemastered` (22:33); left: the report strings `report.*` («Conan-report», the aside is no longer opened — remove it), the crash folder `ConanSandbox\Saved\Crashes` (line ~197) — Oblivion's crash folder NOT observed: no `Crashes` under `%LOCALAPPDATA%\OblivionRemastered\Saved`, `Documents\My Games\Oblivion Remastered\Saved` or the game's `OblivionRemastered\Saved` on 2026-12-11; find it by a forced crash on the stand or the game's own reporter config before writing the path |
 | L14 | Install screen (fresh game): status plate of the game and «Установить сборку» | sheet stronghold-home | snapshot on a stand without the journal | not walked |
 | L15 | Download and install progress on the ivory panel | sheet download-progress, install-progress | run the update from the feed | not walked |
 | L16 | Every screen at 100 % and 300 % | HOUSE_RULES 17 | snapshots 96 and 288 dpi | not walked |
