@@ -93,6 +93,12 @@
 
 ## Entries
 
+### EXP-0646 · 2026-12-11 · #komp #winforms #dpi
+class: verified-on-the-easy-case
+**Observation:** The launcher-hosted dialog and the separately launched game reporter use the same WinForms source but different runtimes. Testing the first did not establish the second's DPI awareness. At 300% the reporter could be bitmap-scaled; declaring DPI awareness without shrinkable autosized buttons also produced oversized controls.
+**Lesson:** Probe the actual top-level HWND of each entry. On the 300% monitor assert 288 DPI and PerMonitorV2, check physical control bounds, and inspect a native-resolution capture.
+mechanized: the companion build includes its Windows compatibility manifest, Framework 4.8 target and PMv2 config. Both dialogs share a 96-DPI design baseline and shrinkable button layout. The physical-HWND probe and run captures are in `.work/komp-menu-010/`.
+
 ### EXP-0645 · 2026-12-11 · ❌→✅ · #komp #webview2 #dpi #screenshots
 class: native-client-capture-scaled-twice
 **Observation:** Playwright returned 3843×2160 at 300% desktop DPI for a 1281×720 painted client. The owner saw empty space beyond the frame.

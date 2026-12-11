@@ -1,5 +1,32 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-11 — Earlier launcher delivery order, superseded by publication handover
+
+> A concrete checklist so the next session (empty context) can start immediately: which files, which
+> commands, what to verify first.
+
+> **PRIORITY #1 — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** `[OWNER]` «ЭТО ПРИОРИТЕТ #1».
+> **Current work:** Finish the [Conan-equivalent KOMP launcher](plans/69_EPIC_komp_launcher.md) first. [Cold-start release discovery passed the Windows stand](testcases/reports/2026-12-10_komp_release_discovery.md). [Release download and resume passed](plans/71_DONE_epic69_phase2_download.md). The [one-click RU and EN Fixed Vanilla candidate](testcases/reports/2026-12-11_komp_fixed_one_click.md) reached a clean rollback. Continue the [remaining game-language acceptance checks](plans/73_epic69_phase3_launcher_updates.md). The [approved delivery order](MASTER_PLAN.md#what-matters-now) then covers Fixed Vanilla, its two language installations and the Full 0.1.0 MVP.
+> **Autonomous queue (until the context handover):** verified download and recovery of a release asset, Fixed Vanilla installation, Russian UORP preparation, launch from a saved recipe. Full ships as a tested composition. Individual mod switches and custom intake by players are deferred. UI mockups approved 2026-12-10 23:38. Keep the owner informed by voice.
+> **2026-12-11 handover.** Both Fixed Vanilla languages passed installation, Play, prison dialogue, save/reload and clean restoration. The owner approved the progress panel and the full local one-click installation. Use the [run report](testcases/reports/2026-12-11_komp_fixed_one_click.md) and [phase 3 plan](plans/73_epic69_phase3_launcher_updates.md). Full mod additions wait. The independent launcher update passed. In the next game-test block verify initial RU selection on fresh settings, Deluxe and overlapping-NPC voice cases. Both source and build outputs live in the sibling KrinikOblivionModPack checkout and .work/komp-real-010/fixed-candidate. The normal setup has no archive picker; the stand-only InspectPlans option keeps fault-injection probes possible.
+> Work autonomously on KOMP and use the voice call for owner-level decisions (`[OWNER]` 2026-12-10 16:01 +03:00, current chat).
+> The [KOMP GitHub storefront](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack#readme) is live at `0b4de8e`. Both languages,
+> the approved panorama, Windows prototype capture and topics were read back on GitHub at desktop and mobile widths. [Verification](testcases/reports/2026-12-10_komp_github_storefront.md).
+> GitHub ruleset `main-no-force-push` (29194318) covers the default branch and matches KUMM's force-push/deletion rule and bypass list. MikalaiKryvusha is subscribed.
+> Continue [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md).
+
+
+## 2026-12-11 — Earlier KOMP release checkpoints
+
+**KOMP storefront and feedback, 2026-12-11.** The bilingual repository cover, release notes, two illustrated player manuals and KrinikOblivionManager are implemented. The game and launcher buttons open the shared local feedback tool. Native checks covered both languages, ZIP contents, same-version migration and return of the primary game to its previous state. The first-party manager is installed in the current Full game. GitHub release v0.1.0 remains a draft with six verified assets. The private Full ZIP with the manuals and manager is in .work/komp-full-010/delivery. [Epic](plans/75_EPIC_komp_showcase_guide_feedback.md) · [Acceptance](testcases/reports/2026-12-11_komp_showcase_feedback.md).
+
+**Full KOMP 0.1.0 — December 10 release target.** Nikolai selected the actual installation on December 10 as the composition. The [operational plan](plans/74_epic65_full_010_december10.md) and [inventory](games/OblivionRemastered/FULL_010_INVENTORY.md) cover 80 source projects in RU, 73 in EN. The private four-profile offline candidate was built and read back. Full EN and Full RU installed on the primary game, passed file and plugin verification and reached their respective main menus via OBSE. Removal restored the originals and the prior manual build was returned and verified across 491 paths. OBSE did not forward private save arguments. The owner's save hashes were unchanged. Save/load in Full and authorized public distribution remain open. Latest EXE is KrinikOblivion_0.1.0.exe; the ZIP is under .work/komp-full-010/delivery. [Run report](testcases/reports/2026-12-11_komp_full_december10.md).
+
+**Disk cleanup, 2026-12-11.** The D: stock test installation, duplicate archives and native test payloads were the main consumers. The cleanup recovered about 168 GB on D: and 128 GB on C:. The D: stock test tree has about 0.31 GB of residual files after bulk removal was blocked. Use the existing primary game and the launcher journal under house rule 47. The agent may not install anything on C:. The active launcher uses the owner-selected gold sigil with PNG-encoded ICO frames.
+
+**KOMP 0.1.0, 2026-12-11.** Nikolai confirmed that KOMP must reuse the Conan launcher's update code. The single-EXE candidate and both update buttons passed on the native Windows stand. Conan file-manifest updates fetch missing assets. A failed launcher start restores the previous executable. [Evidence, candidate location and outstanding public-channel check](testcases/reports/2026-12-11_komp_launcher_and_pack_updates.md).
+
+
 ## 2026-12-10 23:28 — KOMP pronunciation
 
 `[OWNER]` «облИвион, правильно в голосе ставь удаление». Silero input: `Обл+ивион`.
