@@ -399,6 +399,7 @@
 
 47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.
     Use the owner's primary Oblivion Remastered installation for real pack installation and removal tests. Keep one game installation. Record the initial state, back up only the files being changed and verify restoration against their hashes. Use small synthetic files for download and failure cases. Remove disposable test payloads when the run finishes. `[OWNER]` 2026-12-11 10:42 +03:00.
+    Start the game and its loaders with no visible console window: through the launcher's Play button (it starts the loader with `CreateNoWindow`) or `Start-Process -WindowStyle Hidden`; a direct start of `obse64_loader.exe` shows a terminal on the owner's screen. `[OWNER]` 2026-12-11 23:49 +03:00 · OblivionRemastered plan 84, step 5a.
     The owner starts his playthrough with the build under development after the pack is assembled. `[OWNER]` 2026-12-10 17:55–17:56 +03:00 · comparison task in plan 66.
 
 48. **Develop and use the KOMP developer remote throughout pack development.** The owner authorizes and expects the agent to work directly with the running game and its internals for pack testing, as on Conan. Extend the remote whenever a repeated manual step slows a test. Use it to load named test scenes, teleport the hero, give and equip items, and set or inspect world state. Choose the engine methods and instrumentation needed for the test.
