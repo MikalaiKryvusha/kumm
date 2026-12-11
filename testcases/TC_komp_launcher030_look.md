@@ -28,3 +28,4 @@
 | L14 | Install screen (fresh game): status plate of the game and «Установить сборку» | sheet stronghold-home | snapshot on a stand without the journal | not walked |
 | L15 | Download and install progress on the ivory panel | sheet download-progress, install-progress | run the update from the feed | not walked |
 | L16 | Every screen at 100 % and 300 % | HOUSE_RULES 17 | snapshots 96 and 288 dpi | not walked |
+| L17 | The language list of 0.2.0 (owner 22:47, his frame): under «RU ⌃», a dark plate #30271f with a thin gold border #c69b57, «Русский» and «English» in Georgia 16 px #ffedc5, the current one marked by a gold bar 3 px on the left (#e4b466) — `round-two.css` `.language-options` | owner 22:47 | press RU, snapshot the open list | to build |
