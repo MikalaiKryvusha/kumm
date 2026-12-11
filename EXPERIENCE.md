@@ -95,14 +95,14 @@
 
 ### EXP-0650 · 2026-12-11 · ❌ · #komp #reference #design
 class: fix-designed-before-reading-the-reference
-**Observation:** For bug 01 (an earlier KOMP installation not recognised) I designed a fix from the KOMP code and invented a player-visible state «Установлена сборка другой версии» with removal as the action. The owner: «что значит текст…», «КАК БЛЯТЬ СДЕЛАНО В КОНАНЕ????», «ПОЧЕМУ ТЫ ТОЛЬКО СЕЙЧАС ЭТО ПЕРЕДЕЛЫВАЕШЬ». Conan reads the installed build from the game folder and plans the update from the files on disk (`KrinikConanGames.cs:167-176`, `KrinikConanDelta.cs` MakePlan) — the right fix took one read.
+**Observation:** For bug 01 (an earlier KOMP installation not recognised) I designed a fix from the KOMP code and invented a player-visible state «Установлена сборка другой версии» with removal as the action. The owner asked what the text meant, how Conan does it, and why the rework came only after his question. Conan reads the installed build from the game folder and plans the update from the files on disk (`KrinikConanGames.cs:167-176`, `KrinikConanDelta.cs` MakePlan) — the right fix took one read.
 **Lesson:** With a named reference, step 1 of every fix is reading the reference's code for that function (file:line from the parity table); design nothing before that read. Never surface an internal limitation of the program as a player-facing state.
 **Repro:** epic 78 section 2 item 6; bug 01 «State at the handover».
 none-cheap: a judgment rule stated at the decision point (plan 80, «Общий порядок», step 1)
 
 ### EXP-0649 · 2026-12-11 · ❌ · #komp #owner-scope #reference
 class: asking-the-owner-what-the-reference-decides
-**Observation:** The owner asked «план изменений - это ещё что за окно?» and «нахуя он» about a window the previous executor added. I first asked him whether to remove it, then wrote his question down as «his decision», then guessed aloud at his next one-line remark. He: «какое нахуй блять ещё нужно нахуй блять моеё нахуй рещшение?!» · «ты начинаешь тупить блять как кодекс».
+**Observation:** The owner asked «план изменений - это ещё что за окно?» and «нахуя он» about a window the previous executor added. I first asked him whether to remove it, then wrote his question down as «his decision», then guessed aloud at his next one-line remark. He answered that no decision of his was needed and compared this with the previous executor's failures.
 **Lesson:** When a standing order names a reference (here: the launcher like Conan), the reference decides every behaviour it covers; act on it and report the result. A question goes to the owner only for what is absent from the reference, the approved mockup and his words. An owner's question is recorded as a question, never as his decision.
 **Repro:** plan 80 «Чьё решение»; epic 78 section 8 item 4.
 none-cheap: a judgment rule; the plan section states it at the decision point
