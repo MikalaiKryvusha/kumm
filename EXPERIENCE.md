@@ -93,6 +93,15 @@
 
 ## Entries
 
+### EXP-0656 · 2026-12-11 · ❌ · #komp #launcher #ui #show #parity
+class: claim-wider-than-observation
+**Context:** Moving launcher 0.3.0 from the Conan metal skin to the 0.2.0 Oblivion look the owner chose (22:16).
+**Tried / did:** I rebuilt the window and opened it for the owner after one snapshot of the main screen, without pressing a single button and without a list of what the reference holds.
+**Result:** ❌ In five minutes the owner found eight defects: the update panel not by the mockup, no contour frame, Guide disabled, the version colour, no approved icon, Feedback opening the Conan aside, no build settings, no About. He: the work was not done and was brought for review anyway; bring it when it is done (22:30).
+**Lesson:** A window ported to a reference is shown only after a written parity table (every element of the reference: present, placed, styled, working) is walked row by row by snapshot AND by pressing each control. The snapshot of one screen proves the paint, not the buttons.
+**Trigger:** before opening any launcher or UI window for the owner → `testcases/TC_komp_launcher030_look.md` (or the table of that window) has no open row.
+mechanized: HOUSE_RULES 49 (first line); none-cheap for a hook — the show is an action in the chat.
+
 ### EXP-0655 · 2026-12-11 · ❌ · #komp #mods #proposal #owner-record
 class: mod-proposed-without-reading-the-owners-record
 **Observation:** I proposed five mods to the owner by my own guess. Loud Nirnroot Range went in as ×2, while his idea 28 record asks for ×4. Invisibility Fix was proposed «for both variants», but it is a UE4SS script, Fixed Vanilla has no UE4SS, and the owner keeps Fixed Vanilla frozen. He answered «ТЫ ЧОКНУЛСЯ?» (21:07).
