@@ -93,6 +93,20 @@
 
 ## Entries
 
+### EXP-0652 · 2026-12-11 · ❌→✅ · #art #logo #alpha #upscale
+class: soft-alpha-hard-threshold-jags
+**Observation:** The KOMP white logo upscaled by Upscayl in three models had IDENTICAL alpha channels (the upscaler resizes alpha alone; only RGB differs), with a wide soft halo (semi-transparent pixels 0.376 of opaque). A direct smoothstep threshold on that alpha (96..176) gave a stair-stepped, wavy edge; the owner caught it at 20:03 («криво»). Gaussian blur of the alpha (sigma 1.5), bicubic upsample ×4, hard cut at 128, box downsample ×4 gave straight edges with one-pixel anti-aliasing (halo 0.043), colour forced to #FFFFFF.
+**Lesson:** Pick among upscales by RGB when alpha is identical; clean a soft alpha by smooth → supersampled threshold → area downsample, never by a threshold on the raw gradient. Check the result on a 3× NEAREST crop of before/after aligned by the 50 % contour.
+**Repro:** `KUMM/.work/logo/clean_logo2.py`, `compare_logo.py`; OblivionRemastered plan 84 step 4б.
+none-cheap: a one-shot art recipe
+
+### EXP-0651 · 2026-12-11 · ❌ · #komp #recovery #mvp #owner-trust
+class: recovery-answered-with-paperwork
+**Observation:** Taking over KOMP after Codex's failed 0.1.0, I answered the owner's claims with an epic of five phases, 77 cases and a 63-row parity table, then fixed launcher functions one by one in LOCAL commits waiting for text acceptance. The owner came back after three evenings and found no release on GitHub, no visible progress and five false statements of mine corrected along the way; he described himself as crushed by the process (2026-12-11 19:42–19:43).
+**Lesson:** When a release has already failed, the first artifact is the MVP boundary in one sentence (the player's path that must work) and the shortest route to a published, visible result; everything else in a parity inventory waits for players' feedback. Progress the owner cannot see on GitHub, on screen or in the game does not count for him.
+**Repro:** OblivionRemastered epic 78; STATUS «Where to continue», entry of 2026-12-11 19:43.
+none-cheap: a judgment rule; the MVP boundary question is put to the owner at 19:44
+
 ### EXP-0650 · 2026-12-11 · ❌ · #komp #reference #design
 class: fix-designed-before-reading-the-reference
 **Observation:** For bug 01 (an earlier KOMP installation not recognised) I designed a fix from the KOMP code and invented a player-visible state «Установлена сборка другой версии» with removal as the action. The owner asked what the text meant, how Conan does it, and why the rework came only after his question. Conan reads the installed build from the game folder and plans the update from the files on disk (`KrinikConanGames.cs:167-176`, `KrinikConanDelta.cs` MakePlan) — the right fix took one read.
