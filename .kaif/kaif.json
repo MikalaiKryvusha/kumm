@@ -17,7 +17,14 @@
   "projectName": "KUMM",
   "contour": {
     "callName": "Николай",
-    "spokenProjectName": "Кумм"
+    "spokenProjectName": "Кей Ю Эм Эм",
+    "voiceFileTool": [
+      "D:/work/ai_sandbox/tools/silero_tts/venv/Scripts/python.exe",
+      "-I",
+      "D:/work/ai_sandbox/tools/silero_tts/say.py",
+      "--file",
+      "{file}"
+    ]
   },
   "voicePortrait": "D:/work/ai_sandbox/KUMM/krinik-stylometry/AUTHOR_STYLOMETRY.md",
   "history": [

@@ -98,7 +98,8 @@
     1. **The phrase is Cyrillic words only — no Latin letter, no digit, no unit sign.** The project is said in Cyrillic letter names (the voice file's
        phrase «Николай, это Кей Ю Эм Эм»); numbers and units in Russian words; never KUMM or KAIF in Latin, «A-B», a cvar, «31 %» or «140 мс». <!-- verbatim-ok: the spoken phrase itself -->
        The hook `tools/hooks/voice-cyrillic-gate.mjs` (PreToolUse, Bash | PowerShell) refuses a voice call whose phrase file holds any of them. `[OWNER]` 2026-11-09 20:15–20:16.
-    Pronounce Oblivion with stress on the first i. Mark the stressed vowel in Silero input, including inflected forms. `[OWNER]` 2026-12-10 23:28 +03:00 · PROJECT_HISTORY.md, KOMP pronunciation.
+    Pronounce Oblivion with stress on the first i. Mark the stressed vowel in Silero input with `+` before it, in every inflected form; Silero ignores the combining acute accent, and `voice-cyrillic-gate.mjs` refuses both an unmarked form and the acute. `[OWNER]` 2026-12-10 23:28 +03:00 · 2026-12-11 21:44 +03:00 · PROJECT_HISTORY.md, KOMP pronunciation.
+    The machine has ONE voice engine for all of the owner's projects, with one set of voice rules: `D:/work/ai_sandbox/tools/silero_tts/say.py`, rules in `VOICE_RULES.md` there; the KAIF contour reaches it through `say-contour.mjs`; tempo 1.0. `[OWNER]` 2026-12-11 21:51–21:52 +03:00 · `VOICE_RULES.md`, the one-engine section.
     2. **Voice — file first:** Write the phrase into `voice/<YYYY-MM-DD_HH-MM-SS>_<meaning>.txt` (Latin meaning, the folder is committed — the project's history).
     3. Speak it IN THE BACKGROUND with the Glass chime (never the beeps): `D:/work/ai_sandbox/tools/silero_tts/venv/Scripts/python.exe -I
        D:/work/ai_sandbox/tools/silero_tts/say.py --file voice/<…>.txt` with `TEMP`/`TMP` set to `.work/tmp` in the command (rule 15). The voice and its rules —
@@ -392,6 +393,7 @@
     Before proposing a mod, read its record in `ideas/oblivion/` and idea 28, and take the owner's variant choice from there. `[AI]` lesson EXP-0655, after the owner's reproach of 2026-12-11 21:07 +03:00 · OblivionRemastered plan 84, the candidate check row of step 17.
     A mod added to the pack passes the minimal positive smoke: launch the game with the pack; read the logs for errors, warnings and the mods' load lines; start a new game, move into the world and run for two minutes. `[OWNER]` 2026-12-11 21:29 +03:00 · OblivionRemastered plan 85, header.
     Install a mod the owner chose and run the smoke on it. When it fails, find an updated fork or an equivalent on Nexus and install that. Bring the owner the result of the check, never doubts raised before the check. `[OWNER]` 2026-12-11 21:42 +03:00 · OblivionRemastered plan 85, header.
+    Write the KOMP README, player guide and release notes of every version the way the accepted 0.3.0 guide is written: walk the remark classes of OblivionRemastered plan 82, with the accepted guide as the model. `[OWNER]` 2026-12-11 21:54 +03:00 · OblivionRemastered plan 82, header of the classes.
     Keep one file per KOMP mod proposed by the owner in `ideas/oblivion/`. Record its effect, compatibility, integration steps, remaining work and observed defects. `[OWNER]` 2026-12-10 19:43–19:45 +03:00 · plan 66, Progression above 100 and texture intake.
 
 47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.

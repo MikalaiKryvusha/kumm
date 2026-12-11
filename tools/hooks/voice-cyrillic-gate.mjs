@@ -36,6 +36,16 @@ try {
   if (!isAbsolute(path)) path = join(process.env.CLAUDE_PROJECT_DIR || process.cwd(), path);
   if (!existsSync(path)) process.exit(0);
   const text = readFileSync(path, 'utf8');
+  // Stress (owner 2026-12-10 23:28 and again 2026-12-11 21:44 «облИвиона, правильно произноси»): Silero reads stress only as «+» before the
+  // stressed vowel; the combining acute U+0301 is ignored, and «Обливион» unmarked is read with the wrong stress. One pass over one phrase file.
+  const stress = [];
+  if (/́/.test(text)) stress.push('the combining acute accent (Silero ignores it; write «+» before the stressed vowel)');
+  if (/обл(?!\+)и́?вион/iu.test(text)) stress.push('«Обливион» without «Обл+ивион»');
+  if (stress.length) {
+    process.stderr.write('KUMM guard (tools/hooks/voice-cyrillic-gate.mjs): the voice phrase has a stress defect: ' + stress.join('; ') + '.\n' +
+      'Mark stress as Silero reads it: «Обл+ивион», «Обл+ивиона» (HOUSE_RULES rule 13).\n');
+    process.exit(2);
+  }
   // латиница, цифры и знаки единиц (%, °, ‰, №, ×, /) — всё это говорится словами (владелец 20:16 «цифры все словами русскими, и единицы
   // измерения - все словами на кирилице»)
   const bad = text.match(/[A-Za-z0-9%°‰№×\/]+/g);
