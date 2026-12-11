@@ -27,7 +27,7 @@
 | [Brighter Torches](https://www.nexusmods.com/oblivionremastered/mods/2821) | Увеличивает радиус света факелов. |
 | [Shadows Reworked (with fog reduction)](https://www.nexusmods.com/oblivionremastered/mods/1962) | Углубляет тени в помещениях и на улице и уменьшает туман через настройки игры без ReShade. |
 
-Описания исходят из списка Николая. Версии, зависимости, права на распространение, статус установки и совместимость сверяются по карточкам модов и на стенде.
+Описания исходят из списка Николая. Версии, зависимости, статус установки и совместимость сверяются по карточкам модов и на стенде.
 
 ## Подборка «Krinik Oblivion Remastered 2027»
 
@@ -37,7 +37,7 @@
 |---|---|
 | [Prison Chains Redux](https://www.nexusmods.com/oblivionremastered/mods/5850) | Уменьшает цепи в камере Имперской тюрьмы, чтобы они лучше подходили к запястьям и лодыжкам. |
 | [Invisibility and Chameleon Visuals Fix](https://www.nexusmods.com/oblivionremastered/mods/5780) | Исправляет отображение тела, брони, одежды и оружия во время и после невидимости и хамелеона. Проверить с UE4SS и другими изменениями этих эффектов. |
-| [Loud Nirnroot Range](https://www.nexusmods.com/oblivionremastered/mods/5797) | Нужен вариант **×4**. Увеличивает дальность слышимости корня Нирна примерно до 80 м по описанию автора. Требует UE4SS. Автор запрещает перезаливать свой архив на другие площадки. |
+| [Loud Nirnroot Range](https://www.nexusmods.com/oblivionremastered/mods/5797) | Нужен вариант **×4**. Увеличивает дальность слышимости корня Нирна примерно до 80 м по описанию автора. Требует UE4SS. |
 | [Resource HUD - MSPR](https://www.nexusmods.com/oblivionremastered/mods/5804) | Показывает числовые показатели здоровья, магии, запаса сил и изменения здоровья, добавляет шкалу опыта и часы. В декабрьском тесте версия 1.0.1 не активировалась из-за проверки версии игры. Проверить актуальную версию и работу с Mainspring Loader. |
 | [Arena Alive](https://www.nexusmods.com/oblivionremastered/mods/5809) | Расширяет зрительские бои на арене Имперского города, добавляет разные составы бойцов и серии со ставками. Требует UE4SS, TesSyncMapInjector и MagicLoader. Проверить порядок плагинов с UORP и Deluxe, а также сохранение и загрузку во время серии. |
 | [Body Type Selector](https://www.nexusmods.com/oblivionremastered/mods/353) | Возвращает подписи Male / Female в выборе типа тела. Проверить подписи в русской версии. |

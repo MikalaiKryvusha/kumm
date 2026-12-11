@@ -28,6 +28,7 @@
 | **Target** | One game installation folder (`targets.json`), validated by `gameExe`. | The deploy destination; several may coexist across game versions. |
 | **Mod source** | Either an archive to unpack or a ready folder under `_unpacked/`. Resolved once per action, reused across targets. | Decouples "where it came from" from "where it goes". |
 | **CDP session** | One WebSocket to a dedicated debug-port Chrome, tabs as flat sessions. | The only channel to Nexus — it is what defeats Cloudflare. |
+| **Oblivion patch builders** (`tools/build-oblivion-charge-patch.py`, `tools/build-oblivion-clutter-patch.py`) | Small TES4 plugin writers for the Krinik Oblivion pack. They read the effective records of named plugins and write one compatibility ESP (`KOMP_ChargeX2.esp`: weapon charges ×2; `KOMP_ValuableClutter_UORP.esp`: Valuable Clutter values on UORP's versions of the 7 shared items), then read it back to verify. The clutter builder reuses the charge builder's reader and writer. | Keep two mods' changes to the same records instead of letting one overwrite the other. |
 
 ## How they interact
 

@@ -5,7 +5,7 @@
 
 **Source:** [Nexus Mods 5797](https://www.nexusmods.com/oblivionremastered/mods/5797) ? [owner brief](28_oblivion_krinik_additional_mod_candidates.md)
 
-**Effect.** Owner brief: Нужен вариант **×4**. Увеличивает дальность слышимости корня Нирна примерно до 80 м по описанию автора. Требует UE4SS. Автор запрещает перезаливать свой архив на другие площадки.
+**Effect.** Owner brief: Нужен вариант **×4**. Увеличивает дальность слышимости корня Нирна примерно до 80 м по описанию автора. Требует UE4SS.
 
 **Compatibility.** Identify the candidate file and compare the changed records, loose paths and container chunks to the active build. Use the existing catalog evidence as the starting point.
 
