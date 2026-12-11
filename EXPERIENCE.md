@@ -93,6 +93,20 @@
 
 ## Entries
 
+### EXP-0655 · 2026-12-11 · ❌ · #komp #mods #proposal #owner-record
+class: mod-proposed-without-reading-the-owners-record
+**Observation:** I proposed five mods to the owner by my own guess. Loud Nirnroot Range went in as ×2, while his idea 28 record asks for ×4. Invisibility Fix was proposed «for both variants», but it is a UE4SS script, Fixed Vanilla has no UE4SS, and the owner keeps Fixed Vanilla frozen. He answered «ТЫ ЧОКНУЛСЯ?» (21:07).
+**Lesson:** Before proposing a mod, read its record in `ideas/oblivion/` and idea 28, and check what the target variant actually contains (loader, UE4SS, OBSE). New mods go to the full pack only.
+**Repro:** OblivionRemastered plan 84, the candidate check row of step 17; HOUSE_RULES 46.
+mechanized: HOUSE_RULES 46 (the frozen Fixed Vanilla rule and the read-the-record rule)
+
+### EXP-0654 · 2026-12-11 · ❌→✅ · #komp #guide #owner-text #classes
+class: owner-text-remarks-fixed-by-instance-not-class
+**Observation:** The owner corrected the README live (20:29–20:37). He then asked for the guide to be rewritten «by the CLASSES of my remarks» and kept adding about 35 remarks while reading the PDF. Recording each remark as a numbered row under a named class (К1–К13 in plan 82) and sweeping the whole text per class let one helper pass clear every remark. Accepted README wording served as the model for shared facts, and catalog parity with the README was checked by a script.
+**Lesson:** Turn an owner's text remarks into named classes with before/after examples in the plan at once, forward every new remark to the writer as a class to sweep, and make the accepted storefront the single source for shared wording.
+**Repro:** OblivionRemastered plan 82, «Классы замечаний» and «Замечания Николая при чтении руководства»; `KUMM/.work/guide_rewrite/parity.mjs`.
+none-cheap: a judgment practice recorded in plan 82
+
 ### EXP-0653 · 2026-12-11 · ❌ · #komp #readme #owner-text #review
 class: delegated-text-shown-without-checking-the-owners-bans
 **Observation:** A helper rewrote the KOMP README; the voice lint was clean and I published it on the owner's word. Its first-screen paragraph listed five mods' effects (lanterns, torches, the map, the horse, skills over 100) — exactly the «five random examples» the owner banned in the claims document §11 at 18:00. The owner caught it a minute after publication (20:29).

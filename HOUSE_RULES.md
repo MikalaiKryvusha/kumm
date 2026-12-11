@@ -390,6 +390,7 @@
     Extract competing KOMP textures from their source archives for a side-by-side owner comparison before selecting the version for each shared asset path. `[OWNER]` 2026-12-10 19:21 +03:00 · plan 66, Progression above 100 and texture intake.
     Keep the Fixed Vanilla profiles of the pack frozen in both languages. Every new mod goes into the full Krinik pack. `[OWNER]` 2026-12-11 21:07–21:08 +03:00 · OblivionRemastered plan 84, the candidate check row of step 17.
     Before proposing a mod, read its record in `ideas/oblivion/` and idea 28, and take the owner's variant choice from there. `[OWNER]` 2026-12-10 · idea 28.
+    A mod added to the pack passes the minimal positive smoke: launch the game with the pack; read the logs for errors, warnings and the mods' load lines; start a new game or load a named test save, move into the world and run for two minutes. `[OWNER]` 2026-12-11 21:29 +03:00 · OblivionRemastered plan 85, header.
     Keep one file per KOMP mod proposed by the owner in `ideas/oblivion/`. Record its effect, compatibility, integration steps, remaining work and observed defects. `[OWNER]` 2026-12-10 19:43–19:45 +03:00 · plan 66, Progression above 100 and texture intake.
 
 47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.
