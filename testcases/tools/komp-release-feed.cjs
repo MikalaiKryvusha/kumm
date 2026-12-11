@@ -174,6 +174,37 @@ async function main() {
     });
     if (process.env.KOMP_TRANSFER_CASES === '1')
       await require('./komp-transfer-cases.cjs')({run, games, first, windowTest, release, exe});
+    // A cached predecessor may contain only its authenticated catalog. For a direct
+    // Full -> Fixed downgrade the replacement bytes live in the current offline bundle.
+    const downgradeArea = path.join(run,'downgrade-games');
+    const downgradeGame = path.join(downgradeArea,'copy');
+    fs.cpSync(first,downgradeGame,{recursive:true});
+    const modesFile = data+'/Mode.esp';
+    const versions = {release:'1.0.0',executableSha256:sha('first'),gameVersion:'1.512.105.0',gameBuild:'237883',
+      stockPlugins:[], profiles:['fixed','full'].map(id=>({id,language:'en',artifacts:[id],plugins:[]})),
+      artifacts:Object.fromEntries(['fixed','full'].map(id=>[id,{path:modesFile,source:id+'.bin',size:id.length,sha256:sha(id),original:null}]))};
+    const former = JSON.stringify(versions), priorId = sha(former), label = 'previous-full-to-fixed';
+    write(path.join(run,label,'Releases/catalogs',priorId,'catalog.json'),former);
+    write(path.join(downgradeGame,modesFile),'full');
+    write(path.join(downgradeGame,'.komp/installation.json'),JSON.stringify({profile:'full',language:'en',version:'1.0.0',
+      recipeId:priorId,files:[{path:modesFile,sha256:sha('full'),original:null}]}));
+    const nextRecipe = path.join(run,'downgrade-catalog.json'), nextBytes = JSON.stringify({...versions,previousRecipe:priorId});
+    write(nextRecipe,nextBytes);write(path.join(run,'payload/fixed.bin'),'fixed');
+    await windowTest(label,{catalog:nextRecipe,searchRoots:[downgradeGame],applyRoot:downgradeArea},async p=>{
+      await p.locator('.stronghold[data-native-status="installed"]').waitFor();
+      await p.locator('.stronghold [data-action="install"]').click();
+      const dialog=p.getByRole('dialog');
+      await dialog.getByRole('button',{name:'Удалить сборку'}).click();
+      await dialog.locator('select[name="target"]').selectOption('fixed');
+      await dialog.getByRole('button',{name:'Рассчитать план'}).click();
+      await p.evaluate(()=>{window.downgraded=false;chrome.webview.addEventListener('message',({data})=>{
+        if(data.kind==='applied' && data.target==='fixed')window.downgraded=true;
+      });});
+      await dialog.getByRole('button',{name:'Применить изменения'}).click();
+      await p.waitForFunction(()=>window.downgraded);
+      assert.equal(fs.readFileSync(path.join(downgradeGame,modesFile),'utf8'),'fixed');
+      assert.equal(JSON.parse(fs.readFileSync(path.join(downgradeGame,'.komp/installation.json'))).recipeId,sha(nextBytes));
+    });
     const privateArea = path.join(run, 'private-launch-test');
     const privateGame = path.join(privateArea,'game');
     fs.cpSync(first, privateGame, {recursive:true});
