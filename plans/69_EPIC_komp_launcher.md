@@ -1,6 +1,6 @@
 # Epic 69 — полноценный лаунчер Krinik Oblivion Mod Pack
 
-**Created:** 2026-12-10 · **Parent:** [Эпик KOMP, этап 1](65_EPIC_krinik_oblivion_mod_pack.md#first-official-delivery) · **Status:** Фазы 1 и 2 проверены. В фазе 3 установлены оба языка Fixed Vanilla, проверено обновление сборки с сохранением языка. Пофайловое обновление сборки и самообновление EXE с откатом [прошли на Windows](../testcases/reports/2026-12-11_komp_launcher_and_pack_updates.md). Осталась игровая приёмка · **Outbound:** Самостоятельный Windows-лаунчер для следующего этапа, установки исправленной ванили.
+**Created:** 2026-12-10 · **Parent:** [Эпик KOMP, этап 1](65_EPIC_krinik_oblivion_mod_pack.md#first-official-delivery) · **Status:** Фазы 1 и 2 проверены. В фазе 3 установлены оба языка Fixed Vanilla, проверено обновление сборки с сохранением языка. Пофайловое обновление сборки и самообновление EXE с откатом [прошли на Windows](../testcases/reports/2026-12-11_komp_launcher_and_pack_updates.md). Осталась игровая приёмка. **11 декабря все результаты переоткрыты, восстановление и выпуск 0.2.0 идут в [эпике 78](../../OblivionRemastered/plans/78_EPIC_komp_010_recovery.md)** · **Outbound:** Самостоятельный Windows-лаунчер для следующего этапа, установки исправленной ванили.
 
 ## Цель и приёмка
 

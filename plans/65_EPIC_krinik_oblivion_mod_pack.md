@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-10 · по заданию Николая Кривуши.
 > **Parent:** [MASTER_PLAN](../MASTER_PLAN.md) · [исследование 65](../researches/65_krinik_oblivion_mod_pack.md).
-> **Status:** Старт завершён 2026-12-10. Репозиторий и README опубликованы. Первая фаза запланирована.
+> **Status:** Старт завершён 2026-12-10. Репозиторий и README опубликованы. Первая фаза запланирована. 11 декабря после провала 0.1.0 все результаты переоткрыты; исправление и выпуск 0.2.0 идут в [эпике 78](../../OblivionRemastered/plans/78_EPIC_komp_010_recovery.md), критерии этого эпика остаются исходным заказом.
 > **Outbound:** [Публичный репозиторий](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack), лаунчер, сборка, документация и отчёт о работе сборки.
 > **Descendants:** [План первой фазы](66_epic65_phase1_baseline_and_catalog.md) · [Первый шаг разработки лаунчера](67_epic65_phase1_komp_launcher_development_entry.md).
 
