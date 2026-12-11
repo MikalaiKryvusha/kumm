@@ -29,7 +29,9 @@
    "<remote command>"…` (turn desktop HDR off before recording — `powershell -File SvarogsDream/tools/hdr.ps1 off`). Watch the clip before
    the verdict: the frame sheet next to the clip; transitions — `ffmpeg -ss <s> -t <s> -vf fps=10,scale=960:-1,tile=…`; what is seen — one
    line in the case. A UI case without a watched clip does not get `pass`.
-5. **At most two helpers (Agent, workflow) at a time.** Cut big work into pieces and queue them.
+5. **At most one helper (Agent, workflow) at a time.** Cut big work into pieces and queue them; a second helper waits until the first has
+   finished. Helpers spend the owner's tokens: late in a long chat the work is done inline. `[OWNER]` 2026-12-12 01:05 +03:00 (two helpers were
+   running on the launcher) · the verbatim lives in KUMM STATUS.md, the line of 2026-12-12 on the launcher rework.
 6. **Saves during development are the agent's to use freely.** The owner does not play the Conan build for progress: load, overwrite, break and
    delete the game save and the mods' saves (`Saved/Game_0.db`, `Saved/SaveGames/*.sav`, `Saved/KrinikSettings.lua`) as a test needs — no copy before a run,
    no restore after it, no question to the owner. A save that broke world entry is a stand to repair (`_config/save-restore.sh` from any copy).
@@ -272,6 +274,10 @@
        `tools/hooks/ru-reply-check.mjs` checks the turn's text by the core's §8 (genre `reply`), blocks once on a hit and logs every turn to
        `.work/ru-reply-log.jsonl` (the measure of plan 58 criterion 6); a quoted defect carries `<!-- ru-ok: <reason> -->` on its line.
        The PostToolUse hook `tools/hooks/ru-build-text-check.mjs` runs the dash lint and the core's §8 on every written file of the build's player texts.
+    2. Text for players (release pages, README, launcher strings) states what the player does or gets, never what he is spared: an
+       instruction to download and run, not a remark that installing is unnecessary. A release text speaks of what is there now, in the present tense for what exists (the pack is available, not «came out»); the first
+       release never compares itself with earlier builds the players never had (rewritten, lighter, new mods).
+       `[OWNER]` 2026-12-12 00:34–00:41 +03:00 · the verbatim lives in KUMM STATUS.md, the 0.3.0 release line of 2026-12-12.
     2. Text of the build (launcher, installer, report tool, mod UI, guide, README, release notes, Nexus text, mockup strings) — `node .kaif/tools/kaif-voice-lint.mjs load`
        before the first word, written by the portrait, `kaif-voice-lint.mjs check <file>` and a clean-instance read after (the fourth KAIF obligation of `AGENT_GUIDE.md`).
     3. A word is chosen for its exact meaning: an action is named by its real name (a git push is called a push of the code, never a sending of the build).
