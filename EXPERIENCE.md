@@ -93,6 +93,27 @@
 
 ## Entries
 
+### EXP-0649 · 2026-12-11 · ❌ · #komp #owner-scope #reference
+class: asking-the-owner-what-the-reference-decides
+**Observation:** The owner asked «план изменений - это ещё что за окно?» and «нахуя он» about a window the previous executor added. I first asked him whether to remove it, then wrote his question down as «his decision», then guessed aloud at his next one-line remark. He: «какое нахуй блять ещё нужно нахуй блять моеё нахуй рещшение?!» · «ты начинаешь тупить блять как кодекс».
+**Lesson:** When a standing order names a reference (here: the launcher like Conan), the reference decides every behaviour it covers; act on it and report the result. A question goes to the owner only for what is absent from the reference, the approved mockup and his words. An owner's question is recorded as a question, never as his decision.
+**Repro:** plan 80 «Чьё решение»; epic 78 section 8 item 4.
+none-cheap: a judgment rule; the plan section states it at the decision point
+
+### EXP-0648 · 2026-12-11 · ❌→✅ · #komp #stand #real-world #testing
+class: synthetic-stand-passed-for-real-path
+**Observation:** The previous executor's KOMP stand tools build synthetic games of a few bytes and synthetic Conan releases; every «pass» of install, update and self-update rested on them. No tool walked the real game with the real release objects, and stand mode itself refuses to install into the real game (`ApplyRoot` only).
+**Lesson:** Before trusting a «pass», read what the stand feeds the product. For a launcher, serve the REAL release objects through a GitHub-shaped loopback feed and run the NORMAL path on the real game (`KOMP_DEV_FEED`); keep synthetic stands for fault cases only.
+**Repro:** OblivionRemastered `testcases/tools/komp_real_feed.cjs` + `KOMP_DEV_FEED`; on its first run the launcher offered the installed 0.1.0 as «new» (bug 01).
+mechanized: OblivionRemastered testcases/tools/komp_real_feed.cjs (Range, 416, corrupt and cut faults, request log)
+
+### EXP-0647 · 2026-12-11 · ❌→✅ · #csharp #grep #audit
+class: grep-for-literal-missed-named-constant
+**Observation:** An audit grep for `206` and `416` found nothing in the KOMP launcher, and I wrote «no explicit resume handling» into the research, the epic and a plan. The code handles both through `HttpStatusCode.PartialContent` and `RequestedRangeNotSatisfiable` (`PackDownload.cs:286-295`); a helper's parity table caught it.
+**Lesson:** An absence claim from grep needs the named forms too (enum members, constants, helper names) before it is written down; prefer «not found by grep X» over «absent».
+**Repro:** `grep -n "206\|416" launcher/*.cs` → nothing; `grep -n "PartialContent\|RequestedRangeNotSatisfiable"` → two hits.
+none-cheap: a judgment step of audits; the fix is the wording rule above
+
 ### EXP-0646 · 2026-12-11 · #komp #winforms #dpi
 class: verified-on-the-easy-case
 **Observation:** The launcher-hosted dialog and the separately launched game reporter use the same WinForms source but different runtimes. Testing the first did not establish the second's DPI awareness. At 300% the reporter could be bitmap-scaled; declaring DPI awareness without shrinkable autosized buttons also produced oversized controls.
