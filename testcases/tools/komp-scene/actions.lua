@@ -10,10 +10,20 @@ local function controller()
     return pc
 end
 
-local function engineCommand(line)
+-- 2026-12-11 23:53 the game crashed (write of 0x0 in the game exe) when «player.additem» arrived 10-15 s after «coc BrumaExterior», while
+-- the new area was still loading; the same command in a loaded world (23:58, the prison) passed. A travel command therefore marks the moment
+-- in a global (actions.lua is reloaded per request, main.lua's globals persist), and every other command is refused until the world has
+-- settled for TRAVEL_SETTLE_S seconds; the reply says so, and the caller retries. Six answers: trigger - a request; inputs - the last travel
+-- moment; N - one comparison; nothing static; budget - microseconds; measurement - the reply text. [NOT-TESTED]
+local TRAVEL_SETTLE_S = 45
+local function engineCommand(line, travel)
     local pc = controller()
     local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
     assert(valid(system) and valid(pc.Player), "No local player context")
+    if not travel and KompLastTravel and os.time() - KompLastTravel < TRAVEL_SETTLE_S then
+        error(("World is still loading after travel: retry in %d s"):format(TRAVEL_SETTLE_S - (os.time() - KompLastTravel)))
+    end
+    if travel then KompLastTravel = os.time() end
     system:ExecuteConsoleCommand(pc.Player, line, pc, true)
 end
 
@@ -46,7 +56,7 @@ actions.status = function()
     return ("%s (%.0f, %.0f, %.0f)"):format(pawn:GetFullName(), pos.X, pos.Y, pos.Z)
 end
 
-actions.bruma = function() engineCommand("coc BrumaExterior") end
+actions.bruma = function() engineCommand("coc BrumaExterior", true) end
 actions.bow = function() engineCommand("player.additem 00025231 1") end
 actions.arrows = function() engineCommand("player.additem 00017829 20") end
 actions.equipbow = function() engineCommand("player.equipitem 00025231") end
