@@ -21,7 +21,8 @@ const base = data + '/KompBase.esp';
 const extra = data + '/KompFull.esp';
 const voices = data + '/Oblivion - Voices1.bsa';
 const text = data + '/RU.fixture';
-const yes = fs.readFileSync(exe);
+// The detector fingerprints these bytes. Only the launcher itself needs to execute.
+const yes = Buffer.from('supported Oblivion executable fixture');
 const no = Buffer.from('unsupported executable fixture');
 const vanilla = 'Oblivion.esm\n';
 const originalVoice = 'fixture-original-voice-archive';

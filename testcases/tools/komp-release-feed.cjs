@@ -76,7 +76,7 @@ async function main() {
   await listen(server);
   const feed = 'http://127.0.0.1:' + server.address().port + '/releases';
 
-  async function windowTest(label, config, test) {
+  async function windowTest(label, config, test, app = exe) {
     const spare = http.createServer();
     await listen(spare);
     const port = spare.address().port;
@@ -84,7 +84,7 @@ async function main() {
     const file = path.join(run, label + '.json');
     write(file, JSON.stringify({ port, output: path.join(run, label), feed, searchRoots: [first],
       folders: [], steamRoot: path.join(run, 'empty-steam'), ...config }));
-    const child = spawn(exe, ['--stand', file], { windowsHide: true });
+    const child = spawn(app, ['--stand', file], { windowsHide: true });
     let browser;
     try {
       const endpoint = 'http://127.0.0.1:' + port;
@@ -173,7 +173,7 @@ async function main() {
       assert.match(await notice(p, 'current').innerText(), /Доступна новая версия лаунчера 1\.2\.0/);
     });
     if (process.env.KOMP_TRANSFER_CASES === '1')
-      await require('./komp-transfer-cases.cjs')({run, games, first, windowTest, release});
+      await require('./komp-transfer-cases.cjs')({run, games, first, windowTest, release, exe});
     assert.deepEqual(snapshot(), before);
     write(path.join(run, 'result.json'), JSON.stringify({log, verdict:'pass'}, null, 2));
     console.log('PASS release discovery, retries, offline local catalog and game hashes', run);

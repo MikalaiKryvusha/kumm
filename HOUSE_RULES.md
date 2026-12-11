@@ -8,6 +8,8 @@
 
 ## 1. Rules (The owner's standing rules)
 
+**System drive C:** Nikolai reserves C: for Windows and prohibits the agent from installing anything there. Put project tools, game copies, dependencies downloaded by the agent, build outputs and test data on the designated work drive. Direct temporary files to the project scratch directory. The explicit cleanup of the old C: face-comparison stand on 11 December 2026 authorizes removal of that stand. `[OWNER]` 2026-12-11 10:47 +03:00.
+
 1. **The agent talks to the owner in Russian in chat and writes all project and KAIF documentation in English.** The owner's verbatim
    quotes stay Russian and live in the chronicle, interviews, plans and bugs — never in a rulebook (this file, `AGENT_GUIDE.md`, `CLAUDE.md`);
    interviews stay Russian — he answers inside them.
@@ -389,6 +391,7 @@
     Keep one file per KOMP mod proposed by the owner in `ideas/oblivion/`. Record its effect, compatibility, integration steps, remaining work and observed defects. `[OWNER]` 2026-12-10 19:43–19:45 +03:00 · plan 66, Progression above 100 and texture intake.
 
 47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.
+    Use the owner's primary Oblivion Remastered installation for real pack installation and removal tests. Keep one game installation. Record the initial state, back up only the files being changed and verify restoration against their hashes. Use small synthetic files for download and failure cases. Remove disposable test payloads when the run finishes. `[OWNER]` 2026-12-11 10:42 +03:00.
     The owner starts his playthrough with the build under development after the pack is assembled. `[OWNER]` 2026-12-10 17:55–17:56 +03:00 · comparison task in plan 66.
 
 48. **Develop and use the KOMP developer remote throughout pack development.** The owner authorizes and expects the agent to work directly with the running game and its internals for pack testing, as on Conan. Extend the remote whenever a repeated manual step slows a test. Use it to load named test scenes, teleport the hero, give and equip items, and set or inspect world state. Choose the engine methods and instrumentation needed for the test.
