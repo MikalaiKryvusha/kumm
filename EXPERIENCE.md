@@ -93,6 +93,15 @@
 
 ## Entries
 
+### EXP-0657 · 2026-12-11 · ❌ · #closing #farewell #hooks
+class: farewell-overwritten-by-later-reply
+**Context:** The soft closure of the chat 21:43–22:45; the Stop hook `ru-reply-check` asked for a correction of one word in the farewell.
+**Tried / did:** I sent the correction as a new message after the farewell.
+**Result:** ❌ `farewell-capture.mjs` wrote that correction into `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` instead of the farewell; the owner saw the file hold one line (22:45).
+**Lesson:** After the farewell nothing else is sent. A correction the Stop hooks ask for goes INTO a re-sent farewell (the corrected full text, ending with the mark), never as a separate reply.
+**Trigger:** a Stop hook fires after the farewell message → re-send the whole corrected farewell as the last message.
+none-cheap: the order of messages is the agent's; the hook cannot tell a correction from a farewell without the mark rule.
+
 ### EXP-0656 · 2026-12-11 · ❌ · #komp #launcher #ui #show #parity
 class: claim-wider-than-observation
 **Context:** Moving launcher 0.3.0 from the Conan metal skin to the 0.2.0 Oblivion look — the owner on the 0.2.0 window, 22:16: «вот это красиво».
