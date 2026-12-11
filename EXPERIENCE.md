@@ -93,6 +93,15 @@
 
 ## Entries
 
+### EXP-0658 · 2026-12-11 · ❌ · #komp #launcher #ui #kuips #reference
+class: window-coded-before-the-approved-sheet
+**Context:** Launcher 0.3.0 still runs on the Conan launcher's code; the parity table asked for «О сборке», «Настройки сборки» and the feedback window.
+**Tried / did:** I read the Conan-derived code and started designing the dialogs inside the WinForms window, before putting them on the KUIPS sheet.
+**Result:** ❌ The owner (22:56): the code was taken from Conan, redo it for Oblivion by the mockup and the 0.2.0 look, finish the KUIPS sheet by his requirements first. On the sheet he then rejected the feedback design three times in ten minutes (five buttons, a form that only saves an archive, the player assembling the report himself) — each rejection cost a sheet edit, none a code rewrite.
+**Lesson:** For any KOMP launcher UI change, the order is: the sheet in KUIPS → the owner's approval of the frames AND of how the function works for the player → only then the window code (HOUSE_RULES 49, second paragraph). Count the player's actions in each flow before showing it; a flow that makes the player assemble or carry files by hand is rejected before the look is judged.
+**Trigger:** about to write or change a launcher dialog, button or flow in code → the approved sheet frame exists and the owner said he approves how it works.
+none-cheap: the order is a judgment at the decision point; HOUSE_RULES 49 holds the rule
+
 ### EXP-0657 · 2026-12-11 · ❌ · #closing #farewell #hooks
 class: farewell-overwritten-by-later-reply
 **Context:** The soft closure of the chat 21:43–22:45; the Stop hook `ru-reply-check` asked for a correction of one word in the farewell.
