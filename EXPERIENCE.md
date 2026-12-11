@@ -93,6 +93,13 @@
 
 ## Entries
 
+### EXP-0653 · 2026-12-11 · ❌ · #komp #readme #owner-text #review
+class: delegated-text-shown-without-checking-the-owners-bans
+**Observation:** A helper rewrote the KOMP README; the voice lint was clean and I published it on the owner's word. Its first-screen paragraph listed five mods' effects (lanterns, torches, the map, the horse, skills over 100) — exactly the «five random examples» the owner banned in the claims document §11 at 18:00. The owner caught it a minute after publication (20:29).
+**Lesson:** Before showing or publishing a text written by anyone, walk the owner's explicit bans for that text one by one (the claims document's rejected-phrasing tables) against the text itself; a clean lint checks the portrait, not the owner's content bans.
+**Repro:** OblivionRemastered plan 82 status; public commits `91a8bf3`, `0fdc382`.
+none-cheap: a checklist step at the show/publish point
+
 ### EXP-0652 · 2026-12-11 · ❌→✅ · #art #logo #alpha #upscale
 class: soft-alpha-hard-threshold-jags
 **Observation:** The KOMP white logo upscaled by Upscayl in three models had IDENTICAL alpha channels (the upscaler resizes alpha alone; only RGB differs), with a wide soft halo (semi-transparent pixels 0.376 of opaque). A direct smoothstep threshold on that alpha (96..176) gave a stair-stepped, wavy edge; the owner caught it at 20:03 («криво»). Gaussian blur of the alpha (sigma 1.5), bicubic upsample ×4, hard cut at 128, box downsample ×4 gave straight edges with one-pixel anti-aliasing (halo 0.043), colour forced to #FFFFFF.
