@@ -131,12 +131,15 @@ function main() {
     const outM = outArg >= 0 && args[outArg + 1] ? args[outArg + 1] : join(process.env.CLAUDE_PROJECT_DIR || event.cwd || process.cwd(), FAREWELL_FILE);
     writeFileSync(outM + '.tmp', marked + '\n', 'utf8');
     renameSync(outM + '.tmp', outM);
-    writeFileSync(stateFile, JSON.stringify({ closureId: turn.closureId || 'marked', marked: true, at: new Date().toISOString() }));
+    writeFileSync(stateFile, JSON.stringify({ closureId: turn.closureId || 'marked', marked: true, transcript: event.transcript_path, at: new Date().toISOString() }));
     return;
   }
   if (!turn.closed) return;
-  let seen = '';
-  try { seen = JSON.parse(readFileSync(stateFile, 'utf8')).closureId || ''; } catch { /* нет записи */ }
+  let seen = '', state = {};
+  try { state = JSON.parse(readFileSync(stateFile, 'utf8')) || {}; seen = state.closureId || ''; } catch { /* нет записи */ }
+  // Помеченное прощание этого чата уже в файле — сообщение без метки после него (поправка по Stop-хуку) его не затирает
+  // (2026-12-11 22:45: поправка одного слова заменила прощание; владелец «чини хук»). [NOT-TESTED]
+  if (state.marked && state.transcript === event.transcript_path) return;
   if (turn.closureId && seen === turn.closureId) return;   // вторая остановка того же закрытия
   const text = (typeof event.last_assistant_message === 'string' && event.last_assistant_message.trim())
     ? event.last_assistant_message.trim() : turn.text;
