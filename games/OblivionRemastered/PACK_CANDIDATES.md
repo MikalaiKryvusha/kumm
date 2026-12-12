@@ -1,7 +1,7 @@
 # KOMP — Candidate catalog
 
 > **Parent:** [Phase 1](../../plans/66_epic65_phase1_baseline_and_catalog.md) · [baseline components](PACK_BASELINE.md).
-> **Status:** Sources reconciled by Nexus ID. Per-mod release decisions are pending. Three historical notes need exact variant or ID evidence.
+> **Status:** Historical inventory. [Current decisions and compatibility](../../../OblivionRemastered/researches/92_mod_report.md) · [all-time Nexus](../../../OblivionRemastered/researches/89_nexus_all_time.md) · [new reviews](../../../OblivionRemastered/researches/91_living_cyrodiil.md). Preserve the distinction between historical library and played list.
 
 Each Nexus ID receives one row. Variants remain explicit, including patches and translated files under the same ID. “Played list” denotes a historical enabled entry. “Library” denotes an older archive, candidate or rejected version. Refresh cells record request → selected file using the original updater log. Installer, load and in-game observations have their own column.
 

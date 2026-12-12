@@ -93,6 +93,15 @@
 
 ## Entries
 
+### EXP-0662 · 2026-12-12 · ❌→✅ · #oblivion #komp #localization #clock
+class: inferred-runtime-state-instead-of-game-readback
+**Context:** Dynamic Fog Control inferred the hour from the sun and a fixed timescale. The KOMP translation table listed a matching key even when the visible quest title extended beyond the paper.
+**Tried / did:** Read ATMSubsystem:GetTime() on the weather event. Tested pause, acceleration, midnight and returning to 15:00. Extracted the cooked Game.locres, activated a real contract and photographed the new quest. Shortened 317 titles and checked a fresh one.
+**Result:** An exact clock and a verified resource are separate from the visual claim. The fog distances changed at the same hour. All 16,355 translations matched, and the new title fitted.
+**Lesson:** Check the value in its actual consumer. An acknowledgement of dispatch is insufficient.
+**Trigger:** a KOMP mod depends on simulated time or UI text.
+mechanized: OblivionRemastered/tools/pack040/fog_clock.lua and testcases/tools/komp040_translation_files.py. Screenshots in the evening report.
+
 ### EXP-0661 · 2026-12-12 · ❌→✅ · #oblivion #komp #benchmark #display
 class: comparison-with-different-client-sizes
 **Context:** LTSharpe 2.0.1 comparison while the desktop routing changed.

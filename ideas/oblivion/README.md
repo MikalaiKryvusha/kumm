@@ -85,3 +85,29 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 5804 | [Resource HUD - MSPR](nexus-5804.md) |
 | 5809 | [Arena Alive](nexus-5809.md) |
 | 5850 | [Prison Chains Redux](nexus-5850.md) |
+
+## Full additions reviewed on 12 December
+
+| Nexus ID | Mod notes |
+|---:|---|
+| 609 | [Classic Blackwood Company Armor](nexus-609.md) |
+| 5862 | [Robe Clipping Fixes](nexus-5862.md) |
+| 698 | [Shadowmere DB Saddle Fix](nexus-698.md) |
+| 855 | [Ruins of Sutch](nexus-855.md) |
+| 1228 | [Xorberax’s Attack-Cancelling](nexus-1228.md) |
+| 5851 | [No More Shield Effect Outline](nexus-5851.md) |
+| 496 | [Alchemy Overhaul](nexus-496.md) |
+| 3795 | [Dynamic Fog Control](nexus-3795.md) |
+| 3170 | [Dark Brotherhood - Infinitum](nexus-3170.md) |
+| 3371 | [Arena - Infinitum](nexus-3371.md) |
+| 3264 | [Fighter's Guild - Infinitum](nexus-3264.md) |
+| 3529 | [Thieves Guild - Infinitum](nexus-3529.md) |
+| 3734 | [Mages Guild - Infinitum](nexus-3734.md) |
+| 3858 | [Radiant Mages Guild Dungeon Quests](nexus-3858.md) |
+| 5470 | [Knights of the Nine - Infinitum](nexus-5470.md) |
+| 5478 | [Radiant Knights of the Nine Dungeon Quests](nexus-5478.md) |
+| 5519 | [Simple Bounty System](nexus-5519.md) |
+| 5724 | [County Bounties - Bounty Quests for Oblivion Remastered](nexus-5724.md) |
+| 2225 | [Little Locations](nexus-2225.md) |
+| 4277 | [Little Locations - Russian](nexus-4277.md) |
+| 1272 | [UE4SS TesSyncMapInjector](nexus-1272.md) |

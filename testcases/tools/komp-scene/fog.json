@@ -1,0 +1,23 @@
+{
+  "title": "Сиродил · как меняется туман",
+  "note": "В полной русской сборке 0.4.0 меняется только Dynamic Fog Control 1.0.4. Камера, погода, час и свет в каждой паре совпадают. Вода, листва и осадки движутся.",
+  "runs": [
+    {
+      "name": "Без мода",
+      "folder": "../../../.work/komp_research/kit/captures/bench/20261212-194336-fogoff",
+      "log": "../../../.work/komp_research/fogoff.log"
+    },
+    {
+      "name": "Dynamic Fog Control · Balanced",
+      "folder": "../../../.work/komp_research/kit/captures/bench/20261212-194739-fogon",
+      "log": "../../../.work/komp_research/fogon.log"
+    }
+  ],
+  "scenes": {
+    "panorama-half": "Нибен · ясно",
+    "city-half": "Чейдинхол · облачно",
+    "marsh-half": "Чёрный лес · туман",
+    "forest-half": "Лес · дождь",
+    "mountains-half": "Брума · снег"
+  }
+}

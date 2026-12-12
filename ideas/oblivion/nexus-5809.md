@@ -1,6 +1,6 @@
 # Arena Alive
 
-**Created:** 2026-12-10 ? **Parent:** [KOMP mod intake](README.md) ? **Status:** —
+**Created:** 2026-12-10 ? **Parent:** [KOMP mod intake](README.md) ? **Status:** Reviewed 2026-12-12, not installed. Nikolai asked whether it conflicts.
 **Outbound:** Effect, compatibility and integration evidence for this mod.
 
 **Source:** [Nexus Mods 5809](https://www.nexusmods.com/oblivionremastered/mods/5809) ? [owner brief](28_oblivion_krinik_additional_mod_candidates.md)
@@ -12,3 +12,5 @@
 **Integration and remaining work.** Verify the exact version, dependencies and applicable localization. Record any overlap before installing.
 
 **Defects and verification.** Record reproducible defects from the candidate check or later gameplay. Consult the current catalog evidence. [Evidence](../../games/OblivionRemastered/PACK_CANDIDATES.md)
+
+Nexus file 24326 and Arena Infinitum share only the identical ArenaCombatantsHolding cell record (0018AE56) by master and FormID. No shared quest ID. The author warns that pending matches can block betting. Test both orders and reload before proposing inclusion. [Report](../../../OblivionRemastered/researches/92_mod_report.md).

@@ -105,7 +105,7 @@ a complete CLI reference) → the `.SYNOPSIS`/`.DESCRIPTION` block of `Deploy-Mo
 For game work, follow `STATUS.md` to the current game plan and `HOUSE_RULES.md` to the per-mod notes under `games/<Game>/mods/`.
 For KAIF work, start at `KAIF_FRAMEWORK.md` and `.kaif/hooks/README.md`. Run `node .kaif/hooks/work-area-knowledge.mjs list` to see any operations registered under `workAreas` in the KAIF marker.
 
-KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040, releases/0.4.0) and its github checkout. The development stand uses testcases/tools/komp-scene for live inspection, capture and editing. See [the run report](testcases/reports/2026-12-12_komp040.md).
+KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040, releases/0.4.0) and its github checkout. The development stand uses testcases/tools/komp-scene for live inspection, capture and editing. See [the run report](testcases/reports/2026-12-12_komp040.md), [the installed December batch](testcases/reports/2026-12-12_komp040_evening.md) and [the reusable Before/After comparison](testcases/tools/komp-scene/COMPARE.md).
 
 ## Truth ↔ mirror pairs
 

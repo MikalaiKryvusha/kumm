@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>До / После · KOMP</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:16px 2vw;max-width:2100px;background:#121510;color:#f5ead5;font:16px/1.45 "Segoe UI",sans-serif}
+h1{font:clamp(23px,2.4vw,36px) Georgia,serif;margin:0}header,nav,footer,.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+header,footer{justify-content:space-between}nav,footer{margin:10px 0}
+button{color:inherit;background:#262821;border:1px solid #625840;padding:7px 12px;border-radius:4px;cursor:pointer;font:inherit}
+button:hover,button:focus-visible{border-color:#f5d399}button[aria-pressed=true]{background:#e8c389;color:#211b14}
+main{position:relative;overflow:hidden;background:#080907;max-height:calc(100vh - 200px);margin:auto;touch-action:none;user-select:none;cursor:ew-resize}
+main:focus-visible{outline:2px solid #e8c389}
+.layer,.layer img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#divider{position:absolute;top:0;bottom:0;width:2px;background:#f8e4bc;box-shadow:0 0 5px #111;pointer-events:none}
+#divider:after{content:"◀  ▶";position:absolute;top:50%;transform:translate(-50%,-50%);white-space:pre;color:#362411;font-size:12px;background:#fae3ba;border-radius:20px;padding:8px}
+.tag{position:absolute;top:12px;background:#10110dd9;color:#fff4db;padding:6px 10px;border-radius:3px;pointer-events:none;max-width:47%;font-size:clamp(11px,1.3vw,16px)}
+#before{left:12px}#after{right:12px}p{margin:7px 0}small,#meta{color:#c4bba6;font-size:14px}#meta{font-variant-numeric:tabular-nums}
+@media(max-width:800px){main{max-height:none}button{padding:5px 8px;font-size:14px}}
+</style>
+<header><h1></h1><span id="meta"></span></header>
+<nav aria-label="Место съёмки"></nav>
+<main tabindex="0" role="slider" aria-label="Граница сравнения" aria-valuemin="0" aria-valuemax="100">
+<div class="layer"><img alt=""></div><div class="layer" id="reveal"><img alt=""></div>
+<div id="divider"></div><span class="tag" id="before"></span><span class="tag" id="after"></span>
+</main>
+<footer><div class="group"><button data-mode="100">До</button><button id="split" data-mode="50">Сравнить</button><button data-mode="0">После</button><button id="swap">Поменять местами</button></div>
+<div class="group"><button data-zoom="1">Целиком</button><button data-zoom="2">2×</button><button data-zoom="4">4×</button><button id="full">На весь экран</button></div></footer>
+<p id="note"></p>
+<small>Тяните границу мышью или пальцем. Двойной щелчок увеличивает участок. При увеличении тяните за кадр, чтобы осмотреть его, а за линию, чтобы двигать границу. Пробел переключает кадры, стрелки ← → двигают границу, ↑ ↓ меняют место.</small>
+<script>
+const data=/*DATA*/, $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
+const stage=$('main'), photos=all('img')
+let index=0,reverse=false,boundary=50,zoom=1,x=0,y=0,drag=null
+const clamp=(v,m,M)=>Math.max(m,Math.min(v,M))
+$('h1').textContent=document.title=data.title
+$('#note').textContent=data.note
+function paint(){
+ const line=reverse?100-boundary:boundary
+ $('#reveal').style.clipPath='inset(0 0 0 '+line+'%)'
+ $('#divider').style.left=line+'%'
+ $('#divider').hidden=line===0||line===100
+ $('#before').hidden=line<18
+ $('#after').hidden=line>82
+ stage.setAttribute('aria-valuenow',Math.round(line))
+ all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===50?boundary>0&&boundary<100:+b.dataset.mode===boundary))
+ all('[data-zoom]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.zoom===zoom))
+ x=clamp(x,1-zoom,0);y=clamp(y,1-zoom,0)
+ for(const img of photos){img.style.transformOrigin='0 0';img.style.transform='translate('+100*x+'%,'+100*y+'%) scale('+zoom+')'}
+ stage.style.cursor=zoom===1?'ew-resize':'grab'
+}
+function select(i){
+ if(index!==i){zoom=1;x=y=0}
+ index=i
+ const scene=data.scenes[i],m=scene.frame
+ const [w,h]=m.size.split('x').map(Number)
+ stage.style.aspectRatio=w+'/'+h
+ stage.style.width='min(100%, max(300px, calc((100vh - 205px) * '+w/h+')))'
+ $('#meta').textContent=w+' × '+h+'   ·   '+Math.floor(m.hour)+':'+String(Math.round(m.hour%1*60)).padStart(2,'0')+'   ·   Свет '+m.sky.toFixed(2).replace('.',',')
+ photos.forEach((img,j)=>{
+  const k=reverse?1-j:j
+  img.src=scene.images[k]
+  img.alt=(k?'После · ':'До · ')+data.names[k]
+  $(j?'#after':'#before').textContent=img.alt
+ })
+ all('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ paint()
+}
+function magnify(z,u=.5,v=.5){
+ x=u-(u-x)*z/zoom;y=v-(v-y)*z/zoom;zoom=z;paint()
+}
+data.scenes.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.title;b.onclick=()=>select(i);$('nav').append(b)})
+all('[data-mode]').forEach(b=>b.onclick=()=>{boundary=+b.dataset.mode;paint()})
+all('[data-zoom]').forEach(b=>b.onclick=()=>magnify(+b.dataset.zoom))
+$('#swap').onclick=()=>{reverse=!reverse;if(boundary!==0&&boundary!==100)boundary=100-boundary;select(index)}
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран'
+function point(e){const r=stage.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+stage.onpointerdown=e=>{
+ if(!e.isPrimary)return
+ stage.focus({preventScroll:true});stage.setPointerCapture(e.pointerId)
+ const [u,v]=point(e)
+ drag={u,v,x,y,pan:zoom>1&&(boundary===0||boundary===100||Math.abs((reverse?1-u:u)-boundary/100)*stage.clientWidth>24)}
+ stage.onpointermove(e)
+}
+stage.onpointermove=e=>{
+ if(!drag||!e.isPrimary)return
+ const [u,v]=point(e)
+ if(drag.pan){x=drag.x+u-drag.u;y=drag.y+v-drag.v}
+ else boundary=clamp((reverse?1-u:u)*100,0,100)
+ paint()
+}
+stage.onlostpointercapture=()=>drag=null
+stage.ondblclick=e=>magnify(zoom===1?2:1,...point(e))
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key===' '){e.preventDefault();if(e.repeat)return;boundary=boundary===0?100:0}
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft')boundary=clamp(boundary+((e.key==='ArrowRight')!==reverse?1:-1)*(e.shiftKey?10:1),0,100)
+ else if(e.key==='ArrowUp'||e.key==='ArrowDown')select((index+(e.key==='ArrowUp'?-1:1)+data.scenes.length)%data.scenes.length)
+ else return
+ e.preventDefault();paint()
+})
+select(0)
+</script></html>

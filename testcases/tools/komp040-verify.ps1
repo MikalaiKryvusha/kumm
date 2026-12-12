@@ -21,8 +21,13 @@ New-Item -ItemType Directory -Force "$fake/pack"|Out-Null
 if($find.Invoke($null,@($fixture,$fixture))){throw 'accepted mismatched catalog'}
 if($find.Invoke($null,@($fixture,$Bundle)) -ne $Bundle){throw 'local fallback'}
 "Wrong digest rejected, local fallback OK"
-$fw=$asm.GetTypes()|Where-Object Name -eq FeedbackWindow
-$fr=$asm.GetTypes()|Where-Object Name -eq FeedbackReport
+$resource=$asm.GetManifestResourceStream('res.KrinikOblivionFeedback.exe')
+if(!$resource){throw 'missing feedback application'}
+$bytes=[IO.BinaryReader]::new($resource).ReadBytes($resource.Length)
+$resource.Dispose()
+$helper=[Reflection.Assembly]::Load($bytes)
+$fw=$helper.GetType('Krinik.Feedback.FeedbackWindow')
+$fr=$helper.GetType('Krinik.Feedback.FeedbackReport')
 $obj=[Runtime.Serialization.FormatterServices]::GetUninitializedObject($fw)
 $report=[Runtime.Serialization.FormatterServices]::GetUninitializedObject($fr)
 $fw.GetField('version',$instance).SetValue($obj,'0.4.0')
