@@ -1,6 +1,6 @@
 # Oblivion mod ideas
 
-One note per proposed Nexus mod. Record effects, observed overlaps, the chosen integration path and defects in its note. Keep the current selection and installation state aligned with the [KOMP catalog](../../games/OblivionRemastered/PACK_CANDIDATES.md).
+One note per proposed Nexus mod. Record effects, observed overlaps, the chosen integration path and defects in its note. Use the [current owner decisions](../../../OblivionRemastered/researches/92_mod_report.md) for the next Full batch. The [historical catalog](../../games/OblivionRemastered/PACK_CANDIDATES.md) records earlier choices.
 
 The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) preserves the initial list.
 
@@ -24,6 +24,7 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 281 | [Valuable Clutter](nexus-281.md) |
 | 286 | [Simple Faster Horses](nexus-286.md) |
 | 304 | [Ayleid Mana Wells](nexus-304.md) |
+| 309 | [Better Oblivion Crisis - Daedra Roam Wilderness - OBR](nexus-309.md) |
 | 321 | [Enemy's Weapon Stays on Corpse](nexus-321.md) |
 | 353 | [Body Type Selector](nexus-353.md) |
 | 384 | [Alternative Sprint](nexus-384.md) |
@@ -47,33 +48,54 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 1414 | [Skill Leveling XP Curvature Increased](nexus-1414.md) |
 | 1433 | [High Quality Underwear and Color Options](nexus-1433.md) |
 | 1464 | [A More Complete World Map 8K - 4K](nexus-1464.md) |
+| 1496 | [Better Cyrodiil Travel](nexus-1496.md) |
 | 1614 | [Ultra Quality 8K Body Textures - Imperials](nexus-1614.md) |
 | 1659 | [Faster Sleep and Wait – OBSE](nexus-1659.md) |
 | 1671 | [Colovian Cuts - Hairstyles with Physics](nexus-1671.md) |
+| 1701 | [Not so deadly trap](nexus-1701.md) |
+| 1791 | [Guards Revised](nexus-1791.md) |
+| 1797 | [Wither's Lodge](nexus-1797.md) |
+| 1834 | [County Gates](nexus-1834.md) |
 | 1846 | [Oblivion Damage Formula And Magicka Cost Skills Scaling Uncapper (OBSE)](nexus-1846.md) |
 | 1962 | [Shadows Reworked (with fog reduction)](nexus-1962.md) |
 | 1971 | [Enhanced Light Radius (View Distance)](nexus-1971.md) |
+| 2118 | [Lived In - Imperial Waterfront](nexus-2118.md) |
 | 2189 | [Unchainned Textures](nexus-2189.md) |
+| 2207 | [ORWO - Oblivion Remastered Wilderness Overhaul](nexus-2207.md) |
+| 2228 | [Dynamic AI Behavior - Animals](nexus-2228.md) |
 | 2303 | [Rabbit’s Real Lights and Landscapes](nexus-2303.md) |
+| 2357 | [Sheep](nexus-2357.md) |
 | 2440 | [Delete Spells - OBSE - ASI](nexus-2440.md) |
+| 2466 | [Ultimate Bandit Overhaul](nexus-2466.md) |
 | 2520 | [Less Bulky Fur Armor](nexus-2520.md) |
 | 2522 | [Smooth Beautiful Faces](nexus-2522.md) |
 | 2570 | [Reduced Procedural Slope Leaning](nexus-2570.md) |
 | 2792 | [Responsive Combat AI](nexus-2792.md) |
 | 2821 | [Brighter Torches](nexus-2821.md) |
 | 2852 | [Rabbit’s Real Lights Imperial City](nexus-2852.md) |
+| 2892 | [Unmarked Locations Pack - Imperial City Isle](nexus-2892.md) |
+| 2967 | [Valuable Clothing and Jewelry](nexus-2967.md) |
 | 2973 | [Enhanced Goblin Wars](nexus-2973.md) |
 | 2998 | [Player Camera – Stop Looking at My Back](nexus-2998.md) |
 | 3100 | [Lumière - Lights of Cyrodiil](nexus-3100.md) |
+| 3125 | [Lived In - Imperial Dock](nexus-3125.md) |
 | 3233 | [HD Reworked Iron Armor](nexus-3233.md) |
 | 3354 | [KillSlowMotion](nexus-3354.md) |
 | 3395 | [HD Reworked Ebony Armor](nexus-3395.md) |
+| 3433 | [Lanterns of Cyrodiil](nexus-3433.md) |
+| 3484 | [Dynamic Magic Crafting](nexus-3484.md) |
+| 3488 | [Lived In - Imperial Gateway](nexus-3488.md) |
 | 3904 | [HD Reworked Khajiits](nexus-3904.md) |
 | 3965 | [Magic Skill Leveling Fixed](nexus-3965.md) |
 | 3987 | [Fix Character Glow](nexus-3987.md) |
 | 4015 | [Rabbit’s Real Lights West Weald Inn](nexus-4015.md) |
+| 4028 | [ORWO - Ghosts and Spirits](nexus-4028.md) |
+| 4049 | [Lived In - Arcane University](nexus-4049.md) |
+| 4171 | [Inns - Quaint addon](nexus-4171.md) |
+| 4173 | [Dangerous Waters](nexus-4173.md) |
 | 4197 | [Rabbit’s Real Lights Cheydinhal](nexus-4197.md) |
 | 4316 | [Rabbit’s Real Lights Wawnet Inn](nexus-4316.md) |
+| 4405 | [Lived In - Empire Heart](nexus-4405.md) |
 | 4460 | [Rabbit’s Real Lights Bruma](nexus-4460.md) |
 | 4475 | [Address Library for OBSE Plugins](nexus-4475.md) |
 | 4518 | [Wider Single Beds](nexus-4518.md) |

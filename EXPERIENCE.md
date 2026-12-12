@@ -93,6 +93,13 @@
 
 ## Entries
 
+### EXP-0663 · 2026-12-12 · ❌→✅ · #oblivion #komp #trailer #streaming
+class: inferred-runtime-state-instead-of-game-readback
+**Observation:** A distant camera crossed a region where terrain vanished despite a responsive player and stable display. The player was near the far end of the shot. At a different cut the level transition flag had cleared with 112 pending levels.
+**Lesson:** Warm the path with the pawn near its midpoint, settle at the actual starting pose and monitor World Partition, the world's requested and loaded levels, pending visibility and PSO state. Inspect the moving shot too. These counters do not establish texture mip residency.
+**Repro:** Compare islandGlide at 3.12 s with islandLoaded. See [the report](testcases/reports/2026-12-12_komp_trailer3.md) and film3/stream.log.
+mechanized: .work/komp_research/film3/stream-wait.ps1 on the filming stand. Control at 23:30 reported ready=false before five stable snapshots allowed the take.
+
 ### EXP-0662 · 2026-12-12 · ❌→✅ · #oblivion #komp #localization #clock
 class: inferred-runtime-state-instead-of-game-readback
 **Context:** Dynamic Fog Control inferred the hour from the sun and a fixed timescale. The KOMP translation table listed a matching key even when the visible quest title extended beyond the paper.
