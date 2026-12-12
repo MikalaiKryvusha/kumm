@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сиродил · Сравнение графики KOMP 0.4.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7ecd5;background:#141612;font:16px/1.45 'Segoe UI',sans-serif}main{width:min(97%,1730px);margin:auto;padding:20px 10px 40px}
+h1,h2{font:normal clamp(23px,3vw,40px) Georgia,serif;margin:0 0 6px}h2{font-size:23px;margin-top:12px}
+p{margin:3px 0 12px;color:#d4cbb8}small,.eyebrow{color:#d8b073}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:600}
+nav,.choices,figcaption,.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,.choice{color:inherit;background:#262821;border:1px solid #625840;padding:8px 13px;border-radius:4px;cursor:pointer;font:inherit}
+button:hover,button:focus-visible,.choice:focus-visible{border-color:#ffe4ae;outline:1px solid #d6aa63}
+button[aria-pressed=true]{color:#221c13;background:#e2bf83;border-color:#ffc86e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+figure{margin:0;background:#22241e;border:1px solid #494434;border-radius:4px;overflow:hidden}
+img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{padding:10px 14px;justify-content:space-between}b{color:#f5cf8c}
+#stage{position:relative;overflow:hidden;background:#10110e;margin-top:10px}
+#stage img{cursor:ew-resize}
+#right{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+#bar{position:absolute;height:100%;width:2px;left:50%;top:0;background:white;box-shadow:0 0 4px #000;pointer-events:none}
+#range{position:absolute;width:100%;height:100%;top:0;left:0;opacity:0;cursor:ew-resize;margin:0}
+#stage:focus-within{outline:2px solid #edc37c}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid #464638}th:first-child,td:first-child{text-align:left}
+details{margin-top:16px;overflow:auto}summary{cursor:pointer;color:#f7cf8a}dialog{border:none;padding:0;background:#141612;max-width:100vw;max-height:100vh;overflow:auto}dialog::backdrop{background:#000e}dialog img{max-width:none;width:auto;cursor:zoom-out}dialog button{position:fixed;right:16px;top:16px;background:#141612e0}#compare{margin-top:12px}#legend{justify-content:space-between}#lead{max-width:1050px}#hint{margin:5px 0 8px}#pair{margin-left:auto}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#pair{margin-left:0}body{font-size:14px}main{width:100%}button{padding:6px 9px}}
+</style>
+<main>
+<div class="eyebrow">Krinik Oblivion Mod Pack · 0.4.0 · полная сборка</div>
+<h1>Какой свет оставить в Сиродиле?</h1>
+<p id="lead">Выберите место. Нажмите на кадр, чтобы рассмотреть его в полном размере. В режиме «Сравнить» двигайте границу мышью или стрелками.</p>
+<nav id="places"></nav>
+<div class="flex"><h2 id="title"></h2><button id="pair">Сравнить два кадра</button></div>
+<p id="hint"></p>
+<section class="grid" id="grid"></section>
+<section id="compare" hidden>
+<div class="flex" id="legend"><div id="one" class="choices"></div><div id="two" class="choices"></div></div>
+<div id="stage"><img id="left" alt="Левый вариант"><img id="right" alt="Правый вариант"><div id="bar"></div><input id="range" type="range" min="0" max="100" value="50" aria-label="Граница сравнения"></div>
+<figcaption id="caption"></figcaption>
+</section>
+<details open><summary>Частота кадров в двух проходах</summary><table id="scores"></table></details>
+<details><summary>Значения настроек, которые вернул движок</summary><table id="cvars"></table></details>
+<h2>Как сравнивали</h2>
+<p>Во всех сценах часы показывают 15:00. Во всех проходах одной сцены сохранены погода и положение камеры. Персонажи продолжали двигаться. За основу взята полная сборка с OblivionPerfFix 2.0.1. Во всех вариантах радиус трассировки задан равным 40 000. Буквы B, C и D обозначают отдельные настройки света и тумана из указанных модов. Сами моды в сборку не добавлены.</p>
+<p>3840 × 2160, DLSS 58 %, Ultra, без генерации кадров и аппаратной трассировки. Ryzen 7 5700G, RTX 5070 Ti, лимит 250 Вт. В каждой точке камера смотрит в одном направлении. PresentMon записал два прохода по 12 секунд в прямом и обратном порядке. В подписях приведено среднее двух замеров. На кадрах показан первый проход. Малые различия FPS могут объясняться разбросом измерений.</p>
+<p>Сцены и измерения подготовлены с помощью <a style="color:#e2bf83" href="https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/tree/v2.0.1">инструментов LTSharpe</a> и пульта KOMP. Выбор варианта остаётся за Николаем.</p>
+</main>
+<dialog id="zoom"><button>Закрыть</button><img alt="Кадр в исходном размере"></dialog>
+<script>
+const data=/*RECORDS*/,names=/*NAMES*/,keys=Object.keys(names)
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:2})
+let place=0,a='A',b='B',split=false
+function button(txt,active,fn){const el=document.createElement('button');el.textContent=txt;el.setAttribute('aria-pressed',active);el.onclick=fn;return el}
+function redraw(){
+ const d=data[place],s=d.samples
+ $('places').replaceChildren(...data.map((v,i)=>button(v.name,i===place,()=>{place=i;redraw()})))
+ $('title').textContent=d.name+' · '+d.weather+' · 15:00'
+ $('hint').textContent=d.hint
+ $('pair').textContent=split?'Все четыре кадра':'Сравнить два кадра'
+ $('grid').style.display=split?'none':'grid';$('compare').hidden=!split
+ const line=k=>'<b>'+k+' · '+names[k]+'</b> '+fmt(s[k].fps)+' FPS'
+ if(!split)$('grid').replaceChildren(...keys.map(k=>{
+  const fig=document.createElement('figure'),im=document.createElement('img'),cap=document.createElement('figcaption')
+  im.src=s[k].img;im.alt=d.name+' · '+names[k];im.tabIndex=0;im.onclick=()=>{$('zoom').querySelector('img').src=im.src;$('zoom').showModal();$('zoom').scrollTo(0,0)}
+  im.onkeydown=e=>{if(e.key==='Enter')im.click()}
+  cap.innerHTML=line(k);fig.append(im,cap);return fig
+ }))
+ if(split){
+  $('one').replaceChildren(...keys.map(k=>button(k,k===a,()=>{a=k;redraw()})))
+  $('two').replaceChildren(...keys.map(k=>button(k,k===b,()=>{b=k;redraw()})))
+  $('left').src=s[a].img;$('right').src=s[b].img;$('caption').innerHTML='<span>'+line(a)+'</span><span>'+line(b)+'</span>'
+ }
+ const row=(t,arr)=>'<tr><th>'+t+'</th>'+arr.map(c=>'<td>'+c+'</td>').join('')+'</tr>'
+ $('scores').innerHTML=row('Вариант',['Прямой проход, FPS','Обратный проход, FPS','Среднее FPS','1 % low, FPS'])+keys.map(k=>row(k+' · '+names[k],[...s[k].pair,s[k].fps,s[k].low].map(fmt))).join('')
+ $('cvars').innerHTML=row('Параметр',keys)+Object.keys(s.A.cvars).sort().map(key=>row(key,keys.map(k=>fmt(s[k].cvars[key])))).join('')
+}
+$('range').oninput=e=>{$('right').style.clipPath='inset(0 0 0 '+e.target.value+'%)';$('bar').style.left=e.target.value+'%'}
+$('pair').onclick=()=>{split=!split;redraw()}
+$('zoom').onclick=()=>$('zoom').close()
+redraw()
+</script></html>

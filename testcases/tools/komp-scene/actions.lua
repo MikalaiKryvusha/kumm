@@ -1,13 +1,13 @@
-local helpers = require("UEHelpers")
-
 local function valid(object)
     return object and object:IsValid()
 end
 
 local function controller()
-    local pc = helpers.GetPlayerController()
-    assert(valid(pc), "No local player controller")
-    return pc
+    -- Fixed Vanilla has no shared UEHelpers module. Resolve the current controller on demand.
+    for _, pc in ipairs(FindAllOf("PlayerController") or {}) do
+        if valid(pc) and pc:IsLocalPlayerController() then return pc end
+    end
+    error("No local player controller")
 end
 
 -- 2026-12-11 23:53 the game crashed (write of 0x0 in the game exe) when «player.additem» arrived 10-15 s after «coc BrumaExterior», while
@@ -165,6 +165,29 @@ actions.methods = function(selector)
     end
     table.sort(result)
     return table.concat(result, "\n")
+end
+
+-- Locate the displayed KOMP menu button by its own label before invoking the same UMG event as a click.
+actions.feedback = function()
+    local widget = StaticFindObject("/Script/UMG.Widget")
+    local user = StaticFindObject("/Script/UMG.UserWidget")
+    local click = "BndEvt__WBP_MainMenu_Button_Wrapper_WBP_MainMenu_Button_K2Node_ComponentBoundEvent_0_CommonButtonBaseClicked__DelegateSignature"
+    local row = actions.widgets("Отзыв")
+    if row == "" then row = actions.widgets("Feedback") end
+    for _, button in ipairs(FindAllOf("WBP_MainMenu_Button_Wrapper_C") or {}) do
+        if valid(button) and displayed(button, widget, user) and button:GetRenderOpacity() > 0 then
+            local path = button:GetFullName():match("^[^ ]+ (.+)$")
+            if path and row:find(path .. ".", 1, true) then
+                button[click](button, button.WBP_MainMenu_Button)
+                return path
+            end
+        end
+    end
+    error("No visible feedback button")
+end
+
+actions.quit = function()
+    engineCommand("quit")
 end
 
 return actions

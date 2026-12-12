@@ -7,10 +7,10 @@ import uuid
 
 
 ROOT = Path(__file__).resolve().parents[3]
-GAME = ROOT / ".work/komp-real-010/real-stand/game-copies/game-stock"
+GAME = Path(os.environ.get("OBLIVION_GAME_DIR", "D:/Games/Oblivion/Oblivion_Remastered"))
 SCRIPTS = GAME / "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KompScene/Scripts"
 ACTIONS = ("continue", "confirmload", "status", "bruma", "bow", "arrows", "equipbow", "equiparrows",
-           "draw", "gear", "quicksave", "lighting", "widgets", "methods")
+           "draw", "gear", "quicksave", "lighting", "widgets", "methods", "feedback", "quit")
 
 
 def send(action, selector=""):

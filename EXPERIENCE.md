@@ -93,6 +93,15 @@
 
 ## Entries
 
+### EXP-0661 · 2026-12-12 · ❌→✅ · #oblivion #komp #benchmark #display
+class: comparison-with-different-client-sizes
+**Context:** LTSharpe 2.0.1 comparison while the desktop routing changed.
+**Tried / did:** Read settings.window in each result and measured client dimensions before capture.
+**Result:** An identical GameUserSettings.ini produced 1920×1080 and 3840×2160. Another pair had a 640×360 window. Both pairs were excluded, both repeated.
+**Lesson:** A successful report cannot establish comparability. Check effective resolution, observed values, background load and focus per run. Keep both sides of each rejected pair out of the result.
+**Trigger:** comparing Oblivion screenshots or timing runs.
+mechanized: testcases/tools/komp-scene/skypairs.py checks dimensions, anchors, weather and light for each image. Evidence in testcases/reports/2026-12-12_komp_perf201.md.
+
 ### EXP-0660 · 2026-12-12 · ❌ · #komp #release #player-text #claims
 class: promo-text-claims-unverified-work
 **Context:** Rewriting the KOMP 0.3.0 release page so that it tells players what the pack is.
@@ -117,7 +126,7 @@ class: window-coded-before-the-approved-sheet
 **Tried / did:** I read the Conan-derived code and started designing the dialogs inside the WinForms window, before putting them on the KUIPS sheet.
 **Result:** ❌ The owner (22:56): the code was taken from Conan, redo it for Oblivion by the mockup and the 0.2.0 look, finish the KUIPS sheet by his requirements first. On the sheet he then rejected the feedback design three times in ten minutes (five buttons, a form that only saves an archive, the player assembling the report himself) — each rejection cost a sheet edit, none a code rewrite.
 **Lesson:** For any KOMP launcher UI change, the order is: the sheet in KUIPS → the owner's approval of the frames AND of how the function works for the player → only then the window code (HOUSE_RULES 49, second paragraph). Count the player's actions in each flow before showing it; a flow that makes the player assemble or carry files by hand is rejected before the look is judged.
-**Trigger:** about to write or change a launcher dialog, button or flow in code → the approved sheet frame exists and the owner said he approves how it works.
+**Trigger:** about to write or change a launcher dialog, button or flow in code → check the approved sheet and recorded approval of the interaction (HOUSE_RULES 49, commit 85a372851).
 none-cheap: the order is a judgment at the decision point; HOUSE_RULES 49 holds the rule
 
 ### EXP-0657 · 2026-12-11 · ❌ · #closing #farewell #hooks

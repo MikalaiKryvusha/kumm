@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOMP · Ваниль и Rabbit</title>
+<style>*{box-sizing:border-box}body{max-width:1800px;margin:0 auto;padding:18px 2vw;background:#131510;color:#f6ead1;font:17px/1.45 Segoe UI,sans-serif}h1{font:30px Georgia,serif;margin:0 0 10px}p{margin:8px 0}main{position:relative}img{display:block;width:100%;height:auto}#right,#slider,#line{position:absolute;inset:0}#line{width:2px;background:#ffe8b5;left:50%;pointer-events:none}#slider{width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}#right{clip-path:inset(0 0 0 50%)}button,select{background:#24221a;padding:8px 12px;color:inherit;border:1px solid #735b3d;cursor:pointer;border-radius:4px;font:inherit}button[aria-pressed=true]{color:#1e1b14;background:#f4ce90}footer,nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:6px;flex-wrap:wrap}nav{justify-content:flex-start}small{color:#d5c9b3}main:focus-within{outline:2px solid #fbcd7e}</style>
+<h1>Сиродил · какой свет оставить?</h1>
+<nav id="tabs"></nav>
+<footer><select id="a" aria-label="Слева"></select><button id="swap">Поменять местами</button><select id="b" aria-label="Справа"></select></footer>
+<main><img id="left" alt="Левый вариант"><img id="right" alt="Правый вариант"><div id="line"></div><input id="slider" type="range" min="0" max="100" step="0.1" value="50" aria-label="Граница сравнения"></main>
+<p>Потяните границу мышью. Слева и справа можно выбрать любой из трёх вариантов.</p>
+<small>Ванильная графика снята в «Исправленной ванили» без графических модов Full. В полной сборке сравниваем A с исходным светом Rabbit 0,33 и A со значением 0,50. Внутри пары Full меняется только r.SkylightIntensityMultiplier. Для всех кадров зафиксированы позиция камеры, погода и время 15:00. Листва, живые существа и осадки могут двигаться. Снимки 1920 × 1080 предназначены для оценки изображения. Замеры 4K приведены отдельно.</small>
+<script>const data=/*DATA*/, $=x=>document.getElementById(x);let n=0
+for(const id of ['a','b']){for(const [v,t] of Object.entries({vanilla:'Ванильная графика',A:'Full · A · 0,33',half:'Full · A · 0,50'}))$(id).add(new Option(t,v));$(id).onchange=render}
+$('b').value='half'
+function render(){$('left').src=data[n].img[$('a').value];$('right').src=data[n].img[$('b').value];Array.from($('tabs').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===n))}
+data.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>{n=i;render()};$('tabs').appendChild(b)})
+$('swap').onclick=()=>{let v=$('a').value;$('a').value=$('b').value;$('b').value=v;render()}
+$('slider').oninput=e=>{$('right').style.clipPath='inset(0 0 0 '+e.target.value+'%)';$('line').style.left=e.target.value+'%'}
+render()</script></html>
