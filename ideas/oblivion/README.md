@@ -138,3 +138,12 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 2225 | [Little Locations](nexus-2225.md) |
 | 4277 | [Little Locations - Russian](nexus-4277.md) |
 | 1272 | [UE4SS TesSyncMapInjector](nexus-1272.md) |
+| 1098 | [Supreme Magicka](nexus-1098.md) |
+| 2060 | [Precise Soul Gem Capture OBSE - ASI](nexus-2060.md) |
+| 2656 | [Smart Souls - Enhanced Soul Trapping (Smart Soul Gems)](nexus-2656.md) |
+| 2727 | [Cluttered Bruma](nexus-2727.md) |
+| 3876 | [Pell's Gate - Quaint addon](nexus-3876.md) |
+| 3967 | [Wayshrines - Quaint addon](nexus-3967.md) |
+| 4043 | [Miaura's Elven Gardens Enchanted](nexus-4043.md) |
+| 4497 | [Outer Suburbs ALL-IN-ONE](nexus-4497.md) |
+| 5743 | [Soul Gem Purge](nexus-5743.md) |

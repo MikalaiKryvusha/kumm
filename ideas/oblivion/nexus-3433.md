@@ -22,3 +22,7 @@ Before the next Full batch, reconcile identical lamp placements with Lumiere and
 | 148.98 | 0x10031ef | 0x1000f05 | (-104023, -4237, 6051) | (-103884, -4194, 6083) |
 
 **13 December · [plan 96](../../../OblivionRemastered/plans/96_mod_queue.md).** Included in private Full RU/EN only. Twelve close same-model duplicates suppressed. One pole at the west stables was moved after reproducing a blocked walk. One actor remains at the Weye sign. Three complete walks reached 42/42, including the final interior build. Eleven other sites need individual visual inspection.
+
+[OWNER] 13 December 12:15 Minsk · «Но если они рядом - то хорошо, дополняют место.» Only remove coincident lights or physically intersecting objects. Inspect the 12 original pairs, retaining close neighbours. Check Empire Heart with Lumière, Rabbit and Lanterns.
+
+[AI] 2026-12-13. Inspected 12 locations at night and in daylight plus extra angles. The two interleaved pairs at 01000ED6 (Weye) and 0100320A (16.5 horizontal separation, crossing supports) are suppressed. Ten nearby fixtures retained. Rebuilt 670 and 680 trial branches. The final change for 0100320A was verified by record count. Some angles are obstructed by foliage. No claim about every light in the game. Images in KUMM/.work/npcmanager/lamp0–11.jpg, day0–11.jpg and alt*.jpg.

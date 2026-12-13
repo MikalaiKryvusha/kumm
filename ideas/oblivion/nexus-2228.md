@@ -5,3 +5,7 @@
 Compare vanilla animal reactions to movement with creatures from ORWO. Check conflicts with other behavior, leveled lists and hunting jobs.
 
 **13 December · [plan 96](../../../OblivionRemastered/plans/96_mod_queue.md).** Separate evaluation, outside the main candidate. Built a private two-script adapter for all ten common animals per language. Verified byte-for-byte ORWO fields apart from the new script link. Check live behavior before selection.
+
+[AI] 2026-12-13 · [Discussion and decision record](../../../OblivionRemastered/researches/99_komp_choices_ru.md). Discussion only. No final selection. V4 contains neither a deer check nor an explicit weapon-drawn condition. GetCurrentTime uses game hours. Check midnight rollover before considering adaptation. No deployment.
+
+[OWNER] 2026-12-13 12:50 Minsk · [Approved Animals integration](../../../OblivionRemastered/plans/96_mod_queue.md#как-объединяем-orwo-krinikoblivionnpcmanager-и-dynamic-ai-behavior--animals). Retain ORWO baselines, NPCManager encounter choices and temporary Animals reactions in game seconds defined by the common world clock. No forced combat on fear. Verify new creature IDs separately. No stock V4 deployment.

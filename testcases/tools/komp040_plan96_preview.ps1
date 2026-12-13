@@ -1,4 +1,4 @@
-param([ValidateSet("Preview","Restore","LivedIn","EndLivedIn")][string]$Mode="Preview",[switch]$Apply)
+param([ValidateSet("Preview","Restore","LivedIn","EndLivedIn","NPC","EndNPC")][string]$Mode="Preview",[switch]$Apply)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $p=(Resolve-Path "$root/../OblivionRemastered").Path
@@ -13,7 +13,10 @@ $exe="$p/github/KrinikOblivionLauncher/bin/KrinikOblivionLauncher_0.4.0.exe"
 $asm=[Reflection.Assembly]::LoadFile($exe)
 $load=$asm.GetType('KompPlanner').GetMethod('Load')
 $lived="$p/_work/plan96_lived/Krinik_Oblivion_Mod_Pack_0_4_0"
+$npc="$p/_work/npc_shrine_lived/Krinik_Oblivion_Mod_Pack_0_4_0"
 switch ($Mode) {
+ "NPC"        {$from=$base; $to=$npc}
+ "EndNPC"     {$from=$npc; $to=$base}
  "Restore"    {$from=$trial; $to=$base}
  "Preview"    {$from=$base; $to=$trial}
  "LivedIn"    {$from=$trial; $to=$lived}

@@ -5,3 +5,5 @@
 Make before/after pairs of the same guards in the current pack with identical viewpoint, lighting, time and NPC. Confirm effects on gear, patrols, voices and torches.
 
 **13 December · [plan 96](../../../OblivionRemastered/plans/96_mod_queue.md).** Separate evaluation, outside the main candidate. Comparison captured with four matching guards facing both directions. 145 of 197 NPC records overlap installed content, 15 of those differ in packages. Offer appearance-only integration.
+
+[OWNER] 2026-12-13 · [Discussion and decision record](../../../OblivionRemastered/researches/99_komp_choices_ru.md). Exclude Guards Revised. Keep the existing guard appearance. No deployment.

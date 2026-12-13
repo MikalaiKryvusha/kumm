@@ -5,3 +5,5 @@
 Nikolai likes vanilla encounters with one or two bandits. Investigate patrol size, raids, quest NPC survival and compatibility with ORWO. Keep normal encounters pending a decision.
 
 **13 December · [plan 96](../../../OblivionRemastered/plans/96_mod_queue.md).** Separate evaluation, outside the main candidate. 133 placed actors and 26 NPC records in this archive. Keep the existing encounter size until the owner decides. No candidate added.
+
+[OWNER] 2026-12-13 · [Discussion and decision record](../../../OblivionRemastered/researches/99_komp_choices_ru.md). Exclude Ultimate Bandit Overhaul. No deployment.

@@ -105,7 +105,7 @@ def verify_mods(f):
     assert sum(dict(fs).get(b"XACN",b"").rstrip(b"\0")==b"L_KrinikWitherHome" for fs in lodge.values())==1963
     lamps=r("LAMPS")
     assert not ({i|0x1000000 for i in world["LIGHTS"]} & lamps.keys())
-    assert sum(dict(fs).get(b"NAME")==struct.pack("<I",0x11f9) for fs in lamps.values())==211
+    assert sum(dict(fs).get(b"NAME")==struct.pack("<I",0x11f9) for fs in lamps.values())==223-len(world["LIGHTS"])
     assert struct.unpack_from("<3f",dict(lamps[0x0100162b])[b"DATA"])==(111834.,91761.,7258.)
     for plugin, expected in (("WithersLodge",1),("ORWOUnleveled",18),("Dangerous Waters",3)):
         names={i & 0xFFFFFF for i in records(f[plugin+".esp"]) if i>>24}
