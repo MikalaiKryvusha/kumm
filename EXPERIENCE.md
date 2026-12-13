@@ -94,6 +94,17 @@
 
 ## Entries
 
+### EXP-0666 · 2026-12-14 · ❌→✅ · #oblivion #komp #packaging #portrait
+class: claim-before-evidence
+**Context:** A good live probe using a separate Lua file did not prove the pack carried that camera.
+**Tried / did:** Compared each installed variant's module bytes to source, then turned the same actor twice in the installed editor.
+**Result:** The old bundle followed the torso. The rebuilt export follows both eyes at 15° and restores the original pose.
+**Lesson:** A developer command can demonstrate feasibility. Recheck the packaged action and inspect the artefact it actually wrote.
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp_leveling106.py` against the private build and `python -B -I -X utf8 testcases/tools/komp_character_export.py <export.json>` on a real export.
+**Trigger:** Moving any tested script into an edition-specific build.
+**Not for:** Claims about aesthetics or unsupported models, which still require direct inspection.
+mechanized: testcases/tools/komp_leveling106.py compares editor and Cyrillic modules to both Full payloads. testcases/tools/komp_character_export.py validates PNG CRCs in the exported JSON.
+
 ### EXP-0665 · 2026-12-13 · ❌→✅ · #oblivion #komp #launcher #installation
 class: stale-guard-state
 **Observation:** A valid receipt can coexist with a half-applied switch. Settings can show a different game directory from the cached one. A positive local catalogue check did not cover the separate delta seed selector.
