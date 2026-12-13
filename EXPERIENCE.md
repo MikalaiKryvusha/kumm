@@ -93,6 +93,22 @@
 
 ## Entries
 
+### EXP-0665 · 2026-12-13 · ❌→✅ · #oblivion #komp #launcher #installation
+class: stale-guard-state
+**Observation:** A valid receipt can coexist with a half-applied switch. Settings can show a different game directory from the cached one. A positive local catalogue check did not cover the separate delta seed selector.
+**Trigger:** Any change to launch, rollback, profile change, game selection or launcher release names.
+**Lesson:** Exercise the actual Browse and confirmation callbacks on two disposable copies. Take the transaction lock before deciding which executable to start. Test both the old and current clients against the staged names.
+**Repro:** With the game closed, run `python -I -X utf8 testcases/tools/komp040_launcher.py --ui` then `python -I -X utf8 testcases/tools/komp040_selfupdate.py`.
+mechanized: testcases/tools/komp040_launcher_mutations.py tests six temporary regressions. [Reading audit](reports/KAIF_AUDIT/2026-12-13_SUMMARY.md).
+
+### EXP-0664 · 2026-12-13 · ❌→✅ · #oblivion #komp #benchmark #walking
+class: inferred-runtime-state-instead-of-game-readback
+**Observation:** The runner printed BENCH-RESULT ok while the 42-point character walk stopped at the second waypoint near a new lamp. The result file retained the stuck event. A subsequent UE4SS crash had a restart marker.
+**Trigger:** Benchmark or smoke acceptance after changing roads, actor placement or encounter lists.
+**Lesson:** Read the final walk event, duration, distance and restart count together with config and save restoration.
+**Repro:** `python -I -X utf8 testcases/tools/komp040_complete_walk.py` rejects the blocked and crashed examples and accepts both complete reruns.
+mechanized: testcases/tools/komp040_complete_walk.py. For another launch pass the label explicitly.
+
 ### EXP-0663 · 2026-12-12 · ❌→✅ · #oblivion #komp #trailer #streaming
 class: inferred-runtime-state-instead-of-game-readback
 **Observation:** A distant camera crossed a region where terrain vanished despite a responsive player and stable display. The player was near the far end of the shot. At a different cut the level transition flag had cleared with 112 pending levels.
