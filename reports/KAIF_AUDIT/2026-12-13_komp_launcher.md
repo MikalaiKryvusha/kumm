@@ -17,3 +17,7 @@
 **Reproduction.** Run `python -I -X utf8 testcases/tools/komp040_launcher.py --ui` from KUMM with the game closed. The pre-edit fixture run failed external payload reuse, incomplete removal and pending classification. The first UI harness assumed an invisible parent had visible children. Read actual form state and callback arguments instead. Direct launcher verification and manual release testing remain separate.
 
 **TWINS.** Searched `Conan|CopyKind|RemoveRequested|PlayEntry|Komp.Pending|ReadJournal|LocalBundle|IsBundle|ASSET|OfferCrashReport|st.removed`. The table covers the nine active failures. The old report.2 label only appeared under the snapshot flag. The regular button and crash prompt both dispatch to the shared feedback application. The obsolete external uninstaller was dead code and was removed. Neither is counted as a separate user defect.
+
+## Post-audit regression found during integration
+
+**A10 · high.** Before 1bd65ac the two calls `Delta.DeleteDir(BundleDir)` and `Directory.GetDirectories(gameDir, "Krinik_*" + STAGING)` in Updates and Delta discarded unrelated files. Reproduced on disposable copies first. TWINS: both ZIP and manifest promotion now share CommitBundle. The independent recheck confirmed all three sentinels. An additional pending-swap record closes the previous two-move gap on retry. The full test and limitations are in [bug 08](../../../OblivionRemastered/bugs/08_launcher_state_and_recovery.md).

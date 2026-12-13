@@ -56,13 +56,15 @@ internal static class FeedbackReportStand
             {"mods/magicloader.log", Put(game, @"MagicLoader\Log.txt", "MAGIC_REACHED")},
             {"mods/nl-tag-remover.log", Put(win, @"OBSE\Plugins\NLTagRemover.log", "NL_REACHED")},
             {"mods/faster-sleep-wait.log", Put(win, @"OBSE\Plugins\FasterSleepWait.log", "WAIT_REACHED")},
-            {"game/obse64.log", Put(saved, @"..\OBSE\obse64.log", "OBSE_REACHED")},
-            {"game/obse64-loader.log", Put(saved, @"..\OBSE\obse64_loader.log", "LOADER_REACHED")},
+            {"game/obse64.log", Put(saved, @"..\OBSE\Logs\obse64.txt", "OBSE_REACHED")},
+            {"game/obse64-loader.log", Put(saved, @"..\OBSE\Logs\obse64_loader.txt", "LOADER_REACHED")},
             {"pack/plugins.txt", Put(game, @"OblivionRemastered\Content\Dev\ObvData\Data\Plugins.txt", "Example.esp")},
             {"pack/launcher-game.log", Put(game, @".komp\launcher.log", "APPLY_REACHED")},
             {"pack/launcher.log", Put(root, @"portable\KOMP-logs\launcher.log", "WINDOW_REACHED")}
         };
         Put(game, @".komp\installation.json", "{\"profile\":\"full\",\"language\":\"en\",\"version\":\"0.1.0\",\"unrelated\":\"PRIVATE_JOURNAL\"}");
+        Put(saved, @"..\OBSE\obse64.log", "PRIVATE_STALE_OBSE");
+        Put(saved, @"..\OBSE\obse64_loader.log", "PRIVATE_STALE_LOADER");
         Put(saved, @"SaveGames\Character.sav", "PRIVATE_SAVE");
         Put(saved, @"Logs\Other.log", "PRIVATE_OTHERLOG");
         const string xml = "<FGenericCrashContext><RuntimeProperties><CrashType>Crash</CrashType><ErrorMessage>{0}</ErrorMessage><EngineVersion>5.3.2</EngineVersion><BuildConfiguration>Shipping</BuildConfiguration><CommandLine>PRIVATE_COMMAND</CommandLine></RuntimeProperties></FGenericCrashContext>";
@@ -113,9 +115,16 @@ internal static class FeedbackReportStand
                 }
         }
         Check(report.Files["crashes/1.txt"].Contains("FIRST_CRASH") && report.Files["crashes/3.txt"].Contains("THIRD_CRASH"), "Newest three recent crash descriptions in time order");
-        report.Save(output, "");
-        using (var zip = ZipFile.OpenRead(output))
-            Check(zip.GetEntry("feedback.txt")==null && zip.GetEntry("summary.txt")!=null, "Second save replaces archive and removes old note");
+        // The current helper creates a new dated archive for each submission.
+        // Even a filename collision must not destroy the previous report.
+        byte[] first = File.ReadAllBytes(output);
+        bool refused = false;
+        try { report.Save(output, ""); } catch (IOException) { refused = true; }
+        Check(refused && File.ReadAllBytes(output).SequenceEqual(first), "A name collision preserves the previous archive");
+        var second = Path.Combine(root, "second.zip");
+        report.Save(second, "");
+        using (var zip = ZipFile.OpenRead(second))
+            Check(zip.GetEntry("feedback.txt")==null && zip.GetEntry("summary.txt")!=null, "A new report without a note cannot reuse the previous note");
         var other = Path.Combine(root, "other", "Saved");
         Crash(other, "UECC-Long", 0, new string('x', 210000));
         Crash(other, "UECC-Broken", 1, "<RuntimeProperties>");

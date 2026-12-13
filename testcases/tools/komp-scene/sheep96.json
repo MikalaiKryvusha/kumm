@@ -1,0 +1,150 @@
+{
+  "name": "skyhalf",
+  "description": "Sheep. Identical clear day and fixed camera at three pasture points.",
+  "settings": {},
+  "record": [
+    "r.ScreenPercentage",
+    "Altar.UpscalingMethod",
+    "Altar.FSR3.Quality",
+    "r.FidelityFX.FSR3.QualityMode",
+    "r.FidelityFX.FI.Enabled",
+    "r.VSync",
+    "t.MaxFPS",
+    "sg.ViewDistanceQuality",
+    "sg.ShadowQuality",
+    "sg.GlobalIlluminationQuality",
+    "sg.ReflectionQuality",
+    "sg.PostProcessQuality",
+    "sg.TextureQuality",
+    "sg.EffectsQuality",
+    "sg.FoliageQuality",
+    "sg.ShadingQuality",
+    "r.Lumen.HardwareRayTracing",
+    "r.Lumen.HardwareRayTracing.LightingMode",
+    "r.RayTracing.Culling.Radius",
+    "r.Streaming.PoolSize",
+    "Altar.SaveOnLoading",
+    "Altar.SaveOnFastTravel"
+  ],
+  "masks": [
+    [
+      0.94,
+      0.0,
+      0.06,
+      0.035
+    ]
+  ],
+  "defaults": {
+    "hour": 15,
+    "settle": 8,
+    "measure": 12,
+    "hold": 12,
+    "timescale": 0
+  },
+  "weathers": {
+    "Clear": "00038EEE",
+    "Cloudy": "00038EF0",
+    "Overcast": "00038EEC",
+    "Fog": "00038EEF",
+    "Rain": "00038EF2",
+    "Thunderstorm": "00038EF1",
+    "Oblivion": "00032E15",
+    "OblivionStorm": "00067199",
+    "SEClear": "00078801",
+    "SECloudy": "00044F59",
+    "SEFog": "00044F5A",
+    "SERain": "00044F5C",
+    "SEThunderstorm": "00044F5D",
+    "SEManiaFog": "00079D76",
+    "Snow": "00038EED"
+  },
+  "places": {
+    "meadow": {
+      "world": "Tamriel",
+      "pos": [
+        94950,
+        79350,
+        5310
+      ],
+      "heading": 65,
+      "pitch": -16
+    },
+    "pasture": {
+      "world": "Tamriel",
+      "pos": [
+        97400,
+        81250,
+        5260
+      ],
+      "heading": 209,
+      "pitch": -18
+    },
+    "hill": {
+      "world": "Tamriel",
+      "pos": [
+        95870,
+        81090,
+        5230
+      ],
+      "heading": 144,
+      "pitch": -14
+    }
+  },
+  "scenes": [
+    {
+      "id": "meadow",
+      "at": "meadow",
+      "weather": "Clear",
+      "hour": 13,
+      "timescale": 0,
+      "type": "static",
+      "sky": "vanilla",
+      "settle": 9,
+      "measure": 18
+    },
+    {
+      "id": "pasture",
+      "at": "pasture",
+      "weather": "Clear",
+      "hour": 13,
+      "timescale": 0,
+      "type": "static",
+      "sky": "vanilla",
+      "settle": 9,
+      "measure": 18
+    },
+    {
+      "id": "hill",
+      "at": "hill",
+      "weather": "Clear",
+      "hour": 13,
+      "timescale": 0,
+      "type": "static",
+      "sky": "vanilla",
+      "settle": 9,
+      "measure": 18
+    },
+    {
+      "id": "return",
+      "at": "meadow",
+      "weather": "Clear",
+      "hour": 13,
+      "timescale": 0,
+      "type": "static",
+      "sky": "vanilla",
+      "settle": 9,
+      "measure": 18
+    }
+  ],
+  "kompKeys": [
+    "r.Color.Mid",
+    "r.EyeAdaptation.ExponentialTransitionDistance",
+    "r.EyeAdaptation.LensAttenuation",
+    "r.EyeAdaptation.MethodOverride",
+    "r.LightMaxDrawDistanceScale",
+    "r.Lumen.SampleFog",
+    "r.NGX.DLSS.AutoExposure",
+    "r.SkylightIntensityMultiplier",
+    "r.VolumetricFog.Emissive"
+  ]
+}
