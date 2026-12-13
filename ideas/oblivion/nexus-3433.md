@@ -1,6 +1,6 @@
 # [Lanterns of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/3433)
 
-[OWNER] 2026-12-12 22:55 Minsk · Approved by Nikolai. This is the intended road in trailer 3. Scope if included is Full RU and EN. No installation yet. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
+[OWNER] 2026-12-12 22:55 Minsk · Approved by Nikolai. This is the intended road in trailer 3. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
 
 Temporary filming trial, file 13496, v1.4. The real patrol passed two lights on the Cheydinhal road. At the signpost near (-2392, 62911, 1268) the game showed two lanterns on overlapping supports. [Photo](../../../OblivionRemastered/releases/0.4.0/comparison/lanterns91/overlap5.webp). Keep the signs. The original plugins and all 647 installed files were verified after removing the temporary trial.
 
@@ -20,3 +20,5 @@ Before the next Full batch, reconcile identical lamp placements with Lumiere and
 | 139.34 | 0x1001635 | 0x1008503 | (63338, 75130, 1910) | (63208, 75126, 1860) |
 | 143.73 | 0x1001601 | 0x1001606 | (-28498, 18796, 2798) | (-28591, 18697, 2751) |
 | 148.98 | 0x10031ef | 0x1000f05 | (-104023, -4237, 6051) | (-103884, -4194, 6083) |
+
+**13 December · [plan 96](../../../OblivionRemastered/plans/96_mod_queue.md).** Included in private Full RU/EN only. Twelve close same-model duplicates suppressed. One pole at the west stables was moved after reproducing a blocked walk. One actor remains at the Weye sign. Three complete walks reached 42/42, including the final interior build. Eleven other sites need individual visual inspection.

@@ -1,6 +1,10 @@
 # Oblivion mod ideas
 
+13 December. [Plan 96 test results](../../../OblivionRemastered/researches/98_plan96_results.md) · [Choices and comparisons](../../../OblivionRemastered/researches/97_plan96_choices.md). Full candidates remain private. The game has been restored to the approved 647-file Full RU release.
+
 One note per proposed Nexus mod. Record effects, observed overlaps, the chosen integration path and defects in its note. Use the [current owner decisions](../../../OblivionRemastered/researches/92_mod_report.md) for the next Full batch. The [historical catalog](../../games/OblivionRemastered/PACK_CANDIDATES.md) records earlier choices.
+
+[OWNER] 2026-12-13 01:01 Minsk. Prefer the broader mod in overlapping areas. Adapt the narrower mod to retain its requested features. Base wilderness work on ORWO Unleveled 1.6 and verify the resulting records and encounters. [Field comparison and integration priorities](../../../OblivionRemastered/researches/92_mod_report.md#приоритет-при-совмещении-модов).
 
 The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) preserves the initial list.
 
@@ -90,6 +94,7 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 3987 | [Fix Character Glow](nexus-3987.md) |
 | 4015 | [Rabbit’s Real Lights West Weald Inn](nexus-4015.md) |
 | 4028 | [ORWO - Ghosts and Spirits](nexus-4028.md) |
+| 4040 | [Max Possible Oblivion Gates (Reopen)](nexus-4040.md) |
 | 4049 | [Lived In - Arcane University](nexus-4049.md) |
 | 4171 | [Inns - Quaint addon](nexus-4171.md) |
 | 4173 | [Dangerous Waters](nexus-4173.md) |

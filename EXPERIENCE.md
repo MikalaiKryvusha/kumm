@@ -69,7 +69,8 @@
      wrong-model-of-the-frame, wrong-proxy, scope-wider-than-ask, eyeballed-number, visual-proxy-for-mechanic,
      scripted-edit-anchor-unchecked, cheat-left-on-in-owner-game, test-toggle-left-changed, repro-condition-not-established, environment-assumed-not-probed, guard-not-run, experiment-left-live, bp-post-hook-silent, unguarded-remote-read, known-trap-walked-again, tool-format-assumed, map-not-read-before-probe, comment-wrap-broke-script, address-space-ceiling,
      stand-output-aliases-game-root, full-sheet-review-hides-control-scale-defects, kuips-layer-shared-captures, lfs-file-size-and-player-bandwidth, future-task-mistaken-for-stop,
-     game-bootstrap-leaves-client-running, game-log-console-and-ambiguous-stand-description -->
+     game-bootstrap-leaves-client-running, game-log-console-and-ambiguous-stand-description,
+     inferred-runtime-state-instead-of-game-readback, stale-guard-state -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -97,9 +98,9 @@
 class: stale-guard-state
 **Observation:** A valid receipt can coexist with a half-applied switch. Settings can show a different game directory from the cached one. A positive local catalogue check did not cover the separate delta seed selector.
 **Trigger:** Any change to launch, rollback, profile change, game selection or launcher release names.
-**Lesson:** Exercise the actual Browse and confirmation callbacks on two disposable copies. Take the transaction lock before deciding which executable to start. Test both the old and current clients against the staged names.
+**Lesson:** Exercise the actual Browse and confirmation callbacks on two disposable copies. A folder name alone never establishes that an updater owns its contents. Put unrelated files in both staging and destination before testing a transfer. Take the transaction lock before deciding which executable to start. Test both the old and current clients against the staged names.
 **Repro:** With the game closed, run `python -I -X utf8 testcases/tools/komp040_launcher.py --ui` then `python -I -X utf8 testcases/tools/komp040_selfupdate.py`.
-mechanized: testcases/tools/komp040_launcher_mutations.py tests six temporary regressions. [Reading audit](reports/KAIF_AUDIT/2026-12-13_SUMMARY.md).
+mechanized: testcases/tools/komp040_launcher_mutations.py tests six temporary regressions. testcases/tools/komp040_transfer.py checks preservation of all three pre-existing files. [Reading audit](reports/KAIF_AUDIT/2026-12-13_SUMMARY.md).
 
 ### EXP-0664 · 2026-12-13 · ❌→✅ · #oblivion #komp #benchmark #walking
 class: inferred-runtime-state-instead-of-game-readback

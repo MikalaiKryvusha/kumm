@@ -1,5 +1,13 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-13 · Early trailer and mod notes, superseded by v7 and plan 96
+
+**12 December 23:57 Minsk. Film 3 is cut locally.** [RU](../OblivionRemastered/releases/0.4.0/film/third/Krinik_Oblivion_040_III_RU_SDR.mp4), EN and the clean master are in the same folder. 1080p SDR, 24 fps. Read [the run report](testcases/reports/2026-12-12_komp_trailer3.md) before further shooting. Full RU 647/647 restored. The normal installation excludes the trial Lanterns plugin. Resolve [the overlapping light](../OblivionRemastered/bugs/06_lanterns_lumiere.md) in the next batch. Only individual takes approved so far. The full cut awaits feedback. No publication.
+
+**2026-12-12 23:00 Minsk.** Nikolai completed [list 91](../OblivionRemastered/researches/91_living_cyrodiil.md). Use the [new decisions](../OblivionRemastered/researches/92_mod_report.md) and individual [candidate notes](ideas/oblivion/README.md) for the next Full batch. No additions to Fixed Vanilla. Development captures in .work/komp_research/film3. The real spectator match is in ChorrolArena via ArenaGalleryMarkerRef. The arena05 take contains both combatants. Nikolai liked the right-hand view at the sewer exit. Use Lanterns of Cyrodiil for the night road. Do not publish, push or edit the frozen copy.
+
+[Film 3 shot decisions](../OblivionRemastered/plans/94_trailer_3_shots.md) and [frozen captions](../OblivionRemastered/plans/93_trailer_3_captions.md). Nikolai approved Island_curve_03 and Well_curve_11. Meadow_06 descends the eastern flowered hill towards the city. Preserve films 1 and 2. Use the actual game window in SDR, automatic World Partition and PSO checks, a warmed route and direct review in PotPlayer. Keep unrelated work unstaged.
+
 ## 2026-12-12 · KOMP 0.3.0 and first 0.4.0 runs, moved verbatim from STATUS
 
 Николай в 15:37 «и дальше беремся делать сборку криника 0.4.0 и лаунчер 0.4.0 с новым первоманс фиксом. и лаунчер чиним, доделываем, совершенствуем». Остальные поручения сохранены в ../OblivionRemastered/researches/86_komp040.md.

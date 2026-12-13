@@ -1,7 +1,11 @@
 # [Wither's Lodge](https://www.nexusmods.com/oblivionremastered/mods/1797)
 
-[OWNER] 2026-12-12 22:43 Minsk · Approved by Nikolai. Scope if included is Full RU and EN. No installation yet. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
+[OWNER] 2026-12-12 22:43 Minsk · Approved by Nikolai. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
+
+[OWNER] 13 December 01:05. Use the no-teleport option. The played line 120 is 2.0 No Teles No Statues, file 7607, now archived. File 16946 is 3.0 No Teleports. The plugin places a statue of Mara at 2391,155098,27846 in Tamriel. Do not equate the variants.
 
 Home by Applewatch. Check the former no-statues preference against No Teleports 3.0 and verify storage, NPCs and service names.
 
-Check the source archive, installation layout, dependencies, winning records or scripts, any adaptation, Russian translation and an in-game example in the combined batch. No in-game result for this addition yet.
+ Temporary trial on 13 December confirmed the exterior, staircase and Mara statue. Nikolai selected Pace_Lodge_03_4K_RU for the 115+ caption. Restored the original list. Interior, ownership, localization, and final inclusion tests remain open.
+
+**13 December · [plan 96](../../../OblivionRemastered/plans/96_mod_queue.md).** Included in private Full RU/EN only. 3.0 No Teleports. The shared Frostcrag cell mislabeled the entrance. Now uses local 0805 with a separate navigation record and MagicLoader cell mapping. Verified front door, well, both exits, the merchant and the real DLC tower door in game. The map marker retains the author's Isolated House meaning.

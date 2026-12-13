@@ -20,3 +20,11 @@
 - [M4] Test paid travel, zero-gold refusal, both menu pages, NPC prompt and actual destination. Verify the one remaining lamp at the sign, the relocated light, and real actor mappings for all four new creature records. Enter the university and test the optional tavern from the street, then start the quest by dialogue. Direct interior jumps alone cannot prove door traversal.
 - [M5] Run `python -I -X utf8 testcases/tools/komp040_complete_walk.py`. Neither the actor stopping at a lamp nor a game restart passes. Require all 42 waypoints and at least 120 seconds on foot. Preserve the crash evidence locally.
 - [M6] Run `node testcases/tools/komp040_plan96_page.cjs` to check the review pages and `lua testcases/tools/komp040_magic96.lua` after building the magic trial. The Lua harness checks the actual mod scripts with UI doubles, not the in-game altar.
+
+## Truth and mirror checks
+
+| Source | Mirror | Command |
+|---|---|---|
+| Compiled launcher, approved game recipe, private catalogue, source comparison pages and scene manifest | Game and staged executables, approved files, private transfer set, local review pages and rendered cut | `python -I -X utf8 testcases/tools/komp040_delivery.py` |
+| Translation modules | Plugin fields and Game.locres | `python -I -X utf8 testcases/tools/komp040_world96.py` and `python -I -X utf8 testcases/tools/komp040_lived96.py` |
+| Runtime screenshot pairs and CPU measurements | Local controls and twelve scene selections | `node testcases/tools/komp040_plan96_page.cjs` |

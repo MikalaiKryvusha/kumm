@@ -1,0 +1,7 @@
+# [Max Possible Oblivion Gates](https://www.nexusmods.com/oblivionremastered/mods/4040)
+
+[OWNER] 13 December 2026, 02:27 Minsk. Plan to restore gates reopening across Cyrodiil after individual closures. This is a Full candidate. Not installed. The historical played list, line 121 in _config/modlist-2025-06.md and the old manifest name Reopen 1.0, with a cap of 100. The retained refresh is Always Reopen 1.1.
+
+Check differences between the historical and refreshed rules, whether reopening depends on the main quest and how the cap is applied. Verify the [UORP compatibility patch](https://www.nexusmods.com/oblivionremastered/mods/5696) against installed UORP and this specific variant. Check ordinary gates separately from Kvatch and scripted quest gates, including the end of the main story. Verify closure, return to a closed site, map state, a save and reload and the weather. Keep active gate weather. Do not silently include Disable Random Oblivion Gate Weather. Inspect player-facing text and any Russian translation. Reconcile any overlaps with ORWO and Better Oblivion Crisis. No live result yet.
+
+**13 December · [plan 96](../../../OblivionRemastered/plans/96_mod_queue.md).** Separate evaluation, outside the main candidate. Compared 14935, 19412, 19413 and UORP patch 23921. The old cap is 100. Both 1.1 variants enforce 90 on MQ03 stage 100, but only Always Reopen repeatedly forces randomGateChance to 100. The UORP patch reproduces all three installed quest records. Russian drafts prepared separately. Late quest and save checks remain open.

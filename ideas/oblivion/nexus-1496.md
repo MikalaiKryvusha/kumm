@@ -1,7 +1,7 @@
 # [Better Cyrodiil Travel](https://www.nexusmods.com/oblivionremastered/mods/1496)
 
-[OWNER] 2026-12-12 22:56 Minsk · Approved by Nikolai. Scope if included is Full RU and EN. No installation yet. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
+[OWNER] 2026-12-12 22:56 Minsk · Approved by Nikolai. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
 
 Start with file 12482. Verify destinations, guild and house conditions, first visits, prices, translated dialogue and menus.
 
-Check the source archive, installation layout, dependencies, winning records or scripts, any adaptation, Russian translation and an in-game example in the combined batch. No in-game result for this addition yet.
+**13 December · [plan 96](../../../OblivionRemastered/plans/96_mod_queue.md).** Included in private Full RU/EN only. Compiled 42 fields and 86 unique scripted messages and buttons. Tested both pages, insufficient gold, then travel for 80 gold from Cheydinhal to the Imperial City. Two in-game hours elapsed. Mage access and sailing conditions remain untested.
