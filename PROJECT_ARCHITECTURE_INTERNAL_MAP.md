@@ -104,3 +104,7 @@ Framework skill source lives in `.kaif/skills-canonical/`. Use `node .kaif/kaif-
 > Keep this in sync with the real logic as it evolves. When you introduce or retire an abstraction, or
 > change how they interact, update this map in the same change. File/directory placement belongs in
 > `PROJECT_STRUCTURE_EXTERNAL_MAP.md`.
+
+### KOMP review 106
+
+[Build](../OblivionRemastered/tools/pack040/review106.py) → [LevelingSystem](../OblivionRemastered/github/mods/KrinikOblivionLevelingSystem/build.py) compiles spawn-time fixed variants and linked item lists, preserving the NPC manager's group selection. [CharacterSaver](../OblivionRemastered/github/mods/KrinikOblivionCharacterSaver/main.lua) uses the editor header, PageSwitcher and a separate modal overlay. KCS saves the appearance, date, game origin and a second-camera portrait. [RussianNames](../OblivionRemastered/github/mods/KrinikOblivionRussianNames/main.lua) extends VAltarEditableTextViewModel.ValidCharactersStrings only on the editor name field. [Checks](testcases/TC_komp_character_saver.md).

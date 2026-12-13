@@ -1,6 +1,6 @@
 # Responsive Combat AI
 
-[AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Candidate. 86 styles do not overlap trial Full. Only shared setting is iNumberActorsInCombatPlayer, 50 vs 80. Suggest preserving 80. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/2792?tab=posts). Comment coverage is partial, no complete transcript.
+[AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). [OWNER] 21:02 Minsk. «Я говорил, что нужен». Approved for integration. [AI] 86 styles do not overlap trial Full. Only shared setting is iNumberActorsInCombatPlayer, 50 vs 80. Suggest preserving 80. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/2792?tab=posts). Comment coverage is partial, no complete transcript.
 
 **Created:** 2026-12-10 ? **Parent:** [KOMP mod intake](README.md) ? **Status:** —
 **Outbound:** Effect, compatibility and integration evidence for this mod.
@@ -11,7 +11,7 @@
 
 **Compatibility.** Shares GMST 0000AA07 with Actor Limit and Corpse Fix.
 
-**Integration and remaining work.** Determine which value to preserve and package a one-field compatibility change if needed.
+**Integration and remaining work.** Include the styles in the next trial. Verify the winning combat setting and test combat in game.
 
 **Defects and verification.** Overlap is confirmed. The original was held. [Evidence](../../testcases/reports/2026-12-10_komp_batch7.md)
 

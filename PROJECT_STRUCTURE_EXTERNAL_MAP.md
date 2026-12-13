@@ -121,3 +121,5 @@ KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040
 > Keep this map honest: when you add, move, or rename a file/directory, update the tree and the table in
 > the same change. The *internal* logic (abstractions, data/interaction flows) belongs in
 > `PROJECT_ARCHITECTURE_INTERNAL_MAP.md`.
+
+KOMP review build — private sibling _work/review106 via tools/pack040/build_plan96.py --npc-manager shrine --lived-in --review. Use the launcher planner's Review / EndReview modes. [Approved editor sheet](../OblivionRemastered/_work/character-saver-kuips/design/flow-map.html). The private UE4SS mods folder contains KrinikOblivionCharacterSaver/Presets. Player JSON files stay outside the catalog.

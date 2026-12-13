@@ -45,8 +45,19 @@ for i,maximum in ipairs({120,160,240,400,800}) do
     local id=add(t[i])[1]
     local _,limit=M.details(book,id,100)
     assert(limit==maximum)
-    local _,half=M.details(book,id,50)
-    assert(half==maximum/2)
+    local _,low=M.details(book,id,50)
+    local _,high=M.details(book,id,150)
+    assert(low==({78,105,157,261,523})[i] and low+high==2*maximum)
+    local prev=0
+    for intelligence=0,300 do
+        local _,amount=M.details(book,id,intelligence)
+        assert(amount>=prev and amount>0 and book.items[id].charge==0)
+        prev=amount
+    end
+    local _,below=M.details(book,id,99)
+    local _,above=M.details(book,id,101)
+    assert(below<limit and above>limit)
+
 end
 book=Ledger.new("spill")
 local ids=add("023D67",6)
