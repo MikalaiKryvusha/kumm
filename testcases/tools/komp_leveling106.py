@@ -43,6 +43,7 @@ for profile in catalog['profiles']:
     for mod in ("KrinikOblivionCharacterSaver","KrinikOblivionRussianNames"):
         for script in (root/"github/mods"/mod).glob("*.lua"):
             assert read(f"{mod}/Scripts/{script.name}")==script.read_bytes(),script.name
+    assert read("KrinikOblivionCharacterSaver/Scripts/viewport.dll")[:2]==b"MZ"
     assert b'basis="eyes"' in read("KrinikOblivionCharacterSaver/Scripts/portrait.lua")
     assert b'SetMaxDesiredWidth(662)' in read("KrinikOblivionCharacterSaver/Scripts/main.lua")
     assert not any('/LogicMods/RaceMenuUtilities.' in a['path'] for a in assets)
