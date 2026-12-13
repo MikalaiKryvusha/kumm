@@ -4,7 +4,7 @@
 
 One note per proposed Nexus mod. Record effects, observed overlaps, the chosen integration path and defects in its note. Use the [current owner decisions](../../../OblivionRemastered/researches/92_mod_report.md) for the next Full batch. The [historical catalog](../../games/OblivionRemastered/PACK_CANDIDATES.md) records earlier choices.
 
-[OWNER] 2026-12-13 01:01 Minsk. Prefer the broader mod in overlapping areas. Adapt the narrower mod to retain its requested features. Base wilderness work on ORWO Unleveled 1.6 and verify the resulting records and encounters. [Field comparison and integration priorities](../../../OblivionRemastered/researches/92_mod_report.md#приоритет-при-совмещении-модов).
+[OWNER] 2026-12-13 01:01 Minsk. Prefer the broader mod in overlapping areas. Adapt the narrower mod to retain its requested features. Base wilderness work on ORWO Unleveled 1.6 and verify the resulting records and encounters. [Field comparison and integration priorities](../../../OblivionRemastered/researches/92_mod_report.md#приоритет-при-совмещении-модов). <!-- attribution-ok: OblivionRemastered/plans/96_mod_queue.md, December 13 selection and Animals decisions -->
 
 The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) preserves the initial list.
 
@@ -147,3 +147,24 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 4043 | [Miaura's Elven Gardens Enchanted](nexus-4043.md) |
 | 4497 | [Outer Suburbs ALL-IN-ONE](nexus-4497.md) |
 | 5743 | [Soul Gem Purge](nexus-5743.md) |
+| 2716 | [More expensive books](nexus-2716.md) |
+| 4400 | [House Basements - For Player Homes](nexus-4400.md) |
+| 377 | [Guaranteed Magic Experience](nexus-377.md) |
+| 833 | [UE4SS Game Settings Loader](nexus-833.md) |
+| 1365 | [More Enemies](nexus-1365.md) |
+| 1921 | [Better Sneak](nexus-1921.md) |
+| 2269 | [Descension - Vanilla-Plus Loot Balance](nexus-2269.md) |
+| 2457 | [Unlimited Rings Redux](nexus-2457.md) |
+| 2499 | [Simple Creature Level Cap](nexus-2499.md) |
+| 2745 | [Bow Headshot UE4SS (fix 1x sneak damage WIP)](nexus-2745.md) |
+| 3200 | [Unlimited Shop Investments](nexus-3200.md) |
+| 3776 | [Less Alchemy Double Yield Potion Crafting](nexus-3776.md) |
+| 3782 | [Marksman Fatigue Perk Rebalanced](nexus-3782.md) |
+| 3787 | [Longer Arrow Duration](nexus-3787.md) |
+| 3944 | [Vicious Trolls Sound Replacer Remastered](nexus-3944.md) |
+| 3950 | [Playful Flame Atronach Sound Replacer Remastered](nexus-3950.md) |
+| 4041 | [No Chameleon Visual Effect](nexus-4041.md) |
+| 4046 | [Master Of Oblivion Remastered](nexus-4046.md) |
+| 4428 | [Blessings Rework](nexus-4428.md) |
+| 4498 | [SpellSneak](nexus-4498.md) |
+| 732 | [Higher Thieves' Guild Fence Amounts](nexus-732.md) |

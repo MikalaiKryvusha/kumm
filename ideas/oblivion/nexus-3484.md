@@ -1,6 +1,8 @@
 # [Dynamic Magic Crafting](https://www.nexusmods.com/oblivionremastered/mods/3484)
 
-[OWNER] 2026-12-12 22:45 Minsk · Nikolai wants this subject to compatibility. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
+[AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved by Nikolai 13 December 13:12. Logarithmic diminishing returns, all five agreed limits, no zero fees. Users reported scaling spells but unchanged enchantments. Check both altar paths. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3484?tab=posts). Comment coverage is partial, no complete transcript.
+
+[OWNER] 2026-12-12 22:45 Minsk · Nikolai wants this subject to compatibility. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md). <!-- attribution-ok: OblivionRemastered/researches/92_mod_report.md, December 12 owner decision log, and KUMM commit 70a1c81a -->
 
 Played list line 65. Compare magic limits with Better Enchanting, including Intelligence 50, 100 and above 100. Inspect UE4SS registration, saved settings and UI.
 
@@ -11,3 +13,17 @@ Played list line 65. Compare magic limits with Better Enchanting, including Inte
 [OWNER] 12:22 Minsk · «а других камней объем тоже пересчитываться буедт? хотелось бы». Recalculate all five enchantment limits. [AI] Preserve Better Enchanting ratios at 100 Intelligence: 120, 160, 240, 400, 800. No change to weapon charge economy implied.
 
 [OWNER] 12:22–12:23 Minsk · «и звезды азуры?» · «и темных камней?». Include Azura's Star and ordinary black soul gems. [AI] In Oblivion.esm the SLCP byte is 5 for 00000193, 00000192, 0001EC14, 000382E0 and 00015B8E. Apply the limit of the actual trapped soul. Keep special quest items such as 00015208 separate.
+
+## Original Nexus description
+
+Nexus API 0.0.8, retrieved 2026-12-13. External material, local reference only.
+
+    [color=#ffd966][b][size=6][center]~ Description ~[/center]
+    [/size][/b][/color]This mod dynamically scales Constant Enchant Effects, Effect Magnitude, Effect Area and Effect Duration by the players intelligence stat. The scaling is as follows
+    DefaultValue*((Player's Int/100)*2) for example magnitude is 100 by default, using the formula if the player has 50 intelligence then the output is 100 though if the player has 100 intelligence the new max magnitude is 200.
+
+    These values can be change in config.lua. You can limit the scaling or even disable it if you just want to set the values.
+    [color=#ffd966][size=6][b][center]~ Installation ~[/center][/b][/size][/color]Install into your ue4ss mods folder in WinGDK\ue4ss\mods or Win64\ue4ss\mods. Example for steam install path:
+    [u][color=#ffff00][code]﻿C:\Program Files (x86)\Steam\steamapps\common\Oblivion Remastered\OblivionRemastered\Binaries\Win64\ue4ss\Mods[/code][/color][/u]
+    [color=#ffd966][size=6][b][center]~ Credits ~[/center][/b][/size][/color][url=https://www.nexusmods.com/oblivionremastered/users/52013341]odashikonbu[/url] for their [url=https://www.nexusmods.com/oblivionremastered/mods/2205]Console Framework UE4SS
+    [/url]waterface in the xSE RE discord for pointing out the internal settings for spell making.

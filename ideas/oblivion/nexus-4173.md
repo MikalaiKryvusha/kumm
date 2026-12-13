@@ -1,6 +1,6 @@
 # [Dangerous Waters](https://www.nexusmods.com/oblivionremastered/mods/4173)
 
-[OWNER] 2026-12-12 22:58 Minsk · Approved by Nikolai. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
+[OWNER] 2026-12-12 22:58 Minsk · Approved by Nikolai. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md). <!-- attribution-ok: OblivionRemastered/researches/92_mod_report.md, December 12 owner decision log, and KUMM commit 70a1c81a -->
 
 New slaughterfish variants. Check file 15657, the first swim, Weye quest targets, ORWO encounters and translated names.
 

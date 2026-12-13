@@ -1,0 +1,25 @@
+# [Longer Arrow Duration](https://www.nexusmods.com/oblivionremastered/mods/3787)
+
+[AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:22. Ten real minutes (600 seconds), explicit exception to world time. Check actual timer semantics. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3787?tab=posts). Comment coverage is partial, no complete transcript.
+
+## Original Nexus description
+
+Nexus API 1.0, retrieved 2026-12-13. External material, local reference only.
+
+    [color=#e06666][size=4][center][size=5]Longer Arrow Duration[/size][/center]
+    [/size][/color]
+    [quote][size=2]Simple tiny mod that Increases the duration arrows stick around from 1 1/2 minutes to 15 or 30 minutes[/size][/quote][size=2]
+
+    [color=#f9cb9c]
+    [/color][/size][color=#f4cccc][size=3][center][color=#f9cb9c][b]Longer Arrow Duration breakdown[/b][/color][/center][/size][/color][center][color=#f4cccc][size=2]New: 900 Seconds / 15 Minutes     | Default: 90 Seconds / 1 1/2 Minutes.
+    [color=#f4cccc][size=2]New: 1800 Seconds / 30 Minutes     | Default: 90 Seconds / 1 1/2 Minutes.[/size][/color]
+    [/size]
+    [/color][/center][color=#f4cccc][size=3][center][/center][/size][/color][color=#e06666][size=4][b]Requirements:[/b]
+    [url=https://www.nexusmods.com/oblivionremastered/mods/833]UE4SS Game Settings Loader[/url]﻿
+    [/size][/color][size=4][url=https://github.com/UE4SS-RE/RE-UE4SS]UE4SS[/url][/size]
+
+    [color=#e06666][size=4][b]My Other Mods:
+    [/b][/size][/color][url=https://www.nexusmods.com/oblivionremastered/mods/3782]Marksman Fatigue Perk Rebalanced[/url][url=https://www.nexusmods.com/oblivionremastered/mods/3787]
+    [/url][b][url=https://www.nexusmods.com/oblivionremastered/mods/3776]Less Alchemy Double Yield Potion Crafting[/url]﻿
+    [/b][url=https://www.nexusmods.com/oblivionremastered/mods/3778]Less Arrow Corpse Return
+    [/url][url=https://www.nexusmods.com/oblivionremastered/mods/3783]Slightly Higher Skill Requirements for Ranks[/url]

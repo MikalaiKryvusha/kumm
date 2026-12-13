@@ -1,6 +1,6 @@
 # [Lanterns of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/3433)
 
-[OWNER] 2026-12-12 22:55 Minsk · Approved by Nikolai. This is the intended road in trailer 3. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md).
+[OWNER] 2026-12-12 22:55 Minsk · Approved by Nikolai. This is the intended road in trailer 3. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md). <!-- attribution-ok: OblivionRemastered/researches/92_mod_report.md, December 12 owner decision log, and KUMM commit 70a1c81a -->
 
 Temporary filming trial, file 13496, v1.4. The real patrol passed two lights on the Cheydinhal road. At the signpost near (-2392, 62911, 1268) the game showed two lanterns on overlapping supports. [Photo](../../../OblivionRemastered/releases/0.4.0/comparison/lanterns91/overlap5.webp). Keep the signs. The original plugins and all 647 installed files were verified after removing the temporary trial.
 
