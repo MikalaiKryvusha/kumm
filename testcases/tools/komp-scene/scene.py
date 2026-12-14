@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 GAME = Path(os.environ.get("OBLIVION_GAME_DIR", "D:/Games/Oblivion/Oblivion_Remastered"))
 SCRIPTS = GAME / "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KompScene/Scripts"
 ACTIONS = ("continue", "confirmload", "status", "bruma", "bow", "arrows", "equipbow", "equiparrows",
-           "draw", "gear", "quicksave", "lighting", "widgets", "methods", "feedback",
+           "draw", "stow", "gear", "quicksave", "lighting", "widgets", "methods", "feedback",
            "magicskills", "altar", "altarselect", "titleclick", "newgame", "mainsettings",
            "message", "skipintro", "altarname", "altarcreate", "inventory", "wearring", "quit")
 

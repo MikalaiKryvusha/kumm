@@ -77,22 +77,53 @@ actions.lighting = function()
     return table.concat(lines, " ")
 end
 
-local function weaponComponent()
-    local pawn = controller():K2_GetPawn()
+local function weaponComponent(pc)
+    local pawn = pc:K2_GetPawn()
     assert(valid(pawn), "No player pawn")
     local component = pawn:GetComponentByClass(StaticFindObject("/Script/Altar.VWeaponsPairingComponent"))
     assert(valid(component), "Player has no weapons component")
     return component
 end
 
-actions.draw = function()
-    local component = weaponComponent()
-    component:SetWeaponDrawn(true)
-    return tostring(component:IsWeaponDrawn())
+-- A write to the pairing flag alone leaves the hands empty (bug 178).
+-- ReadyItem is a toggle. Request a transition once, then observe it separately.
+-- [TESTED: 2026-12-15 · Full RU, lake, two held items, repeated inputs and stow · testcases/reports/komp040_chameleon79.md]
+local function requestPose(want)
+    local component = weaponComponent(controller())
+    local actor = component:GetEquippedWeaponActor()
+    if not valid(actor) and not want then return "request=skipped noActor=true frame=unchecked" end
+    assert(valid(actor), "No equipped actor")
+    local before = actor:GetAttachParentSocketName():ToString()
+    local flag = component:IsWeaponDrawn()
+    -- Known transitions observed on the two lake fixtures. A toggle during
+    -- an inconsistent or intermediate state could reverse the desired pose.
+    local form = component:GetEquippedWeaponForm()
+    if type(form) ~= "number" and valid(form) then
+        local name = form:GetFName():ToString()
+        if name == "WeapIronBow" or name == "WeapIronLongsword" then
+            local bow = name == "WeapIronBow"
+            local held = bow and "Torch_Socket" or "Weapon_Socket"
+            local stored = bow and "Bow_Socket" or "SideWeapon_Socket"
+            assert(before == (flag and held or stored),
+                "Unsettled pose: flag=" .. tostring(flag) .. " socket=" .. before .. " frame=unchecked")
+        end
+    end
+    if flag == want then
+        return "request=skipped flagAlreadyMatched=true socket=" .. before .. " frame=unchecked"
+    end
+    local input = FindFirstOf("EnhancedInputLocalPlayerSubsystem")
+    local action = StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/IA_Game_Combat_ReadyItem.IA_Game_Combat_ReadyItem")
+    assert(valid(input) and valid(action), "Missing ReadyItem input")
+    input:InjectInputVectorForAction(action, {X=1,Y=0,Z=0}, {}, {})
+    return "request=ReadyItem priorSocket=" .. before .. " frame=unchecked"
 end
 
+actions.draw = function() return requestPose(true) end
+actions.stow = function() return requestPose(false) end
+
 actions.gear = function()
-    local component = weaponComponent()
+    local pc = controller()
+    local component = weaponComponent(pc)
     local weapon = component:GetEquippedWeaponForm()
     local quiver = component:GetEquippedQuiverForm()
     local function describe(value)
@@ -100,8 +131,21 @@ actions.gear = function()
         if valid(value) then return value:GetFullName() end
         return "none"
     end
+    local actor = component:GetEquippedWeaponActor()
+    local socket = valid(actor) and actor:GetAttachParentSocketName():ToString() or "none"
+    -- Idle camera can move away even with POV=0. Keep the measurements
+    -- separate, since a socket and a recent render do not prove visibility.
+    local camera = pc.PlayerCameraManager
+    local view = " camera=unknown"
+    if valid(camera) then
+        local pos = camera:GetCameraLocation()
+        local rot = camera:GetCameraRotation()
+        view = (" camera=%.2f,%.2f,%.2f yaw=%.2f pitch=%.2f fov=%.2f"):format(
+            pos.X, pos.Y, pos.Z, rot.Yaw, rot.Pitch, camera:GetFOVAngle())
+    end
     return "weapon=" .. describe(weapon) .. " quiver=" .. describe(quiver)
-        .. " drawn=" .. tostring(component:IsWeaponDrawn())
+        .. " drawnFlag=" .. tostring(component:IsWeaponDrawn()) .. " socket=" .. socket
+        .. " pov=" .. tostring(pc.POV) .. view .. " frame=unchecked"
 end
 
 local function displayed(widget, widgetClass, userWidgetClass)

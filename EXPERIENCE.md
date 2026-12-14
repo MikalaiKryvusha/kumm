@@ -94,6 +94,17 @@
 
 ## Entries
 
+### EXP-0672 · 2026-12-15 · ❌→✅ · #oblivion #komp #chameleon #remote
+class: observation
+**Context:** The pairing flag and even a recent render were true with the first-person item out of frame. An idle camera also moved while POV was zero.
+**Tried / did:** Sent ReadyItem and compared socket, actual camera, actor material and rendered pixels before and after the spell.
+**Result:** The hand and held item used different material paths. See [79](testcases/reports/komp040_chameleon79.md) and [178](bugs/178_komp_remote_pose.md).
+**Lesson:** Compare an independent frame and per-actor material with the controller state. Never certify a render with the value just written.
+**Repro:** On a guarded KOMP Test run use `python -B -X utf8 testcases/tools/komp-scene/scene.py gear` and compare the camera and socket with the game frame.
+**Trigger:** Equipment poses, effects or camera changes.
+**Not for:** Inferring NPC detection or certifying new socket pairs.
+mechanized: actions.lua rejects inconsistent states for the lake fixtures and explicitly reports frame=unchecked.
+
 ### EXP-0671 · 2026-12-15 · ❌→✅ · #oblivion #komp #rings
 class: stand-differs-from-owner-world
 **Context:** The fifth ring was gone at the next inventory read, yet Light had already turned on for one frame.

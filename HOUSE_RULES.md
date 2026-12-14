@@ -8,6 +8,10 @@
 
 ## 1. Rules (The owner's standing rules)
 
+**Evidence for every project conclusion.** State only observable, verifiable facts as findings. Keep a reproducible check or source. Identify hypotheses and unresolved points explicitly. Resolve conflicts between the instrument and observed behaviour before accepting a result. For visual details use full-resolution crops or a closer capture when the overview is insufficient.
+
+[OWNER] 2026-12-15 01:35–01:36 Minsk · PROJECT_HISTORY.md, Visual evidence and image formats.
+
 **System drive C:** Nikolai reserves C: for Windows and prohibits the agent from installing anything there. Put project tools, game copies, dependencies downloaded by the agent, build outputs and test data on the designated work drive. Direct temporary files to the project scratch directory. The explicit cleanup of the old C: face-comparison stand on 11 December 2026 authorizes removal of that stand. `[OWNER]` 2026-12-11 10:47 +03:00.
 
 1. **The agent talks to the owner in Russian in chat and writes all project and KAIF documentation in English.** The owner's verbatim
@@ -313,9 +317,9 @@
     4. When his answer arrives in the chat, the agent closes the page itself: `node .kaif/tools/contour/review.mjs <doc> --close`, then records the answer.
     `[OWNER]` 2026-11-18 13:50–13:58 · `PROJECT_HISTORY.md` entry 2026-11-18 13:55.
 
-37. **Images of the build: WebP wherever the reader can open it (documents, pages, GitHub), JPEG quality 95 where WebP cannot be used (Nexus uploads, the
-    launcher's embedded pictures — .NET Framework reads no WebP, so `make-res.py` writes JPEG 95 and PNG); a wallpaper ships in the format its final upscale
-    gives.** All art sources live in ONE folder `art/` at the pack root (logos, icons, wallpapers, wallpapers_source,
+37. **Use WebP for images including test originals, previews and comparisons. Use lossless WebP for pixel measurements. JPEG quality 95 is the fallback where WebP cannot be used.**
+    [OWNER] 2026-12-15 01:34 Minsk · PROJECT_HISTORY.md, Visual evidence and image formats.
+    All art sources live in ONE folder `art/` at the pack root (logos, icons, wallpapers, wallpapers_source,
     screenshots); scripts and published copies read from there. `[OWNER]` 2026-11-18 15:38 · interview #040 Q2, Q3.
 
 38. **A critical bug is a defect of the software's technical state: a crash, a slowdown, a lag, a program that does not start or falls, an error, a missing
