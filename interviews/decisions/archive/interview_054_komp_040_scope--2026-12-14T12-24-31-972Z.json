@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_054_komp_040_scope.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-14T12:24:31.972Z",
+  "atHuman": "14 декабря 2026, 15:24 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q3": {
+      "choice": "D",
+      "text": "Все берем, конфликты релаем и чиним",
+      "comment": ""
+    }
+  },
+  "rev": "afd94c0dd881945836f53c68b72a26849783aae48c2e8a6fee723960048813d3",
+  "revAfter": "3a2175d50a17ea7e128c77210e9680d21fefb618e4e9d8f7ce37d7724012efb0"
+}
