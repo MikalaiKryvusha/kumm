@@ -1,6 +1,8 @@
 # [Unlimited Shop Investments](https://www.nexusmods.com/oblivionremastered/mods/3200)
 
-[AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Owner interested, candidate. Two common records with UORP. DIAL matches, INFO accepts repeats and gives five accounting tokens instead of a one-time increase. Check token localization and actual shop budget. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3200?tab=posts). Comment coverage is partial, no complete transcript.
+**Krinik Modified** · TheDaveNexus · [interview #054, Q5](../../interviews/interview_054_komp_040_scope.md). The private Full build retains the repeated 500 investment from the UORP variant with a localized investment counter. Deposits persist in the save after removal according to the author. Check two deposits and a reload before advertising it as tested.
+
+[AI] Prior review. 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Owner interested, candidate. Two common records with UORP. DIAL matches, INFO accepts repeats and gives five accounting tokens instead of a one-time increase. Check token localization and actual shop budget. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3200?tab=posts). Comment coverage is partial, no complete transcript.
 
 ## Original Nexus description
 

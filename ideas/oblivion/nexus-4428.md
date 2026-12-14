@@ -1,6 +1,8 @@
 # [Blessings Rework](https://www.nexusmods.com/oblivionremastered/mods/4428)
 
-[AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Under discussion. 13/23 spells shared with UORP, preserve UORP FULL and SPIT while taking effect changes if approved. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/4428?tab=posts). Comment coverage is partial, no complete transcript.
+**Krinik Modified** · Bob (Oblivion882) · [interview #054, Q6](../../interviews/interview_054_komp_040_scope.md). Transfer the strength and duration to the effective effects. Keep the existing bound items, reflection, skill identities and stronger bonuses. The two swapped shrine effects take their values by attribute. Preserve the author's added skill bonus for each of the five stones that summon equipment. See the [Full mod list](../../../OblivionRemastered/researches/111_mods_en.md).
+
+[AI] Prior review. 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Under discussion. 13/23 spells shared with UORP, preserve UORP FULL and SPIT while taking effect changes if approved. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/4428?tab=posts). Comment coverage is partial, no complete transcript.
 
 [Private original description](../../.work/npcmanager/blessings_4428.md). See the archive for the complete text.
 

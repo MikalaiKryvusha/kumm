@@ -1,5 +1,6 @@
 # Windows PowerShell, private stand. This script never passes the real game path to Apply.
-param([string]$Game="D:/Games/Oblivion/Oblivion_Remastered")
+param([string]$Game="D:/Games/Oblivion/Oblivion_Remastered",
+      [ValidateSet('plan96','balance111')][string]$Trial='plan96')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $p=(Resolve-Path "$root/../OblivionRemastered").Path
@@ -11,7 +12,7 @@ $exe="$p/github/KrinikOblivionLauncher/bin/KrinikOblivionLauncher_0.4.0.exe"
 $asm=[Reflection.Assembly]::LoadFile($exe)
 $load=$asm.GetType('KompPlanner').GetMethod('Load')
 if(!(Test-Path -LiteralPath "$Game/.komp/installation.json")){throw 'Missing original sources'}
-$bundle="$p/_work/plan96/Krinik_Oblivion_Mod_Pack_0_4_0"
+$bundle="$p/_work/$Trial/Krinik_Oblivion_Mod_Pack_0_4_0"
 $old="$p/releases/0.3.0/Krinik_Oblivion_Mod_Pack_0_3_0"
 $expected=@{}
 foreach($dir in @($bundle,$old)){
