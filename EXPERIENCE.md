@@ -94,6 +94,14 @@
 
 ## Entries
 
+### EXP-0668 · 2026-12-14 · ❌→✅ · #oblivion #komp #inventory
+class: stand-differs-from-owner-world
+**Context:** A console equip left five rings marked worn. The same mod rejected a fifth item twice through the player's menu.
+**Lesson:** Drive the real menu by InventoryIndex. Compare bIsEquiped, the native worn flags and RingEquipCounter, including a replacement after a refusal.
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_arcana113_evidence.py` on the saved observation, then repeat against a fresh protected inventory if the code changes. [Report](testcases/reports/2026-12-14_komp040_arcana113.md).
+**Trigger:** Equipment limits implemented by inventory events.
+mechanized: testcases/tools/komp040_arcana113_evidence.py rejects the wrong worn set, missing menu refusal, counter drift or incorrect effective limits.
+
 ### EXP-0667 · 2026-12-14 · ❌→✅ · #kaif #interview #komp
 class: missing-decision-outcomes
 **Context:** Interview 054 passed the form check with an unrelated situation and a list of changes as the result.

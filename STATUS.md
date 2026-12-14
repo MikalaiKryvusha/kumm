@@ -1,6 +1,6 @@
 # KUMM — Current Status
 
-**2026-12-14 16:31 Minsk · Krinik Oblivion Mod Pack 0.4.0.** [Owner decisions](../OblivionRemastered/plans/104_after_review.md) from interview 054. Queue mode, no watchdog. Latest private Full settlements112, 760 RU / 724 EN, Fixed 61 RU / 45 EN unchanged. [World integration and remaining checks](testcases/reports/2026-12-14_komp040_settlements112.md). Game closed. The stand had to finish closing the process after Quit. Restored 647 files and 58 settings/save hashes. No publication or upload. Next up are rings and magic. Keep radius 40 000, no ReShade or blur, discuss partial Shaders Revised later. [Editor KUIPS](../OblivionRemastered/_work/character-saver-kuips/design/flow-map.html).
+**2026-12-14 17:45 Minsk · Krinik Oblivion Mod Pack 0.4.0.** Latest private build `../OblivionRemastered/_work/arcana113` (4172f62, catalogue ac418067), 767 RU / 731 EN, Fixed 61 RU / 45 EN unchanged. [Owner scope](../OblivionRemastered/plans/104_after_review.md) · [rings and limits](testcases/reports/2026-12-14_komp040_arcana113.md). Game closed. Previous Full RU restored and all 647 installed hashes plus 58 settings/save hashes verified. No publication or upload. Queue mode, no watchdog. Radius 40 000, no ReShade or blur, discuss partial Shaders Revised later. [Editor KUIPS](../OblivionRemastered/_work/character-saver-kuips/design/flow-map.html).
 
 **KAIF 2.11 — Oriented KAIF, local hotfix.** Applied the updated Codex hooks for issues #231, #233 and #234. The local rule still starts soft closure at an interactive Stop above 80%, with armed loops continuing below 85%.
 
@@ -86,6 +86,10 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 ---
 
 ## Where to continue next session
+
+**Current route.** Add `--arcana` to the settlements112 command. Use the private planner modes Arcana / EndArcana only from a protected, verified base. Run `testcases/tools/komp040_arcana113.py` with Python and `testcases/tools/komp040_arcana113_evidence.py` for the December observations. [Live play report](testcases/reports/2026-12-14_komp040_arcana113.md). Player inventory clicks rejected a fifth ring twice and allowed a replacement. Direct console equip bypassed the limit. Use Default/IA_Game_Default_OpenInventoryMenu, GetInventory and RegisterSendClickOnItemHandler with InventoryIndex. The live engine returned 120/160/240/400/800 and 200/200/240 at effective Intelligence 100. Verify custom and identical rings, persistence and actual crafting/debit. Existing fees were retained. No claim that these cases or English gameplay are complete.
+
+Next work in scope: reconcile Guaranteed Magic Experience with Magic Skill Leveling Fixed for six schools without adding a second hit award. Then tackle shared difficulty, Chameleon, storm decay and the [save compatibility epic](../OblivionRemastered/plans/109_EPIC_save_transitions.md). Keep [world integration checks](testcases/reports/2026-12-14_komp040_settlements112.md) and prior gate checks open. Avoid detached waiter changes locally, as requested.
 
 **2026-12-14 15:04 +03:00 · local catalogue comparison only.** The installed Full RU receipt and the catalogue entry in `../OblivionRemastered/releases/0.4.0/release_v0.4.0/manifest.json` both identify 5aa37f57 (647 RU / 619 EN). Private `_work/review106` identifies 4095511b (740 RU / 704 EN). Both Full orders add 27 plugin entries. Both Fixed catalogues retain identical file paths and digests. The old manifest cannot distribute the review build. No scope or publication decision.
 
