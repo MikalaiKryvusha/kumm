@@ -186,6 +186,57 @@ actions.feedback = function()
     error("No visible feedback button")
 end
 
+local function requireScreen(name)
+    local widget = StaticFindObject("/Script/UMG.Widget")
+    local user = StaticFindObject("/Script/UMG.UserWidget")
+    for _, screen in ipairs(FindAllOf(name) or {}) do
+        if displayed(screen, widget, user) then return end
+    end
+    error("Inactive screen " .. name)
+end
+
+-- Read only while the character menu is open. The legacy advancement
+-- counters can be identical for all skills even after a successful cast.
+actions.magicskills = function()
+    requireScreen("WBP_ModernMenu_Player_C")
+    local stats = FindFirstOf("VStatsMenuViewModel")
+    local pawn = controller():K2_GetPawn()
+    assert(valid(stats) and valid(pawn), "Open the character menu first")
+    local values = pawn.ActorValuesPairingComponent
+    local schools = {}
+    for _, item in ipairs(stats:GetSkillItemProperties()) do
+        local row = item:get()
+        local id = row.SkillIndex
+        if id >= 20 and id <= 25 then
+            schools[id-19] = string.format("%d:%.7f:%d", id,
+                row.UpdateableProperties.CurrentProgression, values:GetIntModifiedActorValue(id))
+        end
+    end
+    for i=1,6 do assert(schools[i], "Incomplete skill list") end
+    return table.concat(schools, "|")
+end
+
+actions.altar = function()
+    requireScreen("WBP_ModernMenu_EnchantmentMenu_C")
+    local menu = FindFirstOf("VEnchantmentMenuViewModel")
+    local model = FindFirstOf("VSpellMakingEnchantingViewModel")
+    assert(valid(menu) and valid(model), "Missing altar models")
+    return string.format("gold=%s price=%s", tostring(menu:GetPlayerGold()), tostring(model:GetGoldCost()))
+end
+
+actions.altarselect = function(selector)
+    actions.altar()
+    local menu = FindFirstOf("VEnchantmentMenuViewModel")
+    if selector == "item" then
+        menu:RegisterSendClickOnItemButton()
+    elseif selector == "gem" then
+        menu:RegisterSendClickOnSoulGemButton()
+    else
+        error("Use item or gem")
+    end
+    return selector
+end
+
 actions.quit = function()
     engineCommand("quit")
 end

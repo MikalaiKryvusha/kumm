@@ -1,0 +1,64 @@
+18:02:31 god -> OK god=false
+18:02:32 obv SelectPlayerSpell 000a97df -> OK sent
+18:02:33 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:02:33 lua local m=FindFirstOf("VStatsMenuViewModel");local r={};for i,x in ipairs(m:GetSkillItemProperties()) do local v=x:get();local q=v.UpdateableProperties;if v.SkillIndex>=20 and v.SkillIndex<=25 then r[#r+1]=tostring(v.SkillIndex)..":"..string.format("%.7f",q.CurrentProgression)..":"..tostring(FindFirstOf("BP_OblivionPlayerCharacter_C").ActorValuesPairingComponent:GetIntModifiedActorValue(v.SkillIndex)) end end;return table.concat(r,"|") -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0000000:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:02:34 press Combat/IA_Game_Combat_Cast -> OK ok
+18:02:37 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:02:37 lua local m=FindFirstOf("VStatsMenuViewModel");local r={};for i,x in ipairs(m:GetSkillItemProperties()) do local v=x:get();local q=v.UpdateableProperties;if v.SkillIndex>=20 and v.SkillIndex<=25 then r[#r+1]=tostring(v.SkillIndex)..":"..string.format("%.7f",q.CurrentProgression)..":"..tostring(FindFirstOf("BP_OblivionPlayerCharacter_C").ActorValuesPairingComponent:GetIntModifiedActorValue(v.SkillIndex)) end end;return table.concat(r,"|") -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0000000:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:02:38 press Combat/IA_Game_Combat_Cast -> OK ok
+18:02:41 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:02:41 lua local m=FindFirstOf("VStatsMenuViewModel");local r={};for i,x in ipairs(m:GetSkillItemProperties()) do local v=x:get();local q=v.UpdateableProperties;if v.SkillIndex>=20 and v.SkillIndex<=25 then r[#r+1]=tostring(v.SkillIndex)..":"..string.format("%.7f",q.CurrentProgression)..":"..tostring(FindFirstOf("BP_OblivionPlayerCharacter_C").ActorValuesPairingComponent:GetIntModifiedActorValue(v.SkillIndex)) end end;return table.concat(r,"|") -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0000000:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:02:45 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467508 hp=182
+18:02:46 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467508 hp=182
+18:02:46 press Combat/IA_Game_Combat_Cast -> OK ok
+18:02:48 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467508 hp=182
+18:02:49 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:02:49 lua local m=FindFirstOf("VStatsMenuViewModel");local r={};for i,x in ipairs(m:GetSkillItemProperties()) do local v=x:get();local q=v.UpdateableProperties;if v.SkillIndex>=20 and v.SkillIndex<=25 then r[#r+1]=tostring(v.SkillIndex)..":"..string.format("%.7f",q.CurrentProgression)..":"..tostring(FindFirstOf("BP_OblivionPlayerCharacter_C").ActorValuesPairingComponent:GetIntModifiedActorValue(v.SkillIndex)) end end;return table.concat(r,"|") -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0000000:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:02:51 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467508 hp=182
+18:02:51 press Combat/IA_Game_Combat_Cast -> OK ok
+18:02:53 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467508 hp=176
+18:02:54 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:02:54 lua local m=FindFirstOf("VStatsMenuViewModel");local r={};for i,x in ipairs(m:GetSkillItemProperties()) do local v=x:get();local q=v.UpdateableProperties;if v.SkillIndex>=20 and v.SkillIndex<=25 then r[#r+1]=tostring(v.SkillIndex)..":"..string.format("%.7f",q.CurrentProgression)..":"..tostring(FindFirstOf("BP_OblivionPlayerCharacter_C").ActorValuesPairingComponent:GetIntModifiedActorValue(v.SkillIndex)) end end;return table.concat(r,"|") -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0487831:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:07:58 god -> OK god=false
+18:07:59 god -> OK god=false
+18:07:59 obv SelectPlayerSpell 000a97df -> OK sent
+18:08:00 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:08:00 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0000000:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:08:01 press Combat/IA_Game_Combat_Cast -> OK ok
+18:08:04 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:08:05 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0121958:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:08:06 press Combat/IA_Game_Combat_Cast -> OK ok
+18:08:09 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:08:09 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0243915:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:08:12 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467197 hp=182
+18:08:13 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467197 hp=182
+18:08:13 press Combat/IA_Game_Combat_Cast -> OK ok
+18:08:16 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467197 hp=176
+18:08:16 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:08:16 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0853704:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:08:18 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467197 hp=176
+18:08:18 press Combat/IA_Game_Combat_Cast -> OK ok
+18:08:21 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147467197 hp=170
+18:08:21 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:08:21 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.1463492:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:25:39 god -> OK god=false
+18:25:40 obv SelectPlayerSpell 000a97df -> OK sent
+18:25:41 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:25:41 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0000000:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:25:42 press Combat/IA_Game_Combat_Cast -> OK ok
+18:25:45 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:25:45 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0048783:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:25:46 press Combat/IA_Game_Combat_Cast -> OK ok
+18:25:49 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:25:49 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0097566:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:25:53 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147465573 hp=182
+18:25:54 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147465573 hp=182
+18:25:54 press Combat/IA_Game_Combat_Cast -> OK ok
+18:25:56 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147465573 hp=176
+18:25:57 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:25:57 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.0585397:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
+18:25:59 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147465573 hp=176
+18:25:59 press Combat/IA_Game_Combat_Cast -> OK ok
+18:26:01 lua local r={};for _,a in ipairs(FindAllOf("Character") or {}) do if a:IsValid() and a:GetFName():ToString():find("Ogre") then r[#r+1]=a:GetFName():ToString().." hp="..tostring(a.ActorValuesPairingComponent:GetIntModifiedActorValue(8)) end end;return "targets "..table.concat(r,"|") -> OK targets BP_Ogre_C_2147465573 hp=170
+18:26:02 menus -> OK open=2 pm=1 flag=1 GameMenuStack:WBP_ModernMenu_Player_C
+18:26:02 lua return tostring(assert(loadfile("testcases/tools/komp-scene/actions.lua"))().magicskills("") or "sent"):sub(1,650) -> OK 20:0.0000000:5|21:0.0000000:5|22:0.1073228:5|23:0.0000000:5|24:0.0000000:5|25:0.0000000:5
