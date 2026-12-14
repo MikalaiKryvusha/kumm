@@ -1,5 +1,7 @@
 # [House Basements - For Player Homes](https://www.nexusmods.com/oblivionremastered/mods/4400)
 
+[AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). El Ha, file 16785 · **Krinik Modified**. 12 paired XTEL records. Carry UORP lighting into three houses. Short tests confirmed the two interior names in Bruma and the Waterfront. In Bruma direct placement at the lower destination landed on the upper floor. Verify door activation. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
+
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved on 13 December at 13:11 and 13:16. Need Remastered game archive 16785, not the editor-only copy. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/4400?tab=posts). Comment coverage is partial, no complete transcript.
 
 2026-12-13 · [Plan 96](../../../OblivionRemastered/plans/96_mod_queue.md). Under discussion. June list line 149. No decision yet. No installation. Review English text for the RU edition, check for a matching Russian translation and reconcile with KrinikOblivionRussianLocalisation.

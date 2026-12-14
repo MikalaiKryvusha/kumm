@@ -1,5 +1,7 @@
 # [Cluttered Bruma](https://www.nexusmods.com/oblivionremastered/mods/2727)
 
+[AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). Modr9k, file 8945 · **Krinik Modified**. Retained UORP ownership on 00015DA4. Split the dog and two schedules from shared forms. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
+
 2026-12-13 · [Plan 96](../../../OblivionRemastered/plans/96_mod_queue.md). Approved for Full, check reported issues first. No installation. Review English text for the RU edition, check for a matching Russian translation and reconcile with KrinikOblivionRussianLocalisation.
 
 ## [Discussion](https://www.nexusmods.com/oblivionremastered/mods/2727?tab=posts)

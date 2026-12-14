@@ -1,0 +1,3 @@
+# Closed Full 0.4.0 · towns and houses
+
+[Plan 112](../../OblivionRemastered/plans/112_settlements.md). At the final Full order in each language compare the new records to their pinned inputs. Confirm the four Elven Gardens cells, no edits in the Market District, 6 paired basement doors, one isolated sheep interior, 5–7 active sheep near the measured viewpoint, distinct characters and unchanged unrelated packages. Check trigger cases with a damaged reference and a wrong parent. Read the actual strings in the packaged archive. Verify quest and save protection. Test the live remote on a fresh hero, record the actual number of animals and visit the new districts. On exit compare settings, saves and the original install receipt.

@@ -1,5 +1,7 @@
 # [Pell's Gate - Quaint addon](https://www.nexusmods.com/oblivionremastered/mods/3876)
 
+[AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). monkeyangie, file 14199. Checked a world transition to the settlement. Inspect structures visually. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
+
 2026-12-13 · [Plan 96](../../../OblivionRemastered/plans/96_mod_queue.md). Approved for Full. No installation. Review English text for the RU edition, check for a matching Russian translation and reconcile with KrinikOblivionRussianLocalisation.
 
 ## [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3876?tab=posts)

@@ -1,5 +1,7 @@
 # [Sheep](https://www.nexusmods.com/oblivionremastered/mods/2357)
 
+[AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). ModR9K, pinned Sheep 0.3 · **Krinik Modified**. The author map contained a duplicate and a stale model ID. Kept 41 unique mesh entries. Both return counts showed six actors in the meadow, the first unrestricted query included thirteen actors. Verify first approach with position filtering. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
+
 [OWNER] 2026-12-12 22:54 Minsk · Undecided. Test only. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md). <!-- attribution-ok: OblivionRemastered/researches/92_mod_report.md, December 12 owner decision log, and KUMM commit 70a1c81a -->
 
 Look for a density control, try a small flock and compare CPU cost on an identical route.

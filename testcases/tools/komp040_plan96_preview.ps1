@@ -1,4 +1,4 @@
-param([ValidateSet("Preview","Restore","LivedIn","EndLivedIn","NPC","EndNPC","Review","EndReview","Balance","EndBalance")][string]$Mode="Preview",[switch]$Apply)
+param([ValidateSet("Preview","Restore","LivedIn","EndLivedIn","NPC","EndNPC","Review","EndReview","Balance","EndBalance","Towns","EndTowns")][string]$Mode="Preview",[switch]$Apply)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $p=(Resolve-Path "$root/../OblivionRemastered").Path
@@ -16,7 +16,10 @@ $lived="$p/_work/plan96_lived/Krinik_Oblivion_Mod_Pack_0_4_0"
 $npc="$p/_work/npc_shrine_lived/Krinik_Oblivion_Mod_Pack_0_4_0"
 $review="$p/_work/review106/Krinik_Oblivion_Mod_Pack_0_4_0"
 $balance="$p/_work/balance111/Krinik_Oblivion_Mod_Pack_0_4_0"
+$towns="$p/_work/settlements112/Krinik_Oblivion_Mod_Pack_0_4_0"
 switch ($Mode) {
+ "Towns"      {$from=$base; $to=$towns}
+ "EndTowns"   {$from=$towns; $to=$base}
  "Balance"    {$from=$base; $to=$balance}
  "EndBalance" {$from=$balance; $to=$base}
  "Review"     {$from=$base; $to=$review}

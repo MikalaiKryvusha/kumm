@@ -1,5 +1,7 @@
 # [Wayshrines - Quaint addon](https://www.nexusmods.com/oblivionremastered/mods/3967)
 
+[AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). monkeyangie, file 14446. Used the side statue variant as planned. One point visited, not a complete traversal. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
+
 2026-12-13 · [Plan 96](../../../OblivionRemastered/plans/96_mod_queue.md). Approved for Full. No installation. Review English text for the RU edition, check for a matching Russian translation and reconcile with KrinikOblivionRussianLocalisation.
 
 ## [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3967?tab=posts)

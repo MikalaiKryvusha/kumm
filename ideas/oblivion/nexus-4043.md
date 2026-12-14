@@ -1,5 +1,7 @@
 # [Miaura's Elven Gardens Enchanted](https://www.nexusmods.com/oblivionremastered/mods/4043)
 
+[AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). mistressmiaura, file 18452 · **Krinik Modified**. Used file 18452. All four cells and 806 placements address the Elven Gardens only. Preserve world data from No Starting Map Markers. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
+
 2026-12-13 · [Plan 96](../../../OblivionRemastered/plans/96_mod_queue.md). Conditional. Only the Elven Gardens district. Reject Market District edits. No installation. Review English text for the RU edition, check for a matching Russian translation and reconcile with KrinikOblivionRussianLocalisation.
 
 ## [Discussion](https://www.nexusmods.com/oblivionremastered/mods/4043?tab=posts)
