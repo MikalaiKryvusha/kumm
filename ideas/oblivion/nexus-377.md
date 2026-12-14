@@ -2,6 +2,8 @@
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:25. Older mod feeds both legacy SKIL fields. MSLF nulls those and uses cost-based corrections including above 100. Do not lose that correction. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/377?tab=posts). Comment coverage is partial, no complete transcript.
 
+14 December, [actual Full RU experiment](../../testcases/reports/2026-12-14_komp040_magic114.md). The cost-based setup already advanced Restoration for full-health healing. No change to the second reward until miss and hit controls are compared. Check author permissions separately before adapting or distributing the archive.
+
 ## Original Nexus description
 
 Nexus API 1, retrieved 2026-12-13. External material, local reference only.

@@ -123,3 +123,5 @@ KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040
 > `PROJECT_ARCHITECTURE_INTERNAL_MAP.md`.
 
 KOMP review build — private sibling _work/review106 via tools/pack040/build_plan96.py --npc-manager shrine --lived-in --review. Use the launcher planner's Review / EndReview modes. [Approved editor sheet](../OblivionRemastered/_work/character-saver-kuips/design/flow-map.html). The private UE4SS mods folder contains KrinikOblivionCharacterSaver/Presets. Player JSON files stay outside the catalog.
+
+The current private Full branch is [Arcana 113](../OblivionRemastered/plans/113_rings_and_magic.md), built by adding `--balance --settlements --arcana` to the review command. Use the paired Arcana and EndArcana modes of testcases/tools/komp040_plan96_preview.ps1. [Game checks](testcases/reports/2026-12-14_komp040_arcana113.md) and [experience measurement](testcases/reports/2026-12-14_komp040_magic114.md).

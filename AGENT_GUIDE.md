@@ -1001,7 +1001,7 @@ is raised or the reason is written (I42: questions to the owner are priority num
 **Before showing each decision, read it as the owner.** The heading must say what is at stake. Explain how it works now and
 what the owner will experience under each choice, including leaving it unchanged. Keep one example throughout. Use the owner's
 words. Apply the read-back test in `.kaif/INTERACTIVE_CONTOUR_SPEC.md` §1 and `/interview` step 3a. Keep the technical check
-in the plan unless it affects the choice. [OWNER] 2026-12-14 15:14–15:15 +03:00 · interview 054 revision 2 request.
+in the plan unless it affects the choice. [OWNER] 2026-12-14 15:14–15:15 +03:00 · interview #054 revision 2 request, verbatim in commit 5b74cb40.
 
 **The agent's confusion is a sign to search, never to refuse.** An owner's proposal that seems to contradict a model, a rule or a test the agent
 holds is a proposal NOT YET UNDERSTOOD — never a wrong one. The order is the owner's, and search
