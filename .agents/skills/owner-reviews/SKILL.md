@@ -31,6 +31,11 @@ call, and the faces and flags of the shipped generator (`.kaif/tools/contour/`, 
 shipped generator; do not build a contour** (`node .kaif/tools/contour/review.mjs <doc>`) — a project that still runs its own checks it against that
 page before every opening. The 48 invariants below remain the long-form canon behind the page.
 
+Before showing an interview, apply the decision card test in `.kaif/INTERACTIVE_CONTOUR_SPEC.md` §1 to the rendered text.
+Can the owner tell what they are deciding, what happens today and what each answer changes for them?
+Use one familiar example throughout. Keep technical checks in the plan unless they affect the decision.
+A successful `--check` verifies form. Read the choices for meaning separately.
+
 ## Build order (field-corrected: "ours was worse")
 
 1. **The place-of-questions guard** — depends on nothing, pays immediately, shows the real scale.

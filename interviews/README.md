@@ -4,8 +4,9 @@ Interviews the agent holds with the human to close decisions that are **not** th
 on its own: UI/UX, serious technical forks, brand/vision/priorities. Closed A/B/C/D questions with
 the recommendation first; the human answers **right in the document**. One `interview_NNN_<topic>.md` each.
 
-**For the owner:** if the agent opened an interview, it is waiting for **you**. Fill in the "**Answer:**" fields right in
-the document (pick A/B/C or write your own in D). Your fateful decisions are recorded and kept here.
+The owner answers on the interactive page. The contour records the answers in the interview.
+Before opening the page, apply the [decision card test](../.kaif/INTERACTIVE_CONTOUR_SPEC.md#what-a-decision-card-must-explain).
+Each card must explain the choice, the current experience and the consequences of each option in plain language.
 
 **For the AI agent:** open an interview only for real owner-level forks (the `/interview` skill).
 Options are **A/B/C/D**: **A** is always distilled through `PHILOSOPHY.md` (simpler/more effective) and marked

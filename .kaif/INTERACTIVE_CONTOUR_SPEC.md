@@ -14,7 +14,22 @@ This page has a BUDGET (120 lines, judged by the origin's suite s22): a new arti
   - a list item per option: `- **A)**` · `- **A:**` · `- **A.**` · `- **A (note):**` · a bold letter alone `- **A** — …`; a letter the parse does not read — a list item or a paragraph `**C.** …` — is NAMED by the door (`letters authored N, recognised M`, exit 3), never dropped
 - A question with NO options is legal only when it DECLARES a free field (a `D) your own answer` option, or the marker
   `<!-- questions-guard:no-scenario <reason> -->` for a naming/taste question). Paragraph headings like `**A. …**` are NOT options — the #51 defect.
-- Every question and every option is a four-line scenario (Situation · Action · Result · Check) in the owner's language; the technical note stands UNDER the scenario, never instead of it.
+
+### What a decision card must explain
+
+Use plain words the owner uses. Read each card on its own before opening the page.
+
+1. **What are we deciding?** Name the choice in the heading, including the release or user it affects when relevant.
+2. **How does it work today?** Describe the current experience that gives rise to the choice. Name what is missing or uncertain. Distinguish a proposal from a tested feature.
+3. **What happens if I choose this?** Use the same concrete action or example for each option. Show the outcome if nothing changes and the consequence of each alternative, including a real cost or limitation when it matters. For a group of changes, pair each one with its effect. Give the owner a way to specify a subset.
+
+Situation, action, result and check guide the author. State a shared situation and action once. Put each result beside its choice. Keep verification details in the work plan unless they affect the decision.
+
+**Read-back test.** Hide the option letters, recommendation and internal references. Can a reader explain the decision, the current behaviour and how each choice changes it? Rewrite any card that fails. A form check cannot establish this.
+
+Example. “Should the release add two more ring slots? Today the hero can wear two rings. With the change, four rings can stay equipped at once. If we defer it, the limit stays at two for this release.” An unrelated feature, “choose the scope”, a task list and “check both versions” fail the test even when all four labels are present.
+
+Source [OWNER] 2026-12-14 15:14–15:15 +03:00 · KUMM interview 054, revision 2 request.
 
 ## 2. Pre-flight — runs before any page opens (exit 3 = refuse to open)
 

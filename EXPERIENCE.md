@@ -53,7 +53,7 @@
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -93,6 +93,16 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0667 · 2026-12-14 · ❌→✅ · #kaif #interview #komp
+class: missing-decision-outcomes
+**Context:** Interview 054 passed the form check with an unrelated situation and a list of changes as the result.
+**Tried / did:** Compared current and proposed effects on the same examples. Verified the blessing values in both Full plugin orders and the proposed mod.
+**Result:** Revision 2 rendered seven cards, 27 options and two comparison tables. The owner decides the scope.
+**Lesson:** A reader needs the choice, the current experience and the consequences of each answer. [KAIF #237](bugs/KAIF/42_interview_decision_outcomes.md).
+**Repro:** Read one rendered card without the recommendation. State what happens to the player today and after each choice.
+**Trigger:** Before opening an interview, apply the decision card test in the contour specification.
+none-cheap: Form checks cannot establish whether an example is relevant to the choice.
 
 ### EXP-0666 · 2026-12-14 · ❌→✅ · #oblivion #komp #packaging #portrait
 class: claim-before-evidence

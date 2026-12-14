@@ -71,6 +71,8 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 
 ## ❓ Awaiting human review (interviews / homework)
 
+- [Full 0.4.0 release scope](interviews/interview_054_komp_040_scope.md) · 2026-12-14 15:13 +03:00. Seven choices on timing, balance and save support. Record answers in the existing pack plans. Publication remains separate.
+
 > Decisions the agent must not make alone (brand/UX/architecture), or actions only the human can do
 > (test on real hardware, external accounts). Filed in `interviews/` and `homeworks/`.
 
@@ -84,6 +86,8 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 ---
 
 ## Where to continue next session
+
+**2026-12-14 15:04 +03:00 · local catalogue comparison only.** The installed Full RU receipt and the catalogue entry in `../OblivionRemastered/releases/0.4.0/release_v0.4.0/manifest.json` both identify 5aa37f57 (647 RU / 619 EN). Private `_work/review106` identifies 4095511b (740 RU / 704 EN). Both Full orders add 27 plugin entries. Both Fixed catalogues retain identical file paths and digests. The old manifest cannot distribute the review build. No scope or publication decision.
 
 **2026-12-14 · first check the installed game.** Game closed. The gate stand had to finish closing the game process after Quit. Its temporary plugin and plugin-list amendment are removed. Saves and settings matched the before snapshot and all 647 approved Full RU files matched the receipt. Keep the private bundle out of the campaign. Do not mix the separate repos KUMM, OblivionRemastered and its github checkout. No release, upload or push of private 0.4.0 content.
 
@@ -133,6 +137,8 @@ The handovers and states of the chats 2026-12-11 19:42–21:42 moved verbatim to
   put the version into the file name (Bosses My New Besties, 02.10). A bug of the engine itself; the fix plan and the case are in the document.
 
 ## KAIF — feedback and tickets
+
+- [KAIF #237](https://github.com/MikalaiKryvusha/KAIF/issues/237) · [Local guidance](.kaif/INTERACTIVE_CONTOUR_SPEC.md#what-a-decision-card-must-explain). Interview 054 revision 2 uses the current behaviour and the outcome of each option. Reconcile the guide and skill copies when upstream ships the change.
 
 KAIF 2.11 stable installed from `v2.11` on 2026-12-10. See the [field update report](reports/KAIF_UPDATES/KUMM_KAIF_2.11_UPDATE_REPORT.md).
 Claude closure stays with the KUMM budget hook. KAIF measures context and stops the Claude refresh timer after the first observed 75%. Codex retains the two outstanding KOMP face scripts in its testing ledger.

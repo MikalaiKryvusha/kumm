@@ -3,3 +3,13 @@
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Under discussion. 13/23 spells shared with UORP, preserve UORP FULL and SPIT while taking effect changes if approved. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/4428?tab=posts). Comment coverage is partial, no complete transcript.
 
 [Private original description](../../.work/npcmanager/blessings_4428.md). See the archive for the complete text.
+
+2026-12-14 15:19 +03:00 · Interview 054 Q6. Read SPEL effects in the private review106 Full RU and EN load orders and compared them to the proposed archive. Both languages agree. Magnitude and seconds for the selected effects follow. These are record values. No timing run in the game.
+
+| Record and effect | Current Full | Blessings Rework |
+|---|---|---|
+| ShrineTiberSeptimStrength, fortify attribute | 10 for 600 s | 25 for 1800 s |
+| AyleidPower, fortify magicka | 50 for 300 s | 100 for 1800 s |
+| DoomstoneAetherius, fortify magicka | 50 for 120 s | 100 for 300 s |
+
+The well also restores 400 magicka immediately in Full and 1000 in the source mod. A duration-only option keeps the instantaneous effect intact. Check effects by type, since some source spells change their type as well.

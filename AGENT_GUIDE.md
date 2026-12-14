@@ -996,14 +996,12 @@ unanswered interviews"). The optional interactive contour on top (HTML render of
 `/owner-reviews`; an answer's force never depends on the transport (equivalence rule in `/interview`: HTML = md = chat). The contour
 records not only that a question EXISTS and was ANSWERED but that it was SHOWN — when and by which transport (`/owner-reviews` I40) —
 and the queue command has an EXIT CONDITION: a waiting document the owner has never seen stops the ritual (`/resume` step 1b) until it
-is raised or the reason is written (I42: questions to the owner are priority number ONE). **And every question and every answer option
-is a SCENARIO of what the owner will see** — Situation · Action · Result · Check in the customer's language, the technical explanation
-UNDER it and never instead of it (`/interview` step 3a); a live question without the four lines is a guard finding, the declared
-exception is a marker with a reason on the line (a name — the taste class). **And the voice of the conversation is the customer's
-language, never the agent's vocabulary**: in option labels and in the Situation · Action · Result lines every named thing is what the
-owner will see after it; epic codes, plan addresses, tool names, flags and canon terms live only in the Check line and in the
-technical note under the scenario (`/interview` step 3a; the origin guards the class with axis G8 of the same questions guard, the
-declared exception — `<!-- questions-guard:vocabulary-ok <reason> -->`).
+is raised or the reason is written (I42: questions to the owner are priority number ONE).
+
+**Before showing each decision, read it as the owner.** The heading must say what is at stake. Explain how it works now and
+what the owner will experience under each choice, including leaving it unchanged. Keep one example throughout. Use the owner's
+words. Apply the read-back test in `.kaif/INTERACTIVE_CONTOUR_SPEC.md` §1 and `/interview` step 3a. Keep the technical check
+in the plan unless it affects the choice. [OWNER] 2026-12-14 15:14–15:15 +03:00 · interview 054 revision 2 request.
 
 **The agent's confusion is a sign to search, never to refuse.** An owner's proposal that seems to contradict a model, a rule or a test the agent
 holds is a proposal NOT YET UNDERSTOOD — never a wrong one. The order is the owner's, and search

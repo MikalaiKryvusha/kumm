@@ -54,15 +54,17 @@ If it shapes brand/architecture/UX for the long term — interview.
 
   ## QUESTIONS
 
-  ### Q1. <question>
+  ### Q1. <what the owner decides>
+
+  <how it works today, with the relevant limitation and one familiar example>
 
   **Answer target:** <the document/section that waits on this answer — e.g. `plans/24 §B8` — written TOGETHER with the question>
 
   **Origin:** <the question's extended meta, written for the owner facing the card without your context: where the question came from and what problem it decides · who formulated it and when · which documents, tasks and epics it feeds or blocks (the owner's field ask, 2026-08-07: options without this context earn "I don't know what we are deciding here")>
 
-  - **A) (recommended)** <the option distilled through PHILOSOPHY.md — simplest/most effective — + why>
-  - **B)** <option>
-  - **C)** <option>
+  - **A) (recommended)** <what the owner gets in that example and why you recommend it>
+  - **B)** <how the same example turns out under the alternative>
+  - **C)** <another distinct outcome if relevant>
   - **D) your own answer** — <the owner writes their own here>
 
   **Answer:**
@@ -106,36 +108,32 @@ If it shapes brand/architecture/UX for the long term — interview.
 - Don't ask what's already decided in `plans/`/`MASTER_PLAN.md` or past interviews — and this one is not
   kept by resolve: it is **step 3d**, a command whose result is written under the question.
 
-### Step 3a. Every question and every option — a scenario of what the owner will see, the formula after
+### Step 3a. Explain the decision in the owner's language
 
-The rule is one line: every question and every option opens with a four-line scenario with
-concrete values (`REQUIREMENTS_FRAMEWORK.md` → "The scenario form": Situation · Action · Result ·
-Check) in the CUSTOMER's language — what the owner will see on the screen, in the file, in the chat — and only
-then the technical explanation (vector or scalar, flag, command, schema): the formula explains WHY
-it comes out so; a scenario without the formula is still a question the owner can answer, a formula
-without the scenario is not (the origin's owner returned two such questions with "I don't understand
-the problem — as a customer", decision #98). This holds for the mechanic a question explains AND for
-each answer option: an option is a scenario of the world after that choice, not a label. The values
-in the scenario come from the canon or from a run, never invented (the three doors,
-`PHILOSOPHY.md`); the owner answers in the same language — the owner's scenario may leave the Check
-line empty, and filling it is the agent's work. An option, written this way:
+Apply the decision card test in `.kaif/INTERACTIVE_CONTOUR_SPEC.md` §1. Write a heading that names the decision.
+Show how the same action works today and what the person will see if each choice is adopted. Use a simple example
+with verified numbers where possible. Label planned behaviour and uncertainty honestly. State the cost of waiting
+or of leaving something out when it affects the choice.
 
-```
-- **A) Close the proofreading page with "Done" and no remarks**
-  - Situation. The agent brought you a page to proofread; you read it and have nothing to add.
-  - Action. You click "Done" with every field left empty.
-  - Result. You see the page close — nobody shows you this page again, and no question to you.
-  - Check. The agent's console prints `Outcome: proofread recorded (<doc>, no remarks, by …)`.
-```
+Use Situation, Action, Result and Check to prepare the example. The situation explains why this question arises now.
+The action is what the person does in the product. Each option gives the result of that action. Put the check in
+the plan unless it changes the choice. Avoid repeating four labels and the same setup under every option.
+
+Example for a player who already wears two rings and wants to equip another pair.
+
+- **Should the next release let the hero wear four rings?** Today only two can stay equipped.
+- **A)** Add two slots for this release. All four rings can stay equipped together.
+- **B)** Defer the extra slots. The hero can still wear only two rings in this release.
+
+Read the rendered card without the recommendation or links. If a reader cannot tell what changes for them,
+rewrite it even when the form check passes. A feature list alone leaves the consequences unexplained.
 
 **A COMPARISON, a sequence in time or a fork of outcomes — the picture first** (2.8, origin issue #104): when the question hinges on
 design vs build, before vs after, or a race with several outcomes, build the explanation page first (`cp .kaif/_explain-page-template.html
 <dir>/<name>.html`; AGENT_GUIDE.md → "Showing is an action") and open it; the scenario is its caption, the question names the page.
 
-Where the project runs a questions guard, a live question whose body carries none of the four lines
-is a finding (the origin: `questions-guard`, axis G6); the declared exception is a marker with a
-reason on the line — `<!-- questions-guard:no-scenario <reason> -->` — legal only for a question
-with no behaviour to show (a name, the taste class).
+If the project checks scenario fields mechanically, preserve its required format and fill the fields with this same example.
+Use a naming or taste exception only for a choice with no behaviour to demonstrate.
 
 **The voice of the conversation is the customer's language, never the agent's vocabulary** (the
 origin owner's word, 2026-09-06, decision #106, rendered from Russian: "this is the voice of

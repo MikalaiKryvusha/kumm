@@ -120,6 +120,11 @@ the test.
   puts Scale · Meter · Target here>
 ```
 
+For an owner decision, apply the scenario to each choice using the same starting point and action.
+Explain what the decision affects, how it works now and what the person will see under each alternative.
+Use plain language on the card. Keep the acceptance check with the implementation work.
+See `.kaif/INTERACTIVE_CONTOUR_SPEC.md` §1 for the read-back test.
+
 The first three lines are Given / When / Then of classic BDD one to one; the fourth is what the
 agent era adds to BDD: without a machine signal, "done" stays the agent's word. EARS maps onto it
 — WHILE / WHEN → Situation / Action, "the system shall …" → Result — so EARS remains the form of a
