@@ -1,0 +1,655 @@
+{
+  "source": "788059808cc7a21da239909d2ec5793ae600fadbee2df75721dd95f36bc3c05f",
+  "target": "1ff688af51f6757cbba8549b2205aa2e85c04e6cb6a7715555c338eeea4de7df",
+  "game": {
+    "gameBuild": "237883",
+    "gameVersion": "1.512.105.0",
+    "executableSha256": "bb14a12bc70888904c026126efa143b97411f064e04577157a13c12e4110b8a0"
+  },
+  "profiles": [
+    {
+      "profile": "fixed",
+      "language": "en",
+      "verdict": "unknown",
+      "sourceFiles": 45,
+      "destinationFiles": 45,
+      "addedFiles": 0,
+      "removedFiles": [],
+      "modifiedFiles": [
+        "OblivionRemastered/Binaries/Win64/OblivionPerfFix.ini",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionManager/Feedback/KrinikOblivionFeedback.exe",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionManager/Scripts/main.lua",
+        "OblivionRemastered/Binaries/Win64/version.dll"
+      ],
+      "sourcePlugins": 16,
+      "destinationPlugins": 16,
+      "addedPlugins": [],
+      "removedPlugins": [],
+      "changedPositions": [],
+      "sameRelativeOrder": true
+    },
+    {
+      "profile": "fixed",
+      "language": "ru",
+      "verdict": "unknown",
+      "sourceFiles": 61,
+      "destinationFiles": 61,
+      "addedFiles": 0,
+      "removedFiles": [],
+      "modifiedFiles": [
+        "OblivionRemastered/Binaries/Win64/OblivionPerfFix.ini",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionManager/Feedback/KrinikOblivionFeedback.exe",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionManager/Scripts/main.lua",
+        "OblivionRemastered/Binaries/Win64/version.dll"
+      ],
+      "sourcePlugins": 18,
+      "destinationPlugins": 18,
+      "addedPlugins": [],
+      "removedPlugins": [],
+      "changedPositions": [],
+      "sameRelativeOrder": true
+    },
+    {
+      "profile": "full",
+      "language": "en",
+      "verdict": "unknown",
+      "sourceFiles": 563,
+      "destinationFiles": 732,
+      "addedFiles": 169,
+      "removedFiles": [],
+      "modifiedFiles": [
+        "OblivionRemastered/Binaries/Win64/OblivionPerfFix.ini",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionManager/Feedback/KrinikOblivionFeedback.exe",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionManager/Scripts/main.lua",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/RabbitsRealLightsAndLandscapes/scripts/main.lua",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/mods.txt",
+        "OblivionRemastered/Binaries/Win64/version.dll",
+        "OblivionRemastered/Content/Dev/ObvData/Data/Plugins.txt",
+        "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas",
+        "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc",
+        "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak"
+      ],
+      "sourcePlugins": 55,
+      "destinationPlugins": 109,
+      "addedPlugins": [
+        "WithersLodge.esp",
+        "ULPCityIsle.esp",
+        "quaintinns.esp",
+        "CountyGates.esp",
+        "Lanterns of Cyrodiil.esp",
+        "BetterCyrodiilTravel.esp",
+        "ArenaInfinitum.esp",
+        "FightersGuildInfinitum.esp",
+        "DarkBrotherhoodInfinitum.esp",
+        "ThievesGuildInfinitum.esp",
+        "MagesGuildInfinitum.esp",
+        "CountyBounties.esp",
+        "MagesGuildRadiantNecroQuests.esp",
+        "KOTNInfinitum.esp",
+        "KnightsOfNineRadiantDungeonQuests.esp",
+        "Basic Bounty System.esp",
+        "LittleLocations.esp",
+        "SutchRuins.esp",
+        "NoMoreEffectOutlines.esp",
+        "AlchemyOverhaul.esp",
+        "KrinikQuestCompatibility.esp",
+        "ORWOUnleveled.esp",
+        "ORWO - Ghosts and Spirits.esp",
+        "Dangerous Waters.esp",
+        "NotSoDeadlyTrapMult.esp",
+        "CampFireDmg.esp",
+        "ValuableClothingAndJewelry.esp",
+        "KrinikWorldCompatibility.esp",
+        "LI_EmpireHeart.esp",
+        "LI_EmpireHeart_Lumiere_Patch.esp",
+        "LI_EmpireHeart_RabbitsIC_Patch.esp",
+        "MaxOblivionGates.esp",
+        "Patch-UORP-MaxOblivionGates-Standalone.esp",
+        "KrinikRandomGateCooldown.esp",
+        "KrinikOblivionNPCManagerAnimals.esp",
+        "KrinikOblivionNPCManager.esp",
+        "Responsive Combat AI.esp",
+        "No Starting Map Markers.esp",
+        "KrinikMapQuest.esp",
+        "EnhancedGoblinWarFreq.esp",
+        "KrinikLootCompatibility.esp",
+        "KrinikOblivionLevelingSystem.esp",
+        "BlessingsRework.esp",
+        "UnlimitedShopInvestmentsUORP.esp",
+        "aTruethief.esp",
+        "HouseBasements.esp",
+        "ClutteredBruma.esp",
+        "pellsgatemonkey.esp",
+        "quaintwayshrines.esp",
+        "OuterSuburbs_AIO.esp",
+        "Miauras Elven Gardens.esp",
+        "Sheep.esp",
+        "Frostcrag Spire home access only after mages guild questline.esp",
+        "UnlimitedRingsRedux.esp"
+      ],
+      "removedPlugins": [],
+      "changedPositions": [
+        {
+          "plugin": "Unofficial Oblivion Remastered Patch.esp",
+          "oldIndex": 13,
+          "newIndex": 30
+        },
+        {
+          "plugin": "Unofficial Oblivion Remastered Patch - Deluxe.esp",
+          "oldIndex": 14,
+          "newIndex": 31
+        },
+        {
+          "plugin": "SimpleUncappedSkills.esp",
+          "oldIndex": 15,
+          "newIndex": 32
+        },
+        {
+          "plugin": "Patch_UORP_SimpleUncappedSkills.esp",
+          "oldIndex": 16,
+          "newIndex": 33
+        },
+        {
+          "plugin": "SimpleUncappedAttributes.esp",
+          "oldIndex": 17,
+          "newIndex": 34
+        },
+        {
+          "plugin": "Lumiere.esp",
+          "oldIndex": 18,
+          "newIndex": 38
+        },
+        {
+          "plugin": "RealLightsImperialCity.esp",
+          "oldIndex": 19,
+          "newIndex": 39
+        },
+        {
+          "plugin": "RRL - Cheydinhal.esp",
+          "oldIndex": 20,
+          "newIndex": 40
+        },
+        {
+          "plugin": "RRL - Bruma.esp",
+          "oldIndex": 21,
+          "newIndex": 41
+        },
+        {
+          "plugin": "RRL - Skingrad.esp",
+          "oldIndex": 22,
+          "newIndex": 42
+        },
+        {
+          "plugin": "RRL - Wawnet Inn.esp",
+          "oldIndex": 23,
+          "newIndex": 43
+        },
+        {
+          "plugin": "RRL - WestWealdInn.esp",
+          "oldIndex": 24,
+          "newIndex": 44
+        },
+        {
+          "plugin": "Traveling Npcs Carry Torches.esp",
+          "oldIndex": 25,
+          "newIndex": 45
+        },
+        {
+          "plugin": "AdditionalMapMarkers.esp",
+          "oldIndex": 26,
+          "newIndex": 46
+        },
+        {
+          "plugin": "AdditionalMapMarkersOverhaul.esp",
+          "oldIndex": 27,
+          "newIndex": 47
+        },
+        {
+          "plugin": "Horse Whistle.esp",
+          "oldIndex": 28,
+          "newIndex": 48
+        },
+        {
+          "plugin": "RespawningNirnroot.esp",
+          "oldIndex": 29,
+          "newIndex": 49
+        },
+        {
+          "plugin": "RespawningOreAmberAndClamDeposits.esp",
+          "oldIndex": 30,
+          "newIndex": 50
+        },
+        {
+          "plugin": "RespawningVarlaAndWelkyndStones.esp",
+          "oldIndex": 31,
+          "newIndex": 51
+        },
+        {
+          "plugin": "RobesUnlocker.esp",
+          "oldIndex": 32,
+          "newIndex": 52
+        },
+        {
+          "plugin": "EnemysWeaponStaysOnCorpse.esp",
+          "oldIndex": 33,
+          "newIndex": 53
+        },
+        {
+          "plugin": "Actor limit and corpse fix.esp",
+          "oldIndex": 34,
+          "newIndex": 54
+        },
+        {
+          "plugin": "Quest NPCs Run.esp",
+          "oldIndex": 35,
+          "newIndex": 55
+        },
+        {
+          "plugin": "No Annoying Messages.esp",
+          "oldIndex": 36,
+          "newIndex": 56
+        },
+        {
+          "plugin": "AdjustedTimescale_10.esp",
+          "oldIndex": 37,
+          "newIndex": 57
+        },
+        {
+          "plugin": "AutoUpgradeRewardsOnLevel.esp",
+          "oldIndex": 38,
+          "newIndex": 58
+        },
+        {
+          "plugin": "MagicSkillLevelingFixed.esp",
+          "oldIndex": 39,
+          "newIndex": 59
+        },
+        {
+          "plugin": "Skill Leveling Curvature Increased.esp",
+          "oldIndex": 40,
+          "newIndex": 60
+        },
+        {
+          "plugin": "SSTClimatesRevised.esp",
+          "oldIndex": 41,
+          "newIndex": 61
+        },
+        {
+          "plugin": "Leveled Creature Diversity.esp",
+          "oldIndex": 42,
+          "newIndex": 62
+        },
+        {
+          "plugin": "Leveled Item Diversity.esp",
+          "oldIndex": 43,
+          "newIndex": 63
+        },
+        {
+          "plugin": "Difficulty Slider Fixed.esp",
+          "oldIndex": 44,
+          "newIndex": 64
+        },
+        {
+          "plugin": "ValuableClutter.esp",
+          "oldIndex": 45,
+          "newIndex": 65
+        },
+        {
+          "plugin": "KOMP_ValuableClutter_UORP.esp",
+          "oldIndex": 46,
+          "newIndex": 66
+        },
+        {
+          "plugin": "BetterEnchanting.esp",
+          "oldIndex": 47,
+          "newIndex": 67
+        },
+        {
+          "plugin": "Improved Alchemy 4X.esp",
+          "oldIndex": 48,
+          "newIndex": 68
+        },
+        {
+          "plugin": "Shades_Repair_Armorer_Tweaks_5.esp",
+          "oldIndex": 49,
+          "newIndex": 69
+        },
+        {
+          "plugin": "ArmorSkillsx2.esp",
+          "oldIndex": 50,
+          "newIndex": 70
+        },
+        {
+          "plugin": "block_experience_2x.esp",
+          "oldIndex": 51,
+          "newIndex": 71
+        },
+        {
+          "plugin": "sneak_experience_2x.esp",
+          "oldIndex": 52,
+          "newIndex": 72
+        },
+        {
+          "plugin": "Bashed Patch, 0.esp",
+          "oldIndex": 53,
+          "newIndex": 73
+        },
+        {
+          "plugin": "KOMP_ChargeX2.esp",
+          "oldIndex": 54,
+          "newIndex": 74
+        }
+      ],
+      "sameRelativeOrder": true
+    },
+    {
+      "profile": "full",
+      "language": "ru",
+      "verdict": "unknown",
+      "sourceFiles": 579,
+      "destinationFiles": 768,
+      "addedFiles": 189,
+      "removedFiles": [],
+      "modifiedFiles": [
+        "OblivionRemastered/Binaries/Win64/OblivionPerfFix.ini",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionManager/Feedback/KrinikOblivionFeedback.exe",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionManager/Scripts/main.lua",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/RabbitsRealLightsAndLandscapes/scripts/main.lua",
+        "OblivionRemastered/Binaries/Win64/ue4ss/Mods/mods.txt",
+        "OblivionRemastered/Binaries/Win64/version.dll",
+        "OblivionRemastered/Content/Dev/ObvData/Data/Plugins.txt",
+        "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas",
+        "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc",
+        "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak"
+      ],
+      "sourcePlugins": 58,
+      "destinationPlugins": 113,
+      "addedPlugins": [
+        "WithersLodge.esp",
+        "ULPCityIsle.esp",
+        "quaintinns.esp",
+        "CountyGates.esp",
+        "Lanterns of Cyrodiil.esp",
+        "BetterCyrodiilTravel.esp",
+        "ArenaInfinitum.esp",
+        "FightersGuildInfinitum.esp",
+        "DarkBrotherhoodInfinitum.esp",
+        "ThievesGuildInfinitum.esp",
+        "MagesGuildInfinitum.esp",
+        "CountyBounties.esp",
+        "MagesGuildRadiantNecroQuests.esp",
+        "KOTNInfinitum.esp",
+        "KnightsOfNineRadiantDungeonQuests.esp",
+        "Basic Bounty System.esp",
+        "LittleLocations.esp",
+        "LittleLocationsRU.esp",
+        "SutchRuins.esp",
+        "NoMoreEffectOutlines.esp",
+        "AlchemyOverhaul.esp",
+        "KrinikQuestCompatibility.esp",
+        "ORWOUnleveled.esp",
+        "ORWO - Ghosts and Spirits.esp",
+        "Dangerous Waters.esp",
+        "NotSoDeadlyTrapMult.esp",
+        "CampFireDmg.esp",
+        "ValuableClothingAndJewelry.esp",
+        "KrinikWorldCompatibility.esp",
+        "LI_EmpireHeart.esp",
+        "LI_EmpireHeart_Lumiere_Patch.esp",
+        "LI_EmpireHeart_RabbitsIC_Patch.esp",
+        "MaxOblivionGates.esp",
+        "Patch-UORP-MaxOblivionGates-Standalone.esp",
+        "KrinikRandomGateCooldown.esp",
+        "KrinikOblivionNPCManagerAnimals.esp",
+        "KrinikOblivionNPCManager.esp",
+        "Responsive Combat AI.esp",
+        "No Starting Map Markers.esp",
+        "KrinikMapQuest.esp",
+        "EnhancedGoblinWarFreq.esp",
+        "KrinikLootCompatibility.esp",
+        "KrinikOblivionLevelingSystem.esp",
+        "BlessingsRework.esp",
+        "UnlimitedShopInvestmentsUORP.esp",
+        "aTruethief.esp",
+        "HouseBasements.esp",
+        "ClutteredBruma.esp",
+        "pellsgatemonkey.esp",
+        "quaintwayshrines.esp",
+        "OuterSuburbs_AIO.esp",
+        "Miauras Elven Gardens.esp",
+        "Sheep.esp",
+        "Frostcrag Spire home access only after mages guild questline.esp",
+        "UnlimitedRingsRedux.esp"
+      ],
+      "removedPlugins": [],
+      "changedPositions": [
+        {
+          "plugin": "Unofficial Oblivion Remastered Patch.esp",
+          "oldIndex": 13,
+          "newIndex": 31
+        },
+        {
+          "plugin": "Unofficial Oblivion Remastered Patch - Deluxe.esp",
+          "oldIndex": 14,
+          "newIndex": 32
+        },
+        {
+          "plugin": "Unofficial Oblivion Remastered Patch - RU.esp",
+          "oldIndex": 15,
+          "newIndex": 33
+        },
+        {
+          "plugin": "AllOriginalVoices.esp",
+          "oldIndex": 16,
+          "newIndex": 34
+        },
+        {
+          "plugin": "SimpleUncappedSkills.esp",
+          "oldIndex": 17,
+          "newIndex": 35
+        },
+        {
+          "plugin": "Patch_UORP_SimpleUncappedSkills.esp",
+          "oldIndex": 18,
+          "newIndex": 36
+        },
+        {
+          "plugin": "SimpleUncappedAttributes.esp",
+          "oldIndex": 19,
+          "newIndex": 37
+        },
+        {
+          "plugin": "Lumiere.esp",
+          "oldIndex": 20,
+          "newIndex": 41
+        },
+        {
+          "plugin": "RealLightsImperialCity.esp",
+          "oldIndex": 21,
+          "newIndex": 42
+        },
+        {
+          "plugin": "RRL - Cheydinhal.esp",
+          "oldIndex": 22,
+          "newIndex": 43
+        },
+        {
+          "plugin": "RRL - Bruma.esp",
+          "oldIndex": 23,
+          "newIndex": 44
+        },
+        {
+          "plugin": "RRL - Skingrad.esp",
+          "oldIndex": 24,
+          "newIndex": 45
+        },
+        {
+          "plugin": "RRL - Wawnet Inn.esp",
+          "oldIndex": 25,
+          "newIndex": 46
+        },
+        {
+          "plugin": "RRL - WestWealdInn.esp",
+          "oldIndex": 26,
+          "newIndex": 47
+        },
+        {
+          "plugin": "Traveling Npcs Carry Torches.esp",
+          "oldIndex": 27,
+          "newIndex": 48
+        },
+        {
+          "plugin": "AdditionalMapMarkers.esp",
+          "oldIndex": 28,
+          "newIndex": 49
+        },
+        {
+          "plugin": "AdditionalMapMarkersOverhaul.esp",
+          "oldIndex": 29,
+          "newIndex": 50
+        },
+        {
+          "plugin": "Horse Whistle.esp",
+          "oldIndex": 30,
+          "newIndex": 51
+        },
+        {
+          "plugin": "Horse Whistle - RU.esp",
+          "oldIndex": 31,
+          "newIndex": 52
+        },
+        {
+          "plugin": "RespawningNirnroot.esp",
+          "oldIndex": 32,
+          "newIndex": 53
+        },
+        {
+          "plugin": "RespawningOreAmberAndClamDeposits.esp",
+          "oldIndex": 33,
+          "newIndex": 54
+        },
+        {
+          "plugin": "RespawningVarlaAndWelkyndStones.esp",
+          "oldIndex": 34,
+          "newIndex": 55
+        },
+        {
+          "plugin": "RobesUnlocker.esp",
+          "oldIndex": 35,
+          "newIndex": 56
+        },
+        {
+          "plugin": "EnemysWeaponStaysOnCorpse.esp",
+          "oldIndex": 36,
+          "newIndex": 57
+        },
+        {
+          "plugin": "Actor limit and corpse fix.esp",
+          "oldIndex": 37,
+          "newIndex": 58
+        },
+        {
+          "plugin": "Quest NPCs Run.esp",
+          "oldIndex": 38,
+          "newIndex": 59
+        },
+        {
+          "plugin": "No Annoying Messages.esp",
+          "oldIndex": 39,
+          "newIndex": 60
+        },
+        {
+          "plugin": "AdjustedTimescale_10.esp",
+          "oldIndex": 40,
+          "newIndex": 61
+        },
+        {
+          "plugin": "AutoUpgradeRewardsOnLevel.esp",
+          "oldIndex": 41,
+          "newIndex": 62
+        },
+        {
+          "plugin": "MagicSkillLevelingFixed.esp",
+          "oldIndex": 42,
+          "newIndex": 63
+        },
+        {
+          "plugin": "Skill Leveling Curvature Increased.esp",
+          "oldIndex": 43,
+          "newIndex": 64
+        },
+        {
+          "plugin": "SSTClimatesRevised.esp",
+          "oldIndex": 44,
+          "newIndex": 65
+        },
+        {
+          "plugin": "Leveled Creature Diversity.esp",
+          "oldIndex": 45,
+          "newIndex": 66
+        },
+        {
+          "plugin": "Leveled Item Diversity.esp",
+          "oldIndex": 46,
+          "newIndex": 67
+        },
+        {
+          "plugin": "Difficulty Slider Fixed.esp",
+          "oldIndex": 47,
+          "newIndex": 68
+        },
+        {
+          "plugin": "ValuableClutter.esp",
+          "oldIndex": 48,
+          "newIndex": 69
+        },
+        {
+          "plugin": "KOMP_ValuableClutter_UORP.esp",
+          "oldIndex": 49,
+          "newIndex": 70
+        },
+        {
+          "plugin": "BetterEnchanting.esp",
+          "oldIndex": 50,
+          "newIndex": 71
+        },
+        {
+          "plugin": "Improved Alchemy 4X.esp",
+          "oldIndex": 51,
+          "newIndex": 72
+        },
+        {
+          "plugin": "Shades_Repair_Armorer_Tweaks_5.esp",
+          "oldIndex": 52,
+          "newIndex": 73
+        },
+        {
+          "plugin": "ArmorSkillsx2.esp",
+          "oldIndex": 53,
+          "newIndex": 74
+        },
+        {
+          "plugin": "block_experience_2x.esp",
+          "oldIndex": 54,
+          "newIndex": 75
+        },
+        {
+          "plugin": "sneak_experience_2x.esp",
+          "oldIndex": 55,
+          "newIndex": 76
+        },
+        {
+          "plugin": "Bashed Patch, 0.esp",
+          "oldIndex": 56,
+          "newIndex": 77
+        },
+        {
+          "plugin": "KOMP_ChargeX2.esp",
+          "oldIndex": 57,
+          "newIndex": 78
+        }
+      ],
+      "sameRelativeOrder": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Windows PowerShell, private stand. This script never passes the real game path to Apply.
 param([string]$Game="D:/Games/Oblivion/Oblivion_Remastered",
-      [ValidateSet('plan96','balance111')][string]$Trial='plan96')
+      [ValidateSet('plan96','balance111','inventory116')][string]$Trial='plan96')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $p=(Resolve-Path "$root/../OblivionRemastered").Path
@@ -30,7 +30,12 @@ foreach($rel in @($expected.Keys)+@("OblivionRemastered.exe","OblivionRemastered
  if($expected[$rel] -and (Get-FileHash -LiteralPath $dst).Hash -ne $expected[$rel]){throw $rel}
 }
 Write-Output "stand $g"
-foreach($step in @('old fixed en','new fixed en','new full en','new full ru','new fixed ru','new clean ru')){
+$steps=@('old fixed en','new fixed en','new full en','new full ru','new fixed ru','new clean ru')
+if($Trial -eq 'inventory116'){
+ $steps=@('old fixed en','new fixed en','new clean en','old fixed ru','new fixed ru','new clean ru',
+          'old full en','new full en','new clean en','old full ru','new full ru','new clean ru')
+}
+foreach($step in $steps){
  $which,$target,$language=$step.Split(' ')
  $dir=if($which -eq 'old'){$old}else{$bundle}
  $planner=$load.Invoke($null,@($dir))
