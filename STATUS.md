@@ -97,6 +97,8 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 
 ## Where to continue next session
 
+**[OWNER] На следующий чат KOMP.** После проверки установки из пункта 1 провести [опыт №79](plans/79_komp_chameleon.md). Показать Кринику сравнительные кадры героя и выводы по каждому параметру. Сохранить текущие настройки сборки.
+
 1. Read [decisions](../OblivionRemastered/plans/104_after_review.md), [pack instructions](../OblivionRemastered/README.md) and [KISS findings](testcases/reports/komp040_kiss78.md). Run `python -B -I -X utf8 testcases/tools/komp040_main131.py` before touching the current receipt. The build needs both --full-runtime and --ring-sdk as shown in the pack README. Do not use the historical plan96 Preview/Restore, EndMenu, run120 or run121 wrappers on the active game. Use the launcher planner for the actual source and destination recipe. A cold rebuild produced the same hash.
 2. First address [empty MoreQuickKeys slot repeating an item](bugs/175_komp_empty_quickkey.md), then [camera writes](bugs/176_komp_camera_callbacks.md) and [Russian-name scans](bugs/177_komp_editor_lookup.md). Run the recorded Lua control and actual player cases. The native quick-wheel tests in the ring report do not exercise extra letter keys.
 3. Continue [magic XP](testcases/reports/2026-12-14_komp040_magic115.md), variable cost above 100 and no stacked hit award. [Difficulty](testcases/reports/2026-12-14_komp040_inventory116.md) needs nine true damage pairs, or the approved fallback after evidence. Test retirement of a pre-existing gate, reopening after seven days and faster storm exit. Finish world, quest, RU/EN and packaging checks. The altar Shield string is corrected in the native MGEF record.
