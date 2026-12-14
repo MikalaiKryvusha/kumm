@@ -113,6 +113,7 @@ KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040
 |---|---|---|
 | `kumm.mjs` header comment «Команды» (what `help` prints) | the command switch · the README command table · `HOUSE_RULES.md` → Stands, environments and devices | `node test-help-commands.mjs` (header = switch = README; the `HOUSE_RULES.md` stands table — by eye) |
 | `package.json` `"files"` | what a user of `npm i -g kumm` actually gets | `npm pack --dry-run` — 5 files: `kumm.mjs`, `Deploy-ModPack.ps1`, `README.md`, `LICENSE`, `package.json` (drift closed 2026-10-10) |
+| KOMP 0.4.0 private Full catalogue | Owner test main receipt, actual files and version art | `python -B -I -X utf8 testcases/tools/komp040_main131.py` on this Windows machine |
 | archive naming scheme | `libraryName()` (writer) ↔ `parseArchive()` (reader) in `kumm.mjs` | round-trip one name through both |
 | `modpack.json` keys | `kumm.mjs` (`nexusGame`, `library`, `mods[]`) ↔ `Deploy-ModPack.ps1` (`gameExe`, `library`, `mods[]`, `steamEmu`, `packName`, `builtFor`, `guide`, `extras`, `exportConfig`, `shortcut`, `uninstall`, `configPolicy` (2026-11-17), `gameCache` (the game's own copies of installed paks, journaled as `cache` lines; 2026-11-23), per-mod `playerConfig` (2026-11-17), per-mod `export` (false = dev-only, not exported; 2026-10-30), per-mod `engineIni` (a part of Engine.ini merged by section; 2026-11-10)) | grep both halves for each key |
 
@@ -124,4 +125,4 @@ KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040
 
 KOMP review build — private sibling _work/review106 via tools/pack040/build_plan96.py --npc-manager shrine --lived-in --review. Use the launcher planner's Review / EndReview modes. [Approved editor sheet](../OblivionRemastered/_work/character-saver-kuips/design/flow-map.html). The private UE4SS mods folder contains KrinikOblivionCharacterSaver/Presets. Player JSON files stay outside the catalog.
 
-The current private Full branch is [Arcana 113](../OblivionRemastered/plans/113_rings_and_magic.md), built by adding `--balance --settlements --arcana` to the review command. Use the paired Arcana and EndArcana modes of testcases/tools/komp040_plan96_preview.ps1. [Game checks](testcases/reports/2026-12-14_komp040_arcana113.md) and [experience measurement](testcases/reports/2026-12-14_komp040_magic114.md).
+The active Full route is in the [Oblivion installation map](games/OblivionRemastered/GAME_STRUCTURE_EXTERNAL_MAP.md) and the [private pack README](../OblivionRemastered/README.md). Arcana, Menu and paired restoration scripts predate the current installed receipt. Do not run these old wrappers over the owner's test main.

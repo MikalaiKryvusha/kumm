@@ -1,5 +1,13 @@
 # Game exited after activating the post-victory gate in a development scene
 
+## 14 December, 22:24 Minsk. Safety of the developer remote
+
+[OWNER] «давай закрывать эти дыры по вылетам, если это мы - чинить наш пульт, чтобы не вылетала игра, когда ты им пользуешься».
+
+The original log shows `obv 000623bc.ForceCloseOblivionGate -> OK sent` at 20:05:25. The acknowledgement meant dispatch only. The KOMP benchmark now refuses a direct forced closure command in its dispatcher. [Guard installer](../testcases/tools/komp-scene/guard_bench.py) runs before the proof plugin is staged. Use `gateactivate` only after a live site, both test quests, original campaign state, current world and the actual prompt are confirmed. The dispatcher checks the pawn, visible menus, freeze, travel, loading screen and sublevel before injecting input. It prevents rapid reactivation for five seconds. This is a guard against accidental commands on the private stand. It does not intercept game scripts.
+
+The HUD retained the previous destination in a text widget when the prompt was absent on screen. Require a captured prompt and two settled samples of the destination world before accepting a crossing. Do not retry blindly on timeout. Confirm the world, move the hero and aim again before another attempt. The original issue of safe automatic retirement of old sites remains separate.
+
 Open. 14 December 2026 20:05:46 Minsk, gate120a. [OWNER] At 20:08 Nikolai wrote «нужно дебажить и чинить». The development stand used private Full RU 1ff688af and KrinikGateProof108.esp, with two substitute quests at index 71. The two campaign quests remained at zero. The test activated a portal after a console ForceCloseOblivionGate command left it visible and still marked active. A read of address zero followed fade-to-black. Logs preserved under .work/komp112/gate120a. No conclusion that normal gameplay has the same problem.
 
 Hypotheses: missing portal destination after the forced closure, or a malformed test quest encountered during the transition or an autosave. The recorded RBP object has type 3B and form 71000800, matching the first substitute quest. Check this before changing any shipped gameplay. Acceptance requires a positive passage through a newly opened gate, with a working return and both campaign stages untouched, and verified cleanup.

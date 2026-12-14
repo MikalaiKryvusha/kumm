@@ -1,5 +1,9 @@
 # Abort on the Lua worker during gameplay after a successful return
 
+## 22:39 Minsk. Regression check with the updated manager
+
+The [new run](../testcases/reports/2026-12-14_komp040_remote124.md) used the same benchmark UE4SS 30afe5ff and the manager from 3b1cd421. The storm fully faded. The game answered all 151 samples over 255.5 seconds and stayed in Tamriel beyond the previous abort time. No gameplay failure observed. The site and destination differed. There is still no direct evidence tying the original worker abort to a specific callback. The separate shutdown timeout is recorded in the report.
+
 Open investigation. At 20:20:26 Minsk on 14 December, gate120b reported Abort signal received on thread 23276, with UE4SS.dll frames followed by the C runtime. The last completed portal return was at 20:17:23, the next quicksave at 20:17:44. The remote was sampling the sky in Tamriel. This is separate from the [null read during entry](170_komp_gate_transition.md).
 
 ## Attribution

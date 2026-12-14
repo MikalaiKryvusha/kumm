@@ -94,6 +94,24 @@
 
 ## Entries
 
+### EXP-0671 · 2026-12-15 · ❌→✅ · #oblivion #komp #rings
+class: stand-differs-from-owner-world
+**Context:** The fifth ring was gone at the next inventory read, yet Light had already turned on for one frame.
+**Lesson:** Reject an invalid equip at the shared actor event. Verify the decision, original IDs and effect start events separately. A UI acknowledgement proves only dispatch.
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_rings130.py` against both captured sessions.
+**Trigger:** An item restriction is tested through different input routes.
+**Not for:** Items outside the Redux set or an unverified game version.
+mechanized: testcases/tools/komp040_rings130.py rejects transient equips, extra Light events, changed IDs and missing decisions.
+
+### EXP-0670 · 2026-12-15 · ❌→✅ · #oblivion #komp #ue4ss
+class: stand-differs-from-owner-world
+**Context:** The benchmark substituted UE4SS 4 while desktop Play ran 3.0.1. The menu and preset page only passed in the temporary configuration.
+**Lesson:** Check the active installation, start with the owner's Play button, read the runtime banner and compare the live player path with the deployed receipt after exit.
+**Repro:** `python -B -I -X utf8 testcases/tools/komp040_main131.py` and `python -B -I -X utf8 testcases/tools/komp040_player125.py`.
+**Trigger:** Any private Full handoff or change in runtime dependencies.
+**Not for:** Historical Fixed or release catalogues with different dependencies.
+mechanized: testcases/tools/komp040_main131.py verifies installed hashes, loader, version and Fixed isolation. The player route verifier checks the runtime actually used on both recorded starts.
+
 ### EXP-0669 · 2026-12-14 · ❌→✅ · #oblivion #komp #ue4ss #fade
 class: stand-differs-from-owner-world
 **Context:** The main menu's Logo reported RenderOpacity 1 even as the recorded native title faded from darkness. It was the hidden logo of the next page.

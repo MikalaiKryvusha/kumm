@@ -2,8 +2,10 @@
 
 > **Created:** 2026-12-07
 > **Parent:** KUMM game dossier; paired with GAME_ARCHITECTURE_INTERNAL_MAP.md
-> **Status:** Initial tree and official plugin list observed; new loader stack and game launch are not yet verified.
+> **Status:** 2026-12-15 01:01 Minsk. Owner test main Full RU 0.4.0 eb2ddcc79df0. Desktop Play and the installed UE4SS 4.0.0 30afe5ff verified. [Active installation check](../../testcases/tools/komp040_main131.py).
 > **Outbound:** —
+
+The only game installation is `D:\Games\Oblivion\Oblivion_Remastered`. Check `.komp/installation.json` before testing. Its recipeId identifies the catalogue under `../OblivionRemastered/_work/menu125-<first 12 hex digits>/Krinik_Oblivion_Mod_Pack_0_4_0`. Keep the actual Play runtime for tests. The desktop shortcut targets KrinikOblivionLauncher_0.4.0.exe. Full now includes the OBSE64 KrinikFourRings module, the UE4SS loader and its own notice. KompScene is a developer tool outside the delivery.
 
 This map names where files and runtime evidence live. The actual owner-local root is kept out of this public map; use <game root> for the directory that contains OblivionRemastered.exe.
 

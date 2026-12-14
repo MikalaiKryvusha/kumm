@@ -36,7 +36,9 @@
    delete the game save and the mods' saves (`Saved/Game_0.db`, `Saved/SaveGames/*.sav`, `Saved/KrinikSettings.lua`) as a test needs — no copy before a run,
    no restore after it, no question to the owner. A save that broke world entry is a stand to repair (`_config/save-restore.sh` from any copy).
    `[OWNER]` 2026-11-01 08:47.
-7. **Mods of any game respect the CPU.** Work on the game thread — on a game event, never by timer polling; scene searches (`FindAllOf`,
+7. **Protect FPS, frame time and the game thread in KUMM and every game and mod pack project.** This applies to every mod, including menu code. Use native events and animations, keep blocking I/O and unnecessary work off the game thread, and measure the cost on the actual player path.
+   [OWNER] 2026-12-14 22:58 Minsk · verbatim in PROJECT_HISTORY.md, Mod performance and owner test main. <!-- attribution-ok: original wording archived under the dated heading -->
+   Work on the game thread — on a game event, never by timer polling; scene searches (`FindAllOf`,
    `FindFirstOf`, widget walks) — no more often than an event and never in a per-frame loop. A mod measures itself: `os.clock` around its
    handlers, the sum and the worst call to its log once a minute. Accepting an edit — an A-B-A flight: median `MsCPUBusy` and stutters no
    worse than without the mod. The budget — `MASTER_PLAN.md`.
@@ -409,6 +411,8 @@
     46d. **When an approved community mod already does the job and needs only small changes, adapt it.** Keep the original name, author and source link in the mod list. Label each adapted mod **Krinik Modified** and describe the changes. Keep the upstream archive intact. [OWNER] 2026-12-14 15:32 +03:00 · OblivionRemastered plan 104, interview #054 follow-up, verbatim in commit 89dfe7f of the pack repository.
 
 47. **Run Krinik Oblivion Mod Pack development and comparisons in the owner's main Windows account.** Use clearly named test saves for the game work.
+    Work directly in the owner's installed copy at `D:\Games\Oblivion\Oblivion_Remastered`. This is the owner's test main from the first deployment of each development change. Leave the current work installed. Use the same loader, settings and mods through desktop Play for tests and owner play. A benchmark that substitutes a different runtime cannot establish acceptance. Check the actual runtime on startup and the installed receipt and files again after exit. Preserve the player's saves.
+    [OWNER] 2026-12-14 23:15 Minsk · verbatim in PROJECT_HISTORY.md, Mod performance and owner test main. <!-- attribution-ok: original wording archived under the dated heading -->
     Use the owner's primary Oblivion Remastered installation for real pack installation and removal tests. Keep one game installation. Record the initial state, back up only the files being changed and verify restoration against their hashes. Use small synthetic files for download and failure cases. Remove disposable test payloads when the run finishes. `[OWNER]` 2026-12-11 10:42 +03:00.
     Start the game and its loaders with no visible console window: through the launcher's Play button (it starts the loader with `CreateNoWindow`) or `Start-Process -WindowStyle Hidden`; a direct start of `obse64_loader.exe` shows a terminal on the owner's screen. `[OWNER]` 2026-12-11 23:49 +03:00 · OblivionRemastered plan 84, step 5a.
     The owner starts his playthrough with the build under development after the pack is assembled. `[OWNER]` 2026-12-10 17:55–17:56 +03:00 · comparison task in plan 66.

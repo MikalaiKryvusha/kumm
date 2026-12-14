@@ -1,6 +1,18 @@
 # Four-ring limit drifts on stacks and player-created rings
 
-Open, Full RU ac418067. 14 December 2026. [In-game record](../testcases/reports/2026-12-14_komp040_magic115.md).
+## 15 December, 00:43 Minsk. Pre-equip proof
+
+[OWNER] «166 в начале», «прочти начало». Followed the suggestion above. [Analysis](../../OblivionRemastered/researches/130_ring_equip.md). The UE4SS click callback allowed inspection but not cancellation. A one-frame reconciliation still allowed the Light start event. KrinikFourRings now checks the player's actual Redux items at Actor.EquipObject via OBSE64. Normal removal uses the separate unequip operation. No input polling.
+
+Full RU 9ebba143d694. The initial Light ring loaded as FF000824. Removed it, equipped an ordinary fourth and attempted the crafted ring fifth. Measured 126 frames with the exact same four ordinary IDs and zero Light starts. Five calls in a single frame coalesced into one engine request. Five more spaced five frames apart yielded five rejections. Native quick-slot 1 was Кольцо света, 2 was Золотое кольцо. Both were rejected at four. At three, slot 1 turned the light on and then off, with the expected event pair. The duplicate stack retained its first equipped copy and the independent counter read 4. Immediate exit, the MoreQuickKeys-equivalent console command and a rapid transition from three to four then five passed. The two-frame case did not deliver the second request. The six-frame case did. Across the complete run, 5 allowed and 14 rejected. The actual extra MoreQuickKeys letter shortcuts were not exercised.
+
+Recheck with `python -B -I -X utf8 testcases/tools/komp040_rings130.py`. The 950 sampled frames and the native decision counters are in .work/komp112/prequip130/run-a.log. The independent effect log is wheel-a.log. A fabricated fifth, a changed counter, an extra light event and a swapped original ID were all refused. Scope is rings carrying the Redux script in this game version.
+
+**Verified on Full RU, 15 December, 00:47 Minsk.** In afef588ba252, the guard also skips the provisional decrement and the delayed rejection on a denied request. After restarting through Play, both hotkeys survived. Four more windows spanning 485 samples, 10 rejections and one permitted equip. No Light start, no extra item, no loss from the stack. Final installed eb2ddcc79df0 includes the same guard. Its cold load retained the original four. The aggregate across both measured sessions is 1,435 samples. The test does not cover unrelated third-party ring scripts.
+
+## Original defect, Full RU ac418067, 14 December 2026
+
+[In-game record](../testcases/reports/2026-12-14_komp040_magic115.md).
 
 1. Give the test hero three copies of 00038015. Click one in the inventory, then click the remaining stack. One equipped row, two global slots consumed. Equipping the same copy again produces another OnEquip without a matching OnUnequip.
 2. Enchant a copy at the altar. No gold ring is left equipped. The global can still read two. Equip the new form and save. Reload, then take it off. A phantom slot remains.

@@ -167,13 +167,13 @@ actions.methods = function(selector)
     return table.concat(result, "\n")
 end
 
--- Locate the displayed KOMP menu button by its own label before invoking the same UMG event as a click.
-actions.feedback = function()
+-- Match the visible text to its own button before invoking the UMG click.
+local function clickMenu(ru, en)
     local widget = StaticFindObject("/Script/UMG.Widget")
     local user = StaticFindObject("/Script/UMG.UserWidget")
     local click = "BndEvt__WBP_MainMenu_Button_Wrapper_WBP_MainMenu_Button_K2Node_ComponentBoundEvent_0_CommonButtonBaseClicked__DelegateSignature"
-    local row = actions.widgets("Отзыв")
-    if row == "" then row = actions.widgets("Feedback") end
+    local row = actions.widgets(ru)
+    if row == "" then row = actions.widgets(en) end
     for _, button in ipairs(FindAllOf("WBP_MainMenu_Button_Wrapper_C") or {}) do
         if valid(button) and displayed(button, widget, user) and button:GetRenderOpacity() > 0 then
             local path = button:GetFullName():match("^[^ ]+ (.+)$")
@@ -183,16 +183,73 @@ actions.feedback = function()
             end
         end
     end
-    error("No visible feedback button")
+    error("No visible menu button for " .. en)
+end
+actions.feedback = function() return clickMenu("Отзыв", "Feedback") end
+actions.newgame = function() return clickMenu("Новая игра", "New Game") end
+actions.mainsettings = function() return clickMenu("Настройки", "Settings") end
+
+actions.skipintro = function()
+    local m = FindFirstOf("WBP_LegacyMenu_Main_C")
+    assert(valid(m) and m:IsVisible() and m.IsNewGameLocked
+        and m.BinkMainIntroVideo:IsVisible() and not m.ButtonPanel:IsVisible(), "No opening movie")
+    m:SkipIntroCutscene()
+    return "SkipIntroCutscene"
+end
+
+actions.message = function(expected)
+    local vm = FindFirstOf("VMessageMenuViewModel")
+    assert(valid(vm), "No message dialog")
+    local text = vm:GetMessage():ToString()
+    if expected and expected ~= "" then
+        assert(text:find(expected, 1, true) and actions.widgets(expected) ~= "", "Unexpected dialog")
+        vm:RegisterSendClickedButton(0)
+    end
+    return text
 end
 
 local function requireScreen(name)
     local widget = StaticFindObject("/Script/UMG.Widget")
     local user = StaticFindObject("/Script/UMG.UserWidget")
     for _, screen in ipairs(FindAllOf(name) or {}) do
-        if displayed(screen, widget, user) then return end
+        if displayed(screen, widget, user) then return screen end
     end
     error("Inactive screen " .. name)
+end
+
+-- Only read the inventory when both layers are attached to the viewport.
+-- Do not dereference the nested tab or a cached inventory widget.
+local function inventory()
+    requireScreen("WBP_ModernMenu_Player_C")
+    requireScreen("WBP_OriginalMenu_InventoryMainPart_C")
+    local model = FindFirstOf("VInventoryMenuViewModel")
+    assert(valid(model), "No inventory model")
+    return model
+end
+
+actions.inventory = function()
+    local result = {}
+    for _, item in ipairs(inventory():GetInventory()) do
+        local row = item:get()
+        result[#result+1] = ("%d:%d:%s"):format(row.InventoryIndex, row.bIsEquiped and 1 or 0, row.Name:ToString())
+    end
+    return table.concat(result, "|")
+end
+
+actions.wearring = function(name)
+    local model = inventory()
+    local target
+    for _, item in ipairs(model:GetInventory()) do
+        local row = item:get()
+        if row.Type == 1 and valid(row.Icon) and row.Icon:GetFName():ToString() == "T_ring"
+            and row.Name:ToString() == name then
+            assert(not target, "Ambiguous ring")
+            target = row.InventoryIndex
+        end
+    end
+    assert(target and target >= 0, "Ring not found")
+    model:RegisterSendClickOnItemHandler(target)
+    return tostring(target)
 end
 
 -- Read only while the character menu is open. The legacy advancement
@@ -235,6 +292,52 @@ actions.altarselect = function(selector)
         error("Use item or gem")
     end
     return selector
+end
+
+-- A raw Lua string sent to the creation handler can corrupt a name in
+-- the saved item. Use the same text field, validation and input as a player.
+local function altarNameBox()
+    actions.altar()
+    local screen = FindFirstOf("WBP_ModernMenu_EnchantmentMenu_C")
+    assert(valid(screen) and screen:IsVisible(), "No live altar")
+    local box = screen.EnchantedItem_NameBox
+    assert(valid(box) and box:IsVisible(), "Name field unavailable")
+    return screen, box
+end
+
+actions.altarname = function(text)
+    assert(#text > 0 and utf8.len(text) and not text:find("[%c]"), "Invalid name")
+    local screen, box = altarNameBox()
+    local value = FText(text)
+    box:SetUserInputText(value)
+    screen:BndEvt__WBP_ModernMenu_EnchantmentMenu_EnchantedItem_NameBox_K2Node_ComponentBoundEvent_14_OnValueCommittedDelegate__DelegateSignature(value)
+    assert(box:GetTextValue():ToString() == text, "Name changed by the editor")
+    return text
+end
+
+actions.altarcreate = function(expected)
+    local _, box = altarNameBox()
+    assert(#expected > 0 and box:GetTextValue():ToString() == expected, "Unexpected item name")
+    assert(box.VAltarEditableTextViewModel:GetUserInputTextValidityCode() == 0, "Invalid item name")
+    local state = actions.altar()
+    local gold, price = state:match("gold=(%d+) price=(%d+)")
+    assert(price and tonumber(price) > 0 and tonumber(gold) >= tonumber(price), "Check the quote")
+    local input = FindFirstOf("EnhancedInputLocalPlayerSubsystem")
+    local action = StaticFindObject("/Game/Dev/Input/UserInterface/InputActions/Specific/Enchantment/IA_Specific_EnchantmentMenu_Create.IA_Specific_EnchantmentMenu_Create")
+    assert(valid(action) and valid(input), "No creation action")
+    input:InjectInputVectorForAction(action, {X=1,Y=0,Z=0}, {}, {})
+    return state
+end
+
+actions.titleclick = function()
+    local menu = FindFirstOf("WBP_Modern_OnboardingMenu_C")
+    assert(valid(menu) and not menu:IsOnboardingFinished(), "No onboarding page")
+    local page = menu:GetCurrentPage()
+    assert(valid(page) and page:IsVisible()
+        and page:GetClass():GetFName():ToString() == "WBP_Modern_Onboarding_TitleScreen_C", "Not on title screen")
+    local click = "BndEvt__WBP_Modern_Onboarding_TitleScreen_MouseClickCatcher_K2Node_ComponentBoundEvent_0_OnButtonClickedEvent__DelegateSignature"
+    page[click](page)
+    return "Title screen clicked"
 end
 
 actions.quit = function()

@@ -22,13 +22,16 @@ module=work/target.name
 W=runpy.run_path(str(root.parent/'OblivionRemastered/tools/pack040/world96.py'))
 number=W['number']
 def package():
+    # Install before staging the plugin. A refreshed benchmark kit can lose
+    # local safeguards, and a failed guard check must leave the game untouched.
+    runpy.run_path(str(root/'testcases/tools/komp-scene/guard_bench.py'))['install']()
     limit="MaxOblivionGates.esp"
     cooldown="KrinikRandomGateCooldown.esp"
     order=load.read_text('utf-8-sig').splitlines()
     assert len(order)<250 and order[90]==limit and order[92]==cooldown and target.name not in order
     trial = "inventory116" if run else "review106"
     if run and len(sys.argv)>3:
-        if sys.argv[3] != "menu121":
+        if sys.argv[3] not in ("menu121", "owner123-3b1cd421"):
             raise ValueError("Unsupported private trial")
         trial = sys.argv[3]
     path=root.parent/"OblivionRemastered/_work"/trial
