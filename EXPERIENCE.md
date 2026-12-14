@@ -94,6 +94,14 @@
 
 ## Entries
 
+### EXP-0669 · 2026-12-14 · ❌→✅ · #oblivion #komp #ue4ss #fade
+class: stand-differs-from-owner-world
+**Context:** The main menu's Logo reported RenderOpacity 1 even as the recorded native title faded from darkness. It was the hidden logo of the next page.
+**Lesson:** Read the active onboarding page's ColorAndOpacity.A and the actual menu row independently. Reacquire widgets in the native callback. Inspect the video and the transition between pages as well as endpoint values.
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_fade122.py .work/komp112/fade122g/opacity.csv` then watch [the two recorded phases](testcases/reports/2026-12-14_komp040_fades122.md).
+**Trigger:** An overlay must follow the game's animation through a page switch.
+mechanized: testcases/tools/komp040_fade122.py checks timing, opacity, child counts and continuity.
+
 ### EXP-0668 · 2026-12-14 · ❌→✅ · #oblivion #komp #inventory
 class: stand-differs-from-owner-world
 **Context:** A console equip left five rings marked worn. The same mod rejected a fifth item twice through the player's menu.

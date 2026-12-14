@@ -191,8 +191,8 @@ def cases(load,closing,control):
     s.run(load)
     assert s.n==0 and s.globals[9]==1
 
-def verify(lang):
-    get=bundle("review106",lang)
+def verify(lang, trial="review106"):
+    get=bundle(trial,lang)
     prior=bundle("npc_shrine_lived",lang)
     def script(blob,fid):
         rows=W['index'](blob,b'SCPT')[fid]
@@ -232,4 +232,9 @@ def verify(lang):
     print(lang,"PASS: 300 rolls, stage 99/100, 30 cap, 7 days, fresh site, force-close and two reopen cycles")
 
 if __name__=="__main__":
-    for lang in ("ru","en"):verify(lang)
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--trial", choices=("review106", "inventory116"), default="review106")
+    args = parser.parse_args()
+    if not __debug__: raise SystemExit("Assertions required")
+    for lang in ("ru","en"):verify(lang, args.trial)

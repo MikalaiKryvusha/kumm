@@ -1,5 +1,6 @@
 """Read the actual private bundle, including all generated roll outcomes."""
 import hashlib
+import argparse
 import json
 import runpy
 import struct
@@ -7,7 +8,11 @@ from pathlib import Path
 from collections import Counter
 
 root=Path(__file__).resolve().parents[3]/"OblivionRemastered"
-trial=next((root/"_work/review106").glob("*/catalog.json")).parent
+parser = argparse.ArgumentParser()
+parser.add_argument("--trial", choices=("review106", "inventory116"), default="review106")
+label = parser.parse_args().trial if __name__ == "__main__" else "review106"
+if not __debug__: raise SystemExit("Assertions required")
+trial=next((root/"_work"/label).glob("*/catalog.json")).parent
 catalog=json.loads((trial/"catalog.json").read_bytes())
 original=json.loads(next((root/"_work/npc_shrine_lived").glob("*/catalog.json")).read_bytes())
 w=runpy.run_path(str(root/"tools/pack040/world96.py"))

@@ -1,4 +1,4 @@
-param([ValidateSet("Preview","Restore","LivedIn","EndLivedIn","NPC","EndNPC","Review","EndReview","Balance","EndBalance","Towns","EndTowns","Arcana","EndArcana","Inventory","EndInventory")][string]$Mode="Preview",[switch]$Apply)
+param([ValidateSet("Preview","Restore","LivedIn","EndLivedIn","NPC","EndNPC","Review","EndReview","Balance","EndBalance","Towns","EndTowns","Arcana","EndArcana","Inventory","EndInventory","Menu","EndMenu")][string]$Mode="Preview",[switch]$Apply)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $p=(Resolve-Path "$root/../OblivionRemastered").Path
@@ -19,7 +19,10 @@ $balance="$p/_work/balance111/Krinik_Oblivion_Mod_Pack_0_4_0"
 $towns="$p/_work/settlements112/Krinik_Oblivion_Mod_Pack_0_4_0"
 $arcana="$p/_work/arcana113/Krinik_Oblivion_Mod_Pack_0_4_0"
 $inventory="$p/_work/inventory116/Krinik_Oblivion_Mod_Pack_0_4_0"
+$menu="$p/_work/menu121/Krinik_Oblivion_Mod_Pack_0_4_0"
 switch ($Mode) {
+ "Menu"    {$from=$base; $to=$menu}
+ "EndMenu" {$from=$menu; $to=$base}
  "Inventory"    {$from=$base; $to=$inventory}
  "EndInventory" {$from=$inventory; $to=$base}
  "Arcana"    {$from=$base; $to=$arcana}
