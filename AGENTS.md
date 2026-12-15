@@ -4,6 +4,8 @@ For every mod in KUMM and all game and mod pack projects, protect FPS and frame 
 
 In KUMM, use at most one concurrent subagent per session. Every subagent uses `gpt-6.3-astra` with `medium` reasoning effort, including independent reviews.
 
+For system work, the mechanism itself is the deliverable. Apply [the mechanism principle](PHILOSOPHY.md#the-mechanism-is-the-result) before implementation and at review. Require evidence across the intended inputs, failure and retry paths, and cost constraints. A passing example alone cannot close the task.
+
 During work, speak progress aloud on the owner's machine using `HOUSE_RULES.md` rule 13. Apply the Conan voice routine to Krinik Oblivion as well.
 
 For KOMP development, maintain and use the in-game developer remote under `HOUSE_RULES.md` rule 48. Drive scenes through engine methods and inspect the live widget tree and game state.

@@ -8,6 +8,21 @@
 
 ## The core idea
 
+### The mechanism is the result
+
+**When building a system, the mechanism itself is the requested end result.** The states it produces are examples and evidence. A correct example without a general mechanism for the requested domain is a failed task.
+
+1. Define the rule before the example. Name the inputs, the range of variation, who owns each decision and when the decision must be final. State what must remain true for every allowed case. Limit the design to the family of outcomes the owner actually needs.
+2. Research working precedents before inventing a solution. Inspect the original source, its callers and the target version. Twenty minutes of focused research can prevent twenty hours of patching the wrong code, engine or SDK. Treat this as a priority, not a timer.
+3. Predict the result before the run. With randomized behavior, include controlled draws among the inputs, then separately verify the allowed distribution. Distinguish a repeated request from a genuinely new request.
+4. Prove the mechanism at the real entry point. The independent judge chooses a different valid input, a boundary and a failure. Verify the first state that must be valid as well as the final one. Break the operation before, during and after a side effect. Recover without duplicate effects, missing decisions or partial state. Verify across a restart when the rule spans sessions.
+5. Compare designs on the same workload and constraints. Measure what scales with the input and what repeats. Prefer the simplest correct mechanism meeting the budget. A claim of optimality requires a comparison. A special case that mimics a successful demonstration does not earn credit.
+6. Preserve counterexamples with the task across chats. A disproven premise ends the approach immediately. After three unsuccessful cycles at the latest, stop patching and invoke deep research. Resume only when new evidence explains the failure and supports a falsifiable alternative.
+
+**Example.** A factory must receive the complete creation data before it constructs an object. If a trace shows an object with defaults before its proper values arrive, the factory failed this requirement. Perfect final values, a hidden loading screen and a successful reload cannot reverse that verdict.
+
+[Decision of 15 December 2026](PROJECT_HISTORY.md#2026-12-15--механизм-как-основной-результат-разработки) · [Local acceptance rule](HOUSE_RULES.md) · [KAIF proposal 240](https://github.com/MikalaiKryvusha/KAIF/issues/240).
+
 Long projects continue across fresh chats. Project maps, work-area notes, `STATUS.md`, and the project history preserve what the agent needs. The agent leaves enough context to save the state and the next step before handing work to a new chat. Automatic compaction consumes tokens. An automatic compaction request before a saved handover is a failure of context control.
 
 > **If something takes a long time to build or fix, it is almost never because the task is too hard
@@ -249,6 +264,11 @@ statement contains a simple, supported path that makes all the clever machinery 
 ---
 
 ## The simplicity checklist (run before writing a complex solution)
+
+- [ ] What mechanism am I delivering, and which states are merely examples of it?
+- [ ] What proven solution and version-specific evidence support this design? Which observation would reject it immediately?
+- [ ] Can an independent reviewer predict a different case, interrupt it and retry it without changing the algorithm?
+- [ ] Which invariant, timing and cost checks must pass before the mechanism can be accepted?
 
 - [ ] Can I explain the task in one plain sentence?
 - [ ] Is there a built-in way in the library/platform? Did I look in the docs/source?

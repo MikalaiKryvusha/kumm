@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 · Механизм как основной результат разработки
+
+[OWNER] 20:37:15 Минск. «Нужно ее только правильного результата конечного добиться, но и ПОСТРОИТЬ ПРАВИЛЬНЫЙ ОПТИМАЛЬНЫЙ КОРРЕКТНЫЙ МЕХАНИЗМ, реализации желаемое конечное состояние. И механизм куда важнее. Имея механизм, пожно получать спектры конечных состояний, в котором желаемое - лишь частный случай. Важнее механизм - он шире, чем зелаемый конечный результат.»
+
+[OWNER] 20:37:29 Минск. «Если есть конечный результат, но нет общего механизма его получения - это плохая работа.»
+
+[OWNER] 20:38:07 Минск. «Если есть механизм, и при определенных входных данных он дает предсказуемые ожидаемые результаты,и устойчив к сбоям - это сильный качественный результат.»
+
+[OWNER] 20:38:41 Минск. «Такие МЕХАНИЗМЫ и являются ЖЕЛАЕМЫМ КОНЕЧНЫМ РЕЗУЛЬТАТОМ, а не частные состояния». В 20:38:54 «Неси это все в каиф, и меняй локально у себя философию каиф так».
+
+[AI] [Правило 53](HOUSE_RULES.md) · [предложение для KAIF](bugs/KAIF/44_lifecycle_evidence_attempt_budget.md). Для KOMP положительный замер после появления не доказывает правильное создание. Критерий действует и там, где порядок событий несущественен, а один пример можно получить в обход общего правила.
+
 ## 2026-12-15 · Superseded intermediate KOMP work, 17:07–20:12 Minsk
 
 **19:34 · Installed private Full RU d009739dfb9d.** [Five direct rat references](testcases/reports/2026-12-15_komp040_actor226.md) first acquired levels 6, 16, 9, 3 and 18 upon entering CrackedWoodCave with the player at 15. Same IDs and stats after player 40 and F9. Exit 0. All 58 originals and 781 installation paths verified. Game closed. The earlier global exclusions for direct placements no longer apply to ordinary creatures. Guard special roles. No release or publication.

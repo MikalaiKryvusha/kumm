@@ -445,6 +445,10 @@ The owner's rules in `AGENT_GUIDE.md`: "Notes from the human" (never ask permiss
 handbook · two maps for every game · KAIF feedback without asking), "Git workflow" (anonymisation by code and hook), "Document & text hygiene" (images —
 WebP, never PNG; for the build's own images rule 37 above governs). The context-budget hook's hint is obeyed (`CLAUDE.md`).
 
+53. **The mechanism itself is the requested result.** Apply [the mechanism principle](PHILOSOPHY.md#the-mechanism-is-the-result). Individual outcomes are test cases for the rule that produces them. A successful example without that mechanism is a failed task. Before implementation state the domain, decision owner, timing, invariants, failure behavior, cost and evidence from existing solutions. Before expansion and at acceptance the independent judge follows the real entry point on a different valid input, a boundary and a failure, checks the first state that must be valid, and verifies cost under the intended load. The example, mechanism and required cost each need their own verdict. Record counterexamples and failed hypotheses with the task across chats. Stop on the first refutation, switch to research by the third failed attempt at the latest. Keep the scope tied to the user's requested system.
+    Expected outcomes must be predictable from specified inputs, including controlled random choices. Exercise interruption, retry and recovery across the actual failure boundary. Reject duplicate effects, lost decisions and partial state. Distinguish retrying a request from making a new one.
+    [OWNER] 2026-12-15 20:37–20:38 Minsk · verbatim in PROJECT_HISTORY.md, first entry for 15 December, 20:37:15–20:38:54. [KAIF proposal](bugs/KAIF/44_lifecycle_evidence_attempt_budget.md). <!-- attribution-ok: exact wording preserved in the named history entry -->
+
 ## 2. Most critical routes
 
 - **Commit** — three calls: `git add <files one by one>` · `git commit -F <message file>` · `git push`; never `-A`.
