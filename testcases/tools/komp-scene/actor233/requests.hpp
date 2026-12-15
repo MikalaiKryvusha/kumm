@@ -53,13 +53,24 @@ bool snapshot(P container,Rows& out){
             node=get<P>(node,8);
         }
         return true;
-    } __except(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(diagnosticApi->faultHandled()) {
         return false;
     }
 }
 
+#ifdef KOMP_MOB_INPUT
+struct Live final: Provider, birth::Choices {
+    std::optional<birth::Population> manager;
+    U picks{};
+    std::optional<unsigned> pick(UID campaign,UID uid,std::size_t,unsigned bound) override {
+        ++picks;
+        if(campaign!=1 || !uid || !bound)return {};
+        return 0;
+    }
+#else
 struct Live final: Provider {
     EncounterManager manager{1,maxMembers};
+#endif
     Ticket key{};
     U level{};
     uintptr_t component{};
@@ -85,6 +96,39 @@ struct Live final: Provider {
         return uid%2?80u:99u;
     }
     void run(U stage,Ticket t,komp::Event event){
+#ifdef KOMP_MOB_INPUT
+        const auto before=picks;
+        const auto start=clockTicks();
+        const auto reply=manager->prepare(t,event,*this,*this);
+        const auto stop=clockTicks();
+        timing(stage,start,stop,t.point,static_cast<U>(reply.status));
+        if(stage==50){
+            if(reply.status!=Status::reconcile || reply.value)reject(94);
+        }else if(reply.status==Status::invalid && !reply.value){
+            append(74,stage,t.point,0,0);
+        }else if(reply.status==Status::ready && reply.value){
+            const auto& group=*reply.value;
+            append(53,stage,t.point,group.empty()?0:group.front().parent,static_cast<U>(group.size()));
+            for(const auto& m:group){
+                auto uid=m.life.uid;
+                if(m.ticket!=t || m.maximum.health>UINT32_MAX || m.maximum.magicka>UINT32_MAX ||
+                   m.maximum.fatigue>UINT32_MAX || m.equipment.size()>2)return reject(94);
+                append(stage==51?54:55,uid,t.point,m.life.species,(m.life.face<<16)|m.life.level);
+                append(65,uid,static_cast<U>(m.maximum.health),static_cast<U>(m.maximum.magicka),
+                       static_cast<U>(m.maximum.fatigue));
+                append(66,uid,m.combat,m.magic,m.stealth);
+                append(67,uid,m.attack,m.traits.soul,m.traits.style);
+                append(68,uid,m.frostResistance,m.magicResistance,m.fireWeakness);
+                append(69,uid,static_cast<U>(m.inventory.size()),static_cast<U>(m.spells.size()),
+                       static_cast<U>(m.equipment.size()));
+                for(const auto& item:m.inventory)append(70,uid,item.id,item.count,item.script);
+                for(const auto& spell:m.spells)append(71,uid,spell.id,spell.kind,spell.script);
+                for(auto index:m.equipment)
+                    append(72,uid,static_cast<U>(index),m.inventory.at(index).id,m.inventory.at(index).durability);
+            }
+        }else return reject(94);
+        append(73,stage,t.point,before,picks);
+#else
         auto start=clockTicks();
         auto reply=manager.resolve(t,event,*this);
         auto stop=clockTicks();
@@ -99,6 +143,7 @@ struct Live final: Provider {
             for(const auto& a:d.members)
                 append(stage==51?54:55,a.uid,t.point,a.species,(a.face<<16)|a.level);
         }
+#endif
         append(56,parentCalls,selections,recoveries,rolls);
     }
 };

@@ -8,6 +8,10 @@
 #include <cstring>
 #include <atomic>
 #include "encounter.hpp"
+#ifdef KOMP_MOB_INPUT
+#include "mob_init.hpp"
+#include "catalogue.inc"
+#endif
 #include "msprsdk_save.h"
 #include "msprsdk_scene.h"
 
@@ -34,6 +38,7 @@ uintptr_t image;
 thread_local P building;
 thread_local P activeFile;
 MsprSubscription* paired;
+const MsprSdkApi* diagnosticApi;
 template<class T> T get(P p, U offset){
     T v;
     memcpy(&v,static_cast<char*>(p)+offset,sizeof(v));
@@ -258,7 +263,9 @@ void pairEvent(P,const MsprEvent* event){
 }
 bool openTrace(){
     wchar_t file[MAX_PATH];
-#ifdef KOMP_READBACK
+#if defined(KOMP_MOB_INPUT)
+    constexpr U version=251;
+#elif defined(KOMP_READBACK)
     constexpr U version=240;
 #else
     constexpr U version=239;
@@ -284,6 +291,7 @@ bool openTrace(){
 }
 extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMod*){
     if(!MSPR_API_COMPATIBLE(api))return 1;
+    diagnosticApi=api;
     image=api->gameBase;
     if(!image || api->gameTimeDateStamp!=0xf19077a4u || api->gameSizeOfImage!=0x9e1e000u)return 1;
     auto nt=reinterpret_cast<IMAGE_NT_HEADERS64*>(image+reinterpret_cast<IMAGE_DOS_HEADER*>(image)->e_lfanew);
@@ -320,6 +328,10 @@ extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMo
     #undef OBS
     constexpr U count=sizeof(specs)/sizeof(specs[0]);
     MsprHook* links[count]{};
+#ifdef KOMP_MOB_INPUT
+    try { playback::live.manager.emplace(1,playback::maxMembers); }
+    catch (...) { return 1; }
+#endif
     if(!openTrace())return 1;
     if(api->subscribe(MSPR_EVENT_REF_PAIRED,pairEvent,nullptr,&paired)!=MSPR_OK)return 1;
     if(api->subscribe(MSPR_EVENT_TES_SAVE,playback::onSave,nullptr,&playback::loads)!=MSPR_OK){
