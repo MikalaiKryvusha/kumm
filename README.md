@@ -1,5 +1,7 @@
 # KUMM — Krinik Universal Mod Manager
 
+[Как устроены экземпляры в Oblivion Remastered](../OblivionRemastered/researches/132_instances.md) · [Как проверяли здоровье двух волков и сохранение ранения](testcases/reports/2026-12-15_komp040_actor216.md)
+
 Рабочая сборка Krinik Oblivion 0.4.0 проходит проверку через лаунчер в основной установленной игре. [Как сверить файлы и версию загрузчика](games/OblivionRemastered/GAME_STRUCTURE_EXTERNAL_MAP.md) · [Новая игра и сохранение](testcases/reports/2026-12-14_komp040_player125.md) · [Дополнительные ячейки](testcases/reports/2026-12-15_komp040_extra_keys.md) · [Камера и ввод имени](testcases/reports/2026-12-15_komp040_camera_editor.md) · [Время кадра](testcases/reports/2026-12-15_komp040_camera_perf.md). Публичного выпуска 0.4.0 пока нет.
 
 Движок для сборок модов: качает с Nexus Mods и раскатывает по папкам игры.

@@ -1,5 +1,7 @@
 # Oblivion Remastered — External Structure Map
 
+[TES and Unreal instance lifecycle, Mainspring, save and HUD checks](../../../OblivionRemastered/researches/132_instances.md) · [Reproducible health proof](../../testcases/reports/2026-12-15_komp040_actor216.md)
+
 > **Created:** 2026-12-07
 > **Parent:** KUMM game dossier; paired with GAME_ARCHITECTURE_INTERNAL_MAP.md
 > **Status:** 2026-12-15 06:13 Minsk. Owner test main Full RU 0.4.0 70336665c9c7. Desktop Play and the installed UE4SS 4.0.0 30afe5ff verified. [Active installation check](../../testcases/tools/komp040_main131.py).

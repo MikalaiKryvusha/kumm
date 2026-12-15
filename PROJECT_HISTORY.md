@@ -1,5 +1,27 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 · Intermediate NPC manager results
+
+## Earlier experiments and constraints, superseded by the successful SDK health trial where indicated
+
+**[OWNER] 16:45 Minsk.** «гуглеж и разведка, пиши конспект, чтобы было понятнее, как сделать это в геймбрио и анрил энджин». Keep the field notes with the actor epic. Verify actual order of creation, pairing, damage and load against the installed game.
+
+**[OWNER] 16:42–16:43 Minsk · active priority.** «общая запись вида - это КЛАСС!!! Оно не должно переопределять экземпляры класса.» Use an object-oriented generator in the NPC manager. Generate a UID and independent properties before placement. Stop trying to fix native actor templates. No extra native patches for this task. [Scope](../OblivionRemastered/plans/132_EPIC_actor_levels.md). Difficulty trial parked. Pre-load registry values did change actual Flare hits, see [run](testcases/reports/2026-12-15_komp040_scale214.md).
+
+**PARKED: 16:28 Minsk.** The on-demand level and cold reload worked. Keep the unaccepted HP, raw skill, arbitrary-width consumers, respawn and inventory work in epic 132. Investigating the other release blocker, nine real damage pairs (bug 191). No new UI or difficulty value accepted by display alone.
+
+**16:27 Minsk · [one level per life trial](testcases/reports/2026-12-15_komp040_bind212.md).** Cold load pairing precedes saved text availability. Bind queued references on OnFadeToGameEnd. Real level API restored 9/37/1 with two ordinary wolves and a control. Raising current health alone fails at first damage, and SetAV changes the base for every wolf. Do not ship either method. The native get-level path is signed short. The initial large-number experiment was superseded at 17:00 by the signed 16-bit decision. Game consumers still require work. Production still uses finite tables. The last three test games exited normally, Full RU installed, game closed.
+
+**Pairing event, 16:09.** [Trial 211](testcases/reports/2026-12-15_komp040_spawn211.md) bound levels 9 / 37 on two ordinary wolves at VActorPairingComponent.InitializeFeaturePairing and left a third at 1. [Experimental modifier crash](bugs/192_komp_modifier_trial.md), no use of that helper again. Game closed and both remote scripts and 58 + 772 files restored and verified. Keep gameplay data separate from the caller. Test the narrow level lookup and ordinary actor-specific commands independently.
+
+**Formula work, 15 December.** [Exact model](testcases/reports/2026-12-15_komp040_roll208.md) in github/mods/KrinikOblivionLevelingSystem/growth.lua. Current Python replay komp040_roll208.py covers 63,024 signed-level cases on 26 profiles. [Per-instance test](testcases/reports/2026-12-15_komp040_instance209.md) preserved two distinct level strings and modified health after F9 and a cold launch. Level still 1 via the engine and base HP 20. No production binding yet. The control confirms SetLevel changes all users of the same base. Reject that approach.
+
+**Previous checks.** Private Full RU 70336665c9c7. The launch guard, cold starts, menu return and installer verification are in [camera and editor](testcases/reports/2026-12-15_komp040_camera_editor.md) and [extra keys](testcases/reports/2026-12-15_komp040_extra_keys.md). Latest paired comparison in [camera performance](testcases/reports/2026-12-15_komp040_camera_perf.md). Never reuse test snapshots over newer progress.
+
+**KNOWLEDGE** [Desktop Play](testcases/reports/2026-12-14_komp040_player125.md) caught a different loader in the temporary benchmark. [Actual load test](testcases/tools/komp040_main131.py) and [experience](EXPERIENCE.md) cover the mismatch. Logo, version and feedback are a group under ButtonPanel. Keep them dimmed under a confirmation, invisible on title and film, faded with native StartButtonsFade on Settings and Mods. Six creator tabs, blank keyboard assignment hidden, controller preserved. A jump to the inner sewer gate shortened the test. The actual exit and cold load both passed.
+
+**Verified gameplay.** [Ring guard](bugs/166_komp_ring_slots.md) rejects the fifth before effects. The two measured sessions covered 1,435 sampled frames, 24 denied equip requests, normal unequip and re-equip, two native wheel slots, duplicate items and rapid inputs. [Chameleon](bugs/168_komp_chameleon.md) passed weak, strong, clothing, camera and cold-load checks. Timed expiration, the NPC detection matrix and broader performance testing remain open. [Gate and remote](testcases/reports/2026-12-14_komp040_remote124.md) passed a natural round trip and 151 weather samples on the prior runtime-matched test. No conclusion that the old forced-closure crash is fixed. Never trigger a forced closure then activate the same gate. Never load the malformed `.work/komp112/shield127/rings127.sav`. Use the separate validated test saves only with a new guard. [Altar](bugs/173_komp_altar_name.md) and [inventory](bugs/174_komp_inventory_inspection.md) require the named live-screen commands.
+
 ## 2026-12-15 · Preserving the game interface and accumulated knowledge
 
 [OWNER] 16:59–17:08 Minsk.
