@@ -1,5 +1,7 @@
 # KUMM — Current Status
 
+**15 December, 23:50 Minsk.** [246](testcases/reports/2026-12-15_komp040_actor246.md) preserves script links on ring loot. [244](testcases/reports/2026-12-15_komp040_actor244.md) demonstrated private construction through the level reader on emulated state, including 256, 372 and 32767. [245](testcases/reports/2026-12-15_komp040_actor245.md) avoided reselection with concrete inventory. No production handoff. Interrupted registration leaves a visible form without process membership. Never retry by RefID alone. Continue with failure and repeat on a populated process list, [design 135](../OblivionRemastered/plans/135_birth_design.md). No publication.
+
 **15 December, 23:35 Minsk.** [241](testcases/reports/2026-12-15_komp040_actor241.md) passed for four pinned unarmed profiles only. Native preparation 1bd5a88 reproduced 14 of 29 members in the [240](testcases/reports/2026-12-15_komp040_actor240.md) capture. Remaining 15 refused. No integration. Existing-reference placement kept 28 creatures and two NPCs but all had been visible beforehand. Check isolated handoff, ownership and failure before any live change. [Engine notes](../OblivionRemastered/researches/132_birth_paths.md). Autoloop queue, no deadline or publication.
 
 **15 December, 23:22 Minsk.** [240](testcases/reports/2026-12-15_komp040_actor240.md) refutes stock isolation. Both registries returned all 29 fresh objects before base binding. Even false exposes AllForms. Game closed and restored. EXP-0684. Continue isolated MobInit. No live generator.

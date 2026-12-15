@@ -166,6 +166,31 @@ void nested() {
           m.inventory[1].capacity==4 && !m.inventory[1].soul && m.spells.empty(),"nested gem");
 }
 
+void ringLoot() {
+    Population p(1,8);
+    Source s;
+    s.die=48;
+    s.results={85,9,75,0,74};
+    s.lose=1; s.interrupted=4;
+    auto lost=p.prepare(direct,Event::request,s,s);
+    check(lost.status==Status::pending && !lost.value,"pending ring");
+    s.results={0,0,0,1,74};
+    auto retry=p.prepare(direct,Event::request,s,s);
+    check(retry.status==Status::ready && s.picks==6,"ring retry");
+    const auto& m=retry.value->at(0);
+    auto ring=m.inventory.at(1);
+    check(m.equipment.empty() && ring.id==0x38011 && ring.script==0x70006419 &&
+          !m.inventory.at(0).script && !compiledProfiles().items.at(15).script,"ring ownership");
+    unsigned scripts=0;
+    for (auto& [id,leaf] : compiledProfiles().items) {
+        if (leaf.type==0x544F4C43) { // CLOT
+            check(leaf.script==0x70006419u+(id-0x38011u),"wrong script link");
+            ++scripts;
+        } else check(!leaf.script,"spurious script");
+    }
+    check(scripts==22 && compiledProfiles().items.size()==65,"ring coverage");
+}
+
 void playback() {
     Population p(1,64);
     Source s;
@@ -233,6 +258,7 @@ void measure() {
 }
 }
 int main() try {
+    ringLoot();
     nested();
     ratCase();
     interruption();

@@ -30,7 +30,8 @@ int main(int argc, char** argv) {
     if (argc==2 && std::string_view(argv[1])=="inventory") {
         struct Case { FormID species; unsigned level; std::vector<unsigned> picks; };
         for (auto c : std::vector<Case>{{0x25314,6,{85,0,75,0}},{0x25314,9,{85,11,75,3,74}},
-                                       {0x25314,1,{84,74}},{0x6E912,37,{0,0}},{0x1E649,19,{0,0}}}) {
+                                       {0x25314,1,{84,74}},{0x6E912,37,{0,0}},{0x1E649,19,{0,0}},
+                                       {0x25314,9,{85,9,75,0,74}}}) {
             inputs.level=c.level;
             inputs.draws=c.picks;
             auto out=p.prepare({1,point++,c.species,1,Origin::direct,true},Event::request,inputs,inputs);

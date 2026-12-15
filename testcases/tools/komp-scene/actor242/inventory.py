@@ -18,7 +18,8 @@ EXPECTED = [
     (0x25314,9,[(0x3368F,1,0x19),(88972,1,0x26),(0x5000083C,1,0x19)]),
     (0x25314,1,[(0x3368F,1,0x19),(0x5000083C,1,0x19)]),
     (0x6E912,37,[(0x228E2,1,0x1B),(0x50000840,1,0x19)]),
-    (0x1E649,19,[(0x2EE72,1,0x19)])]
+    (0x1E649,19,[(0x2EE72,1,0x19)]),
+    (0x25314,9,[(0x3368F,1,0x19),(0x38011,1,0x16),(0x5000083C,1,0x19)])]
 
 
 class Inventory(Personal):
@@ -81,6 +82,18 @@ class Inventory(Personal):
                                   vm.reg_read(UC_X86_REG_R8)))
             vm.emu_stop()
 
+    def contents(self, expected):
+        require(self.call(GET_CONTAINER,A)==CONTAINER,"container")
+        node = CONTAINER+0x10
+        for item in expected:
+            require(node,"missing item")
+            entry = self.pointer(node)
+            form = self.pointer(entry+8)
+            require((self.number(form+16),self.number(entry),self.number(form+8)&255)==item,
+                    "changed inventory")
+            node = self.pointer(node+8)
+        require(not node,"extra items")
+
     def walk(self, expected, hero, level, control):
         self.inspections.clear()
         self.casts.clear()
@@ -117,8 +130,9 @@ def run(image):
                     items[1:2]=[(0x3FAEE,1,0x2B)]
                 trial = Inventory(image,items,hero)
                 require(trial.construct(CREATURE,species,flags,level),"construction")
+                trial.contents(items)
                 trial.handoff(CREATURE,species,level)
-                require(trial.call(GET_CONTAINER,A)==CONTAINER,"container")
+                trial.contents(items)
                 before = bytes(trial.vm.mem_read(CHANGES,0x3000))+bytes(trial.vm.mem_read(B,0x100))
                 if control:
                     trial.walk(items[:2],hero,level,True)
@@ -127,8 +141,8 @@ def run(image):
                         trial.walk(items,hero,level,False)
                         require(before==bytes(trial.vm.mem_read(CHANGES,0x3000))+
                                 bytes(trial.vm.mem_read(B,0x100)),"inventory mutated")
-    print("30 complete concrete inventory walks, 0 selections, 30 reads of form 7")
-    print("15 controls reached selection with the lesser level, including equal levels")
+    print("36 complete concrete inventory walks, 0 selections, 36 reads of form 7")
+    print("18 controls reached selection with the lesser level, including equal levels")
 
 
 if __name__ == "__main__":

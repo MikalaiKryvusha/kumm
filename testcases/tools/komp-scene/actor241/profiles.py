@@ -2,6 +2,7 @@
 from hashlib import sha256
 from pathlib import Path
 import runpy
+import re
 import struct
 import sys
 
@@ -24,6 +25,36 @@ def emit(value):
     if isinstance(value, int):
         return str(int(value))
     return "{" + ",".join(emit(v) for v in value) + "}"
+
+
+def item_scripts(items, records, ambiguous):
+    """Verify the actual script closure separately from the actor record pins."""
+    digest = sha256()
+    result = {}
+    for fid in sorted(items):
+        tag, rows, mapping = records[fid]
+        links = [raw for key,raw in rows if key == b"SCRI"]
+        require(len(links) == int(tag == b"CLOT"), "unexpected item script count")
+        if not links:
+            continue
+        local, = struct.unpack("<I",links[0])
+        script = mapping[local >> 24] | (local & 0xFFFFFF)
+        require(script in records and (script & 0xFFFFFF) not in ambiguous, "missing item script")
+        kind, data, masters = records[script]
+        fields = dict(data)
+        require(kind == b"SCPT" and fields.get(b"EDID") == f"KRing{fid:X}\0".encode() and
+                fields.get(b"SCDA"), "wrong item script")
+        require(re.findall(rb"(?im)^\s*begin +([^\r\n]+)",fields[b"SCTX"]) ==
+                [b"OnEquip player",b"OnUnequip player"], "unexpected ring events")
+        digest.update(struct.pack("<II",fid,script))
+        for key,raw in data:
+            digest.update(key+struct.pack("<I",len(raw))+raw)
+        for master in masters:
+            digest.update(struct.pack("<I",master))
+        result[fid] = script
+    require(len(result)==22 and digest.hexdigest()==
+            "c1d9d8378d2b5985ea22f0ff4631bf865f19760280cdebc72d74e50c8840584f","item script pin")
+    return result
 
 
 def compile_profiles(records, ambiguous):
@@ -111,7 +142,8 @@ def compile_profiles(records, ambiguous):
             for master in mapping:
                 digest.update(struct.pack("<I",master))
         require(digest.hexdigest() == pin, ("source changed", hex(root)))
-    return profiles, lists, items, spells
+    scripts = item_scripts(items, records, ambiguous)
+    return profiles, lists, {k: (*v,scripts.get(k,0)) for k,v in items.items()}, spells
 
 
 def captured():
@@ -137,6 +169,23 @@ if __name__ == "__main__":
     reader["ROOTS"].update(dict.fromkeys(PINS))
     records, bad = reader["read_records"]()
     tables = compile_profiles(records, bad)
+    ring = 0x70006419
+    tag, data, masters = records[ring]
+    changed = [(k,raw[:-1]+bytes([raw[-1]^1]) if k == b"SCDA" else raw) for k,raw in data]
+    for bad_record, label in [(None,"missing item script"),(records[ring+1],"wrong item script"),
+                              ((tag,changed,masters),"item script pin")]:
+        edited = records.copy()
+        if bad_record is None:
+            del edited[ring]
+        else:
+            edited[ring] = bad_record
+        try:
+            compile_profiles(edited,bad)
+        except ValueError as exc:
+            require(exc.args[0] == label, exc)
+        else:
+            raise ValueError(("accepted ring mutation",label))
+    print("22 script dependencies, 3 rejected script mutations")
     for root, key in [(0x25314,b"PKID"), (0x1E649,b"SPLO"), (0x6E912,b"CNTO"),
                       (0x3FAEE,b"LVLO"), (0x2B554,b"EFIT"), (0x1E5F6,b"SNAM")]:
         tag, data, slots = records[root]
