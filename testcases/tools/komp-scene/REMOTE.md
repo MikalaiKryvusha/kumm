@@ -1,0 +1,24 @@
+# KompScene · startup and transport
+
+Use the guarded desktop Play and named KOMP Test save with the normal backup procedure. Keep main.lua and actions.lua synchronized with the local developer installation. The transport requires a Windows game window and a current KrinikOblivionManager readiness marker. Run these commands from KUMM.
+
+```powershell
+python -B -I -X utf8 testcases/tools/komp-scene/test_channel.py
+python -B -I -X utf8 testcases/tools/komp-scene/scene.py doctor
+python -B -I -X utf8 testcases/tools/komp-scene/scene.py selftest --timeout 90
+python -B -I -X utf8 testcases/tools/komp-scene/scene.py wait TitleScreen --timeout 20
+```
+
+The offline tests use Lua 5.4 and a temporary directory. Doctor is passive and does not queue a game action. When starting a fresh run, selftest waits for readiness. Python callers can use scene.channel.wait(90) and scene.send("selftest"). Use the same channel for the run. The first regular command also performs the self-test automatically when needed. Never queue commands by writing to request.txt.
+
+| Observation | Interpretation and action |
+|---|---|
+| GAME_WINDOW, WINDOW_UNRESPONSIVE, STALE_LOG, STARTUP_LOG, REMOTE_BOOT, MENU_NOT_READY | No action sent. Inspect the window and the current loader log. Wait for readiness within the run budget. Stop a failed series. |
+| REJECTED | The receiver refused before running the action. Correct the missing precondition. |
+| SESSION_CHANGED | The process or Lua boot changed. Discard the old run. Re-establish the test scene before using another client. |
+| NO_REPLY, ERROR after start, PROTOCOL, CHANNEL_BLOCKED | Stop. Do not retry or enqueue quit. Preserve the journal and runtime log. Never clear a pending lock on a live process. Inspect its actual state outside the command channel. Use the normal closed-game restore after exit. |
+| OK | Only the handler returned. Verify the effect independently using the live widget tree, engine state, save event or process exit code. |
+
+Each session has a client journal in .work/komp_remote. Match the ID against [KompScene] received, started and returned or action-error in UE4SS.log. A missing stage does not prove that the game caused a failure. Record uncertain outcomes as inconclusive. A status read must refer to the current world after load completion. Keep all probes outside timed captures.
+
+For an isolated target test start with normal AI. Use freeze on to toggle combat AI and general AI, then freeze positions twice at known times and compare the same named living actors. Use freeze off on a healthy channel. Toggling AI does not immobilize a dead body or cancel physics. Confirm HP and target identity independently.

@@ -384,7 +384,32 @@ actions.titleclick = function()
     return "Title screen clicked"
 end
 
+-- Development only. Start with normal AI on a test save. Pair both toggles,
+-- then check living targets for motion and damage on either side of a capture.
+actions.freeze = function(mode)
+    if mode == "on" or mode == "off" then
+        local want = mode == "on"
+        if want ~= (KompNoAI == true) then
+            engineCommand("tcai")
+            engineCommand("tai")
+            KompNoAI = want
+        end
+        return want and "AI stop requested" or "AI restore requested"
+    end
+    assert(mode == "positions" and KompNoAI, "Expected on, off or positions while frozen")
+    local rows = {}
+    for _, actor in ipairs(FindAllOf("Character") or {}) do
+        if valid(actor) and not actor.bHidden and not actor:IsPlayerControlled() then
+            local p = actor:K2_GetActorLocation()
+            rows[#rows+1] = ("%s %.3f %.3f %.3f"):format(actor:GetFName():ToString(),p.X,p.Y,p.Z)
+        end
+    end
+    table.sort(rows)
+    return table.concat(rows,"\n")
+end
+
 actions.quit = function()
+    if KompNoAI then actions.freeze("off") end
     engineCommand("quit")
 end
 
