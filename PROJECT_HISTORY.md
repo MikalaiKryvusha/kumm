@@ -1,5 +1,15 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 · Early warning when departing from KISS
+
+[OWNER] 16:12:34–16:12:44 Minsk, on the point at which the agent must raise a concern about design complexity.
+
+> Да, и меня предупредить должен, что ты начал нарушать KISS
+>
+> должен был ты
+>
+> давно
+
 ## 2026-12-15 · Formula-driven growth
 
 [OWNER] 15:45–15:46 Minsk, questions and answers on the new KOMP generator.
