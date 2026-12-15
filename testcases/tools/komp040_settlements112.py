@@ -1,5 +1,6 @@
 """Verify the assembled towns trial and cooked localization in both Full languages."""
 import hashlib
+import math
 import json
 from pathlib import Path
 import re
@@ -108,13 +109,23 @@ def negative(call):
     raise AssertionError("Corruption accepted")
 
 
-def check(lang):
+def check(lang, root=root, cat=cat, *, installed_language=None):
     edition=lib["edition"]
     assert edition(base,"fixed",lang)==edition(cat,"fixed",lang)
     current,assets=edition(cat,"full",lang)
-    assert current["plugins"]==edition(base,"full",lang)[0]["plugins"]+[
+    expected = edition(base,"full",lang)[0]["plugins"]+[
         Path(pin[str(n)][3]).name for n in (4400,2727,3876,3967,4497,4043)]+["Sheep.esp",pin["2471"][3]]
+    if installed_language:
+        expected.append("UnlimitedRingsRedux.esp")
+    assert current["plugins"] == expected
     f={Path(p).name:root/"payload"/sha for p,sha in assets.items()}
+    if installed_language:
+        for name in ("HouseBasements.esp", "Sheep.esp", "KrinikMapQuest.esp",
+                     "BetterCyrodiilTravel.esp", pin["2471"][3]):
+            raw = f[name].read_bytes()
+            assert hashlib.sha256(raw).hexdigest() == f[name].name, name
+            if name != "BetterCyrodiilTravel.esp" or lang == installed_language:
+                assert raw == (game/name).read_bytes(), name
     assert f["Plugins.txt"].read_text("utf8").splitlines()==current["plugins"]
     read=lambda name: lib["records"](f[name])
     uorp=read(w["UORP"])
@@ -176,7 +187,78 @@ def check(lang):
     print(lang,len(assets),"files",len(current["plugins"]),"plugins,",len(keys),"cooked strings")
 
 
+def cellar_walk(text, waterfront):
+    routes = {
+        "bruma": ((-382,-171,-440), (156,-324,-1212)),
+        "chorrol": ((7,420,103), (-247,282,-812)),
+        "bravil": ((160,540,-221), (257,554,-1166)),
+        "leyawiin": ((136,293,-66), (162,533,-1772)),
+        "chey": ((133,414,-202), (884,54,-1029)),
+    }
+    runs = re.split(r"^.*? houses (\w+) OK \1$", text, flags=re.M)
+    blocks = dict(zip(runs[1::2], runs[2::2]))  # Last Bruma visit was the completed pair.
+    for house, (upper, lower) in routes.items():
+        down, up, back = blocks[house].split(" door  OK door")
+        assert "Люк: " in down and "Деревянная лестница" in up, house
+        for block, expected in ((down,upper), (up,lower), (back,upper)):
+            points = re.findall(r" status  OK .*?L_PersistentDungeon.*?\((-?\d+), (-?\d+), (-?\d+)\)", block)
+            assert points and math.dist(tuple(map(int,points[-1])),expected)<60, house
+    assert re.search(r" status  OK .*?L_Tamriel.*?\(19251, -69460, 495\)", waterfront)
+    assert re.search(r" status  OK .*?L_PersistentDungeon.*?\(2858, -2812, 9190\)", waterfront)
+    i = 0
+    for step in ("houses shack OK", "Деревянная дверь: Городской остров", "Этот замок невозможно взломать.",
+                 "buykey  OK test key", "Использован: Ключ от хижины в Портовом районе",
+                 "(19251, -69460, 495)", "BP_ladderloader01_C", "Дверь: Хижина в Портовом районе",
+                 "door  OK door", "(2858, -2812, 9190)", "quit  OK"):
+        at = waterfront.find(step, i)
+        assert at >= i, step
+        i = at + len(step)
+
+
+def tower_walk(text):
+    before, after = re.findall(r"^.*? inventory  OK (.*)$", text, re.M)
+    key = "Ключ от Шпиля Фросткрег"
+    for item in (key, "Капюшон архимага", "Роба архимага"):
+        assert item not in before and after.count(item) == 1, item
+    position = 0
+    for step in (before, "Этот замок невозможно взломать. Вам нужен ключ.",
+                 "tower reward OK reward", "приветствовал меня как архимага",
+                 after, "door  OK door", "Дверь открыта. Использован: " + key,
+                 "message Дверь открыта.", "L_PersistentDungeon.L_PersistentDungeon:PersistentLevel.BP_OblivionPlayerCharacter_C"):
+        i = text.find(step, position)
+        assert i >= 0, step
+        position = i + len(step)
+    assert "(1496, 434, 109)" in text[position:].splitlines()[0]
+
+
 if __name__=="__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--installed", action="store_true")
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Assertions required")
+    if args.installed:
+        receipt = lib["load"](game.parents[4]/".komp/installation.json")
+        assert receipt["profile"] == "full"
+        pin_id = receipt["recipeId"].lower()
+        assert re.fullmatch("[0-9a-f]{64}", pin_id)
+        root = O/"_work"/("menu125-"+pin_id[:12])/lib["stem"]
+        assert hashlib.sha256((root/"catalog.json").read_bytes()).hexdigest() == pin_id
+        cat = lib["load"](root/"catalog.json")
+        log = (K/".work/komp112/tower192/weather.log").read_text("utf8")
+        tower_walk(log)
+        negative(lambda: tower_walk(log.replace("Ключ от Шпиля Фросткрег", "missing")))
+        negative(lambda: tower_walk(log.replace("L_PersistentDungeon", "L_Tamriel")))
+        negative(lambda: tower_walk(log.replace("(1496, 434, 109)", "(0, 0, 0)")))
+        print("Frostcrag Full RU walk, three controls rejected")
+        visits = [(K/".work/komp112"/name/"weather.log").read_text("utf8")
+                  for name in ("cellars193", "cellars193b")]
+        cellar_walk(*visits)
+        negative(lambda: cellar_walk(visits[0].replace("-1212)", "-440)"), visits[1]))
+        negative(lambda: cellar_walk(visits[0], visits[1].replace("2858, -2812", "0, 0")))
+        negative(lambda: cellar_walk(visits[0], visits[1].replace("L_Tamriel", "L_PersistentDungeon")))
+        print("Five hatch round trips and the Waterfront door, three controls rejected")
     for language in ("ru","en"):
-        check(language)
+        check(language, root, cat, installed_language=receipt["language"] if args.installed else None)
     print("PASS Full settlements",hashlib.sha256((root/"catalog.json").read_bytes()).hexdigest())

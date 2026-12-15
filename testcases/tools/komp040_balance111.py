@@ -128,10 +128,36 @@ def check_gameplay(paths):
     return journal
 
 
+if not __debug__:
+    raise SystemExit("Assertions required")
+import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("--installed", action="store_true")
+installed = parser.parse_args().installed
+if installed:
+    game_root = Path("D:/Games/Oblivion/Oblivion_Remastered")
+    receipt = load(game_root/".komp/installation.json")
+    pin = receipt["recipeId"].lower()
+    assert receipt["language"] in ("ru", "en")
+    assert receipt["profile"] == "full" and re.fullmatch("[0-9a-f]{64}",pin)
+    trial = O/"_work"/("menu125-"+pin[:12])/lib["stem"]
+    assert hashlib.sha256((trial/"catalog.json").read_bytes()).hexdigest() == pin
+    after = load(trial/"catalog.json")
 for lang in ("en", "ru"):
     assert edition(before,"fixed",lang) == edition(after,"fixed",lang)
     profile, assets = edition(after, "full", lang)
-    assert profile["plugins"] == edition(before, "full", lang)[0]["plugins"] + plugins
+    expected = edition(before, "full", lang)[0]["plugins"] + plugins
+    if installed:
+        assert profile["plugins"][:len(expected)] == expected
+        assert all(profile["plugins"].count(n) == 1 for n in plugins)
+        for n in plugins:
+            rel, = [k for k in assets if k.endswith("/"+n)]
+            digest = assets[rel]
+            assert hashlib.sha256((trial/"payload"/digest).read_bytes()).hexdigest() == digest
+            if lang == receipt["language"]:
+                assert hashlib.sha256((game_root/rel).read_bytes()).hexdigest() == digest
+    else:
+        assert profile["plugins"] == expected
     paths = {Path(p).name:trial/"payload"/sha for p,sha in assets.items()}
     assert paths["Plugins.txt"].read_text("utf8").splitlines() == profile["plugins"]
     listing = paths[f"Krinik_Modified_111_{lang}.md"].read_text("utf8")
