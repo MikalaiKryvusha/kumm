@@ -2,7 +2,7 @@
 
 For every mod in KUMM and all game and mod pack projects, protect FPS and frame time, minimize work on the game thread and verify performance under `HOUSE_RULES.md` rule 7.
 
-In KUMM, use at most one concurrent subagent per session. Every subagent uses `gpt-6.2-astra` with `high` reasoning effort, including independent reviews.
+In KUMM, use at most one concurrent subagent per session. Every subagent uses `gpt-6.3-astra` with `medium` reasoning effort, including independent reviews.
 
 During work, speak progress aloud on the owner's machine using `HOUSE_RULES.md` rule 13. Apply the Conan voice routine to Krinik Oblivion as well.
 

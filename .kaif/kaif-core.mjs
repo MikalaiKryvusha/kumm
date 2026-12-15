@@ -1015,8 +1015,8 @@ function deploySkillMirror(path, content) {
 
 const CODEX_AGENT_DEFAULTS = {
   enabled: true,
-  default_subagent_model: 'gpt-6.2-sol',
-  default_subagent_reasoning_effort: 'high',
+  default_subagent_model: 'gpt-6.3-astra',
+  default_subagent_reasoning_effort: 'medium',
   max_concurrent_threads_per_session: 1,
 };
 
