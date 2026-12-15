@@ -1,5 +1,5 @@
 // Diagnostic 239 for Steam 1.512.105.0. [NOT-TESTED] Never package with Full.
-// The only calls to game code are each SDK hook's original with identical arguments.
+// 240 also calls the stock read-only form lookup. No changes to engine arguments.
 #define NOMINMAX
 #include <windows.h>
 #include <intrin.h>
@@ -162,6 +162,14 @@ void indexEvent(P map,U key,P value){
     if(own)record(22,value,key);
     indexForm(map,key,value);
     if(own)record(23,value,key);
+#ifdef KOMP_READBACK
+    // At this point only TESForm exists. Never follow a reference field yet.
+    if(own){
+        const auto lookup=reinterpret_cast<P(*)(U)>(image+0x66114b0);
+        const auto found=lookup(key);
+        record(62,found,key,id(value),found==value);
+    }
+#endif
 }
 void (*processList)(P,P,bool,bool,P);
 void processEvent(P list,P a,bool after,bool insert,P anchor){
@@ -170,6 +178,16 @@ void processEvent(P list,P a,bool after,bool insert,P anchor){
     if(own)record(24,a,id(a),get<P>(a,0x50)!=nullptr,after+2u*insert);
     processList(list,a,after,insert,anchor);
     if(own)record(25,a,id(a),get<P>(a,0x50)!=nullptr);
+#ifdef KOMP_READBACK
+    if(own){
+        // Process type 3 uses the embedded list at manager+30. Only the
+        // ordinary prepend is conclusive. Never traverse the world list.
+        auto manager=get<P>(reinterpret_cast<P>(image),0x8fafcb0);
+        bool low=manager && list==static_cast<char*>(manager)+0x30;
+        record(63,list,id(a),low,after+2u*insert);
+        record(64,low?get<P>(list,0):nullptr,id(a),get<P>(a,0x50)!=nullptr);
+    }
+#endif
 }
 bool (*readForm)(P,P);
 bool load(P form,P file){
@@ -240,7 +258,12 @@ void pairEvent(P,const MsprEvent* event){
 }
 bool openTrace(){
     wchar_t file[MAX_PATH];
-    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor239\\events_%u.bin",GetCurrentProcessId());
+#ifdef KOMP_READBACK
+    constexpr U version=240;
+#else
+    constexpr U version=239;
+#endif
+    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor%u\\events_%u.bin",version,GetCurrentProcessId());
     HANDLE h=CreateFileW(file,GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
     if(h==INVALID_HANDLE_VALUE)return false;
     HANDLE m=CreateFileMappingW(h,nullptr,PAGE_READWRITE,0,sizeof(Journal),nullptr);
@@ -252,7 +275,7 @@ bool openTrace(){
     // A single, pre-touched append-only buffer, released with the process.
     memset(journal,0,sizeof(Journal));
     journal->pid=GetCurrentProcessId();
-    journal->version=239;
+    journal->version=version;
     LARGE_INTEGER freq{};
     if(!QueryPerformanceFrequency(&freq) || freq.QuadPart<=0)return false;
     append(45,static_cast<uint64_t>(freq.QuadPart),0,0,0);
@@ -265,6 +288,11 @@ extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMo
     if(!image || api->gameTimeDateStamp!=0xf19077a4u || api->gameSizeOfImage!=0x9e1e000u)return 1;
     auto nt=reinterpret_cast<IMAGE_NT_HEADERS64*>(image+reinterpret_cast<IMAGE_DOS_HEADER*>(image)->e_lfanew);
     if(nt->FileHeader.TimeDateStamp!=0xf19077a4u || nt->OptionalHeader.SizeOfImage!=0x9e1e000u)return 1;
+#ifdef KOMP_READBACK
+    if(memcmp(reinterpret_cast<P>(image+0x66114b0),
+        "\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x48\x8b\x05\x7f\xa0\x99\x02",17) ||
+       memcmp(reinterpret_cast<P>(image+0x674b050),"\x48\x8b\x05\x59\x4c\x86\x02\xc3",8))return 1;
+#endif
     // Compare the original prologues through the SDK even on a shared hook.
     #define OBS(rva,fn,orig,sig) {sizeof(MsprHookSpec),MSPR_HOOK_RELOCATE,"KOMP 239 " #fn, \
         reinterpret_cast<P>(image+rva),reinterpret_cast<P>(fn),reinterpret_cast<P*>(&orig), \

@@ -94,6 +94,12 @@
 
 ## Entries
 
+### EXP-0684 · 2026-12-15 · #komp #gamebryo #birth
+class: claim-before-evidence
+**Lesson:** A constructor flag that omits the low process list still exposes the temporary form. A zero ID can coexist with a readable process head. Test both registries before returning the constructor, within its lifetime.
+**Evidence:** [Stock readback 240](testcases/reports/2026-12-15_komp040_actor240.md), 29 fresh actors, 267 false calls, 3957 zero-ID insertions. No claim about who actually consumed the actor.
+mechanized: [pinned journal and 16 mutations](testcases/tools/komp-scene/actor233/readback240.py)
+
 ### EXP-0683 · 2026-12-15 · ✅ · #komp #gamebryo #birth
 class: claim-before-evidence
 **Context:** Five direct rats already existed when a former manager first assigned their levels. Measuring only the final state hid that fault.
