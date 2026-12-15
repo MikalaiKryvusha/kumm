@@ -1,4 +1,4 @@
-// Diagnostic 236 for Steam 1.512.105.0. [NOT-TESTED] Never package with Full.
+// Diagnostic 239 for Steam 1.512.105.0. [NOT-TESTED] Never package with Full.
 // The only calls to game code are each SDK hook's original with identical arguments.
 #define NOMINMAX
 #include <windows.h>
@@ -6,9 +6,12 @@
 #include <cstdio>
 #include <cstdint>
 #include <cstring>
+#include <atomic>
+#include "encounter.hpp"
+#include "msprsdk_save.h"
 #include "msprsdk_scene.h"
 
-MSPR_MOD_MANIFEST("krinik.trace.birth", "KOMP actor observation", "Krinik", 0, 4, 0);
+MSPR_MOD_MANIFEST("krinik.trace.birth", "KOMP actor observation", "Krinik", 0, 5, 0);
 
 namespace {
 using U=uint32_t;
@@ -64,6 +67,7 @@ void timing(U event,uint64_t begin,uint64_t end,U key,U site){
     if(!begin || end<begin || end-begin>UINT32_MAX)record(92,nullptr);
     else append(event,begin,key,static_cast<U>(end-begin),site);
 }
+#include "requests.hpp"
 // Some fields in TES records in LoadForm are unresolved. Do not follow a base,
 // cell or inventory pointer to fetch its identity until it has been linked.
 void state(U stage,P p,U detail=0){
@@ -113,6 +117,7 @@ int beforeSelection(P extra){
     else if(site==0x6656981 || site==0x693e65d){
         // Both callers pass the address of the embedded extra list.
         P point=static_cast<char*>(extra)-0x88;
+        if(site==0x6656981)playback::begin(point);
         record(39,point,id(point),id(get<P>(point,0x50)),static_cast<U>(site));
         auto start=clockTicks();
         int value=modifier(extra);
@@ -130,6 +135,7 @@ int16_t parentLevel(P p){
     int16_t level=readLevel(p);
     auto stop=clockTicks();
     record(40,p,id(p),static_cast<W>(level),static_cast<U>(site));
+    if(site==0x665698f)playback::parent(p,level);
     timing(42,start,stop,id(p),static_cast<U>(site));
     auto a=clockTicks();
     auto b=clockTicks();
@@ -146,6 +152,8 @@ void beginConsumption(P target,P source){
         append(43,now,id(point),get<uint8_t>(point,0x130),static_cast<U>(site));
     }
     merge(target,source);
+    if(site==0x6656ab0)playback::copied(target,target,59);
+    if(site==0x693e758)playback::copied(target,source,60);
 }
 
 void (*indexForm)(P,U,P);
@@ -173,15 +181,29 @@ bool load(P form,P file){
 void (*list)(P,W,W,P);
 void selectForms(P self,W level,W count,P result){
     auto site=reinterpret_cast<uintptr_t>(_ReturnAddress())-image;
+    static thread_local bool selecting=false;
+    if(selecting){
+        // Nested LVLCs belong to the same selection. Trace, never claim them.
+        if(site>=0x9e1e000u || site==0x6656a94 || site==0x693e781)
+            playback::reject(97);
+        else record(61,self,level,count,static_cast<U>(site));
+        list(self,level,count,result);
+        return;
+    }
     // Return sites of preselection, local selection, inventory and summon.
     if(site>=0x9e1e000u)record(90,nullptr);
     else if(site==0x6656a94 || site==0x693e781 || site==0x6641d3f || site==0x660e68c)
         record(28,self,level,count,static_cast<U>(site));
+    bool claimed=site==0x6656a94 && playback::claim(self,count);
+    selecting=claimed;
     list(self,level,count,result);
+    selecting=false;
+    if(claimed)playback::confirm(result);
 }
 P (*cloneModel)(P,P);
 P cloneEvent(P self,P point){
     if(point)record(29,point,id(point),id(self),get<uint8_t>(point,0x130));
+    playback::consume(point,self);
     P result=cloneModel(self,point);
     record(30,point);
     return result;
@@ -218,7 +240,7 @@ void pairEvent(P,const MsprEvent* event){
 }
 bool openTrace(){
     wchar_t file[MAX_PATH];
-    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor236\\events_%u.bin",GetCurrentProcessId());
+    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor239\\events_%u.bin",GetCurrentProcessId());
     HANDLE h=CreateFileW(file,GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
     if(h==INVALID_HANDLE_VALUE)return false;
     HANDLE m=CreateFileMappingW(h,nullptr,PAGE_READWRITE,0,sizeof(Journal),nullptr);
@@ -230,7 +252,7 @@ bool openTrace(){
     // A single, pre-touched append-only buffer, released with the process.
     memset(journal,0,sizeof(Journal));
     journal->pid=GetCurrentProcessId();
-    journal->version=236;
+    journal->version=239;
     LARGE_INTEGER freq{};
     if(!QueryPerformanceFrequency(&freq) || freq.QuadPart<=0)return false;
     append(45,static_cast<uint64_t>(freq.QuadPart),0,0,0);
@@ -244,7 +266,7 @@ extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMo
     auto nt=reinterpret_cast<IMAGE_NT_HEADERS64*>(image+reinterpret_cast<IMAGE_DOS_HEADER*>(image)->e_lfanew);
     if(nt->FileHeader.TimeDateStamp!=0xf19077a4u || nt->OptionalHeader.SizeOfImage!=0x9e1e000u)return 1;
     // Compare the original prologues through the SDK even on a shared hook.
-    #define OBS(rva,fn,orig,sig) {sizeof(MsprHookSpec),MSPR_HOOK_RELOCATE,"KOMP 236 " #fn, \
+    #define OBS(rva,fn,orig,sig) {sizeof(MsprHookSpec),MSPR_HOOK_RELOCATE,"KOMP 239 " #fn, \
         reinterpret_cast<P>(image+rva),reinterpret_cast<P>(fn),reinterpret_cast<P*>(&orig), \
         reinterpret_cast<const uint8_t*>(sig),16,0,nullptr}
     MsprHookSpec specs[]={
@@ -272,6 +294,10 @@ extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMo
     MsprHook* links[count]{};
     if(!openTrace())return 1;
     if(api->subscribe(MSPR_EVENT_REF_PAIRED,pairEvent,nullptr,&paired)!=MSPR_OK)return 1;
+    if(api->subscribe(MSPR_EVENT_TES_SAVE,playback::onSave,nullptr,&playback::loads)!=MSPR_OK){
+        api->unsubscribe(paired);
+        return 1;
+    }
     U i=0;
     while(i<count && api->hookCreate(&specs[i],&links[i])==MSPR_OK)++i;
     if(i==count && api->hookInstall(links,i)==MSPR_OK){
@@ -284,6 +310,7 @@ extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMo
         return 0;
     }
     while(i)api->hookRelease(links[--i]);
+    api->unsubscribe(playback::loads);
     api->unsubscribe(paired);
     return 1;
 }

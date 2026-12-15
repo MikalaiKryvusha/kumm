@@ -94,6 +94,17 @@
 
 ## Entries
 
+### EXP-0683 · 2026-12-15 · ✅ · #komp #gamebryo #birth
+class: claim-before-evidence
+**Context:** Five direct rats already existed when a former manager first assigned their levels. Measuring only the final state hid that fault.
+**Tried / did:** Find the request in the source file header or preselection before any participant. Follow each transfer and match every call through the first registries and into the factory return.
+**Result:** [234](testcases/reports/2026-12-15_komp040_actor234.md) matched 3975 headers. [239](testcases/reports/2026-12-15_komp040_actor239.md) matched 28 personal level decisions before construction. The first imp's actual 3 and diagnostic 15 remain distinct.
+**Lesson:** A group belongs to the point and generation. Preserve the order and quantity at the factory. The first copy can reverse distinct species. A second copy can restore them. A repeated species can give multiple actors from one row.
+**Repro:** `python -B -I -X utf8 testcases/tools/komp-scene/actor233/replay239.py`
+**Trigger:** Changing population preparation, registration or publication requires checking the first accessible state.
+**Not for:** Evidence of successful property delivery, saves, respawn or FPS. The replay asserts the observed stock path, including registration before species binding.
+mechanized: [stock sequence and mutation checks](testcases/tools/komp-scene/actor233/replay239.py) · [independent lifecycle tests](testcases/tools/komp-scene/actor238/requests.cpp).
+
 ### EXP-0682 · 2026-12-15 · #komp #oblivion #research #gamebryo
 
 **Context:** [OWNER] 20:31 Minsk. «Запомни: лучше 20 минут глубоко погуглить, чем 20 часов глубоко фиксить и биться головой об нерабочий код и движок или сдк». See [the three-attempt rule](BUG_FIXING_FRAMEWORK.md) and [best practices](PHILOSOPHY.md#best-practices--someone-has-almost-certainly-solved-this-before). This is a priority, not a mandatory timer.
