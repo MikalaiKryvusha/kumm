@@ -46,6 +46,8 @@
    `FindFirstOf`, widget walks) — no more often than an event and never in a per-frame loop. A mod measures itself: `os.clock` around its
    handlers, the sum and the worst call to its log once a minute. Accepting an edit — an A-B-A flight: median `MsCPUBusy` and stutters no
    worse than without the mod. The budget — `MASTER_PLAN.md`.
+   Measure our own handlers first. Report count, sum and worst call separately from the whole frame. Compare the same player path with and without the change. Attribute a stall only when the evidence identifies its cause.
+   [OWNER] 2026-12-15 22:08 Minsk · verbatim in PROJECT_HISTORY.md, Cost of our game calls.
 8. **Other authors' mods are fixed natively.** The mod has its own setting — change its default value in our shipment; before any other way, look for that
    setting first (the owner's remarks on a mod's widget — the XP line of Hosav, the damage meter — start with the mod's own options; `[OWNER]` 2026-11-02 09:01).
    Otherwise — edit its pak directly (`retoc to-legacy` → UAssetGUI JSON → edit → `retoc to-zen`, techniques in `ConanExiles/_config/devkit/build-level-mod.py`),

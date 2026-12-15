@@ -1,5 +1,9 @@
 # KUMM — Current Status
 
+**22:11 Minsk.** [Original encounter timings](testcases/reports/2026-12-15_komp040_actor236.md). 13 discarded reads total 1.2 μs. The 92 ms transition remains unattributed. In Lindai 11 points returned 16 actors, including a mixed skeleton pair. Game closed, AI and HDR restored, 58 protected and 772 installation files verified. [Isolated alternatives](testcases/reports/2026-12-15_komp040_actor235.md) reject speculative changes of the flag or the sampling point. Keep one parent read in the generator. [OWNER] Leave the live philosophy hook check for a new chat. Next correct the source inventory for 25 AltarDeluxe headers and keep generation off already existing actors.
+
+**15 December, 22:04 Minsk.** [OWNER] «Игра и комп в твоем рампоряжении» · «Можешь ставить в игру твои наработки и тестировать, я это приветствую и одобряю». Continue private 0.4.0 development directly in the owner's main installation, using protected test saves, normal Play and the developer remote under rules 47–48. No public release.
+
 **15 December, 21:51 Minsk.** [KAIF #241](https://github.com/MikalaiKryvusha/KAIF/issues/241) filed and read back. [Local philosophy reminder](testcases/TC_philosophy_moment.md) registered for prompts and tool results. The owner trusted it. Fresh Codex discovery reports 23 trusted project hooks at uppercase D:, 21 at lowercase d:. The two new commands passed synthetic event and suppression checks. Confirm live delivery separately. [Single level read](../OblivionRemastered/plans/136_encounter_level.md) has independent approval for isolated study only. No game change or publication.
 
 ## 15 December, 20:46 Minsk · private 0.4.0 queue resumed

@@ -1,4 +1,4 @@
-// Diagnostic 234 for Steam 1.512.105.0. [NOT-TESTED] Never package with Full.
+// Diagnostic 236 for Steam 1.512.105.0. [NOT-TESTED] Never package with Full.
 // The only calls to game code are each SDK hook's original with identical arguments.
 #define NOMINMAX
 #include <windows.h>
@@ -8,7 +8,7 @@
 #include <cstring>
 #include "msprsdk_scene.h"
 
-MSPR_MOD_MANIFEST("krinik.trace.birth", "KOMP actor observation", "Krinik", 0, 3, 0);
+MSPR_MOD_MANIFEST("krinik.trace.birth", "KOMP actor observation", "Krinik", 0, 4, 0);
 
 namespace {
 using U=uint32_t;
@@ -38,17 +38,31 @@ template<class T> T get(P p, U offset){
 }
 U id(P p){return p?get<U>(p,0x10):0;}
 bool actor(P p){return p && (get<uint8_t>(p,8)==0x32 || get<uint8_t>(p,8)==0x33);}
-void record(U stage,P p,U ref=0,U base=0,U detail=0){
+void append(U stage,uint64_t value,U ref,U base,U detail){
     U n=static_cast<U>(InterlockedIncrement(&journal->count)-1);
     if(n>=limit)return;
     auto& e=journal->events[n];
-    e.object=reinterpret_cast<uintptr_t>(p);
+    e.object=value;
     e.tid=GetCurrentThreadId();
     e.stage=stage;
     e.id=ref;
     e.base=base;
     e.detail=detail;
     InterlockedExchange(&e.complete,1);
+}
+void record(U stage,P p,U ref=0,U base=0,U detail=0){
+    append(stage,reinterpret_cast<uintptr_t>(p),ref,base,detail);
+}
+uint64_t clockTicks(){
+    LARGE_INTEGER q{};
+    QueryPerformanceCounter(&q);
+    return static_cast<uint64_t>(q.QuadPart);
+}
+// 41/42 store the start QPC and elapsed ticks. 43 is the time at
+// consumption. An invalid duration disqualifies this performance capture.
+void timing(U event,uint64_t begin,uint64_t end,U key,U site){
+    if(!begin || end<begin || end-begin>UINT32_MAX)record(92,nullptr);
+    else append(event,begin,key,static_cast<U>(end-begin),site);
 }
 // Some fields in TES records in LoadForm are unresolved. Do not follow a base,
 // cell or inventory pointer to fetch its identity until it has been linked.
@@ -100,16 +114,38 @@ int beforeSelection(P extra){
         // Both callers pass the address of the embedded extra list.
         P point=static_cast<char*>(extra)-0x88;
         record(39,point,id(point),id(get<P>(point,0x50)),static_cast<U>(site));
+        auto start=clockTicks();
+        int value=modifier(extra);
+        auto stop=clockTicks();
+        timing(41,start,stop,id(point),static_cast<U>(site));
+        return value;
     }
     return modifier(extra);
 }
 int16_t (*readLevel)(P);
 int16_t parentLevel(P p){
     auto site=reinterpret_cast<uintptr_t>(_ReturnAddress())-image;
+    if(site!=0x665698f && site!=0x693e66b)return readLevel(p);
+    auto start=clockTicks();
     int16_t level=readLevel(p);
-    if(site==0x665698f || site==0x693e66b)
-        record(40,p,id(p),static_cast<W>(level),static_cast<U>(site));
+    auto stop=clockTicks();
+    record(40,p,id(p),static_cast<W>(level),static_cast<U>(site));
+    timing(42,start,stop,id(p),static_cast<U>(site));
+    auto a=clockTicks();
+    auto b=clockTicks();
+    timing(44,a,b,0,static_cast<U>(site));
     return level;
+}
+void (*merge)(P,P);
+void beginConsumption(P target,P source){
+    auto site=reinterpret_cast<uintptr_t>(_ReturnAddress())-image;
+    if(site==0x693e758){
+        auto now=clockTicks();
+        // Only this caller passes &point->chosenCreatures in RDX.
+        P point=static_cast<char*>(source)-0x110;
+        append(43,now,id(point),get<uint8_t>(point,0x130),static_cast<U>(site));
+    }
+    merge(target,source);
 }
 
 void (*indexForm)(P,U,P);
@@ -182,7 +218,7 @@ void pairEvent(P,const MsprEvent* event){
 }
 bool openTrace(){
     wchar_t file[MAX_PATH];
-    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor234\\events_%u.bin",GetCurrentProcessId());
+    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor236\\events_%u.bin",GetCurrentProcessId());
     HANDLE h=CreateFileW(file,GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
     if(h==INVALID_HANDLE_VALUE)return false;
     HANDLE m=CreateFileMappingW(h,nullptr,PAGE_READWRITE,0,sizeof(Journal),nullptr);
@@ -194,7 +230,10 @@ bool openTrace(){
     // A single, pre-touched append-only buffer, released with the process.
     memset(journal,0,sizeof(Journal));
     journal->pid=GetCurrentProcessId();
-    journal->version=234;
+    journal->version=236;
+    LARGE_INTEGER freq{};
+    if(!QueryPerformanceFrequency(&freq) || freq.QuadPart<=0)return false;
+    append(45,static_cast<uint64_t>(freq.QuadPart),0,0,0);
     return true;
 }
 }
@@ -205,10 +244,11 @@ extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMo
     auto nt=reinterpret_cast<IMAGE_NT_HEADERS64*>(image+reinterpret_cast<IMAGE_DOS_HEADER*>(image)->e_lfanew);
     if(nt->FileHeader.TimeDateStamp!=0xf19077a4u || nt->OptionalHeader.SizeOfImage!=0x9e1e000u)return 1;
     // Compare the original prologues through the SDK even on a shared hook.
-    #define OBS(rva,fn,orig,sig) {sizeof(MsprHookSpec),MSPR_HOOK_RELOCATE,"KOMP 234 " #fn, \
+    #define OBS(rva,fn,orig,sig) {sizeof(MsprHookSpec),MSPR_HOOK_RELOCATE,"KOMP 236 " #fn, \
         reinterpret_cast<P>(image+rva),reinterpret_cast<P>(fn),reinterpret_cast<P*>(&orig), \
         reinterpret_cast<const uint8_t*>(sig),16,0,nullptr}
     MsprHookSpec specs[]={
+        OBS(0x67dd250,beginConsumption,merge,"\x48\x85\xd2\x0f\x84\xc8\x01\x00\x00\x48\x8b\xc4\x55\x48\x83\xec"),
         OBS(0x6626080,sourceScope,constructObject,"\x40\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xec\x70"),
         OBS(0x657bcc0,reference,createRef,"\x48\x89\x5c\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xec\x20\x0f"),
         OBS(0x6617700,beforeSelection,modifier,"\x48\x83\xec\x28\xb2\x24\xe8\x65\xfc\xff\xff\x48\x85\xc0\x74\x08"),
