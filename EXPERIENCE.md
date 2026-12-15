@@ -99,6 +99,7 @@
 **Context:** The console health change showed 84/20. The next hit left 20/20. SetAV changed the common base. The actor-values component reports base and modified values, not the personal maximum in the base field.
 **Result:** [MSPR test and source](testcases/reports/2026-12-15_komp040_actor216.md). On the TES thread, read scene.actorValues, then rules.actorValue. Set the difference once with rules.changeActorValue and MSPR_AV_KEEP on a new verified reference. Enemy Threat read 84/84 then 78/84 after Flare. Other wolf 308/308, control 20. Both HUD results survived F9 and a cold boot without the helper. Native level still 1 in this test.
 **Lesson:** [Game internals notebook](../OblivionRemastered/researches/132_instances.md). Reuse the supported SDK before inventing hooks. Do not equate base with maximum or independently deduct damage twice. Never repeat the failed modifier trial (bug 192).
+mechanized: testcases/tools/komp-scene/actor216/replay.py checks two independent loads and the measured SDK/HUD values.
 **Repro:** Keep the SDK and trace references in the linked report. The live test module is not a shipping feature.
 
 ### EXP-0678 · 2026-12-15 · ❌→✅ · #oblivion #komp #remote #startup
