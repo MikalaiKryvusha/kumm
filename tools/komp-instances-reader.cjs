@@ -2,7 +2,9 @@ const fs=require("node:fs"),path=require("node:path")
 process.chdir(path.resolve(__dirname,".."))
 const env=path.resolve("../RemoteLLM")
 const md=require(require.resolve("markdown-it",{paths:[path.join(env,"app")]}))({html:false,linkify:false})
-const source=fs.readFileSync("../OblivionRemastered/researches/132_instances.md","utf8")
+const primer=process.argv.includes("--primer")
+const stem=primer?"132_oblivion_primer":"132_instances"
+const source=fs.readFileSync("../OblivionRemastered/researches/"+stem+".md","utf8")
 const escape=md.utils.escapeHtml
 const index=[]
 const tokens=md.parse(source,{})
@@ -45,18 +47,22 @@ code{font-size:.9em;background:var(--soft);padding:.08em .21em;border-radius:.2e
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}summary{cursor:pointer}details{margin-top:3em}
 @media(max-width:520px){body{padding:0 14px 3rem;font-size:16px}header{font-size:.76rem}h2{font-size:1.36rem}th,td{font-size:.79rem;padding:.38em}ol,ul{padding-left:1.3rem}table{table-layout:fixed}}
 </style></head><body>
-<header><b>KOMP 0.4.0</b><a href="#contents">Оглавление</a><a href="#source">Markdown</a></header>
+<header><b>KOMP 0.4.0</b><a href="#contents">Оглавление</a><a href="#source">Markdown</a>${primer?'<a href="'+stem+'.md" download>Скачать .md</a>':""}</header>
 <main>${body.replace('<h2 id="s1">','<nav id="contents" aria-label="Оглавление"><strong>Оглавление</strong><ol>'+index.map(([id,text])=>'<li><a href="#'+id+'">'+escape(text)+'</a></li>').join("")+'</ol></nav><h2 id="s1">')}
 <details id="source"><summary>Исходный Markdown со ссылками на файлы проекта</summary><pre>${escape(source)}</pre></details>
 </main></body></html>`
-const file=process.argv.includes("--private-reader") ? path.join(env,"app/dist/OblivionRemastered/researches/132_instances.html") : path.resolve(".work/komp112/reader/132_instances.html")
+const file=process.argv.includes("--private-reader") ? path.join(env,"app/dist/OblivionRemastered/researches",stem+".html") : path.resolve(".work/komp112/reader",stem+".html")
 fs.mkdirSync(path.dirname(file),{recursive:true})
-if(fs.existsSync(file)&&!fs.readFileSync(file,"utf8").includes('KOMP 0.4.0</b><a href="#contents"'))throw Error("different file")
-const tmp=file+"."+require("node:crypto").randomUUID()+".tmp"
-try{
- fs.writeFileSync(tmp,html,{flag:"wx"})
- fs.renameSync(tmp,file)
-}finally{
- if(fs.existsSync(tmp))fs.unlinkSync(tmp)
+function publish(target,value,marker){
+ if(fs.existsSync(target)&&!fs.readFileSync(target,"utf8").includes(marker))throw Error("different file")
+ const tmp=target+"."+require("node:crypto").randomUUID()+".tmp"
+ try{
+  fs.writeFileSync(tmp,value,{flag:"wx"})
+  fs.renameSync(tmp,target)
+ }finally{
+  if(fs.existsSync(tmp))fs.unlinkSync(tmp)
+ }
 }
+if(primer)publish(path.join(path.dirname(file),stem+".md"),source,"# Как устроен мир Oblivion Remastered")
+publish(file,html,'KOMP 0.4.0</b><a href="#contents"')
 console.log(file,html.length,index.length)

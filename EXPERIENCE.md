@@ -94,6 +94,19 @@
 
 ## Entries
 
+### EXP-0682 · 2026-12-15 · #komp #oblivion #research #gamebryo
+
+**Context:** [OWNER] 20:31 Minsk. «Запомни: лучше 20 минут глубоко погуглить, чем 20 часов глубоко фиксить и биться головой об нерабочий код и движок или сдк». See [the three-attempt rule](BUG_FIXING_FRAMEWORK.md) and [best practices](PHILOSOPHY.md#best-practices--someone-has-almost-certainly-solved-this-before). This is a priority, not a mandatory timer.
+**Lesson:** Start by finding the actual upstream implementation, including predecessor engines, symbols, mods and adjacent tools. Search by object, caller and lifecycle event. Read the bodies and record version boundaries. Three failed cycles are the maximum before research. An observation disproving the design ends that path earlier. An SDK missing a method does not establish impossibility.
+**Evidence:** [Bug 188, pinned source at the request, creation and load boundaries](bugs/188_komp_creature_stats.md). TESLevCreature::Clone3D in the classic reconstruction already knows the type and count before invoking the factory per member. A static ACRE follows a different path. The current Remastered binding remains unproven.
+mechanized: [Contract 134](../OblivionRemastered/plans/134_birth_contract.md) rejects post-construction generation. [The offline guard](testcases/tools/komp-scene/actor229/test.lua) covers constructor input only. Locating and verifying an engine-specific early entry point still requires source research.
+
+### EXP-0681 · 2026-12-15 · #komp #architecture #npc #birth
+
+**Context:** I treated the first convenient callback as a creation event. Trial 226 itself showed five live rats with no manager record before they received their personal numbers. Valid final numbers masked the wrong event order.
+**Lesson:** [Contract](../OblivionRemastered/plans/134_birth_contract.md). Require all initialization decisions before the constructor and a fully formed instance before insertion. Inspect the first observable state and record the time of each boundary. An already allocated actor is too late to choose its properties. Require an independent review of the proposed lifecycle before extending the route.
+**Repro:** [Trial 226](testcases/tools/komp-scene/actor224/actor226.txt) at 19:32:32 and 19:32:42. The first reading rejects the design even though the second passes the value checks.
+
 ### EXP-0680 · 2026-12-15 · #komp #mspr #npc #save #level
 
 **Context:** The first combined manager rejected both births as level 1 while the native reader showed 9 and 37. A second race occurs if the game saves after placement but before Lua receives the result.

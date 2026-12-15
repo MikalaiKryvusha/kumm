@@ -111,6 +111,8 @@ KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040
 
 ## Truth ↔ mirror pairs
 
+The [owner's architecture primer](../OblivionRemastered/researches/132_oblivion_primer.md) is rendered with `node tools/komp-instances-reader.cjs --private-reader --primer`. [The specimen gallery](testcases/tools/komp-scene/chameleon227.html) compares actual frozen material settings and an explicitly labelled browser preview. [Generation order](../OblivionRemastered/plans/134_birth_contract.md) supersedes the timing of the earlier pairing trials. [Constructor input test](testcases/reports/2026-12-15_komp040_actor229.md).
+
 The KOMP creature manager lives in the sibling pack under github/mods/KrinikOblivionNPCManager. See [SDK placement and native level](testcases/reports/2026-12-15_komp040_actor217.md), [upper boundaries](testcases/reports/2026-12-15_komp040_actor218.md), [saving before Lua receives the result](testcases/reports/2026-12-15_komp040_actor219.md) and [the observation replay](testcases/tools/komp-scene/actor217/replay.py). These are guarded development runs. Full still has the installed generator.
 
 | Truth | Mirror(s) | Check |
