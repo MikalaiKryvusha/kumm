@@ -1,5 +1,5 @@
 """Plan 132, phase 1. Check the installed Full actor payload against both catalogues.
-This guard targets the fixed-template wolf regression, not live automatic NPC stats.
+Check the native calculation inputs. Actual HP requires the paired game test.
 """
 from collections import defaultdict
 from pathlib import Path
@@ -47,15 +47,46 @@ def installed():
 
 def inspect(plugin, mapping):
     expected = {}
+    spells = W["index"](plugin, b"SPEL")
+    linked = set()
     for kind in (b"CREA", b"NPC_"):
         types = defaultdict(dict)
         for fid, fields in W["index"](plugin, kind).items():
             record = dict(fields)
             key = record[b"EDID"].rstrip(b"\0").decode()
             role, suffix = key.rsplit("L", 1)
-            level = struct.unpack_from("<h", record[b"ACBS"], 10)[0]
-            if level != int(suffix) or level in types[role] or record[b"ACBS"][0] & 128:
+            acbs = record[b"ACBS"]
+            level = int(suffix)
+            auto = role in {"KOLSCreatureWolf", "KOLSCreatureOgre", "KOLSCreatureImp",
+                            "KOLSCreatureXivilai", "KOLSCreatureXivilaiWeapon"}
+            bounds = (0, level, level) if auto else (level, 0, 0)
+            if (struct.unpack_from("<hHH", acbs, 10) != bounds or level in types[role]
+                    or bool(acbs[0] & 128) != auto):
                 raise ValueError(key)
+            if auto and kind != b"CREA":
+                raise ValueError("Unexpected automatic NPC " + key)
+            corrections = [W["u32"](v) for t,v in fields if t == b"SPLO" and W["u32"](v) in spells]
+            needed = {}
+            if auto:
+                for av, base in zip((14,22,31),record[b"DATA"][1:4],strict=True):
+                    total = base + level * 2
+                    if total > 255:
+                        needed[av] = total - (total & 255)
+            if len(corrections) != int(bool(needed)):
+                raise ValueError((key, "wrong skill ability count"))
+            if corrections:
+                spell, = corrections
+                linked.add(spell)
+                rows = spells[spell]
+                if W["u32"](dict(rows)[b"SPIT"]) != 4:
+                    raise ValueError("Not a constant ability")
+                effects = [(t,v) for t,v in rows if t in (b"EFID",b"EFIT")]
+                want = []
+                for av, amount in needed.items():
+                    want.extend([(b"EFID", b"FOSK"),
+                                 (b"EFIT", struct.pack("<4s5I", b"FOSK", amount,0,0,0,av))])
+                if effects != want:
+                    raise ValueError((key, "incorrect creature skill adjustment"))
             types[role][level] = record[b"DATA"]
             key = fid & 0xFFFFFF
             if key in expected or not role.startswith("KOLS"):
@@ -68,7 +99,14 @@ def inspect(plugin, mapping):
         same = sum(len(set(group.values())) == 1 for group in types.values())
         print(kind.decode(), len(types), "roles", sum(map(len, types.values())), "actors", same, "constant DATA")
         if kind == b"CREA":
-            wolves = types["KOLSCreatureWolf"]
+            for role, base in (("CreatureWolf",20), ("CreatureOgre",26)):
+                for lvl, data in types["KOLS"+role].items():
+                    if struct.unpack_from("<H", data, 6)[0] != base:
+                        raise ValueError((role, lvl, "health coefficient"))
+                print(role, "native HP inputs L9/L37", base, (0,9,9), (0,37,37))
+    if linked != set(spells):
+        raise ValueError("Unreferenced skill ability")
+    print(len(linked), "shared creature skill abilities")
     entries = mapping.splitlines()
     actual = {}
     if entries[0] != "[Meshes]":
@@ -80,10 +118,6 @@ def inspect(plugin, mapping):
         actual[int(key,16)] = value
     if actual != expected:
         raise ValueError("SyncMap mismatch")
-    hp = [struct.unpack_from("<H", wolves[n], 6)[0] for n in (9,37)]
-    print("wolf template health L9/L37", *hp)
-    if hp[1] <= hp[0]:
-        raise ValueError("Bug 188: fixed wolf health does not grow from L9 to L37")
 
 
 if __name__ == "__main__":

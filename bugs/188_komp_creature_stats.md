@@ -57,3 +57,7 @@
 ## Решения без владельца
 
 Для воспроизведения выбраны уровни 9 и 37. Числа здоровья и коэффициенты роста пока не назначены.
+
+## 15 December, installed partial fix
+
+[Locked automatic growth](../testcases/reports/2026-12-15_komp040_growth200.md) · [inventory during life and death](../testcases/reports/2026-12-15_komp040_loot201.md) · [skills](../testcases/reports/2026-12-15_komp040_skills202.md). The latest private catalogue 47f03cbc3d36 fixes the observed flat wolf and ogre HP. The same incoming spell took six HP from each of the L9 and L37 wolves on the probe. Verify outgoing damage and natural encounters separately. The independent skill probe reproduced byte truncation. One shared ability per combination of carries restores the modified values for the five enabled roles. Raw base reads may still wrap. The remaining fixed species, natural roll ceiling, respawn, and broader consumer coverage keep this bug open.
