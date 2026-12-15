@@ -15,6 +15,7 @@ KUMM = Path(__file__).resolve().parents[2]
 GAME = Path(os.environ.get("OBLIVION_GAME_DIR", "D:/Games/Oblivion/Oblivion_Remastered"))
 DATA = GAME / "OblivionRemastered/Content/Dev/ObvData/Data"
 W = runpy.run_path(str(KUMM.parent / "OblivionRemastered/tools/pack040/world96.py"))
+PluginIDs = runpy.run_path(str(KUMM.parent / "OblivionRemastered/tools/pack040/actor_index.py"))["PluginIDs"]
 ACTORS = {b"NPC_", b"CREA"}
 PLACED = {b"ACRE", b"ACHR", b"REFR"}
 KINDS = ACTORS | PLACED | {b"LVLC", b"LVLI", b"SCPT", b"QUST", b"INFO"}
@@ -45,24 +46,18 @@ def inventory():
     active = {}
     placed_refs = {}
     seen = Counter()
-    unresolved = Counter()
+    unusual = Counter()
     for plugin in order:
         with (DATA/plugin).open("rb") as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
             head = 20 + W["u32"](data, 4)
-            names = [v.rstrip(b"\0").decode() for k,v in W["fields"](data[20:head]) if k == b"MAST"] + [plugin]
-            indices = [slots[n.lower()] for n in names]
-
-            def absolute(i):
-                if not i:
-                    return 0
-                if i >> 24 >= len(indices):
-                    # Keep an out-of-range file-local ID isolated from live slots.
-                    unresolved[(plugin, kind, i >> 24)] += 1
-                    return -((slots[plugin.lower()] << 32) + i)
-                return indices[i >> 24] << 24 | (i & 0xffffff)
+            names = [v.rstrip(b"\0").decode() for k,v in W["fields"](data[20:head]) if k == b"MAST"]
+            ids = PluginIDs(slots[plugin.lower()], tuple(slots[n.lower()] for n in names))
+            absolute = ids.link
 
             for kind, fid, flags, fields in records(data, head, len(data)):
-                fid = absolute(fid)
+                if fid >> 24 > len(names):
+                    unusual[(plugin, kind, fid >> 24)] += 1
+                fid = ids.header(fid)
                 if kind == b"REFR":
                     if flags & 32:
                         placed_refs.pop(fid, None)
@@ -89,6 +84,7 @@ def inventory():
                                     if k in {b"CNTO", b"INAM", b"SPLO", b"SCRI"} and len(v) >= 4]
                 elif kind in PLACED:
                     row["base"] = absolute(W["u32"](values[b"NAME"])) if b"NAME" in values else 0
+                    row["placementFlags"] = flags
                 elif kind in (b"LVLC", b"LVLI"):
                     row["entries"] = [(int.from_bytes(v[:2],"little"), absolute(W["u32"](v,4))) for k,v in fields if k == b"LVLO"]
                     row["flags"] = int.from_bytes(values.get(b"LVLF", b"\0"),"little")
@@ -108,7 +104,7 @@ def inventory():
     for fid, (ref, owner) in placed_refs.items():
         if active.get(ref, {}).get("tag") in {"LVLC", "NPC_", "CREA"}:
             active[fid] = dict(tag="REFR", base=ref, plugin=owner)
-    print("unresolved file indices", unresolved.most_common(12), "total", sum(unresolved.values()))
+    print("nonstandard record slots", unusual.most_common(12), "total", sum(unusual.values()))
     return order, active, seen
 
 
@@ -116,7 +112,7 @@ def main():
     receipt = json.loads((GAME/".komp/installation.json").read_bytes())
     order, active, seen = inventory()
     print("order", len(order), "input records", seen)
-    print("candidate records (isolated IDs included)", Counter(x["tag"] for x in active.values()))
+    print("candidate records", Counter(x["tag"] for x in active.values()))
     print("script source leads", Counter(t.lower() for row in active.values() for t in row.get("tokens", [])))
     actors = {i:r for i,r in active.items() if r["tag"] in ("CREA","NPC_")}
     groups = sorted({row["name"].rsplit("L",1)[0][4:] for row in actors.values() if row["plugin"] == LEVELS})
