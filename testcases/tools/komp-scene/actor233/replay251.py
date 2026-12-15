@@ -36,8 +36,8 @@ def trace():
     return [r for r in raw if r[2]!=36]
 
 
-def member_data(root, level, records):
-    # Independent zero-draw oracle for 251. Read the source, not generated C++ data.
+def member_data(root, level, records, originals=None):
+    # Independent zero-draw oracle from the installed records.
     tag,raw,mapping=records[root]
     d=dict(raw)
     require(tag==b"CREA","profile kind")
@@ -46,6 +46,12 @@ def member_data(root, level, records):
     auto=bool(flags & 128) or root==0x6E912
     if auto:
         anchor=1
+    elif anchor<=0:
+        require(originals and root in originals,"missing original")
+        original=dict(originals[root][1])
+        anchor=unpack_from("<h",original[b"ACBS"],10)[0]
+        require(anchor>0 and original[b"EDID"]==d[b"EDID"] and
+                not original[b"ACBS"][0]&128,"invalid anchor")
     delta=level if auto else level-anchor
     out=[(65,max(1,hp*(level*2+3)//(anchor*2+3)),mp*level//anchor,ft*(level*3+17)//(anchor*3+17)),
          (66,*[max(0,k+2*delta) for k in (combat,magic,stealth)]),
@@ -58,7 +64,12 @@ def member_data(root, level, records):
         tag,rows,mp=records[key]
         fields=dict(rows)
         if tag in (b"LVLI",b"LVSP"):
-            eligible=[v for k,v in rows if k==b"LVLO" and int.from_bytes(v[:2],"little")<=level]
+            threshold=out[1][2] if key==0x4C90A else level
+            eligible=[v for k,v in rows if k==b"LVLO" and int.from_bytes(v[:2],"little")<=threshold]
+            if tag==b"LVSP" and fields[b"LVLF"][0]&4:
+                for v in eligible:
+                    choose(link(v[4:],mp),1)
+                return
             if fields[b"LVLD"][0]:
                 picks+=1
                 return
@@ -76,7 +87,7 @@ def member_data(root, level, records):
                     if k==b"EFIT":
                         values[v[:4]]=values.get(v[:4],0)+int.from_bytes(v[4:8],"little")
         else:
-            if tag in (b"WEAP",b"ARMO"):
+            if flags&4 and tag in (b"WEAP",b"ARMO"):
                 off=20 if tag==b"WEAP" else 6
                 gear.append((72,len(items),key,int.from_bytes(fields[b"DATA"][off:off+4],"little")))
             items.append((70,key,count,link(fields[b"SCRI"],mp) if b"SCRI" in fields else 0))
@@ -88,7 +99,10 @@ def member_data(root, level, records):
     return out,picks
 
 
-def check(rows,records):
+def check(rows,records,*,high=None):
+    parent=300 if high else 15
+    supported=high["supported"] if high else SUPPORTED
+    coverage=high["coverage"] if high else (21,8,74)
     require(all(r[6]==1 and r[2]<90 for r in rows),"loss")
     freq=rows[0][0]
     require(rows[0][2]==45 and freq==10000000 and sum(r[2]==46 for r in rows)==1,"session")
@@ -108,6 +122,8 @@ def check(rows,records):
     sources={}
     counts=Counter()
     times={s:[] for s in (50,51,52)}
+    if high:
+        times[77]=[]
     i=0
     last=0
 
@@ -147,7 +163,7 @@ def check(rows,records):
         value=take(39,ptr,point,expected[point],site)[0]
         require(value,"point")
         take(41,None,point,None,site)
-        player=take(40,player,20,15,level_site)[0]
+        player=take(40,player,20,parent,level_site)[0]
         require(player,"no player")
         take(42,None,20,None,level_site)
         take(44,None,0,None,level_site)
@@ -155,17 +171,29 @@ def check(rows,records):
 
     def decision(phase,point,members):
         before=counts["picks"]
-        allowed=all(species in SUPPORTED for _,species in members)
+        allowed=all(species in supported for _,species in members)
         timing(phase,point,0 if allowed else 1)
         if allowed:
-            take(53,phase,point,15,len(members))
+            take(53,phase,point,parent,len(members))
             for uid,species in members:
-                face,level=(80,15) if uid%2 else (99,19)
+                face=80 if uid%2 else 99
+                level=(parent*face+79)//80
                 take(54 if phase==51 else 55,uid,point,species,(face<<16)|level)
-                info,picks=member_data(species,level,records)
+                info,picks=member_data(species,level,records,high["originals"] if high else None)
                 for stage,*fields in info:
                     take(stage,uid,*fields)
                 if phase==51:
+                    if high:
+                        hp=info[0][1:]
+                        skills=info[1][1:]
+                        raw=[min(v,65535) for v in hp]+[v%256 for v in skills]
+                        parts=[(av,v-b) for av,v,b in zip((8,9,10,12,19,26),hp+skills,raw,strict=True) if v!=b]
+                        timing(77,point,len(parts))
+                        take(75,uid,*raw[:3])
+                        take(76,uid,*raw[3:])
+                        for n,(av,amount) in enumerate(parts):
+                            take(78,uid,av,amount,n)
+                        counts["parts"]+=len(parts)
                     counts["picks"]+=picks
                     counts["ready"]+=1
         else:
@@ -176,7 +204,8 @@ def check(rows,records):
 
     def factory(species,cell):
         take(31,0,0,species,0x693E842)
-        ptr=take(10, None,0,0,0)[0]
+        ctor=10 if records[species][0]==b"CREA" else 12
+        ptr=take(ctor,None,0,0,0)[0]
         key=take(22,ptr,None,0,0)[3]
         require(ptr and key and key not in refs and ptr not in storage,"actor lifetime")
         refs.add(key)
@@ -185,9 +214,9 @@ def check(rows,records):
         take(62,ptr,key,key,1)
         take(24,ptr,key,0,0)
         take(25,ptr,key,0,0)
-        take(63,0x7ff73d1d4130,key,1,0)
+        take(63,high["list"] if high else 0x7ff73d1d4130,key,1,0)
         take(64,ptr,key,0,0)
-        take(11,ptr,key,0,0)
+        take(ctor+1,ptr,key,0,0)
         take(33,ptr,key,1,0)
         while rows[i][2]==28:
             take(28,None,None,None,0x6641D3F)
@@ -203,7 +232,7 @@ def check(rows,records):
             require(point in expected and point not in prepared,"duplicate")
             i=index-6
             ptr=reads(point,0x6656981,0x665698F)
-            level=12 if point<0x91E24 else 13 if point<=0x91E26 else 15
+            level=parent-(3 if point<0x91E24 else 2 if point<=0x91E26 else 0)
             component=take(28,None,level,1,0x6656A94)[0]
             require(component and sources.setdefault(expected[point],component)==component and
                     len(set(sources.values()))==len(sources),"list component")
@@ -215,7 +244,7 @@ def check(rows,records):
             nested={0x37F54:[1,1],0x91E24:[1],0x91E25:[2],0x91E26:[1],0x91E27:[2],
                     0x91E28:[1],0x91E54:[1,1,2],0x91E65:[1,1,2],0x91F82:[1,1],
                     0x91F83:[2],0x91FB4:[1]}
-            for n,amount in enumerate(nested.get(point,[])):
+            for n,amount in enumerate((high["nested"] if high else nested).get(point,[])):
                 site=0x68B5FE9 if point==0x37F54 and n==1 else 0x68B60AC
                 require(take(61,None,level,amount,site)[0],"null nested list")
             require(rows[i][2]!=61,"extra nested selection")
@@ -243,8 +272,8 @@ def check(rows,records):
             for _,species in members:
                 factory(species,0x2EE57 if point<0x91E24 else 0x1663F)
             take(30,ptr)
-    require(set(prepared)==consumed==set(expected) and len(refs)==29 and
-            (counts["ready"],counts["refused"],counts["picks"])==(21,8,74),"coverage")
+    require(set(prepared)==consumed==set(expected) and len(refs)==sum(coverage[:2]) and
+            (counts["ready"],counts["refused"],counts["picks"])==coverage,"coverage")
     points={value[0] for value in prepared.values()}
     require(len(points)==24,"point storage")
     script_counts=Counter()
@@ -258,7 +287,7 @@ def check(rows,records):
             script_counts[ptr]+=1
         # A later script callback is legitimate outside the factory. A load
         # can also reuse the provisional key of the first new member.
-        if (39<=stage<=44 or 50<=stage<=61 or 65<=stage<=74 or
+        if (39<=stage<=44 or 50<=stage<=61 or 65<=stage<=78 or
                 (stage==28 and site in (0x6656A94,0x693E781)) or
                 (stage==31 and site==0x693E842) or
                 (stage in (29,30) and ptr in points) or (stage==29 and key in expected) or
@@ -267,7 +296,7 @@ def check(rows,records):
             raise ValueError(("orphan",j,stage))
     require(script_counts==Counter(storage),"script count")
     require(Counter(r[2] for r in rows if r[2] in (10,11,12,13))==
-            {10:57,11:57,12:3,13:3},"constructor count")
+            (high["ctors"] if high else {10:57,11:57,12:3,13:3}),"constructor count")
     return counts,times,returned
 
 

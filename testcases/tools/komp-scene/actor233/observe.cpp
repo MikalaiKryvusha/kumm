@@ -11,6 +11,9 @@
 #ifdef KOMP_MOB_INPUT
 #include "mob_init.hpp"
 #include "catalogue.inc"
+#ifdef KOMP_NUMERIC
+#include "numeric_init.hpp"
+#endif
 #endif
 #include "msprsdk_save.h"
 #include "msprsdk_scene.h"
@@ -263,7 +266,9 @@ void pairEvent(P,const MsprEvent* event){
 }
 bool openTrace(){
     wchar_t file[MAX_PATH];
-#if defined(KOMP_MOB_INPUT)
+#if defined(KOMP_NUMERIC)
+    constexpr U version=262;
+#elif defined(KOMP_MOB_INPUT)
     constexpr U version=251;
 #elif defined(KOMP_READBACK)
     constexpr U version=240;

@@ -125,6 +125,22 @@ struct Live final: Provider {
                 for(const auto& spell:m.spells)append(71,uid,spell.id,spell.kind,spell.script);
                 for(auto index:m.equipment)
                     append(72,uid,static_cast<U>(index),m.inventory.at(index).id,m.inventory.at(index).durability);
+#ifdef KOMP_NUMERIC
+                if(stage==51){
+                    const auto begin=clockTicks();
+                    const auto fields=birth::numericInput(m);
+                    const auto end=clockTicks();
+                    if(!fields || static_cast<U>(fields->level)!=m.life.level ||
+                       fields->count>fields->differences.size())return reject(99);
+                    timing(77,begin,end,t.point,fields->count);
+                    append(75,uid,fields->resources[0],fields->resources[1],fields->resources[2]);
+                    append(76,uid,fields->skills[0],fields->skills[1],fields->skills[2]);
+                    for(unsigned j=0;j<fields->count;++j){
+                        const auto& item=fields->differences[j];
+                        append(78,uid,item.actorValue,static_cast<U>(item.amount),j);
+                    }
+                }
+#endif
             }
         }else return reject(94);
         append(73,stage,t.point,before,picks);
