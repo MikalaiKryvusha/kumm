@@ -16,6 +16,8 @@ BASES = [0x25314,0x1E649,0x6E912,0x1E5F6]
 
 
 class Personal(Actors):
+    verified_species = frozenset(BASES)
+
     def __init__(self, image):
         super().__init__(image,True)
         self.vm.mem_write(A+0x50,bytes(8))  # no sentinel in this trial
@@ -30,7 +32,7 @@ class Personal(Actors):
         self.starts = 0
 
     def construct(self, ctor, species, flags, level):
-        admitted = (ctor == CREATURE and species in BASES) or (ctor == CHARACTER and species == 42)
+        admitted = (ctor == CREATURE and species in self.verified_species) or (ctor == CHARACTER and species == 42)
         if not admitted or not (1 <= level <= 32767 and not flags & 128):
             return False
         # The isolated base has only the identity and level fields. No shared base.
@@ -60,10 +62,13 @@ class Personal(Actors):
         vm.emu_start(SET_BASE,STOP,count=10)
         require(vm.reg_read(UC_X86_REG_RIP)==STOP and self.pointer(A+0x50)==B,"setter")
         vm.context_restore(registers)
-        vm.emu_start(AFTER_CLEAR,STOP,count=1500)
+        self.finish_reference()
         require(vm.reg_read(UC_X86_REG_RIP)==STOP and vm.reg_read(UC_X86_REG_RSP)==STACK+8 and
                 vm.reg_read(UC_X86_REG_RAX)==A and self.snapshot()==(KEY,KIND[ctor],B),"return")
         return True
+
+    def finish_reference(self):
+        self.vm.emu_start(AFTER_CLEAR,STOP,count=1500)
 
     def read(self, obj, species, level):
         require(obj==A and self.number(self.pointer(obj+0x50)+16)==species,"wrong base")
