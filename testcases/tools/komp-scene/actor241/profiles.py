@@ -1,4 +1,4 @@
-"""Compile pinned, unarmed CREA profiles for the isolated native trial."""
+"""Compile pinned CREA profiles for the isolated native trial."""
 from hashlib import sha256
 from pathlib import Path
 import runpy
@@ -17,6 +17,11 @@ PINS = {
     0x25E55: "75e4c7e1b6119dce5a3b3f6cc758b079a100289577f5708e15f1760af682f0f5",
     0x2AAC3: "92557e3f14d5e4ae634197f605fd2bb6c67e9c6f1cf7b7f2c988720d5537ebdf",
     0x25E4C: "e0a98286e82d73d02492ebfd3bfeb6e0014873459f9cb01ce3a494f965aea0fa",
+    0x9D6D: "12a0f96c97ede2ddb160e5377942617d23ad9ef9bacc3b37d9f07ab9c413f02c",
+    0x24DDB: "b40b7bbe48c1907d289633888f485158a73914af90e114c5ea3115b3d666f730",
+    0x1E5F4: "df8098b224f9d0bf9af6b31791a307835917e08c431dd0773d6608612b604ed9",
+    0x1E5F2: "4c1628ac418af160bdd4830d575441f6782f46106e85a5ca6c7d6edac081a480",
+    0x5D2BC: "127778f1cdd33d11088ef7d5216e8ebcbe2667e5dccf1af424bdd99a5fc07c98",
 }
 
 
@@ -30,33 +35,42 @@ def emit(value):
     return "{" + ",".join(emit(v) for v in value) + "}"
 
 
-def item_scripts(items, records, ambiguous):
-    """Verify the actual script closure separately from the actor record pins."""
+def dependencies(items, records, ambiguous, field, pin):
+    """Pin each resolved dependency separately from its referring record."""
     digest = sha256()
     result = {}
     for fid in sorted(items):
         tag, rows, mapping = records[fid]
-        links = [raw for key,raw in rows if key == b"SCRI"]
-        require(len(links) == int(tag == b"CLOT"), "unexpected item script count")
+        links = [raw for key,raw in rows if key == field]
+        require(len(links)<=1, "duplicate dependency")
         if not links:
             continue
-        local, = struct.unpack("<I",links[0])
-        script = mapping[local >> 24] | (local & 0xFFFFFF)
-        require(script in records and (script & 0xFFFFFF) not in ambiguous, "missing item script")
-        kind, data, masters = records[script]
+        local, = struct.unpack_from("<I",links[0])
+        target = mapping[local >> 24] | (local & 0xFFFFFF)
+        require(target in records and (target & 0xFFFFFF) not in ambiguous, "missing dependency")
+        kind, data, masters = records[target]
         fields = dict(data)
-        require(kind == b"SCPT" and fields.get(b"EDID") == f"KRing{fid:X}\0".encode() and
-                fields.get(b"SCDA"), "wrong item script")
-        require(re.findall(rb"(?im)^\s*begin +([^\r\n]+)",fields[b"SCTX"]) ==
-                [b"OnEquip player",b"OnUnequip player"], "unexpected ring events")
-        digest.update(struct.pack("<II",fid,script))
+        if field==b"ENAM":
+            names = [u(v) for k,v in data if k==b"EFID"]
+            values = [struct.unpack("<6I",v) for k,v in data if k==b"EFIT"]
+            require(kind==b"ENCH" and names and names==[e[0] for e in values] and
+                    b"SCIT" not in fields and u(fields[b"ENIT"][:4]) ==
+                    {b"BOOK":0,b"WEAP":2,b"CLOT":3}[tag],"wrong enchantment")
+        else:
+            require(kind==b"SCPT" and fields.get(b"SCDA"),"missing script code")
+            if tag==b"CLOT":
+                require(fields.get(b"EDID")==f"KRing{fid:X}\0".encode(),"wrong item script")
+                events = re.findall(rb"(?m)^\s*begin +([^\r\n]+)",fields[b"SCTX"].lower())
+                require(events in ([b"onequip player",b"onunequip player"],
+                                   [b"onequip player",b"onunequip player",b"ondrop"]),
+                        "unexpected ring events")
+        digest.update(struct.pack("<II",fid,target))
         for key,raw in data:
             digest.update(key+struct.pack("<I",len(raw))+raw)
         for master in masters:
             digest.update(struct.pack("<I",master))
-        result[fid] = script
-    require(len(result)==22 and digest.hexdigest()==
-            "c1d9d8378d2b5985ea22f0ff4631bf865f19760280cdebc72d74e50c8840584f","item script pin")
+        result[fid] = target
+    require(digest.hexdigest()==pin,("dependency pin",field))
     return result
 
 
@@ -79,10 +93,10 @@ def compile_profiles(records, ambiguous):
 
     def slot(fid, n, spell, stack=()):
         require(n > 0 and fid not in stack and len(stack) < 32, "invalid list")
-        allowed = {b"LVSP", b"SPEL"} if spell else {b"LVLI", b"MISC", b"SLGM", b"INGR", b"CLOT", b"ALCH"}
+        allowed = {b"LVSP", b"SPEL"} if spell else reader["ITEMS"] | {b"LVLI"}
         tag, rows, fields, link = record(fid, allowed)
         if tag in (b"LVLI", b"LVSP"):
-            require(n == 1 and fields[b"LVLF"] in (b"\x02",b"\x03"), "unsupported mode")
+            require(n == 1 and len(fields[b"LVLF"])==1 and u(fields[b"LVLF"])<=3,"unsupported mode")
             chance, = fields[b"LVLD"]
             entries = []
             for key, raw in rows:
@@ -93,19 +107,27 @@ def compile_profiles(records, ambiguous):
             levels = [m for m,_ in entries]
             require(levels==sorted(levels) and levels[0]>0 and levels[-1]-levels[0]<=1000,
                     "unsupported tier span")
-            lists[fid] = (chance,fields[b"LVLF"]==b"\x03",entries)
+            lists[fid] = (chance,bool(u(fields[b"LVLF"])&1),entries)
         elif spell:
             kind = u(fields[b"SPIT"][:4])
             names = [u(v) for k,v in rows if k == b"EFID"]
             effects = [struct.unpack("<6I",v) for k,v in rows if k == b"EFIT"]
-            require(n == 1 and kind in (0,1,4) and b"SCIT" not in fields and effects and
+            require(n == 1 and kind in (0,1,3,4) and effects and
                     names == [e[0] for e in effects], "unsupported spell")
+            require((b"SCIT" in fields)==(names==[u(b"SEFF")]),"unresolved script effect")
             if kind == 4:
-                require(set(names) <= {u(code) for code in b"WAWA RSFR RSDI RSPO RSMA WKFI WABR".split()},
+                require(set(names) <= {u(code) for code in b"WAWA RSFR RSDI RSPO RSMA WKFI WABR RSPA RSNW SEFF".split()},
                         "unsupported ability")
             spells[fid] = (fid, kind, effects)
         else:
-            require(b"ENAM" not in fields, "enchanted item")
+            durability = weapon = rating = 0
+            charge = u(fields.get(b"ANAM",b""))
+            if tag==b"WEAP":
+                weapon, durability = struct.unpack("<I16xI6x",fields[b"DATA"])
+                require(durability and n==1,"gear state")
+            if tag==b"ARMO":
+                rating, durability = struct.unpack("<H4xI4x",fields[b"DATA"])
+                require(durability and n==1 and u(fields[b"BMDT"][:2])==0x2000,"shield state")
             soul, capacity = (u(fields[b"SOUL"]), u(fields[b"SLCP"])) if tag == b"SLGM" else (0,0)
             effects = [struct.unpack("<6I",v) for k,v in rows if k==b"EFIT"]
             headers = [u(v) for k,v in rows if k==b"EFID"]
@@ -116,7 +138,7 @@ def compile_profiles(records, ambiguous):
                 # dependency pin below rejects changes to either source field.
                 observed = (0x50000840,3,u(b"RSSH"),(u(b"SLNC"),0,0,5,0,49))
                 require(code==effect[0] or (fid,index,code,effect)==observed,"item effect conflict")
-            items[fid] = (fid, 1, u(tag), soul, capacity, effects)
+            items[fid] = (fid, 1, u(tag), soul, capacity, effects, charge, durability, weapon, rating)
         return fid, n
 
     for root, pin in PINS.items():
@@ -161,8 +183,15 @@ def compile_profiles(records, ambiguous):
             for master in mapping:
                 digest.update(struct.pack("<I",master))
         require(digest.hexdigest() == pin, ("source changed", hex(root)))
-    scripts = item_scripts(items, records, ambiguous)
-    return profiles, lists, {k: (*v[:-1],scripts.get(k,0),v[-1]) for k,v in items.items()}, spells
+    scripts = dependencies(items,records,ambiguous,b"SCRI",
+        "791417f393ea0947fdb30bddafd64adc4959f6842bcb89cdcd3ce6e73bfe49e2")
+    enchants = dependencies(items,records,ambiguous,b"ENAM",
+        "b1e0e59b12159db9a77a0677adb767bcada03279f1eb380d06714be5becb54f7")
+    shaders = dependencies(spells,records,ambiguous,b"SCIT",
+        "85b34517417c31bf9c4bccb07d38d12b02403413aad2408b1c40dc5efc1983f9")
+    return (profiles, lists,
+            {k: (*v[:5],scripts.get(k,0),v[5],enchants.get(k,0),*v[6:]) for k,v in items.items()},
+            {k: (*v,shaders.get(k,0)) for k,v in spells.items()})
 
 
 def captured():
@@ -186,9 +215,19 @@ def captured():
 
 if __name__ == "__main__":
     reader["ROOTS"].update(dict.fromkeys(PINS))
-    reader["KINDS"].add(b"GMST")
+    reader["KINDS"].update({b"GMST",b"ENCH"})
     records, bad = reader["read_records"]()
     tables = compile_profiles(records, bad)
+    for fid, field in [(0x38348,b"ENAM"),(0x7001CA0,b"SCRI"),(0xC768B,b"SCIT")]:
+        partial = records.copy()
+        del partial[fid]
+        try:
+            compile_profiles(partial,bad)
+        except ValueError as exc:
+            require(exc.args[0]=="missing dependency",(field,exc))
+        else:
+            raise ValueError(("accepted missing link",field))
+    print("3 rejected missing dependencies on enchanted gear, book and skeleton")
     for fid, occurrence in [(0x50000840,0),(0x50000840,3),(0x3368F,3)]:
         kind, data, masters = records[fid]
         changed = list(data)
@@ -220,8 +259,8 @@ if __name__ == "__main__":
     ring = 0x70006419
     tag, data, masters = records[ring]
     changed = [(k,raw[:-1]+bytes([raw[-1]^1]) if k == b"SCDA" else raw) for k,raw in data]
-    for bad_record, label in [(None,"missing item script"),(records[ring+1],"wrong item script"),
-                              ((tag,changed,masters),"item script pin")]:
+    for bad_record, label in [(None,"missing dependency"),(records[ring+1],"wrong item script"),
+                              ((tag,changed,masters),("dependency pin",b"SCRI"))]:
         edited = records.copy()
         if bad_record is None:
             del edited[ring]
@@ -233,7 +272,8 @@ if __name__ == "__main__":
             require(exc.args[0] == label, exc)
         else:
             raise ValueError(("accepted ring mutation",label))
-    print("22 script dependencies, 3 rejected script mutations")
+    print(sum(bool(row[5]) for row in tables[2].values()),
+          "item script dependencies, 3 rejected script mutations")
     for root, key in [(0x25314,b"PKID"), (0x1E649,b"SPLO"), (0x6E912,b"CNTO"),
                       (0x3FAEE,b"LVLO"), (0x2B554,b"EFIT"), (0x1E5F6,b"SNAM")]:
         tag, data, slots = records[root]

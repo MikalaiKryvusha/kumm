@@ -183,12 +183,13 @@ void ringLoot() {
           !m.inventory.at(0).script && !compiledProfiles().items.at(15).script,"ring ownership");
     unsigned scripts=0;
     for (auto& [id,leaf] : compiledProfiles().items) {
-        if (leaf.type==0x544F4C43) { // CLOT
+        if (leaf.type==0x544F4C43 && !leaf.enchantment) { // unenchanted CLOT
             check(leaf.script==0x70006419u+(id-0x38011u),"wrong script link");
             ++scripts;
-        } else check(!leaf.script,"spurious script");
+        } else if (leaf.type!=0x544F4C43 && leaf.type!=0x4B4F4F42)
+            check(!leaf.script,"spurious script");
     }
-    check(scripts==22 && compiledProfiles().items.size()==125,"ring coverage");
+    check(scripts==22 && compiledProfiles().items.size()==457,"ring coverage");
 }
 
 void undead() {
@@ -235,29 +236,75 @@ void undead() {
           b.value->at(0).inventory.size()==1 && b.value->at(1).inventory.size()==1,"empty tier");
 }
 
+void equipment() {
+    auto one=[](FormID id,unsigned level,std::vector<unsigned> draws) {
+        Population p(1,8);
+        Source s;
+        s.die=80; s.level=level; s.results=std::move(draws);
+        Ticket t{1,1,id,1,Origin::direct,true};
+        auto out=p.prepare(t,Event::request,s,s);
+        check(out.status==Status::ready && out.value->size()==1,"equipment request");
+        return out.value->front();
+    };
+    auto m=one(0x9D6D,12,{0,5});
+    check(m.equipment==std::vector<std::size_t>{0} && m.inventory.at(0).id==0x35DD5 &&
+          m.inventory.at(0).durability==400 && m.inventory.at(1).id==0x33568 &&
+          m.spells.at(0).kind==3 && m.spells.at(0).effects.size()==2,"single gear");
+    auto low=one(0x1E5F2,2,{0,0,0,0,0,0});
+    check(low.equipment==std::vector<std::size_t>{1} && low.armor==0,"before shield");
+    auto guard=one(0x1E5F2,3,{0,0,0,0,0,0,0});
+    check(guard.equipment==std::vector<std::size_t>{1,2} && guard.inventory.at(1).id==0x229BB &&
+          guard.inventory.at(2).id==0x23923 && guard.inventory.at(2).durability==375 &&
+          guard.armor==1350 && guard.spells.at(1).script==0xC768B &&
+          guard.paralysisResistance==100 && guard.frostResistance==70,"guard kit");
+    auto ring=one(0x1E5F4,15,{0,0,98,0,0,0,0,0});
+    check(ring.inventory.at(2).id==0x91AAE && ring.inventory[2].enchantment==0x47801 &&
+          ring.inventory[2].script==0x70006466 && ring.equipment==std::vector<std::size_t>{1} &&
+          ring.spells.at(1).script==0xC768C,"enchanted loot");
+    auto scroll=one(0x5D2BC,15,{0,0,0,90,0,0});
+    auto tome=one(0x5D2BC,15,{0,0,0,90,0,27,0,0});
+    check(scroll.inventory.at(2).id==0x849F4 && scroll.inventory[2].enchantment==0x5B031 &&
+          !scroll.inventory[2].script && tome.inventory.at(2).id==0x7002294 &&
+          tome.inventory[2].script==0x7001CA0 && !tome.inventory[2].enchantment &&
+          tome.equipment.empty() && tome.waterWalking && tome.normalWeaponsResistance==100,"books");
+    const auto& enchanted=compiledProfiles().items.at(0x3D7DB);
+    check(enchanted.enchantment==0x38348 && enchanted.charge==600 &&
+          enchanted.durability==70,"initial condition");
+    Population p(1,8);
+    Source s;
+    s.roster={{0x24DDB,2}};
+    s.results={0,0,0,0,0,0,75,0};
+    s.lose=2; s.interrupted=7;
+    check(p.prepare(pack,Event::request,s,s).status==Status::pending,"kit interruption");
+    s.results[7]=1;
+    auto retry=p.prepare(pack,Event::request,s,s);
+    check(retry.status==Status::ready && retry.value->at(1).inventory.at(2).id==0x25056 &&
+          s.picks==17,"kit recovery");
+    Source conflict;
+    conflict.roster={{0x1E5F4,1}};
+    conflict.results={0,0,0,99,0,0,0,0};
+    auto t=pack; ++t.point;
+    auto failed=p.prepare(t,Event::request,conflict,conflict);
+    auto before=conflict.picks;
+    check(!failed.value && failed.status==Status::invalid && before==8 &&
+          p.prepare(t,Event::request,conflict,conflict).status==Status::invalid &&
+          before==conflict.picks,"ambiguous gear rerolled");
+}
+
 void playback() {
     Population p(1,64);
     Source s;
-    s.results={0,0,0,0,0};
+    s.results.assign(16,0);
     s.alternate=true;
-    std::size_t ready=0, refused=0;
+    std::size_t ready=0;
     for (auto& row : points) {
         Ticket t{1,row.point,row.source,1,Origin::list,true};
         s.roster.clear();
-        bool known=true;
         s.level=row.parent;
         for (auto m : row.members) {
             s.roster.push_back({m.species,1});
-            known &= m.species==rat || m.species==imp || m.species==0x25E55 ||
-                     m.species==0x2AAC3 || m.species==0x25E4C;
         }
-        auto before=s.picks;
         auto out=p.prepare(t,Event::request,s,s);
-        if (!known) {
-            check(!out.value && out.status==Status::invalid && before==s.picks,"unresolved group");
-            refused+=row.members.size();
-            continue;
-        }
         check(out.status==Status::ready && out.value->size()==row.members.size(),"roster");
         for (auto& mob : *out.value) {
             auto m=row.members.at(mob.ordinal);
@@ -277,16 +324,16 @@ void playback() {
         }
         check(p.prepare(t,Event::consume,s,s).value==out.value,"unstable decision");
     }
-    check(ready==21 && refused==8 && s.faces==29 && s.reads==24 && s.selects==24,"capture coverage");
-    std::cout << "240: 24 points, 21 prepared members, 8 refused members\n";
+    check(ready==29 && s.faces==29 && s.reads==24 && s.selects==24,"capture coverage");
+    std::cout << "240: 24 points, 29 prepared members with controlled item draws\n";
 }
 
-void measure(bool zombies) {
+void measure(const char* label, Roster participants, unsigned draws) {
     using Clock=std::chrono::steady_clock;
     Population p(1,8);
     Source s;
-    s.results={0,0,0,0,0};
-    if (zombies) s.roster={{0x25E55,1},{0x25E4C,1},{0x2AAC3,1}};
+    s.results.assign(16,0);
+    s.roster=std::move(participants);
     auto t=pack;
     for (int repeat=0;repeat<2;++repeat) {
         long long worst=0, total=0;
@@ -303,13 +350,14 @@ void measure(bool zombies) {
                 s.history.clear();
             }
         }
-        std::cout << (zombies?"undead ":"animals ") << (repeat?"consume":"prepare")
+        std::cout << label << (repeat?" consume":" prepare")
                   << " x10000 sum ns " << total << " worst ns " << worst << '\n';
     }
-    check(s.reads==10000 && s.faces==30000 && s.picks==(zombies?130000u:60000u),"timed counts");
+    check(s.reads==10000 && s.faces==30000 && s.picks==10000*draws,"timed counts");
 }
 }
 int main() try {
+    equipment();
     undead();
     ringLoot();
     nested();
@@ -317,8 +365,9 @@ int main() try {
     interruption();
     bounds();
     playback();
-    measure(false);
-    measure(true);
+    measure("animals",{{rat,2},{timber,1}},6);
+    measure("undead",{{0x25E55,1},{0x25E4C,1},{0x2AAC3,1}},13);
+    measure("equipment",{{0x9D6D,1},{0x1E5F2,1},{0x5D2BC,1}},13);
     std::cout << "PASS isolated MobInit, 8 interrupted groups, 9 level boundaries\n";
 } catch (const std::exception& e) {
     std::cerr << "FAIL " << e.what() << '\n';
