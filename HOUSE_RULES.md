@@ -435,6 +435,9 @@
 50. **Put the intended product behavior and efficient, correct code first.** Change the structure when doing so improves the implementation and serves the design. Give legacy support the lowest priority. Protect the owner's original data throughout.
     [OWNER] 2026-12-15 15:43–15:44 Minsk · verbatim in commit ce581815, PROJECT_HISTORY.md, Product intent, implementation and legacy compatibility.
 
+51. **Warn Nikolai as soon as the solution starts violating KISS.** Say where complexity is accumulating, what it costs and which simpler path you will check first. Give the warning before adding another workaround. Continue the authorized work on the simpler path. Escalate a product decision through the usual interview route only when one is actually needed.
+    [OWNER] 2026-12-15 16:12 Minsk · verbatim in commit 506b69fa, PROJECT_HISTORY.md, Early warning when departing from KISS.
+
 The owner's rules in `AGENT_GUIDE.md`: "Notes from the human" (never ask permission for your own work · the independent judge · the guide is a thesis
 handbook · two maps for every game · KAIF feedback without asking), "Git workflow" (anonymisation by code and hook), "Document & text hygiene" (images —
 WebP, never PNG; for the build's own images rule 37 above governs). The context-budget hook's hint is obeyed (`CLAUDE.md`).
