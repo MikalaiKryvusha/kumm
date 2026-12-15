@@ -74,7 +74,14 @@ def dependencies(items, records, ambiguous, field, pin):
     return result
 
 
-def compile_profiles(records, ambiguous):
+LINK_PINS = {
+    b"SCRI": "791417f393ea0947fdb30bddafd64adc4959f6842bcb89cdcd3ce6e73bfe49e2",
+    b"ENAM": "b1e0e59b12159db9a77a0677adb767bcada03279f1eb380d06714be5becb54f7",
+    b"SCIT": "85b34517417c31bf9c4bccb07d38d12b02403413aad2408b1c40dc5efc1983f9",
+}
+
+
+def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_PINS):
     profiles, lists, items, spells = {}, {}, {}, {}
     settings = [dict(rows)[b"DATA"] for tag,rows,_ in records.values()
                 if tag==b"GMST" and dict(rows).get(b"EDID")==b"iLevItemLevelDifferenceMax\0"]
@@ -112,11 +119,12 @@ def compile_profiles(records, ambiguous):
             kind = u(fields[b"SPIT"][:4])
             names = [u(v) for k,v in rows if k == b"EFID"]
             effects = [struct.unpack("<6I",v) for k,v in rows if k == b"EFIT"]
-            require(n == 1 and kind in (0,1,3,4) and effects and
+            require(n == 1 and kind in (0,1,2,3,4) and effects and
                     names == [e[0] for e in effects], "unsupported spell")
             require((b"SCIT" in fields)==(names==[u(b"SEFF")]),"unresolved script effect")
             if kind == 4:
-                require(set(names) <= {u(code) for code in b"WAWA RSFR RSDI RSPO RSMA WKFI WABR RSPA RSNW SEFF".split()},
+                require(set(names) <= {u(code) for code in
+                        b"WAWA RSFR RSDI RSPO RSMA WKFI WABR RSPA RSNW SEFF REHE WKPO RSSH".split()},
                         "unsupported ability")
             spells[fid] = (fid, kind, effects)
         else:
@@ -141,14 +149,18 @@ def compile_profiles(records, ambiguous):
             items[fid] = (fid, 1, u(tag), soul, capacity, effects, charge, durability, weapon, rating)
         return fid, n
 
-    for root, pin in PINS.items():
+    for root, pin in pins.items():
         visited = set()
         _, rows, fields, link = record(root, {b"CREA"})
         flags, mp, ft, _, anchor, _, _ = struct.unpack("<IHHHhHH", fields[b"ACBS"])
         _, combat, magic, stealth, soul, hp, _, attack, *attrs = struct.unpack("<4B4H8B", fields[b"DATA"])
-        automatic = bool(flags & 128) or fields[b"EDID"] == b"CreatureWolf\0"
+        automatic = bool(flags & 128) or (root==0x6E912 and anchor==1 and fields[b"EDID"]==b"CreatureWolf\0")
         if automatic:
             anchor = 1
+        if anchors is not None:
+            verified, mode = anchors[root]
+            require(mode==automatic and (anchor<=0 or anchor==verified),"anchor conflict")
+            anchor=verified
         require(anchor > 0 and hp and b"INAM" not in fields and len(fields[b"AIDT"]) == 12, "invalid profile")
 
         def typed(raw, kind):
@@ -170,7 +182,26 @@ def compile_profiles(records, ambiguous):
         traits = (typed(fields[b"ZNAM"], b"CSTY"), script, flags & ~128, soul, u(fields[b"RNAM"]),
                   attrs, fields[b"AIDT"], packages, factions)
         inventory = [slot(link(v),struct.unpack("<4xi",v)[0],False) for k,v in rows if k == b"CNTO"]
-        magic_list = [slot(link(v),1,True) for k,v in rows if k == b"SPLO"]
+        magic_list = []
+        for k,v in rows:
+            if k!=b"SPLO":
+                continue
+            fid=link(v)
+            kind, spell_rows, spell_fields, resolve = record(fid,{b"SPEL",b"LVSP"})
+            if kind==b"LVSP" and u(spell_fields[b"LVLF"]) & 4:
+                # Only a flat, guaranteed set of direct unit spells, all
+                # available from L1. Preserve the source order for the trial.
+                require(spell_fields[b"LVLF"]==b"\x07" and spell_fields[b"LVLD"]==b"\0",
+                        "unsupported all-spell list")
+                entries=[raw for field,raw in spell_rows if field==b"LVLO"]
+                require(entries,"empty all-spell list")
+                for raw in entries:
+                    minimum,count=struct.unpack("<H6xH2x",raw)
+                    target=resolve(raw,4)
+                    require(minimum==count==1 and records[target][0]==b"SPEL","nested all-spell")
+                    magic_list.append(slot(target,1,True))
+            else:
+                magic_list.append(slot(fid,1,True))
         profiles[root] = (traits, anchor, automatic, (hp,mp,ft), combat, magic, stealth, attack,
                           inventory, magic_list, [])
         digest = sha256()
@@ -183,12 +214,9 @@ def compile_profiles(records, ambiguous):
             for master in mapping:
                 digest.update(struct.pack("<I",master))
         require(digest.hexdigest() == pin, ("source changed", hex(root)))
-    scripts = dependencies(items,records,ambiguous,b"SCRI",
-        "791417f393ea0947fdb30bddafd64adc4959f6842bcb89cdcd3ce6e73bfe49e2")
-    enchants = dependencies(items,records,ambiguous,b"ENAM",
-        "b1e0e59b12159db9a77a0677adb767bcada03279f1eb380d06714be5becb54f7")
-    shaders = dependencies(spells,records,ambiguous,b"SCIT",
-        "85b34517417c31bf9c4bccb07d38d12b02403413aad2408b1c40dc5efc1983f9")
+    scripts = dependencies(items,records,ambiguous,b"SCRI",links[b"SCRI"])
+    enchants = dependencies(items,records,ambiguous,b"ENAM",links[b"ENAM"])
+    shaders = dependencies(spells,records,ambiguous,b"SCIT",links[b"SCIT"])
     return (profiles, lists,
             {k: (*v[:5],scripts.get(k,0),v[5],enchants.get(k,0),*v[6:]) for k,v in items.items()},
             {k: (*v,shaders.get(k,0)) for k,v in spells.items()})

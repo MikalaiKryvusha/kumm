@@ -1,5 +1,7 @@
 # KUMM — Current Status
 
+**16 December 00:37 Minsk.** [253](testcases/reports/2026-12-16_komp040_actor253.md) compiles 40/59 reachable records plus two control wolves and prepares 28/29 on replay of 251. [251](testcases/reports/2026-12-16_komp040_actor251.md) itself measured 21/29 before construction in the real game. [Spell list ownership](testcases/reports/2026-12-16_komp040_actor254.md) requires private list storage for each life. No runtime property assignment. Keep the 0.4.0 build installed.
+
 **16 December, 00:27 Minsk.** [252](testcases/reports/2026-12-16_komp040_actor252.md) found 54 creatures and 5 NPCs reachable from the five encounter sources. EXP-0685. Expand inputs from the complete graph, not another recorded roster. Live game closed after [251](testcases/reports/2026-12-16_komp040_actor251.md), main 0.4.0 still installed. No generator delivery. Keep owner desktop unobstructed. Continue in the background.
 
 **16 December, 00:20 Minsk.** [OWNER] Reaffirmed direct installation and testing on the main game. Rule 47 applies. Keep development builds installed. Compare to the intended current build, preserve player data and remove only disposable probes. [251](testcases/reports/2026-12-16_komp040_actor251.md) ran the actual input manager before construction in the main game. 21 prepared and 8 refused. Diagnostic only, no changes to native actors.
