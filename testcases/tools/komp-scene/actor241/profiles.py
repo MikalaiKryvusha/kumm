@@ -46,7 +46,7 @@ def dependencies(items, records, ambiguous, field, pin):
         if not links:
             continue
         local, = struct.unpack_from("<I",links[0])
-        target = mapping[local >> 24] | (local & 0xFFFFFF)
+        target = mapping.resolve(local)
         require(target in records and (target & 0xFFFFFF) not in ambiguous, "missing dependency")
         kind, data, masters = records[target]
         fields = dict(data)
@@ -94,7 +94,7 @@ def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_
 
         def link(data, offset=0):
             local, = struct.unpack_from("<I", data, offset)
-            return mapping[local >> 24] | (local & 0xFFFFFF)
+            return mapping.resolve(local)
 
         return tag, rows, dict(rows), link
 

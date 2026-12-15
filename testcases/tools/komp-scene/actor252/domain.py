@@ -45,8 +45,8 @@ def graph(records,bad,points=POINTS):
                 continue
             if key==b"LVLO":
                 level,local,count=unpack("<H2xIH2x",value)
-                require(count and local and local>>24<len(mapping),"invalid entry")
-                target=mapping[local>>24] | (local&0xffffff)
+                require(count and local,"invalid entry")
+                target=mapping.resolve(local)
                 value=pack("<HIH",level,target,count)
                 targets.update(visit(target,stack+(fid,)))
             elif key==b"LVLD":

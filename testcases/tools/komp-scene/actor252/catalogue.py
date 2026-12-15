@@ -54,8 +54,8 @@ def collect(fid, records, ambiguous):
             else:
                 continue
             local,=struct.unpack_from("<I",value,offset)
-            require(local>>24<len(mapping) and local,"invalid local link")
-            target=mapping[local>>24] | (local&0xFFFFFF)
+            require(local,"invalid local link")
+            target=mapping.resolve(local)
             if tag in (b"CREA",b"LVLI",b"LVSP"):
                 pending.append(target)
             else:
@@ -109,9 +109,9 @@ def select(records,bad,originals):
 SOURCE = "b567a56767dfb0f09f6cf8cd006826232151aedf85423d50ecae6cbf4a6c9cd3"
 
 
-def checked(records,bad,originals):
+def checked(records,bad,originals,*,manifest=SOURCE):
     signature,pins,excluded,levels,links=select(records,bad,originals)
-    require(signature==SOURCE,"profile source manifest")
+    require(signature==manifest,"profile source manifest")
     require(compiler["PINS"].items()<=pins.items(),"regression")
     tables=compiler["compile_profiles"](records,bad,pins=pins,anchors=levels,links=links)
     return tables,excluded

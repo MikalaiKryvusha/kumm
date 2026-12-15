@@ -25,22 +25,43 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def read_records(*, all_actors=False, extra_kinds=(), originals=None):
+class MasterSlots(tuple):
+    """Keep ordered slots for the source hash and use the pack's link rule."""
+    def __new__(cls, mapping, identity):
+        result=super().__new__(cls,mapping)
+        result.identity=identity
+        return result
+
+    def resolve(self,raw):
+        if self.identity is not None:
+            return self.identity.link(raw)
+        require(raw>>24<len(self),"missing local master")
+        return self[raw>>24] | (raw&0xFFFFFF)
+
+
+def read_records(*, all_actors=False, extra_kinds=(), originals=None, resolver=None, fallbacks=None,
+                 data=DATA):
     kinds = KINDS.union(extra_kinds)
-    order = (DATA/"Plugins.txt").read_text("utf-8-sig").splitlines()
+    order = (data/"Plugins.txt").read_text("utf-8-sig").splitlines()
     slots = {name.casefold(): i << 24 for i, name in enumerate(order)}
     require(len(slots) == len(order), "duplicate plugin")
     records, unmapped = {}, set()
+    resolved_types = {}
     for plugin in order:
-        with (DATA/plugin).open("rb") as f:
+        file_size = (data/plugin).stat().st_size
+        with (data/plugin).open("rb") as f:
             sig, length = struct.unpack_from("<4sI", f.read(20))
             require(sig == b"TES4", plugin)
             masters = [v[:-1].decode() for k, v in fields(f.read(length)) if k == b"MAST"]
             mapping = [slots[m.casefold()] for m in masters+[plugin]]
+            identity = resolver(mapping[-1]>>24,tuple(i>>24 for i in mapping[:-1])) if resolver else None
+            mapping = MasterSlots(mapping,identity)
+            seen = set()
             while header := f.read(20):
                 group, length, label = struct.unpack_from("<4sI4s", header)
                 require(group == b"GRUP" and length >= 20, plugin)
                 end = f.tell()+length-20
+                require(end<=file_size,"truncated group")
                 if label not in kinds:
                     f.seek(end)
                     continue
@@ -49,10 +70,21 @@ def read_records(*, all_actors=False, extra_kinds=(), originals=None):
                     require(tag == label and f.tell()+size <= end, (plugin, tag))
                     blob = f.read(size)
                     require(len(blob) == size, plugin)
-                    if local >> 24 >= len(mapping):
+                    if identity:
+                        key = identity.header(local)
+                        require(key not in seen,("duplicate resolved header",plugin,hex(key)))
+                        seen.add(key)
+                        # Deletion still has a type. Keep that identity even
+                        # after removal so a later override cannot switch it.
+                        require(resolved_types.setdefault(key,tag)==tag,
+                                ("wrong override type",plugin,hex(key)))
+                        if local >> 24 >= len(mapping) and fallbacks is not None:
+                            fallbacks.append((plugin,local,key,tag))
+                    elif local >> 24 >= len(mapping):
                         unmapped.add(local & 0xFFFFFF)
                         continue
-                    key = mapping[local >> 24] | (local & 0xFFFFFF)
+                    else:
+                        key = mapping[local >> 24] | (local & 0xFFFFFF)
                     if flags & 0x20:
                         records.pop(key, None)
                         continue
