@@ -49,9 +49,12 @@ def inspect(plugin, mapping):
     expected = {}
     spells = W["index"](plugin, b"SPEL")
     linked = set()
+    anchors = runpy.run_path(str(Path(__file__).with_name("komp040_curve206.py")))["ANCHORS"]
     for kind in (b"CREA", b"NPC_"):
         types = defaultdict(dict)
-        for fid, fields in W["index"](plugin, kind).items():
+        group_rows = W["index"](plugin, kind)
+        creature_data = {dict(rows)[b"EDID"]:dict(rows)[b"DATA"] for rows in group_rows.values()} if kind==b"CREA" else {}
+        for fid, fields in group_rows.items():
             record = dict(fields)
             key = record[b"EDID"].rstrip(b"\0").decode()
             role, suffix = key.rsplit("L", 1)
@@ -67,9 +70,11 @@ def inspect(plugin, mapping):
                 raise ValueError("Unexpected automatic NPC " + key)
             corrections = [W["u32"](v) for t,v in fields if t == b"SPLO" and W["u32"](v) in spells]
             needed = {}
-            if auto:
-                for av, base in zip((14,22,31),record[b"DATA"][1:4],strict=True):
-                    total = base + level * 2
+            if kind==b"CREA":
+                anchor = 0 if auto else anchors[role.removeprefix("KOLSCreature")]
+                source = record[b"DATA"] if auto else creature_data[f"{role}L{anchor}\0".encode()]
+                for av, base in zip((14,22,31),source[1:4],strict=True):
+                    total = base + (level-anchor) * 2
                     if total > 255:
                         needed[av] = total - (total & 255)
             if len(corrections) != int(bool(needed)):
