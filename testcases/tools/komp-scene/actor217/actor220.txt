@@ -1,0 +1,38 @@
+pid=22664
+18:30:11.959 hook: hook KOMP Actor::GetLevel: installed at 00007FF6FD4C1630 (enabled)
+18:30:28.250 91602.833 selftest  OK selftest 6b215d117056b055
+18:30:34.554 save: TES save event: TES loading (#1, thread 35564)
+18:30:38.524 save: save event: loaded (#1, from the handler of Notify_Oblivion_Load_Completed)
+18:30:57.533 91632.12 freeze on OK AI stop requested
+18:30:57.891 91632.488 savedrow  OK KOMP:actor:ff000830=missing,KOMP:actor:ff00082a=2|452882|37|308|308|0|640|99|79|99|4278192170,KOMP:actor:ff000829=1|452882|9|78|84|0|220|43|23|43|4278192169
+18:30:58.245 91632.846 events  OK idle loading|begin|pair ff000829 1|pair ff000830 -|pair ff00082a 2|done uid=1 ff000829 level=9 hp=78/84 scripts=64 damage=-6 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|done uid=2 ff00082a level=37 hp=308/308 scripts=288 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|visible
+18:30:58.600 91633.201 pairview inspect OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=66162.0,-120004.2,346.3|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67337.3,-118571.0,442.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=67225.3,-118522.3,436.4
+18:30:59.654 91634.24 events  OK idle done uid=- ff000830 level=1 hp=20/20 scripts=0 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|done uid=2 ff00082a level=37 hp=308/308 scripts=288 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=65/100|done uid=1 ff000829 level=9 hp=78/84 scripts=64 damage=-6 changed=0 sceneLevel=1 mana=0/0 fatigue=44/100
+18:31:00.010 91634.606 pairview  OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=66041.9,-120107.7,316.0|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67337.3,-118571.0,442.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=67225.3,-118522.3,436.4
+18:31:00.388 actor ff000829 base 0006e912 cell 00005e3d loaded 1 lvl 9 src 00000000 delta 1 offset 0
+18:31:00.388 actor ff00082a base 0006e912 cell 00005e3d loaded 1 lvl 37 src 00000000 delta 1 offset 0
+18:31:00.388 actor ff000830 base 0006e912 cell 00005e3d loaded 1 lvl 1 src 00000000 delta 1 offset 0
+18:31:00.717 91635.264 pairview 1 OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=65981.4,-120159.8,269.2|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67337.3,-118571.0,442.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=67225.3,-118522.3,436.4
+18:31:01.415 91635.97 pairview 1 OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=65921.9,-120211.2,196.3|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67337.3,-118571.0,442.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=67225.3,-118522.3,436.4
+18:31:02.230 HUD 78/84
+18:31:02.482 91637.025 pairview 2 OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=65929.1,-120300.6,132.0|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67337.3,-118571.0,442.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=67225.3,-118522.3,436.4
+18:31:03.191 91637.73 pairview 2 OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=65976.8,-120364.7,85.0|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67337.3,-118571.0,442.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=67225.3,-118522.3,436.4
+18:31:03.973 HUD 308/308
+18:31:14.456 save: TES save event: TES loading (#2, thread 35564)
+18:31:14.776 save: save event: loaded (#2, from the handler of Notify_Oblivion_Load_Completed)
+18:31:24.328 91658.865 events  OK idle loading|begin|pair ff000829 1|pair ff000830 -|pair ff00082a 2|done uid=1 ff000829 level=9 hp=78/84 scripts=64 damage=-6 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|done uid=2 ff00082a level=37 hp=308/308 scripts=288 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|visible
+18:31:24.693 91659.222 pairview inspect OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=66919.6,-119183.7,386.3|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67166.0,-118938.9,410.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=66780.5,-119162.0,437.4
+18:31:25.395 91659.946 events  OK idle done uid=- ff000830 level=1 hp=20/20 scripts=0 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|done uid=2 ff00082a level=37 hp=308/308 scripts=288 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|done uid=1 ff000829 level=9 hp=78/84 scripts=64 damage=-6 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100
+18:31:25.756 91660.312 pairview  OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=66919.6,-119183.7,386.3|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67166.0,-118938.9,410.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=66780.5,-119162.0,437.4
+18:31:26.116 actor ff000829 base 0006e912 cell 00005e3d loaded 1 lvl 9 src 00000000 delta 1 offset 0
+18:31:26.116 actor ff00082a base 0006e912 cell 00005e3d loaded 1 lvl 37 src 00000000 delta 1 offset 0
+18:31:26.116 actor ff000830 base 0006e912 cell 00005e3d loaded 1 lvl 1 src 00000000 delta 1 offset 0
+18:31:26.460 91661.032 pairview 1 OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=66919.6,-119183.7,386.3|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67166.0,-118938.9,410.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=66780.5,-119162.0,437.4
+18:31:27.174 91661.722 pairview 1 OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=66919.6,-119183.7,386.3|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67166.0,-118938.9,410.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=66780.5,-119162.0,437.4
+18:31:27.972 HUD 78/84
+18:31:28.230 91662.776 pairview 2 OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=66919.6,-119183.7,386.3|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67166.0,-118938.9,410.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=66780.5,-119162.0,437.4
+18:31:28.934 91663.472 pairview 2 OK uid=0 ref=ff000830 level=0 manager=0/0 game=20/20 pos=66919.6,-119183.7,386.3|uid=1 ref=ff000829 level=9 manager=78/84 game=78/20 pos=67166.0,-118938.9,410.9|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=66780.5,-119162.0,437.4
+18:31:29.742 HUD 308/308
+18:31:34.946 91669.515 freeze off OK AI restore requested
+18:31:35.288 91669.891 quit  OK quit
+exit 0

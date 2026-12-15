@@ -1,0 +1,66 @@
+pid=34484
+18:38:46.082 hook: hook KOMP Actor::GetLevel: installed at 00007FF6FD4C1630 (enabled)
+18:39:02.653 92117.223 selftest  OK selftest 6b215f134c599120
+18:39:09.303 save: TES save event: TES loading (#1, thread 34688)
+18:39:13.656 save: save event: loaded (#1, from the handler of Notify_Oblivion_Load_Completed)
+18:39:26.304 92140.856 freeze on OK AI stop requested
+18:39:26.656 92141.225 sequence  OK empty
+18:39:27.007 92141.587 events  OK idle loading|begin|visible
+18:39:27.367 92141.946 birth  OK 1=9/84 2=37/308
+18:39:27.380 rules: rules: placeAtMe 0006E912: made FF000829 beside 00000014
+18:39:27.394 rules: rules: placeAtMe 0006E912: made FF00082A beside 00000014
+18:39:29.484 92144.086 savedrow  OK KOMP:actor:ff000829=1|452882|9|84|84|0|220|43|23|43|4278192169|84,KOMP:actor:ff00082a=2|452882|37|308|308|0|640|99|79|99|4278192170|308
+18:39:29.830 92144.437 sequence  OK 2
+18:39:30.386 92144.964 events  OK idle done uid=1 ff000829 level=9 hp=84/84 scripts=64 damage=0 changed=64 sceneLevel=1 mana=0/0 fatigue=100/100|pair ff000829 1|pair ff00082a -|done uid=2 ff00082a level=37 hp=308/308 scripts=288 damage=0 changed=288 sceneLevel=1 mana=0/0 fatigue=100/100|done uid=1 ff000829 level=9 hp=84/84 scripts=64 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100
+18:39:30.749 92145.326 pairview inspect OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=66592.4,-119224.3,447.1|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=66722.3,-119200.6,433.0
+18:39:31.808 92146.375 events  OK idle done uid=1 ff000829 level=9 hp=84/84 scripts=64 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|done uid=2 ff00082a level=37 hp=308/308 scripts=288 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100
+18:39:32.164 92146.742 pairview  OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=66592.4,-119224.3,447.1|uid=2 ref=ff00082a level=37 manager=308/308 game=308/20 pos=66722.3,-119200.6,433.0
+18:39:32.534 actor ff000829 base 0006e912 cell 00005e3d loaded 1 lvl 9 src 00000000 delta 1 offset 0
+18:39:32.534 actor ff00082a base 0006e912 cell 00005e3d loaded 1 lvl 37 src 00000000 delta 1 offset 0
+18:39:41.744 save: TES save event: TES loading (#2, thread 34688)
+18:39:42.087 save: save: keys of mods taken out of the map before the load: 3
+18:39:42.089 save: save event: loaded (#2, from the handler of Notify_Oblivion_Load_Completed)
+18:39:58.593 92173.2 events  OK idle loading|begin|visible
+18:39:58.953 92173.543 sequence  OK empty
+18:39:59.659 92174.238 control  OK sent
+18:40:01.432 92176.032 savedrow  OK KOMP:actor:ff00082a=missing
+18:40:01.778 92176.383 events  OK idle pair ff00082a -
+18:40:02.135 92176.664 pairview inspect OK uid=0 ref=ff00082a level=0 manager=0/0 game=20/20 pos=67838.6,-118893.4,282.7
+18:40:02.839 92177.368 events  OK idle done uid=- ff00082a level=1 hp=20/20 scripts=0 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100
+18:40:03.203 92177.807 pairview  OK uid=0 ref=ff00082a level=0 manager=0/0 game=20/20 pos=67838.6,-118893.4,282.7
+18:40:03.567 actor ff00082a base 0006e912 cell 00005e3d loaded 1 lvl 1 src 00000000 delta 1 offset 0
+18:40:13.297 save: TES save event: TES loading (#3, thread 34688)
+18:40:13.579 save: save event: loaded (#3, from the handler of Notify_Oblivion_Load_Completed)
+18:40:29.659 92204.25 events  OK idle loading|begin|visible
+18:40:30.019 92204.602 sequence  OK empty
+18:40:30.722 92205.29 events  OK idle
+18:40:31.079 92205.634 birth gap OK held uid=1 level=9 hp=84
+18:40:31.089 rules: rules: placeAtMe 0006E912: made FF00082A beside 00000014
+18:40:33.192 92207.743 events  OK busy pair ff00082a -
+18:40:33.550 92208.094 savedrow  OK KOMP:actor:ff00082a=missing
+18:40:33.912 92208.44 pairview  OK uid=0 ref=ff00082a level=0 manager=0/0 game=84/20 pos=66760.8,-119171.9,438.7
+18:40:34.274 actor ff00082a base 0006e912 cell 00005e3d loaded 1 lvl 9 src 00000000 delta 1 offset 0
+18:40:34.619 92209.151 conflict inject OK KOMP:actor:ff00082a=occupied
+18:40:34.965 92209.493 quicksave  OK quicksave
+18:40:34.989 save: save: krinik.population asked for this save (number 1) to be dropped: KOMP: could not persist the newly placed creature: the save is dropped, the game's save system is shown busy for its handler, so the game drops it; no file is written for it
+18:40:37.785 92212.341 savedrow  OK KOMP:actor:ff00082a=occupied
+18:40:46.965 92221.549 conflict remove OK KOMP:actor:ff00082a=missing
+18:40:47.314 92221.901 quicksave  OK quicksave
+18:40:50.489 92225.087 savedrow  OK KOMP:actor:ff00082a=1|452882|9|84|84|0|220|43|23|43|4278192170|84
+18:40:50.844 92225.436 events  OK busy
+18:41:02.994 save: save: keys of mods taken out of the map before the load: 2
+18:41:19.069 92253.606 sequence  OK 1
+18:41:19.421 92253.955 savedrow  OK KOMP:actor:ff00082a=1|452882|9|84|84|0|220|43|23|43|4278192170|84
+18:41:19.773 92254.303 events  OK idle loading|begin|pair ff00082a 1|done uid=1 ff00082a level=9 hp=84/84 scripts=64 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|visible
+18:41:20.128 92254.663 pairview inspect OK uid=1 ref=ff00082a level=9 manager=84/84 game=84/20 pos=66821.6,-119171.9,422.6
+18:41:20.845 92255.37 events  OK idle done uid=1 ff00082a level=9 hp=84/84 scripts=64 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100
+18:41:21.194 92255.724 pairview  OK uid=1 ref=ff00082a level=9 manager=84/84 game=84/20 pos=66821.6,-119171.9,422.6
+18:41:21.566 actor ff00082a base 0006e912 cell 00005e3d loaded 1 lvl 9 src 00000000 delta 1 offset 0
+18:41:21.901 92256.497 pairview 1 OK uid=1 ref=ff00082a level=9 manager=84/84 game=84/20 pos=66821.6,-119171.9,422.6
+18:41:22.622 92257.181 pairview 1 OK uid=1 ref=ff00082a level=9 manager=84/84 game=84/20 pos=66821.6,-119171.9,422.6
+18:41:25.788 92260.328 pairview 1 OK uid=1 ref=ff00082a level=9 manager=84/84 game=84/20 pos=66821.6,-119171.9,422.6
+18:41:26.496 92261.027 pairview 1 OK uid=1 ref=ff00082a level=9 manager=84/84 game=84/20 pos=66821.6,-119171.9,422.6
+18:41:27.299 HUD 84/84
+18:41:36.724 92271.268 freeze off OK AI restore requested
+18:41:37.071 92271.619 quit  OK quit
+exit 0

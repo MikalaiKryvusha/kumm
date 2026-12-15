@@ -1,0 +1,50 @@
+pid=21796
+18:44:44.932 hook: hook KOMP Actor::GetLevel: installed at 00007FF6FD4C1630 (enabled)
+18:45:01.366 92475.938 selftest  OK selftest 6b21607a0747c40a
+18:45:08.089 save: TES save event: TES loading (#1, thread 12028)
+18:45:12.953 save: save event: loaded (#1, from the handler of Notify_Oblivion_Load_Completed)
+18:45:26.032 92500.578 freeze on OK AI stop requested
+18:45:26.376 92500.939 events  OK idle loading|begin|visible
+18:45:26.741 92501.299 birth gap OK held uid=1 level=9 hp=84
+18:45:26.757 rules: rules: placeAtMe 0006E912: made FF000829 beside 00000014
+18:45:28.855 92503.422 events  OK busy pair ff000829 -
+18:45:29.205 92503.792 savedrow  OK KOMP:actor:ff000829=missing
+18:45:29.568 92504.152 pairview  OK uid=0 ref=ff000829 level=0 manager=0/0 game=84/20 pos=67059.9,-118992.0,412.3
+18:45:29.935 actor ff000829 base 0006e912 cell 00005e3d loaded 1 lvl 9 src 00000000 delta 1 offset 0
+18:45:30.280 92504.809 conflict inject OK KOMP:actor:ff000829=occupied
+18:45:30.630 92505.176 quicksave  OK quicksave
+18:45:30.654 save: save: krinik.population asked for this save (number 1) to be dropped: KOMP: could not persist the newly placed creature: the save is dropped, the game's save system is shown busy for its handler, so the game drops it; no file is written for it
+18:45:32.732 92507.296 savedrow  OK KOMP:actor:ff000829=occupied
+18:45:33.101 92507.662 deliver  OK delivered
+18:45:35.209 92509.804 events  OK busy failed uid=1 birth waiting for storage
+18:45:35.567 92510.166 quicksave  OK quicksave
+18:45:35.596 save: save: krinik.population asked for this save (number 2) to be dropped: KOMP: could not persist the newly placed creature: the save is dropped, the game's save system is shown busy for its handler, so the game drops it; no file is written for it
+18:45:38.031 92512.615 savedrow  OK KOMP:actor:ff000829=occupied
+18:45:38.376 92512.971 events  OK busy
+18:45:47.182 92521.755 conflict remove OK KOMP:actor:ff000829=missing
+18:45:50.004 92524.534 savedrow  OK KOMP:actor:ff000829=1|452882|9|84|84|0|220|43|23|43|4278192169|84
+18:45:50.358 92524.899 events  OK idle done uid=1 ff000829 level=9 hp=84/84 scripts=64 damage=0 changed=64 sceneLevel=1 mana=0/0 fatigue=100/100
+18:45:50.713 92525.244 pairview inspect OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:45:51.407 92525.962 events  OK idle done uid=1 ff000829 level=9 hp=84/84 scripts=64 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100
+18:45:51.772 92526.335 pairview  OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:45:52.118 actor ff000829 base 0006e912 cell 00005e3d loaded 1 lvl 9 src 00000000 delta 1 offset 0
+18:45:52.475 92527.06 pairview  OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:45:52.821 92527.411 quicksave  OK quicksave
+18:46:08.517 save: TES save event: TES loading (#8, thread 12028)
+18:46:08.812 save: save: keys of mods taken out of the map before the load: 2
+18:46:08.813 save: save event: loaded (#5, from the handler of Notify_Oblivion_Load_Completed)
+18:46:23.837 92558.36 sequence  OK 1
+18:46:24.187 92558.784 savedrow  OK KOMP:actor:ff000829=1|452882|9|84|84|0|220|43|23|43|4278192169|84
+18:46:24.549 92559.134 events  OK idle loading|begin|pair ff000829 1|done uid=1 ff000829 level=9 hp=84/84 scripts=64 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100|visible
+18:46:24.904 92559.48 pairview inspect OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:46:25.611 92560.184 events  OK idle done uid=1 ff000829 level=9 hp=84/84 scripts=64 damage=0 changed=0 sceneLevel=1 mana=0/0 fatigue=100/100
+18:46:25.957 92560.53 pairview  OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:46:26.321 actor ff000829 base 0006e912 cell 00005e3d loaded 1 lvl 9 src 00000000 delta 1 offset 0
+18:46:26.680 92561.235 pairview 1 OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:46:27.390 92561.94 pairview 1 OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:46:36.572 92571.132 pairview 1 OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:46:37.271 92571.838 pairview 1 OK uid=1 ref=ff000829 level=9 manager=84/84 game=84/20 pos=67059.9,-118992.0,412.3
+18:46:38.082 HUD 84/84
+18:46:43.616 92578.154 freeze off OK AI restore requested
+18:46:43.980 92578.579 quit  OK quit
+exit 0

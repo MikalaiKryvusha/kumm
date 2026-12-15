@@ -94,6 +94,13 @@
 
 ## Entries
 
+### EXP-0680 · 2026-12-15 · #komp #mspr #npc #save #level
+
+**Context:** The first combined manager rejected both births as level 1 while the native reader showed 9 and 37. A second race occurs if the game saves after placement but before Lua receives the result.
+**Result:** [Combined trial](testcases/reports/2026-12-15_komp040_actor217.md), [boundaries](testcases/reports/2026-12-15_komp040_actor218.md), [interrupted birth](testcases/reports/2026-12-15_komp040_actor219.md), [earlier restoration](testcases/reports/2026-12-15_komp040_actor220.md).
+**Lesson:** Read the exact consumer. SDK sceneLevel remains 1 even when Actor::GetLevel returns 32767. SDK health and the Enemy Threat bar agree. Use actorTraits on placeAtMe's return, never the order of pairing. Pairing can precede collection. Use the same save number on TES writing and game-thread writing. OnFadeToGameBegin restored the saved actors before OnFadeToGameEnd. Unpairing alone is not proof of retirement.
+mechanized: python -B -I -X utf8 testcases/tools/komp-scene/actor217/replay.py and lua testcases/tools/komp-scene/actor217/test.lua
+
 ### EXP-0679 · 2026-12-15 · ❌→✅ · #oblivion #komp #mspr #npc #health #save
 
 **Context:** The console health change showed 84/20. The next hit left 20/20. SetAV changed the common base. The actor-values component reports base and modified values, not the personal maximum in the base field.

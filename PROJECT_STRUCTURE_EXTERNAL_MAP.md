@@ -111,6 +111,8 @@ KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040
 
 ## Truth ↔ mirror pairs
 
+The KOMP creature manager lives in the sibling pack under github/mods/KrinikOblivionNPCManager. See [SDK placement and native level](testcases/reports/2026-12-15_komp040_actor217.md), [upper boundaries](testcases/reports/2026-12-15_komp040_actor218.md), [saving before Lua receives the result](testcases/reports/2026-12-15_komp040_actor219.md) and [the observation replay](testcases/tools/komp-scene/actor217/replay.py). These are guarded development runs. Full still has the installed generator.
+
 | Truth | Mirror(s) | Check |
 |---|---|---|
 | `kumm.mjs` header comment «Команды» (what `help` prints) | the command switch · the README command table · `HOUSE_RULES.md` → Stands, environments and devices | `node test-help-commands.mjs` (header = switch = README; the `HOUSE_RULES.md` stands table — by eye) |
