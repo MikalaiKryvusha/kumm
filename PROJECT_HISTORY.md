@@ -1,5 +1,21 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 · Formula-driven growth
+
+[OWNER] 15:45–15:46 Minsk, questions and answers on the new KOMP generator.
+
+> у нас бесконечная прокачка, может быть миллиарды уровней - ты собирался табилцы на миллиарды строк писать?
+>
+> да, расчет, генераторы, формулы
+>
+> ты читал, как я Анлиминиум делаю?
+>
+> ты понимешь, что я его делаю вдохновляясь обливиооном?
+>
+> ты видил, что я делал УНИВЕРСАЛИЗМ на формулах?
+>
+> потому что таблицы не дадут этого
+
 ## 2026-12-15 · Product intent, implementation and legacy compatibility
 
 [OWNER] 15:43:24 Minsk, on compatibility with earlier KOMP saves and generated records.

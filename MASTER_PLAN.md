@@ -82,6 +82,8 @@ backlog for when there is no game work. Svarog's Dream and Mafia II are paused (
 
 ## Guiding principles
 
+- Follow [house rule 50](HOUSE_RULES.md) for design and implementation priorities. KOMP growth uses one formula per dependency and generation on demand. No precomputed level ranges or legacy save migration requirement for the 0.4.0 beta. [Actor growth](../OblivionRemastered/plans/132_EPIC_actor_levels.md).
+
 - **The engine is stateless; the pack owns everything.** No database, no cache, no hidden config.
   Every fact is re-derived from `modpack.json` and from the library's file names on each run. This is
   what lets one engine serve many packs and many games (`PHILOSOPHY.md` → simplicity).
