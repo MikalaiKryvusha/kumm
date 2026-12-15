@@ -94,6 +94,17 @@
 
 ## Entries
 
+### EXP-0673 · 2026-12-15 · ❌→✅ · #oblivion #komp #weather
+class: claim-wider-than-observation
+**Context:** A full incoming rain reading did not mean the gate storm had disappeared. Changing both settings made rain drop when restored.
+**Tried / did:** Compared source and destination weights separately. Read both settings back and observed the transition after restoration.
+**Result:** A source-only trial retained normal rain and shortened the storm ramp to five game minutes. Natural-gate integration is still open.
+**Lesson:** Track the outgoing effect to removal and verify the incoming effect after restoring the old setting. See [188](testcases/reports/2026-12-15_komp040_storm188.md).
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_storm188.py` against the real recorded samples.
+**Trigger:** Concurrent effects changing their weight over time.
+**Not for:** Claims about natural gate departure or NPC mechanics without a matching game run.
+mechanized: the recorded-trial verifier checks restoration order, clock and real time, separate weights and four negative controls.
+
 ### EXP-0672 · 2026-12-15 · ❌→✅ · #oblivion #komp #chameleon #remote
 class: observation
 **Context:** The pairing flag and even a recent render were true with the first-person item out of frame. An idle camera also moved while POV was zero.

@@ -1,5 +1,37 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 06:13 Minsk · KOMP 0.4.0 · status trim
+
+[OWNER] 15 December 01:23 Minsk. «Запускай работу в автолупе, работай автономно без вопросов в чате. Если будут вопросы уровня видения - записывай в интервью, завтра утром обсудим. Работай над 0.4.0 до переполнения контекста чата, а там мягко закрывай чат. Ведём 0.4.0 к релизу.» Queue mode until the measured soft handover. Text only in this chat. Start with [Chameleon 79](testcases/reports/komp040_chameleon79.md), then the release queue below. Keep all work private.
+
+[OWNER] 14 December 23:17–23:18 Minsk. «продолжай в автолупе». «работай баз вопросов до переволнения контекста. Появятся вопросы уровня видения и владельца - в интервью, завтра обсудим». Queue mode. Soft handoff at measured context limit. Prioritize KOMP 0.4.0. No authorization to publish. Active-queue progress is below.
+
+- 🧰 Anything needing a real Nexus login, a real game install, or the owner's own mod pack is his to
+
+      run — the agent can build the fixture path but cannot verify the live path alone.
+
+**15 December 03:21 Minsk.** [MoreQuickKeys](testcases/reports/2026-12-15_komp040_extra_keys.md), [camera and creator](testcases/reports/2026-12-15_komp040_camera_editor.md). Slots, tabs, Russian names with spaces and feedback on return passed targeted live checks. One extra wheel instance after the startup guard. Keep DisplayDateTimeLocation at its previous ~mods path pending [181](bugs/181_komp_clock_widget.md). LogicMods for that actor produced duplicate 0/0/0 on the editor. Do not retry [the raw array probe](bugs/180_komp_inventory_probe_hang.md) or [direct quickload](bugs/186_komp_direct_quickload.md). Use actual F9 only with a fresh guarded copy. WebP original evidence in .work/komp112/keys175*, camera176a, editor177b/c and header182a. The right header hint hides only its unassigned keyboard label. [Magic XP](testcases/reports/2026-12-15_komp040_magic187.md) controls rule out compensation by mana spent. No new reward shipped. Do not retry the invalid native observer in magic187a. Use OpenStatsMenu, not the generic menu action. Paired camera measurement and EN checks remain open.
+
+[OWNER] 2026-12-15 01:44 Minsk. «Ой, точками справа плохо».
+
+**15 December 01:54 Minsk.** [Chameleon 79](testcases/reports/komp040_chameleon79.md) and [gallery](.work/komp112/chameleon79/index.html) shown. Keep the current build installed. Shared overlay trials restored bow and sword textures. The owner rejected dots. Slight smooth transparency, NPC detection and expiry remain open. No shader shipped. [Remote](bugs/178_komp_remote_pose.md) now reports socket and camera separately. No temporary probe remains. Fresh guard required. Installation and all 58 original files verified. Latest checks below.
+
+1. Read [decisions](../OblivionRemastered/plans/104_after_review.md), [pack instructions](../OblivionRemastered/README.md) and [KISS findings](testcases/reports/komp040_kiss78.md). Run `python -B -I -X utf8 testcases/tools/komp040_main131.py` before touching the current receipt. The build needs both --full-runtime and --ring-sdk as shown in the pack README. Do not use the historical plan96 Preview/Restore, EndMenu, run120 or run121 wrappers on the active game. Use the launcher planner for the actual source and destination recipe. A cold rebuild produced the same hash.
+
+2. Regression checks for [empty MoreQuickKeys slot repeating an item](bugs/175_komp_empty_quickkey.md), then [camera writes](bugs/176_komp_camera_callbacks.md) and [Russian-name scans](bugs/177_komp_editor_lookup.md). Run the recorded Lua control with --optimized on the new recipe and the actual player cases. The native quick-wheel tests in the ring report do not exercise extra letter keys.
+
+3. Continue [magic XP](testcases/reports/2026-12-14_komp040_magic115.md), variable cost above 100 and no stacked hit award. [Difficulty](testcases/reports/2026-12-14_komp040_inventory116.md) needs nine true damage pairs, or the approved fallback after evidence. Test retirement of a pre-existing gate, reopening after seven days and faster storm exit. Finish world, quest, RU/EN and packaging checks. The altar Shield string is corrected in the native MGEF record.
+
+4. Evidence in `.work/komp112/player125`, `rings128`, `prequip130`. The current runtime and script hashes override older reports. Use the guard in `testcases/tools/komp-scene/guard_bench.py` only for isolated diagnostics. Verify cold starts through the actual shortcut. Earlier launch and transfer scripts remain in the inherited KAIF test queue and are not permission to change user saves or deploy old builds. Public KUMM contains private 0.4.0 work locally. Keep unpublished work local until release is authorized.
+
+2. Towns / EndTowns use _work/settlements112 (6589aab). Add --settlements to the balance command. Test with testcases/tools/komp040_settlements112.py. Verify the actual door in Bruma, first meadow approach and interactions with the merchants. Read the report for the six sheep and delayed sublevel name. Previous batch follows.
+
+   Private batch in sibling _work/balance111. Rebuild with python -B -I -X utf8 tools/pack040/build_plan96.py --npc-manager shrine --lived-in --review --balance. Run python -B -I -X utf8 testcases/tools/komp040_balance111.py from KUMM. Use Balance / EndBalance with the preview script, or -Trial balance111 on the isolated launcher fixture. [Report](testcases/reports/2026-12-14_komp040_balance111.md). Earlier reference build follows.
+
+   Previous private bundle in sibling _work/review106, 740 RU / 704 EN, Fixed 61 RU / 45 EN. From sibling run python -B -I -X utf8 tools/pack040/build_plan96.py --npc-manager shrine --lived-in --review. From KUMM run python -B -I -X utf8 testcases/tools/komp_leveling106.py and testcases/tools/komp_gates108.py. For reversible Full installation use testcases/tools/komp040_plan96_preview.ps1 -Mode Review or EndReview with -Apply, only with the game closed. Use protected new-game scenes and the live developer remote. Never recreate the crash probes in sibling bugs 09–13. Check the game receipt and remaining saves on exit.
+
+KNOWLEDGE: On the title screen ButtonLayout has opacity 0 even when visible; on menu entry the native row supplies intermediate opacity values. A PMv2-aware host alone does not set awareness for the separate CLR4 helper. Evidence and next checks are in plan 77. Test debt hook lists 14 inherited/tracked entries; DPI capture, transfer integration, collector and primary installation have functional evidence; the deferred face comparison still requires its own live run.
+
 ## 2026-12-14 · Mod performance and owner test main
 
 [OWNER] 2026-12-14 22:58 Minsk. «все наши моды должны назрабатываться с уважением к ФПС, производительности и главному потоку» · «это правила КУММ и всех проектов игр и сборок».
