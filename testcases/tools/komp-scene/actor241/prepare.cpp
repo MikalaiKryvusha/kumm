@@ -1,0 +1,246 @@
+// Isolated test of the actual request manager and four compiled profiles.
+#include "mob_init.hpp"
+struct Captured {
+    komp::FormID point, source;
+    unsigned parent;
+    std::vector<komp::Member> members;
+};
+#include "profiles.inc"
+#include <chrono>
+#include <iostream>
+#include <map>
+#include <type_traits>
+using namespace komp;
+using namespace komp::birth;
+namespace {
+constexpr FormID rat=0x25314, wolf=0x6E912, timber=0x1E5F6, imp=0x1E649;
+constexpr Ticket direct{1,0x65060,rat,1,Origin::direct,true};
+constexpr Ticket pack{1,0x37F4A,0xA9F5B,1,Origin::list,true};
+void check(bool ok, const char* message) {
+    if (!ok) throw std::runtime_error(message);
+}
+
+struct Source : Provider, Choices {
+    unsigned level=15, die=32, reads=0, selects=0, faces=0, picks=0;
+    Roster roster{{rat,2},{timber,1}};
+    std::vector<unsigned> results{85,0,75,0};
+    UID lose=0;
+    std::size_t interrupted=0;
+    bool raise=false, alternate=false;
+    Population* population=nullptr;
+    std::map<std::pair<UID,std::size_t>,std::pair<unsigned,unsigned>> history;
+
+    std::optional<unsigned> parent(Ticket) override { ++reads; return level; }
+    std::optional<Roster> select(Ticket,unsigned) override { ++selects; return roster; }
+    std::optional<Roster> recover(Ticket) override { throw std::runtime_error("reselection"); }
+    std::optional<unsigned> face(UID,UID uid) override { ++faces; return alternate?(uid%2?80u:99u):die; }
+    std::optional<unsigned> pick(UID campaign,UID uid,std::size_t index,unsigned bound) override {
+        check(campaign==1 && bound,"choice identity");
+        if (population) {
+            check(population->prepare(pack,Event::request,*this,*this).status==Status::busy,"recursive");
+            check(!population->retire(pack),"premature retirement");
+        }
+        ++picks;
+        auto [it,inserted]=history.try_emplace({uid,index},bound,results.at(index));
+        check(it->second.first==bound,"changed bound");
+        if (lose==uid && index==interrupted && inserted) {
+            if (raise) throw std::bad_alloc();
+            return {};
+        }
+        return it->second.second;
+    }
+};
+
+void ratCase() {
+    Population p(1,8);
+    Source s;
+    auto b=p.prepare(direct,Event::request,s,s);
+    check(b.status==Status::ready && b.value->size()==1,"direct");
+    const auto& m=b.value->front();
+    static_assert(std::is_const_v<std::remove_reference_t<decltype(b.value->front())>>);
+    check(m.ticket==direct && m.ordinal==0 && m.life.uid==1 && m.life.level==6 &&
+          m.parent==15 && m.life.face==32 && m.life.species==rat,"rat identity");
+    check(m.maximum.health==12 && m.current.health==12 && m.current.magicka==0 &&
+          m.current.fatigue==105 && m.combat==30 && m.magic==60 && m.stealth==30 &&
+          m.attack==7 && m.traits.soul==1 && m.armor==0 && !m.frostResistance,"rat stats");
+    check(m.traits.style==0x2F47E && m.traits.script==0x5D000800 && m.traits.packages.size()==2 &&
+          m.traits.packages[1].radius==1500 && m.traits.factions.size()==5 &&
+          m.traits.attributes==std::array<unsigned,8>{20,15,1,20,9,20,10,20} &&
+          m.traits.behavior[0]==100,"rat behavior");
+    check(m.inventory.size()==3 && m.inventory[0].id==0x3368F && m.inventory[1].id==15 &&
+          m.inventory[1].count==2 && m.inventory[2].id==0x5000083C && m.equipment.empty() &&
+          m.death.empty() && m.spells.size()==1 && m.spells[0].id==35697 &&
+          m.spells[0].effects.at(0).magnitude==5 && m.abilities.empty(),"rat contents");
+    check(s.reads==1 && !s.selects && s.faces==1 && s.picks==4,"rat costs");
+    check(p.retire(direct),"retire");
+    auto next=direct;
+    ++next.generation;
+    s.results={84,74};
+    auto a=p.prepare(next,Event::repopulate,s,s);
+    check(a.status==Status::ready && a.value->at(0).life.uid==2 &&
+          a.value->at(0).inventory.size()==2 && a.value->at(0).spells.empty() &&
+          m.inventory.size()==3 && m.life.uid==1,"chance boundaries and old handle");
+    check(p.prepare(direct,Event::request,s,s).status==Status::stale,"old generation");
+}
+
+void interruption() {
+    for (unsigned i=0;i<4;i++) for (bool error : {false,true}) {
+        Population p(1,8);
+        Source s;
+        s.lose=2; s.interrupted=i; s.raise=error; s.population=&p;
+        try {
+            auto attempt=p.prepare(pack,Event::request,s,s);
+            check(!error && attempt.status==Status::pending && !attempt.value,"partial group");
+        } catch (const std::bad_alloc&) {
+            check(error,"unexpected allocation failure");
+        }
+        check(!p.retire(pack),"retired unfinished");
+        check(p.prepare(pack,Event::consume,s,s).status==Status::pending && s.picks==5+i,"partial consume");
+        s.level=300; s.die=99;
+        Source other;
+        check(p.prepare(direct,Event::request,other,other).value->at(0).life.uid==4,"interleaving");
+        auto retry=p.prepare(pack,Event::request,s,s);
+        check(retry.status==Status::ready && retry.value->size()==3,"resume");
+        const auto& g=*retry.value;
+        check(g[0].life.uid==1 && g[1].life.uid==2 && g[2].life.uid==3 && g[1].ordinal==1 &&
+              g[1].parent==15 && g[0].life.level==6 && g[1].life.level==6 &&
+              g[2].life.species==timber && g[2].maximum.health==81 &&
+              g[2].frostResistance==20 && g[2].abilities.size()==1,"mixed group");
+        check(p.prepare(pack,Event::consume,s,s).value==retry.value &&
+              p.prepare(pack,Event::request,s,s).value==retry.value &&
+              s.reads==1 && s.selects==1 && s.faces==3 && s.picks==s.history.size()+1,
+              "repeated work");
+    }
+}
+
+void bounds() {
+    for (unsigned level : {1u,9u,37u,124u,125u,255u,256u,372u,32767u}) {
+        Population p(1,8);
+        Source s;
+        s.level=level; s.die=80; s.roster={{wolf,1},{imp,1}}; s.results={0,0};
+        auto out=p.prepare(pack,Event::request,s,s);
+        check(out.status==Status::ready,"level refused");
+        const auto& w=out.value->at(0);
+        const auto& a=out.value->at(1);
+        check(w.life.level==level && w.maximum.health==8*level+12 &&
+              w.combat==25+2*level && w.frostResistance==20 &&
+              a.magic==60+2*level && a.maximum.magicka==20*level &&
+              a.abilities.at(0).code==0x41574157 && a.spells.at(0).id==0xA97F3,"wide levels");
+    }
+    Population p(1,8);
+    Source s;
+    auto t=pack;
+    t.eligible=false;
+    check(p.prepare(t,Event::request,s,s).status==Status::invalid && !s.reads,"protected");
+    s.roster={{rat,1},{0x9AD8,1}};
+    check(p.prepare(pack,Event::request,s,s).status==Status::invalid && !s.picks,"unsupported");
+    const auto refused=p.prepare(pack,Event::consume,s,s);
+    check(refused.status==Status::invalid && !refused.value &&
+          p.prepare(pack,Event::request,s,s).status==Status::invalid &&
+          !s.picks && s.reads==1 && s.selects==1 && s.faces==2,"unsupported consume");
+    ++t.point; t.eligible=true;
+    s.roster={};
+    check(p.prepare(t,Event::request,s,s).value->empty(),"empty");
+    s.results={100};
+    check(p.prepare(direct,Event::request,s,s).status==Status::invalid,"invalid draw");
+    check(p.prepare(direct,Event::consume,s,s).status==Status::invalid,"invalid consume");
+    check(p.prepare(direct,Event::request,s,s).status==Status::invalid && s.picks==1,"invalid retry");
+    ++t.point;
+    s.level=26479; s.die=99; s.roster={{imp,1}};
+    check(p.prepare(t,Event::request,s,s).status==Status::overflow && s.picks==1,"level overflow");
+}
+
+void nested() {
+    Population p(1,8);
+    Source s;
+    s.die=48;
+    s.results={85,11,75,3,74};
+    s.lose=1; s.interrupted=3;
+    const auto lost=p.prepare(direct,Event::request,s,s);
+    check(lost.status==Status::pending && !lost.value && s.picks==4,"nested failure");
+    s.results={0,0,0,0,74};
+    auto b=p.prepare(direct,Event::request,s,s);
+    check(b.status==Status::ready && b.value->size()==1 && s.picks==6,"nested resume");
+    auto& m=b.value->at(0);
+    check(m.life.level==9 && m.inventory.size()==3 && m.inventory[1].id==88972 &&
+          m.inventory[1].capacity==4 && !m.inventory[1].soul && m.spells.empty(),"nested gem");
+}
+
+void playback() {
+    Population p(1,64);
+    Source s;
+    s.results={0,0};
+    s.alternate=true;
+    std::size_t ready=0, refused=0;
+    for (auto& row : points) {
+        Ticket t{1,row.point,row.source,1,Origin::list,true};
+        s.roster.clear();
+        bool known=true;
+        s.level=row.parent;
+        for (auto m : row.members) {
+            s.roster.push_back({m.species,1});
+            known &= m.species==rat || m.species==imp;
+        }
+        auto before=s.picks;
+        auto out=p.prepare(t,Event::request,s,s);
+        if (!known) {
+            check(!out.value && out.status==Status::invalid && before==s.picks,"unresolved group");
+            refused+=row.members.size();
+            continue;
+        }
+        check(out.status==Status::ready && out.value->size()==row.members.size(),"roster");
+        for (auto& mob : *out.value) {
+            auto m=row.members.at(mob.ordinal);
+            check(mob.ticket==t && mob.parent==row.parent && mob.life.uid==m.uid &&
+                  mob.life.species==m.species && mob.life.face==m.face && mob.life.level==m.level &&
+                  !(mob.traits.flags & 128),"personal decision");
+            if (m.species==imp) {
+                check(mob.maximum.health==(m.level==15?99u:123u) &&
+                      mob.maximum.magicka==(m.level==15?300u:380u),"imp resources");
+            }
+            ++ready;
+        }
+        check(p.prepare(t,Event::consume,s,s).value==out.value,"unstable decision");
+    }
+    check(ready==14 && refused==15 && s.faces==29 && s.reads==24 && s.selects==24,"capture coverage");
+    std::cout << "240: 24 points, 14 prepared members, 15 refused members\n";
+}
+
+void measure() {
+    using Clock=std::chrono::steady_clock;
+    Population p(1,8);
+    Source s;
+    s.results={0,0};
+    auto t=pack;
+    for (int repeat=0;repeat<2;++repeat) {
+        long long worst=0, total=0;
+        for (int i=0;i<10000;++i) {
+            auto start=Clock::now();
+            auto out=p.prepare(t,repeat?Event::consume:(i?Event::repopulate:Event::request),s,s);
+            auto duration=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count();
+            worst=std::max<long long>(worst,duration);
+            total+=duration;
+            check(out.status==Status::ready && out.value->size()==3,"timing");
+            if (!repeat && i!=9999) {
+                check(p.retire(t),"retirement");
+                ++t.generation;
+                s.history.clear();
+            }
+        }
+        std::cout << (repeat?"consume":"prepare") << " x10000 sum ns " << total << " worst ns " << worst << '\n';
+    }
+    check(s.reads==10000 && s.faces==30000 && s.picks==60000,"timed counts");
+}
+}
+int main() try {
+    nested();
+    ratCase();
+    interruption();
+    bounds();
+    playback();
+    measure();
+    std::cout << "PASS isolated MobInit, 8 interrupted groups, 9 level boundaries\n";
+} catch (const std::exception& e) {
+    std::cerr << "FAIL " << e.what() << '\n';
+    return 1;
+}

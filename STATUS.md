@@ -1,5 +1,7 @@
 # KUMM — Current Status
 
+**15 December, 23:35 Minsk.** [241](testcases/reports/2026-12-15_komp040_actor241.md) passed for four pinned unarmed profiles only. Native preparation 1bd5a88 reproduced 14 of 29 members in the [240](testcases/reports/2026-12-15_komp040_actor240.md) capture. Remaining 15 refused. No integration. Existing-reference placement kept 28 creatures and two NPCs but all had been visible beforehand. Check isolated handoff, ownership and failure before any live change. [Engine notes](../OblivionRemastered/researches/132_birth_paths.md). Autoloop queue, no deadline or publication.
+
 **15 December, 23:22 Minsk.** [240](testcases/reports/2026-12-15_komp040_actor240.md) refutes stock isolation. Both registries returned all 29 fresh objects before base binding. Even false exposes AllForms. Game closed and restored. EXP-0684. Continue isolated MobInit. No live generator.
 
 **15 December, 23:09 Minsk.** [OWNER] «Продолжай делать сборку 0.4.0 к релизу» · «Работай автономно в автолупе». Private queue resumed. [Isolation and preparation](testcases/reports/2026-12-15_komp040_actor240.md) before any integration. No publication.
