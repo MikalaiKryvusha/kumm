@@ -12,7 +12,9 @@ struct Capture { UID campaign; FormID point, source; Roster members; };
 #include "captures.inc"
 
 namespace {
-#ifdef KOMP_SCHOOLS
+#if defined(KOMP_ARCHERS)
+constexpr unsigned profileCount=51;
+#elif defined(KOMP_SCHOOLS)
 constexpr unsigned profileCount=47;
 #else
 constexpr unsigned profileCount=42;
@@ -63,6 +65,12 @@ void direct() {
             if (id==0x1E5EA && level==15)
                 require(m.maximum.health==20 && m.maximum.magicka==50 && m.maximum.fatigue==108 &&
                         m.combat==99 && m.spells.at(0).kind==2,"fixed champion");
+#ifdef KOMP_ARCHERS
+            if (id==0x84B1C && level==15)
+                require(!profile.automatic && profile.anchor==15 && m.maximum.health==26 &&
+                        m.maximum.magicka==50 && m.maximum.fatigue==108 && m.combat==99 &&
+                        m.magic==99 && m.stealth==35,"fixed archer champion");
+#endif
             if (id==0x1E5F3)
                 require(m.spells.size()==6 && m.spells[0].id==0xF1A && m.spells[1].id==0x512B &&
                         m.spells[2].id==0x5118,"all-spell source");
@@ -97,15 +105,22 @@ void competition() {
 }
 
 void playback() {
-#ifdef KOMP_SCHOOLS
+#ifdef KOMP_ARCHERS
+    const std::set<FormID> unavailable{0x9AD8,0x1E779,0x64DA7,0x343AA};
+#elif defined(KOMP_SCHOOLS)
     const std::set<FormID> unavailable{0x9AD8,0x1E779,0x84B1B};
 #else
     const std::set<FormID> unavailable{0x9AD8,0x1E779,0x84B1B,0x9F957,0x411AF};
 #endif
-    for (UID campaign : {239,240,251}) {
+    std::set<UID> runs{239,240,251};
+#ifdef KOMP_ARCHERS
+    runs.insert(262);
+#endif
+    for (UID campaign : runs) {
         Population p(campaign,64);
         Inputs s;
         s.alternate=true;
+        if (campaign==262) s.hero=300;
         unsigned ready=0,refused=0,uid=0;
         for (auto& c: captures) {
             if (c.campaign!=campaign) continue;
@@ -131,14 +146,17 @@ void playback() {
                 for (auto& m:*out.value) {
                     ++uid;
                     require(m.ticket==ticket && m.life.uid==uid && m.life.species==expected.at(m.ordinal)
-                        && m.life.level==(uid%2?15u:19u),"wrong decision");
+                        && m.life.level==(campaign==262?(uid%2?300u:372u):(uid%2?15u:19u)),"wrong decision");
                     ++ready;
                 }
             }
         }
         require(s.reads==24 && s.selects==24 && s.faces==uid,"fixture calls");
         std::cout << campaign << " prepared " << ready << " refused " << refused << '\n';
-#ifdef KOMP_SCHOOLS
+#ifdef KOMP_ARCHERS
+        require(campaign==239?(ready==26 && refused==2):campaign==262?(ready==26 && refused==5):
+                (ready==29 && !refused),"archer replay");
+#elif defined(KOMP_SCHOOLS)
         require(campaign==239?(ready==24 && refused==4):(ready==29 && !refused),"expanded replay");
 #else
         require(campaign==239?(ready==23 && refused==5):
@@ -189,8 +207,85 @@ void schools() {
     std::cout << "school thresholds: 74, 76 and 65584, both edges recovered\n";
 }
 #endif
+#ifdef KOMP_ARCHERS
+struct StackChoices final : Inputs {
+    unsigned interrupt=0;
+    std::vector<unsigned> bounds;
+    std::optional<unsigned> pick(UID,UID,std::size_t n,unsigned bound) override {
+        require(n==bounds.size(),"replayed accepted draw");
+        ++picks;
+        if (interrupt && n==interrupt) {
+            interrupt=0;
+            throw std::bad_alloc();
+        }
+        bounds.push_back(bound);
+        return overrideDraws.at(n);
+    }
+};
+
+void stacks() {
+    struct Case { unsigned level,index,copies; FormID leaf; };
+    for (auto c : std::array<Case,5>{{{1,0,7,0x17829},{2,1,6,0x229C1},{2,2,6,0x229C1},
+                                      {4,3,5,0x1EFD4},{6,4,4,0x22BE2}}}) {
+        for (auto successes : {0u,2u,c.copies}) {
+            Population p(1,8);
+            StackChoices s;
+            s.hero=c.level;
+            s.overrideDraws={0,c.index};
+            for (unsigned i=0;i<c.copies;++i) {
+                s.overrideDraws.push_back(i<successes?25:24);
+                if (i<successes) s.overrideDraws.push_back(0);
+            }
+            s.overrideDraws.insert(s.overrideDraws.end(),5,0);
+            s.interrupt=4;
+            Ticket t{1,1,0x84B1A,1,Origin::direct,true};
+            try {
+                p.prepare(t,Event::request,s,s);
+                throw std::runtime_error("expected interruption");
+            } catch (const std::bad_alloc&) {
+                require(!s.interrupt && s.picks==5,"wrong interruption");
+            }
+            require(!p.prepare(t,Event::consume,s,s).value,"partial stack");
+            s.overrideDraws[1]=0;
+            auto result=p.prepare(t,Event::request,s,s);
+            require(result.status==Status::ready && result.value->size()==1,"archer input");
+            auto& m=result.value->front();
+            const bool extra=successes && c.leaf!=0x17829;
+            const auto upper=c.level==1?1u:c.level==2?3u:c.level==4?4u:5u;
+            const auto first=c.level==1?1u:c.level==2?2u:c.level==4?3u:4u;
+            std::vector<unsigned> expectedBounds{first,upper};
+            for (unsigned i=0;i<c.copies;++i) {
+                expectedBounds.push_back(100);
+                if (i<successes) expectedBounds.push_back(1);
+            }
+            expectedBounds.insert(expectedBounds.end(),5,100);
+            require(s.bounds==expectedBounds,"missing or overweighted tier");
+            require(m.inventory.size()==(extra?4:3) && m.equipment.size()==2 &&
+                    m.inventory[0].id==0x17829 && m.inventory[0].count==(extra?1:1+successes) &&
+                    m.inventory[m.equipment[0]].id==0x25231 &&
+                    m.inventory[m.equipment[1]].id==(extra?c.leaf:0x17829) &&
+                    (!extra || m.inventory[m.equipment[1]].count==successes),"stack choice");
+            require(s.bounds.size()==s.overrideDraws.size() && s.picks==s.bounds.size()+1 &&
+                    s.faces==1 && s.reads==1,"choice count");
+        }
+    }
+    Population p(1,8);
+    StackChoices s;
+    s.hero=1;
+    s.overrideDraws={0,0,25,0,24,24,24,24,24,24,0,0,0,0,0};
+    auto answer=p.prepare({1,1,0x84B1C,1,Origin::direct,true},Event::request,s,s);
+    require(answer.status==Status::ready && answer.value->size()==1,"champion kit");
+    const auto& champion=answer.value->at(0);
+    require(champion.inventory.size()==4 && champion.inventory.back().id==0x17829 &&
+            champion.inventory.at(champion.equipment.at(1)).id==0x229C1,"lower stack selected");
+    std::cout << "15 interrupted stack choices and champion priority passed\n";
+}
+#endif
 }
 int main() try {
+#ifdef KOMP_ARCHERS
+    stacks();
+#endif
 #ifdef KOMP_SCHOOLS
     schools();
 #endif

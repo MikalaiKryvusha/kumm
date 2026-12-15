@@ -14,6 +14,16 @@ def checked(records,bad,originals):
     return catalogue["checked"](records,bad,originals,manifest=PIN,school_lists=VERIFIED)
 
 
+def write(dest,records,bad,tables,*,high=False):
+    emit=catalogue["compiler"]["emit"]
+    saved=catalogue["captures"](records,bad,high=high)
+    dest.mkdir(exist_ok=True,parents=True)
+    (dest/"catalogue.inc").write_text("namespace komp::birth { const Catalogue& compiledProfiles(){\n"
+        "static const Catalogue data{\n"+",\n".join(emit(t.items()) for t in tables)
+        +"};\nreturn data;\n}}\n","ascii")
+    (dest/"captures.inc").write_text("const std::vector<Capture> captures="+emit(saved)+";\n","ascii")
+
+
 def main(dest):
     records,bad,originals=mapped["read"](effect_settings=True)
     tables,excluded=checked(records,bad,originals)
@@ -35,13 +45,7 @@ def main(dest):
             require(exc.args[0]==label,exc)
         else:
             raise ValueError(("changed school accepted",fid))
-    emit=catalogue["compiler"]["emit"]
-    saved=catalogue["captures"](records,bad)
-    dest.mkdir(exist_ok=True,parents=True)
-    (dest/"catalogue.inc").write_text("namespace komp::birth { const Catalogue& compiledProfiles(){\n"
-        "static const Catalogue data{\n"+",\n".join(emit(t.items()) for t in tables)
-        +"};\nreturn data;\n}}\n","ascii")
-    (dest/"captures.inc").write_text("const std::vector<Capture> captures="+emit(saved)+";\n","ascii")
+    write(dest,records,bad,tables)
     print("catalogue",*(len(t) for t in tables),"14 excluded, 2 mutations rejected")
 
 

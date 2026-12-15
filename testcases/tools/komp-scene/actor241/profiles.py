@@ -82,7 +82,7 @@ LINK_PINS = {
 
 
 def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_PINS,
-                     school_lists=frozenset()):
+                     school_lists=frozenset(), archers=False):
     profiles, lists, items, spells = {}, {}, {}, {}
     settings = [dict(rows)[b"DATA"] for tag,rows,_ in records.values()
                 if tag==b"GMST" and dict(rows).get(b"EDID")==b"iLevItemLevelDifferenceMax\0"]
@@ -104,7 +104,7 @@ def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_
         allowed = {b"LVSP", b"SPEL"} if spell else reader["ITEMS"] | {b"LVLI"}
         tag, rows, fields, link = record(fid, allowed)
         if tag in (b"LVLI", b"LVSP"):
-            require(n == 1 and len(fields[b"LVLF"])==1 and u(fields[b"LVLF"])<=3,"unsupported mode")
+            require(len(fields[b"LVLF"])==1 and u(fields[b"LVLF"])<=3,"unsupported mode")
             chance, = fields[b"LVLD"]
             entries = []
             for key, raw in rows:
@@ -112,6 +112,14 @@ def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_
                     minimum, count = struct.unpack("<H6xH2x", raw)
                     entries.append((minimum, slot(link(raw,4), count, spell, stack+(fid,))))
             require(entries and chance <= 100, "invalid selection")
+            if n!=1:
+                # The only verified repeated selections are flat, unenchanted
+                # stacks with one independent draw per copy. Never multiply
+                # the quantity of one resolved draw by the list count.
+                require(archers and not spell and n<=7 and fields[b"LVLF"]==b"\x02" and
+                        len(entries)==1 and chance==25 and
+                        all(records[i][0]==b"AMMO" and count==minimum==1 for minimum,(i,count) in entries),
+                        "unsupported repetition")
             levels = [m for m,_ in entries]
             require(levels==sorted(levels) and levels[0]>0 and levels[-1]-levels[0]<=1000,
                     "unsupported tier span")
@@ -161,7 +169,12 @@ def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_
                 # dependency pin below rejects changes to either source field.
                 observed = (0x50000840,3,u(b"RSSH"),(u(b"SLNC"),0,0,5,0,49))
                 require(code==effect[0] or (fid,index,code,effect)==observed,"item effect conflict")
-            items[fid] = (fid, 1, u(tag), soul, capacity, effects, charge, durability, weapon, rating)
+            score=0
+            if tag==b"AMMO":
+                require(archers and b"ENAM" not in fields and b"SCRI" not in fields,"ammunition")
+                score,=struct.unpack("<16xH",fields[b"DATA"])
+                require(score,"missing score")
+            items[fid] = (fid, 1, u(tag), soul, capacity, effects, charge, durability, weapon, rating,score)
         return fid, n
 
     for root, pin in pins.items():

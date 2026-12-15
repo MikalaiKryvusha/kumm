@@ -13,7 +13,7 @@ require = domain["require"]
 WOLVES = {0x6E912,0x1E5F6}
 
 
-def collect(fid, records, ambiguous, school_lists=frozenset()):
+def collect(fid, records, ambiguous, school_lists=frozenset(), *, archers=False):
     """Walk by record signatures independently of the compiler's Slot representation."""
     main = set()
     auxiliary = {b"SCRI":set(), b"ENAM":set(), b"SCIT":set()}
@@ -37,7 +37,7 @@ def collect(fid, records, ambiguous, school_lists=frozenset()):
         if tag==b"LVSP" and current not in school_lists and any(
                 k==b"LVLO" and v[:2]!=b"\x01\x00" for k,v in rows):
             reasons.add("school threshold")
-        if tag==b"AMMO":
+        if tag==b"AMMO" and not archers:
             reasons.add("ammunition")
         if tag==b"WEAP" and struct.unpack_from("<I",fields[b"DATA"])[0]==4:
             reasons.add("staff")
@@ -80,13 +80,13 @@ def digest(records, ids):
     return h.hexdigest()
 
 
-def select(records,bad,originals,school_lists=frozenset()):
+def select(records,bad,originals,school_lists=frozenset(),*,archers=False):
     points,roots,_=domain["graph"](records,bad)
     members=set.union(set(),*roots.values())
     pins,excluded,levels={},{},{}
     refs={b"SCRI":set(),b"ENAM":set(),b"SCIT":set()}
     for fid in sorted(members | WOLVES):
-        ids,auxiliaries,reasons=collect(fid,records,bad,school_lists)
+        ids,auxiliaries,reasons=collect(fid,records,bad,school_lists,archers=archers)
         if reasons:
             excluded[fid]=reasons
             continue
@@ -110,22 +110,25 @@ def select(records,bad,originals,school_lists=frozenset()):
 SOURCE = "b567a56767dfb0f09f6cf8cd006826232151aedf85423d50ecae6cbf4a6c9cd3"
 
 
-def checked(records,bad,originals,*,manifest=SOURCE,school_lists=frozenset()):
-    signature,pins,excluded,levels,links=select(records,bad,originals,school_lists)
+def checked(records,bad,originals,*,manifest=SOURCE,school_lists=frozenset(),archers=False):
+    signature,pins,excluded,levels,links=select(records,bad,originals,school_lists,archers=archers)
     require(signature==manifest,"profile source manifest")
     require(compiler["PINS"].items()<=pins.items(),"regression")
     tables=compiler["compile_profiles"](records,bad,pins=pins,anchors=levels,links=links,
-                                        school_lists=school_lists)
+                                        school_lists=school_lists,archers=archers)
     return tables,excluded
 
 
-def captures(records,bad):
+def captures(records,bad,*,high=False):
     result=[]
     points,roots,_=domain["graph"](records,bad)
-    for case,pid,digest in [
+    journals=[
         (239,11784,"03b4cd5aa05e9695f08a9df018af9bbbfa75e2d7d24a0f20ef7559d105cd1701"),
         (240,35624,"e3cb7163ed053b43b0a46445516ac97446073fbc064674f457a2c4de57c58b1d"),
-        (251,31232,"593a287431b7dd2bc58081fbef4e11110fb857b22960c3262a583923cd1d5d62")]:
+        (251,31232,"593a287431b7dd2bc58081fbef4e11110fb857b22960c3262a583923cd1d5d62")]
+    if high:
+        journals.append((262,35764,"590206a7d8a1fbf5fbb21807c90ac7bba7cbee598c7ff59bb97fe0386a53a495"))
+    for case,pid,digest in journals:
         domain["captured"](case,pid,digest,points,roots)
         path=domain["JOURNALS"]/f"actor{case}"/f"events_{pid}.bin"
         data=path.read_bytes()
@@ -138,7 +141,7 @@ def captures(records,bad):
             if stage==58:
                 seen.setdefault(point,[]).append((species,amount))
                 members+=amount
-        require(len(seen)==24 and members==(28 if case==239 else 29),"unexpected roster")
+        require(len(seen)==24 and members=={239:28,240:29,251:29,262:31}[case],"unexpected roster")
         result.extend((case,p,points[p],rows) for p,rows in seen.items())
     return result
 
