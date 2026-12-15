@@ -438,6 +438,8 @@
     [OWNER] 2026-12-15 15:43–15:44 Minsk · verbatim in commit ce581815, PROJECT_HISTORY.md, Product intent, implementation and legacy compatibility.
 
 51. **Warn Nikolai as soon as the solution starts violating KISS.** Say where complexity is accumulating, what it costs and which simpler path you will check first. Give the warning before adding another workaround. Continue the authorized work on the simpler path. Escalate a product decision through the usual interview route only when one is actually needed.
+    Apply Occam to repeated work. Identify a redundant request yourself as soon as you see it. Where one request suffices, make it once and reuse the result within its valid lifetime. Preserve independent decisions and necessary side effects. Check call counts, correctness and measured cost.
+    [OWNER] 2026-12-15 21:39–21:40 Minsk · verbatim in PROJECT_HISTORY.md, Occam and repeated work.
     [OWNER] 2026-12-15 16:12 Minsk · verbatim in commit 506b69fa, PROJECT_HISTORY.md, Early warning when departing from KISS.
 
 52. **Keep the Oblivion internals notebook current.** Before investigating a game mechanism, read [the instance and engine notes](../OblivionRemastered/researches/132_instances.md) and their linked controls. Record the verified call, version, result, failed paths and scope while working. Link new evidence from the project map so the next session can reuse it.

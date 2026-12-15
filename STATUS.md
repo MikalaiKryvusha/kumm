@@ -1,5 +1,7 @@
 # KUMM — Current Status
 
+**15 December, 21:51 Minsk.** [KAIF #241](https://github.com/MikalaiKryvusha/KAIF/issues/241) filed and read back. [Local philosophy reminder](testcases/TC_philosophy_moment.md) registered for prompts and tool results. The owner trusted it. Fresh Codex discovery reports 23 trusted project hooks at uppercase D:, 21 at lowercase d:. The two new commands passed synthetic event and suppression checks. Confirm live delivery separately. [Single level read](../OblivionRemastered/plans/136_encounter_level.md) has independent approval for isolated study only. No game change or publication.
+
 ## 15 December, 20:46 Minsk · private 0.4.0 queue resumed
 
 **21:37 Minsk.** [Live observation 234](testcases/reports/2026-12-15_komp040_actor234.md) verified the placement identity on 3975 constructor paths (five rats absent on the shore) and the request identity on 13 preselected encounters. Hero 15, selection 12, 26 reads of the hero, 13 list selections. No acceptance for creation, publication, retry, respawn or cost. Proceed to constructor isolation. Original Full RU ac7dd6c7c5c5 restored, game closed.

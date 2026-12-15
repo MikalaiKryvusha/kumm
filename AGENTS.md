@@ -1,5 +1,7 @@
 # Agent rules
 
+When evidence calls for a KAIF principle, [explain the connection in chat](PHILOSOPHY.md#say-which-principle-applies-when-you-notice-it) before the next dependent action. Apply the decision and verify its effect.
+
 ## Interview the owner when agreeing on a project
 
 At project agreement, establish the owner's purpose, scope and success criteria before choosing the architecture. Check prior decisions. When a system-wide choice needs Nikolai's intuition, first identify the concrete work that would change under each plausible answer. Leave out a question if its answers lead to the same work. Explain why the answer matters. Ask one question about a situation the player can picture, in the owner's language. Use [house rule 36](HOUSE_RULES.md) for decisions. Continue independent work. Resolve implementation details through source research and experiments.

@@ -1,5 +1,15 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 · Applying a principle in chat
+
+[OWNER] 21:43:45 Minsk. «Давай заведём хук и опишем это поведение в философии. Если во время работы агент "чувствует", что тут один из принципов срабатывает философии КАИФ - нужно написать явно в текст чата это замечание и принцип который тут срабатывает, как замеченное попадает на принцип, и далее работать с найденным с учетом озвученного принципа, скорректировать работу, как гласит принцип. Это и локально делаем, и несем импрувментом в каиф апстрим. Сделаешь хук, я его зарегестрирую доверием в текущем проекте»
+
+[Local rule](PHILOSOPHY.md#say-which-principle-applies-when-you-notice-it) · [KAIF #241](https://github.com/MikalaiKryvusha/KAIF/issues/241). Trust belongs to the owner.
+
+## 2026-12-15 · Occam and repeated work
+
+[OWNER] 21:39:42 Minsk. «Если там, где два запроса, можно сделать одним - нужно делать одним». 21:40:09 «Ты сам должен был озучить». 21:40:18 «Да, Оккас». Apply Occam at the first observation of duplicate work. [Measured example](testcases/reports/2026-12-15_komp040_actor234.md). A performance measurement determines the cost and verifies a proposed fix. The duplicate itself can be observed independently.
+
 ## 2026-12-15 · Architectural decisions that need the owner's intuition
 
 [OWNER] 21:14:02 Minsk. «Давай там, где ты видишь, что нужна интуиция человека - ты будешь ее стесняться задавать мне вопросы. Хорошо? Самого глобального архетектурно стратегического уровня.»

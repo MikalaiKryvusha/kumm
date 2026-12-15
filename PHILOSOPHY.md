@@ -8,6 +8,21 @@
 
 ## The core idea
 
+### Say which principle applies when you notice it
+
+When a concrete finding makes a KAIF principle relevant, tell the owner in ordinary chat as soon as you notice it, before the next action that depends on the finding. Keep the explanation short and in the owner's language.
+
+1. State the observable fact and name the principle.
+2. Explain why the principle applies to this fact.
+3. Say what you will change as a result. If the evidence supports staying the course, say what you will keep and why.
+4. Apply that decision and check its effect. Report the observed result or the remaining uncertainty.
+
+For example, “The game reads the hero's level twice for each encounter even when the group is already selected. Occam's razor applies because the second result is discarded. I'll keep one read for a new selection, then check the call count and frame time on both paths.”
+
+Use the next progress message for this when it is timely. If the finding shows that the approach is wrong, stop that approach immediately. Report the evidence and the decision, without private deliberations. Skip routine steps that reveal nothing new. A principle's name alone does not explain a decision.
+
+The [local reminder](tools/hooks/philosophy-moment.mjs) prompts this check at entry and during long runs. Only the agent can recognize the connection. The obligation applies between reminders and when hooks are unavailable. At review, trace a relevant finding through the chat explanation to the action and its verification. [Owner decision](PROJECT_HISTORY.md#2026-12-15--applying-a-principle-in-chat) · [KAIF proposal 241](bugs/KAIF/45_philosophy_in_chat.md).
+
 ### The mechanism is the result
 
 **When building a system, the mechanism itself is the requested end result.** The states it produces are examples and evidence. A correct example without a general mechanism for the requested domain is a failed task.
