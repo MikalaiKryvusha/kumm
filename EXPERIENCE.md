@@ -94,6 +94,17 @@
 
 ## Entries
 
+### EXP-0676 · 2026-12-15 · ❌→✅ · #oblivion #komp #locale
+class: claim-wider-than-observation
+**Context:** Full EN on this Russian machine showed Continue and «Отзыв» together. Kismet reported ru/ru.
+**Tried / did:** Chose the packaged language for feedback and character presets at build time. Checked the game by Desktop Play in each language.
+**Result:** [Full EN and RU](testcases/reports/2026-12-15_komp040_english199.md) now show matching labels. Only two installed scripts changed in each language.
+**Lesson:** A game can load English strings while still reporting the system locale. Check the actual menu.
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_locale199.py`.
+**Trigger:** Adding text to a multilingual Full module.
+**Not for:** Claims about standalone mod installs, Fixed or renaming existing player-created items.
+mechanized: testcases/tools/komp040_locale199.py compares both profile scripts with both live menu labels.
+
 ### EXP-0675 · 2026-12-15 · ❌ · #oblivion #komp #leveling
 class: claim-wider-than-observation
 **Context:** Enemy Threat showed 37 and 20/20 for a wolf. The level was correct but the wolf retained its source health.
@@ -103,6 +114,7 @@ class: claim-wider-than-observation
 **Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_actor188.py` and [the source inventory](testcases/reports/2026-12-15_komp040_actor_sources.md).
 **Trigger:** Replacing a level offset or binding an actor to a generated template.
 **Not for:** Claims that identical template data implies identical in-game values with auto-calculation on.
+mechanized: testcases/tools/komp040_actor188.py fails on the two unscaled wolf templates.
 
 ### EXP-0674 · 2026-12-15 · ❌→✅ · #oblivion #komp #weather
 class: claim-wider-than-observation
@@ -113,6 +125,7 @@ class: claim-wider-than-observation
 **Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_storm189.py`.
 **Trigger:** An engine normalizes active weights after duration changes.
 **Not for:** Inferring ownership of scripted weather.
+mechanized: testcases/tools/komp040_storm189.py checks slope and coverage as well as total elapsed time.
 
 ### EXP-0673 · 2026-12-15 · ❌→✅ · #oblivion #komp #weather
 class: claim-wider-than-observation

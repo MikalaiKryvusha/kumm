@@ -230,7 +230,7 @@ local function clickMenu(ru, en)
     error("No visible menu button for " .. en)
 end
 actions.feedback = function() return clickMenu("Отзыв", "Feedback") end
-actions.newgame = function() return clickMenu("Новая игра", "New Game") end
+actions.newgame = function() return clickMenu("Новая игра", "New") end
 actions.mainsettings = function() return clickMenu("Настройки", "Settings") end
 
 actions.skipintro = function()

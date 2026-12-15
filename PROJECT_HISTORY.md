@@ -1,5 +1,34 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 · KOMP 0.4.0 beta work before the level decisions
+
+**15 December 12:59 Minsk · latest private Full RU 0.4.0.** Installed b917cbe9742a212cdd14fa27063118ffae4bb8a89e682ab019bd35ce33a7dbee. [English and Russian game](testcases/reports/2026-12-15_komp040_english199.md) both reached the editor with the right language. Compared with a14692e4617e only the Full feedback and presets modules changed in the game. Fixed unchanged. Exit 0, 772 RU digests and all 58 protected files matched. [Investments, cold load and Arkay](testcases/reports/2026-12-15_komp040_balance196.md) passed on the preceding build. [Nine-step damage](bugs/191_komp_damage_scale.md) and [creature stats](bugs/188_komp_creature_stats.md) block beta. No publication. [Draft bilingual notes](../OblivionRemastered/researches/86_beta_notes_draft.md).
+
+**15 December 12:13 Minsk.** [Four pairs at L9 and L37](testcases/reports/2026-12-15_komp040_actors195.md) prove the actor stats bug on both fixed wolves (20/20) and previously offset ogres (26/26). Melee NPCs (103/280) and mages (77/217) already scale. Levels remained intact through hero 1 → 40 → 20. Do not double scale. [First phase](../OblivionRemastered/plans/133_epic132_phase1_dependencies.md) still open. No growth curve deployed. Same receipt a14692e4617e verified with 58 originals after clean exit.
+
+**15 December 12:05 Minsk.** Installed Full RU a14692e4617e, 772 installation files and 58 protected originals checked. Game closed. [Frostcrag key with robe](testcases/reports/2026-12-15_komp040_tower192.md), [six house routes](testcases/reports/2026-12-15_komp040_cellars193.md) and [meadow approach](testcases/reports/2026-12-15_komp040_sheep194.md) passed their RU gameplay paths. [Never move directly to the outer ladder](bugs/189_komp_waterfront_transfer.md). [Meadow transfer anomaly](bugs/190_komp_meadow_return.md) remains open. [Difficulty](testcases/reports/2026-12-15_komp040_difficulty191.md) blocked on real multipliers. No nine-step control shipped. Run the existing settlements112 and balance111 checkers with --installed. The balance checks cover records and cooked text, not live quests. No publication.
+
+**15 December 11:19 Minsk.** [Actor source inventory](testcases/reports/2026-12-15_komp040_actor_sources.md) on a14692e4617e. The [growth interview](interviews/interview_056_komp_actor_growth.md) remains unshown per the text-only run. No balance curve selected. 203 direct references and 100 list roots include original roles that also have generated versions. Separate quests from actual bypasses. Verify baseline fixed and offset creatures, auto-calculated NPCs, gear, loot and the rest of the consumers. Preserve script subjects, saved state and difficulty as an independent multiplier.
+
+**15 December 11:00 Minsk · beta blocker.** [Wolf stats](bugs/188_komp_creature_stats.md) and [full actor generation](../OblivionRemastered/plans/132_EPIC_actor_levels.md). [OWNER] The generator owns the entire creature. Every consumer of its level uses its lifetime roll. Prove the effects on stats, combat, equipment and loot. [Phase 1](../OblivionRemastered/plans/133_epic132_phase1_dependencies.md). Full RU a14692e4617ead0067989d03cb5271da13652fa4812b943d2b2f35dadbf2ff20 installed at 11:07. At 11:10 all 772 files verified, 58 protected originals matched after clean exit. [Cast XP](testcases/reports/2026-12-15_komp040_magic190.md) passed the six schools, failed input and three matched pairs. No fallback to effect awards on a missing spell cost. Zero-base spells and EN gameplay remain untested. [Wolf check](testcases/tools/komp040_actor188.py) fails with 20 vs 20 on this installed package. Keep private.
+
+[OWNER] 15 December 10:20 Minsk. «Затем заходи в автолуп. Без вопросов в чате, без озвучки, только в чат текстом пиши». Current run only. Work through the approved private KOMP 0.4.0 beta queue until no eligible work remains or handover is triggered. Text updates only. Leave interviews pending. No publication.
+
+**Earlier package, 15 December 10:42 Minsk.** [Natural gate departure](testcases/reports/2026-12-15_komp040_storm189.md) passed on installed private Full RU 2a74f9d19782f5e50d1138e7e6da126e34e674d913a2683aa5af233f300f6270. Storm fell in 30.005 s, rain rose in 90.006 s. Normal exit, 58 protected files and 771 installation hashes verified. No publication.
+
+**15 декабря, 10:16.** [План беты](../OblivionRemastered/plans/86_EPIC_komp040.md) заменяет приоритеты передачи 06:26. Сначала буря и опыт за каст. Общее ревью №78 после беты.
+
+[OWNER] 15 December 10:14 Minsk. [Magic XP](../OblivionRemastered/plans/113_rings_and_magic.md) — один раз за состоявшийся каст независимо от попадания. «Любой каст заклинания повышает скилл. Дальше, попало, не попало - на скилл не влияет». Определять промах не требуется. [Проверка](testcases/reports/2026-12-15_komp040_magic190.md).
+
+**15 December 06:26 Minsk · soft handover.** The renewed loop request reached the closure condition on entry (738107 / 828400 tokens, 89%). Superseded by the beta queue. The earlier handover started with [the open KISS review](plans/78_komp_kiss.md). Continue independent work while vision decisions wait in interviews. No publication.
+
+[OWNER] 15 December 2026 06:25 Minsk. «Запускаю работу в автолупе, работай автономно без вопросов в чате. Если будут вопросы уровня видения - записывай в интервью, завтра утром обсудим. Работай над 0.4.0 до переполнения контекста чата, а там мягко закрывай чат. Ведём 0.4.0 к релизу.»
+
+**15 December 2026 · Earlier private KOMP test main.** The owner's only installation is `D:\Games\Oblivion\Oblivion_Remastered`, Full RU 0.4.0, recipe **70336665c9c786db3bbd6112cc537be87e9b6badb0acf1545775e8c60d368012**, UE4SS 4.0.0 30afe5ff. 771 installed hashes and all 12 original save files and 46 settings verified. Game closed normally, test files out of SaveGames, machine lock released. The desktop shortcut remains. No release candidate yet. Private pack adb709c and launcher/mods bed6096. Use the desktop Play path and verify the actual recipe. Keep KOMP unpublished. The 0.3.0 → 0.4.0 compatibility verdict is unknown. [Static AI analysis](../OblivionRemastered/plans/109_EPIC_save_transitions.md) belongs to 0.5.0.
+
+[OWNER] 14 December 23:15 Minsk. «да, то, что ты проверяешь и разрабатываешь - это сразу мой тестовый main». [House rules 7, 47, 48](HOUSE_RULES.md). Use actual desktop Play and the current package in that folder. Preserve the user's data with a fresh backup on every new test. No rollback to a former test catalogue. Never use an old save snapshot over later progress.
+
+
 ## 2026-12-15 06:26 Minsk · KOMP 0.4.0 review priority
 
 **15 December 06:17 Minsk · soft handover.** The text-only autonomous session requested at 01:23 reached the measured 85% boundary. Its order is archived in PROJECT_HISTORY.md under 15 December, KOMP 0.4.0. No automatic publication. [Morning interview 055](interviews/interview_055_komp_visuals.md) awaits discussion. No voice or owner calls were made.
@@ -10460,3 +10489,9 @@ Two older pointer items (same trim, part 18):
 [OWNER] 2026-12-15 01:34 Minsk. «Мы работаем только в вебп или джеп на крайний случай».
 
 [OWNER] 2026-12-15 01:35–01:36 Minsk. «Если нужно рассмотреть детали - повышай детализацию. Не пытайся угадать, если не рассмотрел». «Это правила проекта, никогда не угадывать, только наблюдаемые вверефицируемые факты».
+
+## 2026-12-15 13:04 Minsk · KUIPS approval responsibility
+
+[OWNER] «то что новое разрабатываешь, что затрагивает UI - оформляй макетами в KUIPS как твой долг на согласование с николаем, это правило проекта». [House rule 34a](HOUSE_RULES.md) and [approval register](plans/ui_approvals.md).
+
+[OWNER] «"Нужны правила роста по видам и проверка последствий для боя, экипировки и добычи." Согласен.» [Actor generation](../OblivionRemastered/plans/132_EPIC_actor_levels.md).

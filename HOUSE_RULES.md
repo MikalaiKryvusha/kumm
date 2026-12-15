@@ -272,6 +272,9 @@
        Upstream recommendation: KUIPS issue #1.
     `[OWNER]` 2026-11-18 08:16 · 08:19 · 10:20 · `PROJECT_HISTORY.md` entry 2026-11-18 08:11.
 
+34a. **The agent owes Nikolai a KUIPS mockup for every new development that affects UI.** Include changes to existing screens, text, controls and interaction states. Keep an open entry in [the UI approval register](plans/ui_approvals.md) with the actual sheet, affected states and acceptance evidence. The agent prepares and checks the sheet under rule 34 and retains the obligation across handovers until Nikolai approves it. A working implementation or a successful test alone cannot close the entry.
+    [OWNER] 2026-12-15 13:04 Minsk · verbatim in PROJECT_HISTORY.md, KUIPS approval responsibility. <!-- attribution-ok: owner quote recorded in PROJECT_HISTORY.md under 2026-12-15 13:04 -->
+
 35. **The agent's own Russian is academic, strict and clear; text the player or the owner reads as the build's goes by the owner's portrait.**
     1. Every Russian text of the agent (chat, voice, documents for the owner, interviews) is written by the manuals of the owner's core
        `krinik-stylometry/russian_norms/` — `RUSSIAN_RULES.md`, `NATIVE_RUSSIAN_STYLE.md`, `ACADEMIC_RUSSIAN.md`, `GOST_TECHNICAL_RUSSIAN.md` — and the
