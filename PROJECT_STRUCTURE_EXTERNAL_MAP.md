@@ -98,7 +98,7 @@ D:\work\ai_sandbox\KUMM/          # the engine repo — shipped, public
 
 ## Entry points
 
-For encounter decisions, follow [the pre-constructor capture](testcases/reports/2026-12-15_komp040_actor239.md) to [the isolated C++ manager](../OblivionRemastered/github/mods/KrinikOblivionNPCManager/encounter.hpp) and [the actor index](../OblivionRemastered/tools/pack040/actor_index.py). The observer does not enter the release. [Player-facing rules](../OblivionRemastered/researches/132_oblivion_primer.md) separate an observed selection from delivered properties.
+For encounters, [source rules](../OblivionRemastered/tools/pack040/actor_index.py) → [offline catalogue](testcases/tools/komp-scene/actor252/archers.py) → [decisions](../OblivionRemastered/github/mods/KrinikOblivionNPCManager/encounter.hpp) → [MobInit](../OblivionRemastered/github/mods/KrinikOblivionNPCManager/mob_init.hpp) → [numeric conversion](../OblivionRemastered/github/mods/KrinikOblivionNPCManager/numeric_init.hpp). The [live observer](testcases/reports/2026-12-16_komp040_actor262.md) does not enter the release. [Offline engine readers](testcases/tools/komp-scene/actor242/projection.py) and [memory tests](testcases/tools/komp-scene/actor252/sanitize.cmd) do not establish live delivery.
 
 Read in this order: `README.md` (what it does) → `GOAL.md` (why) → `STATUS.md` (where we are) →
 `PROJECT_ARCHITECTURE_INTERNAL_MAP.md` (how it thinks) → the header comment of `kumm.mjs` (lines 1–42,

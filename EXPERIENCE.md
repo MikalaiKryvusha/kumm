@@ -94,6 +94,17 @@
 
 ## Entries
 
+### EXP-0686 · 2026-12-16 · ✅ · #komp #gamebryo #birth #memory
+class: claim-before-evidence
+**Context:** Registration and data lifetimes are independent. Identical pointer and form ID pairs can recur.
+**Tried / did:** Compared map lookup, process head and ownership across a repeated call, lost acknowledgement and stale cleanup.
+**Result:** An unguarded add duplicated the process member. Cleaning A after B reused its number removed B in the isolated model.
+**Lesson:** Retain campaign, UID and attempt ownership through rollback. Never equate a form number with an exclusive reservation. Use independent private spell lists.
+**Repro:** Run `python -B -X utf8 testcases/tools/komp-scene/actor242/repeat.py` and `testcases\tools\komp-scene\actor252\sanitize.cmd`.
+**Trigger:** Changing constructor delivery or ownership of manager data.
+**Not for:** Evidence of safe live delivery or persistence. ASan on the isolated manager cannot validate a live game pointer.
+mechanized: [ownership](testcases/tools/komp-scene/actor242/numbers.py) · [spell list](testcases/tools/komp-scene/actor242/spells.py) · [lifetime](testcases/tools/komp-scene/actor252/lifetime.cpp)
+
 ### EXP-0685 · 2026-12-16 · #komp #gamebryo #birth
 class: claim-before-evidence
 **Lesson:** A successful recorded roster does not define the possible inputs. Follow the complete winning LVLC graph including repeated edges and check the new capture against the catalogue that was actually installed for that observation.
