@@ -1,5 +1,14 @@
 # Agent rules
 
+## Interview the owner when agreeing on a project
+
+At project agreement, establish the owner's purpose, scope and success criteria before choosing the architecture. Check prior decisions. When a system-wide choice needs Nikolai's intuition, first identify the concrete work that would change under each plausible answer. Leave out a question if its answers lead to the same work. Explain why the answer matters. Ask one question about a situation the player can picture, in the owner's language. Use [house rule 36](HOUSE_RULES.md) for decisions. Continue independent work. Resolve implementation details through source research and experiments.
+
+- If an example could mean either a one-off result or a general rule, clarify the scope. Would assigning one rat level five complete the task, or should the generator determine every new creature's properties? For KOMP the owner has already chosen the general mechanism.
+- If an action reaches a limit, clarify the player experience. When a fifth ring is selected with four equipped, should the game offer to replace one or require the player to remove one first? This illustrates the question format. Preserve the existing ring decision.
+
+Record the answer in the responsible plan and turn it into a test covering another valid input, a boundary and a failure. [Owner's examples, 15 December 2026](PROJECT_HISTORY.md#2026-12-15--architectural-decisions-that-need-the-owners-intuition).
+
 For every mod in KUMM and all game and mod pack projects, protect FPS and frame time, minimize work on the game thread and verify performance under `HOUSE_RULES.md` rule 7.
 
 In KUMM, use at most one concurrent subagent per session. Every subagent uses `gpt-6.3-astra` with `medium` reasoning effort, including independent reviews.

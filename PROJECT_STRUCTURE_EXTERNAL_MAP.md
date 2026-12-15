@@ -105,7 +105,7 @@ a complete CLI reference) → the `.SYNOPSIS`/`.DESCRIPTION` block of `Deploy-Mo
 For game work, follow `STATUS.md` to the current game plan and `HOUSE_RULES.md` to the per-mod notes under `games/<Game>/mods/`.
 For KAIF work, start at `KAIF_FRAMEWORK.md` and `.kaif/hooks/README.md`. Run `node .kaif/hooks/work-area-knowledge.mjs list` to see any operations registered under `workAreas` in the KAIF marker.
 
-For KOMP runtime work start with [TES, Unreal, generated instances and the MSPR interface](../OblivionRemastered/researches/132_instances.md). Preserve verified observations, original sources, exact versions and negative controls there. [Health evidence](testcases/reports/2026-12-15_komp040_actor216.md) and [remote](testcases/tools/komp-scene/REMOTE.md).
+For KOMP runtime work start with [TES, Unreal, generated instances and the MSPR interface](../OblivionRemastered/researches/132_instances.md). Preserve verified observations, original sources, exact versions and negative controls there. [Creation and restoration on 1.512.105.0](../OblivionRemastered/researches/132_birth_paths.md) covers both list branches, the form and process registries, direct references and saves. [Health evidence](testcases/reports/2026-12-15_komp040_actor216.md) and [remote](testcases/tools/komp-scene/REMOTE.md).
 
 KOMP 0.4.0 uses the sibling OblivionRemastered repository (source, tools/pack040, releases/0.4.0) and its github checkout. The development stand uses testcases/tools/komp-scene for live inspection, capture and editing. See [the run report](testcases/reports/2026-12-12_komp040.md), [the installed December batch](testcases/reports/2026-12-12_komp040_evening.md) and [the reusable Before/After comparison](testcases/tools/komp-scene/COMPARE.md).
 

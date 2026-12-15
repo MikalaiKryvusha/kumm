@@ -1,5 +1,21 @@
 # KUMM — Current Status
 
+## 15 December, 20:46 Minsk · private 0.4.0 queue resumed
+
+**21:29 Minsk.** [OWNER] «Продолжаем по 0.4.0 работать». Keep the actor generator first. [Enemy Threat dwell time and SDK source investigation](ideas/oblivion/nexus-5805.md) are parked for 0.5.0.
+
+The [source check 232](testcases/reports/2026-12-15_komp040_actor232.md) now reads two independent inventories, checks the rat's style and required edges, and uses the installed bandit profiles for controls. Use the complete command chain there. The last review found no defects within that scope. The 229 standalone command below is historical.
+
+**21:20 Minsk.** [Owner decisions](../OblivionRemastered/plans/132_EPIC_actor_levels.md) preserve vanilla world simulation and appearance. Existing Enemy Threat must show the real level in time to retreat. [Live run 233](testcases/reports/2026-12-15_komp040_actor233.md) confirms preselection and registry calls inside stock construction before species binding. Five direct rats had no ID until LoadForm. No producer installed. HDR restored, game closed, 58 protected and 772 installation paths checked.
+
+**21:05 Minsk.** [OWNER] «хорошо, делаем генератор». Keep the generator first. [Read-only traces 230–231](../OblivionRemastered/researches/132_birth_paths.md). [First architecture verdict](../OblivionRemastered/plans/135_birth_design.md) rejects integration pending early ownership of both list branches, isolation of newly constructed actors, recognition of direct placements and respawn, and recovery before TES reads a life. Continue independent source validation and read-only observation. No change to the installed game yet.
+
+[OWNER] Run the approved [beta queue](../OblivionRemastered/plans/86_EPIC_komp040.md) until exhausted, no deadline or publication. Strict recurring review throughout this chat. One fresh gpt-6.3-astra medium judge at a time. Preserve the withdrawn sources. The installed baseline at handover was ac7dd6c7c5c5.
+
+- [ ] Trace the three creation and restoration paths in the target build. Record sources and counterexamples in [188](bugs/188_komp_creature_stats.md), the instance notebook and the primer.
+- [ ] Obtain an independent architecture verdict before implementation. Verify the complete input, first observable state, recovery, new life, unaffected story NPCs and measured cost.
+- [ ] Complete the damage scale, smoother and slightly stronger body transparency at maximum Chameleon with full NPC stealth, world and economy, regressions and both languages of Full and Fixed. Verify the private candidate through install and update.
+
 ## 15 December, 20:33 Minsk · continue the private KOMP Full 0.4.0 beta
 
 **20:38 Minsk.** [OWNER] «Такие МЕХАНИЗМЫ и являются ЖЕЛАЕМЫМ КОНЕЧНЫМ РЕЗУЛЬТАТОМ, а не частные состояния». Local [PHILOSOPHY](PHILOSOPHY.md#the-mechanism-is-the-result), AGENTS and rule 53 now require this at design and acceptance. [KAIF #240](https://github.com/MikalaiKryvusha/KAIF/issues/240) filed, updated and verified, open. Machine enforcement across handovers is proposed, not delivered. The KOMP generator fails the mechanism verdict despite passing endpoint checks. Do not revive the late branch. The current thread reached the 85% handover threshold. Continue the approved autonomous scope in the next session.

@@ -1,0 +1,203 @@
+// Diagnostic 233 for Steam 1.512.105.0. [NOT-TESTED] Never package with Full.
+// The only calls to game code are each SDK hook's original with identical arguments.
+#define NOMINMAX
+#include <windows.h>
+#include <intrin.h>
+#include <cstdio>
+#include <cstdint>
+#include <cstring>
+#include "msprsdk_scene.h"
+
+MSPR_MOD_MANIFEST("krinik.trace.birth", "KOMP actor observation", "Krinik", 0, 2, 0);
+
+namespace {
+using U=uint32_t;
+using P=void*;
+using W=uint16_t;
+struct Event {
+    uint64_t object;
+    U tid,stage,id,base,detail;
+    LONG complete;
+};
+static_assert(sizeof(Event)==32);
+constexpr U limit=262144;
+struct Journal {
+    LONG count;
+    U pid,version,installed;
+    Event events[limit];
+};
+Journal* journal;
+uintptr_t image;
+thread_local P building;
+MsprSubscription* paired;
+template<class T> T get(P p, U offset){
+    T v;
+    memcpy(&v,static_cast<char*>(p)+offset,sizeof(v));
+    return v;
+}
+U id(P p){return p?get<U>(p,0x10):0;}
+bool actor(P p){return p && (get<uint8_t>(p,8)==0x32 || get<uint8_t>(p,8)==0x33);}
+void record(U stage,P p,U ref=0,U base=0,U detail=0){
+    U n=static_cast<U>(InterlockedIncrement(&journal->count)-1);
+    if(n>=limit)return;
+    auto& e=journal->events[n];
+    e.object=reinterpret_cast<uintptr_t>(p);
+    e.tid=GetCurrentThreadId();
+    e.stage=stage;
+    e.id=ref;
+    e.base=base;
+    e.detail=detail;
+    InterlockedExchange(&e.complete,1);
+}
+// Some fields in TES records in LoadForm are unresolved. Do not follow a base,
+// cell or inventory pointer to fetch its identity until it has been linked.
+void state(U stage,P p,U detail=0){
+    if(actor(p))record(stage,p,id(p),get<P>(p,0x50)!=nullptr,detail);
+}
+P (*crea)(P),(*npc)(P);
+P (*creaAdd)(P,bool),(*npcAdd)(P,bool);
+template<class F,class... Args> P construct(U code,F fn,P p,Args... args){
+    P outer=building;
+    building=p;
+    record(code,p);
+    P result=fn(p,args...);
+    state(code+1,result);
+    building=outer;
+    return result;
+}
+P creature(P a){return construct(10,crea,a);}
+P character(P a){return construct(12,npc,a);}
+P directCreature(P a,bool add){return construct(add?14:16,creaAdd,a,add);}
+P directCharacter(P a,bool add){return construct(add?18:20,npcAdd,a,add);}
+
+void (*indexForm)(P,U,P);
+void indexEvent(P map,U key,P value){
+    const bool own=building && value==building && reinterpret_cast<uintptr_t>(map)==image+0x8fab540;
+    if(own)record(22,value,key);
+    indexForm(map,key,value);
+    if(own)record(23,value,key);
+}
+void (*processList)(P,P,bool,bool,P);
+void processEvent(P list,P a,bool after,bool insert,P anchor){
+    // Within Actor::Actor the REFR part is initialized but the final type is not.
+    const bool own=building && a==building;
+    if(own)record(24,a,id(a),get<P>(a,0x50)!=nullptr,after+2u*insert);
+    processList(list,a,after,insert,anchor);
+    if(own)record(25,a,id(a),get<P>(a,0x50)!=nullptr);
+}
+bool (*readForm)(P,P);
+bool load(P form,P file){
+    state(26,form);
+    bool ok=readForm(form,file);
+    state(27,form,ok);
+    return ok;
+}
+void (*list)(P,W,W,P);
+void selectForms(P self,W level,W count,P result){
+    auto site=reinterpret_cast<uintptr_t>(_ReturnAddress())-image;
+    // Return sites of preselection, local selection, inventory and summon.
+    if(site>=0x9e1e000u)record(90,nullptr);
+    else if(site==0x6656a94 || site==0x693e781 || site==0x6641d3f || site==0x660e68c)
+        record(28,self,level,count,static_cast<U>(site));
+    list(self,level,count,result);
+}
+P (*cloneModel)(P,P);
+P cloneEvent(P self,P point){
+    if(point)record(29,point,id(point),id(self),get<uint8_t>(point,0x130));
+    P result=cloneModel(self,point);
+    record(30,point);
+    return result;
+}
+P (*at)(P,P,P,P,P,P,P);
+P createAt(P self,P base,P loc,P rot,P cell,P world,P existing){
+    const bool observed=base && (get<uint8_t>(base,8)==0x23 || get<uint8_t>(base,8)==0x24);
+    const U type=observed?id(base):0;
+    auto site=reinterpret_cast<uintptr_t>(_ReturnAddress())-image;
+    if(observed && site>=0x9e1e000u)record(90,nullptr);
+    if(observed)record(31,existing,id(existing),type,site<0x9e1e000u?static_cast<U>(site):0);
+    P result=at(self,base,loc,rot,cell,world,existing);
+    if(observed)record(32,result,id(result),type);
+    return result;
+}
+void (*inventory)(P),(*scripts)(P);
+void items(P changes){
+    state(33,get<P>(changes,8));
+    inventory(changes);
+}
+void startScripts(P changes){
+    state(34,get<P>(changes,8));
+    scripts(changes);
+}
+void (*addCell)(P,P);
+void cellEvent(P cell,P a){
+    state(35,a,id(cell));
+    addCell(cell,a);
+}
+void pairEvent(P,const MsprEvent* event){
+    auto r=static_cast<const MsprRefPaired*>(event->data);
+    if(MSPR_REF_HAS(r,refType) && (r->refType==0x32 || r->refType==0x33))
+        record(36,r->tesRef,r->formId,r->baseFormId,r->phase);
+}
+bool openTrace(){
+    wchar_t file[MAX_PATH];
+    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor233\\events_%u.bin",GetCurrentProcessId());
+    HANDLE h=CreateFileW(file,GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
+    if(h==INVALID_HANDLE_VALUE)return false;
+    HANDLE m=CreateFileMappingW(h,nullptr,PAGE_READWRITE,0,sizeof(Journal),nullptr);
+    CloseHandle(h);
+    if(!m)return false;
+    journal=static_cast<Journal*>(MapViewOfFile(m,FILE_MAP_WRITE,0,0,sizeof(Journal)));
+    CloseHandle(m);
+    if(!journal)return false;
+    // A single, pre-touched append-only buffer, released with the process.
+    memset(journal,0,sizeof(Journal));
+    journal->pid=GetCurrentProcessId();
+    journal->version=233;
+    return true;
+}
+}
+extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMod*){
+    if(!MSPR_API_COMPATIBLE(api))return 1;
+    image=api->gameBase;
+    if(!image || api->gameTimeDateStamp!=0xf19077a4u || api->gameSizeOfImage!=0x9e1e000u)return 1;
+    auto nt=reinterpret_cast<IMAGE_NT_HEADERS64*>(image+reinterpret_cast<IMAGE_DOS_HEADER*>(image)->e_lfanew);
+    if(nt->FileHeader.TimeDateStamp!=0xf19077a4u || nt->OptionalHeader.SizeOfImage!=0x9e1e000u)return 1;
+    // Compare the original prologues through the SDK even on a shared hook.
+    #define OBS(rva,fn,orig,sig) {sizeof(MsprHookSpec),MSPR_HOOK_RELOCATE,"KOMP 233 " #fn, \
+        reinterpret_cast<P>(image+rva),reinterpret_cast<P>(fn),reinterpret_cast<P*>(&orig), \
+        reinterpret_cast<const uint8_t*>(sig),16,0,nullptr}
+    MsprHookSpec specs[]={
+        OBS(0x666c670,creature,crea,"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8\x62\x15\xf3\xff\x48\x8d"),
+        OBS(0x6807990,character,npc,"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8\x42\x62\xd9\xff\x48\x8d"),
+        OBS(0x666c6d0,directCreature,creaAdd,"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8\x52\x17\xf3\xff\x48\x8d"),
+        OBS(0x6807a00,directCharacter,npcAdd,"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8\x22\x64\xd9\xff\x48\x8d"),
+        OBS(0x66121e0,indexEvent,indexForm,"\x48\x89\x5c\x24\x08\x48\x89\x6c\x24\x10\x48\x89\x74\x24\x18\x48"),
+        OBS(0x6883390,processEvent,processList,"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x48\x3b\x15\x67\xc3\xb9"),
+        OBS(0x662c4e0,load,readForm,"\x48\x89\x5c\x24\x08\x48\x89\x6c\x24\x10\x48\x89\x74\x24\x18\x57"),
+        OBS(0x68b5ed0,selectForms,list,"\x4d\x85\xc9\x0f\x84\x4b\x02\x00\x00\x48\x89\x5c\x24\x08\x48\x89"),
+        OBS(0x693e590,cloneEvent,cloneModel,"\x48\x89\x5c\x24\x18\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57"),
+        OBS(0x6627c60,createAt,at,"\x48\x89\x5c\x24\x08\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57"),
+        OBS(0x6641ac0,items,inventory,"\x48\x89\x5c\x24\x10\x48\x89\x6c\x24\x18\x48\x89\x74\x24\x20\x57"),
+        OBS(0x6641ea0,startScripts,scripts,"\x48\x89\x4c\x24\x08\x53\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41"),
+        OBS(0x6655be0,cellEvent,addCell,"\x48\x85\xd2\x0f\x84\xe1\x03\x00\x00\x48\x89\x5c\x24\x18\x57\x48"),
+    };
+    #undef OBS
+    constexpr U count=sizeof(specs)/sizeof(specs[0]);
+    MsprHook* links[count]{};
+    if(!openTrace())return 1;
+    if(api->subscribe(MSPR_EVENT_REF_PAIRED,pairEvent,nullptr,&paired)!=MSPR_OK)return 1;
+    U i=0;
+    while(i<count && api->hookCreate(&specs[i],&links[i])==MSPR_OK)++i;
+    if(i==count && api->hookInstall(links,i)==MSPR_OK){
+        journal->installed=i;
+        for(auto link:links){
+            MsprHookInfo h{};
+            h.size=sizeof(h);
+            if(api->hookQuery(link,&h)!=MSPR_OK || h.chainActive!=1)record(91,nullptr);
+        }
+        return 0;
+    }
+    while(i)api->hookRelease(links[--i]);
+    api->unsubscribe(paired);
+    return 1;
+}

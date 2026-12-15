@@ -318,6 +318,8 @@
     2. A decision is an interview in `interviews/`, checked by `node .kaif/tools/contour/review.mjs <doc> --check` and shown by the contour.
     3. While a page is open (`interviews/decisions/<doc>.lock` exists), the document belongs to the page: the agent does not edit it.
     4. When his answer arrives in the chat, the agent closes the page itself: `node .kaif/tools/contour/review.mjs <doc> --close`, then records the answer.
+    5. Interview the owner about unresolved choices of vision at project agreement. For a system-wide architectural or strategic choice that calls for human intuition, identify what work each answer changes. Explain the evidence, what each option changes for the player and which option you recommend. Resolve technical uncertainties with sources and experiments. Continue independent work while awaiting the decision.
+       [OWNER] 2026-12-15 21:14 Minsk · verbatim in PROJECT_HISTORY.md, Architectural decisions that need the owner's intuition.
     `[OWNER]` 2026-11-18 13:50–13:58 · `PROJECT_HISTORY.md` entry 2026-11-18 13:55.
 
 37. **Use WebP for images including test originals, previews and comparisons. Use lossless WebP for pixel measurements. JPEG quality 95 is the fallback where WebP cannot be used.**

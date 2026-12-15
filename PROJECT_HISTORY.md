@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 · Architectural decisions that need the owner's intuition
+
+[OWNER] 21:14:02 Minsk. «Давай там, где ты видишь, что нужна интуиция человека - ты будешь ее стесняться задавать мне вопросы. Хорошо? Самого глобального архетектурно стратегического уровня.»
+
+[OWNER] 21:14:37 Minsk. «Типа "николай, а вообще давать надеть пятое кольцо, или в принципе не давать надеть, если четвре надеты?"»
+
+[OWNER] 21:15:26–21:15:44 Minsk. «"Николай, а мы крысе уровень пять хотим дать и всё, или мы строем универсальный механизм-генератор?"» «Запишем это в локальные твои агентские правила?» See [local agent instructions](AGENTS.md#interview-the-owner-when-agreeing-on-a-project).
+
+[OWNER] 21:16:59–21:17:56 Minsk. «Нет, я про вопросы уровня видения» · «Это бизнес аналитика» · «Интервьюирование на стадии соглосования проекта» · «"Каким должен ощущаться рост героя? " Какую работу тебе поможет решать мой ответ?» Apply the [project agreement interview](AGENTS.md#interview-the-owner-when-agreeing-on-a-project). Check which concrete work would change before asking.
+
+When the intended behavior of the whole system depends on a strategic choice, raise it early through the existing decision process. Ask what should happen in one concrete player situation, such as selecting a fifth ring when four are equipped. This example leaves the existing ring decision in force. Give the owner concrete consequences and a recommendation. Resolve technical uncertainties through evidence. See [rule 36](HOUSE_RULES.md).
+
 ## 2026-12-15 · Механизм как основной результат разработки
 
 [OWNER] 20:37:15 Минск. «Нужно ее только правильного результата конечного добиться, но и ПОСТРОИТЬ ПРАВИЛЬНЫЙ ОПТИМАЛЬНЫЙ КОРРЕКТНЫЙ МЕХАНИЗМ, реализации желаемое конечное состояние. И механизм куда важнее. Имея механизм, пожно получать спектры конечных состояний, в котором желаемое - лишь частный случай. Важнее механизм - он шире, чем зелаемый конечный результат.»

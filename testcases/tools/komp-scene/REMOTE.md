@@ -22,3 +22,5 @@ The offline tests use Lua 5.4 and a temporary directory. Doctor is passive and d
 Each session has a client journal in .work/komp_remote. Match the ID against [KompScene] received, started and returned or action-error in UE4SS.log. A missing stage does not prove that the game caused a failure. Record uncertain outcomes as inconclusive. A status read must refer to the current world after load completion. Keep all probes outside timed captures.
 
 For an isolated target test start with normal AI. Use freeze on to toggle combat AI and general AI, then freeze positions twice at known times and compare the same named living actors. Use freeze off on a healthy channel. Toggling AI does not immobilize a dead body or cancel physics. Confirm HP and target identity independently.
+
+After a travel command, allow the full TRAVEL_SETTLE_S interval from actions.lua (45 seconds in [run 233](../../reports/2026-12-15_komp040_actor233.md)) before freeze off or any action that invokes an ordinary console command. A post-load marker and a successful status read can arrive earlier. Check both the marker and the guard. On an action-error keep the channel blocked.
