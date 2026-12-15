@@ -438,6 +438,9 @@
 51. **Warn Nikolai as soon as the solution starts violating KISS.** Say where complexity is accumulating, what it costs and which simpler path you will check first. Give the warning before adding another workaround. Continue the authorized work on the simpler path. Escalate a product decision through the usual interview route only when one is actually needed.
     [OWNER] 2026-12-15 16:12 Minsk · verbatim in commit 506b69fa, PROJECT_HISTORY.md, Early warning when departing from KISS.
 
+52. **Keep the Oblivion internals notebook current.** Before investigating a game mechanism, read [the instance and engine notes](../OblivionRemastered/researches/132_instances.md) and their linked controls. Record the verified call, version, result, failed paths and scope while working. Link new evidence from the project map so the next session can reuse it.
+    [OWNER] 2026-12-15 17:07 Minsk · verbatim in commit fe595de5, PROJECT_HISTORY.md, Preserving the game interface and accumulated knowledge.
+
 The owner's rules in `AGENT_GUIDE.md`: "Notes from the human" (never ask permission for your own work · the independent judge · the guide is a thesis
 handbook · two maps for every game · KAIF feedback without asking), "Git workflow" (anonymisation by code and hook), "Document & text hygiene" (images —
 WebP, never PNG; for the build's own images rule 37 above governs). The context-budget hook's hint is obeyed (`CLAUDE.md`).

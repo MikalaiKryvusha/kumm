@@ -1,0 +1,42 @@
+17:04:27 start pid=10448 session=6b2148fb6e5a181c
+17:05:05 after load
+17:05:09 86484.162 birth first OK created uid=1 level=9 hp=84/84
+17:05:11 86486.281 events  OK created uid=1 level=9 hp=84/84|paired 1 ff000829
+17:05:12 86487.002 publish read1 OK queued
+17:05:12 86487.366 published  OK ff000829 current=20.0 max=20.0 scripts=0.0 damage=0.0 changed=0.0 scene=20.0/20.0 level=1
+17:05:13 86487.724 publish write1 OK queued
+17:05:13 86488.08 published  OK ff000829 current=84.0 max=84.0 scripts=64.0 damage=0.0 changed=64.0 scene=84.0/84.0 level=1
+17:05:14 86488.807 birth second OK created uid=2 level=37 hp=308/308
+17:05:16 86490.924 events  OK created uid=1 level=9 hp=84/84|paired 1 ff000829|created uid=2 level=37 hp=308/308|paired 2 ff00082a
+17:05:17 86491.631 publish read2 OK queued
+17:05:17 86491.991 published  OK ff00082a current=20.0 max=20.0 scripts=0.0 damage=0.0 changed=0.0 scene=20.0/20.0 level=1
+17:05:17 86492.349 publish write2 OK queued
+17:05:18 86492.704 published  OK ff00082a current=308.0 max=308.0 scripts=288.0 damage=0.0 changed=288.0 scene=308.0/308.0 level=1
+17:05:58 86532.609 widgets /84 HUD 84/84
+17:05:59 86533.623 publish read1 OK queued
+17:05:59 86533.973 published  OK ff000829 current=84.0 max=84.0 scripts=64.0 damage=0.0 changed=0.0 scene=84.0/84.0 level=1
+17:05:59 86534.328 publish read2 OK queued
+17:06:00 86534.619 published  OK ff00082a current=308.0 max=308.0 scripts=288.0 damage=0.0 changed=0.0 scene=308.0/308.0 level=1
+17:06:09 86544.179 cast  OK sent
+17:06:11 86546.369 widgets /84 HUD 78/84
+17:06:12 86546.645 publish read1 OK queued
+17:06:12 86546.999 published  OK ff000829 current=78.0 max=84.0 scripts=64.0 damage=-6.0 changed=0.0 scene=78.0/84.0 level=1
+17:06:12 86547.363 publish read2 OK queued
+17:06:13 86547.728 published  OK ff00082a current=308.0 max=308.0 scripts=288.0 damage=0.0 changed=0.0 scene=308.0/308.0 level=1
+17:06:32 86567.455 publish read1 OK queued
+17:06:33 86567.808 checkpoint 1 OK ff000829 current=78.0 max=84.0 scripts=64.0 damage=-6.0 changed=0.0 scene=78.0/84.0 level=1 manager=78/84
+17:06:33 86568.168 publish read2 OK queued
+17:06:33 86568.513 checkpoint 2 OK ff00082a current=308.0 max=308.0 scripts=288.0 damage=0.0 changed=0.0 scene=308.0/308.0 level=1 manager=308/308
+17:06:34 86568.865 control  OK sent
+17:06:36 86570.992 recheck  OK ff000829 1=78/84 cur=78|ff00082a 2=308/308 cur=308|ff000830 control cur=20
+17:06:43 86578.376 quicksave  OK quicksave
+17:06:57 after load
+17:07:18 86612.595 recheck  OK ff000829 1=78/84 cur=78|ff00082a 2=308/308 cur=308|ff000830 control cur=20
+17:07:18 86612.956 publish read1 OK queued
+17:07:18 86613.3 published  OK ff000829 current=78.0 max=84.0 scripts=64.0 damage=-6.0 changed=0.0 scene=78.0/84.0 level=1
+17:07:19 86613.642 publish read2 OK queued
+17:07:19 86613.986 published  OK ff00082a current=308.0 max=308.0 scripts=288.0 damage=0.0 changed=0.0 scene=308.0/308.0 level=1
+17:07:20 86615.139 widgets /84 HUD 78/84
+17:07:37 86632.102 widgets /308 HUD 308/308
+17:07:38 86632.723 quit  OK quit
+17:07:49 pid=10448 exit 0

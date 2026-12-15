@@ -1,0 +1,7 @@
+17:09:24 start pid=25372 session=6b214a2418869ff5
+17:10:03 after load
+17:10:06 86780.631 recheck  OK ff000829 1=78/84 cur=78|ff00082a 2=308/308 cur=308|ff000830 control cur=20
+17:10:10 86784.995 widgets /308 HUD 308/308
+17:10:31 86806.121 widgets /84 HUD 78/84
+17:10:41 86815.594 quit  OK quit
+17:10:50 pid=25372 exit 0

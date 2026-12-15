@@ -20,20 +20,20 @@ local function client(fail)
         bind=function(id,base,n)
             assert(base==role.id)
             if fail=="bind" then return false,"unavailable" end
-            levels[id]=n
+            levels[id]=tonumber(n)
             return true
         end
     })
 end
 local gen=client()
 local a,state=gen(1,role,40,roll)
-assert(a.level=="9" and a.health=="84" and state=="level assigned")
+assert(a.level==9 and a.health==84 and state=="level assigned")
 local b=gen(2,role,40,roll)
-assert(b.level=="37" and b.health=="308")
-local missing,reason=client("bind")(3,role,"1000000000",roll)
+assert(b.level==37 and b.health==308)
+local missing,reason=client("bind")(3,role,32767,roll)
 assert(not missing and reason=="unavailable" and not levels[3])
 local c=gen(3,role,200,noRoll)
-assert(c.level=="1237500000" and c.health=="9900000012")
+assert(c.level==32767 and c.health==262148)
 levels={}
 gen=client()
 for id,original in ipairs({a,b,c}) do

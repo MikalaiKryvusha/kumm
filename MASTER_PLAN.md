@@ -80,6 +80,8 @@ rumours and items along trust are phase 4 (`plans/15`, phase table).
 The engine (phases below) lives on: every new game of the epics is installed by it with no code change. Phase 1 is the autonomous
 backlog for when there is no game work. Svarog's Dream and Mafia II are paused (STATUS).
 
+**KOMP object model, 15 December.** [Goal](GOAL.md#generation-and-inheritance-in-krinik-oblivion). Use the same generation and identity rules for creatures and later for items. Preserve distinct source, owner and current location. Keep future equipment scope separate from beta acceptance until scheduled.
+
 ## Guiding principles
 
 - Follow [house rule 50](HOUSE_RULES.md) for design and implementation priorities. KOMP growth uses one formula per dependency and generation on demand. No precomputed level ranges or legacy save migration requirement for the 0.4.0 beta. [Actor growth](../OblivionRemastered/plans/132_EPIC_actor_levels.md).
