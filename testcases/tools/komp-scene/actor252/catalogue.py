@@ -13,7 +13,7 @@ require = domain["require"]
 WOLVES = {0x6E912,0x1E5F6}
 
 
-def collect(fid, records, ambiguous):
+def collect(fid, records, ambiguous, school_lists=frozenset()):
     """Walk by record signatures independently of the compiler's Slot representation."""
     main = set()
     auxiliary = {b"SCRI":set(), b"ENAM":set(), b"SCIT":set()}
@@ -34,7 +34,8 @@ def collect(fid, records, ambiguous):
             continue
         if tag==b"PACK" and b"PTDT" in fields:
             reasons.add("targeted package")
-        if tag==b"LVSP" and any(k==b"LVLO" and v[:2]!=b"\x01\x00" for k,v in rows):
+        if tag==b"LVSP" and current not in school_lists and any(
+                k==b"LVLO" and v[:2]!=b"\x01\x00" for k,v in rows):
             reasons.add("school threshold")
         if tag==b"AMMO":
             reasons.add("ammunition")
@@ -79,13 +80,13 @@ def digest(records, ids):
     return h.hexdigest()
 
 
-def select(records,bad,originals):
+def select(records,bad,originals,school_lists=frozenset()):
     points,roots,_=domain["graph"](records,bad)
     members=set.union(set(),*roots.values())
     pins,excluded,levels={},{},{}
     refs={b"SCRI":set(),b"ENAM":set(),b"SCIT":set()}
     for fid in sorted(members | WOLVES):
-        ids,auxiliaries,reasons=collect(fid,records,bad)
+        ids,auxiliaries,reasons=collect(fid,records,bad,school_lists)
         if reasons:
             excluded[fid]=reasons
             continue
@@ -109,11 +110,12 @@ def select(records,bad,originals):
 SOURCE = "b567a56767dfb0f09f6cf8cd006826232151aedf85423d50ecae6cbf4a6c9cd3"
 
 
-def checked(records,bad,originals,*,manifest=SOURCE):
-    signature,pins,excluded,levels,links=select(records,bad,originals)
+def checked(records,bad,originals,*,manifest=SOURCE,school_lists=frozenset()):
+    signature,pins,excluded,levels,links=select(records,bad,originals,school_lists)
     require(signature==manifest,"profile source manifest")
     require(compiler["PINS"].items()<=pins.items(),"regression")
-    tables=compiler["compile_profiles"](records,bad,pins=pins,anchors=levels,links=links)
+    tables=compiler["compile_profiles"](records,bad,pins=pins,anchors=levels,links=links,
+                                        school_lists=school_lists)
     return tables,excluded
 
 

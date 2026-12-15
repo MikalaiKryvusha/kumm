@@ -14,10 +14,11 @@ PluginIDs=runpy.run_path(str(ROOT.parent/"OblivionRemastered/tools/pack040/actor
 MAPPED="437a075b075b64b192ca14a12438b2e7bbf88b7b8e5148dac0e5a92187493539"
 
 
-def read():
+def read(*,effect_settings=False):
     fallbacks=[]
     originals={}
-    records,bad=source["read_records"](all_actors=True,extra_kinds=(b"ENCH",b"LVLC",b"GMST"),
+    kinds=(b"ENCH",b"LVLC",b"GMST")+((b"MGEF",) if effect_settings else ())
+    records,bad=source["read_records"](all_actors=True,extra_kinds=kinds,
         originals=originals,resolver=PluginIDs,fallbacks=fallbacks)
     require(not bad and len(fallbacks)==360 and all(
         plugin=="AltarDeluxe.esp" and key>>24==13 and resolved==0xC000000+(key&0xFFFFFF)

@@ -81,7 +81,8 @@ LINK_PINS = {
 }
 
 
-def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_PINS):
+def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_PINS,
+                     school_lists=frozenset()):
     profiles, lists, items, spells = {}, {}, {}, {}
     settings = [dict(rows)[b"DATA"] for tag,rows,_ in records.values()
                 if tag==b"GMST" and dict(rows).get(b"EDID")==b"iLevItemLevelDifferenceMax\0"]
@@ -115,6 +116,20 @@ def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_
             require(levels==sorted(levels) and levels[0]>0 and levels[-1]-levels[0]<=1000,
                     "unsupported tier span")
             lists[fid] = (chance,bool(u(fields[b"LVLF"])&1),entries)
+            if spell and levels[-1]>1:
+                require(fid in school_lists,"unverified school tier")
+                # The verified 259 case is a flat list of unit spells with
+                # one Drain Skill effect in school 2. Reject a mixed list.
+                setting,rows_effect,_=records[0x186E]
+                effect=dict(rows_effect)
+                require(setting==b"MGEF" and effect[b"EDID"]==b"DRSK\0" and
+                        u(effect[b"DATA"][12:16])==2,"school mismatch")
+                for _,(target,amount) in entries:
+                    child,parts,_=records[target]
+                    require(child==b"SPEL" and amount==1 and
+                            [v for k,v in parts if k==b"EFID"]==[b"DRSK"] and
+                            [v[:4] for k,v in parts if k==b"EFIT"]==[b"DRSK"],"mixed schools")
+                lists[fid] += (True,)
         elif spell:
             kind = u(fields[b"SPIT"][:4])
             names = [u(v) for k,v in rows if k == b"EFID"]
@@ -124,7 +139,7 @@ def compile_profiles(records, ambiguous, *, pins=PINS, anchors=None, links=LINK_
             require((b"SCIT" in fields)==(names==[u(b"SEFF")]),"unresolved script effect")
             if kind == 4:
                 require(set(names) <= {u(code) for code in
-                        b"WAWA RSFR RSDI RSPO RSMA WKFI WABR RSPA RSNW SEFF REHE WKPO RSSH".split()},
+                        b"WAWA RSFR RSDI RSPO RSMA WKFI WABR RSPA RSNW SEFF REHE WKPO RSSH CHML".split()},
                         "unsupported ability")
             spells[fid] = (fid, kind, effects)
         else:
