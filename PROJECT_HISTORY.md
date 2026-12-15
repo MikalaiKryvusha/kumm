@@ -1,5 +1,11 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 06:26 Minsk · KOMP 0.4.0 review priority
+
+**15 December 06:17 Minsk · soft handover.** The text-only autonomous session requested at 01:23 reached the measured 85% boundary. Its order is archived in PROJECT_HISTORY.md under 15 December, KOMP 0.4.0. No automatic publication. [Morning interview 055](interviews/interview_055_komp_visuals.md) awaits discussion. No voice or owner calls were made.
+
+[OWNER] 06:20 Minsk. «Важно допровести ревью наших модов на потенциальные переусложнния. Видишь эту таску? И историю прошлых чатов, где начали это решать?» See [plan 78](plans/78_komp_kiss.md), updated in 58524837.
+
 ## 2026-12-15 06:13 Minsk · KOMP 0.4.0 · status trim
 
 [OWNER] 15 December 01:23 Minsk. «Запускай работу в автолупе, работай автономно без вопросов в чате. Если будут вопросы уровня видения - записывай в интервью, завтра утром обсудим. Работай над 0.4.0 до переполнения контекста чата, а там мягко закрывай чат. Ведём 0.4.0 к релизу.» Queue mode until the measured soft handover. Text only in this chat. Start with [Chameleon 79](testcases/reports/komp040_chameleon79.md), then the release queue below. Keep all work private.
