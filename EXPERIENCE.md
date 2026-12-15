@@ -94,6 +94,16 @@
 
 ## Entries
 
+### EXP-0674 · 2026-12-15 · ❌→✅ · #oblivion #komp #weather
+class: claim-wider-than-observation
+**Context:** The first natural 30-second fade started with a drop to one third of full storm intensity.
+**Tried / did:** Read both weights and the source setting. Checked the visible gate on decline and kept the accelerated setting through the initial rescale outside the radius.
+**Result:** [Full RU walk](testcases/reports/2026-12-15_komp040_storm189.md) 30.005 s storm, 90.006 s rain.
+**Lesson:** Fit the slope over the full weight range. Elapsed time alone accepted a visible discontinuity.
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_storm189.py`.
+**Trigger:** An engine normalizes active weights after duration changes.
+**Not for:** Inferring ownership of scripted weather.
+
 ### EXP-0673 · 2026-12-15 · ❌→✅ · #oblivion #komp #weather
 class: claim-wider-than-observation
 **Context:** A full incoming rain reading did not mean the gate storm had disappeared. Changing both settings made rain drop when restored.
