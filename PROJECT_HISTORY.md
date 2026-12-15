@@ -1,5 +1,21 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-15 · Product intent, implementation and legacy compatibility
+
+[OWNER] 15:43:24 Minsk, on compatibility with earlier KOMP saves and generated records.
+
+> срать на совместимость! мы еще блять ничего толком не выпустили
+
+[OWNER] 15:43:59 Minsk.
+
+> МОЖНО И НУЖНО МЕНЯТЬ СТРУКТУРУ!!! ЕСЛИ ЭТО ДАЕТ БОЛЕЕ ПРАВИЛЬНЫЙ КОД И РЕАЛИЗУЕТ НАШУ ЗАДУМКУ!
+
+[OWNER] 15:44:19 Minsk.
+
+> ЗАДУМКА И ОПТИМАЛЬНЫЙ КОД - ПРИОРИТЕТ НОМЕР 1 !!
+>
+> Поддержка старого - минимальный приоритет!
+
 ## 2026-12-15 · KOMP 0.4.0 beta work before the level decisions
 
 **15 December 12:59 Minsk · latest private Full RU 0.4.0.** Installed b917cbe9742a212cdd14fa27063118ffae4bb8a89e682ab019bd35ce33a7dbee. [English and Russian game](testcases/reports/2026-12-15_komp040_english199.md) both reached the editor with the right language. Compared with a14692e4617e only the Full feedback and presets modules changed in the game. Fixed unchanged. Exit 0, 772 RU digests and all 58 protected files matched. [Investments, cold load and Arkay](testcases/reports/2026-12-15_komp040_balance196.md) passed on the preceding build. [Nine-step damage](bugs/191_komp_damage_scale.md) and [creature stats](bugs/188_komp_creature_stats.md) block beta. No publication. [Draft bilingual notes](../OblivionRemastered/researches/86_beta_notes_draft.md).
