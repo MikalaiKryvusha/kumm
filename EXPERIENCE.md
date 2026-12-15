@@ -94,6 +94,21 @@
 
 ## Entries
 
+### EXP-0678 · 2026-12-15 · ❌→✅ · #oblivion #komp #remote #startup
+
+**Context:** A fixed-delay benchmark skipped the manager readiness guard and sent quit after losing a widget response. A later Windows IsHungAppWindow check also gave a false alarm against a responsive window.
+**Result:** [Remote trial](testcases/reports/2026-12-15_komp_remote205.md). One process-scoped unresolved action, one inbox per Lua boot. Do not retry unknown outcomes. Verify the effect in the game after a successful acknowledgement.
+**Repro:** Run python -B -I -X utf8 testcases/tools/komp-scene/test_channel.py under Lua 5.4. Use [the remote procedure](testcases/tools/komp-scene/REMOTE.md) and check a current post-load event before probing gameplay. Never infer a game failure from a missing response.
+**Lesson:** A fixed sleep does not establish menu readiness. The self-test must run on the game thread. Match client requests against receipt, start, return and observation. Keep a negative test for stale work after a Lua restart in the same game.
+
+
+### EXP-0677 · 2026-12-15 · ❌→✅ · #oblivion #komp #creature #level
+
+**Context:** The original generator cleared PC Level Offset and copied CREA DATA unchanged. Both L9 and L37 wolves stayed at 20 HP. Unmodified automatic growth with a fixed minimum and maximum restored HP, but wolf Blade wrapped from 255 to 1 at L116.
+**Result:** [Probe](testcases/reports/2026-12-15_komp040_growth200.md), [correction and F9](testcases/reports/2026-12-15_komp040_skills202.md). Fortifying all 21 skills separately made 257 become 2049. One correction per combat, magic and stealth group gave 257. Marksman belongs to combat. Direct consumers of raw bytes remain unverified.
+**Lesson:** Identify which values share storage before adding modifiers. A fixed creature HP field and a scaling coefficient have different meanings. Validate an anchor against the original creature and verify live modified skills independently of the level field.
+**Repro:** Run python -B -I -X utf8 testcases/tools/komp040_skills202.py. Preserve the uncorrected 124 controls and all 21 readings. For inventory, compare fixed template items with live deltas and the actual container. [Heart at death](testcases/reports/2026-12-15_komp040_loot201.md).
+
 ### EXP-0676 · 2026-12-15 · ❌→✅ · #oblivion #komp #locale
 class: claim-wider-than-observation
 **Context:** Full EN on this Russian machine showed Continue and «Отзыв» together. Kismet reported ru/ru.

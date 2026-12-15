@@ -66,7 +66,7 @@ def growth():
     print("Probe: 14 refs stable, HP and fatigue match, reload wounds", wolves)
     for label,base in (("wolf372",25),("ogre372",33)):
         actual = first[label][1][11]
-        print("Open skill defect",label,"expected",base+744,"observed",actual)
+        print("Uncorrected probe before skill fix",label,"expected",base+744,"observed",actual)
 
 
 def loot():
