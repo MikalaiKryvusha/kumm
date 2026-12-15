@@ -94,6 +94,13 @@
 
 ## Entries
 
+### EXP-0685 · 2026-12-16 · #komp #gamebryo #birth
+class: claim-before-evidence
+**Lesson:** A successful recorded roster does not define the possible inputs. Follow the complete winning LVLC graph including repeated edges and check the new capture against the catalogue that was actually installed for that observation.
+**Evidence:** [250](testcases/reports/2026-12-16_komp040_actor250.md) prepared 29 of 29 on replay. [251](testcases/reports/2026-12-16_komp040_actor251.md) reached the same points with six new species and prepared only 21 of 29. [252](testcases/reports/2026-12-16_komp040_actor252.md) found 59 reachable records. Reachability alone grants no eligibility.
+**Boundary:** If a fixed winner has no positive level, verify its original same-species fixed anchor. Automatic offset records take a different path. The earlier guard caught a real header/payload mismatch on Wolfmeat. [249](testcases/reports/2026-12-15_komp040_actor249.md) verifies that single exception by actual readback.
+mechanized: [domain](testcases/tools/komp-scene/actor252/domain.py) and [real preparation](testcases/tools/komp-scene/actor233/replay251.py)
+
 ### EXP-0684 · 2026-12-15 · #komp #gamebryo #birth
 class: claim-before-evidence
 **Lesson:** A constructor flag that omits the low process list still exposes the temporary form. A zero ID can coexist with a readable process head. Test both registries before returning the constructor, within its lifetime.

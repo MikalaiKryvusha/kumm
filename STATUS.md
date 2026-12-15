@@ -1,5 +1,7 @@
 # KUMM — Current Status
 
+**16 December, 00:27 Minsk.** [252](testcases/reports/2026-12-16_komp040_actor252.md) found 54 creatures and 5 NPCs reachable from the five encounter sources. EXP-0685. Expand inputs from the complete graph, not another recorded roster. Live game closed after [251](testcases/reports/2026-12-16_komp040_actor251.md), main 0.4.0 still installed. No generator delivery. Keep owner desktop unobstructed. Continue in the background.
+
 **16 December, 00:20 Minsk.** [OWNER] Reaffirmed direct installation and testing on the main game. Rule 47 applies. Keep development builds installed. Compare to the intended current build, preserve player data and remove only disposable probes. [251](testcases/reports/2026-12-16_komp040_actor251.md) ran the actual input manager before construction in the main game. 21 prepared and 8 refused. Diagnostic only, no changes to native actors.
 
 **16 December, 00:09 Minsk.** [250](testcases/reports/2026-12-16_komp040_actor250.md) in progress. 12 profiles, 29 members in the 240 recording with controlled item choices, equipment conflicts still blocked. [248](testcases/reports/2026-12-15_komp040_actor248.md) covers undead tier rules. [249](testcases/reports/2026-12-15_komp040_actor249.md) verified the Wolfmeat effect in two cold loads. Last exit 0, original 58 and 772 files verified, diagnostic removed. [247](testcases/reports/2026-12-15_komp040_actor247.md) shows why repeating process registration is unsafe. No game generator or publication. Continue the 0.4.0 autoloop.

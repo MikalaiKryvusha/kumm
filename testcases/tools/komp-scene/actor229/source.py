@@ -25,7 +25,8 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def read_records():
+def read_records(*, all_actors=False, extra_kinds=(), originals=None):
+    kinds = KINDS.union(extra_kinds)
     order = (DATA/"Plugins.txt").read_text("utf-8-sig").splitlines()
     slots = {name.casefold(): i << 24 for i, name in enumerate(order)}
     require(len(slots) == len(order), "duplicate plugin")
@@ -40,7 +41,7 @@ def read_records():
                 group, length, label = struct.unpack_from("<4sI4s", header)
                 require(group == b"GRUP" and length >= 20, plugin)
                 end = f.tell()+length-20
-                if label not in KINDS:
+                if label not in kinds:
                     f.seek(end)
                     continue
                 while f.tell() < end:
@@ -55,14 +56,16 @@ def read_records():
                     if flags & 0x20:
                         records.pop(key, None)
                         continue
-                    if tag in (b"NPC_", b"CREA") and key not in ROOTS:
+                    if not all_actors and tag in (b"NPC_", b"CREA") and key not in ROOTS:
                         continue
                     if flags & 0x40000:
                         expected, = struct.unpack_from("<I", blob)
                         blob = zlib.decompress(blob[4:])
                         require(len(blob) == expected, key)
                     records[key] = tag, list(fields(blob)), mapping
-    print("Unmapped local IDs excluded from the three roots:", len(unmapped))
+                    if originals is not None and plugin.casefold()=="oblivion.esm" and tag==b"CREA":
+                        originals[key]=records[key]
+    print("Unmapped local IDs excluded from source lookups:", len(unmapped))
     return records, unmapped
 
 
