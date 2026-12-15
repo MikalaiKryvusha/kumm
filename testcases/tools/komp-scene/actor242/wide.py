@@ -28,9 +28,9 @@ def representation(values):
 
 
 class Wide(Reader):
-    def __init__(self,image,admitted,values):
+    def __init__(self,image,admitted,values,*,native=None):
         super().__init__(image,admitted)
-        base,self.changes=representation(values)
+        base,self.changes=representation(values) if native is None else native
         require(self.put(base),"other field overflow")
         self.base=expanded(base)
         self.expected=expanded(values)
