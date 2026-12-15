@@ -6,7 +6,6 @@ from pathlib import Path
 import hashlib
 import json
 import os
-import re
 import runpy
 import struct
 
@@ -47,7 +46,7 @@ def installed():
 
 
 def inspect(plugin, mapping):
-    ids = set()
+    expected = {}
     for kind in (b"CREA", b"NPC_"):
         types = defaultdict(dict)
         for fid, fields in W["index"](plugin, kind).items():
@@ -58,12 +57,28 @@ def inspect(plugin, mapping):
             if level != int(suffix) or level in types[role] or record[b"ACBS"][0] & 128:
                 raise ValueError(key)
             types[role][level] = record[b"DATA"]
-            ids.add(fid & 0xFFFFFF)
+            key = fid & 0xFFFFFF
+            if key in expected or not role.startswith("KOLS"):
+                raise ValueError(f"Unexpected actor {fid:x}")
+            name = role[4:]
+            group = "creature" if kind == b"CREA" else "npc"
+            expected[key] = f"/Game/Forms/actors/{group}/{name}.{name}"
+        if len(types) < (24 if kind == b"CREA" else 88) or any(set(g) != set(range(1,125)) for g in types.values()):
+            raise ValueError("Missing roles or levels in generated templates")
         same = sum(len(set(group.values())) == 1 for group in types.values())
         print(kind.decode(), len(types), "roles", sum(map(len, types.values())), "actors", same, "constant DATA")
         if kind == b"CREA":
             wolves = types["KOLSCreatureWolf"]
-    if ids != {int(key,16) for key in re.findall(r"^([0-9a-fA-F]{6})=", mapping, re.M)}:
+    entries = mapping.splitlines()
+    actual = {}
+    if entries[0] != "[Meshes]":
+        raise ValueError("Expected Meshes section")
+    for line in entries[1:]:
+        key, value = line.split("=", 1)
+        if int(key,16) in actual:
+            raise ValueError(f"Duplicate SyncMap key {key}")
+        actual[int(key,16)] = value
+    if actual != expected:
         raise ValueError("SyncMap mismatch")
     hp = [struct.unpack_from("<H", wolves[n], 6)[0] for n in (9,37)]
     print("wolf template health L9/L37", *hp)

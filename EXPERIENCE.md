@@ -94,6 +94,16 @@
 
 ## Entries
 
+### EXP-0675 · 2026-12-15 · ❌ · #oblivion #komp #leveling
+class: claim-wider-than-observation
+**Context:** Enemy Threat showed 37 and 20/20 for a wolf. The level was correct but the wolf retained its source health.
+**Tried / did:** Compared L9 and L37 live actor values, the displayed target and the winning Full records.
+**Result:** [Bug 188](bugs/188_komp_creature_stats.md). The same DATA for all 124 levels of each creature. The two wolves have different nested loot links. NPC auto-calculation needs a separate live check.
+**Lesson:** Accept an assigned level only through its effects on the actor. Hold the hero constant, vary the creature, then hold the creature constant while the hero grows.
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp040_actor188.py` and [the source inventory](testcases/reports/2026-12-15_komp040_actor_sources.md).
+**Trigger:** Replacing a level offset or binding an actor to a generated template.
+**Not for:** Claims that identical template data implies identical in-game values with auto-calculation on.
+
 ### EXP-0674 · 2026-12-15 · ❌→✅ · #oblivion #komp #weather
 class: claim-wider-than-observation
 **Context:** The first natural 30-second fade started with a drop to one third of full storm intensity.
