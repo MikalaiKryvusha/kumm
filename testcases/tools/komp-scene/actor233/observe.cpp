@@ -1,4 +1,4 @@
-// Diagnostic 233 for Steam 1.512.105.0. [NOT-TESTED] Never package with Full.
+// Diagnostic 234 for Steam 1.512.105.0. [NOT-TESTED] Never package with Full.
 // The only calls to game code are each SDK hook's original with identical arguments.
 #define NOMINMAX
 #include <windows.h>
@@ -8,7 +8,7 @@
 #include <cstring>
 #include "msprsdk_scene.h"
 
-MSPR_MOD_MANIFEST("krinik.trace.birth", "KOMP actor observation", "Krinik", 0, 2, 0);
+MSPR_MOD_MANIFEST("krinik.trace.birth", "KOMP actor observation", "Krinik", 0, 3, 0);
 
 namespace {
 using U=uint32_t;
@@ -29,6 +29,7 @@ struct Journal {
 Journal* journal;
 uintptr_t image;
 thread_local P building;
+thread_local P activeFile;
 MsprSubscription* paired;
 template<class T> T get(P p, U offset){
     T v;
@@ -69,6 +70,47 @@ P creature(P a){return construct(10,crea,a);}
 P character(P a){return construct(12,npc,a);}
 P directCreature(P a,bool add){return construct(add?14:16,creaAdd,a,add);}
 P directCharacter(P a,bool add){return construct(add?18:20,npcAdd,a,add);}
+
+// Scope the source to ConstructObject. The header may only be decoded inside
+// the original, so read it at the matching typed factory entry, never earlier.
+int (*constructObject)(P,P,bool);
+int sourceScope(P handler,P file,bool skip){
+    P outer=activeFile;
+    activeFile=file;
+    int status=constructObject(handler,file,skip);
+    activeFile=outer;
+    return status;
+}
+P (*createRef)(uint8_t,bool);
+P reference(uint8_t kind,bool add){
+    auto site=reinterpret_cast<uintptr_t>(_ReturnAddress())-image;
+    if(kind==0x32 || kind==0x33){
+        if(site>=0x9e1e000u)record(90,nullptr);
+        else if(site==0x66263dd && activeFile)
+            record(37,activeFile,get<U>(activeFile,0x260),get<U>(activeFile,0x254),kind);
+        else record(38,nullptr,0,kind,static_cast<U>(site));
+    }
+    return createRef(kind,add);
+}
+int (*modifier)(P);
+int beforeSelection(P extra){
+    auto site=reinterpret_cast<uintptr_t>(_ReturnAddress())-image;
+    if(site>=0x9e1e000u)record(90,nullptr);
+    else if(site==0x6656981 || site==0x693e65d){
+        // Both callers pass the address of the embedded extra list.
+        P point=static_cast<char*>(extra)-0x88;
+        record(39,point,id(point),id(get<P>(point,0x50)),static_cast<U>(site));
+    }
+    return modifier(extra);
+}
+int16_t (*readLevel)(P);
+int16_t parentLevel(P p){
+    auto site=reinterpret_cast<uintptr_t>(_ReturnAddress())-image;
+    int16_t level=readLevel(p);
+    if(site==0x665698f || site==0x693e66b)
+        record(40,p,id(p),static_cast<W>(level),static_cast<U>(site));
+    return level;
+}
 
 void (*indexForm)(P,U,P);
 void indexEvent(P map,U key,P value){
@@ -140,7 +182,7 @@ void pairEvent(P,const MsprEvent* event){
 }
 bool openTrace(){
     wchar_t file[MAX_PATH];
-    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor233\\events_%u.bin",GetCurrentProcessId());
+    swprintf_s(file,L"D:\\work\\ai_sandbox\\KUMM\\.work\\komp112\\actor234\\events_%u.bin",GetCurrentProcessId());
     HANDLE h=CreateFileW(file,GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
     if(h==INVALID_HANDLE_VALUE)return false;
     HANDLE m=CreateFileMappingW(h,nullptr,PAGE_READWRITE,0,sizeof(Journal),nullptr);
@@ -152,7 +194,7 @@ bool openTrace(){
     // A single, pre-touched append-only buffer, released with the process.
     memset(journal,0,sizeof(Journal));
     journal->pid=GetCurrentProcessId();
-    journal->version=233;
+    journal->version=234;
     return true;
 }
 }
@@ -163,10 +205,14 @@ extern "C" __declspec(dllexport) int MsprSdkModInit(const MsprSdkApi* api,MsprMo
     auto nt=reinterpret_cast<IMAGE_NT_HEADERS64*>(image+reinterpret_cast<IMAGE_DOS_HEADER*>(image)->e_lfanew);
     if(nt->FileHeader.TimeDateStamp!=0xf19077a4u || nt->OptionalHeader.SizeOfImage!=0x9e1e000u)return 1;
     // Compare the original prologues through the SDK even on a shared hook.
-    #define OBS(rva,fn,orig,sig) {sizeof(MsprHookSpec),MSPR_HOOK_RELOCATE,"KOMP 233 " #fn, \
+    #define OBS(rva,fn,orig,sig) {sizeof(MsprHookSpec),MSPR_HOOK_RELOCATE,"KOMP 234 " #fn, \
         reinterpret_cast<P>(image+rva),reinterpret_cast<P>(fn),reinterpret_cast<P*>(&orig), \
         reinterpret_cast<const uint8_t*>(sig),16,0,nullptr}
     MsprHookSpec specs[]={
+        OBS(0x6626080,sourceScope,constructObject,"\x40\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xec\x70"),
+        OBS(0x657bcc0,reference,createRef,"\x48\x89\x5c\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xec\x20\x0f"),
+        OBS(0x6617700,beforeSelection,modifier,"\x48\x83\xec\x28\xb2\x24\xe8\x65\xfc\xff\xff\x48\x85\xc0\x74\x08"),
+        OBS(0x65b1630,parentLevel,readLevel,"\x48\x89\x5c\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xec\x20\x48"),
         OBS(0x666c670,creature,crea,"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8\x62\x15\xf3\xff\x48\x8d"),
         OBS(0x6807990,character,npc,"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8\x42\x62\xd9\xff\x48\x8d"),
         OBS(0x666c6d0,directCreature,creaAdd,"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8\x52\x17\xf3\xff\x48\x8d"),

@@ -2,6 +2,8 @@
 
 ## 15 December, 20:46 Minsk · private 0.4.0 queue resumed
 
+**21:37 Minsk.** [Live observation 234](testcases/reports/2026-12-15_komp040_actor234.md) verified the placement identity on 3975 constructor paths (five rats absent on the shore) and the request identity on 13 preselected encounters. Hero 15, selection 12, 26 reads of the hero, 13 list selections. No acceptance for creation, publication, retry, respawn or cost. Proceed to constructor isolation. Original Full RU ac7dd6c7c5c5 restored, game closed.
+
 **21:29 Minsk.** [OWNER] «Продолжаем по 0.4.0 работать». Keep the actor generator first. [Enemy Threat dwell time and SDK source investigation](ideas/oblivion/nexus-5805.md) are parked for 0.5.0.
 
 The [source check 232](testcases/reports/2026-12-15_komp040_actor232.md) now reads two independent inventories, checks the rat's style and required edges, and uses the installed bandit profiles for controls. Use the complete command chain there. The last review found no defects within that scope. The 229 standalone command below is historical.
