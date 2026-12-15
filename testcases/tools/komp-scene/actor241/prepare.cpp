@@ -188,13 +188,57 @@ void ringLoot() {
             ++scripts;
         } else check(!leaf.script,"spurious script");
     }
-    check(scripts==22 && compiledProfiles().items.size()==65,"ring coverage");
+    check(scripts==22 && compiledProfiles().items.size()==125,"ring coverage");
+}
+
+void undead() {
+    const auto& data=compiledProfiles();
+    unsigned alchemy=0;
+    for (auto& [id,leaf] : data.items) {
+        if (leaf.type==0x48434C41) {
+            check(leaf.id==id && leaf.effects.size()==1,"potion effect");
+            ++alchemy;
+        }
+    }
+    check(alchemy==59 && data.items.at(0x33685).effects.size()==4,"alchemy coverage");
+    for (auto [level,minimum,span] : std::array<std::array<unsigned,3>,8>{{
+            {1,1,9},{4,1,9},{5,10,2},{9,10,2},{10,12,2},{11,12,2},{12,14,2},{32767,14,2}}}) {
+        for (auto species : {0x2AAC3u,0x25E4Cu}) {
+            Population p(1,8);
+            Source s;
+            s.level=level; s.die=80;
+            s.results={0,75,span-1,0,0,0};
+            s.lose=1; s.interrupted=2;
+            const Ticket t{1,1,species,1,Origin::direct,true};
+            auto first=p.prepare(t,Event::request,s,s);
+            check(first.status==Status::pending && !first.value && s.picks==3,"tier interrupted");
+            s.level=2; s.results[2]=0;
+            auto retry=p.prepare(t,Event::request,s,s);
+            check(retry.status==Status::ready && s.reads==1 && s.picks==7,"tier recovery");
+            auto& m=retry.value->at(0);
+            check(m.inventory.size()==2 && m.inventory[1].id==15 &&
+                  m.inventory[1].count==minimum+span-1 && s.history.at({1,2}).first==span,
+                  "highest tier selection");
+            check(m.abilities.size()==6 && m.diseaseResistance==100 && m.poisonResistance==100 &&
+                  m.magicResistance==30 && m.frostResistance==30 && m.fireWeakness==60 &&
+                  m.waterBreathing && !m.waterWalking,"undead effects");
+            if (species==0x2AAC3u) check(!m.current.fatigue,"zero fatigue");
+        }
+    }
+    Source s;
+    Population p(1,8);
+    s.results={0,74,0,0,0};
+    s.roster={{0x25E4C,2}};
+    auto b=p.prepare(pack,Event::request,s,s);
+    check(b.status==Status::ready && b.value->size()==2 &&
+          b.value->at(0).life.uid!=b.value->at(1).life.uid &&
+          b.value->at(0).inventory.size()==1 && b.value->at(1).inventory.size()==1,"empty tier");
 }
 
 void playback() {
     Population p(1,64);
     Source s;
-    s.results={0,0};
+    s.results={0,0,0,0,0};
     s.alternate=true;
     std::size_t ready=0, refused=0;
     for (auto& row : points) {
@@ -204,7 +248,8 @@ void playback() {
         s.level=row.parent;
         for (auto m : row.members) {
             s.roster.push_back({m.species,1});
-            known &= m.species==rat || m.species==imp;
+            known &= m.species==rat || m.species==imp || m.species==0x25E55 ||
+                     m.species==0x2AAC3 || m.species==0x25E4C;
         }
         auto before=s.picks;
         auto out=p.prepare(t,Event::request,s,s);
@@ -222,20 +267,26 @@ void playback() {
             if (m.species==imp) {
                 check(mob.maximum.health==(m.level==15?99u:123u) &&
                       mob.maximum.magicka==(m.level==15?300u:380u),"imp resources");
+            } else if (m.species==0x25E55) {
+                check(mob.diseaseResistance==100 && mob.poisonResistance==100 &&
+                      mob.frostResistance==30 && mob.magicResistance==30 &&
+                      mob.fireWeakness==60 && mob.waterBreathing &&
+                      mob.maximum.health==(m.level==15?118u:147u),"zombie profile");
             }
             ++ready;
         }
         check(p.prepare(t,Event::consume,s,s).value==out.value,"unstable decision");
     }
-    check(ready==14 && refused==15 && s.faces==29 && s.reads==24 && s.selects==24,"capture coverage");
-    std::cout << "240: 24 points, 14 prepared members, 15 refused members\n";
+    check(ready==21 && refused==8 && s.faces==29 && s.reads==24 && s.selects==24,"capture coverage");
+    std::cout << "240: 24 points, 21 prepared members, 8 refused members\n";
 }
 
-void measure() {
+void measure(bool zombies) {
     using Clock=std::chrono::steady_clock;
     Population p(1,8);
     Source s;
-    s.results={0,0};
+    s.results={0,0,0,0,0};
+    if (zombies) s.roster={{0x25E55,1},{0x25E4C,1},{0x2AAC3,1}};
     auto t=pack;
     for (int repeat=0;repeat<2;++repeat) {
         long long worst=0, total=0;
@@ -252,19 +303,22 @@ void measure() {
                 s.history.clear();
             }
         }
-        std::cout << (repeat?"consume":"prepare") << " x10000 sum ns " << total << " worst ns " << worst << '\n';
+        std::cout << (zombies?"undead ":"animals ") << (repeat?"consume":"prepare")
+                  << " x10000 sum ns " << total << " worst ns " << worst << '\n';
     }
-    check(s.reads==10000 && s.faces==30000 && s.picks==60000,"timed counts");
+    check(s.reads==10000 && s.faces==30000 && s.picks==(zombies?130000u:60000u),"timed counts");
 }
 }
 int main() try {
+    undead();
     ringLoot();
     nested();
     ratCase();
     interruption();
     bounds();
     playback();
-    measure();
+    measure(false);
+    measure(true);
     std::cout << "PASS isolated MobInit, 8 interrupted groups, 9 level boundaries\n";
 } catch (const std::exception& e) {
     std::cerr << "FAIL " << e.what() << '\n';
