@@ -1,8 +1,10 @@
 # Ironlight daily assignments revert to Nothing in Russian
 
-**Status** Local fix, partial live verification on Conan 3.1.1. Paused by owner 16 December 2026 11:10 Minsk. «Суппер, сработало. Стоим на паузе» [Player report and replies](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues/55) · [Screenshot](https://github.com/user-attachments/assets/1fc55020-0546-41fa-b1a5-5cfb0b37939d) · [Release checks](../testcases/reports/2026-12-16_conan092.md).
+**Status** Shipped in 0.9.2. The reset report is closed. Persistence after a populated settlement reload remains a separate check.
 
-**Fixing** During [3.2.0 adaptation](../plans/80_EPIC_conan_320.md) if retained. No change to pack composition was authorized by this discussion.
+**Previous status** Local fix, partial live verification on Conan 3.1.1. Paused by owner 16 December 2026 11:10 Minsk. «Суппер, сработало. Стоим на паузе» [Player report and replies](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues/55) · [Screenshot](https://github.com/user-attachments/assets/1fc55020-0546-41fa-b1a5-5cfb0b37939d) · [Release checks](../testcases/reports/2026-12-16_conan092.md).
+
+**Original plan** During [3.2.0 adaptation](../plans/80_EPIC_conan_320.md) if retained. No change to pack composition was authorized by this discussion.
 
 ## Symptom and reproduction
 

@@ -94,6 +94,17 @@
 
 ## Entries
 
+### EXP-0687 · 2026-12-16 · ❌→✅ · #conan #release #upload
+class: github-draft-transfer-ambiguity
+**Context:** Large draft transfers ended with a client disconnect.
+**Tried / did:** Compared the draft assets endpoint with the local inventory before retrying.
+**Result:** An interrupted response sometimes left a complete asset and sometimes a starter with no digest. The embedded release list hid the latter.
+**Lesson:** Compare state, name, size and digest using the full assets endpoint. Retry missing items only after checking for a live uploader. → link: testcases/reports/2026-12-16_conan320.md
+**Repro:** Run `gh api repos/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/484551746/assets?per_page=100 --paginate` and compare against the retained inventory.
+**Trigger:** Upload interrupted or about to publish.
+**Not for:** Local archive integrity, which needs its own extraction and comparison.
+mechanized: .work/conan320/check_published.py and upload_final.py used in this run. Adapt the IDs and inventory for a future release.
+
 ### EXP-0686 · 2026-12-16 · ✅ · #komp #gamebryo #birth #memory
 class: claim-before-evidence
 **Context:** Registration and data lifetimes are independent. Identical pointer and form ID pairs can recur.

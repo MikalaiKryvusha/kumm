@@ -1,5 +1,13 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-16 · Conan publication
+
+**16 December 2026. Conan 3.2.0 released.** [0.9.2 Latest](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) includes 1.2.0. [1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) is the recommended launcher. [Verification, replies and remaining issues](testcases/reports/2026-12-16_conan320.md#publication-and-player-feedback). No pending upload, publication or reply. PR 58 merged. Do not republish. Keep .work/conan320/user311. Game closed and restored.
+
+[Final checks](testcases/reports/2026-12-16_conan320.md#publication-and-player-feedback). The following progress note was superseded at publication. The upload finished and PR 58 was merged through the administrator exception.
+
+**16 December 2026, 14:46 Minsk. Conan releases in progress.** [Owner's release order](plans/80_EPIC_conan_320.md). Publish launcher 1.2.0 and pack 0.9.2 (Latest) at 5a14236, then launcher 1.2.1 at 053214e with its own guide. Three drafts. [Results and upload recovery](testcases/reports/2026-12-16_conan320.md#release-run-after-the-handoff). Active uploader in .work/conan320/upload_final.py, check serial.log and the process before any retry. Verify with check_drafts.py. Only %LOCALAPPDATA%/KUMM/conan320_final/release is eligible. No replies sent yet. Check github_send.json and nexus_send.json against live threads after publication. PR 58 requires independent approval. Oblivion work below remains parked.
+
 ## 2026-12-16 · Private creature preparation and registry isolation
 
 **16 December 00:37 Minsk.** [253](testcases/reports/2026-12-16_komp040_actor253.md) compiles 40/59 reachable records plus two control wolves and prepares 28/29 on replay of 251. [251](testcases/reports/2026-12-16_komp040_actor251.md) itself measured 21/29 before construction in the real game. [Spell list ownership](testcases/reports/2026-12-16_komp040_actor254.md) requires private list storage for each life. No runtime property assignment. Keep the 0.4.0 build installed.

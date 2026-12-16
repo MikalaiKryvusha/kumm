@@ -2,7 +2,9 @@
 
 > **GitHub issue:** [#34](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues/34) — the public tracker of this defect (HOUSE_RULES 44)
 
-**Status:** 🔬 OPEN — recon · **Severity:** S3 (visual) until the cause is read
+**Status:** Closed on GitHub 16 December 2026. First-person body and weapon shadows verified in the November shadow tests. [Evidence](../testcases/reports/2026-12-16_conan320.md#publication-and-player-feedback).
+
+**Previous status:** 🔬 OPEN — recon · **Severity:** S3 (visual) until the cause is read
 **Version/build:** Conan Exiles 3.0.1 build, pack `cdf8ef0` + the plan-52 post-process look · **When/context:** the owner's own play 2026-11-13 16:06 +03:00 (his frame,
 first person, the bow held), during the plan-52 check
 **Fixing:** this session — the first-person read below when the game is mine (the owner plays his check now), then the fix by the cause

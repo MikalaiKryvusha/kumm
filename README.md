@@ -72,12 +72,11 @@ kumm get 3603 --out mods      скачать главный файл
 Игра задаётся манифестом: `nexusGame` для адресов Nexus и `gameExe` для проверки,
 что папка назначения действительно установка этой игры (без ключа — Palworld).
 
-Это не заявление, а проверенный факт. 08.09.2026 к движку подключили третью игру —
-**Conan Exiles Enhanced** на Unreal Engine 5.6 — и сетевая половина заработала
-**без единой правки кода**: слаг `conanexilesenhanced` прочитался из манифеста,
-внутренний идентификатор игры движок берёт прямо со страницы Nexus. Раскатка модов
-у Конана пока неполна — ему нужен свой список загрузки и установка мода набором
-файлов; что именно дописать, разобрано в `plans/02_conan_deploy_gaps.md`.
+8 сентября 2026 года к движку подключили **Conan Exiles Enhanced**. Адрес игры
+на Nexus движок строит по значению `conanexilesenhanced` из манифеста. При установке
+он копирует файлы модов и записывает порядок загрузки пакетов в `modlist.txt`.
+Для игры 3.2.0 выпущены [Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2)
+и [лаунчер 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1).
 
 07.10.2026 подключена **Medieval Dynasty** (Unreal Engine 4.27, UE4SS и свои Lua-моды): раскатка и сверка
 прошли тем же движком, слаг `medievaldynasty` сверен с Nexus. Первая раскатка нашла в движке ошибку опознания
