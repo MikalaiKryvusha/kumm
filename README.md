@@ -4,7 +4,7 @@
 
 В [опыте на 300-м уровне героя](testcases/reports/2026-12-16_komp040_actor262.md) менеджер рассчитал личные характеристики до создания существ. Пока он работает в режиме наблюдения. [Проверка двух реестров](testcases/reports/2026-12-15_komp040_actor240.md) показала, что игра может выдать ссылку на ещё не готового обитателя. Безопасная передача остаётся в работе.
 
-Рабочая сборка Krinik Oblivion 0.4.0 проходит проверку через лаунчер в основной установленной игре. [Как сверить файлы и версию загрузчика](games/OblivionRemastered/GAME_STRUCTURE_EXTERNAL_MAP.md) · [Новая игра и сохранение](testcases/reports/2026-12-14_komp040_player125.md) · [Дополнительные ячейки](testcases/reports/2026-12-15_komp040_extra_keys.md) · [Камера и ввод имени](testcases/reports/2026-12-15_komp040_camera_editor.md) · [Время кадра](testcases/reports/2026-12-15_komp040_camera_perf.md). Публичного выпуска 0.4.0 пока нет.
+[Krinik Oblivion Mod Pack 0.4.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.0) опубликован 16 декабря 2026 года. [Лаунчер](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.4.0) · [Проверка обновления и установки](testcases/reports/2026-12-16_komp040_rc1.md) · [Планы на 0.5.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/blob/main/docs/releases/roadmap-0.5.0.ru.md).
 
 Движок для сборок модов: качает с Nexus Mods и раскатывает по папкам игры.
 На сайт ходит через настоящий Chrome по отладочному протоколу (CDP), поэтому
