@@ -755,6 +755,10 @@ tool result — and the agent system signs its author (Claude Code: "The user se
 
 ### The storefront — text a stranger reads
 
+Write short, plain text for players in README files, release notes and replies. Lead each release with what changed since the previous version, what the player can now do and any action needed after updating. Keep implementation details, test runs and the account of the work in the owner's report. In bilingual README files give both languages the same complete header, starting with the project logo. Keep the same order, dimensions, navigation and download actions. Put screenshots in the gallery. Verify each language from its own entry point on the published page.
+
+[OWNER] 16 December 2026 17:21–17:23 Minsk · verbatim in commit ad593911 · [Player-facing writing and bilingual headers](PROJECT_HISTORY.md#2026-12-16--player-facing-writing-and-bilingual-headers).
+
 The storefront (README, release notes, a release page, a landing page) differs from a working
 document in one way: it is read by someone who took no part in the work and is not obliged to know
 a single one of our words.
