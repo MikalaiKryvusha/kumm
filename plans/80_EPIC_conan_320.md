@@ -1,6 +1,6 @@
 # Move the Conan pack to 3.2.0
 
-[OWNER] 16 December 2026 10:43 Minsk. «Давай станем на паузу. Как докачается, сделаем все для адаптации сборки в 3.2.0, и выпустим сразу для неё нашу версию.» Release pack 0.9.2 and launcher 1.1.3 directly for 3.2.0 after adaptation. No 3.1.1 release. [Checks and next steps](../testcases/reports/2026-12-16_conan092.md).
+[OWNER] 16 December 2026 10:43 Minsk. «Давай станем на паузу. Как докачается, сделаем все для адаптации сборки в 3.2.0, и выпустим сразу для неё нашу версию.» [OWNER] 10:45 «Лаунчер называем 1.2.0». Release pack 0.9.2 and launcher 1.2.0 directly for 3.2.0 after adaptation. No 3.1.1 release. [Checks and next steps](../testcases/reports/2026-12-16_conan092.md).
 
 **Goal** Leave one working Conan installation on 3.2.0 with the owner's saves, plus the pristine download and build sources per house rule 25. [Request and evidence](../researches/80_conan_320.md).
 
