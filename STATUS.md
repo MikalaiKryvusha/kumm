@@ -1,6 +1,8 @@
 # KUMM — Current Status
 
-**Krinik Oblivion Mod Pack 0.4.0 is the flagship and the default for new KUMM chats.** [Decision, 16 December](PROJECT_HISTORY.md#2026-12-16--krinik-oblivion-is-the-flagship). Continue private development. Start with [the live encounter](testcases/reports/2026-12-16_komp040_actor262.md) and [the archer replay](testcases/reports/2026-12-16_komp040_actor263.md). Verify archer preparation and equipment in the game before counting it as live coverage. [Conan is parked indefinitely](games/ConanExiles/STATUS.md). [OWNER] 16 December, 19:00 Minsk. «KUMM продолжает работать над обливионом со следующего чата». [Conan #56 answered and closed](games/ConanExiles/STATUS.md). KNOWLEDGE: [EXP-0688](EXPERIENCE.md). No 0.9.3 work pending for the next chat.
+**16 December 2026, 20:18–20:19 Minsk · 0.4.0 scope frozen.** [OWNER] «Так и делаем» · «С дорожной картой и планами на 0.5.0». [Release cut](../OblivionRemastered/plans/86_EPIC_komp040.md) supersedes all earlier beta queues below. Ship completed changes only. Preserve experiments for 0.5.0, including the coupled leveling and NPC plugins. Update both GitHub READMEs, user manual and release notes following Conan 0.9.2. No publication authorized.
+
+**Krinik Oblivion Mod Pack is the flagship.** Full RU 0.4.0 RC1 `9e3e85f9a3cf` is installed on the main machine, 674 files. [Candidate evidence](testcases/reports/2026-12-16_komp040_rc1.md) · [Player notes](../OblivionRemastered/github/docs/releases/0.4.0.ru.md) · [Next version](../OblivionRemastered/plans/139_EPIC_komp050.md). [Conan remains parked](games/ConanExiles/STATUS.md). Keep the 12 December export and ac7dd6c7c5c5 private trial as immutable build inputs. The earlier handovers below refer to the trial.
 
 **16 December 2026, 01:26 Minsk · 0.4.0 autoloop handover.** [OWNER] «Продолжай делать сборку 0.4.0 к релизу» · «Работай автономно в автолупе». No deadline, no publication. Use the main installation. Game closed, current Full RU ac7dd6c7c5c5 installed. [262](testcases/reports/2026-12-16_komp040_actor262.md) prepared 25/31 members on real queries at hero 300 before the factory, with controlled draws and no property assignment. [263](testcases/reports/2026-12-16_komp040_actor263.md) adds archers, 26/31 offline only. Of the 59 reachable records 49 are supported inputs plus two separate wolf controls. Ten remain excluded. No release candidate. Keep experiments out of delivery. [Crew reload](bugs/193_komp_crew_reload.md) remains open.
 
@@ -10,7 +12,7 @@ KNOWLEDGE: [EXP-0684 through 0686](EXPERIENCE.md) · [actor research](../Oblivio
 
 **15 December, 22:04 Minsk.** [OWNER] «Игра и комп в твоем рампоряжении» · «Можешь ставить в игру твои наработки и тестировать, я это приветствую и одобряю». Continue private 0.4.0 development directly in the owner's main installation, using protected test saves, normal Play and the developer remote under rules 47–48. No public release.
 
-## Continue the private beta from the live encounter experiment
+## Previous private beta work, now background for 0.5.0
 
 **Save hazard.** In 239 FF000829 appeared on 30 distinct provisional allocations during load and then on the first new imp. Always require a qualified request and verified save identity. Do not bind a permanent UID to the first AllForms ID. The global code-test ledger includes previous scripts and the new native test sources. The C++ replay and observer were actually built and run (reports 238/239). The ledger does not infer a DLL run from desktop Play. Never waive unrelated items.
 
@@ -124,7 +126,7 @@ half runs on a fake pack — `node tools/fixture-pack.mjs` (`-ListMods`, `-Deplo
 - Check every remaining path in [132](../OblivionRemastered/plans/132_EPIC_actor_levels.md), including high levels, skills, spells, equipment, drops, true combat, death, respawn, persistence and compatibility. Use vanilla simulation only. [136](../OblivionRemastered/plans/136_encounter_level.md) and [235](testcases/reports/2026-12-15_komp040_actor235.md) document why neither simple skip is approved. Measure our own handlers and run clean A–B–A. The original frame spike has no assigned cause.
 - The private article is a static .html snapshot. Use node tools/komp-instances-reader.cjs --private-reader after editing the notebook or rebuilding the frontend. The original relative .md link was served as the RemoteLLM shell.
 
-1. Follow [the beta queue](../OblivionRemastered/plans/86_EPIC_komp040.md). Actor generation, real damage, remaining world and balance checks, final package. Revisit rings, Chameleon, camera, extra keys and the editor only for material regressions.
+1. Use the [frozen candidate](testcases/reports/2026-12-16_komp040_rc1.md) for the 0.4.0 release decision. Never publish the 12 December export. Resume [generation work](../OblivionRemastered/plans/140_epic139_phase1_birth.md) separately for 0.5.0. Repeat feature tests only after a material change or a regression.
 
 After beta, resume [plan 78](plans/78_komp_kiss.md) on the installed Full RU. [The first pass](testcases/reports/komp040_kiss78.md) used an older catalogue. Start with KrinikOblivionNPCManager.event. Compare repeated events with real phase changes and loads before moving a guard ahead of update. Then inspect KrinikOblivionManager.sync / syncMods and split the StatusEffectFix settle cost. Account for all our mods and integration changes, including the new code, record exclusions, compare accepted, rejected and repeated paths and verify frame cost under rule 7. The three earlier fixes do not close this review.
 

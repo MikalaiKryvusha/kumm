@@ -14,7 +14,7 @@ One command assembles, updates and repairs a modded game build — for any game,
 
 ## What matters now
 
-**Krinik Oblivion Mod Pack is the flagship.** Continue private 0.4.0 development in new chats from [STATUS.md](STATUS.md). [Decision of 16 December](PROJECT_HISTORY.md#2026-12-16--krinik-oblivion-is-the-flagship). Priority set on 10 December 2026. `[OWNER]` «ЭТО ПРИОРИТЕТ #1». The GitHub storefront is live.
+**Krinik Oblivion Mod Pack is the flagship.** [0.4.0 is frozen](../OblivionRemastered/plans/86_EPIC_komp040.md). All unfinished gameplay work moves to [0.5.0](../OblivionRemastered/plans/139_EPIC_komp050.md). Current installation and evidence live in [STATUS.md](STATUS.md). [Decision of 16 December](PROJECT_HISTORY.md#2026-12-16--krinik-oblivion-is-the-flagship). Priority set on 10 December 2026. `[OWNER]` «ЭТО ПРИОРИТЕТ #1». The GitHub storefront is live.
 [Epic 65](plans/65_EPIC_krinik_oblivion_mod_pack.md) builds a standalone public pack and launcher
 from the corrected Oblivion Remastered vanilla baseline, using the Conan work as a reference. There are two pack profiles and EN/RU installation choices.
 The [original baseline and catalogue plan](plans/66_epic65_phase1_baseline_and_catalog.md) documents the starting point.
