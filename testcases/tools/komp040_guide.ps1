@@ -5,6 +5,15 @@ $env:KRINIK_LAUNCHER_DRY=if($OpenPdf){'0'}else{'1'}
 $folder=New-Item -ItemType Directory -Path "$Scratch/$([guid]::NewGuid().ToString('N'))"
 $env:TEMP=$env:TMP=$env:KRINIK_LAUNCHER_STATE_DIR=$folder.FullName
 $asm=[Reflection.Assembly]::LoadFile((Resolve-Path $Launcher).Path)
+# A new PDF next to the executable can mask an outdated offline resource.
+# Check the exact bytes that ship, before opening the guide in any state.
+$guidePath=Join-Path $PSScriptRoot '../../../OblivionRemastered/github/docs/guide/Krinik_Oblivion_Mod_Pack_0.4.0_guide.pdf'
+$expectedHash=(Get-FileHash -LiteralPath $guidePath -Algorithm SHA256).Hash
+$embedded=$asm.GetManifestResourceStream('res.guide.pdf')
+if(!$embedded){throw 'Missing res.guide.pdf'}
+try {
+ if((Get-FileHash -InputStream $embedded -Algorithm SHA256).Hash -ne $expectedHash){throw 'Stale embedded guide'}
+} finally {$embedded.Dispose()}
 $flags=[Reflection.BindingFlags]'Static,Public,NonPublic'
 $obj=[Reflection.BindingFlags]'Instance,Public,NonPublic'
 $asm.GetType('Ui').GetMethod('Init',$flags).Invoke($null,@())
@@ -25,6 +34,7 @@ function Invoke-GuideControl([string]$pattern) {
 Invoke-GuideControl ' [A-Z]:[\\/].*0\.4\.0_guide\.pdf$'
 $file="$folder/Krinik_Oblivion_Mod_Pack_0.4.0_guide.pdf"
 if(!(Test-Path $file)){throw 'no pdf'}
+if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expectedHash){throw 'Wrong extracted guide'}
 if($OpenPdf){$l.Form.Dispose();return}
 $gameField.SetValue($l,$null)
 Invoke-GuideControl ' [A-Z]:[\\/].*0\.4\.0_guide\.pdf$'

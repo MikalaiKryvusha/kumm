@@ -402,6 +402,12 @@
     in the project's common sequence; the folder's `README.md` keeps the index and the list of quick wins. Screenshots the owner drops there are converted to
     WebP (`frames_<date>/`), his file names kept verbatim in the frames' `index.tsv`. `[OWNER]` 2026-12-05 13:09 · chat of 2026-12-05 (the batch of 2026-11-30, bugs 119–164).
 
+**Brand decisions and publication.** The owner approves any change of the leading README image, logo, identity or trailer before it goes public. A release order does not approve an unfinished video, its thumbnail, a link to it or a new brand image. Check the actual outgoing tree, including assets and both README languages. Keep the approved Imperial City cover in KOMP. [OWNER] 16 December 2026, 20:56–20:57 Minsk · [decision and original wording](../OblivionRemastered/plans/86_EPIC_komp040.md).
+
+**Bilingual README.** One GitHub README.md, English first and Russian second. Both languages have the complete matching header. Each language button targets an anchor *above* the approved cover. Repeat the cover, title, localized subtitle, language buttons, badges, navigation, description and download button in the same order. Check both directions on the rendered GitHub page, including clearance under its sticky bar. [OWNER] 16 December 2026, 21:00–21:03 Minsk · PROJECT_HISTORY.md, Oblivion release and presentation.
+
+**Oblivion branch exception.** [OWNER] 16 December 2026, 20:52 Minsk · PROJECT_HISTORY.md, Oblivion release and presentation. Work on 0.5.0 in branch `0.5.0` of both Oblivion repositories. Keep the released sources in public main. Push reviewed changes to the corresponding branch regularly. Keep private pack files out of the public tree.
+
 46. **Nikolai Kryvusha decides whether each mod enters either Krinik Oblivion Mod Pack profile after discussing it.** The agent researches what the mod
     does and the technical work required to integrate it, then records the decision with its source. The rule covers base, historical, new community
     and project-authored mods. The owner's additions supplement the old Krinik mod list. `[OWNER]` 2026-12-10 · verbatim in idea 28's first commit `5eefed0d`.
