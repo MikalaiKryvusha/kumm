@@ -1,5 +1,11 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-16 · Player-facing writing and bilingual headers
+
+[OWNER] 17:21–17:23 Minsk. «Они пишут не биографию твоих действий при работе над версией, а они пишут что нового приносит версия относительно прошлой версии.» · «как ты работаешь - это мне. владельцу писать. На витрину, в сообщения пользователям, в РИДМИ ГИТХАБ - мы несем простым языком понятные локаничные текста для пользоватлей.» · «сообщения уже не правь» · «а вот ридми и рилиз ноутсы можно причесать» · «и странно, что ты из РИДМИ удалил фирменное логи в самом верху» · «я люблю одинаковое оформление полноценное шапок, если ты ещё не понял по другим моим проектам».
+
+The Conan README starts each language with the Krinik logo. The panorama introduces the gallery. Release notes explain when the player gets points and how to switch categories. The earlier messages remain as sent.
+
 ## 2026-12-16 · Conan publication
 
 **16 December 2026. Conan 3.2.0 released.** [0.9.2 Latest](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) includes 1.2.0. [1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) is the recommended launcher. [Verification, replies and remaining issues](testcases/reports/2026-12-16_conan320.md#publication-and-player-feedback). No pending upload, publication or reply. PR 58 merged. Do not republish. Keep .work/conan320/user311. Game closed and restored.
