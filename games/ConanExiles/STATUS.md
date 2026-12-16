@@ -1,4 +1,26 @@
-# ConanExiles · 0.9.2 patch
+# Conan Exiles Enhanced · бессрочная пауза
+
+С 16 декабря 2026 года работы по Conan остановлены до отдельного решения Николая. [Решение владельца](../../PROJECT_HISTORY.md#2026-12-16--krinik-oblivion-is-the-flagship). В новых чатах KUMM продолжает [Krinik Oblivion Mod Pack 0.4.0](../../STATUS.md). Открытые обращения по Conan остаются в архиве задач и не запускают работу автоматически.
+
+## Состояние на 16 декабря 2026 года
+
+- Для игры 3.2.0 (CL-386452) опубликована [сборка 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2). Она отмечена как Latest. Все 83 файла сверены. В архив входит лаунчер 1.2.0. [Лаунчер 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) выпущен отдельно. Для игры 3.1.1 сохранена сборка 0.9.1.
+- [Отчёт о выпуске](../../testcases/reports/2026-12-16_conan320.md#publication-and-player-feedback). Ответы отправлены в 38 обсуждений GitHub и 5 веток Nexus. Закрыто 10 обращений, на момент проверки открыто 28. Повторять публикацию и рассылку не нужно.
+- В [публичном репозитории](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack) последняя правка README и заметок к выпускам вошла в коммит `7594465`. В приватном репозитории ConanExiles ей соответствует `9584fb6`. Тексты и манифест лежат в `_config/release/published_0_9_2/`. [Правила оформления](../../AGENT_GUIDE.md#the-storefront--text-a-stranger-reads).
+- Игра закрыта. Рабочая копия находится в `D:/Games/Conan Exiles 3.2.0`. После съёмки исходная папка Saved возвращена на место, проверено 112 файлов установки. Сохранить резервную копию данных 3.1.1 в `KUMM/.work/conan320/user311` (38 файлов). Загрузчик завершился, наблюдатель остановлен.
+
+## Если Николай возобновит работу
+
+- Проверить новые сведения о [вылете DirectX 12](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues/56) и [пустых лагерях](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues/54). Причины не установлены.
+- [Ironlight](../../bugs/194_conan_ironlight_schedule.md). Выбор занятия сохранялся при повторном открытии расписания. Поведение после загрузки населённого поселения остаётся непроверенным.
+- Пересмотреть кадр `art/screenshots/jump_shot.jpg` в галерее. Поза героя и направление стрелы плохо передают выстрел. По одному кадру нельзя установить дефект анимации.
+- [Переход на загрузку по файлам](../../plans/57_EPIC_conan_launcher_self_sufficient.md#launcher-121). Перед отказом от полного ZIP согласовать упаковку, проверку выпуска и инструкции. Срок и номер следующего выпуска не назначены.
+
+## Архив прежних задач
+
+Все указания ниже относятся к прошлым этапам и утратили силу.
+
+### План до перехода на 3.2.0
 
 [OWNER] 16 December 2026, 09:43–09:53 Minsk. Temporary focus for this chat only. Prioritize player reports, then high-impact low-cost fixes, independent review, README, separate GitHub releases for pack 0.9.2 and launcher 1.1.3, replies and closure of open issues. Keep game 3.1.1. The 38 open items include 34 from the maintainer and 4 from players. Two Nexus users reported the progression problem among 23 posts. [Tracker](../../bugs/GITHUB_ISSUES.md).
 

@@ -14,31 +14,20 @@ One command assembles, updates and repairs a modded game build — for any game,
 
 ## What matters now
 
-**Krinik Oblivion Mod Pack is priority #1 as of 2026-12-10 16:01 +03:00.** `[OWNER]` «ЭТО ПРИОРИТЕТ #1». The GitHub storefront is live.
+**Krinik Oblivion Mod Pack is the flagship.** Continue private 0.4.0 development in new chats from [STATUS.md](STATUS.md). [Decision of 16 December](PROJECT_HISTORY.md#2026-12-16--krinik-oblivion-is-the-flagship). Priority set on 10 December 2026. `[OWNER]` «ЭТО ПРИОРИТЕТ #1». The GitHub storefront is live.
 [Epic 65](plans/65_EPIC_krinik_oblivion_mod_pack.md) builds a standalone public pack and launcher
 from the corrected Oblivion Remastered vanilla baseline, using the Conan work as a reference. There are two pack profiles and EN/RU installation choices.
-The [next phase](plans/66_epic65_phase1_baseline_and_catalog.md) reconstructs the baseline, catalogs the old pack and the new candidates, and checks delivery.
+The [original baseline and catalogue plan](plans/66_epic65_phase1_baseline_and_catalog.md) documents the starting point.
 Nikolai decides on each mod after discussion under [house rule 46](HOUSE_RULES.md).
 
-**KOMP delivery order.** Nikolai set the following four milestones on 2026-12-10 at 22:45–22:46 +03:00. Start with the launcher. [KOMP epic and acceptance criteria](plans/65_EPIC_krinik_oblivion_mod_pack.md#first-official-delivery).
+**Original 0.1.0 milestones (historical).** Nikolai set the following four milestones on 2026-12-10 at 22:45–22:46 +03:00. [KOMP epic and acceptance criteria](plans/65_EPIC_krinik_oblivion_mod_pack.md#first-official-delivery).
 
 1. Finish the [standalone Windows launcher](plans/69_EPIC_komp_launcher.md) to the standard of the Conan launcher. The player can find the game, obtain the compatible release, install it, follow progress, update the launcher and pack, recover and uninstall.
 2. Deliver Fixed Vanilla through the launcher. Verify a clean installation, a playable session, saving, reloading and removal on the supported game.
 3. Offer and verify both Russian and English installations on Fixed Vanilla. The pack language covers game text, dialogue audio and the installed mods. Prepare Russian mod translations and verify localized mod text, menus, subtitles and spoken dialogue, including switching back to English.
 4. Assemble Full KOMP 0.1.0 from the actual modded installation as it stood on 10 December 2026. Verify both Russian and English installation paths. Nikolai selected this state as the release target on 11 December. [Operational plan](plans/74_epic65_full_010_december10.md).
 
-**The Conan 3.0.1 build line, started as the main focus on 2026-10-26.** `[OWNER]` «все игры пока не в приоритере, мы работаем дат
-сборкой конана» · «она 1_ должна работать стабильно 2_ моды не должны конфликтовать, должны быть рабочими 3_ не должно быть явных просадок
-производительности из-за модов» · 2026-10-26. Acceptance criteria: (1) a long run with no crashes and no new errors in the log; (2) not one
-table row where a mod silently loses its change without the owner's decision, and every mod's in-game function checked; (3) the build vs.
-the game without paks — the difference stays within fly-through noise over A-B-A-B pairs, our Lua mods no more than 1 ms in the worst frame (Svarog's rule below).
-The build is our turnkey product, and we edit other authors' mods in it directly: `[OWNER]` «это наш труд, кастомная сборка, починенная, адаптированная» · «продукт
-под ключ» · «поэтому правим всё, что хотим» · «качественно и грамматно» · «как разведка Сворога учит - там мы сразу делали много неправильных
-подходов, а потом научились ПРАВИЛЬНО» · 2026-10-26. How — `HOUSE_RULES.md` §1 "Other authors' mod interfaces are fixed natively" and
-`researches/svarog-native-mod-architecture/`.
-
-**0.9.1 ships as its final release, then the build's work moves to 1.0.0; 0.9.1 gets no later update.** `[OWNER]` 2026-11-23 13:47 · 13:48 · chronicle
-entry of that moment (the planned RC5 became the final 0.9.1). `[AI]` The consequence: a defect found in 0.9.1 after its release is fixed in 1.0.0.
+[Conan Exiles](games/ConanExiles/STATUS.md) is parked indefinitely. Its earlier roadmap is [historical](PROJECT_HISTORY.md#2026-12-16--krinik-oblivion-is-the-flagship).
 
 **Svarog's Dream — the main focus from 2026-10-09 to 2026-10-26.** `[OWNER]` «забей на Medieval Dynasty. Ты разве не видишь, что мы работаем дальше над
 Сварогом, и я тебя по нему прошу делать и на нем сфокусироваться» · 2026-10-09 ≈13:25. Backlog — `plans/18_svarog_backlog_checklist.md`.

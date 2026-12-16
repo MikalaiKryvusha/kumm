@@ -1,5 +1,26 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-16 · Krinik Oblivion is the flagship
+
+[OWNER] 16 December 2026, 17:35 Minsk. «Запиши отдельно где-то статус по конану, на этом работы паркуются по конану на неопределенный срок, а в новых чатах KUMM продолжает работать над флагман проектом - сборкой Krinik Oblivion»
+
+The following handoff and earlier roadmap are superseded. The pack reached 0.9.2. [Parked state](games/ConanExiles/STATUS.md).
+
+**16 December 2026.** [Conan 0.9.2 and launchers 1.2.0/1.2.1 shipped](testcases/reports/2026-12-16_conan320.md#publication-and-player-feedback). Keep .work/conan320/user311. **Next Conan session.** Check [new reports](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues) and any follow-up on the crash and empty camps. Recheck Ironlight persistence on a populated test save. [Plan 57](plans/57_EPIC_conan_launcher_self_sufficient.md#launcher-121) covers future file-only distribution. Change the packager, guide and publication checks together before dropping ZIP volumes. KNOWLEDGE: [EXP-0687](EXPERIENCE.md), [owner decisions](plans/80_EPIC_conan_320.md#published-16-december-2026). Oblivion work below remains parked.
+
+**The Conan 3.0.1 build line, started as the main focus on 2026-10-26.** `[OWNER]` «все игры пока не в приоритере, мы работаем дат
+сборкой конана» · «она 1_ должна работать стабильно 2_ моды не должны конфликтовать, должны быть рабочими 3_ не должно быть явных просадок
+производительности из-за модов» · 2026-10-26. Acceptance criteria: (1) a long run with no crashes and no new errors in the log; (2) not one
+table row where a mod silently loses its change without the owner's decision, and every mod's in-game function checked; (3) the build vs.
+the game without paks — the difference stays within fly-through noise over A-B-A-B pairs, our Lua mods no more than 1 ms in the worst frame (Svarog's rule below).
+The build is our turnkey product, and we edit other authors' mods in it directly: `[OWNER]` «это наш труд, кастомная сборка, починенная, адаптированная» · «продукт
+под ключ» · «поэтому правим всё, что хотим» · «качественно и грамматно» · «как разведка Сворога учит - там мы сразу делали много неправильных
+подходов, а потом научились ПРАВИЛЬНО» · 2026-10-26. How — `HOUSE_RULES.md` §1 "Other authors' mod interfaces are fixed natively" and
+`researches/svarog-native-mod-architecture/`.
+
+**0.9.1 ships as its final release, then the build's work moves to 1.0.0; 0.9.1 gets no later update.** `[OWNER]` 2026-11-23 13:47 · 13:48 · chronicle
+entry of that moment (the planned RC5 became the final 0.9.1). `[AI]` The consequence: a defect found in 0.9.1 after its release is fixed in 1.0.0.
+
 ## 2026-12-16 · Player-facing writing and bilingual headers
 
 [OWNER] 17:21–17:23 Minsk. «Они пишут не биографию твоих действий при работе над версией, а они пишут что нового приносит версия относительно прошлой версии.» · «как ты работаешь - это мне. владельцу писать. На витрину, в сообщения пользователям, в РИДМИ ГИТХАБ - мы несем простым языком понятные локаничные текста для пользоватлей.» · «сообщения уже не правь» · «а вот ридми и рилиз ноутсы можно причесать» · «и странно, что ты из РИДМИ удалил фирменное логи в самом верху» · «я люблю одинаковое оформление полноценное шапок, если ты ещё не понял по другим моим проектам».
