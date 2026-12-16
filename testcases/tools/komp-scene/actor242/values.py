@@ -35,11 +35,11 @@ class Reader(Personal):
         for offset,fmt,fields in [(0x100,"<8B",values[:8]),(0xF0,"<H",values[8:9]),
                                   (0x54,"<HH",values[9:11]),(0x1E9,"<3B",values[11:14]),
                                   (0x1B0,"<H",values[14:])]:
-            self.vm.mem_write(B+offset,struct.pack(fmt,*fields))
+            self.vm.mem_write(self.template+offset,struct.pack(fmt,*fields))
         return True
 
     def values(self):
-        return [self.call(GET,B,i) for i in [*range(11),*range(12,33)]]+[self.call(ATTACK,B+0x1A8)]
+        return [self.call(GET,self.template,i) for i in [*range(11),*range(12,33)]]+[self.call(ATTACK,self.template+0x1A8)]
 
     def read(self,obj,species,level):
         super().read(obj,species,level)

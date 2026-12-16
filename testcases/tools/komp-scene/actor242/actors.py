@@ -17,6 +17,9 @@ KIND = {CREATURE:0x33, CHARACTER:0x32}
 
 
 class Actors(Numbers):
+    # Active constructor input in the isolated VM. The default tests use one slot.
+    actor, template, form_key = A, B, KEY
+
     def __init__(self, image, defer):
         super().__init__(image)
         self.defer = defer
@@ -54,7 +57,7 @@ class Actors(Numbers):
         return int.from_bytes(self.vm.mem_read(address,8),"little")
 
     def snapshot(self):
-        return self.number(A+16), self.number(A+8) & 255, self.pointer(A+0x50)
+        return self.number(self.actor+16), self.number(self.actor+8) & 255, self.pointer(self.actor+0x50)
 
     def invalid(self, vm, access, addr, size, value, data):
         print("unmapped",hex(addr),"at",hex(vm.reg_read(UC_X86_REG_RIP)))
@@ -77,15 +80,15 @@ class Actors(Numbers):
             vm.reg_write(UC_X86_REG_RAX,self.heap)
             self.heap += (arg+15) & ~15
         elif pc == ZERO:
-            require(second==0 and A <= arg < A+0x338 and 0 < third <= A+0x338-arg,"clear")
-            if arg==A+0x50:
+            require(second==0 and self.actor <= arg < self.actor+0x338 and 0 < third <= self.actor+0x338-arg,"clear")
+            if arg==self.actor+0x50:
                 self.first_clear.append((caller,third,self.pointer(arg)))
             vm.mem_write(arg,bytes(third))
             vm.reg_write(UC_X86_REG_RAX,arg)
         else:
             if not self.defer:
                 return
-            require(not self.deferred and (caller,arg,second,third)==(0x6610262,FORMS,KEY,A),
+            require(not self.deferred and (caller,arg,second,third)==(0x6610262,FORMS,self.form_key,self.actor),
                     "unrelated insertion")
             self.deferred.append((second,third))
         vm.reg_write(UC_X86_REG_RSP,rsp+8)

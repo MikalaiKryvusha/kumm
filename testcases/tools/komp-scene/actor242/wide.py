@@ -53,8 +53,8 @@ class Wide(Reader):
     def finish_reference(self):
         vm=self.vm
         vm.emu_start(AFTER_CLEAR,ACTOR_RETURN,count=1500)
-        require(vm.reg_read(UC_X86_REG_RIP)==ACTOR_RETURN and self.pointer(A+0x138) and
-                self.pointer(A+0x50)==B and not self.live and not self.pointer(LOW),"private state")
+        require(vm.reg_read(UC_X86_REG_RIP)==ACTOR_RETURN and self.pointer(self.actor+0x138) and
+                self.pointer(self.actor+0x50)==self.template and not self.live and not self.pointer(LOW),"private state")
         registers=vm.context_save()
         scratch=0x1A008
         for key,amount in self.changes:
@@ -62,7 +62,7 @@ class Wide(Reader):
                 raise InterruptedError("unavailable modifier")
             vm.mem_write(scratch,struct.pack("<Q",STOP))
             vm.reg_write(UC_X86_REG_RSP,scratch)
-            vm.reg_write(UC_X86_REG_RCX,A+0x200)
+            vm.reg_write(UC_X86_REG_RCX,self.actor+0x200)
             vm.reg_write(UC_X86_REG_RDX,key)
             vm.reg_write(UC_X86_REG_XMM2,int.from_bytes(struct.pack("<f",amount),"little"))
             vm.emu_start(SET,STOP,count=1500)

@@ -26,6 +26,7 @@ EXPECTED = [(0x6E912,9),(0x6E912,37),(0x84B1A,40)] + [
 def receive(image, stream):
     entries = {}
     seen = []
+    inputs = []
     restored = 0
     for line in stream.stdout:
         action,*fields=line.split()
@@ -42,6 +43,7 @@ def receive(image, stream):
             require(len(encoded)==16+2*encoded[15],"shape")
             plan=encoded[:15],list(zip(encoded[16::2],encoded[17::2],strict=True))
             require(plan==representation(values),"narrowed value")
+            inputs.append((species,flags,level,values,plan))
             guest=Wide(image,BASES.keys(),values,native=plan)
             require(guest.construct(CREATURE,species,flags,level),"construct")
             guest.handoff(CREATURE,species,level)
@@ -65,6 +67,21 @@ def receive(image, stream):
     require(stream.wait(timeout=10)==0 and len(entries)==len(EXPECTED) and restored==3,"handoff")
     require(seen[:2]==[(9,84),(37,308)],"wolf health")
     print("PASS isolated native reads (level,health)",seen,"lost reply recovered once")
+    return inputs
+
+
+def run(image):
+    with subprocess.Popen([str(ROOT/".work/komp112/actor265/handoff.exe"),"--readers"],
+                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
+        deadline=Timer(30,proc.kill)
+        deadline.start()
+        try:
+            return receive(image,proc)
+        finally:
+            deadline.cancel()
+            deadline.join()
+            if proc.poll() is None:
+                proc.kill()
 
 
 if __name__=="__main__":
@@ -72,14 +89,4 @@ if __name__=="__main__":
         require(file_digest(f,"sha256").hexdigest()==DIGEST,"wrong executable")
     with pefile.PE(str(EXE),fast_load=True) as image:
         verify_layout(image)
-        with subprocess.Popen([str(ROOT/".work/komp112/actor265/handoff.exe"),"--readers"],
-                              stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
-            deadline=Timer(30,proc.kill)
-            deadline.start()
-            try:
-                receive(image,proc)
-            finally:
-                deadline.cancel()
-                deadline.join()
-                if proc.poll() is None:
-                    proc.kill()
+        run(image)

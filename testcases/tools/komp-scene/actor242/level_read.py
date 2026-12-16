@@ -37,41 +37,42 @@ class Personal(Actors):
             return False
         # The isolated base has only the identity and level fields. No shared base.
         vm = self.vm
-        vm.mem_write(B+16,struct.pack("<I",species))
-        vm.mem_write(B+0x50,struct.pack("<I",flags))
-        vm.mem_write(B+0x5A,struct.pack("<h",level))
+        vm.mem_write(self.template+16,struct.pack("<I",species))
+        vm.mem_write(self.template+0x50,struct.pack("<I",flags))
+        vm.mem_write(self.template+0x5A,struct.pack("<h",level))
         self.starts += 1
         previous_nodes = self.live.copy()
-        require(not self.lookup(),"occupied ID")
+        require(not self.lookup(self.form_key),"occupied ID")
         vm.mem_write(STACK,struct.pack("<Q",STOP))
         vm.reg_write(UC_X86_REG_RSP,STACK)
-        vm.reg_write(UC_X86_REG_RCX,A)
+        vm.reg_write(UC_X86_REG_RCX,self.actor)
         vm.reg_write(UC_X86_REG_RDX,0)
         vm.emu_start(OVERLOAD[ctor],AFTER_CLEAR,count=1500)
         require(vm.reg_read(UC_X86_REG_RIP)==AFTER_CLEAR and
-                self.first_clear==[(AFTER_CLEAR,32,0)] and self.snapshot()==(KEY,0x31,0)
-                and self.deferred==[(KEY,A)] and previous_nodes==self.live and not self.head,"before assignment")
+                self.first_clear==[(AFTER_CLEAR,32,0)] and self.snapshot()==(self.form_key,0x31,0)
+                and self.deferred==[(self.form_key,self.actor)] and previous_nodes==self.live and not self.head,"before assignment")
         # Save the suspended constructor and use a disjoint test stack to run
         # the engine setter. The guest continues with its original registers.
         registers = vm.context_save()
         scratch = 0x1A008
         vm.mem_write(scratch,struct.pack("<Q",STOP))
         vm.reg_write(UC_X86_REG_RSP,scratch)
-        vm.reg_write(UC_X86_REG_RCX,A)
-        vm.reg_write(UC_X86_REG_RDX,B)
+        vm.reg_write(UC_X86_REG_RCX,self.actor)
+        vm.reg_write(UC_X86_REG_RDX,self.template)
         vm.emu_start(SET_BASE,STOP,count=10)
-        require(vm.reg_read(UC_X86_REG_RIP)==STOP and self.pointer(A+0x50)==B,"setter")
+        require(vm.reg_read(UC_X86_REG_RIP)==STOP and self.pointer(self.actor+0x50)==self.template,"setter")
         vm.context_restore(registers)
         self.finish_reference()
         require(vm.reg_read(UC_X86_REG_RIP)==STOP and vm.reg_read(UC_X86_REG_RSP)==STACK+8 and
-                vm.reg_read(UC_X86_REG_RAX)==A and self.snapshot()==(KEY,KIND[ctor],B),"return")
+                vm.reg_read(UC_X86_REG_RAX)==self.actor and self.snapshot()==(self.form_key,KIND[ctor],self.template),"return")
         return True
 
     def finish_reference(self):
         self.vm.emu_start(AFTER_CLEAR,STOP,count=1500)
 
     def read(self, obj, species, level):
-        require(obj==A and self.number(self.pointer(obj+0x50)+16)==species,"wrong base")
+        require(obj==self.actor and self.pointer(obj+0x50)==self.template and
+                self.number(self.template+16)==species,"wrong base")
         require(self.call(GET_LEVEL,obj)==level,"native level")
 
     def handoff(self, ctor, species, level, *, interrupt=False):
