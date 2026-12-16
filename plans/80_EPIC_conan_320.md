@@ -8,3 +8,9 @@
 2. Compare overridden assets and underlying game CL. Check mod loaders, launcher's offline and online matching, conflicts and settings. Reject a mixed build or incompatible candidate.
 3. Deploy on a separate copy. Verify every intended mod, menu version, load, movement, feats, level-up, schedules, exit and reload. Record frame timing and errors. Keep the working 3.1.1 until this passes.
 4. Switch the working target. Verify save migration and personal files before retiring only the superseded working installation. Keep one public release per intended game CL available to existing users. No release without matching feed and files.
+
+## Release run, 16 December
+
+[OWNER] 11:52–11:53 Minsk. Replace the old working copy, preserve the download, check the mod list and logs, start a new single-player game, run for a minute and benchmark FPS. Publish both releases and notes, update README, reply to and close open GitHub issues, respond on Nexus. 12:05 «Возможность работы старого сейва - будет хорошим бонусом». Old save compatibility is optional. Retain the data and prioritize new-game quality. 12:17 Skip cinematics during agent tests.
+
+[OWNER] 12:41 Minsk. Publish in the next chat. [Handoff and verification](../testcases/reports/2026-12-16_conan320.md#handoff-for-the-release-chat).

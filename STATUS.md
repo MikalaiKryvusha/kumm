@@ -1,5 +1,7 @@
 # KUMM — Current Status
 
+**16 December 2026, 12:41 Minsk. Next chat: release Conan pack 0.9.2 and launcher 1.2.0 for 3.2.0 CL-386452.** [Owner decision, test results, draft inventory and exact next steps](testcases/reports/2026-12-16_conan320.md#handoff-for-the-release-chat) · [Plan](plans/80_EPIC_conan_320.md). Start with `.work/conan320/finalship.log` and `%LOCALAPPDATA%/KUMM/conan320_final/release`. Never publish the rejected conan320_release set. GitHub PR 58 requires review. Both releases are drafts. No public replies sent. KNOWLEDGE: 47.3 → 58.6 → 61.9 FPS across three flights, with no causal attribution. Game closed and 112/112 verified after restoring mods. Oblivion work below remains parked.
+
 **16 December 2026, 01:26 Minsk · 0.4.0 autoloop handover.** [OWNER] «Продолжай делать сборку 0.4.0 к релизу» · «Работай автономно в автолупе». No deadline, no publication. Use the main installation. Game closed, current Full RU ac7dd6c7c5c5 installed. [262](testcases/reports/2026-12-16_komp040_actor262.md) prepared 25/31 members on real queries at hero 300 before the factory, with controlled draws and no property assignment. [263](testcases/reports/2026-12-16_komp040_actor263.md) adds archers, 26/31 offline only. Of the 59 reachable records 49 are supported inputs plus two separate wolf controls. Ten remain excluded. No release candidate. Keep experiments out of delivery. [Crew reload](bugs/193_komp_crew_reload.md) remains open.
 
 **[OWNER] 16 December, 01:16–01:23.** [Four fifths](../OblivionRemastered/plans/132_EPIC_actor_levels.md#как-должна-ощущаться-встреча). Derive 80/20 directly from the notation, never estimate it from small encounters. «И это число 80 мы привяжем к нашему одному слайдеру сложности» · «Потом». Defer that task. Keep divisor 80 and existing difficulty settings. [264](testcases/reports/2026-12-16_komp040_actor264.md) checks code conformance only.
@@ -63,8 +65,6 @@ KNOWLEDGE: [EXP-0684 through 0686](EXPERIENCE.md) · [actor research](../Oblivio
 ---
 
 ## Where we are now
-
-[OWNER] 2026-12-12 22:42 Minsk. **Krinik Oblivion Mod Pack is the sole active game.** All other games are paused. Resume only on Nikolai's direction. <!-- attribution-ok: 2026-12-12 22:42 instruction recorded in handover 70a1c81a -->
 
 [ConanExiles](games/ConanExiles/STATUS.md) · [SvarogsDream](games/SvarogsDream/STATUS.md) · [Palworld](games/Palworld/STATUS.md) · [GTASanAndreas](games/GTASanAndreas/STATUS.md) · [MedievalDynasty](games/MedievalDynasty/STATUS.md) · [Mafia2](games/Mafia2/STATUS.md) · [Cyberpunk2077](games/Cyberpunk2077/STATUS.md) · [DungeonSiege2](games/DungeonSiege2/STATUS.md) · [FarCry3](games/FarCry3/STATUS.md) · [Vivisector](games/Vivisector/STATUS.md)
 
