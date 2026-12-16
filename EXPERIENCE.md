@@ -94,6 +94,17 @@
 
 ## Entries
 
+### EXP-0688 · 2026-12-16 · ✅ · #conan #pause #ui #testing
+class: verified-on-the-easy-case
+**Context:** On 3.2.0 the old panel could retain the accessory button. A full pause could also leave a visible portrait widget black.
+**Tried / did:** Compared real Tab, E, Q, click and Escape with the widget tree, progression state, world clock and captured frames.
+**Result:** Matching the button to the visible panel ruled out stale instances. Only the image revealed missing portrait rendering. [Evidence](testcases/reports/2026-12-16_conan_native_pause.md).
+**Lesson:** Check the active panel, rendered contents and actual action together on the target game version.
+**Repro:** Open inventory via Tab. Run `lua return dofile('D:/work/ai_sandbox/ConanExiles/_config/hub_state.lua')` through the development remote, inspect a frame, then compare after E and Q.
+**Trigger:** Verifying a menu after respawn, version change, or a pause change.
+**Not for:** Evidence of an actual crash cause.
+mechanized: ConanExiles/_config/hub_state.lua checks the matching visible panel. Visual comparison remains in testcases/TC_conan_hub_pause.md.
+
 ### EXP-0687 · 2026-12-16 · ❌→✅ · #conan #release #upload
 class: github-draft-transfer-ambiguity
 **Context:** Large draft transfers ended with a client disconnect.

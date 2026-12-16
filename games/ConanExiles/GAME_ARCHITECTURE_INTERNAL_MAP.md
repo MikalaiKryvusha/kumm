@@ -743,6 +743,8 @@ climb montage; it does not tell a draw from a release tail.
 Опыт: `BP_ProgressionSystem` — `ExperiencePoints` (весь), `LevelStart`, `LevelEnd`; HUD Hosav показывает весь / `LevelEnd` (остаток), окно
 персонажа (`W_PaperdollPanel`) — родной шаблон `ST_UI_GeneralText` / `Level_ExpandedDetails` «({Percentage}% {CurrentXp}/{MaxXp})», значения внутри
 уровня, формируются кодом (2026-10-28).
+
+16 December 2026, 3.2.0. [Respawn checks](../../testcases/reports/2026-12-16_conan56.md). The developer remote runs `lua return dofile('D:/work/ai_sandbox/ConanExiles/_config/hub_state.lua')`. On Equipment require portraits=1 and accessories=1. The button belongs to the visible portrait's W_PaperdollPanel widget tree. An older panel can retain a locally visible button while hidden. A click must produce wardrobe=1. For a level boundary use the live progression component's SignalGiveXPGeneric with the difference to LevelEnd minus one, then let gameplay cross the threshold. Compare ExperiencePoints and AttributePointsUndistributed with the screen.
 Lua-моды UE4SS ждут только отложенными действиями игрового потока (`ExecuteInGameThreadWithDelay`): рабочий поток задержек роняет игру (баг 66).
 Arrow damage path (remote diagnostics 2026-11-07 22:3x, bug 85 K14): a hit on a CREATURE runs on the target's `BP_CollisionComponent_C`: `TakeProjectileDamage` →
 `ApplyDamageAll(DamageStructure, Combo, AttackBlocked, DamagedActor, HitFromDirection, HitInfo, EventInstigator, DamageCauser, DamageMultiplier)` →
