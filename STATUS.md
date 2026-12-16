@@ -1,6 +1,6 @@
 # KUMM — Current Status
 
-**17 December 2026 · Handover.** [Standalone HTML](../OblivionRemastered/releases/0.5.0/comparison/water/run274/KOMP-water.html) copied to Desktop/KOMP-water-274.html with identical SHA-256. Chrome offline passed 36 gallery views, 15 bridge details, 36 timing rows, split and zoom. Rebuild and check from KUMM with Python scripts pack.py and checkpack.py all in .work/komp112/water274. Water work closed. Continue the existing 0.5.0 NPC queue. Inherited tracker entries remain separate, check their linked reports before retesting. Local main already ahead by 109 commits before handover. No bulk push.
+**17 December 2026 · Handover.** [Standalone HTML](../OblivionRemastered/releases/0.5.0/comparison/water/run274/KOMP-water.html) opened in Chrome from the project directory. Desktop duplicate removed. [OWNER] Keep deliverables in the project folders. Do not copy to the desktop unless requested. Chrome offline passed 36 gallery views, 15 bridge details, 36 timing rows, split and zoom. Rebuild and check from KUMM with Python scripts pack.py and checkpack.py all in .work/komp112/water274. Water work closed. Continue the existing 0.5.0 NPC queue. Inherited tracker entries remain separate, check their linked reports before retesting. Local main already ahead by 109 commits before handover. No bulk push.
 
 KNOWLEDGE: Run 274 below records why increasing distance alone cannot restore the tested reflections and why health alone misses visible combat overlays.
 
