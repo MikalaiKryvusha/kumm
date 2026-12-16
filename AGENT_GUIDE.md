@@ -606,6 +606,10 @@ over time; each command, stand and device gets its row in the house-rules file �
 
 ## Git workflow
 
+For repositories we own, push reviewed work directly to `main`. Do not open a pull request to ourselves. Use the existing administrator bypass for a required review on our own work. Keep history fast-forward and leave the repository rules in place.
+
+[OWNER] 16 December 2026 15:15 Minsk · [Direct push decision](plans/80_EPIC_conan_320.md#release-run-16-december).
+
 Work ONLY in `main` — no feature branches. Commit incrementally and often; to undo, use git history
 (`git revert`, `git checkout <hash> -- <file>`), not branches. Push to `origin`
 (`https://github.com/MikalaiKryvusha/kumm.git`).
