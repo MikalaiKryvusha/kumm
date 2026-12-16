@@ -246,3 +246,7 @@ shared; the copies of old files show the row «Скопировано».
 папку игры»; install has no «Отменить» (a half-installed game), download and update do; «Отменить» keeps the downloaded parts; the progress bar sits in the
 column above the bottom button, the gold face of «Играть» as its fill, percentages in its middle; numbers in Cambria (lining figures, as the version lines);
 the mockup's numbers (6,8 ГБ, 18,4 МБ/с) are examples, not measurements; the built sheet and frames are not committed (`kuips shoot` + `build` rebuild them).
+
+## Launcher 1.2.1
+
+[Owner decision and release order](80_EPIC_conan_320.md). The 1.2.0 launcher already understands format 1 without volumes. Keep it in the 0.9.2 archive. Publish the compatible 1.2.1 launcher separately. For future releases a complete manifest with all named assets must be sufficient for a first install, a repair and an update. Preserve installation from older archives. Reject an incomplete release before touching installed files, identify what is missing and give the player a way to retry. Check interrupted downloads, previous file reuse, split assets, small-file groups and both game CLs. Verify the release tool against a missing or mismatched asset and recheck all published bytes. No change to game runtime or frame cost.

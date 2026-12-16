@@ -14,3 +14,9 @@
 [OWNER] 11:52–11:53 Minsk. Replace the old working copy, preserve the download, check the mod list and logs, start a new single-player game, run for a minute and benchmark FPS. Publish both releases and notes, update README, reply to and close open GitHub issues, respond on Nexus. 12:05 «Возможность работы старого сейва - будет хорошим бонусом». Old save compatibility is optional. Retain the data and prioritize new-game quality. 12:17 Skip cinematics during agent tests.
 
 [OWNER] 12:41 Minsk. Publish in the next chat. [Handoff and verification](../testcases/reports/2026-12-16_conan320.md#handoff-for-the-release-chat).
+
+[OWNER] 12:59 Minsk. «работай автономно, выпускаем сборку». Publish the checked 0.9.2 and 1.2.0 drafts for 3.2.0 and complete the release follow-up. Leave the protected main branch for independent approval.
+
+[OWNER] 14:03–14:05 Minsk. The PC froze and was restarted. VPN interruptions sometimes occur. A connection closed during upload. No cause established. Check the inventory of the draft, including incomplete assets, before resuming.
+
+[OWNER] 14:11 Minsk. «сначала выпустим 1.2.0, который по старой схеме одновляется, и 0.9.2 будет еще на старой схеме» · «а потом выпустим сразу в догонку 1.2.1 лаунчер, который уже сможет на будущее умень новую схему обновлений, как в обливионе». Keep all seven volumes and per-file assets with 0.9.2, including its 1.2.0 launcher. Publish 1.2.1 separately afterwards for future file-only releases. Retain the current game and pack targets. [Transition and verification](57_EPIC_conan_launcher_self_sufficient.md#launcher-121).
