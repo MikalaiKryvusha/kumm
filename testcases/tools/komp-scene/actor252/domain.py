@@ -20,7 +20,7 @@ def read():
     return records,bad,originals
 
 
-def graph(records,bad,points=POINTS):
+def graph(records,bad,points=POINTS,*,expected=PIN,without_flags=frozenset()):
     pairs = [(int(a,16),int(b,16)) for a,b,*_ in (line.split() for line in points.splitlines())]
     require(pairs and len(dict(pairs))==len(pairs) and all(a and b for a,b in pairs),"point identity")
     lists = {}
@@ -39,7 +39,10 @@ def graph(records,bad,points=POINTS):
         targets=set()
         ordered=[]
         for field in (b"LVLD",b"LVLF"):
-            require([len(v) for k,v in rows if k==field]==[1],"missing selection rule")
+            # Some stock lists omit LVLF. Preserve absence in the signed
+            # graph; TES remains the only interpreter of selection flags.
+            shape=[] if field==b"LVLF" and fid in without_flags else [1]
+            require([len(v) for k,v in rows if k==field]==shape,"missing selection rule")
         for key,value in rows:
             if key==b"EDID":
                 continue
@@ -66,7 +69,7 @@ def graph(records,bad,points=POINTS):
     for fid in sorted(lists):
         for key,value in lists[fid]:
             h.update(pack("<I",fid)+key+pack("<I",len(value))+value)
-    require(h.hexdigest()==PIN,"source inventory")
+    require(without_flags<=lists.keys() and h.hexdigest()==expected,"source inventory")
     return dict(pairs),roots,lists
 
 

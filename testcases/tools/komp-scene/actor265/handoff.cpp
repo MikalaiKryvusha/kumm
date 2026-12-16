@@ -23,8 +23,10 @@ void operator delete(void* p,std::size_t) noexcept { std::free(p); }
 
 using namespace komp;
 using namespace komp::birth;
+#ifndef KOMP_RELEASE_BASE
 struct Capture { UID campaign; FormID point, source; Roster members; };
 #include "captures.inc"
+#endif
 
 namespace {
 constexpr FormID wolf=0x6E912, archer=0x84B1A;
@@ -202,6 +204,42 @@ void allocationFailures() {
     std::cout<<"3 interrupted preparations and receipt allocation recovered OK\n";
 }
 
+#ifdef KOMP_RELEASE_BASE
+void playback() {
+    std::cout<<"profile source "<<sourceSignature<<'\n';
+    // Enumerate each compiled role, never replay a roster from another build.
+    const auto& profiles=compiledProfiles().profiles;
+    check(profiles.size()==47 && !profiles.contains(0x343AA),"unexpected profiles");
+    unsigned tested=0;
+    for (unsigned level : {1u,40u,255u,256u,300u,372u}) {
+        Inputs in;
+        in.hero=level;
+        Stand f;
+        BirthHandoff h(50,5,f);
+        for (const auto& pair:profiles) {
+            const auto id=pair.first;
+            const Ticket t{50,id,id,1,Origin::direct,true};
+            auto b=h.prepare(t,Event::request,in,in);
+            check(b.status==Status::ready && b.value->size()==1,"missing body");
+            auto& m=b.value->front();
+            check(m.life.species==id && m.parent==level && m.life.level==
+                  (level*m.life.face+79u)/80u,"wrong source");
+            check(h.deliver(t,0).status==Status::ready && h.complete(t) &&
+                  h.prepare(t,Event::consume,in,in).value==b.value,"release delivery");
+            ++tested;
+        }
+        check(f.creates==47 && !f.lookups && in.reads==47 && !in.selections,"extra reads");
+    }
+    Stand f;
+    Inputs in;
+    BirthHandoff h(50,5,f);
+    in.roster={{0x1E649,1},{0x343AA,1}};
+    const auto rejected=h.prepare(ticket,Event::request,in,in);
+    check(rejected.status==Status::invalid && !rejected.value &&
+          h.deliver(ticket,0).status==Status::stale && !f.creates && !f.lookups,"unsupported lich");
+    std::cout<<tested<<" inputs, mixed group refused before delivery\n";
+}
+#else
 void playback() {
     using Clock=std::chrono::steady_clock;
     unsigned count=0;
@@ -240,6 +278,7 @@ void playback() {
     }
     std::cout<<count<<" local dispatches "<<nanoseconds<<" ns (no TES timing)\n";
 }
+#endif
 // The parent harness runs the pinned TES functions with isolated memory.
 // On the second wolf the adapter deliberately loses the first confirmation.
 struct Reader final : Factory {

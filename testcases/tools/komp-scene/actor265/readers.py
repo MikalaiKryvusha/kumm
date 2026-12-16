@@ -23,7 +23,7 @@ EXPECTED = [(0x6E912,9),(0x6E912,37),(0x84B1A,40)] + [
     (0x1E649,n) for n in (255,255,256,256,372,300)]
 
 
-def receive(image, stream):
+def receive(image, stream, oracle=None):
     entries = {}
     seen = []
     inputs = []
@@ -36,10 +36,13 @@ def receive(image, stream):
             species,flags,level,*encoded=args
             require(key==(50,len(entries)+1,1) and key not in entries,"duplicate creation")
             require((species,level)==EXPECTED[len(entries)],"wrong source or level")
-            initial,attrs,hp,mp,ft,combat,magic,stealth,attack=BASES[species]
+            if oracle is None:
+                initial,attrs,hp,mp,ft,combat,magic,stealth,attack=BASES[species]
+                values=attrs+[hp+2*(level-1)*hp//5,mp*level,ft+3*(level-1)*ft//20,
+                              combat+2*level,magic+2*level,stealth+2*level,attack+level]
+            else:
+                initial,values=oracle[species](level)
             require(flags==initial,"flags")
-            values=attrs+[hp+2*(level-1)*hp//5,mp*level,ft+3*(level-1)*ft//20,
-                          combat+2*level,magic+2*level,stealth+2*level,attack+level]
             require(len(encoded)==16+2*encoded[15],"shape")
             plan=encoded[:15],list(zip(encoded[16::2],encoded[17::2],strict=True))
             require(plan==representation(values),"narrowed value")
@@ -70,13 +73,13 @@ def receive(image, stream):
     return inputs
 
 
-def run(image):
-    with subprocess.Popen([str(ROOT/".work/komp112/actor265/handoff.exe"),"--readers"],
+def run(image,exe=ROOT/".work/komp112/actor265/handoff.exe",oracle=None):
+    with subprocess.Popen([str(exe),"--readers"],
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
         deadline=Timer(30,proc.kill)
         deadline.start()
         try:
-            return receive(image,proc)
+            return receive(image,proc,oracle)
         finally:
             deadline.cancel()
             deadline.join()

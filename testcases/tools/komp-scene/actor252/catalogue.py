@@ -80,8 +80,9 @@ def digest(records, ids):
     return h.hexdigest()
 
 
-def select(records,bad,originals,school_lists=frozenset(),*,archers=False):
-    points,roots,_=domain["graph"](records,bad)
+def select(records,bad,originals,school_lists=frozenset(),*,archers=False,
+           expected=domain["PIN"],without_flags=frozenset()):
+    points,roots,_=domain["graph"](records,bad,expected=expected,without_flags=without_flags)
     members=set.union(set(),*roots.values())
     pins,excluded,levels={},{},{}
     refs={b"SCRI":set(),b"ENAM":set(),b"SCIT":set()}
