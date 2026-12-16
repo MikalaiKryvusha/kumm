@@ -1,4 +1,8 @@
-# ConanExiles · paused
+# ConanExiles · 0.9.2 patch
+
+[OWNER] 16 December 2026, 09:43–09:53 Minsk. Temporary focus for this chat only. Prioritize player reports, then high-impact low-cost fixes, independent review, README, separate GitHub releases for pack 0.9.2 and launcher 1.1.3, replies and closure of open issues. Keep game 3.1.1. The 38 open items include 34 from the maintainer and 4 from players. Two Nexus users reported the progression problem among 23 posts. [Tracker](../../bugs/GITHUB_ISSUES.md).
+
+## Previous pause
 
 [OWNER] 2026-12-12 22:42 Minsk. All work on this game is paused. [Current priority](../../STATUS.md) · [Project history](../../PROJECT_HISTORY.md) · [GAME_STRUCTURE_EXTERNAL_MAP](GAME_STRUCTURE_EXTERNAL_MAP.md) · [README](README.md)
 

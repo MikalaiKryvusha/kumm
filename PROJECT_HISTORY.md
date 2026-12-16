@@ -10752,3 +10752,7 @@ Two older pointer items (same trim, part 18):
 [OWNER] «то что новое разрабатываешь, что затрагивает UI - оформляй макетами в KUIPS как твой долг на согласование с николаем, это правило проекта». [House rule 34a](HOUSE_RULES.md) and [approval register](plans/ui_approvals.md).
 
 [OWNER] «"Нужны правила роста по видам и проверка последствий для боя, экипировки и добычи." Согласен.» [Actor generation](../OblivionRemastered/plans/132_EPIC_actor_levels.md).
+
+## 2026-12-16 · Conan patch release checks
+
+[OWNER] 09:47 Minsk. «Час игры не нужен. Тестируем только наши исправления, и общий потитивный смоук. Правило про час игры удаляем» This supersedes the timed play requirement in plan 59 for all Conan releases. 09:52 «В приоритете чиним обращения пользователей».
