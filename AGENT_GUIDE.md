@@ -1208,6 +1208,9 @@ The owner's standing instructions as rules. Each carries one provenance line; hi
 
 **Every mod is built properly from its first version, designed for the versions after it. A draft or mockup never enters the build and is never maintained as the product.**
 
+0. Study first: read how the game itself does the thing the mod touches — its assets, blueprint bytecode and functions (usmap + JSON
+   dump, the widget's own functions such as the character editor header's `CreateButton`) — and write it into the game's research
+   folder before the design. Ten minutes of reading found the native tab of bug 199; the patches before it cost hours.
 1. Before the first line of a mod, choose its architecture on the game's own mechanism: extend the game's asset, data or system (an edited widget asset with the new tab, a new data row, a native event), never an overlay that imitates the game's behaviour. Write the choice, the rejected alternatives and why into the mod's notes or plan.
 2. A probe written to learn how the game works stays a probe in `.work/`; it is never shipped and never grown into the mod.
 3. A mod's acceptance covers the whole interaction with the player, not only its main function: keyboard, mouse and controller, focus, highlight, hints, sound, both languages, observed on a 60 fps video of the real path.
