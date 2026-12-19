@@ -445,7 +445,7 @@
     2. Lua mods (UE4SS, every game): install the new scripts, then restart the mod inside the running game — KOMP: `python -B -I -X utf8 testcases/tools/komp-editor/call.py kcsrestart [Mod]` (UE4SS `RestartMod`; the mod's script runs again within milliseconds, the log shows «Reinstalling mod … reinstalled»).
     3. A question about native game code (when a menu applies a context, what a C++ function does) is read with REA (Ghidra) or the bytecode tools before a probe run, never guessed from videos.
     4. Repeated case runs go through one command per case set (keys, probe, frames, sheet), not hand-built steps.
-    [OWNER] 2026-12-20 00:18–00:23 Minsk · `PROJECT_HISTORY.md` entry 2026-12-20 00:18.
+    [OWNER] 2026-12-20 00:18–00:23 Minsk · verbatim in `PROJECT_HISTORY.md` entry 2026-12-20 00:18. <!-- attribution-ok: verbatim in PROJECT_HISTORY.md, entry 2026-12-20 00:18 (Fast development loop) -->
 
 48a. **KOMP in-game panels follow Oblivion Remastered’s visual style.** Use the native menu references, materials, typography and controls. Separate panels are acceptable when visually integrated. Exclude the stock RaceMenu Utilities overlay. [OWNER] 2026-12-13 21:55 Minsk · verbatim in commit d1323d4e, ideas/oblivion/nexus-1458.md.
 
