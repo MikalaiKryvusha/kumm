@@ -30,6 +30,32 @@ actions.kcslight = function(arg)
     return ok and res or ("PROBE ERROR " .. tostring(res))
 end
 
+-- `kcsnear [n]`: the n nearest point lights to the hero (default 8): distance in metres, owner class, radius, intensity, colour — to compare a
+-- spell's light with a campfire or a torch (Nikolai 2026-12-20 01:40 «сравни с факелом и костром»). One scene search per call (a probe).
+actions.kcsnear = function(arg)
+    local ok, res = pcall(function()
+        local pawn = FindFirstOf("PlayerController"):K2_GetPawn()
+        local p = pawn:K2_GetActorLocation()
+        local rows = {}
+        for _, c in ipairs(FindAllOf("PointLightComponent") or {}) do
+            if c:IsValid() and c:IsVisible() then
+                local l = c:K2_GetComponentLocation()
+                local d = math.sqrt((l.X - p.X) ^ 2 + (l.Y - p.Y) ^ 2 + (l.Z - p.Z) ^ 2) / 100
+                local o = c:GetOuter()
+                local col = c.LightColor
+                rows[#rows + 1] = {d, string.format("%.1fm %s radius=%.0f intensity=%.1f units=%s color=%d,%d,%d", d,
+                    (o and o:IsValid()) and o:GetClass():GetFName():ToString() or "?", c.AttenuationRadius, c.Intensity,
+                    tostring(c.IntensityUnits), col.R, col.G, col.B)}
+            end
+        end
+        table.sort(rows, function(a, b) return a[1] < b[1] end)
+        local out = {}
+        for i = 1, math.min(tonumber(arg) or 8, #rows) do out[#out + 1] = rows[i][2] end
+        return #rows .. " lights | " .. table.concat(out, " | ")
+    end)
+    return ok and res or ("PROBE ERROR " .. tostring(res))
+end
+
 actions.kcsform = function(id)
     local ok, res = pcall(function()
         for _, f in ipairs(FindAllOf("TESObjectLIGH") or {}) do
