@@ -1,5 +1,14 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-19 23:06 · The independent judge reviews large batches of work
+
+The owner's words verbatim (23:06), in reply to my line that a judge round costs his tokens and the second round on the farewell hook would get a narrower brief:
+
+- 23:06 «да,суди болллллллллллллллллллллллллллллллллллллллллллллллллллллллкрупнымимми пачками рбот»
+- 23:07 «с обликами и прочим, что я просил»
+
+Applied as the judge cadence in `AGENT_GUIDE.md` → Notes from the human (the judge entry) and `HOUSE_RULES.md` rule 31: one judge round per large batch of finished work, not per small commit. First batch: the 0.4.1 work the owner listed (the «Облики» native tab of bug 199, the FPS counter, spell light and hair shadows if quick, versions of every Krinik mod) together with the farewell-hook fixes of bug 200 — one judge round before the 0.4.1 release.
+
 ## 2026-12-19 22:20 · Mods are built properly from the first version (HOUSE_RULES rule 55)
 
 The owner's words verbatim, after the «Облики» tab of KrinikOblivionCharacterSaver turned out to be a 13 December Lua overlay patched in three later sessions ([bug 199](bugs/199_komp_character_import.md), EXP-0692):

@@ -13,6 +13,10 @@
 
 ## 3. Stands, environments and devices
 
+**KOMP character editor stand** (since 2026-12-19, bug 199): `testcases/tools/komp-editor/` — start with a save backup and the machine lock
+(`start.ps1 -Backup backupN`), probes into the KompScene remote (`assemble.py`), the route to the editor (`editor.py`: title → new game → «Да» →
+skip movie), key steps and frames (`steps.ps1`, `crop.ps1`, `keyvideo.ps1`), the probes table and the after-run restore in its `README.md`.
+
 The stand principle is in `AGENT_GUIDE.md` → «Test harness»: a stand is built from the core outward — pure functions first, then the
 fixture pack, then the live path. This section holds the commands, one row each. The pure core is checked first, with no network or disk:
 `parseArchive` ↔ `libraryName` (writing and reading a name agree), `sameFile`/`stamp` (upload-date comparison), `pickCard` (variant

@@ -240,6 +240,7 @@
     `[OWNER]` 2026-11-07 12:36–12:37 · 2026-11-16 19:01 (verbatim in `bugs/93_…`, run 19:05).
 31. **Every large work and every commit of code goes to an independent judge, round after round, until the judge has almost nothing left to find; its
     findings are verified before fixing** — the steps live in the canon, `AGENT_GUIDE.md` → Notes from the human. `[OWNER]` 2026-11-10 01:41–01:43.
+    The judge is called once per large batch of finished work, not per small commit. `[OWNER]` 2026-12-19 23:06 · `PROJECT_HISTORY.md` entry 2026-12-19 23:06.
 
 32. **A show WITH an explanation is one local HTML page with a caption under every frame.** Variants to pick, before / after, a defect: build one self-contained page from
     `.kaif/_explain-page-template.html` (images embedded, the question at the top, a Russian caption under each image saying what it shows and what to look at), open it for

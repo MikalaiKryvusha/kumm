@@ -32,6 +32,12 @@ export const FAREWELL_FILE = 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md';
 // The mark counts only as the END of the message (judge 2026-11-17: a mark on any line let a code block that shows the convention, mid-chat, overwrite the
 // file), on its own line or after the last words («…До встречи. <!-- farewell -->»), and only in a chat that HAS an accepted closure (closedEver below).
 export const FAREWELL_MARK = /<!--\s*farewell\s*-->\s*$/;
+// Bug 200: what the agent reads when its closing turn tries to stop without the farewell (one refusal per closure).
+export const CLOSING_BLOCK = 'farewell-capture (bug 200): this turn accepted /end-chat-soft or /end-chat-force, and its last message does not end with '
+  + '<!-- farewell -->. The owner takes a stopped turn for the end of the chat, so do not end a closing turn on a waiting or progress line. Finish the '
+  + 'closure in THIS turn: wait for what it needs in the foreground (a build, a push), run its judge pass inline, never as a background helper; then send '
+  + 'the farewell as one message ending with <!-- farewell -->. Anything left unfinished is one debt line inside it. Send nothing after the farewell.';
+const REFUSED_KEPT = 8;   // refusals remembered, one per transcript: enough for the chats that can close at once on this machine
 const CLOSURE_SKILL = /^(?:[^\s:]+:)?end-chat-(?:soft|force)$/;
 const CLOSURE_COMMAND = /<command-name>\/?end-chat-(?:soft|force)<\/command-name>/;
 const isClosureSkill = (input) => CLOSURE_SKILL.test(String(input?.skill || input?.name || '').trim().replace(/^\/+/, '').split(/\s+/, 1)[0]);
@@ -131,7 +137,9 @@ function main() {
     const outM = outArg >= 0 && args[outArg + 1] ? args[outArg + 1] : join(process.env.CLAUDE_PROJECT_DIR || event.cwd || process.cwd(), FAREWELL_FILE);
     writeFileSync(outM + '.tmp', marked + '\n', 'utf8');
     renameSync(outM + '.tmp', outM);
-    writeFileSync(stateFile, JSON.stringify({ closureId: turn.closureId || 'marked', marked: true, transcript: event.transcript_path, at: new Date().toISOString() }));
+    let refused = {};   // bug 200: the refusals of other chats survive this write
+    try { refused = JSON.parse(readFileSync(stateFile, 'utf8')).refused || {}; } catch { /* нет записи */ }
+    writeFileSync(stateFile, JSON.stringify({ closureId: turn.closureId || 'marked', marked: true, transcript: event.transcript_path, refused, at: new Date().toISOString() }));
     return;
   }
   if (!turn.closed) return;
@@ -139,18 +147,46 @@ function main() {
   try { state = JSON.parse(readFileSync(stateFile, 'utf8')) || {}; seen = state.closureId || ''; } catch { /* нет записи */ }
   // Помеченное прощание этого чата уже в файле — сообщение без метки после него (поправка по Stop-хуку) его не затирает
   // (2026-12-11 22:45: поправка одного слова заменила прощание; владелец «чини хук»). [NOT-TESTED]
-  if (state.marked && state.transcript === event.transcript_path) return;
-  if (turn.closureId && seen === turn.closureId) return;   // вторая остановка того же закрытия
-  const text = (typeof event.last_assistant_message === 'string' && event.last_assistant_message.trim())
-    ? event.last_assistant_message.trim() : turn.text;
-  if (!text) return;
-  const out = outArg >= 0 && args[outArg + 1] ? args[outArg + 1]
-    : join(process.env.CLAUDE_PROJECT_DIR || event.cwd || process.cwd(), FAREWELL_FILE);
-  // Через временный файл и переименование: оборванная запись не оставит следующему чату половину прощания.
-  const tmp = out + '.tmp';
-  writeFileSync(tmp, text + '\n', 'utf8');
-  renameSync(tmp, out);
-  writeFileSync(stateFile, JSON.stringify({ closureId: turn.closureId, at: new Date().toISOString() }));
+  // …but only the marked farewell of THIS closure: a second closure later in the same chat is written and refused like the first
+  // (judge 2026-12-19, finding 4). 'marked' is the id the marked path records when the turn split hid the closure (bug 103).
+  if (state.marked && state.transcript === event.transcript_path && (state.closureId === turn.closureId || state.closureId === 'marked')) return;
+  // Bug 200 (2026-12-19): the closing turn must not END without the marked farewell. The chat a80b4904 accepted /end-chat-soft at 22:41, launched a
+  // background judge, cleaned folders and stopped at 22:43 on «Жду отчёта проверяющего, отправка коммитов будет после него»; the owner took the stopped turn
+  // for the end of the chat, the farewell was never written, the closing commit was never pushed, and this hook put the waiting line into the file
+  // (the owner: «прощальное письмо написано было неправильно, ты, клод, опять сломался в этом месте»). The mark protects only a farewell that exists, so
+  // the FIRST unmarked stop of a closure is refused ONCE: the agent writes the farewell now. That stop still writes the file as before and records the
+  // closure, so an unmarked answer to another Stop hook at the next stop cannot overwrite it; only the marked farewell does (judge 2026-12-19, finding 1).
+  // Refusals are remembered per transcript (a small map): two chats closing at once each get one refusal (finding 5). Fail-open, no loop.
+  // @guard closing-turn-ends-on-farewell
+  // THREAT:         a closing turn stops on a waiting or progress line (background judge, build, push pending) and the next chat gets no farewell
+  // PROVED-AGAINST: test-guards part J «bug 200» cases on the old hook (it wrote the waiting line, printed no block); replay of transcript a80b4904 cut at 22:43:53
+  // GAP:            the KAIF hook .kaif/hooks/stop-farewell-capture.mjs still writes every stop of a closing turn; a reply to a judge notification that arrives
+  //                 AFTER the farewell can still overwrite the file through it (send nothing after the farewell; run the closure's judge inline)
+  // ON-REAL-PATH:   NOT YET (the next real closure)
+  const refused = state.refused && typeof state.refused === 'object' ? state.refused : {};
+  const refuse = refused[event.transcript_path] !== turn.closureId;
+  let written = seen === turn.closureId;   // вторая остановка того же закрытия файл не переписывает
+  if (!written) {
+    const text = (typeof event.last_assistant_message === 'string' && event.last_assistant_message.trim())
+      ? event.last_assistant_message.trim() : turn.text;
+    if (text) {
+      const out = outArg >= 0 && args[outArg + 1] ? args[outArg + 1]
+        : join(process.env.CLAUDE_PROJECT_DIR || event.cwd || process.cwd(), FAREWELL_FILE);
+      // Через временный файл и переименование: оборванная запись не оставит следующему чату половину прощания.
+      const tmp = out + '.tmp';
+      writeFileSync(tmp, text + '\n', 'utf8');
+      renameSync(tmp, out);
+      written = true;
+    }
+  }
+  if (!written && !refuse) return;
+  const keep = Object.entries(refused).filter(([path]) => path !== event.transcript_path).slice(-(REFUSED_KEPT - 1));
+  writeFileSync(stateFile, JSON.stringify({
+    closureId: written ? turn.closureId : seen, transcript: event.transcript_path,
+    refused: Object.fromEntries([...keep, [event.transcript_path, turn.closureId]]), at: new Date().toISOString(),
+  }));
+  // the state is written before the refusal is printed: a failed write throws here, prints nothing and cannot loop
+  if (refuse) process.stdout.write(JSON.stringify({ decision: 'block', reason: CLOSING_BLOCK }));
 }
 
 // Прямой запуск — хук; импорт (autonomy-guard берёт readTurn) — только функции, без чтения stdin и выхода.

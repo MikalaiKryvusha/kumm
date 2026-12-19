@@ -94,6 +94,21 @@
 
 ## Entries
 
+### EXP-0694 · 2026-12-19 · ❌→✅ · #stand #tools #oblivion #bug199 #owner
+class: reusable-run-tools-left-in-scratch
+none-cheap: a guard cannot tell a one-off probe from a tool the next chat needs; the rule is HOUSE_RULES 15 (what a later chat needs goes into a repository)
+The editor runs of bug 199 used a start script with save backup, a probe assembler, a remote caller, key-step and video tools — all in
+`.work/import199`, plus two dependencies in other `.work` folders; the route to the editor (title → new game → «Да» → skip movie) was written
+nowhere. A new chat searched for them for ten minutes; Nikolai: «так будешь в каждом новом чате вспоминать автоматизацию твою?». A tool used in a
+second run moves into `testcases/tools/<stand>/` with a README route the same day; only run output stays in `.work/`.
+
+### EXP-0693 · 2026-12-19 · ❌→✅ · #closing #farewell #hooks #helpers #bug200 #owner
+class: closing-turn-ends-before-farewell
+mechanized: yes — `tools/hooks/farewell-capture.mjs` refuses the first unmarked stop of a closing turn (test-guards part J, bug-200 cases)
+I launched the closure's judge as a background helper, cleaned folders and ended the closing turn on «жду отчёта проверяющего»; the owner took the stopped
+turn for the end of the chat and opened the next one, whose `/resume` read that line as the farewell (bug 200). A background helper in Claude Code ends the
+turn; in a closure that turn is the last thing the owner sees. Run the closure's judge inline, push, then the marked farewell as the turn's last message.
+
 ### EXP-0692 · 2026-12-19 · ❌ · #architecture #prototype #crutch #oblivion #bug199 #owner
 class: patched-the-draft-instead-of-questioning-the-base
 none-cheap: the rule lives in the canon (AGENT_GUIDE Notes from the human, first entry; HOUSE_RULES 55; PHILOSOPHY "Build the product, never a draft"); a code guard cannot judge whether an architecture is native

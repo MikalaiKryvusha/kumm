@@ -1240,6 +1240,9 @@ This is the working order of KUMM's game modding.
    and the run show.
 3. **Repeat the round on the new diff** (a fresh judge each time) until a round brings no confirmed defect — at most cosmetic remarks the agent may
    decline with a line why. A finding that survives three rounds of fixing is a stop: `/bug-research` (`PHILOSOPHY.md` → the rule when stuck).
+3a. **The judge takes large batches of work.** Gather the finished pieces of a session (several fixes, a mod rework, its tools) and call the judge once
+   per batch, before the batch is pushed; small commits inside the batch carry `review: in batch <name>` until its verdict, which goes into a git note of
+   each. A batch's round still ends only when a fresh judge finds nothing confirmed. `[OWNER]` 2026-12-19 23:06 · `PROJECT_HISTORY.md` entry 2026-12-19 23:06.
 4. The commit message carries `review: <R> rounds — <N> findings, fixed <K>, refuted <M>` (or `review: skipped — <why>` for a trivial edit: a
    typo, a comment). A verdict reached after the push goes into a git note — `git notes append -m "review: …" <hash>`, then
    `git push origin refs/notes/commits`; the Conan pack's `release_checklist.py` reads the last `review:` paragraph of the note first, then of the message,

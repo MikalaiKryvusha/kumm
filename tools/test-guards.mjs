@@ -419,7 +419,8 @@ try {
 // (2026-10-30: владелец каждый раз копировал прощание руками в новый чат — «а так оно будет автоматически в файл собираться»)
 console.log('J. farewell-capture');
 try {
-  const FC = resolve(ROOT, 'tools/hooks/farewell-capture.mjs');
+  // FAREWELL_HOOK=<old copy> runs part J against another version of the hook — the red proof of a new case (bug 200)
+  const FC = process.env.FAREWELL_HOOK || resolve(ROOT, 'tools/hooks/farewell-capture.mjs');
   const dir = newTmp();
   const out = join(dir, 'FAREWELL.md');
   const U = (content, extra = {}) => JSON.stringify({ type: 'user', message: { content }, ...extra });
@@ -427,52 +428,70 @@ try {
   let skillN = 0;
   const skill = (name, id) => ({ type: 'tool_use', id: id || 'tu-' + (++skillN), name: 'Skill', input: { skill: name } });
   const result = U([{ type: 'tool_result', content: 'ok' }]);
-  const run = (lines, extra = {}) => {
-    const tp = join(dir, 't' + total + '.jsonl');
+  // lastOut — what the hook printed on the last stop (bug 200: the block of a closing turn); name — one transcript for several stops of one chat
+  let lastOut = '';
+  const run = (lines, extra = {}, name = '') => {
+    const tp = join(dir, (name || 't' + total) + '.jsonl');
     writeFileSync(tp, lines.join(NL) + NL);
-    spawnSync(process.execPath, [FC, '--out', out], { input: JSON.stringify({ hook_event_name: 'Stop', transcript_path: tp, ...extra }), encoding: 'utf8' });
+    lastOut = spawnSync(process.execPath, [FC, '--out', out], { input: JSON.stringify({ hook_event_name: 'Stop', transcript_path: tp, ...extra }), encoding: 'utf8' }).stdout || '';
     try { return readFileSync(out, 'utf8'); } catch { return '(none)'; }
+  };
+  // bug 200: the first unmarked stop of a closure writes the file as before AND is refused once; the next stop is the agent's answer — the
+  // refusal's feedback record (isMeta, as Claude Code writes it, transcript 0bf6d7be) and a NEW unmarked line — and must neither be refused
+  // nor overwrite the file. The legacy cases below walk both stops: «NO-BLOCK:» / «BLOCKED-AGAIN:» in front of the file name the failure.
+  const blocked = () => /"decision":"block"/.test(lastOut);
+  const FEEDBACK = U('Stop hook feedback:' + NL + 'farewell-capture (bug 200): …', { isMeta: true });
+  const run2 = (lines, extra = {}) => {
+    const name = 'two' + total;
+    run(lines, extra, name);
+    const first = blocked();
+    const file = run([...lines, FEEDBACK, A({ type: 'text', text: 'Новых знаний нет.' })], { ...extra, last_assistant_message: 'Новых знаний нет.' }, name);
+    return (first ? '' : 'NO-BLOCK:') + (blocked() ? 'BLOCKED-AGAIN:' : '') + file;
   };
   writeFileSync(out, 'OLD' + NL);
   check('a turn without closure leaves the file alone', run([U('сделай X'), A({ type: 'text', text: 'Сделал X.' })]), 'OLD' + NL);
-  check('/end-chat-soft by the Skill tool: the last text replaces the file whole', run([
+  check('/end-chat-soft by the Skill tool: the last text replaces the file whole', run2([
     U('закрывай чат'), A({ type: 'text', text: 'Закрываю.' }, skill('end-chat-soft')), result, A({ type: 'text', text: 'Чат закрыт. Итог: …' }),
   ]), 'Чат закрыт. Итог: …' + NL);
-  check('/end-chat-force typed by the owner as a command', run([
+  check('/end-chat-force typed by the owner as a command', run2([
     U('<command-name>/end-chat-force</command-name>'), A({ type: 'text', text: 'Срочно закрыто.' }),
   ]), 'Срочно закрыто.' + NL);
-  check('text before the last tool call is not part of the farewell', run([
+  check('text before the last tool call is not part of the farewell', run2([
     U('закрывай'), A(skill('end-chat-soft')), result, A({ type: 'text', text: 'черновик' }, { type: 'tool_use', name: 'Bash', input: {} }), result,
     A({ type: 'text', text: 'Первая часть.' }), A({ type: 'text', text: 'Вторая часть.' }),
   ]), 'Первая часть.' + NL + NL + 'Вторая часть.' + NL);
-  check('last_assistant_message field wins over the transcript', run([U('закрывай'), A(skill('end-chat-soft')), result, A({ type: 'text', text: 'из журнала' })],
+  check('last_assistant_message field wins over the transcript', run2([U('закрывай'), A(skill('end-chat-soft')), result, A({ type: 'text', text: 'из журнала' })],
     { last_assistant_message: 'из поля' }), 'из поля' + NL);
   check('«спасибо» after the farewell does not overwrite it', run([
     U('закрывай'), A(skill('end-chat-soft')), result, A({ type: 'text', text: 'Прощание.' }), U('спасибо'), A({ type: 'text', text: 'Пожалуйста.' }),
   ]), 'из поля' + NL);
-  check('the skill body (isMeta) is not an owner prompt: closure still seen', run([
+  check('the skill body (isMeta) is not an owner prompt: closure still seen', run2([
     U('закрывай'), A(skill('end-chat-force')), result, U('Base directory for this skill: …', { isMeta: true }), A({ type: 'text', text: 'Закрыто по навыку.' }),
   ]), 'Закрыто по навыку.' + NL);
+  // bug 200: the first unmarked stop still writes (even with stop_hook_active — an earlier hook blocked in that turn) and is refused once
   const closing = [U('закрывай'), A(skill('end-chat-soft', 'tu-same')), result, A({ type: 'text', text: 'Прощание целиком.' })];
-  check('the FIRST stop after a closure writes the farewell even with stop_hook_active (an earlier hook blocked in that turn)', run(closing, { stop_hook_active: true }), 'Прощание целиком.' + NL);
-  check('a second stop of the same closure (the knowledge-hook answer) keeps the farewell', run([...closing, A({ type: 'text', text: 'Новых знаний нет.' })], { stop_hook_active: true }), 'Прощание целиком.' + NL);
+  check('the FIRST stop after a closure writes the farewell even with stop_hook_active (an earlier hook blocked in that turn)', run(closing, { stop_hook_active: true }, 'same'), 'Прощание целиком.' + NL);
+  check('bug 200: …and that unmarked stop is refused once', blocked(), true);
+  check('a second stop of the same closure (the knowledge-hook answer after the refusal) keeps the farewell', run([...closing, FEEDBACK, A({ type: 'text', text: 'Новых знаний нет.' })],
+    { stop_hook_active: true, last_assistant_message: 'Новых знаний нет.' }, 'same'), 'Прощание целиком.' + NL);
+  check('bug 200: …and is not refused again (no loop)', blocked(), false);
   check('control: another skill (resume) is not a closure', run([U('resume'), A(skill('resume')), result, A({ type: 'text', text: 'Начинаю.' })]), 'Прощание целиком.' + NL);
   // 2026-11-14 22:4x (the judge): the context-budget gate refuses /end-chat-force below 92 % — a refused call must not count as a closure
   const refused = (id) => U([{ type: 'tool_result', tool_use_id: id, is_error: true, content: 'context-budget: окно 86.0 % — меньше 92 %: срочное закрытие рано.' }]);
   check('a refused /end-chat-force is not a closure: the farewell stays', run([
     U('работай'), A(skill('end-chat-force', 'tu-ref')), refused('tu-ref'), A({ type: 'text', text: 'Хук отклонил срочное закрытие.' }),
   ]), 'Прощание целиком.' + NL);
-  check('a refused force, then an accepted soft closure: the farewell is written', run([
+  check('a refused force, then an accepted soft closure: the farewell is written', run2([
     U('работай'), A(skill('end-chat-force', 'tu-ref2')), refused('tu-ref2'), A(skill('end-chat-soft', 'tu-ok2')),
     U([{ type: 'tool_result', tool_use_id: 'tu-ok2', content: 'Launching skill: end-chat-soft' }]), A({ type: 'text', text: 'Мягкое прощание.' }),
   ]), 'Мягкое прощание.' + NL);
   // judge round 3: two closure calls in one batch (one assistant record each, the results after) — the accepted one stands
-  check('a parallel batch: soft accepted + force refused, results after both calls → the farewell is written', run([
+  check('a parallel batch: soft accepted + force refused, results after both calls → the farewell is written', run2([
     U('работай'), A(skill('end-chat-soft', 'tu-p1')), A(skill('end-chat-force', 'tu-p2')),
     U([{ type: 'tool_result', tool_use_id: 'tu-p1', content: 'Launching skill: end-chat-soft' }]), refused('tu-p2'), A({ type: 'text', text: 'Прощание пачкой.' }),
   ]), 'Прощание пачкой.' + NL);
   // judge round 2: a refusal clears only its own call — an accepted soft closure followed by a refused force is still the closure
-  check('an accepted soft closure, then a refused force: still a closure, the farewell is written', run([
+  check('an accepted soft closure, then a refused force: still a closure, the farewell is written', run2([
     U('работай'), A(skill('end-chat-soft', 'tu-ok3')), U([{ type: 'tool_result', tool_use_id: 'tu-ok3', content: 'Launching skill: end-chat-soft' }]),
     A(skill('end-chat-force', 'tu-ref3')), refused('tu-ref3'), A({ type: 'text', text: 'Прощание после отказа срочного.' }),
   ]), 'Прощание после отказа срочного.' + NL);
@@ -484,12 +503,14 @@ try {
   const NOTE = '<task-notification>' + NL + '<status>completed</status>' + NL + '</task-notification>';
   // the result carries the call's id, as every real tool_result does (closedEver matches the accepted call by it)
   const cl = (id) => [U('закрывай'), A(skill('end-chat-soft', id)), U([{ type: 'tool_result', tool_use_id: id, content: 'Launching skill: end-chat-soft' }])];
-  run([...cl('tu-m1'), A({ type: 'text', text: 'Жду итог судьи.' })]);
+  // one transcript per chat ('m1'): the stops of one closure share it, as in a real chat (judge 2026-12-19, finding 3 — fresh names hid the state)
+  run([...cl('tu-m1'), A({ type: 'text', text: 'Жду итог судьи.' })], {}, 'm1');
   check('bug 103: the marked farewell replaces the waiting line of the same closure', run([...cl('tu-m1'), A({ type: 'text', text: 'Жду итог судьи.' }), result,
-    A({ type: 'text', text: 'Прощание M1.' + MARK })], { last_assistant_message: 'Прощание M1.' + MARK }), 'Прощание M1.' + NL);
+    A({ type: 'text', text: 'Прощание M1.' + MARK })], { last_assistant_message: 'Прощание M1.' + MARK }, 'm1'), 'Прощание M1.' + NL);
   check('bug 103: a later, LONGER unmarked stop of that closure keeps the marked farewell', run([...cl('tu-m1'), A({ type: 'text', text: 'Прощание M1.' + MARK }),
     A({ type: 'text', text: 'Длинный ответ после прощания, он не прощание и не должен его затереть.' })],
-    { last_assistant_message: 'Длинный ответ после прощания, он не прощание и не должен его затереть.' }), 'Прощание M1.' + NL);
+    { last_assistant_message: 'Длинный ответ после прощания, он не прощание и не должен его затереть.' }, 'm1'), 'Прощание M1.' + NL);
+  check('bug 103: …kept by the state of that closure, not by a refusal', blocked(), false);
   check('bug 103: the marked farewell after a «<task-notification>» user record (the turn split) is written', run([...cl('tu-m2'), A({ type: 'text', text: 'Жду.' }),
     U(NOTE), A({ type: 'text', text: 'Прощание M2.' + MARK })], { last_assistant_message: 'Прощание M2.' + MARK }), 'Прощание M2.' + NL);
   check('bug 103: the marked farewell after the owner\'s words typed mid-closure (queued, origin human) is written', run([...cl('tu-m3'), A({ type: 'text', text: 'Жду.' }),
@@ -500,9 +521,10 @@ try {
   writeFileSync(out + '.state', '{}');
   const STOPREC = JSON.stringify({ type: 'system', subtype: 'stop_hook_summary', hookCount: 7 });
   const m0 = [...cl('tu-m0'), A({ type: 'text', text: 'Прощание M0.' + MARK })];
-  check('bug 103: a marked farewell as the FIRST stop of a closure is written (fresh state)', run(m0, { last_assistant_message: 'Прощание M0.' + MARK }), 'Прощание M0.' + NL);
+  check('bug 103: a marked farewell as the FIRST stop of a closure is written (fresh state)', run(m0, { last_assistant_message: 'Прощание M0.' + MARK }, 'm0'), 'Прощание M0.' + NL);
   check('bug 103: …then the next stop (a hook answer) keeps it — the marked path wrote the closure into the state', run([...m0, STOPREC,
-    A({ type: 'text', text: 'Новых знаний нет.' })], { last_assistant_message: 'Новых знаний нет.' }), 'Прощание M0.' + NL);
+    A({ type: 'text', text: 'Новых знаний нет.' })], { last_assistant_message: 'Новых знаний нет.' }, 'm0'), 'Прощание M0.' + NL);
+  check('bug 103: …and is not refused', blocked(), false);
   writeFileSync(out, 'KEEP' + NL);
   check('bug 103: control — the mark mid-line (quoted in a sentence) is not a farewell mark', run([U('что за метка?'), A({ type: 'text', text: 'Метка <!-- farewell --> ставится в конце.' })],
     { last_assistant_message: 'Метка <!-- farewell --> ставится в конце.' }), 'KEEP' + NL);
@@ -512,6 +534,34 @@ try {
     { last_assistant_message: 'Пока. <!-- farewell -->' }), 'Пока.' + NL);
   check('bug 103: a code block that merely SHOWS the mark mid-message is not a mark', run([U('как пишут метку?'), A({ type: 'text', text: 'x' })],
     { last_assistant_message: 'Метку пишут так:' + NL + '```' + NL + '<!-- farewell -->' + NL + '```' + NL + 'и всё.' }), 'Пока.' + NL);
+  // bug 200 (2026-12-19): the shape of transcript a80b4904 — the closure accepted, a background judge launched (Agent), folders cleaned, the turn stopped on a
+  // waiting line. The old hook wrote that line into the file and printed nothing; now the stop is refused and the file keeps the previous farewell.
+  const tool = (name, id) => ({ type: 'tool_use', id, name, input: { description: name } });
+  const done = (id) => U([{ type: 'tool_result', tool_use_id: id, content: 'ok' }]);
+  const wait = 'Отработанные копии сохранений удалены. Жду отчёта проверяющего, отправка коммитов будет после него.';
+  const shape200 = [...cl('tu-200'), A(tool('Bash', 'b1')), done('b1'), A(tool('Agent', 'g1')), done('g1'), A(tool('Bash', 'b2')), done('b2'), A({ type: 'text', text: wait })];
+  check('bug 200: a closing turn that stops on the waiting line after a background judge still writes it (as before)', run(shape200, { last_assistant_message: wait }, 's200'), wait + NL);
+  check('bug 200: …and is refused: the Stop block', blocked(), true);
+  check('bug 200: the refusal names the mark and forbids waiting', /farewell -->/.test(lastOut) && /do not end a closing turn on a waiting/.test(lastOut), true);
+  check('bug 200: an unmarked answer to another hook after the refusal does not overwrite the file', run([...shape200, FEEDBACK, A({ type: 'text', text: 'Новых знаний нет.' })],
+    { last_assistant_message: 'Новых знаний нет.' }, 's200'), wait + NL);
+  check('bug 200: the marked farewell that follows the refusal is written', run([...shape200, FEEDBACK, A({ type: 'text', text: 'Прощание 200.' + MARK })],
+    { last_assistant_message: 'Прощание 200.' + MARK }, 's200'), 'Прощание 200.' + NL);
+  check('bug 200: …and is not refused', blocked(), false);
+  // judge 2026-12-19, finding 4: a second closure later in the same chat is written and refused like the first, not silenced by the first farewell
+  const second = [...shape200, FEEDBACK, A({ type: 'text', text: 'Прощание 200.' + MARK }), U('ещё одно, потом закрывай'), A(skill('end-chat-soft', 'tu-202')),
+    U([{ type: 'tool_result', tool_use_id: 'tu-202', content: 'Launching skill: end-chat-soft' }]), A({ type: 'text', text: 'Жду судью.' })];
+  check('bug 200: a second closure in the same chat that stops on a waiting line is written', run(second, { last_assistant_message: 'Жду судью.' }, 's200'), 'Жду судью.' + NL);
+  check('bug 200: …and refused', blocked(), true);
+  // finding 5: two chats closing at once each get exactly one refusal (the refusals are kept per transcript)
+  const chatA = [...cl('tu-ca'), A({ type: 'text', text: 'Жду A.' })], chatB = [...cl('tu-cb'), A({ type: 'text', text: 'Жду B.' })];
+  const both = [run(chatA, { last_assistant_message: 'Жду A.' }, 'ca') && blocked(), run(chatB, { last_assistant_message: 'Жду B.' }, 'cb') && blocked(),
+    run([...chatA, FEEDBACK, A({ type: 'text', text: 'Ответ A.' })], { last_assistant_message: 'Ответ A.' }, 'ca') && blocked(),
+    run([...chatB, FEEDBACK, A({ type: 'text', text: 'Ответ B.' })], { last_assistant_message: 'Ответ B.' }, 'cb') && blocked()];
+  check('bug 200: two chats closing at once — refused once each (A, B), then neither again', both.join(' '), 'true true false false');
+  check('bug 200: control — a turn without a closure is never refused', (run([U('дальше'), A({ type: 'text', text: 'Жду сборку.' })]), blocked()), false);
+  check('bug 200: control — a marked farewell as the first stop of a closure is not refused', (run([...cl('tu-201'), A({ type: 'text', text: 'Пока 201.' + MARK })],
+    { last_assistant_message: 'Пока 201.' + MARK }, 's201'), blocked()), false);
   check('control: garbage on stdin (fail-open)', spawnSync(process.execPath, [FC, '--out', out], { input: '{not json', encoding: 'utf8' }).status, 0);
 } catch (e) {
   check('part J ran to the end', 'crashed: ' + String(e && e.message).split(NL)[0].slice(0, 80), 'completed');
