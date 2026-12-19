@@ -1,5 +1,15 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-19 — STATUS bonsai trim, the 0.4.1 entries of 19:30–22:12 (moved verbatim at the closing of 2026-12-20 01:5x)
+
+**19 December 2026 22:12 · Hotfix 0.4.1 in progress (superseded by the 22:38 handover above).** The «Облики» runs 19–29 and their results are in [bug 199](bugs/199_komp_character_import.md) and [research 199](../OblivionRemastered/researches/199_native_presets_tab.md); the mod work is committed as `519fab9` (github 0.5.0, review owed); the `StopAllAnimations` attempt of run 26 failed and was replaced by the header's own tab. Install route: `python -I -X utf8 testcases/tools/komp_presets_install.py [--restore]`.
+
+**19 December 2026 21:11 · [OWNER] Hotfix 0.4.1 next.** Branch 0.4.1 from v0.4.0 in both Oblivion repositories; release the recent work as hotfix 0.4.1 ([plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md#хотфикс-041--решение-19-декабря-2111)). Next chat, in order: fix the «Облики» editor ([bug 199](bugs/199_komp_character_import.md), section «Состояние на 21:09»), a quick FPS counter mod (0.5 s average, number only, right-aligned with a margin), spell light and hair shadows on the face only if quick. KNOWLEDGE: the character editor's handlers, keyboard layers and start-up writes are in [the game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md); import, keyboard and open items in bug 199; «diff before restore» is a memory rule.
+
+**19 December 2026 20:59 · Hero import works, E key in final test ([bug 199](bugs/199_komp_character_import.md), section «Состояние на 20:59»).** Import no longer hangs (synchronous `LoadAsset` inside the click hook was the cause, now a later game-thread pass), switches race and sex through the editor's own handlers, opens «Обзор». E turns pages through a keyboard layer while the editor is open. Owner's 0.5.0 requests recorded in plan 139: FPS counter averaged over 0.5 s, hair shadows on the face, spell light.
+
+**19 December 2026 19:30 · [OWNER] One-second kill slowdown.** The owner's Full RU 0.4.0-rc1 now carries Kill Slow Motion at one second, installed from the 0.5.0 step [kill_slow_motion.py](../OblivionRemastered/tools/pack050/kill_slow_motion.py), so the owner and 0.5.0 get the same file. Launcher shows «Играть», all 674 receipt files match ([report](testcases/reports/2026-12-19_komp_kill050_install.md)). The 0.5.0 builder does not exist yet; it must call this step for both Full languages ([plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md)). [OWNER] 19:32: every fix and improvement made now belongs to 0.5.0; anything installed into the owner's build must also land in the 0.5.0 contents, and the published 0.4.0 stays unchanged.
+
 ## 2026-12-20 00:18 · Fast development loop (HOUSE_RULES rule 48b)
 
 The owner's words verbatim, after a series of full game restarts for each check of the «Облики» tab (bug 199, runs 30–37, about four minutes each):

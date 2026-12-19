@@ -96,6 +96,7 @@
 
 ### EXP-0699 · 2026-12-20 · ❌ · #ue4ss #crash #interface #oblivion #bug199
 class: uobject-passed-for-script-interface-param
+none-cheap: a guard cannot tell a native parameter's type from a Lua call; the step is reading the caller's bytecode before the call
 From a remote probe I called `VUINavigationGlobalSubsystem:NavigateToWidget(button)` with a plain UObject where the native parameter is a
 `TScriptInterface<VEnhancedInputNavigable>` (the menu's own bytecode passes it through `EX_ObjToInterfaceCast`); the game died within a second
 (run 44, crash reporter PID 28764 closed). Like the delegate of EXP-0691: before calling a native function from Lua, read its parameter types
@@ -104,6 +105,7 @@ function (`UWidget:SetFocus()`), never the raw object.
 
 ### EXP-0698 · 2026-12-20 · ❌→✅ · #native #reading #oblivion #bug199
 class: fix-planned-from-a-guess-about-native-timing
+mechanized: testcases/tools/komp-editor/probes/probes39.lua `kcsopenlog` (hooks + 100 ms context watch from the menu's creation) with `opening_video.sh` PROBE=
 The handover planned to "apply the F context in the menu asset next to AddSwitchTabIMC" from a video only. Reading the exe (llvm-objdump +
 pefile, REA without rizin) showed CommonUI already adds it in the same call; the flag I then tried (`bForceImmediately`) changed nothing on video.
 A timeline probe (hooks + a 100 ms context watch from the menu's creation) found the real cause in one run: the cell load (`OnLoadFinished`)
