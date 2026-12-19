@@ -6,10 +6,10 @@ $ErrorActionPreference = 'Stop'
 Set-Location 'D:\work\ai_sandbox\KUMM'
 $t = '.work/komp-editor'; New-Item -ItemType Directory -Force $t | Out-Null
 $g = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/Oblivion Remastered/Saved'
-. "$PSScriptRoot/BenchBridge.ps1"
-$busy = Get-GameBusyReason
-if ($busy -or (Get-Process 'Oblivion*', 'CrashReportClient*' -ErrorAction SilentlyContinue)) { throw "busy $busy" }
-Lock-Game 'KOMP_editor'
+# The machine is shared with KAGO: the game runs only under the machine lock (HOUSE_RULES, critical routes); exit 3 = taken by another.
+if (Get-Process 'Oblivion*', 'CrashReportClient*' -ErrorAction SilentlyContinue) { throw 'a game or a crash window is already open' }
+& node D:/work/ai_sandbox/_tools/machine-lock.mjs take --who kumm --what 'KOMP character editor run' --minutes 60
+if ($LASTEXITCODE) { throw "machine lock not taken (exit $LASTEXITCODE)" }
 try {
     $b = "$t/$Backup"
     if (Test-Path $b) { throw "$Backup already exists" }
@@ -42,4 +42,4 @@ try {
     "game $($game.Id) at $(Get-Date -Format 'HH:mm:ss')"
     $null = $game.Handle; $game.WaitForExit()
     "exit $($game.ExitCode) at $(Get-Date -Format 'HH:mm:ss')" | Tee-Object "$t/exit.txt"
-} finally { Unlock-Game }
+} finally { & node D:/work/ai_sandbox/_tools/machine-lock.mjs release --who kumm | Out-Null }

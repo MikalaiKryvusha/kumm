@@ -94,6 +94,16 @@
 
 ## Entries
 
+### EXP-0695 · 2026-12-19 · ❌ · #testing #claim #oblivion #bug199 #owner
+class: fix-declared-from-a-neighbour-not-the-changed-place
+none-cheap: TESTING_FRAMEWORK already holds the rule (a case list with dimensions before «fixed»); the failure was mine, not a missing tool
+Nikolai chose Enter for «Выбрать» in the editor; I mapped it, looked at the footer of two stock pages and said «обе подсказки на месте» — without
+looking at our own «Облики» tab, where the change matters most, and without pressing Enter once. Nikolai, 23:37: «а на нашей вкладке Образы ты ебал
+проверять кнопку Ендер да?» · «таким отношением халатным» · «качество работы, ответственность не определяется частотой докладов» · «оно определяется
+совестью, проактивностью» · «полнотой и добросовестностью выполненных работ, предусмотром рисков». The risk I should have named first: on «Облики»
+Enter may press the stock control still focused behind our page (the hero's race or sex). Before saying a key works: write the case list (every tab × hint × the press itself, our tab first), press the key, read the
+effect, then report once.
+
 ### EXP-0694 · 2026-12-19 · ❌→✅ · #stand #tools #oblivion #bug199 #owner
 class: reusable-run-tools-left-in-scratch
 none-cheap: a guard cannot tell a one-off probe from a tool the next chat needs; the rule is HOUSE_RULES 15 (what a later chat needs goes into a repository)
