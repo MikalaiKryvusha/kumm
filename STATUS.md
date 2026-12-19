@@ -1,10 +1,10 @@
 # KUMM — Current Status
 
-**19 December 2026 21:11 · [OWNER] Hotfix 0.4.1 next.** Branch 0.4.1 from v0.4.0 in both Oblivion repositories; release the recent work as hotfix 0.4.1 ([plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md#хотфикс-041--решение-19-декабря-2111)). Next chat, in order: fix the «Облики» editor ([bug 199](bugs/199_komp_character_import.md), section «Состояние на 21:10»), a quick FPS counter mod (0.5 s average, number only, right-aligned with a margin), spell light and hair shadows on the face only if quick.
+**19 December 2026 21:11 · [OWNER] Hotfix 0.4.1 next.** Branch 0.4.1 from v0.4.0 in both Oblivion repositories; release the recent work as hotfix 0.4.1 ([plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md#хотфикс-041--решение-19-декабря-2111)). Next chat, in order: fix the «Облики» editor ([bug 199](bugs/199_komp_character_import.md), section «Состояние на 21:10»), a quick FPS counter mod (0.5 s average, number only, right-aligned with a margin), spell light and hair shadows on the face only if quick. KNOWLEDGE: the character editor's handlers, keyboard layers and start-up writes are in [the game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md); import, keyboard and open items in bug 199; «diff before restore» is a memory rule.
+
+CLOSING DEBT (19 December 21:1x): attribution-lint reports 15 owner attributions without his words, all written before this chat (STATUS entries on Film 3 and LTSharpe 2.0.2, PROJECT_HISTORY lines near 10821–10897, bugs 196 and 197). The owner's words are in Codex session 01a28d21 (`%USERPROFILE%/.codex/sessions/2026/12/19/`); quote them or sign the lines, then run `node .kaif/tools/kaif-attribution-lint.mjs check`.
 
 **19 December 2026 20:59 · Hero import works, E key in final test ([bug 199](bugs/199_komp_character_import.md), section «Состояние на 20:59»).** Import no longer hangs (synchronous `LoadAsset` inside the click hook was the cause, now a later game-thread pass), switches race and sex through the editor's own handlers, opens «Обзор». E turns pages through a keyboard layer while the editor is open. Owner's 0.5.0 requests recorded in plan 139: FPS counter averaged over 0.5 s, hair shadows on the face, spell light.
-
-**19 December 2026 20:08 · [OWNER] Hero import fix in progress ([bug 199](bugs/199_komp_character_import.md)).** Import in «Облики» refuses a file of another race or sex (reproduced). The fix: call the editor's own race and sex selection under the hood, then apply the face; after import open «Раса», after export stay on «Облики». View model setters crash the game when called from Lua. The bug holds the next step, probes and save backup. Accurate Reflections rejected by the owner; the ×8 water defect comes from the sixth global distance field clipmap ([mod report](../OblivionRemastered/researches/92_mod_report.md)). 0.5.0 so far: one-second kill slowdown, main-menu logo, LTSharpe 2.0.2 ([plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md)).
 
 **19 December 2026 19:30 · [OWNER] One-second kill slowdown.** The owner's Full RU 0.4.0-rc1 now carries Kill Slow Motion at one second, installed from the 0.5.0 step [kill_slow_motion.py](../OblivionRemastered/tools/pack050/kill_slow_motion.py), so the owner and 0.5.0 get the same file. Launcher shows «Играть», all 674 receipt files match ([report](testcases/reports/2026-12-19_komp_kill050_install.md)). The 0.5.0 builder does not exist yet; it must call this step for both Full languages ([plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md)). [OWNER] 19:32: every fix and improvement made now belongs to 0.5.0; anything installed into the owner's build must also land in the 0.5.0 contents, and the published 0.4.0 stays unchanged.
 
@@ -32,33 +32,6 @@ Continue the existing owner-authorized /autoloop, no deadline or watchdog, in br
 
 1. Resume [NPC and item work](../OblivionRemastered/plans/140_epic139_phase1_birth.md) on the [published-base catalogue](testcases/reports/2026-12-16_komp050_actor268.md), not the superseded files. Numeric inputs prepared 24/24 before construction, still passive. Next verify destruction after interrupted publication, actual equipment and creation in the engine. First read the notebook 132_instances, 132_birth_paths and REMOTE.md. Keep prototype code out of main.
 2. Use .work/komp-saves/lake-reflections-20261216-223233 and .work/komp-saves/lindai-20261216-223705. The lake loaded successfully. The ruins slot still needs a cold-load check. The game used .work/komp112/water272/photo-start.ps1 with a fresh backup and the photo script. Never reuse spent guards. See [194](bugs/194_komp_lindai_lake_travel.md). Avoid deliberate crash reproduction. Teleportation remains authorized. New KOMP test runs keep the owner's Q binding and original files. The one-second kill duration ships in 0.5.0 and is installed in the owner's build since 19 December; the published 0.4.0 keeps two seconds. Preserve the [deferred health bar request](ideas/oblivion/npc-health-occlusion.md).
-
-## Previous private beta work, now background for 0.5.0
-
-**Save hazard.** In 239 FF000829 appeared on 30 distinct provisional allocations during load and then on the first new imp. Always require a qualified request and verified save identity. Do not bind a permanent UID to the first AllForms ID. The global code-test ledger includes previous scripts and the new native test sources. The C++ replay and observer were actually built and run (reports 238/239). The ledger does not infer a DLL run from desktop Play. Never waive unrelated items.
-
-> This file is read by the AI agent before every task. Update it on every significant change of state.
-> It is the PRIMARY handoff between sessions: a new agent session starts with empty context and must be
-> able to get productive from this file alone. Write accordingly — concrete, with file paths and commands.
-> 🧠 Prime thinking principle — `PHILOSOPHY.md` (SIMPLICITY: KISS + Occam). Read your working framework
-> in `AGENT_GUIDE.md`.
->
-> ⚠️ **STATUS is a SUMMARY of NOW, not a chronicle.** A status file that only ever grows turns into
-> the project's history book, and the agent that came for a quick "where are we" drowns in it
-> (field: a 2 300-line STATUS — "an abyss, not a summary"). The rules that keep it a summary:
->
-> - **Every line passes two tests:** *"if I remove this line, will the next agent make a mistake?"*
->   and *"does a newcomer still read the whole file in one sitting?"* Soft target: **~200 lines**
->   (one-two screens of substance) — the guard is a warning, not a wall, but crossing it means a
->   trim is overdue.
-> - **Closed work is MOVED OUT, not accumulated:** when a phase/session's entry is no longer "now",
->   move it VERBATIM into `PROJECT_HISTORY.md` (the chronicle — that is what it is for).
->   `/end-chat-soft` carries a "bonsai trim" step for exactly this (`/pause` stays ceremony-free by design).
-> - **Leave the file the way you'd want to find it:** fresh summary of what works, what's in
->   progress, what's next, the pitfalls, and WHERE TO LOOK for the details (plans, bugs, history) —
->   pointers, not retellings.
-
----
 
 ## What's done (the short tail — older entries live in PROJECT_HISTORY.md)
 

@@ -1,5 +1,39 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-19 · STATUS section moved at the 21:1x closure (verbatim)
+
+## Previous private beta work, now background for 0.5.0
+
+**Save hazard.** In 239 FF000829 appeared on 30 distinct provisional allocations during load and then on the first new imp. Always require a qualified request and verified save identity. Do not bind a permanent UID to the first AllForms ID. The global code-test ledger includes previous scripts and the new native test sources. The C++ replay and observer were actually built and run (reports 238/239). The ledger does not infer a DLL run from desktop Play. Never waive unrelated items.
+
+> This file is read by the AI agent before every task. Update it on every significant change of state.
+> It is the PRIMARY handoff between sessions: a new agent session starts with empty context and must be
+> able to get productive from this file alone. Write accordingly — concrete, with file paths and commands.
+> 🧠 Prime thinking principle — `PHILOSOPHY.md` (SIMPLICITY: KISS + Occam). Read your working framework
+> in `AGENT_GUIDE.md`.
+>
+> ⚠️ **STATUS is a SUMMARY of NOW, not a chronicle.** A status file that only ever grows turns into
+> the project's history book, and the agent that came for a quick "where are we" drowns in it
+> (field: a 2 300-line STATUS — "an abyss, not a summary"). The rules that keep it a summary:
+>
+> - **Every line passes two tests:** *"if I remove this line, will the next agent make a mistake?"*
+>   and *"does a newcomer still read the whole file in one sitting?"* Soft target: **~200 lines**
+>   (one-two screens of substance) — the guard is a warning, not a wall, but crossing it means a
+>   trim is overdue.
+> - **Closed work is MOVED OUT, not accumulated:** when a phase/session's entry is no longer "now",
+>   move it VERBATIM into `PROJECT_HISTORY.md` (the chronicle — that is what it is for).
+>   `/end-chat-soft` carries a "bonsai trim" step for exactly this (`/pause` stays ceremony-free by design).
+> - **Leave the file the way you'd want to find it:** fresh summary of what works, what's in
+>   progress, what's next, the pitfalls, and WHERE TO LOOK for the details (plans, bugs, history) —
+>   pointers, not retellings.
+
+---
+
+
+## 2026-12-19 · STATUS entry moved at the 21:1x closure
+
+**19 December 2026 20:08 · [OWNER] Hero import fix in progress ([bug 199](bugs/199_komp_character_import.md)).** Import in «Облики» refuses a file of another race or sex (reproduced). The fix: call the editor's own race and sex selection under the hood, then apply the face; after import open «Раса», after export stay on «Облики». View model setters crash the game when called from Lua. The bug holds the next step, probes and save backup. Accurate Reflections rejected by the owner; the ×8 water defect comes from the sixth global distance field clipmap ([mod report](../OblivionRemastered/researches/92_mod_report.md)). 0.5.0 so far: one-second kill slowdown, main-menu logo, LTSharpe 2.0.2 ([plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md)).
+
 ## 2026-12-16 · Заметки к выпуску и планы для игрока
 
 [OWNER] 21:40–21:44 Минск. «ЭТО ПОЛЬЗА ДЯЛ ИГРОКА!!!!»
