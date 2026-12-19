@@ -1,5 +1,7 @@
 # MoreQuickKeys can replay the previous command on an empty slot
 
+19 December 2026, 19:59 Minsk · [OWNER] «он словно не работает, я не понял, как в него ставить предметы, и как их вызывать. По цифрам штатным 1...8 работает, а по буквам от MoreQuickKeys - словно не работает. Может быть связано с раскладкой?» The installed script binds Z, X, V, G, H, Y, B, N with UE4SS RegisterKeyBind; assignment happens in the stock quick-key wheel by pressing a letter over the highlighted item, use is the same letter in the world (`player.equipitem`). Extra-slot icons can stay empty ([179](179_komp_extra_slot_icon.md)). Not yet checked in the owner's session: whether the letters reach the mod with the Russian layout active, and whether he assigned anything (MoreQuickKeys_P.sav, 2062 bytes, 19:21:50).
+
 Priority high. [Reproduction and acceptance](../testcases/reports/komp040_kiss78.md). Confirmed by replaying the shipped Lua in a VM. An empty first slot queues nil, an empty slot following a valid selection can replay it. Check the real additional keys before accepting the fix. This is separate from the native wheel.
 
 ## 15 December, 01:55 Minsk · Full RU 0.4.0
