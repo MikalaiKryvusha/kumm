@@ -31,3 +31,4 @@ Not covered here: controller, mouse beyond one choice, English, sound.
 - K1 «Облики»: «[Escape] Назад · [Enter] Выбрать», no reset, no stats — **pass**. «Волосы»: «[Enter] Выбрать · (R) Сбросить всё» — **pass**.
 - K10 (new, Nikolai 00:07): «Открыть статистику» on «Раса» is drawn without the F icon for about a second when the editor opens — **fail**, open;
   check on a 60 fps video of the opening (native version, and with the mod's key layer added a second later).
+- K10 run 36 (00:11): reproduced on a 60 fps video of the opening — F absent ≈ 1.9 s after the footer fades in, Enter present from the first frame; cause not yet attributed (control with the mod's layer delayed is next).
