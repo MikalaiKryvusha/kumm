@@ -94,6 +94,14 @@
 
 ## Entries
 
+### EXP-0697 · 2026-12-20 · ❌→✅ · #iteration #ue4ss #hotreload #oblivion #owner
+class: full-restart-per-edit
+mechanized: HOUSE_RULES 48b + `testcases/tools/komp-editor` `kcsrestart`
+Runs 30–37 of bug 199 restarted the whole game (launcher, title, new game, movie, saves check) for every edit of a Lua mod — about four minutes
+each, eight times. UE4SS restarts a Lua mod in place (`RestartMod`, run 38: the script re-ran in 14 ms). Nikolai: «как ты медленно
+разрабатываешь» and «в руководсва не думал записать это?». Before the second run of a series, find the engine's live reload and write it into
+the rules the same turn.
+
 ### EXP-0696 · 2026-12-19 · ❌ · #fork #owner #architecture #bug199
 class: native-option-framed-by-its-cost
 none-cheap: the question is my text; rule 55 and AGENT_GUIDE "Before showing each decision, read it as the owner" already apply

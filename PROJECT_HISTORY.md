@@ -1,5 +1,14 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-20 00:18 · Fast development loop (HOUSE_RULES rule 48b)
+
+The owner's words verbatim, after a series of full game restarts for each check of the «Облики» tab (bug 199, runs 30–37, about four minutes each):
+
+- 00:18 «господи боже мой, как ты медленно разрабатываешь... есть инструменты на компе, чтобы ты разрабатывал быстрее и уменее?»
+- 00:23 «в руководсва не думал записать это?»
+
+Applied: HOUSE_RULES rule 48b (live reload of Lua mods through `kcsrestart`, one game per series, REA for native code, one command per case set); the stand README and HOUSE_RULES_REFERENCE §3; run 38 proved the in-game restart (`testcases/reports/2026-12-20_komp_editor_restart38.md`); EXP-0697.
+
 ## 2026-12-19 23:06 · The independent judge reviews large batches of work
 
 The owner's words verbatim (23:06), in reply to my line that a judge round costs his tokens and the second round on the farewell hook would get a narrower brief:
