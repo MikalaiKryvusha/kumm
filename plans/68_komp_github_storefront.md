@@ -1,7 +1,7 @@
 # Plan 68 — KOMP GitHub storefront MVP
 
 > **Created:** 2026-12-10.
-> **Parent:** [Epic 65, Start](65_EPIC_krinik_oblivion_mod_pack.md) · [reference inventory](../researches/65_krinik_oblivion_mod_pack.md#github-storefront-reference).
+> **Parent:** [Epic 65, Start](65_EPIC_krinik_oblivion_mod_pack.md) · [reference inventory](../researches/oblivion/65_krinik_oblivion_mod_pack.md#github-storefront-reference).
 > **Status:** Published and observed on GitHub 2026-12-10 16:10 +03:00. [TESTED: 2026-12-10 · public GitHub reader path at two widths · testcases/reports/2026-12-10_komp_github_storefront.md]
 > **Outbound:** [Public KOMP GitHub repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack).
 

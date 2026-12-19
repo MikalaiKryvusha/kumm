@@ -2,7 +2,7 @@
 
 **Created:** 2026-12-07 · **Under test:** manual loader, patch, text, and voice installation
 **Version/build:** [NOT-TESTED] exact runtime not readable from the executable resource
-**Test basis:** owner task; researches/63_oblivion_russian_base.md; MagicLoader, UE4SS, OBSE64, UORP, and localization installation docs
+**Test basis:** owner task; researches/oblivion/63_oblivion_russian_base.md; MagicLoader, UE4SS, OBSE64, UORP, and localization installation docs
 
 ## 1. Goal vector
 

@@ -676,7 +676,7 @@ Historical notes moved verbatim from STATUS. The KOMP release handoff now govern
 
 > **NEXT — Krinik Oblivion Mod Pack, epic 65 (2026-12-10).** The [public repository](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack) has its README on main (`c58959c`). Start with [phase 1](plans/66_epic65_phase1_baseline_and_catalog.md):
 > reconcile the corrected vanilla recipe, the private 2025/December inventories and [the owner's candidate lists](ideas/oblivion/28_oblivion_krinik_additional_mod_candidates.md).
-> House rule 46 governs every mod in both profiles. [Research 65](researches/65_krinik_oblivion_mod_pack.md) records Conan reuse, voice history and the Git LFS limits.
+> House rule 46 governs every mod in both profiles. [Research 65](researches/oblivion/65_krinik_oblivion_mod_pack.md) records Conan reuse, voice history and the Git LFS limits.
 > **KOMP's selected KUIPS sheet** is `../KrinikOblivionModPack/design/flow-map-stronghold.html`. Nikolai asked to keep only «Слоновая кость» in KUIPS.
 > Its launcher 1.0.0 artwork is `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`.
 > Follow the Conan placement: pack version below the title, launcher version upper right, About lower left, installation controls lower right.
