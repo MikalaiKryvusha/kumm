@@ -45,7 +45,7 @@ that imitates the game "for now" is not a cheaper first step: the game keeps act
 becomes a defect, and each patch calls for the next one. Simplicity means the fewest moving parts over the life of the feature, not the
 fewest lines tonight. A probe that teaches how the game works stays a probe and is thrown away. When a fix needs another fix, the base is
 wrong: name it and rebuild it. Example: the «Облики» presets tab was drawn as a Lua overlay on 13 December and patched in three sessions
-(highlight, hints, E/Q turns, sound); a sixth tab in the editor's own widget asset lets the game do all of that itself. Full rule:
+(highlight, hints, E/Q turns, sound); the native route is the header's own tab mechanism (`CreateButton`, the per-race page count), and the game then does that itself; on 19 December E did not yet reach the tab (research 199, run 29). Full rule:
 `AGENT_GUIDE.md` → "Notes from the human", first entry. [Owner decision of 19 December, 22:20–22:22](PROJECT_HISTORY.md).
 
 Long projects continue across fresh chats. Project maps, work-area notes, `STATUS.md`, and the project history preserve what the agent needs. The agent leaves enough context to save the state and the next step before handing work to a new chat. Automatic compaction consumes tokens. An automatic compaction request before a saved handover is a failure of context control.

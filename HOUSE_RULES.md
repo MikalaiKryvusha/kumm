@@ -476,7 +476,7 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
     2. A probe written to learn how the game works stays a probe in `.work/`; it is never shipped and never grown into the mod.
     3. A mod's acceptance covers the whole interaction with the player, not only its main function: keyboard, mouse and controller, focus, highlight, hints, sound, both languages, observed on a 60 fps video of the real path.
     4. When a fix of an integration needs a further fix, or a defect returns after a fix, stop patching: name the cause in the base, rebuild the base, and bring the choice to Nikolai when the rebuild changes what the player gets or the release scope (rule 36.5).
-    `[OWNER]` 2026-12-19 22:20–22:21 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 22:20.
+    `[OWNER]` 2026-12-19 22:20–22:32 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 22:20.
 
 ## 2. Most critical routes
 

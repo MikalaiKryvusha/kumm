@@ -1217,7 +1217,7 @@ The owner's standing instructions as rules. Each carries one provenance line; hi
 4. When a fix of an integration needs a further fix, or a defect returns after a fix, stop patching: name the cause in the base, rebuild the base, and bring the choice to Nikolai when the rebuild changes what the player gets or the release scope.
 5. The same rule stands in `HOUSE_RULES.md` (rule 55), in `PHILOSOPHY.md` (section Build the product, never a draft), in the code style below and in `researches/efficient-code/EFFICIENT_CODE.md`; this entry is the full text. It was paid for by the presets tab of bug 199 (EXP-0692).
 
-`[OWNER]` 2026-12-19 22:20–22:22 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 22:20.
+`[OWNER]` 2026-12-19 22:20–22:32 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 22:20.
 
 **Do the next step — never end a turn asking permission for your own work.**
 
