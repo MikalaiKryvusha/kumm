@@ -17,6 +17,10 @@ object of the scene, the whole window's drawing) on every event, frame, tick or 
 window, the first load of a table) or when everything really changed (a new window size, a new language, a new map). `[OWNER]` 2026-11-20 11:44 ·
 HOUSE_RULES rule 41.
 
+**And it is built properly from the first version.** Every mod and program entity is written on the game's own mechanism and designed for
+the versions after it; a draft, mockup or overlay that imitates the game never enters the build and is never maintained as the product
+(`AGENT_GUIDE.md` → "Notes from the human", first entry; `[OWNER]` 2026-12-19 22:20–22:22).
+
 ## 1. Before the first line — six answers (write them in the design note, the plan step or the commit body)
 
 1. **Trigger.** Which event runs this code: creation, show, a data change, a size change, an input? "Every frame / every tick / a timer that polls" is the

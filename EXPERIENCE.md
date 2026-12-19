@@ -94,6 +94,30 @@
 
 ## Entries
 
+### EXP-0692 · 2026-12-19 · ❌ · #architecture #prototype #crutch #oblivion #bug199 #owner
+class: patched-the-draft-instead-of-questioning-the-base
+On 13 December I built the «Облики» tab in one evening as a Lua overlay drawn over the stock character editor; I did not call it a draft and did not
+put the choice (overlay vs. an edited editor widget asset in the pack) to the owner. Sessions of 15 and 19 December patched its symptoms one by one
+(empty hints, None, import, E/Q turns, the glow, the sound); each patch made the next one, because the game keeps acting as if there were five tabs.
+The owner, 19 December 22:20: «было сделано черновое гавно, и дальше это черновое гавно продолжали развивать?». The rework to a native sixth tab came
+only after his question. Rule: a feature built the fast way is labelled a prototype in its notes and its acceptance list, and before the second round of
+patches on the same integration the architecture fork goes to the owner with its price (HOUSE_RULES 24, 36.5).
+
+### EXP-0691 · 2026-12-19 · ❌ · #ue4ss #crash #delegate #wwise #oblivion #bug199
+I passed an empty Lua table `{}` as the `Delegate` parameter of `UAkAudioEvent:PostOnActor(actor, delegate, mask, stop)` from a remote probe; the game died at
+once with `EXCEPTION_ACCESS_VIOLATION reading address 0xb` (Full RU, run 20 of bug 199, report UECC-Windows-7DB1EF46…). Never fill a delegate parameter of a
+native function from Lua with a placeholder: pick an overload without a delegate (`AkGameplayStatics:PostEventAtLocation(event, location, rotation, world)`) or
+leave the call out. Before any probe that makes the game DO something with a parameter type the project has not used yet, look for an overload of plain
+types first (EXP-0059: the line that makes the game act belongs to the risky half).
+
+### EXP-0690 · 2026-12-19 · ❌→✅ · #ue4ss #registerhook #umg #oblivion #bug199
+Two wrong conclusions in a row came from timing I assumed instead of read. (1) The character editor's page-turn hooks used `RegisterHook(bp, pre, post)`;
+a hook on a `/Game/` blueprint function runs once, after the body, and the second callback never runs (EXP-0515), so «the menu's InpActEvt does not fire»
+was recorded in the game map as a fact. One probe over the editor's 45 widget classes showed the menu is the only owner of the handlers, and a
+single-callback hook fired on the first E. (2) Header buttons light through `Select()`, which does not touch the flag `SetIsSelected` checks, so
+`SetIsSelected(false)` after the game's `Select()` did nothing; four same-frame variants called directly from a probe told the four cases apart in one
+minute. When a UI state "does not change", call the candidate functions directly in the order the game calls them before changing the design.
+
 ### EXP-0689 · 2026-12-19 · ❌→✅ · #disk #cleanup #search #revision
 A search cut short by its own time limit is not evidence of absence. A 60-second `grep` over `D:\work` printed nothing and I told the owner that no project
 used `F:\ai_sandbox`; a narrower `Grep` per project then found about a hundred references in Unliminium and KCCP rules, specs and scripts. Before a

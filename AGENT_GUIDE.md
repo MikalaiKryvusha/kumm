@@ -1174,6 +1174,9 @@ cognition» (80% deterministic / 20% the model); it is stated once there and app
 Read the two engine files before writing in them — they have a strong, deliberate handwriting, and
 matching it matters more than any rule below.
 
+- **Build the product from the first version, on the game's own mechanism, designed for the next versions; never ship or grow a
+  draft, mockup or overlay that imitates the game.** The full rule is the first entry of Notes from the human.
+
 - **Comments explain WHY, in Russian, and name the field incident that paid for the line.** This is
   the project's signature: `// Дата загрузки надёжнее версии: авторы перезаливают файл, не трогая номер (WorldSettingsUnlocker)…` <!-- verbatim-ok: a code-style sample, not the owner's voice -->
   (the upload date is more reliable than the version: authors re-upload without bumping the number). A comment restating what the code says is noise; a comment naming
@@ -1202,6 +1205,16 @@ matching it matters more than any rule below.
 ## Notes from the human
 
 The owner's standing instructions as rules. Each carries one provenance line; his words verbatim live at that address, never here.
+
+**Every mod is built properly from its first version, designed for the versions after it. A draft or mockup never enters the build and is never maintained as the product.**
+
+1. Before the first line of a mod, choose its architecture on the game's own mechanism: extend the game's asset, data or system (an edited widget asset with the new tab, a new data row, a native event), never an overlay that imitates the game's behaviour. Write the choice, the rejected alternatives and why into the mod's notes or plan.
+2. A probe written to learn how the game works stays a probe in `.work/`; it is never shipped and never grown into the mod.
+3. A mod's acceptance covers the whole interaction with the player, not only its main function: keyboard, mouse and controller, focus, highlight, hints, sound, both languages, observed on a 60 fps video of the real path.
+4. When a fix of an integration needs a further fix, or a defect returns after a fix, stop patching: name the cause in the base, rebuild the base, and bring the choice to Nikolai when the rebuild changes what the player gets or the release scope.
+5. The same rule stands in `HOUSE_RULES.md` (rule 55), in `PHILOSOPHY.md` (section Build the product, never a draft), in the code style below and in `researches/efficient-code/EFFICIENT_CODE.md`; this entry is the full text. It was paid for by the presets tab of bug 199 (EXP-0692).
+
+`[OWNER]` 2026-12-19 22:20–22:22 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 22:20.
 
 **Do the next step — never end a turn asking permission for your own work.**
 

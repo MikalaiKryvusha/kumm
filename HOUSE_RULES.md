@@ -470,6 +470,13 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
     4. Before closing a session, measure the project's work folders (`python -I -X utf8 tools/tree_sizes.py <folder>`, hard links counted once) and delete what point 2 names.
     `[OWNER]` 2026-12-19 16:06–16:08 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 16:08.
 
+55. **Every mod is built properly from its first version, designed for the versions after it; a draft or mockup never enters the build and is never maintained as the product.**
+    1. Before the first line of a mod, choose its architecture on the game's own mechanism: extend the game's asset, data or system (an edited widget asset with the new tab, a new data row, a native event) rather than an overlay that imitates it. Write the choice, the rejected alternatives and why into the mod's notes or plan.
+    2. A probe written to learn how the game works stays a probe in `.work/`; it is never shipped and never grown into the mod.
+    3. A mod's acceptance covers the whole interaction with the player, not only its main function: keyboard, mouse and controller, focus, highlight, hints, sound, both languages, observed on a 60 fps video of the real path.
+    4. When a fix of an integration needs a further fix, or a defect returns after a fix, stop patching: name the cause in the base, rebuild the base, and bring the choice to Nikolai when the rebuild changes what the player gets or the release scope (rule 36.5).
+    `[OWNER]` 2026-12-19 22:20–22:21 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 22:20.
+
 ## 2. Most critical routes
 
 - **Commit** — three calls: `git add <files one by one>` · `git commit -F <message file>` · `git push`; never `-A`.

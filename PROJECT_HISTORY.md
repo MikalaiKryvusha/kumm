@@ -1,5 +1,14 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-19 22:20 · Mods are built properly from the first version (HOUSE_RULES rule 55)
+
+The owner's words verbatim, after the «Облики» tab of KrinikOblivionCharacterSaver turned out to be a 13 December Lua overlay patched in three later sessions ([bug 199](bugs/199_komp_character_import.md), EXP-0692):
+
+- 22:20 «то есть, было сделано черновое гавно, и дальше это черновое гавно продолжали развивать?»
+- 22:20 «ЗАПИСАТЬ В ПРАВИЛА ПРОЕКТА, ЧТО ЭТО НЕДОПУСТИМО!»
+- 22:21 «ВСЕ МОДЫ ДОЛЖНЫ ИЗНАЧАЛЬНО РАЗРАБАТЫВАТЬСЯ КАК ПОЛОЖЕНО С ЗАКЛАДКОЙ НА БУДУЩЕЕ, НЕ ЧЕРНОВОЕ МАКЕТИРОВАННОЕ ГАВНО, КОТОРОЕ ПОТОМ ПОДДЕРЖИВАЕТСЯ!!!»
+- 22:19 «перерабатываем его уже сейчас, для 0.4.1 как ты предлагаешь» (the native sixth tab in the editor's own widget asset, plan 139).
+
 ## 2026-12-19 · STATUS section moved at the 21:1x closure (verbatim)
 
 ## Previous private beta work, now background for 0.5.0

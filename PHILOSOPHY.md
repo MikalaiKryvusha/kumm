@@ -38,6 +38,16 @@ The [local reminder](tools/hooks/philosophy-moment.mjs) prompts this check at en
 
 [Decision of 15 December 2026](PROJECT_HISTORY.md#2026-12-15--механизм-как-основной-результат-разработки) · [Local acceptance rule](HOUSE_RULES.md) · [KAIF proposal 240](https://github.com/MikalaiKryvusha/KAIF/issues/240).
 
+### Build the product, never a draft
+
+**Every mod is built properly from its first version, on the game's own mechanism and designed for the versions after it.** A fast overlay
+that imitates the game "for now" is not a cheaper first step: the game keeps acting by its own rules, every input it was not designed for
+becomes a defect, and each patch calls for the next one. Simplicity means the fewest moving parts over the life of the feature, not the
+fewest lines tonight. A probe that teaches how the game works stays a probe and is thrown away. When a fix needs another fix, the base is
+wrong: name it and rebuild it. Example: the «Облики» presets tab was drawn as a Lua overlay on 13 December and patched in three sessions
+(highlight, hints, E/Q turns, sound); a sixth tab in the editor's own widget asset lets the game do all of that itself. Full rule:
+`AGENT_GUIDE.md` → "Notes from the human", first entry. [Owner decision of 19 December, 22:20–22:22](PROJECT_HISTORY.md).
+
 Long projects continue across fresh chats. Project maps, work-area notes, `STATUS.md`, and the project history preserve what the agent needs. The agent leaves enough context to save the state and the next step before handing work to a new chat. Automatic compaction consumes tokens. An automatic compaction request before a saved handover is a failure of context control.
 
 > **If something takes a long time to build or fix, it is almost never because the task is too hard
