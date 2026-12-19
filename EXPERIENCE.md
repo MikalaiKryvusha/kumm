@@ -94,6 +94,13 @@
 
 ## Entries
 
+### EXP-0700 · 2026-12-20 · ❌ · #closing #farewell #hooks #bug200 #owner
+class: closing-turn-ends-before-farewell
+none-cheap: the conflict is between two Stop hooks (ru-reply-check demands a correction message, farewell-capture keeps the last message); the fix belongs in the hooks, recorded for the next chat
+After the marked farewell the ru-reply-check Stop hook found «поэтому» in it and demanded a correction message; I sent the correction as a
+new message, and the farewell file got that correction instead of the farewell. Nikolai 01:52: «опять неправильно ты прощание записал!». A
+correction of the farewell is a new full farewell with the fix and the mark, never a separate short message after it.
+
 ### EXP-0699 · 2026-12-20 · ❌ · #ue4ss #crash #interface #oblivion #bug199
 class: uobject-passed-for-script-interface-param
 none-cheap: a guard cannot tell a native parameter's type from a Lua call; the step is reading the caller's bytecode before the call
