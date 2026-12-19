@@ -24,3 +24,10 @@ Not covered here: controller, mouse beyond one choice, English, sound.
 - K4, K3, K8 — **not run** (same focus loss / not reached).
 - K6 «Обзор»: footer «[Enter] Выбрать · Сбросить всё» — **fail**: no key icon at «Сбросить всё» (Nikolai, 23:39). R hold lives in `IMC_UI_Specific_CharacterCreation_GenericPage`; whether «Обзор» shows it in the stock game is unknown — next: a control run with the mod's key layer off.
 - Saves: only `saves_meta.sav` changed (165 bytes, SaveHash), restored from `backup32`; remote restored (77c5bec8); lock FREE.
+
+## Run 35 (2026-12-20 00:04–00:07, the menu pak `KrinikOblivionCharacterEditor_P` in `~mods`, `.work/komp-editor/menu35.sh`)
+
+- K6 «Обзор»: «[Enter] Выбрать · [F] Открыть статистику» by the tab press and by E from «Волосы» — **pass** (the run-32 fail fixed by the pak).
+- K1 «Облики»: «[Escape] Назад · [Enter] Выбрать», no reset, no stats — **pass**. «Волосы»: «[Enter] Выбрать · (R) Сбросить всё» — **pass**.
+- K10 (new, Nikolai 00:07): «Открыть статистику» on «Раса» is drawn without the F icon for about a second when the editor opens — **fail**, open;
+  check on a 60 fps video of the opening (native version, and with the mod's key layer added a second later).
