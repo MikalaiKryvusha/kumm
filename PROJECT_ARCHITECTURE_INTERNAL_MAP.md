@@ -2,6 +2,8 @@
 
 KOMP visual tests use the [local remote](testcases/tools/komp-scene/actions.lua). [The lake stand](testcases/reports/komp040_chameleon79.md) uses KOMP Test at the sewer gate, first person yaw −45° across the lake or a third-person camera looking at the grille. ReadyItem changes pose. Read the actual socket and camera through gear and verify the image. StatusEffectFix handles the pawn and held actors separately. Temporary diagnostic actions stay out of distribution.
 
+A single 0.5.0 file goes into the owner's installed KOMP build through [komp_install_swap.py](testcases/tools/komp_install_swap.py). The launcher keeps «Играть» only while catalogue, payload, receipt and file agree, so the swap changes all four together. A restore swaps the same file back and leaves other installs alone. Users: [komp_logo_install.py](testcases/tools/komp_logo_install.py), [komp_kill_install.py](testcases/tools/komp_kill_install.py); stand test [komp_install_swap_stand.py](testcases/tools/komp_install_swap_stand.py) (copy of the live files, restores in both orders, drift refused).
+
 > **The INTERNAL map: the project's logical architecture** — the abstraction objects the project's sphere
 > works in, their essence, and how they interact. Where `PROJECT_STRUCTURE_EXTERNAL_MAP.md` says *where
 > things live*, this says *how the system thinks*. A fresh session reads this to understand the model, not
