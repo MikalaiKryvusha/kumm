@@ -40,3 +40,7 @@ The installed shipping executable does not expose a readable Windows version res
 No game classes or methods are listed here because this phase has not reverse-engineered the executable. A later code-mod task must use REA and extend this map with observed class names, file locations, line numbers, and runtime call sites.
 
 **Evidence status:** [NOT-TESTED] until phase 1 logs and the manual plugin order are observed in a game run.
+
+## Main menu (KrinikOblivionManager, observed 2026-12-19 on Full RU 0.4.0-rc1)
+
+The main menu widget is `/Game/UI/Legacy/MenuLayer/WBP_LegacyMenu_Main.WBP_LegacyMenu_Main_C`. Its `ButtonPanel` holds the stock `Logo` and the native button row `ButtonLayout`; `MainMenuStarted` turns true after the "press any key" screen, and `ButtonLayout` render opacity carries the native fade of the buttons. On the press-any-key screen of every start the stock `Logo` is hidden and the title is the onboarding page `WBP_Modern_Onboarding_TitleScreen_C` (`OnboardingMenu:GetCurrentPage()`), fading in through its `ColorAndOpacity.A` in about 2 s (fades122, EXP-0669). The KOMP group (logo, version, feedback) is a child of `ButtonPanel`; the logo follows the stock logo alpha × render opacity, the version and button follow `ButtonLayout`. The KOMP logo follows the title page before the press and the stock `Logo` after it; in Settings and in the MSPR Mods list both titles and the whole KOMP group are hidden. Evidence: `testcases/reports/2026-12-19_komp_logo050.md`.

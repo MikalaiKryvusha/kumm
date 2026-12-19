@@ -57,6 +57,9 @@ Every project automation tool gets a row the day it appears (`AGENT_GUIDE.md` �
 | Command | What it does | What it protects against |
 |---|---|---|
 | `node --check kumm.mjs` | checks the syntax of the Nexus half | broken JS before launch |
+| `python -I -X utf8 tools/tree_sizes.py <folder>…` | sizes of each child folder, a hard-linked file counted once; `own` = freed by deleting the child, `shared` = linked from elsewhere, plus the newest write | guessing which work folder fills the disk (HOUSE_RULES rule 54) |
+| `python -I -X utf8 testcases/tools/komp_compare_install.py` | the installed Oblivion receipt against the Full RU profile of the published 0.4.0 and the local RC1 catalogues, grouped by mod | saying «latest build» without knowing what is installed |
+| `python -I -X utf8 testcases/tools/komp_logo_install.py [--restore]` | puts the 0.5.0 KrinikOblivionManager script into the installed Full RU and updates payload, catalogue and receipt together, so the launcher keeps «Играть» | a hand-copied file that turns the launcher to repair or reinstall | <!-- verbatim-ok: the launcher's button label -->
 | `python -I games/GTASanAndreas/tools/sa_pickups_in_save.py <GTASAsfN.b>` · `python -I games/GTASanAndreas/tools/dis_va.py <exe> <VA> <байт> <папка capstone>` | GTA SA: how many of the 620 pickup slots in a save are taken, and by which types · a disassembler for a `gta_sa.exe` function at an address (capstone is installed in the scratchpad) | items vanishing because the pool is full (bug 52); guesses about the game's code without reading the code |
 | `python -I games/GTASanAndreas/tools/check_pickup_patch.py` | GTA SA, running game, memory read only: whether the `PickupOldestFirst` patch at `0x457000` is in place and what the dropped-item timers are | a patch or timers that silently failed to apply at launch |
 | `npm pack --dry-run` | shows what `npm i -g` will actually get | the `files` list drifting from the engine's two halves |

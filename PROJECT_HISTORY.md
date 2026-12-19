@@ -10875,3 +10875,9 @@ KNOWLEDGE: [EXP-0684 through 0686](EXPERIENCE.md) · [actor research](../Oblivio
 **Other deliverables.** Disk snapshot and CSVs saved in `D:\REVISIONS` on 14 December. No further cleanup authorized there. No MIT added to KOMP. Conan license change pushed to public fe42f43 and private 650afbb. The public direct push reported bypass of a PR rule. Use a pull request in future. Earlier releases and third-party notices preserved.
 
 **KAIF 2.11 — Oriented KAIF, local hotfix.** Applied the updated Codex hooks for issues #231, #233 and #234. The local rule still starts soft closure at an interactive Stop above 80%, with armed loops continuing below 85%.
+
+**19 декабря 2026 · [OWNER] Ролик 3.** Николай сообщил, что выложил в Instagram русский рабочий монтаж до Шеогората. На скриншоте 14,8 тыс. просмотров. Точный файл публикации не подтверждён. Русский Through_Island_v7 длится 70 с, кадр 1426 уже открывает остров. Английский Through_Kvatch_v3 длится 57,375 с. Проверены кадры с английскими плашками и исходники cut17.
+
+## 2026-12-19 16:08 Minsk · Builds and caches belong on GitHub
+
+The owner found drive D filled again by project work folders (40 GiB free at 15:57). In substance: projects leave heavy temporary work on the disk, hundreds of gigabytes, while the source code itself is small. His words, swearing left out: «ИСХОДНЫЙ КОД ЖЕ ВЕСИТ МАЛО» · «зачем мне на компьютере эти 20 гигабайт?» (about `KCCP\.tmp\cp210-rebase`) · «мой компьютер не свалка хешей и сборок! для этого есть ГИТХАБ!» (16:06–16:08). He ordered the cleanup at once. HOUSE_RULES rule 54 records the rule. The cleanup of that hour is reported in `D:\REVISIONS`.

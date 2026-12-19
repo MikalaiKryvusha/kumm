@@ -47,7 +47,7 @@
    handlers, the sum and the worst call to its log once a minute. Accepting an edit — an A-B-A flight: median `MsCPUBusy` and stutters no
    worse than without the mod. The budget — `MASTER_PLAN.md`.
    Measure our own handlers first. Report count, sum and worst call separately from the whole frame. Compare the same player path with and without the change. Attribute a stall only when the evidence identifies its cause.
-   [OWNER] 2026-12-15 22:08 Minsk · verbatim in PROJECT_HISTORY.md, Cost of our game calls.
+   [OWNER] 2026-12-15 22:08 Minsk · verbatim in commit d1c20229, PROJECT_HISTORY.md, Cost of our game calls.
 8. **Other authors' mods are fixed natively.** The mod has its own setting — change its default value in our shipment; before any other way, look for that
    setting first (the owner's remarks on a mod's widget — the XP line of Hosav, the damage meter — start with the mod's own options; `[OWNER]` 2026-11-02 09:01).
    Otherwise — edit its pak directly (`retoc to-legacy` → UAssetGUI JSON → edit → `retoc to-zen`, techniques in `ConanExiles/_config/devkit/build-level-mod.py`),
@@ -109,11 +109,11 @@
        phrase «Николай, это Кей Ю Эм Эм»); numbers and units in Russian words; never KUMM or KAIF in Latin, «A-B», a cvar, «31 %» or «140 мс». <!-- verbatim-ok: the spoken phrase itself -->
        The hook `tools/hooks/voice-cyrillic-gate.mjs` (PreToolUse, Bash | PowerShell) refuses a voice call whose phrase file holds any of them. `[OWNER]` 2026-11-09 20:15–20:16.
     Pronounce Oblivion with stress on the first i. Mark the stressed vowel in Silero input with `+` before it, in every inflected form; Silero ignores the combining acute accent, and `voice-cyrillic-gate.mjs` refuses both an unmarked form and the acute. `[OWNER]` 2026-12-10 23:28 +03:00 · 2026-12-11 21:44 +03:00 · PROJECT_HISTORY.md, KOMP pronunciation.
-    The machine has ONE voice engine for all of the owner's projects, with one set of voice rules: `D:/work/ai_sandbox/tools/silero_tts/say.py`, rules in `VOICE_RULES.md` there; the KAIF contour reaches it through `say-contour.mjs`; tempo 1.0. `[OWNER]` 2026-12-11 21:51–21:52 +03:00 · `VOICE_RULES.md`, the one-engine section.
+    The machine has ONE voice engine for all of the owner's projects, with one set of voice rules: `D:/work/_devtools/silero_tts/say.py`, rules in `VOICE_RULES.md` there; the KAIF contour reaches it through `say-contour.mjs`; tempo 1.0. `[OWNER]` 2026-12-11 21:51–21:52 +03:00 · `VOICE_RULES.md`, the one-engine section.
     2. **Voice — file first:** Write the phrase into `voice/<YYYY-MM-DD_HH-MM-SS>_<meaning>.txt` (Latin meaning, the folder is committed — the project's history).
-    3. Speak it IN THE BACKGROUND with the Glass chime (never the beeps): `D:/work/ai_sandbox/tools/silero_tts/venv/Scripts/python.exe -I
-       D:/work/ai_sandbox/tools/silero_tts/say.py --file voice/<…>.txt` with `TEMP`/`TMP` set to `.work/tmp` in the command (rule 15). The voice and its rules —
-       `D:/work/ai_sandbox/tools/silero_tts/VOICE_RULES.md` («мягкий голос с Glass», the owner's final pick of 2026-11-09). <!-- verbatim-ok: the name of the voice file -->
+    3. Speak it IN THE BACKGROUND with the Glass chime (never the beeps): `D:/work/_devtools/silero_tts/venv/Scripts/python.exe -I
+       D:/work/_devtools/silero_tts/say.py --file voice/<…>.txt` with `TEMP`/`TMP` set to `.work/tmp` in the command (rule 15). The voice and its rules —
+       `D:/work/_devtools/silero_tts/VOICE_RULES.md` («мягкий голос с Glass», the owner's final pick of 2026-11-09). <!-- verbatim-ok: the name of the voice file -->
        `[OWNER]` 2026-11-09 (memory `owner-voice-and-call-rules`) · 2026-11-13 21:13 (the beeps of `voice-soft.mjs` refused again).
     4. Read its `soft voice:` line and the exit code; a recording starts only after they were read.
     5. Codex follows the same spoken commentary routine for Krinik Oblivion as for Conan. Play the update on the owner's machine, then repeat it in chat. `[OWNER]` 2026-12-10 22:26–22:28 +03:00.
@@ -321,7 +321,7 @@
     3. While a page is open (`interviews/decisions/<doc>.lock` exists), the document belongs to the page: the agent does not edit it.
     4. When his answer arrives in the chat, the agent closes the page itself: `node .kaif/tools/contour/review.mjs <doc> --close`, then records the answer.
     5. Interview the owner about unresolved choices of vision at project agreement. For a system-wide architectural or strategic choice that calls for human intuition, identify what work each answer changes. Explain the evidence, what each option changes for the player and which option you recommend. Resolve technical uncertainties with sources and experiments. Continue independent work while awaiting the decision.
-       [OWNER] 2026-12-15 21:14 Minsk · verbatim in PROJECT_HISTORY.md, Architectural decisions that need the owner's intuition.
+       [OWNER] 2026-12-15 21:14 Minsk · verbatim in commit 5af82b38, PROJECT_HISTORY.md, Architectural decisions that need the owner's intuition.
     `[OWNER]` 2026-11-18 13:50–13:58 · `PROJECT_HISTORY.md` entry 2026-11-18 13:55.
 
 37. **Use WebP for images including test originals, previews and comparisons. Use lossless WebP for pixel measurements. JPEG quality 95 is the fallback where WebP cannot be used.**
@@ -449,7 +449,7 @@
 
 51. **Warn Nikolai as soon as the solution starts violating KISS.** Say where complexity is accumulating, what it costs and which simpler path you will check first. Give the warning before adding another workaround. Continue the authorized work on the simpler path. Escalate a product decision through the usual interview route only when one is actually needed.
     Apply Occam to repeated work. Identify a redundant request yourself as soon as you see it. Where one request suffices, make it once and reuse the result within its valid lifetime. Preserve independent decisions and necessary side effects. Check call counts, correctness and measured cost.
-    [OWNER] 2026-12-15 21:39–21:40 Minsk · verbatim in PROJECT_HISTORY.md, Occam and repeated work.
+    [OWNER] 2026-12-15 21:39–21:40 Minsk · verbatim in commit 647e0943, PROJECT_HISTORY.md, Occam and repeated work.
     [OWNER] 2026-12-15 16:12 Minsk · verbatim in commit 506b69fa, PROJECT_HISTORY.md, Early warning when departing from KISS.
 
 52. **Keep the Oblivion internals notebook current.** Before investigating a game mechanism, read [the instance and engine notes](../OblivionRemastered/researches/132_instances.md) and their linked controls. Record the verified call, version, result, failed paths and scope while working. Link new evidence from the project map so the next session can reuse it.
@@ -462,6 +462,13 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
 53. **The mechanism itself is the requested result.** Apply [the mechanism principle](PHILOSOPHY.md#the-mechanism-is-the-result). Individual outcomes are test cases for the rule that produces them. A successful example without that mechanism is a failed task. Before implementation state the domain, decision owner, timing, invariants, failure behavior, cost and evidence from existing solutions. Before expansion and at acceptance the independent judge follows the real entry point on a different valid input, a boundary and a failure, checks the first state that must be valid, and verifies cost under the intended load. The example, mechanism and required cost each need their own verdict. Record counterexamples and failed hypotheses with the task across chats. Stop on the first refutation, switch to research by the third failed attempt at the latest. Keep the scope tied to the user's requested system.
     Expected outcomes must be predictable from specified inputs, including controlled random choices. Exercise interruption, retry and recovery across the actual failure boundary. Reject duplicate effects, lost decisions and partial state. Distinguish retrying a request from making a new one.
     [OWNER] 2026-12-15 20:37–20:38 Minsk · verbatim in PROJECT_HISTORY.md, first entry for 15 December, 20:37:15–20:38:54. [KAIF proposal](bugs/KAIF/44_lifecycle_evidence_attempt_budget.md). <!-- attribution-ok: exact wording preserved in the named history entry -->
+
+54. **The owner's machine is not a store of builds, caches and hashes; builds live on GitHub.** This applies to every project and agent on this machine.
+    1. Keep on disk only the source, the installed games, the release the owner plays now and the working set of the task in progress.
+    2. A build output, a test copy of a game or catalogue, a stand, a build or package cache (`.cache`, `.pio`, `node_modules` of a throwaway copy, a pnpm store, `dist/` test builds), a clean pushed git worktree and a pre-test backup are deleted when their task closes, in the same session: `node D:/work/ai_sandbox/ConanExiles/_config/rm-tree.mjs <dirs>`.
+    3. A published build is fetched from GitHub when it is needed again; it is never kept as a local copy for later.
+    4. Before closing a session, measure the project's work folders (`python -I -X utf8 tools/tree_sizes.py <folder>`, hard links counted once) and delete what point 2 names.
+    `[OWNER]` 2026-12-19 16:06–16:08 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 16:08.
 
 ## 2. Most critical routes
 

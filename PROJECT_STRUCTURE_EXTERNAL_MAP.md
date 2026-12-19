@@ -131,6 +131,6 @@ The KOMP creature manager lives in the sibling pack under github/mods/KrinikObli
 > the same change. The *internal* logic (abstractions, data/interaction flows) belongs in
 > `PROJECT_ARCHITECTURE_INTERNAL_MAP.md`.
 
-KOMP review build — private sibling _work/review106 via tools/pack040/build_plan96.py --npc-manager shrine --lived-in --review. Use the launcher planner's Review / EndReview modes. [Approved editor sheet](../OblivionRemastered/_work/character-saver-kuips/design/flow-map.html). The private UE4SS mods folder contains KrinikOblivionCharacterSaver/Presets. Player JSON files stay outside the catalog.
+KOMP review build — rebuilt on demand by tools/pack040/build_plan96.py --npc-manager shrine --lived-in --review (the old _work/review106 copy was deleted 2026-12-19 under HOUSE_RULES rule 54). Use the launcher planner's Review / EndReview modes. [Approved editor sheet](../OblivionRemastered/_work/character-saver-kuips/design/flow-map.html). The private UE4SS mods folder contains KrinikOblivionCharacterSaver/Presets. Player JSON files stay outside the catalog.
 
 The active Full route is in the [Oblivion installation map](games/OblivionRemastered/GAME_STRUCTURE_EXTERNAL_MAP.md) and the [private pack README](../OblivionRemastered/README.md). Arcana, Menu and paired restoration scripts predate the current installed receipt. Do not run these old wrappers over the owner's test main.
