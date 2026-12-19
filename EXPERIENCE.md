@@ -94,6 +94,22 @@
 
 ## Entries
 
+### EXP-0699 · 2026-12-20 · ❌ · #ue4ss #crash #interface #oblivion #bug199
+class: uobject-passed-for-script-interface-param
+From a remote probe I called `VUINavigationGlobalSubsystem:NavigateToWidget(button)` with a plain UObject where the native parameter is a
+`TScriptInterface<VEnhancedInputNavigable>` (the menu's own bytecode passes it through `EX_ObjToInterfaceCast`); the game died within a second
+(run 44, crash reporter PID 28764 closed). Like the delegate of EXP-0691: before calling a native function from Lua, read its parameter types
+(the caller's bytecode shows a cast) and pass only plain values; for an interface parameter use a Blueprint path that casts, or a plain-type
+function (`UWidget:SetFocus()`), never the raw object.
+
+### EXP-0698 · 2026-12-20 · ❌→✅ · #native #reading #oblivion #bug199
+class: fix-planned-from-a-guess-about-native-timing
+The handover planned to "apply the F context in the menu asset next to AddSwitchTabIMC" from a video only. Reading the exe (llvm-objdump +
+pefile, REA without rizin) showed CommonUI already adds it in the same call; the flag I then tried (`bForceImmediately`) changed nothing on video.
+A timeline probe (hooks + a 100 ms context watch from the menu's creation) found the real cause in one run: the cell load (`OnLoadFinished`)
+switches the editor's contexts off for 2.5 s while the footer fades in. For a timing question, log the timeline of the real path first, then
+design the fix.
+
 ### EXP-0697 · 2026-12-20 · ❌→✅ · #iteration #ue4ss #hotreload #oblivion #owner
 class: full-restart-per-edit
 mechanized: HOUSE_RULES 48b + `testcases/tools/komp-editor` `kcsrestart`

@@ -15,6 +15,10 @@ Not covered here: controller, mouse beyond one choice, English, sound.
 | K6 | Footer on «Тело», «Волосы», «Обзор» | frame each | «[Enter] Выбрать» on each | |
 | K7 | E/Q edges | E on «Облики», Q on «Раса» | index stays 5 / 0 | pass (run 30, E edge); Q edge — |
 | K8 neighbour | Name field on «Обзор» | click the field, type, press Enter | the text is committed, no page turns, letters E/Q typed | |
+| K10 smoke | F icon at the opening | `opening_video.sh <name>` from the title, 60 fps footer strip | «[F] Открыть статистику» on «Раса» carries F in the first frame the footer shows | |
+| K11 neighbour | Q/E hints of the header at the opening | the same video, header frames | Q left of the tabs from the first frame; E right of them | |
+| K12 neighbour | F works at once | right after «Character editor ready» press F on «Раса» | the stats panel opens, the footer text turns to «Закрыть статистику» | |
+| K13 neighbour | Keys after the editor closes | finish the editor («Продолжить» on «Обзор», confirm), in the world press F and Q | F and Q do what the stock game does in the world (no stats panel, no tab turn); `kcskeys` lists no CharacterCreation context applied | |
 
 ## Run 32 (2026-12-19 23:38–23:41, `.work/komp-editor/keys32.sh`, frames `.work/komp-editor/k*.jpg`)
 
