@@ -94,6 +94,13 @@
 
 ## Entries
 
+### EXP-0696 · 2026-12-19 · ❌ · #fork #owner #architecture #bug199
+class: native-option-framed-by-its-cost
+none-cheap: the question is my text; rule 55 and AGENT_GUIDE "Before showing each decision, read it as the owner" already apply
+Asking where «Облики» go, I recommended the order that let the game's footer rule work unchanged and described the owner's own design (the tab
+last) as «заметно больше работы» with a pak to build. Nikolai, 23:58: «А ТЫ НЕ ЛЮБИШЬ ПРАВИЛЬНУЮ РАБОТУ ДА, ХАЛТУРЩИЕ?!». The price of my work is
+not an argument to the owner: a fork card names what the player gets under each option; the cost of doing it properly stays out of the choice.
+
 ### EXP-0695 · 2026-12-19 · ❌ · #testing #claim #oblivion #bug199 #owner
 class: fix-declared-from-a-neighbour-not-the-changed-place
 none-cheap: TESTING_FRAMEWORK already holds the rule (a case list with dimensions before «fixed»); the failure was mine, not a missing tool
