@@ -94,6 +94,12 @@
 
 ## Entries
 
+### EXP-0689 · 2026-12-19 · ❌→✅ · #disk #cleanup #search #revision
+A search cut short by its own time limit is not evidence of absence. A 60-second `grep` over `D:\work` printed nothing and I told the owner that no project
+used `F:\ai_sandbox`; a narrower `Grep` per project then found about a hundred references in Unliminium and KCCP rules, specs and scripts. Before a
+"nobody uses it" verdict, search each candidate project folder separately and check the tool did not stop early. In the same cleanup a deletion list built
+by hand dropped a build the project's STATUS named; compare a deletion list with the owner project's STATUS before running `rm-tree.mjs`.
+
 ### EXP-0688 · 2026-12-16 · ✅ · #conan #pause #ui #testing
 class: verified-on-the-easy-case
 **Context:** On 3.2.0 the old panel could retain the accessory button. A full pause could also leave a visible portrait widget black.
