@@ -155,7 +155,9 @@ actions.kcsfindtext = function(arg)
         local want = (arg and arg ~= "") and arg or "Открыть статистику"
         local r = {}
         for _, t in ipairs(FindAllOf("TextBlock") or {}) do
-            if t:IsValid() and t:GetText():ToString() == want then
+            local s = t:IsValid() and t:GetText():ToString() or ""
+            -- «~text» matches a substring (run 48: the settings option label was not known exactly)
+            if (want:sub(1, 1) == "~" and s:find(want:sub(2), 1, true)) or s == want then
                 local outer = t:GetOuter()
                 local owner = outer and outer:IsValid() and outer:GetOuter()
                 r[#r + 1] = t:GetFullName():sub(-160) .. " owner=" .. ((owner and owner:IsValid()) and owner:GetClass():GetFName():ToString() or "?")

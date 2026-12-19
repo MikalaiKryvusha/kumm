@@ -23,3 +23,12 @@
 - F4: `kcsfps` — `FPSTextBlock` points at `KrinikDetachedFPS`, the visible `FPS` block carries the mod's number — **pass**.
 - F7: first version failed — `Altar.GraphicsOptions.ShowFPS 0` hid only the block `FPSTextBlock` points to, the number stayed (`kcsfpsvis`: detached 1, FPS 3). Fixed: the tick copies that block's visibility onto `FPS`. After the fix `ShowFPS 0` → nothing in the corner (`fps46/offon2.jpg`, top), `ShowFPS 1` → the number is back (bottom) — **pass through the variable the settings menu sets; the menu's own switch not yet pressed**.
 - F5, F6 — not run yet.
+- Crash (probe, not the mod): `kcsfpscost 2000` — 2000 `SetText(FText(...))` in one remote call — returned at 01:21:43.7 and the game died at 01:21:44
+  (EXCEPTION_ACCESS_VIOLATION in UE4SS.dll+0xc84630, crash reporter PID 34328 closed). `kcsfpscost 500` had passed. Keep such batches under 500; the mod
+  itself (two texts a second) then ran 4 min at the title (run 47) and through the in-world run 48 without a crash.
+
+## Run 48 (2026-12-20 01:28–01:32, the real game: main menu → Settings → «Продолжить» → the owner's last save)
+
+- F5: the counter in the settings menu (224, 141), through the load «Продолжить с последнего сохранения?» → «Да» (26–81, a change every ~0.5 s) and in the world at the campfire (57–61; frame `.work/komp-editor/fps46/world.jpg` shows «55» alone in the corner) — **pass** for menu, load and world. Inventory and a door load not walked.
+- F6: the mod's own minute lines in the background: 116–120 calls, sum 40–48 ms, worst 4–6 ms (1 ms clock steps; the game window was behind VS Code, HOUSE_RULES 6f — not a measurement). Batch cost 0.03 ms per tick. **Owed: the minute lines with the game in front.**
+- F7 through the menu itself: Settings opened, the Display tab and the FPS switch not yet pressed (needs physical keys with the game in front; `game-front.ps1` is Conan-only) — **owed**.
