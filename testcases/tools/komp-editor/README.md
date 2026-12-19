@@ -28,4 +28,5 @@ Run output (backups, frames, sheets, the remote's original actions file) goes to
 | `kcskeys` | every loaded `InputMappingContext`: key → action |
 | `kcsctl off` · `kcsctl page N` | removes the mod's `KCS_*` key contexts (the mod puts them back on the next page switch) · `SwitchPage(true, N)` |
 | `kcsindex N` · `kcsback` | sets the header index · presses «Назад» |
+| `kcsrestart [Mod]` | restarts a Lua mod in the running game (UE4SS `RestartMod`): install the new scripts, restart, check — no game restart; not yet tried |
 | `kcsusmap` | writes `Mappings.usmap` through UE4SS `DumpUSMAP()` (move it out of the game folder afterwards) |
