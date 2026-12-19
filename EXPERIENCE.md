@@ -96,6 +96,7 @@
 
 ### EXP-0692 · 2026-12-19 · ❌ · #architecture #prototype #crutch #oblivion #bug199 #owner
 class: patched-the-draft-instead-of-questioning-the-base
+none-cheap: the rule lives in the canon (AGENT_GUIDE Notes from the human, first entry; HOUSE_RULES 55; PHILOSOPHY "Build the product, never a draft"); a code guard cannot judge whether an architecture is native
 On 13 December I built the «Облики» tab in one evening as a Lua overlay drawn over the stock character editor; I did not call it a draft and did not
 put the choice (overlay vs. an edited editor widget asset in the pack) to the owner. Sessions of 15 and 19 December patched its symptoms one by one
 (empty hints, None, import, E/Q turns, the glow, the sound); each patch made the next one, because the game keeps acting as if there were five tabs.
