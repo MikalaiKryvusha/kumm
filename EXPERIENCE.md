@@ -94,6 +94,11 @@
 
 ## Entries
 
+### EXP-0709 · 2026-12-20 · ❌ · #oblivion #testing #owner #stand
+class: owner-used-as-the-test-of-a-guess
+mechanized: none yet — the agent's own stand case for spell kills (spawn a creature by the remote, cast a touch spell by the remote, read the log) is the next step of plan 139
+Three versions of the spell-kill slow motion went to Nikolai one after another, each a guess, each «НЕ ЗАМЕДЛЯЕТ»; he: «ты понимаешь, что ты делаешь? или пальцем в небо тыкаешь?» · «я тебе не подопытный мальчик». Only the third version's step-by-step log named the facts (the native-base subscription never fired; the touch hit effect's `CollidedActor` stays empty; the creature ragdolls 9 ms after the effect's birth). A fix of a behaviour bug is first observed on the agent's own stand (TESTING_FRAMEWORK «The stand is the agent's»): instrument the steps, reproduce with the remote, read the log, and bring the owner a fix that worked there. His «сам не проверяй» (13:18) was about the light he had approved by eye, not about bug fixes.
+
 ### EXP-0708 · 2026-12-20 · ✅ · #oblivion #hang #ue4ss #lua #debugging #owner
 class: which-lua-mod-hangs-the-game
 mechanized: `tools/hang_dump.py` (thread-stack minidump) · `tools/hang_stacks.py` (x64 stacks by module) · cdb (WinDbg) `kn` on the dump · `tools/hang_lua_stack.py` (the running Lua functions from a FULL dump)
