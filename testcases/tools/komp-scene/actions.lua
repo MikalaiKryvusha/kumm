@@ -42,6 +42,12 @@ actions.paths = function()
 end
 
 actions.continue = function()
+    -- 2026-12-20 12:52:20: Nikolai had already loaded his save and was playing; this action pressed «Продолжить» of the main-menu view model, which
+    -- still exists in the world, and the game crashed (null read; KUMM EXP-0707). Refuse while the hero is in the world. If the main menu itself
+    -- turns out to carry the hero pawn, the refusal only blocks the call — the safe side. [NOT-TESTED]
+    local pawn = controller():K2_GetPawn()
+    assert(not (valid(pawn) and pawn:GetClass():GetFName():ToString():find("OblivionPlayerCharacter", 1, true)),
+        "The hero is already in the world: «Продолжить» is a main-menu action")
     local menu = FindFirstOf("VMainMenuViewModel")
     assert(valid(menu), "Main menu unavailable")
     menu:RegisterSendClickedContinue()

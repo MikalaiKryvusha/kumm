@@ -94,6 +94,20 @@
 
 ## Entries
 
+### EXP-0708 · 2026-12-20 · ✅ · #oblivion #hang #ue4ss #lua #debugging #owner
+class: which-lua-mod-hangs-the-game
+mechanized: `tools/hang_dump.py` (thread-stack minidump) · `tools/hang_stacks.py` (x64 stacks by module) · cdb (WinDbg) `kn` on the dump · `tools/hang_lua_stack.py` (the running Lua functions from a FULL dump)
+A load hang «several times in two days» was named in 10 minutes once the steps were: three small dumps (the game thread in the same spin-yield loop, every other thread asleep → a self-wait) → cdb unwind (the loop sits under a UE4SS Lua hook calling a game function) → a full dump (`rundll32 comsvcs.dll,MiniDump <pid> <file> full`) → Lua 5.4 closures on the thread's stack → `MoreQuickKeys/main.lua:79`. Guessing from config switches (the LTSharpe busy-wait keys) and recent changes pointed at the wrong suspects twice; the dump named the mod at once. Debugging tools are installed whenever needed (HOUSE_RULES, Nikolai 12:57).
+
+### EXP-0707 · 2026-12-20 · ❌ · #oblivion #remote #crash #owner
+class: menu-action-sent-into-a-live-game
+mechanized: `testcases/tools/komp-scene/actions.lua` — `continue` refuses while the hero pawn is in the world [NOT-TESTED: the negative case waits for an agent stand session]
+I started the game for Nikolai and drove the menu by the remote while he had already loaded his save himself: `titleclick` answered «No onboarding page»
+(the game was past the title) and I read it as a remote glitch, cleared the channel's lock and sent `continue`; the main-menu view model still exists in the
+world, `RegisterSendClickedContinue` ran and the game crashed (null read, 12:52:20). The fourth time in a day that I broke his game myself (EXP-0702, 0703).
+When the owner is at the game, the agent sends no menu or travel action without first reading where the game is (`status`: the hero pawn and its place);
+a refusal of the remote is information about the game's state, not a lock to clear.
+
 ### EXP-0706 · 2026-12-20 · ❌ · #oblivion #release #build #owner
 class: release-built-on-a-previous-artifact
 mechanized: none yet — plan 139 entry 12:34 makes "rebuild 0.4.0 from the 0.4.1 branch and diff with the released catalogue" the builder's first gate

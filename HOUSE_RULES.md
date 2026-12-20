@@ -12,7 +12,8 @@
 
 [OWNER] 2026-12-15 01:35–01:36 Minsk · verbatim in commit 0135319b, PROJECT_HISTORY.md, Visual evidence and image formats.
 
-**System drive C:** Nikolai reserves C: for Windows and prohibits the agent from installing anything there. Put project tools, game copies, dependencies downloaded by the agent, build outputs and test data on the designated work drive. Direct temporary files to the project scratch directory. The explicit cleanup of the old C: face-comparison stand on 11 December 2026 authorizes removal of that stand. `[OWNER]` 2026-12-11 10:47 +03:00.
+**System drive C:** Put project tools, game copies, dependencies downloaded by the agent, build outputs and test data on the designated work drive. Direct temporary files to the project scratch directory. The explicit cleanup of the old C: face-comparison stand on 11 December 2026 authorizes removal of that stand. `[OWNER]` 2026-12-11 10:47 +03:00 (recorded by a Codex session; the owner's verbatim is not in the repository, and on 2026-12-20 12:56 he asked who had forbidden installing on C:).
+**Debugging tools are installed whenever a task needs them, C: included:** a debugger (WinDbg / cdb), procdump, symbol and dump readers, profilers. Install them through `winget` or the vendor's installer, check the version, and add one line to `HOUSE_RULES_REFERENCE.md` §6. `[OWNER]` 2026-12-20 12:57 · verbatim in `bugs/202_komp_load_hang.md`.
 
 1. **The agent talks to the owner in Russian in chat and writes all project and KAIF documentation in English.** The owner's verbatim
    quotes stay Russian and live in the chronicle, interviews, plans and bugs — never in a rulebook (this file, `AGENT_GUIDE.md`, `CLAUDE.md`);
