@@ -61,8 +61,10 @@ local SPELL_VALUES = {
     -- Nikolai 2026-12-20 13:11 «давай наши снаряды сделаем ярче» · «Особенно лолния, фаербол, лед, остальные снаряды не трогаем»:
     -- the three projectiles {lm, radius, fade-in}: shock 5000 lm, fire 4000 lm, frost 3500 lm, all 12 m; the other projectiles keep 2500 lm / 10 m.
     ShockDamage = {hand = {750, 1000, 0.2, 0.35}, proj = {5000, 1200, 0.25}, hit = {10000, 2000, 0.06, 0.12, 0.005}},
-    FireDamage = {proj = {4000, 1200, 0.25}},
-    FrostDamage = {proj = {3500, 1200, 0.25}},
+    -- Nikolai 13:14 «для фаербола тоже сделаем яркую спышку попадания, но мягче и дольше, и для льдя тоже ярче и еще дольше»:
+    -- hit {lm, radius, fade-out, lifetime, fade-in}: fire 8000 lm / 12 m, up in 0.05 s, out over 0.8 s; frost 9000 lm / 12 m, out over 1.2 s.
+    FireDamage = {proj = {4000, 1200, 0.25}, hit = {8000, 1200, 0.8, 0.9, 0.05}},
+    FrostDamage = {proj = {3500, 1200, 0.25}, hit = {9000, 1200, 1.2, 1.3, 0.05}},
 }
 -- Nikolai 02:38 «теперь на себя увеличиваем»: a self-cast lights only the hand (run 51 log: WaterBreathing — no hit light on the hero),
 -- so a self-cast hand gets its own brighter, longer glow {lm, radius, fade-out, lifetime}. `Casting Type` arrives with OnStartPlay
