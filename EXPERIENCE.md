@@ -59,6 +59,7 @@
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
      census-by-own-pattern, verified-on-the-easy-case, hook-after-event, mod-breaks-game-flow, demo-voice-ahead-of-frame, wrong-model-of-the-cost,
      per-object-work-every-frame, our-own-cost-first, ceiling-from-wider-switch, measurement-route-too-narrow,
+     settings-change-reapplied, shared-archive-amplifies-update, nonreproducible-asset-order,
      act-without-checking-target, artifact-for-eye-unchecked, catalogue-label-instead-of-decision,
      confusion-delivered-as-verdict, distance-from-camera, false-negative-search, fix-by-property-unverified,
      flat-world-assumption, guide-on-shelf-unread, hdr-washed-desktop-capture, hidden-layer-shows-through,
@@ -84,6 +85,9 @@
 > | `shell-lied` | the shell or the tool swallowed/rewrote what was passed to it |
 > | `escaping-layer` | one escaping level lost between the tool and the file |
 > | `twins-missed` | one of two layers/copies moved and the twin stayed behind |
+> | `nonreproducible-asset-order` | unchanged content was serialized in a different order |
+> | `shared-archive-amplifies-update` | a tiny change invalidates a large mixed archive |
+> | `settings-change-reapplied` | a migration overwrites a player's later choice |
 > | `field-dropped-in-rebuild` | a field or section silently lost when an artifact was regenerated |
 >
 > The `#tags` are **trigger-tags**: before a task, grep by the task's tags and QUOTE the relevant
@@ -93,6 +97,36 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0713 · 2026-12-20 · ✅ · #komp #launcher #settings
+class: settings-change-reapplied
+mechanized: testcases/tools/komp110_settings.cs with the real installer and rollback journal.
+**Context:** Quickbar requires one change for both Full languages.
+**Tried / did:** Recorded each applied manifest rule in the same transaction as the INI edit.
+**Result:** A failure between the edit and receipt restored both hashes. Subsequent language and edition changes preserved the player's manual reversal.
+**Lesson:** A missing override may be the player's choice. Consult the receipt before writing. Never ship this mutable file as a tracked payload.
+**Repro:** python -B -I -X utf8 testcases/tools/komp110_settings.py
+**Trigger:** changing settings or the receipt → exercise an interrupted migration and a manual reversal.
+
+### EXP-0712 · 2026-12-20 · ❌→✅ · #komp #release #launcher
+class: shared-archive-amplifies-update
+mechanized: .work/komp041/tools/pack041/test_groups.py and testcases/tools/komp040_transfer.py (HTTP requests and range).
+**Context:** One ZIP held 580 small files including the changing catalog.
+**Tried / did:** Partitioned small payloads by exact consumer set and availability in the preceding manifest. Isolated the catalog.
+**Result:** full02 on an intact 0.4.0 dropped from 61,510,712 to 5,642,238 content bytes. All four interrupted transfers resumed at the first missing byte.
+**Lesson:** Count actual network units. Summing changed file sizes hides the cost of the containing ZIP.
+**Repro:** [stand commands](testcases/reports/2026-12-20_komp041_release_progress.md)
+**Trigger:** changing distribution layout → compare manifest estimate with received body bytes including retries.
+
+### EXP-0711 · 2026-12-20 · ❌→✅ · #komp #build #release
+class: nonreproducible-asset-order
+mechanized: .work/komp041/tools/pack041/magic_layout.py requires a lossless input round trip and six output hashes. test_hotfix.py rejects a one-byte mutation.
+**Context:** A source replay changed the hashes of three MagicLoader container pairs.
+**Tried / did:** Verified all chunks with retoc, compared IDs, paths, sizes and hashes, then reconstructed the published ordering from freshly cooked data.
+**Result:** All 36 chunks were identical. Restoring order and pinning the unchanged reporter's source resources and version made both Fixed editions byte-identical.
+**Lesson:** Compare both content and physical layout. Previously shipped files are references only.
+**Repro:** [build and test](../OblivionRemastered/researches/149_komp041_build.md)
+**Trigger:** an unexplained change in generated containers → inspect the tables before accepting extra traffic.
 
 ### EXP-0710 · 2026-12-20 · #oblivion #mainspring #knockout
 class: documented-state-code-mismatches-the-runtime

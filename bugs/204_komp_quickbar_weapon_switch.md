@@ -11,6 +11,10 @@ With the HUD visible, assign a bow to 1 and a sword to 2. Draw the bow. Switch t
 **Expected:** The eight slots remain visible throughout a weapon change.
 **Actual:** Nikolai reports the entire row briefly disappears. His still image shows the layout and bindings. It cannot establish the duration. Bow to sword reproduced below.
 
+## 20 December · implementation and verification
+
+[Plan 150](../../OblivionRemastered/plans/150_epic147_4_config.md) · [Report](../testcases/reports/2026-12-20_komp041_release_progress.md). 29a0c8f implements the one-time rule under the installer transaction. The rule comes from pack/update-rules.json through the verified catalog. In 25 synthetic checks it preserved unrelated values, handled absent data and manual reversal, and rolled back the settings and receipt together after interruption. Real launcher on the full03 isolated Full RU update also passed. Keep the report open for the final candidate, both gameplay directions and the prior-launcher upgrade path.
+
 ## Verification plan
 
 [OWNER] 20 December 2026 15:14 «да, сейчас не мигает, починил» and 15:17 «давай так, с нашим обновлением пы поставляем ТОЧЕТНЫЕ изменения настроек.» [Choice B](../interviews/interview_058_komp_quickbar.md). Set bHideSheathed to 0 once for all Full players, preserve all other preferences, including bar size, and never force it again if the player changes it back. Verify fresh, existing, interrupted, retry and subsequent updates.

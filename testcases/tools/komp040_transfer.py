@@ -1,4 +1,5 @@
 """Local-only release simulation: pause one asset midway, then repeat against the same staging folder."""
+import argparse
 import os,hashlib, json,subprocess as sp,threading, tempfile, shutil, runpy
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -6,12 +7,25 @@ from urllib.parse import unquote
 
 K=Path(__file__).resolve().parents[2]
 O=K.parent/'OblivionRemastered'
-library=O/'github/KrinikOblivionLauncher'
-launcher=library/'bin/KrinikOblivionLauncher_0.4.0.exe'
-old=O/'releases/0.3.0/Krinik_Oblivion_Mod_Pack_0_3_0'
-deliver=O/'_work/plan96/release_v0.4.0'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--candidate',type=Path,help='directory containing 0.4.1 manifest.json')
+parser.add_argument('--edition',choices=['fixed','full'],default='fixed')
+parser.add_argument('--language',choices=['ru','en'],default='en')
+args=parser.parse_args()
+edition,language=args.edition,args.language
+if args.candidate:
+    library=K/'.work/komp041/github/KrinikOblivionLauncher'
+    launcher=library/'bin/KrinikOblivionLauncher_1.1.0.exe'
+    old=O/'releases/0.4.0-rc1/Krinik_Oblivion_Mod_Pack_0_4_0'
+    deliver=args.candidate.resolve()
+else:
+    library=O/'github/KrinikOblivionLauncher'
+    launcher=library/'bin/KrinikOblivionLauncher_0.4.0.exe'
+    old=O/'releases/0.3.0/Krinik_Oblivion_Mod_Pack_0_3_0'
+    deliver=O/'_work/plan96/release_v0.4.0'
 game=Path('D:/Games/Oblivion/Oblivion_Remastered')
-w=K/'.work/komp_research/plan96'
+w=K/('.work/komp041/_work/transfer-'+edition+'-'+language if args.candidate else '.work/komp_research/plan96')
+w.mkdir(parents=True,exist_ok=True)
 b=runpy.run_path(str(library/'build.py'))
 manifest=json.loads((deliver/'manifest.json').read_bytes())
 files={a['asset']:a['sha256'] for a in manifest['groups']}
@@ -25,6 +39,7 @@ class Local(BaseHTTPRequestHandler):
     broken=None
     resumed=None
     total=0
+    requests=[]
     def log_message(self,*args):pass
     def do_GET(self):
         key=unquote(self.path[1:])
@@ -33,6 +48,7 @@ class Local(BaseHTTPRequestHandler):
         n=path.stat().st_size
         r=self.headers.get('Range','')
         start=int(r[6:-1]) if r else 0
+        Local.requests.append((key,start,n))
         self.send_response(206 if r else 200)
         self.send_header("Content-Length",str(n-start))
         if r:
@@ -72,10 +88,14 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
     for name in ['OblivionRemastered.exe','OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe',*oldcat['requiredFiles']]:
         copy(name)
     for cat in [oldcat,json.loads((deliver.parent/manifest['root']/'catalog.json').read_bytes())]:
-        profile,=[p for p in cat['profiles'] if p['id']=='fixed' and p['language']=='en']
+        profile,=[p for p in cat['profiles'] if p['id']==edition and p['language']==language]
         for k in profile['artifacts']:
             a=cat['artifacts'][k]
             if a['original']:copy(a['path'],True)
+    settings=target/'OblivionRemastered/Binaries/Win64/MSPR/config/mspr.quickbar.ini'
+    original_settings=b'[msprsdk]\r\nSchema=1\r\n[values]\r\nbNumbers=1\r\nbHideSheathed=1\r\n'
+    settings.parent.mkdir(exist_ok=True,parents=True)
+    settings.write_bytes(original_settings)
     # Unrelated work with a similar suffix, and an existing target holding user notes.
     stale=target/'Krinik_Notes.staging'
     occupied=target/manifest['root']
@@ -86,20 +106,51 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
     with ThreadingHTTPServer(('127.0.0.1',0),Local) as http:
         url='http://127.0.0.1:'+str(http.server_port)
         entries=[dict(name=key,browser_download_url=url+'/'+key,digest='sha256:'+sha,size=(deliver/key).stat().st_size) for key,sha in files.items()]
-        (root/'release.json').write_text(json.dumps([dict(tag_name='v0.4.0',assets=entries)]),'utf8')
+        (root/'release.json').write_text(json.dumps([dict(tag_name=manifest['tag'],assets=entries)]),'utf8')
         t=threading.Thread(target=http.serve_forever,daemon=True)
         t.start()
         try:
             env=dict(os.environ,TMP=str(root),TEMP=str(root),KRINIK_LAUNCHER_STATE_DIR=str(root/'state'),KRINIK_LAUNCHER_DRY='1', KRINIK_LAUNCHER_FEED=url)
             exe=root/'trial.exe'
             sp.run([str(b['find_csc']()),'-nologo','-langversion:latest','-out:'+str(exe),str(Path(__file__).with_suffix('.cs'))],env=env,check=True)
-            test=sp.run([exe,launcher,w],cwd=root,env=env,timeout=420)
+            test=sp.run([exe,launcher,w,edition,language,oldcat['release'],manifest['version'],manifest['root']],cwd=root,env=env,timeout=420)
         finally:
             http.shutdown()
             t.join()
             log=root/'KrinikOblivionLauncher.log'
             if log.is_file():shutil.copyfile(log,w/'transfer-log.txt')
         assert test.returncode==0 and Local.broken and Local.resumed and 0<Local.total<500000000,(test.returncode,Local.broken,Local.resumed,Local.total)
+        if args.candidate:
+            # Charge each new transfer unit once. A dropped response must resume exactly at half.
+            oldfiles={item['sha256'] for item in oldcat['artifacts'].values()}
+            expected=set()
+            for item in manifest['files']:
+                if item['sha256'] in oldfiles:continue
+                if 'group' in item:expected.add(item['group'])
+                elif 'asset' in item:expected.add(item['asset'])
+                else:expected.update(part['asset'] for part in item['parts'])
+            requests=[key for key,_,_ in Local.requests if key!='manifest.json']
+            (w/'requests.json').write_text(json.dumps(Local.requests,indent=2))
+            assert set(requests)==expected and len(requests)==len(expected)+1,Local.requests
+            assert Local.resumed==(deliver/Local.broken).stat().st_size//2
+            expected_size=sum((deliver/name).stat().st_size for name in expected)
+            assert Local.total==expected_size+2*(deliver/'manifest.json').stat().st_size, Local.total
+            print('payload',expected_size,'bytes',len(expected),'units, two manifests')
+            current=json.loads((deliver.parent/manifest['root']/'catalog.json').read_bytes())
+            def paths(c):
+                owner,=[p for p in c['profiles'] if p['id']==edition and p['language']==language]
+                return {c['artifacts'][k]['path'] for k in owner['artifacts']}
+            missing=paths(oldcat)-paths(current)
+            assert all(not (target/rel).exists() for rel in missing),missing
+            print('obsolete paths removed',len(missing))
+            edits=current.get('configEdits',[])
+            wanted=original_settings.replace(b'bHideSheathed=1',b'bHideSheathed=0') if edits and edition=='full' else original_settings
+            assert settings.read_bytes()==wanted
+            receipt=json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
+            if edits:
+                assert receipt.get('appliedConfigEdits',[])==([edits[0]['id']] if edition=='full' else [])
+                assert receipt['voice']==('SynthVoiceRu' if language=='ru' else 'original')
+                print('settings and receipt match',edition,receipt['voice'])
         preserved=[p.read_text("utf8") for p in target.rglob("mine.txt")]
         print("preserved",sorted(preserved))
         assert sorted(preserved)==sorted([occupied.name,stale.name,same_version.name])
