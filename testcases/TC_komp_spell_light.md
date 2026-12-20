@@ -28,6 +28,12 @@
 - S4 — not run yet.
 - Found: the first proposal's white, long-lived hand and hit lights (fixed in the probe; the same values go into the pak edit).
 
+## Run 53 (2026-12-20 13:08–13:11, the owner's Full RU without MoreQuickKeys, his cave save, `start.ps1 -Backup backup65`)
+
+- Hygiene: `assemble.py` built the remote from 14 probe files, `luac -p` exit 0.
+- Functional run: `kcsspell proposed` at 13:08 (Nikolai «наш свет»); his shock casts logged with the approved values (hand 750 lm, projectile 2500 lm, hit 10 000 lm / 20 m, curve peak 497 359 of 497 359 unitless, 0 at 134 ms) — **pass**.
+- Shock colour (Nikolai 13:09 «синий сместить чуть больше в белый»): `SHOCK_LIGHT` 0.60 / 0.71 / 1.00 in the probe; his casts at 13:10:00–13:10:01 read `colour<-shock`, `ovr=3`, light component `comp=203,219,255` on the hand, the projectile and the hit (was 123,173,255 / 145,184,255) — **pass by the log**; whether it is white enough is his eye.
+
 ## Decisions made without the owner
 
 - `[AI]` The probe sets the light on each new effect actor (its blueprint variables) instead of editing the class defaults in memory: the same data, and the game's own values stay readable for the pak edit.
