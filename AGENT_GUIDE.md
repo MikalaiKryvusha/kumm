@@ -338,7 +338,7 @@ excepts does not hold). Orchestrated work (parallel evidence fan-out, adversaria
 cycles, per backlog item. **A brief to a subagent has five parts** (2.10): task context · bounds · role · report · the main agent's duty
 after — subagents counted before and after against the project owner's budget, the report a finding until verified — copy
 `.kaif/_subagent-brief-template.md`; where the subagent hook is wired (`.kaif/hooks/subagent-preamble.mjs`), it adds the canon reading
-and three bounds. If the owner enables strict code review for this chat, announce the trigger and use `/strict-code-review` for each finished change. Otherwise follow the usual cadence. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
+and three bounds. If the owner enables strict code review for this chat, announce the trigger and use `/strict-code-review` once per large completed batch. Otherwise follow the usual cadence. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
 done — mandatory in the loops and in `/release`. **KAIF adds one obligation at step 5, and it is stated HERE rather than inside the
 loop's own text:** verification is not only *observed*, it is *produced*. New behaviour ships together with the artifact that checks it
 — test suite, checklist, fixture, guard — planned in the SAME step, never "later" (`TESTING_FRAMEWORK.md` → "The work produces its own
@@ -1240,26 +1240,16 @@ The owner's standing instructions as rules. Each carries one provenance line; hi
 
 `[OWNER]` 2026-10-08 ≈11:10 · chronicle entry 2026-11-10 01:52.
 
-**Code goes to an independent judge in rounds until the judge has almost nothing left to find; the judge's findings are verified, not obeyed.**
-This is the working order of KUMM's game modding.
+**One independent reviewer per large completed batch.** Follow [house rule 31](HOUSE_RULES.md).
+Before coding, the primary agent checks the plan for missing inputs, conflicting requirements,
+observable outcomes, failure and retry paths, cost and exclusions. Update the cases when the
+scope changes. This is part of planning.
 
-1. **Every large work and every commit of code** (the engine, a mod's Lua, a pak script, a tool) goes to the judge before the push: a fresh helper
-   (Agent; at most two at a time — `HOUSE_RULES.md` rule 5) given the diff and the files it touches, never the writer's rationale or conclusion; it
-   returns each finding with a quoted line and a failure scenario (correctness first, then quality — simplification, naming, missing checks).
-2. **Check every finding against the code or a run before acting** (`BUG_FIXING_FRAMEWORK.md` → "A finding is not a finding until verified"):
-   confirmed → fixed or improved in the same work and re-run; refuted → one line why. The judge errs like the writer; the truth is what the code
-   and the run show.
-3. **Repeat the round on the new diff** (a fresh judge each time) until a round brings no confirmed defect — at most cosmetic remarks the agent may
-   decline with a line why. A finding that survives three rounds of fixing is a stop: `/bug-research` (`PHILOSOPHY.md` → the rule when stuck).
-3a. **The judge takes large batches of work.** Gather the finished pieces of a session (several fixes, a mod rework, its tools) and call the judge once
-   per batch, before the batch is pushed; small commits inside the batch carry `review: in batch <name>` until its verdict, which goes into a git note of
-   each. A batch's round still ends only when a fresh judge finds nothing confirmed. `[OWNER]` 2026-12-19 23:06 · `PROJECT_HISTORY.md` entry 2026-12-19 23:06.
-4. The commit message carries `review: <R> rounds — <N> findings, fixed <K>, refuted <M>` (or `review: skipped — <why>` for a trivial edit: a
-   typo, a comment). A verdict reached after the push goes into a git note — `git notes append -m "review: …" <hash>`, then
-   `git push origin refs/notes/commits`; the Conan pack's `release_checklist.py` reads the last `review:` paragraph of the note first, then of the message,
-   and holds the release on a review written as owed, pending or planned, on a skip of a `feat` commit, and on a code commit with no verdict.
-
-`[OWNER]` 2026-11-10 01:41–01:43 · chronicle entry 2026-11-10 01:52.
+Give one independent subagent the complete plan, implementation diff, affected files and test results
+once for the batch. Request one consolidated report. Small commits, feedback and corrections remain
+inside that batch. The primary agent reproduces findings, fixes confirmed defects, reruns affected
+checks and explains refutations. Record what was actually reviewed and how corrections were verified.
+[Decision of 20 December](PROJECT_HISTORY.md#2026-12-20--one-reviewer-per-large-batch).
 
 **This guide is a thesis handbook — the project's truths, agreements, instructions, rules and constraints.**
 

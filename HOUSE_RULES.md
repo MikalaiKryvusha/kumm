@@ -239,9 +239,7 @@
        `D:/work/ai_sandbox/_tools/owner-free-grant.txt` — line 1 the grant's end (local `yyyy-MM-ddTHH:mm:ss`, 30 min after his word, `claim-ok:` after it), line 2 his words
        verbatim; `owner-idle.ps1` then answers «FREE by the owner's word until HH:MM», so the hook and the input tools pass. Only under his explicit word.
     `[OWNER]` 2026-11-07 12:36–12:37 · 2026-11-16 19:01 (verbatim in `bugs/93_…`, run 19:05).
-31. **Every large work and every commit of code goes to an independent judge, round after round, until the judge has almost nothing left to find; its
-    findings are verified before fixing** — the steps live in the canon, `AGENT_GUIDE.md` → Notes from the human. `[OWNER]` 2026-11-10 01:41–01:43.
-    The judge is called once per large batch of finished work, not per small commit. `[OWNER]` 2026-12-19 23:06 · `PROJECT_HISTORY.md` entry 2026-12-19 23:06.
+31. **Use one independent subagent once for a large completed batch.** The primary agent checks the plan before implementation. Give the reviewer the plan, complete change and test evidence together. Collect findings in one report. The primary agent verifies, corrects and retests them. Do not spawn reviewers for individual commits, small fixes or follow-up rounds on the same batch. [Owner decision, 20 December 2026](PROJECT_HISTORY.md#2026-12-20--one-reviewer-per-large-batch).
     As part of the same code review, use the comments to identify claims about behavior. Challenge the code with real callers, boundary cases and failures. Compare observed behavior with the requirement. A comment is a claim, never evidence. Test status describes the implementation. [Owner decision, 20 December 2026](PROJECT_HISTORY.md#2026-12-20--verify-code-comments).
 
 32. **A show WITH an explanation is one local HTML page with a caption under every frame.** Variants to pick, before / after, a defect: build one self-contained page from

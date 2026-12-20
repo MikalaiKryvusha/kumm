@@ -1,5 +1,15 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-20 — One reviewer per large batch
+
+[OWNER] 20 December 2026, 19:50–19:51 Minsk.
+
+> это возмутительно. Нужно запускать одного независимого субагента на КРУПНЫЕ куски работы
+
+> может нужно ревью планов делать?
+
+The primary agent checks the plan early. [Rule 31](HOUSE_RULES.md) gives one independent reviewer the whole completed batch. The primary agent checks all corrections. The earlier repeated reviewer loop is retired for KUMM.
+
 ## 2026-12-20 — Revisit the plan
 
 [OWNER] 20 December 2026, 19:44 Minsk.
