@@ -43,9 +43,11 @@ actions.kcsnear = function(arg)
                 local d = math.sqrt((l.X - p.X) ^ 2 + (l.Y - p.Y) ^ 2 + (l.Z - p.Z) ^ 2) / 100
                 local o = c:GetOuter()
                 local col = c.LightColor
-                rows[#rows + 1] = {d, string.format("%.1fm %s radius=%.0f intensity=%.1f units=%s color=%d,%d,%d", d,
+                -- 2026-12-20 02:11 (Nikolai «цвет фаербола отличается от цвета костров и факелов»): a light may colour itself by its
+                -- temperature (bUseTemperature, Temperature in K) on top of LightColor, so both are read.
+                rows[#rows + 1] = {d, string.format("%.1fm %s radius=%.0f intensity=%.1f units=%s color=%d,%d,%d temp=%s/%.0f", d,
                     (o and o:IsValid()) and o:GetClass():GetFName():ToString() or "?", c.AttenuationRadius, c.Intensity,
-                    tostring(c.IntensityUnits), col.R, col.G, col.B)}
+                    tostring(c.IntensityUnits), col.R, col.G, col.B, tostring(c.bUseTemperature), c.Temperature or -1)}
             end
         end
         table.sort(rows, function(a, b) return a[1] < b[1] end)

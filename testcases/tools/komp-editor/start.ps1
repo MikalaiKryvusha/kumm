@@ -31,9 +31,10 @@ try {
     $exe = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk).TargetPath
     if ($exe -ne 'D:\Games\Oblivion\Oblivion_Remastered\KrinikOblivionLauncher_0.4.0.exe') { throw $exe }
     Start-Process -FilePath $lnk -WindowStyle Hidden
-    Start-Sleep 3
-    $l = Get-Process | Where-Object Path -eq $exe
-    if (@($l).Count -ne 1) { throw 'launcher' }
+    # 2026-12-20 01:46: a fixed 3 s wait missed a slow launcher start (no launcher process yet, no game); wait up to 20 s.
+    for ($i = 0; $i -lt 40; $i++) { $l = Get-Process | Where-Object Path -eq $exe; if (@($l).Count -eq 1) { break }; Start-Sleep -Milliseconds 500 }
+    if (@($l).Count -ne 1) { throw "launcher not found in 20 s ($(@($l).Count) processes)" }
+    Start-Sleep 2
     & "$PSScriptRoot/play.ps1" -ProcessId $l.Id -Hex '418,433,440,430,442,44c'
     if ($LASTEXITCODE) { throw 'Play' }
     for ($i = 0; $i -lt 60; $i++) { $game = Get-Process 'OblivionRemastered-Win64-Shipping' -ErrorAction SilentlyContinue; if ($game) { break }; Start-Sleep 1 }

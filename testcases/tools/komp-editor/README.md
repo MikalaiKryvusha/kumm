@@ -30,3 +30,7 @@ Run output (backups, frames, sheets, the remote's original actions file) goes to
 | `kcsindex N` · `kcsback` | sets the header index · presses «Назад» |
 | `kcsrestart [Mod]` | restarts a Lua mod in the running game (UE4SS `RestartMod`): install the new scripts, restart, check — no game restart; works (2026-12-20 00:21: the mod's script re-ran in 14 ms) |
 | `kcsusmap` | writes `Mappings.usmap` through UE4SS `DumpUSMAP()` (move it out of the game folder afterwards) |
+| `kcscmd <line>` | one console command; TES commands go without a prefix and take FormIDs, never EditorIDs (run 51: `player.addspell <EditorID>` added nothing) — `kcscmd "psb"`, `kcscmd "player.placeatme 00025314 1 300 0"` (a cave rat 3 m ahead) |
+| `kcsspell <stock\|proposed\|low\|high\|set H P X>` | spell light switch for every new spell effect (run 51, `probes51.lua`); `kcsspell` alone returns the last lines; per-spell values in `SPELL_VALUES`; «hit curve» lines in UE4SS.log trace each hit light frame by frame |
+
+Helpers outside the remote: `esm_forms.py <TYPE> <regex>` — EditorID → FormID from the game's Oblivion.esm (`esm_forms.py CREA "^CreatureRat"`); `spell_sampler.py [--send]` — one vanilla spell per light effect, added by FormID; `spell_frames.ps1` — a burst of window frames after the cast key Q.

@@ -94,6 +94,39 @@
 
 ## Entries
 
+### EXP-0704 · 2026-12-20 · ❌→✅ · #oblivion #stand #restart #owner
+class: stand-state-lost-on-game-restart
+mechanized: testcases/tools/komp-editor/probes/probes51.lua — the spell light switch arms itself (proposed) on the first remote call of a session
+After the 03:18 game restart I waited for Nikolai's load and never re-armed `kcsspell`; he cast without the light (03:21 «а почему свет магии
+блять пропал?!»). Everything a probe holds lives only in the game process: after any restart the stand state (switches, `tgm`) is set again
+at once, before the owner plays — now the switch does it itself.
+
+### EXP-0703 · 2026-12-20 · ❌ · #oblivion #ue4ss #hotreload #owner
+class: live-restart-of-a-mod-that-captures-state-at-load
+none-cheap: which mods capture state only at a game event is read per mod; the step is reading its main.lua before `kcsrestart`
+At 03:12 I restarted KillSlowMotion in the running game (`kcsrestart`, to apply 0.7 s). The mod sets `GS` (GameplayStatics) only in its
+`ClientRestart` hook, i.e. at a save load; after the restart `GS` was nil, the first kill (03:14:17) threw in its player `ReceiveTick` hook every
+frame and Nikolai's third-person control broke. One load restores it. Before a live `RestartMod`, read the mod's script for state taken only at
+a load or a level event; such a mod is restarted by a save load, not by `RestartMod` (HOUSE_RULES 48b covers our own mods only).
+
+### EXP-0702 · 2026-12-20 · ❌ · #oblivion #console #crash #saves #owner
+class: dev-console-cheat-poisons-saves
+mechanized: testcases/tools/komp-editor/spell_sampler.py — standard spells by FormID instead of `psb`
+At 02:15 I gave the hero `psb` (every spell, the developers' unnamed «<Неизвестно>» ones included). Every save made after it (autosave 02:25,
+Save 1 02:30, Save 2 02:46) crashed on load 2 s after the hero appeared (EXCEPTION_ACCESS_VIOLATION reading 0x96, PCallStackHash D26521F7…,
+4 times, with and without StatusEffectFix, with either Better Infoboxes variant, loaded by the remote or by Nikolai); the quicksave of
+19 December 19:21, made before `psb`, loaded. On the way I blamed the infobox mod, a double load and StatusEffectFix — each refuted by one
+control run. Never give `psb` on the owner's save; give named standard spells by FormID. A crash on load is first compared with the last save
+that loaded, before any theory about mods.
+
+### EXP-0701 · 2026-12-20 · ❌→✅ · #oblivion #spelllight #measurement #owner
+class: set-value-taken-for-the-observed-value
+mechanized: testcases/tools/komp-editor/probes/probes51.lua — the hit light's intensity traced frame by frame («hit curve … peak X of Y set»)
+I raised the shock hit flash 15 000 → 30 000 lm twice on Nikolai's word and reported the set numbers; he saw no change (02:20 «или ты не то
+крутишь»). The frame trace showed a peak of 4 % of the set value for two frames: `Light Lifetime` is the whole life with the fade-in and
+fade-out inside it, and the 0.05 s I gave cut the game's 0.1 s fade-in. For any animated light (or any curve-driven value), trace the real
+value over its life before reporting a number; the variable I write is an input, not what the player sees.
+
 ### EXP-0700 · 2026-12-20 · ❌ · #closing #farewell #hooks #bug200 #owner
 class: closing-turn-ends-before-farewell
 none-cheap: the conflict is between two Stop hooks (ru-reply-check demands a correction message, farewell-capture keeps the last message); the fix belongs in the hooks, recorded for the next chat
