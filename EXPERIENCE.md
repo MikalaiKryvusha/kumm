@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0714 · 2026-12-20 · ❌→✅ · #komp #launcher #localization
+class: translation-overwrites-shared-destination
+mechanized: testcases/tools/komp110_extension.py
+**Context:** A translated mod can use one installed path for several distinct texts.
+**Tried / did:** Register the language sources together before expanding voices. Group by actual consumers, then plan the chosen catalogue entries.
+**Result:** One EXE installed both translations, preserved the text during voice changes and recovered the moved translation from an earlier bundle offline.
+**Lesson:** A destination identifies a file within one profile. Its content can vary between profiles. Check language and voice independently.
+**Repro:** [Commands and counters](testcases/reports/2026-12-20_komp110_delivery.md).
+**Trigger:** adding localized content → check the target in every consuming profile and absence in unrelated editions.
+
 ### EXP-0713 · 2026-12-20 · ✅ · #komp #launcher #settings
 class: settings-change-reapplied
 mechanized: testcases/tools/komp110_settings.cs with the real installer and rollback journal.

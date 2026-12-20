@@ -11,7 +11,10 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--candidate',type=Path,help='directory containing 0.4.1 manifest.json')
 parser.add_argument('--edition',choices=['fixed','full'],default='fixed')
 parser.add_argument('--language',choices=['ru','en'],default='en')
+parser.add_argument('--cycle',action='store_true',help='cold Fixed EN, voice change, offline return, remove')
 args=parser.parse_args()
+if args.cycle and (not args.candidate or args.edition!='fixed' or args.language!='en'):
+    parser.error('--cycle needs --candidate and Fixed EN')
 edition,language=args.edition,args.language
 if args.candidate:
     library=K/'.work/komp041/github/KrinikOblivionLauncher'
@@ -25,6 +28,7 @@ else:
     deliver=O/'_work/plan96/release_v0.4.0'
 game=Path('D:/Games/Oblivion/Oblivion_Remastered')
 w=K/('.work/komp041/_work/transfer-'+edition+'-'+language if args.candidate else '.work/komp_research/plan96')
+if args.cycle:w=w.with_name('transfer-cycle')
 w.mkdir(parents=True,exist_ok=True)
 b=runpy.run_path(str(library/'build.py'))
 manifest=json.loads((deliver/'manifest.json').read_bytes())
@@ -57,7 +61,7 @@ class Local(BaseHTTPRequestHandler):
         self.end_headers()
         with path.open('rb') as src:
             src.seek(start)
-            if n>1000000 and Local.broken is None:
+            if not args.cycle and n>1000000 and Local.broken is None:
                 Local.broken=key
                 chunk=src.read(n//2)
                 self.wfile.write(chunk)
@@ -92,6 +96,9 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
         for k in profile['artifacts']:
             a=cat['artifacts'][k]
             if a['original']:copy(a['path'],True)
+    if args.cycle:
+        originals={a['path']:a['original'] for a in cat['artifacts'].values() if a['original']}
+        for name in originals:copy(name,True)
     settings=target/'OblivionRemastered/Binaries/Win64/MSPR/config/mspr.quickbar.ini'
     original_settings=b'[msprsdk]\r\nSchema=1\r\n[values]\r\nbNumbers=1\r\nbHideSheathed=1\r\n'
     settings.parent.mkdir(exist_ok=True,parents=True)
@@ -106,37 +113,99 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
     with ThreadingHTTPServer(('127.0.0.1',0),Local) as http:
         url='http://127.0.0.1:'+str(http.server_port)
         entries=[dict(name=key,browser_download_url=url+'/'+key,digest='sha256:'+sha,size=(deliver/key).stat().st_size) for key,sha in files.items()]
-        (root/'release.json').write_text(json.dumps([dict(tag_name=manifest['tag'],assets=entries)]),'utf8')
+        body=''
+        if args.candidate:
+            body=runpy.run_path(str(K/'.work/komp041/tools/pack041/release_body.py'))['body'](deliver.parent/manifest['root'])
+        (root/'release.json').write_text(json.dumps([dict(tag_name=manifest['tag'],assets=entries,body=body)]),'utf8')
         t=threading.Thread(target=http.serve_forever,daemon=True)
         t.start()
         try:
             env=dict(os.environ,TMP=str(root),TEMP=str(root),KRINIK_LAUNCHER_STATE_DIR=str(root/'state'),KRINIK_LAUNCHER_DRY='1', KRINIK_LAUNCHER_FEED=url)
             exe=root/'trial.exe'
             sp.run([str(b['find_csc']()),'-nologo','-langversion:latest','-out:'+str(exe),str(Path(__file__).with_suffix('.cs'))],env=env,check=True)
-            test=sp.run([exe,launcher,w,edition,language,oldcat['release'],manifest['version'],manifest['root']],cwd=root,env=env,timeout=420)
+            def trial(app,*mode):
+                return sp.run([exe,app,w,edition,language,oldcat['release'],manifest['version'],manifest['root'],*mode],cwd=root,env=env,timeout=420)
+            if args.cycle:
+                def wanted(voice):
+                    row,=[p for p in cat['profiles']+cat['voiceVariants']
+                          if (p['id'],p['language'],p['voice'])==('fixed','en',voice)]
+                    return {cat['artifacts'][key]['source'] for key in row['artifacts']}
+                def units(paths):
+                    names=set()
+                    for item in manifest['files']:
+                        if item['path'] in paths:
+                            if 'parts' in item:names.update(p['asset'] for p in item['parts'])
+                            else:names.add(item.get('asset') or item['group'])
+                    return names
+                first=wanted('original')
+                trial(launcher,'cold').check_returncode()
+                cold=units(first|{'catalog.json'})|{'manifest.json'}
+                assert sorted(key for key,_,_ in Local.requests)==sorted(cold),Local.requests
+                assert {f.relative_to(occupied).as_posix() for f in (occupied/'payload').iterdir()}==first
+                before=Local.total
+                # A previously downloaded pack supplies the large voice archives.
+                old_copy.rename(target/'Krinik_previous')
+                cached={a['source'] for a in oldcat['artifacts'].values()}
+                extra=units(wanted('SynthVoiceRu')-first-cached)
+                trial(launcher,'voice').check_returncode()
+                assert sorted(key for key,_,_ in Local.requests)==sorted([*cold,*extra]),Local.requests
+                price=sum((deliver/name).stat().st_size for name in extra)
+                assert price==Local.total-before and price>0
+                assert (root/'offers.txt').read_text().splitlines()[-2:]==[str(price)]*2
+                assert {f.relative_to(occupied).as_posix() for f in (occupied/'payload').iterdir()}==first|wanted('SynthVoiceRu')
+                after=list(Local.requests)
+                http.shutdown()
+                trial(launcher,'offline').check_returncode()
+                trial(launcher,'remove').check_returncode()
+                assert after==Local.requests
+                for name,sha in originals.items():
+                    with (target/name).open('rb') as src:assert hashlib.file_digest(src,'sha256').hexdigest()==sha
+                (w/'requests.json').write_text(json.dumps(Local.requests,indent=2))
+                print('PASS cold',before,'voice',price,'offline and removal 0, originals',len(originals))
+                raise SystemExit(0)
+            if args.candidate:
+                trial(old.parent/'KrinikOblivionLauncher_0.4.0.exe','old').check_returncode()
+                assert 'voice' not in json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
+                test=trial(launcher,edition)
+            else:
+                test=trial(launcher)
         finally:
             http.shutdown()
             t.join()
             log=root/'KrinikOblivionLauncher.log'
             if log.is_file():shutil.copyfile(log,w/'transfer-log.txt')
-        assert test.returncode==0 and Local.broken and Local.resumed and 0<Local.total<500000000,(test.returncode,Local.broken,Local.resumed,Local.total)
+        assert test.returncode==0 and 0<Local.total<500000000,(test.returncode,Local.requests)
+        if not args.candidate or edition=='full':
+            assert Local.broken and Local.resumed,Local.requests
+        selected=manifest['files']
         if args.candidate:
             # Charge each new transfer unit once. A dropped response must resume exactly at half.
             oldfiles={item['sha256'] for item in oldcat['artifacts'].values()}
+            current=json.loads((deliver.parent/manifest['root']/'catalog.json').read_bytes())
+            profile,=[p for p in current['profiles'] if p['id']==edition and p['language']==language]
+            sources={current['artifacts'][key]['source'] for key in profile['artifacts']} | {'catalog.json'}
+            selected=[item for item in manifest['files'] if item['path'] in sources]
+            assert len(selected)==len(sources)
+            actual={f.relative_to(occupied).as_posix() for f in (occupied/'payload').iterdir()}
+            assert actual==sources-{'catalog.json'},actual ^ sources
             expected=set()
-            for item in manifest['files']:
+            for item in selected:
                 if item['sha256'] in oldfiles:continue
                 if 'group' in item:expected.add(item['group'])
                 elif 'asset' in item:expected.add(item['asset'])
                 else:expected.update(part['asset'] for part in item['parts'])
             requests=[key for key,_,_ in Local.requests if key!='manifest.json']
             (w/'requests.json').write_text(json.dumps(Local.requests,indent=2))
-            assert set(requests)==expected and len(requests)==len(expected)+1,Local.requests
-            assert Local.resumed==(deliver/Local.broken).stat().st_size//2
+            assert set(requests)==expected and len(requests)==len(expected)+int(edition=='full'),Local.requests
             expected_size=sum((deliver/name).stat().st_size for name in expected)
-            assert Local.total==expected_size+2*(deliver/'manifest.json').stat().st_size, Local.total
-            print('payload',expected_size,'bytes',len(expected),'units, two manifests')
-            current=json.loads((deliver.parent/manifest['root']/'catalog.json').read_bytes())
+            metadata=(deliver/next(x['group'] for x in selected if x['path']=='catalog.json')).stat().st_size
+            assert Local.total==expected_size+(deliver/'manifest.json').stat().st_size,Local.requests
+            if edition=='full':
+                assert Local.resumed==(deliver/Local.broken).stat().st_size//2
+                assert (root/'offers.txt').read_text().splitlines()==list(map(str,[expected_size-metadata,expected_size-metadata-Local.resumed]))
+            else:
+                assert (root/'offers.txt').read_text().splitlines()==['0'] and expected_size==metadata
+            print('payload',expected_size-metadata,'bytes',len(expected)-1,'units plus catalogue and manifest')
             def paths(c):
                 owner,=[p for p in c['profiles'] if p['id']==edition and p['language']==language]
                 return {c['artifacts'][k]['path'] for k in owner['artifacts']}
@@ -156,8 +225,8 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
         assert sorted(preserved)==sorted([occupied.name,stale.name,same_version.name])
         assert (stale/'mine.txt').read_text('utf8')==stale.name
         assert (same_version/'mine.txt').read_text('utf8')==same_version.name
-        for e in manifest["files"]:
+        for e in selected:
             path=target/manifest['root']/e['path']
             assert path.stat().st_size==e['size']
             with path.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==e['sha256']
-        print('PASS',len(manifest['files']),'hashes, resumed at',Local.resumed,'served',Local.total,'including manifests')
+        print('PASS',len(selected),'hashes, resumed at',Local.resumed,'served',Local.total,'including manifests')

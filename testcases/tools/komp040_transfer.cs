@@ -14,9 +14,11 @@ class LocalTransfer {
     static object Call(object obj,string method,params object[] args)=>obj.GetType().GetMethod(method,Flags).Invoke(obj,args);
     static void Check(bool success,string text){if(!success)throw new Exception(text);Console.WriteLine("OK "+text);}
     static object Job()=>Activator.CreateInstance(T("Job"),true);
+    static bool decline;
     static bool Confirm(long bytes,int count,bool whole){
         Console.WriteLine("proposal "+bytes+" bytes, "+count+" files, full="+whole);
-        return !whole && bytes>0 && bytes<500000000;
+        File.AppendAllText("offers.txt",bytes+Environment.NewLine);
+        return !decline && !whole && bytes>=0 && bytes<500000000;
     }
     static string Apply(object update) {
         return (string)Call(update,"Run",Job(),new Func<bool>(()=>false),new Action<bool>(x=>{}),"Install",new Func<long,int,bool,bool>(Confirm));
@@ -26,17 +28,80 @@ class LocalTransfer {
         string root=Directory.GetCurrentDirectory(), game=Path.Combine(root,"game"),old=Path.Combine(root,"old");
         if(!File.Exists(Path.Combine(root,"fixture-only")) || !root.StartsWith(args[1]+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))return 2;
         Run("Ui","Init");
-        string first=Apply(Run("BuildUpdate","PrepareLocal",game,old,args[2],args[3]));
-        Check(first==null,"initial "+args[4]+" "+args[2]+" "+args[3]+" "+first);
+        string mode=args.Length>7?args[7]:"legacy";
+        if(mode=="legacy" || mode=="old") {
+            string first=Apply(Run("BuildUpdate","PrepareLocal",game,old,args[2],args[3]));
+            Check(first==null,"initial "+args[4]+" "+args[2]+" "+args[3]+" "+first);
+            if(mode=="old") return 0;
+        }
         object feed=Run("Feed","Parse",File.ReadAllText("release.json"));
         object release=Member(feed,"Build");
         Func<object> prepare=()=>Run("BuildUpdate","Prepare",release,game,old,null);
-        var pending=prepare();
-        string issue=Apply(pending);
-        Console.WriteLine("interruption "+issue);
-        Check(issue!=null && (string)Member(Run("KompPlanner","ReadJournal",game),"Version")==args[4],"old install on dropped connection");
+        if(mode=="profile") {
+            string action=args[8], voice=args[9], mapDir=Path.Combine(game,args[6]);
+            decline=action=="decline";
+            object request;
+            if(action=="cold" || action=="oldclient") {
+                request=prepare();
+                request.GetType().GetField("Target",Flags).SetValue(request,args[2]);
+                request.GetType().GetField("Language",Flags).SetValue(request,args[3]);
+                if(action!="oldclient")request.GetType().GetField("Voice",Flags).SetValue(request,voice);
+            } else if(action=="paired") {
+                request=Run("BuildUpdate","PrepareChoice",null,Member(release,"GameFingerprint"),
+                            game,mapDir,mapDir,args[2],args[3],null,File.Exists(Path.Combine(game,".komp","installation.json")));
+            } else {
+                var here=Path.Combine(root,"Krinik_previous");
+                var found=(string)Run("Launcher","InstalledMap",game,here);
+                Check(found==mapDir,"installed map resolved");
+                request=Run("BuildUpdate","PrepareChoice",action=="offline"?null:feed,Member(release,"GameFingerprint"),
+                            game,found,here,args[2],args[3],voice,true);
+            }
+            string error=Apply(request);
+            if(action!="oldclient") File.WriteAllText("space.txt",request.GetType().GetProperty("RequiredSpace",Flags).GetValue(request).ToString());
+            if(decline)Check(error==(string)T("BuildUpdate").GetField("DECLINED",Flags).GetValue(null),"declined");
+            else if(action=="reject")Check(error!=null,"mismatched release refused");
+            else Check(error==null,action+" "+args[2]+" "+args[3]+" "+voice+" "+error);
+            return 0;
+        }
+        if (mode!="legacy") Check((bool)Member(release,"VoiceChoices"),"independent choices from release");
+        if(mode=="cold" || mode=="voice" || mode=="offline" || mode=="remove") {
+            string folder=Path.Combine(game,args[6]);
+            if(mode=="remove") {
+                var planner=Run("KompPlanner","Load",folder);
+                var current=Call(planner,"Inspect",game,false,false);
+                var plan=Call(planner,"Plan",current,"remove","clean","en");
+                object installer=Activator.CreateInstance(T("KompInstall"),Flags,null,new object[]{planner},null);
+                Call(installer,"Apply",current,"remove",plan,null);
+                Check(Run("KompPlanner","ReadJournal",game)==null,"removed");
+                return 0;
+            }
+            string voice=mode=="voice"?"SynthVoiceRu":"original";
+            Func<object> choice=()=>{
+                if(mode!="cold") return Run("BuildUpdate","PrepareChoice",mode=="offline"?null:feed,Member(release,"GameFingerprint"),game,folder,old,"fixed","en",voice,true);
+                var u=Run("BuildUpdate","Prepare",release,game,root,null);
+                foreach(var field in new[]{"Target","Language","Voice"})
+                    u.GetType().GetField(field,Flags).SetValue(u,field=="Target"?"fixed":field=="Language"?"en":voice);
+                return u;
+            };
+            if(mode=="voice") {
+                decline=true;
+                var error=Apply(choice());
+                Check(error==(string)T("BuildUpdate").GetField("DECLINED",Flags).GetValue(null),"declined before payload");
+                Check((string)Member(Run("KompPlanner","ReadJournal",game),"Voice")=="original","old voice after decline");
+                decline=false;
+            }
+            var result=Apply(choice());
+            Check(result==null,mode+" "+result);
+            Check((string)Member(Run("KompPlanner","ReadJournal",game),"Voice")==voice,"voice "+voice);
+            return 0;
+        }
+        if(mode!="fixed" && mode!="upgrade") {
+            string issue=Apply(prepare());
+            Console.WriteLine("interruption "+issue);
+            Check(issue!=null && (string)Member(Run("KompPlanner","ReadJournal",game),"Version")==args[4],"old install on dropped connection");
+        }
         string retry=Apply(prepare());
-        Check(retry==null,"resumed transfer "+retry);
+        Check(retry==null,"completed transfer "+retry);
         object saved=Run("KompPlanner","ReadJournal",game);
         Check((string)Member(saved,"Profile")==args[2] && (string)Member(saved,"Language")==args[3] && (string)Member(saved,"Version")==args[5],"retained profile and language");
         string map=Path.Combine(game,args[6]);
