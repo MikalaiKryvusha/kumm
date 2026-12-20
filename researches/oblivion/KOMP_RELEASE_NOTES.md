@@ -32,6 +32,10 @@
 - Для лавки приведены порог навыка, цена одного вложения и результат двух взносов. Понятно, на сколько больше товаров сможет купить торговец.
 - В пункте об обликах сначала объяснено, что внешность героя можно сохранить для другого прохождения. Ограничение по расе и полу относится к 0.4.0. Для 0.4.1 сверить поведение заново.
 
+## KOMP editorial policy · 20 December 2026, 21:05–21:12 Minsk
+
+Omit the former qualification about SynthVoiceRu dialogue coverage everywhere, in every language and generated surface. Do not reintroduce it in future text or claim universal coverage. Keep the track name and the player's language choices. Use attractive, precise descriptions of the visible change. Name the mod, the specific variant change or removal and the player benefit. Present the Presets work as bug fixes. The first table in each manual catalogue contains all Krinik modules, including bundled components. Give every row its purpose, version with a parenthesized build and short local date and time.
+
 ## Как собрать список
 
 - **Добавлено / Добавлена / Добавлен** — назвать новую возможность и где её найти. Согласовать начало с существительным.

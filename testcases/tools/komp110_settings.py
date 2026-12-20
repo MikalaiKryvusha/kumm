@@ -1,4 +1,4 @@
-"""Compile the 1.1.0 launcher sources and run the transactional Quickbar checks in isolation."""
+"""Compile the 0.4.1 launcher sources and run the transactional Quickbar checks in isolation."""
 import os
 import sys
 from pathlib import Path

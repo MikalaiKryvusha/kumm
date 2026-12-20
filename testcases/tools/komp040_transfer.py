@@ -18,7 +18,7 @@ if args.cycle and (not args.candidate or args.edition!='fixed' or args.language!
 edition,language=args.edition,args.language
 if args.candidate:
     library=K/'.work/komp041/github/KrinikOblivionLauncher'
-    launcher=library/'bin/KrinikOblivionLauncher_1.1.0.exe'
+    launcher=library/'bin/KrinikOblivionLauncher_0.4.1.exe'
     old=O/'releases/0.4.0-rc1/Krinik_Oblivion_Mod_Pack_0_4_0'
     deliver=args.candidate.resolve()
 else:

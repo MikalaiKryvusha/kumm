@@ -1,4 +1,4 @@
-"""Launcher 1.1.0, plan 147. Build and click actual Windows controls on isolated fixtures. [TESTED: 2026-12-20 · testcases/reports/2026-12-20_komp110_notes.md]"""
+"""Launcher 0.4.1, plan 147. Build and click actual Windows controls on isolated fixtures. [TESTED: 2026-12-20 · testcases/reports/2026-12-20_komp110_notes.md]"""
 import os
 from pathlib import Path
 import runpy
