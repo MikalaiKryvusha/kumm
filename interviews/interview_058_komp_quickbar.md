@@ -3,7 +3,7 @@
 > Topic: Когда применять настройку видимости панели быстрого доступа
 > Source of the idea: обсуждение 20 декабря 2026 года, 15:14 по Минску
 > Created: 2026-12-20 15:16 +03:00
-> Status: **🟡 awaiting the owner's answers**
+> Status: **✅ answered 2026-12-20** · B recorded in [bug 204](../bugs/204_komp_quickbar_weapon_switch.md) and [plan 139](../../OblivionRemastered/plans/139_EPIC_komp050.md). Migration tests pending.
 
 ## QUESTIONS
 
