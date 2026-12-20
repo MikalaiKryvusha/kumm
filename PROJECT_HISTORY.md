@@ -1,5 +1,13 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-20 — Revisit the plan
+
+[OWNER] 20 December 2026, 19:44 Minsk.
+
+> может стоить в планирование заходить, когда понимаешь, что есть то, что ранее не учел или пропустил
+
+[The revised test matrix](../OblivionRemastered/plans/152_epic147_3_delivery.md) separates source location, integrity, availability and retry. A lock on a selected destination and a lock on a different file of the same size need different outcomes.
+
 ## 2026-12-20 — Verify code comments
 
 [OWNER] 20 December 2026, 19:30–19:33 Minsk. Use English for comments and internal technical documentation in this project. Review the code against its stated intent in the same independent review. [Language and review rules](HOUSE_RULES.md).

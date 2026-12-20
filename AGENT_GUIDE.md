@@ -463,6 +463,12 @@ produces its own check; the owner's order "write all the code, then test in a ba
 
 ### Planning discipline — the task ladder (`/plan-task` · `/plan-epic`)
 
+**Return to the plan when evidence changes its assumptions.** If a newly discovered input,
+failure, dependency or cost was missing from the plan, revise the affected steps and cases
+before the next dependent change. Check neighboring combinations. For a defect already
+covered by a case, fix it and rerun that case. Keep the revision in the existing plan.
+[Example from selective delivery](PROJECT_HISTORY.md#2026-12-20--revisit-the-plan).
+
 **A major epic feature starts with a web recon of the industry's golden practices and a research doc in
 `researches/`** — "recon before code" (checklist step 9) extended from *external truth* to *industry
 knowledge*: a session that skips the sweep re-invents solved problems badly.
