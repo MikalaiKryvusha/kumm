@@ -15,7 +15,7 @@
 **System drive C:** Put project tools, game copies, dependencies downloaded by the agent, build outputs and test data on the designated work drive. Direct temporary files to the project scratch directory. The explicit cleanup of the old C: face-comparison stand on 11 December 2026 authorizes removal of that stand. `[OWNER]` 2026-12-11 10:47 +03:00 (recorded by a Codex session; the owner's verbatim is not in the repository, and on 2026-12-20 12:56 he asked who had forbidden installing on C:).
 **Debugging tools are installed whenever a task needs them, C: included:** a debugger (WinDbg / cdb), procdump, symbol and dump readers, profilers. Install them through `winget` or the vendor's installer, check the version, and add one line to `HOUSE_RULES_REFERENCE.md` §6. `[OWNER]` 2026-12-20 12:57 · verbatim in `bugs/202_komp_load_hang.md`.
 
-1. **The agent talks to the owner in Russian in chat and writes all project and KAIF documentation in English.** The owner's verbatim
+1. **Use English for code comments, docstrings and internal technical documentation throughout KUMM.** This includes implementation plans, architecture maps, research, test cases and internal reports. Write new and revised technical material in English. Speak to the owner in Russian in chat and by voice. Preserve localized product text. [Language decision](PROJECT_HISTORY.md#2026-12-20--verify-code-comments). The owner's verbatim
    quotes stay Russian and live in the chronicle, interviews, plans and bugs — never in a rulebook (this file, `AGENT_GUIDE.md`, `CLAUDE.md`);
    interviews stay Russian — he answers inside them.
    1a. **Anything the agent wants the owner to READ comes as a Russian document** — a reading copy written from the meaning of the English source (never a
@@ -242,6 +242,7 @@
 31. **Every large work and every commit of code goes to an independent judge, round after round, until the judge has almost nothing left to find; its
     findings are verified before fixing** — the steps live in the canon, `AGENT_GUIDE.md` → Notes from the human. `[OWNER]` 2026-11-10 01:41–01:43.
     The judge is called once per large batch of finished work, not per small commit. `[OWNER]` 2026-12-19 23:06 · `PROJECT_HISTORY.md` entry 2026-12-19 23:06.
+    As part of the same code review, use the comments to identify claims about behavior. Challenge the code with real callers, boundary cases and failures. Compare observed behavior with the requirement. A comment is a claim, never evidence. Test status describes the implementation. [Owner decision, 20 December 2026](PROJECT_HISTORY.md#2026-12-20--verify-code-comments).
 
 32. **A show WITH an explanation is one local HTML page with a caption under every frame.** Variants to pick, before / after, a defect: build one self-contained page from
     `.kaif/_explain-page-template.html` (images embedded, the question at the top, a Russian caption under each image saying what it shows and what to look at), open it for

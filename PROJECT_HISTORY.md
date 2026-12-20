@@ -1,5 +1,19 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-20 — Verify code comments
+
+[OWNER] 20 December 2026, 19:30–19:33 Minsk. Use English for comments and internal technical documentation in this project. Review the code against its stated intent in the same independent review. [Language and review rules](HOUSE_RULES.md).
+
+> чтобыс ревьюверы могли читать их наравне с кодом и подвергать проверке и скептической верификации, делает ли твой код реально то, что заявлено
+
+> отдельное задание не надо
+
+> мы не комментарии тестируем, а код
+
+> переводим комментарии на английский, больше в коде по русским не пишем комментарии
+
+> меняем правила локально в проекте, чтобы коммментирование и прочую техническую подкапотную документацию агент писал на английскком языке, так как агенты лучше понимают английский язык
+
 ## 2026-12-20 — KOMP handover archive
 
 **20 December 2026 14:57 Minsk · Discussion after the [Slow Motion stand run](testcases/reports/2026-12-20_komp_slow_motion.md).** [OWNER] 14:42 «вроде работает, получилося мод, браво» · «дальше что по 0.4.1 у нас по планам? обсуждаем». Installed Full RU now has KrinikOblivionSlowMotion 1.0.0 build 2, no KillSlowMotion script or enabled marker. Keep it. Clean exit at 14:42:15. 0.4.1 local commits 2f0b8ec in .work/komp041/github and 4bf3864 in .work/komp041. No push. Earlier 0.5.0 kill_slow_motion.py is superseded, never reapply it. Before release check simultaneous outcomes, rejected game-thread handoff, separate A-B-A frame time, remaining combinations and final batch review. The next planned investigation is [hair shadows](../OblivionRemastered/researches/139_hair_shadows_face.md) in the editor. [Quickbar](bugs/204_komp_quickbar_weapon_switch.md) is a separate open issue. No new release scope decision on it.

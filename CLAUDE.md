@@ -6,4 +6,4 @@ A message that opens with the word `resume` (or the /resume alias of your langua
 
 Claude Code follows the KAIF 2.10 thresholds in `AGENT_GUIDE.md`: warn at 75%, finish the current work at 80%, start `/end-chat-soft` at 85%, and start `/end-chat-force` at 92%. The context-budget hook enforces the two closure thresholds. An explicit closure order from the owner applies at any level. `[OWNER]` 2026-12-05 23:58 · `PROJECT_HISTORY.md`.
 
-Talk to the owner in Russian in chat; write every project and KAIF document in English (the owner's verbatim quotes and interviews stay Russian).
+Write code comments, docstrings and internal technical documentation in English. Use Russian for chat, voice and materials addressed to the owner. Follow [house rules 1 and 31](HOUSE_RULES.md) for language and code review.

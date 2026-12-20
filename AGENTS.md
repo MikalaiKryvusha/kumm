@@ -1,5 +1,7 @@
 # Agent rules
 
+Write code comments, docstrings and internal technical documentation in English. Use Russian for chat, voice and materials addressed to the owner. Follow [house rules 1 and 31](HOUSE_RULES.md) for language and code review.
+
 When evidence calls for a KAIF principle, [explain the connection in chat](PHILOSOPHY.md#say-which-principle-applies-when-you-notice-it) before the next dependent action. Apply the decision and verify its effect.
 
 ## Interview the owner when agreeing on a project

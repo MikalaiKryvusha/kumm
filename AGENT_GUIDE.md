@@ -488,6 +488,12 @@ decisions. Otherwise it is ordinary.
 
 ### Languages — routed by AUDIENCE, never by directory
 
+**KUMM local rule.** All code comments, docstrings and internal technical documentation are written
+in English, including technical sections of plans, architecture notes, research, test cases and
+engineering reports. When modifying existing comments or technical notes, write the updated text
+in English. Preserve source quotations and localized strings. The owner-facing summary stays in
+Russian. See [the decision of 20 December](PROJECT_HISTORY.md#2026-12-20--verify-code-comments).
+
 Creating or renaming any document → ask ONE routing question first: **does the OWNER read this?**
 The owner reads it → the owner's working language — **ru** here (`.kaif/kaif.json` →
 `language`). Only the agent reads it → **English**, the language models read most reliably. A
@@ -1177,12 +1183,11 @@ matching it matters more than any rule below.
 - **Build the product from the first version, on the game's own mechanism, designed for the next versions; never ship or grow a
   draft, mockup or overlay that imitates the game.** The full rule is the first entry of Notes from the human.
 
-- **Comments explain WHY, in Russian, and name the field incident that paid for the line.** This is
-  the project's signature: `// Дата загрузки надёжнее версии: авторы перезаливают файл, не трогая номер (WorldSettingsUnlocker)…` <!-- verbatim-ok: a code-style sample, not the owner's voice -->
-  (the upload date is more reliable than the version: authors re-upload without bumping the number). A comment restating what the code says is noise; a comment naming
-  the mod that broke the assumption is the project's memory. Keep them Russian in `kumm.mjs`; keep the
-  English `.SYNOPSIS`/`.DESCRIPTION` in `Deploy-ModPack.ps1` English (Russian appears there only where
-  it explains a Russian-language decision).
+- **Write all code comments and docstrings in English.** Explain why the implementation is needed,
+  the assumption it relies on and the failure that motivated it when known. Name a reproducible
+  case when a claim can be verified. During normal code review, use these statements to challenge
+  the implementation and compare its observed behavior with the requirement. Test status describes
+  the code. See [house rules 1 and 31](HOUSE_RULES.md).
 - **`kumm.mjs`:** ES modules, `node:` prefixes, 2 spaces, no semicolons, arrow one-liners for the tiny
   helpers (`norm`, `squash`, `stamp`, `sameFile`). Zero dependencies is a hard constraint, not a
   preference — a `package.json` `dependencies` key is a design change, not a commit.
