@@ -41,7 +41,9 @@ local KINDS = {
 -- the hand to full brightness a quarter-second into the flight (run 51 flights to the cave wall: 0.24–0.72 s).
 local MODES = {
     -- Nikolai 02:13 «и давай яркость фаербола снизим до 2500»: the projectile 4000 → 2500 lm (a tall torch).
-    proposed = {hand = {250, 1000, 0.2, 0.35}, proj = {2500, 1000, 0.25}, hit = {7500, 1100, 0.4, 0.1}},
+    -- Nikolai 2026-12-20 13:11 «не успевает разгореться? плохо»: the hit flash lived 0.1 s with the game's 0.1 s fade-in and peaked at ≈ 6 %
+    -- (EXP-0701); now the shock's honest shape {lm, radius, fade-out, lifetime, fade-in}: up in 5 ms, full 7500 lm, out over 0.4 s.
+    proposed = {hand = {250, 1000, 0.2, 0.35}, proj = {2500, 1000, 0.25}, hit = {7500, 1100, 0.4, 0.45, 0.005}},
     low = {hand = {150, 1000, 0.2, 0.35}, proj = {2500, 900, 0.25}, hit = {5000, 1000, 0.3, 0.1}},
     high = {hand = {400, 1000, 0.2, 0.35}, proj = {6000, 1200, 0.25}, hit = {10000, 1200, 0.5, 0.1}},
 }
@@ -56,7 +58,11 @@ local SPELL_VALUES = {
     -- 02:23 «давай пик 10 000»: the shock hit peak 15 000 → 10 000 lm.
     -- 02:24 «а можно нарастание вспышки короче?»: fade-in 0.02 → 0.005 s and `Light Delay` 0 (the trace showed the peak only
     -- 36–48 ms after the birth).
-    ShockDamage = {hand = {750, 1000, 0.2, 0.35}, hit = {10000, 2000, 0.06, 0.12, 0.005}},
+    -- Nikolai 2026-12-20 13:11 «давай наши снаряды сделаем ярче» · «Особенно лолния, фаербол, лед, остальные снаряды не трогаем»:
+    -- the three projectiles {lm, radius, fade-in}: shock 5000 lm, fire 4000 lm, frost 3500 lm, all 12 m; the other projectiles keep 2500 lm / 10 m.
+    ShockDamage = {hand = {750, 1000, 0.2, 0.35}, proj = {5000, 1200, 0.25}, hit = {10000, 2000, 0.06, 0.12, 0.005}},
+    FireDamage = {proj = {4000, 1200, 0.25}},
+    FrostDamage = {proj = {3500, 1200, 0.25}},
 }
 -- Nikolai 02:38 «теперь на себя увеличиваем»: a self-cast lights only the hand (run 51 log: WaterBreathing — no hit light on the hero),
 -- so a self-cast hand gets its own brighter, longer glow {lm, radius, fade-out, lifetime}. `Casting Type` arrives with OnStartPlay
