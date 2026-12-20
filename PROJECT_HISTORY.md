@@ -11024,3 +11024,36 @@ Closed by the runs of 19 December (testcases/reports/2026-12-19_komp_bow19.md, 2
 **17 December 2026 00:26 Minsk · [OWNER] Water correction.** The goal is to replace screen-space reflections. Keep stock as the control and current fallback. Both candidates must work independently of screen-space reflections. Verify ScreenTraces, DistantScreenTraces, SSR and screen colour sampling individually. Run 274's 36-frame gallery is diagnostic only. The requested full comparison without screen assistance remains open. The bridge sweep isolated Lumen screen traces, but software retained SSR.Quality 3 and SampleSceneColorAtHit 1. Do not treat those shots as proof of full independence.
 
 **17 December 2026 · [Run 274](testcases/reports/2026-12-17_komp_water274.md).** Keep stock. The [bridge series](../OblivionRemastered/releases/0.5.0/comparison/water/run274/bridge.html) shows no meaningful improvement from ×8 through ×128 without screen traces. Enabling both screen traces restored arch outlines but left incorrect reflections. [Three-mode comparison](../OblivionRemastered/releases/0.5.0/comparison/water/run274/three.html) uses ×8 with screen traces for both candidates. Game and portable OBS closed, stock restored, 58 user files and 674 installed files verified.
+
+## 2026-12-20 — Steam release notes and short feature recordings
+
+[OWNER] 17:08–17:10 Minsk, verbatim.
+
+> так же учимся снимать ролики и делать из них короткие, но зрелищные GIF - по некоторым фичам, можно будет такие GIF ставить на страницы релизноутсах в разделе Что нового
+>
+> которые маы пишем В СТИЛЕ ТОГО, КАК ПИШУТ СТИМ, и как вот я поправил наш релиз ноутс, с кратким но достаточным пояснением, что добавлено, что приносит ценного и приятного пользователю.
+>
+> мосмотри, как релиз ноутсы для Конан Эксайлд Енхансед в стиме пишут, для Мидивал Дайнасти, для Палфорлд
+>
+> это списки тезнисрые
+> - Добавлено
+> - Додавлено
+> - Изменено
+> - Исправлено
+> - Теперь то-то тото
+> - Раньше то-то-то то, изменено поведение
+> - Улучшено
+>
+> и так далее
+>
+> если польза неочевидна, то будешь спрашивать в интервью у меня
+
+[OWNER] 17:11–17:12 Minsk, verbatim.
+
+> из того, что тянет на гиф в 0.4.1 - вкладка Облики, и свет магии - синуть болт молнии, огненный, выполнить лечение
+>
+> то, что ты сейчас смотришь - это не тянет на гиф
+>
+> фиксируй это конспектом, что изучил по стиму и релиз ноутсам гигантов индустрии
+
+The second comment refers to the Quickbar comparison. [Working notes](researches/oblivion/KOMP_RELEASE_NOTES.md).
