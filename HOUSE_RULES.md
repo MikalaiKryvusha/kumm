@@ -481,7 +481,7 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
 
 55. **Every mod is built properly from its first version, designed for the versions after it; a draft or mockup never enters the build and is never maintained as the product.**
     Before choosing a fix, step back and review the architecture. Trace the player's action to the result, identify which system owns the decision and check whether the current design can obtain the facts it needs. Keep the parts that meet their contract and address the first broken assumption.
-    [OWNER] 2026-12-20 13:55 Minsk · [Original wording](PROJECT_HISTORY.md#2026-12-20-1355-0300--review-the-architecture-before-a-fix).
+    [OWNER] 2026-12-20 13:55 Minsk · verbatim in commit cd9da6a4, [architecture review](PROJECT_HISTORY.md#2026-12-20-1355-0300--review-the-architecture-before-a-fix).
     0. Study first: read how the game itself does the thing (assets, blueprint bytecode, its own functions) and write it into the game's research folder before the design.
     1. Before the first line of a mod, choose its architecture on the game's own mechanism: extend the game's asset, data or system (an edited widget asset with the new tab, a new data row, a native event) rather than an overlay that imitates it. Write the choice, the rejected alternatives and why into the mod's notes or plan.
     2. A probe written to learn how the game works stays a probe in `.work/`; it is never shipped and never grown into the mod.
@@ -498,6 +498,10 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
     `[OWNER]` 2026-12-20 13:39–13:40 · verbatim in OblivionRemastered `plans/139_EPIC_komp050.md`, entry 13:40.
 
 ## 2. Most critical routes
+
+- **Keep web findings in topic notes.** Update the relevant notes for each research topic and link them in the [Oblivion index](researches/oblivion/RESEARCH_INDEX_ru.md) for KOMP. Include retrieval date, primary links, independent comparisons, applicable versions, local measurements and remaining uncertainty. [OWNER] 2026-12-20 15:39–15:40 Minsk · PROJECT_HISTORY.md, web research notes. <!-- attribution-ok: original text at the dated history entry -->
+
+- **KOMP releases.** At release time scan the final launcher EXE with VirusTotal. Identify the exact download filename, SHA-256 and matching scan report next to each download button in both README languages and the release notes. Verify the sums against the uploaded files. [Procedure](researches/oblivion/KOMP_RELEASE_VERIFICATION.md). [OWNER] 2026-12-20 15:06 Minsk · original comment in commit 0b5e9d62.
 
 - **Commit** — three calls: `git add <files one by one>` · `git commit -F <message file>` · `git push`; never `-A`.
 - **Conan pack** — after every commit `git push origin main` (the private GitHub repo `conan-exiles-modpack`). The F mirror is retired: GitHub LFS works again,

@@ -25,7 +25,8 @@ export function voiceCommand(root, phraseFile, env = process.env) {
     const marker = JSON.parse(readFileSync(join(root, MARKER), 'utf8').replace(/^\uFEFF/, ''));
     custom = marker.contour && marker.contour.voiceFileTool;
   } catch { /* no marker-level engine */ }
-  try { if (env.KAIF_VOICE_FILE_TOOL) custom = JSON.parse(env.KAIF_VOICE_FILE_TOOL); } catch { custom = null; }
+  // An old parent process may have inherited the pre-move machine path.
+  try { if (!custom && env.KAIF_VOICE_FILE_TOOL) custom = JSON.parse(env.KAIF_VOICE_FILE_TOOL); } catch { custom = null; }
   const prefix = Array.isArray(custom) && custom.length && custom.every((x) => typeof x === 'string')
     ? custom
     : [process.execPath, join(root, '.kaif', 'tools', 'contour', 'voice-soft.mjs'), '--file', '{file}', '--play'];
@@ -36,17 +37,20 @@ function selftest() {
   let bad = 0;
   const ok = (condition, name) => { console.log((condition ? 'v ' : 'x ') + name); if (!condition) bad++; };
   const root = projectRoot(process.cwd());
-  const command = voiceCommand(root || process.cwd(), 'voice/phrase.txt', {});
+  const empty = join(root || process.cwd(), '.kaif', 'no-marker-fixture');
+  const command = voiceCommand(empty, 'voice/phrase.txt', {});
   const usesDefault = (cmd) => cmd.some((part) => part.endsWith('voice-soft.mjs'));
   ok(usesDefault(command) && command.includes('voice/phrase.txt') && command.includes('--play'),
     'default: the shipped file-based voice runs with playback');
-  const custom = voiceCommand(root || process.cwd(), 'voice/\u0444\u0440\u0430\u0437\u0430.txt', {
+  const custom = voiceCommand(empty, 'voice/\u0444\u0440\u0430\u0437\u0430.txt', {
     KAIF_VOICE_FILE_TOOL: '["pythonw.exe","-I","say.py","--file","{file}"]',
   });
   ok(custom.join(' ') === 'pythonw.exe -I say.py --file voice/\u0444\u0440\u0430\u0437\u0430.txt',
     'custom: KAIF_VOICE_FILE_TOOL substitutes the UTF-8 phrase path without putting the phrase in argv');
-  ok(usesDefault(voiceCommand(root || process.cwd(), 'x.txt', { KAIF_VOICE_FILE_TOOL: 'not json' })),
+  ok(usesDefault(voiceCommand(empty, 'x.txt', { KAIF_VOICE_FILE_TOOL: 'not json' })),
     'a malformed custom command falls back to the shipped voice');
+  if (root) ok(!voiceCommand(root, 'x.txt', { KAIF_VOICE_FILE_TOOL: '["stale","{file}"]' }).includes('stale'),
+    'KUMM marker wins over an inherited stale command');
   console.log(bad ? `selftest: ${bad} failed` : 'selftest: all ok');
   return bad ? 1 : 0;
 }

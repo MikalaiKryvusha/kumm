@@ -61,7 +61,7 @@ import {
   ownedStem, // bugs/141 (origin #199): a page lock is named by the same rule as its decision record
 } from './core.mjs';
 import { texts, PARSER } from './texts.mjs';
-import { logPhrase, voiceSoftSelftest } from './voice-soft.mjs';
+import { logPhrase, projectVoiceCommand, voiceSoftSelftest } from './voice-soft.mjs';
 
 // ── Constants (canonical defaults DEF; the owner's envelope — depart only by the owner's word) ─
 const ALIVE_INTERVAL_MS = 15000;      // DEF4: page→server pulse, envelope 10–60 s
@@ -367,12 +367,12 @@ export function callDoor(root, text, { dryRun = false, log = console.log, signal
     log('CALL' + (cfg.session ? ' · ' + cfg.session : '') + ' (dry run, no sound): ' + phrase);
     // 2.10 TK7 (c), #165: what the engine would get and what the sound would be made of — said, not played
     log('  spoken: ' + speakable(phrase.replace(/[*_`#>[\]()«»"]/g, ' ').replace(/\s{2,}/g, ' ').trim(), cfg));
-    log('  sound: ' + callShape());
+    log('  sound: ' + (projectVoiceCommand(root)?.join(' ') || 'banner only'));
     return phrase;
   }
   // 2.10, decision №156: what the agent says aloud is kept in the project — voice/<stamp>_<meaning>.txt (voice-soft.mjs); the meaning is
   // the agent's own text, the file holds the phrase as spoken
-  try { log('voice log: ' + logPhrase(root, phrase, { slug: (lead ? body.replace(lead, '') : body) || body })); }
+  try { if (signal !== signalCall) log('voice log: ' + logPhrase(root, phrase, { slug: (lead ? body.replace(lead, '') : body) || body })); }
   catch (e) { log('voice log: not written — ' + e.message); }
   signal(root, phrase, { log });
   return phrase;
@@ -394,10 +394,7 @@ function callPhraseBare(ctx, cfg) {
 }
 
 // ── The signal (C8/I33): beeps → console → voice; quiet hours on top (I6) ─────────────────────
-// The rich voice engine is a MACHINE resource reached through the environment (KAIF_VOICE_TOOL — a
-// node script taking `<phrase> --play --voice <name>`; KAIF_VOICE; KAIF_SAPI_VOICE) — never a path
-// inside the project. Without it the contour drops to the system voice of the deployment language
-// (Windows SAPI by culture · macOS `say`), and without that — to beeps + banner, saying so.
+// The configured machine engine owns the complete sound. Missing audio leaves the text banner.
 // 2.10 TK7b (judge TK7, hunt 7 — «one voice at a time» held only through one page): ONE VOICE AT A TIME across processes — a page's call and
 // the `--call` of two sessions never sound together. A call takes the voice lock (pid + moment, in the contour's temp folder; created
 // exclusively) and gives it back when its sound has ended; a call that finds it taken waits. A lock whose process is gone or older than
@@ -446,7 +443,6 @@ export function whenVoiceFree(root, then, { tick = VOICE_WAIT_TICK_MS } = {}) {
 }
 export function signalCall(root, rawPhrase, { quiet = null, log = console.log } = {}) {
   const cfg = cfgOf(root);
-  process.env.KAIF_VOICE_LOGGED = '1'; // decision №156: the voice tool a call spawns does not log the phrase again (callDoor already did)
   const qn = quiet === null ? quietNow(new Date(), cfg, ownerSeenAt(root)) : { quiet, lifted: false };   // TK10 (c), #193
   const isQuiet = qn.quiet;
   log('CALL' + (cfg.session ? ' · ' + cfg.session : '') + ': ' + rawPhrase); // C8: plain text to the console — an exit code does not prove a human heard it; OW4: the session
@@ -454,107 +450,36 @@ export function signalCall(root, rawPhrase, { quiet = null, log = console.log } 
   const phrase = speakable(rawPhrase.replace(/[*_`#>[\]()«»"]/g, ' ').replace(/\s{2,}/g, ' ').trim(), cfg);
   if (qn.lifted) log('Quiet hours (I6) lifted — the owner wrote ' + qn.ago + ' min ago (under ' + qn.mins + ' min, origin #193).');
   if (isQuiet) { log(qn.hard ? 'Call-free window of the owner (noCalls) — beeps and voice suppressed; the page is up silently.' : 'Quiet hours (I6) — beeps and voice suppressed; the page is up silently.'); return; }
-  const lang = cfg.language;
-  const dir = tmpDirOf(root);
-  const psq = (p) => String(p).replace(/'/g, "''"); // a PowerShell single-quoted string
-  let done = () => {}; // TK7b: gives the voice lock back — set when the voice is taken, called on every path where the sound has ended
-  // TK7 (c): the call file is played ONCE through the sound card (I34), the voice timeout as its deadline (DEF7); never blocks (I32)
-  const play = (wav, then = () => done()) => {
-    mkdirSync(dir, { recursive: true });
-    const file = join(dir, 'call.wav');
-    writeFileSync(file, wav);
-    const p = spawn('powershell.exe', ['-NoProfile', '-Command', "(New-Object System.Media.SoundPlayer '" + psq(file) + "').PlaySync()"],
-      { stdio: 'ignore', timeout: VOICE_TIMEOUT_MS });
-    p.on('exit', () => then());
-    p.on('error', () => { log('CALL: the call sound could not be played (no PowerShell?) — the banner did the call (I36).'); then(); });
-  };
-  // the system voice; on Windows it RENDERS into a file, and the call is one sound: [beeps when `beeps`] + the voice (TK7 (c), #165)
-  const systemVoice = ({ beeps = false } = {}) => {
-      if (IS_WIN) {
-        mkdirSync(dir, { recursive: true });
-        const phraseFile = join(dir, 'call-phrase.txt');
-        writeFileSync(phraseFile, '\uFEFF' + phrase, 'utf8'); // UTF-8 with BOM — PowerShell reads the encoding by BOM
-        const voiceFile = join(dir, 'call-voice.wav');
-        rmSync(voiceFile, { force: true });
-        const pref = process.env.KAIF_SAPI_VOICE || '';
-        const ps = spawn('powershell.exe', ['-NoProfile', '-Command',
-          'Add-Type -AssemblyName System.Speech; ' +
-          '$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; ' +
-          "$c = '" + lang + "'; $pref = '" + psq(pref) + "'; " +
-          '$vs = @($s.GetInstalledVoices() | Where-Object { $_.Enabled -and $_.VoiceInfo.Culture.Name.ToLower().StartsWith($c) }); ' +
-          'if ($vs.Count -eq 0) { exit 3 }; ' +
-          '$v = @($vs | Where-Object { $_.VoiceInfo.Name -eq $pref }); if ($v.Count -eq 0) { $v = $vs }; ' +
-          '$s.SelectVoice($v[0].VoiceInfo.Name); ' +
-          '$f = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(' + CALL_RATE + ', [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, ' +
-          '[System.Speech.AudioFormat.AudioChannel]::Mono); ' +
-          "$s.SetOutputToWaveFile('" + psq(voiceFile) + "', $f); " +
-          "$s.Speak([IO.File]::ReadAllText('" + psq(phraseFile) + "')); $s.Dispose()"],
-          { stdio: 'ignore', timeout: VOICE_TIMEOUT_MS });
-        ps.on('exit', (code) => {
-          if (code === 3) log('CALL: no system voice of culture "' + lang + '" on this machine — the phrase was not spoken; beeps and banner did the call (I35).');
-          const v = code === 0 && existsSync(voiceFile) ? pcmOfWav(readFileSync(voiceFile)) : null;
-          if (code === 0 && !v) log('CALL: the system voice rendered no usable sound — beeps and banner did the call (I36).');
-          if (v) play(callWav(v.pcm, { beeps, rate: v.rate }));
-          else if (beeps) play(callWav());
-          else done();
-        });
-        ps.on('error', () => { log('CALL: system voice — engine not installed; beeps and banner did the call (I36).'); if (beeps) play(callWav(Buffer.alloc(0))); else done(); });
-        return;
-      }
-      if (IS_MAC) {
-        const say = spawn('say', [phrase], { stdio: 'ignore', timeout: VOICE_TIMEOUT_MS });
-        say.on('exit', () => done());
-        say.on('error', () => { log('CALL: system voice — engine not installed; beeps and banner did the call (I36).'); done(); });
-        return;
-      }
-      log('CALL: system voice — engine not installed on this platform; beeps and banner did the call (I36).');
-      done();
-  };
-  // the machine's rich voice tool; when it fails — the system voice, with the beeps only if none were played yet (`fallbackBeeps`)
-  const richVoice = (fallbackBeeps) => {
+  // KUMM: D:/work/_devtools/silero_tts/VOICE_RULES.md. A stale parent environment
+  // must never select a different voice. Fail silently on the audio side, keep the banner.
+  const command = projectVoiceCommand(root);
+  if (!command) { log('CALL: no project voice configured, banner only.'); return; }
+  whenVoiceFree(root, (release) => {
     try {
-      const rich = spawn(process.execPath, [process.env.KAIF_VOICE_TOOL, phrase, '--play', '--voice', process.env.KAIF_VOICE || 'default'],
-        { stdio: 'ignore', timeout: VOICE_TIMEOUT_MS });
-      rich.on('exit', (code) => { if (code !== 0) systemVoice({ beeps: fallbackBeeps }); else done(); });
-      rich.on('error', () => systemVoice({ beeps: fallbackBeeps }));
-    } catch { systemVoice({ beeps: fallbackBeeps }); }
-  };
-  const toolLine = () => 'CALL: voice — ' + (process.env.KAIF_VOICE || 'default') + ' via KAIF_VOICE_TOOL; fallback — system voice of culture "' + lang + '" (I35).';
-  const voice = () => { // after the terminal bell (no sound-card beeps on this platform)
-    if (!process.env.KAIF_VOICE_TOOL) { log('CALL: voice — system voice of culture "' + lang + '" (no KAIF_VOICE_TOOL in the environment, I35).'); systemVoice(); return; }
-    log(toolLine()); richVoice(false);
-  };
-  whenVoiceFree(root, (release) => { done = release; startSound(); }); // TK7b: one voice at a time — wait for a sounding call to end
-  function startSound() {
-  if (IS_WIN) { // TK7 (c), #165: the beeps are part of ONE sound file with a lead silence, never a separate beep before a wait
-    if (!process.env.KAIF_VOICE_TOOL) {
-      log('CALL: voice — system voice of culture "' + lang + '" (no KAIF_VOICE_TOOL in the environment, I35); beeps and voice — one sound file.');
-      systemVoice({ beeps: true });
-    } else if (process.env.KAIF_VOICE_BEEPS === 'embedded') { // the tool declares it renders the beeps itself — the contour plays none
-      log(toolLine() + ' The tool renders the beeps itself (KAIF_VOICE_BEEPS=embedded).');
-      richVoice(true);
-    } else { // the tool RENDERS the voice into a file (`--out`), and the call is one sound; a tool without `--out` — the beeps, then it speaks
-      log(toolLine() + ' Rendering the voice first (--out) — beeps and voice in one sound file.');
-      mkdirSync(dir, { recursive: true });
-      const toolFile = join(dir, 'call-voice-tool.wav');
-      rmSync(toolFile, { force: true });
-      const speakAfterBeeps = () => { log('CALL: the voice tool gave no 16-bit mono WAV with --out — the beeps, then the tool speaks (#165).'); play(callWav(), () => richVoice(false)); };
-      try {
-        const r = spawn(process.execPath, [process.env.KAIF_VOICE_TOOL, phrase, '--out', toolFile, '--voice', process.env.KAIF_VOICE || 'default'],
-          { stdio: 'ignore', timeout: VOICE_TIMEOUT_MS });
-        r.on('exit', (code) => {
-          const v = code === 0 && existsSync(toolFile) ? pcmOfWav(readFileSync(toolFile)) : null;
-          if (v) play(callWav(v.pcm, { beeps: true, rate: v.rate })); else speakAfterBeeps();
-        });
-        r.on('error', speakAfterBeeps);
-      } catch { speakAfterBeeps(); }
+      const file = resolve(root, logPhrase(root, phrase, { slug: 'contour' }));
+      const [executable, ...args] = command.map(x => x.replaceAll('{file}', file));
+      const temp = join(root, '.work', 'tmp');
+      mkdirSync(temp, { recursive: true });
+      const child = spawn(executable, args, {
+        cwd: root, windowsHide: true,
+        stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TEMP: temp, TMP: temp, TMPDIR: temp },
+      });
+      let output = '';
+      const deadline = setTimeout(() => child.kill(), VOICE_TIMEOUT_MS);
+      deadline.unref();
+      child.stdout.on('data', chunk => { output = (output + chunk).slice(-4096); });
+      child.stderr.resume();
+      child.once('error', error => log('CALL: project voice unavailable, banner only: ' + error.message));
+      child.once('close', code => {
+        clearTimeout(deadline);
+        release();
+        log('CALL: project voice exit=' + code + ' ' + (output.trim() || 'no audio confirmation'));
+      });
+    } catch (error) {
+      release();
+      log('CALL: project voice unavailable, banner only: ' + error.message);
     }
-  } else {
-    try { process.stdout.write('\u0007'); } catch { /* no terminal — nothing to ring */ }
-    log('CALL: no sound-card beep on this platform — terminal bell only; voice next.');
-    voice();
-  }
-  }
+  });
 }
 
 // ── The queue (I7): a state file; living documents stay where they are ───────────────────────

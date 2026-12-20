@@ -13,6 +13,12 @@ With the HUD visible, assign a bow to 1 and a sword to 2. Draw the bow. Switch t
 
 ## Verification plan
 
+[OWNER] 20 December 2026 15:14 «да, сейчас не мигает, починил» and 15:17 «давай так, с нашим обновлением пы поставляем ТОЧЕТНЫЕ изменения настроек.» [Choice B](../interviews/interview_058_komp_quickbar.md). Set bHideSheathed to 0 once for all Full players, preserve all other preferences, including bar size, and never force it again if the player changes it back. Verify fresh, existing, interrupted, retry and subsequent updates.
+
+[AI] 2026-12-20 15:13 +03:00 · In process 31368 the SDK read bHideSheathed=1. The row vanished for 23 captured frames from 2.000 to 2.467 seconds in the bow-to-sword clip. After setInt(...,0), readback 0 and MSPR/config/mspr.quickbar.ini contained only that override. No disappearance during the same switch. The menu hid the HUD from 6.323 s. Keep the distinction from [weapon stowing](206_komp_quickkey_weapon_stow.md). Reverse switch was not established. Evidence in KUMM .work/quick204 before.mp4 and after.mp4.
+
+[OWNER] 2026-12-20 15:07 +03:00 · «"Я бы первым делом проверил отключение Hide when sheathed" да». Test the original Quickbar 1.0.1 setting. The installed DLL declares bHideSheathed. Use the existing Mainspring settings API to read the live value before changing it and compare switching on the same save. No release default decision yet.
+
 [Version check and discussion](../ideas/oblivion/nexus-5803.md) · 2026-12-20 14:47 +03:00. Current installed version 1.0.1 matches the newest file. The Posts page had no comments. Hiding when sheathed was introduced in 1.0.1. No settings changed.
 
 Record a switch in both directions at 60 fps with a deliberate sheathe as the control. Check visibility and icon changes separately. The installed Quickbar README lists a Hide when sheathed setting. Its role in the blink is unverified.

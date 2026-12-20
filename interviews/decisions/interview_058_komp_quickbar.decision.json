@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_058_komp_quickbar.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-20T12:17:44.010Z",
+  "atHuman": "20 декабря 2026, 15:17 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "B",
+      "text": "",
+      "comment": ""
+    }
+  },
+  "rev": "4c4e36c4498cc23344724765e87e8f2d1e522d83fc905035810df6695552fd60",
+  "revAfter": "29667583436b3aeebaff6da50f6e1fcf34e2be9e0ced382d2d032ff80d204aba"
+}

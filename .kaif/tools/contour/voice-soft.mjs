@@ -1,34 +1,9 @@
 #!/usr/bin/env node
-// voice-soft.mjs — the soft voice of KAIF and the project's log of what the agent said aloud (optional contour module; 2.10, decision №156).
-//
-// Two jobs, one tool:
-//   1. THE SOFT VOICE. A rich engine of the machine renders the phrase into a WAV; ffmpeg then gives it the timbre and pace the KAIF owner
-//      tuned by ear on a field deployment: a lead silence (the sound device swallows the first samples), the contour's three beeps in the
-//      SAME file, a pause after them, the speech slowed without changing its pitch, more bass, the highs cut. Every number is a named
-//      constant in SOFT below. The tool honours the contour's KAIF_VOICE_TOOL contract (`<phrase> --play|--out <wav> --voice <name>`), so
-//      a project points the contour at it: KAIF_VOICE_TOOL=<abs path to this file>, KAIF_VOICE_BEEPS=embedded (the beeps live in its file).
-//   2. THE VOICE LOG. Every phrase the agent says through it (and every `review.mjs --call`) is kept as a text file in the project —
-//      `<project>/voice/<YYYY-MM-DD_HH-MM-SS>_<meaning>.txt` — so the owner reads what was said and the project's history keeps it. The
-//      agent WRITES the phrase file first (the owner sees the Write in the harness) and speaks it with `--file`; the moment in the name is
-//      the machine's clock at the moment of speaking — the tool renames a file whose stamp is stale, never trusts the agent's sense of time.
-//
-// Engines (machine resources, reached through the environment, never a path inside the project):
-//   KAIF_VOICE_FILE_TOOL — JSON array, a complete file-based command prefix with `{file}`; it wins and runs BEFORE the renderer below
-//                          (the origin's Silero + Glass, bugs/148; the phrase is logged first);
-//   KAIF_VOICE_RENDER    — JSON array, a command prefix called with `<text> <out.wav> <voice>` (e.g. a renderer with longer pauses on
-//                          punctuation); tried first;
-//   KAIF_VOICE_BASE_TOOL — a node script `<text> --voice <name> --out <wav>`; the fallback;
-//   neither, or both failing → exit 2: the contour then drops to the system voice (I35).
-// Without ffmpeg the raw render is used untuned, and the line says so.
-//
-// Use:  node .kaif/tools/contour/voice-soft.mjs --file voice/<stamp>_<meaning>.txt --play
-//       node .kaif/tools/contour/voice-soft.mjs "<phrase>" --play [--slug <meaning>] [--voice <name>] [--out <wav>] [--no-beeps] [--dry-run]
-//       node .kaif/tools/contour/voice-soft.mjs --selftest
-// Exit: 0 done · 1 usage · 2 no engine rendered the phrase · 3 ffmpeg or the player failed.
-// [TESTED: 2026-11-07 · selftest 13/13; a phrase rendered through the origin's engines is byte-identical to the field deployment's soft voice; --call
-//  through the real CLI writes one log file — report testcases/reports/2026-11-07_voice-soft-kumm-settings.md]
+// KUMM forwards UTF-8 phrase files to contour.voiceFileTool only.
+// Engine and sound policy: D:/work/_devtools/silero_tts/VOICE_RULES.md.
+// The pure historical filter remains available to the framework's offline self-check.
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, existsSync, readFileSync, writeFileSync, renameSync, copyFileSync, rmSync, mkdtempSync, readdirSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, writeFileSync, renameSync, rmSync, mkdtempSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname, basename, relative, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -47,7 +22,6 @@ export const SOFT = Object.freeze({
   RATE: 48000,
 });
 const RENDER_TIMEOUT_MS = 60000;   // a cold neural engine loads its model first
-const DEFAULT_VOICE = 'eugene';    // the timbre the owner chose by ear; `--voice` and KAIF_VOICE override
 export const DEFAULT_VOICE_LOG_DIR = 'voice';
 const KAIF_JSON = join('.kaif', 'kaif.json');
 const SLUG_WORDS = 6;              // the meaning of a phrase — its first words
@@ -129,32 +103,6 @@ export function softFilter({ beeps = true, beepVolume = SOFT.BEEP_VOLUME } = {})
   const tones = S.BEEPS.map((b, i) => `sine=f=${b.hz}:d=${b.sec}:sample_rate=${S.RATE},volume=${beepVolume},aformat=channel_layouts=mono[b${i}]`).join(';');
   return `${lead};${tones};${voice};[s0]` + S.BEEPS.map((_, i) => `[b${i}]`).join('') + `[v]concat=n=${S.BEEPS.length + 2}:v=0:a=1[out]`;
 }
-function renderRaw(phrase, raw, voice, log) {
-  const tried = [];
-  let cmd = null;
-  try { cmd = process.env.KAIF_VOICE_RENDER ? JSON.parse(process.env.KAIF_VOICE_RENDER) : null; } catch { tried.push('KAIF_VOICE_RENDER is not a JSON array'); }
-  if (Array.isArray(cmd) && cmd.length) {
-    const r = spawnSync(cmd[0], [...cmd.slice(1), phrase, raw, voice], { encoding: 'utf8', timeout: RENDER_TIMEOUT_MS, windowsHide: true });
-    if (r.status === 0 && existsSync(raw)) return 'KAIF_VOICE_RENDER';
-    tried.push('KAIF_VOICE_RENDER exit ' + r.status + ' ' + String(r.stderr || r.error || '').slice(-200));
-  }
-  if (process.env.KAIF_VOICE_BASE_TOOL) {
-    const r = spawnSync(process.execPath, [process.env.KAIF_VOICE_BASE_TOOL, phrase, '--voice', voice, '--out', raw], { encoding: 'utf8', timeout: RENDER_TIMEOUT_MS, windowsHide: true });
-    if (r.status === 0 && existsSync(raw)) return 'KAIF_VOICE_BASE_TOOL';
-    tried.push('KAIF_VOICE_BASE_TOOL exit ' + r.status + ' ' + String(r.stderr || r.error || '').slice(-200));
-  }
-  log('voice-soft: no engine rendered the phrase (' + (tried.join(' · ') || 'neither KAIF_VOICE_RENDER nor KAIF_VOICE_BASE_TOOL is set') + ')');
-  return null;
-}
-function playWav(file) {
-  const q = String(file).replace(/'/g, "''");
-  const r = process.platform === 'win32'
-    ? spawnSync('powershell.exe', ['-NoProfile', '-Command', `(New-Object Media.SoundPlayer '${q}').PlaySync()`], { windowsHide: true, timeout: RENDER_TIMEOUT_MS })
-    : process.platform === 'darwin' ? spawnSync('afplay', [file], { timeout: RENDER_TIMEOUT_MS })
-      : spawnSync('aplay', ['-q', file], { timeout: RENDER_TIMEOUT_MS });
-  return r.status === 0;
-}
-
 // ── The selftest — the log and the filter, no sound ────────────────────────────────────────────────────────────────────────────────────
 export function voiceSoftSelftest(log = console.log) {
   let n = 0, bad = 0;
@@ -204,6 +152,15 @@ export function voiceSoftSelftest(log = console.log) {
 }
 
 // ── The CLI ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// A long-running parent process may have inherited the old location of the machine's voice.
+export function projectVoiceCommand(root) {
+  try {
+    const marker = JSON.parse(readFileSync(join(root, '.kaif', 'kaif.json'), 'utf8').replace(/^\uFEFF/, ''));
+    const tool = marker.contour?.voiceFileTool;
+    return Array.isArray(tool) && tool.includes('{file}') && tool.every(x => typeof x === 'string' && x.length) ? tool : null;
+  } catch { return null; }
+}
+
 function main(args) {
   if (args.includes('--selftest')) process.exit(voiceSoftSelftest() ? 1 : 0);
   const val = (n) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : null; };
@@ -224,37 +181,19 @@ function main(args) {
     console.log('voice log: ' + loggedFile);
   }
   // The owner's configured file-based engine (Silero + Glass at the origin) wins over this tool's own beep-based renderer (bugs/148).
-  let fileVoice = null;
-  try { const custom = process.env.KAIF_VOICE_FILE_TOOL ? JSON.parse(process.env.KAIF_VOICE_FILE_TOOL) : null;
-    if (Array.isArray(custom) && custom.length && custom.every((x) => typeof x === 'string')) fileVoice = custom; } catch { /* use the renderer below */ }
+  const fileVoice = projectVoiceCommand(projectRoot());
+  if (!fileVoice) { console.error('Project voice unavailable. No substitute voice.'); process.exit(2); }
   if (fileVoice) {
     const scratch = loggedFile ? '' : mkdtempSync(join(tmpdir(), 'kaif-voice-file-'));
     const phraseFile = loggedFile ? resolve(projectRoot(), loggedFile) : join(scratch, 'phrase.txt');
     if (!file) writeFileSync(phraseFile, phrase + '\n', 'utf8');
     const command = fileVoice.map((part) => part.replaceAll('{file}', phraseFile));
+    if (val('--out')) command.push('--no-play', '--out', resolve(val('--out')));
     if (args.includes('--dry-run')) { console.log('voice file tool (dry run): ' + JSON.stringify(command)); if (scratch) rmSync(scratch, { recursive: true, force: true }); return; }
     const r = spawnSync(command[0], command.slice(1), { cwd: projectRoot(), stdio: 'inherit', windowsHide: true, timeout: RENDER_TIMEOUT_MS });
     if (scratch) rmSync(scratch, { recursive: true, force: true });
     process.exit(r.status ?? 1);
   }
-  const voiceArg = val('--voice');
-  const voice = voiceArg && voiceArg !== 'default' ? voiceArg : (process.env.KAIF_VOICE && process.env.KAIF_VOICE !== 'default' ? process.env.KAIF_VOICE : DEFAULT_VOICE);
-  const beeps = !args.includes('--no-beeps');
-  const beepVolume = Number(process.env.KAIF_VOICE_BEEP_VOLUME) > 0 ? Number(process.env.KAIF_VOICE_BEEP_VOLUME) : SOFT.BEEP_VOLUME;
-  const filter = softFilter({ beeps, beepVolume });
-  if (args.includes('--dry-run')) { console.log('voice-soft (dry run, no sound): voice ' + voice + ' · filter ' + filter); return; }
-  const dir = mkdtempSync(join(tmpdir(), 'kaif-voice-soft-')); // a unique folder per run — two calls never share a file (bugs/59 of the origin)
-  const done = (code) => { rmSync(dir, { recursive: true, force: true }); if (code) process.exit(code); };
-  const raw = join(dir, 'raw.wav');
-  const out = val('--out') ? resolve(val('--out')) : join(dir, 'soft.wav');
-  const engine = renderRaw(phrase, raw, voice, console.error);
-  if (!engine) done(2);
-  const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-filter_complex', filter, '-map', '[out]', '-c:a', 'pcm_s16le', out], { encoding: 'utf8', timeout: RENDER_TIMEOUT_MS, windowsHide: true });
-  if (ff.error && ff.error.code === 'ENOENT') { copyFileSync(raw, out); console.log('voice-soft: no ffmpeg on this machine — the voice is played untuned (' + engine + ')'); }
-  else if (ff.status !== 0) { console.error('voice-soft: ffmpeg failed: ' + String(ff.stderr || ff.error || '').slice(-300)); done(3); }
-  else console.log('voice-soft: ' + out + ' (' + engine + ', voice ' + voice + ')');
-  if (args.includes('--play') && !playWav(out)) { console.error('voice-soft: the sound could not be played'); done(3); }
-  done(0);
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] || '')).href) main(process.argv.slice(2));
