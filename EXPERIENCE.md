@@ -94,6 +94,14 @@
 
 ## Entries
 
+### EXP-0706 · 2026-12-20 · ❌ · #oblivion #release #build #owner
+class: release-built-on-a-previous-artifact
+mechanized: none yet — plan 139 entry 12:34 makes "rebuild 0.4.0 from the 0.4.1 branch and diff with the released catalogue" the builder's first gate
+The 0.4.1 plan said "base = the published 0.4.0, + the new items" and claimed the local copy was deleted (it was on disk: `releases/0.4.0-rc1`, 757 files).
+Nikolai 12:34: «почему ты от 0.4.0 собираешься собирать? а не от исходников?». The pattern came from 0.4.0 itself, glued by `release_cut.py` from two
+built catalogues. A release is built from the sources of its branch in one pass; the previous release is only the reference the new build is diffed against,
+and the diff must equal the release's item list. Before naming a file "deleted", list the folder.
+
 ### EXP-0705 · 2026-12-20 · ❌ · #oblivion #graphics #recon #owner
 class: engine-visual-issue-without-docs-recon
 mechanized: none — AGENT_GUIDE checklist step 9 (recon before code) already names it; the research file is the carrier
