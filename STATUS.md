@@ -1,5 +1,7 @@
 # KUMM — Current Status
 
+20 December 2026 19:57 Minsk · [KOMP 0.4.1 performance comparison, step 6](../OblivionRemastered/plans/144_EPIC_komp041.md#порядок-и-условия-перехода). Exactly two LTSharpe Showcase flights in total, one on the published 0.4.0 and one on the final 0.4.1 with matching conditions. This release-specific decision supersedes the usual A-B-A comparison. Both flights are pending.
+
 20 December 2026 19:53 Minsk · Launcher 1.1.0 selective download batch committed locally at 65900f6 and f9cb664. [Evidence and remaining acceptance checks](testcases/reports/2026-12-20_komp110_delivery.md). The full05 content was reused, the game was not changed. [Rule 31](HOUSE_RULES.md) now uses one independent reviewer per large batch, with the primary agent verifying corrections. Technical comments and internal documentation are in English for new and revised material.
 
 [OWNER] 20 December 2026 19:49 Minsk · «продолжай заниматься лаунчером». Continue Launcher 1.1.0. Keep launcher test work distinct from the already built 0.4.1 hotfix. [Delivery test plan](../OblivionRemastered/plans/152_epic147_3_delivery.md). At 19:50 the owner emphasized building a broad foundation for future releases. Keep the same-EXE checks for added bilingual content, partial local bundles and direct upgrades across skipped versions.
