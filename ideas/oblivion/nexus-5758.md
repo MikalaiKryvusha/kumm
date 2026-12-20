@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-20 · Nikolai 2026-12-08 01:25 «еще мод был новый, в котором заклинания свет отбразываюют» (KUMM plan 63, phase 5 line: add to the candidates, download, measure the cost) — never done until 2026-12-20; 12:47 «был такой мод на нексусе и я просил брать его в сборку. еще давно»
 > **Parent:** OblivionRemastered plan 139 (hotfix 0.4.1, spell light)
-> **Status:** downloaded and read 2026-12-20 12:50; not yet installed or measured
+> **Status:** downloaded and read 2026-12-20 12:50; installed for a comparison 12:50; **rejected 13:16** — Nikolai «мне моя магия нравится. мод чужой не берем. Наш делаем» (our own spell light, `KrinikOblivionMagicLight`); removed from his install 13:17
 > **Outbound:** Nikolai's choice: this mod, our brightness pak (`KrinikOblivionSpellLight_P`), or both
 
 ## Page (read 2026-12-20 12:49 through the debug Chrome, `kumm.mjs eval`; description only — the posts and bugs tabs not read yet)

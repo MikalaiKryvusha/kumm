@@ -28,6 +28,17 @@
 - S4 — not run yet.
 - Found: the first proposal's white, long-lived hand and hit lights (fixed in the probe; the same values go into the pak edit).
 
+## KrinikOblivionMagicLight (the shipped mod, from 2026-12-20 13:18)
+
+Basis: plan 139 entries 13:16–13:18 (the mod is ours, the numbers are the probe's accepted ones; Nikolai checks the light by eye, the agent checks the install and the logs).
+
+| # | Case | Steps | Expected | Status |
+|---|---|---|---|---|
+| M1 smoke | The pak is built and reads back | `python -I -X utf8 tools/pack050/spell_light_pak.py` (OblivionRemastered) | «read back equal», three files `KrinikOblivionMagicLight_P.{pak,utoc,ucas}` | **pass** 13:22: 47 assets, 167 values read back equal (float32 tolerance; the 13:20 run failed only on precision 124339.7993 vs .7969), pak 347 B + ucas 150 864 B + utoc 6 483 B |
+| M2 smoke | The mod loads | pak into `~mods`, Lua into `ue4ss/Mods/KrinikOblivionMagicLight`, the remote without the probe; `start.ps1` | UE4SS.log: «[KrinikOblivionMagicLight] version 1.0.0 loaded…», no Lua error of the mod, the game reaches the main menu | **pass** 13:23:48 load line, no error of the mod, «Main-menu … ready» 13:23:50 (`start.ps1 -Backup backup66`) |
+| M3 | The light by eye | Nikolai loads his cave save and casts | his verdict | |
+| M4 neighbour | The cost line | after his casts | «cost: N effects, … worst … ms» once a minute while effects come | |
+
 ## Run 53 (2026-12-20 13:08–13:11, the owner's Full RU without MoreQuickKeys, his cave save, `start.ps1 -Backup backup65`)
 
 - Hygiene: `assemble.py` built the remote from 14 probe files, `luac -p` exit 0.

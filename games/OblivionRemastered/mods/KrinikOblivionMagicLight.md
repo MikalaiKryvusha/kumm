@@ -1,8 +1,8 @@
-# KrinikOblivionSpellLight — brighter spell light, on by default (0.4.1)
+# KrinikOblivionMagicLight — brighter spell light, on by default (0.4.1)
 
-> **Created:** 2026-12-20 · Nikolai 03:22 «замедление ок, свет ок. Это будет поставкой 0.4.1, поэтому оно должно быть по умолчанию включенным» · 12:40 «и свет заклинаний в пак оформляй» <!-- ru-ok: the owner's verbatim words -->
+> **Created:** 2026-12-20 · Nikolai 03:22 «замедление ок, свет ок. Это будет поставкой 0.4.1, поэтому оно должно быть по умолчанию включенным» · 12:40 «и свет заклинаний в пак оформляй» · 13:16 «мне моя магия нравится. мод чужой не берем. Наш делаем» · «KrinikOblivionMagicLight» (the name is his) <!-- ru-ok: the owner's verbatim words -->
 > **Parent:** OblivionRemastered plan 139 (hotfix 0.4.1), the approved probe `KUMM/testcases/tools/komp-editor/probes/probes51.lua`
-> **Status:** inventory of the class defaults 2026-12-20 12:42 +03:00; the pak tool not written yet
+> **Status:** inventory 2026-12-20 12:42 +03:00; mod 5758 rejected 13:16; the pak tool `OblivionRemastered/tools/pack050/spell_light_pak.py` builds `KrinikOblivionMagicLight_P` with every number accepted up to 13:16 (build 2026-12-20 13:17 +03:00)
 > **Outbound:** the pak into the 0.4.1 build (both Full variants)
 
 ## What it does
