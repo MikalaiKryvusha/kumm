@@ -61,6 +61,7 @@ Every project automation tool gets a row the day it appears (`AGENT_GUIDE.md` �
 
 | Command | What it does | What it protects against |
 |---|---|---|
+| `python -I -X utf8 tools/hang_dump.py <pid> <out.dmp>` · `python -X utf8 tools/hang_stacks.py <dmp>` · cdb `C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\cdb.exe -z <dmp> -c "~0 kn 400; q"` (WinDbg 1.2612 by `winget`, 2026-12-20) · full dump `rundll32 C:\Windows\System32\comsvcs.dll, MiniDump <pid> <file> full` · `python -X utf8 tools/hang_lua_stack.py <full.dmp>` | a hung game: small thread-stack dumps (is it one loop, are the others asleep) → the unwound game thread → the Lua 5.4 functions running on it (file and line of the UE4SS mod) | guessing a hang's cause from settings and recent changes (bug 202: two wrong suspects before the dump named MoreQuickKeys; EXP-0708). Delete a full dump (≈ 10 GB) once its finding is written |
 | `node --check kumm.mjs` | checks the syntax of the Nexus half | broken JS before launch |
 | `python -I -X utf8 tools/tree_sizes.py <folder>…` | sizes of each child folder, a hard-linked file counted once; `own` = freed by deleting the child, `shared` = linked from elsewhere, plus the newest write | guessing which work folder fills the disk (HOUSE_RULES rule 54) |
 | `python -I -X utf8 testcases/tools/komp_compare_install.py` | the installed Oblivion receipt against the Full RU profile of the published 0.4.0 and the local RC1 catalogues, grouped by mod | saying «latest build» without knowing what is installed |
