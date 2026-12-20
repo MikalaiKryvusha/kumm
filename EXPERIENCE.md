@@ -94,6 +94,14 @@
 
 ## Entries
 
+### EXP-0705 · 2026-12-20 · ❌ · #oblivion #graphics #recon #owner
+class: engine-visual-issue-without-docs-recon
+mechanized: none — AGENT_GUIDE checklist step 9 (recon before code) already names it; the research file is the carrier
+The hair-shadow item of 0.4.1 sat from 19 December 20:49 to 20 December 12:30 as "try settings in the game" with no web or UE5 documentation search; Nikolai had
+to ask (12:30 «погуглить не пробовал? почитать документарию UE5»). Ten minutes of search found the documented levers (`r.Shadow.Virtual.SMRT.SamplesPerRayHair`,
+ray and sample counts, deep-shadow kernel) and the field reports (UE-210096). A visual defect of the engine starts with a search of the engine's docs and
+forums, written into `researches/`, before the first probe; the probe then walks the list (OblivionRemastered research 139).
+
 ### EXP-0704 · 2026-12-20 · ❌→✅ · #oblivion #stand #restart #owner
 class: stand-state-lost-on-game-restart
 mechanized: testcases/tools/komp-editor/probes/probes51.lua — the spell light switch arms itself (proposed) on the first remote call of a session
