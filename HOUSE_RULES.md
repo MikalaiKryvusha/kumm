@@ -487,6 +487,14 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
     4. When a fix of an integration needs a further fix, or a defect returns after a fix, stop patching: name the cause in the base, rebuild the base, and bring the choice to Nikolai when the rebuild changes what the player gets or the release scope (rule 36.5).
     `[OWNER]` 2026-12-19 22:20–22:32 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 22:20.
 
+56. **Code is written right the first time, from research, never by trial on the owner.**
+    1. Before the first line of a fix or a feature: search the web (forums, Nexus mods that already solve it, GitHub issues), read the documentation of the engine and the
+       framework (UE5, UE4SS by Context7) and read how the game itself does it (its maps in `games/<Game>/`, the blueprints and the native functions); write what was found
+       into `researches/` or the game map.
+    2. Then write the code from those facts, and observe it working on the agent's own stand (the remote, the log) before the owner sees it.
+    3. A version the agent has not seen working is never handed to the owner to try (EXP-0709).
+    `[OWNER]` 2026-12-20 13:39–13:40 · verbatim in OblivionRemastered `plans/139_EPIC_komp050.md`, entry 13:40.
+
 ## 2. Most critical routes
 
 - **Commit** — three calls: `git add <files one by one>` · `git commit -F <message file>` · `git push`; never `-A`.
