@@ -33,7 +33,7 @@
 - Hygiene: `assemble.py` built the remote from 14 probe files, `luac -p` exit 0.
 - Functional run: `kcsspell proposed` at 13:08 (Nikolai «наш свет»); his shock casts logged with the approved values (hand 750 lm, projectile 2500 lm, hit 10 000 lm / 20 m, curve peak 497 359 of 497 359 unitless, 0 at 134 ms) — **pass**.
 - Brighter projectiles (Nikolai 13:11–13:12, accepted «давай то, что предлагаешь»): his shock casts at 13:12:25 and 13:12:32 read `set 5000 lm = 248680 unitless, radius 1200` and the hit peak 497 359 of 497 359 — **pass**. Fire 4000 lm, frost 3500 lm and the honest hit flash of the other schools (7500 lm, fade-in 5 ms, life 0.45 s) are installed and wait for his casts of those schools (he holds the game; the agent does not cast while he plays).
-- Shock colour (Nikolai 13:09 «синий сместить чуть больше в белый»): `SHOCK_LIGHT` 0.60 / 0.71 / 1.00 in the probe; his casts at 13:10:00–13:10:01 read `colour<-shock`, `ovr=3`, light component `comp=203,219,255` on the hand, the projectile and the hit (was 123,173,255 / 145,184,255) — **pass by the log**; whether it is white enough is his eye.
+- Shock colour (Nikolai 13:09 «синий сместить чуть больше в белый»): `SHOCK_LIGHT` 0.60 / 0.71 / 1.00 in the probe; his casts at 13:10:00–13:10:01 read `colour<-shock`, `ovr=3`, light component `comp=203,219,255` on the hand, the projectile and the hit (was 123,173,255 / 145,184,255) — **pass by the log**; whether it is white enough is his eye. 13:12 Nikolai «не, верни нашей молнии синеву»: the override removed; his casts at 13:13:20–13:13:21 read `ovr=0`, `comp=145,184,255` (hand) and `123,173,255` (projectile, hit) — the form's blue again — **pass**.
 
 ## Decisions made without the owner
 

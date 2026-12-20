@@ -80,9 +80,6 @@ local CAST_SELF, CAST_TOUCH = 0, 1
 local ROWS_KEPT = 24
 -- The world's fire light colour as the game's torches carry it (sRGB 255 / 144 / 105 → linear, as `Light Color` stores it).
 local FIRE_LIGHT = {R = 1.0, G = 0.279, B = 0.141, A = 1.0}
--- The shock form's main colour (linear 0.20 / 0.42 / 1.00, run 51 log) halfway to white (13:09). Linear, as `Light Color` stores it.
-local SHOCK_LIGHT = {R = 0.60, G = 0.71, B = 1.0, A = 1.0}
-
 local function kindOf(obj)
     local cls = obj:GetClass()
     for _ = 1, 8 do
@@ -171,13 +168,8 @@ local function onNewEffect(obj)
             obj["Light Color"] = FIRE_LIGHT
             stock = stock .. " colour<-world fire 255,144,105"
         end
-        -- Nikolai 2026-12-20 13:09 «для наших заклинаний, связанных с электро, можно синий сместить чуть больше в белый?»: shock spells
-        -- (damage and shield) take their form's blue halfway to white, in all three lights.
-        if cls:find("Shock", 1, true) then
-            obj["Light Color Overide"] = 3
-            obj["Light Color"] = SHOCK_LIGHT
-            stock = stock .. string.format(" colour<-shock %.2f,%.2f,%.2f", SHOCK_LIGHT.R, SHOCK_LIGHT.G, SHOCK_LIGHT.B)
-        end
+        -- Nikolai 13:09 asked for the shock blue halfway to white; 13:12 «не, верни нашей молнии синеву»: shock keeps its form's blue
+        -- (the colour rule above), no override.
         if k.kind ~= "proj" then
             obj["Light Fade Out Duration"] = want[3]
             obj["Light Lifetime"] = want[4]
