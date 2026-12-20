@@ -1,5 +1,7 @@
 # Oblivion mod ideas
 
+[Mainspring Loader](nexus-5799.md) · [Quickbar](nexus-5803.md) · [Nexus coverage](nexus_coverage.md). [OWNER] 20 December 2026 14:46 Minsk · «там на нексусе еще есть раздел комментариев, там часто много полезного люди пишут, и я просил вести это в досье по всем нашим модам». For each mod read its description and Posts including replies. Keep original text locally outside the public tree, record date, page coverage, issues and author responses here. Mark partial coverage explicitly, including hidden replies. Refresh when reviewing a version or a reported issue.
+
 13 December. [Plan 96 test results](../../../OblivionRemastered/researches/98_plan96_results.md) · [Choices and comparisons](../../../OblivionRemastered/researches/97_plan96_choices.md). Full candidates remain private. The game has been restored to the approved 647-file Full RU release.
 
 One note per proposed Nexus mod. Record effects, observed overlaps, the chosen integration path and defects in its note. Use the [current owner decisions](../../../OblivionRemastered/researches/92_mod_report.md) for the next Full batch. The [historical catalog](../../games/OblivionRemastered/PACK_CANDIDATES.md) records earlier choices.

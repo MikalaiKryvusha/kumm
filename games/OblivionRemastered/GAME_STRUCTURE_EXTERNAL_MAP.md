@@ -1,5 +1,7 @@
 # Oblivion Remastered — External Structure Map
 
+2026-12-20 14:42 +03:00 · The current Full RU development receipt starts with 301d8508050a. [KrinikOblivionSlowMotion](mods/KrinikOblivionSlowMotion.md) replaces KillSlowMotion in both Full languages. Relative to Binaries/Win64 the files are MSPR/mods/KrinikOblivionSlowMotion.dll and MSPR/mods/KrinikOblivionSlowMotion/version.json. Do not use the older single-script installer. [Test evidence and outstanding release checks](../../testcases/reports/2026-12-20_komp_slow_motion.md).
+
 [TES and Unreal instance lifecycle, Mainspring, save and HUD checks](../../../OblivionRemastered/researches/132_instances.md) · [Reproducible health proof](../../testcases/reports/2026-12-15_komp040_actor216.md)
 
 > **Created:** 2026-12-07

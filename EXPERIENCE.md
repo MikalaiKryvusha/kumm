@@ -94,6 +94,11 @@
 
 ## Entries
 
+### EXP-0710 · 2026-12-20 · #oblivion #mainspring #knockout
+class: documented-state-code-mismatches-the-runtime
+mechanized: [simulated SDK cases](testcases/tools/komp-scene/slow_motion.cpp) and [actual observations](testcases/reports/2026-12-20_komp_slow_motion.md)
+A mortal target and an essential one can both send ragdoll setup 3. Check KILL BEFORE and AFTER and compare the target's lifeState with its own IsUnconscious. On this build two spell knockouts went from 0 to 6 at the first tick end. The API 39 header's 3 missed both.
+
 ### EXP-0709 · 2026-12-20 · ❌ · #oblivion #testing #owner #stand
 class: owner-used-as-the-test-of-a-guess
 mechanized: none yet — the agent's own stand case for spell kills (spawn a creature by the remote, cast a touch spell by the remote, read the log) is the next step of plan 139

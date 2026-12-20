@@ -480,6 +480,8 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
     `[OWNER]` 2026-12-19 16:06–16:08 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 16:08.
 
 55. **Every mod is built properly from its first version, designed for the versions after it; a draft or mockup never enters the build and is never maintained as the product.**
+    Before choosing a fix, step back and review the architecture. Trace the player's action to the result, identify which system owns the decision and check whether the current design can obtain the facts it needs. Keep the parts that meet their contract and address the first broken assumption.
+    [OWNER] 2026-12-20 13:55 Minsk · [Original wording](PROJECT_HISTORY.md#2026-12-20-1355-0300--review-the-architecture-before-a-fix).
     0. Study first: read how the game itself does the thing (assets, blueprint bytecode, its own functions) and write it into the game's research folder before the design.
     1. Before the first line of a mod, choose its architecture on the game's own mechanism: extend the game's asset, data or system (an edited widget asset with the new tab, a new data row, a native event) rather than an overlay that imitates it. Write the choice, the rejected alternatives and why into the mod's notes or plan.
     2. A probe written to learn how the game works stays a probe in `.work/`; it is never shipped and never grown into the mod.
