@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0715 · 2026-12-20 · #komp #ue5 #benchmark
+class: warmup-lost-in-kit-upgrade
+mechanized: tools/komp_showcase.py derives a separate scenario and checks actual hold time, position and route completion.
+**Context:** The old local 2.0.0 kit had a 30-second hold. The 2.0.2 kit reset it to 3 seconds.
+**Result:** The 3.008-second record failed the check. The two accepted holds were 30.024 and 30.017 seconds.
+**Lesson:** A shader wait and a menu PSO wait cannot replace standing still in the loaded world. Keep this policy in the project runner.
+**Repro:** [Acceptance evidence](testcases/reports/2026-12-20_komp041_acceptance.md).
+**Trigger:** UE5 measurement → enforce rule 7 before the first run.
+
 ### EXP-0714 · 2026-12-20 · ❌→✅ · #komp #launcher #localization
 class: translation-overwrites-shared-destination
 mechanized: testcases/tools/komp110_extension.py

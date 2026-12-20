@@ -43,6 +43,7 @@
    `[OWNER]` 2026-11-01 08:47.
 7. **Protect FPS, frame time and the game thread in KUMM and every game and mod pack project.** This applies to every mod, including menu code. Use native events and animations, keep blocking I/O and unnecessary work off the game thread, and measure the cost on the actual player path.
    [OWNER] 2026-12-14 22:58 Minsk · verbatim in PROJECT_HISTORY.md, Mod performance and owner test main. <!-- attribution-ok: original wording archived under the dated heading -->
+   **UE5 default.** Stand still for at least 30 seconds in the loaded world at the measurement start, after positioning and setting conditions. Keep that interval outside the measured movement. Menu waits and shader compilation alone do not count. For Oblivion LTSharpe Showcase use [the project runner](tools/komp_showcase.py), which derives the scene from the selected kit and checks actual hold time. Do not compare results with a short hold or an explicit interference warning. [Owner decision](PROJECT_HISTORY.md#2026-12-20--ue5-static-warm-up).
    Work on the game thread — on a game event, never by timer polling; scene searches (`FindAllOf`,
    `FindFirstOf`, widget walks) — no more often than an event and never in a per-frame loop. A mod measures itself: `os.clock` around its
    handlers, the sum and the worst call to its log once a minute. Accepting an edit — an A-B-A flight: median `MsCPUBusy` and stutters no

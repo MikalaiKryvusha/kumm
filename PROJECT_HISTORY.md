@@ -1,5 +1,25 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-20 — Release notes and feedback
+
+[OWNER] 20 December 2026 21:03 Minsk · «не нужно этого» in response to the proposed closing request for feedback on installation, edition and voice. Do not add that request to the release materials.
+
+## 2026-12-20 — UE5 static warm-up
+
+[OWNER] 8 December 2026 00:03 Minsk (7 December UTC), project conversation eaf3d48d, followed up on 20 December at 20:27–20:28 Minsk.
+
+> перед началом полета нужно в мире стоять 30 секунд без движения
+
+> А хули сверять? Это должно стать нашим дефолтом проекта!
+
+> Я же тебе говорил, что игры на УЕ5 ТРЕБУЮТ постоять в мире и подождать загрузки сцены
+
+> Мы на это уже напаролись в конане
+
+> Первые десятки секунд игра жёстко лагает из-за подрузок мира
+
+The old 2.0.0 kit had a local scene override. The 2.0.2 kit defaulted to three seconds. The first 0.4.0 attempt recorded hold=3.0 and CPU interference. Exclude it and apply the project runner for both sides.
+
 ## 2026-12-20 — One reviewer per large batch
 
 [OWNER] 20 December 2026, 19:50–19:51 Minsk.

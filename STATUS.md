@@ -1,5 +1,13 @@
 # KUMM — Current Status
 
+20 December 2026 21:02 Minsk · [KOMP 0.4.1 and Launcher 1.1.0 acceptance](testcases/reports/2026-12-20_komp041_acceptance.md). Full RU 0.4.1 is installed on the main machine, 691 files verified. The current desktop shortcut launches 1.1.0. Main menu label, new game and editor startup passed. Both official comparison flights had 30 seconds in the loaded world. An earlier short-hold flight was discarded. Average 33.8 vs 33.5 FPS, worst frame 90.9 vs 163.2 ms, two vs four hitches. One pair only. [UE5 benchmark default](HOUSE_RULES.md) and [launcher materials](testcases/TC_komp041_materials.md). Prepared locally, no public release. Remaining publication steps include VirusTotal verification, tags, live asset and link checks. These results supersede the earlier pending lists below.
+
+Later launcher work: [About dismissal outline](bugs/208_komp_launcher_about_border.md), [thin frame and DPI](bugs/209_komp_launcher_frame_scale.md), [editable folder](ideas/oblivion/30_komp_edit_game_folder.md).
+
+20 December 2026 20:08 Minsk · [Repeat the bridge cloud comparison](../OblivionRemastered/plans/153_ltsharpe_cloud_repeat.md) after the hotfix. [LTSharpe's reply](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/110#issuecomment-7890808996) requests a matched NVIDIA pair at CloudEmptyLayerFix 0 and 1. Separate from release acceptance. No issue posted.
+
+20 December 2026 19:59 Minsk · [Owner's revised release scope](../OblivionRemastered/plans/144_EPIC_komp041.md). Remaining A/B checks are startup logs and a new game only. Keep the two LTSharpe runs separate. Complete all bilingual player materials using the single approved presets-ru.gif. The wider acceptance lists below are historical and do not gate this hotfix.
+
 20 December 2026 19:57 Minsk · [KOMP 0.4.1 performance comparison, step 6](../OblivionRemastered/plans/144_EPIC_komp041.md#порядок-и-условия-перехода). Exactly two LTSharpe Showcase flights in total, one on the published 0.4.0 and one on the final 0.4.1 with matching conditions. This release-specific decision supersedes the usual A-B-A comparison. Both flights are pending.
 
 20 December 2026 19:53 Minsk · Launcher 1.1.0 selective download batch committed locally at 65900f6 and f9cb664. [Evidence and remaining acceptance checks](testcases/reports/2026-12-20_komp110_delivery.md). The full05 content was reused, the game was not changed. [Rule 31](HOUSE_RULES.md) now uses one independent reviewer per large batch, with the primary agent verifying corrections. Technical comments and internal documentation are in English for new and revised material.
@@ -177,6 +185,8 @@ The 0.1.0 stop and the 0.2.0 launcher work of 2026-12-11 18:15–19:35 (supersed
 The handovers and states of the chats 2026-12-11 19:42–21:42 moved verbatim to `PROJECT_HISTORY.md`, entry «2026-12-11 — STATUS bonsai trim, the chats 19:42–21:42».
 
 ## Open bugs
+
+- [Transient outlines](bugs/208_komp_launcher_about_border.md) and [thin launcher frame](bugs/209_komp_launcher_frame_scale.md). Deferred by request.
 
 - [Actual damage scale](bugs/191_komp_damage_scale.md) · Full beta blocker. [Waterfront developer transfer](bugs/189_komp_waterfront_transfer.md) and [meadow after teleport](bugs/190_komp_meadow_return.md) are open with ordinary paths checked separately.
 
