@@ -84,6 +84,35 @@ class Review050 {
         Case("upgrade",r=>Repair(r,true,false));
         Case("modified",r=>Repair(r,false,true));
         Case("modifiedUpgrade",r=>Repair(r,true,true));
+        Case("downgrade",r=>{
+            var old=Canonical((KompPlanner)Fixture("Pack",r+"-old",r,"0.5.1"));
+            var stale=BuildUpdate.PrepareChoice(null,null,r,old.BundleDir,old.BundleDir,"full","ru",null,false);
+            var current=Canonical((KompPlanner)Fixture("Pack",r+"-latest",r,"0.5.3"));
+            Fixture("Install",current,r);
+            string before=Komp.Hash(Komp.At(r,Komp.Journal));
+            var err=stale.Run(new Job(),()=>false,_=>{},"Install");
+            Check(err!=null && before==Komp.Hash(Komp.At(r,Komp.Journal)) && current.Inspect(r).Status=="installed","replaced newer pack");
+        });
+        Case("missingReceiptRow",r=>{
+            var original=Canonical((KompPlanner)Fixture("Pack",Path.Combine(r,"Krinik_Oblivion_Mod_Pack_0_4_1"),r,"0.4.1"));
+            Fixture("Install",original,r);
+            var prior=KompPlanner.ReadJournal(r);
+            prior.Files=prior.Files.Where(f=>!f.Path.EndsWith("Sample.esp")).ToArray();
+            string journal=Komp.At(r,Komp.Journal);
+            File.WriteAllText(journal,Komp.WriteInstalled(prior));
+            var before=Komp.Hash(journal);
+            var newer=Canonical((KompPlanner)Fixture("Pack",r+"-latest",r,"0.5.3"));
+            var stale=BuildUpdate.PrepareChoice(null,null,r,newer.BundleDir,newer.BundleDir,"full","ru",null,false);
+            var err=stale.Run(new Job(),()=>false,_=>{},"Install");
+            Check(err!=null && before==Komp.Hash(journal),"incomplete receipt accepted");
+        });
+        Case("badFormat",r=>{
+            foreach(var value in new[]{"true","1.4","\"1\""}) {
+                try { Delta.Parse("{\"format\":"+value+",\"root\":\"Krinik_1\",\"files\":[]}"); }
+                catch(InvalidDataException){continue;}
+                throw new Exception("accepted format "+value);
+            }
+        });
         Case("progress",r=>{
             var job=new Job();
             job.Set(1,2);
@@ -173,10 +202,153 @@ static class PrivateDesktop {
                 Console.WriteLine("Thread exception: "+e.Exception);
                 Environment.Exit(3);
             };
-            var entry=args[1]=="LauncherChecks"?typeof(LauncherChecks):typeof(RepairWindow);
+            var entry=args[1]=="FeedWindow"?typeof(FeedWindow):args[1]=="LauncherChecks"?typeof(LauncherChecks):args[1]=="InputChecks"?typeof(InputChecks):typeof(RepairWindow);
             return (int)entry.GetMethod("Main",BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic)
                 .Invoke(null,new object[]{new[]{args[0]}});
         } catch(Exception ex) {Console.WriteLine(ex.GetBaseException());return 2;}
+    }
+}
+#endif
+
+#if UI
+static class InputChecks {
+    const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+    static object Field(object obj,string name)=>obj.GetType().GetField(name,Hidden).GetValue(obj);
+    static void Press(System.Windows.Forms.Control c,System.Windows.Forms.Keys key){
+        var m=System.Windows.Forms.Message.Create(c.Handle,0x100,(IntPtr)key,IntPtr.Zero);
+        if(!c.PreProcessMessage(ref m)) throw new Exception("unhandled "+key);
+    }
+    static int Main(string[] args) {
+        if(!KrinikOblivionLauncher.Dry)return 2;
+        System.Windows.Forms.Application.EnableVisualStyles();
+        Ui.Init();
+        var launcher=new Launcher();
+        using(var form=launcher.Form) {
+            form.ShowInTaskbar=false;
+            form.Opacity=0;
+            form.Show();
+            int errors=0;
+            void Check(bool ok,string label) { Console.WriteLine((ok?"PASS ":"FAIL ")+label); if(!ok)errors++; }
+            var parts=(List<MetalButton>)Field(form,"parts");
+            int changes=0;
+            foreach(var button in parts)button.FontChanged+=(s,e)=>changes++;
+            form.Relayout();
+            changes=0;
+            for(int i=0;i<20;i++)form.Relayout();
+            Check(changes==0,"20 relayouts, font changes="+changes);
+            var chooser=(ChooserOverlay)Field(launcher,"chooser");
+            var list=chooser.List;
+            var copies=(List<GameCopy>)Field(launcher,"copies");
+            copies.Clear();
+            for(int i=0;i<10;i++)copies.Add(new GameCopy{Dir=args[0]+"/copy"+i,Kind=CopyKind.Clean,Fingerprint=new string('a',64)});
+            void Open()=>typeof(Launcher).GetMethod("OpenChooser",Hidden).Invoke(launcher,null);
+            Open();
+            list.Scroll(2000);
+            Check((int)Field(list,"top")>0,"scroll control");
+            chooser.Close();
+            Open();
+            Check(list.Selected==0 && (int)Field(list,"top")==0,"reopen at selected copy");
+            list.Selected=9;
+            chooser.Arrange(form.ClientSize,2f);
+            Check((int)Field(list,"top")+list.Height >= (int)typeof(CopyList).GetProperty("Content",Hidden).GetValue(list),"DPI keeps last row visible");
+            int selections=0;
+            var blank=new CopyList{Size=new System.Drawing.Size(220,180)};
+            blank.Items.Add(new CopyList.Item());
+            blank.Chosen+=()=>selections++;
+            void Double(System.Windows.Forms.MouseButtons button,int y)=>typeof(CopyList).GetMethod("OnMouseDoubleClick",Hidden)
+                .Invoke(blank,new object[]{new System.Windows.Forms.MouseEventArgs(button,2,12,y,0)});
+            Double(System.Windows.Forms.MouseButtons.Right,15);
+            Double(System.Windows.Forms.MouseButtons.Left,175);
+            Check(selections==0,"ignore right and blank double click");
+            Double(System.Windows.Forms.MouseButtons.Left,15);
+            Check(selections==1,"activate actual double-clicked row");
+            blank.Dispose();
+            chooser.Close();
+            var dialog=(SetupDialog)Field(launcher,"setup");
+            dialog.OpenForm(true,form.Picture(dialog),form.Zoom,args[0],"full","ru",null,"original",true);
+            var language=(PaperSelect)Field(dialog,"language");
+            var voice=(PaperSelect)Field(dialog,"voice");
+            var rows=(List<ProfileRow>)Field(dialog,"rows");
+            Check(language.CanSelect && voice.CanSelect && rows[0].CanSelect,"setup keyboard focus");
+            if(language.CanSelect){
+                var primary=(MetalButton)Field(dialog,"primary");
+                var browse=(PaperButton)Field(dialog,"browse");
+                Press(primary,System.Windows.Forms.Keys.Tab);
+                Check(form.ActiveControl==browse,"Tab to browse");
+                Press(browse,System.Windows.Forms.Keys.Tab);
+                Check(form.ActiveControl==language,"Tab to language");
+                Press(language,System.Windows.Forms.Keys.Space);
+                Press(language,System.Windows.Forms.Keys.Down);
+                Press(language,System.Windows.Forms.Keys.Escape);
+                Check(dialog.Visible && dialog.Language=="ru","Escape cancels pending language");
+                Press(language,System.Windows.Forms.Keys.Enter);
+                Press(language,System.Windows.Forms.Keys.Down);
+                Press(language,System.Windows.Forms.Keys.Enter);
+                Check(dialog.Language=="en" && dialog.Voice=="original","commit language independently");
+                Press(language,System.Windows.Forms.Keys.Tab);
+                Check(form.ActiveControl==voice,"Tab to voice");
+                Press(voice,System.Windows.Forms.Keys.Space);
+                Press(voice,System.Windows.Forms.Keys.Up);
+                Press(voice,System.Windows.Forms.Keys.Enter);
+                Check(dialog.Language=="en" && dialog.Voice=="SynthVoiceRu","commit voice independently");
+                Press(voice,System.Windows.Forms.Keys.Tab);
+                Check(form.ActiveControl==rows[0],"Tab to profile");
+                Press(rows[0],System.Windows.Forms.Keys.Space);
+                Check(dialog.Target=="fixed","change profile");
+                Press(rows[0],System.Windows.Forms.Keys.Escape);
+                Check(!dialog.Visible,"escape setup");
+            }
+            return errors;
+        }
+    }
+}
+#endif
+
+#if UI
+static class FeedWindow {
+    const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+    static object Field(object obj,string name)=>obj.GetType().GetField(name,Hidden).GetValue(obj);
+    static object Stand(string name,params object[] args)=>typeof(LauncherChecks).GetMethod(name,BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,args);
+    static void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS "+name);}
+    static int Main(string[] args) {
+        if(!KrinikOblivionLauncher.Dry)return 2;
+        string root=(string)Stand("Game",Path.Combine(args[0],"feedUI"));
+        var pack=Review050.Canonical((KompPlanner)Stand("Pack",root+"-source",root,"0.4.0"));
+        Stand("Install",pack,root);
+        var before=Komp.Hash(Komp.At(root,Komp.Journal));
+        Games.Choose(root);
+        System.Windows.Forms.Application.EnableVisualStyles();
+        Ui.Init();
+        var launcher=new Launcher();
+        void Wait() {
+            var limit=DateTime.UtcNow.AddSeconds(12);
+            do { System.Windows.Forms.Application.DoEvents(); System.Threading.Thread.Sleep(10); }
+            while(!(bool)Field(launcher,"feedDone") && DateTime.UtcNow<limit);
+            Check((bool)Field(launcher,"feedDone"),"metadata received");
+        }
+        using(var form=launcher.Form) {
+            form.ShowInTaskbar=false;
+            form.Opacity=0;
+            form.Show();
+            Wait();
+            var plate=(UpdatePlate)Field(launcher,"plate");
+            var play=(MetalButton)Field(launcher,"main");
+            Check(plate.BuildButton.Visible && !plate.LauncherButton.Visible,"pack offered first");
+            plate.BuildButton.PerformClick();
+            Wait();
+            Check(!plate.BuildButton.Visible && plate.LauncherButton.Visible && !form.Busy,"new launcher blocks stale pack click");
+            plate.LauncherButton.PerformClick();
+            Wait();
+            Check(!plate.BuildButton.Visible && !plate.LauncherButton.Visible && play.Enabled && !form.Busy,"withdrawn binary blocks stale click");
+            typeof(Launcher).GetMethod("ReadFeedAsync",Hidden).Invoke(launcher,null);
+            Wait();
+            Check(plate.LauncherButton.Visible && !plate.BuildButton.Visible && play.Enabled,"retry without restart");
+            Check(before==Komp.Hash(Komp.At(root,Komp.Journal)),"no receipt mutation");
+            ((MetalButton)Field(launcher,"feedback")).PerformClick();
+            play.PerformClick();
+            Check(form.IsDisposed,"dry Play closes the launcher");
+        }
+        return 0;
     }
 }
 #endif

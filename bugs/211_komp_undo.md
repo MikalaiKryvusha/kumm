@@ -1,9 +1,43 @@
-# Bug 211 · Undo needs a second copy
+# Bug 211 · Rollback needs extra space to copy the displaced file
 
-[AI] 21 December 2026 · Independent launcher review. Corrected and retested locally. [Research](../../OblivionRemastered/researches/154_launcher_compatibility.md).
+**Status:** PARTIAL · follow-up required
+**Build:** Krinik Oblivion Launcher 0.4.2 → 0.5.0 (e14bdcc)
+**Environment:** Windows, isolated KUMM review, 21 December 2026
+**Evidence:** [Local verification](../testcases/reports/2026-12-21_launcher050_review.md) · [Test entry](../testcases/tools/komp050_review.py)
+**Severity:** S2
+**Fix accepted when (observable):** The same-volume backup restores the original without another file-sized allocation. A second recovery is safe.
 
-## Reproduction and expected result
+## Description
 
-Keep the old bytes in transaction/0.previous. Occupy 0.undo with a directory to detect an attempted copy without filling a disk. Restore replacement and removal, retry after one path was restored.
+Rollback needs extra space to copy the displaced file. The scope is the local candidate and its delivery tools.
 
-[Local evidence and limits](../testcases/reports/2026-12-21_launcher050_review.md#findings-and-disposition).
+## Steps to reproduce
+
+1. Remove a large file on a constrained disposable volume.
+2. Interrupt before the receipt commits and start recovery twice.
+
+## Expected result
+
+The same-volume backup restores the original without another file-sized allocation. A second recovery is safe.
+
+## Actual result
+
+Recovery attempted to create 0.undo before restoring a valid 0.previous. Occupying the destination forced a failure.
+
+## Forensics and root cause
+
+Undo copied a verified backup. The corrected path moves or replaces it after validating both states.
+
+## Fix plan and verification
+
+Hygiene: Source review and local fixture checks.
+
+Functional run: Replacement, removal and partially completed recovery passed. Test a real capacity limit with a disposable volume before closing.
+
+## Decisions made without the owner
+
+[AI] I scoped this ticket to the observed behavior and its regression checks. Publication stays deferred.
+
+## Links
+
+[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)

@@ -39,6 +39,8 @@ w.mkdir(parents=True,exist_ok=True)
 b=runpy.run_path(str(library/'build.py'))
 if args.cumulative:
     launcher=library/'bin'/f"KrinikOblivionLauncher_{b['version']()}.exe"
+    if os.getenv("KOMP_MEASURE_DLL"):
+        launcher=Path(os.environ["KOMP_MEASURE_DLL"])
     print("Testing",launcher.name)
 manifest=json.loads((deliver/'manifest.json').read_bytes())
 files={a['asset']:a['sha256'] for a in manifest['groups']}
@@ -199,6 +201,8 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 trial(launcher if args.cumulative else old.parent/'KrinikOblivionLauncher_0.4.0.exe','old').check_returncode()
                 if not args.cumulative:
                     assert 'voice' not in json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
+                if os.getenv("KOMP_HASH_LOG"):
+                    with Path(os.environ["KOMP_HASH_LOG"]).open("a") as out:out.write("START\n")
                 test=trial(launcher,edition)
             else:
                 test=trial(launcher)

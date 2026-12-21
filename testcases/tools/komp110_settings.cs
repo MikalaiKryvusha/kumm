@@ -112,6 +112,9 @@ static class SettingsChecks
                 legacy.Remove("voice");
                 Put(game,Komp.Journal,KompJson.Write(legacy));
                 Put(game,SettingsEdit.Target,before);
+                var state = next.Inspect(game);
+                Console.WriteLine("OBSERVED "+lang+" same release 0.4.1: status="+state.Status+
+                    " required="+next.SettingsChanges.Count()+" recorded="+state.Installed.AppliedEdits.Length);
                 Apply(Pack("0.5.0",rules),"full",lang);
                 Check(Komp.Hash(path)==originalHash,lang+" preserve ambiguous legacy override");
                 Apply(Pack("0.5.3",rules),"full",lang);

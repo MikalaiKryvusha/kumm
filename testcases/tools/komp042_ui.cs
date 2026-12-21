@@ -74,7 +74,7 @@ static class NotesChecks
                 string other = new string('1', 64);
                 Func<string,string,object> release = (tag, hash) => new {
                     tag_name=tag, html_url="https://invalid.example/wrong", body="krinik-game: 1.512.105.0 sha256:" + hash,
-                    assets=new[]{ new { name=tag.StartsWith("launcher-") ? "KrinikOblivionLauncher_1.1.1.exe" : "manifest.json", size=100, digest="sha256:"+hash, browser_download_url="https://example.invalid/manifest.json" }} };
+                    assets=new[]{ new { name=tag.StartsWith("launcher-") ? "KrinikOblivionLauncher_1.1.1.exe" : "manifest.json", state="uploaded", size=100, digest="sha256:"+hash, browser_download_url=tag.StartsWith("launcher-") ? "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/download/launcher-v1.1.1/KrinikOblivionLauncher_1.1.1.exe" : "https://example.invalid/manifest.json" }} };
                 var answer = Feed.Parse(KompJson.Write(new[] {
                     release("v8.0.0", other), release(hasPack ? version : "v0.4.0", fp),
                     release(hasLauncher ? "launcher-v1.1.1" : "launcher-v0.4.1", fp) }));

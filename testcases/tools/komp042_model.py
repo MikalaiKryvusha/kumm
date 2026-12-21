@@ -28,8 +28,9 @@ def release(folder,name,kind,tag):
 base=release(old,'manifest.json','base','v0.4.0')
 target=release(patch,'cumulative.json','patch','v0.4.1')
 current=builder['version']()
+url=f'https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/download/launcher-v{current}/'
 binary=dict(name=f'KrinikOblivionLauncher_{current}.exe',size=100,state='uploaded',
-            digest='sha256:'+fp,browser_download_url='https://example.invalid/launcher.exe')
+            digest='sha256:'+fp,browser_download_url=url+f'KrinikOblivionLauncher_{current}.exe')
 launcher=dict(tag_name='launcher-v'+current,assets=[binary])
 with tempfile.TemporaryDirectory(dir=work/'_work') as tmp:
     root=Path(tmp)
@@ -38,6 +39,7 @@ with tempfile.TemporaryDirectory(dir=work/'_work') as tmp:
     sp.run([builder['find_csc'](),'-nologo','-langversion:latest','-main:Model042','-out:'+str(exe),
         *['-r:'+str(builder['FRAMEWORK_DIR']/name) for name in builder['REFERENCES']],
         *src.glob('*.cs'),Path(__file__).with_suffix('.cs')],check=True)
+    (root/'inventory.json').write_bytes((patch/'cumulative.json').read_bytes())
     data=root/'feed.json'
     def check(feed,launcher_version,installed,expected,resolve=False,fail=False):
         data.write_text(json.dumps(feed),'utf8')
@@ -71,11 +73,14 @@ with tempfile.TemporaryDirectory(dir=work/'_work') as tmp:
     check([same,launcher],current,'0.4.1','Pack')
     check([launcher,same],'0.4.1',current,'Launcher')
     check([same,launcher],current,current,'None')
-    for invalid in [[],[binary,binary],[dict(binary,size={})],[dict(binary,state='starter')],[dict(binary,size=0)],[dict(binary,digest='')],
+    check([target,base],current,'0.4.0','Unavailable')
+    no_state=dict(binary)
+    del no_state['state']
+    for invalid in [[dict(binary,browser_download_url=url+'manifest.json')],[no_state],[],[binary,binary],[dict(binary,size={})],[dict(binary,state='starter')],[dict(binary,size=0)],[dict(binary,digest='')],
                     [dict(binary,name='other.exe')],[dict(binary,browser_download_url='')]]:
         check([dict(launcher,assets=invalid),target,base],'0.4.1','0.4.0','Unavailable')
     check([launcher,target,base],'0.4.1','0.4.0','Launcher')
-    check([dict(launcher,assets=[dict(binary,name='KrinikOblivionLauncher.exe')])],'0.4.1','0.4.0','Launcher')
+    check([dict(launcher,assets=[dict(binary,name='KrinikOblivionLauncher.exe',browser_download_url=url+'KrinikOblivionLauncher.exe')])],'0.4.1','0.4.0','Launcher')
     check([target],current,'0.4.0','Unavailable')
     check([dict(base,assets=[])],current,'0.3.0','Unavailable')
     unknown=dict(target,body=target['body'].replace('series: 2','series: 3'))
@@ -86,9 +91,9 @@ with tempfile.TemporaryDirectory(dir=work/'_work') as tmp:
         asset=next(x for x in base['assets'] if x['name']==bad)
         prev=asset['digest']
         asset['digest']='sha256:'+'1'*64
-        check([base,target],current,'0.4.0','Unavailable' if bad=='manifest.json' else 'Pack',True,True)
+        check([base,target,launcher],current,'0.4.0','Unavailable',True,True)
         asset['digest']=prev
-    check([base,target],current,'0.4.0','Pack',True)
+    check([base,target,launcher],current,'0.4.0','Pack',True)
     print('PASS priority, boundary, tag order, missing base, swapped identities and retry')
     hits=[]
     class Pages(BaseHTTPRequestHandler):
@@ -99,16 +104,20 @@ with tempfile.TemporaryDirectory(dir=work/'_work') as tmp:
             if self.path=='/releases':
                 self.send_header('Link','<'+address+'?page=2>; rel="next"')
             self.end_headers()
+            if self.path=='/cumulative.json':
+                self.wfile.write((patch/'cumulative.json').read_bytes())
+                return
             self.wfile.write(json.dumps([target] if self.path=='/releases' else [base,launcher]).encode())
     with ThreadingHTTPServer(('127.0.0.1',0),Pages) as server:
         address='http://127.0.0.1:'+str(server.server_port)+'/releases'
+        next(a for a in target['assets'] if a['name']=='cumulative.json')['browser_download_url']=address.rsplit('/',1)[0]+'/cumulative.json'
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             for running,want in [('0.4.1','Launcher'),(current,'Pack')]:
                 hits.clear()
                 sp.run([exe,'--network',fp,running,'0.4.0',want],cwd=root,
                        env=dict(env,KRINIK_LAUNCHER_FEED=address),check=True,timeout=12)
-                assert hits==['/releases','/releases?page=2'],hits
+                assert hits==['/releases','/releases?page=2']+(['/cumulative.json'] if want=='Pack' else []),hits
             print('PASS remote discovery in two pages, zero payload requests')
         finally:
             server.shutdown()

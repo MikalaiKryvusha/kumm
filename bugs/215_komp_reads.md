@@ -1,9 +1,43 @@
-# Bug 215 · Repeated unchanged file reads
+# Bug 215 · Repeated hashing scales with total installation size
 
-[AI] 21 December 2026 · Independent launcher review. Further measurement pending. [Research](../../OblivionRemastered/researches/154_launcher_compatibility.md).
+**Status:** PARTIAL · follow-up required
+**Build:** Krinik Oblivion Launcher 0.4.2 → 0.5.0 (e14bdcc)
+**Environment:** Windows, isolated KUMM review, 21 December 2026
+**Evidence:** [Local verification](../testcases/reports/2026-12-21_launcher050_review.md) · [Test entry](../testcases/tools/komp050_reads.py)
+**Severity:** S2
+**Fix accepted when (observable):** Eliminate redundant reads and preserve locked conflict detection and final verification. Report the cost separately from network traffic.
 
-## Reproduction and expected result
+## Description
 
-Trace calls to the actual hash method on a warm installation. Keep final verification, under-lock planning and protection from conflicting edits.
+Repeated hashing scales with total installation size. The scope is the local candidate and its delivery tools.
 
-[Local evidence and limits](../testcases/reports/2026-12-21_launcher050_review.md#findings-and-disposition).
+## Steps to reproduce
+
+1. Upgrade a disposable Full RU or Fixed RU copy from 0.4.0 to 0.4.1.
+2. Compare the managed paths and bytes hashed during each run.
+
+## Expected result
+
+Eliminate redundant reads and preserve locked conflict detection and final verification. Report the cost separately from network traffic.
+
+## Actual result
+
+The original fixture hashed 35,700,132,000 B for Full and 28,676,371,595 B for Fixed. Both include the independent verification pass.
+
+## Forensics and root cause
+
+Planning and execution repeated inspection. The automatic path now plans once under lock and reuses the full inspection.
+
+## Fix plan and verification
+
+Hygiene: Source review and local fixture checks.
+
+Functional run: Final Full 21,428,933,493 B and Fixed 17,205,822,957 B. Commands in the second report. Remaining cost scales with installed size. Measure startup and same-profile latency separately.
+
+## Decisions made without the owner
+
+[AI] I scoped this ticket to the observed behavior and its regression checks. Publication stays deferred.
+
+## Links
+
+[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)

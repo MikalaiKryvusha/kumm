@@ -46,7 +46,7 @@ class Local(BaseHTTPRequestHandler):
 
 with tempfile.TemporaryDirectory(dir=work,ignore_cleanup_errors=True) as tmp:
     root=Path(tmp)
-    (root/'host.cs').write_text(host,'utf8')
+    (root/'host.cs').write_text(host.replace("static class UpdateStand",f'[assembly: AssemblyTitle("Krinik Oblivion Launcher")] [assembly: AssemblyProduct("Krinik Oblivion Mod Pack")] [assembly: AssemblyInformationalVersion("{version}")] static class UpdateStand'),'utf8')
     sp.run([str(build['find_csc']()),'-nologo','-target:winexe','-out:'+str(root/'fixture.exe'),str(root/'host.cs')],check=True)
     inert=(root/'fixture.exe').read_bytes()
     with ThreadingHTTPServer(('127.0.0.1',0),Local) as http:
@@ -54,24 +54,29 @@ with tempfile.TemporaryDirectory(dir=work,ignore_cleanup_errors=True) as tmp:
         t=threading.Thread(target=http.serve_forever,daemon=True)
         t.start()
         try:
-            for test in ('digest','early-close','modern','legacy'):
+            for test in ('digest','early-close','wrong-version','wrong-alias','modern','legacy') if candidate else ('digest','early-close','modern','legacy'):
                 here=root/test
                 here.mkdir()
                 target=here/'test-launcher.exe'
                 target.write_bytes(inert)
                 (here/'fixture-only').touch()
                 (here/'OblivionRemastered.exe').write_bytes(b'fixture')
-                asset='KrinikOblivionLauncher.exe' if test=='legacy' else name
+                asset='KrinikOblivionLauncher.exe' if test in ('legacy','wrong-alias') else name
+                offered='9.0.0' if test.startswith('wrong-') else version
+                asset=asset.replace(version,offered)
                 blob=inert if test=='early-close' else latest
                 checksum='0'*64 if test=='digest' else digest(blob)
                 link=url+('/early-close' if test=='early-close' else '/launcher')
-                release=[dict(tag_name='launcher-v'+version,assets=[dict(name=asset,size=len(blob),digest='sha256:'+checksum,browser_download_url=link)])]
+                release=[dict(tag_name='launcher-v'+offered,assets=[dict(name=asset,state='uploaded',size=len(blob),digest='sha256:'+checksum,browser_download_url=link)])]
                 (here/'release.json').write_text(json.dumps(release),'utf8')
                 env=dict(os.environ,TEMP=str(here),TMP=str(here),KRINIK_LAUNCHER_FEED=url+'/releases',KRINIK_LAUNCHER_DRY='1',
                          KRINIK_LAUNCHER_STATE_DIR=str(here/'state'),KRINIK_LAUNCHER_NOACTIVATE='1',KRINIK_LAUNCHER_SNAPSHOT=str(here/'new.png')+';96')
                 sp.run([target,old if test=='legacy' else src/'bin'/name,'test'],check=True,cwd=here,env=env,timeout=60)
                 reply=(here/'reply.txt').read_text('utf8')
-                if test in ['digest','early-close']:
+                if test in ['digest','early-close','wrong-version','wrong-alias']:
+                    if target.read_bytes()!=inert or (here/'test-launcher.exe.old').exists():
+                        print((here/'KrinikOblivionLauncher.log').read_text('utf-8-sig')[-1400:])
+                    if test.startswith('wrong-'): assert offered in reply,reply
                     assert reply!='ready' and target.read_bytes()==inert and not (here/'test-launcher.exe.old').exists(),reply
                     assert not (here/'new.png').exists()
                     if test=='digest': assert 'сумм' in reply or 'checksum' in reply

@@ -86,6 +86,29 @@ def generate(version):
         else:raise AssertionError('published without '+victim['path'])
         assert not (d/'rejected').exists() and not (d/'rejected.notes.md').exists()
         source.write_bytes(good)
+        def rejected(reason):
+            try:publish['stage'](d/'full',base,d/'rejected',notes)
+            except ValueError as ex:assert reason in str(ex).lower(),ex
+            else:raise AssertionError(reason)
+            assert not (d/'rejected').exists() and not (d/'rejected.notes.md').exists()
+        notes.write_text(header.replace(fp,'a'*64),'utf8')
+        rejected('release notes')
+        notes.write_text(header,'utf8')
+        inventory=json.loads(good)
+        member=next(x for x in inventory['files'] if 'group' in x and x['path'].startswith('payload/'))
+        member['group']=next(x['group'] for x in inventory['files'] if x['path']=='catalog.json')
+        source.write_text(json.dumps(inventory),'utf8')
+        rejected('member')
+        source.write_bytes(good)
+        raw=(bundle/'catalog.json').read_bytes()
+        duplicate=dict(catalog,voiceVariants=[catalog['voiceVariants'][0]]*4)
+        (bundle/'catalog.json').write_text(json.dumps(duplicate),'utf8')
+        alternate=[str(d/'alternate') if str(arg)==str(d/'full') else arg for arg in cmd]
+        sp.run(alternate,check=True,stdout=sp.DEVNULL)
+        try:publish['stage'](d/'alternate',base,d/'rejected',notes)
+        except ValueError as ex:assert 'profile matrix' in str(ex),ex
+        else:raise AssertionError('duplicate profile accepted')
+        (bundle/'catalog.json').write_bytes(raw)
     m=publish['stage'](d/'full',base,d/'remote',notes)
     body=(d/'remote.notes.md').read_text('utf8')
     if base:

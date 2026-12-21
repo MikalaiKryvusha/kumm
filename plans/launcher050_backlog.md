@@ -1,0 +1,77 @@
+# Launcher 0.5.0 · local defect and improvement index
+
+> **Created:** 2026-12-21 · local review
+> **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+> **Status:** Corrected candidate 48fff93. No independent approval of the corrections.
+> **Outbound:** Local tickets only. Publication remains deferred.
+
+[OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
+
+## Release checks first
+
+[First verdict](../testcases/reports/2026-12-21_launcher050_independent.md) · [First retest](../testcases/reports/2026-12-21_launcher050_review.md) · [Second verdict](../testcases/reports/2026-12-21_launcher050_judge2.md) · [Second retest](../testcases/reports/2026-12-21_launcher050_round2.md).
+
+Start with missing configuration history, conflicting prior inventory and interruption of self-update. Keep the executable order rehearsal isolated. The original reviewer priorities describe release impact. KAIF severity in each document describes the incident. A local DONE concerns the stated check only.
+
+## Six gaps identified on 20 December
+
+| Obligation | Evidence and remaining work | Local records |
+|---|---|---|
+| Launcher understands the release | Format and origin checks exist. Mandatory operations still need an explicit compatibility check. | 31, 223, 232, 236 |
+| Older clients cannot install partial packs | Both extracted feed parsers ignore the patch. Manually copied bundles and historical executables need separate checks. | 33, 224 |
+| Two update actions cannot conflict | Local precedence and stale-click cases passed. Verify the full click-to-restart path. | 221, 223, 227, 233 |
+| Detect omitted operations at the current version | Reproduced for Quickbar in RU and EN. | 226 |
+| Repair without discarding preferences | Missing pack files recover. Legacy history remains ambiguous. | 32, 214, 226, 228 |
+| Rehearse both orders with actual executables | Outstanding. Source hosts, dry controls and compiled launchers prove different claims. | 33, 36, 222 |
+
+## Defects
+
+### OPEN · 3
+
+- [226 · Installed status hides missing required configuration history](../bugs/226_komp_same_version_history.md)
+- [234 · A release candidate can appear uninstalled in feedback](../bugs/234_komp_rc_feedback.md)
+- [237 · Partial build resources can silently disable the launcher skin](../bugs/237_komp_asset_preflight.md)
+
+### PARTIAL · 12
+
+- [211 · Rollback needs extra space to copy the displaced file](../bugs/211_komp_undo.md)
+- [215 · Repeated hashing scales with total installation size](../bugs/215_komp_reads.md)
+- [217 · Interactive test error reached the owner desktop](../bugs/217_komp_test_window.md)
+- [220 · Fixed 0.1.0 packaging rejects its own small files](../bugs/220_legacy.md)
+- [221 · A stale setup can replace a newer installed release](../bugs/221_stale.md)
+- [222 · Replacement interruption can leave the shortcut without an executable](../bugs/222_replace.md)
+- [225 · Dry controls can launch external processes](../bugs/225_dry.md)
+- [228 · Missing prior receipt row can leave obsolete files](../bugs/228_komp_prior_inventory.md)
+- [231 · Missing catalog error names the wrong file](../bugs/231_komp_catalog_message.md)
+- [233 · The update button can act on a withdrawn offer](../bugs/233_komp_changed_feed.md)
+- [235 · Embedded guide is skipped before installation](../bugs/235_komp_offline_guide.md)
+- [236 · A cumulative offer can precede inventory validation](../bugs/236_komp_patch_offer.md)
+
+### DONE · 13
+
+- [210 · Pack completion can launch an unrelated executable](../bugs/210_DONE_komp_independent_launcher.md)
+- [212 · Publisher omits a required catalog payload](../bugs/212_DONE_komp_publisher.md)
+- [213 · Invalid numeric receipt fields stop discovery](../bugs/213_DONE_komp_receipt.md)
+- [214 · Missing pack file prevents repair from cache](../bugs/214_DONE_komp_repair.md)
+- [216 · Feedback labels the reporter version as the launcher](../bugs/216_DONE_komp_feedback.md)
+- [218 · Keyboard cannot reach setup options](../bugs/218_DONE_input.md)
+- [219 · Stable launcher layout reallocates button fonts](../bugs/219_DONE_fonts.md)
+- [223 · Incomplete launcher evidence can authorize a pack update](../bugs/223_DONE_discovery.md)
+- [224 · Staging accepts inconsistent release metadata](../bugs/224_DONE_inventory.md)
+- [227 · A different executable version can satisfy a newer release digest](../bugs/227_DONE_komp_exe_identity.md)
+- [229 · Copy picker can confirm an offscreen or unrelated row](../bugs/229_DONE_komp_copy_choice.md)
+- [230 · Progress can divide by zero during a stage switch](../bugs/230_DONE_komp_progress.md)
+- [232 · Unsupported schema values are coerced to integers](../bugs/232_DONE_komp_schema.md)
+
+Related prior visual checks: [About dismissal](../bugs/208_komp_launcher_about_border.md) and [monitor scaling](../bugs/209_komp_launcher_frame_scale.md). No physical monitor transition was available.
+
+## Improvements and test coverage
+
+- [31 · Check required launcher operations before offering a pack](../ideas/oblivion/31_komp_launcher_capabilities.md) Required behavior from plan 154. The encoding is a proposal.
+- [32 · Audit and repair incomplete same-version installations](../ideas/oblivion/32_komp_launcher_history_repair.md) Recovery required by plan 154. Player-facing presentation is a proposal.
+- [33 · Exercise both historical update orders with actual clients](../ideas/oblivion/33_komp_launcher_legacy_matrix.md) Verification backlog under plan 154. No public delivery.
+- [34 · Measure and reduce repeated work when showing an installed game](../ideas/oblivion/34_komp_launcher_startup_cost.md) Technical improvement proposed by the agent.
+- [35 · Explain an unavailable update and offer a visible retry](../ideas/oblivion/35_komp_launcher_retry.md) UI proposal awaiting owner approval and a KUIPS review.
+- [36 · Bind every verification run to the executable and test inputs](../ideas/oblivion/36_komp_launcher_evidence.md) Verification improvement proposed by the agent.
+
+Related requests: [independent language selection](../ideas/oblivion/29_komp_launcher_languages.md) and [editable game folder](../ideas/oblivion/30_komp_edit_game_folder.md). No duplicate requests or external issues were created.
