@@ -34,6 +34,7 @@ class LocalTransfer {
             Check(first==null,"initial "+args[4]+" "+args[2]+" "+args[3]+" "+first);
             if(mode=="old") return 0;
         }
+        string mapOwner=T("KompPlanner").GetMethod("InstalledMap",Flags)!=null ? "KompPlanner" : "Launcher";
         object feed=Run("Feed","Parse",File.ReadAllText("release.json"));
         object release=Member(feed,"Build");
         var actual=Run("Games","ReadFingerprint",game);
@@ -52,7 +53,7 @@ class LocalTransfer {
                             game,mapDir,mapDir,args[2],args[3],null,File.Exists(Path.Combine(game,".komp","installation.json")));
             } else {
                 var here=Path.Combine(root,"Krinik_previous");
-                var found=(string)Run("Launcher","InstalledMap",game,here);
+                var found=(string)Run(mapOwner,"InstalledMap",game,here);
                 Check(found==mapDir,"installed map resolved");
                 request=Run("BuildUpdate","PrepareChoice",action=="offline"?null:feed,actual,
                             game,found,here,args[2],args[3],voice,true);
@@ -114,7 +115,7 @@ class LocalTransfer {
         var p=Run("KompPlanner","Load",map);
         var state=Call(p,"Inspect",game,false,false);
         Check((string)Member(state,"Status")=="installed","full inspection");
-        Check((string)Run("Launcher","InstalledMap",game,old)==map,"matching manifest detected");
+        Check((string)Run(mapOwner,"InstalledMap",game,old)==map,"matching manifest detected");
         return 0;
     }
 }

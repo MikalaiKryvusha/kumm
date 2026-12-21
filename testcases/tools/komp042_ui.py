@@ -27,8 +27,10 @@ for dpi in ([96] if os.environ.get('KOMP_CAPTURE_CLOSE') else (96, 120, 144, 192
         env = dict(os.environ, TEMP=name, TMP=name, KRINIK_LAUNCHER_DRY="1", KRINIK_LAUNCHER_NOACTIVATE="1",
                    KRINIK_LAUNCHER_SYSTEM_LANG="ru-RU", KRINIK_LAUNCHER_STATE_DIR=str(work / "state"),
                    KRINIK_LAUNCHER_STEAM=name, KRINIK_LAUNCHER_SEARCH_ROOTS=name,
-                   KRINIK_LAUNCHER_FEED="http://127.0.0.1:1/", KRINIK_LAUNCHER_SNAPSHOT=f"{work}/preview.png;{dpi}")
-        if os.environ.get("KOMP_CAPTURE_CLOSE"): env.pop("KRINIK_LAUNCHER_SNAPSHOT")
+                   KRINIK_LAUNCHER_FEED="http://127.0.0.1:1/")
+        env.pop("KRINIK_LAUNCHER_SNAPSHOT", None)
+        if not os.environ.get("KOMP_CAPTURE_CLOSE"):
+            env["KRINIK_LAUNCHER_FRAMES"]=str(work/"frames")+";"+str(dpi)
         try:
             subprocess.run([exe, work, out, str(dpi)], cwd=work, env=env, check=True, timeout=60)
         except subprocess.CalledProcessError:

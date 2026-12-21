@@ -13,7 +13,7 @@ Record exact binaries, tags, requests, receipt and settings for direct upgrade, 
 
 ## Implementation sketch
 
-Keep archive reconstruction and the broader historical order matrix separate and low priority. Use a single current installer after restart. Add an isolated release rehearsal for the actual historical and candidate executables. Use approved artifacts in a disposable Windows environment. Keep the flagged historical EXE off the owner machine.
+Keep archive reconstruction and the broader historical order matrix separate and low priority. Use a single current installer after restart. Add an isolated release rehearsal for the actual historical and candidate executables. Use approved artifacts in a disposable Windows environment. For our published launchers the [owner authorization](../../HOUSE_RULES.md) in rule 11 applies to the private desktop with disposable files.
 
 ## Fit and boundaries
 

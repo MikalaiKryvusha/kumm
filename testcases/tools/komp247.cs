@@ -40,6 +40,27 @@ class Test247 {
                 Call(main,"PerformClick");
                 Wait("found-nofiles");
                 Need(main.Enabled,"install disabled");
+                if (args[3]=="refresh") {
+                    var copiedGame=Field(launcher,"game");
+                    var dir=(string)Field(copiedGame,"Dir");
+                    var choice=Activator.CreateInstance(T("SetupChoice"),All,null,new object[]{dir,"full","ru","SynthVoiceRu"},null);
+                    launcher.GetType().GetField("chosen",All).SetValue(launcher,choice);
+                    var oldHash=(string)Field(copiedGame,"Fingerprint");
+                    File.AppendAllText(Path.Combine(dir,@"OblivionRemastered\Binaries\Win64\OblivionRemastered-Win64-Shipping.exe"),"test change");
+                    Call(launcher,"ReadFeedAsync");
+                    double gap=0;
+                    var total=System.Diagnostics.Stopwatch.StartNew();
+                    while (!(bool)Field(launcher,"feedDone") && total.Elapsed.TotalSeconds<10) {
+                        var tick=System.Diagnostics.Stopwatch.StartNew();
+                        System.Windows.Forms.Application.DoEvents();
+                        gap=Math.Max(gap,tick.Elapsed.TotalMilliseconds);
+                        System.Threading.Thread.Sleep(2);
+                    }
+                    var rel=Call(launcher,"BuildRelease");
+                    Console.WriteLine("reload "+Field(rel,"Tag")+" maximum UI dispatch ms "+gap+" old choice="+(Field(launcher,"chosen")!=null));
+                    Need(oldHash!=(string)Field(Field(launcher,"game"),"Fingerprint"),"stale executable");
+                    Need((string)Field(rel,"Tag")=="v0.4.2" && Field(launcher,"chosen")==null,"retained choice on changed release");
+                }
                 Call(main,"PerformClick");
                 System.Windows.Forms.Application.DoEvents();
                 Need(((System.Windows.Forms.Control)Field(launcher,"setup")).Visible,"install did not open setup");

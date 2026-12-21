@@ -67,59 +67,60 @@ def start(path,*args):
     processes[info.pid]=w.HANDLE(info.process)
     return info.pid
 
-with tempfile.TemporaryDirectory(dir=K/'.work/tmp') as tmp, ThreadingHTTPServer(('127.0.0.1',0),Feed) as server:
-    root=Path(tmp)
-    first,second=root/"Launcher.exe",root/"Renamed.exe"
-    for p in (first,second):shutil.copyfile(app,p)
-    name="Komp159"+uuid.uuid4().hex
-    desktop=w.HANDLE(user.CreateDesktopW(name,None,None,0,0x1ff,None))
-    if not desktop:raise c.WinError(c.get_last_error())
-    env=dict(os.environ,TEMP=tmp,TMP=tmp,KRINIK_LAUNCHER_DRY="1",KRINIK_LAUNCHER_STATE_DIR=str(root/"state"),
-             KRINIK_LAUNCHER_SEARCH_ROOTS=tmp,KRINIK_LAUNCHER_STEAM=tmp,
-             KRINIK_LAUNCHER_FEED=f"http://127.0.0.1:{server.server_port}/releases")
-    for key in ("KRINIK_LAUNCHER_SNAPSHOT","KRINIK_LAUNCHER_FRAMES"):env.pop(key,None)
-    threading.Thread(target=server.serve_forever,daemon=True).start()
-    try:
-        start(first)
-        start(second)
-        start(first)
-        wait_for(lambda:len(live())==1 and len(windows())==1 and hits,"simultaneous launches")
-        pid=live()[0]
-        hwnd=windows()[pid]
-        assert hits==['/releases'],hits
-        print("PASS one process, one window, one feed query",pid)
-        user.ShowWindowAsync(hwnd,6)
-        wait_for(lambda:user.IsIconic(hwnd),"minimize")
-        duplicate=start(second,"--after-update","123456")
-        wait_for(lambda:duplicate not in live() and not user.IsIconic(hwnd),"restore existing")
-        assert live()==[pid] and len(hits)==1
-        print("PASS restore, duplicate argument ignored")
-        user.PostMessageW(hwnd,16,0,0)
-        wait_for(lambda:not live(),"normal close")
-        fresh=start(first)
-        wait_for(lambda:fresh in windows() and len(hits)==2,"new launch")
-        kernel.TerminateProcess(processes[fresh],17)
-        wait_for(lambda:not live(),"simulated process loss")
-        recovered=start(second)
-        wait_for(lambda:recovered in windows() and len(hits)==3,"recover after exit")
-        print("PASS restart after normal close and forced process loss")
-        user.PostMessageW(windows()[recovered],16,0,0)
-        wait_for(lambda:not live(),"close recovered copy")
-        log=root/"KrinikOblivionLauncher.log"
-        marker=Path(str(first)+".starting")
-        marker.write_text("2","ascii")
-        shutil.copyfile(first,str(first)+".old")
-        env['KRINIK_LAUNCHER_SNAPSHOT']=str(root/'startup.png')+';96'
-        start(first,"--after-update","999999")
-        wait_for(lambda:not live() and (root/"startup.png").exists(),"rollback child")
-        assert "возвращаю прежний" in log.read_text('utf-8-sig'),"stale parent bypassed startup rollback"
-        wait_for(lambda:not marker.exists(),"rollback marker cleanup")
-        time.sleep(.5)
-        print("PASS stale argument did not suppress recovery")
-    finally:
-        for pid in live():kernel.TerminateProcess(processes[pid],19)
-        for h in processes.values():
-            kernel.WaitForSingleObject(h,5000)
-            kernel.CloseHandle(h)
-        user.CloseDesktop(desktop)
-        server.shutdown()
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory(dir=K/'.work/tmp') as tmp, ThreadingHTTPServer(('127.0.0.1',0),Feed) as server:
+        root=Path(tmp)
+        first,second=root/"Launcher.exe",root/"Renamed.exe"
+        for p in (first,second):shutil.copyfile(app,p)
+        name="Komp159"+uuid.uuid4().hex
+        desktop=w.HANDLE(user.CreateDesktopW(name,None,None,0,0x1ff,None))
+        if not desktop:raise c.WinError(c.get_last_error())
+        env=dict(os.environ,TEMP=tmp,TMP=tmp,KRINIK_LAUNCHER_DRY="1",KRINIK_LAUNCHER_STATE_DIR=str(root/"state"),
+                 KRINIK_LAUNCHER_SEARCH_ROOTS=tmp,KRINIK_LAUNCHER_STEAM=tmp,
+                 KRINIK_LAUNCHER_FEED=f"http://127.0.0.1:{server.server_port}/releases")
+        for key in ("KRINIK_LAUNCHER_SNAPSHOT","KRINIK_LAUNCHER_FRAMES"):env.pop(key,None)
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        try:
+            start(first)
+            start(second)
+            start(first)
+            wait_for(lambda:len(live())==1 and len(windows())==1 and hits,"simultaneous launches")
+            pid=live()[0]
+            hwnd=windows()[pid]
+            assert hits==['/releases'],hits
+            print("PASS one process, one window, one feed query",pid)
+            user.ShowWindowAsync(hwnd,6)
+            wait_for(lambda:user.IsIconic(hwnd),"minimize")
+            duplicate=start(second,"--after-update","123456")
+            wait_for(lambda:duplicate not in live() and not user.IsIconic(hwnd),"restore existing")
+            assert live()==[pid] and len(hits)==1
+            print("PASS restore, duplicate argument ignored")
+            user.PostMessageW(hwnd,16,0,0)
+            wait_for(lambda:not live(),"normal close")
+            fresh=start(first)
+            wait_for(lambda:fresh in windows() and len(hits)==2,"new launch")
+            kernel.TerminateProcess(processes[fresh],17)
+            wait_for(lambda:not live(),"simulated process loss")
+            recovered=start(second)
+            wait_for(lambda:recovered in windows() and len(hits)==3,"recover after exit")
+            print("PASS restart after normal close and forced process loss")
+            user.PostMessageW(windows()[recovered],16,0,0)
+            wait_for(lambda:not live(),"close recovered copy")
+            log=root/"KrinikOblivionLauncher.log"
+            marker=Path(str(first)+".starting")
+            marker.write_text("2","ascii")
+            shutil.copyfile(first,str(first)+".old")
+            env['KRINIK_LAUNCHER_SNAPSHOT']=str(root/'startup.png')+';96'
+            start(first,"--after-update","999999")
+            wait_for(lambda:not live() and (root/"startup.png").exists(),"rollback child")
+            assert "возвращаю прежний" in log.read_text('utf-8-sig'),"stale parent bypassed startup rollback"
+            wait_for(lambda:not marker.exists(),"rollback marker cleanup")
+            time.sleep(.5)
+            print("PASS stale argument did not suppress recovery")
+        finally:
+            for pid in live():kernel.TerminateProcess(processes[pid],19)
+            for h in processes.values():
+                kernel.WaitForSingleObject(h,5000)
+                kernel.CloseHandle(h)
+            user.CloseDesktop(desktop)
+            server.shutdown()

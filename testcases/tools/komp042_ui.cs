@@ -34,10 +34,10 @@ static class NotesChecks
         {
             // Visible to WinForms for PerformClick. No owner input, network feed or game process.
             form.ShowInTaskbar = false;
-            form.Opacity = 0;
+            if (!Frames.On) form.Opacity = 0;
             form.Show();
-            if(Environment.GetEnvironmentVariable("KOMP_CAPTURE_CLOSE")=="1"){
-                typeof(MetalWindow).GetField("dpi", Hidden).SetValue(form,96);
+            if(!MetalWindow.SnapshotMode){
+                typeof(MetalWindow).GetField("dpi", Hidden).SetValue(form,int.Parse(args[2]));
                 form.Relayout();
                 var done=typeof(Launcher).GetField("feedDone",Hidden);
                 for(int i=0;i<700 && (!(bool)done.GetValue(launcher) || (bool)typeof(Launcher).GetField("searching",Hidden).GetValue(launcher));i++){Application.DoEvents();System.Threading.Thread.Sleep(10);}
@@ -124,9 +124,22 @@ static class NotesChecks
                         for(int i=0;i<3;i++){
                             about.PerformClick();
                             Check(dialog.Visible,"about did not open");
+                            if(i==2) {
+                                // A second bitmap layout must still restore the same frame through the GDI+ fallback.
+                                var backing=typeof(PaperDialog).GetField("under",Hidden);
+                                var image=(System.Drawing.Bitmap)backing.GetValue(dialog);
+                                backing.SetValue(dialog,image.Clone(new System.Drawing.Rectangle(0,0,image.Width,image.Height),
+                                    System.Drawing.Imaging.PixelFormat.Format32bppPArgb));
+                                image.Dispose();
+                            }
                             form.Refresh();
+                            var closeTime=System.Diagnostics.Stopwatch.StartNew();
                             if(i==1) typeof(PaperDialog).GetMethod("Escape",Hidden).Invoke(dialog,null);
                             else dialog.Cancel();
+                            Console.WriteLine((i==2?"fallback":"close")+" callback ms="+closeTime.Elapsed.TotalMilliseconds);
+                            // Allow the normal paint queue to run. CloseFrames independently checks visible pixels.
+                            Application.DoEvents();
+                            Check(!form.IsDisposed,"window closed during paint");
                             int pending = form.Controls.Cast<Control>().Count(c=>c.Visible && GetUpdateRect(c.Handle,IntPtr.Zero,false));
                             Console.WriteLine("pending child repaints at close: "+pending);
                             foreach(var c in form.Controls.Cast<Control>().Where(c=>c.Visible && GetUpdateRect(c.Handle,IntPtr.Zero,false)))

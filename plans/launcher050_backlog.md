@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-21 · local review
 > **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Current candidate d308b50. Independent review cleared issue 1 only. Full release review remains open.
+> **Status:** Local 0.5.0 candidate 663b228. [Independent review and final checks](../testcases/reports/2026-12-21_launcher050_release.md). No publication.
 > **Outbound:** Local tickets only. Publication remains deferred.
 
 [OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
@@ -112,3 +112,11 @@ Related requests: [independent language selection](../ideas/oblivion/29_komp_lau
 [OWNER] «не торопимся, а качественно планомерно работаем над лаунчером 0.5.0, скурпулезно тестируем и запускаем на него ревьюверов». Promised the reporter a fix today [in the issue](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/1#issuecomment-7912365549). Prioritize testing and independent review. No release authorization.
 
 [OWNER] «Лаунчер должен предупреждать, что игру нашел но она еще не до конца установлена и сборку ставить не рекомендуется пока что?» · «да, делаем». With an incomplete Steam installation show the reason, wait for completion and let the player retry without a restart. The other-version warning remains nonblocking. [Verified](../testcases/reports/2026-12-21_komp247.md).
+
+## 21 December · final launcher checks
+
+[OWNER] 16:08 Minsk · «и запустишь в конце ревьювера, и пусть он смотрит на красоту кода. на архетиктурную граммотность построения лаунчера. все ли ему нравится, или есть притензии». Require one review of all launcher modules, their responsibilities, readability, maintainability, implementation quality and release issues.
+
+[OWNER] 16:14 Minsk · «panel-ivory.png» · «важна прозрачность» · «лучше оставляем png» · «а то у кого-то винда может например вебп не прочесть». Keep the transparent PNG for this embedded WinForms panel. The player must not need an optional WebP codec. WebP rules for screenshots remain unchanged.
+
+[OWNER] 16:05 Minsk · «Можно делать не перед релизом, а параллельно с оформлением и выпуском релиза» · «или локально дефендером проверять, как быстрее». For the final launcher use local Defender instead of a separate Microsoft submission. Antivirus checks can run alongside release preparation. See [verification](../researches/oblivion/KOMP_RELEASE_VERIFICATION.md).

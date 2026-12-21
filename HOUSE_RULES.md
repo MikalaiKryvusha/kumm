@@ -62,6 +62,7 @@
 10. **No effort estimates in epics and plans — neither hours nor chats.** Plans carry steps, gates and acceptance, never a duration. `[OWNER]` 2026-11-01 13:36
     (supersedes the hours-estimate rule of 2026-10-2x).
 11. **The agent prepares its own test stand, free of interference.**
+    Standing authorization to test our published Windows launchers on this machine, including the original 0.4.1 updater, in a disposable folder on a private Windows desktop. No need to ask again. Verify release identity, use local Defender, preserve installed games and user state. A private desktop isolates input and display only. Publication remains a separate action. [OWNER] 21 December 2026 16:15 Minsk · [source](testcases/reports/2026-12-21_launcher050_release.md#stand).
     1. Before the first case — a "stand" step in the case file: place, creature, its behaviour, weapon, time of day, weather — and how each
        is set up by the remote.
     2. The place — no enemies, companions or construction nearby (teleport by the remote).

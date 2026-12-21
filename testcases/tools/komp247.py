@@ -26,6 +26,9 @@ class Releases(BaseHTTPRequestHandler):
                      assets=[dict(name='Krinik_Oblivion_Mod_Pack_0_4_1.zip.001',size=4096,
                                   digest='sha256:'+'b'*64,browser_download_url='http://127.0.0.1:1/part')]),
                 dict(tag_name='launcher-v0.5.0',body='',assets=[])]
+        if getattr(self.server,'refresh',False):
+            if getattr(self.server,'previous',False):rows[0]['tag_name']='v0.4.2'
+            self.server.previous=True
         self.send_response(200)
         self.end_headers()
         self.wfile.write(json.dumps(rows).encode())

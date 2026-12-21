@@ -35,13 +35,19 @@ with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
     state.mkdir()
     (state/'game.txt').write_text(str(game),'utf-8')
     with ThreadingHTTPServer(('127.0.0.1',0),Releases) as http:
+        http.refresh=True
         threading.Thread(target=http.serve_forever,daemon=True).start()
         settings=dict(env,KRINIK_LAUNCHER_STATE_DIR=str(state),KRINIK_LAUNCHER_STEAM=tmp,
                       KRINIK_LAUNCHER_FEED=f'http://127.0.0.1:{http.server_port}/releases',
-                      KRINIK_LAUNCHER_SEARCH_ROOTS=str(state),KRINIK_LAUNCHER_FRAMES=str(root/'frames')+';96')
-        try:subprocess.run([host,app,catalog.parent,'window'],cwd=root,env=settings,check=True,timeout=45)
+                      KRINIK_LAUNCHER_SEARCH_ROOTS=str(state),KRINIK_LAUNCHER_NOACTIVATE='1')
+        try:subprocess.run([host,app,catalog.parent,'window','refresh'],cwd=root,env=settings,check=True,timeout=45)
         finally:http.shutdown()
+    if settings.get('KRINIK_LAUNCHER_PERF'):
+        for line in (root/'KrinikOblivionLauncher.log').read_text('utf-8-sig').splitlines():
+            if 'Launcher.Refresh' in line or 'MetalWindow.Render' in line or 'Game SHA256' in line:
+                print(line,flush=True)
     assert acf.read_text()==manifest
+    shutil.copyfile(original,game/shipping)
     for case in ['stage','commit','signed','different','dev']:
         shutil.copyfile(live/shipping if case=='dev' else original,game/shipping)
         if case=='different':
