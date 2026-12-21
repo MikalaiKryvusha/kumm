@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-21 · local review
 > **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Current candidate 1e23b0d. No independent approval of the corrections.
+> **Status:** Current candidate 9959fdd. No independent approval of the corrections.
 > **Outbound:** Local tickets only. Publication remains deferred.
 
 [OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
@@ -38,12 +38,11 @@ The original reviewer priorities describe release impact. KAIF severity in each 
 | Repair without discarding preferences | Missing pack files recover. Explicit user values survive missing history and retry. | 32, 214, 226, 228 |
 | Rehearse both orders with actual executables | Direct upgrade and safe refusal are required. The wider historical matrix is low priority. | 33, 36, 222 |
 
+## [Interrupted repair and build checks](../testcases/reports/2026-12-21_launcher245_recovery.md)
+
+Process-loss recovery, preflight and feedback drafts passed on the local candidate. Outstanding work remains in PARTIAL, including startup handoff, mixed-DPI and storage pressure.
+
 ## Defects
-
-### OPEN · 2
-
-- [234 · A release candidate can appear uninstalled in feedback](../bugs/234_komp_rc_feedback.md)
-- [237 · Partial build resources can silently disable the launcher skin](../bugs/237_komp_asset_preflight.md)
 
 ### PARTIAL · 12
 
@@ -61,7 +60,11 @@ The original reviewer priorities describe release impact. KAIF severity in each 
 - [235 · Embedded guide is skipped before installation](../bugs/235_komp_offline_guide.md)
 - [236 · A cumulative offer can precede inventory validation](../bugs/236_komp_patch_offer.md)
 
-### DONE · 21
+### DONE · 24
+
+- [245 · Repeated repair duplicates player backups](../bugs/245_DONE_komp_repair_retry.md)
+- [234 · A release candidate can appear uninstalled in feedback](../bugs/234_DONE_komp_rc_feedback.md)
+- [237 · Partial build resources can silently disable the launcher skin](../bugs/237_DONE_komp_asset_preflight.md)
 
 - [242 · Unknown requirements can fall through to ZIP](../bugs/242_DONE_launcher_fallback.md)
 

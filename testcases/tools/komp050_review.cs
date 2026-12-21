@@ -137,7 +137,7 @@ class Review050 {
             var change=Update();
             string err=Attempt(change,true);
             Check(err==null && Komp.Hash(file)==good,err??"repair");
-            Check(File.ReadAllText(Komp.At(root,change.Audit.BackupDir+"/"+Komp.Data+"/Sample.esp"))=="personal","backup");
+            Check(File.ReadAllText(change.Audit.BackupPath(root,Komp.Data+"/Sample.esp"))=="personal","backup");
             var again=Update();
             var stamp=File.GetLastWriteTimeUtc(journal);
             Check(Attempt(again,false)==null && again.Audit.Clean && File.GetLastWriteTimeUtc(journal)==stamp,"repeat");

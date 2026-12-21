@@ -1,9 +1,9 @@
 # Bug 234 · A release candidate can appear uninstalled in feedback
 
-**Status:** OPEN · static review finding, reproduction pending
+**Status:** DONE · verified locally
 **Build:** Krinik Oblivion Launcher 0.5.0 (e14bdcc → 48fff93)
 **Environment:** Windows, isolated KUMM review, 21 December 2026
-**Evidence:** [Local verification](../testcases/reports/2026-12-21_launcher050_round2.md) · [Test entry](../testcases/tools/komp050_binary.ps1)
+**Evidence:** [Results](../testcases/reports/2026-12-21_launcher245_recovery.md) · [Test](../testcases/tools/komp159_feedback.ps1)
 **Severity:** S2
 **Fix accepted when (observable):** Both valid versions appear as installed. A genuinely absent installation stays distinct.
 
@@ -22,17 +22,11 @@ Both valid versions appear as installed. A genuinely absent installation stays d
 
 ## Actual result
 
-Static review found a stable-only expression in FeedbackReport.cs that omits an RC suffix. I have not reproduced the draft.
+The embedded draft labelled a real fixture receipt at 0.5.0-RC1 as not installed.
 
-## Forensics and root cause
+## Root cause and correction
 
-Align the bounded receipt version parser with supported launcher versions. Keep filtering private data.
-
-## Fix plan and verification
-
-Hygiene: Source and requirement comparison.
-
-Functional run: NONE for this failure path. Extend the embedded reporter probe to collect a real disposable RC receipt. The current test supplies a stable number.
+Use a bounded RC-aware display pattern. Keep unknown receipt versions distinct from a missing receipt.
 
 ## Decisions made without the owner
 
@@ -41,3 +35,9 @@ Functional run: NONE for this failure path. Extend the embedded reporter probe t
 ## Links
 
 [Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+
+## ✅ STATUS: DONE (21 December 2026 15:01 Minsk)
+
+Hygiene: Source review and fixture comparison.
+
+Functional run: 14 embedded RU and EN checks and 59 collector checks passed. No mail was sent.
