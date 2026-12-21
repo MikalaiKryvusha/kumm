@@ -41,7 +41,7 @@ class LocalTransfer {
             string action=args[8], voice=args[9], mapDir=Path.Combine(game,args[6]);
             decline=action=="decline";
             object request;
-            if(action=="cold" || action=="oldclient") {
+            if(action=="cold" || action=="oldclient" || action=="unsupported") {
                 request=prepare();
                 request.GetType().GetField("Target",Flags).SetValue(request,args[2]);
                 request.GetType().GetField("Language",Flags).SetValue(request,args[3]);
@@ -56,7 +56,12 @@ class LocalTransfer {
                 request=Run("BuildUpdate","PrepareChoice",action=="offline"?null:feed,Member(release,"GameFingerprint"),
                             game,found,here,args[2],args[3],voice,true);
             }
+            if (action=="verify")request.GetType().GetField("VerifyInstalled",Flags).SetValue(request,true);
             string error=Apply(request);
+            if(action=="unsupported"){
+                Check(error!=null && error.Contains((string)Run("Ui","T","u.operations")),"unsupported action blocked before ZIP: "+error);
+                return 0;
+            }
             if(action!="oldclient") File.WriteAllText("space.txt",request.GetType().GetProperty("RequiredSpace",Flags).GetValue(request).ToString());
             if(decline)Check(error==(string)T("BuildUpdate").GetField("DECLINED",Flags).GetValue(null),"declined");
             else if(action=="reject")Check(error!=null,"mismatched release refused");

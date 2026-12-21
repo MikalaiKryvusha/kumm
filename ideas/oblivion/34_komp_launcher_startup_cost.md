@@ -2,8 +2,8 @@
 
 > **Created:** 2026-12-21 · [AI] second launcher review
 > **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Technical improvement proposed by the agent.
-> **Outbound:** Awaiting owner review. No implementation authorized by filing.
+> **Status:** Initial discovery and changed folder fingerprinting moved to a worker. Physical end-to-end latency remains open.
+> **Outbound:** Local verification only. Publication deferred.
 
 ## Goal and acceptance
 
@@ -18,3 +18,5 @@ Measure initial startup, refresh, settings and recovery separately. Reuse unchan
 ## Fit and boundaries
 
 [Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/215_komp_reads.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
+
+[Operational plan and results](../../testcases/reports/2026-12-21_launcher159.md)

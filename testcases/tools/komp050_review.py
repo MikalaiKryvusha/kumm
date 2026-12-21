@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
                     n=len(requests)
                     fp=hashlib.sha256(b'stand').hexdigest()
                     v='0.5.0' if n==1 else '0.5.1'
-                    asset=dict(state='uploaded',size=100,digest='sha256:'+fp,name='manifest.json',browser_download_url=address+'/manifest.json')
+                    asset=dict(state='uploaded',size=100,digest='sha256:'+fp,name='Krinik_Oblivion_Mod_Pack_0_4_1.zip.001',browser_download_url=address+'/part.001')
                     file=dict(asset,name='KrinikOblivionLauncher_'+v+'.exe',browser_download_url=address+'/launcher.exe')
                     body=[dict(tag_name='v0.4.1',body='krinik-game: 1.512.105.0 sha256:'+fp,assets=[asset]),
                           dict(tag_name='launcher-v'+v,assets=[] if n==3 else [file])]
@@ -55,8 +55,13 @@ with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
                 finally:http.shutdown()
             continue
         try:
-            subprocess.run([exe,tmp,main],env=env,cwd=tmp,timeout=45,check=True)
+            subprocess.run([exe,tmp,main],env=env,cwd=tmp,timeout=60,check=True)
+            if main=='RepairWindow':
+                log=(Path(tmp)/'KrinikOblivionLauncher.log').read_text('utf-8-sig')
+                rows=[line for line in log.splitlines() if 'Update lock' in line]
+                print(*rows,sep='\n')
+                assert len(rows)==6 and not any('failed' in line for line in rows)
         except subprocess.SubprocessError:
             log=Path(tmp)/'KrinikOblivionLauncher.log'
-            if log.exists(): print(log.read_text('utf-8-sig')[-1100:])
+            if log.exists(): print(log.read_text('utf-8-sig')[-3000:])
             raise

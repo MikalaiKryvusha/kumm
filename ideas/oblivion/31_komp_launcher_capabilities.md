@@ -2,8 +2,8 @@
 
 > **Created:** 2026-12-21 · [AI] second launcher review
 > **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Required behavior from plan 154. The encoding is a proposal.
-> **Outbound:** Local implementation and verification planning only.
+> **Status:** Implemented and tested on staged complete and cumulative manifests.
+> **Outbound:** Local verification only. Publication deferred.
 
 ## Goal and acceptance
 
@@ -17,4 +17,6 @@ Describe mandatory operations and supported schema in the release metadata. Comp
 
 ## Fit and boundaries
 
-[Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/226_komp_same_version_history.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
+[Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/226_DONE_komp_same_version_history.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
+
+[Operational plan and results](../../testcases/reports/2026-12-21_launcher159.md)

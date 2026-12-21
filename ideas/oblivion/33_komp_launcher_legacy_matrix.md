@@ -2,8 +2,8 @@
 
 > **Created:** 2026-12-21 · [AI] second launcher review
 > **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Required upgrade check. Extended legacy testing is low priority.
-> **Outbound:** Local implementation and verification planning only.
+> **Status:** Direct transition remains required. Tagged readers and surrogate activation passed. Historical binary rehearsal pending.
+> **Outbound:** Local verification only. Publication deferred.
 
 ## Goal and acceptance
 
@@ -18,3 +18,5 @@ Keep archive reconstruction and the broader historical order matrix separate and
 ## Fit and boundaries
 
 [Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/222_replace.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
+
+[Operational plan and results](../../testcases/reports/2026-12-21_launcher159.md)

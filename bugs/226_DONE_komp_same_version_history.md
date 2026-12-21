@@ -1,6 +1,6 @@
 # Bug 226 · Installed status hides missing required configuration history
 
-**Status:** OPEN · reproduced
+**Status:** DONE · verified locally
 **Build:** Krinik Oblivion Launcher 0.5.0 (48fff93)
 **Environment:** Windows, isolated KUMM review, 21 December 2026
 **Evidence:** [Local verification](../testcases/reports/2026-12-21_launcher050_round2.md) · [Test entry](../testcases/tools/komp110_settings.py)
@@ -41,3 +41,9 @@ Functional run: I reproduced the gap on 48fff93. An absent history entry alone c
 ## Links
 
 [Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+
+## ✅ STATUS: DONE (21 December 2026 14:42 Minsk)
+
+Hygiene: Receipt comparison and the independent review of the launcher.
+
+Functional run: [Plan 161 verification](../testcases/reports/2026-12-21_launcher159.md). In both languages the same 0.4.1 release returned incomplete. Verify reconciled the missing history, preserved a manual value and recovered a missing default without payload transfer. The next verification left the receipt timestamp unchanged. The settings suite passed 43 checks.

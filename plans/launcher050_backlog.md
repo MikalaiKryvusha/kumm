@@ -2,10 +2,16 @@
 
 > **Created:** 2026-12-21 · local review
 > **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Corrected candidate 48fff93. No independent approval of the corrections.
+> **Status:** Current candidate 1e23b0d. No independent approval of the corrections.
 > **Outbound:** Local tickets only. Publication remains deferred.
 
 [OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
+
+## [Six operational plans](../../OblivionRemastered/plans/159_EPIC_launcher_quality.md)
+
+[OWNER] 21 December 2026 14:07 Minsk · «Все нравится, по всему пишем операционные планы работ и работаем.» · «Две копии запущенного лаунчера не нужно поддерживать. Я так полагаю, что если одна запущена - этого достаточно.» One interactive launcher per Windows session. Multiple game directories remain supported.
+
+[Primary verification, unresolved cases and commands](../testcases/reports/2026-12-21_launcher159.md) · [independent review of the earlier candidate](../testcases/reports/2026-12-21_launcher159_judge.md).
 
 ## Work order
 
@@ -25,22 +31,22 @@ The original reviewer priorities describe release impact. KAIF severity in each 
 
 | Obligation | Evidence and remaining work | Local records |
 |---|---|---|
-| Launcher understands the release | Format and origin checks exist. Mandatory operations still need an explicit compatibility check. | 31, 223, 232, 236 |
+| Launcher understands the release | Format and origin checks exist. The staged inventory now declares required operations, checked before offering a transfer. | 31, 223, 232, 236 |
 | Older clients cannot install partial packs | Both extracted feed parsers ignore the patch. Manually copied bundles and historical executables need separate checks. | 33, 224 |
 | Two update actions cannot conflict | Local precedence and stale-click cases passed. Verify the full click-to-restart path. | 221, 223, 227, 233 |
-| Detect omitted operations at the current version | Reproduced for Quickbar in RU and EN. | 226 |
-| Repair without discarding preferences | Missing pack files recover. Legacy history remains ambiguous. | 32, 214, 226, 228 |
+| Detect omitted operations at the current version | Detected and reconciled for Quickbar on both Full languages. | 226 |
+| Repair without discarding preferences | Missing pack files recover. Explicit user values survive missing history and retry. | 32, 214, 226, 228 |
 | Rehearse both orders with actual executables | Direct upgrade and safe refusal are required. The wider historical matrix is low priority. | 33, 36, 222 |
 
 ## Defects
 
-### OPEN · 3
+### OPEN · 2
 
-- [226 · Installed status hides missing required configuration history](../bugs/226_komp_same_version_history.md)
 - [234 · A release candidate can appear uninstalled in feedback](../bugs/234_komp_rc_feedback.md)
 - [237 · Partial build resources can silently disable the launcher skin](../bugs/237_komp_asset_preflight.md)
 
 ### PARTIAL · 12
+
 
 - [211 · Rollback needs extra space to copy the displaced file](../bugs/211_komp_undo.md)
 - [215 · Repeated hashing scales with total installation size](../bugs/215_komp_reads.md)
@@ -55,7 +61,17 @@ The original reviewer priorities describe release impact. KAIF severity in each 
 - [235 · Embedded guide is skipped before installation](../bugs/235_komp_offline_guide.md)
 - [236 · A cumulative offer can precede inventory validation](../bugs/236_komp_patch_offer.md)
 
-### DONE · 13
+### DONE · 21
+
+- [242 · Unknown requirements can fall through to ZIP](../bugs/242_DONE_launcher_fallback.md)
+
+- [226 · Installed status hides missing required configuration history](../bugs/226_DONE_komp_same_version_history.md)
+- [238 · Repeat operation reports another launcher](../bugs/238_DONE_launcher_lock.md)
+- [239 · Verify reports success for an unusable installation](../bugs/239_DONE_launcher_false_clean.md)
+- [240 · Stale parent argument suppresses startup recovery](../bugs/240_DONE_launcher_stale_restart.md)
+- [241 · Incomplete standalone release passes discovery](../bugs/241_DONE_launcher_standalone.md)
+- [243 · Release can require a missing Quickbar plugin](../bugs/243_DONE_launcher_quickbar_dependency.md)
+- [244 · Game path appears cropped after opening settings](../bugs/244_DONE_launcher_folder_scroll.md)
 
 - [210 · Pack completion can launch an unrelated executable](../bugs/210_DONE_komp_independent_launcher.md)
 - [212 · Publisher omits a required catalog payload](../bugs/212_DONE_komp_publisher.md)
@@ -75,11 +91,11 @@ Related prior visual checks: [About dismissal](../bugs/208_komp_launcher_about_b
 
 ## Improvements and test coverage
 
-- [31 · Check required launcher operations before offering a pack](../ideas/oblivion/31_komp_launcher_capabilities.md) Required behavior from plan 154. The encoding is a proposal.
-- [32 · Audit and repair incomplete same-version installations](../ideas/oblivion/32_komp_launcher_history_repair.md) Recovery required by plan 154. Player-facing presentation is a proposal.
-- [33 · Verify the transition from installed launchers to the current version](../ideas/oblivion/33_komp_launcher_legacy_matrix.md) Verification backlog under plan 154. No public delivery.
-- [34 · Measure and reduce repeated work when showing an installed game](../ideas/oblivion/34_komp_launcher_startup_cost.md) Technical improvement proposed by the agent.
-- [35 · Explain an unavailable update and offer a visible retry](../ideas/oblivion/35_komp_launcher_retry.md) UI proposal awaiting owner approval and a KUIPS review.
-- [36 · Bind every verification run to the executable and test inputs](../ideas/oblivion/36_komp_launcher_evidence.md) Verification improvement proposed by the agent.
+- [31 · Check required launcher operations before offering a pack](../ideas/oblivion/31_komp_launcher_capabilities.md) Implemented and tested on staged complete and cumulative manifests.
+- [32 · Audit and repair incomplete same-version installations](../ideas/oblivion/32_komp_launcher_history_repair.md) Implemented locally. Confirmed backup and repeat verification passed. Mid-commit process interruption remains open.
+- [33 · Verify the transition from installed launchers to the current version](../ideas/oblivion/33_komp_launcher_legacy_matrix.md) Direct transition remains required. Tagged readers and surrogate activation passed. Historical binary rehearsal pending.
+- [34 · Measure and reduce repeated work when showing an installed game](../ideas/oblivion/34_komp_launcher_startup_cost.md) Initial discovery and changed folder fingerprinting moved to a worker. Physical end-to-end latency remains open.
+- [35 · Explain an unavailable update and offer a visible retry](../ideas/oblivion/35_komp_launcher_retry.md) Visible retry implemented locally. Unsupported operations and unavailable files have distinct messages.
+- [36 · Bind every verification run to the executable and test inputs](../ideas/oblivion/36_komp_launcher_evidence.md) Partial evidence in the local report. Automatic per-run capture remains open.
 
 Related requests: [independent language selection](../ideas/oblivion/29_komp_launcher_languages.md) and [editable game folder](../ideas/oblivion/30_komp_edit_game_folder.md). No duplicate requests or external issues were created.

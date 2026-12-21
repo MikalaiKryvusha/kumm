@@ -60,6 +60,10 @@ static class LauncherChecks {
                 var browse=Field(setup,"browse");
                 browse.GetType().GetMethod("Activate",Hidden).Invoke(browse,null);
                 Press(Field(setup,"remove"));
+                DateTime until=DateTime.UtcNow.AddSeconds(12);
+                while((bool)Field(launcher,"searching") && DateTime.UtcNow<until) {
+                    Application.DoEvents(); System.Threading.Thread.Sleep(10);
+                }
                 if(Field(ask,"onYes")==null || !((string)Field(ask,"question")).Contains(b)) throw new Exception("Wrong confirmation target");
             }
             OpenRemove();

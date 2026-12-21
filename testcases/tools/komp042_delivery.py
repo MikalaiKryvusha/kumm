@@ -1,6 +1,8 @@
 """Cumulative publisher and release-candidate installer over an isolated local feed."""
 import hashlib
 import json
+import io
+import zipfile
 import os
 from pathlib import Path
 import runpy
@@ -99,6 +101,8 @@ def generate(version):
         member['group']=next(x['group'] for x in inventory['files'] if x['path']=='catalog.json')
         source.write_text(json.dumps(inventory),'utf8')
         rejected('member')
+        source.write_text(json.dumps(dict(json.loads(good),requiredOperations=['futureAction'])),'utf8')
+        rejected('operations')
         source.write_bytes(good)
         raw=(bundle/'catalog.json').read_bytes()
         duplicate=dict(catalog,voiceVariants=[catalog['voiceVariants'][0]]*4)
@@ -108,6 +112,14 @@ def generate(version):
         try:publish['stage'](d/'alternate',base,d/'rejected',notes)
         except ValueError as ex:assert 'profile matrix' in str(ex),ex
         else:raise AssertionError('duplicate profile accepted')
+        for key,edits in [('empty-map',{}),('missing-quickbar',json.loads((public/'pack/update-rules.json').read_bytes())['configEdits'])]:
+            (bundle/'catalog.json').write_text(json.dumps(dict(catalog,configEdits=edits)),'utf8')
+            rejectcmd=[str(d/key) if str(arg)==str(d/'full') else arg for arg in cmd]
+            sp.run(rejectcmd,check=True,stdout=sp.DEVNULL)
+            try:publish['stage'](d/key,base,d/'rejected',notes)
+            except ValueError as ex:assert 'catalog' in str(ex).lower(),ex
+            else:raise AssertionError(key)
+            assert not (d/'rejected').exists() and not (d/'rejected.notes.md').exists()
         (bundle/'catalog.json').write_bytes(raw)
     m=publish['stage'](d/'full',base,d/'remote',notes)
     body=(d/'remote.notes.md').read_text('utf8')
@@ -178,6 +190,10 @@ def run(here,version,profile,action='cold',failure=False):
     if action=='remove':
         assert not receipt.exists() and not list((game/data).glob('*.txt'))
         return
+    if action=='unsupported':
+        assert not receipt.exists() and not (game/'.komp/undo.json').exists()
+        assert requests==['/'+version+'/manifest.json'],requests
+        return
     state=json.loads(receipt.read_text('utf-8-sig'))
     assert (state['version'],state['profile'],state['language'],state['voice'])==(version,e,l,v)
     got={p.stem:p.read_bytes() for p in (game/data).glob('*.txt')}
@@ -196,11 +212,54 @@ with tempfile.TemporaryDirectory(dir=work/'_work') as tmp, ThreadingHTTPServer((
     thread=threading.Thread(target=http.serve_forever,daemon=True)
     thread.start()
     try:
+        version='0.6.0'
+        target=catalogs[version]
+        meta='/'+version+'/manifest.json'
+        original=objects[meta]
+        initial=releases[version]
+        with io.BytesIO() as data_stream:
+            with zipfile.ZipFile(data_stream,'w') as archive:
+                for file in target.rglob('*'):
+                    if file.is_file():archive.write(file,file.relative_to(target.parent).as_posix())
+            zipped=data_stream.getvalue()
+        zipname=target.name+'.zip.001'
+        route='/'+version+'/'+zipname
+        objects[route]=zipped
+        bad_inventory=json.dumps(dict(json.loads(original),requiredOperations=['futureAction'])).encode()
+        objects[meta]=bad_inventory
+        def asset(name,uri,blob):
+            return dict(name=name,size=len(blob),digest='sha256:'+digest(blob),browser_download_url=url+uri,state='uploaded')
+        releases[version]=dict(tag_name='v'+version,body=header.splitlines()[0],
+                assets=[asset(zipname,route,zipped),asset('manifest.json',meta,bad_inventory)])
+        for partial in (False,True):
+            here=fixture('mixed-'+str(partial))
+            cached=here/'game/.komp/downloads'/(target.name+'_parts')/zipname
+            if partial:
+                cached.parent.mkdir(parents=True)
+                cached.write_bytes(zipped[:100])
+            run(here,version,profiles[0],'unsupported')
+            if partial:assert cached.read_bytes()==zipped[:100]
+            print('PASS unsupported, ZIP cache',partial,requests)
+        objects[meta]=original
+        releases[version]=initial
+        run(here,version,profiles[0])
+        print('PASS corrected standalone retry')
         for i,profile in enumerate(profiles):
             here=fixture('clean'+str(i))
             cold=run(here,'0.5.3',profile)
             assert {r.split('/')[1] for r in requests}=={'0.5.0','0.5.3'}
             if i==0:bad=next(r for r in requests if r.startswith('/0.5.0/'))
+            if i in (0,7):
+                assert run(here,'0.5.3',profile,'verify')==0
+                # Lose exactly one managed object and its immutable cache. No intermediate release may be fetched.
+                victim=here/'game'/data/'final.txt'
+                sha=digest(victim.read_bytes())
+                (here/'game'/catalogs['0.5.3'].name/'payload'/sha).unlink()
+                victim.unlink()
+                run(here,'0.5.3',profile,'verify')
+                assert len([r for r in requests if not r.endswith('.json')])==1,requests
+                print('PASS targeted repair requests',requests)
+                assert run(here,'0.5.3',profile,'verify')==0
             assert run(here,'0.5.3',profile,'offline')==0
             run(here,'0.5.3',profile,'remove')
             here=fixture('skip'+str(i))

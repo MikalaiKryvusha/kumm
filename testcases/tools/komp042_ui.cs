@@ -40,7 +40,7 @@ static class NotesChecks
                 typeof(MetalWindow).GetField("dpi", Hidden).SetValue(form,96);
                 form.Relayout();
                 var done=typeof(Launcher).GetField("feedDone",Hidden);
-                for(int i=0;i<700 && !(bool)done.GetValue(launcher);i++){Application.DoEvents();System.Threading.Thread.Sleep(10);}
+                for(int i=0;i<700 && (!(bool)done.GetValue(launcher) || (bool)typeof(Launcher).GetField("searching",Hidden).GetValue(launcher));i++){Application.DoEvents();System.Threading.Thread.Sleep(10);}
                 Check((bool)done.GetValue(launcher),"initial feed timeout");
             }
             // A pack does not own the active launcher. Dry mode records attempted starts.
@@ -74,7 +74,7 @@ static class NotesChecks
                 string other = new string('1', 64);
                 Func<string,string,object> release = (tag, hash) => new {
                     tag_name=tag, html_url="https://invalid.example/wrong", body="krinik-game: 1.512.105.0 sha256:" + hash,
-                    assets=new[]{ new { name=tag.StartsWith("launcher-") ? "KrinikOblivionLauncher_1.1.1.exe" : "manifest.json", state="uploaded", size=100, digest="sha256:"+hash, browser_download_url=tag.StartsWith("launcher-") ? "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/download/launcher-v1.1.1/KrinikOblivionLauncher_1.1.1.exe" : "https://example.invalid/manifest.json" }} };
+                    assets=new[]{ new { name=tag.StartsWith("launcher-") ? "KrinikOblivionLauncher_1.1.1.exe" : Delta.Stem(ReleaseNumber.Parse(tag.Substring(1)))+".zip.001", state="uploaded", size=100, digest="sha256:"+hash, browser_download_url=tag.StartsWith("launcher-") ? "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/download/launcher-v1.1.1/KrinikOblivionLauncher_1.1.1.exe" : "https://example.invalid/manifest.json" }} };
                 var answer = Feed.Parse(KompJson.Write(new[] {
                     release("v8.0.0", other), release(hasPack ? version : "v0.4.0", fp),
                     release(hasLauncher ? "launcher-v1.1.1" : "launcher-v0.4.1", fp) }));

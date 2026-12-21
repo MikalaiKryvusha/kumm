@@ -17,6 +17,7 @@ with tempfile.TemporaryDirectory(dir=base / ".work/tmp") as tmp:
     exe = root / (entry + ".exe")
     env = dict(os.environ, TEMP=tmp, TMP=tmp, KRINIK_LAUNCHER_DRY="1", KRINIK_LAUNCHER_STATE_DIR=str(root / "state"))
     subprocess.run([build["find_csc"](), "-nologo", "-langversion:latest", "-utf8output",
+                    *(["-define:QUALITY159"] if (public / "KrinikOblivionLauncher/KrinikOblivionInstance.cs").exists() else []),
                     "-main:" + entry, "-out:" + str(exe),
                     *["-r:" + str(build["FRAMEWORK_DIR"] / name) for name in build["REFERENCES"]],
                     *["-resource:" + str(p) + ",res." + p.name for p in build["RES_DIR"].glob("*") if p.is_file()],

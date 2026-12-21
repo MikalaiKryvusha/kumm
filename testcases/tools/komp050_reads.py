@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
         *['-r:'+str(b['FRAMEWORK_DIR']/n) for n in b['REFERENCES']],*inputs],check=True)
     env=dict(os.environ,KOMP_HASH_LOG=str(stage/'hash.log'),KOMP_MEASURE_DLL=str(exe))
     subprocess.run([sys.executable,'-B','-I','-X','utf8',tools/'komp040_transfer.py','--candidate',k/'.work/komp041/_work/full05/delivery',
-                    '--cumulative',k/'.work/komp042/_work/replay041','--edition',sys.argv[2],'--language',sys.argv[3]],env=env,check=True)
+                    '--cumulative',k/'.work/komp042/_work'/('replay041' if old else 'replay159'),'--edition',sys.argv[2],'--language',sys.argv[3]],env=env,check=True)
     from collections import Counter
     counts,volume=Counter(),Counter()
     for line in (stage/'hash.log').read_text('utf-8-sig').splitlines():

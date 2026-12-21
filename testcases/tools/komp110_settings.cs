@@ -115,6 +115,27 @@ static class SettingsChecks
                 var state = next.Inspect(game);
                 Console.WriteLine("OBSERVED "+lang+" same release 0.4.1: status="+state.Status+
                     " required="+next.SettingsChanges.Count()+" recorded="+state.Installed.AppliedEdits.Length);
+#if QUALITY159
+                {
+                    Check(state.Status=="incomplete" && next.PendingEdits(state.Installed)==1,lang+" detect missing history at equal version");
+                    string Verify(bool ask) {
+                        var update=BuildUpdate.PrepareChoice(null,null,game,next.BundleDir,next.BundleDir,"full",lang,null,true);
+                        update.VerifyInstalled=true;
+                        bool prompt=false;
+                        var error=update.Run(new Job(),()=>false,_=>{},"Verify",(b,n,w)=>{ prompt=true; return b==0 && n==0 && !w; });
+                        Check(prompt==ask,lang+" settings-only confirmation "+ask+" "+error);
+                        return error;
+                    }
+                    Check(Verify(true)==null && next.Inspect(game).Status=="installed" && Komp.Hash(path)==originalHash,lang+" reconcile same recipe without overwriting manual setting");
+                    var stamp=File.GetLastWriteTimeUtc(journal);
+                    Check(Verify(false)==null && File.GetLastWriteTimeUtc(journal)==stamp,lang+" no-op same release");
+                    Put(game,Komp.Journal,KompJson.Write(legacy));
+                    File.Delete(path);
+                    Check(Verify(true)==null && File.ReadAllText(path).Contains("bHideSheathed=0"),lang+" missing default repaired");
+                    Put(game,Komp.Journal,KompJson.Write(legacy));
+                    Put(game,SettingsEdit.Target,before);
+                }
+#endif
                 Apply(Pack("0.5.0",rules),"full",lang);
                 Check(Komp.Hash(path)==originalHash,lang+" preserve ambiguous legacy override");
                 Apply(Pack("0.5.3",rules),"full",lang);
