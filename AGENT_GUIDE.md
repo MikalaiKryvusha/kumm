@@ -898,6 +898,9 @@ of a MOMENT carries both, in the owner's local time:
 
 ## Push / GitHub authentication
 
+Use GitHub CLI (`gh`) by default for KUMM and its build repositories. Choose the GitHub connector when it makes the operation easier or faster. Use Git for repository transport and inspect rendered pages in the browser.
+[OWNER] 21 December 2026 16:32–16:33 Minsk · PROJECT_HISTORY.md, GitHub CLI.
+
 Record the recipe — how pushing and forge operations are authenticated here (e.g. `gh auth setup-git`)
 and the recovery when a push fails (non-fast-forward → `git pull --rebase` → retry) — as a row of the
 house-rules file, `HOUSE_RULES.md` → "Routes, recipes and conventions".

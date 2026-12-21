@@ -120,3 +120,7 @@ Related requests: [independent language selection](../ideas/oblivion/29_komp_lau
 [OWNER] 16:14 Minsk · «panel-ivory.png» · «важна прозрачность» · «лучше оставляем png» · «а то у кого-то винда может например вебп не прочесть». Keep the transparent PNG for this embedded WinForms panel. The player must not need an optional WebP codec. WebP rules for screenshots remain unchanged.
 
 [OWNER] 16:05 Minsk · «Можно делать не перед релизом, а параллельно с оформлением и выпуском релиза» · «или локально дефендером проверять, как быстрее». For the final launcher use local Defender instead of a separate Microsoft submission. Antivirus checks can run alongside release preparation. See [verification](../researches/oblivion/KOMP_RELEASE_VERIFICATION.md).
+
+## Defender only
+
+[OWNER] 21 December 2026 16:36 Minsk · «нет, не укажешь» · «перестаем проверять через вирустотал» · «только отчеты защитника виндовс делаем и их ведем». This supersedes the earlier external scanning instructions for KOMP. Keep only the local Defender report per released launcher. No external scans or new reports from other services. Do not rewrite previously published releases.

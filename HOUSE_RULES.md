@@ -507,7 +507,7 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
 
 - **Keep web findings in topic notes.** Update the relevant notes for each research topic and link them in the [Oblivion index](researches/oblivion/RESEARCH_INDEX_ru.md) for KOMP. Include retrieval date, primary links, independent comparisons, applicable versions, local measurements and remaining uncertainty. [OWNER] 2026-12-20 15:39–15:40 Minsk · PROJECT_HISTORY.md, web research notes. <!-- attribution-ok: original text at the dated history entry -->
 
-- **KOMP releases.** At release time scan the final launcher EXE with VirusTotal. Identify the exact download filename, SHA-256 and matching scan report next to each download button in both README languages and the release notes. Verify the sums against the uploaded files. [Procedure](researches/oblivion/KOMP_RELEASE_VERIFICATION.md). [OWNER] 2026-12-20 15:06 Minsk · original comment in commit 0b5e9d62.
+- **KOMP releases.** Use only local Microsoft Defender Antivirus to scan the exact final Windows launcher. Maintain one Defender report for each released binary. Put the filename, SHA-256 and versioned Defender report link next to each download button. Do not send files to external scanning services. [Procedure](researches/oblivion/KOMP_RELEASE_VERIFICATION.md). [OWNER] 21 December 2026 16:36 Minsk · [decision](plans/launcher050_backlog.md#defender-only).
 
 - **Commit** — three calls: `git add <files one by one>` · `git commit -F <message file>` · `git push`; never `-A`.
 - **Conan pack** — after every commit `git push origin main` (the private GitHub repo `conan-exiles-modpack`). The F mirror is retired: GitHub LFS works again,
