@@ -6,12 +6,16 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 K=Path(__file__).resolve().parents[2]
 src=K.parent/'OblivionRemastered/github/KrinikOblivionLauncher'
 work=K/'.work/komp_research/launcher96'
+candidate=os.environ.get('KOMP_TEST_TREE')
+if candidate:
+    src=K/'.work'/candidate/'github/KrinikOblivionLauncher'
+    work=K/'.work'/candidate/'_work/selfupdate'
 work.mkdir(exist_ok=True,parents=True)
 build=runpy.run_path(str(src/'build.py'))
-version='0.4.0'
+version=build['version']() if candidate else '0.4.0'
 name=f'KrinikOblivionLauncher_{version}.exe'
 latest=(src/'bin'/name).read_bytes()
-old=src/'bin/KrinikOblivionLauncher_0.3.0.exe'
+old=src/'bin'/name if candidate else src/'bin/KrinikOblivionLauncher_0.3.0.exe'
 # Only the disposable host can become the update target. Its private directory has no game data.
 host=r"""
 using System;

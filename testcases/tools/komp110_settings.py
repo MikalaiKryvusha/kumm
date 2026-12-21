@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 base = Path(__file__).resolve().parents[2]
-public = base / ".work/komp041/github"
+public = base / ".work" / os.environ.get("KOMP_TEST_TREE", "komp041") / "github"
 build = runpy.run_path(str(public / "KrinikOblivionLauncher/build.py"))
 with tempfile.TemporaryDirectory(dir=base / ".work/tmp") as tmp:
     root = Path(tmp)

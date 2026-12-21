@@ -12,7 +12,9 @@ parser.add_argument('--candidate',type=Path,help='directory containing 0.4.1 man
 parser.add_argument('--edition',choices=['fixed','full'],default='fixed')
 parser.add_argument('--language',choices=['ru','en'],default='en')
 parser.add_argument('--cycle',action='store_true',help='cold Fixed EN, voice change, offline return, remove')
+parser.add_argument('--cumulative',type=Path,help='local cumulative replay directory for the candidate')
 args=parser.parse_args()
+if args.cumulative and not args.candidate:parser.error('cumulative replay needs the full reference')
 if args.cycle and (not args.candidate or args.edition!='fixed' or args.language!='en'):
     parser.error('--cycle needs --candidate and Fixed EN')
 edition,language=args.edition,args.language
@@ -29,8 +31,15 @@ else:
 game=Path('D:/Games/Oblivion/Oblivion_Remastered')
 w=K/('.work/komp041/_work/transfer-'+edition+'-'+language if args.candidate else '.work/komp_research/plan96')
 if args.cycle:w=w.with_name('transfer-cycle')
+if args.cumulative:
+    w=K/'.work/komp042/_work'/w.name
+    library=K/'.work/komp042/github/KrinikOblivionLauncher'
+
 w.mkdir(parents=True,exist_ok=True)
 b=runpy.run_path(str(library/'build.py'))
+if args.cumulative:
+    launcher=library/'bin'/f"KrinikOblivionLauncher_{b['version']()}.exe"
+    print("Testing",launcher.name)
 manifest=json.loads((deliver/'manifest.json').read_bytes())
 files={a['asset']:a['sha256'] for a in manifest['groups']}
 for entry in manifest['files']:
@@ -38,6 +47,16 @@ for entry in manifest['files']:
     for part in entry.get('parts',[]):files[part['asset']]=part['sha256']
 files['manifest.json']=hashlib.sha256((deliver/'manifest.json').read_bytes()).hexdigest()
 assert set(files)=={f.name for f in deliver.iterdir()}
+routes={name:deliver/name for name in files}
+inventory='manifest.json'
+if args.cumulative:
+    inventory='cumulative.json'
+    basis=old.parent/'release_v0.4.0'
+    remote=args.cumulative.resolve()
+    routes={p.name:p for p in remote.iterdir()}
+    routes.update({'base/'+p.name:p for p in basis.iterdir()})
+    patch=json.loads(routes[inventory].read_bytes())
+    assert patch['files']==manifest['files'] and patch['groups']==manifest['groups']
 
 class Local(BaseHTTPRequestHandler):
     broken=None
@@ -47,8 +66,9 @@ class Local(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def do_GET(self):
         key=unquote(self.path[1:])
-        if key not in files:return self.send_error(404)
-        path=deliver/key
+        if key not in routes:return self.send_error(404)
+        path=routes[key]
+        if args.cumulative:key=path.name
         n=path.stat().st_size
         r=self.headers.get('Range','')
         start=int(r[6:-1]) if r else 0
@@ -116,7 +136,19 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
         body=''
         if args.candidate:
             body=runpy.run_path(str(K/'.work/komp041/tools/pack041/release_body.py'))['body'](deliver.parent/manifest['root'])
-        (root/'release.json').write_text(json.dumps([dict(tag_name=manifest['tag'],assets=entries,body=body)]),'utf8')
+        releases=[dict(tag_name=manifest['tag'],assets=entries,body=body)]
+        if args.cumulative:
+            api=runpy.run_path(str(library.parent/'pack/cumulative.py'))
+            def assets(doc,folder,meta,prefix):
+                units=api['units'](doc)
+                for name in doc.get('base',{}).get('assets',[]): del units[name]
+                raw=(folder/meta).read_bytes()
+                units[meta]=(len(raw),hashlib.sha256(raw).hexdigest())
+                return [dict(name=k,size=s,digest='sha256:'+h,browser_download_url=url+'/'+prefix+k) for k,(s,h) in units.items()]
+            releases[0].update(body=api['release_notes'](body,patch),assets=assets(patch,remote,inventory,''))
+            releases.append(dict(tag_name=patch['base']['tag'],body=body.splitlines()[0],
+                assets=assets(json.loads((basis/'manifest.json').read_bytes()),basis,'manifest.json','base/')))
+        (root/'release.json').write_text(json.dumps(releases),'utf8')
         t=threading.Thread(target=http.serve_forever,daemon=True)
         t.start()
         try:
@@ -139,7 +171,7 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                     return names
                 first=wanted('original')
                 trial(launcher,'cold').check_returncode()
-                cold=units(first|{'catalog.json'})|{'manifest.json'}
+                cold=units(first|{'catalog.json'})|{inventory}
                 assert sorted(key for key,_,_ in Local.requests)==sorted(cold),Local.requests
                 assert {f.relative_to(occupied).as_posix() for f in (occupied/'payload').iterdir()}==first
                 before=Local.total
@@ -164,8 +196,9 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 print('PASS cold',before,'voice',price,'offline and removal 0, originals',len(originals))
                 raise SystemExit(0)
             if args.candidate:
-                trial(old.parent/'KrinikOblivionLauncher_0.4.0.exe','old').check_returncode()
-                assert 'voice' not in json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
+                trial(launcher if args.cumulative else old.parent/'KrinikOblivionLauncher_0.4.0.exe','old').check_returncode()
+                if not args.cumulative:
+                    assert 'voice' not in json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
                 test=trial(launcher,edition)
             else:
                 test=trial(launcher)
@@ -194,12 +227,12 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 if 'group' in item:expected.add(item['group'])
                 elif 'asset' in item:expected.add(item['asset'])
                 else:expected.update(part['asset'] for part in item['parts'])
-            requests=[key for key,_,_ in Local.requests if key!='manifest.json']
+            requests=[key for key,_,_ in Local.requests if key!=inventory]
             (w/'requests.json').write_text(json.dumps(Local.requests,indent=2))
             assert set(requests)==expected and len(requests)==len(expected)+int(edition=='full'),Local.requests
             expected_size=sum((deliver/name).stat().st_size for name in expected)
             metadata=(deliver/next(x['group'] for x in selected if x['path']=='catalog.json')).stat().st_size
-            assert Local.total==expected_size+(deliver/'manifest.json').stat().st_size,Local.requests
+            assert Local.total==expected_size+routes[inventory].stat().st_size,Local.requests
             if edition=='full':
                 assert Local.resumed==(deliver/Local.broken).stat().st_size//2
                 assert (root/'offers.txt').read_text().splitlines()==list(map(str,[expected_size-metadata,expected_size-metadata-Local.resumed]))

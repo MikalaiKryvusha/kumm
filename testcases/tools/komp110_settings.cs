@@ -105,6 +105,18 @@ static class SettingsChecks
             Check(!File.Exists(path),lang+" clean Fixed untouched");
             Apply(next,"full",lang);
             Check(File.ReadAllText(path)=="[msprsdk]\r\nSchema=1\r\n[values]\r\nbHideSheathed=0\r\n",lang+" missing file created once");
+            if (new Version(BuildInfo.LauncherVersion) > new Version("0.4.1")) {
+                var journal=Komp.At(game,Komp.Journal);
+                var legacy=KompJson.Object(File.ReadAllText(journal));
+                legacy.Remove("appliedConfigEdits");
+                legacy.Remove("voice");
+                Put(game,Komp.Journal,KompJson.Write(legacy));
+                Put(game,SettingsEdit.Target,before);
+                Apply(Pack("0.5.0",rules),"full",lang);
+                Check(Komp.Hash(path)==originalHash,lang+" preserve ambiguous legacy override");
+                Apply(Pack("0.5.3",rules),"full",lang);
+                Check(Komp.Hash(path)==originalHash,lang+" preserve legacy override on retry");
+            }
         }
         Check(Encoding.UTF8.GetString(rule.Apply(Encoding.UTF8.GetBytes("[values]\nScale=110\n")))==
             "[values]\nbHideSheathed=0\nScale=110\n","missing key inserted in values");
