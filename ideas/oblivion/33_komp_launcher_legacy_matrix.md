@@ -1,19 +1,19 @@
-# Idea 33 · Exercise both historical update orders with actual clients
+# Idea 33 · Verify the transition from installed launchers to the current version
 
 > **Created:** 2026-12-21 · [AI] second launcher review
 > **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Verification backlog under plan 154. No public delivery.
+> **Status:** Required upgrade check. Extended legacy testing is low priority.
 > **Outbound:** Local implementation and verification planning only.
 
 ## Goal and acceptance
 
-Source-extracted parsers cannot prove that the two installed executables follow the expected update order.
+An existing player must be able to upgrade the launcher without reinstalling the pack. Extracted parsers prove discovery only.
 
-Record exact binaries, tags, requests, receipt and settings for launcher-first, pack-first, decline, restart, interrupted replacement and retry. A legacy reader must not fetch a cumulative patch. The new launcher must preserve Play and never silently downgrade.
+Record exact binaries, tags, requests, receipt and settings for direct upgrade, decline, restart, interrupted replacement and retry. With an equal or newer local version, there must be no self-update offer. A legacy reader must not fetch a cumulative patch. The new launcher must preserve Play and never silently downgrade.
 
 ## Implementation sketch
 
-Add an isolated release rehearsal for the actual historical and candidate executables. Use approved artifacts in a disposable Windows environment. Keep the flagged historical EXE off the owner machine.
+Keep archive reconstruction and the broader historical order matrix separate and low priority. Use a single current installer after restart. Add an isolated release rehearsal for the actual historical and candidate executables. Use approved artifacts in a disposable Windows environment. Keep the flagged historical EXE off the owner machine.
 
 ## Fit and boundaries
 

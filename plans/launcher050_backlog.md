@@ -7,11 +7,19 @@
 
 [OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
 
-## Release checks first
+## Work order
+
+[OWNER] 21 December 2026 14:02 Minsk · «У нас приоритет такой, чтобы люди могли обновиться со старых лаунчеров на новый, но главное — качество нового лаунчера. Поддержка легаси низким приоритетом, и она не должна код переусложнять и делать его спагетти.»
+
+1. **Current launcher quality.** Prioritize interrupted replacement, stale actions, integrity checks, performance and a single maintainable implementation. See [replacement](../bugs/222_replace.md), [stale choices](../bugs/221_stale.md) and [receipt integrity](../bugs/228_komp_prior_inventory.md).
+2. **Required upgrade path.** [Existing launcher to current launcher](../ideas/oblivion/33_komp_launcher_legacy_matrix.md). Preserve Play and settings on failure and verify restart after retry.
+3. **Low priority.** Historical exports, manual old-client combinations and special handling of superseded formats. Keep compatibility decisions outside the main install and recovery flow. See the [scope decision](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md#priority-and-compatibility-boundary).
+
+## Review evidence
 
 [First verdict](../testcases/reports/2026-12-21_launcher050_independent.md) · [First retest](../testcases/reports/2026-12-21_launcher050_review.md) · [Second verdict](../testcases/reports/2026-12-21_launcher050_judge2.md) · [Second retest](../testcases/reports/2026-12-21_launcher050_round2.md).
 
-Start with missing configuration history, conflicting prior inventory and interruption of self-update. Keep the executable order rehearsal isolated. The original reviewer priorities describe release impact. KAIF severity in each document describes the incident. A local DONE concerns the stated check only.
+The original reviewer priorities describe release impact. KAIF severity in each document describes the incident. A local DONE concerns the stated check only.
 
 ## Six gaps identified on 20 December
 
@@ -22,7 +30,7 @@ Start with missing configuration history, conflicting prior inventory and interr
 | Two update actions cannot conflict | Local precedence and stale-click cases passed. Verify the full click-to-restart path. | 221, 223, 227, 233 |
 | Detect omitted operations at the current version | Reproduced for Quickbar in RU and EN. | 226 |
 | Repair without discarding preferences | Missing pack files recover. Legacy history remains ambiguous. | 32, 214, 226, 228 |
-| Rehearse both orders with actual executables | Outstanding. Source hosts, dry controls and compiled launchers prove different claims. | 33, 36, 222 |
+| Rehearse both orders with actual executables | Direct upgrade and safe refusal are required. The wider historical matrix is low priority. | 33, 36, 222 |
 
 ## Defects
 
@@ -37,7 +45,7 @@ Start with missing configuration history, conflicting prior inventory and interr
 - [211 · Rollback needs extra space to copy the displaced file](../bugs/211_komp_undo.md)
 - [215 · Repeated hashing scales with total installation size](../bugs/215_komp_reads.md)
 - [217 · Interactive test error reached the owner desktop](../bugs/217_komp_test_window.md)
-- [220 · Fixed 0.1.0 packaging rejects its own small files](../bugs/220_legacy.md)
+- [220 · Fixed 0.1.0 packaging rejects its own small files · low priority](../bugs/220_legacy.md)
 - [221 · A stale setup can replace a newer installed release](../bugs/221_stale.md)
 - [222 · Replacement interruption can leave the shortcut without an executable](../bugs/222_replace.md)
 - [225 · Dry controls can launch external processes](../bugs/225_dry.md)
@@ -69,7 +77,7 @@ Related prior visual checks: [About dismissal](../bugs/208_komp_launcher_about_b
 
 - [31 · Check required launcher operations before offering a pack](../ideas/oblivion/31_komp_launcher_capabilities.md) Required behavior from plan 154. The encoding is a proposal.
 - [32 · Audit and repair incomplete same-version installations](../ideas/oblivion/32_komp_launcher_history_repair.md) Recovery required by plan 154. Player-facing presentation is a proposal.
-- [33 · Exercise both historical update orders with actual clients](../ideas/oblivion/33_komp_launcher_legacy_matrix.md) Verification backlog under plan 154. No public delivery.
+- [33 · Verify the transition from installed launchers to the current version](../ideas/oblivion/33_komp_launcher_legacy_matrix.md) Verification backlog under plan 154. No public delivery.
 - [34 · Measure and reduce repeated work when showing an installed game](../ideas/oblivion/34_komp_launcher_startup_cost.md) Technical improvement proposed by the agent.
 - [35 · Explain an unavailable update and offer a visible retry](../ideas/oblivion/35_komp_launcher_retry.md) UI proposal awaiting owner approval and a KUIPS review.
 - [36 · Bind every verification run to the executable and test inputs](../ideas/oblivion/36_komp_launcher_evidence.md) Verification improvement proposed by the agent.

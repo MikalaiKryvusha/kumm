@@ -5,6 +5,7 @@
 **Environment:** Windows, isolated KUMM review, 21 December 2026
 **Evidence:** [Local verification](../testcases/reports/2026-12-21_launcher050_round2.md) · [Test entry](../testcases/tools/komp042_sources.py)
 **Severity:** S2
+**Priority:** Low · historical export only. See [work order](../plans/launcher050_backlog.md#work-order).
 **Fix accepted when (observable):** Sources relative to the historical payload directory resolve. Unreferenced modern objects are still rejected.
 
 ## Description
