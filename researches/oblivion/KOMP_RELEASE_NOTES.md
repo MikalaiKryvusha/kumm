@@ -5,6 +5,15 @@
 > **Status:** Рабочая памятка по публикациям Steam и правкам Николая. 20 декабря записаны свет магии, редактор и счётчик FPS. [Монтаж](../../../OblivionRemastered/plans/144_EPIC_komp041.md).
 > **Outbound:** Применять при подготовке русских и английских заметок. Публикация по решению Николая.
 
+## GitHub release style
+
+1. До подготовки текста открой два предыдущих опубликованных релиза того же продукта. Сборку сравнивай со сборками, лаунчер с лаунчерами. Прочти исходный текст каждой страницы через `gh release view <tag> -R MikalaiKryvusha/krinik-oblivion-mod-pack --json body`. Посмотри первый экран, переход между языками и оформление ссылок в браузере. Для первой проверки использованы [0.4.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.0) и [0.3.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.3.0).
+2. Оставь служебные метки игры и озвучки в начале исходного текста. Первой на странице идёт обложка `komp-cover.webp` по центру шириной 960 пикселей со ссылкой на репозиторий. Под ней по центру курсивом напиши название сборки, её версию и версию игры. Заголовок выпуска уже выводит GitHub.
+3. Сразу под строкой версий поставь по центру две кнопки Shields.io в стиле `for-the-badge`. Слева красная «Русский» (`C0392B`), справа синяя «English» (`2C7BE5`). Между ними `&nbsp;`. Текстовые ссылки RU и EN не подходят. Каждая кнопка открывает свой файл `docs/releases/<версия>.ru.md` или `.en.md` на GitHub. В README сохраняй его собственный порядок языков.
+4. Отдели языковые разделы горизонтальными линиями. Сначала «Русский», затем «English». У каждого раздела своя кнопка скачивания, имя и SHA-256 файла лаунчера, ссылка на отчёт, изменения списком и инструкция. Одинаково оформи оба языка. Различай самостоятельные моды, доработки и патчи совместимости. Указывай авторов исходных модов.
+5. Для лаунчера сверяй отдельный образец [launcher-v0.4.1](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.4.1). Лист проверки обложки описан в [процедуре выпуска](KOMP_RELEASE_VERIFICATION.md).
+6. До публикации сборки выполни `python -B -I -X utf8 testcases/tools/komp_release_style.py vX.Y.Z <путь-к-заметкам>`. После публикации повтори с `--live`. Нажми обе кнопки на опубликованной странице. Сверь адрес, язык и версию открывшегося файла. Проверь обложку, загрузку анимаций, обе кнопки скачивания и ссылки на отчёт. Запиши результат в отчёт выпуска.
+
 ## Что увидит игрок
 
 Игрок нажал «Что нового» на плашке версии. В первых строках он должен узнать, что изменилось именно у него. Пишем короткими пунктами. Один пункт отвечает на один вопрос игрока. Сначала само изменение, затем, если нужно, понятный пример, условие или ограничение.
@@ -31,6 +40,12 @@
 - У прерывания атаки есть причина воспользоваться возможностью. Если противник ударит первым, во время замаха ещё можно поставить блок.
 - Для лавки приведены порог навыка, цена одного вложения и результат двух взносов. Понятно, на сколько больше товаров сможет купить торговец.
 - В пункте об обликах сначала объяснено, что внешность героя можно сохранить для другого прохождения. Ограничение по расе и полу относится к 0.4.0. Для 0.4.1 сверить поведение заново.
+
+## GitHub draft media · 21 December 2026
+
+Use the pushed release tag for new GIFs and localized release pages in the GitHub release body. Replace the ref in those URLs only. Use relative media links inside each language file. Check the URLs anonymously while the draft is still private. Load every GIF in both language sections in WebKit and Chromium and confirm the decoded dimensions. Keep the 0.4.1 launcher links pinned to its own release.
+
+During the v0.4.1 upload all three new GIF URLs returned HTTP 404 on main, which still held 0.4.0. On v0.4.1 the same files returned HTTP 200. All six placements decoded, including the 800×420 magic sequence served as application/octet-stream. [OWNER] 11:38:27 Minsk · «гифки заработали» in Safari. See the [release checks](../../testcases/tools/komp041_github.py).
 
 ## KOMP editorial policy · 20 December 2026, 21:05–21:12 Minsk
 

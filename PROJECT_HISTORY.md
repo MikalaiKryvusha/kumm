@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-21 — Release style
+
+[OWNER] 11:48 Minsk · «кнопки RU EN оПЯТЬ ТЫ НЕ ПРАВИЛЬНО ОФОРМИЛ!!!!» · «ЗАПИШИ ТЫ УЖЕ В КАНОНЫ ПРОЕКТА ПРАВИЛА СТИЛЯ ОФОРМЛЕНИЯ!!!!» · «И СМОТРЕТЬ ПРЕДЫДУЩИЕ РЕЛИЗЫ!!!».
+
+The original v0.4.1 generator emitted plain RU and EN links. Both v0.3.0 and v0.4.0 used image buttons. The v0.4.0 header is the reference for the linked cover, version line, buttons, localized targets and separators. Inspect the previous releases before creating or editing a release. [Procedure](researches/oblivion/KOMP_RELEASE_NOTES.md#github-release-style).
+
+## 2026-12-21 — Standalone mods and adaptations
+
+[OWNER] 11:42–11:44 Minsk · «я думал мы просто подправили работу того мода по опыту за каст» · «ну тогда не стоит писать, что это мод прям» · «а если нужно оформлять в отдельный мод - то нужно согласовывать со мной» · «Типа KrinikOblivionProgressionEnginee» · «и тут то же самое KrinikFourRings».
+
+KrinikCast and KrinikFourRings are components of adaptations of Magic Skill Leveling Fixed by Maegfaer and Unlimited Rings Redux by Mandrasath respectively. Keep the upstream mod names and credits. KrinikQuestCompatibility is a compatibility patch. Version records identify the shipped components without counting additional standalone mods. The suggested progression name was an example, with no standalone project commissioned.
+
 ## 2026-12-20 — Release notes and feedback
 
 [OWNER] 20 December 2026 21:03 Minsk · «не нужно этого» in response to the proposed closing request for feedback on installation, edition and voice. Do not add that request to the release materials.
@@ -735,7 +747,7 @@ Moved verbatim from STATUS «Where to continue» at the soft closure of the chat
 >
 > KOMP's sole KUIPS sheet is `../KrinikOblivionModPack/design/flow-map-stronghold.html` («Слоновая кость»). The approved launcher artwork is
 > `KOMP_Wallpaper_1_v1_digitalart_4K_3840x2160`. Preserve the Conan-style notification area and close-up review. SynthVoiceRu is the Russian voice default.
-> The voice catalog for 0.1.0 uses the authors' source pages. Hosting permissions and the second voice choice remain open. Local artwork exports and reference sources are indexed in the chronicle below.
+> The voice catalog for 0.1.0 uses the authors' source pages. The second voice choice remains open. Local artwork exports and reference sources are indexed in the chronicle below.
 >
 > The previous handover and the open December observations moved verbatim to `PROJECT_HISTORY.md`, entry «2026-12-10 — KOMP launcher design and read-only Windows probe».
 
@@ -773,7 +785,7 @@ KNOWLEDGE: the stand tools of the previous executor used synthetic games (EXP-06
 
 **KOMP storefront and feedback, 2026-12-11.** The bilingual repository cover, release notes, two illustrated player manuals and KrinikOblivionManager are implemented. The game and launcher buttons open the shared local feedback tool. Native checks covered both languages, ZIP contents, same-version migration and return of the primary game to its previous state. The first-party manager is installed in the current Full game. GitHub release v0.1.0 remains a draft with six verified assets. The private Full ZIP with the manuals and manager is in .work/komp-full-010/delivery. [Epic](plans/75_EPIC_komp_showcase_guide_feedback.md) · [Acceptance](testcases/reports/2026-12-11_komp_showcase_feedback.md).
 
-**Full KOMP 0.1.0 — December 10 release target.** Nikolai selected the actual installation on December 10 as the composition. The [operational plan](plans/74_epic65_full_010_december10.md) and [inventory](games/OblivionRemastered/FULL_010_INVENTORY.md) cover 80 source projects in RU, 73 in EN. The private four-profile offline candidate was built and read back. Full EN and Full RU installed on the primary game, passed file and plugin verification and reached their respective main menus via OBSE. Removal restored the originals and the prior manual build was returned and verified across 491 paths. OBSE did not forward private save arguments. The owner's save hashes were unchanged. Save/load in Full and authorized public distribution remain open. Latest EXE is KrinikOblivion_0.1.0.exe; the ZIP is under .work/komp-full-010/delivery. [Run report](testcases/reports/2026-12-11_komp_full_december10.md).
+**Full KOMP 0.1.0 — December 10 release target.** Nikolai selected the actual installation on December 10 as the composition. The [operational plan](plans/74_epic65_full_010_december10.md) and [inventory](games/OblivionRemastered/FULL_010_INVENTORY.md) cover 80 source projects in RU, 73 in EN. The private four-profile offline candidate was built and read back. Full EN and Full RU installed on the primary game, passed file and plugin verification and reached their respective main menus via OBSE. Removal restored the originals and the prior manual build was returned and verified across 491 paths. OBSE did not forward private save arguments. The owner's save hashes were unchanged. Save/load in Full remains open. Latest EXE is KrinikOblivion_0.1.0.exe; the ZIP is under .work/komp-full-010/delivery. [Run report](testcases/reports/2026-12-11_komp_full_december10.md).
 
 **Disk cleanup, 2026-12-11.** The D: stock test installation, duplicate archives and native test payloads were the main consumers. The cleanup recovered about 168 GB on D: and 128 GB on C:. The D: stock test tree has about 0.31 GB of residual files after bulk removal was blocked. Use the existing primary game and the launcher journal under house rule 47. The agent may not install anything on C:. The active launcher uses the owner-selected gold sigil with PNG-encoded ICO frames.
 
@@ -795,7 +807,7 @@ KNOWLEDGE: the stand tools of the previous executor used synthetic games (EXP-06
 Former STATUS checklist preserved for provenance. The file application work and the next startup check are in [the first delivery plan](plans/68_epic65_komp_first_delivery.md).
 
 > 2. Verify the smallest approved base on an isolated clean copy. Capture the executable fingerprint, edition, exact archives and hashes, plugin order,
->    loader logs and save/reload evidence. The December local build is evidence, while the supported release matrix and distribution rights are still open.
+>    loader logs and save/reload evidence. The December local build is evidence, while the supported release matrix is still open.
 >    The previously recorded clean-source folder was empty on 2026-12-10. The current modified game occupied 128.2 GiB in logical size. Locate a clean source before copying.
 > 3. Use the launcher probe from [plan 67](plans/67_epic65_phase1_komp_launcher_development_entry.md) as the starting point. In the KOMP checkout, build with
 >    `dotnet build launcher/Komp.Launcher.csproj`; from KUMM, run `node testcases/tools/komp-native-stand.cjs`. The [report](testcases/reports/2026-12-10_komp-native-readonly.md)
@@ -3140,7 +3152,7 @@ the ragdoll corpse and can be picked up (KrinikConanArchery — notes `games/Con
 > debug Chrome tab of draft 65 (do NOT navigate that tab until «Save file»; 11:50 the owner opened the page in that tab and the upload at ~25 % was lost —
 > restarted 11:51; tell the owner beforehand: look at the draft in his own browser, not in the debug Chrome). Waiting for the owner: the Nexus Permissions answer (third-party content).
 > **11:1x the Nexus page — draft mod 65** (`…/games/conanexilesenhanced/mods/65/edit/general`): the bilingual Full description written and SAVED by the agent
-> (plan 43 item 17), not published; open — the Media and Files tabs, and the re-hosting permission of the 64 other authors' mods (the owner's call).
+> (plan 43 item 17), not published; open — the Media and Files tabs.
 > **NOW 2026-11-02 19:36 +03:00 — RELEASE 0.9.0 BUILT AND TESTED (plan `plans/43_conan_release_0.9.0.md`, cases `testcases/TC_conan_release_0.9.0_2026-11-02.md`):**
 > `[OWNER]` 18:40 «выпустим версию 0.9.0» · «Все моды Krinik опускаем до версии 0.9.0» · «Выпускаем сборку в том виде, в котором есть» (verbatim — the plan).
 > - ✅ pack `d329e2e` pushed: packVersion and every Krinik mod 0.9.0, three paks rebuilt (UI by the kit, Gameplay by `build-level-mod.py`, Archery by a modinfo

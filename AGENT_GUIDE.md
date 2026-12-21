@@ -709,6 +709,13 @@ Updating the README — draw on the current README and the owner's other repo st
 storefront handwriting, not the agent's); updating the notes — draw on THIS project's previous
 notes (`gh release view <prev>`). Mixing these scopes is a defect, not a style choice.
 
+**KOMP release gate.** Before drafting or editing a release, list published releases and open the two
+most recent earlier pages for the same product on GitHub. Read their raw bodies and inspect the rendered
+headers. Compare pack with pack and launcher with launcher. Follow [house rule 42](HOUSE_RULES.md)
+and the [KOMP visual checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#github-release-style).
+Run the header check against the previous published release before publishing. Open the public page
+afterwards, click both language buttons and record the pages, screenshots and destinations checked.
+
 ### The form of an obligation — a command, a step, or a checkbox
 
 A weak model under load honours an obligation in proportion to how EXECUTABLE its form is. The owner's razor behind this rule lives in
