@@ -51,7 +51,7 @@ def run(folder,action,stop=-1):
                 proc.kill()
                 proc.wait(5)
 
-def exercise(profile,stop,conflict=False):
+def exercise(profile,stop,conflict=False,pressure=None):
     folder=root/f'{profile}_{stop}_{conflict}'
     game=folder/'game'
     bundle=folder/'bundle'
@@ -79,7 +79,8 @@ def exercise(profile,stop,conflict=False):
     if profile=='full':catalog.update(json.loads((repo/'pack/update-rules.json').read_bytes()))
     (bundle/'catalog.json').write_text(json.dumps(catalog),'utf8')
     run(folder,'install')
-    put(data+'A.esp',b'my first edit')
+    first=b'my first edit' if pressure is None else b'A'*(24<<20)
+    put(data+'A.esp',first)
     put(data+'B.esp',b'my second edit')
     (game/data/'C.esp').unlink()
     if profile=='full':
@@ -107,7 +108,11 @@ def exercise(profile,stop,conflict=False):
         blocked=snapshot()
         assert 'conflict refused' in run(folder,'conflict') and pending.is_file() and snapshot()==blocked
         put(data+'A.esp',latest[data+'A.esp'])
-    run(folder,'recover')
+    if pressure is None:
+        run(folder,'recover')
+    else:
+        with pressure():
+            run(folder,'recover')
     assert not pending.exists() and snapshot()==before
     run(folder,'recover')
     assert snapshot()==before
@@ -128,8 +133,8 @@ def exercise(profile,stop,conflict=False):
     assert snapshot()==restored
     backups=sorted(p.read_bytes() for p in (game/backup).rglob('*') if p.is_file())
     print('recovered',profile,'step',stop,'conflict',conflict,'backup files',len(backups),'bytes',sum(map(len,backups)),flush=True)
-    assert backups==[b'my first edit',b'my second edit'],backups
-    if profile=='full' and stop==1:
+    assert backups==sorted([first,b'my second edit']),list(map(len,backups))
+    if pressure is None and profile=='full' and stop==1:
         put(data+'A.esp',b'new first version')
         put(data+'B.esp',b'my second edit')
         output=run(folder,'repair').replace('\r','')
@@ -146,13 +151,14 @@ def exercise(profile,stop,conflict=False):
         run(folder,'clean')
         print('PASS one new edit, one reused edit, old versions intact',flush=True)
 
-with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
-    root=Path(tmp)
-    driver=root/'recover.exe'
-    sp.run([build['find_csc'](),'-nologo','-langversion:latest','-out:'+str(driver),
-            tools/'komp159_recovery.cs'],check=True,cwd=root)
-    print(app.name,sha(app.read_bytes()))
-    for profile,stop,conflict in [('full',1,False),('fixed',2,True),('full',0,False),('full',3,False),
-                                  ('full',4,False),('full',5,False),('fixed',4,False)]:
-        exercise(profile,stop,conflict)
-    print('PASS process interruption, rollback, conflict protection, retry and exact backup inventory')
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
+        root=Path(tmp)
+        driver=root/'recover.exe'
+        sp.run([build['find_csc'](),'-nologo','-langversion:latest','-out:'+str(driver),
+                tools/'komp159_recovery.cs'],check=True,cwd=root)
+        print(app.name,sha(app.read_bytes()))
+        for profile,stop,conflict in [('full',1,False),('fixed',2,True),('full',0,False),('full',3,False),
+                                      ('full',4,False),('full',5,False),('fixed',4,False)]:
+            exercise(profile,stop,conflict)
+        print('PASS process interruption, rollback, conflict protection, retry and exact backup inventory')

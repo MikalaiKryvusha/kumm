@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-21 · local review
 > **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Current candidate 9959fdd. No independent approval of the corrections.
+> **Status:** Current candidate 60fad99. No independent approval of the corrections.
 > **Outbound:** Local tickets only. Publication remains deferred.
 
 [OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
@@ -17,7 +17,7 @@
 
 [OWNER] 21 December 2026 14:02 Minsk · «У нас приоритет такой, чтобы люди могли обновиться со старых лаунчеров на новый, но главное — качество нового лаунчера. Поддержка легаси низким приоритетом, и она не должна код переусложнять и делать его спагетти.»
 
-1. **Current launcher quality.** Prioritize interrupted replacement, stale actions, integrity checks, performance and a single maintainable implementation. See [replacement](../bugs/222_replace.md), [stale choices](../bugs/221_stale.md) and [receipt integrity](../bugs/228_komp_prior_inventory.md).
+1. **Current launcher quality.** Prioritize interrupted replacement, stale actions, integrity checks, performance and a single maintainable implementation. See [replacement](../bugs/222_DONE_replace.md), [stale choices](../bugs/221_stale.md) and [receipt integrity](../bugs/228_komp_prior_inventory.md).
 2. **Required upgrade path.** [Existing launcher to current launcher](../ideas/oblivion/33_komp_launcher_legacy_matrix.md). Preserve Play and settings on failure and verify restart after retry.
 3. **Low priority.** Historical exports, manual old-client combinations and special handling of superseded formats. Keep compatibility decisions outside the main install and recovery flow. See the [scope decision](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md#priority-and-compatibility-boundary).
 
@@ -40,19 +40,17 @@ The original reviewer priorities describe release impact. KAIF severity in each 
 
 ## [Interrupted repair and build checks](../testcases/reports/2026-12-21_launcher245_recovery.md)
 
-Process-loss recovery, preflight and feedback drafts passed on the local candidate. Outstanding work remains in PARTIAL, including startup handoff, mixed-DPI and storage pressure.
+Process-loss recovery, preflight and feedback drafts passed on the local candidate. Outstanding work remains in PARTIAL, including mixed-DPI, stale actions and unavailable former receipts. [Capacity and self-update interruption tests](../testcases/reports/2026-12-21_launcher160_pressure.md) passed on the local fixtures.
 
 ## Defects
 
-### PARTIAL · 12
+### PARTIAL · 10
 
 
-- [211 · Rollback needs extra space to copy the displaced file](../bugs/211_komp_undo.md)
 - [215 · Repeated hashing scales with total installation size](../bugs/215_komp_reads.md)
 - [217 · Interactive test error reached the owner desktop](../bugs/217_komp_test_window.md)
 - [220 · Fixed 0.1.0 packaging rejects its own small files · low priority](../bugs/220_legacy.md)
 - [221 · A stale setup can replace a newer installed release](../bugs/221_stale.md)
-- [222 · Replacement interruption can leave the shortcut without an executable](../bugs/222_replace.md)
 - [225 · Dry controls can launch external processes](../bugs/225_dry.md)
 - [228 · Missing prior receipt row can leave obsolete files](../bugs/228_komp_prior_inventory.md)
 - [231 · Missing catalog error names the wrong file](../bugs/231_komp_catalog_message.md)
@@ -60,7 +58,11 @@ Process-loss recovery, preflight and feedback drafts passed on the local candida
 - [235 · Embedded guide is skipped before installation](../bugs/235_komp_offline_guide.md)
 - [236 · A cumulative offer can precede inventory validation](../bugs/236_komp_patch_offer.md)
 
-### DONE · 24
+### DONE · 27
+
+- [246 · Self-update with insufficient capacity](../bugs/246_DONE_launcher_capacity.md)
+- [211 · Rollback needs extra space to copy the displaced file](../bugs/211_DONE_komp_undo.md)
+- [222 · Replacement interruption can leave the shortcut without an executable](../bugs/222_DONE_replace.md)
 
 - [245 · Repeated repair duplicates player backups](../bugs/245_DONE_komp_repair_retry.md)
 - [234 · A release candidate can appear uninstalled in feedback](../bugs/234_DONE_komp_rc_feedback.md)

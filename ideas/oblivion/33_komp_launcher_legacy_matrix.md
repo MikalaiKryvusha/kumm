@@ -17,6 +17,6 @@ Keep archive reconstruction and the broader historical order matrix separate and
 
 ## Fit and boundaries
 
-[Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/222_replace.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
+[Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/222_DONE_replace.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
 
 [Operational plan and results](../../testcases/reports/2026-12-21_launcher159.md)
