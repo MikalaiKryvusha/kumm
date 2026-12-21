@@ -194,5 +194,11 @@
       "at": "2026-12-14T15:34:59+03:00",
       "where": "OblivionRemastered 89dfe7f (release scope in plans)"
     }
+  },
+  "interviews/interview_059_komp_version.md": {
+    "Q1": {
+      "at": "2026-12-21T16:00:41+03:00",
+      "where": "plans/69_EPIC_komp_launcher.md"
+    }
   }
 }

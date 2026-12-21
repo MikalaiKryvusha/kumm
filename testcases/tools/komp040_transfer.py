@@ -13,7 +13,9 @@ parser.add_argument('--edition',choices=['fixed','full'],default='fixed')
 parser.add_argument('--language',choices=['ru','en'],default='en')
 parser.add_argument('--cycle',action='store_true',help='cold Fixed EN, voice change, offline return, remove')
 parser.add_argument('--cumulative',type=Path,help='local cumulative replay directory for the candidate')
+parser.add_argument('--signed',action='store_true',help='Use a disposable copy of the original Bethesda executable')
 args=parser.parse_args()
+if args.signed and not args.cumulative:parser.error('--signed requires the current launcher')
 if args.cumulative and not args.candidate:parser.error('cumulative replay needs the full reference')
 if args.cycle and (not args.candidate or args.edition!='fixed' or args.language!='en'):
     parser.error('--cycle needs --candidate and Fixed EN')
@@ -113,6 +115,10 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
         shutil.copyfile((game/'.komp/originals' if orig else game)/rel,dst)
     for name in ['OblivionRemastered.exe','OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe',*oldcat['requiredFiles']]:
         copy(name)
+    if args.signed:
+        shipping=Path('OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe')
+        shutil.copyfile(game/'_original files'/shipping,target/shipping)
+        assert hashlib.sha256((target/shipping).read_bytes()).hexdigest()!=oldcat['executableSha256']
     for cat in [oldcat,json.loads((deliver.parent/manifest['root']/'catalog.json').read_bytes())]:
         profile,=[p for p in cat['profiles'] if p['id']==edition and p['language']==language]
         for k in profile['artifacts']:

@@ -26,7 +26,7 @@ static class LauncherChecks {
         var art=new {path=loader, source="payload/loader",size=body.Length,sha256=sha};
         var art2=new {path=Komp.Data+"/Sample.esp",source="payload/loader",size=body.Length,sha256=sha};
         var profile=new {id="full",language="ru",launch=loader,artifacts=new[]{"loader","sample"}};
-        Put(folder,"catalog.json",KompJson.Write(new {release=version,executableSha256=Komp.Hash(Path.Combine(game,Komp.Shipping)),artifacts=new {loader=art,sample=art2},profiles=new[]{profile}}));
+        Put(folder,"catalog.json",KompJson.Write(new {release=version,gameVersion="1.512.105.0",executableSha256=Komp.Hash(Path.Combine(game,Komp.Shipping)),artifacts=new {loader=art,sample=art2},profiles=new[]{profile}}));
         return KompPlanner.Load(folder);
     }
     static void Install(KompPlanner p,string root) {
@@ -83,7 +83,7 @@ static class LauncherChecks {
         string game=Game(Path.Combine(dir,"zip-game")), source=Path.Combine(dir,"zip-source"), stem="Krinik_Oblivion_Mod_Pack_0_4_0";
         string modern=Path.Combine(source,stem);
         Pack(modern,game,"0.4.0");
-        var rel=new Feed.Release { Number=ReleaseNumber.Parse("0.4.0"), Tag="v0.4.0" };
+        var rel=new Feed.Release { Number=ReleaseNumber.Parse("0.4.0"), Tag="v0.4.0", GameVersion="1.512.105.0", GameFingerprint=Komp.Hash(Path.Combine(game,Komp.Shipping)) };
         using(var stream=new MemoryStream()) {
             using(var zip=new System.IO.Compression.ZipArchive(stream,System.IO.Compression.ZipArchiveMode.Create,true)) {
                 foreach(string key in new[]{"catalog.json","payload/loader"}) {

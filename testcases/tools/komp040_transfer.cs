@@ -36,6 +36,7 @@ class LocalTransfer {
         }
         object feed=Run("Feed","Parse",File.ReadAllText("release.json"));
         object release=Member(feed,"Build");
+        var actual=Run("Games","ReadFingerprint",game);
         Func<object> prepare=()=>Run("BuildUpdate","Prepare",release,game,old,null);
         if(mode=="profile") {
             string action=args[8], voice=args[9], mapDir=Path.Combine(game,args[6]);
@@ -47,13 +48,13 @@ class LocalTransfer {
                 request.GetType().GetField("Language",Flags).SetValue(request,args[3]);
                 if(action!="oldclient")request.GetType().GetField("Voice",Flags).SetValue(request,voice);
             } else if(action=="paired") {
-                request=Run("BuildUpdate","PrepareChoice",null,Member(release,"GameFingerprint"),
+                request=Run("BuildUpdate","PrepareChoice",null,actual,
                             game,mapDir,mapDir,args[2],args[3],null,File.Exists(Path.Combine(game,".komp","installation.json")));
             } else {
                 var here=Path.Combine(root,"Krinik_previous");
                 var found=(string)Run("Launcher","InstalledMap",game,here);
                 Check(found==mapDir,"installed map resolved");
-                request=Run("BuildUpdate","PrepareChoice",action=="offline"?null:feed,Member(release,"GameFingerprint"),
+                request=Run("BuildUpdate","PrepareChoice",action=="offline"?null:feed,actual,
                             game,found,here,args[2],args[3],voice,true);
             }
             if (action=="verify")request.GetType().GetField("VerifyInstalled",Flags).SetValue(request,true);
@@ -82,7 +83,7 @@ class LocalTransfer {
             }
             string voice=mode=="voice"?"SynthVoiceRu":"original";
             Func<object> choice=()=>{
-                if(mode!="cold") return Run("BuildUpdate","PrepareChoice",mode=="offline"?null:feed,Member(release,"GameFingerprint"),game,folder,old,"fixed","en",voice,true);
+                if(mode!="cold") return Run("BuildUpdate","PrepareChoice",mode=="offline"?null:feed,actual,game,folder,old,"fixed","en",voice,true);
                 var u=Run("BuildUpdate","Prepare",release,game,root,null);
                 foreach(var field in new[]{"Target","Language","Voice"})
                     u.GetType().GetField(field,Flags).SetValue(u,field=="Target"?"fixed":field=="Language"?"en":voice);

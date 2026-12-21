@@ -479,6 +479,12 @@ static class FeedWindow {
             var plate=(UpdatePlate)Field(launcher,"plate");
             var play=(MetalButton)Field(launcher,"main");
             Check(plate.BuildButton.Visible && !plate.LauncherButton.Visible,"pack offered first");
+            File.AppendAllText(Komp.At(root,Komp.Shipping)," changed");
+            plate.BuildButton.PerformClick();
+            Wait();
+            var log=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"KrinikOblivionLauncher.log");
+            Check(plate.BuildButton.Visible && !form.Busy && !File.ReadAllText(log).Contains("dry: update v0.4.1"),
+                "a different executable invalidates the previous click even when the release tag is unchanged");
             plate.BuildButton.PerformClick();
             Wait();
             Check(!plate.BuildButton.Visible && plate.LauncherButton.Visible && !form.Busy,"new launcher blocks stale pack click");

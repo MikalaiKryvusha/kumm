@@ -20,6 +20,15 @@ $journal = Join-Path $folder '.komp/installation.json'
 $reporter = $tool.GetName().Version.ToString(3)
 [void][IO.Directory]::CreateDirectory((Split-Path $journal))
 try {
+    $log = [IO.Path]::Combine($folder,'launcher.log')
+    $fingerprint = 'ab' * 32
+    [IO.File]::WriteAllText($log, "game: C:\Users\private_note\game`r`nGame SHA256=$fingerprint version=1.512.105.0`r`n")
+    $probe = $collect.Invoke($null,[object[]]@($folder,$null,$log,$reporter))
+    $clean = $record.GetField('Files','Instance,NonPublic').GetValue($probe)['pack/launcher.log']
+    if ($clean.Contains('private_note') -or !$clean.Contains("Game SHA256=$fingerprint version=1.512.105.0")) {
+        throw 'The diagnostic lost its runtime identity or leaked a path'
+    }
+    "PASS game digest survives redaction and the private path is absent"
     foreach ($case in @('absent','0.4.1','0.5.0-RC1','0.5.0-RC.12','0.5.0-rc3','0.5.0-RC0','0.5.0-private_note')) {
         if ($case -ne 'absent') {
             $doc = @{version=$case;profile='full';language='ru';directory='private_note'} | ConvertTo-Json -Compress

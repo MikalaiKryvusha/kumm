@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-21 · local review
 > **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Current candidate 60fad99. No independent approval of the corrections.
+> **Status:** Current candidate d308b50. Independent review cleared issue 1 only. Full release review remains open.
 > **Outbound:** Local tickets only. Publication remains deferred.
 
 [OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
@@ -104,3 +104,11 @@ Related prior visual checks: [About dismissal](../bugs/208_komp_launcher_about_b
 - [36 · Bind every verification run to the executable and test inputs](../ideas/oblivion/36_komp_launcher_evidence.md) Partial evidence in the local report. Automatic per-run capture remains open.
 
 Related requests: [independent language selection](../ideas/oblivion/29_komp_launcher_languages.md) and [editable game folder](../ideas/oblivion/30_komp_edit_game_folder.md). No duplicate requests or external issues were created.
+
+## 21 December 2026 · Issue 1 and launcher 0.5.0
+
+[OWNER] «полное совпадение с нашим образцом - неправильно» · «нужно делать менее строгое правило» · «да, просто предупредить, если номер отличается одной строчкой в сводке, и все равно разрешать устанавливать сборку». See [decision 59](../interviews/interview_059_komp_version.md) and [defect](../bugs/247_komp_steam_detection.md).
+
+[OWNER] «не торопимся, а качественно планомерно работаем над лаунчером 0.5.0, скурпулезно тестируем и запускаем на него ревьюверов». Promised the reporter a fix today [in the issue](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/1#issuecomment-7912365549). Prioritize testing and independent review. No release authorization.
+
+[OWNER] «Лаунчер должен предупреждать, что игру нашел но она еще не до конца установлена и сборку ставить не рекомендуется пока что?» · «да, делаем». With an incomplete Steam installation show the reason, wait for completion and let the player retry without a restart. The other-version warning remains nonblocking. [Verified](../testcases/reports/2026-12-21_komp247.md).

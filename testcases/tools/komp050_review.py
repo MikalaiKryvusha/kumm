@@ -37,12 +37,12 @@ with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
                 def do_GET(self):
                     requests.append(self.path)
                     n=len(requests)
-                    fp=hashlib.sha256(b'stand').hexdigest()
-                    v='0.5.0' if n==1 else '0.5.1'
+                    fp=hashlib.sha256(b'stand' if n==1 else b'stand changed').hexdigest()
+                    v='0.5.0' if n<=2 else '0.5.1'
                     asset=dict(state='uploaded',size=100,digest='sha256:'+fp,name='Krinik_Oblivion_Mod_Pack_0_4_1.zip.001',browser_download_url=address+'/part.001')
                     file=dict(asset,name='KrinikOblivionLauncher_'+v+'.exe',browser_download_url=address+'/launcher.exe')
                     body=[dict(tag_name='v0.4.1',body='krinik-game: 1.512.105.0 sha256:'+fp,assets=[asset]),
-                          dict(tag_name='launcher-v'+v,assets=[] if n==3 else [file])]
+                          dict(tag_name='launcher-v'+v,assets=[] if n==4 else [file])]
                     self.send_response(200)
                     self.end_headers()
                     self.wfile.write(json.dumps(body).encode())
@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
                 threading.Thread(target=http.serve_forever,daemon=True).start()
                 try:
                     subprocess.run([exe,tmp,main],env=dict(env,KRINIK_LAUNCHER_FEED=address+'/releases'),cwd=tmp,timeout=45,check=True)
-                    assert requests==['/releases']*4,requests
+                    assert requests==['/releases']*5,requests
                 finally:http.shutdown()
             continue
         try:
