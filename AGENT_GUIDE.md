@@ -85,6 +85,17 @@ relies entirely on this document to get to work.
 
 ## Before every task — checklist
 
+**Use a plan and a checklist for every task.** Open the relevant standard, method and accepted example before starting. Reuse the existing plan. For a small change, add a few checkboxes to the working note. Review this list when the scope changes and before reporting results.
+
+- [ ] **Planning.** Record the goal, prior decisions, constraints, steps, examples and observable acceptance criteria.
+- [ ] **Development.** Follow the planned steps. Exercise the normal path, a boundary, a failure and retry. Check cost and adjacent behavior.
+- [ ] **Documentation.** Compare with the accepted example and actual behavior. Check names, links, language variants and the rendered result.
+- [ ] **Release.** Check the release standard, target, version, artifacts and approval. Verify the published result as a user and record evidence.
+
+Select the applicable items and add project-specific checks. Mark each completed item with a result or a link. Correct omissions and continue independent work. These checklists guide the agent. Do not turn them into automatic workflow blocks or new approval requests.
+
+For KOMP releases use the [release checklist and approved headers](researches/oblivion/KOMP_RELEASE_NOTES.md). [OWNER] 21 December 2026 16:49–16:50 Minsk · PROJECT_HISTORY.md, Plans and checklists. <!-- attribution-ok: verbatim in PROJECT_HISTORY.md under 2026-12-21 · Plans and checklists -->
+
 ```
 1. Read STATUS.md                 # current state: what's done, where we are, what's next
 2. Recall experience & own work    # grep EXPERIENCE.md by the task's tags — don't repeat known dead ends (skill: /experience);
@@ -899,7 +910,7 @@ of a MOMENT carries both, in the owner's local time:
 ## Push / GitHub authentication
 
 Use GitHub CLI (`gh`) by default for KUMM and its build repositories. Choose the GitHub connector when it makes the operation easier or faster. Use Git for repository transport and inspect rendered pages in the browser.
-[OWNER] 21 December 2026 16:32–16:33 Minsk · PROJECT_HISTORY.md, GitHub CLI.
+[OWNER] 21 December 2026 16:32–16:33 Minsk · PROJECT_HISTORY.md, GitHub CLI. <!-- attribution-ok: verbatim in PROJECT_HISTORY.md under 2026-12-21 · GitHub CLI -->
 
 Record the recipe — how pushing and forge operations are authenticated here (e.g. `gh auth setup-git`)
 and the recovery when a push fails (non-fast-forward → `git pull --rebase` → retry) — as a row of the

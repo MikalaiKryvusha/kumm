@@ -1,5 +1,11 @@
 # KAIF in KUMM — the framework deployed here
 
+## Plans and checklists in KUMM
+
+Follow [the task checklist](AGENT_GUIDE.md#before-every-task--checklist) for planning, development, documentation and releases. Reuse an existing plan and keep its evidence current. The [KOMP release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) includes a ready-to-copy example. These are working instructions for the agent, with no automatic workflow block.
+
+Changes to the local KAIF deployment stay inside KUMM. For a framework gap, document a local remedy, search for duplicates and deliver the proposal through the KAIF report route. The origin checkout and other projects are outside this scope. [Local request](bugs/KAIF/46_local_stage_checklists.md) · [upstream issue 244](https://github.com/MikalaiKryvusha/KAIF/issues/244).
+
 > **What this document is.** A high-level description of **the KAIF framework as deployed and used in this
 > project** — the project's "technologies and frameworks" page, where KAIF is now one of the technologies.
 > The agent writes it **after a successful KAIF injection** (the self-extracting core is deleted as soon as this

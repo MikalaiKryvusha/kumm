@@ -2,8 +2,8 @@
 
 > **Created:** 2026-12-21 · local review
 > **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
-> **Status:** Local 0.5.0 candidate 663b228. [Independent review and final checks](../testcases/reports/2026-12-21_launcher050_release.md). No publication.
-> **Outbound:** Local tickets only. Publication remains deferred.
+> **Status:** Launcher 0.5.0 published at af790c8, main documentation updated at 348dad6. [Independent review and final checks](../testcases/reports/2026-12-21_launcher050_release.md). [Published release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.0).
+> **Outbound:** Local tickets only. Release 0.5.0 is live.
 
 [OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
 
@@ -124,3 +124,14 @@ Related requests: [independent language selection](../ideas/oblivion/29_komp_lau
 ## Defender only
 
 [OWNER] 21 December 2026 16:36 Minsk · «нет, не укажешь» · «перестаем проверять через вирустотал» · «только отчеты защитника виндовс делаем и их ведем». This supersedes the earlier external scanning instructions for KOMP. Keep only the local Defender report per released launcher. No external scans or new reports from other services. Do not rewrite previously published releases.
+## 21 December 2026 · launcher 0.5.0 publication and local installation
+
+- [x] Publish the tested EXE, keep pack 0.4.1 latest, compare the public download with the local Defender report.
+- [x] Correct the language row and open both versioned pages. Keep the approved binary and tag unchanged.
+- [x] Reply with the public URL and ask for feedback. Verify issue 1 closed as completed.
+- [x] Remove both 0.3.0 releases without deleting the Git tags. Check surviving releases.
+- [x] Verify the active game receipt, install the downloaded binary and update the Krinik shortcut. Leave the vanilla shortcut alone.
+- [x] Open the actual shortcut, verify the version, selected game and Play state and compare the receipt after launch.
+- [x] Record planning, development, documentation and release checklists with examples. No new workflow blocks.
+
+[Published evidence](../testcases/reports/2026-12-21_launcher050_release.md#published-release-and-owner-installation) · [Local method](../KAIF_FRAMEWORK.md#plans-and-checklists-in-kumm) · [Upstream proposal](https://github.com/MikalaiKryvusha/KAIF/issues/244).

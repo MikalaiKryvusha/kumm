@@ -1,6 +1,6 @@
 # Bug 247 · Steam game appears unknown in Launcher 0.4.1
 
-**Status:** FIXED locally in launcher 0.5.0 d308b50. [Results](../testcases/reports/2026-12-21_komp247.md). Release and reporter confirmation pending.
+**Status:** FIXED locally in launcher 0.5.0 d308b50. [Results](../testcases/reports/2026-12-21_komp247.md). Published in [launcher 0.5.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.0). [Feedback requested](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/1#issuecomment-7914113542). Issue closed as completed. Reporter confirmation pending.
 **Build:** Launcher 0.4.0 → 0.4.1, game 1.512.105.0 (237883)
 **Environment:** Steam, Windows, player report on 21 December 2026
 **Evidence:** [Issue 1](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/1). Private files .work/komp_issue_1/feedback.zip, screen0.png and screen1.png
