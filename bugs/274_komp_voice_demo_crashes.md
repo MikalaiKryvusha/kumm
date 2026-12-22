@@ -39,16 +39,21 @@ The rebuilt animations were checked by size, by header and by reading the contai
 - **The crash is gone in this run.** At 23:45:45 he left the editor into the cell, the game was alive minutes later. In `king_owner1` it had ended two seconds after that point.
 - **Measured,** `.work/ssr_marks/lengths.py`: in 295 of 345 files the last key lies more than 0.1 s behind the end of the sequence, median 1.43 s. The movement for the whole Russian line is in the file, the length of the sequence is still the English one, so the engine stops early.
 - The start of our files equals the game's except for three numbers, the length is not among them. It stands as f32 behind the u32 30 of the frame rate, 13.33 in 0003333d_1. In 35 files that mark does not find it.
-- **Hypothesis:** the author changes the length, and that is why his check sum never matched.
+- **Cause, measured by the coordinator on 22 December 23:52.** Our own reading of the format was wrong. The u32 behind the seconds of an `.ofp` entry is the length of the RUSSIAN sound in milliseconds: 11925 in 0003333d_1, and the sound of that line lasts 11.93 s. We had taken it for the size of the raw data and written it over that field. The seconds in front of it are the length of the ENGLISH animation, and we wrote them back unchanged. [OWNER] 23:48 «Что-то словно ограничивает длительность анимации», 23:49 «Может оригинальные англискикие таймфреймы?» He was right.
+- **Numbers over 496 rows of voice and line,** `.work/lip_len/lengths.py`, ten per cent steps: the mouth keys end 0.02 to 0.05 s before the Russian sound in every line. The length of the sequence was 2.8 s too short to 0.55 s too long.
+- **The old voice archive is not the limit,** checked because Nikolai asked at 23:48 whether something conflicts: its mp3 files are 0.07 to 0.09 s longer than the Russian sound in all 340 lines that have one.
+- **Repair.** `ofp.py`: the length is the Russian sound, rounded up to a frame. The upper face comes from the English animation and is stretched to the new length, the slopes of its keys become flatter by the same quotient. The size of the raw data stays the game's. A mouth key behind the end of the sequence stops the build. `lips_check.py` got `ends`, `scene_lips.py` calls it for every file.
+- **Result without the game,** `.work/voice_lipsync/lips_ru`: 345 of 345 readable, the length 0.00 to 0.03 s behind the end of the sound. The same measurement on the container of before shows the defect.
+- The author's check sum still does not match in 288 variants of the arithmetic, `.work/lip_len/match.py`. Our curves are all cubic, the game mixes three codecs, so equal bytes are not to be expected.
 
 ## Next steps
 
-- [ ] **Next: the length of the sequence** goes to the last key, with the number of frames and keys if they stand beside it. `lips_check.py` gets the condition, it has to refuse 295 files of the present pack first. Then compare the check sum of the author.
-- [ ] An own run through the cell to the end of the scene, then Nikolai.
+- [x] The length of the sequence, above.
+- [ ] Nikolai looks at the scene with it, run `king_ru1`, started at 23:55 on his word of 23:50 «Чини, пожалуйста, и еще раз потестируем». Picture and sound are recorded.
 - [ ] Open a rebuilt animation offline with a reader that parses AnimSequence (UAssetAPI or CUE4Parse) next to the game's own. The red case is 0003333d_1, a file with 782 names. The first generic faces have about 200.
 - [ ] The way proposed by the seat SSR, who read the third record independently and named the same file: turn every lip asset back with `retoc to-legacy` and open it with UAssetGUI. All 345, not one: a neighbour can spoil memory without a message.
 - [x] Suspects, the first one was it: the place where `ofp.py` writes the raw size (`place_raw`), the closing block of 12 bytes instead of 8 in some files, curves that are not cubic.
-- [ ] The author's check sum is the real proof: BLAKE3 of the finished file, first 20 bytes, algorithm confirmed on the game's own container. No lip file goes into the game before one matches.
+- [ ] The author's check sum, BLAKE3 of the finished file, first 20 bytes, algorithm confirmed on the game's own container, would prove equality with his files. Since run `king_fix1` it is no condition any more: the engine reads our files.
 - [ ] `king.py` waits for «Character editor ready» in UE4SS.log before it touches the editor.
 - [x] The first crash, read from the executable by the seat SSR (fb0b67), 22 December 23:35: the queue of messages from the old core to Unreal (+4590da0) called the handler +472c3b0 with an empty `VPairingEntry`, and +d890e0 reads field 8 of it. The message is `Hide_Dialogue_Subtitle`. So at the close of the talk the speaker had no pair any more. One of two places that queue this handler was read, 0x6761b80, the other, 0x6761842, was not. That the remote's commands took the pair away is likely and not proven.
 - [ ] For later talks: begin them by the hero's own interaction, not by startconversation, and close them while the person is near and loaded.

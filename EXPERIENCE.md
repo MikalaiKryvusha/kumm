@@ -108,6 +108,16 @@ class: checked-by-own-writer
 **Trigger:** a file for the game built without the game's own tools.
 none-cheap: which fields should differ is known only for the format at hand.
 
+### EXP-0750 · 2026-12-22 · ❌→✅ · #oblivion #reverse #format #voices #owner-eye
+class: field-named-by-guess
+mechanized: `scene_lips.py` compares the length of every built animation with the length of its sound, `ofp.py` refuses a mouth key behind the end
+**Context:** A foreign file format was read from its data. One number per entry got the name «size of the raw data» because its size looked right.
+**Tried / did:** The files were built, checked for structure and shown. The mouth closed before the end of the line. Nikolai named the cause while he watched: the English time frames.
+**Result:** The number was the length of the Russian sound in milliseconds, 11925 for a sound of 11.93 s. One table of four lengths per line, sound, animation, last mouth key and old archive, decided it in ten minutes.
+**Lesson:** A field of an unknown format has a name only after it was compared with an independent quantity of the same object. Lay every number beside the lengths, counts and sizes of its neighbours before writing it anywhere. A check of the structure does not see a wrong meaning.
+**Repro:** [bug 274](bugs/274_komp_voice_demo_crashes.md), `.work/lip_len/lengths.py`.
+**Trigger:** «probably the size of», a number that is written back into a file by a guessed meaning.
+
 ### EXP-0744 · 2026-12-22 · ✅ · #oblivion #ue4ss #hook #native #reverse
 class: hook-sees-reflection-only
 **Context:** The mod had to follow every change between first and third person. The plan named the hook on `SwitchPOV`, and KrinikStatus has used it for days.
