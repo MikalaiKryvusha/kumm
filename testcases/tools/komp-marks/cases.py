@@ -8,6 +8,7 @@
   wear <form> ...   put items on, `off <form>` takes one off, `drop <form>` throws it away
   pair <label>      two 4K frames of the held block, the layer on and off, the marks stay
   layer on|off      the switch of the diagnostic plugin
+  third <label>     the whole visible hero marked by the remote in the third person, a pair of frames, marks off
   cost              time of one pass over the hero, measured in the remote
   outline           the stencil values of the item outline
   log               lines of the module since the start
@@ -78,6 +79,18 @@ STRANGERS = HERO + r"""
   end end
  end
  return ("models=%d strangers=%d\n"):format(seen,#rows)..table.concat(rows,"\n")
+"""
+# An experiment for the third person. The module itself does not mark there.
+WHOLE = HERO + r"""
+ local n=0
+ for _,a in ipairs(actors) do if valid(a) then
+  for _,e in ipairs(a:K2_GetComponentsByClass(class)) do local c=e:get()
+   if valid(c) and c.bRenderInMainPass and (arg=="off" or c:IsVisible()) and not under(c) then
+    c:SetCustomDepthStencilValue(arg=="on" and 243 or 0) c:SetRenderCustomDepth(arg=="on") n=n+1
+   end
+  end
+ end end
+ return ("pov=%d %s %d"):format(pc.POV,arg,n)
 """
 EFFECT = r"""
  local h=controller():K2_GetPawn() local top=h.HighestPriorityStatusEffect local b=h.StatusEffectComponent
@@ -190,6 +203,14 @@ class Marks(Live):
             assert "turned" in scene.send("bowangle", VIEW)
             time.sleep(1)
             self.hold("block", lambda name=name: self.frame(f"{label}_{name}"))
+
+    def third(self, label="third"):
+        self.view("third")
+        self.say(self.ask(WHOLE, "on"))
+        try:
+            self.pair(label)
+        finally:
+            self.say(self.ask(WHOLE, "off"))
 
     def log(self):
         text = scene.channel.log.read_text("utf-8", "replace")

@@ -38,4 +38,5 @@ One command: `python -X utf8 testcases/tools/komp-marks/run.py go <run> <Scripts
 | G10 (H9) | An archer with a bow and the dropped bow on the shore | Their reflections stay, frames with the layer on and off | not run, by hand in the open game |
 | G11 | Portrait in the inventory | Unchanged by eye | not run, by hand |
 | G12 | Death and a loaded save | The new hero is marked | not run, by hand |
+| G14 third person | The whole visible hero marked by the remote, the shore behind him, then shallow water in front of him. Layer on and off | The far shore stays in the water beside him, his own reflection in front of him stays | not run |
 | G13 cost | One pass over the hero, cost lines of the module | Reported. The view and the gear are single actions, not a frame of the game | not run |
