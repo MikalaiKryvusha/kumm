@@ -23,12 +23,20 @@ RUNS = WORK / "runs"
 WHO = "kumm-voices"
 SOUND = WORK / "bin/game_sound.exe"
 PAKS = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Content/Paks")
+REPAK = "D:/work/ai_sandbox/_tools/repak/repak.exe"
 # Base forms of Oblivion.esm. The first four have the second voice in 0.4.2, the last two are controls that never had it back.
 PEOPLE = {
     "jailor": ("0018D1F4", "imperial_m"),        # ICPrisonJailorNight
     "forester": ("0006B592", "imperial_m"),      # ImperialLegionForester4
     "apprentice": ("0006A833", ""),              # MGMageApprentice
     "maiq": ("000C47EC", "khajiit_m"),           # M'aiq, voice given by the Unofficial Patch
+    # For the voices of GarikGrea in 0.4.3, testcases/TC_komp043.md, V4 to V7: one of each kind.
+    "beggar": ("0001C458", "imperial_f"),        # BeggarICMarketSimplicia
+    "argonian": ("0003563B", "argonian_m"),      # Amusei, his faces have a track and a short end
+    "khajiit": ("00030148", "khajiit_m"),        # JGhasta
+    "orc": ("00023E38", "orc_m"),                # GogrongroBolmog
+    "dunmer": ("00028E73", "dark_elf_f"),        # FalanuHlaalu
+    "saint": ("00041712", "golden_saint_m"),     # SEGoldenSaintMaleMelee
 }
 FREEZE = """
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
@@ -138,8 +146,18 @@ def likeness(record, sound):
     return float(score.max()), float(score.argmax() / 8000)
 
 
-def heard(run, ours=PAKS / "OblivionRemastered-Windows_P.pak"):
-    folder = RUNS / run
+def sources():
+    """{language: {number of a sound: pak}}. "ru" are the voices of SynthVoiceRu, "new" those of GarikGrea, whichever is installed."""
+    found = {}
+    for language, paks in (("ru", [PAKS / "OblivionRemastered-Windows_P.pak"]), ("new", sorted((PAKS / "~mods").glob("*Voices*_P.pak")))):
+        for pak in filter(Path.is_file, paks):
+            rows = subprocess.run([REPAK, "list", str(pak)], capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines()
+            found.setdefault(language, {}).update((row.rsplit("/", 1)[1][:-4], pak) for row in rows if row.endswith(".wem"))
+    return found
+
+
+def heard(run):
+    folder, held = RUNS / run, sources()
     cache = WORK / "sounds"
     cache.mkdir(exist_ok=True)
     russian = texts()
@@ -153,10 +171,10 @@ def heard(run, ours=PAKS / "OblivionRemastered-Windows_P.pak"):
     def wav(number, language):
         target = cache / f"{number}_{language}.wav"
         if not target.exists():
-            pak = ours if language == "ru" else PAKS / "OblivionRemastered-Windows.pak"
+            pak = PAKS / "OblivionRemastered-Windows.pak" if language == "en" else held[language][number]
             wem = target.with_suffix(".wem")
             with wem.open("wb") as f:
-                subprocess.run(["D:/work/ai_sandbox/_tools/repak/repak.exe", "get", str(pak), f"OblivionRemastered/Content/WwiseAudio/Media/English(US)/{number}.wem"],
+                subprocess.run([REPAK, "get", str(pak), f"OblivionRemastered/Content/WwiseAudio/Media/English(US)/{number}.wem"],
                                stdout=f, check=True)
             subprocess.run(["D:/work/ai_sandbox/_tools/vgmstream/app/vgmstream-cli.exe", "-o", str(target), str(wem)], check=True, capture_output=True)
             os.unlink(wem)
@@ -172,8 +190,8 @@ def heard(run, ours=PAKS / "OblivionRemastered-Windows_P.pak"):
         rows = {}
         track = samples(record)
         for line, key in found:
-            for name, state, number in lines.get(key, []):
-                for language in ("en", "ru") if state == "ru" else ("en",):
+            for name, _, number in lines.get(key, []):
+                for language in ["en"] + [kind for kind in held if number in held[kind]]:
                     if (number, language) not in rows:
                         rows[(number, language)] = (*likeness(track, wav(number, language)), name, line)
         best = sorted(rows.items(), key=lambda item: -item[1][0])[:3]
