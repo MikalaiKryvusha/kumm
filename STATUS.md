@@ -1,10 +1,16 @@
 # KUMM — Current Status
 
-## 22 December 2026 · 14:59 Minsk · crash on load, public issue 4 · fixed locally
+## 22 December 2026 · handover · build pack 0.4.2
 
-- [ ] [Bug 205](bugs/205_komp_load_1509.md) · Saves of a hero with a Russian name crashed on load. Fixed by the native half of KrinikOblivionRussianNames, [five save paths passed in the game](testcases/reports/2026-12-22_komp_names205.md). Open cases 7 and 8.
-- [ ] The development Full RU now holds 678 files, recipe d88877e75c2e95dec7213f93f72e66489cc0ac13a25c5df7f28737fcdacdfdd6. It supersedes 677 and 1121be3e below. The pack step is `names.add` in OblivionRemastered `tools/pack050/names.py`. Raise the mod's version when cutting a release.
-- [ ] **Next: [epic 169, release 0.4.2](../OblivionRemastered/plans/169_EPIC_komp042.md).** Contents chosen by the owner on 22 December 15:20–15:21: the load crash, the frame rate after loading, sprint without FOV change, Russian class name, Chameleon 0.9.0. Start with [phase 1](../OblivionRemastered/plans/170_epic169_1_candidate.md). Publication needs his separate word. The reply to the player in issue 4 is still not approved, it asks whether the hero's name is Russian.
+- [ ] **Start here.** [Epic 169](../OblivionRemastered/plans/169_EPIC_komp042.md), then [phase 1, the candidate](../OblivionRemastered/plans/170_epic169_1_candidate.md). Five changes chosen by the owner on 22 December 15:20–15:21: the load crash, the frame rate after loading, sprint without FOV change, Russian class name, Chameleon 0.9.0. Work in `.work/komp042`, branch 0.4.2 of the private tree exists, the public one is created in step 1. Input is the published catalogue 28d6d47ad1a9 in `.work/komp041/_work/full05`. Do not copy files from the installed game, it holds more than 0.4.2.
+- [ ] First action of phase 1: read and commit two inherited uncommitted changes in OblivionRemastered/github, branch 0.5.0: `mods/KrinikOblivionRussianNames/main.lua` (class names) and `mods/KrinikOblivionTweaks/Scripts/main.lua` (sprint). The candidate needs both.
+- [ ] Waiting for the owner: the reply in issue 4 ([draft](bugs/205_komp_load_1509.md)), the two translations ([sheet](../OblivionRemastered/researches/KrinikOblivionRussianLocalisation/SkillDescriptions.md)), poison without a window and the graphics sliders. Publication of 0.4.2 needs his separate word.
+- [ ] [Bug 205](bugs/205_komp_load_1509.md) is fixed and [verified in the game](testcases/reports/2026-12-22_komp_names205.md). Open cases: an autosave written with the plugin after a restart, and Full EN. They are in phase 2.
+- [ ] Development Full RU: 678 receipt files, recipe d88877e75c2e, verified at 15:29. It supersedes 677 and 1121be3e below. The SSR session may add KrinikOblivionSSRFix.dll beside them.
+- [ ] A second session works on SSR in the same tree. Agree on the game through SendMessage and the machine lock. The guarded run scripts `.work/issue4/run.ps1` and `enter.py` need Windows PowerShell 5.1 and the lock taken as kumm-crash. Loading a chosen save from the menu is described in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md).
+- [ ] [Virtual gamepad for the remote](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · the owner's request, ViGEmBus runs on this machine, no client yet. That plan, MASTER_PLAN.md and HOUSE_RULES_REFERENCE.md carry new lines of this chat inside uncommitted edits of earlier sessions.
+
+KNOWLEDGE: how a loaded save is matched to the save list and why a Russian name broke it, in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) and the engine notebook. EXP-0725, with EXP-0702 corrected. Typed names travel as Latin keys. The skill texts of bug 254 come from the 2006 game.
 
 ## 22 December 2026 · handover · SSR is next
 

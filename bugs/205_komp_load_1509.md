@@ -53,6 +53,14 @@ KOTNInfinitum is not involved and is not changed.
 
 Load the quicksave (F9). Autosaves and named saves of a hero with a Russian name are intact and load again with the fix.
 
+## Draft of the reply in issue 4 · not approved, not published
+
+> Спасибо за журналы и снимки экрана! Похоже, нашли причину. Игра вылетает при загрузке автосохранения или обычного сохранения, если имя героя написано русскими буквами.
+>
+> Напишите, пожалуйста, имя вашего героя написано по-русски?
+>
+> Если имя русское, исправление у нас уже готово и проверено в игре. Оно войдёт в следующее обновление сборки. До обновления загружайте быстрое сохранение, оно открывается без вылета. Автосохранения удалять не нужно, после обновления они вновь загрузятся.
+
 ## Links
 
 [Custom class names in Cyrillic](253_komp_class_name.md) · [EXP-0725](../EXPERIENCE.md#entries)
