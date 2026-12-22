@@ -109,6 +109,17 @@ class: second-copy-where-an-order-change-is-enough
 **Not for:** Data the engine never computes in this frame.
 mechanized: KrinikOblivionSSRFix/fixture.cpp
 
+### EXP-0727 · 2026-12-22 · ❌→✅ · #oblivion #chameleon #materials #trace #measurement
+class: cause-guessed-from-the-code-nearby
+**Context:** The hero almost vanished for half a second at the first Chameleon cast. The materials and the overlay were right in every frame.
+**Tried / did:** Cancelled the native dissolve steps, and a repeated cast looked clean. The first cast was still wrong. Named custom depth, then bDoDither from the same function of the game, and refuted both with a picture of on against off. Then traced every drawing property of every mesh frame by frame.
+**Result:** DitherScale jumped to 1.25 on all 17 meshes 0.1 s before the effect started. One line fixed it.
+**Lesson:** When the obvious state is right and the picture is wrong, log all drawing properties and look for the one that changes at the jump, before naming a cause. Repeat the exact condition of the complaint: the first cast after a start differs from the second.
+**Repro:** `.work/komp042/_work/game/props.lua` through `trace.py`, notebook entry of 22 December 16:06.
+**Trigger:** A visual fault with correct materials.
+**Not for:** Faults that a single property read already shows.
+mechanized: none
+
 ### EXP-0726 · 2026-12-22 · ❌→✅ · #komp #d3d12 #ue5 #ssr #stand
 class: stand-kinder-than-the-game
 **Context:** The water fix passed 16 exact stand cases and changed nothing in the game.
