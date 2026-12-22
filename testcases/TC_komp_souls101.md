@@ -13,15 +13,15 @@
 | # | Case | Expected | Status |
 |---|---|---|---|
 | A1 smoke | Start with the plugin, load the hero | The plugin's own log says «on», the game is alive after 30 s | pass, [run s1a](reports/2026-12-22_komp_souls101_game1.md) |
-| A2 smoke | One empty grand gem, a petty soul, then a common soul | One gem, 150 then 950. No second gem is filled | first half pass, 0 to 150 |
-| A3 smoke | Save, leave the game, start it again, load, one more petty soul | The log pours from the kept charge, 1100 to 1250. **If not, stop: the design falls** | |
+| A2 smoke | One empty grand gem, a petty soul, then a common soul | One gem, 150 then 950. No second gem is filled | pass, [game 2](reports/2026-12-22_komp_souls101_game2.md) |
+| A3 smoke | Save, leave the game, start it again, load, one more petty soul | The log pours from the kept charge, 1100 to 1250. **If not, stop: the design falls** | pass, 1100 to 1250 after the restart, [game 2](reports/2026-12-22_komp_souls101_game2.md) |
 | A4 control | The same two souls without the plugin | Two gems or the message that no gem is large enough, as in the stock game | |
 
 ## Pouring
 
 | # | Case | Expected | Status |
 |---|---|---|---|
-| B1 | Grand gem at 1250, two grand gems from the shop with a petty soul (000382DB), a greater soul 1200 | 1600 and 1000, the second shop gem keeps 150 | |
+| B1 | Grand gem at 1250, two grand gems from the shop with a petty soul (000382DB), a greater soul 1200 | 1600 and 1000, the second shop gem keeps 150 | 1600 and 1000 seen in [game 2](reports/2026-12-22_komp_souls101_game2.md), the second shop gem was not read |
 | B2 | Three empty petty gems only, a grand soul | Three gems at 150, the rest is lost, no message | |
 | B3 | No gem at all, any soul | The message of the game, once | |
 | B4 | A person with a black and an empty grand gem | Only the black gem is filled | |

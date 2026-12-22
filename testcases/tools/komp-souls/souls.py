@@ -4,6 +4,7 @@
   souls.py start <run> <folder with the DLL> [saves]   the plugin in, the game through Play, 32 s in the world
   souls.py trap <run> <creature form>         place it, trap its soul with a spell, kill it with a second one
   souls.py line <run>                         lines of the plugin's log since the last call
+  souls.py control <run folder>               A4 in a running game without the plugin, a full path takes the run of another runner
   souls.py stop <run>                         quit, wait until the saves are back, the plugin and its log out
 
 A soul is caught the way a player does it: Soul Trap, then a killing spell, both through the game's own input. The hero is
@@ -13,6 +14,7 @@ script ends and the game stays open for a look: go on with trap, line and stop, 
 import hashlib
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import time
 
@@ -207,22 +209,40 @@ def second(run):
     s.expect(RAT, "0382DB 1000>1150")
 
 
+def control(run):
+    """A4: the same two souls in a game that runs without the plugin. There is no log then, the recording is the evidence."""
+    if DLL.exists():
+        raise SystemExit("the plugin is in")
+    s = Souls(run)
+    s.dress()
+    s.console(f"player.additem {GRAND} 1")
+    film = s.film()
+    for base in (RAT, SCAMP):
+        s.trap(base)
+    film.wait(70)
+
+
 def go(run, dll):
+    """Every step is a process of its own: the remote refuses a second game in the process that spoke to the first one."""
+    def step(*args):
+        subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve()), *map(str, args)], check=True)
+
+    a, b = run + "a", run + "b"
     with session.with_lock(WHO, "souls in gems, two short runs", 25):
-        start(run + "a", dll)
-        first(run + "a")
-        stop(run + "a")
+        step("start", a, dll)
+        step("first", a)
+        step("stop", a)
         # Everything the first game wrote, its list of saves too, so that Continue finds the quicksave.
-        start(run + "b", dll, RUNS / (run + "a") / "after/SaveGames")
-        second(run + "b")
-        stop(run + "b")
+        step("start", b, dll, RUNS / a / "after/SaveGames")
+        step("second", b)
+        step("stop", b)
     say("DONE")
 
 
 if __name__ == "__main__":
     action, *rest = sys.argv[1:] or ["help"]
-    if action in ("go", "start", "stop", "first", "second"):
-        dict(go=go, start=start, stop=stop, first=first, second=second)[action](*rest)
+    if action in ("go", "start", "stop", "first", "second", "control"):
+        dict(go=go, start=start, stop=stop, first=first, second=second, control=control)[action](*rest)
     elif action in ("trap", "line") and rest:
         getattr(Souls(rest[0]), action)(*rest[1:])
     else:

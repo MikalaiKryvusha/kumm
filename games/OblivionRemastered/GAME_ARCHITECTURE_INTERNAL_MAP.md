@@ -42,6 +42,8 @@ MagicLoader 2 can launch through OBSE64 when it is installed. It is the chosen m
 - MagicLoader can also generate string-table paks for mods that depend on its json format. The full translation pak and generated string-table paks may overlap; runtime language selection and visible text are the deciding checks.
 - SynthVoiceRu's currently published archive is a 1C voice port. The installation guide says to preserve the original voice BSAs and places All Original Voices before that archive.
 - Shimon Mood is staged as a comparison package. Its assets are not installed with SynthVoiceRu because both are alternate replacements.
+- **How a spoken line is built** (read from the containers of 1.512.105.0 on 22 December 2026, no game run). The name of a line is `<voice>_<quest>_<topic>_<form id>_<reply number>`. The event `WwiseAudio/Event/English(US)/Play_<line>.bnk` plays one streamed file `WwiseAudio/Media/English(US)/<number>.wem`, both lie in `OblivionRemastered-Windows.pak`. The face moves by an animation of its own, `Art/Animation/Humanoid/Facial/<Generic/race/sex or person>/A_<line>.uasset` in the `.utoc` container, 108 347 of them. The text is `LOC_RT_<topic>_<form id>_<plugin>_RESP<n>` in Game.locres.
+- **Who speaks with a second voice.** The faction `AltVoiceFaction`, form 000802 of AltarESPMain.esp, gives a person the `altvoice` lines. 946 people have it in the game. AllOriginalVoices.esp removes it from 928, our Bashed Patch returns it to 237 of them, [bug 273](../../bugs/273_komp_ru_alt_voice.md). SynthVoiceRu has no Russian sound for any `altvoice` or `beggar` line. That the faction selects the voice follows from what AllOriginalVoices changes, it was not heard in the game yet.
 
 ## 4. Version and verification boundary
 
@@ -121,11 +123,11 @@ A cast spawns UE blueprints `Art/FX/magic/<School>/BPCI_Spell_<Effect>_{Casting,
 
 `VAltarSaveSystem` keeps a table FString → save details (`+0xC8` → map at `+0x58`, stride 0xD0), filled from `saves_meta.sav` and the files. Names: `quicksave`, `autosave N - <hero> (<id>)`, `Save N, Playing Time … - <hero> - <place>, Level N`. The core receives a name in UTF-8. After a load it posts `Notify_Oblivion_Load_Completed` to the game thread, `exe+0x4768BF0` converts the name back byte by byte and `exe+0x48C4C80` reads the missing entry when the hero's name is not Latin. [Bug 205](../../bugs/205_komp_load_1509.md) holds the evidence and the fix. After the hero's death the game opens the load menu (`WBP_ModernMenu_SaveLoad_C`), it loads nothing by itself. Typed names cross the boundary as Latin keys (`UI_UserInputText_…`), the letters stay in Unreal.
 
-### Soul gems (22 December 2026, Steam 1.512.105.0, read in the executable, the capture seen in the game once)
+### Soul gems (22 December 2026, Steam 1.512.105.0, read in the executable, capture and save seen in the game)
 
 - The charge of the five sizes is 150 · 300 · 800 · 1200 · 1600 (`iSoulLevelValue…`, Oblivion.esm, nothing in Full changes it). The enchantment limits are other settings, `fEnchant…Limit`, 60 · 80 · 120 · 200 · 400 from BetterEnchanting.esp.
 - 000382D1 to 000382DF are gems that are born with a soul in the base form, sold and found in loot. Quest gems: 00015208, 0003C7FC, 000C6988, 00081E60, 00081E62.
-- Seen on 22 December 21:06: a trapped rat reaches the capture call `exe+0x69AB633` at its death, [report](../../testcases/reports/2026-12-22_komp_souls101_game1.md). A save with a poured charge has not been seen yet.
+- Seen on 22 December 21:06: a trapped rat reaches the capture call `exe+0x69AB633` at its death, [report](../../testcases/reports/2026-12-22_komp_souls101_game1.md). A charge poured into `ExtraTimeLeft` of a gem survives quicksave, a restart of the game and the load: 1100 before, poured on from 1100 after, [report](../../testcases/reports/2026-12-22_komp_souls101_game2.md).
 - The effect form `effectSoulTrap` (0014A0A2) lays the layer `MIC_BodyEffect_SoulTrap` over a creature and switches no materials. Once a rat was not drawn for 1.45 s under it, [bug 264](../../bugs/264_komp_soul_trap_vanish.md), cause open.
 
 
