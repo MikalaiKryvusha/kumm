@@ -5,9 +5,11 @@
 -- broadcasts and the same Chameleon requests. The budget is checked for the first file only, and not at all
 -- for the measuring copy of komp_status_probe.py: --no-budget.
 --
--- The price list is EXP-0544: a reflected call from UE4SS costs 25-42 us, a property read 0-3 us. The check
--- takes the upper ends. It prices our script only. What a native function does inside is not modelled, so a
--- green result is no measurement of the game. The game run is in OblivionRemastered plans/171, block 7.
+-- Prices. A read: the scan of the hero's 40 slots and his bow and quiver took 0.58 ms in the median of 17 calls for
+-- about 480 reads, that is 1.2 us, the check takes 2 (run e6 of 22 December, komp_status_probe_read.py). A reflected
+-- call: 25-42 us in EXP-0544, about 16 us in the same game run, the check takes 42. It prices our script only. What a
+-- native function does inside and the collector of Lua, up to 2.5 ms about once per 900 KB of garbage, are not
+-- modelled. A green result is no measurement of the game.
 --
 -- @guard komp_status_cost
 -- THREAT:         one repair of a creature takes more than 1 ms of a combat frame, or a cheaper repair leaves
@@ -15,13 +17,13 @@
 -- PROVED-AGAINST: KrinikStatus.lua of commit 1f25007 (the budget cases) and the broken variants in
 --                 komp_status_cost_mutants.py (the result cases)
 -- GAP:            native cost, garbage collection, waiting for other threads, real Unreal objects
--- ON-REAL-PATH:   NOT YET
+-- ON-REAL-PATH:   runs e5 (old code) and e6 (new code) on 22 December: creatures 1.23 ms before, 0.85 ms after
 local BASE="/Game/Dev/PairingActors/BPC_StatusEffect.BPC_StatusEffect_C:"
 local PRIM="Primitive_6_227053014800D8A1E6F7BE99328BE691"
 local INDEX="DataIndex_5_6B9AA00A499B4E4B25F30E833F308E55"
 local MIDS="InvisibilityMID_26_5C082F41464FA354245263A3F8E9BF2D"
 local SAVED="SavedMaterialInterface_24_FDE583B44997A6594DC4F48B6C28DD33"
-local CALL_US,READ_US,BUDGET_US=42,3,1000
+local CALL_US,READ_US,BUDGET_US=42,2,1000
 local BUILTIN={IsValid=true,GetAddress=true,GetFullName=true,GetFName=true,IsA=true,GetClass=true}
 
 -- One world per case and per tested file.
@@ -230,12 +232,12 @@ local function world(file)
     return w
 end
 
--- A dressed person as recorded on 22 December (KUMM .work/komp042/_work/runs/a3, c5_invisible): 14 parts on the
--- body, 2 on the sword, 1 on the shield, 7 on the quiver. The number of slots per part was not recorded: the body
--- mesh gets 3 like the ghost, the head 4, the clothing 2. The game run has to confirm it.
+-- A dressed person as measured on 22 December in run e5 (komp_status_probe.py, KUMM .work/komp042/_work/runs/e5):
+-- 13 parts with 40 slots on the body. Sword 2 parts, shield 1, quiver 7 come from run a3. How the 40 slots spread
+-- over the parts was not recorded.
 local function human(w,name,player)
     local list={}
-    for i=1,14 do list[i]=w.mesh(name.."_part"..i,i==1 and 3 or i==2 and 4 or 2,i%5~=0) end
+    for i=1,13 do list[i]=w.mesh(name.."_part"..i,i==1 and 6 or i==2 and 7 or i<8 and 3 or 2,i%5~=0) end
     return w.pawn(name,player,list)
 end
 local CHAMELEON="Default__BP_effectChameleon_C"
@@ -333,7 +335,7 @@ local cases={
         w.finish(p,body,function(i) return i==1 end)
         w.finish(p,bow.__raw.component) w.step(3000)
         assert(w.atEnd=="hero:0" and w.requests[#w.requests]=="hero:0","the Chameleon does not end with its event")
-        for i=1,14 do assert(not w.look():find("hero_part"..i.."_mid",1,true),w.look()) end
+        for i=1,13 do assert(not w.look():find("hero_part"..i.."_mid",1,true),w.look()) end
     end},
     {"weakness on the hero",function(w)
         local p=human(w,"hero",true)

@@ -98,6 +98,17 @@
 
 ## Entries
 
+### EXP-0731 · 2026-12-22 · ✅ · #oblivion #ue4ss #lua #performance #measurement
+class: wrong-model-of-the-cost
+**Context:** Our effect repair took 4 ms once in a fight, and the amount of its work did not explain it. The log only had `os.clock`, which steps by 1 ms.
+**Tried / did:** Counted calls and reads on a model without the game, then generated a measuring copy of the module: GameplayStatics.GetAccurateRealTime around every stage and the change of Lua memory per call. Old and new code ran the same cases in the game.
+**Result:** The spikes are Lua's garbage collector, up to 2.5 ms for about 900 KB, and it lands in whatever call comes next. Reading `OverrideMaterials` instead of asking `GetMaterial` per slot made the scan three times cheaper. My first budget number, 0.96 ms, rested on a guessed count of material slots, 31 instead of 40.
+**Lesson:** Print the change of `collectgarbage("count")` beside every slow call before looking for the cause in the code. Take the sizes of a model from the game, or say beside the number that they are assumed. A model of the collector in plain Lua did not resemble the game, do not choose settings by it.
+**Repro:** `python -I -X utf8 testcases/tools/komp_status_probe.py <KrinikStatus.lua> <copy>`, then `komp_status_probe_read.py <old log> <new log>`
+**Trigger:** A UE4SS handler with rare slow calls.
+**Not for:** Handlers that are slow every time, count their calls first (EXP-0544).
+mechanized: `testcases/tools/komp_status_cost.lua`
+
 ### EXP-0730 · 2026-12-22 · ✅ · #oblivion #reverse #saves #design
 class: value-reused-as-index
 **Context:** A soul gem keeps its soul as one byte, 1 to 5. The feature needs an exact charge per gem.
