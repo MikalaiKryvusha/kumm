@@ -67,14 +67,19 @@ Update your row when you take a work, start to wait, become free and close the c
 
 ## 5. Git discipline
 
-- One seat, one branch, one folder. A feature of 0.5.0 starts from `0.5.0`, a preparation for 0.4.2 from `0.4.2`:
+- **`main` is the trunk of both Oblivion repositories and holds the released pack.** [OWNER] 22 December 2026 22:04 Minsk · «у нас должен быть MAIN» · 22:05 «и от него должны расти версия-ветки» · «а не 0.5.0 ты собераешься вести как главную - неверно».
+  1. A version branch grows from `main` and carries only that version: now `0.5.0`, a hotfix or the next version starts from `main` too.
+  2. A feature branch grows from its version branch and returns there.
+  3. At the release the version branch goes into `main`, the tag stands on `main`. Every version branch still open takes the new `main` in the same session: `git merge main`, in a separate folder.
+  4. Check before a merge and before a build: `git merge-base --is-ancestor main <version>` in both repositories.
+- One seat, one branch, one folder. A feature of 0.5.0 starts from `0.5.0`:
   ```
   git -C D:/work/ai_sandbox/OblivionRemastered worktree add -b feature/<name> D:/work/ai_sandbox/KUMM/.work/ft_<name> 0.5.0
   git -C D:/work/ai_sandbox/OblivionRemastered/github worktree add -b feature/<name> D:/work/ai_sandbox/KUMM/.work/ft_<name>/github 0.5.0
   ```
 - Nobody runs `switch`, `checkout`, `stash`, `reset` or `clean` in the shared folders KUMM, OblivionRemastered and OblivionRemastered/github. Uncommitted work of others lies there.
 - KUMM itself stays on `main` in one folder. Commit your own files by name, never `-A`. In STATUS.md, EXPERIENCE.md, HOUSE_RULES.md, the maps and the engine notebook change only your lines and commit them soon.
-- Push your own branch yourself. Into `0.5.0` merges the coordinator, after the report of a game run. Into `0.4.2` merges only its release session.
+- Push your own branch yourself. Into `0.5.0` merges the coordinator, after the report of a game run. Into `main` goes only a released version, by its release session.
 - **From a branch to the common result, four steps.** [OWNER] 22 December 2026 18:46 Minsk · «Каждый судит свое» · «Потом мержится» · «Потом тот, кто мержил судит апстим ветку, корректно ли сменилось» · «И кто-то один главный потом тестирует всё вместе».
   1. **The seat judges its own work.** Its tests, its cases in the game, its own claims through `/fable-judge`: what was run, what was seen, what stays open.
   2. **The branch is merged**, one at a time. A branch does not wait for the others.

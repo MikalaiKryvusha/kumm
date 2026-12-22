@@ -1,5 +1,21 @@
 # KUMM — Current Status
 
+## 22 December 2026 · 22:04 Minsk · three agents on 0.5.0, priorities of the owner
+
+[OWNER] 22 December 2026 22:02 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР» · «Вас будет трое агентов. Два тебе в помощь по фичам. Ты ведешь архидектуру и приоритеты». 22:04 · «сейчас будет важно - руссская озвучка - тесты камней душ, боевых модов - SSR доделать, если его возможно доделать».
+
+| Priority | Work | Seat | Window |
+|---|---|---|---|
+| 1 | Russian voices with lip sync, the talk with the Emperor with both voices | voices | eae4e8 |
+| 2 | Game runs of the souls, then of the combat module | runs | 8e85e7 |
+| 3 | SSR, the picture first, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) | coordinator | aadd64 |
+| later | Difficulty run, camera on the wheel | free | |
+
+The game goes from runs to SSR after the combat run. The next section holds the details of the works.
+
+- [x] **`main` is the trunk, version branches grow from it.** [OWNER] 22:04 «у нас должен быть MAIN», the rule stands in the [constitution](TEAM_CONSTITUTION.md), section 5. The private repository got its `main` at the released 0.4.2 and shows it by default. `0.5.0` took `main` in both repositories, ebe01fb and 9fb03eb, so HideUI, SlowMotion, the final graphics sliders and the steps of pack042 are in it now. The 49 cases that need built packs were skipped, the first build of 0.5.0 has to run them. The old branch `master` of the private repository lies completely inside `main`.
+- [ ] **Voices wait for Nikolai:** the site of the author breaks the connection from this machine since 21:28, asked in the chat at 22:08. About 3.1 GB are missing.
+
 ## 22 December 2026 · 22:00 Minsk · resume here · pack 0.4.2 is released, on with 0.5.0
 
 [OWNER] 22 December 2026 20:45 Minsk · «ты главный агент, в помощь в фоне будет работать ещё несколько» · 21:26 «Релиз делаем» · 21:58 «и пора закрывать чат, в новом чате продолжим разрабатывать сборку».
