@@ -50,8 +50,13 @@ for _,range in ipairs({
     end
 end
 local cap="Altar.GraphicsOptions.FrameRateLimit"
-local position,shown,scale,pivot
-local align=2
+local position,shown,scale,pivot,angle
+-- FCString::IsNumeric of the engine: a sign, digits and one dot. The number box takes such a text for a new limit.
+local function numeric(s) return s:match("^[+-]?%d*%.?%d*$")~=nil end
+assert(numeric("8") and numeric("205") and not numeric("8 "))
+-- The sign: an 8 on its side, twice as big, which the box does not read as a number. Digits stand upright.
+local function sign() return type(shown)=="string" and shown:match("^%s*8%s*$") and not numeric(shown) and angle==90 and scale==2 end
+local function digits(n) return shown==n and angle==0 and scale==1 end
 local row={Slider=w,GetClass=function()return {GetFName=function()return {ToString=function()
     return "WBP_Modern_Settings_SliderWidget_C" end}end}end}
 local parent={get=function()return row end}
@@ -60,8 +65,8 @@ local function param(v)
 end
 function w:SetValue(x) position=x end
 w.EditableText={IsValid=w.IsValid,GetParent=function()end,
-    GetEditableText=function() return {SetText=function(_,s)shown=s end,IsValid=function() return true end,Justification=align,
-        SetRenderScale=function(_,v)scale=v.X; assert(v.X==v.Y) end,SetRenderTransformPivot=function(_,v)pivot=v.X end} end,
+    GetEditableText=function() return {SetText=function(_,s)shown=s end,IsValid=function() return true end,Justification=1,
+        SetRenderScale=function(_,v)scale=v.X; assert(v.X==v.Y) end,SetRenderTransformAngle=function(_,v)angle=v end,SetRenderTransformPivot=function(_,v)pivot=v.X; assert(v.Y==.5) end} end,
     UpdateTextNumber=function(_,n)shown=math.floor(n) end}
 assert(init and apply)
 for _,legacy in ipairs({0,15,75,205,240}) do
@@ -74,7 +79,7 @@ for _,legacy in ipairs({0,15,75,205,240}) do
     w.SettingData.Value=start:get()
     layout(ref)
     layout(ref)
-    assert(shown==(legacy==0 and "∞" or legacy) and scale==(legacy==0 and 2 or 1) and pivot==1)
+    assert((legacy==0 and sign() or legacy~=0 and digits(legacy)) and pivot==.5)
     assert(w.SettingData.Value==start:get())
 end
 assert(not number(cap,0,200,0,205))
@@ -87,7 +92,7 @@ for i=0,70 do
     actual=dispatched:get()
     assert(actual==(x==205 and 0 or x),x)
     after(ref)
-    assert(position==x and shown==(actual==0 and "∞" or actual) and scale==(actual==0 and 2 or 1))
+    assert(position==x and (actual==0 and sign() or actual~=0 and digits(actual)))
 end
 assert(number(cap,0,200,5,2)==30 and number(cap,0,200,5,202.49)==200)
 assert(number(cap,0,200,5,202.51)==205)

@@ -24,7 +24,8 @@ The sliders, the settings files and the poison DLL are byte for byte those of th
 | G2 smoke | Drag grass density and press the arrow keys | Step 0.05, the grass changes, engine value equals the label | — | must |
 | G3 | Change sky light, midtones and exposure, Apply, leave, open again, restart the game | Values stay, S1 reads the chosen values | must | — |
 | G4 | Change a slider and leave with Cancel | The old value returns in the menu and in the engine | must | — |
-| G5 | Frame limit: 30, 200, ∞ | `t.MaxFPS` 30, 200, 0. The sign ∞ is visible | — | must |
+| G5 | Frame limit: 30, 200, ∞ | `t.MaxFPS` 30, 200, 0. The sign ∞ is visible, twice as big as the digits, not cut off, not blurred. On the way back to 200 the digits have their size and stand upright. Failed on 711e5202f989: the English font has no such sign. From build 7 it is a digit 8 on its side | must | must |
+| G14 | Limit on ∞, click into the number and leave it without typing, then type 60 | The limit stays off after the first step, 60 after the second. The turned 8 is never taken for a limit | must | — |
 | G6 | A saved limit of 240 from 0.4.1, then open Graphics and leave | 240 stays in force until the player moves the slider | must | — |
 | G7 | Quality preset of a group after a change of its slider (Foliage, then grass density) | No wrong label: the slider shows the value that is in force | must | — |
 | G10 | After G7: Apply, leave, open Graphics again, restart the game | The values of the level are still there in the engine and on the sliders, [bug 257](../bugs/257_komp_slider_after_preset.md) | must | — |
