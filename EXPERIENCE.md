@@ -138,18 +138,19 @@ class: oracle-shares-the-error
 **Trigger:** a stand whose expected values come from the plan of the feature.
 mechanized: komp_souls101.py reads the charge from the settings and compares the sum before and after.
 
-### EXP-0746 · 2026-12-22 · ❌→✅ · #oblivion #hook #race #threads #headshot
+### EXP-0747 · 2026-12-22 · ❌ · #oblivion #hook #race #threads #headshot
 class: event-after-its-use
 **Context:** The game names the bone of an arrow in `OnBounce`, the damage is counted on another thread. The old mod read the one in the other and lost some of its hits.
 **Tried / did:** Laid the time stamps of both logs side by side before writing the handler. On one hit of seven the damage came 1.4 ms before the name.
-**Result:** The obvious handler would have passed most tests and failed now and then in play. The place that feeds both sides, the one function that sends the hit, has no such race.
-**Lesson:** Before an event of one thread decides about work of another, compare their times on real hits. Take the last common place BEFORE the paths part, not the event with the nicest data.
-**Repro:** `testcases/reports/2026-12-22_komp_combat_c1.md`, map «An arrow that hits somebody».
+**Result:** The obvious handler would have passed most tests and failed now and then in play. I then took the one function that sends the hit for the last common place, from the code alone, and wrote «no such race» here. The game refuted it: on 5 of 23 arrows the damage still came a frame earlier. The cause is open.
+**Lesson:** Before an event of one thread decides about work of another, compare their times on real hits. Take the last common place BEFORE the paths part, not the event with the nicest data, and count the order over at least twenty real hits before calling the place safe.
+**Repro:** `testcases/reports/2026-12-22_komp_combat_c2.md`, map «An arrow that hits somebody».
 **Trigger:** a mod that «sometimes» misses, two hooks that hand a value to each other.
 none-cheap: the order of two threads shows only in the game.
 
 ### EXP-0746 · 2026-12-22 · ❌→✅ · #komp #rendering #flicker #counter #owner-eye
 class: rare-event-called-small
+mechanized: stand cases L13 and L14 of `fixture.cpp`, the counters late, torn and broken in the log of the plugin
 **Context:** The log of the reflection module had shown two unknown frames per run since 17:00. The report called it «a small part», still frames and four-second clips looked clean.
 **Tried / did:** Nikolai watched the live game and saw flicker on the water and on the bow at once. The counter of the longer run said 57 frames, one in two seconds, each with eight frames without the layer.
 **Result:** The rare order was rebuilt on the stand in one case. It was red immediately: the module painted the world over the bow.
@@ -159,6 +160,7 @@ class: rare-event-called-small
 
 ### EXP-0745 · 2026-12-22 · ❌→✅ · #team #assignment #scope #owner-words
 class: scope-narrowed-in-handover
+none-cheap: whether an order covers the owner's words is a judgement, the rule stands in TEAM_CONSTITUTION.md, section 2
 **Context:** The coordinator handed the marks for the reflection fix to another seat.
 **Tried / did:** The order described the present state of the module, «first person, take the marks off in the third person», and not the task of the owner.
 **Result:** Half an hour later the owner asked why the third person is missing. His words of 19 and 21 December stood in the same plan: the hero AND the weapon.
@@ -168,6 +170,7 @@ class: scope-narrowed-in-handover
 
 ### EXP-0742 · 2026-12-22 · ❌→✅ · #komp #rendering #ssr #replace-input
 class: consumer-not-listed
+mechanized: stand cases L11, L12 and L15 of `fixture.cpp` compare every replaced input of both traces
 **Context:** The water kept a torn reflection of the far forest although the pass we repaired received a perfect world.
 **Tried / did:** Listed every pass that reads the replaced depth and color, then read the disassembly of the next one instead of the note about it.
 **Result:** A second pass finds far shores and still read the bow. Our notebook had said since 14:46 that this pass «needs no replacement input». That was a conclusion about the blocked path, and nobody had asked about the hidden source.

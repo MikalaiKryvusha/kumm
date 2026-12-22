@@ -46,6 +46,8 @@ Functional run: one game on the installed pack. Read: the observer's log, record
 
 `.work/combat_src/c1.log`, `c1_second.log`, `runs/c1` with recordings, pictures, `MSPR_copy.log` and `UE4SS_copy.log`.
 
+The recordings were deleted at the end of the session (15 GB), pictures and logs stay.
+
 ## 7. Verdict
 
 fail — build 1 does not double head shots. The detection formula is proven. Build 2 waits for the game.

@@ -44,6 +44,8 @@ Functional run: one game, arrows through the game's own input. Read: the logs of
 
 `.work/combat_src/c2_first.log`, `runs/c2` with `MSPR_copy.log`, pictures `alive_head`, `dead_head`, `pockets_head`, `count`.
 
+The recordings were deleted at the end of the session (15 GB), pictures and logs stay.
+
 ## 7. Verdict
 
 fail — the double damage and the bone are right, the moment is not: about one head shot in five goes without it.

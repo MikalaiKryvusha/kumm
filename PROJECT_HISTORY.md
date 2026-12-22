@@ -1,5 +1,22 @@
 # KUMM — Project History (the chronicle)
 
+## 22 December 2026 · Handover of the seat souls, 21:50
+
+Moved verbatim from STATUS.md at the close of the seat runs.
+
+**Handover of the seat souls, session e61fadc1, 21:50**
+
+[OWNER] 22 December 2026 21:49 Minsk · «пора чат закрывать». The [previous section of this seat](PROJECT_HISTORY.md#22-december-2026--handover-of-the-seat-souls-1849) lies in the history. Souls, combat and difficulty are free. Their branches are pushed in both Oblivion repositories, none is ready for the merge before its game run. No game, no lock and no file of mine is left in the installation.
+
+- [ ] **The game is free since the release of 0.4.2 at 21:45, the coordinator gave the window at 21:49.** Start with the list «Three works of 0.5.0» above, souls first: A3, the charge after a restart, decides about the design. Difficulty stays open after its damage cases for a look at the slider.
+- [ ] **Russian voices, the owner's first priority after the release.** The download runs only while the window of this chat is open, at most until about 23:25. Look at the end of `.work/voice_lipsync/download.log` and go on with `get.py` for the rest of `want.txt`, it continues a partial file. The installer is encrypted, the [notes](ideas/oblivion/russian-voice-coverage.md) name the two ways left. The pack takes 34 GB on the player's disk.
+- [x] **Shape of the difficulty scale:** every 50 marks double the damage, 2 at 50, 4 at 100. He saw the chart and the table with the other way and answered at 21:49 «да, суппер». [Bug 191](bugs/191_komp_damage_scale.md).
+- [ ] **Growth of the world by the same slider**, 100 at −100, 80 in the middle, 60 at 100: plan 132 in `feature/difficulty-scale`, belongs to the creature generator.
+- [ ] **Texts of 0.5.0:** the chart in both languages, `docs/releases/images_0_5_0` of the public branch, [bug 191](bugs/191_komp_damage_scale.md) lists the places. The line of the README about «Difficulty Slider Fixed» promises what our measurement contradicts, the coordinator takes it to Nikolai.
+- [ ] [Bug 264](bugs/264_komp_soul_trap_vanish.md), the rat: seen once, not reproduced. Sheep faint, the cause is open too.
+
+KNOWLEDGE: the charge of a soul, gems born with a soul and the effect form in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · how to aim, record and choose targets in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · EXP-0739, EXP-0740.
+
 ## 22 December 2026 · closed lines of the release evening
 
 Moved from STATUS.md after pack 0.4.2 went public.

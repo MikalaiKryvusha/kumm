@@ -43,6 +43,8 @@ Functional run: two games, launcher → Continue → Soul Trap and a killing spe
 
 `.work/ft_soul_gems/_work/s2.log`, `s2b_second.log`, `runs/s2a` with the recording `film1.mp4`, the sheet `runs/s2a_sheet.webp`, `runs/s2b`.
 
+The recordings were deleted at the end of the session (15 GB), pictures and logs stay.
+
 ## 7. Verdict
 
 pass for the smoke cases A1 to A4 and C1 — pouring, spilling, the save and the use of a poured charge are proven in the game. The other rows of the case list stay open. During c2 the installed catalogue was the trial 2997bf217660 of the seat voices, one file off pack 0.4.2, a speech faction in Bashed Patch.

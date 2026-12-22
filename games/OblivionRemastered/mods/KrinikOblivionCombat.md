@@ -1,7 +1,7 @@
 # KrinikOblivionCombat — headshots, hidden spells and stealth
 
 > **Created:** 2026-12-22 18:35 +03:00 · **Parent:** [bug 255](../../../bugs/255_komp_full_actions.md), plan `NEW_combat_mods.md` on the pack branch `feature/combat-mods`
-> **Status:** 1.0.0 build 2, compiled and proven offline, waits for the game. Build 1 ran on 22 December and did not recognise head shots, [report](../../../testcases/reports/2026-12-22_komp_combat_c1.md). Full 0.5.0, both languages. Fixed Vanilla without it.
+> **Status:** 1.0.0 build 2, **not ready.** It doubles a head shot exactly, but misses about one in five, because the damage comes a frame before the bone, [run c2](../../../testcases/reports/2026-12-22_komp_combat_c2.md). Build 1 did not recognise head shots at all, [run c1](../../../testcases/reports/2026-12-22_komp_combat_c1.md). Full 0.5.0, both languages. Fixed Vanilla without it.
 > **Outbound:** cases [TC_komp_combat](../../../testcases/TC_komp_combat.md) · engine facts in the [game map](../GAME_ARCHITECTURE_INTERNAL_MAP.md), «Stealth, sneak attacks and headshots»
 
 ## What it replaces
@@ -14,7 +14,7 @@ One Mainspring DLL, `MSPR/mods/KrinikOblivionCombat.dll`, source `github/mods/Kr
 
 | Point | Change |
 |---|---|
-| `DAMAGE`, player's arrow in a head | × 2, red crosshair for 250 ms. A hook on the game's own 0x48652E0 finds the bone before the hit is sent, the loader's `MSPR_HIT_HEAD` never came |
+| `DAMAGE`, player's arrow in a head | × 2, red crosshair for 250 ms. A hook on the game's own 0x48652E0 finds the bone, on 5 of 23 arrows too late. The loader's `MSPR_HIT_HEAD` never came |
 | the time of an arrow in a person's head, one jump at 0x48345CB | the time of the body instead of 0 seconds, so the arrow stays in the head |
 | `SNEAK_ATTACK`, player's bow, multiplier ≤ 1 | the game's own `fPerkSneakAttackMarksman<Rank>Mult` |
 | `EFFECT`, player's fire, frost, shock, damage or absorb health | × 1 to 3 when the target does not see the sneaking hero |
