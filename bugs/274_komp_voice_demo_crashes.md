@@ -1,0 +1,37 @@
+# Bug 274 — the game crashed three times in the live demo of the Russian voices
+
+**Status:** 🔴 OPEN · the third crash is explained, the second probably, the first not
+**Severity:** S1, Nikolai saw all three live. Nothing of it is in a published pack.
+**Version/build:** Full RU 0.4.2 with the repaired Bashed Patch (catalogue 2997bf217660), Steam 1.512.105.0 · **When/context:** 22 December 2026, 23:27 to 23:33, seat `voices`
+**Goal:** Avoid. No file or command of a test brings the game down before the owner.
+**Fixing:** the next session of the voices, before any other film with lips.
+
+[OWNER] 22 December 2026 23:33 Minsk · «Креш когда я попытался сделать импорт героя» · «Починка крешей приоритет #1» · «Креш в тюремной камере».
+
+## The three crashes
+
+| Time | Where | Record | Cause |
+|---|---|---|---|
+| 23:33:29 | prison cell, run `king_owner1`, no remote in use | `UECC-Windows-…`, newest of 22 December | **Proven.** ObjectSerializationError, `Facial/ValenDreth/A_charactergen_chargentaunt2_0003333d_1`: Bad name index 3918591/782, AsyncLoading2.cpp:1793. Our rebuilt mouth animation cannot be read by the engine |
+| 23:31:33 | character editor, hero import, run `demo_king1` | `UECC-Windows-E6F75EE0…`, reading 0x1d0525cf718 | **Probable.** `king.py` called SetCurrentName at 23:31:26, the editor reported ready about 2 s later. Without the remote the same import of «Криник_3» went through at 23:33:20. One run each, so not proven |
+| 23:27:50 | after the talk with M'aiq, run `demo_people` | `UECC-Windows-26D9955C…`, reading 0x8, +d890e0 +472c3bb +4590dbb | **Place found, trigger likely.** The game closed the subtitles of a speaker who was gone for it, see below. Before it the remote had switched off his movement (DisableMovement), begun the talk (startconversation player), closed the dialogue menu and sent `prid`. The new voices and lips were not in the game yet |
+
+## What went wrong in the work
+
+The rebuilt animations were checked by size, by header and by reading the container back. No reader of Unreal assets had opened one, and the author's check sum had not been reached. Both were known and the file went into the game before the owner all the same.
+
+## Next steps
+
+- [ ] Open a rebuilt animation offline with a reader that parses AnimSequence (UAssetAPI or CUE4Parse) next to the game's own. The red case is 0003333d_1, a file with 782 names. The first generic faces have about 200.
+- [ ] The way proposed by the seat SSR, who read the third record independently and named the same file: turn every lip asset back with `retoc to-legacy` and open it with UAssetGUI. All 345, not one: a neighbour can spoil memory without a message.
+- [ ] Suspects, in this order: the place where `ofp.py` writes the raw size (`place_raw`), the closing block of 12 bytes instead of 8 in some files, curves that are not cubic.
+- [ ] The author's check sum is the real proof: BLAKE3 of the finished file, first 20 bytes, algorithm confirmed on the game's own container. No lip file goes into the game before one matches.
+- [ ] `king.py` waits for «Character editor ready» in UE4SS.log before it touches the editor.
+- [x] The first crash, read from the executable by the seat SSR (fb0b67), 22 December 23:35: the queue of messages from the old core to Unreal (+4590da0) called the handler +472c3b0 with an empty `VPairingEntry`, and +d890e0 reads field 8 of it. The message is `Hide_Dialogue_Subtitle`. So at the close of the talk the speaker had no pair any more. One of two places that queue this handler was read, 0x6761b80, the other, 0x6761842, was not. That the remote's commands took the pair away is likely and not proven.
+- [ ] For later talks: begin them by the hero's own interaction, not by startconversation, and close them while the person is near and loaded.
+
+The broken container is kept in `.work/voice_lipsync/lips_broken`, the archives in `.work/voice_lipsync/files`.
+
+## Links
+
+[Voice notes with the format](../ideas/oblivion/russian-voice-coverage.md) · [bug 273](273_komp_ru_alt_voice.md)

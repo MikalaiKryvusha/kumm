@@ -30,7 +30,17 @@ PEOPLE = {
     "apprentice": ("0006A833", ""),              # MGMageApprentice
     "maiq": ("000C47EC", "khajiit_m"),           # M'aiq, voice given by the Unofficial Patch
 }
-ACTIVATE = "Actions/IA_Game_Actions_Activate"
+FREEZE = """
+ for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(p) and valid(p.ActorValuesPairingComponent) then
+   local o=p.ActorValuesPairingComponent.ObjectRefComponent
+   if valid(o) and ("%08x"):format(o.FormIDInstance)==arg then
+    p.CharacterMovement:StopMovementImmediately() p.CharacterMovement:DisableMovement() return "stands still"
+   end
+  end
+ end
+ return "gone"
+"""
 CLOSE = """
  local dialog=FindFirstOf("VDialogueMenuViewModel")
  if not valid(dialog) then return "no dialogue" end
@@ -40,7 +50,8 @@ CLOSE = """
 
 def go(run, people):
     import komp_session as session
-    from cases import Combat, FIRST_PERSON, scene
+    from cases import Combat, scene
+    from king import TALK
     wanted = people.split(",")
     assert all(name in PEOPLE for name in wanted), PEOPLE.keys()
     with session.with_lock(WHO, "bug 273: do these people speak Russian", 12):
@@ -50,18 +61,27 @@ def go(run, people):
         live.ready()
         live.console("tcai")
         live.ask("controller():SetIgnoreLookInput(true) return 'look input off'")
-        live.ask(FIRST_PERSON)
         for name in wanted:
+            # In two runs on 22 December the people were 3 to 9 m away by the time of the talk: they walk off, a speed of 0 does not
+            # hold them. So their movement is switched off, the hero is put before the face and the person begins the talk.
             live.place(PEOPLE[name][0], 110)
-            video = live.record(name, 14)
-            sound = subprocess.Popen([str(SOUND), str(live.pid), "14", str(folder / (name + ".wav"))])
-            time.sleep(1.5)
-            live.say(name, live.track("head", ACTIVATE, 20, 21, 60))
+            live.say(name, live.ask(FREEZE, live.state["target"]))
+            live.step(130, "front")
+            live.first_person()
+            live.say(name, live.look())
+            live.track("head", "Actions/IA_Game_Actions_Activate", 90, 90, 60)  # only looks, the input frame is never reached
+            video = live.record(name, 20)
+            sound = subprocess.Popen([str(SOUND), str(live.pid), "20", str(folder / (name + ".wav"))])
+            time.sleep(1)
+            live.console("prid " + live.state["target"])
+            live.console("startconversation player")
             lines = []
-            for _ in range(4):
-                time.sleep(2)
-                lines.append(scene.send("widgets"))
-            (folder / (name + ".txt")).write_text("\n----\n".join(lines), "utf-8")
+            for _ in range(14):
+                time.sleep(1)
+                row = live.ask(TALK)
+                if row not in lines:
+                    lines.append(row)
+            (folder / (name + ".txt")).write_text("\n".join(lines), "utf-8")
             live.say(name, live.ask(CLOSE))
             assert video.wait(30) == 0 and sound.wait(30) == 0, "no recording"
             live.console("prid " + live.state["target"])

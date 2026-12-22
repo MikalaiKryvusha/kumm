@@ -108,6 +108,16 @@ class: hook-sees-reflection-only
 **Trigger:** «hook the function that does X», a hook that is registered and never runs.
 none-cheap: whether the game calls a function through reflection is not visible in the script.
 
+### EXP-0748 · 2026-12-22 · ❌ · #oblivion #lipsync #assets #demo #verification
+class: unread-file-shown-live
+mechanized: none yet, the gate is named in bug 274: every rebuilt asset passes a reader without the game and the author's check sum before it enters the game
+**Context:** Rebuilt 345 face animations from an open format. Size, header and the round trip of the container agreed, the author's check sum did not.
+**Tried / did:** Called the difference «the last bits», left the check sum and put the files into the game for a live demo before the owner.
+**Result:** The engine refused the first animation and the game crashed before him. Two more crashes of the same evening followed commands of our remote.
+**Lesson:** A check sum that does not match is a refusal, not a trifle. Equal sizes and a container that reads back prove the packing and say nothing about the content. A new file format is opened by a second reader before the game opens it.
+**Repro:** [bug 274](bugs/274_komp_voice_demo_crashes.md).
+**Trigger:** «everything agrees except the hash», a demo in a hurry.
+
 ### EXP-0743 · 2026-12-22 · ✅ · #oblivion #plugins #bashed-patch #localization #voices
 class: later-file-undoes-fix
 mechanized: `tools/pack050/bashed_audit.py` of the private pack lists every edit the Bashed Patch takes back

@@ -1,5 +1,15 @@
 # KUMM — Project History (the chronicle)
 
+## 22 December 2026 · closed lines of STATUS.md, moved by the seat voices at its closing
+
+- [x] **[Pack 0.4.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.2) is public since 21:45**, candidate 7c3aec8f4fc7, tag and public main 9e403f5, private 0.4.2 at c897366. [Final report](testcases/reports/2026-12-22_komp042_final.md). Issues 2 and 6 closed.
+- [x] **The owner's game holds the published 0.4.2 since 22:14.** [OWNER] 22:11 «и мне 0.4.2 поставьте. чего у меня 0.4.1 написано». Full RU 7c3aec8f4fc7, 681 files equal, the main menu reads 0.4.2 (seen at 22:16). The development build d88877e75c2e is not needed any more, its replaced files are deleted. The remote KompScene stays beside the pack.
+- [x] **Metadata of the issues.** [OWNER] 21:58 «было бы хорошо еще мету заполнять в багах». Labels, assignee and the milestone Mod Pack 0.4.2 are set on issues 2, 4 and 6, labels and assignee on 3 and 5. The rule is in HOUSE_RULES.md. **Issue 5, the Russian voices, has no milestone:** the version is his decision.
+- Deleted after the publication: candidates full04 to full15, the stages c08 to c15b, the switch backups. Kept: runs with frames and logs, `dev14_before` and `back15`, the worktrees komp041 and komp042, and `Krinik_Oblivion_Mod_Pack_0_4_2` in the game root, so the launcher can switch to 0.4.2 at once.
+## 22 December 2026 · 12:28 Minsk · KrinikOblivionDevTools installed
+
+[OWNER] 11:57 «диагностический мод делай не временный, а полноценный» · «KrinikOblivionDevTools». [Source](../OblivionRemastered/github/mods/KrinikOblivionDevTools/) · [report](testcases/reports/2026-12-22_devtools265.md) · [interactive submission order](../OblivionRemastered/releases/0.5.0/comparison/devtools265/index.html). Local development plugin alongside KompScene, disabled on normal launch. Four clean guarded exits. Last quicksave C9839383, reservation released, no .once marker. No public release. Earlier 11:53 task now resolved for four first-person component signatures in 18 complete spans. Lumen receives the closest-depth chain from the main depth and reads the previous color copy. Next [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md). SSR fix remains open. Do not repeat the control matrix.
+
 ## 22 December 2026 · 17:25 · parked, free since the release of 0.4.2 · SSR, the reflection under the bow works in the game
 
 [OWNER] 22 December 2026 · 15:56 «Пока соседний агент делает сборку 0.4.2, ты продолжай работать над фиксом ССР» · 16:54 «НАКОНЕЦ-ТО! Ты нашел то, про что я говорил, небольшая хитрость в изменении порядка рендерера» · 17:10 «ничего себе. у тебя что-то получается?!»

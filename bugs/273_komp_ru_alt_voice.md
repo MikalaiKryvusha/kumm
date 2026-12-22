@@ -44,7 +44,9 @@ The measuring scripts lie in `KUMM/.work/voice_lipsync/tools`, not in git, they 
 
 The new file read back with a second, independent reader: 17 people with the faction, exactly those named above.
 
-- [ ] Heard in the game, before and after, with `testcases/tools/komp-voices/voices.py`: the jailor, a forester, a mage apprentice, M'aiq. The tool records the sound of the game alone and compares it with the sound files of the line on the screen. Its check is proven on a made-up recording: 0.93 and 0.90 for the right file, 0.14 at most for any other.
+- [x] **Before, heard by the owner.** Run `before1` on the published 0.4.2, 22 December 22:54. [OWNER] 22:55 Minsk · «На английском поприветствовал». Which of the three people it was he did not say. They stood 4 to 9 m away, so no talk opened and the tool had no line on the screen to compare. The same run showed «Fine Steel Cutlass» in the Russian game. 64 saves equal afterwards.
+- [x] After, with the repair, M'aiq: run `demo_people`, 22 December 23:27. He says «М'Айк знает много, говорит мало…», the recording equals the Russian sound file with 0.445, the next best is an English one with 0.056. Then the game crashed at the close of the talk, [bug 274](274_komp_voice_demo_crashes.md).
+- [ ] The guard and the others, still open: the guard stayed silent in that run. Meant to be heard with `testcases/tools/komp-voices/voices.py`: the jailor, a forester, a mage apprentice, M'aiq. The tool records the sound of the game alone and compares it with the sound files of the line on the screen. Its check is proven on a made-up recording: 0.93 and 0.90 for the right file, 0.14 at most for any other.
 - [ ] Who uses the `beggar` voices. Four beggars of the Shivering Isles have the faction `BeggarsShivering` (000803). For the beggars of Cyrodiil the choice is not found, the 8315 `beggar` events are English as well.
 
 ## The same class: what else the Bashed Patch takes back
@@ -72,7 +74,7 @@ Three bounty chiefs lose their bounty item in the patch as well, `KrinikQuestCom
 **The lists of bound armor are the same defect, no exception.** The remaster replaced the greaves by a helmet at level 25, the patch holds both. The rule stays one: the value of the plugin that corrected the record before the patch.
 
 - [x] Second step `tools/pack050/bashed_remaster.py`, apart from the voices, decided by the coordinator on 22 December 22:33. It returns these 15 records in every Full variant and works before or after the voice step. Both steps share `plugin_file.py`. [TESTED: 2026-12-22 · without the game, testcases/reports/2026-12-22_komp_voices273_offline.md: names and lists equal AltarESPMain.esp of the game, the audit finds the records before and none after, the order of the steps does not matter] All nine keys have a Russian text in our translation, looked up at 22:21.
-- [ ] The second step, `plugin_file.py` and the renamed test lie in `.work/ft_voices`, not committed yet: the check of the auto mode refused the command at 22:36 and Nikolai has to allow it.
+- [x] The second step is committed and pushed, 6d363a4, after the check of the auto mode had refused the command at 22:36. [OWNER] 22 December 2026 23:39 Minsk · «Разрешаю, да».
 - [ ] Seen in the game: the steel cutlass 000055AB by its Russian name, `voices.py` reads it from the screen.
 
 ## Decisions made without the owner
