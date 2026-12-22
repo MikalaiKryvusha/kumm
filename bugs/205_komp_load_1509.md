@@ -1,9 +1,58 @@
-# Bug 205 · Access violation during load before Quickbar trial
+# Bug 205 · Loading a save of a hero with a Russian name crashes the game
 
-**Status:** OPEN · S2 · 2026-12-20 15:09:54 +03:00, PID 27404, backup74. Fixing during the 0.4.1 load checks. Do not deliberately reproduce the crash.
+**Status:** 🔧 fixed and verified in the game on 22 December ([report](../testcases/reports/2026-12-22_komp_names205.md)) · installed in the development Full RU · players get it with a release, the owner decides when
+**Severity:** S1 · the player loses access to every autosave and named save of that hero
+**Public issue:** [krinik-oblivion-mod-pack #4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/4), Full RU 0.4.1, Steam 1.512.105.0, 22 December 2026
+**Fixing:** this session (22 December 2026)
+
+## Symptom
+
+The game closes 1–15 s after the loading screen: `EXCEPTION_ACCESS_VIOLATION reading 0x96` at `exe+0x48C4D94`, game thread. Expected: the save loads. The player met it as "I die during No Rest for the Righteous (KOTNInfinitum) and the game crashes". His log shows a load 10 s after the last fight event and the crash 19 s after that load. After a death the game opens the load menu and the player picks a save (observed in run 1).
+
+## Cause
+
+1. A save name goes to the Oblivion core as UTF-8 (`exe+0x48CA937` converts it before `Send_Oblivion_Save_Buffer`).
+2. On `Notify_Oblivion_Load_Completed` (registered at `exe+0x6711888`) the handler `exe+0x4768BF0` turns the name back into an FString with `exe+0xDDAE00`, the constructor for single-byte text. Each Cyrillic letter becomes two wrong characters.
+3. `exe+0x48C4C80` looks the name up in the save table of `VAltarSaveSystem` (`+0xC8` → map at `+0x58`), finds nothing, and still reads the flag at `+0x96` of the missing entry.
+
+The original character editor refuses Russian letters. Our KrinikOblivionRussianNames allows them, so the pack exposes a defect of the game. `quicksave` carries no hero name and always loads.
 
 ## Evidence
 
-An owner-selected load started at 15:09:53.440. The remote status read completed at 15:09:53.309. Expected world entry, actual crash at game +0x48C4D94 on a read of 0x96, exit 3. No Quickbar setting had been changed. I closed CrashReportClient PID 27504. The game minidump and MSPR report crash-20261220-150954 agree. No SDK mod was named on the fault stack. Four earlier failures had the same offset and invalid read (EXP-0702). This does not identify the save file or prove the cause.
+- All eight dumps at this address on this machine hold the length of the received name. Four are 64: `autosave N - Криник (CB019A25-…)`, 58 characters, 64 bytes in UTF-8. Four are 80: `Save 1, Playing Time 00.51.15 - Криник - LOC_FN_ImperialDungeon05, Level 1`, 74 characters, 80 bytes. Read from the FString at R15 of each `UEMinidump.dmp`: `python -X utf8 testcases/tools/komp_dump205.py`.
+- Every recorded successful load of that hero was `quicksave.sav`, including the check of 13 December ([character saver report](../testcases/reports/2026-12-13_komp_character_saver.md)).
+- Offline replay of the game's own handler: `PYTHONPATH=.work/poison255/python python -X utf8 testcases/tools/komp_names205.py <build folder>`. The stock code gives 64 and 80, the patched code returns all 16 names unchanged, Latin names are identical in both.
+- **Player's machine:** same address, same read, a load of an autosave 20 s earlier, UE4SS and launcher logs of Full RU 0.4.1. The hero's name is not in the logs. Not confirmed until the player answers.
 
-The quicksave matched backup73 and backup74. The owner selected another load on a fresh guarded start, backup75. The game reported load complete at 15:11:25.655. Keep all player saves and wait for load completion before any remote call.
+Earlier observations, 20–21 December: a load chosen by the owner at 15:09:53 crashed with no setting changed (PID 27404, backup74), another load on a fresh start at 15:11 passed. On 21 December guarded Continue at 18:37:38 and 18:39:29 crashed (`.work/poison255/run1`, `run2`, 64 files restored each time), and the latest quicksave of 18:24 loaded at 18:41:52. No poison had been used, no SDK mod was on the fault stack. All of it agrees with the cause above: the crashes hold a Russian name, the passes are quicksaves where the save is known.
+
+Retraction: EXP-0702 blamed the console command `psb` for the four crashes of 20 December. Those were the 80-character names. The quicksave that "was made before `psb`" loaded because of its name.
+
+## Fix
+
+`KrinikOblivionRussianNames.dll` (OBSE64, [source](../../OblivionRemastered/github/mods/KrinikOblivionRussianNames/main.cpp), build `python tools/pack050/names.py <game root> <out>`) points the one call at `exe+0x4768C19` to `exe+0xDDB020`, the game's own constructor for UTF-8 with the same arguments. Two bytes differ. No hook, no tick. It refuses to install when the handler body or the constructor differs from the pinned game. Mainspring hooks the first five bytes of the handler, so the check starts after the prologue.
+
+KOTNInfinitum is not involved and is not changed.
+
+## Test cases
+
+| # | Case | Status |
+|---|---|---|
+| 1 | Offline replay: 6 Latin and 10 other names, before and after | pass 2026-12-22 |
+| 2 | Offline install: 6 altered bytes refused with no change, hooked prologue kept, second install refused | pass 2026-12-22 |
+| 3 | smoke · Continue into `autosave N - Криник`, which crashed the game on 20–21 December | pass 2026-12-22 14:42 |
+| 4 | The hero dies, the load menu opens, the player picks the autosave | pass 2026-12-22 14:52 |
+| 5 | Continue into `Save 2, … - Криник - …` | pass 2026-12-22 14:54 |
+| 6 | Neighbours: the quicksave loads, a hero with a Latin name loads | pass 2026-12-22 14:57 |
+| 7 | An autosave written with the plugin installed loads after a restart | not run |
+| 8 | Full EN with a Russian hero name | not run |
+
+`TWINS:` searched direct calls of `exe+0xDDAE00` in `0x4760000–0x4A00000` — about 30 other functions build an FString from core text byte by byte. None of them reaches the save table: `exe+0x48C4C80` has one caller. The named core commands with such a conversion are listed by `python -X utf8 testcases/tools/komp_queue_text.py <game exe>` (83 of 360). Text the player types is safe there: the core keeps a Latin key such as `UI_UserInputText_10_342_0`, seen in `saves_meta.sav`, and the letters stay on the Unreal side. The save name is the only place found where the letters themselves cross. Third-party mods: TesSyncMapInjector, DynamicMagicCrafting and MagicSkillLevelingFixed open files by an absolute path, so a game folder with Cyrillic in its path is a risk not yet tested.
+
+## Workaround for players until the release
+
+Load the quicksave (F9). Autosaves and named saves of a hero with a Russian name are intact and load again with the fix.
+
+## Links
+
+[Custom class names in Cyrillic](253_komp_class_name.md) · [EXP-0725](../EXPERIENCE.md#entries)

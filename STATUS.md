@@ -1,5 +1,11 @@
 # KUMM — Current Status
 
+## 22 December 2026 · 14:59 Minsk · crash on load, public issue 4 · fixed locally
+
+- [ ] [Bug 205](bugs/205_komp_load_1509.md) · Saves of a hero with a Russian name crashed on load. Fixed by the native half of KrinikOblivionRussianNames, [five save paths passed in the game](testcases/reports/2026-12-22_komp_names205.md). Open cases 7 and 8.
+- [ ] The development Full RU now holds 678 files, recipe d88877e75c2e95dec7213f93f72e66489cc0ac13a25c5df7f28737fcdacdfdd6. It supersedes 677 and 1121be3e below. The pack step is `names.add` in OblivionRemastered `tools/pack050/names.py`. Raise the mod's version when cutting a release.
+- [ ] The owner decides the release and the reply to the player. The reply asks whether the hero's name is Russian.
+
 ## 22 December 2026 · handover · SSR is next
 
 - [ ] Start with [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), [renderer evidence](testcases/reports/2026-12-22_devtools265.md) and [bug 196](bugs/196_komp_bow_reflections.md). Reuse the KDT v2 captures. Run `python -B -I testcases/tools/komp265_chart.py .work/dev265` and `python -B ../OblivionRemastered/github/mods/KrinikOblivionDevTools/test_water.py .work/dev265/final_tag.kdt .work/dev265/shaders.json 224`. The first block span in checked_block.kdt is 465 → 1854 → 2111 → 2962 → 4452 → 4873 → 4973 → 5012 → 5020. Identify writes after CopyResource into #743 t11 before the next read. Test a same-view solution that keeps world depth, history, velocity, lighting and antialiasing. No renderer change yet. Do not repeat the settings matrix or full RenderDoc capture. The second camera cost about 14 FPS.

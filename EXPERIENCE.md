@@ -98,6 +98,17 @@
 
 ## Entries
 
+### EXP-0725 · 2026-12-22 · ❌→✅ · #oblivion #crash #saves #cyrillic #dump
+class: cause-named-by-timing-not-by-data
+**Context:** Eight crashes on load at one address. On 20 December I blamed the console command run just before the saves were made (EXP-0702).
+**Tried / did:** Disassembled the faulting function, then read the length of its string argument from the stack in every dump.
+**Result:** 64 and 80, exactly the UTF-8 byte lengths of the two kinds of save names with the hero's Russian name. The quicksave carries no name and always loaded.
+**Lesson:** "It broke after X" is a hypothesis. A normal minidump keeps the registers and the stack, and the arguments there separate a cause from a coincidence. Explain every crash at the address, including the ones that differ.
+**Repro:** `PYTHONPATH=.work/poison255/python python -X utf8 testcases/tools/komp_names205.py <build folder>` prints 64 and 80 for the stock game. [Bug 205](bugs/205_komp_load_1509.md).
+**Trigger:** A repeated crash address → read the arguments from each dump before naming a cause.
+**Not for:** Heap contents. A normal minidump does not hold them.
+mechanized: testcases/tools/komp_names205.py
+
 ### EXP-0724 · 2026-12-22 · ❌→✅ · #komp #d3d12 #history #devtools
 class: incomplete-submission-accepted
 **Context:** A marked index range can identify a rendering pass but cannot establish complete command order alone.
@@ -277,6 +288,8 @@ a load or a level event; such a mod is restarted by a save load, not by `Restart
 ### EXP-0702 · 2026-12-20 · ❌ · #oblivion #console #crash #saves #owner
 class: dev-console-cheat-poisons-saves
 mechanized: testcases/tools/komp-editor/spell_sampler.py — standard spells by FormID instead of `psb`
+**Corrected 2026-12-22:** `psb` was not the cause. These saves carry the hero's Russian name, and the game cannot load such a name (EXP-0725, bug 205). The
+rule to give named spells by FormID stays as a precaution for the owner's save.
 At 02:15 I gave the hero `psb` (every spell, the developers' unnamed «<Неизвестно>» ones included). Every save made after it (autosave 02:25,
 Save 1 02:30, Save 2 02:46) crashed on load 2 s after the hero appeared (EXCEPTION_ACCESS_VIOLATION reading 0x96, PCallStackHash D26521F7…,
 4 times, with and without StatusEffectFix, with either Better Infoboxes variant, loaded by the remote or by Nikolai); the quicksave of
