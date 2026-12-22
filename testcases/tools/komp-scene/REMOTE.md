@@ -23,7 +23,7 @@ The offline tests use Lua 5.4 and a temporary directory. Doctor is passive and d
 
 ## Marked models for KrinikOblivionSSRFix
 
-`ssr_mark.py on|off|peek` sets custom depth stencil 243 on the current first-person models and restores the action file at once. Turn it off before leaving the game. `ssr_dump.py <pid> <label> depth|trace|both` works only with a -Diagnostic build of the plugin. The view of the island: `python testcases/tools/komp-editor/call.py bowangle "61.99 -5.83"` after loading quicksave C9839383. That action hides the HUD.
+`ssr_mark.py on|off|peek|hide|show` sets custom depth stencil 243 on the current first-person models and restores the action file at once. Turn it off before leaving the game. `hide` takes the models out of the main view, so the real world behind them can be recorded, `show` puts them back. `ssr_dump.py take <pid> <file.bin>` asks a -Diagnostic build of the plugin for the textures of one frame, `show <file.bin> <folder>` describes them, `judge <file.bin> <file without the models> <folder>` compares the hidden world with the real one. As of 22 December 2026, 16:55, only `on`, `off`, `peek` and `show` of a stand dump have been run. The other commands wait for the first game run. The view of the island: `python testcases/tools/komp-editor/call.py bowangle "61.99 -5.83"` after loading quicksave C9839383. That action hides the HUD.
 
 ## Background work while the owner plays
 
