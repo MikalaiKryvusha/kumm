@@ -73,7 +73,7 @@ KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bu
 
 KNOWLEDGE: how the native effect component keeps its material data and what the collector costs are in the [engine notebook](../OblivionRemastered/researches/132_instances.md), 22 December 18:22, and EXP-0731. How the camera states hold their lengths and which event sees the wheel is in `researches/NEW_camera_wheel.md` of the camera branch, its place on the game map comes with the merge.
 
-### Handover of the seat runs, session 0dd33602, closed 22 December 23:35
+### Handover of the seat runs, session 0dd33602, closed 22 December 23:30
 
 [OWNER] 22 December 2026 23:28 Minsk · «Закрывай твой чат.» The works below are free. The game, the lock and the installation hold nothing of mine.
 
