@@ -98,6 +98,24 @@
 
 ## Entries
 
+### EXP-0734 · 2026-12-22 · ❌ · #komp #testing #settings #stand
+class: stand-input-unproven
+mechanized: `testcases/tools/komp-options/mark_settings.py` writes the marker into every settings file it makes
+**Context:** Case S2 of the 0.4.2 candidate: start the game on a settings file without the new values and read the defaults.
+**Tried / did:** The run replaced the file, the values were right, the case was reported as passed.
+**Result:** The game had written the defaults into the file at the start, and it was byte for byte the owner's own file again. "The replacement worked" and "the replacement never happened" looked the same. The report was taken back.
+**Lesson:** Give a replaced input a harmless marker that shows in the running program, here a field of view of 84.50. No marker seen, no case.
+**Repro:** `testcases/tools/komp-options/mark_settings.py <old settings> <folder> <old limit>`, then `komp_run.ps1 -Overlay <folder>`.
+**Trigger:** a case that stands on a swapped save, config or language file.
+
+### EXP-0733 · 2026-12-22 · ✅ · #oblivion #mainspring #native #detection
+**Context:** KrinikOblivionCombat changes the level of the detection formula in a Mainspring handler. The formula itself was proven equal to the game on 20000 pairs.
+**Tried / did:** Before the game run, looked for every other reader of the same settings (`komp_exe_read.py <exe> calls <getter>`).
+**Result:** The loop around the formula cuts off targets by the same distance and never asks the formula about them. The handler would have been right on every call it got and the main promise of the mod, being noticed from farther away, would have been missing.
+**Lesson:** A correct answer at a hook says nothing about the calls that never reach it. After proving the rule, list who else reads its inputs, and who decides that it is asked at all.
+**Repro:** `calls 0x65AFE50 0x45959e0 0x45958f0`, then the section «The loop around the formula» of the game map.
+**Trigger:** a hook on a decision, before the first run in the game.
+
 ### EXP-0732 · 2026-12-22 · ❌ · #komp #ssr #visual #comparison
 class: claim-before-evidence
 **Context:** The water fix was called working in the game after a before and after pair looked better.

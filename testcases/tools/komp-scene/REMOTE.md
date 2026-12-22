@@ -70,6 +70,8 @@ Learned in the English runs of 22 December, [report](../../reports/2026-12-22_ko
 - **English text.** Copy Save_Settings.sav, change `culture=` from `ru` to `en`, give the copy to `komp_run.ps1 -Overlay`. The owner's file comes back after the exit.
 - **An effect on another character.** `komp_watch_effects.py <run folder> 0005D2BC 1 45` places an ancient ghost, it casts invisibility on itself in the fight. `komp_casters.py` lists every spell with Invisibility or Chameleon and who owns it. `player.cast <target spell> <ref>` gave no effect on a citizen.
 - **A comparison before and after needs one point.** `cow` puts the hero somewhere else each time, up to 4000 units apart. `coc BrumaExterior` repeats within 80. The remote refuses commands for 45 s after a travel.
+- **An overloaded hero does not run.** [OWNER] 22 December 2026 19:06 Minsk · «Там герой перегружен, если ты хочешь побегать, нужно увеличить носимый вес героем». Before any case with movement: `kcscmd player.setav strength 200`, then look that «Вы перегружены» is gone.
+- **Stop the AI before a long stay in a menu.** `tcai` and `tai` once each. On 22 December an enemy killed the hero while the Graphics page was open.
 - **`tgm` is a toggle.** A second script that sends it again makes the hero mortal, and he died in the middle of a case.
 - **A save counts as «after a restart» only by its time.** The game reuses the autosave numbers, so compare the time of the file with the start of the process.
 - **The first look of a placed creature is wrong for about 1.5 s,** it still fades in (DitherScale is not 0).
