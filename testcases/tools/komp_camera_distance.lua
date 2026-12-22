@@ -76,6 +76,15 @@ local function world(text, file)
         if not p.bIsPOVChangeLocked then p.POV = math.max(0, math.min(2, p.POV - notches)) end
         h[2](context)
     end
+    -- First person, near, far, first person: the order read from the game file, 0x489b4e0.
+    function w.button()
+        local h = w.hooks["/Script/Altar.VEnhancedAltarPlayerController:TogglePOVInput_Released"]
+        local context = {get = function() return w.controller end}
+        h[1](context)
+        local p = w.controller.raw.props
+        if not p.bIsPOVChangeLocked then p.POV = (p.POV + 1) % 3 end
+        h[2](context)
+    end
     function w.run() local list = w.frames w.frames = {} for _, f in ipairs(list) do f() end end
     function w.rest() local list = w.delayed w.delayed = {} for _, f in ipairs(list) do f() end end
     local env = setmetatable({
@@ -141,6 +150,23 @@ local cases = {
         w.wheel(-1)
         assert(w.controller.POV == 2)
         near(w.sent[#w.sent].far, 100)
+    end},
+    {"every press of the button changes what the player sees", function(t)
+        local w = world(t)
+        w.wheel(-1)
+        for i = 1, 4 do
+            w.button()
+            assert(w.controller.POV == (i % 2 == 1 and 0 or 2), "press " .. i .. " shows view " .. w.controller.POV)
+            assert(w.controller.bIsPOVChangeLocked == false, "the view stays locked")
+        end
+        near(w.sent[#w.sent].far, 356.5)
+        w.controller.raw.props.bIsPOVChangeLocked = true
+        w.button()
+        assert(w.controller.POV == 2 and w.controller.bIsPOVChangeLocked == true, "touched a locked view")
+        w.controller.raw.props.bIsPOVChangeLocked, w.controller.raw.props.POV = false, 3
+        local n = #w.views
+        w.button()
+        assert(#w.views == n, "left the character editor")
     end},
     {"a rider is never closer than the game shows him", function(t)
         local w = world(t)
@@ -219,13 +245,15 @@ if arg[2] == "mutants" and failed == 0 then
         {"only the state in use changes", "    writeAll(machine)\n", "    write(currentState(machine).CameraSettings, distance)\n"},
         {"the far view alone changes", '{"ThirdPersonCameraSettingDataClose", "ThirdPersonCameraSettingDataFar"}', '{"ThirdPersonCameraSettingDataFar"}'},
         {"no time for the move", "    if seconds then manager:OverrideTransitionDuration(seconds) end\n", ""},
-        {"the game reacts as well", "    controller.bIsPOVChangeLocked = true\n", ""},
-        {"the view stays locked", "    controller.bIsPOVChangeLocked = false\n", ""},
+        {"the game reacts as well", "        controller.bIsPOVChangeLocked = true\n", ""},
+        {"the view stays locked", "        controller.bIsPOVChangeLocked = false\n", ""},
         {"a lock of the game is ignored", " or controller.bIsPOVChangeLocked then return end", " then return end"},
         {"the direction is turned round", "distance / FACTOR ^ notches", "distance * FACTOR ^ notches"},
         {"no far end", "math.min(MAX, math.max(MIN, distance / FACTOR ^ notches))", "math.max(MIN, distance / FACTOR ^ notches)"},
         {"no first person", "        controller:SwitchPOV(FIRST, true)\n", ""},
         {"no way back from first person", "if notches < 0 then controller:SwitchPOV(FAR, true) end", ""},
+        {"the button keeps the game's three steps", 'take("TogglePOVInput_Released", "button", toggle)', 'take("TogglePOVInput_Released", "button", function(c) c:SwitchPOV((c.POV + 1) % 3, true) end)'},
+        {"the button leaves the character editor", "if controller.POV <= FAR then controller:SwitchPOV(controller.POV == FIRST", "if true then controller:SwitchPOV(controller.POV == FIRST"},
         {"riders too close", "math.max(distance, RIDING_MIN)", "distance"},
         {"the dialogue gets a length", "if now > 0 and now ~= length", "if now ~= length"},
         {"a new camera is forgotten", 'RegisterHook("/Script/Engine.PlayerController:ClientRestart", adopt)', 'RegisterHook("/Script/Engine.PlayerController:ClientRestart", function() end)'},

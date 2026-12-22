@@ -8,33 +8,48 @@ go: lock kumm-marks, both changed scripts, the new one and the plugin in, the ga
 lock stays taken: look with cases.py, then stop. [NOT-TESTED]
 """
 from pathlib import Path
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
+import komp_dev_files as files  # noqa: E402
 import komp_session as session  # noqa: E402
-import stand  # noqa: E402
 
 WHO = "kumm-marks"
 RUNS = HERE.parents[2] / ".work/ssr_marks/runs"
+CHANGED, NEW, PLUGIN = ("KrinikPlayerMeshes.lua", "KrinikStatus.lua"), "KrinikFirstPersonMarks.lua", "KrinikOblivionSSRFix.dll"
+
+
+def install(scripts, dll):
+    source = Path(scripts)
+    added = {files.TWEAKS / NEW: (source / NEW).read_bytes()}
+    if dll != "none":
+        added[files.PLUGINS / PLUGIN] = Path(dll).read_bytes()
+    files.install("marks", {files.TWEAKS / n: (source / n).read_bytes() for n in CHANGED}, added)
+
+
+def remove(folder):
+    files.remove("marks")
+    # The log and the frame dumps of the plugin lie beside the DLL.
+    files.keep("KrinikOblivionSSRFix*", folder)
 
 
 def finish(run):
     session.stop(RUNS / run)
-    stand.keep(RUNS / run)
-    stand.remove()
+    remove(RUNS / run)
 
 
 def go(run, scripts, dll):
+    RUNS.mkdir(parents=True, exist_ok=True)
     with session.with_lock(WHO, "SSR marks on the hero's models: one run", 25):
-        stand.install(scripts, dll)
+        install(scripts, dll)
         try:
             session.start(RUNS / run, WHO)
         except BaseException:
             # The game never came up or the entry failed. With a running game the files have to stay until stop.
             if not session.running():
-                stand.keep(RUNS)
-                stand.remove()
+                remove(RUNS)
             raise
         from cases import Marks
         game = Marks(RUNS / run)
@@ -50,7 +65,6 @@ if __name__ == "__main__":
         go(*sys.argv[2:])
     elif len(sys.argv) == 3 and sys.argv[1] == "stop":
         finish(sys.argv[2])
-        import subprocess
         subprocess.run([*session.LOCK, "release", "--who", WHO], check=True)
     else:
         raise SystemExit(__doc__)

@@ -1,6 +1,7 @@
-"""stand.py on a small copy of the installation: install, a crash in the middle, remove, foreign files. test_stand.py <Scripts> <DLL>
+"""komp_dev_files.py on a small copy of the installation: test_stand.py <Scripts> <DLL>
 
-The copy holds the real receipt rows and catalogue entries of six files. The real game is only read. [TESTED by its own run]
+Install, a crash in the middle, return, foreign files. The copy holds the real receipt rows and catalogue entries of six
+files, the real game is only read. The files are those of the marks run, so its own install() is part of the test.
 """
 import json
 from pathlib import Path
@@ -8,18 +9,21 @@ import shutil
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import stand  # noqa: E402
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent), str(HERE)]
+import komp_dev_files as files  # noqa: E402
+import run  # noqa: E402
 
 source, dll = sys.argv[1:]
-real = {n: getattr(stand, n) for n in ("GAME", "PACK", "CATALOG", "RECEIPT", "SCRIPTS")}
+PATHS = ("GAME", "WIN", "TWEAKS", "PLUGINS", "PACK", "CATALOG", "RECEIPT")
+real = {n: getattr(files, n) for n in PATHS}
 
 
 def tree(root):
-    return {p.relative_to(root).as_posix(): (stand.sha(p.read_bytes()), p.stat().st_mtime_ns) for p in root.rglob("*") if p.is_file()}
+    return {p.relative_to(root).as_posix(): (files.sha(p.read_bytes()), p.stat().st_mtime_ns) for p in root.rglob("*") if p.is_file()}
 
 
-def expect(what, call, part=""):
+def expect(what, call, part):
     try:
         call()
     except (SystemExit, AssertionError, OSError) as e:
@@ -29,67 +33,61 @@ def expect(what, call, part=""):
         raise SystemExit("NOT REFUSED " + what)
 
 
-with tempfile.TemporaryDirectory(dir=stand.ROOT / ".work/ssr_marks") as d:
+with tempfile.TemporaryDirectory(dir=HERE.parents[2] / ".work") as d:
     game = Path(d) / "game"
     for name, path in real.items():
-        setattr(stand, name, game / path.relative_to(real["GAME"]))
-    stand.WIN = stand.SCRIPTS.parents[3]
-    stand.PLUGIN = stand.WIN / "OBSE/Plugins/KrinikOblivionSSRFix.dll"
-    stand.BEFORE = Path(d) / "before"
-    stand.closed = lambda: None
+        setattr(files, name, game / path.relative_to(real["GAME"]))
+    files.COPIES = Path(d) / "copies"
+    files.closed = lambda: None
     receipt = json.loads(real["RECEIPT"].read_bytes())
     receipt["files"] = [r for r in receipt["files"] if "KrinikOblivionTweaks" in r["path"]]
-    catalog = json.loads(real["CATALOG"].read_bytes())
     for row in receipt["files"]:
         target = game / row["path"]
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(real["GAME"] / row["path"], target)
-    (stand.PACK / "payload").mkdir(parents=True)
-    stand.PLUGIN.parent.mkdir(parents=True)
-    stand.RECEIPT.parent.mkdir(parents=True)
-    stand.CATALOG.write_bytes(json.dumps(catalog, ensure_ascii=False, indent=1).encode())
-    receipt["recipeId"] = stand.sha(stand.CATALOG.read_bytes())
-    stand.RECEIPT.write_bytes(json.dumps(receipt).encode())
-    stand.RECIPE, stand.FILES = receipt["recipeId"][:12], len(receipt["files"])
+    for folder in (files.PACK / "payload", files.PLUGINS, files.RECEIPT.parent, Path(d) / "run"):
+        folder.mkdir(parents=True)
+    files.CATALOG.write_bytes(json.dumps(json.loads(real["CATALOG"].read_bytes()), ensure_ascii=False, indent=1).encode())
+    receipt["recipeId"] = files.sha(files.CATALOG.read_bytes())
+    files.RECEIPT.write_bytes(json.dumps(receipt).encode())
+    files.RECIPE, files.FILES = receipt["recipeId"][:12], len(receipt["files"])
     first = tree(game)
 
-    stand.install(source, dll)
-    now = tree(game)
-    assert (stand.SCRIPTS / stand.NEW).exists() and stand.PLUGIN.exists() and len(now) == len(first) + 4
-    assert json.loads(stand.RECEIPT.read_bytes())["recipeId"] != receipt["recipeId"]
-    expect("a second install", lambda: stand.install(source, dll), "run remove first")
-    (stand.PLUGIN.parent / "KrinikOblivionSSRFix.log").write_text("line")
-    expect("remove before keep", stand.remove, "run keep first")
-    (Path(d) / "run").mkdir()
-    stand.keep(Path(d) / "run")
-    stand.remove()
-    assert tree(game) == first and not stand.BEFORE.exists(), "not back to the byte and time"
-    print("pass     install, keep, remove: bytes and times are back")
+    run.install(source, dll)
+    assert (files.TWEAKS / run.NEW).exists() and (files.PLUGINS / run.PLUGIN).exists() and len(tree(game)) == len(first) + 4
+    assert json.loads(files.RECEIPT.read_bytes())["recipeId"] != receipt["recipeId"]
+    expect("a second install", lambda: run.install(source, dll), "run remove first")
+    (files.PLUGINS / "KrinikOblivionSSRFix.log").write_text("line")
+    run.remove(Path(d) / "run")
+    assert (Path(d) / "run/KrinikOblivionSSRFix.log").exists() and not list((Path(d) / "run").glob("*.dll"))
+    assert tree(game) == first and not list(files.COPIES.iterdir()), "not back to the byte and time"
+    print("pass     install and remove: bytes and times are back, the plugin's log is kept")
 
-    good, steps = stand.put, []
+    good, steps = files.put, []
 
     def breaks(path, data, time=None):
         steps.append(path)
         if len(steps) == 5:
             raise OSError("disk full")
         good(path, data, time)
-    stand.put = breaks
-    expect("a crash in the middle", lambda: stand.install(source, dll), "disk full")
-    stand.put = good
+    files.put = breaks
+    expect("a crash in the middle", lambda: run.install(source, dll), "disk full")
+    files.put = good
     assert tree(game) == first, "a crash leaves changes"
     print("pass     a crash in the middle leaves nothing")
 
-    stand.install(source, "none")
-    assert not stand.PLUGIN.exists()
-    stand.remove()
+    run.install(source, "none")
+    assert not (files.PLUGINS / run.PLUGIN).exists()
+    run.remove(Path(d) / "run")
     assert tree(game) == first
     print("pass     the control without the plugin")
 
-    script = stand.SCRIPTS / "KrinikStatus.lua"
+    script = files.TWEAKS / "KrinikStatus.lua"
     body = script.read_bytes()
     script.write_bytes(body + b"-- edited")
-    expect("a file that somebody has changed", lambda: stand.install(source, dll), "changed")
+    expect("a file that somebody has changed", lambda: run.install(source, dll), "changed")
     script.write_bytes(body)
-    stand.PLUGIN.write_bytes(b"other")
-    expect("a plugin of another run", lambda: stand.install(source, dll), "already there")
+    (files.PLUGINS / run.PLUGIN).write_bytes(b"other")
+    expect("a plugin of another run", lambda: run.install(source, dll), "already there")
+    expect("a file outside of the pack", lambda: files.install("x", {files.PLUGINS / run.PLUGIN: b"y"}, {}), "not files of the pack")
 print("OK")
