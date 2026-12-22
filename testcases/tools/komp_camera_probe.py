@@ -8,7 +8,7 @@ Parts, in this order. Each one is its own request, so a crash names its culprit 
 Read-only for the game except `wheel`, which sends real mouse input. Research: OblivionRemastered feature/camera-wheel,
 researches/NEW_camera_wheel.md.
 
-[NOT-TESTED]
+[TESTED: 2026-12-22 · all four parts answered, testcases/reports/2026-12-22_camera_wheel_look.md]
 """
 from pathlib import Path
 import sys

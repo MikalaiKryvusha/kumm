@@ -24,6 +24,17 @@
 
 KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bug 191](bugs/191_komp_damage_scale.md), the soul capture event in [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md), the camera lengths and the lessons of Conan in [plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md), the voice pack in the notes above. EXP-0729 and EXP-0732.
 
+### Handover of the seat camera, session 376fc5, 18:56
+
+[OWNER] 22 December 2026 18:55 Minsk · «Закрывай свой чат». The works below are free.
+
+- [ ] **Camera distance on the wheel, first run in the game.** The module is written and passes its check without the game, it has never run in the game and nothing loads it yet. Everything is ready as commands: branch `feature/camera-wheel` of the pack, `plans/NEW_camera_wheel.md`, section «Next step, ready to run» (pushed, 527bb8f). The module lies in the branch of the same name of the public repository, be1d774, only on this disk in `.work/ft_camera_wheel/github`. Keep `.work/ft_camera_wheel` and `.work/camera_recon` until it is merged. The way was found in the first look, [report](testcases/reports/2026-12-22_camera_wheel_look.md). The owner turns the wheel himself and picks the ends, the step and the speed before the merge.
+- [x] **Cost of the effect repair for 0.4.2:** merged as cf49933, measured in runs e5 and e6. Open for 0.5.0: Lua's garbage collector takes up to 2.5 ms about once per run, and the Chameleon pass of the hero takes 0.7 to 2.2 ms each time (notebook, entry of 18:22). An armed person under invisibility was not seen in either run.
+- [x] **Guard test-after-code** answers for each session alone, d5bbb045. Seen live in one window. Two entries from before the change stay without an owner in `--status`, they stop nobody.
+- The page with the looks of the Chameleon was not started, no frames had come. It went back to the coordinator.
+
+KNOWLEDGE: how the native effect component keeps its material data and what the collector costs are in the [engine notebook](../OblivionRemastered/researches/132_instances.md), 22 December 18:22, and EXP-0731. How the camera states hold their lengths and which event sees the wheel is in `researches/NEW_camera_wheel.md` of the camera branch, its place on the game map comes with the merge.
+
 ### Handover of the seat souls, session fa1728, 18:49
 
 [OWNER] 22 December 2026 18:48 Minsk · «Пора закрывать твой чат, передавай работу главному». The coordinator is the seat `coordinator` on the board. The works below are free.

@@ -9,7 +9,8 @@ garbage inside the call. The minute lines of the module get two decimals.
 The clock is GameplayStatics.GetAccurateRealTime, os.clock steps by 1 ms on this machine. Works on commit 1f25007 and
 on the version after it, so both can be measured in the same place.
 
-[NOT-TESTED] in the game. Offline: komp_status_cost.lua --no-budget walks its cases on the copy.
+[TESTED: 2026-12-22 · runs e5 and e6 of the release session, both copies wrote their lines, testcases/reports/2026-12-22_komp042_round2.md]
+Offline: komp_status_cost.lua --no-budget walks its cases on the copy.
 """
 import re
 import sys
