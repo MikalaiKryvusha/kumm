@@ -41,7 +41,7 @@ Functional run: the talk with Ilav Dralgoner, then the bow over the lake at Ruma
 
 ## 6. Traces
 
-`KUMM/.work/ssr267/owner1`: `defects.mp4`, `flicker_hw.mp4`, `hw_ssr.mp4`, `bow.webp`, `hwflash.webp`, `plugin.log` · frames in `KUMM/.work/НА ОТСМОТР НИКОЛАЕМ` · `KUMM/.work/voice_lipsync/runs/ilav2`, `ilav3`. Not in git.
+`KUMM/.work/ssr267/owner1`: `defects.mp4`, `flicker_hw.mp4`, `hw_ssr.mp4`, `bow.webp`, `plugin.log` · frames in `KUMM/.work/НА ОТСМОТР НИКОЛАЕМ` · `KUMM/.work/voice_lipsync/runs/ilav2`, `ilav3`. Not in git.
 
 ## 7. Verdict
 

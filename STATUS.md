@@ -1,6 +1,6 @@
 # KUMM — Current Status
 
-## 23 December 2026 · 00:52 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
+## 23 December 2026 · 00:51 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
 
 [OWNER] 22 December 2026 22:02 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР» · «Вас будет трое агентов. Два тебе в помощь по фичам. Ты ведешь архидектуру и приоритеты». 22:04 · «сейчас будет важно - руссская озвучка - тесты камней душ, боевых модов - SSR доделать, если его возможно доделать».
 
@@ -17,7 +17,7 @@
 5. **The PDF guide of 0.4.2** still promises that the difficulty changes damage at most twofold. In `.work/main_public` (public `main`): `node docs/guide/render.cjs`, compare the pages, commit, then `0.5.0` and `0.4.3` take `main`.
 6. The composer `tools/pack050/build.py`, without it nothing of 0.5.0 can be installed as a pack.
 
-**State at 00:52.**
+**State at 00:51.**
 
 | Priority | Work | Seat | State |
 |---|---|---|---|
