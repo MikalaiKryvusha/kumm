@@ -86,6 +86,8 @@ Look up the largest used number right before writing, in the file and in the ope
 
 Free for all at once: reading, builds, offline stands, documents.
 
+🔴 One at a time without a lock file, so look at the processes first (`tasklist | grep -i UAssetGUI`): **UAssetGUI**. Two copies at once gave a table without its rows on 22 December at about 18:19, the caller stopped on it.
+
 🔴 One at a time, under the machine lock: the game, its folder, the saves and the settings of the owner.
 
 - `node D:/work/ai_sandbox/_tools/machine-lock.mjs take --who kumm-<name> --what "<why>" --minutes <n>`, `release` right after the run.
