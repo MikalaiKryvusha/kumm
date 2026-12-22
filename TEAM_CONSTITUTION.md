@@ -75,10 +75,11 @@ Update your row when you take a work, start to wait, become free and close the c
 - Nobody runs `switch`, `checkout`, `stash`, `reset` or `clean` in the shared folders KUMM, OblivionRemastered and OblivionRemastered/github. Uncommitted work of others lies there.
 - KUMM itself stays on `main` in one folder. Commit your own files by name, never `-A`. In STATUS.md, EXPERIENCE.md, HOUSE_RULES.md, the maps and the engine notebook change only your lines and commit them soon.
 - Push your own branch yourself. Into `0.5.0` merges the coordinator, after the report of a game run. Into `0.4.2` merges only its release session.
-- One independent reviewer looks at the finished batch once ([house rule 31](HOUSE_RULES.md)), not at every branch.
+- **Every seat judges its own work, then it is merged.** [OWNER] 22 December 2026 18:46 Minsk · «Каждый судит свое» · «Потом мержится». Before the merge the seat runs its tests, walks its cases in the game and goes through its own claims with `/fable-judge`: what was run, what was seen, what stays open. The report says so. A branch does not wait for the others.
+- The one independent reviewer of a release batch ([house rule 31](HOUSE_RULES.md)) stays, for 0.4.2 Nikolai ordered a strict review himself.
 - After the merge the folder and the branch are removed by the seat that made them ([house rule 54](HOUSE_RULES.md)).
 
-- Every session answers for its own files. [OWNER] 22 December 2026 18:46 Minsk · «Каждый судит свое». Do not test, waive or mark as checked the code of another session. The guard test-after-code learns the same, session 376fc5 changes it.
+- Every session answers for its own files, by the same word of the owner. Do not test, waive or mark as checked the code of another session. The guard test-after-code learns the same, session 376fc5 changes it.
 
 ## 6. Document numbering in team mode
 
