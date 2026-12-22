@@ -2,6 +2,8 @@
 
 ## 22 December 2026 · handover · build pack 0.4.2
 
+[OWNER] 22 December 2026 15:45 Minsk · «Сейчас важно доделать по сборке 0.4.2 дела» · «Фиксить ССР будем потом». Pack 0.4.2 comes first, the SSR section below is parked until it is done.
+
 - [ ] **Start here.** [Epic 169](../OblivionRemastered/plans/169_EPIC_komp042.md), then [phase 1, the candidate](../OblivionRemastered/plans/170_epic169_1_candidate.md). Five changes chosen by the owner on 22 December 15:20–15:21: the load crash, the frame rate after loading, sprint without FOV change, Russian class name, Chameleon 0.9.0. Work in `.work/komp042`, branch 0.4.2 of the private tree exists, the public one is created in step 1. Input is the published catalogue 28d6d47ad1a9 in `.work/komp041/_work/full05`. Do not copy files from the installed game, it holds more than 0.4.2.
 - [ ] First action of phase 1: read and commit two inherited uncommitted changes in OblivionRemastered/github, branch 0.5.0: `mods/KrinikOblivionRussianNames/main.lua` (class names) and `mods/KrinikOblivionTweaks/Scripts/main.lua` (sprint). The candidate needs both.
 - [ ] Waiting for the owner: the reply in issue 4 ([draft](bugs/205_komp_load_1509.md)), the two translations ([sheet](../OblivionRemastered/researches/KrinikOblivionRussianLocalisation/SkillDescriptions.md)), poison without a window and the graphics sliders. Publication of 0.4.2 needs his separate word.
@@ -12,9 +14,9 @@
 
 KNOWLEDGE: how a loaded save is matched to the save list and why a Russian name broke it, in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) and the engine notebook. EXP-0725, with EXP-0702 corrected. Typed names travel as Latin keys. The skill texts of bug 254 come from the 2006 game.
 
-## 22 December 2026 · 15:38 · handover · SSR, the hero as a separate layer
+## 22 December 2026 · 15:38 · parked until 0.4.2 is done · SSR, the hero as a separate layer
 
-- [ ] **Start here for SSR.** Chosen by Nikolai at 15:38, his words are in [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md): the hero stays as he is, the world hidden behind him goes to its own layer, is lit a second time and only the water reads it. First step: draw the marked models into their own layer and prove that the visible picture stays equal. Second: repeat the sun light for the hidden pixels and measure. Answer his question about the choice of pixels and lights with what the first runs show.
+- [ ] **When SSR resumes, start here.** Chosen by Nikolai at 15:38, his words are in [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md): the hero stays as he is, the world hidden behind him goes to its own layer, is lit a second time and only the water reads it. First step: draw the marked models into their own layer and prove that the visible picture stays equal. Second: repeat the sun light for the hidden pixels and measure. Answer his question about the choice of pixels and lights with what the first runs show.
 - [ ] What is proven: replacing two inputs of the water trace returns the trees below the bow, flicker gone in the last pair. What is wrong: behind the bow the water shows the color of the bow. [Report](testcases/reports/2026-12-22_ssrfix266.md) · [frames](../OblivionRemastered/releases/0.5.0/comparison/ssr266/) · [cases](testcases/TC_komp_ssrfix266.md) · [source](../OblivionRemastered/github/mods/KrinikOblivionSSRFix/).
 - [ ] Nothing of SSR is installed, no marked models remain, lock released, 64 saves equal. For a run: lock as kumm-ssr, copy the built DLL to OBSE/Plugins, start scripts in .work/ssr266 with Windows PowerShell 5.1, `ssr_mark.py on`, remove the DLL afterwards.
 - [ ] Not run: moving bow, sword, shield, nocked arrow, dropped weapon, NPC, other resolutions, frame time. No independent review of the module yet, one is due before it enters a pack (house rule 31).
