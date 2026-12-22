@@ -26,7 +26,7 @@ A seat is named after its work. The seat name goes through everything: the board
 | Branch | `feature/<name>`, for a release `0.4.2-<name>` | `feature/soul-gems` |
 | Machine lock | `kumm-<name>` | `kumm-souls` |
 
-The seat `coordinator` belongs to one session, now «Незавершённые работы к 0.4.2». All sessions start in the KUMM folder, so the board recognises a session by its id and not by its folder.
+The seat `coordinator` belongs to one session, the board names it. All sessions start in the KUMM folder, so the board recognises a session by its id and not by its folder.
 
 ## 2. Communication regimen
 

@@ -8,7 +8,7 @@
 
 ### Handover of the coordinator, 18:50
 
-[OWNER] 22 December 2026 18:48 Minsk · «Пора закрывать твой чат, передавай работу главному». The session «Незавершённые работы к 0.4.2» is closed. The release session 77c292 got the same order and closes too, its window is at 84 %. At 18:49 it asked 376fc5 (camera) to take both the release 0.4.2 and the coordination. **The board names the coordinator.** If nobody holds the seat `coordinator`, a new chat takes it with `join coordinator` and writes to the live sessions first.
+[OWNER] 22 December 2026 18:48 Minsk · «Пора закрывать твой чат, передавай работу главному». The session «Незавершённые работы к 0.4.2» is closed. The release session 77c292 got the same order and closes too, 376fc5 declined with a window at 74 %. **The next new chat becomes the coordinator and the chief of 0.4.2:** `/resume`, the constitution, `node tools/team-board.mjs join coordinator …`, then one line to every live session of `ListAgents`. The run of the candidate (3f8fe6) and the delivery (fa1728) go on without it.
 
 - **Order of the owner** (18:46, [constitution](TEAM_CONSTITUTION.md), section 5): every seat judges its own work, the branch is merged, who merged judges the upstream branch, one chief tests everything together.
 - **Game order:** the run of candidate 0.4.2 711e5202f989 (3f8fe6, [cases](testcases/TC_komp042_options.md)), then the combat module and the camera (376fc5), then souls (fa1728), then the difficulty scale.
@@ -25,7 +25,7 @@ KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bu
 
 ### Handover of the seat souls, session fa1728, 18:49
 
-[OWNER] 22 December 2026 18:48 Minsk · «Пора закрывать твой чат, передавай работу главному». The coordinator is now the session 77c292. Both works below are free.
+[OWNER] 22 December 2026 18:48 Minsk · «Пора закрывать твой чат, передавай работу главному». The coordinator is the seat `coordinator` on the board. The works below are free.
 
 - [ ] **Delivery of 0.4.2, first.** [Plan 172](../OblivionRemastered/plans/172_epic169_3_delivery.md), section «State and ready commands». The package is staged in `.work/ft_042_delivery/c08`: 23 files, 61,901,985 bytes to upload. D1 and D2 have NOT run: the launcher refuses while any Oblivion runs, the lock was busy. My waiting queue is stopped. When the lock is free: `bash .work/ft_042_delivery/queue.sh`, it takes the lock itself, runs eight updates and releases it. D3 to D10 and step 5 need changes named in the plan.
 - [ ] **Texts of 0.4.2.** Drafts in `.work/ft_042_notes`, commit 8bcec44, local on purpose: the repository is public and Nikolai has not read them. Generator and the source of every sentence: `tools/pack042/notes.py` and `plans/NEW_epic169_5_texts.md` in branch `feature/042-fonts` of the private pack. After the last build run notes.py with the new ledger (Tweaks is build 10 now), then komp042_stage.py again, the text is part of the package.
@@ -112,7 +112,7 @@ See [engine phases](MASTER_PLAN.md#from-here-to-there--the-phased-path) for the 
 
 ## Full 0.5.0 plans
 
-- [ ] [Soul accumulation in gems](../OblivionRemastered/plans/101_smart_soul_gems.md) · the owner called it important on 22 December 17:46. Static reading is done on 22 December: the size of the soul and the field chosen for the exact charge lie in the gem's own data, both go into the save (`researches/NEW_soul_gems.md`, branch `feature/soul-gems` of the private pack). The module is written (63b550e in the local branch `feature/soul-gems` of the public repository, not pushed) and passes an offline replay on the game's own code, [stand](testcases/tools/komp_souls101.py): 610 inventories as the rules model. It has not run in the game. Next: the build step, log lines, where the five capacities of the pack are set, then one game run with the case list of plan 101.
+- [ ] [Soul accumulation in gems](../OblivionRemastered/plans/101_smart_soul_gems.md) · the owner called it important on 22 December 17:46. State and next steps are in the handover of the seat souls at the top.
 - [ ] [Transparent settings over the world](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · on 22 December 17:42 the owner described the behavior: everything except the slider in use fades out while it is held, and for 3 s after a step. Not started. The mockup and the owner of the pause come first.
 
 - [ ] [Full gameplay follow-up](bugs/255_komp_full_actions.md) · Restore the three approved combat mods to the test plan, the owner confirmed on 22 December 17:48 that they are important. Verify headshots and both stealth mods together. Review poison confirmation and [HUD time](bugs/181_komp_clock_widget.md). Do not reintroduce MoreQuickKeys.

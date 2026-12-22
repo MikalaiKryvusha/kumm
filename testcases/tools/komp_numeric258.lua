@@ -1,0 +1,99 @@
+-- Replay the actual native pre-hook's numeric conversion away from the game.
+local before, after, layout, init, apply
+function RegisterHook(path, pre, post)
+    if path:find("HandleOnValueChanged",1,true) then before,after=pre,post end
+    if path:find(":SetSliderProperties",1,true) then layout=pre end
+    if path:find(":InitializeSlider",1,true) then init=pre end
+    if path:find(":ApplyNewValue",1,true) then apply=pre end
+end
+local actual=0
+function StaticFindObject()
+    return {IsValid=function()return true end,GetAddress=function()return 1 end,
+        GetConsoleVariableFloatValue=function()return actual end}
+end
+function FText(s) return s end
+function ExecuteInGameThread(cb) cb() end
+function NotifyOnNewObject() end
+local class={GetFName=function()return {ToString=function()return "WBP_Modern_Settings_Slider_C" end}end}
+local w={GetClass=function()return class end,IsValid=function()return true end}
+local ref={get=function()return w end}
+local function number(key,lo,hi,step,x,previous)
+    w.SettingData={CVAR={ToString=function()return key end},Value=previous or 0,
+        ScrollbarValueProperties={MinValue=lo,MaxValue=hi,StepSize=step}}
+    local result
+    before(ref,{get=function()return x end,set=function(_,value) result=value end})
+    return result
+end
+dofile(assert(arg[1]))
+assert(before and after)
+local function float(x) return (string.unpack("<f",string.pack("<f",x))) end
+for i=4,40 do
+    local x=number("grass.DensityScale",float(.2),2,float(.05),i/20)
+    assert(math.floor(float(x)*100)==i*5, i)
+end
+for i=0,16 do
+    assert(number("r.Shadow.Virtual.SMRT.RayCountDirectional",0,16,1,i+.1)==i)
+end
+assert(not number("Altar.FirstPersonFOV",60,140,1,86))
+assert(not number("grass.DensityScale",.2,2,0,.8))
+-- All hundredths must survive the native float conversion and truncation.
+for _,range in ipairs({
+    {"r.SkylightIntensityMultiplier",25,100,5},
+    {"r.Color.Mid",40,60,1},
+    {"r.EyeAdaptation.LensAttenuation",65,100,1},
+}) do
+    local name,first,last,step=table.unpack(range)
+    assert(not number(name,first/100,last/100,0,first/100))
+    for i=first-step,last+step,step do
+        local n=number(name,float(first/100),float(last/100),float(step/100),float(i/100))
+        assert(n and math.floor(float(n)*100)==math.max(first,math.min(last,i)),name.." "..i)
+    end
+end
+local cap="Altar.GraphicsOptions.FrameRateLimit"
+local position,shown,scale,pivot
+local align=2
+local row={Slider=w,GetClass=function()return {GetFName=function()return {ToString=function()
+    return "WBP_Modern_Settings_SliderWidget_C" end}end}end}
+local parent={get=function()return row end}
+local function param(v)
+    return {get=function()return v end,set=function(_,n)v=n end}
+end
+function w:SetValue(x) position=x end
+w.EditableText={IsValid=w.IsValid,GetParent=function()end,
+    GetEditableText=function() return {SetText=function(_,s)shown=s end,IsValid=function() return true end,Justification=align,
+        SetRenderScale=function(_,v)scale=v.X; assert(v.X==v.Y) end,SetRenderTransformPivot=function(_,v)pivot=v.X end} end,
+    UpdateTextNumber=function(_,n)shown=math.floor(n) end}
+assert(init and apply)
+for _,legacy in ipairs({0,15,75,205,240}) do
+    actual=legacy
+    number(cap,0,200,5,75,legacy)
+    local lo,hi,start=param(0),param(200),param(legacy)
+    init(ref,lo,hi,param(5),start)
+    assert(lo:get()==30 and hi:get()==205)
+    assert(start:get()==(legacy==0 and 205 or math.max(30,math.min(legacy,200))))
+    w.SettingData.Value=start:get()
+    layout(ref)
+    layout(ref)
+    assert(shown==(legacy==0 and "∞" or legacy) and scale==(legacy==0 and 2 or 1) and pivot==1)
+    assert(w.SettingData.Value==start:get())
+end
+assert(not number(cap,0,200,0,205))
+for i=0,70 do
+    local x=205-math.abs(i-35)*5
+    local drawn=number(cap,0,200,5,x+.12,actual)
+    assert(drawn==x)
+    local dispatched=param(drawn)
+    apply(parent,dispatched)
+    actual=dispatched:get()
+    assert(actual==(x==205 and 0 or x),x)
+    after(ref)
+    assert(position==x and shown==(actual==0 and "∞" or actual) and scale==(actual==0 and 2 or 1))
+end
+assert(number(cap,0,200,5,2)==30 and number(cap,0,200,5,202.49)==200)
+assert(number(cap,0,200,5,202.51)==205)
+local other=param(205)
+number("Altar.FirstPersonFOV",60,140,1,86)
+apply(parent,other)
+assert(other:get()==205)
+assert(number("r.Nanite.MaxPixelsPerEdge",.5,1.5,.05,2)==1.5)
+print("PASS: 37 grass steps, 17 shadow counts, 36 cap positions both ways, infinity, legacy, malformed bounds, native FOV")
