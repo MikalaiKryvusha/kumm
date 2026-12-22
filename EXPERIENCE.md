@@ -148,6 +148,15 @@ class: event-after-its-use
 **Trigger:** a mod that «sometimes» misses, two hooks that hand a value to each other.
 none-cheap: the order of two threads shows only in the game.
 
+### EXP-0746 · 2026-12-22 · ❌→✅ · #komp #rendering #flicker #counter #owner-eye
+class: rare-event-called-small
+**Context:** The log of the reflection module had shown two unknown frames per run since 17:00. The report called it «a small part», still frames and four-second clips looked clean.
+**Tried / did:** Nikolai watched the live game and saw flicker on the water and on the bow at once. The counter of the longer run said 57 frames, one in two seconds, each with eight frames without the layer.
+**Result:** The rare order was rebuilt on the stand in one case. It was red immediately: the module painted the world over the bow.
+**Lesson:** A counter of unknown frames above zero is an open defect with a rate per second, never a small part. Rebuild the odd order on the stand before the next look in the game. Compare moving pictures for flashes, not stills.
+**Repro:** [run far1](testcases/reports/2026-12-22_ssrfar267.md), stand cases L13 and L14.
+**Trigger:** a fallback path that fires sometimes in a per-frame system.
+
 ### EXP-0745 · 2026-12-22 · ❌→✅ · #team #assignment #scope #owner-words
 class: scope-narrowed-in-handover
 **Context:** The coordinator handed the marks for the reflection fix to another seat.
