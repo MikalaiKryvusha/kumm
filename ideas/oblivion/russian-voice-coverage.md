@@ -49,9 +49,19 @@ Read from the files on 22 December 18:39, the installer was not started:
 
 The eleven `.bsa` files replace files of the game, the rest is added. Our own voices take three `.bsa` files of 2.96 GB together. If Nikolai likes this pack, the disk space is the question for the players: ask him with this table. Look first whether the lip paks can hold the changed animations only.
 
-State of the download, 21:26: Voices_Legacy complete, Voices_Main 1.19 of 1.42 GB, the site cuts the connection now and then. `.work/voice_lipsync/download.log` ends with ALL_ENDED or FAILED. **The installer cannot be read.** Unpacked as data on 22 December 21:35 with `tools/unpack_installer.py` (the copy is deleted again), its script is one block encrypted by PyArmor (`pyarmor_runtime_000000`). We do not break the author's protection. The earlier line below, that its logic can be read, is wrong.
+**The installer is not needed.** Read from the data on 22 December 2026, 22:23 to 22:46, seat `voices`. The installer stays closed: its script is one block encrypted by PyArmor and we do not break the author's protection. The `.ofp` files are open, nothing of his code was read or run.
 
-Ways left, [AI]: 1. Look at the `.ofp` files as data when the lip archives are here, they are differences to the game's own animation files. 2. Let the installer work in a sandbox folder with copies of the files it needs, without network, after a Defender scan, and take the ordinary game files it writes there. The first film for Nikolai can come from that folder. The free disk space decides: 75 GB on D on 22 December, the pack alone takes 34 GB.
+- An `.ofp` file is `OFP1`, a JSON head and four sections. It holds complete face animations, not differences to the game: the package header and the frame of the game's own animation, the curves of the upper face as numbers of a frame and steps of 1/4096, the curves of jaw, mouth, tongue and teeth as steps of 1/256.
+- The upper face comes from the English animation, stretched in time. Only the mouth is new. That agrees with what the author writes.
+- The tools are in `KUMM/.work/voice_lipsync/tools`, not in git: `ofp.py` rebuilds the animations, `slopes.py` has the rule for the tangents of the keys, checked bit by bit on 40 783 keys of a game animation, 37 differ.
+- The rebuilt sizes add up to the size of his container within 0.03 % (Misc 156 948 670 of 156 991 536 bytes, the rest is the table of the container). The check sum of a single file is not reached yet, the last bits of the mouth tangents are open. The eye cannot see that. The proof is the game.
+- **34 GB is no fate.** His containers are not compressed. Ours can be, how small they get is not measured yet.
+
+**The scene with the Emperor** lies in the two Gen archives: 161 animations of the Emperor, Glenroy and other Imperials, 114 of Baurus, 43 of Valen Dreth, 18 of Renote, 9 of the last assassin. The voices are expected in Voices_Gen, they are in none of the ten files of Voices_Main.
+
+**Archives.** Voices_Legacy, Voices_Main, LipSync_Main and LipSync_Gen are complete, their sha256 are the author's, Defender found nothing in them (22:23 and 22:48). Voices_Gen is on its way. `fetch_rest.py` continues it and skips what is complete. The site was unreachable from 21:28 to 22:10 until Nikolai changed the VPN.
+
+**What his voices add to ours**, without the last archive: he replaces 14 863 `altvoice` and 1 600 `beggar` lines that are English in our pack, and 117 lines of the first voices. Nothing is known yet about the 27 049 lines left, most of them are generic talk of the towns, which is what the last archive is named after.
 
 - [ ] Get the files, check them with Defender, read the installer before it runs, never let it into the owner's game folder unguarded.
 - [ ] List what it changes against SynthVoiceRu, All Original Voices, UORP and our text.

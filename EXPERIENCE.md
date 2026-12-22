@@ -108,6 +108,16 @@ class: hook-sees-reflection-only
 **Trigger:** «hook the function that does X», a hook that is registered and never runs.
 none-cheap: whether the game calls a function through reflection is not visible in the script.
 
+### EXP-0743 · 2026-12-22 · ✅ · #oblivion #plugins #bashed-patch #localization #voices
+class: later-file-undoes-fix
+mechanized: `tools/pack050/bashed_audit.py` of the private pack lists every edit the Bashed Patch takes back
+**Context:** A player heard English speech in the Russian version. The voice pack looked complete, and the mod that keeps people on the Russian voices was installed.
+**Tried / did:** Counted the sounds by voice first, then followed one faction entry of every person through the whole load order.
+**Result:** 236 of 928 repaired people were undone by our own merged patch, which loads last. The same walk found nine English names and two swapped quest rewards.
+**Lesson:** A mod that is installed and active can still be without effect. Ask which plugin speaks last about the record. After every rebuild of a merged patch run the audit: a value that returns from an older plugin is a defect until explained.
+**Repro:** [bug 273](bugs/273_komp_ru_alt_voice.md).
+**Trigger:** «the mod is installed, but it does not work for some people, items or places».
+
 ### EXP-0740 · 2026-12-22 · ❌→✅ · #reporting #parallel-sessions #lock
 class: claim-before-evidence
 **Context:** The game had to go back to the release session quickly. I sent «plugin removed, lock released» in the same step as the command that does it.

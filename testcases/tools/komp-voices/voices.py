@@ -1,0 +1,169 @@
+"""Who speaks Russian: a talk with placed people, recorded with sound, and the proof which sound file was played. KUMM bug 273.
+
+  voices.py go <run> <people>        lock kumm-voices, the game through Play, one talk per person, quit, lock back
+  voices.py stop <run>               the same end by hand after a failed talk
+  voices.py heard <run>              without the game: compares every recording with the sounds of the spoken line
+
+people: names of PEOPLE below with commas. A run leaves <name>.mp4 (picture), <name>.wav (sound of the game only),
+<name>.txt (subtitles) and heard.txt. The look, the placing and the aim come from komp-combat/cases.py. [NOT-TESTED]
+"""
+from collections import defaultdict
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / "komp-combat")]
+ROOT = HERE.parents[2]
+WORK = ROOT / ".work/voice_lipsync"
+RUNS = WORK / "runs"
+WHO = "kumm-voices"
+SOUND = WORK / "bin/game_sound.exe"
+PAKS = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Content/Paks")
+# Base forms of Oblivion.esm. The first four have the second voice in 0.4.2, the last two are controls that never had it back.
+PEOPLE = {
+    "jailor": ("0018D1F4", "imperial_m"),        # ICPrisonJailorNight
+    "forester": ("0006B592", "imperial_m"),      # ImperialLegionForester4
+    "apprentice": ("0006A833", ""),              # MGMageApprentice
+    "maiq": ("000C47EC", "khajiit_m"),           # M'aiq, voice given by the Unofficial Patch
+}
+ACTIVATE = "Actions/IA_Game_Actions_Activate"
+CLOSE = """
+ local dialog=FindFirstOf("VDialogueMenuViewModel")
+ if not valid(dialog) then return "no dialogue" end
+ dialog:RegisterSendClickedCloseIcon() return "closed"
+"""
+
+
+def go(run, people):
+    import komp_session as session
+    from cases import Combat, FIRST_PERSON, scene
+    wanted = people.split(",")
+    assert all(name in PEOPLE for name in wanted), PEOPLE.keys()
+    with session.with_lock(WHO, "bug 273: do these people speak Russian", 12):
+        folder = RUNS / run
+        session.start(folder, WHO)
+        live = Combat(folder)
+        live.ready()
+        live.console("tcai")
+        live.ask("controller():SetIgnoreLookInput(true) return 'look input off'")
+        live.ask(FIRST_PERSON)
+        for name in wanted:
+            live.place(PEOPLE[name][0], 110)
+            video = live.record(name, 14)
+            sound = subprocess.Popen([str(SOUND), str(live.pid), "14", str(folder / (name + ".wav"))])
+            time.sleep(1.5)
+            live.say(name, live.track("head", ACTIVATE, 20, 21, 60))
+            lines = []
+            for _ in range(4):
+                time.sleep(2)
+                lines.append(scene.send("widgets"))
+            (folder / (name + ".txt")).write_text("\n----\n".join(lines), "utf-8")
+            live.say(name, live.ask(CLOSE))
+            assert video.wait(30) == 0 and sound.wait(30) == 0, "no recording"
+            live.console("prid " + live.state["target"])
+            live.console("disable")
+            time.sleep(1)
+        # The name of a thing that the Bashed Patch used to turn back into English, as the message on the screen shows it.
+        live.console("player.additem 000055AB 1")
+        shown = scene.send("widgets")
+        (folder / "names.txt").write_text(shown, "utf-8")
+        live.still("names")
+        live.say("sabre:", [line.strip()[-60:] for line in shown.splitlines() if re.search("Cutlass|сабля", line)])
+        session.stop(folder)
+    session.say("DONE")
+    heard(run)
+
+
+def stop(run):
+    import komp_session as session
+    session.stop(RUNS / run)
+    subprocess.run([*session.LOCK, "release", "--who", WHO], check=True)
+
+
+def texts():
+    """Russian text as shown -> line ids."""
+    sys.path.insert(0, "D:/work/ai_sandbox/ConanExiles/_config/devkit")
+    sys.dont_write_bytecode = True
+    import locres
+    table = defaultdict(set)
+    for e in locres.read(str(WORK / "text/ru.locres"))[1]:
+        m = re.search(r"_([0-9a-f]{8})_[^_]+_RESP(\d+)$", e.key, re.I) if e.key.startswith("LOC_RT_") else None
+        if m:
+            table[" ".join(e.tr.split())].add((m[1].lower()[-6:], int(m[2])))
+    return table
+
+
+def samples(path, rate=8000):
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, "<f4").astype("f8")
+
+
+def likeness(record, sound):
+    """The highest normalised cross-correlation of the sound inside the recording, 1 is the same signal."""
+    import numpy as np
+    if len(sound) < 800 or len(record) < len(sound):
+        return 0.0, 0.0
+    size = 1 << (len(record) + len(sound)).bit_length()
+    cross = np.fft.irfft(np.fft.rfft(record, size) * np.conj(np.fft.rfft(sound, size)), size)[:len(record) - len(sound) + 1]
+    energy = np.concatenate(([0.0], np.cumsum(record ** 2)))
+    window = np.sqrt(np.maximum(energy[len(sound):] - energy[:-len(sound)], 1e-9))
+    score = np.abs(cross) / (window[:len(cross)] * np.sqrt((sound ** 2).sum()) + 1e-9)
+    return float(score.max()), float(score.argmax() / 8000)
+
+
+def heard(run, ours=PAKS / "OblivionRemastered-Windows_P.pak"):
+    folder = RUNS / run
+    cache = WORK / "sounds"
+    cache.mkdir(exist_ok=True)
+    russian = texts()
+    lines = defaultdict(list)
+    for row in (WORK / "lists/lines.tsv").read_text(encoding="utf-8").splitlines():
+        name, state, _, ids = row.split("\t")
+        m = re.match(r"^(.*)_([0-9a-f]{8})_(\d+)$", name)
+        if m and "," not in ids:
+            lines[(m[2][-6:], int(m[3]))].append((name, state, ids))
+
+    def wav(number, language):
+        target = cache / f"{number}_{language}.wav"
+        if not target.exists():
+            pak = ours if language == "ru" else PAKS / "OblivionRemastered-Windows.pak"
+            wem = target.with_suffix(".wem")
+            with wem.open("wb") as f:
+                subprocess.run(["D:/work/ai_sandbox/_tools/repak/repak.exe", "get", str(pak), f"OblivionRemastered/Content/WwiseAudio/Media/English(US)/{number}.wem"],
+                               stdout=f, check=True)
+            subprocess.run(["D:/work/ai_sandbox/_tools/vgmstream/app/vgmstream-cli.exe", "-o", str(target), str(wem)], check=True, capture_output=True)
+            os.unlink(wem)
+        return samples(target)
+
+    report = []
+    for shown in sorted(folder.glob("*.txt")):
+        record = folder / (shown.stem + ".wav")
+        if shown.stem not in PEOPLE or not record.exists():
+            continue
+        text = " ".join(shown.read_text("utf-8").split())
+        found = [(line, key) for line, keys in russian.items() if len(line) > 12 and line in text for key in keys]
+        rows = {}
+        track = samples(record)
+        for line, key in found:
+            for name, state, number in lines.get(key, []):
+                for language in ("en", "ru") if state == "ru" else ("en",):
+                    if (number, language) not in rows:
+                        rows[(number, language)] = (*likeness(track, wav(number, language)), name, line)
+        best = sorted(rows.items(), key=lambda item: -item[1][0])[:3]
+        report.append(f"{shown.stem}: {len(found)} spoken lines on the screen, {len(rows)} sounds compared")
+        report += [f"   {score:.3f} at {at:.2f} s  {language.upper()} {name} ({number}) | {line[:80]}" for (number, language), (score, at, name, line) in best]
+    print("\n".join(report))
+    (folder / "heard.txt").write_text("\n".join(report) + "\n", "utf-8")
+
+
+if __name__ == "__main__":
+    commands = {"go": (go, 4), "stop": (stop, 3), "heard": (heard, 3)}
+    if len(sys.argv) < 2 or sys.argv[1] not in commands or len(sys.argv) != commands[sys.argv[1]][1]:
+        raise SystemExit(__doc__)
+    commands[sys.argv[1]][0](*sys.argv[2:])
