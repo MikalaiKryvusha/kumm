@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 00:06 +03:00 Minsk · **Severity:** S2
 > **Parent:** [epic 175, pack 0.4.3](../../OblivionRemastered/plans/175_EPIC_komp043.md)
-> **Status:** 🔧 the step for the plugins is written and tested without the game, the new Russian strings are open, nothing seen in the game
+> **Status:** 🔧 the step for the plugins is written and tested without the game, the step for the 18 new Russian strings too, nothing seen in the game
 > **Outbound:** [bug 254](254_komp_skill_descriptions.md) · [bug 251](251_komp_delete_spells_ru.md) · [scan of 21 December](../testcases/reports/2026-12-21_komp_ru_overrides.md) · [bug 273](273_komp_ru_alt_voice.md)
 
 Published pack 0.4.2, catalogue 7c3aec8f4fc7, game 1.512.105.0. Read from the files on 22 December 2026, no game run.
@@ -23,13 +23,16 @@ Branch `0.4.3-ru-texts` of the private pack, `tools/pack043/texts.py`. It walks 
 
 The messages are read and written in the compiled script. The source beside it can say something else: the Oghma Infinium has a misspelled key in the source and the right one in the code.
 
-## Step two, open: 18 new Russian strings
+## Step two: 18 new Russian strings
 
 Whole new tables of MagicLoader would cost the player about 37 MB (34.5 for ML_LocRes_P.pak, 2.7 for MagicLoader_P.ucas, both packed). **Only the small container is needed.** The engine takes a translation of the text file only when its checksum fits the source text in the string table, else it shows the source. All 17,905 strings that MagicLoader added to the Russian edition have another checksum there, so the player reads them from the string table already. That is concluded from the files and from what is known of UE5. **To prove in the game first.**
 
-- [ ] Cook with MagicLoader 2.9b (`_library/_downloads/nexus` of the private pack), inputs of the published Russian variant and two more files: `HorseWhistleRU.json` as it is (12 strings, `_library/_downloads/batch6_qol2`), and our `KrinikOblivionRussianLocalisation_Pack.json` with `"LoadAfter": ["Delete Spells.json", "LittleLocationsRU.json"]`. The recipe is `cook()` in `tools/pack030/cook_and_catalog.py`. Low priority, a hard link instead of a copy of the 4.8 GB pak.
-- [ ] Take `MagicLoader_P.utoc` and `.ucas` only. Check with `table.py` that the tables differ from the published ones in exactly these keys.
-- [ ] Our six strings:
+**Written on 23 December 2026, 02:24, without a new cook:** `tools/pack043/strings.py` of `0.4.3-ru-texts`. A string table is its name, the number of rows, key and text of every row, and one field with the size in the header. The step puts the rows into the tables MagicLoader made. A cook would copy 4.8 GB and give other bytes every time, the composer could not compare them. The player loads 2.6 MB. Both JSON files go into the pack as well, for a player who runs MagicLoader himself.
+
+- [x] 7 of 7 tests of `test_strings.py`: exactly 18 strings differ, the other tables keep their bytes, the translation file covers none of them, only the Russian Full changes, the same input gives the same bytes, broken tables are refused.
+- [ ] The order in the composer: `strings.py` before `texts.py`, so that the keys of the whistle count as readable. Both steps together have not run yet.
+- [ ] Seen in the game, cases 2 and 4 below.
+- [x] Our six strings, `KrinikOblivionRussianLocalisation_Pack.json`:
 
 | Key | Text | Source |
 |---|---|---|
