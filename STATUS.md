@@ -18,7 +18,8 @@
 
 **The installation holds a trial catalogue of the voices, 2997bf217660,** 681 files, the menu reads 0.4.2. The seat voices puts the published 7c3aec8f4fc7 back, Nikolai plays on it. Check it before the day ends.
 
-- [ ] **The game crashed at 23:27:50 in the scene with the Emperor**, trial voices and lips of the seat voices, 139 s after the start, read of address 8. Not the published pack. Report `UECC-Windows-26D9955C…`, handed to the seat. First check: the same scene without our lips. Until the seat puts 7c3aec8f4fc7 back, `~mods` holds the files `KOMP_TEST_*`.
+- [ ] **The game crashed at 23:27:50 in the talk with M'aiq,** 139 s after the start, read of address 8, report `UECC-Windows-26D9955C…`. Pack 0.4.2 with the repaired Bashed Patch, no new voices and no lips yet: the files `KOMP_TEST_*` were copied two seconds later. The last actions were of the remote, close the talk menu, then `prid` 0.3 s later, before that DisableMovement on the person. Cause not proven, the seat voices does not repeat that chain. An earlier version of this line and the coordinator's message to Nikolai blamed the trial voices, that was wrong.
+- [x] **The repair of the English voices is heard in the game,** M'aiq answered in Russian at 23:27, the recording fits the Russian file. The scene with the Emperor runs since 23:29 with voices and lips. The seat puts 7c3aec8f4fc7 back afterwards.
 - [ ] **Merges into 0.5.0** wait for reports: `feature/voices` next. Every branch still open takes `0.5.0` once more. The coordinator merges, or the next one ([constitution](TEAM_CONSTITUTION.md), section 5). `feature/ssr-marks` needs `KrinikHeroMarks.lua` in the build step, without the file the whole effect repair fails.
 - [ ] **Questions to Nikolai:** the sentence «not more than twice» about the difficulty slider in the README of 0.4.2, asked at 22:29, no answer · the version of the voice repair, a quick 0.4.3 or 0.5.0, ask when it was heard in the game · may the hero lose his own reflection in the water, he gets frames of case G14.
 
@@ -71,6 +72,19 @@ KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bu
 - [ ] **Camera distance on the wheel, first run in the game.** The module is written and passes its check without the game, it has never run in the game and nothing loads it yet. Everything is ready as commands: branch `feature/camera-wheel` of the pack, `plans/NEW_camera_wheel.md`, section «Next step, ready to run» (pushed, 527bb8f). The module lies in the branch of the same name of the public repository, be1d774, only on this disk in `.work/ft_camera_wheel/github`. Keep `.work/ft_camera_wheel` and `.work/camera_recon` until it is merged. The way was found in the first look, [report](testcases/reports/2026-12-22_camera_wheel_look.md). The owner turns the wheel himself and picks the ends, the step and the speed before the merge.
 
 KNOWLEDGE: how the native effect component keeps its material data and what the collector costs are in the [engine notebook](../OblivionRemastered/researches/132_instances.md), 22 December 18:22, and EXP-0731. How the camera states hold their lengths and which event sees the wheel is in `researches/NEW_camera_wheel.md` of the camera branch, its place on the game map comes with the merge.
+
+### Handover of the seat runs, session 0dd33602, closed 22 December 23:35
+
+[OWNER] 22 December 2026 23:28 Minsk · «Закрывай твой чат.» The works below are free. The game, the lock and the installation hold nothing of mine.
+
+- [x] **Souls in gems,** `feature/soul-gems` 703fd58 and b72c3f9: all smoke cases passed in the game, handed to the coordinator for the merge at 23:27.
+- [ ] **Souls, next: a gem is worn by what is taken out of it.** Top of plan 101 of that branch, his words and examples stand there. First step: find where the save keeps a second number for a gem. **Question to him, asked at 23:27 and not answered:** does the wear hold at the altar of enchanting and for Azura's Star. My advice: altar yes, the star stays reusable.
+- [ ] **Combat, `feature/combat-mods`: build 2 is late on one head shot in five.** First step: a build that logs EVERY call of `onArrowSent` with shooter, flags, arrow and return address, then twenty arrows, `.work/combat_src/order.py` shows the order (put the new run name into it). Details in `plans/NEW_combat_mods.md`, «Open after run c2». After that C2, C3 and C5 (hidden: more than 400 units or Sneak 100), C14 with a picture of an arrow in a HEAD, C15 and C16 against `stand.py off`.
+- [ ] His words for the arrows, 22:32: they stay stuck in the head and get into the enemy's inventory as in the game. 22:47: the headshots are entirely our own mod. 23:24: «Ты низко берешь», aim 8 to 10 above the bone.
+- [ ] **Not answered by him:** do the numbers of Better Sneak and SpellSneak become our own too.
+- [ ] **Difficulty** has not been in the game. Aim, view and timing of the stand are corrected, its runner uses them.
+
+KNOWLEDGE: arrows, bones and the time of an arrow in a head in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · view, crouching and timing of the stand in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · who is the coordinator in the [constitution](TEAM_CONSTITUTION.md), section 9 · EXP-0747.
 
 ### Handover of the seat souls, session e61fadc1, 21:50
 
