@@ -21,6 +21,19 @@ python -B -I -X utf8 testcases/tools/komp-scene/scene.py wait TitleScreen --time
 
 The offline tests use Lua 5.4 and a temporary directory. Doctor is passive and does not queue a game action. When starting a fresh run, selftest waits for readiness. Python callers can use scene.channel.wait(90) and scene.send("selftest"). Use the same channel for the run. The first regular command also performs the self-test automatically when needed. Never queue commands by writing to request.txt.
 
+## Marked models for KrinikOblivionSSRFix
+
+`ssr_mark.py on|off|peek` sets custom depth stencil 243 on the current first-person models and restores the action file at once. Turn it off before leaving the game. `ssr_dump.py <pid> <label> depth|trace|both` works only with a -Diagnostic build of the plugin. The view of the island: `python testcases/tools/komp-editor/call.py bowangle "61.99 -5.83"` after loading quicksave C9839383. That action hides the HUD.
+
+## Background work while the owner plays
+
+Keep the game window, keyboard, mouse and saves under the owner's control. Do not fall back to foreground automation on a failed channel without agreement. [Incident 252](../../../bugs/252_komp_remote_menu.md) covers the separate menu and console actions. Use the matching receiver and actions files from the same revision. The receiver loads at game startup. The local installation also has private probes, so preserve those when updating actions.lua.
+
+- `scene.py menustate` reports quick key overlay visibility and native menu visibility separately. Each field can be true, false or unknown. Unknown is insufficient evidence to close or open a menu.
+- `scene.py kcscmd "player.getlevel"` submits a single line through the local controller without keyboard input. Check independent game output. `OK submitted` confirms submission only. Use dedicated travel actions for world changes. No command batches, no automatic retries.
+- Missing handlers, unavailable prerequisites detected by the read-only preflight and refused input return REJECTED. Unexpected failures and lost replies retain the existing lock. Never convert a handler exception into a successful probe result.
+- `KOMP_TEST_LUA_DIR` optionally selects an installed or assembled script pair for test_channel.py. The suite copies those scripts into a disposable mailbox. It simulates engine objects and never writes to the selected directory.
+
 | Observation | Interpretation and action |
 |---|---|
 | GAME_WINDOW, WINDOW_UNRESPONSIVE, STALE_LOG, STARTUP_LOG, REMOTE_BOOT, MENU_NOT_READY | No action sent. Inspect the window and the current loader log. Wait for readiness within the run budget. Stop a failed series. |
@@ -28,6 +41,8 @@ The offline tests use Lua 5.4 and a temporary directory. Doctor is passive and d
 | SESSION_CHANGED | The process or Lua boot changed. Discard the old run. Re-establish the test scene before using another client. |
 | NO_REPLY, ERROR after start, PROTOCOL, CHANNEL_BLOCKED | Stop. Do not retry or enqueue quit. Preserve the journal and runtime log. Never clear a pending lock on a live process. Inspect its actual state outside the command channel. Use the normal closed-game restore after exit. |
 | OK | Only the handler returned. Verify the effect independently using the live widget tree, engine state, save event or process exit code. |
+
+If Windows temporarily denies reading a published reply, the Python client retries that file until the original deadline. The request keeps the same ID. There is no second dispatch. A permanent lock follows the NO_REPLY rule above. [Evidence](../../../bugs/252_komp_remote_menu.md#reply-read--21-december-2026-214824-minsk).
 
 Each session has a client journal in .work/komp_remote. Match the ID against [KompScene] received, started and returned or action-error in UE4SS.log. A missing stage does not prove that the game caused a failure. Record uncertain outcomes as inconclusive. A status read must refer to the current world after load completion. Keep all probes outside timed captures.
 

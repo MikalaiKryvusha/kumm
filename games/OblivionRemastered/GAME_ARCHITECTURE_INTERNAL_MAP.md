@@ -102,3 +102,5 @@ The Windows version resource is empty. Both tested EXEs contain a UTF-16 Release
 21 December 2026 · [First-person gear ownership and Lumen](../../../OblivionRemastered/researches/132_instances.md#почему-лук-меняет-отражение-острова). [Island test](../../testcases/TC_komp_island143.md). Separate player mesh ownership from active status-effect data. On this build r.Lumen.Visualize 2 displays Reflection View and 3 shows surface cache coverage. Restore 0. Merely disabling the separate depth pass fails. Capture-only visibility is a clean-world diagnostic, never a shipped fix.
 
 [KrinikOblivionChameleon](mods/KrinikOblivionChameleon.md) · [body and gear lookup](../../../OblivionRemastered/researches/132_instances.md#видимые-модели-и-хамелеон). StatusEffectFix independently restores missing and stale materials on pawns and equipment.
+
+22 December 2026 · [Water reflections, pass order and what blocks the ray](../../../OblivionRemastered/researches/132_instances.md#22-december--what-stops-the-water-ray). First-person models can be removed from this trace alone. [Runs](../../testcases/reports/2026-12-22_ssrfix266.md).

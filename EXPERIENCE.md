@@ -98,6 +98,17 @@
 
 ## Entries
 
+### EXP-0726 · 2026-12-22 · ❌→✅ · #komp #d3d12 #ue5 #ssr #stand
+class: stand-kinder-than-the-game
+**Context:** The water fix passed 16 exact stand cases and changed nothing in the game.
+**Tried / did:** Dumped the inputs of one real frame. The mask texture held foreign data, because the engine reuses its memory after the last reader. A stand that reuses memory the same way then exposed a second fault, a depth copy that the NVIDIA driver did not wait for.
+**Result:** Both fixed on the stand. The next game run showed the trees.
+**Lesson:** A resource state says how memory may be read, never whose data it holds. When the stand is green and the game is not, dump the real frame first, then teach the stand that behavior and see the old code fail. Run the software adapter to separate a driver fault from an API fault.
+**Repro:** `fixture.exe`, `fixture.exe plain`, `fixture.exe warp` in a -Fixture build of [KrinikOblivionSSRFix](../OblivionRemastered/github/mods/KrinikOblivionSSRFix/).
+**Trigger:** Reading an engine texture later than the pass that made it.
+**Not for:** Textures the module owns.
+mechanized: KrinikOblivionSSRFix/fixture.cpp
+
 ### EXP-0725 · 2026-12-22 · ❌→✅ · #oblivion #crash #saves #cyrillic #dump
 class: cause-named-by-timing-not-by-data
 **Context:** Eight crashes on load at one address. On 20 December I blamed the console command run just before the saves were made (EXP-0702).

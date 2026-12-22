@@ -1,6 +1,6 @@
 # KOMP · Лук в отражении воды
 
-22 December 2026 · OPEN. [KDT v2 evidence](../testcases/reports/2026-12-22_devtools265.md) supersedes the pending draw identification below. Both regular bow draws precede the active water trace. Check remaining writes to the color history after the copy before attempting a late draw. No fix installed.
+22 December 2026 · OPEN. Fixing: next session, [plan 143](../../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md). Cause proven in the game. The water ray stops at the bow, the nearest surface in the depth it walks through. With the bow removed from this one input the trees of the island return below it. Two of my fillings for the world hidden by the bow failed: a light gap, then the color of the bow in the water. The hidden world must be drawn for real. [Report](../testcases/reports/2026-12-22_ssrfix266.md). Nothing is installed.
 
 19 декабря 2026 · исследование. [AI] Николай предпочитает штатный режим и программный ×8. Предложил рассчитать воду до отрисовки рук и лука. Сохранить детали берега и проверить след оружия в движении. Смена профиля сборки не согласована.
 
