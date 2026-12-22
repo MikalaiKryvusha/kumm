@@ -76,6 +76,14 @@ Learned in the English runs of 22 December, [report](../../reports/2026-12-22_ko
 - **A save counts as «after a restart» only by its time.** The game reuses the autosave numbers, so compare the time of the file with the start of the process.
 - **The first look of a placed creature is wrong for about 1.5 s,** it still fades in (DitherScale is not 0).
 
+Learned with the soul gems on 22 December, [report](../../reports/2026-12-22_komp_souls101_game1.md):
+
+- **Targets.** A rat 00025314 dies at the first hit, a sheep 000151DD only faints («Овца без сознания»), why is open. TestArena02 000274CC is a person with 34464 health for comparisons of damage. `komp_soul_records.py` lists creatures by soul, soul trap spells and gems.
+- **The view can turn by itself** through the look input. `controller():SetIgnoreLookInput(true)` stops it, set it back at the end.
+- **Aim on every frame** until the shot or the spell has left, `TRACK` in komp-combat/cases.py. Animals have no `spine_02`, take the middle of the body.
+- **A recording has to end by itself.** A stopped recorder leaves an empty file, 180 s at 4K are 2 GB.
+- **`tasklist` cuts the process name** in its table form. Use `/FO CSV`, or `running()` of `komp_session.py`, which also holds lock, start and stop for a runner.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

@@ -112,7 +112,13 @@ A cast spawns UE blueprints `Art/FX/magic/<School>/BPCI_Spell_<Effect>_{Casting,
 
 `VAltarSaveSystem` keeps a table FString → save details (`+0xC8` → map at `+0x58`, stride 0xD0), filled from `saves_meta.sav` and the files. Names: `quicksave`, `autosave N - <hero> (<id>)`, `Save N, Playing Time … - <hero> - <place>, Level N`. The core receives a name in UTF-8. After a load it posts `Notify_Oblivion_Load_Completed` to the game thread, `exe+0x4768BF0` converts the name back byte by byte and `exe+0x48C4C80` reads the missing entry when the hero's name is not Latin. [Bug 205](../../bugs/205_komp_load_1509.md) holds the evidence and the fix. After the hero's death the game opens the load menu (`WBP_ModernMenu_SaveLoad_C`), it loads nothing by itself. Typed names cross the boundary as Latin keys (`UI_UserInputText_…`), the letters stay in Unreal.
 
-### Soul gems (22 December 2026, Steam 1.512.105.0, read in the executable, not observed in the game)
+### Soul gems (22 December 2026, Steam 1.512.105.0, read in the executable, the capture seen in the game once)
+
+- The charge of the five sizes is 150 · 300 · 800 · 1200 · 1600 (`iSoulLevelValue…`, Oblivion.esm, nothing in Full changes it). The enchantment limits are other settings, `fEnchant…Limit`, 60 · 80 · 120 · 200 · 400 from BetterEnchanting.esp.
+- 000382D1 to 000382DF are gems that are born with a soul in the base form, sold and found in loot. Quest gems: 00015208, 0003C7FC, 000C6988, 00081E60, 00081E62.
+- Seen on 22 December 21:06: a trapped rat reaches the capture call `exe+0x69AB633` at its death, [report](../../testcases/reports/2026-12-22_komp_souls101_game1.md). A save with a poured charge has not been seen yet.
+- The effect form `effectSoulTrap` (0014A0A2) lays the layer `MIC_BodyEffect_SoulTrap` over a creature and switches no materials. Once a rat was not drawn for 1.45 s under it, [bug 264](../../bugs/264_komp_soul_trap_vanish.md), cause open.
+
 
 A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`, type 0x2F). The charge is not stored: `exe+0x69303D0` turns the size into one of five integer settings (`iSoulLevelValue…`), `exe+0x66401D0` gives the charge of an item to the altar and the enchanting page. Capture is `exe+0x66486C0` with one caller, it takes only empty gems. The size is also an index into a table of six pointers at `exe+0x9481C80`, so a size above 5 reads foreign memory. All readers and the design of the poured charge: `researches/NEW_soul_gems.md` in branch `feature/soul-gems` of the private pack. Tools: [komp_extra_users.py](../../testcases/tools/komp_extra_users.py) lists who uses one kind of item data, [komp_exe_refs.py](../../testcases/tools/komp_exe_refs.py) who uses an address.
 
