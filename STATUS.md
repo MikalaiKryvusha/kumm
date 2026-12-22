@@ -8,31 +8,26 @@
 |---|---|---|---|
 | 1 | Russian voices with lip sync, the talk with the Emperor with both voices | voices | eae4e8 |
 | 2 | Game runs of the souls, then of the combat module | runs | 8e85e7 |
-| 3 | SSR, the picture first, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) | coordinator | aadd64 |
+| 3 | SSR, the picture first, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), folder `.work/ft_ssr` | coordinator | aadd64 |
+| 3 | SSR, the mod marks the hero's models itself, folder `.work/ft_ssr_marks` | ssr_marks | fb0b67 |
 | later | Difficulty run, camera on the wheel | free | |
 
 The game goes from runs to SSR after the combat run. The next section holds the details of the works.
 
 - [x] **`main` is the trunk, version branches grow from it.** [OWNER] 22:04 «у нас должен быть MAIN», the rule stands in the [constitution](TEAM_CONSTITUTION.md), section 5. The private repository got its `main` at the released 0.4.2 and shows it by default. `0.5.0` took `main` in both repositories, ebe01fb and 9fb03eb, so HideUI, SlowMotion, the final graphics sliders and the steps of pack042 are in it now. The 49 cases that need built packs were skipped, the first build of 0.5.0 has to run them. The old branch `master` of the private repository lies completely inside `main`.
-- [ ] **Voices wait for Nikolai:** the site of the author breaks the connection from this machine since 21:28, asked in the chat at 22:08. About 3.1 GB are missing.
+- [x] The site with the voices answers again since 22:10, the seat voices continues the download, about 3.1 GB.
 
 ## 22 December 2026 · 22:00 Minsk · resume here · pack 0.4.2 is released, on with 0.5.0
 
 [OWNER] 22 December 2026 20:45 Minsk · «ты главный агент, в помощь в фоне будет работать ещё несколько» · 21:26 «Релиз делаем» · 21:58 «и пора закрывать чат, в новом чате продолжим разрабатывать сборку».
 
-**First in the new chat,** all other windows are closed, the game and the lock are free:
-
-1. `/resume`, the [constitution](TEAM_CONSTITUTION.md), `node tools/team-board.mjs join coordinator --session "<window>" --work "Full 0.5.0" --branch "0.5.0"`.
-2. The Russian voices, the owner's first priority after the release, handover of the seat souls below.
-3. The three game runs of 0.5.0, souls first, the list «Three works of 0.5.0» below.
-
-- [x] **[Pack 0.4.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.2) is public since 21:45**, candidate 7c3aec8f4fc7, tag and public main 9e403f5, private 0.4.2 at c897366. [Final report](testcases/reports/2026-12-22_komp042_final.md). Issues 2 and 6 closed. The development build d88877e75c2e is back in the game.
+- [x] **[Pack 0.4.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.2) is public since 21:45**, candidate 7c3aec8f4fc7, tag and public main 9e403f5, private 0.4.2 at c897366. [Final report](testcases/reports/2026-12-22_komp042_final.md). Issues 2 and 6 closed.
+- [x] **The owner's game holds the published 0.4.2 since 22:14.** [OWNER] 22:11 «и мне 0.4.2 поставьте. чего у меня 0.4.1 написано». Full RU 7c3aec8f4fc7, 681 files equal, the main menu reads 0.4.2 (seen at 22:16). The development build d88877e75c2e is not needed any more, its 15 replaced files wait in `.work/install042/dev_backup`. The remote KompScene stays beside the pack.
 - [ ] **Issue 4** waits for the player's answer to the owner's reply. A Russian hero name and a loading save close it, [bug 205](bugs/205_komp_load_1509.md).
 - [x] **Metadata of the issues.** [OWNER] 21:58 «было бы хорошо еще мету заполнять в багах». Labels, assignee and the milestone Mod Pack 0.4.2 are set on issues 2, 4 and 6, labels and assignee on 3 and 5. The rule is in HOUSE_RULES.md. **Issue 5, the Russian voices, has no milestone:** the version is his decision.
 - [ ] **Gallery of the README.** Frames without the interface come from Delete, `testcases/tools/komp-hideui/gallery.py`. His rule of 21:25: wide open space, a street at an angle, from afar, [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). Good so far: Market District at night, `rel14/market0.webp` with the moon, and `hide1/d1.webp`, statue and crates by day, 1920 wide. Shoot the lake from his save, more of the Market District, then the page `gallery042.py`. He picks.
 - [ ] **README line «Difficulty Slider Fixed»** promises at most a factor of two. The plugin sets only fDifficultyDamageMultiplier, a measurement of 15 December gave 3.5 between two steps, [bug 191](bugs/191_komp_damage_scale.md). [OWNER] 21:45 to the other window: «чужие моды исправления переключателя сложности убираем, останется наш мод». The mod leaves with 0.5.0, whether the line changes before that is his answer.
-- [ ] **Before the next build:** `verify()` of `tools/pack042/build.py` accepts swapped language tables, an emptied Lua module, a wrong DLL and lines missing in mods.txt. Reset can lose one own slider number. Both in [bug 272](bugs/272_DONE_komp_slider_defaults.md).
-- [ ] **Bring into 0.5.0:** KrinikOblivionHideUI, KrinikOblivionGraphics build 11 and the steps of pack042. The other seats merge from there.
+- [ ] **The first build of 0.5.0 gets its own composer** `tools/pack050/build.py` from the published 0.4.2, it does not exist yet. Decided on 22 December 22:30: its check compares EVERY added or changed file with the bytes its step produced from the sources, not a selection. The check of pack042 accepted swapped language tables, an emptied Lua module, a wrong DLL and lines missing in mods.txt. These four become its broken test packs. Reset can lose one own slider number. Both in [bug 272](bugs/272_DONE_komp_slider_defaults.md).
 - Deleted after the publication: candidates full04 to full15, the stages c08 to c15b, the switch backups. Kept: runs with frames and logs, `dev14_before` and `back15`, the worktrees komp041 and komp042, and `Krinik_Oblivion_Mod_Pack_0_4_2` in the game root, so the launcher can switch to 0.4.2 at once.
 - [ ] Bug 264, a creature vanishing once under Soul Trap, was not reproduced with all our mods, [bug](bugs/264_komp_soul_trap_vanish.md).
 
@@ -57,7 +52,6 @@ KNOWLEDGE: layers of the interface and saved settings on the [game map](games/Ob
 - [ ] **Russian voices with lip sync, the FIRST work after the release of 0.4.2.** [OWNER] 22 December 2026 20:59 Minsk · «Так же важно с русской озвучкой разобраться. После релиза 0.4.2 - будет первым приоритетом попробовать ту озвучку с Плейграундн». Nikolai wants to see the talk with the Emperor in the prison with it and with ours. [Notes](ideas/oblivion/russian-voice-coverage.md). The seat `souls` runs the rest of the download in `.work/voice_lipsync` since 20:59, see `download.log`. If it stops, go on with `python -I -X utf8 get.py <id> <name> <sha256 or -> files` for the rest of `want.txt`, one at a time, it continues a partial file.
 - [ ] **Water reflections:** the picture first, top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md).
 - [ ] **Unanswered questions to Nikolai:** the line of the README about difficulty, now or with 0.5.0 · the version for the Russian voices, issue 5 · film the trail of the bow · does our combat module replace the three approved mods.
-- KrinikOblivionSlowMotion has no source in `0.5.0`, only in 0.4.x and main. Bring it over at the next merge.
 
 KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bug 191](bugs/191_komp_damage_scale.md), the soul capture event in [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md), the camera lengths and the lessons of Conan in [plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md), the voice pack in the notes above. EXP-0729 and EXP-0732.
 
