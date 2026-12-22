@@ -78,7 +78,7 @@ def damage(run):
             taken.append(before - health())
         hit = max(taken)
         middle = middle or hit
-        want = middle * (1 + 5 * abs(place) / 100) if place <= 0 else middle / (1 + 5 * place / 100)
+        want = middle * (1 + 2 * abs(place) / 100) if place <= 0 else middle / (1 + 2 * place / 100)
         ok = hit > 0 and abs(hit - want) <= max(1.5, .03 * want)
         bad += not ok
         session.say("PASS" if ok else "FAIL", f"place {place:4}: health taken {taken}, expected {want:.1f}")

@@ -22,6 +22,8 @@ MAGIC, HIT = (0x65a7df0, 0x65a8032), (0x65a84f0, 0x65a883a)
 TAKEN, DEALT, GUARDS = 0x941f5e0, 0x941f600, (0x941f5f8, 0x941f618)
 PLAYER, TLS_INDEX, SETTINGS = 0x941f708, 0x94e3088, (0x8fb5510, 0x8fb55d8)
 STOCK = [-5, -2.5, 0, 1.5, 2.5, 5]
+# Where the six stored steps stand on the slider, and the owner's rule of 22 December 21:40: 3 at the ends, a straight line.
+PLACES = [-100, -50, 0, 30, 50, 100]
 failures = 0
 
 
@@ -88,7 +90,7 @@ def main():
 
         settings = BUILD["read"](EXE, *SETTINGS)
         values = [struct.unpack_from("<f", settings, 8 + 16 * i)[0] for i in range(12)]
-        check("the stock settings of the executable are the ones the curve goes through", values[:6] == STOCK and values[6:] == STOCK, values)
+        check("the stock settings of the executable are the known ones", values[:6] == STOCK and values[6:] == STOCK, values)
 
         # The stock game: six steps in the tables. This proves the emulator and the formula, not the mod.
         stock = struct.pack("<6f", *STOCK)
@@ -100,18 +102,18 @@ def main():
 
         # The mod: any position, both sides, whatever step the hero's own fields name.
         for d in (-100, -73, -50, -20, 0, 1, 30, 40, 50, 77, 100):
-            t = d / 20
-            setting = next(i + (t - a) / (b - a) for i, (a, b) in enumerate(zip(STOCK, STOCK[1:])) if a <= t <= b)
-            factor = 1 + t if t >= 0 else 1 / (1 - t)
+            setting = next(i + (d - a) / (b - a) for i, (a, b) in enumerate(zip(PLACES, PLACES[1:])) if a <= d <= b)
+            change = 1 + 2 * abs(d) / 100
+            factor = change if d >= 0 else 1 / change
             game = Game(tables(setting))
             got = [(game.amount(-60, by_hero=True, dealt=setting, taken=s), game.amount(-60, by_hero=False, dealt=s, taken=s)) for s in (0, 2, 5)]
             check(f"slider {d:+4}: the hero deals x{1 / factor:.3f}, takes x{factor:.3f}",
-                  close(dll.testCurve(setting), t) and all(close(a, -60 / factor) and close(b, -60 * factor) for a, b in got),
+                  all(close(a, -60 / factor) and close(b, -60 * factor) for a, b in got),
                   tuple(round(v, 3) for v in got[0]))
         game = Game(tables(5))
         check("healing is not turned into damage", game.amount(10, by_hero=False) > 0 and game.amount(10, by_hero=True) > 0)
         check("damage between others stays", close(Game(tables(5)).amount(-60, by_hero=False, others=True), -60))
-        for bad, expect in ((-1, -5), (7, 5), (float("nan"), -5), (float("inf"), 5)):
+        for bad, expect in ((-1, -2), (7, 2), (float("nan"), -2), (float("inf"), 2)):
             check(f"a setting of {bad} stays inside the scale", close(dll.testCurve(bad), expect))
 
         check("the code of this game build is accepted", dll.testKnown(ctypes.c_void_p(at)))

@@ -2,7 +2,7 @@
 
 **Created:** 2026-12-22 18:29 +03:00 Minsk · **Under test:** KrinikOblivionDifficulty, branch `feature/difficulty-scale` · **Basis:** the owner's word of 22 December 17:47 in [bug 191](../bugs/191_komp_damage_scale.md)
 
-WHEN the player moves the slider, the damage the hero deals and the damage he takes shall change at once by 1 + 5 × |d|, one up and the other down, d from −1 to +1.
+WHEN the player moves the slider, the damage the hero deals and the damage he takes shall change at once by 1 + 2 × |d|, one up and the other down, d from −1 to +1: 3 at the ends ([OWNER] 22 December 2026 21:40, verbatim in the bug).
 
 ## Without the game
 
@@ -27,11 +27,11 @@ One target that stands still, the same spell and the same dagger, health read be
 | # | Case | Expected |
 |---|---|---|
 | D1 smoke | Slider in the middle, spell and dagger | Damage as in the stock game on Adept |
-| D2 smoke | −100, −50, +50, +100, spell and dagger | ×6, ×3.5, ÷3.5, ÷6 of D1 |
-| D3 | The same positions, the enemy hits the hero | ÷6, ÷3.5, ×3.5, ×6 |
+| D2 smoke | −100, −50, +50, +100, spell and dagger | ×3, ×2, ÷2, ÷3 of D1 |
+| D3 | The same positions, the enemy hits the hero | ÷3, ÷2, ×2, ×3 |
 | D4 | Move the slider in the middle of a fight | The next hit follows, no restart |
 | D5 | Save, restart the game, load, hit before the menu was opened | The chosen difficulty is in force |
-| D6 | Update with a saved step of the stock game, all six | The slider stands at −100, −50, 0, 30, 50, 100 |
+| D6 | Update with a saved step of the stock game, all six | The slider stands at −100, −50, 0, 30, 50, 100, the damage follows our line, not the step of the game |
 | D7 | An arrow, an enchanted weapon, a spell over time, a poison | D2, the poison noted as seen |
 | D8 neighbour | A fall, drowning, damage between two enemies, healing | As in the stock game |
 | D9 neighbour | The other rows of the page, autosave switches | Work as before |
