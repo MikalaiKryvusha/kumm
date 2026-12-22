@@ -16,6 +16,23 @@ Achieve: a player of the Russian version hears Russian speech from every NPC, th
 - We had Shimon Mood 1.0 installed on 8 December 2026 and removed it: the owner heard lines cut off and poor lip sync. That was one version, a newer one may differ.
 - The two archives replace the same files, so they cannot simply lie on top of each other (plan 63).
 
+## Candidate · 1C voices with LipSync 0.6 by GarikGrea
+
+[OWNER] 22 December 2026 18:29 Minsk · «Еще мне говорили, что есть полная русская локализация лучше, чем у нас. Мол она с липсинком и больше фраз переведено, так как через ИИ доозвучили. Нашел что-то вот» [link](https://www.playground.ru/elder_scrolls_4_oblivion_remastered/file/the_elder_scrolls_4_oblivion_remastered_rusifikator_zvuka_na_baze_1s_lipsync_0_6-1879204) · «Нужно изучить, заснять с ним диалог в тюрьме с императором, я отсмотрю».
+
+What the author's page says, read on 22 December 18:30, nothing checked in the game yet:
+
+- 1C voices of the Golden Edition moved to all lines, new lines of the remaster voiced by a neural network. Counts of version 0.3: 63 415 slots in their own 1C voice, 56 499 in the 1C voice of a neighbouring race as in the game of 2006, 25 from another topic, 302 neural (178 lines).
+- Lip movement generated for every line that has a face animation. Only the mouth is new, the upper face is stretched from the English version. About 3200 animations were checked by hand. Since 0.5 the model is trained from scratch.
+- Tested by the author on Steam 1.512.105.0. "Lines are not cut off in the base game and in the remaster content." Three lines of one Argonian, three of a fire soldier and one of Fatis Ules stay without animation or sound.
+- 4.2 GB in total. Installed only by the author's own `obvr-ru-mod-installer.exe`, it restores the lip data on the spot and can remove the mod. It replaces or mixes with other voice mods.
+- No terms of use and nothing about passing the files on. Without the author's permission it can be linked, not shipped in our pack.
+
+- [ ] Get the files, check them with Defender, read the installer before it runs, never let it into the owner's game folder unguarded.
+- [ ] List what it changes against SynthVoiceRu, All Original Voices, UORP and our text.
+- [ ] Film the talk with the Emperor in the prison, ours and this one, same place and same lines. Nikolai decides by ear and eye.
+- [ ] If he likes it: write to the author about permission, measure the size of an update for the players.
+
 ## Next step, after 0.4.2
 
 - [ ] Count the lines without a Russian file. Compare the voice archives of the game with those of SynthVoiceRu and list the missing topics.
