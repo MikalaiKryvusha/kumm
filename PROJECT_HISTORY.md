@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 22 December 2026 · 17:25 · parked, free since the release of 0.4.2 · SSR, the reflection under the bow works in the game
+
+[OWNER] 22 December 2026 · 15:56 «Пока соседний агент делает сборку 0.4.2, ты продолжай работать над фиксом ССР» · 16:54 «НАКОНЕЦ-ТО! Ты нашел то, про что я говорил, небольшая хитрость в изменении порядка рендерера» · 17:10 «ничего себе. у тебя что-то получается?!»
+
+- [ ] **When SSR resumes, start with the picture.** On 22 December 18:40 the owner still saw an artifact, and he is right: right of the island the reflection of the far forest is still torn, see the top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md). The statement below about the island holds only for the water under the island.
+- [ ] Then the cost. 65 instead of 70 frames per second while the bow is raised near water. The module's own lists take 0.4 of 1.2 ms. How to find the rest is in [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md). Then cases H6 to H10 and H13 of the [case list](testcases/TC_komp_ssrlayer267.md): other gear, NPC with the same bow, sun, night, town, interior.
+- [x] Proven at one place in overcast weather: the island stays in the water below the bow in its own colors, bow and hands unchanged, no flicker. [Report](testcases/reports/2026-12-22_ssrlayer267.md) · [page for the owner](../OblivionRemastered/releases/0.5.0/comparison/ssr267/index.html), opened for him at 17:13. His verdict on the frames is open.
+- [ ] Before players: the mod has to mark the models itself (events OnShieldChanged, OnWeaponChanged, SwitchPOV, load, see KrinikOblivionTweaks), one independent code review (house rule 31), frame generation and other resolutions.
+- [ ] Nothing of SSR is installed, the lock is released, 64 saves equal after both runs. For a run: lock as kumm-ssr, `.work/ssr267/diag.ps1` builds, copy the DLL to OBSE/Plugins, `start_b.ps1` with a new folder name in Windows PowerShell 5.1, `session.py <folder> load|truth|still|clips|fps|log`, `scene.py quit`, remove the DLL and its log. Stand: `.work/ssr267/stand.ps1`, broken versions: `mutants*.ps1`.
+
+KNOWLEDGE: transient custom depth, list order, the driver's copy hazard and the two failed fillings are in the [engine notebook](../OblivionRemastered/researches/132_instances.md#22-december--water-trace-without-the-first-person-models-results). EXP-0726. A statement of 14:22 about readable custom depth is corrected there.
+
 ## 22 December 2026 · Handover of the seat souls, 21:50
 
 Moved verbatim from STATUS.md at the close of the seat runs.
