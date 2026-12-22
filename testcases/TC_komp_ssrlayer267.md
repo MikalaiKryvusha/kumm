@@ -11,7 +11,7 @@
 
 ## Stand without the game
 
-`fixture.exe`, `fixture.exe plain`, `fixture.exe warp`. 34 cases, 36 in the diagnostic build, no validation errors in both adapter modes that report them. Last run 22 December 2026, 16:45.
+`fixture.exe`, `fixture.exe plain`, `fixture.exe warp`. 37 cases, 39 in the diagnostic build, no validation errors in both adapter modes that report them. Last run 22 December 2026, 16:50.
 
 | # | Case | Expected | Status |
 |---|---|---|---|
@@ -22,13 +22,13 @@
 | L5 | Depth and Nanite depth in one or two calls, the whole frame in one call, lists recorded out of order | As L1 to L4 | pass |
 | L6 | Wall or creature in front of or between the parts of the bow | It stays visible, the layer holds the rest | pass |
 | L7 | Model at the corner, over the whole screen, outside the screen | As L1, L2 | pass |
-| L8 | Model colors and Nanite colors in two calls, a clear in the color list, no Nanite depth | Picture of the game from the second frame on, layer off | pass |
+| L8 | Model colors and Nanite colors in two calls, a clear in the color list, no Nanite depth | Finished picture of the game in every frame, layer off | pass |
 | L9 | Decals with four targets, a second direct queue | No influence | pass |
 | L10 | Another resolution and back, 300 frames of movement | As L1 to L4 | pass |
 
-Broken versions that turn the stand red: order of the lists, material mask, velocity, stencil, landscape, late return of the models, light, motion for the trace, color history, material, decals as a color pass, first queue wins. Twelve of twelve.
+Broken versions that turn the stand red: order of the lists, material mask, velocity, stencil, landscape, late return of the models, light, motion for the trace, color history, material, decals as a color pass, first queue wins, no retreat from an unknown order, retreat without effect. Fourteen of fourteen.
 
-Known limit of L8: the first frame in an unknown order can show the world through the models.
+Known limit of L8: when the Nanite depth disappears from one frame to the next, the passes between depth and color miss the models once.
 
 ## Game
 
