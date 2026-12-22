@@ -1,6 +1,6 @@
 # Bug 264 — a creature disappears for more than a second when Soul Trap hits it
 
-**Status:** 🔴 OPEN, cause not proven
+**Status:** 🔴 OPEN, seen once, not reproduced, cause not proven. Not a blocker of 0.4.2, decision of the release session on 22 December 21:26
 **Severity:** S2, an ordinary spell visibly breaks a creature
 **Version/build:** installed Full RU d88877e75c2e, Steam 1.512.105.0, KrinikOblivionTweaks build 7 · **When/context:** 2026-12-22 21:14 +03:00, first game run of the soul gems
 **Goal:** Avoid. A living creature stays visible from the hit of a spell to the end of its effect.
@@ -39,11 +39,22 @@ Run `KUMM/.work/ft_soul_gems/_work/runs/s1a`, not in git. Nikolai saw it on his 
 
 A new layer on a visible model makes the engine build the model's render object anew. While the shader for layer and skinned mesh is still compiling, the object does not exist and the creature is not drawn. It would happen once per combination and per compiled shader cache, for every player, without any mod. It fits the recording: the rat returns at once and complete, together with its layer. It was the first creature the layer ever lay on in this boot: the earlier Soul Trap hit the ground beside the sheep (`sheep2.webp`), the sheep under shock was drawn all the time.
 
+**Checked on candidate 0.4.2 with all our mods, 21:18 to 21:21, no gap.** Run `.work/komp042/_work/runs/rel14` of the release session, not in git.
+
+| Case | Engine's rule | Layer came on | Drawn |
+|---|---|---|---|
+| Soul Trap on a living rat, `komp_vanish264.py`, film `t264_all.mp4` | the game's | 17 ms after the effect | all the time |
+| demoralize, `vanish.py` | the game's | yes | all the time |
+| command creature, rally, drain fatigue, `vanish.py` | 0 | yes | all the time |
+| Soul Trap and calm, `vanish.py` | the game's | no layer, the spell did not take | says nothing |
+
+What it settles: our mods do not hide a creature under these spells as a rule. What it does not settle: the guess about the shader. All four effects lay the same material on the rat (`MID_StatusEffect_AllButHair`), and it was compiled for a rat in run s1a an hour before, so nothing was left to compile. Two valid cases under the game's rule are also few.
+
 Not proven. Against it would be a gap with the setting at 0, or a creature that vanishes twice under the same spell.
 
 ## Next step
 
-- [ ] In the game, about 100 s in any guarded run: `python -X utf8 testcases/tools/komp-souls/vanish.py <run folder>`. Six rats, six harmless spells, three with the game's setting and three with 0. The tool prints how long each rat was not drawn.
+- [ ] Reproduce on a creature that no effect has touched on this machine since the last game or driver update, a new kind for every try. The tool as it is (rats only) can show nothing more. In the game, about 100 s in any guarded run: `python -X utf8 testcases/tools/komp-souls/vanish.py <run folder>`. Six rats, six harmless spells, three with the game's setting and three with 0. The tool prints how long each rat was not drawn.
 - [ ] If it is the engine's rule, it is not ours. A repair would be a warm-up of the layers behind the loading screen, for 0.5.0. Setting the rule to 0 trades the gap for a stall of the frame, measure before choosing.
 - [ ] If not, the control without KrinikOblivionTweaks and without the light pak.
 
