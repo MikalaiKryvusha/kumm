@@ -13,18 +13,19 @@ script ends and the game stays open for a look: go on with trap, line and stop, 
 import hashlib
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 import time
 
 TOOLS = Path(__file__).resolve().parents[1]
 ROOT = TOOLS.parents[1]
 sys.path[:0] = [str(TOOLS), str(TOOLS / "komp-combat")]
+import komp_session as session  # noqa: E402
+
+say, running = session.say, session.running
 NAME, WHO = "KrinikOblivionSmartSoulGems", "kumm-souls"
 PLUGINS = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/OBSE/Plugins")
 DLL, LOG = PLUGINS / (NAME + ".dll"), PLUGINS / (NAME + ".log")
 RUNS = ROOT / ".work/ft_soul_gems/_work/runs"
-LOCK = ["node", "D:/work/ai_sandbox/_tools/machine-lock.mjs"]
 TRAP, SHOCK = "000AA050", "000C48A7"  # Soul Trap for 30 s at a distance · 200 points of shock
 # Souls of size 1, 3 and 4. [OWNER] 22 December 2026 21:05 «Спамь себе смертных крых и на них тестуруй»: sheep only faint.
 RAT, SCAMP, ATRONACH = "00025314", "00002366", "0001FF22"
@@ -60,58 +61,23 @@ CAST = FIND + """local pc=controller() local n=0
  frame() return "casting" """
 
 
-def say(*a):
-    print(time.strftime("%H:%M:%S"), *a, flush=True)
-
-
-def running():
-    out = subprocess.run(["tasklist", "/NH", "/FO", "CSV", "/FI", "IMAGENAME eq OblivionRemastered-Win64-Shipping.exe"], capture_output=True).stdout
-    return b"Shipping.exe" in out
-
-
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def start(run, dll, saves=None):
-    source, folder = Path(dll) / (NAME + ".dll"), RUNS / run
-    if running() or DLL.exists() or LOG.exists() or folder.exists():
-        raise SystemExit("the game runs, a plugin of that name is there or the run name is taken")
-    RUNS.mkdir(parents=True, exist_ok=True)
-    shutil.copy(source, DLL)
+    if running() or DLL.exists() or LOG.exists():
+        raise SystemExit("the game runs or a plugin of that name is there")
+    shutil.copy(Path(dll) / (NAME + ".dll"), DLL)
     say("plugin in", digest(DLL)[:12])
-    command = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(TOOLS / "komp_run.ps1"), "-Name", run, "-Who", WHO,
-               "-Out", RUNS.as_posix()]
-    if saves:
-        command += ["-Overlay", str(saves)]
-    output = RUNS / (run + ".out.txt")
-    with output.open("wb") as f:
-        # Its own process group: the restore of the saves has to outlive this script.
-        guard = subprocess.Popen(command, stdout=f, stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
-    for _ in range(120):
-        if (folder / "game.txt").exists() and (folder / "game.txt").read_text().strip():
-            break
-        if guard.poll() is not None:
-            raise SystemExit("no start: " + output.read_text("utf8", "replace"))
-        time.sleep(1)
-    subprocess.run([sys.executable, "-X", "utf8", str(TOOLS / "komp_enter.py"), str(folder), "ru"], check=True)
+    session.start(RUNS / run, WHO, saves)
     Souls(run).line()
 
 
 def stop(run):
-    folder = RUNS / run
-    if running():
-        from komp_live import scene
-        say("quit", scene.send("quit"))
-    for _ in range(150):
-        if (folder / "verified.txt").exists() and not running():
-            break
-        time.sleep(1)
-    else:
-        raise SystemExit("the saves are not verified, look at " + str(folder))
-    say(*((folder / n).read_text("utf-8-sig").strip() for n in ("exit.txt", "verified.txt")))
+    session.stop(RUNS / run)
     if LOG.exists():
-        shutil.copy(LOG, folder / "logs" / LOG.name)
+        shutil.copy(LOG, RUNS / run / "logs" / LOG.name)
     for path in (DLL, LOG):
         path.unlink(missing_ok=True)
     say("plugin out")
@@ -242,18 +208,14 @@ def second(run):
 
 
 def go(run, dll):
-    lock = subprocess.run([*LOCK, "take", "--who", WHO, "--what", "souls in gems, two short runs", "--minutes", "25"], capture_output=True, text=True)
-    say(lock.stdout.strip())
-    if lock.returncode:
-        raise SystemExit("the lock is taken")
-    start(run + "a", dll)
-    first(run + "a")
-    stop(run + "a")
-    # Everything the first game wrote, its list of saves too, so that Continue finds the quicksave.
-    start(run + "b", dll, RUNS / (run + "a") / "after/SaveGames")
-    second(run + "b")
-    stop(run + "b")
-    subprocess.run([*LOCK, "release", "--who", WHO], check=True)
+    with session.with_lock(WHO, "souls in gems, two short runs", 25):
+        start(run + "a", dll)
+        first(run + "a")
+        stop(run + "a")
+        # Everything the first game wrote, its list of saves too, so that Continue finds the quicksave.
+        start(run + "b", dll, RUNS / (run + "a") / "after/SaveGames")
+        second(run + "b")
+        stop(run + "b")
     say("DONE")
 
 

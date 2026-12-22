@@ -36,6 +36,21 @@ Read from the files on 22 December 18:39, the installer was not started:
 - The archives of 0.6 carry `.ofp` files (3.7 GB unpacked in the main part) instead of ready paks, the installer rebuilds them on the spot. It is a Python 3.12 program packed with PyInstaller, so its logic can be read without running it.
 - Downloads: `.work/voice_lipsync/get.py <id> <name> <sha256 or -> files`, the list is in `want.txt`, about 600 KB/s with a wait of 60 s per file, 4.2 GB. The three voice archives named 0.4 on the page are 0.6 in the manifest, the hash of the first one is the same.
 
+**Size on the player's disk, read from `obvr-mod.json` on 22 December 21:26.** The download is small because the lip data come as differences to the game's own files, the installer writes them out in full.
+
+| Archive | What | Download, GB | On disk, GB |
+|---|---|---|---|
+| OBVR_RU_Voices_Legacy | BSA голосов: mp3-заглушки и .lip (заменяют ванильные) | 0.26 | 0.73 |
+| OBVR_RU_Voices_Main | звук: квесты, гильдии, DLC + звук роликов | 1.42 | 2.35 |
+| OBVR_RU_Voices_Gen | звук: общие банки рас | 1.78 | 3.41 |
+| OBVR_RU_LipSync_Gen | лица: общие банки рас | 0.62 | 14.84 |
+| OBVR_RU_LipSync_Main | лица: квесты, гильдии, DLC | 0.46 | 12.93 |
+| together | | 4.54 | 34.27 |
+
+The eleven `.bsa` files replace files of the game, the rest is added. Our own voices take three `.bsa` files of 2.96 GB together. If Nikolai likes this pack, the disk space is the question for the players: ask him with this table. Look first whether the lip paks can hold the changed animations only.
+
+State of the download, 21:26: Voices_Legacy complete, Voices_Main 1.19 of 1.42 GB, the site cuts the connection now and then. `.work/voice_lipsync/download.log` ends with ALL_ENDED or FAILED. The installer is unpacked as data in `unpacked/`, its script `install.pycode` is Python 3.12 bytecode: read it with `py312/python.exe -I tools/outline.py unpacked read`, never run the installer itself.
+
 - [ ] Get the files, check them with Defender, read the installer before it runs, never let it into the owner's game folder unguarded.
 - [ ] List what it changes against SynthVoiceRu, All Original Voices, UORP and our text.
 - [ ] Film the talk with the Emperor in the prison, ours and this one, same place and same lines. Nikolai decides by ear and eye.

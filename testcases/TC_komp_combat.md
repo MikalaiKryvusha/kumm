@@ -33,6 +33,8 @@
 
 ## 4. Cases
 
+**One command** for C0, C1, C2, C3 and C5: `python -X utf8 testcases/tools/komp-combat/run.py go <run> <folder with both DLLs>`. The target is TestArena02 000274CC of the game with 34464 health, so one person takes every hit of the comparison.
+
 Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module with the observer `CombatProbe`, `cases.py` drives the hero through the game's own input actions, the observer writes the game's number, ours and the health really taken.
 
 | # | Case → expected | Technique | Status |
