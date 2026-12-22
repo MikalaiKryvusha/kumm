@@ -7,8 +7,8 @@ function RegisterHook(path, pre, post)
     if path:find(":ApplyNewValue",1,true) then apply=pre end
 end
 local actual=0
-function StaticFindObject()
-    return {IsValid=function()return true end,GetAddress=function()return 1 end,
+function StaticFindObject(path)
+    return {path=path,IsValid=function()return true end,GetAddress=function()return 1 end,
         GetConsoleVariableFloatValue=function()return actual end}
 end
 function FText(s) return s end
@@ -50,13 +50,13 @@ for _,range in ipairs({
     end
 end
 local cap="Altar.GraphicsOptions.FrameRateLimit"
-local position,shown,scale,pivot,angle
--- FCString::IsNumeric of the engine: a sign, digits and one dot. The number box takes such a text for a new limit.
-local function numeric(s) return s:match("^[+-]?%d*%.?%d*$")~=nil end
-assert(numeric("8") and numeric("205") and not numeric("8 "))
--- The sign: an 8 on its side, twice as big, which the box does not read as a number. Digits stand upright.
-local function sign() return type(shown)=="string" and shown:match("^%s*8%s*$") and not numeric(shown) and angle==90 and scale==2 end
-local function digits(n) return shown==n and angle==0 and scale==1 end
+local position,shown,scale=nil,nil,1
+local fontCalls=0
+-- The sign comes from a font that has it, the digits from the font of the menu. Values read in the game, 22 December.
+local font={FontObject={path="Font_Robinson_Localized"},TypefaceFontName={ToString=function() return "Medium" end}}
+function FName(s) return {ToString=function() return s end} end
+local function sign() return shown=="∞" and font.FontObject.path=="/Engine/EngineFonts/Roboto.Roboto" and font.TypefaceFontName:ToString()=="Bold" and scale==1.2 end
+local function digits(n) return shown==n and font.FontObject.path:find("Font_Robinson_Localized",1,true) and font.TypefaceFontName:ToString()=="Medium" and scale==1 end
 local row={Slider=w,GetClass=function()return {GetFName=function()return {ToString=function()
     return "WBP_Modern_Settings_SliderWidget_C" end}end}end}
 local parent={get=function()return row end}
@@ -65,8 +65,8 @@ local function param(v)
 end
 function w:SetValue(x) position=x end
 w.EditableText={IsValid=w.IsValid,GetParent=function()end,
-    GetEditableText=function() return {SetText=function(_,s)shown=s end,IsValid=function() return true end,Justification=1,
-        SetRenderScale=function(_,v)scale=v.X; assert(v.X==v.Y) end,SetRenderTransformAngle=function(_,v)angle=v end,SetRenderTransformPivot=function(_,v)pivot=v.X; assert(v.Y==.5) end} end,
+    GetEditableText=function() return {SetText=function(_,s)shown=s end,IsValid=function() return true end,WidgetStyle={Font=font},
+        SetRenderScale=function(_,v)scale=v.X; assert(v.X==v.Y) end,SetFont=function(_,f)assert(f==font); fontCalls=fontCalls+1 end} end,
     UpdateTextNumber=function(_,n)shown=math.floor(n) end}
 assert(init and apply)
 for _,legacy in ipairs({0,15,75,205,240}) do
@@ -79,7 +79,7 @@ for _,legacy in ipairs({0,15,75,205,240}) do
     w.SettingData.Value=start:get()
     layout(ref)
     layout(ref)
-    assert((legacy==0 and sign() or legacy~=0 and digits(legacy)) and pivot==.5)
+    assert((legacy==0 and sign() or legacy~=0 and digits(legacy)))
     assert(w.SettingData.Value==start:get())
 end
 assert(not number(cap,0,200,0,205))

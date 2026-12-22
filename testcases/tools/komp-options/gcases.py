@@ -168,4 +168,106 @@ def grass():   # G2
     g.still("G2_keys")
 
 
+CVAR.update(objects="r.ViewDistanceScale", nanite="r.Nanite.MaxPixelsPerEdge", shadowfar="r.Shadow.DistanceScale", grassfar="grass.CullDistanceScale",
+            rays="r.Shadow.Virtual.SMRT.RayCountDirectional", shadows="sg.ShadowQuality", effects="sg.EffectsQuality")
+GROUP = ("grass", "shrubs", "grassfar", "objects", "lights", "nanite", "shadowfar", "rays")
+
+
+def state(label=""):   # read only: levels, engine and labels of the eight sliders that belong to a quality group
+    print(label)
+    values("foliage", "shadows", "effects")
+    values(*GROUP)
+    shown(*GROUP)
+
+
+def back():
+    press(ESC)
+    time.sleep(1.5)
+
+
+def saved():   # G10, first half: a level, Apply, leave, open again without touching anything
+    enter()
+    go("grass")
+    press(RIGHT, 7)
+    go("foliage")
+    press(LEFT)
+    time.sleep(.6)
+    state("level one down")
+    press(APPLY)
+    time.sleep(1)
+    g.still("G10_applied")
+    back()
+    state("left")
+    enter("G10_again")
+    state("opened again")
+    back()
+    state("left again")
+
+
+def own():   # G11: own numbers survive two visits
+    enter()
+    go("grass")
+    press(RIGHT, 7)
+    go("nanite")
+    press(RIGHT, 4)
+    state("own numbers")
+    press(APPLY)
+    time.sleep(1)
+    back()
+    for n in (1, 2):
+        enter(f"G11_visit{n}")
+        state(f"visit {n}")
+        back()
+    state("in the world")
+
+
+def undo():   # G12: a level after an own number, then Cancel. The question is answered with esc.py
+    state("before")
+    enter()
+    go("foliage")
+    press(LEFT)
+    time.sleep(.6)
+    state("level one down, not applied")
+    press(ESC)
+    time.sleep(1)
+    g.still("G12_question")
+
+
+def reset():   # answers the question after Esc with the middle button
+    press(ESC)
+    time.sleep(1)
+    g.click(834 * 2.4, 518 * 2.4)
+    time.sleep(1.5)
+
+
+def groups():   # G13: the overall level to Low and Ultra, then shadows one down
+    ROW["overall"] = 10
+    enter()
+    go("overall")
+    for code, n, name in ((LEFT, 4, "low"), (RIGHT, 3, "ultra")):
+        press(code, n)
+        time.sleep(.8)
+        state(name)
+        g.still("G13_" + name)
+    go("shadows")
+    press(LEFT)
+    time.sleep(.6)
+    state("shadows one down")
+    reset()
+    state("after reset")
+
+
+def sign():   # G5 and the sign of no limit: 200, no limit, 200, no limit
+    enter("G5_page")
+    go("cap")
+    values("cap", "option")
+    g.still("sign_start")
+    for i, code in enumerate((LEFT, RIGHT, LEFT, RIGHT)):
+        press(code)
+        time.sleep(.3)
+        values("cap", "option")
+        shown("cap")
+        g.still(f"sign_{i}")
+
+
 globals()[sys.argv[2]]()

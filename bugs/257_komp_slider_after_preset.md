@@ -1,8 +1,8 @@
 # Bug 257 — after a quality level is changed, the slider shows a value the game does not use
 
-**Status:** 🔧 fixed in the script, waits for case G7 and G10 to G13 in the game · **Severity:** S2, the level loses its effect at the next visit to Graphics
+**Status:** 🔧 fixed in build 9, [passed in the game](../testcases/reports/2026-12-22_komp042_levels_game.md), closes with the release of 0.4.2 · **Severity:** S2, the level loses its effect at the next visit to Graphics
 **Version/build:** candidate 0.4.2 `711e5202f989`, KrinikOblivionGraphics 1.0.0 build 5, Full RU · **When/context:** 2026-12-22 18:56 +03:00, case G7 of [TC_komp042_options](../testcases/TC_komp042_options.md)
-**Fixing:** goes into the next candidate of 0.4.2, coordinator, 22 December
+**Fixing:** done, candidate cd5a8feb0185
 
 ## Symptom
 
@@ -39,9 +39,11 @@ Read from the blueprints of the stock rows on 22 December (`WBP_Modern_Settings_
 
 - A level outside the track moves the slider to the nearest end: shrubs 0 on Low become 0.1, Nanite 2 on Low becomes 1.5.
 - The distance of lights stays at the player's number, 3 by default. It is a feature of the pack, the shadow level of the game would set it to 1.
-- Applying the level that is already set changes nothing, else a visit could replace the player's own numbers.
+- Applying the level that is already set is no choice: the numbers of the sliders go back into the engine, as after «Сбросить».
 
-Offline replay: `lua testcases/tools/komp_level257.lua <main.lua> [broken]`, the repro above and ten more checks, 11 broken versions and the script of build 5 fail. **Not seen in the game yet:** what `GetCurrentWidgetValue` returns for a level row, and in which order Cancel takes a level and its sliders back.
+Offline replay: `lua testcases/tools/komp_level257.lua <main.lua> [broken]`, the repro above and ten more checks, 14 broken versions and the scripts of builds 5, 7 and 8 fail. In the game (run r1, 22 December 19:17, build 7): `GetCurrentWidgetValue` returns the level before the change, «Сбросить» takes the level and its sliders back, own numbers survive two visits. **The first version failed on a later visit:** grass 0.2 and shrubs 0.1 instead of 0.4. Rows of pages that were closed before stay in memory without a parent. They answer to a changed variable with the value 0 of their lost row, the slider clamps it to its lower end and writes it into the engine. The trace is in `.work/slider257/trace.py`, five copies of the grass row after four visits. Build 8 uses only rows with a parent, for `layout` as well. In run r2 it failed on the overall preset: `ApplyNewValue` leaves the engine alone when the row already holds the number, so Nanite stayed at 2 on Low, the light distance at 0.9, and at 1 after «Сбросить». Build 9 sets such a variable with the console command that `layout` already used, and a level applied once more puts the numbers of the sliders back. Run r3, build 9: preset to Low and Ultra, one group down, «Сбросить», restart, all equal in engine and label.
+
+[OWNER] 22 December 2026 19:31 Minsk, watching the run: «И почему груповые сводные параметры крутят отдельные ползунковые параметры?» · 19:34, after the answer with both ways: «Ага, по ползункам понял». The choice between the two ways was mine, he did not object: the level moves the sliders. The other way keeps the number of the slider at any level, then Low no longer thins out the grass.
 
 TWINS: searched the eleven variables in the quality groups of the inventory of 21 December. Eight belong to a group (grass and shrub density, grass, object, light and shadow distance, sun rays, Nanite), three light values belong to none.
 

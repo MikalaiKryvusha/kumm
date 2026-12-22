@@ -31,7 +31,8 @@ local function run(code)
         print=function(s) errors[#errors+1]=s end,
         FindAllOf=function(c) if c=="WBP_Modern_Settings_SliderWidget_C" then return rows end end,
         StaticFindObject=function() return {IsValid=yes,GetAddress=function() return 1 end,
-            GetConsoleVariableFloatValue=function(_,n) return engine[n] end} end,
+            GetConsoleVariableFloatValue=function(_,n) return engine[n] end,
+            ExecuteConsoleCommand=function(_,_,line) local n,x=line:match("^(%S+) (%S+)$"); engine[n]=float(tonumber(x)) end} end,
     },{__index=_G})
     assert(load(code,"main.lua","t",env))()
     -- The native call: the hook sees the value first, then the engine and the saved setting take it.
@@ -47,12 +48,20 @@ local function run(code)
         s.EditableText={IsValid=yes,UpdateTextNumber=function(_,n) s.text=math.floor(n*100)/100 end,
             GetEditableText=function() return {IsValid=function() return false end,SetText=function() end} end}
         function s:SetValue(x) self.SettingData.Value=float(x) end
-        local w={IsValid=yes,Slider=s,GetClass=named("WBP_Modern_Settings_SliderWidget_C")}
+        local w={IsValid=yes,Slider=s,GetClass=named("WBP_Modern_Settings_SliderWidget_C"),GetParent=function() return {IsValid=yes} end}
         function w:ApplyNewValue(x,popup,other)
             assert(popup==false and other==false)
             applied=applied+1
-            native(self,x,function(v) engine[name],saved[name]=v,v end)
+            -- Observed on 22 December: the row already holds the number, then the engine is left alone.
+            native(self,x,function(v) if not near(saved[name],v) then engine[name],saved[name]=v,v end end)
         end
+        -- The row of an earlier visit, as traced in the game on 22 December: no parent, an old number on the slider, and
+        -- every change through it ends with the lower end of the track in the engine.
+        local old={IsValid=yes,Slider={IsValid=yes,GetClass=s.GetClass,EditableText=s.EditableText,SetValue=function() end,
+            SettingData={Value=float(r[2]),CVAR=s.SettingData.CVAR,ScrollbarValueProperties=s.SettingData.ScrollbarValueProperties}},
+            GetClass=w.GetClass,GetParent=function() return {IsValid=function() return false end} end}
+        function old:ApplyNewValue() applied=applied+1; engine[name],saved[name]=float(r[1]),float(r[1]) end
+        rows[#rows+1]=old
         rows[#rows+1],byName[name]=w,w
     end
     local function own(name,x) -- the player drags a slider
@@ -98,8 +107,28 @@ local function run(code)
     -- The same level applied again is not a choice: the player's number survives in the engine and in the file.
     local before=applied
     native({GetClass=named(STEPS),GetCurrentWidgetValue=function() return 2 end},2,function() end)
-    assert(frames()==0 and applied==before)
+    assert(frames()==1 and applied==before)
     equal("grass.DensityScale",1.15)
+    native({GetClass=named(STEPS),GetCurrentWidgetValue=function() return 2 end},2,function()
+        for name,l in pairs(GROUPS.FoliageQuality) do engine[name]=float(l[3]) end
+    end)
+    frames()
+    equal("grass.DensityScale",1.15)
+    -- Reset after a level: the game puts the level and its sliders back, the group writes its own light distance.
+    step(STEPS,{ShadowQuality=1}); frames()
+    level.ShadowQuality=2
+    for name,l in pairs(GROUPS.ShadowQuality) do engine[name]=float(l[3]) end
+    own("r.Shadow.DistanceScale",1); own("r.Shadow.Virtual.SMRT.RayCountDirectional",16)
+    native({GetClass=named(STEPS),GetCurrentWidgetValue=function() return 2 end},2,function() end)
+    frames()
+    equal("r.LightMaxDrawDistanceScale",3); equal("r.Shadow.DistanceScale",1); equal("r.Shadow.Virtual.SMRT.RayCountDirectional",16)
+    equal("grass.DensityScale",1.15)
+    -- A choice that comes while a pass without a choice waits is not lost.
+    native({GetClass=named(STEPS),GetCurrentWidgetValue=function() return 2 end},2,function() end)
+    step(STEPS,{FoliageQuality=3})
+    assert(frames()==1)
+    equal("grass.DensityScale",1)
+    step(STEPS,{FoliageQuality=2}); frames(); own("grass.DensityScale",1.15)
     -- Levels outside the track.
     step(STEPS,{FoliageQuality=0,EffectsQuality=0})
     assert(frames()==1,"one pass serves several groups")
@@ -138,16 +167,19 @@ local function without(a,b)
 end
 local MUTANTS={
     {"no follow at all"," levelChanged(w,v) end"," end"},
-    {"the same level counts as a choice","following or math.abs(w:GetCurrentWidgetValue()-v:get())<0.5","following"},
+    {"the same level counts as a choice","math.abs(w:GetCurrentWidgetValue()-v:get())>=0.5","true"},
+    {"a choice during a waiting pass is lost","pending=pending or other return end","return end"},
+    {"the engine is not forced","                force(k,s,name,x)\n",""},
     {"no clamp","math.max(bounds.MinValue,math.min(n,bounds.MaxValue))","n"},
-    {"lights follow the level","name==lights and shown or ",""},
+    {"lights follow the level","name~=lights and ",""},
     {"nothing saved","row:ApplyNewValue(x,false,false)",""},
     {"slider not moved","                s:SetValue(x)\n",""},
     {"label not drawn","                label(s,x,name)\n",""},
     {"no presets",' and class~="WBP_Modern_Settings_PresetsWidget_C"'," "},
-    {"one pass per group","    following=true\n",""},
+    {"one pass per group","    if pending~=nil then pending=pending or other return end\n",""},
     {"frame limit included","if bounds and name~=limit then","if bounds then"},
-    {"only the first time","        following=false\n",""},
+    {"pages of earlier visits","if parent and parent:IsValid() then","if true then"},
+    {"only the first time","        pending=nil\n",""},
 }
 for _,m in ipairs(MUTANTS) do
     local ok,err=pcall(run,without(m[2],m[3]))

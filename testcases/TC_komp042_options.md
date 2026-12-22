@@ -7,7 +7,7 @@ The sliders, the settings files and the poison DLL are byte for byte those of th
 
 **Stand.** Guarded run, saves and settings restored afterwards. A disposable hero with a dagger, a bow with arrows, a staff, two different poisons of two doses each. Wait 32 s after a load before reading values.
 
-**Results of candidate `711e5202f989`, 22 December 2026:** [report](reports/2026-12-22_komp042_options_game.md). The columns RU and EN below hold them, «must» is still open. Candidate `70ca259fe206` repeats G5 and G7 and runs G10 to G14.
+**Results of candidate `711e5202f989`, 22 December 2026:** [report](reports/2026-12-22_komp042_options_game.md). The columns RU and EN below hold them, «must» is still open. G5, G7, G8 in English and G10 to G14 hold the results of [the second run](reports/2026-12-22_komp042_levels_game.md), candidate `cd5a8feb0185`.
 
 ## Before the menu is opened
 
@@ -26,15 +26,15 @@ The sliders, the settings files and the poison DLL are byte for byte those of th
 | G2 smoke | Drag grass density and press the arrow keys | Step 0.05, the grass changes, engine value equals the label | — | pass |
 | G3 | Change sky light, midtones and exposure, Apply, leave, open again, restart the game | Values stay, S1 reads the chosen values | pass | — |
 | G4 | Change a slider and leave with Cancel | The old value returns in the menu and in the engine | pass | — |
-| G5 | Frame limit: 30, 200, ∞ | `t.MaxFPS` 30, 200, 0. The sign ∞ is visible, twice as big as the digits, not cut off, not blurred. On the way back to 200 the digits have their size and stand upright. Failed on 711e5202f989: the English font has no such sign. From build 7 it is a digit 8 on its side | — | **fail** |
-| G14 | Limit on ∞, click into the number and leave it without typing, then type 60 | The limit stays off after the first step, 60 after the second. The turned 8 is never taken for a limit | must | — |
+| G5 | Frame limit: 30, 200, ∞ | `t.MaxFPS` 30, 200, 0. The sign ∞ is visible, twice as big as the digits, not cut off, not blurred. On the way back to 200 the digits have their size and stand upright. Failed on 711e5202f989: the English font has no such sign. From build 8 it is the sign of Roboto, bold, 1.2 of the size, in both languages | pass | pass |
+| G14 | Limit on ∞, click into the number and leave it without typing, then type 60 | The limit stays off after the first step, 60 after the second. The sign is never taken for a limit | pass | — |
 | G6 | A saved limit of 240 from 0.4.1, then open Graphics and leave | 240 stays in force until the player moves the slider | — | pass, partly |
-| G7 | Quality preset of a group after a change of its slider (Foliage, then grass density) | No wrong label: the slider shows the value that is in force | **fail** | — |
-| G10 | After G7: Apply, leave, open Graphics again, restart the game | The values of the level are still there in the engine and on the sliders, [bug 257](../bugs/257_komp_slider_after_preset.md) | must | — |
-| G11 | Own numbers for grass 1.15 and Nanite 0.8, Apply, leave, open Graphics twice without a change | 1.15 and 0.8 stay in the engine, on the sliders and in the settings file | must | — |
-| G12 | Own grass 1.15, then Foliage one level down, then Cancel | The level, 1.15 and the engine value from before return | must | — |
-| G13 | The overall preset to Low, then to Ultra; shadows one level down | Sliders follow within the page. Shrubs 0.1 and Nanite 1.5 on Low. Light distance stays 3 | must | — |
-| G8 neighbour | Field of view, both sliders | Range 60 to 140, a value saved with Better FoV stays | pass | must |
+| G7 | Quality preset of a group after a change of its slider (Foliage, then grass density) | No wrong label: the slider shows the value that is in force | pass | pass |
+| G10 | After G7: Apply, leave, open Graphics again, restart the game | The values of the level are still there in the engine and on the sliders, [bug 257](../bugs/257_komp_slider_after_preset.md) | pass | — |
+| G11 | Own numbers for grass 1.15 and Nanite 0.8, Apply, leave, open Graphics twice without a change | 1.15 and 0.8 stay in the engine, on the sliders and in the settings file | pass | — |
+| G12 | Own grass 1.15, then Foliage one level down, then Cancel | The level, 1.15 and the engine value from before return | pass | — |
+| G13 | The overall preset to Low, then to Ultra; shadows one level down | Sliders follow within the page. Shrubs 0.1 and Nanite 1.5 on Low. Light distance stays 3 | pass | — |
+| G8 neighbour | Field of view, both sliders | Range 60 to 140, a value saved with Better FoV stays | pass | pass |
 | G9 neighbour | Imperial City at night | The added street lights burn, as in 0.4.1 | pass | — |
 
 ## Poison

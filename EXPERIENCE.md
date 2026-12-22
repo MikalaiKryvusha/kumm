@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0735 · 2026-12-22 · ❌→✅ · #oblivion #ue4ss #lua #ui #testing
+class: widget-of-closed-page
+mechanized: `testcases/tools/komp_level257.lua` puts a row of an earlier visit beside every live one
+**Context:** Sliders of the Graphics page had to follow a changed quality level. `FindAllOf` gave the rows, eleven broken versions were caught offline, the first case in the game passed.
+**Tried / did:** The same case on a later visit of the page.
+**Result:** Wrong numbers. The rows of closed pages were still in memory, answered to the change and wrote zero into the engine. On the first visit there is only one copy, so the defect cannot show.
+**Lesson:** A menu case runs at least twice in one session, the second time after the page was closed and opened. In code that uses `FindAllOf` for widgets take only those with a valid parent.
+**Repro:** `lua testcases/tools/komp_level257.lua <main.lua> broken`, line «pages of earlier visits».
+**Trigger:** any hook or search over widgets of a page that can be opened again.
+
 ### EXP-0734 · 2026-12-22 · ❌ · #komp #testing #settings #stand
 class: stand-input-unproven
 mechanized: `testcases/tools/komp-options/mark_settings.py` writes the marker into every settings file it makes
