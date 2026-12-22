@@ -11,7 +11,7 @@
 
 ## Stand without the game
 
-`fixture.exe`, `fixture.exe plain`, `fixture.exe warp`. 37 cases, 39 in the diagnostic build, no validation errors in both adapter modes that report them. Last run 22 December 2026, 17:04.
+`fixture.exe`, `fixture.exe plain`, `fixture.exe warp`. 39 cases, 41 in the diagnostic build, no validation errors in both adapter modes that report them. Last run 22 December 2026, 22:26, branch `feature/ssr-fix`.
 
 | # | Case | Expected | Status |
 |---|---|---|---|
@@ -25,8 +25,12 @@
 | L8 | Model colors and Nanite colors in two calls, a clear in the color list, no Nanite depth | Finished picture of the game in every frame, layer off | pass |
 | L9 | Decals with four targets, a second direct queue | No influence | pass |
 | L10 | Another resolution and back, 300 frames of movement | As L1 to L4 | pass |
+| L11 | What the far trace of the water receives, in every case above | The same world depth, motion and color, and the furthest surface of every four pixels in half floats | pass |
+| L12 | A far trace without a replaced first trace in its list, a far trace of the opaque surfaces | It keeps the inputs of the game | pass |
 
-Broken versions that turn the stand red: order of the lists, material mask, velocity, stencil, landscape, late return of the models, light, motion for the trace, color history, material, decals as a color pass, first queue wins, no retreat from an unknown order, retreat without effect, models in the second color draw. Fifteen of fifteen.
+Broken versions of L11 and L12: depth, pyramid, motion or color not replaced, nearest instead of furthest, a note of an earlier list, no check of the depth. Seven of seven red.
+
+Broken versions of L1 to L10 that turn the stand red: order of the lists, material mask, velocity, stencil, landscape, late return of the models, light, motion for the trace, color history, material, decals as a color pass, first queue wins, no retreat from an unknown order, retreat without effect, models in the second color draw. Fifteen of fifteen.
 
 Known limit of L8: when the Nanite depth disappears from one frame to the next, the passes between depth and color miss the models once.
 
@@ -48,4 +52,7 @@ Hill quicksave C9839383, view 71560.9, −102474.3, yaw 61.99, pitch −5.83, ov
 | H10 | Town, interior, night, rain, sunny day | H2 holds, the log names the reason when the layer is off | not run |
 | H11 | Frame time in front, A-B-B-A, and GPU time of the added lists | Cost reported, no new long frames | 1.2 ms per frame, 65 instead of 70 frames per second. **Too much**, 0.8 ms unexplained |
 | H12 | Exit, saves, installed files | Exit 0, all files equal, plugin removed | pass for runs a and b |
+| H14 smoke of the far trace | The channel right of the island, bow at rest and in a held block, against a 4K frame of the game with the models hidden. `far_run.py <run> still` | The forest is one solid reflection as in the frame without the bow, no single patch of leaves | not run |
+| H15 | A slow and a fast turn with the bow over the water: module, stock, models hidden, 60 frames per second. `far_run.py <run> trail` | No band follows the bow. In consecutive frames the water behind it looks as in the turn without models | not run |
+| H16 | Cost of the parts: marks only, order, second draw of the landscape, traces, each twice in mirrored order. `parts_run.py <run>` | The unexplained 0.8 ms have an owner | not run |
 | H13 neighbours | Shadows on the bow and hands, outline, Chameleon effect, inventory portrait | Unchanged | not run |

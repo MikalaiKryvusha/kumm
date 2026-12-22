@@ -118,6 +118,15 @@ class: oracle-shares-the-error
 **Trigger:** a stand whose expected values come from the plan of the feature.
 mechanized: komp_souls101.py reads the charge from the settings and compares the sum before and after.
 
+### EXP-0742 · 2026-12-22 · ❌→✅ · #komp #rendering #ssr #replace-input
+class: consumer-not-listed
+**Context:** The water kept a torn reflection of the far forest although the pass we repaired received a perfect world.
+**Tried / did:** Listed every pass that reads the replaced depth and color, then read the disassembly of the next one instead of the note about it.
+**Result:** A second pass finds far shores and still read the bow. Our notebook had said since 14:46 that this pass «needs no replacement input». That was a conclusion about the blocked path, and nobody had asked about the hidden source.
+**Lesson:** A replaced input is finished when every consumer in the frame has its own verdict with the line that reads it. A sentence «not needed» without that line is an open question.
+**Repro:** [notebook, passes around the water trace](../OblivionRemastered/researches/132_instances.md#22-december--passes-around-the-water-trace), `.work/ssr267/reads_of.py`.
+**Trigger:** a repaired pass whose result still shows the old defect in one part of the picture.
+
 ### EXP-0741 · 2026-12-22 · ❌→✅ · #komp #settings #release #testing
 class: stand-differs-from-owner-world
 mechanized: `testcases/tools/komp_first272.lua`, `komp_run.ps1 -Overlay` with a settings file on Low and `-Without Save_Settings.sav`
