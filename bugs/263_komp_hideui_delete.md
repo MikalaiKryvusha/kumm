@@ -5,6 +5,10 @@
 
 [OWNER] 20:35 «Для сокрытия интерфейса у нас есть отдельная кнопка.» · 20:36 «Ошибка в моде? Баг??» · 20:37 «Нужно чинить в 0.4.2» · «В новом чате».
 
+[OWNER] 22 December 2026 20:41 Minsk · AUTH: «ишуее заведи в гитхаб». [Public issue 6](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/6) opened, bug label and exact body verified. The issue names 0.4.2 as the target. No new milestone.
+
+[OWNER] 20:42 Minsk · «если можно починить оригинальный мод, если он хорош, если починка того стоит - его чиним. Если он необптимальный и можно свой мод снуля лушче написать - пишем свой мод». Assess the original implementation and the smallest supported repair first. If it is sound and worth fixing, repair it and retain Tewix's credit. If a replacement is demonstrably better, implement a new mod from scratch. Use the same key, state restoration, retry, compatibility and event cost tests for either choice. Record the evidence before choosing. No implementation in the closing chat.
+
 ## Description and expected result
 
 Restore the HideUI key already described in the README and both guide languages. Delete hides the interface in gameplay. A second press restores the previous state. No change to either Fixed profile.

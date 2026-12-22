@@ -2,6 +2,8 @@
 
 ## 22 December 2026 · 20:37 Minsk · resume here · KOMP 0.4.2
 
+20:43 update: [GitHub issue 6](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/6) is open. Do not duplicate. Follow the [owner's 20:42 choice rule](bugs/263_komp_hideui_delete.md) on HideUI. Repair the original if worthwhile, otherwise replace it when the evidence favors a new mod. The issue belongs to 0.4.2 and work starts in the next chat.
+
 Branch checkpoint: private 9556971 pushed (bc0d325 plus the source frames). Public 5ba6df1 is a local draft merged on top of the pushed 958f6c3. It includes an unverified Delete instruction. Correct or verify that instruction before sending the draft. No merge is in progress.
 
 [OWNER] 20:35 «И давай в новом чате, этот закрывай» · 20:37 «Нужно чинить в 0.4.2» · «В новом чате». **First fix [HideUI, bug 263](bugs/263_komp_hideui_delete.md) for this release.** Delete was delivered twice and the Lua callback errored both times. No repair attempted. Do not retry the failed remote call. [Report with commands and evidence](testcases/reports/2026-12-22_komp042_delivery_cap.md). [Previous scope, decisions and build instructions](PROJECT_HISTORY.md#22-december-2026--handover--build-pack-042).
