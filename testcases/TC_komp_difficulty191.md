@@ -1,8 +1,8 @@
 # Test cases — one smooth difficulty slider
 
-**Created:** 2026-12-22 18:29 +03:00 Minsk · **Under test:** KrinikOblivionDifficulty, branch `feature/difficulty-scale` · **Basis:** the owner's word of 22 December 17:47 in [bug 191](../bugs/191_komp_damage_scale.md)
+**Created:** 2026-12-22 18:29 +03:00 Minsk · **Under test:** KrinikOblivionDifficultySettings, branch `feature/difficulty-scale` · **Basis:** the owner's word of 22 December 17:47 in [bug 191](../bugs/191_komp_damage_scale.md)
 
-WHEN the player moves the slider, the damage the hero deals and the damage he takes shall change at once by 1 + 2 × |d|, one up and the other down, d from −1 to +1: 3 at the ends ([OWNER] 22 December 2026 21:40, verbatim in the bug).
+WHEN the player moves the slider, the damage the hero deals and the damage he takes shall change at once by 2^(|d| / 50), one up and the other down, d from −100 to +100: 2 at 50, 4 at 100 ([OWNER] 22 December 2026 21:48, verbatim in the bug).
 
 ## Without the game
 
@@ -15,20 +15,20 @@ The game's own function 0x65A7DF0 runs in an emulator on the tables written by t
 - [x] Healing and damage between others stay as they are. Values outside the scale and no number stay inside it.
 - [x] A changed byte in the damage code: the mod refuses and the game keeps its own difficulty.
 
-- [x] The menu half: `lua tools/pack050/test_difficulty_menu.lua github/mods/KrinikOblivionDifficulty` in the branch. 41 stops there and back through the four digits the game keeps, the damage of the native half at every stop, Reset with the stock default 2, a row built twice, other sliders untouched. Six broken versions caught.
+- [x] The menu half: `lua tools/pack050/test_difficulty_menu.lua github/mods/KrinikOblivionDifficultySettings` in the branch. 41 stops there and back through the four digits the game keeps, the damage of the native half at every stop, Reset with the stock default 2, a row built twice, other sliders untouched. Six broken versions caught.
 - [x] The table: `tools/pack050/difficulty_menu.py <game> <out>` builds both languages, reads the mounted archive back and compares the six neighbour rows.
 
 ## In the game
 
-**Put in for a run, nothing of it is installed now:** the DLL of `github/mods/KrinikOblivionDifficulty/build.py` into `MSPR/mods`, the folder `KrinikOblivionDifficulty` with `Scripts/main.lua` and an empty `enabled.txt` into `ue4ss/Mods`, the three files of `_work/menu/ru` into `Content/Paks/~mods`. Look first at the row itself: name, number, both ends, arrow keys, Reset.
+**Put in for a run, nothing of it is installed now:** the DLL of `github/mods/KrinikOblivionDifficultySettings/build.py` into `MSPR/mods`, the folder `KrinikOblivionDifficultySettings` with `Scripts/main.lua` and an empty `enabled.txt` into `ue4ss/Mods`, the three files of `_work/menu/ru` into `Content/Paks/~mods`. Look first at the row itself: name, number, both ends, arrow keys, Reset.
 
 One target that stands still, the same spell and the same dagger, health read before and after. A named test save.
 
 | # | Case | Expected |
 |---|---|---|
 | D1 smoke | Slider in the middle, spell and dagger | Damage as in the stock game on Adept |
-| D2 smoke | −100, −50, +50, +100, spell and dagger | ×3, ×2, ÷2, ÷3 of D1 |
-| D3 | The same positions, the enemy hits the hero | ÷3, ÷2, ×2, ×3 |
+| D2 smoke | −100, −50, +50, +100, spell and dagger | ×4, ×2, ÷2, ÷4 of D1 |
+| D3 | The same positions, the enemy hits the hero | ÷4, ÷2, ×2, ×4 |
 | D4 | Move the slider in the middle of a fight | The next hit follows, no restart |
 | D5 | Save, restart the game, load, hit before the menu was opened | The chosen difficulty is in force |
 | D6 | Update with a saved step of the stock game, all six | The slider stands at −100, −50, 0, 30, 50, 100, the damage follows our line, not the step of the game |

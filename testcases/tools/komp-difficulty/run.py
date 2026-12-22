@@ -1,4 +1,4 @@
-"""First game run of KrinikOblivionDifficulty: run.py go|stop <run> <worktree of feature/difficulty-scale>. [NOT-TESTED]
+"""First game run of KrinikOblivionDifficultySettings: run.py go|stop <run> <worktree of feature/difficulty-scale>. [NOT-TESTED]
 
 go: lock kumm-difficulty, module, script and Russian menu archive in, the game through Play, one fire spell at one target
 at seven places of the scale, then the game stays open for the menu cases D9 and D10 with the look input back on.
@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / "komp-combat")]
 import komp_session as session  # noqa: E402
 
-WHO, NAME = "kumm-difficulty", "KrinikOblivionDifficulty"
+WHO, NAME = "kumm-difficulty", "KrinikOblivionDifficultySettings"
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered")
 MODS, PAKS = GAME / "Binaries/Win64", GAME / "Content/Paks/~mods"
 RUNS = HERE.parents[2] / ".work/difficulty191/runs"
@@ -78,7 +78,7 @@ def damage(run):
             taken.append(before - health())
         hit = max(taken)
         middle = middle or hit
-        want = middle * (1 + 2 * abs(place) / 100) if place <= 0 else middle / (1 + 2 * place / 100)
+        want = middle * 2 ** (-place / 50)
         ok = hit > 0 and abs(hit - want) <= max(1.5, .03 * want)
         bad += not ok
         session.say("PASS" if ok else "FAIL", f"place {place:4}: health taken {taken}, expected {want:.1f}")

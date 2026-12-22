@@ -22,7 +22,7 @@ MAGIC, HIT = (0x65a7df0, 0x65a8032), (0x65a84f0, 0x65a883a)
 TAKEN, DEALT, GUARDS = 0x941f5e0, 0x941f600, (0x941f5f8, 0x941f618)
 PLAYER, TLS_INDEX, SETTINGS = 0x941f708, 0x94e3088, (0x8fb5510, 0x8fb55d8)
 STOCK = [-5, -2.5, 0, 1.5, 2.5, 5]
-# Where the six stored steps stand on the slider, and the owner's rule of 22 December 21:40: 3 at the ends, a straight line.
+# Where the six stored steps stand on the slider, and the owner's rule of 22 December 21:48: every 50 places double, 2 at 50, 4 at 100.
 PLACES = [-100, -50, 0, 30, 50, 100]
 failures = 0
 
@@ -103,7 +103,7 @@ def main():
         # The mod: any position, both sides, whatever step the hero's own fields name.
         for d in (-100, -73, -50, -20, 0, 1, 30, 40, 50, 77, 100):
             setting = next(i + (d - a) / (b - a) for i, (a, b) in enumerate(zip(PLACES, PLACES[1:])) if a <= d <= b)
-            change = 1 + 2 * abs(d) / 100
+            change = 2 ** (abs(d) / 50)
             factor = change if d >= 0 else 1 / change
             game = Game(tables(setting))
             got = [(game.amount(-60, by_hero=True, dealt=setting, taken=s), game.amount(-60, by_hero=False, dealt=s, taken=s)) for s in (0, 2, 5)]
@@ -113,7 +113,7 @@ def main():
         game = Game(tables(5))
         check("healing is not turned into damage", game.amount(10, by_hero=False) > 0 and game.amount(10, by_hero=True) > 0)
         check("damage between others stays", close(Game(tables(5)).amount(-60, by_hero=False, others=True), -60))
-        for bad, expect in ((-1, -2), (7, 2), (float("nan"), -2), (float("inf"), 2)):
+        for bad, expect in ((-1, -3), (7, 3), (float("nan"), -3), (float("inf"), 3)):
             check(f"a setting of {bad} stays inside the scale", close(dll.testCurve(bad), expect))
 
         check("the code of this game build is accepted", dll.testKnown(ctypes.c_void_p(at)))

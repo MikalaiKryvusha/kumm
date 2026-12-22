@@ -106,6 +106,7 @@ class: claim-before-evidence
 **Repro:** `testcases/reports/2026-12-22_komp_souls101_game1.md`, section 5.
 **Trigger:** handing over a lock, a folder, a build.
 none-cheap: the order of two tool calls is not visible to a hook.
+<!-- class-ok: claim-before-evidence — two cases in the journal, both caught within minutes, a hook sees a call but not whether its report was already sent -->
 
 ### EXP-0739 · 2026-12-22 · ❌→✅ · #oblivion #testing #oracle #souls
 class: oracle-shares-the-error
