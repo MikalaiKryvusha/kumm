@@ -6,6 +6,7 @@ Live(run) checks the process, then offers
   cmd(text)           a player console command, "player." is added
   record(label, s)    a 60 FPS recording of the game window, returns the ffmpeg process
   measure(label)      PresentMon for 10 s with the game in front, fails when the focus is lost
+  no_idle_camera()    the game stops turning the camera around an idle hero until it exits, komp_enter.py calls it
 Every text result is stored as <run>/<label>.txt. The remote's actions.lua is restored byte for byte after each call.
 """
 import collections
@@ -74,6 +75,18 @@ class Live:
  local held=FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing()
  return "health="..hp.." paused="..tostring(held)""")
         assert "paused=false" in text and int(text.split("health=")[1].split()[0]) > 0, "the stand is not ready: " + text
+
+    def no_idle_camera(self):
+        """[OWNER] 23 December 2026 02:13 Minsk: the camera begins to turn while nobody plays, switch it off for our tests.
+        The game asks CanEnterInVanityCamera before it does that, the answer is no from now on. Only for this start of the game."""
+        answer = self.lua("""local pc=controller()
+ if not KompNoIdleCamera then
+  RegisterHook("/Script/Altar.VAltarPlayerCameraManager:CanEnterInVanityCamera",function() end,function() return false end)
+  KompNoIdleCamera=true
+ end
+ pc:ExitVanityCamera() pc.PlayerCameraManager:StopVanityCameraTimer()
+ return "idle camera off, the game may enter it: "..tostring(pc.PlayerCameraManager:CanEnterInVanityCamera())""")
+        assert "enter it: false" in answer, answer
 
     def cmd(self, text):
         answer = scene.send("kcscmd", "player." + text)

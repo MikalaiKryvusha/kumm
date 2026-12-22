@@ -16,18 +16,66 @@ end
 -- settled for TRAVEL_SETTLE_S seconds; the reply says so, and the caller retries. Six answers: trigger - a request; inputs - the last travel
 -- moment; N - one comparison; nothing static; budget - microseconds; measurement - the reply text. [NOT-TESTED]
 local TRAVEL_SETTLE_S = 45
-local function engineCommand(line, travel)
-    local pc = controller()
-    local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
-    assert(valid(system) and valid(pc.Player), "No local player context")
-    if not travel and KompLastTravel and os.time() - KompLastTravel < TRAVEL_SETTLE_S then
-        error(("World is still loading after travel: retry in %d s"):format(TRAVEL_SETTLE_S - (os.time() - KompLastTravel)))
+local function consoleContext(travel)
+    if not travel and KompLastTravel then
+        local remaining = TRAVEL_SETTLE_S - (os.time() - KompLastTravel)
+        if remaining > 0 then return nil, ("World is still loading after travel: retry in %d s"):format(remaining) end
     end
+    local ok, pc = pcall(controller)
+    if not ok or not valid(pc.Player) then return nil, "No local player context" end
+    local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+    if not valid(system) then return nil, "Console unavailable" end
+    return {pc = pc, system = system}
+end
+
+local function engineCommand(line, travel, context)
+    local ctx = context or assert(consoleContext(travel))
     if travel then KompLastTravel = os.time() end
-    system:ExecuteConsoleCommand(pc.Player, line, pc, true)
+    ctx.system:ExecuteConsoleCommand(ctx.pc.Player, line, ctx.pc, true)
 end
 
 local actions = {}
+
+-- A missing optional overlay says nothing about the native menu. Keep the two
+-- observations independent even while a widget is being destroyed.
+local function visibility(class, read)
+    local ok, value = pcall(function()
+        local object = FindFirstOf(class)
+        if valid(object) then return read(object) end
+    end)
+    if ok and type(value) == "boolean" then return tostring(value) end
+    return "unknown"
+end
+
+actions.menustate = function()
+    local visible = visibility("WBP_MQK_C", function(w) return w:IsVisible() end)
+    local ui = visibility("VAltarUISubsystem", function(s) return s:IsMenuVisible() end)
+    return "visible=" .. visible .. " ui=" .. ui
+end
+
+-- Older developer installs include additional quick-key inspection actions.
+local needsSlots = {slots=true, mqkstate=true, mqkprops=true, mqkicons=true, mqkimg=true, ibrush=true}
+-- The chunk is evaluated once per request. Never retain a controller across requests.
+local preparedConsole
+actions._check = function(action, line)
+    if needsSlots[action] and not valid(FindFirstOf("WBP_MQK_C")) then
+        return "Quick keys widget unavailable"
+    end
+    if action ~= "kcscmd" then return end
+    if not line:find("%S") or line:find("[%c|;]") then return "Expected one console command" end
+    local reason
+    preparedConsole, reason = consoleContext(false)
+    return reason
+end
+
+actions.kcscmd = function(line)
+    assert(preparedConsole, "Console preflight required")
+    local verb = line:match("^%s*(%S+)"):lower()
+    local travel = verb == "coc" or verb == "cow" or verb == "player.moveto"
+        or verb == "player.positionworld" or verb == "player.positioncell"
+    engineCommand(line, travel, preparedConsole)
+    return "submitted"
+end
 
 actions.paths = function()
     local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")

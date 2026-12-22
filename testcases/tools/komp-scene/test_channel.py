@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
+LUA_SOURCE = Path(os.environ.get("KOMP_TEST_LUA_DIR", HERE))
 GUARD = runpy.run_path(str(HERE/"channel_guard.py"))
 Channel = GUARD["Channel"]
 RemoteError = GUARD["RemoteError"]
@@ -25,7 +26,39 @@ local now=os.time
 function LoopAsync(_,cb) poll=cb end
 function ExecuteInGameThread(cb) assert(not task); task=cb end
 function ExecuteAsync(cb) if not lose then cb() end end
-function StaticFindObject(_) return {IsValid=function() return true end} end
+-- The optional editor overlay registers its spell observer during initialization.
+function NotifyOnNewObject(class,callback)
+    assert(type(class)=="string" and type(callback)=="function")
+end
+local state="missing"
+local function valid() return true end
+local player={IsValid=valid}
+local pc={Player=player,IsValid=valid,IsLocalPlayerController=valid}
+function FindAllOf(name)
+    assert(name=="PlayerController")
+    if state=="noplayer" then return {} end
+    return {pc}
+end
+function FindFirstOf(name)
+    if name=="VAltarUISubsystem" then
+        if state~="noui" then return {IsValid=valid, IsMenuVisible=valid} end
+    elseif name=="WBP_MQK_C" and state~="missing" then
+        return {IsValid=function() return state~="invalid" end, IsVisible=function()
+            if state=="broken" then error("widget disappeared") end
+            return state=="visible"
+        end}
+    end
+end
+function StaticFindObject(name)
+    if state=="nosystem" then return nil end
+    local system={IsValid=valid}
+    function system:ExecuteConsoleCommand(context,line,owner,quiet)
+        assert(context==player and owner==pc and quiet==true)
+        print("COMMAND "..line)
+        if line=="fail" then error("after command") end
+    end
+    return system
+end
 dofile(arg[1])
 print("ready")
 io.flush()
@@ -34,6 +67,12 @@ for op in io.lines() do
     else
         assert(task)
         if op=="expire" then os.time=function()return now()+30 end end
+        state=op
+        if op=="travel44" or op=="travel45" then
+            local stamp=now()
+            os.time=function()return stamp end
+            KompLastTravel=stamp-tonumber(op:sub(7))
+        end
         lose=op=="lose"
         local job=task
         task=nil
@@ -62,7 +101,7 @@ class ChannelTest(unittest.TestCase):
         self.root=Path(tmp.name)
         self.scripts=self.root/"ue4ss/Mods/KompScene/Scripts"
         self.scripts.mkdir(parents=True)
-        shutil.copyfile(HERE/"main.lua",self.scripts/"main.lua")
+        shutil.copyfile(LUA_SOURCE/"main.lua",self.scripts/"main.lua")
         (self.scripts/"actions.lua").write_text(ACTIONS,"utf8")
         (self.root/"engine.lua").write_text(ENGINE,"utf8")
         self.pool=ThreadPoolExecutor(1)
@@ -115,6 +154,112 @@ class ChannelTest(unittest.TestCase):
         self.assertIn(" "+action+" ",self.inbox.read_text("utf8"))
         self.assertIn("received",self.step("poll"))
         return self.step(op)
+
+    def use_remote(self):
+        shutil.copyfile(LUA_SOURCE/"actions.lua",self.scripts/"actions.lua")
+        future=self.pool.submit(self.channel.send,"selftest")
+        self.receive("selftest")
+        self.assertEqual(future.result(),"OK selftest "+self.session)
+
+    def test_menu_then_background_command(self):
+        self.use_remote()
+        for state,visible,ui in [("missing","unknown","true"),("invalid","unknown","true"),
+                                 ("hidden","false","true"),("visible","true","true"),
+                                 ("broken","unknown","true"),("noui","false","unknown")]:
+            future=self.pool.submit(self.channel.send,"menustate")
+            trace=self.receive("menustate",state)
+            self.assertNotIn("COMMAND",trace)
+            self.assertEqual(future.result(),f"OK visible={visible} ui={ui}")
+        future=self.pool.submit(self.channel.send,"kcscmd","player.getlevel")
+        self.assertEqual(self.receive("kcscmd").count("COMMAND player.getlevel"),1)
+        self.assertEqual(future.result(),"OK submitted")
+
+    def test_rejection_then_retry(self):
+        self.use_remote()
+        for action,arg,op in [("missingaction","","run"),("kcscmd","  ","run"),
+                              ("kcscmd","player.getlevel","noplayer"),
+                              ("kcscmd","player.getlevel","nosystem"),
+                              ("slots","","missing"),("ibrush","visible","invalid"),
+                              ("kcscmd","one | two","run"),("kcscmd","player.getlevel","travel44")]:
+            future=self.pool.submit(self.channel.send,action,arg)
+            trace=self.receive(action,op)
+            self.assertNotIn("COMMAND",trace)
+            self.assertNotIn("started",trace)
+            with self.assertRaisesRegex(GUARD["ActionError"],"REJECTED"):
+                future.result()
+            self.assertIn("READY",self.client().diagnose())
+        future=self.pool.submit(self.channel.send,"kcscmd","player.getlevel")
+        self.assertEqual(self.receive("kcscmd","travel45").count("COMMAND player.getlevel"),1)
+        self.assertEqual(future.result(),"OK submitted")
+
+    def test_mark_of_a_kind(self):
+        """Bug 276. Taking the mark off stays allowed, a test whose saves are thrown away can switch the refusal off."""
+        self.use_remote()
+        for line in ("SetEssential 000151DD 1", "  setessential B7F 1 "):
+            with self.assertRaisesRegex(GUARD["ActionError"],"REFUSED"):
+                self.channel.send("kcscmd",line)
+            self.assertFalse(self.inbox.exists())
+        future=self.pool.submit(self.channel.send,"kcscmd","SetEssential 000151DD 0")
+        self.assertEqual(self.receive("kcscmd").count("COMMAND SetEssential 000151DD 0"),1)
+        self.assertEqual(future.result(),"OK submitted")
+        with patch.dict("os.environ",{"KOMP_MARK_KIND":"1"}):
+            future=self.pool.submit(self.channel.send,"kcscmd","SetEssential 000151DD 1")
+            self.assertEqual(self.receive("kcscmd").count("COMMAND SetEssential 000151DD 1"),1)
+            self.assertEqual(future.result(),"OK submitted")
+
+    def test_command_travel_guard(self):
+        self.use_remote()
+        future=self.pool.submit(self.channel.send,"kcscmd","CoC BrumaExterior")
+        self.assertEqual(self.receive("kcscmd").count("COMMAND CoC BrumaExterior"),1)
+        self.assertEqual(future.result(),"OK submitted")
+        future=self.pool.submit(self.channel.send,"kcscmd","player.getlevel")
+        self.assertNotIn("COMMAND",self.receive("kcscmd"))
+        with self.assertRaisesRegex(GUARD["ActionError"],"loading after travel"):
+            future.result()
+        self.assertIn("READY",self.client().diagnose())
+
+    def test_background_failure_stays_blocked(self):
+        self.use_remote()
+        future=self.pool.submit(self.channel.send,"kcscmd","fail")
+        self.assertEqual(self.receive("kcscmd").count("COMMAND fail"),1)
+        with self.assertRaisesRegex(RemoteError,"after command"):
+            future.result()
+        with self.assertRaisesRegex(RemoteError,"CHANNEL_BLOCKED"):
+            self.client().send("kcscmd","fail")
+        self.assertFalse(self.inbox.exists())
+
+    def test_locked_reply(self):
+        # A published reply can still be locked on Windows. Do not reissue.
+        original = Path.read_text
+        reads = []
+        def locked(path, *args, **kwargs):
+            if path.suffix == ".reply":
+                reads.append(path)
+                if len(reads) == 1:
+                    raise PermissionError("locked")
+            return original(path, *args, **kwargs)
+        with patch.object(Path, "read_text", locked):
+            future = self.pool.submit(self.channel.send, "selftest")
+            self.receive("selftest")
+            self.assertEqual(future.result(), "OK selftest "+self.session)
+        self.assertEqual(len(reads), 2)
+        self.assertEqual(reads[0], reads[1])
+        self.assertFalse(self.inbox.exists())
+
+    def test_permanent_reply_lock(self):
+        original = Path.read_text
+        def locked(path, *args, **kwargs):
+            if path.suffix == ".reply":
+                raise PermissionError("locked")
+            return original(path, *args, **kwargs)
+        self.channel.timeout = 1.5
+        with patch.object(Path, "read_text", locked):
+            future = self.pool.submit(self.channel.send, "selftest")
+            self.receive("selftest")
+            with self.assertRaisesRegex(RemoteError,"NO_REPLY"):
+                future.result(timeout=3)
+        with self.assertRaisesRegex(RemoteError,"CHANNEL_BLOCKED"):
+            self.client().send("quit")
 
     def test_selftest_before_action(self):
         future=self.pool.submit(self.channel.send,"widgets","TitleScreen")

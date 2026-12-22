@@ -141,6 +141,9 @@ class Channel:
     def send(self, action, selector="", *, deadline=None):
         if not re.fullmatch("[a-zA-Z]+",action) or any(c in selector for c in "\r\n\0"):
             raise ValueError("Invalid one-line scene request")
+        # Bug 276: this mark belongs to the whole kind and goes into the save. A run whose saves are thrown away sets the variable.
+        if (action == "kcscmd" and re.match(r"(?i)[ ]*setessential[ ].*[ ]1[ ]*$", selector) and not os.environ.get("KOMP_MARK_KIND")):
+            raise ActionError("REFUSED: SetEssential marks the whole kind and stays in the save. Give the one target more health. No command sent.")
         pid,started,session = self.current()
         self.bound = pid,started,session
         self.records.mkdir(parents=True,exist_ok=True)
@@ -192,7 +195,13 @@ class Channel:
             os.rename(outgoing,inbox)
             while time.monotonic() < stop:
                 if reply.is_file():
-                    response = reply.read_text("utf8")
+                    # Windows can deny access briefly after publication.
+                    # Retry this read only, within the same request deadline.
+                    try:
+                        response = reply.read_text("utf8")
+                    except PermissionError:
+                        time.sleep(min(0.08, max(0, stop-time.monotonic())))
+                        continue
                     if time.monotonic() >= stop:
                         break
                     if not response.startswith(uid+" "):

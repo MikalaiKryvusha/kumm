@@ -54,7 +54,7 @@
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
 > <!-- classes: missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
->      claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
+>      shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
      census-by-own-pattern, verified-on-the-easy-case, hook-after-event, mod-breaks-game-flow, demo-voice-ahead-of-frame, wrong-model-of-the-cost,
@@ -97,6 +97,26 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0753 · 2026-12-23 · ❌→✅ · #git #parallel-sessions #dirty-tree
+class: shared-tree-reverted
+mechanized: none yet — a PreToolUse refusal of `git checkout -- <path>`, `git restore`, `git stash`, `git reset --hard` in KUMM and both Oblivion folders is the next step when it happens again
+**Context:** I wanted to take back my own edit of `testcases/tools/komp-scene/actions.lua`.
+**Tried / did:** `git checkout -- <file>`. The file had carried uncommitted work of the session of 21 December, 55 lines, and `git status` at the entry of the chat had named it.
+**Result:** ❌ the work was gone. ✅ a dangling blob held it (f3e2ceaf), proven by the lines I had printed before and by 15 of 15 tests of the channel.
+**Lesson:** undo your own edit by the reverse edit, never by the version of git. A file with ` M` before your first edit is somebody's work. Commit such a file by name as soon as its tests pass.
+**Repro:** `git status --short <file>` before the first edit. Lost already: `for b in $(git fsck --lost-found | awk '/blob/{print $3}'); do git cat-file -p $b | grep -q '<a rare word of the file>' && echo $b; done`
+**Trigger:** about to write `git checkout --`, `git restore` or `git stash` → the reverse edit instead.
+
+### EXP-0752 · 2026-12-23 · ❌→✅ · #oblivion #saves #testing #console
+class: test-state-left-in-the-owners-save
+mechanized: `testcases/tools/komp-scene/channel_guard.py`, test_mark_of_a_kind
+**Context:** all mudcrabs of Nikolai's game fell unconscious, [bug 276](bugs/276_DONE_komp_unconscious_creatures.md). Two sessions had looked for a plugin that does it.
+**Tried / did:** the records of all 78 plugins, clean. Then the change records inside the save, `komp_save_changes.py`: one bit of difference on the crab and on the sheep, the two kinds an agent had made immortal for a test three days before.
+**Result:** ✅ the bit taken out of four saves, a control in the game with the bit on and off.
+**Lesson:** a console command with a base form (SetEssential, a level, a name) changes the kind and the save keeps it. The command `… 0` later does not reach a save made in between. When the files are clean and the game is not, read the save.
+**Repro:** `python -B -X utf8 testcases/tools/komp_save_changes.py <save.sav> CREA`, compare with `komp_essential.py <word>`
+**Trigger:** a creature or person behaves against its record → first the save, then our own commands in the chats, then the plugins.
 
 ### EXP-0751 · 2026-12-22 · ❌→✅ · #oblivion #localization #plugins #bashed-patch #scripts #verification
 class: false-negative-search

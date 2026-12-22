@@ -1,6 +1,8 @@
 # KUMM — Current Status
 
-## 23 December 2026 · 00:51 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
+## 23 December 2026 · 02:22 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
+
+[OWNER] 23 December 01:40 Minsk to the coordinator 2beffd · «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion» · order of the work: bug 276 · the water by rays, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), «Картинка мне нравится, но прожорливо. Сбей цену и сравни с SSR в двух моих местах» · the voices of GarikGrea, branch `0.4.3-voices`. 01:42 · «комп твой, работййй автономно». The seat `voices` works on the third since 01:42.
 
 [OWNER] 22 December 2026 22:02 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР» · «Вас будет трое агентов. Два тебе в помощь по фичам. Ты ведешь архидектуру и приоритеты». 22:04 · «сейчас будет важно - руссская озвучка - тесты камней душ, боевых модов - SSR доделать, если его возможно доделать».
 
@@ -12,7 +14,7 @@
 
 1. `/resume`, the [constitution](TEAM_CONSTITUTION.md), `node tools/team-board.mjs join coordinator --session "<window [ref]>" --work "Coordination of 0.4.3 and 0.5.0" --branch "0.4.3"`.
 2. **Done: Nikolai talked to Ilav,** run ilav3, exit 0, the original archive and 681 of 681 files are back. [OWNER] 23 December 00:28 «да, сейчас хорошо я фразами, не образаются на концах», 00:31 about the voice of the neural network «голос годится за неимением другого». Tools of the look: `.work/lip_len`.
-0. **A bug he flagged himself comes before planned work:** all mudcrabs fall unconscious instead of dying, sheep did it too, [bug 276](bugs/276_komp_unconscious_creatures.md), [OWNER] 23 December 01:03 «все крабы падают без сознания. баг». First compare one crab in Full and in Fixed Vanilla: health, fatigue, flags. Candidate for 0.4.3.
+0. **Done, 23 December 02:14: the crabs and sheep die again,** [bug 276](bugs/276_DONE_komp_unconscious_creatures.md). A test command of 20 December had made both kinds immortal and stood in four of his saves. The pack was never affected. The originals of the saves are in `.work/save276/original`, delete them when he has played on.
 3. **Open the seats of 0.4.3,** [epic 175](../OblivionRemastered/plans/175_EPIC_komp043.md): `ru_texts`, handover below · `voices`, the whole voice pack with lips, branch `0.4.3-voices` of the private pack, bbb6c39, `tools/pack043/voices/README.md` says what is there and what is missing. The eleven old archives of the author have to be in it, else the game cuts the lines by the English length, bug 274. Its size and its way through the launcher come first, about 14 GB on the disk by the measurement of 22 December.
 4. The seats of 0.5.0: `combat` and the reflections, handovers below. The game goes to the voices and the texts first.
 5. **The PDF guide of 0.4.2** still promises that the difficulty changes damage at most twofold. In `.work/main_public` (public `main`): `node docs/guide/render.cjs`, compare the pages, commit, then `0.5.0` and `0.4.3` take `main`.

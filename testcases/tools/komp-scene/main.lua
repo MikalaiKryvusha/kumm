@@ -45,17 +45,37 @@ LoopAsync(350, function()
             ExecuteAsync(function() reply(id, false, "expired on game thread") end)
             return
         end
-        trace(id, "started")
+        -- Only an explicit refusal before the handler runs is safe to retry.
+        -- An unexpected error, including one in a local overlay, remains fatal.
+        local rejected = false
         local ok, value = pcall(function()
             local actions = chunk()
             if action == "selftest" then
+                trace(id, "started")
                 local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
                 assert(system and system:IsValid() and type(actions.widgets) == "function", "remote unavailable")
                 checked = true
                 return "selftest " .. session
             end
-            return assert(actions[action], "Unknown scene action")(selector)
+            local handler = actions[action]
+            local reason
+            if type(handler) ~= "function" then
+                reason = "Unknown scene action"
+            elseif actions._check then
+                reason = actions._check(action, selector)
+            end
+            if reason then
+                rejected = true
+                return reason
+            end
+            trace(id, "started")
+            return handler(selector)
         end)
+        if rejected then
+            trace(id, "rejected")
+            ExecuteAsync(function() reply(id, false, value, false) end)
+            return
+        end
         trace(id, ok and "returned" or "action-error")
         local result = tostring(value or action)
         ExecuteAsync(function() reply(id, ok, result, true) end)

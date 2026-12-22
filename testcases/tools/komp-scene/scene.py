@@ -14,7 +14,8 @@ SCRIPTS = GAME / "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KompScene/Scripts
 ACTIONS = ("continue", "confirmload", "status", "bruma", "bow", "arrows", "equipbow", "equiparrows",
            "draw", "stow", "gear", "quicksave", "lighting", "widgets", "methods", "feedback",
            "magicskills", "altar", "altarselect", "titleclick", "newgame", "mainsettings",
-           "message", "skipintro", "altarname", "altarcreate", "inventory", "wearring", "freeze", "quit")
+           "message", "skipintro", "altarname", "altarcreate", "inventory", "wearring", "freeze", "quit",
+           "menustate", "kcscmd")
 
 
 _guard = runpy.run_path(str(Path(__file__).with_name("channel_guard.py")))

@@ -70,7 +70,9 @@ def main(folder, lang):
     else:
         raise RuntimeError("no load event")
     say("loaded")
-    time.sleep(32)
+    time.sleep(4)
+    Live(folder).no_idle_camera()
+    time.sleep(28)
     alive(pid)
     call("status")
     boot(log)
