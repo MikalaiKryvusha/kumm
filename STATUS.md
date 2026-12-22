@@ -4,14 +4,14 @@
 
 [OWNER] 22 December 2026 22:02 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР» · «Вас будет трое агентов. Два тебе в помощь по фичам. Ты ведешь архидектуру и приоритеты». 22:04 · «сейчас будет важно - руссская озвучка - тесты камней душ, боевых модов - SSR доделать, если его возможно доделать».
 
-**State at 23:20.** Four windows work, the board shows them. The coordinator's chat is at 80 % and closes at its next cut, the works go on without it.
+**State at 23:17.** Four windows work, the board shows them. The coordinator's chat is at 80 % and closes at its next cut, the works go on without it.
 
 | Priority | Work | Seat | State |
 |---|---|---|---|
 | 1 | Russian voices | voices, eae4e8 | The talk with the Emperor is put together with voices and lips from the pack of GarikGrea, without his installer. It waits for the game. Nikolai: «Я буду слушать короля и смотреть на губы. Фразы не скипай» |
 | 1 | English speech in the Russian edition, [bug 273](bugs/273_komp_ru_alt_voice.md) | voices | Step one, 236 people, is committed (f3660f9). Step two, seven names and two rewards, is written, its commit was refused by the automatic check and waits for Nikolai's word in that window |
 | 2 | Souls, then combat | runs, 8e85e7 | Souls: A1 to A4 pass, C1 runs now, then the merge. Combat: own mod KrinikOblivionCombat, build 2 finds the head itself, the arrow stays in it, game run until 23:39 |
-| 3 | Reflections on water, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) | ssr_marks, fb0b67, all of it since 23:20 | [Run far1](testcases/reports/2026-12-22_ssrfar267.md): the far forest is back below a held bow. Flicker repaired on the stand (a1993da), not seen in the game. Open: ghost of a moving bow, third person, cost 1.0 ms |
+| 3 | Reflections on water, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) | ssr_marks, fb0b67, all of it since 23:16 | [Run far1](testcases/reports/2026-12-22_ssrfar267.md): the far forest is back below a held bow. Flicker repaired on the stand (a1993da), not seen in the game. Open: ghost of a moving bow, third person, cost 1.0 ms |
 | later | Camera on the wheel, ready for its run · difficulty | ssr_marks · free | |
 
 **Order of the game:** combat until 23:39, the Emperor, `python -B -X utf8 .work/ssr267/go_far.py far2 quick steady smooth`, `go_far.py third1 record`, the marks, the camera.
