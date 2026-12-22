@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0744 · 2026-12-22 · ✅ · #oblivion #ue4ss #hook #native #reverse
+class: hook-sees-reflection-only
+**Context:** The mod had to follow every change between first and third person. The plan named the hook on `SwitchPOV`, and KrinikStatus has used it for days.
+**Tried / did:** Read a neighbour's old run log before writing code: the wheel changed the view seven times, the hook was silent. Then followed the native function to the place where it calls back through ProcessEvent.
+**Result:** `VWeapon:OnAttachmentUpdate` comes with every change of the view, of the gear and of the drawn state. One event replaced four guesses. The game run is still open.
+**Lesson:** A hook on a native function sees only calls that pass reflection. The game's own C++ calls its body directly. Before choosing an event, look for the name constant that is given to ProcessEvent, or for the `&Class::Function` text of a bound delegate, and check the hook in an existing log.
+**Repro:** `testcases/tools/komp_exe_names.py <exe> "::On"` lists the bound delegates, [engine notebook](../OblivionRemastered/researches/132_instances.md), «which events see the first-person gear».
+**Trigger:** «hook the function that does X», a hook that is registered and never runs.
+none-cheap: whether the game calls a function through reflection is not visible in the script.
+
 ### EXP-0740 · 2026-12-22 · ❌→✅ · #reporting #parallel-sessions #lock
 class: claim-before-evidence
 **Context:** The game had to go back to the release session quickly. I sent «plugin removed, lock released» in the same step as the command that does it.
