@@ -215,7 +215,11 @@ local function world(file)
     function w.forget() w.frames,w.calls={},{} end
 
     local env=setmetatable({
-        require=function(n) assert(n=="KrinikOblivionChameleon",n) return function(p,s)
+        require=function(n)
+            -- Only files since 0.5.0 ask for the marks of the reflections, see komp_ssr_marks.lua.
+            if n=="KrinikFirstPersonMarks" then w.marks=0 return function(p)
+                assert(p:IsPlayerControlled(),"marks for a stranger") w.marks=w.marks+1 end end
+            assert(n=="KrinikOblivionChameleon",n) return function(p,s)
             local line=p.__raw.name..":"..s
             if w.requests[#w.requests]~=line then w.requests[#w.requests+1]=line end end end,
         print=function(s) if s:find(" error ",1,true) then w.errors[#w.errors+1]=s end end,
@@ -343,6 +347,18 @@ local cases={
         assert(w.requests[#w.requests]=="hero:0","the overlay of the hero is not checked")
         w.finish(p,p.StatusEffectComponent) w.step(400)
         return true
+    end},
+    {"the marks of the reflections are checked after the start and after the end of an effect",function(w)
+        -- A reference from before 0.5.0 walks the same way and has no marks to check.
+        local asks=w.marks
+        local p=human(w,"hero",true)
+        local body=p.StatusEffectComponent
+        w.start(body,w.effect(p,"effectInvisibility",true),p.__raw.meshes) w.step(400)
+        assert(not asks or w.marks>0,"not after the start") w.marks=0
+        w.finish(p,body) w.step(400)
+        assert(not asks or w.marks>0,"not after the end")
+        local g=w.pawn("ghost",false,{w.mesh("ghost_body",3,true)})
+        w.start(g.StatusEffectComponent,w.effect(g,"effectInvisibility",true),g.__raw.meshes) w.step(400)
     end},
     {"a save made under an effect",function(w)
         local g=w.pawn("ghost",false,{w.mesh("ghost_body",3,true)})

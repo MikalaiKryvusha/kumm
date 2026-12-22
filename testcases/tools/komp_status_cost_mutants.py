@@ -24,7 +24,10 @@ def main(lua, tested, reference, scratch):
     source = Path(tested).read_text(encoding="utf-8").replace(chr(13), "")
     target = Path(scratch) / "mutant.lua"
     survived = []
-    for name, (old, new) in MUTANTS.items():
+    mutants = dict(MUTANTS)
+    if "marks(pawn)" in source:
+        mutants["the marks of the reflections are not renewed"] = ("        marks(pawn)\n", "")
+    for name, (old, new) in mutants.items():
         assert source.count(old) == 1, f"{name}: anchor found {source.count(old)} times"
         target.write_text(source.replace(old, new), encoding="utf-8", newline="\n")
         r = subprocess.run([lua, str(CHECK), str(target), reference], capture_output=True, text=True)
