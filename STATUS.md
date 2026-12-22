@@ -120,7 +120,7 @@ The chat closed at 86 % of its window. No game, no lock and no file of this seat
 [OWNER] 23 December 2026 02:35 Minsk to the session f91bfc · «Было бы хорошо продолжить делать генератор NPC». The seat `creatures` works on it since then, without the game until the coordinator gives the turn. 02:41 · «Делать нативными средствами игры там, где можно - это верно».
 
 - [ ] 🎯 **State at 02:51: the way has changed.** The game has its own recipe for a creature with a personal record, CreateFullActorCopy. Design, evidence and what refutes it: `plans/NEW_native_birth.md` of `feature/creature-generator`, folder `.work/ft_creature_generator`. The custom constructor of design 135 is given up.
-- [ ] **Next, no game needed:** which lists the copy shares with its species, how a creature record gets its model after a cold start. Then one short run with one cold start, prepared as one command. Turn: after the water and both candidates of 0.4.3.
+- [ ] **Next, no game needed:** write the run that decides, one start and one cold start as one command, by «The run that decides» in that plan. Read already: the native copy leaves out items, AI, script, animations and attack damage, the save keeps none of the first four, they come from the species again. Open: how resolved items reach the creature before it is visible. Turn: after the water and both candidates of 0.4.3.
 - [x] Interrupted birth and retry on the [stand 270](testcases/reports/2026-12-23_komp050_actor270.md), 52 cases, ten broken versions seen. Never in the game.
 - [x] The uncommitted generator edits of 15 December are kept in the private branch, 7d71fbd. They still lie in the shared folders too, the coordinator decides about them.
 
