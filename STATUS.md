@@ -12,7 +12,7 @@
 | 3 | SSR, the mod marks the hero's models itself, folder `.work/ft_ssr_marks` | ssr_marks | fb0b67 |
 | later | Difficulty run, camera on the wheel | free | |
 
-The game goes from runs to SSR after the combat run. The next section holds the details of the works.
+**Order of the game since 22:41:** combat until 22:55 at the latest, voices (bug 273, 12 minutes), SSR with `python -X utf8 .work/ssr267/go_far.py far1 still trail parts`, the marks of ssr_marks, then combat again. Souls passed the restart (A3) and wait for C1 and A4. Combat: the detection formula agrees with the game in 27,039 calls, the head shot and the hidden attacks are open. [OWNER] 22:32 to the seat runs: the arrow stays in the head and goes into the inventory of the enemy, verbatim in [bug 255](bugs/255_komp_full_actions.md). The next section holds the details of the works.
 
 - [x] **`main` is the trunk, version branches grow from it.** [OWNER] 22:04 «у нас должен быть MAIN», the rule stands in the [constitution](TEAM_CONSTITUTION.md), section 5. The private repository got its `main` at the released 0.4.2 and shows it by default. `0.5.0` took `main` in both repositories, ebe01fb and 9fb03eb, so HideUI, SlowMotion, the final graphics sliders and the steps of pack042 are in it now. The 49 cases that need built packs were skipped, the first build of 0.5.0 has to run them. The old branch `master` of the private repository lies completely inside `main`.
 - [x] The site with the voices answers again since 22:10, the seat voices continues the download, about 3.1 GB.
