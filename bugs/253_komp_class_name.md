@@ -38,4 +38,22 @@ The class list draws an empty row for the current class, and the question reads 
 
 Severity S3: only an English profile with a typed Russian name, a Latin name works, nothing is lost. Decision for 0.4.2: no change of the candidate, the release notes promise the Russian class name for the Russian version only.
 
-- [ ] 0.5.0, find where the fonts live and choose: Cyrillic glyphs for Full EN, or keep the stock refusal there. The second is the smaller change (leave main.lua out of Full EN, keep the DLL, because a hero made in Full RU still has to load).
+- [x] Find where the fonts live and choose: Cyrillic glyphs for Full EN, or keep the stock refusal there.
+
+## 22 December, 18:16 · decision for Full EN: the stock refusal
+
+[AI] The 0.4.2 session asked for the comparison. The fonts were extracted with repak from `OblivionRemastered-Windows.pak` 1.512.105.0 and from `SFRusTranslation_P.pak` (payload dc97838f) and compared glyph by glyph with fontTools.
+
+| File under `Content/Art/Fonts` | Stock | In the Russian translation |
+|---|---|---|
+| RobinsonNew/FontFace_Robinson_Regular, Medium, Bold | Robinson, Commercial Type, no Cyrillic | Dax, FSI FontShop, 66 of 66 Russian letters |
+| Scrivano/FontFace_Scrivano | Scrivano, Outras Fontes, no Cyrillic | Regina Kursiv, 66 of 66, no brackets, percent sign, dash or letters with accents |
+| KingthingsPetrockPro | Kingthings Petrock 13.000, no Cyrillic | Kingthings Petrock Rus 2.0 of 2006, 66 of 66, other widths and line height |
+| Daedric, Ma Shan Zheng, Noto Serif JP and SC, Tahoma Bold | byte for byte the same | |
+
+- **The fonts of the translation in Full EN: rejected.** Every English letter of Robinson and Scrivano would change its shape, Scrivano would lose signs. The licence fields name commercial owners (Commercial Type, FSI FontShop, Outras Fontes), so a separate font package needs rights we do not have.
+- **The script leaves Full EN: chosen.** The plugin and version.json stay. Three places have to change together: `Scripts/main.lua`, `enabled.txt` (it starts a mod whatever mods.txt says) and the line in `mods.txt`. The line matters because the launcher does not remove empty folders. After an update from 0.4.1 an empty `Scripts` folder stays, UE4SS then starts the mod by that line and logs «Main script 'main.lua' not found» (source of UE4SS at the installed commit 30afe5ff, not observed in the game).
+- Consequence for a player: published 0.4.1 accepts a Russian hero name in Full EN and draws nothing, 0.4.2 refuses it with the game's own message.
+- Build step `tools/pack042/fonts.py` with its test, branch `feature/042-fonts` of the private pack. Full EN 650 files instead of 652, with Russian voices 655 instead of 657, all other variants identical. The game was not started.
+
+- [ ] In the game, Full EN after an update from 0.4.1: Криник is refused in the hero field and in the class field, Krinik is accepted, the saves of the hero Криник load, no error about main.lua in UE4SS.log.
