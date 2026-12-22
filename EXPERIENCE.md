@@ -98,7 +98,18 @@
 
 ## Entries
 
-### EXP-0727 · 2026-12-22 · ✅ · #komp #d3d12 #ue5 #ssr #stand #recordings
+### EXP-0729 · 2026-12-22 · ✅ · #hooks #parallel-sessions #test-debt
+class: shared-state-two-owners
+**Context:** A session that wrote no code was stopped by test-after-code for testcases/tools/komp_switch.ps1.
+**Tried / did:** Compared the file time with the start of the session: changed at 17:27:36, first message here at 17:42. The machine lock named the neighbor's English run of 0.4.2.
+**Result:** The test debt in .kaif/kumm-test-debt.json is shared by all sessions of the tree, so the hook shows a neighbor's file as mine. A waiver would have removed the neighbor's debt too.
+**Lesson:** Before testing or waiving a file named by the hook, check who changed it. A neighbor's file is left alone and named in the answer. The same tree also gave two lessons the number EXP-0727: search for the number right before writing.
+**Repro:** `stat -c '%y' <file>` · `node D:/work/ai_sandbox/_tools/machine-lock.mjs status` · `grep -c '^### EXP-NNNN' EXPERIENCE.md`
+**Trigger:** test-after-code names a file this session did not edit. A new EXP number while another session is active.
+**Not for:** Files changed by this session or left by a closed one.
+mechanized: none
+
+### EXP-0728 · 2026-12-22 · ✅ · #komp #d3d12 #ue5 #ssr #stand #recordings
 class: second-copy-where-an-order-change-is-enough
 **Context:** The water needs the world behind the bow, and the frame holds only the bow. The plan was to redirect the models into five targets of our own and to compose the picture again.
 **Tried / did:** Read the recordings of the previous day before writing code: which list writes what, in which submission. All color lists of a frame travel in one ExecuteCommandLists call, in 27 of 27 frames.

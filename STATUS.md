@@ -1,5 +1,11 @@
 # KUMM — Current Status
 
+## 22 December 2026 · 18:08 · several agents work at the same time
+
+[OWNER] 22 December 2026 18:07 Minsk · «я поднимать буду еще агентов в помощь, найдешь их, напишешь им сообщения, работайте совместно, делите работу, создавайте фича ветки».
+
+- [ ] **A new helper starts here:** [plan 173](../OblivionRemastered/plans/173_team050.md) holds the works, the branches and the rules, the live board is `.work/team050/BOARD.md`. Write to the coordinator, the session «Незавершённые работы к 0.4.2», and take a free row. Pack 0.4.2 belongs to its own session, see the next section.
+
 ## 22 December 2026 · handover · build pack 0.4.2
 
 [OWNER] 22 December 2026 15:45 Minsk · «Сейчас важно доделать по сборке 0.4.2 дела» · «Фиксить ССР будем потом». Another session continues SSR at the same time by his word of 15:56, see its section. · 16:00 «Режим строгого ревью для сборки 0.4.2»: the strict-code-review skill applies to this release, one independent reviewer once for the whole batch, phase 4 of the epic.
@@ -78,7 +84,10 @@ See [engine phases](MASTER_PLAN.md#from-here-to-there--the-phased-path) for the 
 
 ## Full 0.5.0 plans
 
-- [ ] [Full gameplay follow-up](bugs/255_komp_full_actions.md) · Restore the three approved combat mods to the test plan. Verify headshots and both stealth mods together. Review poison confirmation and [HUD time](bugs/181_komp_clock_widget.md). Do not reintroduce MoreQuickKeys.
+- [ ] [Soul accumulation in gems](../OblivionRemastered/plans/101_smart_soul_gems.md) · the owner called it important on 22 December 17:46. Only a rules model exists. The SDK has a native capture event, next is where a gem keeps its soul.
+- [ ] [Transparent settings over the world](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · on 22 December 17:42 the owner described the behavior: everything except the slider in use fades out while it is held, and for 3 s after a step. Not started. The mockup and the owner of the pause come first.
+
+- [ ] [Full gameplay follow-up](bugs/255_komp_full_actions.md) · Restore the three approved combat mods to the test plan, the owner confirmed on 22 December 17:48 that they are important. Verify headshots and both stealth mods together. Review poison confirmation and [HUD time](bugs/181_komp_clock_widget.md). Do not reintroduce MoreQuickKeys.
 
 - [ ] [Native four rings](plans/82_EPIC_native_four_rings.md). Replace Redux in Full. Preserve the two original slot IDs, rename the visible labels and add one slot per hand. Show the four equipped 3D models on separate fingers. Start with [native behavior](plans/83_epic82_phase1_native_slots.md). Keep fifth-ring refusal and test existing saves on copies.
 - [ ] [Steam achievements](plans/komp050_achievements.md). Check whether automatic ring commands affect eligibility before adding a plugin. No change to the generator priority or Fixed Vanilla.
@@ -94,7 +103,7 @@ See [engine phases](MASTER_PLAN.md#from-here-to-there--the-phased-path) for the 
 - [Developer remote](bugs/252_komp_remote_menu.md) · New boot 6b2942344a9f31f7 passed the live missing-widget and background dispatch check. [Protocol](testcases/tools/komp-scene/REMOTE.md#background-work-while-the-owner-plays). [Custom class names](bugs/253_komp_class_name.md) accepted Криник in Full RU.
 - [Delete Spells confirmation in English](bugs/251_komp_delete_spells_ru.md) · Full RU 0.4.1, observed on 21 December. Left Shift + left click in Magic opens the dialog.
 
-- [Actual damage scale](bugs/191_komp_damage_scale.md) · Full beta blocker. [Waterfront developer transfer](bugs/189_komp_waterfront_transfer.md) and [meadow after teleport](bugs/190_komp_meadow_return.md) are open with ordinary paths checked separately.
+- [Actual damage scale](bugs/191_komp_damage_scale.md) · on 22 December 17:47 the owner replaced the nine steps with one smooth slider as in the 2006 game. The formula, the reason of the failed trials and the two damage functions are at the top of the bug. [Waterfront developer transfer](bugs/189_komp_waterfront_transfer.md) and [meadow after teleport](bugs/190_komp_meadow_return.md) are open with ordinary paths checked separately.
 
 - [Creature generator](bugs/188_komp_creature_stats.md) · flat HP fixed in the finite build, per-instance SDK proof passed separately. The complete natural encounter path still blocks Full. [Failed developer-only modifier](bugs/192_komp_modifier_trial.md) excluded.
 
@@ -113,7 +122,7 @@ Consult the live task before starting any autonomous work. No loop is started by
 
 ## ❓ Awaiting human review (interviews / homework)
 
-- [Interview 055](interviews/interview_055_komp_visuals.md) · Chameleon decision recorded. Date fallback shown and pending.
+- [Interview 055](interviews/interview_055_komp_visuals.md) · closed on 22 December. The date question concerned 0.4.0 and is obsolete, the time readout is in [bug 181](bugs/181_komp_clock_widget.md).
 - Chameleon Q1 is recorded. Keep the [revised visual target](../OblivionRemastered/plans/104_after_review.md) separate from the [comparison](testcases/reports/2026-12-15_komp040_chameleon227.md).
 - See [older owner items](PROJECT_HISTORY.md#backlog-context-before-consolidation) for prior disk and cleanup decisions. KOMP test authorization does not cover a live Nexus account.
 - 🔴 **Do NOT run `Clear-Quarantine.ps1 -Stamp 2026-08-17_2335 -Execute`**: the quarantine holds the only

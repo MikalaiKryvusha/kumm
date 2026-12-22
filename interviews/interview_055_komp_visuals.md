@@ -1,7 +1,7 @@
 # KOMP 0.4.0. Вид героя и сведения над компасом
 
 > Created: 2026-12-15 05:17 +03:00
-> Status: **🟡 awaiting the owner's answers**
+> Status: **Closed on 22 December 2026. Q1 is answered, Q2 is obsolete and has no answer**
 
 ## QUESTIONS
 
@@ -10,7 +10,7 @@
 <!-- archaeology: node .kaif/tools/contour/review.mjs --search "Вид «Хамелеона» при сильных чарах" → 51 hits · read: interviews/interview_051_komp_invisibility_and_chameleon.md, interviews/interview_054_komp_040_scope.md, plans/79_komp_chameleon.md · prior: 054 Q1 and 15 December 01:44 require light cosmetics, readable gear, unchanged detection and no dot pattern. Which trial to play has not been chosen. -->
 <!-- Origin: Codex · 2026-12-15 05:17 +03:00 · опыт 79, проба в установленной Full RU. -->
 
-При 100% меч и лук почти исчезают. В [пробе с общим эффектом](../.work/komp112/chameleon79/index.html) видны клинок, тетива и складки одежды. Разводы слабее, но решётку сквозь ткань я не различил. Вариант с точками исключён. Силу скрытности для врагов сохраняем.
+При 100 % меч и лук почти исчезают. В [пробе с общим эффектом](../.work/komp112/chameleon79/index.html) видны клинок, тетива и складки одежды. Разводы слабее, но решётку сквозь ткань я не различил. Вариант с точками исключён. Силу скрытности для врагов сохраняем.
 
 **Адресат ответа:** [Выбор пробного варианта для игры](../plans/79_komp_chameleon.md).
 <!-- Рекомендация агента — A. -->
@@ -35,4 +35,4 @@
 - **B)** Дождаться правильной даты, времени и названия места. Для выпуска проверить и новую игру, и загрузку сохранения.
 - **C)** Предложу свой вариант.
 
-**Answer:**
+**Answer:** ответа нет, вопрос устарел. [AI] 22 декабря 2026, 17:46 Минск. Он касался выпуска 0.4.0, а эта версия уже опубликована. Время на экране Николай вновь попросил 21 декабря в 18:22, работа идёт по [багу 181](../bugs/181_komp_clock_widget.md). [/AI]
