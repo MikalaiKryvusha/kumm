@@ -43,7 +43,7 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 
 | # | Case → expected | Technique | Status |
 |---|---|---|---|
-| C0 | Smoke: one shot in the body, one in the head, not hidden → the head takes twice the health, the crosshair turns red | use case | **fail on build 1**, Nikolai's own head shots included, [run c1](reports/2026-12-22_komp_combat_c1.md). Build 2 recognises heads itself, not run yet |
+| C0 | Smoke: one shot in the body, one in the head, not hidden → the head takes twice the health, the crosshair turns red | use case | **fail on build 1**, Nikolai's own head shots included, [run c1](reports/2026-12-22_komp_combat_c1.md). **fail on build 2**, exactly double when it works, but on 5 of 23 arrows the damage came a frame before the bone, [run c2](reports/2026-12-22_komp_combat_c2.md) |
 | C1 | Mirror: every detection call of the run → zero differences from the game with the game's numbers | comparison | pass, 27 039 calls, 0 different, [run c1](reports/2026-12-22_komp_combat_c1.md) |
 | C2 | Body and head from hiding → 1 : 2, the message names the game's multiplier | pair | [NOT-TESTED] |
 | C3 | Shot from hiding, sword in the hand before the impact → the bow's multiplier stays | state | [NOT-TESTED] |
@@ -56,9 +56,9 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 | C10 | Heavy boots and bare feet, light and dark, behind a wall → the level moves the way the page of Better Sneak says | pair | [NOT-TESTED] |
 | C11 | Save, load, death, second load → C0 and C1 hold | state | [NOT-TESTED] |
 | C12 | English and Russian text of the hidden spell's message | localisation | [NOT-TESTED] |
-| C14 | Arrows in the head stay visible in it, on a living and on a dead target, with and without a helmet → like the body | pair | [NOT-TESTED] |
+| C14 | Arrows in the head stay visible in it, on a living and on a dead target, with and without a helmet → like the body | pair | partial, arrows in neck and shoulder stay, a head not photographed yet, [run c2](reports/2026-12-22_komp_combat_c2.md) |
 | C16 neighbour | An arrow in the body → stays, disappears and gets into the inventory as with the module off | pair | [NOT-TESTED] |
-| C15 | Search the body of the target after 20 head hits and 20 body hits → the arrows are there by the game's own share, the same with the module off | pair | [NOT-TESTED] |
+| C15 | Search the body of the target after 20 head hits and 20 body hits → the arrows are there by the game's own share, the same with the module off | pair | partial, 13 arrows after 15 hits, no control yet, [run c2](reports/2026-12-22_komp_combat_c2.md) |
 | C13 | Cost of the handlers over 10 minutes of play, frame time A-B-A on one path | measurement | [NOT-TESTED] |
 
 Neighbours: poisoned arrow, enchanted bow, wear of the bow, Marksman paralysis of the Expert, Kill Slow Motion on a headshot, experience for Marksman and Destruction.

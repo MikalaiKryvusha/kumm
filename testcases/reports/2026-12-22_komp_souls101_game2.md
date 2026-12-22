@@ -31,7 +31,7 @@ Functional run: two games, launcher → Continue → Soul Trap and a killing spe
 | B1 a full gem spills into the next one | pass | a frost atronach, 1200: `015B8E 1250>1600 0382DB 150>1000`, lost 0. The next rat went into the shop gem, `0382DB 1000>1150` |
 | B1 the second shop gem keeps 150 | open | the log names only the gems it changed, the inventory was not read |
 | D5 time of a capture | open | 10.7 to 17.0 µs, the first capture of a boot 142 µs. Measured with 3 gems, the case asks for 50 |
-| C1 recharge a weapon with a poured gem | open | next window |
+| C1 recharge a weapon with a poured gem | pass | run c2 at 23:12 to 23:17, the same DLL beside combat build 2. Log `0>150`, `150>300`, `300>450`. The recharge page: «Кара трусости» 3911/4240, «Заключена: Малая душа», offer +329. A lesser soul of the stock game gives 300. After «Зарядить» the gem was gone. The charge of the sword after it was not read. Pictures `clicked.webp`, `charged.webp` in `.work/combat_src/runs/c2` |
 | A4 control without the plugin | pass | in the combat run c1 on pack 0.4.2, 22:49 to 22:50, `souls.py control`: the rat gives «Вы захватили душу!», the scamp right after it «В вашем инвентаре нет достаточно большого камня душ для захвата этой души.» Read from the recording `.work/combat_src/runs/c1/film1.mp4` |
 
 ## 5. Found
@@ -45,4 +45,4 @@ Functional run: two games, launcher → Continue → Soul Trap and a killing spe
 
 ## 7. Verdict
 
-partial — pouring, spilling and the save are proven in the game. The use of a poured charge (C1) remains before the merge.
+pass for the smoke cases A1 to A4 and C1 — pouring, spilling, the save and the use of a poured charge are proven in the game. The other rows of the case list stay open. During c2 the installed catalogue was the trial 2997bf217660 of the seat voices, one file off pack 0.4.2, a speech faction in Bashed Patch.

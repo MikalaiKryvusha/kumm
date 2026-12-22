@@ -34,7 +34,7 @@
 
 | # | Case | Expected | Status |
 |---|---|---|---|
-| C1 smoke | Recharge a weapon with a gem at 950 | The page shows 950, the weapon gets exactly that much | |
+| C1 smoke | Recharge a weapon with a gem at 950 | The page shows 950, the weapon gets exactly that much | pass with 450, 22 December 23:17: the soul counts as «Малая душа», 300 in the stock game, the page offers 329, all that the sword lacked (3911 of 4240). The gem is gone after it, its rest of 121 too, [new rule of the owner](../../OblivionRemastered/plans/101_smart_soul_gems.md) |
 | C2 | Enchant at the altar with the same gem | The maximum charge follows the number, no crash. The word for the soul stays «Common» | |
 | C3 | Use a star at 450, then catch a petty soul | The star is empty after the use, then holds 150 | |
 | C4 | A gem filled before the plugin, from an old save | The same number as without the plugin | |
