@@ -64,3 +64,13 @@ Tools in testcases/tools, used on 22 December for 0.4.2, [report](../../reports/
 4. `komp_live.py` gives cases their helpers: `ready()` refuses a dead hero and a frozen world (IsGamePaused stays false under quest windows, VFreezeInMenuSubsystem tells the truth), `probe`, `lua`, `record`, `still`, `measure`.
 
 Wrap every engine function that was not used before in pcall. A missing one raises an action-error, which blocks the channel until the game exits.
+
+Learned in the English runs of 22 December, [report](../../reports/2026-12-22_komp042_game_en.md):
+
+- **English text.** Copy Save_Settings.sav, change `culture=` from `ru` to `en`, give the copy to `komp_run.ps1 -Overlay`. The owner's file comes back after the exit.
+- **An effect on another character.** `komp_watch_effects.py <run folder> 0005D2BC 1 45` places an ancient ghost, it casts invisibility on itself in the fight. `komp_casters.py` lists every spell with Invisibility or Chameleon and who owns it. `player.cast <target spell> <ref>` gave no effect on a citizen.
+- **A comparison before and after needs one point.** `cow` puts the hero somewhere else each time, up to 4000 units apart. `coc BrumaExterior` repeats within 80. The remote refuses commands for 45 s after a travel.
+- **`tgm` is a toggle.** A second script that sends it again makes the hero mortal, and he died in the middle of a case.
+- **A save counts as «after a restart» only by its time.** The game reuses the autosave numbers, so compare the time of the file with the start of the process.
+- **The first look of a placed creature is wrong for about 1.5 s,** it still fades in (DitherScale is not 0).
+
