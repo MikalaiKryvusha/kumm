@@ -1,7 +1,7 @@
 # Test cases — trapped souls top up partly filled gems
 
 **Created:** 2026-12-22 18:47 +03:00 Minsk · **Under test:** KrinikOblivionSmartSoulGems 0.2.0, branch `feature/soul-gems` of both Oblivion repositories
-**Test basis:** [plan 101](../../OblivionRemastered/plans/101_smart_soul_gems.md), the owner's words of 13 December: pour until the gem is full, the rest goes into another gem of the inventory · design in `researches/NEW_soul_gems.md` of the branch
+**Test basis:** [plan 101](../../OblivionRemastered/plans/101_smart_soul_gems.md), the owner's words of 13 December: pour until the gem is full, the rest goes into another gem of the inventory · design in `researches/200_soul_gems.md` of the branch
 **Offline part:** [komp_souls101.py](tools/komp_souls101.py) on the game's own code, broken versions in [komp_souls101_mutants.py](tools/komp_souls101_mutants.py). It proves the choice of gems, the numbers the four menu places read and the refusal of altered code. It cannot prove anything below.
 
 **Stand.** Guarded run under the machine lock as kumm-souls, saves and settings restored by hash. A disposable hero from a copy of a save. Souls are caught for real: Soul Trap on creatures of a known size, not written by the remote. Take rats 00025314 for a petty soul, sheep only faint ([OWNER] 22 December 2026 21:05 «Спамь себе смертных крых и на них тестуруй»). Gems come from the console: petty 00023D67, lesser 00023D69, common 00015B8B, greater 00015B8C, grand 00015B8E, black 00000192, Azura's Star 00000193. Numbers below are the game's own charge, 150 · 300 · 800 · 1200 · 1600 for the five sizes (until 22 December 20:50 the cases counted in enchantment limits, [why that was wrong](../../OblivionRemastered/plans/101_smart_soul_gems.md)).
