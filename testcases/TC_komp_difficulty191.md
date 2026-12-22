@@ -15,7 +15,12 @@ The game's own function 0x65A7DF0 runs in an emulator on the tables written by t
 - [x] Healing and damage between others stay as they are. Values outside the scale and no number stay inside it.
 - [x] A changed byte in the damage code: the mod refuses and the game keeps its own difficulty.
 
+- [x] The menu half: `lua tools/pack050/test_difficulty_menu.lua github/mods/KrinikOblivionDifficulty` in the branch. 41 stops there and back through the four digits the game keeps, the damage of the native half at every stop, Reset with the stock default 2, a row built twice, other sliders untouched. Six broken versions caught.
+- [x] The table: `tools/pack050/difficulty_menu.py <game> <out>` builds both languages, reads the mounted archive back and compares the six neighbour rows.
+
 ## In the game
+
+**Put in for a run, nothing of it is installed now:** the DLL of `github/mods/KrinikOblivionDifficulty/build.py` into `MSPR/mods`, the folder `KrinikOblivionDifficulty` with `Scripts/main.lua` and an empty `enabled.txt` into `ue4ss/Mods`, the three files of `_work/menu/ru` into `Content/Paks/~mods`. Look first at the row itself: name, number, both ends, arrow keys, Reset.
 
 One target that stands still, the same spell and the same dagger, health read before and after. A named test save.
 
