@@ -32,9 +32,19 @@ The rebuilt animations were checked by size, by header and by reading the contai
 - **Check.** `python -B -X utf8 .work/voice_lipsync/tools/lips_check.py <container.utoc>` reads every file as the engine does: tracks, names, curve heads without a gap, rising times, length of the stream, the bytes behind it. The broken container: 211 refused, 0003333d_1 among them. The repaired one: 345 of 345. The game's own files pass the same reader up to their other curve codecs, the bytes behind the curves are equal in all 24 that were compared.
 - **Not proven.** The author's check sum still does not match, our curves are all cubic and the game mixes three codecs. No run in the game yet. The reader is ours, the engine is the judge.
 
+## The mouth closes before the line ends · 22 December 2026, 23:48
+
+[OWNER] 23:48 Minsk, to the coordinator, playing run `king_fix1` with the repaired lips · «Не у всех фраз губы шевелятся. То есть, у начала фразы правильно, а потом герой рот закрывает, хотя реплика еще звучит дальше.»
+
+- **The crash is gone in this run.** At 23:45:45 he left the editor into the cell, the game was alive minutes later. In `king_owner1` it had ended two seconds after that point.
+- **Measured,** `.work/ssr_marks/lengths.py`: in 295 of 345 files the last key lies more than 0.1 s behind the end of the sequence, median 1.43 s. The movement for the whole Russian line is in the file, the length of the sequence is still the English one, so the engine stops early.
+- The start of our files equals the game's except for three numbers, the length is not among them. It stands as f32 behind the u32 30 of the frame rate, 13.33 in 0003333d_1. In 35 files that mark does not find it.
+- **Hypothesis:** the author changes the length, and that is why his check sum never matched.
+
 ## Next steps
 
-- [ ] **Next: one own run through the prison cell** with `lips_fixed` and the voices pak in `~mods`, Valen Dreth speaks all his lines, no crash, the mouth moves. Then Nikolai. Do not wait for the check sum with it.
+- [ ] **Next: the length of the sequence** goes to the last key, with the number of frames and keys if they stand beside it. `lips_check.py` gets the condition, it has to refuse 295 files of the present pack first. Then compare the check sum of the author.
+- [ ] An own run through the cell to the end of the scene, then Nikolai.
 - [ ] Open a rebuilt animation offline with a reader that parses AnimSequence (UAssetAPI or CUE4Parse) next to the game's own. The red case is 0003333d_1, a file with 782 names. The first generic faces have about 200.
 - [ ] The way proposed by the seat SSR, who read the third record independently and named the same file: turn every lip asset back with `retoc to-legacy` and open it with UAssetGUI. All 345, not one: a neighbour can spoil memory without a message.
 - [x] Suspects, the first one was it: the place where `ofp.py` writes the raw size (`place_raw`), the closing block of 12 bytes instead of 8 in some files, curves that are not cubic.
