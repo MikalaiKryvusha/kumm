@@ -75,7 +75,11 @@ Update your row when you take a work, start to wait, become free and close the c
 - Nobody runs `switch`, `checkout`, `stash`, `reset` or `clean` in the shared folders KUMM, OblivionRemastered and OblivionRemastered/github. Uncommitted work of others lies there.
 - KUMM itself stays on `main` in one folder. Commit your own files by name, never `-A`. In STATUS.md, EXPERIENCE.md, HOUSE_RULES.md, the maps and the engine notebook change only your lines and commit them soon.
 - Push your own branch yourself. Into `0.5.0` merges the coordinator, after the report of a game run. Into `0.4.2` merges only its release session.
-- **Every seat judges its own work, then it is merged.** [OWNER] 22 December 2026 18:46 Minsk · «Каждый судит свое» · «Потом мержится». Before the merge the seat runs its tests, walks its cases in the game and goes through its own claims with `/fable-judge`: what was run, what was seen, what stays open. The report says so. A branch does not wait for the others.
+- **From a branch to the common result, four steps.** [OWNER] 22 December 2026 18:46 Minsk · «Каждый судит свое» · «Потом мержится» · «Потом тот, кто мержил судит апстим ветку, корректно ли сменилось» · «И кто-то один главный потом тестирует всё вместе».
+  1. **The seat judges its own work.** Its tests, its cases in the game, its own claims through `/fable-judge`: what was run, what was seen, what stays open.
+  2. **The branch is merged**, one at a time. A branch does not wait for the others.
+  3. **Who merged judges the upstream branch.** Everything of the feature arrived, nothing of the others was lost or reverted, the build and the tests of the whole branch pass. A conflict is settled together with the seat that owns the lines.
+  4. **One chief tests everything together** in the game: the features side by side, their neighbours, both languages, frame cost. For 0.4.2 this is the release session, for 0.5.0 the coordinator. A fault goes back to its seat and starts again at step 1.
 - The one independent reviewer of a release batch ([house rule 31](HOUSE_RULES.md)) stays, for 0.4.2 Nikolai ordered a strict review himself.
 - After the merge the folder and the branch are removed by the seat that made them ([house rule 54](HOUSE_RULES.md)).
 
