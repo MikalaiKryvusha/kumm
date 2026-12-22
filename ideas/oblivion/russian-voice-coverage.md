@@ -68,7 +68,7 @@ The eleven `.bsa` files replace files of the game, the rest is added. Our own vo
 
 **All five archives are here** since 22 December 23:05, sizes and sha256 are the author's.
 
-**What his voices give, counted over all twenty of his voice paks:** of our 43 629 English lines he speaks 43 271, 358 stay English in both. That covers 34 919 `altvoice` and 8 234 `beggar` lines. 1 465 lines have a Russian sound with us and none with him: 833 sounds, talk of the towns, shouts in a fight, the announcer of the Arena, Martin in mq03. They stay in, in a pak of their own, their mouths move as in the English version. His old archives hold the English length for 250 of them, `archives.py` repairs it. The prison scene is complete but for 13 short calls.
+**What his voices give, counted over all twenty of his voice paks:** of our 43 629 English lines he speaks 43 271, 358 stay English in both. That covers 34 919 `altvoice` and 8 234 `beggar` lines. 1 465 lines have a Russian sound with us and none with him: 833 sounds. 524 of the lines have a name the game uses today, mostly shouts in a fight and words of the Daedra, 128 are names of 2006 whose line of today he speaks, the rest have no face in any voice. They stay in, 32 MB in a pak of their own. His old archives hold another length for 250 of them, `archives.py` repairs it. The prison scene is complete but for 13 short calls.
 
 **Rank of the paks, from the way the engine orders them, not seen in the game yet:** our present voices lie in `Paks/OblivionRemastered-Windows_P.pak`, a name that ranks above every `_P.pak` in `~mods`. His paks beside ours would not be heard. Ours have to go, or his need a patch number in the name, `_1_P.pak`.
 
