@@ -78,6 +78,8 @@ Update your row when you take a work, start to wait, become free and close the c
 - One independent reviewer looks at the finished batch once ([house rule 31](HOUSE_RULES.md)), not at every branch.
 - After the merge the folder and the branch are removed by the seat that made them ([house rule 54](HOUSE_RULES.md)).
 
+- Every session answers for its own files. [OWNER] 22 December 2026 18:46 Minsk · «Каждый судит свое». Do not test, waive or mark as checked the code of another session. The guard test-after-code learns the same, session 376fc5 changes it.
+
 ## 6. Document numbering in team mode
 
 Look up the largest used number right before writing, in the file and in the open branches, and take the next one. Inside a feature branch a new plan or research gets `NEW_<slug>`, the coordinator gives the number at the merge. EXP numbers and bugs live in KUMM, where everybody sees the same files.

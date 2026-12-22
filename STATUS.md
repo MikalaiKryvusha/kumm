@@ -16,7 +16,7 @@ The coordinator's chat is at 80 % of its window. Whoever takes over runs `node t
 - [ ] **Water reflections:** the picture first, top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md). Nikolai was asked on 22 December 18:42 whether to film the trail of the bow before 0.4.2 is out.
 - [ ] Nikolai was asked whether our combat module replaces the three approved mods.
 - KrinikOblivionSlowMotion has no source in `0.5.0`, only in 0.4.x and main. Bring it over at the next merge.
-- The stop hook test-after-code shows files of all sessions to everybody (EXP-0729). Changing the hook was offered to Nikolai, no answer yet.
+- [ ] The stop hook test-after-code shows files of all sessions to everybody (EXP-0729). [OWNER] 22 December 18:46 «Каждый судит свое». Session 376fc5 makes the list separate for every session.
 
 ## 22 December 2026 · handover · build pack 0.4.2
 
