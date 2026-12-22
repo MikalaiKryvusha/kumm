@@ -41,10 +41,19 @@ The rebuilt animations were checked by size, by header and by reading the contai
 - The start of our files equals the game's except for three numbers, the length is not among them. It stands as f32 behind the u32 30 of the frame rate, 13.33 in 0003333d_1. In 35 files that mark does not find it.
 - **Cause, measured by the coordinator on 22 December 23:52.** Our own reading of the format was wrong. The u32 behind the seconds of an `.ofp` entry is the length of the RUSSIAN sound in milliseconds: 11925 in 0003333d_1, and the sound of that line lasts 11.93 s. We had taken it for the size of the raw data and written it over that field. The seconds in front of it are the length of the ENGLISH animation, and we wrote them back unchanged. [OWNER] 23:48 «Что-то словно ограничивает длительность анимации», 23:49 «Может оригинальные англискикие таймфреймы?» He was right.
 - **Numbers over 496 rows of voice and line,** `.work/lip_len/lengths.py`, ten per cent steps: the mouth keys end 0.02 to 0.05 s before the Russian sound in every line. The length of the sequence was 2.8 s too short to 0.55 s too long.
-- **The old voice archive is not the limit,** checked because Nikolai asked at 23:48 whether something conflicts: its mp3 files are 0.07 to 0.09 s longer than the Russian sound in all 340 lines that have one.
+- **The old voice archive is not the limit IN THE PRISON,** see the next section for the lines where it is. Checked because Nikolai asked at 23:48 whether something conflicts: its mp3 files are 0.07 to 0.09 s longer than the Russian sound in all 340 lines that have one.
 - **Repair.** `ofp.py`: the length is the Russian sound, rounded up to a frame. The upper face comes from the English animation and is stretched to the new length, the slopes of its keys become flatter by the same quotient. The size of the raw data stays the game's. A mouth key behind the end of the sequence stops the build. `lips_check.py` got `ends`, `scene_lips.py` calls it for every file.
 - **Result without the game,** `.work/voice_lipsync/lips_ru`: 345 of 345 readable, the length 0.00 to 0.03 s behind the end of the sound. The same measurement on the container of before shows the defect.
 - The author's check sum still does not match in 288 variants of the arithmetic, `.work/lip_len/match.py`. Our curves are all cubic, the game mixes three codecs, so equal bytes are not to be expected.
+
+## The line itself is cut: the old voice archive holds its length · 23 December 2026, 00:23
+
+[OWNER] 00:23 Minsk, in the talk with Ilav Dralgoner, run `ilav2` · «обрезаются фразы на конце, по длительности английских реплик» · 00:24 «можно это починить?»
+
+- **Measured,** `.work/lip_len/deluxe.py`: in the game's own `AltarDeluxe.bsa` all 51 lines of his two quests are shorter than the Russian sound, by 0.55 to 6.29 s. In the author's archive of the same name the lengths are the Russian ones, 0.06 s longer at most, one general line is 0.47 s shorter.
+- **So the core takes the length of a line from the mp3 in the old archive,** [AI] by the match of his words with the numbers. In the prison nothing was cut because the archives of SynthVoiceRu, already Russian, were installed there.
+- **Repair:** all eleven archives of `OBVR_RU_Voices_Legacy` belong to the voice pack, sound and lips alone are not enough. Tried in run `ilav3` with his `AltarDeluxe.bsa`, the original renamed beside it, `.work/lip_len/swap.py`.
+- His other topics (the attack on the chapel of Anvil and the like) were English: they belong to Knights, whose files were not in the trial.
 
 ## Next steps
 
