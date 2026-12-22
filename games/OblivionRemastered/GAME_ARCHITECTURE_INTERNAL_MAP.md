@@ -8,6 +8,8 @@
 
 21 December 2026 · Steam 1.512.105.0. [Graphics cap trace](../../bugs/259_komp_fps_slider.md). The settings slider passes min, max, step and startup into VAltarNavigableSlider.InitializeSlider. UpdateValue writes the displayed number back to SettingData. HandleOnValueChanged affects the painted handle. The enclosing SliderWidget sends a float to VModernSettingWidget.ApplyNewValue. Full maps the last stop to zero at this boundary. See [cases](../../testcases/TC_komp_fps259.md).
 
+22 December 2026 · Steam 1.512.105.0, read from the blueprints, order at run time not observed. **A quality level and the sliders of its variables.** A click on a level goes StepsBox.SelectSteps → OnStepSelected → StepsWidget.OnStepChanged → VModernSettingWidget.ApplyNewValue(value, needs a revert question, false). Every row is a VModernSettingWidget with native ApplyNewValue, SetCurrentWidgetValue, GetCurrentWidgetValue, UpdateStepCommand, RevertSettingToLastChange and the events OnSettingChanged, OnRefreshWidgetRequested(value), OnConsoleVariableChanged. In a slider row the last two only draw: SetValue(value) or SetValue(stored value). Observed in run o1: the level changes the engine variable and leaves the stored number of the slider, which returns at the next visit. While a row is built it selects the stored level before it binds its handler. [Bug 257](../../bugs/257_komp_slider_after_preset.md).
+
 > **Created:** 2026-12-07
 > **Parent:** KUMM game dossier; paired with GAME_STRUCTURE_EXTERNAL_MAP.md
 > **Status:** Loader and data contracts are documented from vendor guides; the game's internal classes are not decompiled.

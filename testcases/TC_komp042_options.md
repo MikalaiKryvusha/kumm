@@ -13,7 +13,7 @@ The sliders, the settings files and the poison DLL are byte for byte those of th
 |---|---|---|---|---|
 | S1 smoke | Load a save, read the engine values without opening Graphics | `r.SkylightIntensityMultiplier` 0.5 · `r.Color.Mid` 0.5 · `r.EyeAdaptation.LensAttenuation` 0.77 · `r.LightMaxDrawDistanceScale` 3 | must | must |
 | S2 | The same on settings files without any saved value of the new sliders, as after an update from 0.4.1 | as S1, the picture as bright as in 0.4.1 | must | — |
-| S3 | UE4SS log | One start line of KrinikOblivionGraphics build 5, no line of the three removed mods, no errors | must | must |
+| S3 | UE4SS log | One start line of KrinikOblivionGraphics, build as in the candidate, no line of the three removed mods, no errors | must | must |
 | S4 | Frame rate before and after a visit to Graphics without a change | no more apart than three repeated samples (acceptance 3 of the epic) | must | — |
 
 ## Sliders
@@ -27,6 +27,10 @@ The sliders, the settings files and the poison DLL are byte for byte those of th
 | G5 | Frame limit: 30, 200, ∞ | `t.MaxFPS` 30, 200, 0. The sign ∞ is visible | — | must |
 | G6 | A saved limit of 240 from 0.4.1, then open Graphics and leave | 240 stays in force until the player moves the slider | must | — |
 | G7 | Quality preset of a group after a change of its slider (Foliage, then grass density) | No wrong label: the slider shows the value that is in force | must | — |
+| G10 | After G7: Apply, leave, open Graphics again, restart the game | The values of the level are still there in the engine and on the sliders, [bug 257](../bugs/257_komp_slider_after_preset.md) | must | — |
+| G11 | Own numbers for grass 1.15 and Nanite 0.8, Apply, leave, open Graphics twice without a change | 1.15 and 0.8 stay in the engine, on the sliders and in the settings file | must | — |
+| G12 | Own grass 1.15, then Foliage one level down, then Cancel | The level, 1.15 and the engine value from before return | must | — |
+| G13 | The overall preset to Low, then to Ultra; shadows one level down | Sliders follow within the page. Shrubs 0.1 and Nanite 1.5 on Low. Light distance stays 3 | must | — |
 | G8 neighbour | Field of view, both sliders | Range 60 to 140, a value saved with Better FoV stays | must | must |
 | G9 neighbour | Imperial City at night | The added street lights burn, as in 0.4.1 | must | — |
 

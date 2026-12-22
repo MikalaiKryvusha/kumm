@@ -1,0 +1,157 @@
+-- Replay of bug 257 away from the game: komp_level257.lua <KrinikOblivionGraphics/Scripts/main.lua> [broken]
+-- A quality level changes the engine, the sliders of its group have to follow. The model below keeps three values for
+-- each slider: engine, saved, shown. Levels come from the game's Scalability files (inventory of 21 December).
+-- With "broken" a copy of the script with one part removed is loaded each time, every copy has to fail.
+-- GAP: how the real GetCurrentWidgetValue, the revert of Cancel and the frame of the console variable behave is
+-- modelled, only a run in the game proves it (cases G7 and G10 to G13 of TC_komp042_options).
+local path,broken=arg[1],arg[2]=="broken"
+local source=assert(io.open(path,"rb")):read("a"):gsub("\r\n","\n")
+local GROUPS={
+    FoliageQuality={["foliage.DensityScale"]={0,.4,.8,1},["grass.DensityScale"]={.4,.4,.8,1}},
+    EffectsQuality={["r.Nanite.MaxPixelsPerEdge"]={2,1.5,1.5,1}},
+    ShadowQuality={["r.Shadow.DistanceScale"]={.6,.7,.85,1},["r.LightMaxDrawDistanceScale"]={.9,.95,1,1},
+        ["r.Shadow.Virtual.SMRT.RayCountDirectional"]={4,4,4,16}},
+}
+local RANGES={["foliage.DensityScale"]={.1,1,.05},["grass.DensityScale"]={.2,2,.05},["r.Nanite.MaxPixelsPerEdge"]={.5,1.5,.05},
+    ["r.Shadow.DistanceScale"]={.4,1.5,.05},["r.LightMaxDrawDistanceScale"]={.5,5,.1},
+    ["r.Shadow.Virtual.SMRT.RayCountDirectional"]={0,16,1},["r.Color.Mid"]={.4,.6,.01},
+    ["Altar.GraphicsOptions.FrameRateLimit"]={0,200,5}}
+local function float(x) return (string.unpack("<f",string.pack("<f",x))) end
+local function near(a,b) return math.abs(a-b)<.001 end
+
+local function run(code)
+    local engine,saved,rows,level,later,applied,errors={},{},{},{},{},0,{}
+    local hook
+    local function named(name) return function() return {GetFName=function() return {ToString=function() return name end} end} end end
+    local function yes() return true end
+    local env=setmetatable({
+        RegisterHook=function(p,pre) if p:find(":ApplyNewValue",1,true) then hook=pre end end,
+        NotifyOnNewObject=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
+        ExecuteInGameThreadAfterFrames=function(_,f) later[#later+1]=f end,
+        print=function(s) errors[#errors+1]=s end,
+        FindAllOf=function(c) if c=="WBP_Modern_Settings_SliderWidget_C" then return rows end end,
+        StaticFindObject=function() return {IsValid=yes,GetAddress=function() return 1 end,
+            GetConsoleVariableFloatValue=function(_,n) return engine[n] end} end,
+    },{__index=_G})
+    assert(load(code,"main.lua","t",env))()
+    -- The native call: the hook sees the value first, then the engine and the saved setting take it.
+    local function native(w,x,store)
+        local v=float(x)
+        hook({get=function() return w end},{get=function() return v end,set=function(_,n) v=n end})
+        store(v)
+    end
+    local byName={}
+    for name,r in pairs(RANGES) do
+        local s={IsValid=yes,GetClass=named("WBP_Modern_Settings_Slider_C"),SettingData={Value=0,
+            CVAR={ToString=function() return name end},ScrollbarValueProperties={MinValue=float(r[1]),MaxValue=r[2],StepSize=float(r[3])}}}
+        s.EditableText={IsValid=yes,UpdateTextNumber=function(_,n) s.text=math.floor(n*100)/100 end,
+            GetEditableText=function() return {IsValid=function() return false end,SetText=function() end} end}
+        function s:SetValue(x) self.SettingData.Value=float(x) end
+        local w={IsValid=yes,Slider=s,GetClass=named("WBP_Modern_Settings_SliderWidget_C")}
+        function w:ApplyNewValue(x,popup,other)
+            assert(popup==false and other==false)
+            applied=applied+1
+            native(self,x,function(v) engine[name],saved[name]=v,v end)
+        end
+        rows[#rows+1],byName[name]=w,w
+    end
+    local function own(name,x) -- the player drags a slider
+        engine[name],saved[name]=float(x),float(x); byName[name].Slider:SetValue(x)
+    end
+    local function step(class,values) -- a click on a level, values: group -> index 0 to 3
+        for group,i in pairs(values) do
+            local w={GetClass=named(class),GetCurrentWidgetValue=function() return level[group] end}
+            native(w,i,function(v)
+                level[group]=v
+                for name,l in pairs(GROUPS[group]) do engine[name]=float(l[i+1]) end
+            end)
+        end
+    end
+    local function frames()
+        local passes=#later
+        local list=later; later={}
+        for _,f in ipairs(list) do f() end
+        return passes
+    end
+    local function equal(name,x)
+        assert(near(engine[name],x),name.." engine "..engine[name].." expected "..x)
+        assert(near(saved[name],x),name.." saved "..saved[name].." expected "..x)
+        assert(near(byName[name].Slider.SettingData.Value,x),name.." shown "..byName[name].Slider.SettingData.Value)
+    end
+    local STEPS,PRESETS="WBP_Modern_Settings_StepsWidget_C","WBP_Modern_Settings_PresetsWidget_C"
+    for group in pairs(GROUPS) do level[group]=2 end
+    for name,x in pairs({["foliage.DensityScale"]=.8,["r.Nanite.MaxPixelsPerEdge"]=1.5,["r.Shadow.DistanceScale"]=1,
+        ["r.LightMaxDrawDistanceScale"]=3,["r.Shadow.Virtual.SMRT.RayCountDirectional"]=16,["r.Color.Mid"]=.5,
+        ["Altar.GraphicsOptions.FrameRateLimit"]=205}) do own(name,x) end
+    engine["Altar.GraphicsOptions.FrameRateLimit"]=0
+
+    -- The repro of the bug: own grass 1.15, then Medium, High, Ultra, High.
+    own("grass.DensityScale",1.15)
+    for _,want in ipairs({{1,.4},{2,.8},{3,1},{2,.8}}) do
+        step(STEPS,{FoliageQuality=want[1]})
+        frames()
+        equal("grass.DensityScale",want[2]); equal("foliage.DensityScale",want[2])
+        assert(near(byName["grass.DensityScale"].Slider.text,want[2]))
+    end
+    -- A number chosen after the level stays.
+    own("grass.DensityScale",1.15); equal("grass.DensityScale",1.15)
+    -- The same level applied again is not a choice: the player's number survives in the engine and in the file.
+    local before=applied
+    native({GetClass=named(STEPS),GetCurrentWidgetValue=function() return 2 end},2,function() end)
+    assert(frames()==0 and applied==before)
+    equal("grass.DensityScale",1.15)
+    -- Levels outside the track.
+    step(STEPS,{FoliageQuality=0,EffectsQuality=0})
+    assert(frames()==1,"one pass serves several groups")
+    equal("foliage.DensityScale",.1); equal("r.Nanite.MaxPixelsPerEdge",1.5); equal("grass.DensityScale",.4)
+    -- The distance of lights belongs to the pack.
+    step(STEPS,{ShadowQuality=3}); frames()
+    equal("r.LightMaxDrawDistanceScale",3); equal("r.Shadow.DistanceScale",1)
+    step(STEPS,{ShadowQuality=1}); frames()
+    equal("r.LightMaxDrawDistanceScale",3); equal("r.Shadow.DistanceScale",.7); equal("r.Shadow.Virtual.SMRT.RayCountDirectional",4)
+    -- A preset, all groups in one pass.
+    step(PRESETS,{ShadowQuality=2,FoliageQuality=3,EffectsQuality=3})
+    assert(frames()==1)
+    equal("foliage.DensityScale",1); equal("r.Nanite.MaxPixelsPerEdge",1); equal("r.Shadow.DistanceScale",.85)
+    -- Neighbours: a variable outside the groups, the frame limit and its extra stop.
+    equal("r.Color.Mid",.5)
+    assert(engine["Altar.GraphicsOptions.FrameRateLimit"]==0 and byName["Altar.GraphicsOptions.FrameRateLimit"].Slider.SettingData.Value==205)
+    -- A second pass finds nothing to do, and a widget that is gone does not stop the others.
+    before=applied
+    step(STEPS,{EffectsQuality=2}); step(STEPS,{EffectsQuality=3}); frames()
+    assert(applied==before,"no call without a difference")
+    table.insert(rows,1,{IsValid=function() return false end})
+    step(STEPS,{FoliageQuality=1}); frames()
+    equal("grass.DensityScale",.4)
+    assert(#errors==0,errors[1])
+end
+
+if not broken then
+    run(source)
+    print("PASS: repro, same level, three groups out of range or owned by the pack, preset, neighbours, repeat")
+    return
+end
+local function without(a,b)
+    local i,j=source:find(a,1,true)
+    assert(i and not source:find(a,j+1,true),"anchor: "..a)
+    return source:sub(1,i-1)..b..source:sub(j+1)
+end
+local MUTANTS={
+    {"no follow at all"," levelChanged(w,v) end"," end"},
+    {"the same level counts as a choice","following or math.abs(w:GetCurrentWidgetValue()-v:get())<0.5","following"},
+    {"no clamp","math.max(bounds.MinValue,math.min(n,bounds.MaxValue))","n"},
+    {"lights follow the level","name==lights and shown or ",""},
+    {"nothing saved","row:ApplyNewValue(x,false,false)",""},
+    {"slider not moved","                s:SetValue(x)\n",""},
+    {"label not drawn","                label(s,x,name)\n",""},
+    {"no presets",' and class~="WBP_Modern_Settings_PresetsWidget_C"'," "},
+    {"one pass per group","    following=true\n",""},
+    {"frame limit included","if bounds and name~=limit then","if bounds then"},
+    {"only the first time","        following=false\n",""},
+}
+for _,m in ipairs(MUTANTS) do
+    local ok,err=pcall(run,without(m[2],m[3]))
+    assert(not ok,"not caught: "..m[1])
+    print("caught: "..m[1].." · "..tostring(err):sub(1,90))
+end
+print("PASS: "..#MUTANTS.." broken versions caught")
