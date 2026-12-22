@@ -74,3 +74,7 @@ Learned in the English runs of 22 December, [report](../../reports/2026-12-22_ko
 - **A save counts as «after a restart» only by its time.** The game reuses the autosave numbers, so compare the time of the file with the start of the process.
 - **The first look of a placed creature is wrong for about 1.5 s,** it still fades in (DitherScale is not 0).
 
+### Cost of the effect repair
+
+`lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.
+
