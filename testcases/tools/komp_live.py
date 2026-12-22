@@ -42,6 +42,7 @@ class Live:
         print(time.strftime("%H:%M:%S"), *text, flush=True)
 
     def _with(self, extra, action, arg):
+        scene.channel.wait(20)  # one long frame of the game is no reason to stop, nothing has been sent yet
         text = self.original.decode("utf-8")
         at = text.rindex("return actions")
         ACTIONS.write_bytes((text[:at] + extra + "\n" + text[at:]).encode("utf-8"))

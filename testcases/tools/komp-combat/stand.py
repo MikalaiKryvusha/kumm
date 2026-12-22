@@ -1,6 +1,6 @@
 """Put KrinikOblivionCombat and its probe into the installed game for one run, and take them out again.
 
-stand.py build <SDK include folder> <module source folder> <out>     compiles both DLLs
+stand.py build <SDK include folder> <module source folder> <out> [build number]     compiles both DLLs
 stand.py install <out>        copies them into MSPR/mods, refuses when anything of that name is there
 stand.py remove <out>         removes exactly the files it installed, checks their hashes first
 stand.py off | on             control without a restart: the game's own numbers, or the module's
@@ -34,9 +34,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(sdk, source, out):
+def build(sdk, source, out, number=1):
     out.mkdir(parents=True, exist_ok=True)
-    runpy.run_path(str(source / "build.py"))["build"](sdk, out, 1, dt.datetime.now().astimezone())
+    runpy.run_path(str(source / "build.py"))["build"](sdk, out, number, dt.datetime.now().astimezone())
     vswhere = Path("C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe")
     vs = subprocess.check_output([vswhere, "-latest", "-products", "*", "-requires",
         "Microsoft.VisualStudio.Component.VC.Tools.x86.x64", "-property", "installationPath"], text=True).strip()
@@ -55,8 +55,8 @@ def build(sdk, source, out):
 
 
 def main(argv):
-    if len(argv) == 5 and argv[1] == "build":
-        build(*map(Path, argv[2:]))
+    if len(argv) in (5, 6) and argv[1] == "build":
+        build(*map(Path, argv[2:5]), *map(int, argv[5:]))
     elif len(argv) == 3 and argv[1] == "install":
         closed()
         taken = [n for n in NAMES if (MODS / n).exists()]

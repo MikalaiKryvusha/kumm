@@ -32,7 +32,7 @@ Functional run: two games, launcher → Continue → Soul Trap and a killing spe
 | B1 the second shop gem keeps 150 | open | the log names only the gems it changed, the inventory was not read |
 | D5 time of a capture | open | 10.7 to 17.0 µs, the first capture of a boot 142 µs. Measured with 3 gems, the case asks for 50 |
 | C1 recharge a weapon with a poured gem | open | next window |
-| A4 control without the plugin | open | next window |
+| A4 control without the plugin | pass | in the combat run c1 on pack 0.4.2, 22:49 to 22:50, `souls.py control`: the rat gives «Вы захватили душу!», the scamp right after it «В вашем инвентаре нет достаточно большого камня душ для захвата этой души.» Read from the recording `.work/combat_src/runs/c1/film1.mp4` |
 
 ## 5. Found
 
@@ -45,4 +45,4 @@ Functional run: two games, launcher → Continue → Soul Trap and a killing spe
 
 ## 7. Verdict
 
-partial — pouring, spilling and the save are proven in the game. The use of a poured charge (C1) and the control without the module (A4) remain before the merge.
+partial — pouring, spilling and the save are proven in the game. The use of a poured charge (C1) remains before the merge.

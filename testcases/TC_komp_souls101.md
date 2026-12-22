@@ -15,7 +15,7 @@
 | A1 smoke | Start with the plugin, load the hero | The plugin's own log says «on», the game is alive after 30 s | pass, [run s1a](reports/2026-12-22_komp_souls101_game1.md) |
 | A2 smoke | One empty grand gem, a petty soul, then a common soul | One gem, 150 then 950. No second gem is filled | pass, [game 2](reports/2026-12-22_komp_souls101_game2.md) |
 | A3 smoke | Save, leave the game, start it again, load, one more petty soul | The log pours from the kept charge, 1100 to 1250. **If not, stop: the design falls** | pass, 1100 to 1250 after the restart, [game 2](reports/2026-12-22_komp_souls101_game2.md) |
-| A4 control | The same two souls without the plugin | Two gems or the message that no gem is large enough, as in the stock game | |
+| A4 control | The same two souls without the plugin | Two gems or the message that no gem is large enough, as in the stock game | pass on 0.4.2, 22 December 22:50: «Вы захватили душу!», then «В вашем инвентаре нет достаточно большого камня душ для захвата этой души.», [game 2](reports/2026-12-22_komp_souls101_game2.md) |
 
 ## Pouring
 

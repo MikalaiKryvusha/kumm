@@ -9,6 +9,7 @@
   crouch on|off             wait until the hero really is in that posture
   skill <name> <value>
   walk <frames> [walk|run]  forward, for the detection lines
+  loot <aim>                shoot a mortal man in the head or body until he falls, pictures of the arrows in him and of his pockets
   look                      posture, distance to the target, its health
   log [pattern]             new lines of CombatProbe and KrinikOblivionCombat since the last call
 Input goes through Enhanced Input, so the keys the player has bound do not matter. [NOT-TESTED]
@@ -28,11 +29,12 @@ from komp_live import Live, scene  # noqa: E402
 
 MSPR = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/MSPR/logs/MSPR.log")
 BOW, ARROWS, SWORD, TARGET = "00025231", "00017829", "00000C0C", "000274CC"
+VICTIM = "00009ADD"  # TESTNecromancer7, 54 health, no arrows of his own (komp_people.py)
 FIRE = "000A97E2"  # StandardFireDamageTarget4Expert, 70 at once
 # An error inside the remote blocks it until the game exits, so every script answers with text instead.
 SAFE = "local ok,answer=pcall(function()\n%s\nend) return ok and tostring(answer) or 'LUA '..tostring(answer)"
 FIND = r"""
- local ref,part,action,first,last,total=arg:match("^(%S*) ?(%S*) ?(%S*) ?(%d*) ?(%d*) ?(%d*)$")
+ local ref,part,action,first,last,total,swap=arg:match("^(%S*) ?(%S*) ?(%S*) ?(%d*) ?(%d*) ?(%d*) ?(%x*)$")
  local pc=controller() local h=pc:K2_GetPawn() local best
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
   if valid(p) and valid(p.ActorValuesPairingComponent) then
@@ -41,24 +43,28 @@ FIND = r"""
   end
  end
 """
-# Aim at the part on every frame and hold the input from frame first to frame last.
+# Aim at the part on every frame and hold the input from first to last, all three in sixtieths of a second: the frame rate moves.
 TRACK = FIND + r"""
  if not best then return "gone" end
  local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
  local ia=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/"..action.."."..action:match("[^/]+$"))
  if not valid(input) or not valid(ia) then return "no input" end
+ -- head100_8: 100 units above the bone and 8 to the left of it, an arrow lands below and to the right of the crosshair
+ local lift,left=tonumber(part:match("%d+")) or 0,tonumber(part:match("_(%d+)")) or 0 part=part:match("%a+")
  local bone=part=="head" and "head" or "spine_02"
  local socket=best.Mesh:DoesSocketExist(FName(bone)) and FName(bone) or nil
  first,last,total=tonumber(first),tonumber(last),tonumber(total)
- local n=0
+ local began=os.clock()
  local function frame()
-  n=n+1
+  local n=(os.clock()-began)*60
   if n>total or not valid(best) or not valid(pc) then return end
   local t=socket and best.Mesh:GetSocketLocation(socket) or best:K2_GetActorLocation()
   local c=pc.PlayerCameraManager:GetCameraLocation()
-  local x,y,z=t.X-c.X,t.Y-c.Y,t.Z+(part=="head" and 6 or 0)-c.Z
+  local x,y,z=t.X-c.X,t.Y-c.Y,t.Z+lift-c.Z
+  local d=math.sqrt(x*x+y*y) x,y=x+y/d*left,y-x/d*left
   pc:SetControlRotation({Pitch=math.deg(math.atan(z,math.sqrt(x*x+y*y))),Yaw=math.deg(math.atan(y,x)),Roll=0})
   if n>=first and n<=last then input:InjectInputVectorForAction(ia,{X=1,Y=0,Z=0},{},{}) end
+  if n>last+4 and swap~="" then engineCommand("player.equipitem "..swap) swap="" end
   ExecuteInGameThreadAfterFrames(1,frame)
  end
  frame() return socket and "aiming at "..bone or "aiming at the middle"
@@ -104,6 +110,19 @@ STEP = FIND + r"""
  h:K2_TeleportTo({X=b.X+math.cos(yaw)*d*side,Y=b.Y+math.sin(yaw)*d*side,Z=b.Z+30},h:K2_GetActorRotation())
  return action.." at "..part
 """
+# The target neither walks away nor falls, it still sees and hears.
+HOLD = FIND + r"""
+ if not best then return "gone" end
+ local m=best.CharacterMovement m.MaxWalkSpeed=0 m.MaxAcceleration=0
+ return "the target stands"
+"""
+# 0 is the first person, 1 and 2 the near and the far third. Only the player's own action switches it: SwitchPOV called from here
+# left a body without a head and a camera behind it.
+VIEW = r"""
+ local pc=controller() pc.PlayerCameraManager:StopVanityCameraTimer()
+ local c,p=pc.PlayerCameraManager:GetCameraLocation(),pc:K2_GetPawn():K2_GetActorLocation()
+ return ("pov %d away %.0f"):format(pc.POV,math.sqrt((c.X-p.X)^2+(c.Y-p.Y)^2))
+"""
 NEW = r"""
  local rows={}
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
@@ -133,6 +152,7 @@ class Combat(Live):
         return answer[3:]
 
     def console(self, line):
+        scene.channel.wait(20)  # giving the bow or the sword cost one frame of 1.4 s on 22 December
         answer = scene.send("kcscmd", line)
         assert answer == "OK submitted", answer
         time.sleep(.35)
@@ -140,9 +160,9 @@ class Combat(Live):
     def press(self, action, frames=2):
         self.ask(PRESS, f"{action} {frames}")
 
-    def track(self, part, action, first, last, total):
-        """At 60 frames per second or less the aim runs total/60 s or longer."""
-        return self.ask(TRACK, f"{self.state['target']} {part} {action} {first} {last} {total}")
+    def track(self, part, action, first, last, total, swap=""):
+        """swap: taken into the hand 4/60 s after the input ends."""
+        return self.ask(TRACK, f"{self.state['target']} {part} {action} {first} {last} {total} {swap}".rstrip())
 
     def look(self):
         return self.ask(LOOK, str(self.state.get("target", "")))
@@ -168,7 +188,7 @@ class Combat(Live):
             self.console("tcai")
             self.keep(calm=True)
         self.ask("controller():SetIgnoreLookInput(true) return 'look input off'")
-        time.sleep(1.5)
+        self.first_person()
         self.say(scene.send("draw"))
         time.sleep(2)
         self.say(scene.send("gear")[:300])
@@ -184,7 +204,30 @@ class Combat(Live):
         assert len(fresh) == 1, f"new actors: {fresh}"
         self.keep(target=fresh.pop())
         time.sleep(2)
+        self.ask(HOLD, self.state["target"])
         self.look()
+
+    def level(self):
+        """Flags, the game's and the module's last detection level of the target for the hero, None while the game did not ask."""
+        with MSPR.open("rb") as f:
+            f.seek(max(0, MSPR.stat().st_size - 200000))
+            text = f.read().decode("utf-8", "replace")
+        rows = re.findall(rf"PAIR {self.state['target'].upper()} flags (\w+) .* game (-?\d+) ours (-?\d+)", text)
+        return (rows[-1][0], int(rows[-1][1]), int(rows[-1][2])) if rows else None
+
+    def hide(self, distance, side="behind"):
+        """Night, a dim hero and the posture taken after the teleport, which ends it. Returns only when the target does not see him."""
+        self.console("set gamehour to 1")
+        self.skill("chameleon", 60)
+        self.step(distance, side)
+        self.crouch("on")
+        for _ in range(12):
+            time.sleep(1)
+            now = self.level()
+            if now and now[2] < 0:
+                self.say("hidden", *now)
+                return
+        raise AssertionError(f"the target still sees the hero: {now}")
 
     def step(self, distance=350, side="front"):
         self.ask(STEP, f"{self.state['target']} {distance} {side}")
@@ -198,27 +241,37 @@ class Combat(Live):
             time.sleep(1.2)
         raise AssertionError("the posture did not change")
 
-    def shot(self, part, count=1, then=None):
+    def first_person(self):
+        """In the third person the hero's own head covers the crosshair, and the game takes the camera behind an idle hero."""
+        for _ in range(4):
+            view = self.ask(VIEW)
+            pov, away = map(int, re.findall(r"[0-9]+", view))
+            if pov == 0 and away < 40:
+                return
+            self.press("Actions/IA_Game_Actions_TogglePOV", 1)
+            time.sleep(1.5)
+        raise AssertionError("no first person: " + view)
+
+    def shot(self, part, count=1, swap=""):
         """Full draws. Returns the HIT lines."""
         out = []
         for _ in range(int(count)):
-            self.track(part, "Combat/IA_Game_Combat_Attack", 25, 155, 230)
-            time.sleep(155 / 60 + .25)
-            if then:
-                then()
-            time.sleep(2.2)
+            self.first_person()
+            self.track(part, "Combat/IA_Game_Combat_Attack", 25, 155, 230, swap)
+            time.sleep(155 / 60 + 2.4)
             out += [s for s in self.log("DAMAGE|SNEAK|HIT|headshot|sneak shot|crosshair|FAULT") if " HIT hit" in s or s.startswith("HIT")]
         self.look()
         return out
 
     def swap(self):
-        return self.shot("body", then=lambda: scene.send("kcscmd", f"player.equipitem {SWORD}"))
+        return self.shot("body", swap=SWORD)
 
     def spell(self, form=FIRE, count=1):
         """Returns the EFFECT and TAKEN lines."""
         out = []
         self.console("SelectPlayerSpell " + form)
         for _ in range(int(count)):
+            self.first_person()
             self.track("body", "Combat/IA_Game_Combat_Cast", 20, 24, 75)
             time.sleep(3.2)
             out += [s for s in self.log("EFFECT|TAKEN|spell|line|AddNotification|FAULT") if "EFFECT cast" in s or "TAKEN" in s]
@@ -236,6 +289,34 @@ class Combat(Live):
         self.look()
         self.log("PAIR|MIRROR")
 
+    def loot(self, aim, base=VICTIM, most=24):
+        """C14 to C16: arrows at one part of a mortal man until he falls, pictures of him alive and dead, then his pockets."""
+        self.place(base)
+        hits, name = 0, re.sub(r"[^a-z]", "", aim)
+        for n in range(most):
+            self.step(250)
+            hits += len(self.shot(aim))
+            state = self.look()
+            if n == 1:
+                self.step(130)
+                self.first_person()
+                self.track(aim, "Combat/IA_Game_Combat_Attack", 900, 901, 60)
+                time.sleep(.8)
+                self.still(f"alive_{name}", 1920)
+            if "dead=true" in state:
+                break
+        time.sleep(3)
+        self.step(110)
+        self.first_person()
+        self.track("spine_02", "Actions/IA_Game_Actions_Activate", 90, 93, 100)
+        time.sleep(1)
+        self.still(f"dead_{name}", 1920)
+        time.sleep(2.5)
+        self.still(f"pockets_{name}", 1920)
+        self.key(27)
+        print("LOOT", aim, "arrows that hit him:", hits, state, flush=True)
+        return hits
+
     def first(self):
         """The first game run in one go. A failed case is reported and the next one goes on."""
         def number(rows, name):
@@ -249,42 +330,40 @@ class Combat(Live):
             return abs(value - want) <= .05 * want
 
         result = []
-        film = self.record("combat_first", 170)
+        film = self.record(f"combat_first{len(list(self.run.glob('combat_first*.mp4'))) + 1}", 170)
         self.log("SETTING|watching|point|refused")
         self.ready_up()
+        self.console("set gamehour to 12")
         self.place()
         self.crouch("off")
-        self.step(350)
+        self.step(250)
         taken = {}
         for part in ("body", "head"):
             rows = self.shot(part, 2)
             taken[part] = number(rows, "taken")
-        if all(taken.values()):
-            verdict("C0 head to body, seen", near(max(taken["head"]) / max(taken["body"]), 2), taken)
-        else:
-            verdict("C0 head to body, seen", False, "a shot missed", taken)
-        # From behind and crouched. Whether the game takes it as hidden stands in the SNEAK and HIT lines.
-        self.crouch("on")
+        ok = all(taken.values())
+        verdict("C0 head to body, seen", ok and near(max(taken["head"]) / max(taken["body"]), 2), taken)
+        # A new target each time: the first arrow warns the one it hits.
         hidden = {}
         for part in ("body", "head"):
-            self.step(700, "behind")
-            time.sleep(3)
+            self.place()
+            self.hide(400)
             rows = self.shot(part)
             hidden[part] = number(rows, "taken")
             print("sneak", number(rows, "sneak"), flush=True)
         ok = all(hidden.values())
         verdict("C2 head to body, hidden", ok and near(max(hidden["head"]) / max(hidden["body"]), 2), hidden)
-        self.step(900, "behind")
-        time.sleep(3)
+        self.place()
+        self.hide(1100)
         rows = self.swap()
         verdict("C3 sword drawn in flight", any(x > 1 for x in number(rows, "sneak")), number(rows, "sneak"))
         self.console(f"player.equipitem {BOW}")
-        self.skill("sneak", 50)
-        self.step(500, "behind")
-        time.sleep(3)
+        self.place()
+        self.hide(400)
         unseen = number([s for s in self.spell() if "EFFECT cast" in s and "FIDG" in s], "left")
         self.crouch("off")
-        self.step(350)
+        self.skill("chameleon", 0)
+        self.step(250)
         time.sleep(2)
         seen = number([s for s in self.spell() if "EFFECT cast" in s and "FIDG" in s], "left")
         verdict("C5 hidden spell to seen, 100 and 50", bool(unseen and seen) and near(unseen[0] / seen[0], 2.5), unseen, seen)

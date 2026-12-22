@@ -16,7 +16,11 @@
 | R3 | WHEN the player's spell takes health from a target that does not see the sneaking player, the module shall multiply it by 1 + ¼ per full 25 of Destruction and of Sneak, 3 at most | health taken, hidden to seen · the computed factor ± 0.05 |
 | R4 | WHILE an actor looks for the player, the module shall count the game's formula with the numbers of the player's posture | level left equals `rules.hpp`; with the game's numbers the same formula equals the game on every call |
 | R5 | The module shall leave alone every hit, spell and pair outside R1 to R4 | number before equals number after |
+| R7 | WHEN an arrow hits a head, it shall stay stuck in the head where it went in, as an arrow in the body does in the game | seen on the recording and on the body · 5 of 5 head hits |
+| R8 | WHEN an arrow hits a head, it shall get into the inventory of the one it hit by the game's own rule, no more and no less often than from the body | arrows in the inventory after 20 hits, head to body, module on to module off |
 | R6 | The module shall stay inside the frame budget of all mods, 1 ms | sum and worst call per minute from its own log, frame time A-B-A |
+
+[OWNER] 22 December 2026 22:32 Minsk, on R7 and R8: «ну и нужно, чтобы стрелы физически в голове застревали» · «и в инфентарь врага клались, как в нативной логике».
 
 ## 3. Coverage matrix
 
@@ -33,14 +37,14 @@
 
 ## 4. Cases
 
-**One command** for C0, C1, C2, C3 and C5: `python -X utf8 testcases/tools/komp-combat/run.py go <run> <folder with both DLLs>`. The target is TestArena02 000274CC of the game with 34464 health, so one person takes every hit of the comparison.
+**One command** for C0, C1, C2, C3 and C5: `python -X utf8 testcases/tools/komp-combat/run.py go <run> <folder with both DLLs>`. The target is TestArena02 000274CC of the game with 100000 health in the hero's world, so one person takes every hit of the comparison.
 
 Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module with the observer `CombatProbe`, `cases.py` drives the hero through the game's own input actions, the observer writes the game's number, ours and the health really taken.
 
 | # | Case → expected | Technique | Status |
 |---|---|---|---|
-| C0 | Smoke: one shot in the body, one in the head, not hidden → the head takes twice the health, the crosshair turns red | use case | [NOT-TESTED] |
-| C1 | Mirror: every detection call of the run → zero differences from the game with the game's numbers | comparison | [NOT-TESTED] |
+| C0 | Smoke: one shot in the body, one in the head, not hidden → the head takes twice the health, the crosshair turns red | use case | **fail on build 1**, Nikolai's own head shots included, [run c1](reports/2026-12-22_komp_combat_c1.md). Build 2 recognises heads itself, not run yet |
+| C1 | Mirror: every detection call of the run → zero differences from the game with the game's numbers | comparison | pass, 27 039 calls, 0 different, [run c1](reports/2026-12-22_komp_combat_c1.md) |
 | C2 | Body and head from hiding → 1 : 2, the message names the game's multiplier | pair | [NOT-TESTED] |
 | C3 | Shot from hiding, sword in the hand before the impact → the bow's multiplier stays | state | [NOT-TESTED] |
 | C4 | Head of a creature → twice; a miss and an NPC's arrow in the hero → nothing changes | partition | [NOT-TESTED] |
@@ -52,6 +56,9 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 | C10 | Heavy boots and bare feet, light and dark, behind a wall → the level moves the way the page of Better Sneak says | pair | [NOT-TESTED] |
 | C11 | Save, load, death, second load → C0 and C1 hold | state | [NOT-TESTED] |
 | C12 | English and Russian text of the hidden spell's message | localisation | [NOT-TESTED] |
+| C14 | Arrows in the head stay visible in it, on a living and on a dead target, with and without a helmet → like the body | pair | [NOT-TESTED] |
+| C16 neighbour | An arrow in the body → stays, disappears and gets into the inventory as with the module off | pair | [NOT-TESTED] |
+| C15 | Search the body of the target after 20 head hits and 20 body hits → the arrows are there by the game's own share, the same with the module off | pair | [NOT-TESTED] |
 | C13 | Cost of the handlers over 10 minutes of play, frame time A-B-A on one path | measurement | [NOT-TESTED] |
 
 Neighbours: poisoned arrow, enchanted bow, wear of the bow, Marksman paralysis of the Expert, Kill Slow Motion on a headshot, experience for Marksman and Destruction.

@@ -91,7 +91,7 @@ The game's counter is `/Game/UI/AltarDebug/WBP_BasicDebugInfo` (native `AltarGra
 
 Read with [komp_exe_read.py](../../testcases/tools/komp_exe_read.py), names resolved by [komp_settings_offsets.py](../../testcases/tools/komp_settings_offsets.py) and [komp_native_func.py](../../testcases/tools/komp_native_func.py). Addresses are RVAs. Live behavior is not observed yet.
 
-**Detection.** The pair 0x65AFE50 (observer, target) calls the formula 0x65AE210. The formula reads every number from the `VOblivionInitialSettings` default object on each call, so a changed property counts at once:
+**Detection.** (The formula below gave the game's own level on 27 039 of 27 039 calls in the game, 22 December 2026.) The pair 0x65AFE50 (observer, target) calls the formula 0x65AE210. The formula reads every number from the `VOblivionInitialSettings` default object on each call, so a changed property counts at once:
 
 - `way = 1 - distance / (SneakMaxDistance, outside × SneakExteriorDistanceMult)`; past it the level is 0 unless it is an attack's run.
 - `boots = SneakBootWeightBase + bootWeight × SneakBootWeightMult`, only while the target moves; `noise = boots × (running ? SneakRunningMult : 1) + (target in combat ? SneakTargetInCombatBonus : 0)`.
@@ -104,7 +104,12 @@ Read with [komp_exe_read.py](../../testcases/tools/komp_exe_read.py), names reso
 
 **Sneak attack multiplier.** The TES hit 0x65A5220 gets it ready made from Unreal (stack argument, used at 0x65A5639) and only decides whether the target sees the attacker. Unreal counts it at the moment of impact: the arrow send 0x48652E0 calls 0x4855D60 (`GetBaseSneakDamageMultiplierForCurrentWeapon`), which looks up the category of the weapon in the hand in `WeaponSneakDamageMultiplierDataTable` and takes one of five numbers by Sneak (25, 50, 75, 100). No matching row gives 1.0. [Hypothesis] That is the known "sneak attack for 1x" of bows.
 
-**Headshot.** Mainspring marks an arrow that hit the bone `head` or `Head_M` with `MSPR_HIT_HEAD` before the damage (`msprsdk_rules.h`, API 37; the pack ships loader 0.6.0, API 40).
+**An arrow that hits somebody** (read in 1.512.105.0 and seen in the game on 22 December 2026, [report](../../testcases/reports/2026-12-22_komp_combat_c1.md)). Every arrow hit leaves Unreal through one function, 0x48652E0 (attacker pawn, target pawn, arrow), on the game thread. Two callers: the arrow's hit box `VHitBox:OnOverlapTriggered` (0x48092F0, send at 0x4809561) and `VAmmunition:OnBounce` (0x4834230, send at 0x483479D). It queues `Arrow_hit_Reverse_Pairing` for the TES side, the TES reference of the arrow is `[arrow+338]+120`.
+
+- **The hit box knows no bone,** and at 2.5 m it is the one that sends. `MSPR_HIT_HEAD` of Mainspring 0.6.0 stayed away on all of the hits where `OnBounce` named the bone `head`. `OnBounce` can come after the damage: 22:48:38.6634 against 22:48:38.662. So neither of the two decides about a head, look the bone up before 0x48652E0.
+- **Bones:** `UPrimitiveComponent:K2_LineTraceComponent` on the pawn's `Mesh` returns the bone on a line. On a man `head` reaches from 6 below the bone to 18 above it, below it come `neck_01` and `spine_04`. Helmet, hair and armor have no collision. A weapon on the back has one.
+- **An arrow in a person's head disappears at once, by design:** `OnBounce` asks whether the bone's name has «head» in it (0x4834586) and takes 0 seconds instead of the setting at +214 (0x48345CB). On another bone of the same head it stays and is visible.
+- `VOblivionInitialSettings`: `ArrowInventoryChancePercentOnTargetHit` 100, `Min` and `MaxPawnProjectilePenetrationDepth` 15 and 30, `ArrowLifeDuration` 90, `ArrowFadeDuration` 0. An arrow flies 5000 units a second.
 
 ## Spell light (run 49, 2026-12-20 01:4x, the owner's save)
 

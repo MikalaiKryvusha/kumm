@@ -138,6 +138,16 @@ class: oracle-shares-the-error
 **Trigger:** a stand whose expected values come from the plan of the feature.
 mechanized: komp_souls101.py reads the charge from the settings and compares the sum before and after.
 
+### EXP-0746 · 2026-12-22 · ❌→✅ · #oblivion #hook #race #threads #headshot
+class: event-after-its-use
+**Context:** The game names the bone of an arrow in `OnBounce`, the damage is counted on another thread. The old mod read the one in the other and lost some of its hits.
+**Tried / did:** Laid the time stamps of both logs side by side before writing the handler. On one hit of seven the damage came 1.4 ms before the name.
+**Result:** The obvious handler would have passed most tests and failed now and then in play. The place that feeds both sides, the one function that sends the hit, has no such race.
+**Lesson:** Before an event of one thread decides about work of another, compare their times on real hits. Take the last common place BEFORE the paths part, not the event with the nicest data.
+**Repro:** `testcases/reports/2026-12-22_komp_combat_c1.md`, map «An arrow that hits somebody».
+**Trigger:** a mod that «sometimes» misses, two hooks that hand a value to each other.
+none-cheap: the order of two threads shows only in the game.
+
 ### EXP-0745 · 2026-12-22 · ❌→✅ · #team #assignment #scope #owner-words
 class: scope-narrowed-in-handover
 **Context:** The coordinator handed the marks for the reflection fix to another seat.

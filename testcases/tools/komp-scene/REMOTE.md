@@ -82,6 +82,11 @@ Learned with the soul gems on 22 December, [report](../../reports/2026-12-22_kom
 - **The view can turn by itself** through the look input. `controller():SetIgnoreLookInput(true)` stops it, set it back at the end.
 - **Aim on every frame** until the shot or the spell has left, `TRACK` in komp-combat/cases.py. Animals have no `spine_02`, take the middle of the body.
 - **A recording has to end by itself.** A stopped recorder leaves an empty file, 180 s at 4K are 2 GB.
+- **The view.** After about half a minute without input the game takes the camera behind the hero. `SwitchPOV` called from the remote leaves him without head and arms. Press the player's own `Actions/IA_Game_Actions_TogglePOV` until `POV` is 0, `first_person()` in komp-combat/cases.py does it (1 and 2 are the near and the far view from behind).
+- **A teleport ends crouching.** Crouch after it and look at `bIsCrouched` again before the case.
+- **Time an input by `os.clock()`**, never by frames: at a low frame rate the arrow left seconds late.
+- **One long frame is no failure.** `channel.wait(20)` before a command, giving a bow cost 1.4 s.
+- **One process speaks to one start of the game.** A second game needs a new process.
 - **`tasklist` cuts the process name** in its table form. Use `/FO CSV`, or `running()` of `komp_session.py`, which also holds lock, start and stop for a runner.
 
 ### Cost of the effect repair
