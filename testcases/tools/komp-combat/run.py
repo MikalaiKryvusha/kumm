@@ -1,7 +1,8 @@
-"""First game run of KrinikOblivionCombat as one command: run.py go <run> <folder with both DLLs>, or run.py stop <run> <folder>.
+"""Game runs of KrinikOblivionCombat as one command: run.py go|control|stop <run> <folder with both DLLs>.
 
-go: lock kumm-combat, module and probe in, the game through Play, `cases.py first`, quit, both DLLs out, lock back.
-stop: the same end by hand after a failed case. [NOT-TESTED]
+go: lock kumm-combat, module and probe in, the game through Play, `first`, `twenty` heads and `loot` of cases.py, quit, DLLs out, lock back.
+control: the same way with the probe alone, thirty arrows: the game's own numbers and how often its TES side counts first.
+stop: the end by hand after a failed case. [NOT-TESTED]
 """
 from pathlib import Path
 import subprocess
@@ -24,17 +25,34 @@ def finish(run, dlls):
     stand("remove", dlls)
 
 
-def go(run, dlls):
-    with session.with_lock(WHO, "headshots, hidden spells, stealth: one run", 20):
-        stand("install", dlls)
+def series(game):
+    game.first()
+    game.console("player.setav chameleon 0")
+    film = game.record("twenty", 175)
+    game.twenty()
+    film.wait(200)
+    game.loot("head9")
+
+
+def alone(game):
+    game.ready_up()
+    game.control()
+
+
+def go(run, dlls, module=True):
+    with session.with_lock(WHO, "headshots, hidden spells, stealth: one run", 25):
+        stand("install" if module else "control", dlls)
         session.start(RUNS / run, WHO)
         from cases import Combat
-        Combat(RUNS / run).first()
+        (series if module else alone)(Combat(RUNS / run))
         finish(run, dlls)
     session.say("DONE")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] not in ("go", "stop"):
+    if len(sys.argv) != 4 or sys.argv[1] not in ("go", "control", "stop"):
         raise SystemExit(__doc__)
-    (go if sys.argv[1] == "go" else finish)(*sys.argv[2:])
+    if sys.argv[1] == "stop":
+        finish(*sys.argv[2:])
+    else:
+        go(*sys.argv[2:], module=sys.argv[1] == "go")

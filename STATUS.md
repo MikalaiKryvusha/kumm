@@ -26,7 +26,7 @@
 |---|---|---|---|
 | 1 | Russian voices with lips | ssr_marks, fb0b67 | With the new voices and the English lips the game ran two minutes in the prison without a crash, Nikolai left it himself at 23:36. The first rebuilt lips crashed the game (Valen Dreth), they are repaired, nobody has seen the lips of the Emperor yet, [bug 274](bugs/274_komp_voice_demo_crashes.md). Nikolai: «Я буду слушать короля и смотреть на губы. Фразы не скипай». **Preliminary decision,** [OWNER] 23:18 Minsk to the seat voices · «1 Новая озвучка заменяет старую, такой вариант пока предварительно.»: the pack replaces SynthVoiceRu through the ordinary update of the launcher. He decides after the Emperor and named 0.4.3 himself without fixing it. By the files 358 lines stay English instead of 43,629, our compressed lips take 28 % of the author's size |
 | 1 | English speech in the Russian edition, [bug 273](bugs/273_komp_ru_alt_voice.md) | ru_texts, 5f8c55 | Step one, 236 people, is committed (f3660f9). Step two, nine names, two rewards and four lists of bound armor, is committed (6d363a4) by his «Разрешаю, да» of 23:38, 14 of 14 tests pass. It goes into 0.4.3 after one more run in the game |
-| 2 | Souls, then combat | combat, 835062 | **Souls are in `0.5.0` since 23:28** (88118a2 private, cd45163 public), the plugin built from the merge equals the tested one. Next there: the owner's rule, any charge taken from a gem wears it, at the altar too, only Azura's Star never wears, verbatim at the top of [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md). Combat: build 2 doubles a head hit exactly, in 5 of 23 shots the damage leaves one frame earlier. Way on: `plans/NEW_combat_mods.md` of `feature/combat-mods`, f92e513. Difficulty not started |
+| 2 | Souls, then combat | combat, 835062 | **Souls are in `0.5.0` since 23:28** (88118a2 private, cd45163 public), the plugin built from the merge equals the tested one. Next there: the owner's rule, any charge taken from a gem wears it, at the altar too, only Azura's Star never wears, verbatim at the top of [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md). Combat: build 2 doubles a head hit exactly, in 5 of 23 shots the damage leaves one frame earlier. Cause read in the code, build 3 written on 22 December 23:56, its two games are ready as commands, handover of the seat combat below. Seat free since 23 December 00:05. Difficulty not started |
 | 3 | Reflections on water, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) | ssr_marks, fb0b67, all of it since 23:16 | [Run far1](testcases/reports/2026-12-22_ssrfar267.md): the far forest is back below a held bow. Run far2, 23:37: no flicker over 20 s of a held block, neither with the module nor without it, its clips smooth and quick are not looked at yet. Open: ghost of a moving bow, third person, cost 1.0 ms |
 | later | Camera on the wheel, ready for its run · difficulty | ssr_marks · free | |
 
@@ -68,8 +68,7 @@ KNOWLEDGE: layers of the interface and saved settings on the [game map](games/Ob
 - **Order of the owner** (18:46, [constitution](TEAM_CONSTITUTION.md), section 5): every seat judges its own work, the branch is merged, who merged judges the upstream branch, one chief tests everything together.
 - [ ] **Three works of 0.5.0 wait for one game window after 0.4.2.** Each command takes its own lock, starts the game, runs its cases and cleans up. In this order, from KUMM:
   1. Souls, two games: `python -X utf8 testcases/tools/komp-souls/souls.py go s2 .work/ft_soul_gems/_work/dll`. A3, the charge after a restart, decides about the design.
-  2. Combat, one game: `python -X utf8 testcases/tools/komp-combat/run.py go c1 .work/combat_src/run1`.
-  3. Difficulty, one game: `python -X utf8 testcases/tools/komp-difficulty/run.py go d1 .work/ft_difficulty_scale`. It stays open for the menu, end with `run.py stop d1 .work/ft_difficulty_scale`.
+  2. Difficulty, one game: `python -X utf8 testcases/tools/komp-difficulty/run.py go d1 .work/ft_difficulty_scale`. It stays open for the menu, end with `run.py stop d1 .work/ft_difficulty_scale`.
   When a case fails the game stays open and the lock stays taken: look, then the runner's own `stop`.
   **State:** souls and combat have been in the game, difficulty has not, see the handover of the seat runs below.
 - [ ] **Difficulty**, module KrinikOblivionDifficultySettings, branch `feature/difficulty-scale`, folder `.work/ft_difficulty_scale`. One slider −100 to 100, module, menu of both languages and build step are there, the step takes the foreign «Difficulty Slider Fixed» out of Full. Proven on the damage code of the game, never in the game. [Bug 191](bugs/191_komp_damage_scale.md), [cases](testcases/TC_komp_difficulty191.md).
@@ -78,6 +77,19 @@ KNOWLEDGE: layers of the interface and saved settings on the [game map](games/Ob
 - [ ] **Unanswered questions to Nikolai:** the line of the README about difficulty, now or with 0.5.0 · the version for the Russian voices, issue 5 · film the trail of the bow · does our combat module replace the three approved mods.
 
 KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bug 191](bugs/191_komp_damage_scale.md), the soul capture event in [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md), the camera lengths and the lessons of Conan in [plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md), the voice pack in the notes above. EXP-0729 and EXP-0732.
+
+### Handover of the seat combat, session 835062, 23 December 00:05
+
+[OWNER] 23 December 2026 00:02 Minsk · «Закрывай чат, продолжим завтра.» The work is free. No game was started in this chat, the installation, the saves and the lock were not touched.
+
+- [ ] **The late head shot: cause read in the code, build 3 written, never in the game.** An arrow's damage has two sources. Besides Unreal the TES side counts a touch in its own physics and is sometimes a frame earlier. Build 3 lets that touch wait a moment until Unreal has named the bone. Offline: 97 checks, 28 broken versions caught, a race of two threads over 60 000 arrows, the places compared with the executable. All of that is hygiene, no game test.
+- [ ] **First thing next, two games as two commands, ready:** `python -X utf8 testcases/tools/komp-combat/run.py go c3 .work/combat_src/run3`, then `… run.py control c3off .work/combat_src/run3`. What to read and what would refute the cause: `plans/NEW_combat_mods.md` of `feature/combat-mods`, «Next step». The changed probe, `cases.py` and `run.py` have not been in the game either. The turn: after ru_texts, look at the lock and tell the coordinator before the start.
+- [ ] After that C14 with a picture of an arrow in a HEAD, C15, C16, the other cases of [TC_komp_combat](testcases/TC_komp_combat.md), take `0.5.0` in, report to the coordinator.
+- [ ] **Wear of soul gems is not started.** First step without the game: which second field of a gem's data the save keeps, top of [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md). New branch `feature/soul-wear` from `0.5.0`, folder `.work/ft_soul_wear`, both do not exist yet.
+- Two of the 15 arrows of run c2 were missing on the dead man. Likely the game's own rule: the TES side puts an arrow into the inventory by the old `iArrowInventoryChance`, Unreal by 100 %. Read in the code, C15 decides.
+- Keep `.work/ft_combat_mods` and `.work/combat_src/run3` (both DLLs for the run) and `runs`.
+
+KNOWLEDGE: the two sources of an arrow's damage on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «An arrow that hits somebody» · the module and two readers of the executable on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · EXP-0747 corrected.
 
 ### Handover of the seat ssr_marks, session fb0b67, 23:52
 
@@ -101,19 +113,7 @@ The chat closed at 86 % of its window. No game, no lock and no file of this seat
 - Keep `.work/ft_voices` and `.work/voice_lipsync` until the voices are decided. The recordings in `runs` can go once bug 274 is closed.
 KNOWLEDGE: how a line is built and who has a second voice on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · tools on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · EXP-0743. INSTALLED at 23:37: the published 0.4.2, 7c3aec8f4fc7, 681 files equal, no `KOMP_TEST_*`, 64 saves equal, lock free. The last run, new voices without our lips, ended with exit 0 after two minutes, he quit himself.
 
-### Handover of the seat runs, session 0dd33602, closed 22 December 23:30
-
-[OWNER] 22 December 2026 23:28 Minsk · «Закрывай твой чат.» The works below are free. The game, the lock and the installation hold nothing of mine.
-
-- [x] **Souls in gems,** `feature/soul-gems` 703fd58 and b72c3f9: all smoke cases passed in the game, handed to the coordinator for the merge at 23:27.
-- [ ] **Souls, next: a gem is worn by what is taken out of it.** Top of plan 101 of that branch, his words and examples stand there. First step: find where the save keeps a second number for a gem. **Question to him, asked at 23:27 and not answered:** does the wear hold at the altar of enchanting and for Azura's Star. My advice: altar yes, the star stays reusable.
-- [ ] **Combat, `feature/combat-mods`: build 2 is late on one head shot in five.** First step: a build that logs EVERY call of `onArrowSent` with shooter, flags, arrow and return address, then twenty arrows, `.work/combat_src/order.py` shows the order (put the new run name into it). Details in `plans/NEW_combat_mods.md`, «Open after run c2». After that C2, C3 and C5 (hidden: more than 400 units or Sneak 100), C14 with a picture of an arrow in a HEAD, C15 and C16 against `stand.py off`.
-- [ ] His words for the arrows, 22:32: they stay stuck in the head and get into the enemy's inventory as in the game. 22:47: the headshots are entirely our own mod. 23:24: «Ты низко берешь», aim 8 to 10 above the bone.
-- [ ] **Not answered by him:** do the numbers of Better Sneak and SpellSneak become our own too.
-- [ ] **Difficulty** has not been in the game. Aim, view and timing of the stand are corrected, its runner uses them.
-
-KNOWLEDGE: arrows, bones and the time of an arrow in a head in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · view, crouching and timing of the stand in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · who is the coordinator in the [constitution](TEAM_CONSTITUTION.md), section 9 · EXP-0747.
-
+- [ ] Kept from the [seat runs](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seat-runs-moved-by-the-seat-combat): the difficulty module has not been in the game, its command stands under «Three works of 0.5.0» above.
 - [ ] Kept from the [seat souls of 21:50](PROJECT_HISTORY.md#22-december-2026--handover-of-the-seat-souls-2150): growth of the world by the difficulty slider (plan 132 in `feature/difficulty-scale`) · the texts and the chart of 0.5.0, [bug 191](bugs/191_komp_damage_scale.md) · [bug 264](bugs/264_komp_soul_trap_vanish.md), the rat.
 
 ## 21 December 2026 16:56 Minsk · parked · creature generation in Full 0.5.0

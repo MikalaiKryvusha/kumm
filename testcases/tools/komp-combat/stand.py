@@ -2,6 +2,7 @@
 
 stand.py build <SDK include folder> <module source folder> <out> [build number]     compiles both DLLs
 stand.py install <out>        copies them into MSPR/mods, refuses when anything of that name is there
+stand.py control <out>        the same without the module: the probe alone watches the game's own arrows
 stand.py remove <out>         removes exactly the files it installed, checks their hashes first
 stand.py off | on             control without a restart: the game's own numbers, or the module's
 The game has to be closed for install and remove. Nothing is registered in the receipt, so a forgotten file is a foreign file.
@@ -57,14 +58,15 @@ def build(sdk, source, out, number=1):
 def main(argv):
     if len(argv) in (5, 6) and argv[1] == "build":
         build(*map(Path, argv[2:5]), *map(int, argv[5:]))
-    elif len(argv) == 3 and argv[1] == "install":
+    elif len(argv) == 3 and argv[1] in ("install", "control"):
         closed()
+        names = NAMES if argv[1] == "install" else NAMES[:1]
         taken = [n for n in NAMES if (MODS / n).exists()]
         if taken or SWITCH.exists():
             raise SystemExit(f"already there: {taken or SWITCH.name}")
-        for n in NAMES:
+        for n in names:
             shutil.copy(Path(argv[2]) / n, MODS / n)
-        print("installed", *NAMES)
+        print("installed", *names)
     elif len(argv) == 3 and argv[1] == "remove":
         closed()
         present = [n for n in NAMES if (MODS / n).exists()]

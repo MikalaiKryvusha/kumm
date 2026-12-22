@@ -5,8 +5,10 @@
 // - Mirror: the module's detection formula with the game's own numbers has to give the game's own level, on every call.
 // - MSPR/mods/CombatProbe_off beside the DLL (any file) puts the game's numbers back: the control without a restart.
 // - HIT and TAKEN lines tell the health the game really took.
+// - SEND and TOUCH: the two places an arrow's damage can come from, with the caller and the state of the arrow.
 #define NOMINMAX
 #include <windows.h>
+#include <intrin.h>
 #include <atomic>
 #include <chrono>
 #include <cmath>
@@ -15,6 +17,7 @@
 #include <unordered_map>
 #include "msprsdk_ue.h"
 #include "msprsdk_rules.h"
+#include "msprsdk_scene.h"
 #include "rules.hpp"
 
 MSPR_MOD_MANIFEST("krinik.test.combatprobe", "CombatProbe", "Krinik", 1, 0, 0);
@@ -125,6 +128,43 @@ void detectionLast(void*, MsprRuleCall* c) {
         calls, wrong);
 }
 
+// Steam 1.512.105.0 only, the addresses of combat.cpp. Hooked last, so these two are called first and see the game's caller.
+using Send = void (*)(MsprUObject*, MsprUObject*, MsprUObject*);
+using Touch = void (*)(char*, const float*, const float*, void*);
+Send send;
+Touch touch;
+void onSend(MsprUObject* attacker, MsprUObject* target, MsprUObject* arrow) {
+    const auto from = reinterpret_cast<uintptr_t>(_ReturnAddress()) - sdk->gameBase;
+    MsprSceneActor who{};
+    const auto status = attacker ? sdk->scene->actorOf(attacker, &who) : MSPR_E_ARGS;
+    sdk->logf(owner, "SEND from %llX shooter %s player %d", from, sdk->statusName(status), (who.flags & MSPR_ACTOR_PLAYER) != 0);
+    send(attacker, target, arrow);
+}
+void onTouch(char* arrow, const float* point, const float* normal, void* target) {
+    const bool player = *reinterpret_cast<void**>(arrow + 0x168) == *reinterpret_cast<void**>(sdk->gameBase + 0x941F708);
+    sdk->logf(owner, "TOUCH from %llX state %u player %d", reinterpret_cast<uintptr_t>(_ReturnAddress()) - sdk->gameBase,
+        *reinterpret_cast<uint32_t*>(arrow + 0x150), player);
+    touch(arrow, point, normal, target);
+}
+void watchSources() {
+    static constexpr uint8_t SEND[] = {0x48,0x89,0x5c,0x24,0x08,0x48,0x89,0x6c,0x24,0x10,0x48,0x89,0x74,0x24,0x18},
+        TOUCH[] = {0x40,0x55,0x53,0x56,0x41,0x54,0x41,0x55,0x41,0x56,0x41,0x57,0x48,0x8d,0xac,0x24,0x70,0xfe,0xff,0xff};
+    MsprHookSpec specs[2]{};
+    for (auto& s : specs) s.size = sizeof s;
+    specs[0].name = "probe: send"; specs[1].name = "probe: touch";
+    specs[0].target = reinterpret_cast<void*>(sdk->gameBase + 0x48652E0);
+    specs[1].target = reinterpret_cast<void*>(sdk->gameBase + 0x6665690);
+    specs[0].detour = reinterpret_cast<void*>(&onSend); specs[1].detour = reinterpret_cast<void*>(&onTouch);
+    specs[0].original = reinterpret_cast<void**>(&send); specs[1].original = reinterpret_cast<void**>(&touch);
+    specs[0].expected = SEND; specs[0].expectedSize = sizeof SEND;
+    specs[1].expected = TOUCH; specs[1].expectedSize = sizeof TOUCH;
+    MsprHook* hooks[2]{};
+    auto status = sdk->hookCreate(&specs[0], &hooks[0]);
+    if (status == MSPR_OK) status = sdk->hookCreate(&specs[1], &hooks[1]);
+    if (status == MSPR_OK) status = sdk->hookInstall(hooks, 2);
+    sdk->logf(owner, "SOURCES %s", sdk->statusName(status));
+}
+
 void hook(uint32_t point, uint32_t flags, MsprRuleHandler handler) {
     MsprRuleHook* h{};
     const auto status = sdk->rules->hook(point, flags, handler, nullptr, &h);
@@ -133,6 +173,8 @@ void hook(uint32_t point, uint32_t flags, MsprRuleHandler handler) {
 void world(void*, const MsprEvent* event) {   // the Unreal thread
     const auto* change = static_cast<const MsprWorldChange*>(event->data);
     if (!change || change->phase != MSPR_WORLD_READY || ready.load()) return;
+    static bool sources{};
+    if (!sources) { sources = true; watchSources(); }
     MsprUClass* cls{};
     auto* ue = sdk->ue;
     if (ue->findClass("/Script/UE5AltarPairing.VOblivionInitialSettings", &cls) != MSPR_OK || !cls) return;

@@ -1,6 +1,6 @@
 # Test cases — KrinikOblivionCombat, headshots, hidden spells and stealth
 
-**Created:** 2026-12-22 18:34 +03:00 · **Under test:** KrinikOblivionCombat 1.0.0 build 1, branch `feature/combat-mods` · **Game:** 1.512.105.0, development Full RU
+**Created:** 2026-12-22 18:34 +03:00 · **Under test:** KrinikOblivionCombat 1.0.0, build 3 since 23 December, not in the game yet, branch `feature/combat-mods` · **Game:** 1.512.105.0, development Full RU
 **Test basis:** the pages and scripts of [2745](../ideas/oblivion/nexus-2745.md), [4498](../ideas/oblivion/nexus-4498.md) and [1921](../ideas/oblivion/nexus-1921.md), approved by the owner on 13 December ([decision 104](../../OblivionRemastered/plans/104_after_review.md)) and confirmed on 22 December 17:48 ([bug 255](../bugs/255_komp_full_actions.md)). Design in the plan `NEW_combat_mods.md` of the branch.
 
 ## 1. Goal vector
@@ -37,7 +37,7 @@
 
 ## 4. Cases
 
-**One command** for C0, C1, C2, C3 and C5: `python -X utf8 testcases/tools/komp-combat/run.py go <run> <folder with both DLLs>`. The target is TestArena02 000274CC of the game with 100000 health in the hero's world, so one person takes every hit of the comparison.
+**One command** for C0, C1, C2, C3, C5, C17 and C14: `python -X utf8 testcases/tools/komp-combat/run.py go <run> <folder with both DLLs>`, the control K3 with `control` instead of `go`. The target is TestArena02 000274CC of the game with 100000 health in the hero's world, so one person takes every hit of the comparison.
 
 Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module with the observer `CombatProbe`, `cases.py` drives the hero through the game's own input actions, the observer writes the game's number, ours and the health really taken.
 
@@ -59,6 +59,7 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 | C14 | Arrows in the head stay visible in it, on a living and on a dead target, with and without a helmet → like the body | pair | partial, arrows in neck and shoulder stay, a head not photographed yet, [run c2](reports/2026-12-22_komp_combat_c2.md) |
 | C16 neighbour | An arrow in the body → stays, disappears and gets into the inventory as with the module off | pair | [NOT-TESTED] |
 | C15 | Search the body of the target after 20 head hits and 20 body hits → the arrows are there by the game's own share, the same with the module off | pair | partial, 13 arrows after 15 hits, no control yet, [run c2](reports/2026-12-22_komp_combat_c2.md) |
+| C17 | Twenty heads in a row at 100, 250 and 600 units → every arrow counted once, every head doubled once, whichever side of the game counts it first | series | [NOT-TESTED], `cases.py twenty`, its parser replayed on sample lines, a late and a lost hit are called wrong |
 | C13 | Cost of the handlers over 10 minutes of play, frame time A-B-A on one path | measurement | [NOT-TESTED] |
 
 Neighbours: poisoned arrow, enchanted bow, wear of the bow, Marksman paralysis of the Expert, Kill Slow Motion on a headshot, experience for Marksman and Destruction.
@@ -68,6 +69,7 @@ Neighbours: poisoned arrow, enchanted bow, wear of the bow, Marksman paralysis o
 | # | Control → expected | Status |
 |---|---|---|
 | K1 | `stand.py off` → C0, C2 and C5 give 1 : 1, 1 : 1 and 1 : 1, the levels are the game's | [NOT-TESTED] |
+| K3 | The probe without the module, thirty arrows → some counted by the TES side before Unreal sends them, about one in five as in run c2 | [NOT-TESTED] |
 | K2 | Broken versions of the formula and of the handlers → caught offline | pass · 22 December 2026, six and nine versions, `tools/pack050/test_combat.py` and `test_combat_handlers.py` of the pack. Hygiene, not a game test |
 
 ## 6. Verdict

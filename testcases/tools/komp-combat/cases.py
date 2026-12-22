@@ -1,6 +1,7 @@
 """Live cases of KrinikOblivionCombat: cases.py <run folder> <case> [arguments]. The run comes from komp_run.ps1 + komp_enter.py.
 
   first                     C0, C2, C3, C5 and the count for C1 in one go, prints what holds and what does not
+  twenty [heads]            head shots at 100, 250 and 600 units until so many heads are hit: each doubled once, none late
   ready                     bow, arrows, sword, spells, skills, mortal combat AI off, the view free of the mouse
   place [base]              a target that survives everything, remembered for the next cases
   shot head|body [n]        n full draws at that part of the target
@@ -172,7 +173,7 @@ class Combat(Live):
             f.seek(self.state["log"])
             text = f.read().decode("utf-8", "replace")
             self.keep(log=f.tell())
-        lines = [s.split(" INFO  ", 1)[-1] for s in text.splitlines() if re.search(r"CombatProbe|KrinikOblivionCombat|SDK|FAULT|handler", s)]
+        lines = self.last = [s.split(" INFO  ", 1)[-1] for s in text.splitlines() if re.search(r"CombatProbe|KrinikOblivionCombat|SDK|FAULT|handler", s)]
         for s in lines:
             if re.search(pattern, s):
                 print("   ", s[:260], flush=True)
@@ -218,7 +219,7 @@ class Combat(Live):
     def hide(self, distance, side="behind"):
         """Night, a dim hero and the posture taken after the teleport, which ends it. Returns only when the target does not see him."""
         self.console("set gamehour to 1")
-        self.skill("chameleon", 60)
+        self.skill("chameleon", 95)  # with 60 at 400 units the target still saw him, level 8 on 22 December
         self.step(distance, side)
         self.crouch("on")
         for _ in range(12):
@@ -259,9 +260,54 @@ class Combat(Live):
             self.first_person()
             self.track(part, "Combat/IA_Game_Combat_Attack", 25, 155, 230, swap)
             time.sleep(155 / 60 + 2.4)
-            out += [s for s in self.log("DAMAGE|SNEAK|HIT|headshot|sneak shot|crosshair|FAULT") if " HIT hit" in s or s.startswith("HIT")]
+            out += [s for s in self.log("DAMAGE|SNEAK|HIT|SEND|TOUCH|touch|arrow into|headshot|sneak shot|crosshair|FAULT")
+                    if " HIT hit" in s or s.startswith("HIT")]
         self.look()
         return out
+
+    def twenty(self, heads=20, module=True):
+        """C0 as a series. An arrow lands where it lands: the bone of its own line says what the damage has to be."""
+        self.console("set gamehour to 12")
+        self.place()
+        self.crouch("off")
+        rows, wrong, first = [], [], 0
+        for n in range(60):
+            distance = (250, 100, 600)[n % 3]
+            self.step(distance)
+            self.first_person()
+            self.log("^$")
+            self.track("head9", "Combat/IA_Game_Combat_Attack", 25, 155, 230)
+            time.sleep(155 / 60 + 2.4)
+            new = self.log("^$")
+            text = "\n".join(new)
+            bones = re.findall(r"arrow into «([^»]*)»", text)
+            hits = [float(x) for x in re.findall(r" HIT hit .* taken ([\d.]+)", text)]
+            doubled = len(re.findall(r"headshot [\d.]+ -> ", text))
+            damage = [i for i, s in enumerate(new) if " DAMAGE hit" in s]
+            send = [i for i, s in enumerate(new) if " SEND from" in s]
+            touched = bool(damage) and (not send or damage[0] < send[0])   # counted before Unreal has sent it
+            first += touched
+            head = bool(bones) and "head" in bones[-1].lower()
+            # A miss leaves nothing behind. A bone without damage is a lost hit.
+            good = not (hits or bones) or (len(hits) == 1 and doubled == (head and module))
+            rows.append((distance, bones, hits, doubled, touched))
+            if not good:
+                wrong.append(n)
+            print("ok   " if good else "WRONG", n, distance, "bones", bones, "taken", hits, "doubled", doubled,
+                  "TES first" if touched else "", flush=True)
+            if not good:
+                print("\n".join("      " + s[:200] for s in new if re.search("SEND|TOUCH|touch|arrow|DAMAGE|HIT|headshot", s)), flush=True)
+            if sum(1 for r in rows if r[2] and r[1] and "head" in r[1][-1].lower()) >= int(heads) or (not module and n >= int(heads)):
+                break
+        counted = sum(1 for r in rows if r[2] and r[1] and "head" in r[1][-1].lower())
+        print("TWENTY", len(rows), "arrows,", counted, "heads,", sum(len(r[2]) for r in rows), "hits,", first, "counted by the TES side first,",
+              len(wrong), "wrong", flush=True)
+        self.look()
+        return counted, wrong, first
+
+    def control(self, arrows=30):
+        """Without the module: how often does the game count an arrow before Unreal has sent it."""
+        return self.twenty(arrows, module=False)
 
     def swap(self):
         return self.shot("body", swap=SWORD)
@@ -338,17 +384,17 @@ class Combat(Live):
         self.crouch("off")
         self.step(250)
         taken = {}
-        for part in ("body", "head"):
-            rows = self.shot(part, 2)
+        for part, aim in (("body", "body"), ("head", "head9")):
+            rows = self.shot(aim, 2)
             taken[part] = number(rows, "taken")
         ok = all(taken.values())
         verdict("C0 head to body, seen", ok and near(max(taken["head"]) / max(taken["body"]), 2), taken)
         # A new target each time: the first arrow warns the one it hits.
         hidden = {}
-        for part in ("body", "head"):
+        for part, aim in (("body", "body"), ("head", "head9")):
             self.place()
-            self.hide(400)
-            rows = self.shot(part)
+            self.hide(700)
+            rows = self.shot(aim)
             hidden[part] = number(rows, "taken")
             print("sneak", number(rows, "sneak"), flush=True)
         ok = all(hidden.values())
@@ -361,12 +407,14 @@ class Combat(Live):
         self.place()
         self.hide(400)
         unseen = number([s for s in self.spell() if "EFFECT cast" in s and "FIDG" in s], "left")
+        skills = [tuple(map(float, m)) for s in self.last for m in re.findall(r"Destruction (\d+) Sneak (\d+) -> x([\d.]+)", s)]
+        factor = min(3, 1 + skills[-1][0] // 25 / 4 + skills[-1][1] // 25 / 4) if skills else 0
         self.crouch("off")
         self.skill("chameleon", 0)
         self.step(250)
         time.sleep(2)
         seen = number([s for s in self.spell() if "EFFECT cast" in s and "FIDG" in s], "left")
-        verdict("C5 hidden spell to seen, 100 and 50", bool(unseen and seen) and near(unseen[0] / seen[0], 2.5), unseen, seen)
+        verdict("C5 hidden spell to seen", bool(unseen and seen) and near(unseen[0] / seen[0], factor), unseen, seen, "wanted", factor, skills)
         self.walk(150, "walk")
         self.walk(150)
         text = MSPR.read_text("utf-8", "replace")

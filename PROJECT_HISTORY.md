@@ -1,5 +1,20 @@
 # KUMM — Project History (the chronicle)
 
+## 23 December 2026 · handover of the seat runs, moved by the seat combat
+
+### Handover of the seat runs, session 0dd33602, closed 22 December 23:30
+
+[OWNER] 22 December 2026 23:28 Minsk · «Закрывай твой чат.» The works below are free. The game, the lock and the installation hold nothing of mine.
+
+- [x] **Souls in gems,** `feature/soul-gems` 703fd58 and b72c3f9: all smoke cases passed in the game, handed to the coordinator for the merge at 23:27.
+- [ ] **Souls, next: a gem is worn by what is taken out of it.** Top of plan 101 of that branch, his words and examples stand there. First step: find where the save keeps a second number for a gem. **Question to him, asked at 23:27 and not answered:** does the wear hold at the altar of enchanting and for Azura's Star. My advice: altar yes, the star stays reusable.
+- [ ] **Combat, `feature/combat-mods`: build 2 is late on one head shot in five.** First step: a build that logs EVERY call of `onArrowSent` with shooter, flags, arrow and return address, then twenty arrows, `.work/combat_src/order.py` shows the order (put the new run name into it). Details in `plans/NEW_combat_mods.md`, «Open after run c2». After that C2, C3 and C5 (hidden: more than 400 units or Sneak 100), C14 with a picture of an arrow in a HEAD, C15 and C16 against `stand.py off`.
+- [ ] His words for the arrows, 22:32: they stay stuck in the head and get into the enemy's inventory as in the game. 22:47: the headshots are entirely our own mod. 23:24: «Ты низко берешь», aim 8 to 10 above the bone.
+- [ ] **Not answered by him:** do the numbers of Better Sneak and SpellSneak become our own too.
+- [ ] **Difficulty** has not been in the game. Aim, view and timing of the stand are corrected, its runner uses them.
+
+KNOWLEDGE: arrows, bones and the time of an arrow in a head in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · view, crouching and timing of the stand in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · who is the coordinator in the [constitution](TEAM_CONSTITUTION.md), section 9 · EXP-0747.
+
 ## 22 December 2026 · sections moved out of STATUS.md at the close of session fb0b67
 
 ### Handover of the seat camera, session 376fc5, 18:56
