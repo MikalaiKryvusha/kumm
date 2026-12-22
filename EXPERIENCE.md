@@ -98,6 +98,17 @@
 
 ## Entries
 
+### EXP-0730 · 2026-12-22 · ✅ · #oblivion #reverse #saves #design
+class: value-reused-as-index
+**Context:** A soul gem keeps its soul as one byte, 1 to 5. The feature needs an exact charge per gem.
+**Tried / did:** The first design put larger codes into that byte, because every charge is a multiple of 40 and the loader checks no range. Listed every reader before writing code: the altar and the enchanting page use the byte as an index into a table of six pointers.
+**Result:** That design would have worked at capture and in the save, then read a foreign pointer at the altar, and after the removal of the mod in every such save. The exact value goes into a second native field of the same item, which the game already copies, saves and loads (read in the code, not yet seen in the game).
+**Lesson:** Before widening the range of a game value, list all of its readers and look for indexing. Before building a ledger beside the game, look for an unused field in the object's own data list, it follows the object by itself.
+**Repro:** `python -B -X utf8 testcases/tools/komp_extra_users.py <exe> 2f`, then `komp_exe_read.py <exe> 67a8330:40`
+**Trigger:** A plan to store more in an existing byte, or a side table keyed by item, actor or save.
+**Not for:** Values that only our own code reads.
+mechanized: `testcases/tools/komp_extra_users.py`
+
 ### EXP-0729 · 2026-12-22 · ✅ · #hooks #parallel-sessions #test-debt
 class: shared-state-two-owners
 **Context:** A session that wrote no code was stopped by test-after-code for testcases/tools/komp_switch.ps1.
