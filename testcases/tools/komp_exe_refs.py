@@ -1,6 +1,7 @@
 # Find who uses an address of the Oblivion Remastered executable. Companion of komp_exe_read.py, reads files only.
 # Usage: komp_exe_refs.py <exe> refs <rva> ...            rip-relative operands and rel32 calls or jumps that land on a target
 #        komp_exe_refs.py <exe> id <versionlib> <ID> ...  Address Library ID of CommonLibOB64 to RVA
+#        komp_exe_refs.py <exe> text <part of a name> ... names inside the game and who uses them, the way to its own commands
 # refs tests every byte position of the code, so a hit can sit inside an instruction. Confirm it with komp_exe_read.py.
 import struct
 import sys
@@ -31,6 +32,12 @@ class Exe:
                 return raw + rva - va
         raise ValueError(f'{rva:x} is not in the file')
 
+    def offset_or_none(self, rva):
+        try:
+            return self.offset(rva)
+        except ValueError:
+            return None
+
     def function(self, rva):
         k = int(np.searchsorted(self.functions[:, 0], rva, 'right')) - 1
         return f'in {self.functions[k, 0]:x}' if k >= 0 and rva < self.functions[k, 1] else 'outside functions'
@@ -50,6 +57,22 @@ class Exe:
                         yield int(end[i]) + tail, int(i) + va + start, tail
 
 
+def texts(exe, part):
+    """Strings of one or two bytes per letter that contain the part: (rva, string)."""
+    whole = bytes(exe.data) if len(exe.data) < SPAN else exe.data.obj.tobytes()
+    for step, needle in ((1, part.encode('ascii')), (2, part.encode('utf-16-le'))):
+        at = whole.find(needle)
+        while at >= 0:
+            start = at
+            while at - start < 200 and whole[start - step:start] != bytes(step):
+                start -= step
+            for va, _, raw in exe.sections:
+                if raw <= start and exe.offset_or_none(va + start - raw) == start:
+                    yield va + start - raw, whole[start:start + 240].split(bytes(step))[0].decode('latin1').replace(chr(0), '')
+                    break
+            at = whole.find(needle, at + len(needle))
+
+
 def main():
     if sys.argv[2] == 'id':
         library = open(sys.argv[3], 'rb').read()
@@ -57,6 +80,12 @@ def main():
             print(x, hex(struct.unpack_from('<I', library, 96 + 4 * int(x))[0]))
         return
     exe = Exe(sys.argv[1])
+    names = {}
+    if sys.argv[2] == 'text':
+        names = dict(row for part in sys.argv[3:] for row in texts(exe, part))
+        for rva, name in sorted(names.items()):
+            print(f'{rva:x} {name[:140]}')
+        sys.argv[3:] = [f'{rva:x}' for rva in names]
     for target, place, tail in sorted(exe.refs(int(x, 16) for x in sys.argv[3:])):
         o = exe.offset(place)
         before = bytes(exe.data[o - 3:o])

@@ -100,12 +100,12 @@
 
 ### EXP-0755 · 2026-12-23 · ❌→✅ · #oblivion #creatures #native #recon #reports
 class: false-negative-search
-mechanized: `testcases/tools/komp-scene/exe/strings_xref.py`, the search by names inside the game file
+mechanized: `testcases/tools/komp_exe_refs.py`, mode `text`, the search by names inside the game file
 **Context:** the creature generator had grown a constructor of its own, with two registrations and their undo, over 40 trials.
 **Tried / did:** looked for how the engine itself makes and removes a private actor, then searched the game file for names of its own messages, then read the raw log of trial 207 instead of its report.
 **Result:** ✅ the game has the whole recipe, CreateFullActorCopy: copy of the record, own numbers, ordinary factory, place in the save, deletion on failure. ❌ Trial 207 had used this very command on 15 December and excluded it. Its log lists three wolves with their Unreal body after F9 (BP_Wolf_C, no frame was taken) and numbers that had grown twice, two separate causes with a cure each.
 **Lesson:** before building beside the engine, search its file for the names of its own commands and messages (`Create`, `Copy`, `Dynamic`, `Remove`) and read what they call. An excluded path is excluded only for the causes that were named: read the raw log again when the way around it has become long.
-**Repro:** `python -B -X utf8 testcases/tools/komp-scene/exe/strings_xref.py DynamicForm`, then `exe_read.py <address>` and `callers.py <address>` beside it.
+**Repro:** `python -B -X utf8 testcases/tools/komp_exe_refs.py <game exe> text DynamicForm`, then `komp_exe_read.py <game exe> <address>`. I had written a second pair of readers first, because I did not search HOUSE_RULES_REFERENCE.md for the tool, checklist step 2.
 **Trigger:** the third part of our own machinery around one engine function → search the engine for the same action first.
 **Not for:** proof that the path works. Reading the code shows an order, the game decides.
 

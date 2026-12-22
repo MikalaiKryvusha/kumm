@@ -143,6 +143,14 @@ A cast spawns UE blueprints `Art/FX/magic/<School>/BPCI_Spell_<Effect>_{Casting,
 
 A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`, type 0x2F). The charge is not stored: `exe+0x69303D0` turns the size into one of five integer settings (`iSoulLevelValue…`), `exe+0x66401D0` gives the charge of an item to the altar and the enchanting page. Capture is `exe+0x66486C0` with one caller, it takes only empty gems. The size is also an index into a table of six pointers at `exe+0x9481C80`, so a size above 5 reads foreign memory. All readers and the design of the poured charge: `researches/200_soul_gems.md` in branch `feature/soul-gems` of the private pack. Tools: [komp_extra_users.py](../../testcases/tools/komp_extra_users.py) lists who uses one kind of item data, [komp_exe_refs.py](../../testcases/tools/komp_exe_refs.py) who uses an address.
 
+### Personal records of creatures and temporary forms (23 December 2026, Steam 1.512.105.0, read in the executable, nothing called)
+
+- The game can give one creature a record of its own: CreateFullActorCopy (6A091D8) copies the record of the species, calls the ordinary factory (6627C60) with the copy and enters it into the save (6703220). While loading 670F1A0 reads these records. Trial 207 of 15 December ran this command in the game.
+- The native copy leaves out items, AI with packages, script, animations and attack damage. The save keeps none of the first four.
+- Unreal learns about the record by the message CreateDynamicFormFromCopy (66B01F0, receiver 475CB10). A person takes its looks from the source, a creature gets a record without a model.
+- SetTemporary (6612830) takes a form out of the list by number and marks it, the destructor of a marked form touches no list. The game uses it for its own copies while searching a path. Seen in the emulator, [stand 270](../../testcases/reports/2026-12-23_komp050_actor270.md).
+- All addresses and limits: `researches/132_birth_paths.md` of the private Oblivion repository, first paragraphs.
+
 ### Text language, class page and autosaves (22 December 2026, Steam 1.512.105.0, runs e1 and e2 of [plan 171](../../../OblivionRemastered/plans/171_epic169_2_game.md))
 
 - The text language is stored in `SaveGames/Save_Settings.sav` as the pair `culture=` → `ru` or `en`, not in the ini files. Replacing the two letters in a copy starts the game in the other language. The graphics choices live in the same file and are written when Apply Changes is pressed.
