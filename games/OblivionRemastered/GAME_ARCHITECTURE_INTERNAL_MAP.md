@@ -63,6 +63,15 @@ The editor is `WBP_Modern_CharacterCreationMenu_C`; its `Header.HorizontalBox` h
 
 The game's counter is `/Game/UI/AltarDebug/WBP_BasicDebugInfo` (native `AltarGraphicsSettingsDebugInfo`, owned by `VAltarGameInstance`, in the viewport): a `CanvasPanel` with a `VerticalBox` (anchor top-right, position 400/0, size 100/100, alignment 5/0, so its right edge touches the screen) holding the text blocks `FPS` and `VRAM` (right-justified, white at 50 % alpha). The blueprint only sets `FPSTextBlock = FPS`, `VRAMTextBlock = VRAM`. The native tick (0x1448c2170) writes FText «FPS: {0}» into the block `FPSTextBlock` points to, only while that block is visible, every `Altar.GraphicsOptions.DebugInfoRefreshFrequency` frames (default 5; a first write right after a flag at +0x2D0). The on/off setting is `Altar.GraphicsOptions.ShowFPS` (also `ShowVRAM`): the game shows or hides the block `FPSTextBlock` points to. KrinikOblivionTweaks re-points `FPSTextBlock` to an off-tree block, copies that block's visibility onto `FPS` every 0.5 s and writes the 0.5 s average there (probes `kcsfps`, `kcsfpsvis`, `kcscmd`; cases `testcases/TC_komp_fps_counter.md`).
 
+## Layers of the interface and who hides them (KrinikOblivionHideUI, observed 2026-12-22 on 1.512.105.0)
+
+`FindFirstOf("VAltarHud")` is the `MyHUD` of the player controller, one actor. Its `GetPrimaryGameLayout()` returns the only `WBP_PrimaryGameLayout_C` with one stack per layer: `GameStack` (compass, reticle, bars, quick slots, prompts), `GameMenuStack` (pause menu and its pages), `MenuStack`, `ModalStack`, `FadeWidgetStack`, `LoadingScreenStack`. The layout and its stacks survive doors and a quickload, so an opacity set on `GameStack` stays. The frame counter lies outside, see above.
+
+- Render opacity 0 on `GameStack` hides the interface alone. Activation, doors, dialogues with subtitles, menus and the cursor work, [report](../../testcases/reports/2026-12-22_komp_hideui263.md).
+- `VUIStateSubsystem:SetGlobalVisibility(bool)` (RVA 48f4350) sets byte 0x51 and broadcasts to `VModernHudPrimaryLayout`. The game owns it: false at every fade to black, true at the fade to the game, seen live at two doors.
+- `VAltarHud:ToggleHUDVisibility()` takes no parameter and hides the whole layout. Not run by us, the trouble with doors is a note of the OblvBench author. `VAltarUISubsystem` has no such function in this version, only the delegate `OnToggleHUDVisibility`.
+- Is a window open? `VAltarUISubsystem:IsMenuVisible()` answers true in the pause menu and false in a dialogue. `PlayerController.bShowMouseCursor` is true in both (keyboard and mouse, a gamepad was not tried).
+
 ## Kill slow motion
 
 [Kill Slow Motion](mods/KillSlowMotion.md) records the current hit target and reacts to a fall. [Combat trace](../../testcases/reports/2026-12-20_komp_kill_credit.md) confirms Mainspring KILL BEFORE player attribution on frost and shock knockouts and KILL AFTER on a mortal rat. The two outcomes both sent DoRagdoll with setup 3. Read the actual state before classifying a fall.

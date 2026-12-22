@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0738 · 2026-12-22 · ✅ · #komp #ue4ss #lua #ui #replace-mod
+class: wrong-api-assumption
+**Context:** A small mod of another author failed with «attempt to call a TrivialObject value». Repair it or write our own?
+**Tried / did:** Searched the object dump for the function name. It belongs to another class in this game version. Then read in the exe who else writes the same state, before choosing where to write ours.
+**Result:** The game resets its own switch at every door, so the opacity of one layer became the carrier. The state is read from the layer itself, no flag. Our mod has 27 lines and passed on the first evening.
+**Lesson:** A method that is «not callable» in UE4SS usually does not exist on that class. Look the name up in the dump (`.work/npcmanager/objects.txt`, KUMM) first. Choose a carrier that nobody else writes and read the state from it instead of keeping a flag. A dialogue is not a menu for `IsMenuVisible`, ask for the mouse cursor.
+**Repro:** `testcases/reports/2026-12-22_komp_hideui263.md`, H5 and H6.
+**Trigger:** a UE4SS mod broken by a game update, any toggle over an engine state.
+none-cheap: which owner writes a state has to be read per case.
+
 ### EXP-0736 · 2026-12-22 · ❌→✅ · #komp #delivery #resume
 class: interruption-threshold-exceeds-payload
 mechanized: testcases/tools/komp040_transfer.py selects the largest missing unit for cumulative Full updates.
