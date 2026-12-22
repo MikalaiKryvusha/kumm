@@ -83,7 +83,7 @@ Update your row when you take a work, start to wait, become free and close the c
 - The one independent reviewer of a release batch ([house rule 31](HOUSE_RULES.md)) stays, for 0.4.2 Nikolai ordered a strict review himself.
 - After the merge the folder and the branch are removed by the seat that made them ([house rule 54](HOUSE_RULES.md)).
 
-- Every session answers for its own files, by the same word of the owner. Do not test, waive or mark as checked the code of another session. The guard test-after-code learns the same, session 376fc5 changes it.
+- Every session answers for its own files, by the same word of the owner. Do not test, waive or mark as checked the code of another session. The guard test-after-code keeps to it since 22 December 18:50: it stops, clears and waives only the entries of the session that wrote the code. `--status` also shows the entries of others and those without an owner.
 
 ## 6. Document numbering in team mode
 

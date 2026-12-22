@@ -411,6 +411,11 @@ try {
   const st = spawnSync(process.execPath, [TAC, '--selftest'], { encoding: 'utf8' });
   check('its own selftest (14 steps) is green', st.status === 0 && /selftest OK/.test(st.stdout || '') ? 'green' : 'red: ' + (st.stdout || '').slice(0, 120), 'green');
   check('control: garbage on stdin (fail-open)', spawnSync(process.execPath, [TAC], { input: '{not json', encoding: 'utf8' }).status, 0);
+  // 2026-12-22: several sessions in one folder, each answers for its own code. TEST_HOOK=<old copy> is the red proof of these cases
+  const several = spawnSync(process.execPath, [resolve(ROOT, 'tools/guard-sessions-cases.mjs'), process.env.TEST_HOOK || TAC], { encoding: 'utf8' }).stdout || '';
+  const lines = several.split(/\r?\n/).filter((l) => /^(green|RED) /.test(l));
+  for (const l of lines) check('sessions: ' + l.replace(/^(green|RED)\s+/, '').split(' | ')[0], /^green/.test(l) ? 'green' : l.split(' | ')[1], 'green');
+  check('sessions: all ten cases ran', lines.length, 10);
 } catch (e) {
   check('part I ran to the end', 'crashed: ' + String(e && e.message).split(NL)[0].slice(0, 80), 'completed');
 }

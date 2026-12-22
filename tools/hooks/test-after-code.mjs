@@ -21,6 +21,12 @@
 //   node tools/hooks/test-after-code.mjs --status   # долг сейчас
 //   node tools/hooks/test-after-code.mjs --selftest
 //
+// Sessions (2026-12-22). Several windows work in this folder at once. Every entry of the list carries the id of the session that wrote the
+// code (`session_id` of the event, CLAUDE_CODE_SESSION_ID on the command line). A session is stopped, cleared and waived for its own entries
+// only, and asked for the cases of the TC files it wrote or changed. Without an id (Codex, a bare terminal) the whole list counts, as before.
+// Entries of closed sessions and entries without an owner stay in the list and in --status until a session without an id clears them.
+// GAP: a file that two sessions write belongs to the last one; a TC file written past Write/Edit has no owner and stops nobody with an id.
+//
 // @guard test-after-code
 // THREAT:         агент пишет код, проверяет его синтаксисом и говорит «готово» (или спрашивает владельца, можно ли проверить) — код не
 //                 видел живого прогона
@@ -45,7 +51,8 @@
 //  testcases/reports/2026-10-25_test-after-code-hook.md]
 // 2026-10-28: открытые кейсы — --selftest зелёный (свежий файл: S3 blocked и F3 [NOT-TESTED] найдены, старый файл и pass/fail — нет; Stop
 // блок, повтор без правок — тишина, после прогона — тишина); мутант «openCases пуст» красный в 2 точках.
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, readdirSync, statSync, utimesSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, readdirSync, statSync, utimesSync, openSync, closeSync, unlinkSync,
+  renameSync } from 'node:fs';
 import { join, resolve, relative, isAbsolute, extname, dirname, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -146,7 +153,7 @@ const CASE_WINDOW_H = 6;
 const OPEN_STATUS = /^\s*(\[NOT-TESTED\]|blocked\b)/i;
 
 /** Cases still waiting for a run: `<file>:<case id>` from the status column of every table in recently touched TC files. */
-export function openCases(root, now) {
+export function openCases(root, now, mine = () => true) {
   const dir = join(root, 'testcases');
   const since = Date.parse(now) - CASE_WINDOW_H * 3600e3;
   let names = [];
@@ -154,7 +161,7 @@ export function openCases(root, now) {
   const out = [];
   for (const n of names) {
     const p = join(dir, n);
-    if (statSync(p).mtimeMs < since) continue;
+    if (!mine(n) || statSync(p).mtimeMs < since) continue;
     let col = -1;
     for (const line of readFileSync(p, 'utf8').split(/\r?\n/)) {
       if (!line.startsWith('|')) { col = -1; continue; }
@@ -183,77 +190,131 @@ function load(root) {
     return { debt, waivers: legacy.waivers || [], lastStopDebt: legacy.lastStopDebt || '' };
   } catch { return { debt: {}, waivers: [], lastStopDebt: '' }; }
 }
+// The new list replaces the old one in one step, so a reader never meets half a file.
 function save(root, s) {
   mkdirSync(dirname(join(root, STATE)), { recursive: true });
-  writeFileSync(join(root, STATE), JSON.stringify(s, null, 1) + '\n');
+  const next = join(root, STATE) + `.${process.pid}`;
+  writeFileSync(next, JSON.stringify(s, null, 1) + '\n');
+  renameSync(next, join(root, STATE));
 }
+
+// Two sessions write at the same moment: the second waits for the first, otherwise it would save its older copy over the new entry.
+const LOCK_STALE_MS = 10_000, LOCK_TRIES = 150, LOCK_POLL_MS = 20;
+function locked(root, fn) {
+  const path = join(root, STATE) + '.lock';
+  mkdirSync(dirname(path), { recursive: true });
+  for (let i = 0; i < LOCK_TRIES; i++) {
+    let fd;
+    try {
+      fd = openSync(path, 'wx');
+    } catch (e) {
+      // Windows answers EPERM or EACCES while the holder is deleting the file.
+      if (!['EEXIST', 'EPERM', 'EACCES'].includes(e.code)) break;
+      try { if (Date.now() - statSync(path).mtimeMs > LOCK_STALE_MS) unlinkSync(path); } catch { /* just released */ }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, LOCK_POLL_MS);
+      continue;
+    }
+    try { return fn(); } finally { closeSync(fd); try { unlinkSync(path); } catch { /* taken for stale by another session */ } }
+  }
+  return fn();   // a stuck lock never silences the order
+}
+
+/** The entries a session answers for. Without an id — all of them. */
+const own = (debt, sid) => Object.fromEntries(Object.entries(debt).filter(([, d]) => !sid || d.session === sid));
+/** The name of a TC file of this project, or null. */
+const caseFile = (root, path) => (dirname(resolve(path)) === join(resolve(root), 'testcases') && /^TC_.*\.md$/.test(basename(path)) ? basename(path) : null);
 
 /** One Claude Code event → the hook's stdout object (or null for silence). Mutates the state file. */
 export function handle(event, root = ROOT, sandbox = SANDBOX, now = new Date().toISOString()) {
+  const tool = event.tool_name || '';
+  const command = (event.tool_input || {}).command || '';
+  // Most commands change nothing here. They leave without waiting for the lock.
+  if (/^(Bash|PowerShell)$/.test(tool) && !deploysOf(command).length
+    && !cleared(command, own(load(root).debt || {}, event.session_id)).length) return null;
+  return locked(root, () => judge(event, root, sandbox, now));
+}
+
+function judge(event, root, sandbox, now) {
   const s = load(root);
-  s.debt ||= {}; s.waivers ||= [];
+  s.debt ||= {}; s.waivers ||= []; s.stops ||= {}; s.cases ||= {};
   const tool = event.tool_name || '';
   const name = event.hook_event_name || '';
+  const sid = event.session_id || '';
   if (name === 'Stop') {
-    const keys = Object.keys(s.debt);
-    const cases = openCases(root, now);
-    if (!keys.length && !cases.length) { s.lastStopDebt = ''; save(root, s); return null; }
-    const sig = keys.sort().join('|') + '@' + (keys.length ? Math.max(...Object.values(s.debt).map((d) => Date.parse(d.at))) : 0) + '#' + cases.join('|');
-    if (event.stop_hook_active && s.lastStopDebt === sig) return null;   // asked already, nothing new written — no endless loop
-    s.lastStopDebt = sig;
+    const mine = own(s.debt, sid);
+    const keys = Object.keys(mine);
+    const cases = openCases(root, now, (n) => !sid || (s.cases[n] || []).includes(sid));
+    if (!keys.length && !cases.length) { delete s.stops[sid]; save(root, s); return null; }
+    const sig = keys.sort().join('|') + '@' + (keys.length ? Math.max(...Object.values(mine).map((d) => Date.parse(d.at))) : 0) + '#' + cases.join('|');
+    if (event.stop_hook_active && s.stops[sid] === sig) return null;   // asked already, nothing new written — no endless loop
+    s.stops[sid] = sig;
     save(root, s);
-    return { decision: 'block', reason: [keys.length ? FULL(list(s.debt)) : '', cases.length ? CASES(cases) : ''].filter(Boolean).join(' ') };
+    return { decision: 'block', reason: [keys.length ? FULL(list(mine)) : '', cases.length ? CASES(cases) : ''].filter(Boolean).join(' ') };
   }
   if (/^(Write|Edit|MultiEdit)$/.test(tool)) {
     const path = (event.tool_input || {}).file_path;
     if (!path) return null;
+    const tc = caseFile(root, path);
+    if (tc && sid && !(s.cases[tc] || []).includes(sid)) { (s.cases[tc] ||= []).push(sid); save(root, s); }
     const rel = relative(sandbox, resolve(path)).replaceAll('\\', '/');
     if (!rel || rel.startsWith('..') || isAbsolute(rel)) return null;
     const kind = kindOf(rel);
     if (!kind) return null;
-    const first = Object.keys(s.debt).length === 0;
-    s.debt[rel] = { kind, at: now };
+    const first = Object.keys(own(s.debt, sid)).length === 0;
+    s.debt[rel] = { kind, at: now, ...(sid && { session: sid }) };
     save(root, s);
-    const text = first ? FULL(list(s.debt)) : SHORT(Object.keys(s.debt).length, list(s.debt));
+    const mine = own(s.debt, sid);
+    const text = first ? FULL(list(mine)) : SHORT(Object.keys(mine).length, list(mine));
     return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } };
   }
   if (/^(Bash|PowerShell)$/.test(tool)) {
     const command = (event.tool_input || {}).command || '';
-    const done = cleared(command, s.debt);
+    const done = cleared(command, own(s.debt, sid));
     for (const k of done) delete s.debt[k];
     const deployed = deploysOf(command);
     if (deployed.length) {
-      const first = Object.keys(s.debt).length === 0;
-      for (const k of deployed) s.debt[k] = { kind: 'game', at: now };
+      const first = Object.keys(own(s.debt, sid)).length === 0;
+      for (const k of deployed) s.debt[k] = { kind: 'game', at: now, ...(sid && { session: sid }) };
       save(root, s);
-      const text = first ? FULL(list(s.debt)) : SHORT(Object.keys(s.debt).length, list(s.debt));
+      const mine = own(s.debt, sid);
+      const text = first ? FULL(list(mine)) : SHORT(Object.keys(mine).length, list(mine));
       return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } };
     }
     if (!done.length) return null;
     save(root, s);
-    const left = Object.keys(s.debt).length;
+    const mine = own(s.debt, sid);
+    const left = Object.keys(mine).length;
     return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext:
-      `test-after-code · прогон засчитан для: ${done.join(', ')} — прочитай его результат и сравни с ожидаемым${left ? `; непроверенным осталось: ${list(s.debt)}` : '; непроверенного кода нет'}.` } };
+      `test-after-code · прогон засчитан для: ${done.join(', ')} — прочитай его результат и сравни с ожидаемым${left ? `; непроверенным осталось: ${list(mine)}` : '; непроверенного кода нет'}.` } };
   }
   return null;
 }
 
 // ── CLI ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const argv = process.argv.slice(2);
+const SID = process.env.CLAUDE_CODE_SESSION_ID || '';
 if (argv[0] === '--status') {
-  const s = load(ROOT);
-  const keys = Object.keys(s.debt || {});
-  console.log(keys.length ? `test debt: ${keys.length} — ${keys.map((k) => `${k} [${s.debt[k].kind}]`).join(', ')}` : 'test debt: none');
+  const debt = load(ROOT).debt || {};
+  const line = (keys) => keys.map((k) => `${k} [${debt[k].kind}]`).join(', ');
+  const mine = Object.keys(own(debt, SID));
+  console.log(mine.length ? `test debt: ${mine.length} — ${line(mine)}` : 'test debt: none');
+  const rest = Object.keys(debt).filter((k) => !mine.includes(k));
+  const theirs = rest.filter((k) => debt[k].session), nobody = rest.filter((k) => !debt[k].session);
+  for (const id of new Set(theirs.map((k) => debt[k].session))) console.log(`session ${id.slice(0, 8)}: ${line(theirs.filter((k) => debt[k].session === id))}`);
+  if (nobody.length) console.log(`without an owner: ${line(nobody)}`);
   process.exit(0);
 }
 if (argv[0] === '--waive') {
   const why = argv.slice(1).join(' ').trim();
   if (!why) { console.log('--waive needs a reason: why this code cannot be run (no device, the owner is in the game, …)'); process.exit(1); }
-  const s = load(ROOT);
-  const keys = Object.keys(s.debt || {});
-  (s.waivers ||= []).push({ at: new Date().toISOString(), files: keys, why });
-  s.debt = {};
-  save(ROOT, s);
+  const keys = locked(ROOT, () => {
+    const s = load(ROOT);
+    const mine = Object.keys(own(s.debt ||= {}, SID));
+    (s.waivers ||= []).push({ at: new Date().toISOString(), files: mine, why, ...(SID && { session: SID }) });
+    for (const k of mine) delete s.debt[k];
+    save(ROOT, s);
+    return mine;
+  });
   console.log(`waived ${keys.length} file(s): ${why}`);
   process.exit(0);
 }
