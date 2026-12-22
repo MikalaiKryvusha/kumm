@@ -5,6 +5,8 @@
 > **Status:** wanted by the owner, he answered in the issue on 22 December 14:42 Minsk that he will look for fuller voice packs. Not in 0.4.2.
 > **Outbound:** [Full 0.5.0](../../../OblivionRemastered/plans/139_EPIC_komp050.md) · [voice decisions](../../interviews/interview_043_komp_npc_voices.md) · [inclusion records](../../games/OblivionRemastered/PACK_CANDIDATES.md)
 
+**Priority.** [OWNER] 22 December 2026 20:59 Minsk · «Так же важно с русской озвучкой разобраться. После релиза 0.4.2 - будет первым приоритетом попробовать ту озвучку с Плейграундн». So the candidate of GarikGrea below is the first work after the release of 0.4.2, before the other works of 0.5.0.
+
 ## Goal
 
 Achieve: a player of the Russian version hears Russian speech from every NPC, the lines added by the remaster and the Deluxe edition included.

@@ -33,3 +33,16 @@ Functional run: NONE in the game. Read offline: 610 inventories end with the sam
 ## 7. Verdict
 
 partial — the rules and the numbers hold offline. The branch is not ready for the merge: no build step for the pack, no log line of the plugin, no game run.
+
+## 8. Second round, 20:50–21:00, version 0.2.0
+
+**Why.** The first version poured in enchantment limits (120 … 800) and paid out in charge (150 … 1600), so two petty souls became 800 instead of 300. Section 4 above proved the module against the same wrong table, the stand could not see it. Now the stand reads the charge from the game's settings and counts the energy before and after in that unit.
+
+- 20:55 +03:00 · `PYTHONPATH=.work/poison255/python python -B -X utf8 testcases/tools/komp_souls101.py .work/ft_soul_gems/_work/dll 600` · PASS. 29 altered bytes refused. Every charge in steps of 50 read exactly at the four menu places with two different sets of settings. 614 inventories end as the rules say (394 whole, 23 partly lost, 197 without room), gems born with a soul among them. 26 captures equal to the stock function byte for byte. Settings that do not rise leave the capture to the game. A log line takes 6 µs with its write.
+- 20:56 +03:00 · `… komp_souls101_mutants.py .work/ft_soul_gems .work/ft_soul_gems/_work/mutants3` · all 18 broken versions caught.
+- 20:53 +03:00 · `_work/compare_rules.py` · the rules in the stand and the old `soul.lua` with the same numbers agree in 20000 inventories. After that the Lua model, its ledger and its test `komp_soul_gems.lua` were removed.
+- 20:58 +03:00 · `_work/try_add.py` with the catalogue of candidate 0.4.2 (full13) · the build step adds the plugin to the four Full variants and to no Fixed one, a second call changes nothing, a foreign copy is refused.
+
+Build: KrinikOblivionSmartSoulGems.dll, 151040 bytes, SHA-256 93839ab3ea3f…
+
+Functional run: still NONE in the game. Verdict stays partial.
