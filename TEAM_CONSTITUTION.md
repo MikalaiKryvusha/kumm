@@ -110,7 +110,7 @@ A work is cut so that one chat can finish it. A seat that notices its context ru
 
 ## 9. Launch and stop
 
-**Launch.** Nikolai opens a window. The session runs `/resume` in full, reads this document and the board, writes to the coordinator, gets a work, joins the board. The coordinator checks `ListAgents` between his own steps and writes to new sessions first. This document belongs to the re-read core while the team works.
+**Launch.** Nikolai opens a window. The session runs `/resume` in full, reads this document and the board, writes to the coordinator, gets a work, joins the board. **Who coordinates:** the session Nikolai names in its own window, his word beats the board. When several windows open at once and he named nobody in yours, first ask the live sessions whether he named one of them. Take the seat `coordinator` only after their answers, and hand out no work before that. On 22 December at 22:02 two windows handed out the same works for two minutes: one had taken the free seat, the other had his words «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР». The coordinator checks `ListAgents` between his own steps and writes to new sessions first. This document belongs to the re-read core while the team works.
 
 **Stop.** Finish at a clean cut: commit, push, release the lock, close the row with `leave`, report. The coordinator carries the open ends into `STATUS.md` and clears the rows of sessions that are gone.
 
