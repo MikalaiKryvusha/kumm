@@ -13,10 +13,15 @@ parser.add_argument('--edition',choices=['fixed','full'],default='fixed')
 parser.add_argument('--language',choices=['ru','en'],default='en')
 parser.add_argument('--cycle',action='store_true',help='cold Fixed EN, voice change, offline return, remove')
 parser.add_argument('--cumulative',type=Path,help='local cumulative replay directory for the candidate')
+parser.add_argument('--from',dest='start',choices=['0.4.0','0.4.1'],default='0.4.0',help='installed pack before a cumulative update')
+parser.add_argument('--launcher',type=Path,help='the published launcher instead of a local build')
+parser.add_argument('--notes',type=Path,help='release text of the candidate')
+parser.add_argument('--work',type=Path,help='scratch folder, default beside the launcher tree')
 parser.add_argument('--signed',action='store_true',help='Use a disposable copy of the original Bethesda executable')
 args=parser.parse_args()
 if args.signed and not args.cumulative:parser.error('--signed requires the current launcher')
 if args.cumulative and not args.candidate:parser.error('cumulative replay needs the full reference')
+if (args.start!='0.4.0' or args.launcher or args.notes or args.work) and not args.cumulative:parser.error('these options need --cumulative')
 if args.cycle and (not args.candidate or args.edition!='fixed' or args.language!='en'):
     parser.error('--cycle needs --candidate and Fixed EN')
 edition,language=args.edition,args.language
@@ -24,6 +29,7 @@ if args.candidate:
     library=K/'.work/komp041/github/KrinikOblivionLauncher'
     launcher=library/'bin/KrinikOblivionLauncher_0.4.1.exe'
     old=O/'releases/0.4.0-rc1/Krinik_Oblivion_Mod_Pack_0_4_0'
+    if args.start=='0.4.1':old=K/'.work/komp041/_work/full05/Krinik_Oblivion_Mod_Pack_0_4_1'
     deliver=args.candidate.resolve()
 else:
     library=O/'github/KrinikOblivionLauncher'
@@ -34,7 +40,7 @@ game=Path('D:/Games/Oblivion/Oblivion_Remastered')
 w=K/('.work/komp041/_work/transfer-'+edition+'-'+language if args.candidate else '.work/komp_research/plan96')
 if args.cycle:w=w.with_name('transfer-cycle')
 if args.cumulative:
-    w=K/'.work/komp042/_work'/w.name
+    w=(args.work.resolve() if args.work else K/'.work/komp042/_work')/(w.name+('-from041' if args.start=='0.4.1' else ''))
     library=K/'.work/komp042/github/KrinikOblivionLauncher'
 
 w.mkdir(parents=True,exist_ok=True)
@@ -43,6 +49,7 @@ if args.cumulative:
     launcher=library/'bin'/f"KrinikOblivionLauncher_{b['version']()}.exe"
     if os.getenv("KOMP_MEASURE_DLL"):
         launcher=Path(os.environ["KOMP_MEASURE_DLL"])
+    if args.launcher:launcher=args.launcher.resolve()
     print("Testing",launcher.name)
 manifest=json.loads((deliver/'manifest.json').read_bytes())
 files={a['asset']:a['sha256'] for a in manifest['groups']}
@@ -55,7 +62,7 @@ routes={name:deliver/name for name in files}
 inventory='manifest.json'
 if args.cumulative:
     inventory='cumulative.json'
-    basis=old.parent/'release_v0.4.0'
+    basis=O/'releases/0.4.0-rc1/release_v0.4.0'
     remote=args.cumulative.resolve()
     routes={p.name:p for p in remote.iterdir()}
     routes.update({'base/'+p.name:p for p in basis.iterdir()})
@@ -70,7 +77,9 @@ class Local(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def do_GET(self):
         key=unquote(self.path[1:])
-        if key not in routes:return self.send_error(404)
+        if key not in routes:
+            Local.requests.append(('404 '+key,0,0))
+            return self.send_error(404)
         path=routes[key]
         if args.cumulative:key=path.name
         n=path.stat().st_size
@@ -143,7 +152,8 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
         entries=[dict(name=key,browser_download_url=url+'/'+key,digest='sha256:'+sha,size=(deliver/key).stat().st_size) for key,sha in files.items()]
         body=''
         if args.candidate:
-            body=runpy.run_path(str(K/'.work/komp041/tools/pack041/release_body.py'))['body'](deliver.parent/manifest['root'])
+            body=(args.notes.read_text('utf8') if args.notes else
+                  runpy.run_path(str(K/'.work/komp041/tools/pack041/release_body.py'))['body'](deliver.parent/manifest['root']))
         releases=[dict(tag_name=manifest['tag'],assets=entries,body=body)]
         if args.cumulative:
             api=runpy.run_path(str(library.parent/'pack/cumulative.py'))
@@ -156,6 +166,11 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
             releases[0].update(body=api['release_notes'](body,patch),assets=assets(patch,remote,inventory,''))
             releases.append(dict(tag_name=patch['base']['tag'],body=body.splitlines()[0],
                 assets=assets(json.loads((basis/'manifest.json').read_bytes()),basis,'manifest.json','base/')))
+            if manifest['version']!='0.4.1':
+                # The public feed also holds 0.4.1. Any request for it is recorded as a 404 and fails the run.
+                between=K/'.work/komp041/_work/full05/delivery'
+                releases.insert(1,dict(tag_name='v0.4.1',body=body.splitlines()[0],
+                    assets=assets(json.loads((between/'manifest.json').read_bytes()),between,'manifest.json','v041/')))
         (root/'release.json').write_text(json.dumps(releases),'utf8')
         t=threading.Thread(target=http.serve_forever,daemon=True)
         t.start()
@@ -207,6 +222,8 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 trial(launcher if args.cumulative else old.parent/'KrinikOblivionLauncher_0.4.0.exe','old').check_returncode()
                 if not args.cumulative:
                     assert 'voice' not in json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
+                empty=lambda:{p.relative_to(target).as_posix() for p in target.rglob('*') if p.is_dir() and not any(p.iterdir())}
+                before=empty()
                 if os.getenv("KOMP_HASH_LOG"):
                     with Path(os.environ["KOMP_HASH_LOG"]).open("a") as out:out.write("START\n")
                 test=trial(launcher,edition)
@@ -254,7 +271,7 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 return {c['artifacts'][k]['path'] for k in owner['artifacts']}
             missing=paths(oldcat)-paths(current)
             assert all(not (target/rel).exists() for rel in missing),missing
-            print('obsolete paths removed',len(missing))
+            print('obsolete paths removed',len(missing),'· folders left empty by the update',sorted(empty()-before))
             edits=current.get('configEdits',[])
             wanted=original_settings.replace(b'bHideSheathed=1',b'bHideSheathed=0') if edits and edition=='full' else original_settings
             assert settings.read_bytes()==wanted
