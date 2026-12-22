@@ -69,36 +69,40 @@ w.EditableText={IsValid=w.IsValid,GetParent=function()end,
         SetRenderScale=function(_,v)scale=v.X; assert(v.X==v.Y) end,SetFont=function(_,f)assert(f==font); fontCalls=fontCalls+1 end} end,
     UpdateTextNumber=function(_,n)shown=math.floor(n) end}
 assert(init and apply)
-for _,legacy in ipairs({0,15,75,205,240}) do
-    actual=legacy
-    number(cap,0,200,5,75,legacy)
-    local lo,hi,start=param(0),param(200),param(legacy)
-    init(ref,lo,hi,param(5),start)
-    assert(lo:get()==30 and hi:get()==205)
-    assert(start:get()==(legacy==0 and 205 or math.max(30,math.min(legacy,200))))
-    w.SettingData.Value=start:get()
-    layout(ref)
-    layout(ref)
-    assert((legacy==0 and sign() or legacy~=0 and digits(legacy)))
-    assert(w.SettingData.Value==start:get())
+for _,maximum in ipairs({200,240}) do
+    local unlimited=maximum+5
+    local steps=(unlimited-30)//5
+    for _,legacy in ipairs({0,15,75,200,205,235,240}) do
+        actual=legacy
+        number(cap,0,maximum,5,75,legacy)
+        local lo,hi,start=param(0),param(maximum),param(legacy)
+        init(ref,lo,hi,param(5),start)
+        assert(lo:get()==30 and hi:get()==unlimited)
+        assert(start:get()==(legacy==0 and unlimited or math.max(30,math.min(legacy,maximum))))
+        w.SettingData.Value=start:get()
+        layout(ref)
+        layout(ref)
+        assert((legacy==0 and sign() or legacy~=0 and digits(legacy)))
+        assert(w.SettingData.Value==start:get())
+    end
+    assert(not number(cap,0,maximum,0,unlimited))
+    for i=0,2*steps do
+        local x=unlimited-math.abs(i-steps)*5
+        local drawn=number(cap,0,maximum,5,x+.12,actual)
+        assert(drawn==x)
+        local dispatched=param(drawn)
+        apply(parent,dispatched)
+        actual=dispatched:get()
+        assert(actual==(x==unlimited and 0 or x),x)
+        after(ref)
+        assert(position==x and (actual==0 and sign() or actual~=0 and digits(actual)))
+    end
+    assert(number(cap,0,maximum,5,2)==30 and number(cap,0,maximum,5,maximum+2.49)==maximum)
+    assert(number(cap,0,maximum,5,maximum+2.51)==unlimited)
 end
-assert(not number(cap,0,200,0,205))
-for i=0,70 do
-    local x=205-math.abs(i-35)*5
-    local drawn=number(cap,0,200,5,x+.12,actual)
-    assert(drawn==x)
-    local dispatched=param(drawn)
-    apply(parent,dispatched)
-    actual=dispatched:get()
-    assert(actual==(x==205 and 0 or x),x)
-    after(ref)
-    assert(position==x and (actual==0 and sign() or actual~=0 and digits(actual)))
-end
-assert(number(cap,0,200,5,2)==30 and number(cap,0,200,5,202.49)==200)
-assert(number(cap,0,200,5,202.51)==205)
 local other=param(205)
 number("Altar.FirstPersonFOV",60,140,1,86)
 apply(parent,other)
 assert(other:get()==205)
 assert(number("r.Nanite.MaxPixelsPerEdge",.5,1.5,.05,2)==1.5)
-print("PASS: 37 grass steps, 17 shadow counts, 36 cap positions both ways, infinity, legacy, malformed bounds, native FOV")
+print("PASS: 37 grass steps, 17 shadow counts, 36 and 44 cap positions both ways, infinity, legacy, malformed bounds, native FOV")

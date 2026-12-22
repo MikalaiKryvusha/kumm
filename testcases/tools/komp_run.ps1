@@ -9,6 +9,7 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_]+$')][string]$Name,
     [string]$Overlay,
+    [switch]$LegacyCap240,
     [string[]]$Without=@(),
     [string]$Who='kumm-komp042',
     [string]$Out='D:/work/ai_sandbox/KUMM/.work/komp042/_work/runs'
@@ -47,6 +48,15 @@ try {
     "backed up $($list.Count)"
     if($list.Count -lt 50){throw 'incomplete'}
     $armed=$true
+    if($LegacyCap240){
+        # G16: the native game also reads its INI, independently of Save_Settings.sav.
+        $relative='Config/Windows/GameUserSettings.ini'
+        $file=Join-Path $saved $relative
+        if(!(Test-Path -LiteralPath "$b/$relative") -or !(Test-Path -LiteralPath "$Overlay/Save_Settings.sav")){throw 'G16 needs both files'}
+        $content=[IO.File]::ReadAllText($file)
+        if([regex]::Matches($content,'(?m)^FrameRateLimit=[0-9.]+(?=\r?$)').Count -ne 1){throw 'unknown FPS setting'}
+        [IO.File]::WriteAllText($file,($content -replace '(?m)^FrameRateLimit=[0-9.]+(?=\r?$)','FrameRateLimit=240.000000'))
+    }
     foreach($n in $Without){Remove-Item -LiteralPath "$saved/SaveGames/$n"}
     if($Overlay){foreach($f in Get-ChildItem -LiteralPath $Overlay -File -Filter *.sav){Copy-Item -LiteralPath $f.FullName -Destination "$saved/SaveGames/$($f.Name)" -Force}}
     Start-Process -FilePath $link -WindowStyle Hidden

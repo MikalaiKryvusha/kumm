@@ -15,10 +15,12 @@ class LocalTransfer {
     static void Check(bool success,string text){if(!success)throw new Exception(text);Console.WriteLine("OK "+text);}
     static object Job()=>Activator.CreateInstance(T("Job"),true);
     static bool decline;
+    static int approvals = int.MaxValue;
+    static long limit = 499999999;
     static bool Confirm(long bytes,int count,bool whole){
         Console.WriteLine("proposal "+bytes+" bytes, "+count+" files, full="+whole);
         File.AppendAllText("offers.txt",bytes+Environment.NewLine);
-        return !decline && !whole && bytes>=0 && bytes<500000000;
+        return !decline && !whole && bytes>=0 && bytes<=limit && approvals-->0;
     }
     static string Apply(object update) {
         return (string)Call(update,"Run",Job(),new Func<bool>(()=>false),new Action<bool>(x=>{}),"Install",new Func<long,int,bool,bool>(Confirm));
@@ -41,6 +43,9 @@ class LocalTransfer {
         Func<object> prepare=()=>Run("BuildUpdate","Prepare",release,game,old,null);
         if(mode=="profile") {
             string action=args[8], voice=args[9], mapDir=Path.Combine(game,args[6]);
+            // Only a cold run with the selected catalogue's byte ceiling may exceed the update cap.
+            if(action=="cold" && args.Length==11)limit=long.Parse(args[10]);
+            if(action=="offline" && args.Length==11)limit=0;
             decline=action=="decline";
             object request;
             if(action=="cold" || action=="oldclient" || action=="unsupported") {
@@ -100,6 +105,12 @@ class LocalTransfer {
             var result=Apply(choice());
             Check(result==null,mode+" "+result);
             Check((string)Member(Run("KompPlanner","ReadJournal",game),"Voice")==voice,"voice "+voice);
+            return 0;
+        }
+        if(mode=="refuse-extra") {
+            approvals=1;
+            string error=Apply(prepare());
+            Check(error!=null && approvals==-1,"declined extra transfer after bad checksum");
             return 0;
         }
         if(mode!="fixed" && mode!="upgrade") {

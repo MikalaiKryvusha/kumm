@@ -12,6 +12,9 @@ parser.add_argument('--candidate',type=Path,help='directory containing 0.4.1 man
 parser.add_argument('--edition',choices=['fixed','full'],default='fixed')
 parser.add_argument('--language',choices=['ru','en'],default='en')
 parser.add_argument('--cycle',action='store_true',help='cold Fixed EN, voice change, offline return, remove')
+parser.add_argument('--clean-voice', choices=['original','SynthVoiceRu'], help='install a specific cumulative profile and remove it')
+parser.add_argument('--fault', choices=['base','damaged','largest'], help='one failure before retrying on the same files')
+parser.add_argument('--window',choices=['ru','en'],help='update Fixed EN on a private desktop in this UI language')
 parser.add_argument('--cumulative',type=Path,help='local cumulative replay directory for the candidate')
 parser.add_argument('--from',dest='start',choices=['0.4.0','0.4.1'],default='0.4.0',help='installed pack before a cumulative update')
 parser.add_argument('--launcher',type=Path,help='the published launcher instead of a local build')
@@ -19,6 +22,13 @@ parser.add_argument('--notes',type=Path,help='release text of the candidate')
 parser.add_argument('--work',type=Path,help='scratch folder, default beside the launcher tree')
 parser.add_argument('--signed',action='store_true',help='Use a disposable copy of the original Bethesda executable')
 args=parser.parse_args()
+if args.window and (not args.cumulative or args.start!='0.4.1' or args.edition!='fixed' or args.language!='en' or args.cycle or args.clean_voice or args.fault):
+    parser.error('--window requires a cumulative update of Fixed EN from 0.4.1')
+if args.clean_voice or args.fault:
+    if not args.cumulative or args.cycle:parser.error('use the cumulative stand without --cycle')
+    if args.fault=='base' and not args.clean_voice:parser.error('base needs a clean installation')
+    if args.fault=='damaged' and args.clean_voice:parser.error('damaged needs an update')
+    if args.fault in ('largest','damaged') and args.edition!='full':parser.error('select Full for a payload update')
 if args.signed and not args.cumulative:parser.error('--signed requires the current launcher')
 if args.cumulative and not args.candidate:parser.error('cumulative replay needs the full reference')
 if (args.start!='0.4.0' or args.launcher or args.notes or args.work) and not args.cumulative:parser.error('these options need --cumulative')
@@ -68,8 +78,10 @@ if args.cumulative:
     routes.update({'base/'+p.name:p for p in basis.iterdir()})
     patch=json.loads(routes[inventory].read_bytes())
     assert patch['files']==manifest['files'] and patch['groups']==manifest['groups']
+    largest=max(remote.iterdir(),key=lambda f:f.stat().st_size).name
 
 class Local(BaseHTTPRequestHandler):
+    injected=None
     broken=None
     resumed=None
     total=0
@@ -77,8 +89,18 @@ class Local(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def do_GET(self):
         key=unquote(self.path[1:])
+        if args.window and key.split('?')[0]=='releases':
+            data=(root/'release.json').read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Length',str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if key not in routes:
             Local.requests.append(('404 '+key,0,0))
+            return self.send_error(404)
+        if args.fault=='base' and key.startswith('base/') and not Local.injected:
+            Local.injected=key
             return self.send_error(404)
         path=routes[key]
         if args.cumulative:key=path.name
@@ -94,7 +116,12 @@ class Local(BaseHTTPRequestHandler):
         self.end_headers()
         with path.open('rb') as src:
             src.seek(start)
-            if not args.cycle and n>1000000 and Local.broken is None:
+            if args.fault=='damaged' and key==largest and not Local.injected:
+                Local.injected=key
+                self.wfile.write(bytes([src.read(1)[0]^1]))
+            interrupt=(key==largest if args.cumulative else n>1000000) and not (args.cycle or args.clean_voice or args.fault)
+            if args.fault=='largest':interrupt=key==largest
+            if interrupt and Local.broken is None:
                 Local.broken=key
                 chunk=src.read(n//2)
                 self.wfile.write(chunk)
@@ -112,11 +139,23 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
     target=root/'game'
     old_copy=root/'old'
     (old_copy/'payload').mkdir(parents=True)
-    shutil.copyfile(old/'catalog.json',old_copy/'catalog.json')
+    if not args.clean_voice:shutil.copyfile(old/'catalog.json',old_copy/'catalog.json')
     oldcat=json.loads((old/'catalog.json').read_bytes())
     for name in {a['source'] for a in oldcat['artifacts'].values()}:
         assert Path(name).parts[0]=='payload' and '..' not in name
-        os.link(old/name,old_copy/name)
+        if not args.clean_voice:os.link(old/name,old_copy/name)
+    if args.cumulative and not (args.clean_voice or args.cycle) and edition=='full':
+        # An update can reuse the largest ZIP and request less than 1 MB in total.
+        oldfiles={a['sha256'] for a in oldcat['artifacts'].values()}
+        full=json.loads((deliver.parent/manifest['root']/'catalog.json').read_bytes())
+        chosen,=[p for p in full['profiles'] if p['id']==edition and p['language']==language]
+        needed={full['artifacts'][key]['source'] for key in chosen['artifacts']}
+        names=set()
+        for item in manifest['files']:
+            if item['path'] not in needed or item['sha256'] in oldfiles:continue
+            if 'parts' in item:names.update(part['asset'] for part in item['parts'])
+            else:names.add(item.get('asset') or item['group'])
+        largest=max(sorted(names),key=lambda name:(deliver/name).stat().st_size)
     def copy(rel,orig=False):
         dst=target/rel
         assert dst.resolve().is_relative_to(target)
@@ -133,9 +172,11 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
         for k in profile['artifacts']:
             a=cat['artifacts'][k]
             if a['original']:copy(a['path'],True)
-    if args.cycle:
+    if args.cycle or args.clean_voice:
         originals={a['path']:a['original'] for a in cat['artifacts'].values() if a['original']}
         for name in originals:copy(name,True)
+    personal=target/'personal.sav'
+    personal.write_bytes(b'untouched')
     settings=target/'OblivionRemastered/Binaries/Win64/MSPR/config/mspr.quickbar.ini'
     original_settings=b'[msprsdk]\r\nSchema=1\r\n[values]\r\nbNumbers=1\r\nbHideSheathed=1\r\n'
     settings.parent.mkdir(exist_ok=True,parents=True)
@@ -171,6 +212,9 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 between=K/'.work/komp041/_work/full05/delivery'
                 releases.insert(1,dict(tag_name='v0.4.1',body=body.splitlines()[0],
                     assets=assets(json.loads((between/'manifest.json').read_bytes()),between,'manifest.json','v041/')))
+        if args.window:
+            # Delivery.Decide also requires the independent launcher release in the feed.
+            releases.append(dict(tag_name='launcher-v0.5.1',body='',assets=[]))
         (root/'release.json').write_text(json.dumps(releases),'utf8')
         t=threading.Thread(target=http.serve_forever,daemon=True)
         t.start()
@@ -180,6 +224,54 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
             sp.run([str(b['find_csc']()),'-nologo','-langversion:latest','-out:'+str(exe),str(Path(__file__).with_suffix('.cs'))],env=env,check=True)
             def trial(app,*mode):
                 return sp.run([exe,app,w,edition,language,oldcat['release'],manifest['version'],manifest['root'],*mode],cwd=root,env=env,timeout=420)
+            # Plan 172 D3/D6/D8. Verify the selected files on disk independently of the receipt.
+            if args.clean_voice:
+                voice=args.clean_voice
+                choice,=[p for p in cat['profiles']+cat['voiceVariants']
+                         if (p['id'],p['language'],p['voice'])==(edition,language,voice)]
+                receipt=target/'.komp/installation.json'
+                sources={cat['artifacts'][k]['source'] for k in choice['artifacts']}
+                assets=set()
+                for item in manifest['files']:
+                    if item['path'] in sources:
+                        if 'parts' in item:assets.update(part['asset'] for part in item['parts'])
+                        else:assets.add(item.get('asset') or item['group'])
+                ceiling=str(sum((deliver/name).stat().st_size for name in assets))
+                def verify_files():
+                    state=json.loads(receipt.read_text('utf-8-sig'))
+                    assert (state['version'],state['profile'],state['language'],state['voice'])==(manifest['version'],edition,language,voice)
+                    for key in choice['artifacts']:
+                        a=cat['artifacts'][key]
+                        with (target/a['path']).open('rb') as f:
+                            assert hashlib.file_digest(f,'sha256').hexdigest()==a['sha256'],a['path']
+                if args.fault:
+                    assert trial(launcher,'profile','cold',voice,ceiling).returncode and (Local.injected or Local.broken)
+                    assert not receipt.exists() and settings.read_bytes()==original_settings
+                    for name,sha in originals.items():
+                        with (target/name).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==sha
+                    print('refused',args.fault,Local.injected or Local.broken,'originals intact')
+                trial(launcher,'profile','cold',voice,ceiling).check_returncode()
+                if args.fault=='largest':
+                    assert Local.resumed==routes[largest].stat().st_size//2
+                    assert [offset for name,offset,_ in Local.requests if name==largest]==[0,Local.resumed]
+                    print('resumed largest at',Local.resumed)
+                verify_files()
+                assert {f.relative_to(occupied).as_posix() for f in (occupied/'payload').iterdir()}==sources
+                assert {k for k,_,_ in Local.requests if k in assets}==assets
+                assert not any(k.startswith('404 ') for k,_,_ in Local.requests)
+                assert any(k in patch['base']['assets'] for k,_,_ in Local.requests)
+                after=list(Local.requests)
+                trial(launcher,'profile','offline',voice,'0').check_returncode()
+                trial(launcher,'remove').check_returncode()
+                assert not receipt.exists() and Local.requests==after
+                for name,sha in originals.items():
+                    with (target/name).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==sha
+                assert personal.read_bytes()==b'untouched'
+                assert b'bNumbers=1' in settings.read_bytes()
+                assert sorted(p.read_text('utf8') for p in target.rglob('mine.txt'))==sorted(p.name for p in (occupied,stale,same_version))
+                (w/('requests_'+voice+'.json')).write_text(json.dumps(after,indent=2))
+                print('PASS clean',edition,language,voice,len(choice['artifacts']),'hashes, bytes',Local.total,'offline and removal, originals',len(originals))
+                raise SystemExit(0)
             if args.cycle:
                 def wanted(voice):
                     row,=[p for p in cat['profiles']+cat['voiceVariants']
@@ -220,13 +312,35 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 raise SystemExit(0)
             if args.candidate:
                 trial(launcher if args.cumulative else old.parent/'KrinikOblivionLauncher_0.4.0.exe','old').check_returncode()
+                if args.window:
+                    import sys
+                    sys.path.insert(0,str(Path(__file__).parent))
+                    from komp042_window import walk
+                    walk(root,launcher,env,args.window,w)
+                    receipt=json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
+                    assert receipt['version']==manifest['version'] and receipt['profile']==edition
+                    assert receipt['language']==language and receipt['voice']=='original'
+                    assert settings.read_bytes()==original_settings and personal.read_bytes()==b'untouched'
+                    assert not any(key.startswith('404 ') for key,_,_ in Local.requests)
+                    print('PASS window',args.window,receipt['version'],Local.total)
+                    raise SystemExit(0)
                 if not args.cumulative:
                     assert 'voice' not in json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
                 empty=lambda:{p.relative_to(target).as_posix() for p in target.rglob('*') if p.is_dir() and not any(p.iterdir())}
                 before=empty()
                 if os.getenv("KOMP_HASH_LOG"):
                     with Path(os.environ["KOMP_HASH_LOG"]).open("a") as out:out.write("START\n")
-                test=trial(launcher,edition)
+                if args.fault=='damaged':
+                    journal=target/'.komp/installation.json'
+                    snapshot=journal.read_bytes()
+                    trial(launcher,'refuse-extra').check_returncode()
+                    assert Local.injected==largest and journal.read_bytes()==snapshot
+                    for key in next(p for p in oldcat['profiles'] if p['id']==edition and p['language']==language)['artifacts']:
+                        a=oldcat['artifacts'][key]
+                        with (target/a['path']).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==a['sha256'],a['path']
+                    print('refused damaged',largest,'previous installation intact')
+                    test=trial(launcher,'upgrade')
+                else:test=trial(launcher,edition)
             else:
                 test=trial(launcher)
         finally:
@@ -235,7 +349,7 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
             log=root/'KrinikOblivionLauncher.log'
             if log.is_file():shutil.copyfile(log,w/'transfer-log.txt')
         assert test.returncode==0 and 0<Local.total<500000000,(test.returncode,Local.requests)
-        if not args.candidate or edition=='full':
+        if (not args.candidate or edition=='full') and args.fault!='damaged':
             assert Local.broken and Local.resumed,Local.requests
         selected=manifest['files']
         if args.candidate:
@@ -259,10 +373,15 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
             assert set(requests)==expected and len(requests)==len(expected)+int(edition=='full'),Local.requests
             expected_size=sum((deliver/name).stat().st_size for name in expected)
             metadata=(deliver/next(x['group'] for x in selected if x['path']=='catalog.json')).stat().st_size
-            assert Local.total==expected_size+routes[inventory].stat().st_size,Local.requests
-            if edition=='full':
+            wasted=routes[largest].stat().st_size if args.fault=='damaged' else 0
+            assert Local.total==expected_size+routes[inventory].stat().st_size+wasted,Local.requests
+            if args.fault=='damaged':
+                assert requests.count(largest)==2
+            elif edition=='full':
                 assert Local.resumed==(deliver/Local.broken).stat().st_size//2
-                assert (root/'offers.txt').read_text().splitlines()==list(map(str,[expected_size-metadata,expected_size-metadata-Local.resumed]))
+                # Completed units before the interrupted one cost nothing on the retry.
+                prior=sum((deliver/name).stat().st_size for name in requests[1:requests.index(Local.broken)])
+                assert (root/'offers.txt').read_text().splitlines()==list(map(str,[expected_size-metadata,expected_size-metadata-prior-Local.resumed]))
             else:
                 assert (root/'offers.txt').read_text().splitlines()==['0'] and expected_size==metadata
             print('payload',expected_size-metadata,'bytes',len(expected)-1,'units plus catalogue and manifest')

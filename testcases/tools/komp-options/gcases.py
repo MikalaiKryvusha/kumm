@@ -205,20 +205,26 @@ def saved():   # G10, first half: a level, Apply, leave, open again without touc
 
 
 def own():   # G11: own numbers survive two visits
+    g.ready()
+    recording=g.record("visit_twice",42)
     enter()
     go("grass")
     press(RIGHT, 7)
     go("nanite")
     press(RIGHT, 4)
     state("own numbers")
+    expected=values("grass","nanite")
     press(APPLY)
     time.sleep(1)
     back()
     for n in (1, 2):
         enter(f"G11_visit{n}")
         state(f"visit {n}")
+        assert values("grass","nanite")==expected
         back()
     state("in the world")
+    assert values("grass","nanite")==expected
+    assert recording.wait(25)==0
 
 
 def undo():   # G12: a level after an own number, then Cancel. The question is answered with esc.py
@@ -257,7 +263,7 @@ def groups():   # G13: the overall level to Low and Ultra, then shadows one down
     state("after reset")
 
 
-def sign():   # G5 and the sign of no limit: 200, no limit, 200, no limit
+def sign():   # G5 and the sign of no limit: upper bound, no limit, upper bound, no limit
     enter("G5_page")
     go("cap")
     values("cap", "option")
@@ -268,6 +274,49 @@ def sign():   # G5 and the sign of no limit: 200, no limit, 200, no limit
         values("cap", "option")
         shown("cap")
         g.still(f"sign_{i}")
+
+
+def cap240():
+    """G15/G16: check the real option, the engine and the focused row through Reset and Apply."""
+    g.ready()
+    from komp_live import scene
+    for cmd in ('tcai','tai'):
+        assert scene.send('kcscmd',cmd)=='OK submitted'
+    def observe(label, expected):
+        time.sleep(.45)
+        current=values("cap","option")
+        shown("cap")
+        g.still(label,1920)
+        assert current==dict(cap=expected,option=expected),(label,current)
+    recording=g.record("cap240",31)
+    enter("legacy")
+    go("cap")
+    observe("old240",240)
+    press(LEFT)
+    observe("down235",235)
+    press(LEFT,6)
+    observe("ordinary205",205)
+    reset()
+    values("cap","option")
+    enter("after_reset")
+    go("cap")
+    observe("reset240",240)
+    press(RIGHT)
+    observe("unlimited",0)
+    press(LEFT)
+    observe("return240",240)
+    g.key(LEFT,5)
+    observe("minimum",30)
+    g.key(RIGHT,7)
+    observe("maximum",0)
+    press(LEFT)
+    observe("end240",240)
+    press(APPLY)
+    time.sleep(1)
+    back()
+    assert recording.wait(15)==0
+    g.ready()
+    values("cap","option")
 
 
 globals()[sys.argv[2]]()

@@ -98,6 +98,26 @@
 
 ## Entries
 
+### EXP-0736 · 2026-12-22 · ❌→✅ · #komp #delivery #resume
+class: interruption-threshold-exceeds-payload
+mechanized: testcases/tools/komp040_transfer.py selects the largest missing unit for cumulative Full updates.
+**Context:** A successful 0.4.1 update failed the interruption check because no missing unit reached 1 MB.
+**Tried / did:** Selected the unit from the actual profile and previous hashes, then counted prior completed units in the retry offer.
+**Result:** Both updates resumed at 446,931 bytes, the completed units were not requested again.
+**Lesson:** Pick the interruption from the transfer plan. Check the request offset and remaining cost independently.
+**Repro:** [Delivery report](testcases/reports/2026-12-22_komp042_delivery_cap.md), D2.
+**Trigger:** A failure fixture for a shrinking update.
+
+### EXP-0737 · 2026-12-22 · ❌ · #komp #ue4ss #input
+class: callback-mistaken-for-lost-input
+**Context:** Delete left the HUD on screen. I suspected a missing extended key flag.
+**Tried / did:** Matched both press times against UE4SS.log.
+**Result:** Both events reached the Lua callback. The function call failed there.
+**Lesson:** Check the callback log first. Protect even familiar engine calls in the developer remote with pcall.
+**Repro:** [Bug 263](bugs/263_komp_hideui_delete.md).
+**Trigger:** A hotkey with no visible effect.
+none-cheap: the event and correct visual result depend on the mod and scene.
+
 ### EXP-0735 · 2026-12-22 · ❌→✅ · #oblivion #ue4ss #lua #ui #testing
 class: widget-of-closed-page
 mechanized: `testcases/tools/komp_level257.lua` puts a row of an earlier visit beside every live one

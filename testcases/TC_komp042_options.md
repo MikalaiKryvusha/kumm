@@ -1,5 +1,9 @@
 # Test cases — poison without a question and graphics sliders in pack 0.4.2
 
+## Coverage revision, 22 December 2026 20:33 Minsk
+
+[OWNER] «Не понимаю, зачем ты одно и то же тестируешь на двух локализациях.» · «Это же не фича которая текстов касается». Test shared numeric behavior once. Check localized hints and bounds in both generated tables offline. Use a second game language for an actual rendering or language risk, such as a missing glyph. The English-to-Russian restart on build 10 covered persistence, both runs repeated the shared steps before this revision.
+
 **Created:** 2026-12-22 18:20 +03:00 Minsk · **Under test:** `tools/pack042/options.py`, branch `0.4.2-graphics` · **Run by:** the release session, one visit per language
 **Test basis:** [bug 255](../bugs/255_komp_full_actions.md), [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), the owner's word of 22 December 17:50 in both. Earlier runs: [poison255](reports/2026-12-21_komp_poison255.md), [sliders258](reports/2026-12-21_komp_sliders258.md), [fps259](reports/2026-12-21_komp_fps259.md).
 
@@ -28,7 +32,9 @@ The sliders, the settings files and the poison DLL are byte for byte those of th
 | G4 | Change a slider and leave with Cancel | The old value returns in the menu and in the engine | pass | — |
 | G5 | Frame limit: 30, 200, ∞ | `t.MaxFPS` 30, 200, 0. The sign ∞ is visible, twice as big as the digits, not cut off, not blurred. On the way back to 200 the digits have their size and stand upright. Failed on 711e5202f989: the English font has no such sign. From build 8 it is the sign of Roboto, bold, 1.2 of the size, in both languages | pass | pass |
 | G14 | Limit on ∞, click into the number and leave it without typing, then type 60 | The limit stays off after the first step, 60 after the second. The sign is never taken for a limit | pass | — |
-| G6 | A saved limit of 240 from 0.4.1, then open Graphics and leave | 240 stays in force until the player moves the slider | — | pass, partly |
+| G6 | A saved limit of 240 from 0.4.1, then open Graphics and leave | 240 stays in force until the player moves the slider | — | pass, partly on build 9 |
+| G15 | Build 10 replaces G5's upper bound. Move from 235 to 240 to ∞ and back. Try 205, 30 and input outside the track. | 205 and 240 remain ordinary. Only ∞ sends zero. The same label and option survive reopening. | pass | pass |
+| G16 | Load a legacy 240, move the slider, leave without applying and choose Reset. Apply 240 and restart. | Saved setting, engine and label return to 240. Reopen twice with custom grass and Nanite values (G11). | pass, restart | pass, first launch |
 | G7 | Quality preset of a group after a change of its slider (Foliage, then grass density) | No wrong label: the slider shows the value that is in force | pass | pass |
 | G10 | After G7: Apply, leave, open Graphics again, restart the game | The values of the level are still there in the engine and on the sliders, [bug 257](../bugs/257_komp_slider_after_preset.md) | pass | — |
 | G11 | Own numbers for grass 1.15 and Nanite 0.8, Apply, leave, open Graphics twice without a change | 1.15 and 0.8 stay in the engine, on the sliders and in the settings file | pass | — |

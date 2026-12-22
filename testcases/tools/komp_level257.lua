@@ -15,7 +15,7 @@ local GROUPS={
 local RANGES={["foliage.DensityScale"]={.1,1,.05},["grass.DensityScale"]={.2,2,.05},["r.Nanite.MaxPixelsPerEdge"]={.5,1.5,.05},
     ["r.Shadow.DistanceScale"]={.4,1.5,.05},["r.LightMaxDrawDistanceScale"]={.5,5,.1},
     ["r.Shadow.Virtual.SMRT.RayCountDirectional"]={0,16,1},["r.Color.Mid"]={.4,.6,.01},
-    ["Altar.GraphicsOptions.FrameRateLimit"]={0,200,5}}
+    ["Altar.GraphicsOptions.FrameRateLimit"]={0,240,5}}
 local function float(x) return (string.unpack("<f",string.pack("<f",x))) end
 local function near(a,b) return math.abs(a-b)<.001 end
 
@@ -91,7 +91,7 @@ local function run(code)
     for group in pairs(GROUPS) do level[group]=2 end
     for name,x in pairs({["foliage.DensityScale"]=.8,["r.Nanite.MaxPixelsPerEdge"]=1.5,["r.Shadow.DistanceScale"]=1,
         ["r.LightMaxDrawDistanceScale"]=3,["r.Shadow.Virtual.SMRT.RayCountDirectional"]=16,["r.Color.Mid"]=.5,
-        ["Altar.GraphicsOptions.FrameRateLimit"]=205}) do own(name,x) end
+        ["Altar.GraphicsOptions.FrameRateLimit"]=245}) do own(name,x) end
     engine["Altar.GraphicsOptions.FrameRateLimit"]=0
 
     -- The repro of the bug: own grass 1.15, then Medium, High, Ultra, High.
@@ -144,7 +144,7 @@ local function run(code)
     equal("foliage.DensityScale",1); equal("r.Nanite.MaxPixelsPerEdge",1); equal("r.Shadow.DistanceScale",.85)
     -- Neighbours: a variable outside the groups, the frame limit and its extra stop.
     equal("r.Color.Mid",.5)
-    assert(engine["Altar.GraphicsOptions.FrameRateLimit"]==0 and byName["Altar.GraphicsOptions.FrameRateLimit"].Slider.SettingData.Value==205)
+    assert(engine["Altar.GraphicsOptions.FrameRateLimit"]==0 and byName["Altar.GraphicsOptions.FrameRateLimit"].Slider.SettingData.Value==245)
     -- A second pass finds nothing to do, and a widget that is gone does not stop the others.
     before=applied
     step(STEPS,{EffectsQuality=2}); step(STEPS,{EffectsQuality=3}); frames()
