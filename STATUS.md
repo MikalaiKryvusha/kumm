@@ -20,7 +20,7 @@
 4. When the lips are accepted: a seat for the whole voice pack of 0.4.3, its size and its way through the launcher.
 5. The composer `tools/pack050/build.py`, without it nothing of 0.5.0 can be installed as a pack.
 
-**State at 23:47.**
+**State at 23:46.**
 
 | Priority | Work | Seat | State |
 |---|---|---|---|
