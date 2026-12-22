@@ -128,11 +128,22 @@ def play(run):
     with (RUNS / run / "played.txt").open("w") as _:
         live = Combat(RUNS / run)
         wait("TitleScreen")
+        opened = scene.channel.log.stat().st_size
         for action, line, pause in (("titleclick", "", 5), ("newgame", "", 3), ("message", "Начать новую игру", 1)):
             live.say(action, scene.send(action, line)[:80])
             time.sleep(pause)
         movie = both(live, "movie", MOVIE)
-        for _ in range(MOVIE + 60):
+        # Bug 274: the editor is visible about 2 s before it is ready. A name written in between probably ended the game.
+        with scene.channel.log.open("rb") as f:
+            for _ in range(MOVIE + 90):
+                f.seek(opened)
+                if b"Character editor ready" in f.read():
+                    break
+                time.sleep(1)
+            else:
+                raise SystemExit("the editor never became ready")
+        time.sleep(4)
+        for _ in range(60):
             answer = live.ask(NAME, "Криник")
             if answer != "no editor":
                 break

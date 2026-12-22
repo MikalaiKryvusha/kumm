@@ -24,6 +24,8 @@ The rebuilt animations were checked by size, by header and by reading the contai
 
 [OWNER] 22 December 2026 23:36 Minsk · «Я императора только ради липсинка хотел смотреть. Без липсинка это безыдейно. Нужно чинить.»
 
+[OWNER] 22 December 2026 23:43 Minsk · «Можно битые файлы починить?» · «Если не понятно, какая анимация должна быть - просто завершать анимацию, чтобы герой закрывал рот». So the fallback for a line that cannot be rebuilt is a mouth that closes, never the English movement and never a broken file. Not needed so far, all 345 were repaired.
+
 - **Cause.** The compressed part of an animation begins with: raw size, number of tracks n and n track numbers, number of curve names and the names. `ofp.py` wrote the raw size 8 bytes before the names. Right for a file without a track. In a file with one track that place is n itself: 1 became 11925 in 0003333d_1, the engine read 11925 track numbers and then names out of the middle of nowhere, «Bad name index 3918591/782».
 - **Extent.** 211 of the 345 animations of the prologue have a track and were broken, 134 were right.
 - **Repair.** `ofp.py` steps 4 bytes back when it finds the 1. The existing container was repaired in place: `.work/voice_lipsync/lips_fixed/KOMP_TEST_lips_charactergen_P.{utoc,ucas,pak}`.
