@@ -53,3 +53,14 @@ After a travel command, allow the full TRAVEL_SETTLE_S interval from actions.lua
 Load a chosen save from the game's own load menu (bug 205, 2026-12-22, three saves loaded this way). The menu is open after the hero's death (`kcscmd player.kill`, 3–4 s; a quest popup holds it back, close it as in quest_ui.lua). Opening it from the pause menu was not tried. From KUMM run `python -X utf8 testcases/tools/komp-scene/temp_action.py testcases/tools/komp-scene/load_menu_list.lua` for the rows and their `SaveGameSlot`, `… load_menu_hero.lua <hero>` to expand another hero, `… load_menu_row.lua "<start of the slot name>"` to click, then `message "Вы уверены, что хотите загрузить"`. temp_action.py adds the Lua file as a one-time action and restores the installed actions.lua byte for byte; it is pinned to 5a74959b92d8. Check the SDK's `TES loading` event and `status` after the load.
 
 New game into the character editor (run 199, 2026-12-19): `wait TitleScreen`, `titleclick`, `newgame`, `message "Начать новую игру"` (confirms «Да»), check by frame that the opening movie plays, then `skipintro`; the editor is ready about 25 s later («Character editor ready» in UE4SS.log). `skipintro` before the movie fails its precondition and blocks the channel until the game exits. The KompScene actions.lua installed in the owner's game (13:50, 1364 lines) differs from this folder's copy, and its `methods` returned nothing even for a known function.
+
+## Guarded run of a pack candidate
+
+Tools in testcases/tools, used on 22 December for 0.4.2, [report](../../reports/2026-12-22_komp042_game.md). Take the machine lock as kumm-komp042 first. Never chain `machine-lock.mjs status` with `&&`, it exits 3 while the lock is taken.
+
+1. `komp_switch.ps1 -Pack <folder> -Expect <installed recipe> [-Lang en] -Backup <new folder> -Apply` installs a local catalogue with the launcher's transaction. Without `-Apply` it prints the plan. It cannot go down to a lower release number, use `komp_restore.py <pack folder> <saved installation.json> <new backup folder>` for that.
+2. `komp_run.ps1 -Name <run> [-Overlay <saves>] [-Without <saves>]` in the background starts the game through Play and returns every save and setting after the exit.
+3. `komp_enter.py <run folder> ru` goes from the title through Continue to 32 s in the world and photographs the menu. After the hero's death `komp_load.py <run folder> "<start of the slot name>"` loads a chosen save.
+4. `komp_live.py` gives cases their helpers: `ready()` refuses a dead hero and a frozen world (IsGamePaused stays false under quest windows, VFreezeInMenuSubsystem tells the truth), `probe`, `lua`, `record`, `still`, `measure`.
+
+Wrap every engine function that was not used before in pcall. A missing one raises an action-error, which blocks the channel until the game exits.

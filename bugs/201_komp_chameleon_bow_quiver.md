@@ -2,6 +2,8 @@
 
 22 December, 11:44 Minsk · [Local build 7](../testcases/reports/2026-12-22_komp_effect263.md). First cast 15/15 at 22. Late shield and staff require native effect state in addition to a custom overlay. Timed reattachment alone failed visually in build 6. See the [recordings](../../OblivionRemastered/releases/0.5.0/comparison/chameleon263/index.html). Initial fade and release qualification pending.
 
+22 December, 17:10 Minsk · The initial fade is fixed for 0.4.2 in Tweaks build 9 and KrinikOblivionChameleon 0.9.0 build 2. The very first cast after a start shows no transparent frame. All held and worn items, camera switches, a save under the effect and the end passed in Full RU, [report](../testcases/reports/2026-12-22_komp042_game.md). An effect on another person and Full EN are open.
+
 **Status:** 🔴 OPEN · **Severity:** S3 by HOUSE_RULES 38 (visual, the player is not stopped) — filed as a document because the owner flagged it
 **Version/build:** the owner's Full RU 0.4.0-rc1 with the 0.4.1 work installed · **When/context:** 2026-12-20 02:42, Nikolai testing self-cast spells
 in the cave during the spell light session (run 51, plan 139)

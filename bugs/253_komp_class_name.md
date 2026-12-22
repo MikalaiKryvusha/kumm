@@ -1,0 +1,26 @@
+# Bug 253 · Cyrillic in the custom class overview
+
+21 December 2026 18:07 Minsk · Full RU 0.4.1 · 1.512.105.0 · Windows
+
+[OWNER] «импрувмент на редактор класса» · «мы уже делали поддержку кирилицы» · «тут упустили». The screenshot shows «Криник» on «Обзор» with «Имя не может содержать специальные символы.» The existing [Russian names mod](../../OblivionRemastered/github/mods/KrinikOblivionRussianNames/main.lua) covers the player name. [Previous startup regression](177_komp_editor_lookup.md).
+
+INTENT: Кириллица работала только в имени героя. Расширяем ту же проверку на название своего класса, сохраняя остальные ограничения игры.
+
+## Evidence and checklist
+
+- [x] Inspect the installed custom class widget and editable text prefab. The exported class asset, export 133, owns EditableText of type WBP_ModernPrefab_EditableText_C. UpdateSkillMenuProperties passes CustomClassName to it. SetClassOverviewLayout shows it. The prefab sets valid characters, max length, whitespace and invalid character flags on VAltarEditableTextViewModel during construction. Local exports in .work/class253, UE5_3 with OblivionRemasteredRun51 mappings.
+- [x] Reuse the alphabet and whitespace handling on these two fields. Isolate targets, bind on construction and repeat on overview entry. No polling before an editor appears. Do not edit the text, force acceptance or disable the invalid-character check.
+- [x] Replay both construction orders, delayed field creation, closing and reopening, simultaneous edits, missing and unrelated models, mixed script, Ёё, whitespace, slash and length limits. Verify the source and staged build independently.
+- [ ] On disposable Full RU and EN characters, enter Криник, Ёж Леса and Krinik. Test А/Б, spaces, the native length limit and one beyond it, back/forward navigation and class commit. Check the character sheet and a cold reload. Verify hero name input separately. Check frame cost under rule 7. Do not take control of the owner's session.
+
+## 21 December · build 2
+
+Run [the Lua replay](../testcases/tools/komp_class_names253.lua) with the mod's main.lua and either hero-first or class-first. Lua 5.4.6 rejected the unmodified source with “no custom class listener”. Both orders passed on source and on the staged build, 8 event-triggered scans including the deliberately missing field, 3 alphabet writes, no scans before creation. The installed copy passed class-first. Whitespace, invalid character and length guards in this replay are simulations. The game is the authority for acceptance.
+
+Original scripts and metadata backed up in .work/class253/before. Local build 2 fingerprint b1e217807ab4 using the 0.4.1 per-mod build tool. Verified both staged hashes after installation. Game boot at 18:13:56 Minsk loaded build 2 and registered SetUserInputText. No public release or receipt change.
+
+At 18:14:23 the class page hook registered. The read-only remote found 66 Russian characters, invalid-character checking enabled and validity 3 (empty) on the hidden field at 18:15:26. The class overview hook ran at 18:16:14. [OWNER] 18:16 «Сработало русское поле». The second screenshot shows Криник with no warning. The 18:17:02 quicksave had two distinct user input entries containing Криник (10_342_0 and 15_268_1). No cold reload in this session. Keep the two locale checks and performance work open.
+
+## 22 December · 0.4.2 candidate
+
+Build 3. The class «Криник» is on the character sheet after a restart of the game, Full RU, [report](../testcases/reports/2026-12-22_komp042_game.md). Full EN is open.

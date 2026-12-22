@@ -1,5 +1,12 @@
 # KUMM — Project History (the chronicle)
 
+## 22 December 2026 · 11:44 Minsk · local Full RU
+
+Tweaks 1.0.0 build 7 now runs KrinikOblivionChameleon and native effect repair. StatusEffectFix removed locally and excluded from both Full languages and voice variants. Fixed unchanged. Installed recipe 1121be3e405d9cd5accb174d44256a3dfc72df4b674d748e316dcd0c5bda0e73, 677 verified files. Four game exits 0, 64 protected files verified each time, quicksave C9839383, machine lock released. No release or push for the mod changes. Supersedes the pending migration and conditional keep notes below.
+
+- [Results and pending checks](testcases/reports/2026-12-22_komp_effect263.md) · [video comparison](../OblivionRemastered/releases/0.5.0/comparison/chameleon263/index.html) opened for the owner. Diagnostic white is remote only. Owner review of the ordinary strength 22 curve remains open. [Ring visibility](researches/82_native_four_rings.md) awaits native slots. Redux remains installed.
+- [SSR](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · Lit hand and bow captured, separate full-time camera rejected for cost. Next inspect late drawing in the existing view. No renderer change installed.
+
 ## 22 December 2026 · 11:53 Minsk · SSR
 
 Read [the existing controls and compiled pass evidence](testcases/reports/2026-12-22_water264.md) before another renderer run. The owner stopped redundant control checks. Menu-only launch exited 0 with 64 protected files verified. No renderer changes. [Next target](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md#22-december-2026--resume-from-pass-identity) is the actual player depth and color draw order, plus the world-only history, not another global graphics preset.

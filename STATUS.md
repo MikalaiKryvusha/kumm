@@ -2,9 +2,12 @@
 
 ## 22 December 2026 · handover · build pack 0.4.2
 
-[OWNER] 22 December 2026 15:45 Minsk · «Сейчас важно доделать по сборке 0.4.2 дела» · «Фиксить ССР будем потом». Pack 0.4.2 comes first, the SSR section below is parked until it is done. · 16:00 «Режим строгого ревью для сборки 0.4.2»: the strict-code-review skill applies to this release, one independent reviewer once for the whole batch, phase 4 of the epic.
+[OWNER] 22 December 2026 15:45 Minsk · «Сейчас важно доделать по сборке 0.4.2 дела» · «Фиксить ССР будем потом». Another session continues SSR at the same time by his word of 15:56, see its section. · 16:00 «Режим строгого ревью для сборки 0.4.2»: the strict-code-review skill applies to this release, one independent reviewer once for the whole batch, phase 4 of the epic.
+
+[OWNER] 22 December 2026 17:03 Minsk · «в новом чате продолжим 0.4.2 готовить к релизу».
 
 - [ ] **Start here.** [Epic 169](../OblivionRemastered/plans/169_EPIC_komp042.md). Phase 1 is closed. Phase 2 holds in Full RU for the hero, [report](testcases/reports/2026-12-22_komp042_game.md), final candidate **6bb5c5cee572** in `.work/komp042/_work/full04`. Left in [plan 171](../OblivionRemastered/plans/171_epic169_2_game.md): Full EN (the three kinds of saves, the class field, one Chameleon cast), one more quality level, an effect on another person and its cost in a fight. Then phase 3, delivery.
+- [ ] First command for the English run, no rebuild needed: `powershell -NoProfile -File testcases/tools/komp_switch.ps1 -Pack D:/Games/Oblivion/Oblivion_Remastered/Krinik_Oblivion_Mod_Pack_0_4_2 -Expect d88877e75c2e -Lang en -Backup <new folder> -Apply`. That folder holds candidate 6bb5c5cee572. The menu words of komp_enter.py and komp_load.py for `en` are guesses, check them on the first screen.
 - [ ] How to run: lock as kumm-komp042, `.work/komp042/_work/rebuild.sh <new name> <installed recipe> <backup name>` rebuilds, checks and installs the candidate (from the development build give d88877e75c2e). Then `komp_run.ps1 -Name <run>` in the background, `komp_enter.py`, cases through `komp_live.py`. For English use `komp_switch.ps1 -Lang en`. Back to the development build only with `komp_restore.py … .work/komp042/_work/dev_backup/installation.json`, the launcher refuses a lower number.
 - [ ] Waiting for the owner: the reply in issue 4 ([draft](bugs/205_komp_load_1509.md)), the two translations ([sheet](../OblivionRemastered/researches/KrinikOblivionRussianLocalisation/SkillDescriptions.md)), poison without a window and the graphics sliders. Publication of 0.4.2 needs his separate word.
 - [ ] [Bug 205](bugs/205_komp_load_1509.md) is fixed and verified, on 22 December also with an autosave, a named save and a quicksave written by the plugin and loaded after a restart. Full EN is open.
@@ -13,6 +16,8 @@
 - [ ] Development Full RU: 678 receipt files, recipe d88877e75c2e, returned and verified at 16:57 after the 0.4.2 runs. It supersedes 677 and 1121be3e below. The SSR session may add KrinikOblivionSSRFix.dll beside them.
 - [ ] A second session works on SSR in the same tree. Agree on the game through SendMessage and the machine lock. The guarded run scripts `.work/issue4/run.ps1` and `enter.py` need Windows PowerShell 5.1 and the lock taken as kumm-crash. Loading a chosen save from the menu is described in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md).
 - [ ] [Virtual gamepad for the remote](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · the owner's request, ViGEmBus runs on this machine, no client yet. That plan, MASTER_PLAN.md and HOUSE_RULES_REFERENCE.md carry new lines of this chat inside uncommitted edits of earlier sessions.
+
+KNOWLEDGE (22 December, 17:10): the two dissolves under the Chameleon are in the [engine notebook](../OblivionRemastered/researches/132_instances.md), entry of 16:06, and EXP-0727. The builder and the build counters are on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md). Guarded runs of a candidate are in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md#guarded-run-of-a-pack-candidate).
 
 KNOWLEDGE: how a loaded save is matched to the save list and why a Russian name broke it, in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) and the engine notebook. EXP-0725, with EXP-0702 corrected. Typed names travel as Latin keys. The skill texts of bug 254 come from the 2006 game.
 
@@ -31,13 +36,6 @@ KNOWLEDGE: transient custom depth, list order, the driver's copy hazard and the 
 ## 22 December 2026 · 12:28 Minsk · KrinikOblivionDevTools installed
 
 [OWNER] 11:57 «диагностический мод делай не временный, а полноценный» · «KrinikOblivionDevTools». [Source](../OblivionRemastered/github/mods/KrinikOblivionDevTools/) · [report](testcases/reports/2026-12-22_devtools265.md) · [interactive submission order](../OblivionRemastered/releases/0.5.0/comparison/devtools265/index.html). Local development plugin alongside KompScene, disabled on normal launch. Four clean guarded exits. Last quicksave C9839383, reservation released, no .once marker. No public release. Earlier 11:53 task now resolved for four first-person component signatures in 18 complete spans. Lumen receives the closest-depth chain from the main depth and reads the previous color copy. Next [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md). SSR fix remains open. Do not repeat the control matrix.
-
-## 22 December 2026 · 11:44 Minsk · local Full RU
-
-Tweaks 1.0.0 build 7 now runs KrinikOblivionChameleon and native effect repair. StatusEffectFix removed locally and excluded from both Full languages and voice variants. Fixed unchanged. Installed recipe 1121be3e405d9cd5accb174d44256a3dfc72df4b674d748e316dcd0c5bda0e73, 677 verified files. Four game exits 0, 64 protected files verified each time, quicksave C9839383, machine lock released. No release or push for the mod changes. Supersedes the pending migration and conditional keep notes below.
-
-- [Results and pending checks](testcases/reports/2026-12-22_komp_effect263.md) · [video comparison](../OblivionRemastered/releases/0.5.0/comparison/chameleon263/index.html) opened for the owner. Diagnostic white is remote only. Owner review of the ordinary strength 22 curve remains open. [Ring visibility](researches/82_native_four_rings.md) awaits native slots. Redux remains installed.
-- [SSR](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · Lit hand and bow captured, separate full-time camera rejected for cost. Next inspect late drawing in the existing view. No renderer change installed.
 
 ## 21 December 2026 21:52 Minsk · Quality selectors · next
 
