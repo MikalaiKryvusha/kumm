@@ -1,5 +1,22 @@
 # KUMM — Project History (the chronicle)
 
+## 22 December 2026 · sections moved out of STATUS.md at the close of session fb0b67
+
+### Handover of the seat camera, session 376fc5, 18:56
+
+[OWNER] 22 December 2026 18:55 Minsk · «Закрывай свой чат». The works below are free.
+
+- [ ] **Camera distance on the wheel, first run in the game.** The module is written and passes its check without the game, it has never run in the game and nothing loads it yet. Everything is ready as commands: branch `feature/camera-wheel` of the pack, `plans/NEW_camera_wheel.md`, section «Next step, ready to run» (pushed, 527bb8f). The module lies in the branch of the same name of the public repository, be1d774, only on this disk in `.work/ft_camera_wheel/github`. Keep `.work/ft_camera_wheel` and `.work/camera_recon` until it is merged. The way was found in the first look, [report](testcases/reports/2026-12-22_camera_wheel_look.md). The owner turns the wheel himself and picks the ends, the step and the speed before the merge.
+
+KNOWLEDGE: how the native effect component keeps its material data and what the collector costs are in the [engine notebook](../OblivionRemastered/researches/132_instances.md), 22 December 18:22, and EXP-0731. How the camera states hold their lengths and which event sees the wheel is in `researches/NEW_camera_wheel.md` of the camera branch, its place on the game map comes with the merge.
+
+## 21 December 2026 21:52 Minsk · Quality selectors · next
+
+[Owner direction](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md#five-positions-per-existing-group) · [paired rows and live commands](../OblivionRemastered/researches/166_quality.html#pairs) · [run evidence](testcases/reports/2026-12-21_komp_fps259.md#fifth-command-and-reader-recovery). Keep broad groups, target five positions for existing quality selectors and only expose clearly visible independent effects. Global presets stay deferred. The live desktop menu still has four quality steps. The alternate data is unsafe to expose unchanged. Five groups retained changed values after the 0 → 4 → 0 round trip. Both foliage discard flags stayed on even at Ultra. No visual difference established for Hair or Cloth at 4. All ten commands were accepted via the developer remote. Do not equate this with a working fifth menu step.
+
+- [ ] Design a reversible desktop Minimum for each group. Verify direct transitions, reactivation and the first load after a saved minimum on copies. Keep ordinary values 0–3 and their saved identities. Resolve parent changes versus manual overrides. Do not assume raw code 4 gives a fifth distinct result on PC.
+- [x] Tested remote read recovery after brief Windows denial. See [252](bugs/252_komp_remote_menu.md). Last game exit 0. All 64 protected files and 693 installed entries matched, lock free.
+
 ## 22 December 2026 · closed lines of STATUS.md, moved by the seat voices at its closing
 
 - [x] **[Pack 0.4.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.2) is public since 21:45**, candidate 7c3aec8f4fc7, tag and public main 9e403f5, private 0.4.2 at c897366. [Final report](testcases/reports/2026-12-22_komp042_final.md). Issues 2 and 6 closed.

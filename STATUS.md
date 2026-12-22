@@ -79,13 +79,15 @@ KNOWLEDGE: layers of the interface and saved settings on the [game map](games/Ob
 
 KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bug 191](bugs/191_komp_damage_scale.md), the soul capture event in [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md), the camera lengths and the lessons of Conan in [plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md), the voice pack in the notes above. EXP-0729 and EXP-0732.
 
-### Handover of the seat camera, session 376fc5, 18:56
+### Handover of the seat ssr_marks, session fb0b67, 23:52
 
-[OWNER] 22 December 2026 18:55 Minsk · «Закрывай свой чат». The works below are free.
-
-- [ ] **Camera distance on the wheel, first run in the game.** The module is written and passes its check without the game, it has never run in the game and nothing loads it yet. Everything is ready as commands: branch `feature/camera-wheel` of the pack, `plans/NEW_camera_wheel.md`, section «Next step, ready to run» (pushed, 527bb8f). The module lies in the branch of the same name of the public repository, be1d774, only on this disk in `.work/ft_camera_wheel/github`. Keep `.work/ft_camera_wheel` and `.work/camera_recon` until it is merged. The way was found in the first look, [report](testcases/reports/2026-12-22_camera_wheel_look.md). The owner turns the wheel himself and picks the ends, the step and the speed before the merge.
-
-KNOWLEDGE: how the native effect component keeps its material data and what the collector costs are in the [engine notebook](../OblivionRemastered/researches/132_instances.md), 22 December 18:22, and EXP-0731. How the camera states hold their lengths and which event sees the wheel is in `researches/NEW_camera_wheel.md` of the camera branch, its place on the game map comes with the merge.
+The chat closed at 86 % of its window. No game, no lock and no file of this seat is left in the installation, 0.4.2 (7c3aec8f4fc7), 681 files equal at 23:50.
+- [ ] **Reflections, first here:** the list «Resume here» on top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) with every command: judge `quick*` and `smooth_*` of run far2, `go_far.py third1 record`, the marks with and without the plugin, the hero in shallow water. [Report far2](testcases/reports/2026-12-22_ssrfar267_far2.md): no flicker in a held block, Nikolai has not looked yet. Plugin ba49983288c4 in `.work/ssr267/diag`, `feature/ssr-fix` a1993da.
+- [ ] **Marks on the whole hero:** `feature/ssr-marks`, ddf69ff public, 9e50a7b private, [cases](testcases/TC_komp_ssr_marks.md). Green without the game, never run in it. The build step `tools/pack050/reflections.py` is there and tested.
+- [ ] **Camera on the wheel:** `feature/camera-wheel`, 72f3293 and 73c6931, one command in `plans/NEW_camera_wheel.md`, «Next step». The middle button is repaired in the module, the first game run is open. Nikolai turns the wheel himself before the merge.
+- [ ] **Lips:** with the coordinator, [bug 274](bugs/274_komp_voice_demo_crashes.md). Run king_fix1, Nikolai played it from 23:45 to 23:50: exit 0, no new crash record, the mouth closes early because the length of the animation stayed English. Picture without sound in `.work/voice_lipsync/runs/king_fix1/owner2.mp4`, 23:46 to 23:49.
+- Kept on disk: `.work/ssr_marks/lip` (420 MB) and `lengths.py` for the lips, `.work/ssr267/far2` (1.1 GB) until it is judged, `.work/voice_lipsync/{lips_broken,lips_fixed,scene_fixed}`. Delete them when these works close.
+- KNOWLEDGE: events of the hero's gear and custom depth, and the messages of the core without their actor, in the [engine notebook](../OblivionRemastered/researches/132_instances.md) · the format of a mouth animation in bug 274 and `lips_check.py` · `testcases/tools/komp_dev_files.py` puts development files over the pack and takes them out to the byte · EXP-0744.
 
 ### Handover of the seat voices, session cfa2be48, written 2026-12-22 23:35 +03:00
 
@@ -113,13 +115,6 @@ KNOWLEDGE: how a line is built and who has a second voice on the [game map](game
 KNOWLEDGE: arrows, bones and the time of an arrow in a head in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · view, crouching and timing of the stand in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · who is the coordinator in the [constitution](TEAM_CONSTITUTION.md), section 9 · EXP-0747.
 
 - [ ] Kept from the [seat souls of 21:50](PROJECT_HISTORY.md#22-december-2026--handover-of-the-seat-souls-2150): growth of the world by the difficulty slider (plan 132 in `feature/difficulty-scale`) · the texts and the chart of 0.5.0, [bug 191](bugs/191_komp_damage_scale.md) · [bug 264](bugs/264_komp_soul_trap_vanish.md), the rat.
-
-## 21 December 2026 21:52 Minsk · Quality selectors · next
-
-[Owner direction](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md#five-positions-per-existing-group) · [paired rows and live commands](../OblivionRemastered/researches/166_quality.html#pairs) · [run evidence](testcases/reports/2026-12-21_komp_fps259.md#fifth-command-and-reader-recovery). Keep broad groups, target five positions for existing quality selectors and only expose clearly visible independent effects. Global presets stay deferred. The live desktop menu still has four quality steps. The alternate data is unsafe to expose unchanged. Five groups retained changed values after the 0 → 4 → 0 round trip. Both foliage discard flags stayed on even at Ultra. No visual difference established for Hair or Cloth at 4. All ten commands were accepted via the developer remote. Do not equate this with a working fifth menu step.
-
-- [ ] Design a reversible desktop Minimum for each group. Verify direct transitions, reactivation and the first load after a saved minimum on copies. Keep ordinary values 0–3 and their saved identities. Resolve parent changes versus manual overrides. Do not assume raw code 4 gives a fifth distinct result on PC.
-- [x] Tested remote read recovery after brief Windows denial. See [252](bugs/252_komp_remote_menu.md). Last game exit 0. All 64 protected files and 693 installed entries matched, lock free.
 
 ## 21 December 2026 16:56 Minsk · parked · creature generation in Full 0.5.0
 
@@ -154,6 +149,7 @@ See [engine phases](MASTER_PLAN.md#from-here-to-there--the-phased-path) for the 
 
 ## Full 0.5.0 plans
 
+- [ ] Quality selectors of the graphics menu, a reversible Minimum for each group: [state and open step](PROJECT_HISTORY.md#22-december-2026--sections-moved-out-of-statusmd-at-the-close-of-session-fb0b67).
 - [ ] [Soul accumulation in gems](../OblivionRemastered/plans/101_smart_soul_gems.md) · the owner called it important on 22 December 17:46. State and next steps are in the handover of the seat souls at the top.
 - [ ] [Transparent settings over the world](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · on 22 December 17:42 the owner described the behavior: everything except the slider in use fades out while it is held, and for 3 s after a step. Not started. The mockup and the owner of the pause come first.
 

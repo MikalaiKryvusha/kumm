@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0749 · 2026-12-22 · ❌→✅ · #oblivion #assets #animation #binary #verification
+class: checked-by-own-writer
+**Context:** 345 rebuilt mouth animations had been checked by size, by header and by reading the container back. The game ended two seconds after the first of them was needed, in front of the owner.
+**Tried / did:** Laid one broken file beside the same file of the game and listed the first bytes that differ. Three places. One of them stood on a counter that was 1 in the game and 11925 in ours.
+**Result:** Cause in ten minutes, 211 of 345 files. The same comparison also showed that the length of the animation had never been changed, which was the next defect the owner saw.
+**Lesson:** A round trip through your own tools proves only that they agree with each other. Compare a built binary with the original of the game first, name every differing field, and ask for every field that should differ whether it does. Then write a reader that walks the file in the order of the engine and prove it on the broken one.
+**Repro:** `.work/voice_lipsync/tools/lips_check.py`, [bug 274](bugs/274_komp_voice_demo_crashes.md).
+**Trigger:** a file for the game built without the game's own tools.
+none-cheap: which fields should differ is known only for the format at hand.
+
 ### EXP-0744 · 2026-12-22 · ✅ · #oblivion #ue4ss #hook #native #reverse
 class: hook-sees-reflection-only
 **Context:** The mod had to follow every change between first and third person. The plan named the hook on `SwitchPOV`, and KrinikStatus has used it for days.
