@@ -1,0 +1,51 @@
+# The world behind first-person models as a hidden layer · KrinikOblivionSSRFix
+
+> **Created:** 2026-12-22 16:45 +03:00
+> **Parent:** [plan 143](../../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · [bug 196](../bugs/196_komp_bow_reflections.md)
+> **Status:** in progress, stand green, game cases not run
+> **Outbound:** [previous cases](TC_komp_ssrfix266.md) · [mod source](../../OblivionRemastered/github/mods/KrinikOblivionSSRFix/) · [frame order](../../OblivionRemastered/researches/132_instances.md#22-december--where-the-first-person-models-enter-the-frame)
+
+**Basis.** The owner's choice of 22 December 2026, 15:38, in plan 143. The hero stays as he is. The world hidden behind him is drawn, lit and read by the water only. No picture of an earlier turn fills the hole.
+
+**Dimensions.** Order of recording and submission, objects in front of and between the models, Nanite and ordinary objects, sky, water plane, resolution, movement, unknown orders, other queues. Not covered: hardware ray tracing profile, third person, frame generation switched on.
+
+## Stand without the game
+
+`fixture.exe`, `fixture.exe plain`, `fixture.exe warp`. 34 cases, 36 in the diagnostic build, no validation errors in both adapter modes that report them. Last run 22 December 2026, 16:45.
+
+| # | Case | Expected | Status |
+|---|---|---|---|
+| L1 | Bow over land, Nanite hills, a creature and the sky, both depth textures | Twelve visible textures bit for bit as without the module, depth and stencil between the passes included | pass |
+| L2 | The same frame, hidden layer | Depth, material and motion bit for bit as in a frame without models | pass |
+| L3 | Light on the hidden world | Within 4 % of the frame without models | pass |
+| L4 | What the trace receives | World depth, pyramid, motion and last finished color without the models | pass |
+| L5 | Depth and Nanite depth in one or two calls, the whole frame in one call, lists recorded out of order | As L1 to L4 | pass |
+| L6 | Wall or creature in front of or between the parts of the bow | It stays visible, the layer holds the rest | pass |
+| L7 | Model at the corner, over the whole screen, outside the screen | As L1, L2 | pass |
+| L8 | Model colors and Nanite colors in two calls, a clear in the color list, no Nanite depth | Picture of the game from the second frame on, layer off | pass |
+| L9 | Decals with four targets, a second direct queue | No influence | pass |
+| L10 | Another resolution and back, 300 frames of movement | As L1 to L4 | pass |
+
+Broken versions that turn the stand red: order of the lists, material mask, velocity, stencil, landscape, late return of the models, light, motion for the trace, color history, material, decals as a color pass, first queue wins. Twelve of twelve.
+
+Known limit of L8: the first frame in an unknown order can show the world through the models.
+
+## Game
+
+Hill quicksave C9839383, view 71560.9, −102474.3, yaw 61.99, pitch −5.83, overcast, 32 s still first. Held block. Marked and unmarked in one session, models hidden for the real picture.
+
+| # | Case | Expected | Status |
+|---|---|---|---|
+| H1 smoke | Held block in front of the island | The rock and the trees stay in the water below the bow, in their own colors | not run |
+| H2 | Bow, hands and scene in front of the camera, 4K frame marked against unmarked | No visible difference | not run |
+| H3 | Hidden layer against the same view with the models hidden | Depth and material of the island equal, color error reported in codes | not run |
+| H4 | Log after one minute | Known order in every frame, no guessed state, nothing broken | not run |
+| H5 | Flicker while the block is held | Within the unmarked clip | not run |
+| H6 | Bow in motion, quick turn, sudden stop, release | No trail, no wrong place | not run |
+| H7 | Water at rest without block, land without water | As without the module | not run |
+| H8 | Sword, shield, gloves, nocked arrow, staff | As H1 with no item list | not run |
+| H9 | Dropped weapon, NPC with the same bow at the shore | Their reflections stay | not run |
+| H10 | Town, interior, night, rain, sunny day | H2 holds, the log names the reason when the layer is off | not run |
+| H11 | Frame time in front, A-B-B-A, and GPU time of the added lists | Cost reported, no new long frames | not run |
+| H12 | Exit, saves, installed files | Exit 0, all files equal, plugin removed | not run |
+| H13 neighbours | Shadows on the bow and hands, outline, Chameleon effect, inventory portrait | Unchanged | not run |

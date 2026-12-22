@@ -1,6 +1,7 @@
 """Mark or release the current first-person models for KrinikOblivionSSRFix on the KOMP developer stand.
 
-Usage from KUMM: python -B -I -X utf8 testcases/tools/komp-scene/ssr_mark.py on|off|peek
+Usage from KUMM: python -B -I -X utf8 testcases/tools/komp-scene/ssr_mark.py on|off|peek|hide|show
+hide takes the models out of the main view, so the real world behind them can be recorded. show puts them back.
 One reserved stencil value for every model. The live action file is staged for one request and restored at once.
 """
 import sys
@@ -31,8 +32,10 @@ actions.watermark=function(mode)
         elseif mode=="off" and ours then
             c:SetRenderCustomDepth(false)
             c:SetCustomDepthStencilValue(0)
+        elseif mode=="hide" or mode=="show" then
+            c:SetVisibleInSceneCaptureOnly(mode=="hide")
         end
-        rows[#rows+1]=c:GetOwner():GetFName():ToString().."/"..c:GetFName():ToString().."="..c.CustomDepthStencilValue.."/"..tostring(c.bRenderCustomDepth)
+        rows[#rows+1]=c:GetOwner():GetFName():ToString().."/"..c:GetFName():ToString().."="..c.CustomDepthStencilValue.."/"..tostring(c.bRenderCustomDepth).."/"..tostring(c.bVisibleInSceneCaptureOnly)
     end
     return "done "..#rows.." | "..table.concat(rows," | ")
 end
@@ -41,7 +44,7 @@ return actions
 
 
 def request(mode):
-    if mode not in ('on', 'off', 'peek'):
+    if mode not in ('on', 'off', 'peek', 'hide', 'show'):
         raise ValueError(mode)
     script = scene.SCRIPTS / 'actions.lua'
     old = script.read_bytes()
@@ -58,8 +61,8 @@ def request(mode):
     if not reply.startswith('OK done '):
         raise RuntimeError(reply)
     values = [part.rsplit('=', 1)[1] for part in reply.split(' | ')[1:]]
-    want = {'on': f'{MARKER}/true', 'off': '0/false'}.get(mode)
-    if want and any(v != want for v in values):
+    want = {'on': f'{MARKER}/true/false', 'off': '0/false/false', 'hide': '/true', 'show': '/false'}.get(mode)
+    if want and not all(v.endswith(want) for v in values):
         raise RuntimeError('state not applied: ' + reply)
     return reply
 
