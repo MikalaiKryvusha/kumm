@@ -44,8 +44,8 @@ KOTNInfinitum is not involved and is not changed.
 | 4 | The hero dies, the load menu opens, the player picks the autosave | pass 2026-12-22 14:52 |
 | 5 | Continue into `Save 2, … - Криник - …` | pass 2026-12-22 14:54 |
 | 6 | Neighbours: the quicksave loads, a hero with a Latin name loads | pass 2026-12-22 14:57 |
-| 7 | An autosave written with the plugin installed loads after a restart | not run |
-| 8 | Full EN with a Russian hero name | not run |
+| 7 | An autosave written with the plugin installed loads after a restart | pass 2026-12-22 16:45, Full RU, [report](../testcases/reports/2026-12-22_komp042_game.md) |
+| 8 | Full EN with a Russian hero name: quicksave, named save and autosave written by Full EN, each after a restart | pass 2026-12-22 17:39 to 18:12, [report](../testcases/reports/2026-12-22_komp042_game_en.md), [second round](../testcases/reports/2026-12-22_komp042_round2.md) |
 
 `TWINS:` searched direct calls of `exe+0xDDAE00` in `0x4760000–0x4A00000` — about 30 other functions build an FString from core text byte by byte. None of them reaches the save table: `exe+0x48C4C80` has one caller. The named core commands with such a conversion are listed by `python -X utf8 testcases/tools/komp_queue_text.py <game exe>` (83 of 360). Text the player types is safe there: the core keeps a Latin key such as `UI_UserInputText_10_342_0`, seen in `saves_meta.sav`, and the letters stay on the Unreal side. The save name is the only place found where the letters themselves cross. Third-party mods: TesSyncMapInjector, DynamicMagicCrafting and MagicSkillLevelingFixed open files by an absolute path, so a game folder with Cyrillic in its path is a risk not yet tested.
 
