@@ -10,6 +10,8 @@
 - [ ] **README line «Difficulty Slider Fixed»** promises at most a factor of two. The plugin sets only fDifficultyDamageMultiplier, a measurement of 15 December gave 3.5 between two steps, [bug 191](bugs/191_komp_damage_scale.md). [OWNER] 21:45 to the other window: «чужие моды исправления переключателя сложности убираем, останется наш мод». The mod leaves with 0.5.0, whether the line changes before that is his answer.
 - [ ] **Before the next build:** `verify()` of `tools/pack042/build.py` accepts swapped language tables, an emptied Lua module, a wrong DLL and lines missing in mods.txt. Reset can lose one own slider number. Both in [bug 272](bugs/272_DONE_komp_slider_defaults.md).
 - [ ] **Bring into 0.5.0:** KrinikOblivionHideUI, KrinikOblivionGraphics build 11 and the steps of pack042. The other seats merge from there.
+- The other window (souls, difficulty, voices) closed at 21:51. Its three works wait for the game, the line «Three works of 0.5.0» below. The game and the lock are free.
+- Deleted after the publication: candidates full04 to full15, the stages c08 to c15b, the switch backups. Kept: runs with frames and logs, `dev14_before` and `back15`, the worktrees komp041 and komp042, and `Krinik_Oblivion_Mod_Pack_0_4_2` in the game root, so the launcher can switch to 0.4.2 at once.
 - [ ] Bug 264, a creature vanishing once under Soul Trap, was not reproduced with all our mods, [bug](bugs/264_komp_soul_trap_vanish.md).
 
 KNOWLEDGE: layers of the interface and saved settings on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), EXP-0736 to 0738 and EXP-0741.
