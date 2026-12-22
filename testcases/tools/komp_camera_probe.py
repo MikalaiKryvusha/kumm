@@ -96,7 +96,10 @@ LISTEN = r"""
  for _,n in ipairs({"1","2"}) do
   hook(bp.."InpActEvt_AnyKey_K2Node_InputKeyEvent_"..n,function(_,key) return key:get().KeyName:ToString() end)
  end
- for path in arg:gmatch("%S+") do hook(path,function() return "called" end) end
+ for path in arg:gmatch("%S+") do hook(path,function(_,first)
+  local ok,value=pcall(function() return first:get() end)
+  return ok and type(value)~="userdata" and tostring(value) or "called"
+ end) end
  return table.concat(out,"\n")
 """
 
