@@ -1,12 +1,12 @@
 # KUMM — Current Status
 
-## 23 December 2026 · 00:09 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
+## 23 December 2026 · 00:52 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
 
 [OWNER] 22 December 2026 22:02 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР» · «Вас будет трое агентов. Два тебе в помощь по фичам. Ты ведешь архидектуру и приоритеты». 22:04 · «сейчас будет важно - руссская озвучка - тесты камней душ, боевых модов - SSR доделать, если его возможно доделать».
 
 [OWNER] 23:34 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion 0.5.0» · «Приоритеты: русская озвучка, боевой мод и камни душ, отражения на воде» · «большую работу раздаёшь свежим окнам». The coordinator is 883953 since then, the seats voices and ssr_marks were told at 23:35.
 
-[OWNER] 23:41 Minsk to the coordinator · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать». 23:59 about the lips in the prison · «Да, работает отлично.» · «Знаешь героев, которым через ИИ синтезировали озвучку? Дашь с таким поговорить?» 23 December 00:04 · «Закрывай чат, продолжим завтра.» All chats of the evening are closed, every seat is free.
+[OWNER] 23:41 Minsk to the coordinator · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать». 23:59 about the lips in the prison · «Да, работает отлично.» · «Знаешь героев, которым через ИИ синтезировали озвучку? Дашь с таким поговорить?» He went on until 23 December 00:50 · «закрывай чат». What he looked at stands in the [report of the night](testcases/reports/2026-12-23_komp_owner_looks.md). Every seat is free. He names the voices or the reflections as the next work, advice: the voices, 0.4.3 needs them.
 
 **First steps of the next coordinator:**
 
@@ -17,7 +17,7 @@
 5. **The PDF guide of 0.4.2** still promises that the difficulty changes damage at most twofold. In `.work/main_public` (public `main`): `node docs/guide/render.cjs`, compare the pages, commit, then `0.5.0` and `0.4.3` take `main`.
 6. The composer `tools/pack050/build.py`, without it nothing of 0.5.0 can be installed as a pack.
 
-**State at 00:09.**
+**State at 00:52.**
 
 | Priority | Work | Seat | State |
 |---|---|---|---|
@@ -27,9 +27,9 @@
 | 3 | Reflections on water, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) | free | **Nikolai played the fix himself on 23 December, 00:34 to 00:50.** It works, [OWNER] 00:38 «теперь вижу, работает, но есть дефекты». His three defects stand first in the plan with his frames: the colour of the bow stays in the water on the side it came from · the reflection of the trees is missing between string and limb · a reflection disappears when its object leaves the screen. Hardware Lumen is closed, 00:50 «апаратный люмер проблему SSR не решает. выяснили», and the plugin must rest when a player switches it on, the bow sank into the water. A start for him needs the marks, `ssr_mark.py on`, and «layer: in use» in the log. Third person and the cost of 1.0 ms stay open |
 | later | Camera on the wheel, ready for its run · difficulty | free | |
 
-**Order of the game:** Nikolai and Ilav, the guard and the cutlass of bug 273 with the cases of bug 275, combat, `python -B -X utf8 .work/ssr267/go_far.py third1 record`, the marks, the camera.
+**Order of the game:** the guard and the cutlass of bug 273 with the cases of bug 275, combat, `python -B -X utf8 .work/ssr267/go_far.py third1 record`, the marks, the camera.
 
-**The installation holds the published 0.4.2,** 7c3aec8f4fc7, 681 of 681 files equal by hash after the last run on 23 December, no `KOMP_TEST_*`, 64 saves equal, lock free.
+**The installation holds the published 0.4.2,** 7c3aec8f4fc7, 681 of 681 files equal by hash at 00:31 on 23 December, after the later run of the reflection fix the plugins were compared and equal, no `KOMP_TEST_*`, 64 saves equal, lock free.
 
 - [ ] **Merges into 0.5.0** wait for reports. `feature/voices` comes with 0.4.3 first. Every branch still open takes `0.5.0` once more. The coordinator merges, or the next one ([constitution](TEAM_CONSTITUTION.md), section 5). `feature/ssr-marks` needs `KrinikHeroMarks.lua` in the build step, without the file the whole effect repair fails.
 - [x] **Answered on 22 December between 23:40 and 23:42 Minsk.** «1 - убрать»: the README of 0.4.2 no longer promises that the slider changes damage at most twofold, public main 2a9060d, both languages. · 0.4.3 belongs to the Russian version, above. · «Износ камней душ. Как ты советуешь, да. Звезда вечная. На алтаре изнашивается.», «Любой заряд взятый из камня его изнашивает», [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md). · «Скрытность в нашем боевом моде. Пока оставляем цифры как есть.», plan of the combat branch.
