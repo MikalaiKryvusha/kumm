@@ -1,0 +1,66 @@
+# Test cases — KrinikOblivionCombat, headshots, hidden spells and stealth
+
+**Created:** 2026-12-22 18:34 +03:00 · **Under test:** KrinikOblivionCombat 1.0.0 build 1, branch `feature/combat-mods` · **Game:** 1.512.105.0, development Full RU
+**Test basis:** the pages and scripts of [2745](../ideas/oblivion/nexus-2745.md), [4498](../ideas/oblivion/nexus-4498.md) and [1921](../ideas/oblivion/nexus-1921.md), approved by the owner on 13 December ([decision 104](../../OblivionRemastered/plans/104_after_review.md)) and confirmed on 22 December 17:48 ([bug 255](../bugs/255_komp_full_actions.md)). Design in the plan `NEW_combat_mods.md` of the branch.
+
+## 1. Goal vector
+
+**Achieve.** The player sees what the three approved mods promise: a hit in the head and a spell from hiding hurt more, and hiding depends on pace, boots and light. **Maintain.** Every other hit, spell and NPC pair keeps the game's numbers.
+
+## 2. Requirements under test
+
+| # | Requirement | Fit criterion |
+|---|---|---|
+| R1 | WHEN the player's arrow hits a head, the module shall double the damage of that hit | health taken by the game (`healthTaken`), head to body, same draw and target · 2.0 ± 0.05 |
+| R2 | WHEN the game takes the player's bow shot as a sneak attack with a multiplier of 1 or less, the module shall use the game's own number for the Sneak rank | `sneakMult` left after the module · 2 below Sneak 25, 3 from 25 |
+| R3 | WHEN the player's spell takes health from a target that does not see the sneaking player, the module shall multiply it by 1 + ¼ per full 25 of Destruction and of Sneak, 3 at most | health taken, hidden to seen · the computed factor ± 0.05 |
+| R4 | WHILE an actor looks for the player, the module shall count the game's formula with the numbers of the player's posture | level left equals `rules.hpp`; with the game's numbers the same formula equals the game on every call |
+| R5 | The module shall leave alone every hit, spell and pair outside R1 to R4 | number before equals number after |
+| R6 | The module shall stay inside the frame budget of all mods, 1 ms | sum and worst call per minute from its own log, frame time A-B-A |
+
+## 3. Coverage matrix
+
+| Dimension | Covered | Not covered, risk |
+|---|---|---|
+| Part hit | head, body, creature's head, miss | neck and jaw count as body, the original counted them as head |
+| Weapon at the impact | bow, sword drawn in flight, staff | bow broken in flight |
+| Visibility | hidden, seen, sneaking in a fight | invisible and Chameleon 100, the game answers without the formula |
+| Skill | 24, 25, 50, 100, 120 | |
+| Spell | target, touch, area, over time, two effects, staff, scroll, reflected | touch scrolls look like an enchanted weapon to the module and get no bonus |
+| Posture | standing, walking, running, each sneaking or not, in water | on horseback |
+| Side | player at NPC, NPC at player, NPC at NPC | |
+| State | first load, second load, after death | |
+
+## 4. Cases
+
+Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module with the observer `CombatProbe`, `cases.py` drives the hero through the game's own input actions, the observer writes the game's number, ours and the health really taken.
+
+| # | Case → expected | Technique | Status |
+|---|---|---|---|
+| C0 | Smoke: one shot in the body, one in the head, not hidden → the head takes twice the health, the crosshair turns red | use case | [NOT-TESTED] |
+| C1 | Mirror: every detection call of the run → zero differences from the game with the game's numbers | comparison | [NOT-TESTED] |
+| C2 | Body and head from hiding → 1 : 2, the message names the game's multiplier | pair | [NOT-TESTED] |
+| C3 | Shot from hiding, sword in the hand before the impact → the bow's multiplier stays | state | [NOT-TESTED] |
+| C4 | Head of a creature → twice; a miss and an NPC's arrow in the hero → nothing changes | partition | [NOT-TESTED] |
+| C5 | Fire on target, seen and hidden, Destruction and Sneak 100/50 → 1 : 2.5; 24/24 → 1 : 1; 120/120 → 1 : 3 | boundary | [NOT-TESTED] |
+| C6 | Fire by touch, a spell over time, a spell with two damage effects → each effect grows by the same factor | partition | [NOT-TESTED] |
+| C7 | Area spell on one target that sees the hero and one that does not → only the second grows, one message | decision table | [NOT-TESTED] |
+| C8 | Staff grows. Enchanted sword, healing spell, reflected spell do not | partition | [NOT-TESTED] |
+| C9 | Standing, walking, running, sneaking or not, at one distance → the level follows the table of the plan | state | [NOT-TESTED] |
+| C10 | Heavy boots and bare feet, light and dark, behind a wall → the level moves the way the page of Better Sneak says | pair | [NOT-TESTED] |
+| C11 | Save, load, death, second load → C0 and C1 hold | state | [NOT-TESTED] |
+| C12 | English and Russian text of the hidden spell's message | localisation | [NOT-TESTED] |
+| C13 | Cost of the handlers over 10 minutes of play, frame time A-B-A on one path | measurement | [NOT-TESTED] |
+
+Neighbours: poisoned arrow, enchanted bow, wear of the bow, Marksman paralysis of the Expert, Kill Slow Motion on a headshot, experience for Marksman and Destruction.
+
+## 5. Control cases
+
+| # | Control → expected | Status |
+|---|---|---|
+| K1 | `stand.py off` → C0, C2 and C5 give 1 : 1, 1 : 1 and 1 : 1, the levels are the game's | [NOT-TESTED] |
+| K2 | Broken versions of the formula and of the handlers → caught offline | pass · 22 December 2026, six and nine versions, `tools/pack050/test_combat.py` and `test_combat_handlers.py` of the pack. Hygiene, not a game test |
+
+## 6. Verdict
+
+Not tested in the game yet.

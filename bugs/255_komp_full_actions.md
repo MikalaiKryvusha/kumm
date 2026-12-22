@@ -28,6 +28,7 @@ Use the native poison call site on the pinned build. Never parse prompts, send i
 
 [Decision 104, line 28](../../OblivionRemastered/plans/104_after_review.md#L28) approved [BowHeadshotDamage 2.1.0](../ideas/oblivion/nexus-2745.md), [SpellSneak](../ideas/oblivion/nexus-4498.md) and [BetterSneak 3.5](../ideas/oblivion/nexus-1921.md) on 13 December. The menu125-70336665c9c7 private trial contains all three. The 674-file 0.4.0-rc1 and 691-file 0.4.1 Full RU catalogs omit all three. No new approval required. The installed mods.txt and runtime log agree. Approval for bow headshots does not establish a general damage bonus for other weapons.
 
+- [ ] 22 December: the three mods became one module of our own, [KrinikOblivionCombat](../games/OblivionRemastered/mods/KrinikOblivionCombat.md), branch `feature/combat-mods`. Proven without the game, [cases for the game](../testcases/TC_komp_combat.md) are open.
 - [ ] Reconcile the approved list against both 0.5.0 Full catalogs, toggles, runtime and actual behavior. Test bow head versus torso, detected versus hidden, spells and normal attacks, unintended double damage, skill levels above 100, Ambush quest and frame cost. Keep Fixed intact.
 
 [OWNER] 18:26 «MoreQuickKeys мы убрали, его не будет». [Plan 144](../../OblivionRemastered/plans/144_EPIC_komp041.md) removed this mod. Its absence is intentional.
