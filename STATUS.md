@@ -4,7 +4,18 @@
 
 [OWNER] 22 December 2026 22:02 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР» · «Вас будет трое агентов. Два тебе в помощь по фичам. Ты ведешь архидектуру и приоритеты». 22:04 · «сейчас будет важно - руссская озвучка - тесты камней душ, боевых модов - SSR доделать, если его возможно доделать».
 
-**State at 23:17.** Four windows work, the board shows them. The coordinator's chat is at 80 % and closes at its next cut, the works go on without it.
+[OWNER] 23:30 Minsk · «Закрывай твой чат, да, я подниму нового координатора. Дашь мне для него промпт». The coordinator aadd64 closes, the seat `coordinator` is free.
+
+**First steps of the new coordinator:**
+
+1. `/resume`, the [constitution](TEAM_CONSTITUTION.md), `node tools/team-board.mjs join coordinator --session "<window [ref]>" --work "Coordination of 0.5.0" --branch "0.5.0"`, `ListAgents`, one message to every live seat: who coordinates now.
+2. Look at the lock and at the installation: `.komp/installation.json` of the game has to name 7c3aec8f4fc7, 681 files, and `~mods` no `KOMP_TEST_*`, once the seat voices is through.
+3. Ask Nikolai the open questions below in one message.
+4. Merge `feature/voices` after its report the way of the constitution, section 5: a separate folder, `git merge --no-ff`, number for every `NEW_*` document, rebuild and compare with the tested files, then fast-forward `0.5.0` and push.
+5. Give the free works to fresh windows: combat with the wear of soul gems, difficulty. The seat runs closed at 23:28, its handover stands below under «Handover of the seat runs». The seat ssr_marks was at 68 % at 23:18.
+6. Then the composer `tools/pack050/build.py`, without it nothing of 0.5.0 can be installed as a pack.
+
+**State at 23:30.**
 
 | Priority | Work | Seat | State |
 |---|---|---|---|
@@ -21,17 +32,17 @@
 - [ ] **The game crashed at 23:27:50 in the talk with M'aiq,** 139 s after the start, read of address 8, report `UECC-Windows-26D9955C…`. Pack 0.4.2 with the repaired Bashed Patch, no new voices and no lips yet: the files `KOMP_TEST_*` were copied two seconds later. The last actions were of the remote, close the talk menu, then `prid` 0.3 s later, before that DisableMovement on the person. Cause not proven, the seat voices does not repeat that chain. An earlier version of this line and the coordinator's message to Nikolai blamed the trial voices, that was wrong.
 - [x] **The repair of the English voices is heard in the game,** M'aiq answered in Russian at 23:27, the recording fits the Russian file. The scene with the Emperor runs since 23:29 with voices and lips. The seat puts 7c3aec8f4fc7 back afterwards.
 - [ ] **Merges into 0.5.0** wait for reports: `feature/voices` next. Every branch still open takes `0.5.0` once more. The coordinator merges, or the next one ([constitution](TEAM_CONSTITUTION.md), section 5). `feature/ssr-marks` needs `KrinikHeroMarks.lua` in the build step, without the file the whole effect repair fails.
-- [ ] **Questions to Nikolai:** the sentence «not more than twice» about the difficulty slider in the README of 0.4.2, asked at 22:29, no answer · the version of the voice repair, a quick 0.4.3 or 0.5.0, ask when it was heard in the game · may the hero lose his own reflection in the water, he gets frames of case G14.
+- [ ] **Questions to Nikolai:** the sentence «not more than twice» about the difficulty slider in the README of 0.4.2, asked at 22:29, no answer · the version of the voice repair, a quick 0.4.3 or 0.5.0, ask when it was heard in the game · may the hero lose his own reflection in the water, he gets frames of case G14 · from the seat runs: is a soul gem worn at the altar and does the Star of Azura last forever (advice: yes, both) · shall our own numbers replace those of Better Sneak and SpellSneak.
 
 - [x] **`main` is the trunk, version branches grow from it.** [OWNER] 22:04 «у нас должен быть MAIN», the rule stands in the [constitution](TEAM_CONSTITUTION.md), section 5. The private repository got its `main` at the released 0.4.2 and shows it by default. `0.5.0` took `main` in both repositories, ebe01fb and 9fb03eb, so HideUI, SlowMotion, the final graphics sliders and the steps of pack042 are in it now. The 49 cases that need built packs were skipped, the first build of 0.5.0 has to run them. The old branch `master` of the private repository lies completely inside `main`.
-- [x] The site with the voices answers again since 22:10, the seat voices continues the download, about 3.1 GB.
+KNOWLEDGE (coordinator aadd64): the far trace of the water, both color inputs, Nanite colors in two calls in the [engine notebook](../OblivionRemastered/researches/132_instances.md#22-december--passes-around-the-water-trace) · the owner's goal and rule for the reflections in [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · trunk and version branches in the constitution, section 5 · EXP-0742, EXP-0745, EXP-0746.
 
 ## 22 December 2026 · 22:00 Minsk · resume here · pack 0.4.2 is released, on with 0.5.0
 
 [OWNER] 22 December 2026 20:45 Minsk · «ты главный агент, в помощь в фоне будет работать ещё несколько» · 21:26 «Релиз делаем» · 21:58 «и пора закрывать чат, в новом чате продолжим разрабатывать сборку».
 
 - [x] **[Pack 0.4.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.2) is public since 21:45**, candidate 7c3aec8f4fc7, tag and public main 9e403f5, private 0.4.2 at c897366. [Final report](testcases/reports/2026-12-22_komp042_final.md). Issues 2 and 6 closed.
-- [x] **The owner's game holds the published 0.4.2 since 22:14.** [OWNER] 22:11 «и мне 0.4.2 поставьте. чего у меня 0.4.1 написано». Full RU 7c3aec8f4fc7, 681 files equal, the main menu reads 0.4.2 (seen at 22:16). The development build d88877e75c2e is not needed any more, its 15 replaced files wait in `.work/install042/dev_backup`. The remote KompScene stays beside the pack.
+- [x] **The owner's game holds the published 0.4.2 since 22:14.** [OWNER] 22:11 «и мне 0.4.2 поставьте. чего у меня 0.4.1 написано». Full RU 7c3aec8f4fc7, 681 files equal, the main menu reads 0.4.2 (seen at 22:16). The development build d88877e75c2e is not needed any more, its replaced files are deleted. The remote KompScene stays beside the pack.
 - [ ] **Issue 4** waits for the player's answer to the owner's reply. A Russian hero name and a loading save close it, [bug 205](bugs/205_komp_load_1509.md).
 - [x] **Metadata of the issues.** [OWNER] 21:58 «было бы хорошо еще мету заполнять в багах». Labels, assignee and the milestone Mod Pack 0.4.2 are set on issues 2, 4 and 6, labels and assignee on 3 and 5. The rule is in HOUSE_RULES.md. **Issue 5, the Russian voices, has no milestone:** the version is his decision.
 - [ ] **Gallery of the README.** Frames without the interface come from Delete, `testcases/tools/komp-hideui/gallery.py`. His rule of 21:25: wide open space, a street at an angle, from afar, [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). Good so far: Market District at night, `rel14/market0.webp` with the moon, and `hide1/d1.webp`, statue and crates by day, 1920 wide. Shoot the lake from his save, more of the Market District, then the page `gallery042.py`. He picks.
