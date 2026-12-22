@@ -10,6 +10,8 @@
 
 [OWNER] 01:02 Minsk · «почему краб без сознания, а не умер». The game writes that a mudcrab is unconscious. The remote saw BP_Generic_Mudcrab_C, reference ff000931, `IsDead` false, 12.5 m from the hero. An imp, ff00092e, lay dead beside it in the same minute, so death itself works.
 
+**It is the whole kind, not one crab.** [OWNER] 01:03 Minsk · «все крабы падают без сознания. баг». So look at what all mudcrabs share, their records, their scripts and their Unreal class, before the single blow. He flagged it himself: it goes before planned work, and it is a candidate for 0.4.3.
+
 ## Earlier cases
 
 - Sheep on 22 December 21:09, [bug 264](264_komp_soul_trap_vanish.md), «Neighbours»: CreatureSheep 000151DD, health 13 → 4 after one shock of 200, `IsDead` false. No installed plugin sets the essential flag on that record or by a script.
