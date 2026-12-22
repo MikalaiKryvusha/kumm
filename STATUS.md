@@ -4,15 +4,22 @@
 
 [OWNER] 22 December 2026 22:02 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР» · «Вас будет трое агентов. Два тебе в помощь по фичам. Ты ведешь архидектуру и приоритеты». 22:04 · «сейчас будет важно - руссская озвучка - тесты камней душ, боевых модов - SSR доделать, если его возможно доделать».
 
-| Priority | Work | Seat | Window |
-|---|---|---|---|
-| 1 | Russian voices with lip sync, the talk with the Emperor with both voices | voices | eae4e8 |
-| 2 | Game runs of the souls, then of the combat module | runs | 8e85e7 |
-| 3 | SSR, the picture first, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), folder `.work/ft_ssr` | coordinator | aadd64 |
-| 3 | SSR, the mod marks the hero's models itself, folder `.work/ft_ssr_marks` | ssr_marks | fb0b67 |
-| later | Difficulty run, camera on the wheel | free | |
+**State at 23:20.** Four windows work, the board shows them. The coordinator's chat is at 80 % and closes at its next cut, the works go on without it.
 
-**Order of the game since 22:41:** combat until 22:55 at the latest, voices (bug 273, 12 minutes), SSR with `python -X utf8 .work/ssr267/go_far.py far1 still trail parts`, the marks of ssr_marks, then combat again. Souls passed the restart (A3) and wait for C1 and A4. Combat: the detection formula agrees with the game in 27,039 calls, the head shot and the hidden attacks are open. [OWNER] 22:32 to the seat runs: the arrow stays in the head and goes into the inventory of the enemy, verbatim in [bug 255](bugs/255_komp_full_actions.md). The next section holds the details of the works.
+| Priority | Work | Seat | State |
+|---|---|---|---|
+| 1 | Russian voices | voices, eae4e8 | The talk with the Emperor is put together with voices and lips from the pack of GarikGrea, without his installer. It waits for the game. Nikolai: «Я буду слушать короля и смотреть на губы. Фразы не скипай» |
+| 1 | English speech in the Russian edition, [bug 273](bugs/273_komp_ru_alt_voice.md) | voices | Step one, 236 people, is committed (f3660f9). Step two, seven names and two rewards, is written, its commit was refused by the automatic check and waits for Nikolai's word in that window |
+| 2 | Souls, then combat | runs, 8e85e7 | Souls: A1 to A4 pass, C1 runs now, then the merge. Combat: own mod KrinikOblivionCombat, build 2 finds the head itself, the arrow stays in it, game run until 23:39 |
+| 3 | Reflections on water, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) | ssr_marks, fb0b67, all of it since 23:20 | [Run far1](testcases/reports/2026-12-22_ssrfar267.md): the far forest is back below a held bow. Flicker repaired on the stand (a1993da), not seen in the game. Open: ghost of a moving bow, third person, cost 1.0 ms |
+| later | Camera on the wheel, ready for its run · difficulty | ssr_marks · free | |
+
+**Order of the game:** combat until 23:39, the Emperor, `python -B -X utf8 .work/ssr267/go_far.py far2 quick steady smooth`, `go_far.py third1 record`, the marks, the camera.
+
+**The installation holds a trial catalogue of the voices, 2997bf217660,** 681 files, the menu reads 0.4.2. The seat voices puts the published 7c3aec8f4fc7 back, Nikolai plays on it. Check it before the day ends.
+
+- [ ] **Merges into 0.5.0** wait for reports: `feature/soul-gems` first, then `feature/voices`. The coordinator merges, or the next one ([constitution](TEAM_CONSTITUTION.md), section 5). `feature/ssr-marks` needs `KrinikHeroMarks.lua` in the build step, without the file the whole effect repair fails.
+- [ ] **Questions to Nikolai:** the sentence «not more than twice» about the difficulty slider in the README of 0.4.2, asked at 22:29, no answer · the version of the voice repair, a quick 0.4.3 or 0.5.0, ask when it was heard in the game · may the hero lose his own reflection in the water, he gets frames of case G14.
 
 - [x] **`main` is the trunk, version branches grow from it.** [OWNER] 22:04 «у нас должен быть MAIN», the rule stands in the [constitution](TEAM_CONSTITUTION.md), section 5. The private repository got its `main` at the released 0.4.2 and shows it by default. `0.5.0` took `main` in both repositories, ebe01fb and 9fb03eb, so HideUI, SlowMotion, the final graphics sliders and the steps of pack042 are in it now. The 49 cases that need built packs were skipped, the first build of 0.5.0 has to run them. The old branch `master` of the private repository lies completely inside `main`.
 - [x] The site with the voices answers again since 22:10, the seat voices continues the download, about 3.1 GB.
