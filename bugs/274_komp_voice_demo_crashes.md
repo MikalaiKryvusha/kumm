@@ -52,7 +52,7 @@ The rebuilt animations were checked by size, by header and by reading the contai
 
 - **Measured,** `.work/lip_len/deluxe.py`: in the game's own `AltarDeluxe.bsa` all 51 lines of his two quests are shorter than the Russian sound, by 0.55 to 6.29 s. In the author's archive of the same name the lengths are the Russian ones, 0.06 s longer at most, one general line is 0.47 s shorter.
 - **So the core takes the length of a line from the mp3 in the old archive,** [AI] by the match of his words with the numbers. In the prison nothing was cut because the archives of SynthVoiceRu, already Russian, were installed there.
-- **Repair:** all eleven archives of `OBVR_RU_Voices_Legacy` belong to the voice pack, sound and lips alone are not enough. Tried in run `ilav3` with his `AltarDeluxe.bsa`, the original renamed beside it, `.work/lip_len/swap.py`.
+- **Repair:** all eleven archives of `OBVR_RU_Voices_Legacy` belong to the voice pack, sound and lips alone are not enough. Tried in run `ilav3` with his `AltarDeluxe.bsa`, the original renamed beside it, `.work/lip_len/swap.py`. **Heard by the owner:** [OWNER] 23 December 2026 00:28 Minsk · «да, сейчас хорошо я фразами, не образаются на концах».
 - His other topics (the attack on the chapel of Anvil and the like) were English: they belong to Knights, whose files were not in the trial.
 
 ## Next steps
