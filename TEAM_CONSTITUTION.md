@@ -33,7 +33,7 @@ The seat `coordinator` belongs to one session, the board names it. All sessions 
 Messages go through `SendMessage`, `ListAgents` shows who is alive. Windows may share a name, then add the `[ref]`. Messages carry coordination, the results themselves lie in branches and files.
 
 1. **One message — one matter.** The first line says what it is about, the other side sees only that line at first.
-2. **Assignment form**: what to do, why, when it counts as done, which files are yours, what not to touch, whom to report to. An assignment without a done criterion may be returned.
+2. **Assignment form**: what to do, why, when it counts as done, which files are yours, what not to touch, whom to report to. An assignment without a done criterion may be returned. The scope is quoted in the owner's own words, and what the present code does not cover yet is named as open work (EXP-0745).
 3. **Report form**: result first, then branch and commits, how it was checked, what remains.
 4. **Do not interrupt the busy.** Read the board before writing. Do not repeat a message to a seat that has not been free since.
 5. **Never stay silent about a blocker.** One message to the one who can remove it, and `--blocked --waiting "<seat>: what"` on the board.

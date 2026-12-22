@@ -138,6 +138,15 @@ class: oracle-shares-the-error
 **Trigger:** a stand whose expected values come from the plan of the feature.
 mechanized: komp_souls101.py reads the charge from the settings and compares the sum before and after.
 
+### EXP-0745 · 2026-12-22 · ❌→✅ · #team #assignment #scope #owner-words
+class: scope-narrowed-in-handover
+**Context:** The coordinator handed the marks for the reflection fix to another seat.
+**Tried / did:** The order described the present state of the module, «first person, take the marks off in the third person», and not the task of the owner.
+**Result:** Half an hour later the owner asked why the third person is missing. His words of 19 and 21 December stood in the same plan: the hero AND the weapon.
+**Lesson:** An order to a seat quotes the owner's own words for the scope. What the present code does not cover yet is named as open work, never as a condition.
+**Repro:** [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), «Goal and acceptance».
+**Trigger:** writing an assignment from a plan whose code covers only a part of the goal.
+
 ### EXP-0742 · 2026-12-22 · ❌→✅ · #komp #rendering #ssr #replace-input
 class: consumer-not-listed
 **Context:** The water kept a torn reflection of the far forest although the pass we repaired received a perfect world.
