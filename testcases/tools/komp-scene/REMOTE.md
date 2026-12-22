@@ -1,5 +1,15 @@
 # KompScene · startup and transport
 
+## KrinikOblivionDevTools · Direct3D 12
+
+Follow [the plugin guide](../../../../OblivionRemastered/github/mods/KrinikOblivionDevTools/README.md). Arm a single developer boot before Play. After the world settles run these from KUMM. Use fresh output names.
+
+    python -B -I -X utf8 testcases/tools/komp-scene/scene.py gpustatus
+    python -B -I -X utf8 testcases/tools/komp-scene/scene.py gpu .work/scene.kdt --ms 75
+    python -B -X utf8 testcases/tools/komp-scene/tag_capture.py .work/tagged.kdt --ms 75
+
+The tag helper requires local Tweaks, a stable first-person view and no existing custom-depth use on the selected meshes. Hold position, camera and equipment until restoration is confirmed. It stages one action in the existing developer remote and restores the source in finally. Do not run concurrent scene requests. If the game changes sessions or the helper is interrupted, discard the sample and verify the original action file before restarting. The .tags file is the authority for stencil IDs. A tagged mesh may be outside the frustum at the time of capture.
+
 Use the guarded desktop Play and named KOMP Test save with the normal backup procedure. Keep main.lua and actions.lua synchronized with the local developer installation. The transport requires a Windows game window and a current KrinikOblivionManager readiness marker. Run these commands from KUMM.
 
 ```powershell

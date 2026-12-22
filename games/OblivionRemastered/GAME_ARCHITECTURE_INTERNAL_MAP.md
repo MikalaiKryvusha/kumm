@@ -1,5 +1,13 @@
 # Oblivion Remastered — Internal Architecture Map
 
+22 December 2026 · [Player mesh coverage and late shield evidence](../../../OblivionRemastered/researches/132_instances.md#видимые-модели-и-хамелеон) under Tweaks without StatusEffectFix.
+
+22 December 2026 · [Lit first-person pass](../../../OblivionRemastered/researches/132_instances.md#почему-лук-меняет-отражение-острова) in the developer stand.
+
+[Live bow and water order](../../../OblivionRemastered/researches/132_instances.md#22-december--screen-history-and-water-composition) · KrinikOblivionDevTools matched screen trace #743 twice, composite #1799 and the copy to the next trace's t11. Additional history writes remain open. [Developer controller](../../testcases/tools/komp-scene/REMOTE.md#krinikobliviondevtools--direct3d-12).
+
+21 December 2026 · Steam 1.512.105.0. [Graphics cap trace](../../bugs/259_komp_fps_slider.md). The settings slider passes min, max, step and startup into VAltarNavigableSlider.InitializeSlider. UpdateValue writes the displayed number back to SettingData. HandleOnValueChanged affects the painted handle. The enclosing SliderWidget sends a float to VModernSettingWidget.ApplyNewValue. Full maps the last stop to zero at this boundary. See [cases](../../testcases/TC_komp_fps259.md).
+
 > **Created:** 2026-12-07
 > **Parent:** KUMM game dossier; paired with GAME_STRUCTURE_EXTERNAL_MAP.md
 > **Status:** Loader and data contracts are documented from vendor guides; the game's internal classes are not decompiled.
@@ -86,3 +94,7 @@ Name field on «Обзор» (`PlayerNameEditableText`, `WBP_ModernPrefab_Editab
 ## Launcher 0.5.0 · 21 December 2026
 
 The Windows version resource is empty. Both tested EXEs contain a UTF-16 Release, date and runtime sequence in .rdata. The signed Bethesda original and the developer EXE have different SHA-256 values for 1.512.105.0. Launcher d308b50 warns on other runtimes, records the real file digest separately from the pack target, and checks Steam completion before writing. [Issue 1 tests](../../testcases/reports/2026-12-21_komp247.md).
+
+21 December 2026 · [First-person gear ownership and Lumen](../../../OblivionRemastered/researches/132_instances.md#почему-лук-меняет-отражение-острова). [Island test](../../testcases/TC_komp_island143.md). Separate player mesh ownership from active status-effect data. On this build r.Lumen.Visualize 2 displays Reflection View and 3 shows surface cache coverage. Restore 0. Merely disabling the separate depth pass fails. Capture-only visibility is a clean-world diagnostic, never a shipped fix.
+
+[KrinikOblivionChameleon](mods/KrinikOblivionChameleon.md) · [body and gear lookup](../../../OblivionRemastered/researches/132_instances.md#видимые-модели-и-хамелеон). StatusEffectFix independently restores missing and stale materials on pawns and equipment.

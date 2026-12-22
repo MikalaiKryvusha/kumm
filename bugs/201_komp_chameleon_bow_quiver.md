@@ -1,5 +1,7 @@
 # Bug 201 — Chameleon: the bow and the quiver stay strongly transparent (the game's old look) while the hero's body and clothes are right
 
+22 December, 11:44 Minsk · [Local build 7](../testcases/reports/2026-12-22_komp_effect263.md). First cast 15/15 at 22. Late shield and staff require native effect state in addition to a custom overlay. Timed reattachment alone failed visually in build 6. See the [recordings](../../OblivionRemastered/releases/0.5.0/comparison/chameleon263/index.html). Initial fade and release qualification pending.
+
 **Status:** 🔴 OPEN · **Severity:** S3 by HOUSE_RULES 38 (visual, the player is not stopped) — filed as a document because the owner flagged it
 **Version/build:** the owner's Full RU 0.4.0-rc1 with the 0.4.1 work installed · **When/context:** 2026-12-20 02:42, Nikolai testing self-cast spells
 in the cave during the spell light session (run 51, plan 139)
@@ -70,3 +72,23 @@ observed? Reverted at 03:29: the installed StatusEffectFix is the 0.4.0 original
 ## Links
 
 Bug 168 (the chameleon overlay), plan 104 (the visual target), OblivionRemastered plan 139 (0.4.1).
+
+## 21 December 2026 · current repro
+
+[Owner request and ownership rule](../../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md#reusable-first-person-geometry--21-december-2026-2303-minsk). Reproduce the first cast with the new player quicksave and a fresh guard. Do not change the player's permanent spells or save the test. Observe native effect setup, all visible equipment, camera change and removal. No per-item list. See Chameleon source and the installed script independently because they differ.
+
+### Late equipment · 21 December 2026 23:12 Minsk
+
+[OWNER] «причем может быть ситуация, что герой без орухия, голый, и уже с хамелионом. а затем берет в руки мечь и надевает шлем - они должны наследовать хамелион от героя».
+
+The current player effect owns strength and duration. A newly registered mesh or attached gear actor must inherit it immediately even when the initial equipment list was empty. Use native component registration and equipment change events. The existing on_registered handler records originals without applying the player overlay. Preserve other overlays, handle repeated events idempotently and restore originals on removal. A stale retry must never restore an expired effect or target a replacement actor. Compare the first visible frame with a settled frame. Check cost and avoid polling.
+
+- [ ] First cast after cold start, bow and quiver present. Check strength, appearance and expiry on each mesh.
+- [ ] Start unarmed with no wearable equipment, cast then equip a sword and helmet. No recast, no visible interval of normal gear. Repeat with a different weapon and armor. Check stow, draw, view switch and equip during a fade.
+- [ ] Unequip, drop on a protected stand, pick up or equip another item, verify an NPC holding the same item stays unaffected. Check empty slots, delayed registration, cancel and stacked effects.
+
+### 23:30 · first cast and material handoff
+
+[OWNER] 21 December 2026 23:28 Minsk · «Я помню, что в самом начале словно весь герой прозрачный - словно по нативному алгоритму эффект срабатывает». Confirmed on the first Full RU boot with the new overlay registration. In the captured BPC_StatusEffect ExecuteUbergraph, branch 145 reads the fade direction, 146 calls Apply All MID Data during entry, 148 restores originals on exit. A callback only at fade completion leaves a visible native interval. Observe directly after the native material assignment. The shield was initially covered, then lost the overlay while the pawn still had strength 22. Treat the pawn truth as authoritative for attached equipment. Confirm expiry, avoid reinstating a stale effect and measure the settle work. The first unequipall attempt retained seven visible models. Do not count it as a bare-state run.
+
+[First and late-cast observations](../testcases/reports/2026-12-21_komp_chameleon261.md). The original bow and quiver issue passed after cold start. Keep open for the late shield, initial fade and cost. The 23:36 guard restored 64 files.

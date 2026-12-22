@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 import time
 import runpy
+import subprocess
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -22,11 +24,28 @@ send = channel.send
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=(*ACTIONS, "wait", "doctor", "selftest"))
+    parser.add_argument("action", choices=(*ACTIONS, "wait", "doctor", "selftest", "gpu", "gpustatus"))
     parser.add_argument("selector", nargs="?", default="")
     parser.add_argument("--timeout", type=float, default=20)
+    parser.add_argument("--ms", type=int, default=65, help="DevTools capture duration in milliseconds")
     args = parser.parse_args()
-    if args.action == "doctor":
+    if args.action in ("gpu", "gpustatus"):
+        # Resolve the live game through the same session guard as ordinary remote actions.
+        pid, started, session = channel.current()
+        tools = ROOT.parent / "OblivionRemastered/github/mods/KrinikOblivionDevTools/devtools.py"
+        command = [sys.executable, "-B", str(tools)]
+        if args.action == "gpu":
+            if not args.selector:
+                parser.error("gpu requires an unused .kdt output path")
+            command += ["capture", str(pid), args.selector, "--ms", str(args.ms)]
+        else:
+            command += ["status", str(pid)]
+        result = subprocess.run(command, timeout=args.timeout)
+        if result.returncode:
+            raise SystemExit(result.returncode)
+        if channel.current() != (pid, started, session):
+            raise SystemExit("Game session changed. Discard this sample.")
+    elif args.action == "doctor":
         print(channel.diagnose())
     elif args.action == "selftest":
         deadline = time.monotonic() + args.timeout

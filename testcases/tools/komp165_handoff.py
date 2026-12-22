@@ -26,11 +26,12 @@ if '--baseline' in sys.argv:
     sp.run([b['find_csc'](),'-nologo','-target:winexe','-langversion:latest','-optimize+','-out:'+str(app),
             *['-r:'+str(b['FRAMEWORK_DIR']/n) for n in b['REFERENCES']],
             *['-resource:'+str(f)+',res.'+f.name for f in b['RES_DIR'].glob('*') if f.is_file()],*inputs],check=True)
-original041=K/'.work/launcher041-release/public/KrinikOblivionLauncher/bin/KrinikOblivionLauncher_0.4.1.exe'
-sha041='9131a6643a72d42ade821f96e24c50ea01b86b828c8eee4567dc6a04aaf2b33d'
+published=K/'.work/launcher_release050/published/KrinikOblivionLauncher_0.5.0.exe'
+published_sha='e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'
 payload=app.read_bytes()
 digest=hashlib.sha256(payload).hexdigest()
 requests=[]
+asset_url = None
 class Server(BaseHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):
@@ -39,7 +40,7 @@ class Server(BaseHTTPRequestHandler):
             body=payload
         elif self.path=='/releases':
             asset=dict(state='uploaded',size=len(payload),digest='sha256:'+digest,
-                       name='KrinikOblivionLauncher_'+offer+'.exe',browser_download_url=base+'/launcher')
+                       name='KrinikOblivionLauncher_'+offer+'.exe',browser_download_url=asset_url or base+'/launcher')
             body=json.dumps([dict(tag_name='launcher-v'+offer,body='',assets=[asset])]).encode()
         else:
             self.send_error(404)
@@ -47,7 +48,7 @@ class Server(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Content-Length',str(len(body)))
         self.end_headers()
-        self.wfile.write(body[:8192] if interrupt and self.path=='/launcher' else body)
+        self.wfile.write(body)
 
 def children(parent):
     found={}
@@ -134,12 +135,12 @@ with tempfile.TemporaryDirectory(dir=K/'.work/tmp') as temp, ThreadingHTTPServer
     win.env=dict(os.environ,TEMP=temp,TMP=temp,KRINIK_LAUNCHER_DRY='1',KRINIK_LAUNCHER_STATE_DIR=str(state),
         KRINIK_LAUNCHER_SEARCH_ROOTS=str(state),KRINIK_LAUNCHER_STEAM=temp,KRINIK_LAUNCHER_FEED=base+'/releases')
     for key in ('KRINIK_LAUNCHER_FRAMES','KRINIK_LAUNCHER_SNAPSHOT'):win.env.pop(key,None)
-    interrupt=False
+
     try:
         print('candidate',digest)
         target.write_bytes(payload)
         before=snapshot()
-        for case,offer in [('cold','0.5.0'),('warm','0.5.0'),('older','0.4.1'),('changed','0.5.0')]:
+        for case,offer in [('cold',win.version),('warm',win.version),('older','0.4.1'),('changed',win.version)]:
             if case=='changed':
                 shutil.copyfile(live/shipping,game/shipping)
                 before=snapshot()
@@ -149,35 +150,28 @@ with tempfile.TemporaryDirectory(dir=K/'.work/tmp') as temp, ThreadingHTTPServer
             close(pid)
             assert sha(target)==digest and snapshot()==before and '/launcher' not in requests
         if '--published' in sys.argv:
-            assert sha(original041)==sha041
-            target.write_bytes(original041.read_bytes())
-            offer='0.5.0'
-            for case in ['decline','interrupted','accept']:
+            assert sha(published)==published_sha
+            # 0.5.0 refreshes the offer before transferring. Dry mode stops after that refresh.
+            assert target.parent == root and base.startswith('http://127.0.0.1:')
+            win.env.pop('KRINIK_LAUNCHER_DRY')
+            target.write_bytes(published.read_bytes())
+            offer=win.version
+            # Production delivery only accepts a GitHub asset at the exact public release path.
+            asset_url = f'https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/download/launcher-v{offer}/KrinikOblivionLauncher_{offer}.exe'
+            for case in ['decline','accept']:
                 requests.clear()
-                interrupt=case=='interrupted'
+
                 pid,hw=launch()
                 button=wait(lambda:children(hw).get('Update launcher'),'offer missing')
                 if case=='decline':
                     close(pid)
-                    assert requests==['/releases'] and sha(target)==sha041
+                    assert requests==['/releases'] and sha(target)==published_sha
                 else:
                     click(button)
-                    wait(lambda:'/launcher' in requests,'no transfer')
-                    if interrupt:
-                        def dialog():
-                            user.GetLastActivePopup.restype=wt.HWND
-                            popup=user.GetLastActivePopup(hw)
-                            return wt.HWND(popup) if popup and popup!=hw.value and user.IsWindowVisible(wt.HWND(popup)) else None
-                        box=wait(dialog,'no failure dialog')
-                        user.PostMessageW(box,16,0,0)
-                        time.sleep(.3)
-                        close(pid)
-                        assert sha(target)==sha041
-                    else:
-                        wait(lambda:pid not in top() and requests.count('/releases')==2,'new launcher not ready',45)
-                        successor=wait(lambda:next((p for p,h in top().items() if 'Play' in children(h)),None),'Play after restart')
-                        assert sha(target)==digest and requests==['/releases','/launcher','/releases']
-                        close(successor)
+                    wait(lambda:pid not in top() and requests.count('/releases')==3,'new launcher not ready',100)
+                    successor=wait(lambda:next((p for p,h in top().items() if 'Play' in children(h)),None),'Play after restart')
+                    assert sha(target)==digest and requests==['/releases']*3
+                    close(successor)
                 assert snapshot()==before and (state/'language.txt').read_text().lower()=='en'
                 print('PASS',case,requests)
     finally:

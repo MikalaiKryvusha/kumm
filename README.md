@@ -4,7 +4,9 @@
 
 В [опыте на 300-м уровне героя](testcases/reports/2026-12-16_komp040_actor262.md) менеджер рассчитал личные характеристики до создания существ. Пока он работает в режиме наблюдения. [Проверка двух реестров](testcases/reports/2026-12-15_komp040_actor240.md) показала, что игра может выдать ссылку на ещё не готового обитателя. Безопасная передача остаётся в работе.
 
-[Krinik Oblivion Mod Pack 0.4.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.0) опубликован 16 декабря 2026 года. [Лаунчер](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.4.0) · [Проверка обновления и установки](testcases/reports/2026-12-16_komp040_rc1.md) · [Планы на 0.5.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/blob/main/docs/releases/roadmap-0.5.0.ru.md).
+Опубликованы [Krinik Oblivion Mod Pack 0.4.1](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.1) и [лаунчер 0.5.1](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.1). Лаунчер сохраняет прежние файлы перед установкой перевода и озвучки. [Проверка обновления и установки](testcases/reports/2026-12-22_launcher051.md).
+
+В локальной Full проверили [«Хамелеон» на снаряжении](testcases/reports/2026-12-22_komp_effect263.md). [KrinikOblivionDevTools](testcases/reports/2026-12-22_devtools265.md) помог проследить, как лук попадает в буферы отражений. Исправление отражений ещё в работе.
 
 Движок для сборок модов: качает с Nexus Mods и раскатывает по папкам игры.
 На сайт ходит через настоящий Chrome по отладочному протоколу (CDP), поэтому

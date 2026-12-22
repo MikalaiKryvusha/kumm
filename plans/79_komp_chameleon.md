@@ -1,5 +1,23 @@
 # №79. Как «Хамелеон» меняет вид героя
 
+## 22 декабря 2026 года · Усилить видимый эффект при силе 22
+
+[Сравнение в игре](../../OblivionRemastered/releases/0.5.0/comparison/chameleon263/index.html) · [Проверка](../testcases/reports/2026-12-22_komp_effect263.md). В локальной Full на 11:44 установлена седьмая сборка KrinikOblivionTweaks. Обычный эффект при силе 22 усилен. Белая подсветка работает только по команде пульта. Видимость колец зависит от [плана 82](82_EPIC_native_four_rings.md).
+
+[OWNER] 11:16 Минск · «а посох?» · «а амулеты и кольца?»
+
+- [ ] Проверить посох, амулет, два кольца и щит до и после применения. Сопоставить надетые предметы со списком видимых моделей. Проверить обе камеры, завершение и повторный вызов эффекта.
+
+[OWNER] 11:04 Минск · «можешь для тестирования ОЧЕНЬ СИЛЬНО УВЕЛИЧИТЬ эффект хамелиона, чтобы однозначно видеть визуально, на каких вещах он есть, на каких нет»
+
+INTENT: The player and each item can have different local effect states. Drive the visual from the pawn, preserve native invisibility and restore saved slots. For diagnostic recordings amplify only existing owned material instances through KompScene. Verify shield and arrows, then remove the diagnostic adjustment. No game magnitude edits.
+
+[OWNER] 10:40 Минск · «по эффекту хаммелиона нашему: ты на 22 записывал ролик - почти не видно эффекта. Нужно будет его усиливать.»
+
+- [ ] Сохранить [исходный вариант при силе 22](../testcases/reports/2026-12-21_komp_chameleon261.md) для сравнения. Снять прежний и усиленный варианты в одном ракурсе, при одинаковом освещении и движении героя. Показать Кринику тело, лук, колчан и щит при первом применении.
+- [ ] Проверить плавность на соседних значениях 20 и 25, отсутствие эффекта на нуле и прежнее требование на 100. Силу заклинания и обнаружение героя оставить игровыми. Проверить смену снаряжения, снятие эффекта, повторное применение, FPS и время кадра по правилу 7.
+- [ ] Криник оценивает заметность эффекта по ролику при силе 22. Числа материала сами по себе не подтверждают результат.
+
 [OWNER] 15 декабря 2026 года, 19:49–19:50 Минск. «По хамелиону проба 100% выглядит неплохо, можно брать кандидатом в сборку 0.4.0. покажешь плиз силу эффекта на 10%...100% хамелеона с шагом 10% нашего этого эффекта, пожалуйста». «Но то, что сделано как "проба 100%" - на хамелионе 100% хотелось бы иметь еще сильнее прозрачность тела героя от того, что вижу в пробе 100».
 
 Сохранить прежнюю пробу 100% как кандидат для сравнения. Проверить десять ступеней на неподвижном герое. Усилить именно видимость фона через тело при максимуме. Не увеличивать для этого разводы, не возвращать отвергнутую сетку точек. Параметры обнаружения остаются игровыми. [Повторная съёмка](../testcases/reports/2026-12-15_komp040_chameleon227.md).
@@ -27,3 +45,13 @@
 - [x] В `.work/komp112/chameleon79/` сохранить оригиналы WebP без потерь и три сравнительных листа с одинаковыми крупными фрагментами и полным видом героя. Подписать параметр и фактические значения вне изображения. Показать оба контрольных кадра. Не ретушировать.
 - [ ] От первого лица сравнить руки с луком и с мечом на фоне воды и руин. При 100% должны слегка просвечивать детали фона, а цветные разводы должны быть слабее, чем в исходном варианте. [Уточнения владельца и наблюдения](../testcases/reports/komp040_chameleon79.md).
 - [x] В `testcases/reports/komp040_chameleon79.md` записать условия, измерения, выводы и пути к кадрам. В новом чате показать листы Кринику и дать ссылки на оригиналы. Выбор итогового вида оставить Кринику.
+
+## KrinikOblivionChameleon
+
+[OWNER] 21 December 2026 23:36 Minsk · «KrinikOblivionChameleon». Approved name for the player Chameleon work. [Dossier](../games/OblivionRemastered/mods/KrinikOblivionChameleon.md) · [equipment and first cast](../bugs/201_komp_chameleon_bow_quiver.md). The installed development build currently uses StatusEffectFix hooks. Keep technical dependencies separate from authorship.
+
+[OWNER] 21 December 2026 23:37 Minsk · «Никакого авторства исходного мода!» Do not credit the original mod author as the author of KrinikOblivionChameleon.
+
+[OWNER] 21 December 2026 23:38 Minsk · «Мы блять свой мод написали!!!!» KrinikOblivionChameleon is our own mod. «StatusEffectFix кроме хамелиона еще что-то делает? Если нет, можно будет его удалить». The condition is false. StatusEffectFix independently repairs invisibility, equipment and stale or missing materials after effect transitions and loading.  Ownership of KrinikOblivionChameleon is independent of the current integration point.
+
+[OWNER] 21 December 2026 23:40 Minsk · «Значит делаем это оптимально сами в KrinikOblivionTweaks» · «А StatusEffectFix удаляем». Move general recovery into KrinikOblivionTweaks and remove StatusEffectFix from Full. Keep our KrinikOblivionChameleon independent of that loader. Test owner-local updates, late gear, normal expiry, invisibility and restoration before accepting the replacement. [Handoff](../STATUS.md).

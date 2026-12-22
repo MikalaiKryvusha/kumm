@@ -16,6 +16,9 @@ version=build['version']() if candidate else '0.4.0'
 name=f'KrinikOblivionLauncher_{version}.exe'
 latest=(src/'bin'/name).read_bytes()
 old=src/'bin'/name if candidate else src/'bin/KrinikOblivionLauncher_0.3.0.exe'
+if candidate and version == '0.5.1':
+    old = K/'.work/launcher_release050/published/KrinikOblivionLauncher_0.5.0.exe'
+    assert hashlib.sha256(old.read_bytes()).hexdigest() == 'e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'
 # Only the disposable host can become the update target. Its private directory has no game data.
 host=Path(__file__).with_suffix('.cs').read_text('utf8')
 
@@ -23,11 +26,11 @@ def digest(blob):return hashlib.sha256(blob).hexdigest()
 class Local(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def do_GET(self):
-        blob=latest if self.path=='/launcher' else inert if self.path=='/early-close' else b'[]'
+        blob=latest if self.path in ('/launcher','/cut') else inert if self.path=='/early-close' else b'[]'
         self.send_response(200)
         self.send_header('Content-Length',str(len(blob)))
         self.end_headers()
-        self.wfile.write(blob)
+        self.wfile.write(blob[:8192] if self.path=='/cut' else blob)
 
 with tempfile.TemporaryDirectory(dir=work,ignore_cleanup_errors=True) as tmp:
     root=Path(tmp)
@@ -56,7 +59,16 @@ with tempfile.TemporaryDirectory(dir=work,ignore_cleanup_errors=True) as tmp:
                 (here/'release.json').write_text(json.dumps(release),'utf8')
                 env=dict(os.environ,TEMP=str(here),TMP=str(here),KRINIK_LAUNCHER_FEED=url+'/releases',KRINIK_LAUNCHER_DRY='1',
                          KRINIK_LAUNCHER_STATE_DIR=str(here/'state'),KRINIK_LAUNCHER_NOACTIVATE='1',KRINIK_LAUNCHER_SNAPSHOT=str(here/'new.png')+';96')
-                sp.run([target,old if test=='legacy' else src/'bin'/name,'test'],check=True,cwd=here,env=env,timeout=60)
+                previous = test == 'legacy' or (candidate and version == '0.5.1' and test == 'modern')
+                if previous and test == 'modern':
+                    cut = json.dumps(release).replace('/launcher', '/cut')
+                    (here/'release.json').write_text(cut,'utf8')
+                    sp.run([target,old,'test'],check=True,cwd=here,env=env,timeout=60)
+                    assert target.read_bytes() == inert and (here/'reply.txt').read_text('utf8') != 'ready'
+                    assert not (here/'test-launcher.exe.new').exists() and not (here/'new.png').exists()
+                    print('PASS interrupted transfer retained original')
+                    (here/'release.json').write_text(json.dumps(release),'utf8')
+                sp.run([target,old if previous else src/'bin'/name,'test'],check=True,cwd=here,env=env,timeout=60)
                 reply=(here/'reply.txt').read_text('utf8')
                 if test in ['digest','early-close','wrong-version','wrong-alias']:
                     if target.read_bytes()!=inert or (here/'test-launcher.exe.old').exists():

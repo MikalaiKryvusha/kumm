@@ -98,6 +98,78 @@
 
 ## Entries
 
+### EXP-0724 · 2026-12-22 · ❌→✅ · #komp #d3d12 #history #devtools
+class: incomplete-submission-accepted
+**Context:** A marked index range can identify a rendering pass but cannot establish complete command order alone.
+**Tried / did:** Removed a submitted list from an otherwise valid interval and disabled depth testing in a second control.
+**Result:** The original analyzer accepted both. KDT v2 rejects both and checks session, queue, batch, PSO reuse and descriptor copies.
+**Lesson:** Follow identities from submission through depth, color and history. A shader name does not establish a resource dependency.
+**Repro:** From KUMM run `python -B ../OblivionRemastered/github/mods/KrinikOblivionDevTools/test_water.py .work/dev265/final_tag.kdt .work/dev265/shaders.json 224`. [Evidence](testcases/reports/2026-12-22_devtools265.md).
+**Trigger:** Validating GPU pass order.
+**Not for:** Timing individual GPU calls.
+mechanized: KrinikOblivionDevTools/test_water.py
+
+### EXP-0723 · 2026-12-22 · ❌→✅ · #komp #chameleon #equipment
+class: overlay-present-but-not-rendered
+**Context:** A late shield had the right scalar values and looked unchanged in the video.
+**Tried / did:** Checked the native form, invoked its own effect notification, replayed from a fresh boot and compared pixels.
+**Result:** The shield and staff visibly inherited the effect on build 7.
+**Lesson:** Match the native gameplay state and the drawn image, including the end of the equipment transition.
+**Repro:** `python -B -I -X utf8 testcases/tools/komp263_verify.py .work/effect263` and inspect the [paired clips](../OblivionRemastered/releases/0.5.0/comparison/chameleon263/index.html).
+**Trigger:** Checking an effect after an item change.
+**Not for:** Rings whose geometry is hidden by Redux.
+mechanized: testcases/tools/komp263_verify.py
+
+### EXP-0722 · 2026-12-21 · ❌→✅ · #komp #ue4ss #slider
+class: settings-change-reapplied
+**Context:** A native control displayed a special endpoint for zero.
+**Tried / did:** Traced construction, data changes, drawing and application independently.
+**Result:** Repeating initialization converted the display position to a real cap. Translating before drawing also moved the thumb to the wrong end.
+**Lesson:** Convert at the boundary that owns each representation. Reopening must preserve the engine value. [Trace](bugs/259_komp_fps_slider.md).
+**Repro:** `lua testcases/tools/komp_numeric258.lua ../OblivionRemastered/github/mods/KrinikOblivionGraphics/Scripts/main.lua` then follow [the live cases](testcases/TC_komp_fps259.md).
+**Trigger:** Adding a special position to a numeric slider.
+**Not for:** Continuous controls with identical display and storage domains.
+mechanized: testcases/tools/komp_numeric258.lua
+
+### EXP-0721 · 2026-12-21 · #kaif #release #checklists
+
+**Observation:** A prior launcher release lacked the language buttons required by the local standard. Both download buttons passed their checks while language navigation was missing. I also extended a local request into a neighboring framework checkout. I removed my insertions, verified the two files clean and removed the temporary worktree.
+**Lesson:** Use the current project checklist before borrowing a prior example. Test language navigation separately from downloads. Keep framework changes local and use [the upstream proposal](bugs/KAIF/46_local_stage_checklists.md) for improvements. No workflow blocks.
+
+### EXP-0720 · 2026-12-21 · #komp #launcher #paint #release
+
+**Observation:** A queue of invalidated controls was a poor predictor of a visible flash. A synchronous refresh cost over 120 ms. The complete saved bitmap can be presented before exposing child windows.
+**Lesson:** Measure event duration and independently sample pixels. Use the real, hash-verified old EXE for handoff with the disposable desktop and loopback fixture. Verify the new process rereads the feed. [Evidence](testcases/reports/2026-12-21_launcher050_release.md).
+
+### EXP-0719 · 2026-12-21 · #komp #steam #launcher
+
+**Observation:** The original signed Bethesda EXE and the developer EXE share an embedded runtime but differ in SHA-256. A developer-only test falsely accepted the old release rule.
+**Lesson:** Test discovery and installation on both files. Separate publisher metadata, observed runtime and selected file identity. Keep Steam completion checks on remembered paths and verify retry without restarting. [Evidence](testcases/reports/2026-12-21_komp247.md).
+
+### EXP-0718 · 2026-12-21 · ❌→✅ · #komp #launcher #winforms #mutex
+class: update-lock-owner-thread
+mechanized: komp050_review.py checks three sequential operations and the lock log.
+**Trigger:** A UI callback starts a background check before taking a Windows mutex.
+**Lesson:** A custom message pump can lack a synchronization context. Dispatch via the form handle before touching controls and taking the mutex. The earlier request on thread 9 could not be released by thread 1. Three request and release pairs passed after the correction.
+**Evidence:** [Lock incident](bugs/238_DONE_launcher_lock.md). [Verification and limits](testcases/reports/2026-12-21_launcher159.md).
+
+### EXP-0717 · 2026-12-21 · ❌→✅ · #komp #launcher #updates #winforms
+class: incomplete-positive-fixture
+mechanized: komp042_model.py, komp042_ui.cs and komp050_review.py.
+**Trigger:** A test claims an update can be offered or a dialog can survive an asynchronous action.
+**Lesson:** Require the actual asset before the offer. An empty release is a refusal case. Exercise the real callback on an isolated desktop. Snapshot mode posts Close and cannot drive a continuing interaction.
+**Evidence:** [Review and retests](testcases/reports/2026-12-21_launcher050_review.md), [owner-visible test error](bugs/217_komp_test_window.md).
+
+### EXP-0716 · 2026-12-21 · #komp #launcher #ui #winforms
+class: modal-underlay-torn-repaint
+mechanized: testcases/tools/komp042_transition.cs with komp042_ui.py and KOMP_CAPTURE_CLOSE=1.
+**Context:** [About dismissal](bugs/208_komp_launcher_about_border.md) left dark child rectangles while the parent was bright.
+**Tried:** Synchronous Refresh cleared pending redraws yet the window DC still captured partially dimmed controls.
+**Result:** Restore the saved surface before hiding the modal. [143 samples](testcases/reports/2026-12-21_komp042_local.md) passed.
+**Lesson:** Endpoint snapshots miss transient errors. Observe the actual device context through the transition.
+**Trigger:** Brief flash or stale overlay while showing or closing a window.
+**Not for:** Claims about physical display timing or GPU presentation.
+
 ### EXP-0715 · 2026-12-20 · #komp #ue5 #benchmark
 class: warmup-lost-in-kit-upgrade
 mechanized: tools/komp_showcase.py derives a separate scenario and checks actual hold time, position and route completion.
