@@ -1,5 +1,23 @@
 # KUMM — Project History (the chronicle)
 
+## 22 December 2026 · closed lines of the release evening
+
+Moved from STATUS.md after pack 0.4.2 went public.
+
+[OWNER] 22 December 2026 19:39 Minsk · «Закрывай чат, в новом продолжим готовить релиз 0.4.2», said to the session c7a433, coordinator and chief of 0.4.2 since 18:53. **The new chat takes both roles:** `/resume`, the [constitution](TEAM_CONSTITUTION.md), `node tools/team-board.mjs join coordinator …`, then the section «handover · build pack 0.4.2» below. No other window works, all the others are closed.
+
+- **Game order:** 0.4.2 first (delivery D1 to D10, frames for the texts), then the combat module, the camera, souls and the difficulty scale. All four are free, handovers below. The game and the lock are free.
+
+- [x] **Guard test-after-code.** Every session is stopped for its own code only, [OWNER] 22 December 2026 18:49 «Правьте как лучше для вашей работы», said to 376fc5. Ten cases in `tools/guard-sessions-cases.mjs`, eight of them red on the old guard. Entries written before 18:50 have no owner: they stay in `--status` and stop nobody.
+
+- [x] **Cost of the effect repair for 0.4.2:** merged as cf49933, measured in runs e5 and e6. Open for 0.5.0: Lua's garbage collector takes up to 2.5 ms about once per run, and the Chameleon pass of the hero takes 0.7 to 2.2 ms each time (notebook, entry of 18:22). An armed person under invisibility was not seen in either run.
+
+- [x] **Guard test-after-code** answers for each session alone, d5bbb045. Seen live in one window. Two entries from before the change stay without an owner in `--status`, they stop nobody.
+
+- The page with the looks of the Chameleon was not started, no frames had come. It went to the coordinator.
+
+- The other window (souls, difficulty, voices) closed at 21:51. Its three works wait for the game, the line «Three works of 0.5.0» below. The game and the lock are free.
+
 ## 22 December 2026 · Handover of the seat souls, 18:49
 
 [OWNER] 22 December 2026 18:48 Minsk · «Пора закрывать твой чат, передавай работу главному». The coordinator is the seat `coordinator` on the board. The works below are free.

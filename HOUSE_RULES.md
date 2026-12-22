@@ -503,6 +503,8 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
     3. A version the agent has not seen working is never handed to the owner to try (EXP-0709).
     `[OWNER]` 2026-12-20 13:39–13:40 · verbatim in OblivionRemastered `plans/139_EPIC_komp050.md`, entry 13:40.
 
+**KOMP issues on GitHub carry their metadata.** Every issue of krinik-oblivion-mod-pack, a player's one too, gets on the day it is seen: the kind (`bug`, `enhancement`, `question`), the part (`mod pack` or `launcher`), an assignee, and a milestone once the version is decided (`Mod Pack 0.4.2`, `Launcher 0.5.0`). At a release the fixed issues are closed with a link to it. A milestone is a promise in public: without the owner's decision about the version it stays empty and he is told. [OWNER] 22 December 2026 21:58 Minsk · verbatim in STATUS.md, pack 0.4.2 is released. <!-- attribution-ok: his words stand in that section -->
+
 ## 2. Most critical routes
 
 - **Keep web findings in topic notes.** Update the relevant notes for each research topic and link them in the [Oblivion index](researches/oblivion/RESEARCH_INDEX_ru.md) for KOMP. Include retrieval date, primary links, independent comparisons, applicable versions, local measurements and remaining uncertainty. [OWNER] 2026-12-20 15:39–15:40 Minsk · PROJECT_HISTORY.md, web research notes. <!-- attribution-ok: original text at the dated history entry -->

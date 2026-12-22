@@ -1,16 +1,22 @@
 # KUMM — Current Status
 
-## 22 December 2026 · 21:55 Minsk · resume here · pack 0.4.2 is released
+## 22 December 2026 · 22:00 Minsk · resume here · pack 0.4.2 is released, on with 0.5.0
 
-[OWNER] 22 December 2026 20:45 Minsk · «ты главный агент, в помощь в фоне будет работать ещё несколько» · 21:26 «Релиз делаем».
+[OWNER] 22 December 2026 20:45 Minsk · «ты главный агент, в помощь в фоне будет работать ещё несколько» · 21:26 «Релиз делаем» · 21:58 «и пора закрывать чат, в новом чате продолжим разрабатывать сборку».
+
+**First in the new chat,** all other windows are closed, the game and the lock are free:
+
+1. `/resume`, the [constitution](TEAM_CONSTITUTION.md), `node tools/team-board.mjs join coordinator --session "<window>" --work "Full 0.5.0" --branch "0.5.0"`.
+2. The Russian voices, the owner's first priority after the release, handover of the seat souls below.
+3. The three game runs of 0.5.0, souls first, the list «Three works of 0.5.0» below.
 
 - [x] **[Pack 0.4.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.2) is public since 21:45**, candidate 7c3aec8f4fc7, tag and public main 9e403f5, private 0.4.2 at c897366. [Final report](testcases/reports/2026-12-22_komp042_final.md). Issues 2 and 6 closed. The development build d88877e75c2e is back in the game.
 - [ ] **Issue 4** waits for the player's answer to the owner's reply. A Russian hero name and a loading save close it, [bug 205](bugs/205_komp_load_1509.md).
+- [x] **Metadata of the issues.** [OWNER] 21:58 «было бы хорошо еще мету заполнять в багах». Labels, assignee and the milestone Mod Pack 0.4.2 are set on issues 2, 4 and 6, labels and assignee on 3 and 5. The rule is in HOUSE_RULES.md. **Issue 5, the Russian voices, has no milestone:** the version is his decision.
 - [ ] **Gallery of the README.** Frames without the interface come from Delete, `testcases/tools/komp-hideui/gallery.py`. His rule of 21:25: wide open space, a street at an angle, from afar, [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). Good so far: Market District at night, `rel14/market0.webp` with the moon, and `hide1/d1.webp`, statue and crates by day, 1920 wide. Shoot the lake from his save, more of the Market District, then the page `gallery042.py`. He picks.
 - [ ] **README line «Difficulty Slider Fixed»** promises at most a factor of two. The plugin sets only fDifficultyDamageMultiplier, a measurement of 15 December gave 3.5 between two steps, [bug 191](bugs/191_komp_damage_scale.md). [OWNER] 21:45 to the other window: «чужие моды исправления переключателя сложности убираем, останется наш мод». The mod leaves with 0.5.0, whether the line changes before that is his answer.
 - [ ] **Before the next build:** `verify()` of `tools/pack042/build.py` accepts swapped language tables, an emptied Lua module, a wrong DLL and lines missing in mods.txt. Reset can lose one own slider number. Both in [bug 272](bugs/272_DONE_komp_slider_defaults.md).
 - [ ] **Bring into 0.5.0:** KrinikOblivionHideUI, KrinikOblivionGraphics build 11 and the steps of pack042. The other seats merge from there.
-- The other window (souls, difficulty, voices) closed at 21:51. Its three works wait for the game, the line «Three works of 0.5.0» below. The game and the lock are free.
 - Deleted after the publication: candidates full04 to full15, the stages c08 to c15b, the switch backups. Kept: runs with frames and logs, `dev14_before` and `back15`, the worktrees komp041 and komp042, and `Krinik_Oblivion_Mod_Pack_0_4_2` in the game root, so the launcher can switch to 0.4.2 at once.
 - [ ] Bug 264, a creature vanishing once under Soul Trap, was not reproduced with all our mods, [bug](bugs/264_komp_soul_trap_vanish.md).
 
@@ -20,14 +26,12 @@ KNOWLEDGE: layers of the interface and saved settings on the [game map](games/Ob
 
 [OWNER] 22 December 2026 18:07 Minsk · «я поднимать буду еще агентов в помощь, найдешь их, напишешь им сообщения, работайте совместно, делите работу, создавайте фича ветки».
 
-- [ ] **A new helper starts here:** read [TEAM_CONSTITUTION.md](TEAM_CONSTITUTION.md) in full, look at the board with `node tools/team-board.mjs show`, pick a free work in [plan 173](../OblivionRemastered/plans/173_team050.md) and write to the coordinator, the seat `coordinator` on the board. Pack 0.4.2 belongs to its own session, see the next section.
+- [ ] **A new helper starts here:** read [TEAM_CONSTITUTION.md](TEAM_CONSTITUTION.md) in full, look at the board with `node tools/team-board.mjs show`, pick a free work in [plan 173](../OblivionRemastered/plans/173_team050.md) and write to the coordinator, the seat `coordinator` on the board.
 
-### Handover of the coordinator, 19:45
+### Open works of 0.5.0, handed over by the coordinator
 
-[OWNER] 22 December 2026 19:39 Minsk · «Закрывай чат, в новом продолжим готовить релиз 0.4.2», said to the session c7a433, coordinator and chief of 0.4.2 since 18:53. **The new chat takes both roles:** `/resume`, the [constitution](TEAM_CONSTITUTION.md), `node tools/team-board.mjs join coordinator …`, then the section «handover · build pack 0.4.2» below. No other window works, all the others are closed.
 
 - **Order of the owner** (18:46, [constitution](TEAM_CONSTITUTION.md), section 5): every seat judges its own work, the branch is merged, who merged judges the upstream branch, one chief tests everything together.
-- **Game order:** 0.4.2 first (delivery D1 to D10, frames for the texts), then the combat module, the camera, souls and the difficulty scale. All four are free, handovers below. The game and the lock are free.
 - [ ] **Three works of 0.5.0 wait for one game window after 0.4.2.** Each command takes its own lock, starts the game, runs its cases and cleans up. In this order, from KUMM:
   1. Souls, two games: `python -X utf8 testcases/tools/komp-souls/souls.py go s2 .work/ft_soul_gems/_work/dll`. A3, the charge after a restart, decides about the design.
   2. Combat, one game: `python -X utf8 testcases/tools/komp-combat/run.py go c1 .work/combat_src/run1`.
@@ -36,8 +40,7 @@ KNOWLEDGE: layers of the interface and saved settings on the [game map](games/Ob
 - [ ] **Difficulty**, module KrinikOblivionDifficultySettings, branch `feature/difficulty-scale`, folder `.work/ft_difficulty_scale`. One slider −100 to 100, module, menu of both languages and build step are there, the step takes the foreign «Difficulty Slider Fixed» out of Full. Proven on the damage code of the game, never in the game. [Bug 191](bugs/191_komp_damage_scale.md), [cases](testcases/TC_komp_difficulty191.md).
 - [ ] **Russian voices with lip sync, the FIRST work after the release of 0.4.2.** [OWNER] 22 December 2026 20:59 Minsk · «Так же важно с русской озвучкой разобраться. После релиза 0.4.2 - будет первым приоритетом попробовать ту озвучку с Плейграундн». Nikolai wants to see the talk with the Emperor in the prison with it and with ours. [Notes](ideas/oblivion/russian-voice-coverage.md). The seat `souls` runs the rest of the download in `.work/voice_lipsync` since 20:59, see `download.log`. If it stops, go on with `python -I -X utf8 get.py <id> <name> <sha256 or -> files` for the rest of `want.txt`, one at a time, it continues a partial file.
 - [ ] **Water reflections:** the picture first, top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md).
-- [x] **Guard test-after-code.** Every session is stopped for its own code only, [OWNER] 22 December 2026 18:49 «Правьте как лучше для вашей работы», said to 376fc5. Ten cases in `tools/guard-sessions-cases.mjs`, eight of them red on the old guard. Entries written before 18:50 have no owner: they stay in `--status` and stop nobody.
-- [ ] **Unanswered questions to Nikolai:** film the trail of the bow before 0.4.2 is out or after it · does our combat module replace the three approved mods · who takes the voices.
+- [ ] **Unanswered questions to Nikolai:** the line of the README about difficulty, now or with 0.5.0 · the version for the Russian voices, issue 5 · film the trail of the bow · does our combat module replace the three approved mods.
 - KrinikOblivionSlowMotion has no source in `0.5.0`, only in 0.4.x and main. Bring it over at the next merge.
 
 KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bug 191](bugs/191_komp_damage_scale.md), the soul capture event in [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md), the camera lengths and the lessons of Conan in [plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md), the voice pack in the notes above. EXP-0729 and EXP-0732.
@@ -47,9 +50,6 @@ KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bu
 [OWNER] 22 December 2026 18:55 Minsk · «Закрывай свой чат». The works below are free.
 
 - [ ] **Camera distance on the wheel, first run in the game.** The module is written and passes its check without the game, it has never run in the game and nothing loads it yet. Everything is ready as commands: branch `feature/camera-wheel` of the pack, `plans/NEW_camera_wheel.md`, section «Next step, ready to run» (pushed, 527bb8f). The module lies in the branch of the same name of the public repository, be1d774, only on this disk in `.work/ft_camera_wheel/github`. Keep `.work/ft_camera_wheel` and `.work/camera_recon` until it is merged. The way was found in the first look, [report](testcases/reports/2026-12-22_camera_wheel_look.md). The owner turns the wheel himself and picks the ends, the step and the speed before the merge.
-- [x] **Cost of the effect repair for 0.4.2:** merged as cf49933, measured in runs e5 and e6. Open for 0.5.0: Lua's garbage collector takes up to 2.5 ms about once per run, and the Chameleon pass of the hero takes 0.7 to 2.2 ms each time (notebook, entry of 18:22). An armed person under invisibility was not seen in either run.
-- [x] **Guard test-after-code** answers for each session alone, d5bbb045. Seen live in one window. Two entries from before the change stay without an owner in `--status`, they stop nobody.
-- The page with the looks of the Chameleon was not started, no frames had come. It went to the coordinator.
 
 KNOWLEDGE: how the native effect component keeps its material data and what the collector costs are in the [engine notebook](../OblivionRemastered/researches/132_instances.md), 22 December 18:22, and EXP-0731. How the camera states hold their lengths and which event sees the wheel is in `researches/NEW_camera_wheel.md` of the camera branch, its place on the game map comes with the merge.
 
@@ -66,7 +66,7 @@ KNOWLEDGE: how the native effect component keeps its material data and what the 
 
 KNOWLEDGE: the charge of a soul, gems born with a soul and the effect form in the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · how to aim, record and choose targets in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · EXP-0739, EXP-0740.
 
-## 22 December 2026 · 17:25 · parked until 0.4.2 is released · SSR, the reflection under the bow works in the game
+## 22 December 2026 · 17:25 · parked, free since the release of 0.4.2 · SSR, the reflection under the bow works in the game
 
 [OWNER] 22 December 2026 · 15:56 «Пока соседний агент делает сборку 0.4.2, ты продолжай работать над фиксом ССР» · 16:54 «НАКОНЕЦ-ТО! Ты нашел то, про что я говорил, небольшая хитрость в изменении порядка рендерера» · 17:10 «ничего себе. у тебя что-то получается?!»
 
