@@ -19,6 +19,8 @@ Walked SKIL records in installed Plugins.txt order. All 21 base skills have Alta
 
 The winning texts are the literals of the 2006 game and describe its rules. Block, Apprentice: "Blocking with your shield or weapon no longer drains fatigue", while the string behind the remaster's key says that the weapon and shield no longer wear. The Russian strings were read from ML.ru.locres. The English strings behind the same keys were not read yet. Restoring the keys therefore belongs in both Full languages. [All 20 texts side by side](../../OblivionRemastered/researches/KrinikOblivionRussianLocalisation/SkillDescriptions.md), shown to the owner in the chat at his request «переводы покажи».
 
+**Highlights.** [OWNER] 22 December 2026 15:31 Minsk · «там с жирными выделениями получится сделать, как в описаниях других скилов?» The game strings behind the keys already carry the markup `<RT_BlueMed>…</>`. Restore the key itself, never a plain copy of the text, so that the markup survives. LOC_DE_SkillSneak_LEVEL0 has no highlight in the game. Acceptance: on screen the four descriptions and the rank texts show the same highlight as an untouched skill, in both languages.
+
 ## Plan and prevention
 
 21 December 18:21 Minsk · [OWNER] «По переводам: может ещё что-то упустить могли? как это проверить?» [Wider scan](../testcases/reports/2026-12-21_komp_ru_overrides.md). The 20 skill fields are included in 130 candidate regressions.
