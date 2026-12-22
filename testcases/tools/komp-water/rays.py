@@ -1,0 +1,217 @@
+"""Water by hardware rays: what each part costs and how it looks, on the running game. Plan 143, path A.
+
+    rays.py <run folder> read
+    rays.py <run folder> set <variant>
+    rays.py <run folder> series <label> <variant>...     every variant forward and back: frame time, one 4K picture each
+    rays.py <run folder> look <label> <x,y,w,h> <variant>...     one crop per variant on one sheet, without measuring
+    rays.py <run folder> stock
+    rays.py <run folder> true_meshes      once, before `leaves`: rays see the true meshes instead of the simplified ones
+
+Only console variables. Nothing is saved, the exit of the game ends it, `stock` puts the values back that stood before the
+first change (kept in <run folder>/water_stock.json). The names and their help come from the game's own executable,
+testcases/tools/komp_cvar_help.py. One process at a time may speak to the remote. After half a minute without input the
+game turns the camera around the hero, a series of 23 December was lost to that: the idle camera is stopped before every
+variant and a moved view ends the series.
+"""
+import json
+from pathlib import Path
+import subprocess as sp
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from komp_live import Live, user  # noqa: E402
+
+L, S = "r.Lumen.", "r.LumenScene."
+R, G = L + "Reflections.", "r.RayTracing.Geometry."
+# The parts of the light that go over to rays by themselves with the common switch. The water does not need them.
+OTHERS = [L + "ScreenProbeGather.HardwareRayTracing", S + "DirectLighting.HardwareRayTracing", S + "Radiosity.HardwareRayTracing",
+          L + "RadianceCache.HardwareRayTracing", L + "TranslucencyVolume.HardwareRayTracing"]
+NAMES = [L + "HardwareRayTracing", L + "HardwareRayTracing.LightingMode", L + "HardwareRayTracing.Inline", R + "HardwareRayTracing", *OTHERS,
+         R + "ScreenTraces", R + "DistantScreenTraces", R + "SampleSceneColorAtHit", R + "DownsampleFactor", R + "MaxRoughnessToTrace",
+         R + "MaxRoughnessToTraceForFoliage", R + "MaxBounces", R + "Temporal.MaxFramesAccumulated", R + "HardwareRayTracing.Retrace.HitLighting",
+         R + "HardwareRayTracing.Retrace.FarField", R + "HardwareRayTracing.BucketMaterials", R + "RadianceCache", R + "AsyncCompute",
+         L + "TraceDistanceScale", "r.Water.SingleLayer.Reflection", "r.RayTracing.Culling", "r.RayTracing.Culling.Radius", "r.RayTracing.Culling.Angle",
+         "r.RayTracing.Culling.PerInstance", G + "LandscapeGrass", G + "InstancedStaticMeshes", G + "InstancedStaticMeshes.Culling",
+         G + "InstancedStaticMeshes.CullClusterRadius", G + "InstancedStaticMeshes.CullAngle", G + "InstancedStaticMeshes.MinLOD",
+         G + "HierarchicalInstancedStaticMesh", G + "SkeletalMeshes", G + "SkeletalMeshes.LODBias", G + "StaticMeshes.WPO", G + "NaniteProxies",
+         "r.RayTracing.Nanite.Mode", G + "Landscape", "r.RayTracing.ExcludeDecals", "r.RayTracing.Enable", "t.MaxFPS"]
+
+NIGHT = {L + "HardwareRayTracing": 1, L + "HardwareRayTracing.LightingMode": 2, R + "ScreenTraces": 0, R + "DistantScreenTraces": 0,
+         R + "SampleSceneColorAtHit": 0}
+WATER = {**NIGHT, **{n: 0 for n in OTHERS}}
+VARIANTS = {
+    "stock": {},                                                    # the screen trace, as every player has it
+    "night": NIGHT,                                                 # what Nikolai liked on 23 December 01:05
+    "water": WATER,                                                 # rays for the reflections alone
+    "water1": {**WATER, L + "HardwareRayTracing.LightingMode": 1},  # the light at the hit from the surface cache
+    "water3": {**WATER, L + "HardwareRayTracing.LightingMode": 3},
+    "half": {**WATER, R + "DownsampleFactor": 2},                   # a quarter of the rays
+    "smooth": {**WATER, R + "MaxRoughnessToTrace": 0.1, R + "MaxRoughnessToTraceForFoliage": 0},  # only mirrors like water
+}
+# Clean series of 23 December 02:19: the rays themselves cost about 1 ms, the rest is the world prepared for them.
+BASE = {**WATER, R + "DownsampleFactor": 2, R + "MaxRoughnessToTrace": 0.1, R + "MaxRoughnessToTraceForFoliage": 0}
+VARIANTS |= {
+    "base": BASE,
+    "noskin": {**BASE, G + "SkeletalMeshes": 0},                          # people and creatures are not rebuilt every frame
+    "near": {**BASE, "r.RayTracing.Culling.Radius": 10000, G + "InstancedStaticMeshes.CullClusterRadius": 5000},
+    "angle": {**BASE, "r.RayTracing.Culling.Angle": 4, G + "InstancedStaticMeshes.CullAngle": 5},
+    "noinst": {**BASE, G + "InstancedStaticMeshes": 0, G + "HierarchicalInstancedStaticMesh": 0},  # control: no trees at all
+    "noland": {**BASE, G + "Landscape": 0},                               # control: no ground
+    "mirror": {**BASE, R + "MaxRoughnessToTrace": 0.03},                  # nothing but water, if its own roughness lies below
+    "third": {**BASE, R + "DownsampleFactor": 3},
+    "nobucket": {**BASE, R + "HardwareRayTracing.BucketMaterials": 0},    # rays not sorted by material before the light is computed
+    "nofar": {**BASE, R + "HardwareRayTracing.Retrace.FarField": 0},
+    "idle": {**BASE, R + "HardwareRayTracing": 0},                        # control: the ray world is built, nobody shoots a ray
+    "dry": {**BASE, "r.Water.SingleLayer.Reflection": 2},                 # control: the water does not shoot rays, the land may
+    "noscreen": {R + "ScreenTraces": 0, R + "DistantScreenTraces": 0, R + "SampleSceneColorAtHit": 0},  # control: what the screen trace costs today
+    "empty": {**BASE, G + "InstancedStaticMeshes": 0, G + "HierarchicalInstancedStaticMesh": 0, G + "Landscape": 0, G + "SkeletalMeshes": 0},
+}
+VARIANTS |= {
+    # Why do the crowns of near trees miss in the water? One suspect each, on top of `water`.
+    "surface": {**WATER, L + "HardwareRayTracing.LightingMode": 0},
+    # Rays see the true Nanite meshes. The switch itself is made once by `true_meshes` while the rays are off.
+    "leaves": {**WATER, R + "DownsampleFactor": 2, R + "MaxRoughnessToTrace": 0.1, R + "MaxRoughnessToTraceForFoliage": 0},
+    # Never again in a running game: "nanite" {r.RayTracing.Nanite.Mode 1} and then "wpo2" {StaticMeshes.WPO 2} hung the
+    # video driver on 23 December 02:13:24 (LiveKernelEvent 141, exit 3). Which of the two is not known.
+    "twoside": {**WATER, L + "HardwareRayTracing.SkipTwoSidedHitDistance": 0, L + "HardwareRayTracing.SkipBackFaceHitDistance": 0},
+    "nocull": {**WATER, "r.RayTracing.Culling": 0, G + "InstancedStaticMeshes.Culling": 0},
+    "noinline": {**WATER, L + "HardwareRayTracing.Inline": 0},
+}
+NAMES += [L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.AsyncCompute", "r.RayTracing.AsyncBuild", "r.RayTracing.AllowInline",
+          "r.RayTracing.AutoInstance", "r.RayTracing.DynamicGeometryLastRenderTimeUpdateDistance", "r.RayTracing.ExcludeTranslucent", "r.RayTracing.ExcludeSky",
+          L + "HardwareRayTracing.SkipTwoSidedHitDistance", L + "HardwareRayTracing.SkipBackFaceHitDistance"]
+ACTION = """actions.tempwater = function(arg)
+ local pc=controller() pc:ExitVanityCamera() pc.PlayerCameraManager:StopVanityCameraTimer() pc.PlayerCameraManager:StopAllCameraShakes(true)
+ local c,r=pc.PlayerCameraManager:GetCameraLocation(),pc.PlayerCameraManager:GetCameraRotation()
+ local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") local out={("%%.0f/%%.0f/%%.0f/%%.1f/%%.1f"):format(c.X,c.Y,c.Z,r.Yaw,r.Pitch)}
+ for _,line in ipairs({%s}) do engineCommand(line) end
+ for _,n in ipairs({%s}) do out[#out+1]=n.."="..tostring(k:GetConsoleVariableFloatValue(n)) end
+ return table.concat(out," ") end"""
+
+
+def quoted(rows):
+    return ",".join('"%s"' % r for r in rows)
+
+
+class Water(Live):
+    def __init__(self, run):
+        super().__init__(run)
+        self.file = self.run / "water_stock.json"
+        self.view, self.now = None, None
+        self.have = self.values()
+        kept = json.loads(self.file.read_text()) if self.file.exists() else {}
+        # A series that stopped halfway leaves its variant on. Taken for the stock state it made two series of 23 December void.
+        assert kept or not any(abs(self.have[n] - v) < 1e-6 for n, v in NIGHT.items()), "the game is not in its stock state, restart it"
+        self.stock = {**self.have, **kept}
+        self.file.write_text(json.dumps(self.stock, indent=1))
+
+    def values(self, sets=()):
+        answer = self._with(ACTION % (quoted(sets), quoted(NAMES)), "tempwater", "")
+        assert answer.startswith("OK "), answer
+        view, *rows = answer[3:].split()
+        now = [float(x) for x in view.split("/")]
+        self.view = self.view or now
+        assert all(abs(a - b) <= limit for a, b, limit in zip(now, self.view, (4, 4, 4, .8, .8))), f"the view moved: {self.view} -> {now}"
+        return {n: float(v) for n, v in (p.split("=") for p in rows)}
+
+    def use(self, variant):
+        wanted, before = {**self.stock, **VARIANTS[variant]}, self.have
+        sets = [f"{n} {wanted[n]:g}" for n in NAMES if abs(before[n] - wanted[n]) > 1e-6]
+        self.say("variant", variant, "changes", len(sets))
+        assert sets or variant in ("stock", self.now), "nothing to change, so this is not the variant it is called"
+        self.now = variant
+        if not sets:
+            return
+        self.have = self.values(sets)
+        wrong = {n: (self.have[n], wanted[n]) for n in NAMES if abs(self.have[n] - wanted[n]) > 1e-3}
+        assert not wrong, wrong
+        # Turning the rays on builds the ray scene, that takes seconds.
+        rays = L + "HardwareRayTracing"
+        time.sleep(9 if before[rays] != wanted[rays] else 4)
+
+    def picture(self, label):
+        """The whole 4K frame without loss, compressed later."""
+        self.focus()
+        path = self.run / (label + ".bmp")
+        sp.run(["ffmpeg", "-v", "error", "-y", "-filter_complex",
+                f"gfxcapture=hwnd={user.GetForegroundWindow()}:capture_cursor=0:max_framerate=60,hwdownload,format=bgra", "-frames:v", "1", str(path)],
+               check=True, creationflags=sp.CREATE_NO_WINDOW)
+
+    def look(self, label, box, variants):
+        """Crops of one place of the 4K frame, one under the other's name on a sheet."""
+        from PIL import Image, ImageDraw, ImageFont
+        x, y, w, h = map(int, box.split(","))
+        font = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 40)
+        (self.run / label).mkdir(exist_ok=True)
+        cells = []
+        for v in variants:
+            self.use(v)
+            time.sleep(2)
+            self.picture("look")
+            cell = Image.open(self.run / "look.bmp").convert("RGB").crop((x, y, x + w, y + h))
+            ImageDraw.Draw(cell).text((14, 8), v, fill=(255, 230, 120), font=font, stroke_width=3, stroke_fill=(0, 0, 0))
+            cell.save(self.run / label / (v + ".webp"), quality=95)  # at once, the driver may hang on the next one
+            cells.append(cell)
+        self.values()
+        (self.run / "look.bmp").unlink()
+        sheet = Image.new("RGB", (2 * w + 8, (len(cells) + 1) // 2 * (h + 8)))
+        for i, cell in enumerate(cells):
+            sheet.paste(cell, (i % 2 * (w + 8), i // 2 * (h + 8)))
+        sheet.save(self.run / (label + ".webp"), quality=90)
+        self.say("sheet", self.run / (label + ".webp"))
+
+    def memory(self):
+        return int(sp.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout)
+
+    def series(self, label, variants, seconds=6):
+        rows = []
+        for variant, turn in [(v, 1) for v in variants] + [(v, 2) for v in reversed(variants)]:
+            self.use(variant)
+            name = f"{label}_{variant}{turn}"
+            r = self.measure(name, seconds)
+            self.values()  # refuses when the view has moved during the sample
+            rows.append(dict(variant=variant, gpu=r["MsGPUBusy"][1], frame=r["MsBetweenPresents"][1], p99=r["MsBetweenPresents"][2],
+                             cpu=r["MsCPUBusy"][1], mb=self.memory()))
+            if turn == 1:
+                self.picture(name)
+        (self.run / f"{label}_series.json").write_text(json.dumps(rows, indent=1))
+        base = [r["gpu"] for r in rows if r["variant"] == variants[0]]
+        for v in variants:
+            a, b = [r for r in rows if r["variant"] == v]
+            print(f"{v:9} gpu {a['gpu']:6.2f} {b['gpu']:6.2f} ms, over {variants[0]} {(a['gpu'] + b['gpu'] - sum(base)) / 2:+6.2f}"
+                  f" · frame {a['frame']:6.2f} {b['frame']:6.2f} ms, fps {2000 / (a['frame'] + b['frame']):5.1f} · p99 {max(a['p99'], b['p99']):6.2f}"
+                  f" · cpu {a['cpu']:5.2f} · card {a['mb']} MB")
+
+
+def main(folder, step, *more):
+    w = Water(folder)
+    if step == "read":
+        for n, v in w.have.items():
+            print(f"{n} = {v:g}")
+    elif step == "set":
+        w.use(more[0])
+    elif step == "true_meshes":
+        # Off to on once, with the rays off, and never back before the exit of the game. From then on it belongs to the stock state.
+        w.use("stock")
+        w.stock["r.RayTracing.Nanite.Mode"] = 1
+        w.file.write_text(json.dumps(w.stock, indent=1))
+        w.use("stock")
+    elif step == "stock":
+        w.use("stock")
+    elif step == "series":
+        try:
+            w.series(more[0], more[1:])
+        finally:
+            w.use("stock")
+    elif step == "look":
+        try:
+            w.look(more[0], more[1], more[2:])
+        finally:
+            w.use("stock")
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
