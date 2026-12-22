@@ -1,5 +1,21 @@
 # KUMM — Project History (the chronicle)
 
+## 23 December 2026 · handover of the seat voices, moved by the seat ru_texts
+
+- [x] **The repair of the English voices is heard in the game,** M'aiq answered in Russian at 23:27, the recording fits the Russian file. The guard stayed silent, so he is not heard with the repair.
+
+### Handover of the seat voices, session cfa2be48, written 2026-12-22 23:35 +03:00
+
+[OWNER] 22 December 2026 23:33 Minsk · «Починка крешей приоритет #1». 23:18 · «1 Новая озвучка заменяет старую, такой вариант пока предварительно.» 22:52 · «Я буду слушать короля и смотреть на губы. Фразы не скипай».
+
+- [ ] **Crashes first, [bug 274](bugs/274_komp_voice_demo_crashes.md).** Three in his live demo. The one in the cell is proven: our rebuilt lip animations cannot be read by the engine. They are out of the game, no lip file goes in again before a reader without the game has opened all of them. The other two very likely come from commands of our remote. None of these files is in a published pack.
+- [ ] **English voices in the Russian pack, [bug 273](bugs/273_komp_ru_alt_voice.md).** First step pushed in `feature/voices`, f3660f9. M'aiq spoke Russian with it at 23:27, the recording equals the Russian file. For the next talks see bug 274. The guard was not heard with the repair, he stayed silent.
+- [x] **The second step, nine names and six lists:** pushed in `feature/voices`, 6d363a4, `0.5.0` merged in afterwards, 14 of 14 tests on the result. [OWNER] 22 December 2026 23:39 Minsk · «Разрешаю, да». A trial pack with both steps lies ready in `.work/voice_lipsync/trial2`, catalogue 9af80b47e123. Next in the game: the guard and «Хорошая стальная сабля» (000055AB) by its Russian name.
+- [ ] **Voices of GarikGrea:** all five archives in `.work/voice_lipsync/files`, hashes are the author's, 358 English lines would remain of 43 629. [Notes](ideas/oblivion/russian-voice-coverage.md) with the `.ofp` format, the rank of the paks and the way to the players. The prison voices are ready in `.work/voice_lipsync/scene_new`.
+- [ ] **Lips, first of all:** the seat SSR (fb0b67) reads the broken file since 23:37 and has all I know. [OWNER] 23:36 · «Я императора только ради липсинка хотел смотреть. Без липсинка это безыдейно. Нужно чинить.»
+- Keep `.work/ft_voices` and `.work/voice_lipsync` until the voices are decided. The recordings in `runs` can go once bug 274 is closed.
+KNOWLEDGE: how a line is built and who has a second voice on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · tools on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · EXP-0743. INSTALLED at 23:37: the published 0.4.2, 7c3aec8f4fc7, 681 files equal, no `KOMP_TEST_*`, 64 saves equal, lock free. The last run, new voices without our lips, ended with exit 0 after two minutes, he quit himself.
+
 ## 23 December 2026 · handover of the seat runs, moved by the seat combat
 
 ### Handover of the seat runs, session 0dd33602, closed 22 December 23:30

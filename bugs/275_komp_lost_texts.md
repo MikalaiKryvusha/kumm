@@ -1,0 +1,59 @@
+# Bug 275 · Texts of the game and of the mods are lost, in the Russian and in the English Full
+
+> **Created:** 2026-12-23 00:06 +03:00 Minsk · **Severity:** S2
+> **Parent:** [epic 175, pack 0.4.3](../../OblivionRemastered/plans/175_EPIC_komp043.md)
+> **Status:** 🔧 the step for the plugins is written and tested without the game, the new Russian strings are open, nothing seen in the game
+> **Outbound:** [bug 254](254_komp_skill_descriptions.md) · [bug 251](251_komp_delete_spells_ru.md) · [scan of 21 December](../testcases/reports/2026-12-21_komp_ru_overrides.md) · [bug 273](273_komp_ru_alt_voice.md)
+
+Published pack 0.4.2, catalogue 7c3aec8f4fc7, game 1.512.105.0. Read from the files on 22 December 2026, no game run.
+
+## Symptom and cause
+
+The remaster keeps its texts in a table and puts keys into the plugins, for example LOC_FN_Bawn03. Three ways to lose them:
+
+1. **A mod made from a plugin of 2006 carries the plain English text of that time.** It covers the key in every language. 130 places, all have a Russian text behind the key: 20 texts of four skills, 82 cells of RespawningVarlaAndWelkyndStones, 19 containers of RespawningOreAmberAndClamDeposits, 9 names of the Bashed Patch (these are repaired by 6d363a4 already). In the English edition the four skills show the rules of 2006.
+2. **Texts that were never delivered.** `HorseWhistleRU.json` lies in the author's archive (Nexus 3155) and is not in the pack: the name of the whistle spell and ten messages have a key without a text. Five cloaks of RobesUnlocker and two activators of the respawning stones carry English names although the game has a key for the same object. Eleven messages of scripts in the Bashed Patch are English again (nine shrines, the statue of Vaermina, the prisoner of the vampire), brought back by No Annoying Messages. Four map markers «Camp» have no Russian text. Four lines of the stuffed bag of LittleLocations have none or a wrong one, its translation numbers the lines of another version of the script.
+3. **The Bashed Patch was built with the Russian plugins and stands in both editions.** 35 places of the ENGLISH Full have a key without a text: five journal entries of TG05 Misdirection, five alchemy abilities, eight lines of dialogue and a topic, a rock to sit on, the whistle with its ten messages, four other messages.
+
+What a player really sees at a key without a text is not checked in the game.
+
+## The repair, step one: the plugins
+
+Branch `0.4.3-ru-texts` of the private pack, `tools/pack043/texts.py`. It walks the whole load order of each Full variant and takes for every text of the last plugin the key of the remaster, or the last version that reads in the language of the edition. No list of names by hand. 148 texts change in the Russian edition, 172 in the English one, in seven plugins. The Bashed Patch gets a second artifact for the other language. `apply(..., repair=("ru",))` leaves the English repair of point 3 out, it stays separable until Nikolai has said something about it.
+
+The messages are read and written in the compiled script. The source beside it can say something else: the Oghma Infinium has a misspelled key in the source and the right one in the code.
+
+## Step two, open: 18 new Russian strings
+
+Whole new tables of MagicLoader would cost the player about 37 MB (34.5 for ML_LocRes_P.pak, 2.7 for MagicLoader_P.ucas, both packed). **Only the small container is needed.** The engine takes a translation of the text file only when its checksum fits the source text in the string table, else it shows the source. All 17,905 strings that MagicLoader added to the Russian edition have another checksum there, so the player reads them from the string table already. That is concluded from the files and from what is known of UE5. **To prove in the game first.**
+
+- [ ] Cook with MagicLoader 2.9b (`_library/_downloads/nexus` of the private pack), inputs of the published Russian variant and two more files: `HorseWhistleRU.json` as it is (12 strings, `_library/_downloads/batch6_qol2`), and our `KrinikOblivionRussianLocalisation_Pack.json` with `"LoadAfter": ["Delete Spells.json", "LittleLocationsRU.json"]`. The recipe is `cook()` in `tools/pack030/cook_and_catalog.py`. Low priority, a hard link instead of a copy of the 4.8 GB pak.
+- [ ] Take `MagicLoader_P.utoc` and `.ucas` only. Check with `table.py` that the tables differ from the published ones in exactly these keys.
+- [ ] Our six strings:
+
+| Key | Text | Source |
+|---|---|---|
+| LOC_HC_DeleteSpell_Confirm | Удалить это заклинание? | bug 251, shown to Nikolai on 22 December, no word yet |
+| LOC_FN_Camp | Лагерь | [AI] |
+| LOC_SC_LLStuffedBagScript_LINE48 | Наконец вы что-то находите: крохотный камень душ, листок бумаги и немало золота. | [AI], the game calls the gem so |
+| LOC_SC_LLStuffedBagScript_LINE53 | Вы решаете прекратить поиск и оставить сумку нетронутой. | the author's line, stood at 58 |
+| LOC_SC_LLStuffedBagScript_LINE58 | ГРУГ лижет бумагу. Бумага на вкус как шутка! | the author's line, stood at 67 |
+| LOC_SC_LLStuffedBagScript_LINE63 | ГРУГ фыркает. Шутка слишком сложная. ГРУГ уходит. | the author's line, stood at 72 |
+
+«Camp» needs the lookup by words: the remaster left the names of map markers and effects in plain English, and the table has a key made of their words, «Door to Cyrodiil» and LOC_FN_DoortoCyrodiil. Concluded from the data, to be seen on the map.
+
+## Not a defect, left alone
+
+Quests without a journal, factions, dialogue topics, descriptions of three classes of trainers, spells of guards, four test people. Three talking chests of LittleLocations (MagicChestActivator, LLDebateChestScript, LLJudgmentalChestScript) have 602 English or empty lines, but no object with them is placed by the mod. The altar of the Nine says «You have received your share of blessings.» only after 32,767 days.
+
+## Cases for the game run
+
+1. Class editor, Russian and English: the four descriptions with their ranks and highlights, next to an untouched skill.
+2. Magic: the whistle spell by its name, its message when the hero has no horse. Delete Spells asks in Russian.
+3. Enter Bawn Latta (0009DE73), look at a gold vein (0011939F), a varla stone of the mod, a cloak 00005FD8 of RobesUnlocker.
+4. A shrine with too little fame. The map marker «Лагерь».
+5. English edition: the journal of TG05 at stage 15, the whistle.
+
+## Links
+
+Lesson EXP-0751. Report of the runs without the game: [2026-12-23](../testcases/reports/2026-12-23_komp_texts275_offline.md).

@@ -63,18 +63,17 @@ def go(run, people):
         live.ask("controller():SetIgnoreLookInput(true) return 'look input off'")
         for name in wanted:
             # In two runs on 22 December the people were 3 to 9 m away by the time of the talk: they walk off, a speed of 0 does not
-            # hold them. So their movement is switched off, the hero is put before the face and the person begins the talk.
+            # hold them. So their movement is switched off and the hero is put before the face. The hero begins the talk by the game's own
+            # action, as a player does: after startconversation the game crashed on 22 December at the end of the talk (bug 274).
             live.place(PEOPLE[name][0], 110)
             live.say(name, live.ask(FREEZE, live.state["target"]))
-            live.step(130, "front")
+            live.step(110, "front")
             live.first_person()
             live.say(name, live.look())
-            live.track("head", "Actions/IA_Game_Actions_Activate", 90, 90, 60)  # only looks, the input frame is never reached
             video = live.record(name, 20)
             sound = subprocess.Popen([str(SOUND), str(live.pid), "20", str(folder / (name + ".wav"))])
             time.sleep(1)
-            live.console("prid " + live.state["target"])
-            live.console("startconversation player")
+            live.track("head", "Actions/IA_Game_Actions_Activate", 90, 93, 100)
             lines = []
             for _ in range(14):
                 time.sleep(1)
@@ -82,8 +81,10 @@ def go(run, people):
                 if row not in lines:
                     lines.append(row)
             (folder / (name + ".txt")).write_text("\n".join(lines), "utf-8")
+            live.say(name, "TALK" if any(row.startswith("speaker") for row in lines) else "NO TALK, the person is not heard", lines[-1:])
             live.say(name, live.ask(CLOSE))
             assert video.wait(30) == 0 and sound.wait(30) == 0, "no recording"
+            time.sleep(3)  # the person stays near until the game has closed the subtitles, bug 274
             live.console("prid " + live.state["target"])
             live.console("disable")
             time.sleep(1)

@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0751 · 2026-12-22 · ❌→✅ · #oblivion #localization #plugins #bashed-patch #scripts #verification
+class: false-negative-search
+**Context:** A scan for lost texts of the Russian edition compared the names in the plugins with the translation file.
+**Tried / did:** The first pass over the English edition reported about 90 map markers without a text, and I told the owner. They have one, in the string tables beside the translation file. The next pass read the messages from the source of the scripts and accused the Oghma Infinium of a wrong key. The compiled script has the right one.
+**Result:** Two false alarms in one hour, both from reading a neighbour of the thing the game reads. With both sources and the compiled code 35 real places were left, and the same rule repairs them.
+**Lesson:** Before counting what is missing, name every place the engine takes the value from and read exactly those bytes. A source, a comment or one of two files is only a witness. Tell the owner a number after the second source has been read.
+**Repro:** `tools/pack043/texts.py` and `table.py` of the private pack, [bug 275](bugs/275_komp_lost_texts.md).
+**Trigger:** «key without a text», a plugin with SCTX and SCDA, a pack built in one language and shipped in two.
+mechanized: `test_texts.py` counts what stays unread in both languages
+
 ### EXP-0749 · 2026-12-22 · ❌→✅ · #oblivion #assets #animation #binary #verification
 class: checked-by-own-writer
 **Context:** 345 rebuilt mouth animations had been checked by size, by header and by reading the container back. The game ended two seconds after the first of them was needed, in front of the owner.

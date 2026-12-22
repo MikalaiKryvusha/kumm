@@ -21,6 +21,10 @@ The winning texts are the literals of the 2006 game and describe its rules. Bloc
 
 **Highlights.** [OWNER] 22 December 2026 15:31 Minsk · «там с жирными выделениями получится сделать, как в описаниях других скилов?» The game strings behind the keys already carry the markup `<RT_BlueMed>…</>`. Restore the key itself, never a plain copy of the text, so that the markup survives. LOC_DE_SkillSneak_LEVEL0 has no highlight in the game. Acceptance: on screen the four descriptions and the rank texts show the same highlight as an untouched skill, in both languages.
 
+## Repair of 22 December 2026, not seen in the game
+
+`tools/pack043/texts.py` of the branch `0.4.3-ru-texts` gives the keys back in the three plugins for both languages, [bug 275](275_komp_lost_texts.md).
+
 ## Plan and prevention
 
 21 December 18:21 Minsk · [OWNER] «По переводам: может ещё что-то упустить могли? как это проверить?» [Wider scan](../testcases/reports/2026-12-21_komp_ru_overrides.md). The 20 skill fields are included in 130 candidate regressions.
