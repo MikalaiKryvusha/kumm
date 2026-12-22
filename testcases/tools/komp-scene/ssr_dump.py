@@ -48,7 +48,7 @@ def srgb(x):
     return np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4)
 
 
-def decode(raw, form):
+def decode(raw, form, name=""):
     if form in (39, 40, 41):                                    # one float
         return raw.view('<f4')[..., 0]
     if form in (9, 10):
@@ -61,7 +61,8 @@ def decode(raw, form):
     v = raw.astype('f4') / 255
     if form in (87, 88, 90, 91):
         v = v[..., [2, 1, 0, 3]]
-    if form in (29, 91):
+    # The surface color of the game is a typeless texture that is read as sRGB.
+    if form in (29, 91) or name == "color3" and form in (27, 90):
         v[..., :3] = srgb(v[..., :3])
     return v
 
@@ -78,7 +79,7 @@ def load(path):
         texel = 8 if form in (9, 10, 11) else 4
         rows = np.frombuffer(blob, np.uint8, pitch * (h - 1) + w * texel, at)
         rows = np.lib.stride_tricks.as_strided(rows, (h, w, texel), (pitch, texel, 1)).copy()
-        images[name] = decode(rows, form)
+        images[name] = decode(rows, form, name)
         at += size
     return images
 

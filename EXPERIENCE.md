@@ -102,10 +102,10 @@
 class: second-copy-where-an-order-change-is-enough
 **Context:** The water needs the world behind the bow, and the frame holds only the bow. The plan was to redirect the models into five targets of our own and to compose the picture again.
 **Tried / did:** Read the recordings of the previous day before writing code: which list writes what, in which submission. All color lists of a frame travel in one ExecuteCommandLists call, in 27 of 27 frames.
-**Result:** The model list only has to run after the Nanite lists. The engine draws the hidden world itself. No second scene, no composition. Twelve visible textures are bit for bit equal on the stand. Not yet run in the game.
+**Result:** The model list only has to run after the Nanite lists. The engine draws the hidden world itself. No second scene, no composition. Twelve visible textures are bit for bit equal on the stand. The first game run showed the reflection and one defect the stand could not have: its color pass compared with equal, the game compares with nearer or equal. The second run was right.
 **Lesson:** Before repeating the work of an engine, look for the step that prevents it from doing the work itself. And break your own checker on purpose: two of six broken versions passed, because the stand compared only the end of the frame, not what the passes in between read. An audit of the recordings against the finished code found two more defects that the stand could not know.
 **Repro:** `.work/ssr266/structure.py`, `.work/ssr267/mutants.ps1`, `.work/ssr267/audit.py`. [Frame order](../OblivionRemastered/researches/132_instances.md#22-december--where-the-first-person-models-enter-the-frame).
-**Trigger:** A renderer change that needs a second pass, a second copy or a composition.
+**Trigger:** A renderer change that needs a second pass, a second copy or a composition. A stand state copied from habit instead of from the recording.
 **Not for:** Data the engine never computes in this frame.
 mechanized: KrinikOblivionSSRFix/fixture.cpp
 
