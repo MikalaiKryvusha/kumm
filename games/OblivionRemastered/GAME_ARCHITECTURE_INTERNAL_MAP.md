@@ -87,7 +87,7 @@ A cast spawns UE blueprints `Art/FX/magic/<School>/BPCI_Spell_<Effect>_{Casting,
 - The text language is stored in `SaveGames/Save_Settings.sav` as the pair `culture=` → `ru` or `en`, not in the ini files. Replacing the two letters in a copy starts the game in the other language. The graphics choices live in the same file and are written when Apply Changes is pressed.
 - The stock English fonts have no Cyrillic. Without `SFRusTranslation_P.pak` a Russian class name is accepted and drawn as nothing ([bug 253](../../bugs/253_komp_class_name.md)).
 - The console command `showclassmenu` opens Class Selection for a hero in the world, with Custom Class and its name field. The choice asks twice («Replace class?», then «Are you sure you want to select the class») and the world stays frozen until Continue.
-- An autosave is written when the wait window is confirmed. The console commands `coc` and `cow` write none, checked for 50 s after a building and for 70 s outside.
+- An autosave is written when the wait window is confirmed. The commands `coc` and `cow` wrote one at once when the hero moved between Bruma's own world and Tamriel (17:42:56 and 17:48:23, MSPR.log of run e2). They wrote none from Tamriel into a building and from the building to Bruma (50 and 70 s, run e1). The slot number is reused, so check the time of the file before calling an autosave old.
 
 ### Driving the character editor from a mod (bug 199, 19 December 2026)
 
