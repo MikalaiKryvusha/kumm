@@ -49,7 +49,7 @@ Read from the files on 22 December 18:39, the installer was not started:
 
 The eleven `.bsa` files replace files of the game, the rest is added. Our own voices take three `.bsa` files of 2.96 GB together. If Nikolai likes this pack, the disk space is the question for the players: ask him with this table. Look first whether the lip paks can hold the changed animations only.
 
-State of the download, 21:26: Voices_Legacy complete, Voices_Main 1.19 of 1.42 GB, the site cuts the connection now and then. `.work/voice_lipsync/download.log` ends with ALL_ENDED or FAILED. **The installer cannot be read.** Unpacked as data on 22 December 21:35, its script is one block encrypted by PyArmor (`pyarmor_runtime_000000`). We do not break the author's protection. The earlier line below, that its logic can be read, is wrong.
+State of the download, 21:26: Voices_Legacy complete, Voices_Main 1.19 of 1.42 GB, the site cuts the connection now and then. `.work/voice_lipsync/download.log` ends with ALL_ENDED or FAILED. **The installer cannot be read.** Unpacked as data on 22 December 21:35 with `tools/unpack_installer.py` (the copy is deleted again), its script is one block encrypted by PyArmor (`pyarmor_runtime_000000`). We do not break the author's protection. The earlier line below, that its logic can be read, is wrong.
 
 Ways left, [AI]: 1. Look at the `.ofp` files as data when the lip archives are here, they are differences to the game's own animation files. 2. Let the installer work in a sandbox folder with copies of the files it needs, without network, after a Defender scan, and take the ordinary game files it writes there. The first film for Nikolai can come from that folder. The free disk space decides: 75 GB on D on 22 December, the pack alone takes 34 GB.
 
