@@ -19,7 +19,7 @@ What a player really sees at a key without a text is not checked in the game.
 
 ## The repair, step one: the plugins
 
-Branch `0.4.3-ru-texts` of the private pack, `tools/pack043/texts.py`. It walks the whole load order of each Full variant and takes for every text of the last plugin the key of the remaster, or the last version that reads in the language of the edition. No list of names by hand. 148 texts change in the Russian edition, 172 in the English one, in seven plugins. The Bashed Patch gets a second artifact for the other language. `apply(..., repair=("ru",))` leaves the English repair of point 3 out, it stays separable until Nikolai has said something about it.
+Branch `0.4.3-ru-texts` of the private pack, `tools/pack043/texts.py`. It walks the whole load order of each Full variant and takes for every text of the last plugin the key of the remaster, or the last version that reads in the language of the edition. No list of names by hand. 148 texts change in the Russian edition, 172 in the English one, in seven plugins. The Bashed Patch gets a second artifact for the other language. `apply(..., repair=("ru",))` leaves the English repair of point 3 out, [OWNER] 23 December 2026 02:58 Minsk · «3 чинить»: it goes into 0.4.3.
 
 The messages are read and written in the compiled script. The source beside it can say something else: the Oghma Infinium has a misspelled key in the source and the right one in the code.
 
