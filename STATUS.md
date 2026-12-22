@@ -6,6 +6,18 @@
 
 - [ ] **A new helper starts here:** read [TEAM_CONSTITUTION.md](TEAM_CONSTITUTION.md) in full, look at the board with `node tools/team-board.mjs show`, pick a free work in [plan 173](../OblivionRemastered/plans/173_team050.md) and write to the coordinator, the session «Незавершённые работы к 0.4.2». Pack 0.4.2 belongs to its own session, see the next section.
 
+### Handover of the coordinator, 18:45
+
+The coordinator's chat is at 80 % of its window. Whoever takes over runs `node tools/team-board.mjs clear coordinator` from a new seat or asks Nikolai, then joins as `coordinator` and tells the four sessions.
+
+- **Game order:** camera (376fc5), then the run of the 0.4.2 candidate 711e5202f989 with poison and sliders (3f8fe6, [cases](testcases/TC_komp042_options.md)), then the combat module (3f8fe6), then the rest.
+- [ ] **Difficulty scale**, branch `feature/difficulty-scale`. The module is proven on the damage code of the game. Next: one slider instead of the first two rows of `DT_Modern_Settings_GameplayGeneral` (extracted in `.work/ft_difficulty_scale/_work/t`), then the [game cases](testcases/TC_komp_difficulty191.md).
+- [ ] **Russian voices with lip sync**, the owner wants to see the talk with the Emperor in the prison with it and with ours. No free seat has it yet. [Notes](ideas/oblivion/russian-voice-coverage.md), files in `.work/voice_lipsync`, the download runs from this chat and has to be started again if the chat closes.
+- [ ] **Water reflections:** the picture first, top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md). Nikolai was asked on 22 December 18:43 whether to film the trail of the bow before 0.4.2 is out.
+- [ ] Nikolai was asked whether our combat module replaces the three approved mods.
+- KrinikOblivionSlowMotion has no source in `0.5.0`, only in 0.4.x and main. Bring it over at the next merge.
+- The stop hook test-after-code shows files of all sessions to everybody (EXP-0729). Changing the hook was offered to Nikolai, no answer yet.
+
 ## 22 December 2026 · handover · build pack 0.4.2
 
 [OWNER] 22 December 2026 15:45 Minsk · «Сейчас важно доделать по сборке 0.4.2 дела» · «Фиксить ССР будем потом». Another session continues SSR at the same time by his word of 15:56, see its section. · 16:00 «Режим строгого ревью для сборки 0.4.2»: the strict-code-review skill applies to this release, one independent reviewer once for the whole batch, phase 4 of the epic.

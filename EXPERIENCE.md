@@ -98,6 +98,17 @@
 
 ## Entries
 
+### EXP-0732 · 2026-12-22 · ❌ · #komp #ssr #visual #comparison
+class: claim-before-evidence
+**Context:** The water fix was called working in the game after a before and after pair looked better.
+**Tried / did:** The owner still saw an artifact. The same water was then laid beside the view without the bow.
+**Result:** One area was better, the next one still had a hole. The trail of a moving bow had never been looked at, only six still frames of a turn.
+**Lesson:** "Better than before" is not "right". A picture fix is judged against the reference, the same view without the cause, area by area. A defect that moves is judged on consecutive frames of a clip.
+**Repro:** cut the same boxes from before, after and reference and put them in one row, example `releases/0.5.0/comparison/ssr267/rest_*.webp`.
+**Trigger:** writing "works", "fixed" or a page title about a picture.
+**Not for:** Defects without a reference view.
+mechanized: none
+
 ### EXP-0731 · 2026-12-22 · ✅ · #oblivion #ue4ss #lua #performance #measurement
 class: wrong-model-of-the-cost
 **Context:** Our effect repair took 4 ms once in a fight, and the amount of its work did not explain it. The log only had `os.clock`, which steps by 1 ms.
