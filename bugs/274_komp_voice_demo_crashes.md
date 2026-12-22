@@ -20,11 +20,22 @@
 
 The rebuilt animations were checked by size, by header and by reading the container back. No reader of Unreal assets had opened one, and the author's check sum had not been reached. Both were known and the file went into the game before the owner all the same.
 
+## Cause of the third crash, found and repaired without the game · 22 December 2026, 23:42, seat SSR (fb0b67)
+
+[OWNER] 22 December 2026 23:36 Minsk · «Я императора только ради липсинка хотел смотреть. Без липсинка это безыдейно. Нужно чинить.»
+
+- **Cause.** The compressed part of an animation begins with: raw size, number of tracks n and n track numbers, number of curve names and the names. `ofp.py` wrote the raw size 8 bytes before the names. Right for a file without a track. In a file with one track that place is n itself: 1 became 11925 in 0003333d_1, the engine read 11925 track numbers and then names out of the middle of nowhere, «Bad name index 3918591/782».
+- **Extent.** 211 of the 345 animations of the prologue have a track and were broken, 134 were right.
+- **Repair.** `ofp.py` steps 4 bytes back when it finds the 1. The existing container was repaired in place: `.work/voice_lipsync/lips_fixed/KOMP_TEST_lips_charactergen_P.{utoc,ucas,pak}`.
+- **Check.** `python -B -X utf8 .work/voice_lipsync/tools/lips_check.py <container.utoc>` reads every file as the engine does: tracks, names, curve heads without a gap, rising times, length of the stream, the bytes behind it. The broken container: 211 refused, 0003333d_1 among them. The repaired one: 345 of 345. The game's own files pass the same reader up to their other curve codecs, the bytes behind the curves are equal in all 24 that were compared.
+- **Not proven.** The author's check sum still does not match, our curves are all cubic and the game mixes three codecs. No run in the game yet. The reader is ours, the engine is the judge.
+
 ## Next steps
 
+- [ ] **Next: one own run through the prison cell** with `lips_fixed` and the voices pak in `~mods`, Valen Dreth speaks all his lines, no crash, the mouth moves. Then Nikolai. Do not wait for the check sum with it.
 - [ ] Open a rebuilt animation offline with a reader that parses AnimSequence (UAssetAPI or CUE4Parse) next to the game's own. The red case is 0003333d_1, a file with 782 names. The first generic faces have about 200.
 - [ ] The way proposed by the seat SSR, who read the third record independently and named the same file: turn every lip asset back with `retoc to-legacy` and open it with UAssetGUI. All 345, not one: a neighbour can spoil memory without a message.
-- [ ] Suspects, in this order: the place where `ofp.py` writes the raw size (`place_raw`), the closing block of 12 bytes instead of 8 in some files, curves that are not cubic.
+- [x] Suspects, the first one was it: the place where `ofp.py` writes the raw size (`place_raw`), the closing block of 12 bytes instead of 8 in some files, curves that are not cubic.
 - [ ] The author's check sum is the real proof: BLAKE3 of the finished file, first 20 bytes, algorithm confirmed on the game's own container. No lip file goes into the game before one matches.
 - [ ] `king.py` waits for «Character editor ready» in UE4SS.log before it touches the editor.
 - [x] The first crash, read from the executable by the seat SSR (fb0b67), 22 December 23:35: the queue of messages from the old core to Unreal (+4590da0) called the handler +472c3b0 with an empty `VPairingEntry`, and +d890e0 reads field 8 of it. The message is `Hide_Dialogue_Subtitle`. So at the close of the talk the speaker had no pair any more. One of two places that queue this handler was read, 0x6761b80, the other, 0x6761842, was not. That the remote's commands took the pair away is likely and not proven.
