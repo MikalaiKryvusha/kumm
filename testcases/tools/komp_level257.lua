@@ -26,7 +26,7 @@ local function run(code)
     local function yes() return true end
     local env=setmetatable({
         RegisterHook=function(p,pre) if p:find(":ApplyNewValue",1,true) then hook=pre end end,
-        NotifyOnNewObject=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
+        NotifyOnNewObject=function() end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
         ExecuteInGameThreadAfterFrames=function(_,f) later[#later+1]=f end,
         print=function(s) errors[#errors+1]=s end,
         FindAllOf=function(c) if c=="WBP_Modern_Settings_SliderWidget_C" then return rows end end,

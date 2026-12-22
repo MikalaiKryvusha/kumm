@@ -14,6 +14,7 @@ end
 function FText(s) return s end
 function ExecuteInGameThread(cb) cb() end
 function NotifyOnNewObject() end
+function FindFirstOf() end
 local class={GetFName=function()return {ToString=function()return "WBP_Modern_Settings_Slider_C" end}end}
 local w={GetClass=function()return class end,IsValid=function()return true end}
 local ref={get=function()return w end}

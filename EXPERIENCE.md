@@ -118,6 +118,16 @@ class: oracle-shares-the-error
 **Trigger:** a stand whose expected values come from the plan of the feature.
 mechanized: komp_souls101.py reads the charge from the settings and compares the sum before and after.
 
+### EXP-0741 · 2026-12-22 · ❌→✅ · #komp #settings #release #testing
+class: stand-differs-from-owner-world
+mechanized: `testcases/tools/komp_first272.lua`, `komp_run.ps1 -Overlay` with a settings file on Low and `-Without Save_Settings.sav`
+**Context:** Pack 0.4.2 had passed every run. The independent review asked what a player on Low sees after the update.
+**Tried / did:** One start with a settings file of another quality level and without the new keys, one start without any settings file.
+**Result:** The defaults of the new sliders lay over his quality levels and were saved. Every earlier run had used the owner's levels, which equal the defaults.
+**Lesson:** A new saved setting is tested on a player whose other settings differ from ours: the lowest level, the highest, and no file at all. A default that equals the owner's own value hides the defect.
+**Repro:** [bug 272](bugs/272_DONE_komp_slider_defaults.md), runs low1, low2 and fresh15.
+**Trigger:** a release that adds a control with a saved value.
+
 ### EXP-0738 · 2026-12-22 · ✅ · #komp #ue4ss #lua #ui #replace-mod
 class: wrong-api-assumption
 **Context:** A small mod of another author failed with «attempt to call a TrivialObject value». Repair it or write our own?
@@ -144,7 +154,7 @@ class: callback-mistaken-for-lost-input
 **Tried / did:** Matched both press times against UE4SS.log.
 **Result:** Both events reached the Lua callback. The function call failed there.
 **Lesson:** Check the callback log first. Protect even familiar engine calls in the developer remote with pcall.
-**Repro:** [Bug 263](bugs/263_komp_hideui_delete.md).
+**Repro:** [Bug 263](bugs/263_DONE_komp_hideui_delete.md).
 **Trigger:** A hotkey with no visible effect.
 none-cheap: the event and correct visual result depend on the mod and scene.
 

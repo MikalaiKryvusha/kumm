@@ -2,7 +2,7 @@
 
 Runs inside komp_run.ps1 after komp_enter.py. The interface goes away with Delete, as a player does it, so every frame
 also shows the work of KrinikOblivionHideUI. Weapon sheathed, clear weather, 32 s of rest before the first frame of a place.
-Hour, weather and place live only in this process, komp_run.ps1 returns the saves. [NOT-TESTED]
+Hour, weather and place live only in this process, komp_run.ps1 returns the saves. [TESTED: 2026-12-22 · testcases/reports/2026-12-22_komp042_final.md]
 """
 from pathlib import Path
 import sys
@@ -29,7 +29,8 @@ def main(folder, wanted):
         assert answer == "OK submitted", answer
 
     def look(yaw, pitch):
-        g.lua("local pc=controller() pc:ExitVanityCamera() pc.PlayerCameraManager:StopVanityCameraTimer() "
+        # The mouse or a stick can turn the view by itself, about 20 degrees per second were seen on 22 December.
+        g.lua("local pc=controller() pc:SetIgnoreLookInput(true) pc:ExitVanityCamera() pc.PlayerCameraManager:StopVanityCameraTimer() "
               f"pc:SetControlRotation({{Pitch={pitch},Yaw={yaw},Roll=0}}) return 'view'")
 
     # Both are toggles and are sent once. The hero must not die, nobody may start a fight in the frame.

@@ -16,7 +16,7 @@
   cmd:<text>        one console line
   wait:<seconds>
 
-Every step prints what was read. A frame is judged by eye. [NOT-TESTED]
+Every step prints what was read. A frame is judged by eye. [TESTED: 2026-12-22 · testcases/reports/2026-12-22_komp_hideui263.md]
 """
 from pathlib import Path
 import sys

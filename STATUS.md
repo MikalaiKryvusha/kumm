@@ -1,20 +1,18 @@
 # KUMM — Current Status
 
-## 22 December 2026 · 21:36 Minsk · resume here · KOMP 0.4.2, release today
+## 22 December 2026 · 21:55 Minsk · resume here · pack 0.4.2 is released
 
-[OWNER] 22 December 2026 20:45 Minsk · «ты главный агент, в помощь в фоне будет работать ещё несколько. Ты ведешь к релизу 0.4.2, помощникам можешь мелочи поручать, н в основном они будут дальше фичи делать по планам» · 20:55 «KrinikOblivionHideUI называем, берем в 0.4.2, убираем старый сломанный» · «обновляем документацию» · «версия 1.0.0» · 21:03 «Мы сегодня релиз сделаем, или нет?». This session holds the seats coordinator and release.
+[OWNER] 22 December 2026 20:45 Minsk · «ты главный агент, в помощь в фоне будет работать ещё несколько» · 21:26 «Релиз делаем».
 
-- [x] [HideUI, bug 263](bugs/263_komp_hideui_delete.md): replaced by our KrinikOblivionHideUI 1.0.0, [game report](testcases/reports/2026-12-22_komp_hideui263.md). Tewix keeps the credit for the idea. [Issue 6](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/6) closes with the release.
-- [x] Final candidate **7c3aec8f4fc7** in `.work/komp042/_work/full15`, built from private c897366 and public 49ded4c. Differs from full13 in the files of HideUI and of KrinikOblivionGraphics build 11, both Fixed variants unchanged. The earlier 4d4bec3dd7f3 (full14) is superseded. Offline tests passed (build 16, versions 9, fonts 12).
-- [x] README, notes in both languages, guide and mod list name the new mod, private 1a3776d, public 8599b25. **Both are local**: the public branch carries the drafts that Nikolai has not proofread. Preview `.work/ft_042_delivery/release.html`.
-- [ ] One strict independent review of the whole batch, started right after commit 1a3776d (21:04). Its findings are checked and corrected here.
-- [ ] Short game run of the candidate: `put_candidate.py full14`, `komp_switch.ps1`, Delete on the shipped script, gallery frames with `testcases/tools/komp-hideui/gallery.py`, then `komp_restore.py` back to d88877e75c2e.
-- [ ] Delivery of the candidate: staged as `.work/ft_042_delivery/c14` and `c14b`. The updates from 0.4.0 and 0.4.1 and one clean install, commands in [the report](testcases/reports/2026-12-22_komp042_delivery_cap.md). The published launcher refuses while any Oblivion runs.
-- [ ] Nikolai: proofreading, choice of the gallery frames, his word for the publication. Then `komp042_base.py`, push, tag, release, check as a player. Issues 2 and 4: the replies are drafts.
-- [ ] Both READMEs (one file), bilingual PDF, mod list, roadmap, notes and three GIFs are drafted. Preview `.work/ft_042_delivery/release.html`, ru.html, en.html, readme.html. The gallery link is pending. Local only until proofreading. Run `python -B .work/komp042/tools/pack042/notes.py .work/komp042/github --write`, render.cjs with KUIPS_ROOT pointing at ../KUIPS, then guide042.py, preview042.py and view042.cjs in .work/ft_042_delivery. The one-time migration copy042.py is spent. The RU notes lint passed, whole README and JSON lint reported matches including markup and JSON quotes. Check changed prose again. Owner review, gallery selection and acceptance remain open.
-- Test debt hook showed 100 paths including inherited checks and indirect calls (transfer.cs, komp042_window.py, graphics_sliders.py, cases.ps1 have run via their callers). No waiver. Preserve unrelated edits in KUMM, particularly in the engine maps and remote.
+- [x] **[Pack 0.4.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.2) is public since 21:45**, candidate 7c3aec8f4fc7, tag and public main 9e403f5, private 0.4.2 at c897366. [Final report](testcases/reports/2026-12-22_komp042_final.md). Issues 2 and 6 closed. The development build d88877e75c2e is back in the game.
+- [ ] **Issue 4** waits for the player's answer to the owner's reply. A Russian hero name and a loading save close it, [bug 205](bugs/205_komp_load_1509.md).
+- [ ] **Gallery of the README.** Frames without the interface come from Delete, `testcases/tools/komp-hideui/gallery.py`. His rule of 21:25: wide open space, a street at an angle, from afar, [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). Good so far: Market District at night, `rel14/market0.webp` with the moon, and `hide1/d1.webp`, statue and crates by day, 1920 wide. Shoot the lake from his save, more of the Market District, then the page `gallery042.py`. He picks.
+- [ ] **README line «Difficulty Slider Fixed»** promises at most a factor of two. The plugin sets only fDifficultyDamageMultiplier, a measurement of 15 December gave 3.5 between two steps, [bug 191](bugs/191_komp_damage_scale.md). [OWNER] 21:45 to the other window: «чужие моды исправления переключателя сложности убираем, останется наш мод». The mod leaves with 0.5.0, whether the line changes before that is his answer.
+- [ ] **Before the next build:** `verify()` of `tools/pack042/build.py` accepts swapped language tables, an emptied Lua module, a wrong DLL and lines missing in mods.txt. Reset can lose one own slider number. Both in [bug 272](bugs/272_DONE_komp_slider_defaults.md).
+- [ ] **Bring into 0.5.0:** KrinikOblivionHideUI, KrinikOblivionGraphics build 11 and the steps of pack042. The other seats merge from there.
+- [ ] Bug 264, a creature vanishing once under Soul Trap, was not reproduced with all our mods, [bug](bugs/264_komp_soul_trap_vanish.md).
 
-KNOWLEDGE: [bug 263](bugs/263_komp_hideui_delete.md), EXP-0736 to 0738, [test coverage](testcases/TC_komp042_options.md) and [delivery](testcases/reports/2026-12-22_komp042_delivery_cap.md). The common voice rules now have both corrected stresses.
+KNOWLEDGE: layers of the interface and saved settings on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), EXP-0736 to 0738 and EXP-0741.
 
 ## 22 December 2026 · 18:08 · several agents work at the same time
 

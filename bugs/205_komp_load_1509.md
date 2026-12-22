@@ -1,6 +1,6 @@
 # Bug 205 · Loading a save of a hero with a Russian name crashes the game
 
-**Status:** 🔧 fixed and verified in the game on 22 December ([report](../testcases/reports/2026-12-22_komp_names205.md)) · installed in the development Full RU · players get it with a release, the owner decides when
+**Status:** 🔧 fixed and verified in the game on 22 December ([report](../testcases/reports/2026-12-22_komp_names205.md)) · released in 0.4.2 on 22 December 21:45 · waits for the player's answer in issue 4
 **Severity:** S1 · the player loses access to every autosave and named save of that hero
 **Public issue:** [krinik-oblivion-mod-pack #4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/4), Full RU 0.4.1, Steam 1.512.105.0, 22 December 2026
 **Fixing:** this session (22 December 2026)
@@ -53,7 +53,9 @@ KOTNInfinitum is not involved and is not changed.
 
 Load the quicksave (F9). Autosaves and named saves of a hero with a Russian name are intact and load again with the fix.
 
-## Draft of the reply in issue 4 · not approved, not published
+**Published:** the owner wrote the reply himself, 22 December 21:54, [comment](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/4#issuecomment-7963595660). It asks whether the save loads now and whether the hero's name is Russian.
+
+## Earlier draft of the reply, not used
 
 > Спасибо за журналы и снимки экрана! Похоже, нашли причину. Игра вылетает при загрузке автосохранения или обычного сохранения, если имя героя написано русскими буквами.
 >

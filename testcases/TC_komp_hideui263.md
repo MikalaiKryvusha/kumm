@@ -2,7 +2,7 @@
 
 **Created:** 2026-12-22 20:51 +03:00 Minsk · **Under test:** KrinikOblivionHideUI in place of HideUI, pack 0.4.2 Full · **Run by:** the coordinator
 **Results:** [report of 22 December](reports/2026-12-22_komp_hideui263.md)
-**Test basis:** [bug 263](../bugs/263_komp_hideui_delete.md), the README line «Press Delete to hide the interface for a screenshot and press it again to bring it back».
+**Test basis:** [bug 263](../bugs/263_DONE_komp_hideui_delete.md), the README line «Press Delete to hide the interface for a screenshot and press it again to bring it back».
 **Tools:** `testcases/tools/komp-hideui/stand.py` for the trial on the development build, `cases.py` for the steps, `komp_run.ps1 -Who kumm-coordinator` for the guarded run.
 
 One language is enough, the mod shows no text ([OWNER] 22 December 2026 20:33, [coverage](TC_komp042_options.md)).

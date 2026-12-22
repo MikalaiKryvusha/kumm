@@ -1,6 +1,6 @@
 # KOMP 0.4.2 · delivery, player materials and frame limit
 
-**Created:** 22 December 2026 20:37 Minsk · **Parent:** [delivery cases](../../../OblivionRemastered/plans/172_epic169_3_delivery.md) · [options](../TC_komp042_options.md) · [open issue](../../bugs/263_komp_hideui_delete.md)
+**Created:** 22 December 2026 20:37 Minsk · **Parent:** [delivery cases](../../../OblivionRemastered/plans/172_epic169_3_delivery.md) · [options](../TC_komp042_options.md) · [open issue](../../bugs/263_DONE_komp_hideui_delete.md)
 
 ## 1. Work
 
@@ -37,7 +37,7 @@ Functional run: full12 passed D1–D10 on the local stand. Full13 passed the gam
 
 - The old stand skipped interruption below 1 MB. Select the largest missing unit. Deduct completed units as well as partial bytes from the second offer. A single corrupt response triggers another confirmation, so test both refusal and retry.
 - The long scratch path failed before the two Full installs with Russian voices. Both passed in .work/d42. Keep the shorter-path troubleshooting note. This was a reflected .NET host, not a confirmed UI failure.
-- [HideUI](../../bugs/263_komp_hideui_delete.md) failed twice. No gallery accepted. No gamepad, full performance rerun or independent review in this session.
+- [HideUI](../../bugs/263_DONE_komp_hideui_delete.md) failed twice. No gallery accepted. No gamepad, full performance rerun or independent review in this session.
 
 ## 6. Traces
 

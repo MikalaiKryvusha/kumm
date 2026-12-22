@@ -72,6 +72,15 @@ The game's counter is `/Game/UI/AltarDebug/WBP_BasicDebugInfo` (native `AltarGra
 - `VAltarHud:ToggleHUDVisibility()` takes no parameter and hides the whole layout. Not run by us, the trouble with doors is a note of the OblvBench author. `VAltarUISubsystem` has no such function in this version, only the delegate `OnToggleHUDVisibility`.
 - Is a window open? `VAltarUISubsystem:IsMenuVisible()` answers true in the pause menu and false in a dialogue. `PlayerController.bShowMouseCursor` is true in both (keyboard and mouse, a gamepad was not tried).
 
+## Saved settings (KrinikOblivionGraphics, observed 2026-12-22 on 1.512.105.0)
+
+`FindFirstOf("AltarGameUserSetting")` (child of GameUserSettings) holds `SavedSettings` and `DefaultSavedSettings`, two maps from the name of a console variable to a text such as `0.80`. UE4SS reads them with `Contains`, `Find(key):get():ToString()` and `#`. The file is `Saved/SaveGames/Save_Settings.sav`.
+
+- **Start.** While the Lua scripts load there is no object yet. On the first tick of the game thread (1.2 to 1.4 s) the map is full, keys that were missing in the file stand there with the default of the settings table, and everything is applied in order: the quality groups first, own controls after them.
+- **Write one value.** `AddOrUpdateSettingsToSave({ConsoleCommand="grass.DensityScale 0.40"})` changes the map only. `ApplyAltarCVARSettings(false)` brings the changes into the engine, 1 ms. The file is written at the exit at the latest. A name the game does not know stays in the map and in the file, so a mod can leave a mark there.
+- **A new player.** Without a file the game compiles its shaders for about two minutes and chooses the levels itself (`bShouldDoFirstTimeAutoDetect`), afterwards the first tick callback of a script runs.
+- **Quality levels** `Altar.GraphicsOptions.FoliageQuality`, `ViewDistanceQuality`, `EffectsQuality`, `ShadowQuality`, 0 to 3. Their numbers for the slider variables, measured in the game, are in KrinikOblivionGraphics, [bug 272](../../bugs/272_DONE_komp_slider_defaults.md).
+
 ## Kill slow motion
 
 [Kill Slow Motion](mods/KillSlowMotion.md) records the current hit target and reacts to a fall. [Combat trace](../../testcases/reports/2026-12-20_komp_kill_credit.md) confirms Mainspring KILL BEFORE player attribution on frost and shock knockouts and KILL AFTER on a mortal rat. The two outcomes both sent DoRagdoll with setup 3. Read the actual state before classifying a fall.

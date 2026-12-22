@@ -65,4 +65,4 @@ Not proven. Against it would be a gap with the setting at 0, or a creature that 
 
 ## Links
 
-[Soul gems](../../OblivionRemastered/plans/101_smart_soul_gems.md) · [engine notebook, status effects](../../OblivionRemastered/researches/132_instances.md) · [bug 263](263_komp_hideui_delete.md), the other open case of 0.4.2
+[Soul gems](../../OblivionRemastered/plans/101_smart_soul_gems.md) · [engine notebook, status effects](../../OblivionRemastered/researches/132_instances.md) · [bug 263](263_DONE_komp_hideui_delete.md), the other open case of 0.4.2

@@ -3,7 +3,7 @@
   stand.py install <folder with Scripts/main.lua>     HideUI stops loading, the new mod loads
   stand.py remove                                     every file as before, the hashes are compared
 
-The copies of the touched files lie in .work/hideui/stand. The game must be closed. [NOT-TESTED]
+The copies of the touched files lie in .work/hideui/stand. The game must be closed. [TESTED: 2026-12-22 · testcases/reports/2026-12-22_komp_hideui263.md]
 """
 import hashlib
 import json
