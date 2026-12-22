@@ -26,12 +26,19 @@ What the author's page says, read on 22 December 18:30, nothing checked in the g
 - Lip movement generated for every line that has a face animation. Only the mouth is new, the upper face is stretched from the English version. About 3200 animations were checked by hand. Since 0.5 the model is trained from scratch.
 - Tested by the author on Steam 1.512.105.0. "Lines are not cut off in the base game and in the remaster content." Three lines of one Argonian, three of a fire soldier and one of Fatis Ules stay without animation or sound.
 - 4.2 GB in total. Installed only by the author's own `obvr-ru-mod-installer.exe`, it restores the lip data on the spot and can remove the mod. It replaces or mixes with other voice mods.
-- No terms of use and nothing about passing the files on. Without the author's permission it can be linked, not shipped in our pack.
+- The page states no terms of use. [OWNER] 22 December 2026 18:35 Minsk · «нет, писать автору не нужно. распространяется на ПГ все свободно». The author is named and linked in our credits, no letter to him.
+
+Read from the files on 22 December 18:39, the installer was not started:
+
+- `obvr-mod.json` lists five archives with sizes and SHA-256. The voices replace eleven `.bsa` files in `ObvData/Data`: both Oblivion voice archives, Shivering Isles, Knights, AltarDeluxe, AltarESPMain and five small DLC. SynthVoiceRu replaces only three of them. The lip sync goes to `Paks/~mods/OBVR_RU_*`.
+- The archives of 0.6 carry `.ofp` files (3.7 GB unpacked in the main part) instead of ready paks, the installer rebuilds them on the spot. It is a Python 3.12 program packed with PyInstaller, so its logic can be read without running it.
+- Downloads: `.work/voice_lipsync/get.py <id> <name> <sha256 or -> files`, the list is in `want.txt`, about 600 KB/s with a wait of 60 s per file, 4.2 GB. The three voice archives named 0.4 on the page are 0.6 in the manifest, the hash of the first one is the same.
 
 - [ ] Get the files, check them with Defender, read the installer before it runs, never let it into the owner's game folder unguarded.
 - [ ] List what it changes against SynthVoiceRu, All Original Voices, UORP and our text.
 - [ ] Film the talk with the Emperor in the prison, ours and this one, same place and same lines. Nikolai decides by ear and eye.
-- [ ] If he likes it: write to the author about permission, measure the size of an update for the players.
+- [ ] No installer of the author in our pack. [OWNER] 22 December 2026 18:36 Minsk · «вот это плохо, нам не подходит. Придется распаковать» · «и перепаковать, если нам понравится и решим брать себе». Read the format of the `.ofp` files and of `obvr-mod.json`, restore the ordinary game files ourselves, for the film as well.
+- [ ] If he likes it: measure the size of an update for the players, credit GarikGrea with the link to his page.
 
 ## Next step, after 0.4.2
 
