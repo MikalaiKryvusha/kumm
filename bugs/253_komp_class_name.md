@@ -56,4 +56,4 @@ Severity S3: only an English profile with a typed Russian name, a Latin name wor
 - Consequence for a player: published 0.4.1 accepts a Russian hero name in Full EN and draws nothing, 0.4.2 refuses it with the game's own message.
 - Build step `tools/pack042/fonts.py` with its test, branch `feature/042-fonts` of the private pack. Full EN 650 files instead of 652, with Russian voices 655 instead of 657, all other variants identical. The game was not started.
 
-- [x] Seen by the release session on 22 December, about 18:35. In the game, Full EN after an update from 0.4.1: Криник is refused in the hero field and in the class field, Krinik is accepted, the saves of the hero Криник load, no error about main.lua in UE4SS.log.
+- [x] The release session reports from its run of 22 December: Krinik accepted, Криник refused with the game's message, the save of the hero Криник loads, no main.lua error. It did not say whether both fields were tried. The case was, Full EN after an update from 0.4.1: Криник is refused in the hero field and in the class field, Krinik is accepted, the saves of the hero Криник load, no error about main.lua in UE4SS.log.
