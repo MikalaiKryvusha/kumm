@@ -98,6 +98,25 @@
 
 ## Entries
 
+### EXP-0740 · 2026-12-22 · ❌→✅ · #reporting #parallel-sessions #lock
+class: claim-before-evidence
+**Context:** The game had to go back to the release session quickly. I sent «plugin removed, lock released» in the same step as the command that does it.
+**Result:** The command was refused by a safety check and nothing had happened. The neighbour could have measured a release candidate with my plugin loaded.
+**Lesson:** A message about a result goes out in the step AFTER its command has answered. Never send the report together with the action. `rm` takes a literal path, a path made of variables is refused.
+**Repro:** `testcases/reports/2026-12-22_komp_souls101_game1.md`, section 5.
+**Trigger:** handing over a lock, a folder, a build.
+none-cheap: the order of two tool calls is not visible to a hook.
+
+### EXP-0739 · 2026-12-22 · ❌→✅ · #oblivion #testing #oracle #souls
+class: oracle-shares-the-error
+**Context:** 610 offline inventories agreed with the rules model, 15 broken versions were caught, and the module still gave 800 charge for two souls of 150.
+**Tried / did:** Read the five settings in the executable and in the plugins instead of copying the numbers from the plan.
+**Result:** The plan's numbers were enchantment limits, the game pays out other ones. Module and oracle had taken the same table.
+**Lesson:** An oracle written from the same source as the code proves only that both read it alike. Take the unit from the thing itself and add a conservation check in the unit the player receives.
+**Repro:** `testcases/reports/2026-12-22_komp_souls101_offline.md`, section 8.
+**Trigger:** a stand whose expected values come from the plan of the feature.
+mechanized: komp_souls101.py reads the charge from the settings and compares the sum before and after.
+
 ### EXP-0738 · 2026-12-22 · ✅ · #komp #ue4ss #lua #ui #replace-mod
 class: wrong-api-assumption
 **Context:** A small mod of another author failed with «attempt to call a TrivialObject value». Repair it or write our own?

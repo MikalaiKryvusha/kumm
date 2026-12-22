@@ -26,19 +26,38 @@ DLL, LOG = PLUGINS / (NAME + ".dll"), PLUGINS / (NAME + ".log")
 RUNS = ROOT / ".work/ft_soul_gems/_work/runs"
 LOCK = ["node", "D:/work/ai_sandbox/_tools/machine-lock.mjs"]
 TRAP, SHOCK = "000AA050", "000C48A7"  # Soul Trap for 30 s at a distance · 200 points of shock
-SHEEP, DEER, ATRONACH = "000151DD", "00000ADA", "0001FF22"  # souls of size 1, 3 and 4
+# Souls of size 1, 3 and 4. [OWNER] 22 December 2026 21:05 «Спамь себе смертных крых и на них тестуруй»: sheep only faint.
+RAT, SCAMP, ATRONACH = "00025314", "00002366", "0001FF22"
 GRAND, BLACK, STAR = "00015B8E", "00000192", "00000193"
 GEMS = ["00023D67", "00023D69", "00015B8B", "00015B8C", GRAND, BLACK, STAR, *(f"{x:08X}" for x in range(0x382d1, 0x382e1))]
 # An error inside the remote blocks it until the game exits, so every script answers with text instead.
 SAFE = "local ok,answer=pcall(function()\n%s\nend) return ok and tostring(answer) or 'LUA '..tostring(answer)"
-STAND = """local h=controller():K2_GetPawn() local best,d
+FIND = """local h=controller():K2_GetPawn() local best,d
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
   if valid(p) and valid(p.ActorValuesPairingComponent) then local o=p.ActorValuesPairingComponent.ObjectRefComponent
    if valid(o) and ("%08x"):format(o.FormIDInstance)==arg then best=p end end end
  if not best then return "gone" end
  local a,b=h:K2_GetActorLocation(),best:K2_GetActorLocation()
  local dx,dy=a.X-b.X,a.Y-b.Y d=math.sqrt(dx*dx+dy*dy)
- return ("distance=%.0f health=%d dead=%s"):format(d,best.ActorValuesPairingComponent:GetIntModifiedActorValue(8),tostring(best:IsDead()))"""
+"""
+STAND = FIND + """return ("distance=%.0f health=%d dead=%s"):format(d,best.ActorValuesPairingComponent:GetIntModifiedActorValue(8),tostring(best:IsDead()))"""
+# Animals have no bone in common with people, so aim at the middle of the body. A flying spell needs a short way.
+NEAR = FIND + """if d>320 then h:K2_TeleportTo({X=b.X+dx/d*260,Y=b.Y+dy/d*260,Z=b.Z+30},h:K2_GetActorRotation()) end return ("from %.0f"):format(d)"""
+# The target walks and the camera swings around the hero, so the aim is taken anew on every frame until the spell has left.
+CAST = FIND + """local pc=controller() local n=0
+ local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
+ local ia=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/IA_Game_Combat_Cast.IA_Game_Combat_Cast")
+ if not valid(input) or not valid(ia) then return "no input" end
+ local function frame()
+  n=n+1
+  if n>75 or not valid(best) or not valid(pc) then return end
+  local c,t=pc.PlayerCameraManager:GetCameraLocation(),best:K2_GetActorLocation()
+  local x,y,z=t.X-c.X,t.Y-c.Y,t.Z-c.Z
+  pc:SetControlRotation({Pitch=math.deg(math.atan(z,math.sqrt(x*x+y*y))),Yaw=math.deg(math.atan(y,x)),Roll=0})
+  if n>20 and n<25 then input:InjectInputVectorForAction(ia,{X=1,Y=0,Z=0},{},{}) end
+  ExecuteInGameThreadAfterFrames(1,frame)
+ end
+ frame() return "casting" """
 
 
 def say(*a):
@@ -46,7 +65,7 @@ def say(*a):
 
 
 def running():
-    out = subprocess.run(["tasklist", "/NH", "/FI", "IMAGENAME eq OblivionRemastered-Win64-Shipping.exe"], capture_output=True).stdout
+    out = subprocess.run(["tasklist", "/NH", "/FO", "CSV", "/FI", "IMAGENAME eq OblivionRemastered-Win64-Shipping.exe"], capture_output=True).stdout
     return b"Shipping.exe" in out
 
 
@@ -100,8 +119,8 @@ def stop(run):
 
 class Souls:
     def __init__(self, run):
-        from cases import AIM, NEW, PRESS, Combat
-        self.aim, self.fresh, self.pressing = (SAFE % x for x in (AIM, NEW, PRESS))
+        from cases import NEW, Combat
+        self.fresh = SAFE % NEW
         self.game = Combat(RUNS / run)
 
     def lua(self, body, arg=""):
@@ -126,18 +145,31 @@ class Souls:
         """A hero who can cast both spells, owns no gem and is left alone by everybody."""
         self.game.ready()
         self.console("player.setav strength 200", "player.setav mysticism 100", "player.setav destruction 100", "player.setav magicka 9000",
-                     "player.setav health 5000", "player.addspell " + TRAP, "player.addspell " + SHOCK, "tcai",
-                     *(f"player.removeitem {g} 999" for g in GEMS))
+                     "player.setav health 5000", "player.addspell " + TRAP, "player.addspell " + SHOCK, *(f"player.removeitem {g} 999" for g in GEMS))
+        # The view turned by itself on 22 December, about 20 degrees a second, and every spell missed.
+        self.lua(SAFE % "controller():SetIgnoreLookInput(true) return 'look input off'")
+        self.calm()
         say("dressed")
+
+    def calm(self, on=True):
+        if bool(self.game.state.get("calm")) != on:  # both commands are toggles
+            self.console("tcai", "tai")
+            self.game.keep(calm=on)
+
+    def film(self):
+        """60 s of recording. It has to end by itself: a stopped recorder leaves an empty file, 180 s are 2 GB."""
+        self.game.keep(films=self.game.state.get("films", 0) + 1)
+        return self.game.record(f"film{self.game.state['films']}", 60)
 
     def cast(self, spell, ref):
         self.console("SelectPlayerSpell " + spell)
-        self.lua(self.aim, f"{ref} body")
-        self.lua(self.pressing, "Combat/IA_Game_Combat_Cast 4")
-        time.sleep(2.2)
+        self.lua(SAFE % NEAR, ref)
+        time.sleep(.6)
+        self.lua(SAFE % CAST, ref)
+        time.sleep(2.8)
         return self.lua(SAFE % STAND, ref)
 
-    def trap(self, base):
+    def place(self, base):
         before, new = set(self.lua(self.fresh).split()), set()
         self.console(f"player.placeatme {base} 1 250 0")
         for _ in range(12):
@@ -150,6 +182,10 @@ class Souls:
         ref = new.pop()
         time.sleep(1.5)
         say("target", ref, self.lua(SAFE % STAND, ref))
+        return ref
+
+    def trap(self, base):
+        ref = self.place(base)
         say("soul trap", self.cast(TRAP, ref))
         for _ in range(3):
             state = self.cast(SHOCK, ref)
@@ -184,23 +220,25 @@ def first(run):
     """A1, A2 and a gem that was sold with a soul in it."""
     s = Souls(run)
     s.dress()
-    film = s.game.record("pouring", 180)
+    film = s.film()
     s.console(f"player.additem {GRAND} 1")
-    s.expect(SHEEP, "soul 1:", "015B8E 0>150")
-    s.expect(DEER, "soul 3:", "015B8E 150>950")
+    s.expect(RAT, "soul 1:", "015B8E 0>150")
+    s.expect(SCAMP, "soul 3:", "015B8E 150>950")
     s.console("player.additem 000382DB 2")
-    s.expect(SHEEP, "015B8E 950>1100")
-    film.terminate()
+    s.expect(RAT, "015B8E 950>1100")
+    film.wait(70)
     s.save()
 
 
 def second(run):
     """A3: the charge after a restart, read by pouring once more. Then a rest that runs over into the next gems."""
     s = Souls(run)
-    s.console("player.setav magicka 9000", "tcai")
-    s.expect(SHEEP, "015B8E 1100>1250")
+    s.console("player.setav magicka 9000")
+    s.lua(SAFE % "controller():SetIgnoreLookInput(true) return 'look input off'")
+    s.calm()
+    s.expect(RAT, "015B8E 1100>1250")
     s.expect(ATRONACH, "soul 4:", "015B8E 1250>1600", "0382DB 150>1000")
-    s.expect(SHEEP, "0382DB 1000>1150")
+    s.expect(RAT, "0382DB 1000>1150")
 
 
 def go(run, dll):

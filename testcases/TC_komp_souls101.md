@@ -4,7 +4,7 @@
 **Test basis:** [plan 101](../../OblivionRemastered/plans/101_smart_soul_gems.md), the owner's words of 13 December: pour until the gem is full, the rest goes into another gem of the inventory · design in `researches/NEW_soul_gems.md` of the branch
 **Offline part:** [komp_souls101.py](tools/komp_souls101.py) on the game's own code, broken versions in [komp_souls101_mutants.py](tools/komp_souls101_mutants.py). It proves the choice of gems, the numbers the four menu places read and the refusal of altered code. It cannot prove anything below.
 
-**Stand.** Guarded run under the machine lock as kumm-souls, saves and settings restored by hash. A disposable hero from a copy of a save. Souls are caught for real: Soul Trap on creatures of a known size, not written by the remote. Gems come from the console: petty 00023D67, lesser 00023D69, common 00015B8B, greater 00015B8C, grand 00015B8E, black 00000192, Azura's Star 00000193. Numbers below are the game's own charge, 150 · 300 · 800 · 1200 · 1600 for the five sizes (until 22 December 20:50 the cases counted in enchantment limits, [why that was wrong](../../OblivionRemastered/plans/101_smart_soul_gems.md)).
+**Stand.** Guarded run under the machine lock as kumm-souls, saves and settings restored by hash. A disposable hero from a copy of a save. Souls are caught for real: Soul Trap on creatures of a known size, not written by the remote. Take rats 00025314 for a petty soul, sheep only faint ([OWNER] 22 December 2026 21:05 «Спамь себе смертных крых и на них тестуруй»). Gems come from the console: petty 00023D67, lesser 00023D69, common 00015B8B, greater 00015B8C, grand 00015B8E, black 00000192, Azura's Star 00000193. Numbers below are the game's own charge, 150 · 300 · 800 · 1200 · 1600 for the five sizes (until 22 December 20:50 the cases counted in enchantment limits, [why that was wrong](../../OblivionRemastered/plans/101_smart_soul_gems.md)).
 
 **One command** for A1 to A3 and the spill: `python -X utf8 testcases/tools/komp-souls/souls.py go <run> .work/ft_soul_gems/_work/dll`. It takes the lock as kumm-souls, starts the game twice and cleans up. The plugin writes one line per capture into its log: size, every gem with its charge before and after, what was lost, microseconds.
 
@@ -12,8 +12,8 @@
 
 | # | Case | Expected | Status |
 |---|---|---|---|
-| A1 smoke | Start with the plugin, load the hero | The OBSE log loads KrinikOblivionSmartSoulGems, the game is alive after 30 s | |
-| A2 smoke | One empty grand gem, a petty soul, then a common soul | One gem, 150 then 950. No second gem is filled | |
+| A1 smoke | Start with the plugin, load the hero | The plugin's own log says «on», the game is alive after 30 s | pass, [run s1a](reports/2026-12-22_komp_souls101_game1.md) |
+| A2 smoke | One empty grand gem, a petty soul, then a common soul | One gem, 150 then 950. No second gem is filled | first half pass, 0 to 150 |
 | A3 smoke | Save, leave the game, start it again, load, one more petty soul | The log pours from the kept charge, 1100 to 1250. **If not, stop: the design falls** | |
 | A4 control | The same two souls without the plugin | Two gems or the message that no gem is large enough, as in the stock game | |
 

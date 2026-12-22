@@ -24,7 +24,7 @@ NAMES = ("CombatProbe.dll", "KrinikOblivionCombat.dll")
 
 
 def closed():
-    running = subprocess.run(["tasklist", "/NH", "/FI", "IMAGENAME eq OblivionRemastered-Win64-Shipping.exe"], capture_output=True,
+    running = subprocess.run(["tasklist", "/NH", "/FO", "CSV", "/FI", "IMAGENAME eq OblivionRemastered-Win64-Shipping.exe"], capture_output=True,
                              text=True, encoding="cp866").stdout
     if "Shipping.exe" in running:
         raise SystemExit("the game is running")
