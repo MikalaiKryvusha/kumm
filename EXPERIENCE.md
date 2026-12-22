@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0754 · 2026-12-23 · ❌→✅ · #oblivion #voices #pak #bsa #verification #size
+class: verified-on-the-easy-case
+mechanized: `tools/pack043/voices/table.py` of branch `0.4.3-voices`, red with the English archive
+**Context:** the Russian voices were accepted in one scene and one talk, then the whole pack was built, [bug 274](bugs/274_komp_voice_demo_crashes.md).
+**Tried / did:** one table over all 135 020 lines: sound, animation, mouth, mp3 of the old archive. And a count of equal contents before compressing anything.
+**Result:** ❌ 263 lines were cut by up to 7.62 s, 250 of them where our sound met the author's archive: each source was right alone, the pair was not. ✅ repaired by pointing two records at one content. The same trick took the sound from 5.76 to 2.69 GB.
+**Lesson:** where a thing is put together from two sources, check the joint over the whole set, the accepted example lies inside one source. Before asking how to compress, count how often the same content lies there.
+**Repro:** `python -B -X utf8 table.py <built> <bsa> <lines.tsv> <table.tsv>`, the commands stand in the README beside it.
+**Trigger:** a demo was accepted and the full set is built → a check over every item first, then the next demo.
+
 ### EXP-0753 · 2026-12-23 · ❌→✅ · #git #parallel-sessions #dirty-tree
 class: shared-tree-reverted
 mechanized: none yet — a PreToolUse refusal of `git checkout -- <path>`, `git restore`, `git stash`, `git reset --hard` in KUMM and both Oblivion folders is the next step when it happens again

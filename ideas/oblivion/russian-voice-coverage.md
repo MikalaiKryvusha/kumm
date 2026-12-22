@@ -58,6 +58,7 @@ The eleven `.bsa` files replace files of the game, the rest is added. Our own vo
 - **Two lengths stand in every entry:** f64 seconds of the English animation, u32 milliseconds of the Russian sound. The sequence has to get the Russian one, [bug 274](../../bugs/274_komp_voice_demo_crashes.md).
 - The tools are in `KUMM/.work/voice_lipsync/tools`, not in git: `ofp.py` rebuilds the animations, `slopes.py` has the rule for the tangents of the keys, checked bit by bit on 40 783 keys of a game animation, 37 differ.
 - The rebuilt sizes add up to the size of his container within 0.03 % (Misc 156 948 670 of 156 991 536 bytes, the rest is the table of the container). The check sum of a single file is not reached yet, the last bits of the mouth tangents are open. I took that for a trifle of the last bits and it was wrong: the engine stops at «Bad name index». Since 22 December 23:45 the engine reads the repaired files, the check sum is still open and no condition any more, bug 274.
+- **The whole pack is built, 23 December 2026, 02:18:** 11.46 GB instead of 34. Lips 8.04 GB with Oodle, 29 % of the raw size. Sound 2.69 GB instead of 5.76: he stores the same recording once for every race that uses it, in our paks two names point to one content. Old archives 0.73 GB. Steps and numbers: branch `0.4.3-voices`, `tools/pack043/voices/README.md`, [report](../../testcases/reports/2026-12-23_komp_voices_whole.md).
 - **34 GB is no fate.** His containers are not compressed. The prison scene, 345 animations, takes 460.6 MB his way and 130.5 MB with Oodle, 28 %, measured on 22 December 22:58. If the rest packs as well, the 27.8 GB of lip data become about 8 GB and the whole pack about 14 GB.
 - `container.py` writes the table of an IoStore container, `scene_lips.py` builds a container with the lines of one quest. Read back, all 346 chunks are equal. The game mounted the container and could not read the animations in it.
 
@@ -67,7 +68,7 @@ The eleven `.bsa` files replace files of the game, the rest is added. Our own vo
 
 **All five archives are here** since 22 December 23:05, sizes and sha256 are the author's.
 
-**What his voices give, counted over all twenty of his voice paks:** of our 43 629 English lines he speaks 43 271, 358 stay English in both. That covers 34 919 `altvoice` and 8 234 `beggar` lines. 1 465 lines have a Russian sound with us and none with him, what they are is not looked at yet. The prison scene is complete but for 13 short calls.
+**What his voices give, counted over all twenty of his voice paks:** of our 43 629 English lines he speaks 43 271, 358 stay English in both. That covers 34 919 `altvoice` and 8 234 `beggar` lines. 1 465 lines have a Russian sound with us and none with him: 833 sounds, talk of the towns, shouts in a fight, the announcer of the Arena, Martin in mq03. They stay in, in a pak of their own, their mouths move as in the English version. His old archives hold the English length for 250 of them, `archives.py` repairs it. The prison scene is complete but for 13 short calls.
 
 **Rank of the paks, from the way the engine orders them, not seen in the game yet:** our present voices lie in `Paks/OblivionRemastered-Windows_P.pak`, a name that ranks above every `_P.pak` in `~mods`. His paks beside ours would not be heard. Ours have to go, or his need a patch number in the name, `_1_P.pak`.
 
@@ -91,7 +92,7 @@ The eleven `.bsa` files replace files of the game, the rest is added. Our own vo
 
 - Replace the old voices, recommended: an ordinary update of the launcher. The catalogue keeps the voice id `SynthVoiceRu`, the launcher takes the new files and removes the old ones.
 - A choice of three voices needs a new launcher first: `KrinikOblivionInstall.cs` accepts only `original` and `SynthVoiceRu` and exactly four plus four profiles.
-- The size is the open point. His download is 4.5 GB because the installer writes the lip data on the player's machine. Ready containers with Oodle are about 14 GB on the disk, how much of that is download is not measured. The launcher could rebuild the lip data from the `.ofp` files itself, the format is known.
+- The size, measured on 23 December: 11.46 GB to download, 6.5 GB more in the game folder, about 24 GB free for the update because the launcher keeps a second copy, epic 175. His download is 4.5 GB because the installer writes the lip data on the player's machine. The launcher could rebuild the lip data from the `.ofp` files itself, the format is known.
 
 ## Next step, after 0.4.2
 
