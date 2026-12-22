@@ -4,7 +4,7 @@
 
 - [ ] [Bug 205](bugs/205_komp_load_1509.md) · Saves of a hero with a Russian name crashed on load. Fixed by the native half of KrinikOblivionRussianNames, [five save paths passed in the game](testcases/reports/2026-12-22_komp_names205.md). Open cases 7 and 8.
 - [ ] The development Full RU now holds 678 files, recipe d88877e75c2e95dec7213f93f72e66489cc0ac13a25c5df7f28737fcdacdfdd6. It supersedes 677 and 1121be3e below. The pack step is `names.add` in OblivionRemastered `tools/pack050/names.py`. Raise the mod's version when cutting a release.
-- [ ] The owner decides the release and the reply to the player. The reply asks whether the hero's name is Russian.
+- [ ] [Release 0.4.2](../OblivionRemastered/plans/169_komp042.md) is in preparation by the owner's word of 22 December 15:16. He chooses the contents from the table there. The reply to the player in issue 4 is still not approved, it asks whether the hero's name is Russian.
 
 ## 22 December 2026 · handover · SSR is next
 
