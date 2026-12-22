@@ -1,0 +1,35 @@
+# Test cases — one smooth difficulty slider
+
+**Created:** 2026-12-22 18:29 +03:00 Minsk · **Under test:** KrinikOblivionDifficulty, branch `feature/difficulty-scale` · **Basis:** the owner's word of 22 December 17:47 in [bug 191](../bugs/191_komp_damage_scale.md)
+
+WHEN the player moves the slider, the damage the hero deals and the damage he takes shall change at once by 1 + 5 × |d|, one up and the other down, d from −1 to +1.
+
+## Without the game
+
+`PYTHONPATH=.work/poison255/python python -X utf8 testcases/tools/komp_difficulty191.py <mod> <SDK include> <game exe>`
+
+The game's own function 0x65A7DF0 runs in an emulator on the tables written by the mod.
+
+- [x] Control, the stock tables: a spell of 6 gives 36, 21, 6, 2.4, 1.71 and 1. The first three equal the hits measured in the game in December.
+- [x] Eleven positions from −100 to +100, both sides, with any step in the hero's own fields.
+- [x] Healing and damage between others stay as they are. Values outside the scale and no number stay inside it.
+- [x] A changed byte in the damage code: the mod refuses and the game keeps its own difficulty.
+
+## In the game
+
+One target that stands still, the same spell and the same dagger, health read before and after. A named test save.
+
+| # | Case | Expected |
+|---|---|---|
+| D1 smoke | Slider in the middle, spell and dagger | Damage as in the stock game on Adept |
+| D2 smoke | −100, −50, +50, +100, spell and dagger | ×6, ×3.5, ÷3.5, ÷6 of D1 |
+| D3 | The same positions, the enemy hits the hero | ÷6, ÷3.5, ×3.5, ×6 |
+| D4 | Move the slider in the middle of a fight | The next hit follows, no restart |
+| D5 | Save, restart the game, load, hit before the menu was opened | The chosen difficulty is in force |
+| D6 | Update with a saved step of the stock game, all six | The slider stands at −100, −50, 0, 30, 50, 100 |
+| D7 | An arrow, an enchanted weapon, a spell over time, a poison | D2, the poison noted as seen |
+| D8 neighbour | A fall, drowning, damage between two enemies, healing | As in the stock game |
+| D9 neighbour | The other rows of the page, autosave switches | Work as before |
+| D10 | Page in Russian and English, mouse, arrow keys, edges | One row, nothing cut off, the end stops |
+| D11 | The mod removed | The game takes the step below, no error |
+| D12 | Log | One line per change, nothing while playing |
