@@ -1,6 +1,6 @@
 # Bug 274 — the game crashed three times in the live demo of the Russian voices
 
-**Status:** 🔴 OPEN · the third crash is explained, the second probably, the first not
+**Status:** 🟡 the lips are repaired and accepted, [report](../testcases/reports/2026-12-22_komp_lips274.md) · the crash of the editor probably, the crash after M'aiq likely from our remote, both open
 **Severity:** S1, Nikolai saw all three live. Nothing of it is in a published pack.
 **Version/build:** Full RU 0.4.2 with the repaired Bashed Patch (catalogue 2997bf217660), Steam 1.512.105.0 · **When/context:** 22 December 2026, 23:27 to 23:33, seat `voices`
 **Goal:** Avoid. No file or command of a test brings the game down before the owner.
@@ -49,7 +49,7 @@ The rebuilt animations were checked by size, by header and by reading the contai
 ## Next steps
 
 - [x] The length of the sequence, above.
-- [ ] Nikolai looks at the scene with it, run `king_ru1`, started at 23:55 on his word of 23:50 «Чини, пожалуйста, и еще раз потестируем». Picture and sound are recorded.
+- [x] Nikolai saw the scene with it, run `king_ru1`, 23:55 to 00:01, exit 0. [OWNER] 22 December 2026 23:59 Minsk · «Да, работает отлично.»
 - [ ] Open a rebuilt animation offline with a reader that parses AnimSequence (UAssetAPI or CUE4Parse) next to the game's own. The red case is 0003333d_1, a file with 782 names. The first generic faces have about 200.
 - [ ] The way proposed by the seat SSR, who read the third record independently and named the same file: turn every lip asset back with `retoc to-legacy` and open it with UAssetGUI. All 345, not one: a neighbour can spoil memory without a message.
 - [x] Suspects, the first one was it: the place where `ofp.py` writes the raw size (`place_raw`), the closing block of 12 bytes instead of 8 in some files, curves that are not cubic.
