@@ -65,6 +65,23 @@ The game's counter is `/Game/UI/AltarDebug/WBP_BasicDebugInfo` (native `AltarGra
 
 [Kill Slow Motion](mods/KillSlowMotion.md) records the current hit target and reacts to a fall. [Combat trace](../../testcases/reports/2026-12-20_komp_kill_credit.md) confirms Mainspring KILL BEFORE player attribution on frost and shock knockouts and KILL AFTER on a mortal rat. The two outcomes both sent DoRagdoll with setup 3. Read the actual state before classifying a fall.
 
+## Stealth, sneak attacks and headshots (static reading of 1.512.105.0, 2026-12-22 18:18 +03:00, no game run)
+
+Read with [komp_exe_read.py](../../testcases/tools/komp_exe_read.py), names resolved by [komp_settings_offsets.py](../../testcases/tools/komp_settings_offsets.py) and [komp_native_func.py](../../testcases/tools/komp_native_func.py). Addresses are RVAs. Live behavior is not observed yet.
+
+**Detection.** The pair 0x65AFE50 (observer, target) calls the formula 0x65AE210. The formula reads every number from the `VOblivionInitialSettings` default object on each call, so a changed property counts at once:
+
+- `way = 1 - distance / (SneakMaxDistance, outside × SneakExteriorDistanceMult)`; past it the level is 0 unless it is an attack's run.
+- `boots = SneakBootWeightBase + bootWeight × SneakBootWeightMult`, only while the target moves; `noise = boots × (running ? SneakRunningMult : 1) + (target in combat ? SneakTargetInCombatBonus : 0)`.
+- `sound = max(0, noise × way × (line of sight ? 1 : SneakSoundLosMult) × S)`. S is `DefaultNonSneakingSoundMult` for a target that does not sneak, else `Novice` … `MasterSneakSoundsMult` by its Sneak rank. Swimming: 0.
+- `light = max(0, SneakLightMult × (lightValue + DetectionSneakLightMod) × way × (line of sight ? 1 : 0) × (100 - chameleon) / 100 × (100 - blindness) / 100)`. Swimming × `SneakSwimmingLightMult`. A sleeping observer: `light = SneakSleepBonus`.
+- `skill = SneakSkillMult × (min(100, observer Sneak) × way - (sneaking ? min(100, target Sneak) : 0))`. Both skills stop at 100 here, so Sneak above 100 hides no better.
+- `level = SneakBaseValue + sound + light + skill + (attack ? SneakTargetAttackBonus : 0)`, truncated; between 0 and 1 it becomes 1. In combat the pair passes "not sneaking".
+
+**Sneak attack multiplier.** The TES hit 0x65A5220 gets it ready made from Unreal (stack argument, used at 0x65A5639) and only decides whether the target sees the attacker. Unreal counts it at the moment of impact: the arrow send 0x48652E0 calls 0x4855D60 (`GetBaseSneakDamageMultiplierForCurrentWeapon`), which looks up the category of the weapon in the hand in `WeaponSneakDamageMultiplierDataTable` and takes one of five numbers by Sneak (25, 50, 75, 100). No matching row gives 1.0. [Hypothesis] That is the known "sneak attack for 1x" of bows.
+
+**Headshot.** Mainspring marks an arrow that hit the bone `head` or `Head_M` with `MSPR_HIT_HEAD` before the damage (`msprsdk_rules.h`, API 37; the pack ships loader 0.6.0, API 40).
+
 ## Spell light (run 49, 2026-12-20 01:4x, the owner's save)
 
 **Our mod since 2026-12-20 13:23: `KrinikOblivionMagicLight`** (notes `games/OblivionRemastered/mods/KrinikOblivionMagicLight.md`). The pak `KrinikOblivionMagicLight_P` rewrites the class defaults of 47 spell blueprints (the three bases `BP_Spell_Casting` / `_Projectile` / `_AreaEffect` and the children whose own overrides, colour or per-spell values differ; `OblivionRemastered/tools/pack050/spell_light_pak.py`, changes in `_work/spell_light_pak/changes.tsv`); its Lua part sets what the game learns only at the cast (hand light by `Casting Type`, the touch flash, the frost fog flag) one frame after the effect's birth. A child CDO stores only its deltas from the parent, so an edited base reaches every child that does not override the variable. The asset stores the light values as float32.
