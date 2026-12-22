@@ -23,4 +23,19 @@ At 18:14:23 the class page hook registered. The read-only remote found 66 Russia
 
 ## 22 December · 0.4.2 candidate
 
-Build 3. The class «Криник» is on the character sheet after a restart of the game, Full RU, [report](../testcases/reports/2026-12-22_komp042_game.md). Full EN is open.
+Build 3. The class «Криник» is on the character sheet after a restart of the game, Full RU, [report](../testcases/reports/2026-12-22_komp042_game.md).
+
+**Full EN, 17:40, candidate 6bb5c5cee572, text language `en`.** The field takes the letters but shows nothing. Typed through the keyboard on the page opened with `showclassmenu`:
+
+| Typed | Model value | Validity | On screen |
+|---|---|---|---|
+| Krinik | Krinik | 0, accepted | Krinik |
+| Ёж Леса | Ёж Леса | 0, accepted | empty |
+| А/Б | А | 2, refused | «/» and «Name cannot contain special characters» |
+| Криник | Криник | 0, accepted | empty |
+
+The class list draws an empty row for the current class, and the question reads «Are you sure you want to select the class: ?». The widget text holds «Криник», so the letters are lost in drawing. Cause: the menu fonts with Cyrillic, KingthingsPetrockPro and FontFace_Robinson, come only with `SFRusTranslation_P.pak` (`repak list`), and the English profile does not have it. The hero name field uses the same mod and the same prefab, and the published 0.4.1 already accepts Cyrillic there in Full EN. The saves are not affected.
+
+Severity S3: only an English profile with a typed Russian name, a Latin name works, nothing is lost. Decision for 0.4.2: no change of the candidate, the release notes promise the Russian class name for the Russian version only.
+
+- [ ] 0.5.0, find where the fonts live and choose: Cyrillic glyphs for Full EN, or keep the stock refusal there. The second is the smaller change (leave main.lua out of Full EN, keep the DLL, because a hero made in Full RU still has to load).

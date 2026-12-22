@@ -8,6 +8,8 @@ The owner answers on the interactive page. The contour records the answers in th
 Before opening the page, apply the [decision card test](../.kaif/INTERACTIVE_CONTOUR_SPEC.md#what-a-decision-card-must-explain).
 Each card must explain the choice, the current experience and the consequences of each option in plain language.
 
+Unanswered questions of a parked project go to `history/`. The queue does not read that folder. Return one only when its project resumes.
+
 **For the AI agent:** open an interview only for real owner-level forks (the `/interview` skill).
 Options are **A/B/C/D**: **A** is always distilled through `PHILOSOPHY.md` (simpler/more effective) and marked
 **"(Recommended)"**; **D** is always "the owner's own option". Do the preparation first, keep it to 1–5 questions,

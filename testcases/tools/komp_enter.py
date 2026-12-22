@@ -11,7 +11,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from komp_live import Live, scene  # noqa: E402
 
-TEXT = {"ru": ("Продолжить", "Продолжить с последнего сохранения"), "en": ("Continue", "Continue from")}
+TEXT = {"ru": ("Продолжить", "Продолжить с последнего сохранения"), "en": ("Continue", "Continue from your last saved game")}
 
 
 def say(*a):

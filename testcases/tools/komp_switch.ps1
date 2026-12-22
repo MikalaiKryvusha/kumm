@@ -69,6 +69,12 @@ foreach($f in $after.files){
     if($want[$f.path] -ne $f.sha256){throw "Unexpected receipt entry $($f.path)"}
     if((Get-FileHash -LiteralPath "$game/$($f.path)").Hash -ne $f.sha256){throw "Wrong installed file $($f.path)"}
 }
-$left=@($replace | Where-Object {!$want.ContainsKey($_) -and (Test-Path -LiteralPath "$game/$_")})
-if($left.Count){throw "Not removed: $left"}
+# A replaced file of the game itself comes back with its own hash. Every other file must be gone.
+$stock=@{}; foreach($f in $state0.files){if($f.original){$stock[$f.path]=$f.original}}
+foreach($p in ($replace | Where-Object {!$want.ContainsKey($_)})){
+    $there=Test-Path -LiteralPath "$game/$p"
+    if(!$stock.ContainsKey($p)){if($there){throw "Not removed: $p"}}
+    elseif(!$there -or (Get-FileHash -LiteralPath "$game/$p").Hash -ne $stock[$p]){throw "The game's own file did not come back: $p"}
+    else{"original back: $p"}
+}
 "after: $($after.version) $($after.profile) $($after.language) $($after.voice) files $($after.files.Count) recipe $($recipe.Substring(0,12)) verified"
