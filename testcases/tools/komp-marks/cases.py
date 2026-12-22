@@ -2,18 +2,18 @@
 
   first             G1 to G9 in one go, prints what holds and what does not
   control           the start without the plugin: nothing is marked, nothing is hooked
-  marks [label]     every model of the hero with its mark, compared with the place where it hangs
+  marks [label]     every model of the hero with its mark
   strangers         models with a mark that do not hang on the hero
   view first|third  one notch of the real mouse wheel
   wear <form> ...   put items on, `off <form>` takes one off, `drop <form>` throws it away
   pair <label>      two 4K frames of the held block, the layer on and off, the marks stay
   layer on|off      the switch of the diagnostic plugin
-  third <label>     the whole visible hero marked by the remote in the third person, a pair of frames, marks off
+  third <label>     two 4K frames from behind the hero where he stands, the layer on and off
   cost              time of one pass over the hero, measured in the remote
   outline           the stencil values of the item outline
   log               lines of the module since the start
-The expectation comes from the engine: a model of the hero that hangs under "First Person Root" has to carry the mark, and
-nothing else in the world may. [NOT-TESTED]
+The expectation comes from the engine: every model on the hero and on everything attached to him that takes part in the
+main pass carries the mark, in both views, and nothing else in the world does. [NOT-TESTED]
 """
 import mmap
 from pathlib import Path
@@ -33,14 +33,6 @@ SAFE = "local ok,answer=pcall(function()\n%s\nend) return ok and tostring(answer
 HERO = r"""
  local pc=controller() local h=pc:K2_GetPawn() local id=h:GetAddress()
  local class=StaticFindObject("/Script/Engine.MeshComponent")
- local function under(c)
-  for _=1,32 do
-   if not valid(c) then return false end
-   if c:GetFName():ToString()=="First Person Root" then local o=c:GetOwner() return valid(o) and o:GetAddress()==id end
-   c=c:GetAttachParent()
-  end
-  return false
- end
  local actors={h} local list={} h:GetAttachedActors(list,true,true)
  for _,e in ipairs(list) do actors[#actors+1]=e:get() end
 """
@@ -49,7 +41,7 @@ MARKS = HERO + r"""
  for _,a in ipairs(actors) do if valid(a) then
   for _,e in ipairs(a:K2_GetComponentsByClass(class)) do local c=e:get()
    if valid(c) then
-    local want=under(c) and c.bRenderInMainPass
+    local want=c.bRenderInMainPass
     local is=c.bRenderCustomDepth and c.CustomDepthStencilValue==243
     -- A stencil value alone draws nothing, but it is a leftover and counts as wrong as well.
     local good=want==is and (want or c.CustomDepthStencilValue~=243)
@@ -79,18 +71,6 @@ STRANGERS = HERO + r"""
   end end
  end
  return ("models=%d strangers=%d\n"):format(seen,#rows)..table.concat(rows,"\n")
-"""
-# An experiment for the third person. The module itself does not mark there.
-WHOLE = HERO + r"""
- local n=0
- for _,a in ipairs(actors) do if valid(a) then
-  for _,e in ipairs(a:K2_GetComponentsByClass(class)) do local c=e:get()
-   if valid(c) and c.bRenderInMainPass and (arg=="off" or c:IsVisible()) and not under(c) then
-    c:SetCustomDepthStencilValue(arg=="on" and 243 or 0) c:SetRenderCustomDepth(arg=="on") n=n+1
-   end
-  end
- end end
- return ("pov=%d %s %d"):format(pc.POV,arg,n)
 """
 EFFECT = r"""
  local h=controller():K2_GetPawn() local top=h.HighestPriorityStatusEffect local b=h.StatusEffectComponent
@@ -135,16 +115,15 @@ class Marks(Live):
         return head
 
     def holds(self, name, pov, *slots):
-        """The mark follows the place of every model, the view is `pov`, the named slots are not empty."""
+        """Every model carries the mark, the view is `pov`, the named slots hold an item and all its models are marked."""
         m = self.marks(name.split()[0].lower())
         good = m["wrong"] == "0" and (m["pov"] == "0") == (pov == "first") and int(m["marked"]) > 0 and all(m[s] != "-" for s in slots)
         for row in m["rows"]:
             if row.startswith("WRONG"):
                 self.say("   ", row)
-        # The slot's own models, by the name of its actor: first person means marked, third person not.
         for s in slots:
             own = [r for r in m["rows"] if f" {m[s]}/" in r]
-            good = good and bool(own) and all(("stencil=243" in r) == (pov == "first") for r in own if "want=" in r and "depth" in r)
+            good = good and bool(own) and any("stencil=243 depth=true" in r for r in own)
         return self.verdict(name, good, f"pov={m['pov']} marked={m['marked']} wrong={m['wrong']} " + " ".join(f"{s}={m[s]}" for s in slots))
 
     def strangers(self):
@@ -206,21 +185,21 @@ class Marks(Live):
 
     def third(self, label="third"):
         self.view("third")
-        self.say(self.ask(WHOLE, "on"))
-        try:
-            self.pair(label)
-        finally:
-            self.say(self.ask(WHOLE, "off"))
+        for name in ("off", "on"):
+            self.layer(name == "on")
+            time.sleep(1.2)
+            self.focus()
+            self.frame(f"{label}_{name}")
 
     def log(self):
         text = scene.channel.log.read_text("utf-8", "replace")
-        return [s for s in text.splitlines() if "[KrinikFirstPersonMarks]" in s or "[KrinikStatus]" in s and " error " in s]
+        return [s for s in text.splitlines() if "[KrinikHeroMarks]" in s or "[KrinikStatus]" in s and " error " in s]
 
     def cost(self):
         """The module's own pass in the remote's Lua state: 40 walks over the hero, nothing is written."""
         finder = (scene.SCRIPTS.parents[1] / "KrinikOblivionTweaks/Scripts/KrinikPlayerMeshes.lua").read_text("utf8")
         return self.ask("local collect=(function()\n" + finder + "\nend)() local h=controller():K2_GetPawn() local n=0\n"
-                        "local t=os.clock() for _=1,40 do for _,c in ipairs(collect(h,true,true) or {}) do n=n+#c:GetFullName() end end\n"
+                        "local t=os.clock() for _=1,40 do for _,c in ipairs(collect(h,false,true) or {}) do n=n+#c:GetFullName() end end\n"
                         "return ('one pass %.2f ms, %d characters'):format((os.clock()-t)*1000/40,n)", label="cost")
 
     def effect(self, name, spell, during):
@@ -267,7 +246,7 @@ class Marks(Live):
         time.sleep(2)
         self.holds("G1 bow after the load", "first", "WeaponActor", "QuiverActor")
         self.view("third")
-        self.holds("G2 bow behind the hero", "third", "WeaponActor", "QuiverActor")
+        self.holds("G2 bow, seen from behind", "third", "WeaponActor", "QuiverActor")
         self.view("first")
         self.holds("G2 bow again in front", "first", "WeaponActor", "QuiverActor")
         nocked = self.hold("attack", lambda: self.marks("g3"))
@@ -279,10 +258,6 @@ class Marks(Live):
             self.wear(*forms)
             self.holds(f"G4 {label}", "first", *slots)
             self.pair(label.replace(" ", "_"))
-            self.view("third")
-            self.holds(f"G4 {label} behind the hero", "third", *slots)
-            self.view("first")
-            self.holds(f"G4 {label} again", "first", *slots)
         self.off(TORCH)
         self.wear(GLOVES, CUIRASS)
         self.holds("G5 gauntlets and cuirass", "first")
@@ -297,10 +272,9 @@ class Marks(Live):
 
         def turns():
             self.view("third")
-            self.holds("G7 behind the hero in the effect", "third", "WeaponActor")
+            self.holds("G7 seen from behind in the effect", "third", "WeaponActor")
         self.effect("G7 invisibility", INVISIBLE, turns)
-        m = self.marks("g7end")
-        self.verdict("G7 custom depth is off after the effect", not any("want=false" in r and "BP_Weap" in r and "depth=true" in r for r in m["rows"]))
+        self.holds("G7 after the effect", "third", "WeaponActor")
         self.view("first")
         self.holds("G7 again in front", "first", "WeaponActor")
         self.drop(BOW)
@@ -309,6 +283,14 @@ class Marks(Live):
         self.wear(BOW)
         self.verdict("G9 outline values", "243" not in self.ask(OUTLINE, label="outline"), "")
         self.say(self.cost())
+        # The third person comes last, so that a fault of the layer there does not cost the answers above.
+        for label, forms, slots in (("third_bow", (BOW,), ("WeaponActor",)), ("third_sword", (SWORD, SHIELD), ("WeaponActor", "ShieldActor"))):
+            self.wear(*forms)
+            self.view("third")
+            self.holds(f"G14 {label}", "third", *slots)
+            assert "turned" in scene.send("bowangle", VIEW)
+            self.third(label)
+        self.view("first")
         return self.done()
 
 

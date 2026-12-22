@@ -18,7 +18,7 @@ import komp_session as session  # noqa: E402
 
 WHO = "kumm-marks"
 RUNS = HERE.parents[2] / ".work/ssr_marks/runs"
-CHANGED, NEW, PLUGIN = ("KrinikPlayerMeshes.lua", "KrinikStatus.lua"), "KrinikFirstPersonMarks.lua", "KrinikOblivionSSRFix.dll"
+CHANGED, NEW, PLUGIN = ("KrinikPlayerMeshes.lua", "KrinikStatus.lua"), "KrinikHeroMarks.lua", "KrinikOblivionSSRFix.dll"
 
 
 def install(scripts, dll):

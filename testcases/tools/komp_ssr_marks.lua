@@ -1,9 +1,9 @@
--- Offline check of KrinikFirstPersonMarks.lua with the real model finder:
+-- Offline check of KrinikHeroMarks.lua with the real model finder:
 --   lua komp_ssr_marks.lua <Scripts folder of KrinikOblivionTweaks> [mutants] [recording.hpp of KrinikOblivionSSRFix]
 -- With the word mutants it breaks the module on purpose and every broken variant has to fail.
 --
 -- @guard komp_ssr_marks
--- THREAT:         hands or weapons without a mark block the reflections, or a foreign model keeps a mark
+-- THREAT:         a part of the hero without a mark blocks the reflections, or a foreign model keeps a mark
 -- PROVED-AGAINST: the variants in the table `broken` below
 -- GAP:            real Unreal objects, the moment of each event, the picture. The model follows the disassembly and the
 --                 blueprints read on 22 December, researches/132_instances.md of OblivionRemastered.
@@ -11,7 +11,7 @@
 local folder, mutants, header = arg[1], false, nil
 for i = 2, #arg do if arg[i] == "mutants" then mutants = true else header = arg[i] end end
 local function read(file) local f = assert(io.open(file, "rb")) local s = f:read("a") f:close() return (s:gsub("\r\n", "\n")) end
-local source, finder = read(folder .. "/KrinikFirstPersonMarks.lua"), read(folder .. "/KrinikPlayerMeshes.lua")
+local source, finder = read(folder .. "/KrinikHeroMarks.lua"), read(folder .. "/KrinikPlayerMeshes.lua")
 local MARK = 243
 
 local worlds = {}
@@ -127,7 +127,7 @@ local function world(text, plugin)
     function w.kill(a) a.raw.alive = false w.registry[a.raw.name] = nil
         for _, c in ipairs(a.raw.parts or {}) do c.raw.alive = false w.registry[c.raw.name] = nil end end
     function w.unequip(p, slot) local a = p.raw.pairing.raw.props[slot] p.raw.pairing.raw.props[slot] = none return a end
-    function w.dress(p, name) local a = wear(p, name, p.raw.hands) raise(DRESS, p, 1) return a end
+    function w.dress(p, name, on) local a = wear(p, name, on or p.raw.hands) raise(DRESS, p, 1) return a end
     -- The native order: the view is stored, then weapon, shield, quiver and torch are hung on the other mesh.
     function w.view(p, first)
         p.raw.first = first
@@ -211,50 +211,50 @@ local function archer(text, plugin)
     return w, h
 end
 local function every(list, test, what) for _, c in ipairs(list) do assert(test(c), what .. ": " .. c.raw.name) end end
-local function gear(w) return {w.bow.raw.parts[1], w.quiver.raw.parts[1], w.quiver.raw.parts[7]} end
-local function arms(w, h) return {h.raw.hands, w.gloves.raw.parts[1], w.sleeves.raw.parts[1]} end
+-- Everything of the hero that takes part in the picture, in the first or in the third person.
+local function whole(w, h)
+    return {h.raw.body, h.raw.hands, h.raw.arrow, w.gloves.raw.parts[1], w.sleeves.raw.parts[1], w.boots.raw.parts[1],
+        w.bow.raw.parts[1], w.quiver.raw.parts[1], w.quiver.raw.parts[7]}
+end
 
 local cases = {
-    {"smoke: hands, sleeves, bow and quiver are marked, the body of the third person is not", function(t)
+    {"smoke: body, clothes, hands, bow and quiver are marked", function(t)
         local w, h = archer(t)
-        every(arms(w, h), w.seen, "no mark") every(gear(w), w.seen, "no mark")
-        assert(w.clean(h.raw.body) and w.clean(w.boots.raw.parts[1]), "the third-person body has a mark")
-        assert(not h.raw.body.raw.props.bRenderCustomDepth)
+        every(whole(w, h), w.seen, "no mark")
+        assert(w.clean(h.raw.root), "a model outside of the picture has a mark")
     end},
     {"an arrow that is nocked later has its mark already", function(t)
         local w, h = archer(t)
         h.raw.arrow.raw.props.shown = true
         assert(w.seen(h.raw.arrow))
     end},
-    {"the third person takes the marks off the gear, the first person brings them back", function(t)
+    {"the marks stay in both views and a change of the view walks nothing", function(t)
         local w, h = archer(t)
-        w.view(h, false) w.run()
-        every(gear(w), function(c) return w.clean(c) and not c.raw.props.bRenderCustomDepth end, "still marked behind the hero")
-        w.view(h, true) w.run()
-        every(gear(w), w.seen, "no mark after the return")
-    end},
-    {"one change of the view walks the models once", function(t)
-        local w, h = archer(t)
-        w.walks = 0 w.module(h) local one = w.walks
-        w.equip(h, "ShieldActor", "Shield", 1) w.run()
-        w.walks = 0 w.view(h, false) w.run()
-        assert(w.walks <= one + 1, "walks " .. w.walks .. " instead of " .. one)
+        w.walks = 0
+        for i = 1, 4 do w.view(h, i % 2 == 0) w.run() every(whole(w, h), w.seen, "no mark after change " .. i) end
+        assert(w.walks == 0, "walks " .. w.walks)
     end},
     {"drawing and sheathing walk nothing", function(t)
         local w, h = archer(t)
         w.walks = 0
         for _ = 1, 5 do w.draw(h) w.run() end
         assert(w.walks == 0, "walks " .. w.walks)
-        w.view(h, false) w.run() w.walks = 0
-        for _ = 1, 5 do w.draw(h) w.run() end
-        assert(w.walks == 0, "walks in the third person " .. w.walks)
     end},
-    {"a sword and a shield instead of the bow", function(t)
+    {"a sword and a shield instead of the bow, one walk for both", function(t)
         local w, h = archer(t)
+        w.walks = 0 w.module(h) local one = w.walks
         w.kill(w.unequip(h, "WeaponActor"))
+        w.walks = 0
         local sword, shield = w.equip(h, "WeaponActor", "Sword", 2), w.equip(h, "ShieldActor", "Shield", 1)
         w.run()
         every({sword.raw.parts[1], sword.raw.parts[2], shield.raw.parts[1]}, w.seen, "no mark")
+        assert(w.walks <= one + 1, "walks " .. w.walks .. " instead of " .. one)
+    end},
+    {"a new weapon behind the hero is marked as well", function(t)
+        local w, h = archer(t)
+        w.view(h, false) w.run()
+        local sword = w.equip(h, "WeaponActor", "Sword", 1) w.run()
+        assert(w.seen(sword.raw.parts[1]))
     end},
     {"a dropped weapon loses its mark and is forgotten", function(t)
         local w, h = archer(t)
@@ -265,10 +265,10 @@ local cases = {
         assert(w.clean(c) and not c.raw.props.bRenderCustomDepth, "the dropped bow keeps its mark")
         -- The outline of the item under the crosshair uses the same switch and must stay.
         c.raw.props.bRenderCustomDepth = true
-        w.view(h, false) w.run()
+        w.dress(h, "Hood") w.run()
         assert(c.raw.props.bRenderCustomDepth, "the outline of a foreign item is switched off")
     end},
-    {"a dropped weapon loses its mark also while an effect runs", function(t)
+    {"a weapon dropped during an effect loses its mark as well", function(t)
         local w, h = archer(t)
         w.effect(h)
         local bow = w.unequip(h, "WeaponActor")
@@ -276,57 +276,48 @@ local cases = {
         w.equip(h, "WeaponActor", "Sword", 1) w.run()
         assert(w.clean(bow.raw.parts[1]) and not bow.raw.parts[1].raw.props.bRenderCustomDepth)
     end},
-    {"new gauntlets are marked", function(t)
+    {"new gauntlets and a new cuirass are marked", function(t)
         local w, h = archer(t)
         w.kill(w.gloves)
         local new = w.dress(h, "Gauntlets") w.run()
         assert(w.seen(new.raw.parts[1]))
+        w.view(h, false) w.run()
+        local steel = w.dress(h, "Cuirass", h.raw.body) w.run()
+        assert(w.seen(steel.raw.parts[1]))
     end},
-    {"a torch alone follows the view", function(t)
+    {"a torch alone is marked, the view walks nothing", function(t)
         local w = world(t)
         local h = w.pawn("Hero", true)
         w.possess(h)
         local torch = w.equip(h, "TorchActor", "Torch", 1) w.run()
         assert(w.seen(torch.raw.parts[1]), "no mark on the torch")
-        w.view(h, false) w.run()
-        assert(w.clean(torch.raw.parts[1]), "the torch keeps its mark in the third person")
+        w.walks = 0
+        w.view(h, false) w.run() w.view(h, true) w.run()
+        assert(w.seen(torch.raw.parts[1]) and w.walks == 0, "walks " .. w.walks)
     end},
     {"a guard with the same bow is never touched", function(t)
         local w = archer(t)
         local guard = w.pawn("Guard", false)
         w.walks = 0
         local bow = w.equip(guard, "WeaponActor", "GuardBow", 1)
-        w.equip(guard, "TorchActor", "GuardTorch", 1) w.dress(guard, "GuardGloves") w.draw(guard) w.run()
-        assert(w.clean(bow.raw.parts[1]) and w.walks == 0, "work for a stranger: " .. w.walks)
+        w.equip(guard, "TorchActor", "GuardTorch", 1) w.dress(guard, "GuardGloves") w.draw(guard) w.view(guard, false)
+        assert(#w.frames == 0, "a pass is waiting for a stranger")
+        w.run() w.module(guard)
+        assert(w.clean(bow.raw.parts[1]) and w.clean(guard.raw.body) and w.walks == 0, "work for a stranger: " .. w.walks)
     end},
-    {"an effect under the mark: marked during and after it, off behind the hero", function(t)
-        for _, order in ipairs({"after", "before"}) do
+    {"an effect keeps the marks from its start to after its end, in both views", function(t)
+        for _, order in ipairs({"after", "before"}) do for _, first in ipairs({true, false}) do
             local w, h = archer(t)
-            w.effect(h, order) every(gear(w), w.seen, "no mark in the effect, " .. order)
-            w.finish(h) every(gear(w), w.seen, "no mark after the effect, " .. order)
-            w.view(h, false) w.run()
-            every(gear(w), function(c) return w.clean(c) and not c.raw.props.bRenderCustomDepth end, "custom depth stays on, " .. order)
-        end
+            w.view(h, first) w.run()
+            w.effect(h, order) every(whole(w, h), w.seen, "no mark in the effect, " .. order)
+            w.finish(h) every(whole(w, h), w.seen, "no mark after the effect, " .. order)
+        end end
     end},
-    {"an effect that began behind the hero does not take the marks with it", function(t)
+    {"an effect that knew custom depth as off does not take the marks with it", function(t)
         local w, h = archer(t)
-        w.view(h, false) w.run()
-        for _, c in ipairs(gear(w)) do h.raw.props.kept[c.raw.name] = false end
-        w.effect(h) w.view(h, true) w.run() w.finish(h)
-        every(gear(w), w.seen, "the end of the effect took the mark")
-    end},
-    {"the view changes during an effect: the effect keeps custom depth, its end returns it", function(t)
-        local w, h = archer(t)
-        w.effect(h) w.view(h, false) w.run()
-        every(gear(w), function(c) return w.clean(c) and c.raw.props.bRenderCustomDepth end, "taken from the effect")
-        w.finish(h)
-        every(gear(w), function(c) return not c.raw.props.bRenderCustomDepth end, "left on after the effect")
-    end},
-    {"a later effect behind the hero brings back a kept value, it is switched off again", function(t)
-        local w, h = archer(t)
-        w.effect(h) w.finish(h) w.view(h, false) w.run()
+        for _, c in ipairs(whole(w, h)) do h.raw.props.kept[c.raw.name] = false end
         w.effect(h) w.finish(h)
-        every(gear(w), function(c) return not c.raw.props.bRenderCustomDepth end, "left on")
+        every(whole(w, h), w.seen, "the end of the effect took the mark")
     end},
     {"values of the game itself come back", function(t)
         local w = world(t)
@@ -337,7 +328,8 @@ local cases = {
         p.CustomDepthStencilValue, p.bRenderCustomDepth = 7, true
         w.run()
         assert(w.seen(staff.raw.parts[1]))
-        w.view(h, false) w.run()
+        w.unequip(h, "WeaponActor") staff.raw.holder = nil
+        w.dress(h, "Hood") w.run()
         assert(p.CustomDepthStencilValue == 7 and p.bRenderCustomDepth, "not the values of the game")
     end},
     {"without the plugin nothing is hooked, walked or written", function(t)
@@ -346,7 +338,7 @@ local cases = {
             w.effect(h) w.view(h, false) w.run() w.view(h, true) w.run() w.finish(h) w.possess(h)
             local n = 0 for _ in pairs(w.hooks) do n = n + 1 end
             assert(n == 1 and w.walks == 0 and w.looked == 0, plugin .. ": hooks " .. n .. " walks " .. w.walks)
-            every(gear(w), w.clean, "marked without the plugin")
+            every(whole(w, h), w.clean, "marked without the plugin")
         end
     end},
     {"a loaded game brings a new hero, the old one is forgotten", function(t)
@@ -356,13 +348,13 @@ local cases = {
         local h = w.pawn("Hero2", true)
         local bow = w.equip(h, "WeaponActor", "Bow2", 1)
         w.possess(h)
-        assert(w.seen(h.raw.hands) and w.seen(bow.raw.parts[1]))
+        assert(w.seen(h.raw.hands) and w.seen(h.raw.body) and w.seen(bow.raw.parts[1]))
         w.looked = 0 w.module(h)
         assert(w.looked == 0, "still asks for " .. w.looked .. " dead models")
     end},
     {"the hero dies between the event and the next frame, the next hero works", function(t)
         local w, old = archer(t)
-        w.view(old, false)
+        w.dress(old, "Hood")
         for _, a in ipairs(old.raw.children) do w.kill(a) end
         w.kill(old) w.run()
         local h = w.pawn("Hero2", true)
@@ -373,11 +365,11 @@ local cases = {
         local w, h = archer(t)
         local real = h.raw.methods.GetAllVisibleMeshComponents
         h.raw.methods.GetAllVisibleMeshComponents = function() error("game says no") end
-        w.view(h, false) w.run()
+        local hood = w.dress(h, "Hood") w.run()
         assert(w.errors(), "the error is not in the log")
-        w.log = {} h.raw.methods.GetAllVisibleMeshComponents = real
-        w.view(h, true) w.view(h, false) w.run()
-        every(gear(w), w.clean, "still marked")
+        h.raw.methods.GetAllVisibleMeshComponents = real
+        w.dress(h, "Cape") w.run()
+        assert(w.seen(hood.raw.parts[1]), "no mark after the error")
         w.expected = true
     end},
     {"the mark is the one the plugin looks for", function(t)
@@ -410,23 +402,22 @@ end
 
 if mutants then
     local broken = {
-        {"hidden parts are left out", "collect(pawn, true, true)", "collect(pawn, true)"},
-        {"the whole hero is marked", "collect(pawn, true, true)", "collect(pawn, false, true)"},
+        {"hidden parts are left out", "collect(pawn, false, true)", "collect(pawn, false)"},
+        {"only the first person is marked", "collect(pawn, false, true)", "collect(pawn, true, true)"},
         {"custom depth is not switched on", "c:SetRenderCustomDepth(true)", ""},
         {"custom depth is not switched off", "c:SetRenderCustomDepth(false)", ""},
         {"the old value is lost", "before.stencil = c.CustomDepthStencilValue\n", "\n"},
         {"every switched-on model counts as ours", "before.ours = true\n", "\n        end\n        before.ours = true\n        do\n"},
-        {"the effect is robbed of custom depth", "not (mine and effect)", "true"},
-        {"a dropped item waits for the effect", "not (mine and effect)", "not effect"},
-        {"a worn item is forgotten after its release", "if not mine then known[key] = nil end", "known[key] = nil"},
-        {"a dropped item is never forgotten", "if not mine then known[key] = nil end", ""},
-        {"dead models are never forgotten", "                known[key] = nil\n            end", "            end"},
+        {"a dropped item keeps its stencil value", "if c.CustomDepthStencilValue == MARK then c:SetCustomDepthStencilValue(before.stencil) end", ""},
+        {"nothing is released", "if live(c) then release(c, before) end", ""},
+        {"a released model is never forgotten", "            known[key] = nil\n", ""},
         {"no event for the gear", "timed(gear, ...)", ""},
-        {"no event for the torch", 'OnTorchVisibilityChanged", function(...) timed(dressed, ...) end', 'OnTorchVisibilityChanged", function() end'},
-        {"no event for clothes", 'OnBodyPartPropertiesChanged", function(...) timed(dressed, ...) end', 'OnBodyPartPropertiesChanged", function() end'},
-        {"every sheathing walks the models", "if live(item) and (item.CustomDepthStencilValue == MARK) == wanted then return end", ""},
-        {"a new item is taken for a marked one", "(item.CustomDepthStencilValue == MARK) == wanted", "wanted"},
-        {"strangers are walked", "if not live(pawn) or not pawn:IsPlayerControlled() then return end\n    -- Drawing", "if not live(pawn) then return end\n    -- Drawing"},
+        {"no event for the torch", "timed(function() item(context:get(), torch:get()) end)", ""},
+        {"no event for clothes", "timed(dressed, ...)", ""},
+        {"every sheathing walks the models", "if not live(c) or c.CustomDepthStencilValue ~= MARK then queue(pawn) end", "queue(pawn)"},
+        {"a new item is taken for a marked one", "if not live(c) or c.CustomDepthStencilValue ~= MARK then queue(pawn) end", "if not live(c) then queue(pawn) end"},
+        {"an event of a stranger starts a pass", "not live(actor) or not pawn:IsPlayerControlled() then", "not live(actor) then"},
+        {"clothes of a stranger start a pass", "if live(pawn) and pawn:IsPlayerControlled() then queue(pawn) end", "if live(pawn) then queue(pawn) end"},
         {"one pass for every item", "if waiting then return end", ""},
         {"the queue stays blocked", "        waiting = false\n", ""},
         {"works without the plugin", "return works ~= nil and works(true) == true", "return true"},
@@ -445,12 +436,16 @@ if mutants then
         elseif case then print(("caught   %s (case %d)"):format(m[1], case))
         else print("SURVIVED " .. m[1]) failed = failed + 1 end
     end
-    local plain = "if everything then collect(pairing.TorchActor) end"
-    assert(finder:find(plain, 1, true))
     local whole = finder
-    finder = finder:gsub("if everything then collect%(pairing%.TorchActor%) end", "")
-    print(check(source) and "caught   the finder leaves the torch out" or "SURVIVED the finder leaves the torch out")
-    if not check(source) then failed = failed + 1 end
+    for _, m in ipairs({{"the finder leaves the torch out", "if everything then collect(pairing.TorchActor) end", ""},
+                        {"the finder leaves the clothes of the other view out", "if firstOnly or everything then", "if firstOnly then"}}) do
+        local a, b = whole:find(m[2], 1, true)
+        assert(a, m[1])
+        finder = whole:sub(1, a - 1) .. m[3] .. whole:sub(b + 1)
+        local case = check(source)
+        print(case and ("caught   %s (case %d)"):format(m[1], case) or "SURVIVED " .. m[1])
+        if not case then failed = failed + 1 end
+    end
     finder = whole
 end
 print(failed == 0 and "OK" or "FAILED " .. failed)

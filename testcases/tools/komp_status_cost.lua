@@ -217,7 +217,7 @@ local function world(file)
     local env=setmetatable({
         require=function(n)
             -- Only files since 0.5.0 ask for the marks of the reflections, see komp_ssr_marks.lua.
-            if n=="KrinikFirstPersonMarks" then w.marks=0 return function(p)
+            if n=="KrinikHeroMarks" then w.marks=0 return function(p)
                 assert(p:IsPlayerControlled(),"marks for a stranger") w.marks=w.marks+1 end end
             assert(n=="KrinikOblivionChameleon",n) return function(p,s)
             local line=p.__raw.name..":"..s
