@@ -23,7 +23,8 @@ namespace {
 using Clock = std::chrono::steady_clock;
 const MsprSdkApi* sdk;
 MsprMod* owner;
-combat::Numbers stock;
+combat::Numbers stock;           // the game's row before the module widens the reach
+const float* live[12]{};         // the same settings as they are now: the formula reads them on every call
 combat::Ambient ambient;
 std::atomic<bool> ready{false};
 
@@ -89,7 +90,6 @@ void detectionFirst(void*, MsprRuleCall* c) { level0 = as<MsprRuleDetection>(c).
 void detectionLast(void*, MsprRuleCall* c) {
     auto& d = as<MsprRuleDetection>(c);
     const int ours = d.level;
-    if (off()) d.level = level0;
     if (!ready.load(std::memory_order_acquire)) return;
     const auto is = [&](uint32_t f) { return int((d.detectFlags & f) != 0); };
     const combat::Pair pair{d.distance, d.observerSneak, d.targetSneak, d.lightValue, d.chameleon, d.blindness, d.boots,
@@ -99,17 +99,29 @@ void detectionLast(void*, MsprRuleCall* c) {
     static unsigned calls{}, wrong{};
     static uint32_t flags{~0u};
     static Clock::time_point said{};
-    const int mirror = combat::detectionLevel(stock, ambient, pair);
+    combat::Numbers now;
+    for (int i = 0; i < 12; ++i) reinterpret_cast<float*>(&now)[i] = *live[i];
+    const int mirror = combat::detectionLevel(now, ambient, pair);
+    const int plain = combat::noticed(stock, ambient, pair, is(MSPR_DETECT_FRESH));   // the game without the module
+    if (off()) d.level = plain;
     ++calls;
     if (mirror != level0 && ++wrong <= 30)
         sdk->logf(owner, "MIRROR WRONG game %d ours %d flags %05X distance %.2f way %.5f light %d boots %d", level0, mirror,
             d.detectFlags, d.distance, d.way, d.lightValue, d.boots);
+    if (!(c->who & MSPR_RULE_WHO_TARGET)) {   // pairs without the hero: counted, not written down one by one
+        static unsigned others{}, moved{};
+        ++others;
+        if (ours != plain) ++moved;
+        if (others % 2000 == 0)
+            sdk->logf(owner, "OTHERS %u pairs, %u with another level than the game has, mirror wrong %u", others, moved, wrong);
+        return;
+    }
     if (d.detectFlags == flags && Clock::now() - said < std::chrono::seconds(1)) return;
     flags = d.detectFlags;
     said = Clock::now();
     sdk->logf(owner, "PAIR %08X flags %05X distance %.0f light %d boots %d sight %u chameleon %d Sneak %d against %d "
         "parts sound %.1f light %.1f skill %.1f game %d ours %d (calls %u, mirror wrong %u)", d.observerFormId, d.detectFlags, d.distance,
-        d.lightValue, d.boots, d.visibility, d.chameleon, d.targetSneak, d.observerSneak, d.sound, d.light, d.skill, level0, ours,
+        d.lightValue, d.boots, d.visibility, d.chameleon, d.targetSneak, d.observerSneak, d.sound, d.light, d.skill, plain, ours,
         calls, wrong);
 }
 
@@ -125,10 +137,15 @@ void world(void*, const MsprEvent* event) {   // the Unreal thread
     auto* ue = sdk->ue;
     if (ue->findClass("/Script/UE5AltarPairing.VOblivionInitialSettings", &cls) != MSPR_OK || !cls) return;
     auto* settings = ue->defaultObjectOf(cls);
+    int row = 0;
     const auto read = [&](const char* name) {
         MsprFProperty* p{};
         float v = NAN;
+        MsprPropertyInfo info{};
+        info.size = sizeof info;
         if (ue->findProperty(reinterpret_cast<MsprUStruct*>(cls), name, &p) == MSPR_OK && p) ue->readProperty(settings, p, 0, &v, 4);
+        if (row < 12 && p && ue->propertyInfo(p, &info) == MSPR_OK)
+            live[row++] = reinterpret_cast<const float*>(reinterpret_cast<const char*>(settings) + info.offset);
         sdk->logf(owner, "SETTING %s %.4f", name, v);
         return v;
     };
@@ -138,11 +155,12 @@ void world(void*, const MsprEvent* event) {   // the Unreal thread
     ambient = {{read("DefaultNonSneakingSoundMult"), read("NoviceSneakSoundsMult"), read("ApprenticeSneakSoundsMult"),
         read("JourneymanSneakSoundsMult"), read("ExpertSneakSoundsMult"), read("MasterSneakSoundsMult")},
         read("DetectionSneakLightMod"), read("SneakSwimmingLightMult")};
+    if (row != 12) { sdk->logf(owner, "settings not found, no mirror"); return; }
     read("SneakNoticedMin"); read("SneakLostMin"); read("SneakUnseenMin"); read("SneakSeenMin"); read("MinimalDetectionValue");
     hook(MSPR_RULE_DAMAGE, MSPR_RULE_BEFORE | MSPR_RULE_PLAYER_ACTOR, damageLast);
     hook(MSPR_RULE_SNEAK_ATTACK, MSPR_RULE_BEFORE | MSPR_RULE_PLAYER_ACTOR, sneakLast);
     hook(MSPR_RULE_EFFECT, MSPR_RULE_BEFORE | MSPR_RULE_PLAYER_ACTOR, effectLast);
-    hook(MSPR_RULE_DETECTION, MSPR_RULE_BEFORE | MSPR_RULE_PLAYER_TARGET, detectionLast);
+    hook(MSPR_RULE_DETECTION, MSPR_RULE_BEFORE, detectionLast);
     hook(MSPR_RULE_HIT, MSPR_RULE_AFTER | MSPR_RULE_PLAYER_ACTOR, hitDone);
     hook(MSPR_RULE_EFFECT_HEALTH_DAMAGE, MSPR_RULE_AFTER | MSPR_RULE_PLAYER_ACTOR, effectTook);
     ready.store(true, std::memory_order_release);
@@ -158,7 +176,7 @@ MSPR_MOD_EXPORT int MsprSdkModInit(const MsprSdkApi* api, MsprMod* self) {
     hook(MSPR_RULE_DAMAGE, MSPR_RULE_BEFORE | MSPR_RULE_PLAYER_ACTOR, damageFirst);
     hook(MSPR_RULE_SNEAK_ATTACK, MSPR_RULE_BEFORE | MSPR_RULE_PLAYER_ACTOR, sneakFirst);
     hook(MSPR_RULE_EFFECT, MSPR_RULE_BEFORE | MSPR_RULE_PLAYER_ACTOR, effectFirst);
-    hook(MSPR_RULE_DETECTION, MSPR_RULE_BEFORE | MSPR_RULE_PLAYER_TARGET, detectionFirst);
+    hook(MSPR_RULE_DETECTION, MSPR_RULE_BEFORE, detectionFirst);
     api->logf(self, "CombatProbe is watching");
     return 0;
 }

@@ -17,7 +17,9 @@ One Mainspring DLL, `MSPR/mods/KrinikOblivionCombat.dll`, source `github/mods/Kr
 | `DAMAGE`, player's arrow with `MSPR_HIT_HEAD` | × 2, red crosshair for 250 ms |
 | `SNEAK_ATTACK`, player's bow, multiplier ≤ 1 | the game's own `fPerkSneakAttackMarksman<Rank>Mult` |
 | `EFFECT`, player's fire, frost, shock, damage or absorb health | × 1 to 3 when the target does not see the sneaking hero |
-| `DETECTION`, the player is the target | the game's formula with the numbers of the hero's posture |
+| `DETECTION`, every pair | the game's formula, for the hero with the numbers of his posture, for all others with the game's own |
+
+The game asks its formula only about targets within its reach (1500, outside × 2). The module writes the longest reach of the table (2000, outside × 2.5) into `SneakMaxDistance` and `SneakExteriorDistanceMult` once, after the first load, and holds every pair to its own reach in the handler. Nothing else global is written.
 
 `rules.hpp` holds the arithmetic without the game, `combat.cpp` the points, the settings and the two things on the screen. The screen work runs on the Unreal thread, everything else on the TES thread without UObjects.
 
