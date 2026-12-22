@@ -1,5 +1,36 @@
 # KUMM — Project History (the chronicle)
 
+## 23 December 2026 · closed lines of STATUS.md, moved by the seat souls at its closing
+
+2. **Done: Nikolai talked to Ilav,** run ilav3, exit 0, the original archive and 681 of 681 files are back. [OWNER] 23 December 00:28 «да, сейчас хорошо я фразами, не образаются на концах», 00:31 about the voice of the neural network «голос годится за неимением другого». Tools of the look: `.work/lip_len`.
+
+- [x] **Answered on 22 December between 23:40 and 23:42 Minsk.** «1 - убрать»: the README of 0.4.2 no longer promises that the slider changes damage at most twofold, public main 2a9060d, both languages. · 0.4.3 belongs to the Russian version, above. · «Износ камней душ. Как ты советуешь, да. Звезда вечная. На алтаре изнашивается.», «Любой заряд взятый из камня его изнашивает», [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md). · «Скрытность в нашем боевом моде. Пока оставляем цифры как есть.», plan of the combat branch.
+
+- [x] **`main` is the trunk, version branches grow from it.** [OWNER] 22:04 «у нас должен быть MAIN», the rule stands in the [constitution](TEAM_CONSTITUTION.md), section 5. The private repository got its `main` at the released 0.4.2 and shows it by default. `0.5.0` took `main` in both repositories, ebe01fb and 9fb03eb, so HideUI, SlowMotion, the final graphics sliders and the steps of pack042 are in it now. The 49 cases that need built packs were skipped, the first build of 0.5.0 has to run them. The old branch `master` of the private repository lies completely inside `main`.
+
+- [x] **README line «Difficulty Slider Fixed»**, corrected on 22 December, public main 2a9060d. The mod itself leaves with 0.5.0, [bug 191](bugs/191_komp_damage_scale.md).
+
+- [ ] Kept from the [seat voices](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seat-voices-moved-by-the-seat-ru_texts): the five archives of GarikGrea lie in `.work/voice_lipsync/files`, keep that folder and `.work/ft_voices`. Nikolai accepted the lips on 22 December at 23:59, «Да, работает отлично.», passed on by the coordinator 883953, so the whole voice pack belongs to 0.4.3, [epic 175](../OblivionRemastered/plans/175_EPIC_komp043.md), row C.
+
+KNOWLEDGE (coordinator 883953): the two lengths of an `.ofp` entry and the lines made by the neural network in the [voice notes](ideas/oblivion/russian-voice-coverage.md) · cause of the early mouth in [bug 274](bugs/274_komp_voice_demo_crashes.md), EXP-0750 · the priority of 0.4.3 in [MASTER_PLAN.md](MASTER_PLAN.md) · any charge wears a gem in plan 101.
+
+KNOWLEDGE (coordinator aadd64): the far trace of the water, both color inputs, Nanite colors in two calls in the [engine notebook](../OblivionRemastered/researches/132_instances.md#22-december--passes-around-the-water-trace) · the owner's goal and rule for the reflections in [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · trunk and version branches in the constitution, section 5 · EXP-0742, EXP-0745, EXP-0746.
+
+## 23 December 2026 · handover of the seat ru_texts, moved by the seat souls
+
+**Handover of the seat ru_texts, session 5f8c55, 00:07**
+
+[OWNER] 23 December 2026 00:02 Minsk · «Закрывай чат, продолжим завтра.» The work is free: the Russian version 0.4.3 without the lips. No game was started, the installation, the saves and the lock were not touched.
+
+- [ ] **Lost texts, [bug 275](bugs/275_komp_lost_texts.md), first step done without the game.** Branch `0.4.3-ru-texts` of the private pack, c19ac97, pushed: `tools/pack043/texts.py` gives 148 texts back in the Russian edition and 172 in the English one. 10 of 10 tests. It is found by one rule over the whole load order: names of places and ore, the four skills, cloaks, messages of the shrines.
+- [ ] **Nikolai was told in the farewell of this chat, no word from him yet:** the ENGLISH Full has 35 places without a text, among them five journal entries of the Thieves Guild quest Misdirection, because our Bashed Patch was built with the Russian plugins. The repair is in the same step and can be left out with `repair=("ru",)`.
+- [x] **The 18 new Russian strings** are written into the tables, `tools/pack043/strings.py`, 23 December 02:24, [bug 275](bugs/275_komp_lost_texts.md). They and the plugins stand in the first candidate of 0.4.3, 0472f44799bf, [report](testcases/reports/2026-12-23_komp043_build.md).
+- [ ] **Then the game, one lock for both:** the guard and the cutlass of [bug 273](bugs/273_komp_ru_alt_voice.md) with `.work/voice_lipsync/trial2`, 9af80b47e123: `komp_switch.ps1` with `-Expect 7c3aec8f4fc7`, `voices.py go after2 jailor,maiq`, the cutlass 000055AB, 0.4.2 back and compared. `voices.py` was changed by the coordinator on 22 December 23:46 and has not run since. After it the five cases of bug 275 on a trial pack with this step, pattern `.work/voice_lipsync/trial_pack.py`. The engine rule about the small table is the first thing to look at. The lips are accepted, so the game is free. The seat coordinator is free too, take the turn with the lock.
+- [ ] Both commits of bug 273 are already in the branch (4503e13, 6ccf70e), they still wait for that run. The public branch `0.4.3-ru-texts` exists only on this disk and is empty.
+- Keep `.work/ft_ru_texts`, its `_work` is deleted.
+
+KNOWLEDGE: how the game finds a text on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «Where a text comes from» · the step and its reader on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · EXP-0751.
+
 ## 23 December 2026 · handover of the seat voices, moved by the seat ru_texts
 
 - [x] **The repair of the English voices is heard in the game,** M'aiq answered in Russian at 23:27, the recording fits the Russian file. The guard stayed silent, so he is not heard with the repair.

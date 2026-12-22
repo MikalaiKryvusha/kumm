@@ -49,6 +49,24 @@
 | D4 | Remove the plugin, load the save | The game loads, the gem is an ordinary common soul, the altar works | |
 | D5 | Time of one capture with 50 gems in the inventory | Well under 1 ms, measured by the plugin's own log line | |
 
+## E · wear, module 0.3.0, `feature/soul-wear`
+
+Basis: [OWNER] 22 December 2026 23:15 to 23:41 Minsk, [plan 101](../../OblivionRemastered/plans/101_smart_soul_gems.md). Green on the stand without the game on 23 December 02:52. Nothing has run in the game.
+
+| # | Case | Expected | Status |
+|---|---|---|---|
+| E1 smoke | A gem of 450/1600, a sword that lacks 329 | The sword is full, the gem stays with 121/1271, log line «worn» | |
+| E2 smoke | The recharge window, the inventory row, its details, the altar row | «121/1271» in place of the word. No empty line, no raw key | |
+| E3 | The same gem, a sword that lacks more than 121 | The gem reads 0/1150 and stays | |
+| E4 | A soul into the gem of E3 | It stops at 1150, the rest goes on | |
+| E5 boundary | A full petty gem 150/150 used up whole | The gem is gone, its quick key too | |
+| E6 | Enchant with a gem of 950/1600 | The weapon gets 950, the gem reads 0/650 | |
+| E7 | Azura's Star at 1600, a sword that lacks 329 | 1271/1600, never gone | |
+| E8 | A sold full gem 000382DF, a sword that lacks 100. Then the same until it is empty | 1500/1500. Drained, an empty gem of the same size lies in the inventory with the wear | |
+| E9 | Save, quit, load with the gems of E3 and E8 | The same numbers | |
+
+Not covered by the stand: pouring into worn gems beside random others (one case only), the six broken versions of `komp-souls/wear_mutants.py`, which has not run.
+
 ## Dimensions left out
 
 A gamepad. Followers who trap souls. Saves of the Fixed edition, the plugin belongs to Full. English and Russian differ only in the stock texts, one language is enough for everything except A1.

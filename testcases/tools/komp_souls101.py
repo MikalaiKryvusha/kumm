@@ -4,7 +4,8 @@ The pinned executable lies at its preferred address in this process and in Unico
 copy, then its own machine code runs in Unicorn beside the game's. The game's list functions, settings and call sites
 are real. Mocks: allocator, memset, locks, dynamic_cast, the message and the container of the owner's base form.
 Oracle for the choice of gems: pour() below, written from the rules of plan 101. On 22 December it gave the same gems
-as soul.lua, the older rules model, in every inventory.
+as soul.lua, the older rules model, in every inventory. Since 0.3.0 also the wear: use() below holds the owner's rules of
+22 December 23:15, the blocks of the recharge window and of the altar run with it, the texts of the four menus too.
 
 Usage: PYTHONPATH=.work/poison255/python python komp_souls101.py <folder with the plugin and fixture.dll> [cases]
 """
@@ -21,7 +22,8 @@ import time as clock
 import pefile
 from unicorn import Uc, UcError, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_64
 from unicorn.x86_const import (UC_X86_REG_GS_BASE, UC_X86_REG_RAX as AX, UC_X86_REG_RCX as CX, UC_X86_REG_RDI as DI,
-                               UC_X86_REG_RDX as DX, UC_X86_REG_RIP, UC_X86_REG_RSP as SP, UC_X86_REG_R8 as R8, UC_X86_REG_R9 as R9, UC_X86_REG_XMM1 as XMM1)
+                               UC_X86_REG_RDX as DX, UC_X86_REG_RIP, UC_X86_REG_RSP as SP, UC_X86_REG_R8 as R8, UC_X86_REG_R9 as R9, UC_X86_REG_XMM1 as XMM1, UC_X86_REG_XMM0 as XMM0,
+                               UC_X86_REG_R12 as R12, UC_X86_REG_R13 as R13, UC_X86_REG_RBX as BX, UC_X86_REG_RSI as SI)
 
 NAME = "KrinikOblivionSmartSoulGems"
 work = Path(sys.argv[1]).resolve()
@@ -31,22 +33,26 @@ pe = pefile.PE(str(exe), fast_load=True)
 BASE, SIZE = pe.OPTIONAL_HEADER.ImageBase, pe.OPTIONAL_HEADER.SizeOfImage
 CODE = [(0x6579000, 0x6581000), (0x6614000, 0x6623000), (0x6640000, 0x664a000), (0x675d000, 0x675e000),
         (0x6770000, 0x6771000), (0x67b4000, 0x67b5000), (0x67fc000, 0x67ff000), (0x6930000, 0x6931000),
-        (0x69ab000, 0x69ac000), (0x6841000, 0x6842000), (0x683e000, 0x683f000)]
+        (0x69ab000, 0x69ac000), (0x6841000, 0x6842000), (0x683e000, 0x683f000),
+        (0x663d000, 0x663f000), (0x67a6000, 0x67a7000), (0x677a000, 0x677b000)]
 DATA = [(0x861f000, 0x8620000), (0x8648000, 0x864a000), (0x870f000, 0x8711000)]
-WRITABLE = [(0x8fac000, 0x8fae000), (0x8fb8000, 0x8fb9000), (0x941e000, 0x9420000), (0x947f000, 0x9480000),
+WRITABLE = [(0x8fab000, 0x8fae000), (0x8fb8000, 0x8fb9000), (0x941e000, 0x9420000), (0x947f000, 0x9480000),
             (0x94e3000, 0x94e4000)]
 SETTINGS = (0x8fb8490, 0x8fb84b0, 0x8fb84d0, 0x8fb84f0, 0x8fb8510)
 ALLOC, CAST, MEMSET, FREE = 0x4702cb0, 0x6bfc4d6, 0x4597b10, 0xd989c0
 LOCK, UNLOCK, SHOW, IN_BASE, BASE_COUNT = 0x4ed3c50, 0x4ed3fd0, 0x656c7f0, 0x67de410, 0x67de3a0
-CONTAINER = 0x6580a20
-MOCKS = (ALLOC, CAST, MEMSET, FREE, LOCK, UNLOCK, SHOW, IN_BASE, BASE_COUNT, CONTAINER)
+CONTAINER, BAG, FORGET = 0x6580a20, 0x6617250, 0x6724b90
+MOCKS = (ALLOC, CAST, MEMSET, FREE, LOCK, UNLOCK, SHOW, IN_BASE, BASE_COUNT, CONTAINER, BAG, FORGET)
+HASH, ADD, REMOVE = 0x120, 0x130, 0x140  # beside STOP: the hash of the form table, the player's own add and remove
 TIB, HEAP, STACK, STOP = 0x10000, 0x1000000, 0x800000, 0x700000
 # What a soul of size 1 to 5 gives. The game's numbers, and others to prove that the plugin reads the settings.
 CHARGE, OTHER, STEP = (0, 150, 300, 800, 1200, 1600), (0, 100, 250, 600, 900, 2000), 50
 EMPTY = {0x23d67: 1, 0x23d69: 2, 0x15b8b: 3, 0x15b8c: 4, 0x15b8e: 5, 0x192: 5, 0x193: 5}
 # The gems that are born with a soul: form -> (soul, capacity).
 BORN = dict(zip(range(0x382d1, 0x382e0), [(soul, size) for size in range(1, 6) for soul in range(1, size + 1)]))
+BORN[0x382e0] = (5, 5)  # the black gem that is sold full
 GEMS = EMPTY | {form: size for form, (_, size) in BORN.items()}
+BLACK, WEAR = (0x192, 0x382e0), 4096
 
 k = ct.WinDLL("kernel32", use_last_error=True)
 k.VirtualAlloc.restype, k.VirtualAlloc.argtypes = ct.c_void_p, [ct.c_void_p, ct.c_size_t, ct.c_uint, ct.c_uint]
@@ -81,19 +87,34 @@ def pour(gems, size, person, scale):
         form, charge = gem
         room = scale[GEMS[form]] - charge
         # Partly filled first, black gems last, an empty gem that holds the whole soul before a smaller one, least room.
-        return charge == 0, form == 0x192, charge == 0 and room < soul, room
+        return charge == 0, form in BLACK, charge == 0 and room < soul, room
 
-    for gem in sorted((g for g in gems if not person or g[0] == 0x192), key=rank):
+    for gem in sorted((g for g in gems if not person or g[0] in BLACK), key=rank):
         taken = min(rest, scale[GEMS[gem[0]]] - gem[1])
         gem[1] += taken
         rest -= taken
     return rest
 
 
+def use(gem, wanted, scale):
+    """The owner's rules. gem: (form, charge, wear). Returns (what is taken, the gem afterwards or None)."""
+    form, charge, wear = gem
+    taken = min(wanted, charge)
+    if form == 0x193:  # Azura's Star never wears
+        return taken, (form, charge - taken, 0)
+    if wear + taken >= scale[GEMS[form]]:
+        return taken, None
+    if charge == taken and form in BORN:
+        form = 0x192 if form in BLACK else next(f for f, size in EMPTY.items() if size == GEMS[form])
+    return taken, (form, charge - taken, wear + taken)
+
+
 # --- Installation -----------------------------------------------------------------------------------------------------
-calls = [0x69ab633, 0x675d9ee, 0x675d9f5, 0x67702b0, 0x67702b7, 0x67b40f6, 0x67b40fd, 0x67b41b1, 0x67b41b8]
+calls = [0x69ab633, 0x675d9ee, 0x675d9f5, 0x67702b0, 0x67702b7, 0x67b40f6, 0x67b40fd, 0x67b41b1, 0x67b41b8,
+         0x675da2a, 0x67702ec, 0x675da35, 0x675da3c, 0x67702fe, 0x6770305, 0x67b418a, 0x67b4191, 0x677a5d5, 0x67b49ac]
+blocks = [(0x67b4b5e, 0x67b4bd3), (0x67a6c71, 0x67a6cd8), (0x677a5bc, 0x677a5ce)]
 refused = 0
-for spot in [0x66401d0, 0x6640271, *calls, *(c + 1 for c in calls), *(c + 4 for c in calls)]:
+for spot in [0x66401d0, 0x6640271, *calls, *(c + 1 for c in calls), *(c + 4 for c in calls), *(a for a, _ in blocks), *(b - 1 for _, b in blocks)]:
     fresh()
     broken = ct.c_ubyte.from_address(BASE + spot)
     broken.value ^= 0xff
@@ -103,7 +124,7 @@ fresh()
 STOCK = {a: pe.get_data(a, b - a) for a, b in CODE}
 assert fixture.testCopy(BASE)
 touched = changed()
-allowed = set(range(0x66401d0, 0x6640272)) | {c + i for c in calls for i in range(1, 5)}
+allowed = set(range(0x66401d0, 0x6640272)) | {c + i for c in calls for i in range(1, 5)} | {a + i for a, b in blocks for i in range(min(b - a, 32))}
 assert touched and set(touched) <= allowed
 assert not fixture.testCopy(BASE) and changed() == touched, "second installation"
 MINE = {a: ct.string_at(BASE + a, b - a) for a, b in CODE}
@@ -163,6 +184,19 @@ class Game:
         owner = self.new(0x400)
         u.mem_write(owner, struct.pack("<Q", vtable))
         u.mem_write(BASE + 0x941f708, struct.pack("<Q", owner))  # the player
+        for slot, place in ((0x228, ADD), (0x230, REMOVE)):
+            u.mem_write(vtable + slot, struct.pack("<Q", STOP + place))
+        for place in (HASH, ADD, REMOVE):
+            u.mem_write(STOP + place, b"\xc3")
+        # The game's table of forms: its class, then the buckets at +10. An entry: next, number, form.
+        kind, buckets = self.new(0x20), self.new(8 * 37)
+        u.mem_write(kind + 8, struct.pack("<Q", STOP + HASH))
+        u.mem_write(BASE + 0x8fab540, struct.pack("<QQQ", kind, 37, buckets))
+        for number, form in self.forms.items():
+            entry = self.new(0x18)
+            u.mem_write(entry, struct.pack("<QIIQ", self.q(buckets + 8 * (number % 37)), number, 0, form))
+            u.mem_write(buckets + 8 * (number % 37), struct.pack("<Q", entry))
+        self.used = self.added = self.forgotten = 0
         self.inventory = self.new(0x18)
         u.mem_write(self.inventory, struct.pack("<QQ", self.new(0x10), owner))
         self.items = []
@@ -184,6 +218,19 @@ class Game:
         if x == STOP + 0x100:
             u.reg_write(AX, self.base)
             return
+        if x == STOP + HASH:
+            u.reg_write(AX, (u.reg_read(DX) & 0xffffffff) % 37)
+            return
+        if x == STOP + REMOVE:
+            self.used += 1
+            assert u.reg_read(R9) & 0xffffffff == 1 and self.q(u.reg_read(SP) + 0x50, "<B") == 1, "arguments of the removal"
+            self.remove(u.reg_read(DX), u.reg_read(R8))
+            return
+        if x == STOP + ADD:
+            self.added += 1
+            assert u.reg_read(R9) & 0xffffffff == 1 and not u.reg_read(R8), "arguments of the adding"
+            self.add(u.reg_read(DX))
+            return
         x -= BASE
         if x == ALLOC:
             u.reg_write(AX, self.new(u.reg_read(CX)))
@@ -201,12 +248,53 @@ class Game:
             u.reg_write(AX, 0)
         elif x == CONTAINER:
             u.reg_write(AX, self.container)
+        elif x == BAG:
+            u.reg_write(AX, self.inventory)
+        elif x == FORGET:
+            self.forgotten += 1
+
+    def every(self):
+        node = self.q(self.inventory)
+        while node:
+            if item := self.q(node):
+                yield item
+            node = self.q(node + 8)
+
+    def remove(self, form, entry):
+        """The player's own removal, one piece: out of the count of its data list, or the list goes."""
+        item = next(i for i in self.every() if self.q(i + 0x10) == form)
+        self.cpu.mem_write(item + 8, struct.pack("<i", self.q(item + 8, "<i") - 1))
+        if not entry:
+            return
+        node = self.q(entry + 8)
+        while node:
+            if self.q(node + 8, "<B") == 0x2a and self.q(node + 0x18, "<h") > 1:
+                self.cpu.mem_write(node + 0x18, struct.pack("<h", self.q(node + 0x18, "<h") - 1))
+                return
+            node = self.q(node + 0x10)
+        rest = [x for x in self.lists(item) if x != entry]
+        head = 0
+        for x in reversed(rest):
+            link = self.new(0x10)
+            self.cpu.mem_write(link, struct.pack("<QQ", x, head))
+            head = link
+        self.cpu.mem_write(item, struct.pack("<Q", head))
+
+    def add(self, form):
+        for item in self.every():
+            if self.q(item + 0x10) == form:
+                self.cpu.mem_write(item + 8, struct.pack("<i", self.q(item + 8, "<i") + 1))
+                return
+        item, link, head = self.new(0x18), self.new(0x10), self.q(self.inventory)
+        self.cpu.mem_write(item + 8, struct.pack("<iIQ", 1, 0, form))
+        self.cpu.mem_write(link, bytes(self.cpu.mem_read(head, 0x10)))
+        self.cpu.mem_write(head, struct.pack("<QQ", item, link))
 
     def run(self, start, stop=None, **registers):
         u, stack = self.cpu, STACK
         u.mem_write(stack, struct.pack("<Q", STOP))
         u.reg_write(SP, stack)
-        for register, value in dict(CX=CX, DX=DX, DI=DI).items():
+        for register, value in dict(CX=CX, DX=DX, DI=DI, BX=BX, SI=SI, R12=R12, R13=R13).items():
             u.reg_write(value, registers.get(register, 0))
         end = STOP if stop is None else BASE + stop
         try:
@@ -220,7 +308,7 @@ class Game:
     def q(self, at, form="<Q"):
         return struct.unpack(form, self.cpu.mem_read(at, struct.calcsize(form)))[0]
 
-    def data_list(self, charge, count, owned=False, size=None, time=None):
+    def data_list(self, charge, count, owned=False, size=None, time=None, wear=0):
         """A data list made by the game's own setters."""
         at = self.new(0x20)
         self.run(0x6614fc0, CX=at)
@@ -234,6 +322,8 @@ class Game:
             self.run(0x6621e80, CX=at, DX=size)
             if time is None and charge and charge != self.scale[size]:
                 time = charge
+        if wear:
+            time = wear * WEAR + charge
         if time is not None:
             self.set_time(at, time)
         return at
@@ -274,7 +364,7 @@ class Game:
         return out
 
     def gems(self):
-        """Every single gem as (form, charge), read without the plugin."""
+        """Every single gem as (form, charge), a worn one as (form, charge, wear), read without the plugin."""
         out, node = [], self.q(self.inventory)
         while node:
             if item := self.q(node):
@@ -284,6 +374,12 @@ class Game:
                     data = self.extras(entry)
                     count, size, time = data.get(0x2a, 1), data.get(0x2f, 0), data.get(0x2d)
                     assert count > 0 and 0 <= size <= 5
+                    if time is not None and time >= WEAR:
+                        wear, charge = divmod(int(time), WEAR)
+                        assert time == int(time) and (size_for(charge, self.scale) if charge else 0) == size and not (born and not size), (size, time)
+                        out += [(form, charge, wear)] * count
+                        plain -= count
+                        continue
                     if size and time is not None:
                         assert time == int(time) and size_for(int(time), self.scale) == size and time != self.scale[size], (size, time)
                     out += [(form, int(time) if size and time is not None else self.scale[size or born])] * count
@@ -426,6 +522,122 @@ assert g.trap(3) and g.gems() == [(0x15b8e, 1100)]
 bare = Game(STOCK)
 assert signed(bare.run(0x66401d0, CX=bare.item(0x15b8e, 1, [bare.data_list(1100, 1)]))) == 800
 print("removed plugin: 1100 reads as an ordinary soul of 800")
+
+# --- Wear: what is taken out of a gem ---------------------------------------------------------------------------------
+def spent(g, item, entry, lacks, altar):
+    """Runs the block of the recharge window or of the altar on one gem. Returns the charge the window keeps."""
+    # The menu holds a copy of the item: a list node of its own, the gem's real data, one piece.
+    copy, menu = g.new(0x18), g.new(0x140)
+    if entry:
+        link = g.new(0x10)
+        g.cpu.mem_write(link, struct.pack("<Q", entry))
+        g.cpu.mem_write(copy, struct.pack("<Q", link))
+    g.cpu.mem_write(copy + 8, struct.pack("<iIQ", 1, 0, g.q(item + 0x10)))
+    if altar:
+        g.cpu.mem_write(menu + 0x58, struct.pack("<Q", copy))
+        g.run(0x67a6c71, 0x67a6cd8, DI=menu)
+        return None
+    whole = max(signed(g.run(0x66401d0, CX=copy)), 0)
+    g.cpu.mem_write(menu + 0x88, struct.pack("<Q", copy))
+    g.cpu.mem_write(menu + 0x98, struct.pack("<i", whole))
+    # A weapon of 2000 with its charge in the own data list, read at the game's call site.
+    blade = g.new(0x100)
+    g.types[blade] = 0x8fe50c8
+    g.cpu.mem_write(blade + 0x10, struct.pack("<H", 2000))
+    weapon, data, link = g.new(0x18), g.new(0x20), g.new(0x10)
+    g.run(0x6614fc0, CX=data)
+    g.cpu.reg_write(XMM1, struct.unpack("<I", struct.pack("<f", 2000 - lacks))[0])
+    g.run(0x6620360, CX=data)
+    g.cpu.mem_write(link, struct.pack("<Q", data))
+    g.cpu.mem_write(weapon, struct.pack("<QiIQ", link, 1, 0, blade))
+    g.run(0x67b49ac, 0x67b49b1, CX=weapon)
+    assert struct.unpack("<f", struct.pack("<I", g.cpu.reg_read(XMM0) & 0xffffffff))[0] == 2000 - lacks, "the weapon's charge"
+    g.run(0x67b4b5e, 0x67b4bd3, R13=menu)
+    return g.q(menu + 0x98, "<i")
+
+
+ends, trials = Counter(), 0
+for scale in (CHARGE, OTHER):
+    for number in range(rounds * 2):
+        form = rng.choice(sorted(GEMS))
+        full, born = scale[GEMS[form]], scale[BORN.get(form, (0,))[0]]
+        wear = 0 if form == 0x193 or rng.random() < .3 else rng.randrange(1, full)
+        charge = full - wear if rng.random() < .3 else rng.randint(1, full - wear)  # to the brim, or less
+        if not wear and rng.random() < .3 and born:
+            charge = born
+        altar, lacks = rng.random() < .3, rng.choice((0, 1, charge, charge - 1, full - wear, 329, rng.randint(1, 1999)))
+        lacks = max(0, min(lacks, 1999))
+        count, owned = rng.randint(1, 3), rng.random() < .3
+        g = Game(MINE, scale)
+        plain = charge == born and not wear and not owned
+        entry = None if plain else g.data_list(0 if charge == born and not wear else charge, count, owned, wear=wear)
+        neighbour = g.item(0x23d67 if form != 0x23d67 else 0x23d69, 2)
+        item = g.item(form, count, [entry] if entry else ())
+        before = Counter(g.gems())
+        taken, after = use((form, charge, wear), WEAR if altar else lacks, scale)
+        kept = spent(g, item, entry, lacks, altar)
+        show = lambda gem: gem if gem[2] else gem[:2]
+        want = before - Counter([show((form, charge, wear))]) + Counter([show(after)] if after else [])
+        where = hex(form), charge, wear, "altar" if altar else lacks, count, owned
+        assert Counter(g.gems()) == want, (where, dict(Counter(g.gems())), dict(want))
+        if not altar:
+            assert kept == (after[1] if after else 0), (where, kept)
+        swapped = bool(after) and after[0] != form
+        assert (g.used, g.added, g.forgotten) == (int(not after or swapped), int(swapped), int(not after or swapped)), where
+        ends["gone" if not after else "swapped for an empty one" if swapped else "star" if form == 0x193 else "nothing taken" if not taken else "worn"] += 1
+        trials += 1
+assert min(ends[k] for k in ("gone", "swapped for an empty one", "star", "nothing taken", "worn")) > 5, ends
+print("wear:", trials, "gems spent at the window and the altar, by the owner's rules", dict(ends))
+
+# His own examples of 22 December 23:15 to 23:17, one after the other, and a gem that is filled again.
+g = Game(MINE, OWNER := (0, 100, 200, 400, 600, 800))
+gem = g.item(0x15b8e, 1, [g.data_list(100, 1)])
+assert spent(g, gem, g.lists(gem)[0], 1000, False) == 0 and g.gems() == [(0x15b8e, 0, 100)], "100/800 minus 100 is 0/700"
+assert g.trap(5) and g.gems() == [(0x15b8e, 700, 100)], "a soul stops at the worn capacity"
+assert spent(g, gem, g.lists(gem)[0], 50, False) == 650 and g.gems() == [(0x15b8e, 650, 150)]
+assert spent(g, gem, g.lists(gem)[0], 0, True) is None and not g.gems(), "650/650 at the altar: the gem is gone"
+g = Game(MINE, OWNER)
+gem = g.item(0x382df, 1)
+assert spent(g, gem, None, 1500, False) == 0 and not g.gems() and g.used == 1, "800/800 minus 800: the gem is gone"
+
+# --- What the menus write -------------------------------------------------------------------------------------------
+def text(g, at):
+    return bytes(g.cpu.mem_read(at, 16)).split(b"\0")[0].decode()
+
+
+WORDS = {"altar row": (0x675da32, 0x675da41, "BX"), "inventory row": (0x67702fb, 0x677030a, "BX"), "recharge page": (0x67b4187, 0x67b4196, "DI"),
+         "details": (0x677a5bc, 0x677a5da, "SI")}
+FULL = {(0x675d9eb, 0x675d9fa): 0x675da2a, (0x67702ad, 0x67702bc): 0x67702ec}
+shown = 0
+for form, charge, wear, want in ((0x15b8e, 121, 329, "121/1271"), (0x15b8e, 0, 329, "0/1271"), (0x15b8e, 0, 0, "0/1600"), (0x193, 1271, 0, "1271/1600"),
+                                 (0x382d3, 300, 0, "300/300"), (0x382e0, 1600, 0, "1600/1600"), (0x23d67, 1, 149, "1/1")):
+    g = Game(MINE)
+    born = CHARGE[BORN.get(form, (0,))[0]]
+    item = g.item(form, 1, [g.data_list(charge, 1, wear=wear)] if (charge != born or wear) and (charge or wear) else ())
+    for site, (start, stop, register) in WORDS.items():
+        g.cpu.mem_write(STACK + 0x48, struct.pack("<Q", item))
+        got = text(g, g.run(start, stop, **{register: g.forms[form] if site == "details" else item}))
+        assert got == want, (site, got, want)
+        shown += 1
+    for (start, stop), place in FULL.items():
+        g.run(start, stop, DX=item, CX=item)
+        assert g.run(place, place + 5, CX=GEMS[form]) == CHARGE[GEMS[form]] - wear, "the capacity beside the charge"
+# A gem of another mod keeps the game's word and capacity.
+a, b = Game(STOCK), Game(MINE)
+for g in (a, b):
+    g.form(0x5000123, base_soul=3, capacity=5)
+    g.foreign = g.item(0x5000123, 1)
+for site, (start, stop, register) in WORDS.items():
+    answers = []
+    for g in (b,) if site == "details" else (a, b):  # the stock details begin with a register of their own
+        g.cpu.mem_write(STACK + 0x48, struct.pack("<Q", g.foreign))
+        answers.append(g.run(start, stop, **{register: g.forms[0x5000123] if site == "details" else g.foreign}))
+    if site == "details":
+        answers.append(a.run(0x6930350, CX=3))
+    assert answers[0] == answers[1], site
+b.run(0x675d9eb, 0x675d9fa, DX=b.foreign)
+assert b.run(0x675da2a, 0x675da2f, CX=5) == CHARGE[5]
+print("texts:", shown, "gems in four menus read charge/capacity, a gem of another mod keeps its word")
 
 # --- The log line, written by the plugin's own code in this process ---------------------------------------------------
 sample = work / "log.txt"
