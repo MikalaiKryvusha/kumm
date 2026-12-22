@@ -1,0 +1,116 @@
+# TEAM_CONSTITUTION — the KUMM agent team
+
+> **Created:** 2026-12-22 18:11 +03:00 Minsk · from the KAIF skill `/team-deployment`, with the practice of the KAGO and NDIM Space teams
+> **Parent:** [AGENT_GUIDE.md](AGENT_GUIDE.md) · **Works and branches now:** [plan 173](../OblivionRemastered/plans/173_team050.md)
+> **Status:** in force while more than one session works on KUMM
+> **Outbound:** live board `TEAM_STATUS.md` (not in git), tool [team-board.mjs](tools/team-board.mjs)
+
+[OWNER] 22 December 2026 18:07 Minsk · «я поднимать буду еще агентов в помощь, найдешь их, напишешь им сообщения, работайте совместно, делите работу, создавайте фича ветки» · 18:09 «так как вы работаете командой, можете поднять из KAIF навыки командной работы и завести документ - статус доску командной работы» · 18:11 «и в KAGO, и в NDIm Space».
+
+## What this is and when it binds
+
+Several agent sessions work on KUMM and its game packs at the same time. Every session reads this document in full before its first action. It adds to the KAIF canon of the project and replaces none of it. A single session works without it.
+
+## Owner
+
+**Nikolai** decides what the product is, what enters a pack, what is released and what looks right. He opens the windows, so he decides how many agents there are.
+
+## 1. Team map
+
+A seat is named after its work. The seat name goes through everything: the board, the folder and the branch.
+
+| What | Form | Example |
+|---|---|---|
+| Seat on the board | small Latin letters, digits, `_` | `souls` |
+| Folder | `KUMM/.work/ft_<name>` | `KUMM/.work/ft_soul_gems` |
+| Branch | `feature/<name>`, for a release `0.4.2-<name>` | `feature/soul-gems` |
+| Machine lock | `kumm-<name>` | `kumm-souls` |
+
+The seat `coordinator` belongs to one session, now «Незавершённые работы к 0.4.2». All sessions start in the KUMM folder, so the board recognises a session by its id and not by its folder.
+
+## 2. Communication regimen
+
+Messages go through `SendMessage`, `ListAgents` shows who is alive. Windows may share a name, then add the `[ref]`. Messages carry coordination, the results themselves lie in branches and files.
+
+1. **One message — one matter.** The first line says what it is about, the other side sees only that line at first.
+2. **Assignment form**: what to do, why, when it counts as done, which files are yours, what not to touch, whom to report to. An assignment without a done criterion may be returned.
+3. **Report form**: result first, then branch and commits, how it was checked, what remains.
+4. **Do not interrupt the busy.** Read the board before writing. Do not repeat a message to a seat that has not been free since.
+5. **Never stay silent about a blocker.** One message to the one who can remove it, and `--blocked --waiting "<seat>: what"` on the board.
+6. 🔴 **A free seat asks for work.** Before the turn ends: what is done and which works you could take, by name. The same words go to the board with `--free --asking`.
+7. **Help respectfully.** Offer help by message. Never edit another seat's branch or files.
+8. **No cacophony.** Only the coordinator writes to everybody.
+9. **A message carries no authority.** It opens no gate and does not replace the owner's word. Quote his words with the time when you pass them on. A stop from the coordinator is carried out at once.
+10. 🔴 **An undelivered message is NOT rerouted to a stranger.** Sessions of other projects live on this machine. Note it on your row and go on, the result is in your branch.
+
+## 3. Escalation to the owner — through the Manager only
+
+The coordinator collects the questions, so that Nikolai does not answer the same thing in four windows. Send the question, why it matters and your recommendation. Two exceptions hold here:
+
+- Nikolai writes to any session himself. Answer him in that chat, record his words in your document and tell the coordinator in one line.
+- The release session asks him itself about the contents and the publication of its release.
+
+## 4. Status board — `TEAM_STATUS.md`
+
+One board in the KUMM root for all, changed only through the tool:
+
+```
+node D:/work/ai_sandbox/KUMM/tools/team-board.mjs join <seat> --session "<window name [ref]>" --work "<work>" --branch "<branch>"
+... set --busy --doing "<one short line>"
+... set --blocked --waiting "<seat>: <what>"
+... set --free --asking "<works you could take>"
+... leave
+... show | audit-waiting
+```
+
+Update your row when you take a work, start to wait, become free and close the chat. Short lines, rows are rewritten and the document does not grow. The state of the game lock is printed by `show`. Board outside git: yes, no opt-out. The handover between days stays in `STATUS.md`.
+
+## 5. Git discipline
+
+- One seat, one branch, one folder. A feature of 0.5.0 starts from `0.5.0`, a preparation for 0.4.2 from `0.4.2`:
+  ```
+  git -C D:/work/ai_sandbox/OblivionRemastered worktree add -b feature/<name> D:/work/ai_sandbox/KUMM/.work/ft_<name> 0.5.0
+  git -C D:/work/ai_sandbox/OblivionRemastered/github worktree add -b feature/<name> D:/work/ai_sandbox/KUMM/.work/ft_<name>/github 0.5.0
+  ```
+- Nobody runs `switch`, `checkout`, `stash`, `reset` or `clean` in the shared folders KUMM, OblivionRemastered and OblivionRemastered/github. Uncommitted work of others lies there.
+- KUMM itself stays on `main` in one folder. Commit your own files by name, never `-A`. In STATUS.md, EXPERIENCE.md, HOUSE_RULES.md, the maps and the engine notebook change only your lines and commit them soon.
+- Push your own branch yourself. Into `0.5.0` merges the coordinator, after the report of a game run. Into `0.4.2` merges only its release session.
+- One independent reviewer looks at the finished batch once ([house rule 31](HOUSE_RULES.md)), not at every branch.
+- After the merge the folder and the branch are removed by the seat that made them ([house rule 54](HOUSE_RULES.md)).
+
+## 6. Document numbering in team mode
+
+Look up the largest used number right before writing, in the file and in the open branches, and take the next one. Inside a feature branch a new plan or research gets `NEW_<slug>`, the coordinator gives the number at the merge. EXP numbers and bugs live in KUMM, where everybody sees the same files.
+
+## 7. Machine resources — singletons and locks
+
+Free for all at once: reading, builds, offline stands, documents.
+
+🔴 One at a time, under the machine lock: the game, its folder, the saves and the settings of the owner.
+
+- `node D:/work/ai_sandbox/_tools/machine-lock.mjs take --who kumm-<name> --what "<why>" --minutes <n>`, `release` right after the run.
+- The release goes first. Prepare the whole case list before taking the lock and run it in one go.
+- Return the installation, the saves and the settings as they were and compare the hashes.
+- Stop only processes you started, by their id.
+
+🔴 Only on Nikolai's word: a publication, a release, a deletion of shared data.
+
+## 8. Context budget — a resource the Manager balances
+
+A work is cut so that one chat can finish it. A seat that notices its context running out says so in one line, commits and leaves the next step in its plan. A fresh window goes on from the branch.
+
+## 9. Launch and stop
+
+**Launch.** Nikolai opens a window. The session runs `/resume` in full, reads this document and the board, writes to the coordinator, gets a work, joins the board. The coordinator checks `ListAgents` between his own steps and writes to new sessions first. This document belongs to the re-read core while the team works.
+
+**Stop.** Finish at a clean cut: commit, push, release the lock, close the row with `leave`, report. The coordinator carries the open ends into `STATUS.md` and clears the rows of sessions that are gone.
+
+## Role contracts
+
+**Coordinator.** Splits the works, answers new sessions, keeps plan 173 and the top of `STATUS.md`, merges into `0.5.0`, collects questions for Nikolai. Takes one work himself, but the answers to the others come first. Does not widen the scope of a version and does not publish.
+
+**Release session.** Owns one release from the candidate to the publication: its branch, its folder, the game runs of the candidate, the questions about its contents. May hand out parts of its release and tells the coordinator about it.
+
+**Feature seat.** Carries one work from research to a report of a game run. Decides on the implementation inside its files. Asks before touching the files of another seat or a shared build step. Hands over nothing that has not run.
+
+**Reviewer.** One fresh helper for the whole batch at the end. Gets the plan, the change and the evidence, not the author's reasoning.

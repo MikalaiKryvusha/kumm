@@ -4,7 +4,7 @@
 
 [OWNER] 22 December 2026 18:07 Minsk · «я поднимать буду еще агентов в помощь, найдешь их, напишешь им сообщения, работайте совместно, делите работу, создавайте фича ветки».
 
-- [ ] **A new helper starts here:** [plan 173](../OblivionRemastered/plans/173_team050.md) holds the works, the branches and the rules, the live board is `.work/team050/BOARD.md`. Write to the coordinator, the session «Незавершённые работы к 0.4.2», and take a free row. Pack 0.4.2 belongs to its own session, see the next section.
+- [ ] **A new helper starts here:** read [TEAM_CONSTITUTION.md](TEAM_CONSTITUTION.md) in full, look at the board with `node tools/team-board.mjs show`, pick a free work in [plan 173](../OblivionRemastered/plans/173_team050.md) and write to the coordinator, the session «Незавершённые работы к 0.4.2». Pack 0.4.2 belongs to its own session, see the next section.
 
 ## 22 December 2026 · handover · build pack 0.4.2
 
