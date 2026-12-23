@@ -91,13 +91,13 @@ void competition() {
     Population p(1,8);
     Inputs s;
     const Ticket ticket{1,1,0x1E5F4,1,Origin::direct,true};
-    s.overrideDraws={0,0,0,99,0,0,0,0};
+    s.overrideDraws={80,0,80,0,80,0,80,99,0,0,80,0,80,0};
     auto refused=p.prepare(ticket,Event::request,s,s);
-    require(refused.status==Status::invalid && !refused.value && s.picks==8,"gear conflict");
+    require(refused.status==Status::invalid && !refused.value && s.picks==14,"gear conflict");
     s.overrideDraws.clear();
     for (auto event : {Event::consume,Event::request}) {
         auto retry=p.prepare(ticket,event,s,s);
-        require(retry.status==Status::invalid && !retry.value && s.picks==8 &&
+        require(retry.status==Status::invalid && !retry.value && s.picks==14 &&
                 s.reads==1 && s.faces==1,"gear conflict rerolled");
     }
     require(!p.retire(ticket),"retired refused group");
@@ -167,11 +167,11 @@ void playback() {
 #ifdef KOMP_SCHOOLS
 struct School : Inputs {
     bool lose=true;
-    unsigned bound=0, choice=0;
+    unsigned bound=0, choice=0, throws=0;
     std::optional<unsigned> pick(UID campaign,UID uid,std::size_t index,unsigned n) override {
         require(campaign==1 && uid==1,"life");
         ++picks;
-        if (index!=6) return 0;
+        if (index!=6+throws) return 0;
         if (lose) {
             lose=false;
             bound=n;
@@ -187,11 +187,13 @@ void schools() {
         for (auto last : {false,true}) {
             Population p(1,8);
             School s;
+            for (auto slot:compiledProfiles().profiles.at(0x411AF).items)
+                s.throws+=compiledProfiles().lists.contains(slot.id);
             s.hero=level;
             s.choice=last?(level==12?3u:2u):0u;
             auto t=Ticket{1,1,0x411AF,1,Origin::direct,true};
             const auto incomplete=p.prepare(t,Event::request,s,s);
-            require(incomplete.status==Status::pending && !incomplete.value && s.picks==7,"interrupted spell");
+            require(incomplete.status==Status::pending && !incomplete.value && s.picks==7+s.throws,"interrupted spell");
             s.hero=2;
             auto result=p.prepare(t,Event::request,s,s);
             require(result.status==Status::ready && result.value->size()==1,"school preparation");
@@ -200,7 +202,7 @@ void schools() {
             require(m.magic==50+2*level && s.bound==(level==12?4u:3u) &&
                     m.spells.at(0).id==id && m.spells.at(1).script==0xB9922 &&
                     m.traits.script==0x43CA8 && m.chameleon==10 && m.equipment.empty(),"school result");
-            require(p.prepare(t,Event::consume,s,s).value==result.value && s.picks==8 &&
+            require(p.prepare(t,Event::consume,s,s).value==result.value && s.picks==8+s.throws &&
                     s.reads==1 && s.faces==1,"retry calls");
         }
     }
@@ -231,34 +233,34 @@ void stacks() {
             Population p(1,8);
             StackChoices s;
             s.hero=c.level;
-            s.overrideDraws={0,c.index};
+            s.overrideDraws={80,0,80,c.index};
             for (unsigned i=0;i<c.copies;++i) {
                 s.overrideDraws.push_back(i<successes?25:24);
                 if (i<successes) s.overrideDraws.push_back(0);
             }
-            s.overrideDraws.insert(s.overrideDraws.end(),5,0);
-            s.interrupt=4;
+            for (unsigned i=0;i<5;++i) s.overrideDraws.insert(s.overrideDraws.end(),{80,0});
+            s.interrupt=6;
             Ticket t{1,1,0x84B1A,1,Origin::direct,true};
             try {
                 p.prepare(t,Event::request,s,s);
                 throw std::runtime_error("expected interruption");
             } catch (const std::bad_alloc&) {
-                require(!s.interrupt && s.picks==5,"wrong interruption");
+                require(!s.interrupt && s.picks==7,"wrong interruption");
             }
             require(!p.prepare(t,Event::consume,s,s).value,"partial stack");
-            s.overrideDraws[1]=0;
+            s.overrideDraws[3]=0;
             auto result=p.prepare(t,Event::request,s,s);
             require(result.status==Status::ready && result.value->size()==1,"archer input");
             auto& m=result.value->front();
             const bool extra=successes && c.leaf!=0x17829;
             const auto upper=c.level==1?1u:c.level==2?3u:c.level==4?4u:5u;
             const auto first=c.level==1?1u:c.level==2?2u:c.level==4?3u:4u;
-            std::vector<unsigned> expectedBounds{first,upper};
+            std::vector<unsigned> expectedBounds{100,first,100,upper};
             for (unsigned i=0;i<c.copies;++i) {
                 expectedBounds.push_back(100);
                 if (i<successes) expectedBounds.push_back(1);
             }
-            expectedBounds.insert(expectedBounds.end(),5,100);
+            expectedBounds.insert(expectedBounds.end(),10,100);
             require(s.bounds==expectedBounds,"missing or overweighted tier");
             require(m.inventory.size()==(extra?4:3) && m.equipment.size()==2 &&
                     m.inventory[0].id==0x17829 && m.inventory[0].count==(extra?1:1+successes) &&
@@ -272,7 +274,7 @@ void stacks() {
     Population p(1,8);
     StackChoices s;
     s.hero=1;
-    s.overrideDraws={0,0,25,0,24,24,24,24,24,24,0,0,0,0,0};
+    s.overrideDraws={80,0,80,0,25,0,24,24,24,24,24,24,80,0,80,0,80,0,80,0,80,0};
     auto answer=p.prepare({1,1,0x84B1C,1,Origin::direct,true},Event::request,s,s);
     require(answer.status==Status::ready && answer.value->size()==1,"champion kit");
     const auto& champion=answer.value->at(0);

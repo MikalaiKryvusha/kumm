@@ -1,0 +1,44 @@
+# Idea 37 · Items with a level and a quality of their own
+
+> **Created:** 2026-12-23 03:07 +03:00 Minsk · the owner's words in the chat with the seat `creatures`
+> **Parent:** [GOAL.md, generation and inheritance](../../GOAL.md#generation-and-inheritance-in-krinik-oblivion)
+> **Status:** The owner's direction for the future. Not planned, not started. One question to him is open.
+> **Outbound:** `plans/NEW_native_birth.md` of `feature/creature-generator`, the first stage · rules of Unliminium 3.6 and 6.1 to 6.4
+
+[OWNER] 23 December 2026 03:06 Minsk · «И хочется в будущем ввести уровень предметам в игре, и уровень их качества, например, как в Сварог Дрим это сделано.» · «Будут уровни кчества вверх и вниз от нормального. Нормальное дает 0% бонуса всем характеристикам. Более высокие качества: +10%, +20%, +40%, +80%, +160%. Низкие качества - те же проценты но снижение характеристик»
+
+## Goal and acceptance
+
+Achieve: two swords of one kind differ, by their level and by their quality, and the player sees both on the item.
+
+- Situation. Two steel longswords of the same level, one of normal quality, one a step above.
+- Action. The player opens the inventory.
+- Result. Both show their level and their quality, every number of the second one is 10 % higher.
+- Check. Numbers read by the remote before and after a save and a cold start are the same.
+
+## The scale in his words
+
+Eleven steps: normal in the middle with 0 %, five above it with +10, +20, +40, +80 and +160 %, five below it with the same per cents as a reduction.
+
+❓ **Open, one question to Nikolai.** A reduction by 160 % would leave less than nothing, by 80 % a fifth. Two readings:
+
+| Step below normal | Per cent taken away | Divided by the same factor |
+|---|---|---|
+| 1 | 90 % stay | 91 % stay |
+| 2 | 80 % | 83 % |
+| 3 | 60 % | 71 % |
+| 4 | 20 % | 56 % |
+| 5 | impossible | 38 % |
+
+[AI] Advice: divide. The scale is then a true mirror, the worst sword is about as much worse as the best is better, and every step exists. [/AI]
+
+## What is known
+
+- **Svarog's Dream** has 13 steps from Terrible (0) to Absolute (12), nothing below zero. Each step gives +5 % damage, −5 % weight and +2 to the chance of a critical hit, armor, health and mana grow too, [map](../../games/SvarogsDream/GAME_ARCHITECTURE_INTERNAL_MAP.md), [recon](../../researches/svarogs-dream/item-properties-recon.md). Nikolai's scale for Oblivion is a different one, it doubles from step to step.
+- **Unliminium** has rarity instead: it multiplies the level of the item, and from the result come the number and the power of its properties, chapters 6.1 to 6.4. Whether quality stands beside rarity or takes its place is a later question.
+- **The game already gives a single item a record of its own.** When the hero enchants a sword, the new sword is a record made at that moment and kept in the save, AddCreatedBaseObject in the [classic source](https://github.com/SurDno/tes4decomp-public/blob/56de3ba927dd75906d71ccd655642c3d5af9066f/src/Oblivion/Interface/Menus/EnchantmentMenu.cpp#L626). It is the same way the creature generator takes now. So level and quality can be written into the numbers of such a record. [NOT-TESTED] for this purpose, open are the size of the save with many items, stacks, repair and the shops.
+
+## Order
+
+1. The first stage of the creature generator runs in the game: items from the tables of the game, the level of each item from its creature. The level is kept with the item from the first day.
+2. Then an epic of its own for level and quality, with the interface: where the player reads both.
