@@ -16,7 +16,8 @@ Way A of point 2 below, branch `feature/foliage-motion` of OblivionRemastered, s
 - **The game takes shaders from `~mods`,** seen on 23 December, 21:33 to 21:35, run p1: a probe archive with red and green exchanged turned yellow bushes bright green and spruces brown at the lake Rumare. Nobody here had tried that before.
 - **Only instructions change places.** Twelve lines in each shader, the same values, the same size. The validator of Microsoft in the Windows SDK takes all 728 and signs them as our code does.
 - **209 MB,** because the game keeps shaders in packed groups and a group is replaced whole. Smaller would mean another list of all shaders of the game, dangerous after an update of Steam. A changed group gets a new id with an update, then ours is not asked for. Settled with the coordinator on 23 December, 21:32.
-- Open: the repair itself in the game, two films at one camera, the cost of a frame.
+- **Seen in the game on 23 December,** a wood west of Skingrad, 4K with DLSS: leaves flicker 27 to 39 % less, grass and stones, which it does not touch, not less. [Run](../../testcases/reports/2026-12-23_komp_foliage_wind.md), films on the page `OblivionRemastered/releases/0.5.0/comparison/foliage_wind/index.html`.
+- Open: the cost of a frame, with the game in front · the word of Nikolai about the films · it may go into 0.4.5.
 
 **Source:** [Nexus 5889](https://www.nexusmods.com/oblivionremastered/mods/5889), kernel0010, version 1, one file of 97 KB, 17 December 2026 · [source code](https://github.com/viktor2097/OblivionFoliageMotionFix), viktor2097, commit fb14163, the shader code written with AI by the author's own words. 82 downloads on 23 December.
 
@@ -31,7 +32,7 @@ Way A of point 2 below, branch `feature/foliage-motion` of OblivionRemastered, s
 The game works out where a leaf was one frame ago and hands that to DLSS and the others. Read in the game's own shaders of 1.512.105.0: the place in the wind texture is computed for this frame as `x + 1 − phase − time + offset` and for the previous frame as `x + 1 + offset − phase − time`. On paper this is one number. In single precision the last digits differ, so a leaf gets a small false movement every frame.
 
 - The repair puts the previous frame into the order of this frame, 12 changed lines in each shader ([wind.py](https://github.com/viktor2097/OblivionFoliageMotionFix/blob/fb14163/developer/wind.py)).
-- The false part grows with the clock of the game. Computed here with single precision and assumed sizes: the worst difference is 6e-5 of the texture coordinate after 10 minutes, 2.4e-4 after an hour, 1e-3 after four hours. [AI] So the gain should be small right after a start and larger in a long session. This is a calculation, nobody has looked at it in the game. [/AI]
+- The false part does not grow with the clock of the game, refuted on 23 December: the same flicker at 760 s and at 3700 s of the world. A calculation here had said it would.
 - All these operations carry the mark `fast`, so a driver may reorder them itself. The size of the effect can differ between cards.
 
 ## 1. Conflicts

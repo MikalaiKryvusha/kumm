@@ -8,7 +8,7 @@
   run.py probe <run> <folder>      all of it in one go: put, start, six directions, stop, out
 
 Lock kumm-nexus, taken by `probe`, for the other steps by the caller. While Nikolai uses the machine all of it goes through komp_hidden.py.
-A step that fails leaves the game open and the files in place: look, then `stop` and `out`. [NOT-TESTED]
+A step that fails leaves the game open and the files in place: look, then `stop` and `out`. [TESTED: 2026-12-23 · five starts, ~mods as before after each · testcases/reports/2026-12-23_komp_foliage_wind.md]
 """
 import hashlib
 import json

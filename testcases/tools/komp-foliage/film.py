@@ -12,7 +12,7 @@ How a film gets its 60 frames a second: the engine counts every frame as 1/60 s 
 HOLD seconds, long enough to be shown and copied. So the picture is that of a machine that makes exactly 60, what DLSS sees too, only the film takes
 longer to shoot. Windows gives the copy of a window only when the game looks at its messages, once a frame, measured on 23 December 2026: 0.05 s with
 the game running, the rest of the hold with a held one. The counter of the game is read around every copy: a missed frame ends the film.
-[NOT-TESTED]
+[TESTED: 2026-12-23 · four films of 300 frames, none lost · testcases/reports/2026-12-23_komp_foliage_wind.md]
 """
 import ctypes as ct
 import ctypes.wintypes as wt
@@ -41,11 +41,15 @@ STEPS = """local e=FindFirstOf("GameEngine") local k=StaticFindObject("/Script/E
   if n==0 and k:GetGameTimeInSeconds(pc)<at then ExecuteInGameThreadAfterFrames(1,frame) return end
   n=n+1
   local f=io.open("COUNTER","w") f:write(("%d %.6f end"):format(n,k:GetGameTimeInSeconds(pc))) f:close()
-  local t=os.clock()+hold while os.clock()<t do end
+  local t=os.clock()+10 repeat local a=io.open("COUNTER.done") local done=a and tonumber(a:read("*a")) or 0 if a then a:close() end until done>=n-1 or os.clock()>t
+  t=os.clock()+hold while os.clock()<t do end
   if n<total then ExecuteInGameThreadAfterFrames(1,frame)
   else e.bUseFixedFrameRate=kept[1] e.FixedFrameRate=kept[2] KompFilm=nil end
  end
  ExecuteInGameThreadAfterFrames(2,frame) return "fixed "..tostring(e.bUseFixedFrameRate).." "..e.FixedFrameRate"""
+
+
+HALT = """local e=FindFirstOf("GameEngine") KompFilm=nil e.bUseFixedFrameRate=false return 'stopped'"""
 
 
 class Window:
@@ -107,7 +111,7 @@ def age(name, seconds):
     begin = time.time()
     try:
         while now < wanted - 25:
-            time.sleep(min(20, max(.5, (wanted - now) / 25)))
+            time.sleep(max(1, (wanted - now - 20) / 20))     # one long wait: every request to the remote may be the one that is lost, EXP-0763
             now = float(g.lua(CLOCK).split()[-1])
             assert time.time() - begin < 600, "the clock does not run"
     finally:
@@ -129,6 +133,8 @@ def film(name, label, view, frames, at="0"):
     target, counter = g.run / (label + ".mp4"), g.run / "counter.txt"
     assert not target.exists(), label
     counter.write_text("0 0 end")
+    done = Path(str(counter) + ".done")       # the game waits here until the frame before is with the encoder, then holds the new one for HOLD
+    done.write_text("0")
     picture = Window(g.pid)
     encoder = sp.Popen(["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{picture.w}x{picture.t}",
                         "-r", "60", "-i", "pipe:0", "-c:v", "hevc_nvenc", "-preset", "p5", "-cq", "14", "-b:v", "0", "-pix_fmt", "yuv420p", str(target)],
@@ -143,19 +149,27 @@ def film(name, label, view, frames, at="0"):
         raise SystemExit("no counter")
     print(g.lua(STEPS.replace("COUNTER", counter.as_posix()), f"{frames + 3} {HOLD} {at}"), flush=True)
     last, times, begin = 0, [], time.time()
-    while len(times) < frames:
-        n, world = shown()
-        if n == last:
-            assert time.time() - begin < 90 + frames * HOLD * 4, "the game does not go on"
-            time.sleep(.004)
-            continue
-        assert n == last + 1, f"lost a frame: {last} to {n}"
-        time.sleep(.08)     # until the picture of the frame before is on the desktop
-        raw = picture.grab()        # comes back when the game looks at its messages, that is between this frame and the next
-        assert shown()[0] in (n, n + 1), "the copy took longer than the frame"
-        encoder.stdin.write(raw)
-        times.append(world)
-        last = n
+    try:
+        while len(times) < frames:
+            n, world = shown()
+            if n == last:
+                assert time.time() - begin < 90 + frames * HOLD * 4, "the game does not go on"
+                time.sleep(.004)
+                continue
+            assert n == last + 1, f"lost a frame: {last} to {n}"
+            time.sleep(.08)     # until the picture of the frame before is on the desktop
+            raw = picture.grab()        # comes back when the game looks at its messages, that is between this frame and the next
+            assert shown()[0] in (n, n + 1), "the copy took longer than the frame"
+            encoder.stdin.write(raw)
+            times.append(world)
+            last = n
+            done.write_text(str(n))
+        done.write_text("999999")        # the frames behind the last one are not waited for
+        time.sleep(2)
+    except BaseException:
+        done.write_text("999999")
+        g.lua(HALT)     # a film left alone goes on in slow frames, the next command gets no answer in time and the remote is closed until the exit
+        raise
     encoder.stdin.close()
     assert encoder.wait() == 0
     steps = [round(b - a, 5) for a, b in zip(times, times[1:])]
@@ -170,7 +184,8 @@ def day(name, hour="13"):
 
 
 def cost(name, label, view):
-    """The same three numbers as Live.measure, but the game need not be in front: nothing is in front on a hidden desktop. Compare only runs of this kind."""
+    """Frame time without the game in front: nothing is in front on a hidden desktop. PresentMon knows no time of the video card there, it stays 0, so
+    the load of the card is asked from nvidia-smi: near 100 % the card decides about the frame. Compare only runs of this kind."""
     import csv
     import statistics
     g = game(name)
@@ -179,11 +194,15 @@ def cost(name, label, view):
     rows = []
     for k in range(3):
         target = g.run / f"{label}_{k}.csv"
+        load = sp.Popen(["nvidia-smi", "--query-gpu=utilization.gpu,power.draw,clocks.sm", "--format=csv,noheader,nounits", "-lms", "500"], stdout=sp.PIPE, text=True,
+                        creationflags=sp.CREATE_NO_WINDOW)
         sp.run([str(PRESENTMON), "--process_id", str(g.pid), "--output_file", str(target), "--no_console_stats", "--session_name", "KOMP_FOLIAGE",
                 "--terminate_on_proc_exit", "--timed", "10", "--terminate_after_timed"], check=True, creationflags=sp.CREATE_NO_WINDOW)
+        load.terminate()
+        card = [[float(v) for v in line.split(",")] for line in load.communicate()[0].splitlines() if line.count(",") == 2]
         data = list(csv.DictReader(target.open(encoding="utf-8-sig")))[1:]
-        rows.append({key: round(statistics.median(float(r[key]) for r in data if r.get(key, "NA") != "NA"), 3) for key in ("MsBetweenPresents", "MsCPUBusy", "MsGPUBusy")}
-                    | dict(frames=len(data)))
+        rows.append({key: round(statistics.median(float(r[key]) for r in data if r.get(key, "NA") != "NA"), 3) for key in ("MsBetweenPresents", "MsCPUBusy")}
+                    | dict(frames=len(data), card_percent_watt_mhz=[round(statistics.median(c), 1) for c in zip(*card)]))
         print(label, k, rows[-1], flush=True)
     (g.run / (label + "_cost.json")).write_text(json.dumps(rows, indent=1))
 

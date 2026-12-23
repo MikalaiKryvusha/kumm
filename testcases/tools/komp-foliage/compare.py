@@ -5,7 +5,7 @@
 
 Flicker of a pixel is the second difference of its brightness, |f(t-1) - 2 f(t) + f(t+1)|. Even movement leaves it small, a value that jumps up and
 back from frame to frame makes it large. Both films have the same clock and the same wind, so their maps can be laid one on the other.
-[NOT-TESTED]
+[TESTED: 2026-12-23 · two pairs of films, grass and stones as the control · testcases/reports/2026-12-23_komp_foliage_wind.md]
 """
 import json
 from pathlib import Path
@@ -63,7 +63,7 @@ def side(before, after, box, out, slow=""):
     text = "drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':fontsize=44:fontcolor=white:borderw=4:bordercolor=black:x=24:y=20:textfile="
     names = []
     for word in ("Без исправления", "С исправлением"):
-        f = Path(out).with_name("word%d.txt" % len(names))
+        f = Path(out).with_name(f"{Path(out).stem}_word{len(names)}.txt")
         f.write_text(word, "utf8")
         names.append(f)
     part = "".join(f"[{i}:v]crop={w}:{h}:{x}:{y},{text}'{str(f.as_posix()).replace(':', chr(92) + ':')}'[p{i}];" for i, f in enumerate(names))
