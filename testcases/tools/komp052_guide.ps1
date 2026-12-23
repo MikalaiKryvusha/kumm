@@ -89,12 +89,20 @@ Test-Case 'G6' 'the guide the pack brings wins over every other one' {
     [IO.File]::WriteAllText($own,'%PDF-1.7 of the pack')
     Set-Game $copy
     $target=Invoke-Guide
-    if($target -ne $own){throw "opens $target"}
+    if($target -eq $own){throw 'opens the file of the pack itself, a viewer would hold it'}
+    if([IO.File]::ReadAllText($target) -ne '%PDF-1.7 of the pack'){throw "opens $target"}
+    # A viewer that shares nothing: the pack can still move its file, and a second press opens the same copy
+    $viewer=[IO.File]::Open($target,'Open','Read','None')
+    try{
+        [IO.File]::Move($own,"$own.moved")
+        [IO.File]::Move("$own.moved",$own)
+        if((Invoke-Guide) -notin $target,$own){throw 'a second press opens something else'}
+    }finally{$viewer.Dispose()}
     # A file that is no PDF is passed over, the guide in the root of G5 comes next
     [IO.File]::WriteAllText($own,'<html>')
     $target=Invoke-Guide
-    if($target -eq $own){throw 'opens a file that is no PDF'}
-    'KrinikOblivionModPack, and a broken file there is passed over'
+    if($target -eq $own -or [IO.File]::ReadAllText($target) -ne '%PDF-1.7 newer'){throw "opens $target for a file that is no PDF"}
+    'a copy of the file in KrinikOblivionModPack, and a broken file there is passed over'
 }
 $l.Form.Dispose()
 exit $failed
