@@ -77,6 +77,7 @@ The game's counter is `/Game/UI/AltarDebug/WBP_BasicDebugInfo` (native `AltarGra
 - `VUIStateSubsystem:SetGlobalVisibility(bool)` (RVA 48f4350) sets byte 0x51 and broadcasts to `VModernHudPrimaryLayout`. The game owns it: false at every fade to black, true at the fade to the game, seen live at two doors.
 - `VAltarHud:ToggleHUDVisibility()` takes no parameter and hides the whole layout. Not run by us, the trouble with doors is a note of the OblvBench author. `VAltarUISubsystem` has no such function in this version, only the delegate `OnToggleHUDVisibility`.
 - Is a window open? `VAltarUISubsystem:IsMenuVisible()` answers true in the pause menu and false in a dialogue. `PlayerController.bShowMouseCursor` is true in both (keyboard and mouse, a gamepad was not tried).
+- A spoken line belongs to a quest. While none of the quests of a person runs, the talk opens with his name and an empty subtitle, seen with Sheogorath 00013641 on 23 December 2026, 1.512.105.0. After `setstage SE08 100` he greets with SE08 0001B081. `greetings.py <base form>` of `testcases/tools/komp-voices` lists the greetings of a person with quest and stage. The console `say <topic>` played nothing in three tries, why is not known, [report](../../testcases/reports/2026-12-23_komp043_palace.md).
 
 ## Saved settings (KrinikOblivionGraphics, observed 2026-12-22 on 1.512.105.0)
 

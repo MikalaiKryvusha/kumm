@@ -1,7 +1,7 @@
 """V2 and V6 of TC_komp043 in one game: the announcer of the Arena, then Sheogorath where he really stands. palace.py go <run>
 
 The night before, a copy of Sheogorath placed at the lake opened the talk and said nothing. His own reference 00013641 stands in the cell
-SENSCastleSheogorath, and the line of the case, SE08ObeliskTopic 00091351, has no condition at all (.work/komp043/sheo.py reads both from
+SENSCastleSheogorath, and the line of the case, SE08ObeliskTopic 00091351, has no condition at all (greetings.py reads both from
 Oblivion.esm). So the hero goes to him, talks by the key of a player, and then the line of the case is spoken as a script speaks it.
 Every recording is compared with its sound file afterwards, heard.txt and ends.txt of the run. The pack with the voices has to be installed.
 Trigger: by hand. Work: one start of the game, three recordings. [NOT-TESTED]

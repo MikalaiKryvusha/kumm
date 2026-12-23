@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0765 · 2026-12-23 · ❌→✅ · #oblivion #dialogue #quests #voices #stand
+class: stand-blames-the-product
+mechanized: `testcases/tools/komp-voices/palace.py greet` (starts the quest, then talks as a player)
+**Context:** case V6 of 0.4.3. Sheogorath opened a talk and said nothing, first a placed copy at night, then he himself on his throne. The new voices were under suspicion.
+**Tried / did:** read his lines and their conditions from Oblivion.esm. Then `startquest` and `say <topic>` through the console, three ways, also with `tai` on: silence, for the announcer of the Arena too. Then `setstage SE08 100` and the key of a talk.
+**Result:** ✅ he greeted at once, 9.63 s to the last word. ❌ `say` never played anything, 120 s of recordings for nothing.
+**Lesson:** a line belongs to a quest. A person whose quests have not begun opens an empty talk, in every version of the pack. Before a voice case read the quest and the stage from the data, set them, and let the hero begin the talk. [Report](testcases/reports/2026-12-23_komp043_palace.md).
+**Repro:** `python -I -X utf8 testcases/tools/komp-voices/greetings.py 00013640` lists the greetings with their stages.
+**Trigger:** a person is silent, a subtitle stays empty, a voice is missing.
+
 ### EXP-0764 · 2026-12-23 · ❌→✅ · #oblivion #build #retoc #determinism #tests
 class: nondeterministic-build
 mechanized: `tools/pack050/graphics_sliders.py` (`--no-parallel`), `tools/pack050/test_build.py` (two compositions have to be equal)
