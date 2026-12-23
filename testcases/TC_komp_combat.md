@@ -45,10 +45,10 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 |---|---|---|---|
 | C0 | Smoke: one shot in the body, one in the head, not hidden → the head takes twice the health, the crosshair turns red | use case | **fail on build 1**, Nikolai's own head shots included, [run c1](reports/2026-12-22_komp_combat_c1.md). **fail on build 2**, exactly double when it works, but on 5 of 23 arrows the damage came a frame before the bone, [run c2](reports/2026-12-22_komp_combat_c2.md) |
 | C1 | Mirror: every detection call of the run → zero differences from the game with the game's numbers | comparison | pass, 27 039 calls, 0 different, [run c1](reports/2026-12-22_komp_combat_c1.md) |
-| C2 | Body and head from hiding → 1 : 2, the message names the game's multiplier | pair | [NOT-TESTED] |
-| C3 | Shot from hiding, sword in the hand before the impact → the bow's multiplier stays | state | [NOT-TESTED] |
+| C2 | Body and head from hiding → 1 : 2, the message names the game's multiplier | pair | pass, 11.969 and 23.945, sneak x3 in both, [run c4](reports/2026-12-23_komp_combat_c4.md) |
+| C3 | Shot from hiding, sword in the hand before the impact → the bow's multiplier stays | state | pass, x3 stays, [run c4](reports/2026-12-23_komp_combat_c4.md) |
 | C4 | Head of a creature → twice; a miss and an NPC's arrow in the hero → nothing changes | partition | [NOT-TESTED] |
-| C5 | Fire on target, seen and hidden, Destruction and Sneak 100/50 → 1 : 2.5; 24/24 → 1 : 1; 120/120 → 1 : 3 | boundary | [NOT-TESTED] |
+| C5 | Fire on target, seen and hidden, Destruction and Sneak 100/50 → 1 : 2.5; 24/24 → 1 : 1; 120/120 → 1 : 3 | boundary | pass at 100/50 and 120/120, below 25 not reached: the strong spell trains the hero in flight, [run c4](reports/2026-12-23_komp_combat_c4.md) |
 | C6 | Fire by touch, a spell over time, a spell with two damage effects → each effect grows by the same factor | partition | [NOT-TESTED] |
 | C7 | Area spell on one target that sees the hero and one that does not → only the second grows, one message | decision table | [NOT-TESTED] |
 | C8 | Staff grows. Enchanted sword, healing spell, reflected spell do not | partition | [NOT-TESTED] |
@@ -56,10 +56,10 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 | C10 | Heavy boots and bare feet, light and dark, behind a wall → the level moves the way the page of Better Sneak says | pair | [NOT-TESTED] |
 | C11 | Save, load, death, second load → C0 and C1 hold | state | [NOT-TESTED] |
 | C12 | English and Russian text of the hidden spell's message | localisation | [NOT-TESTED] |
-| C14 | Arrows in the head stay visible in it, on a living and on a dead target, with and without a helmet → like the body | pair | partial, arrows in neck and shoulder stay, a head not photographed yet, [run c2](reports/2026-12-22_komp_combat_c2.md) |
+| C14 | Arrows in the head stay visible in it, on a living and on a dead target, with and without a helmet → like the body | pair | pass under a hood, one arrow in a living head, six in a dead one, [run c4](reports/2026-12-23_komp_combat_c4.md). A steel helmet is open |
 | C16 neighbour | An arrow in the body → stays, disappears and gets into the inventory as with the module off | pair | [NOT-TESTED] |
-| C15 | Search the body of the target after 20 head hits and 20 body hits → the arrows are there by the game's own share, the same with the module off | pair | partial, 13 arrows after 15 hits, no control yet, [run c2](reports/2026-12-22_komp_combat_c2.md) |
-| C17 | Twenty heads in a row at 100, 250 and 600 units → every arrow counted once, every head doubled once, whichever side of the game counts it first | series | [NOT-TESTED], `cases.py twenty`, its parser replayed on sample lines, a late and a lost hit are called wrong |
+| C15 | Search the body of the target after 20 head hits and 20 body hits → the arrows are there by the game's own share, the same with the module off | pair | pass with the module, 6 of 6 and 11 of 11 arrows in the pockets, [run c4](reports/2026-12-23_komp_combat_c4.md). The control without the module is open |
+| C17 | Twenty heads in a row at 100, 250 and 600 units → every arrow counted once, every head doubled once, whichever side of the game counts it first | series | pass twice, runs c3 and c4, 20 heads of 20 arrows, 10 and 4 of them counted by the TES side first, [run c4](reports/2026-12-23_komp_combat_c4.md) |
 | C13 | Cost of the handlers over 10 minutes of play, frame time A-B-A on one path | measurement | [NOT-TESTED] |
 
 Neighbours: poisoned arrow, enchanted bow, wear of the bow, Marksman paralysis of the Expert, Kill Slow Motion on a headshot, experience for Marksman and Destruction.

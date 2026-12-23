@@ -103,13 +103,21 @@ LOOK = FIND + r"""
  end
  return out
 """
-# In front of the target or behind its back, part is the distance.
+# In front of the target or behind its back, part is the distance. The engine refuses a place inside a slope and leaves the hero where he
+# is (run c5 of 23 December), so higher places and then other directions are tried. He falls the rest of the way.
 STEP = FIND + r"""
  if not best then return "gone" end
  local d,b=tonumber(part),best:K2_GetActorLocation()
  local yaw=math.rad(best:K2_GetActorRotation().Yaw) local side=action=="behind" and -1 or 1
- h:K2_TeleportTo({X=b.X+math.cos(yaw)*d*side,Y=b.Y+math.sin(yaw)*d*side,Z=b.Z+30},h:K2_GetActorRotation())
- return action.." at "..part
+ for _,turn in ipairs({0,25,-25,50,-50}) do
+  local a=yaw+math.rad(turn)
+  for _,up in ipairs({30,130,260,420}) do
+   if h:K2_TeleportTo({X=b.X+math.cos(a)*d*side,Y=b.Y+math.sin(a)*d*side,Z=b.Z+up},h:K2_GetActorRotation()) then
+    return ("%s at %s, %d degrees aside, %d up"):format(action,part,turn,up)
+   end
+  end
+ end
+ return "no free place "..action.." at "..part
 """
 # The target neither walks away nor falls, it still sees and hears.
 HOLD = FIND + r"""
@@ -136,9 +144,18 @@ NEW = r"""
 """
 
 
+def number(rows, name):
+    return [float(m.group(1)) for s in rows if (m := re.search(name + r" x?([\d.]+)", s))]
+
+
+def near(value, want):
+    return abs(value - want) <= .05 * want
+
+
 class Combat(Live):
     def __init__(self, run):
         super().__init__(run)
+        self.result = []
         self.state_file = self.run / "combat.json"
         self.state = json.loads(self.state_file.read_text()) if self.state_file.exists() else {"log": 0}
 
@@ -232,10 +249,30 @@ class Combat(Live):
             for _ in range(4):
                 time.sleep(1)
                 now, away = self.level(), int(re.findall(r"distance=(\d+)", self.look())[0])
-                if now and now[2] < 0 and not int(now[0], 16) & 0x10 and abs(away - distance) < 150:
+                if now and now[2] < 0 and not int(now[0], 16) & 0x10 and away < 1.5 * distance:
                     self.say("hidden", *now, "distance", away)
                     return
         raise AssertionError(f"the target still sees the hero or stands elsewhere: {now} at {away}")
+
+    def verdict(self, case, ok, *facts):
+        self.result.append((case, bool(ok)))
+        print("PASS" if ok else "FAIL", case, *facts, flush=True)
+
+    def hidden_pair(self):
+        """C2. A new target each time: the first arrow warns the one it hits. From behind at 600 units an arrow aimed 9 above the head went
+        into the neck and one into the spine (runs c4 and c3), so the aim rises until the module names the head."""
+        hidden, bones = {"body": [], "head": []}, []
+        for part, aim in (("body", "body"), ("head", "head16"), ("head", "head22"), ("head", "head28"), ("head", "head12")):
+            if hidden[part]:
+                continue
+            self.hidden_target(600)
+            rows = self.shot(aim)
+            bone = re.findall(r"arrow into «([^»]*)»", "\n".join(self.last))
+            bones.append((aim, bone, number(rows, "sneak"), number(rows, "taken")))
+            print("hidden shot", *bones[-1], flush=True)
+            if part == "body" or bone and "head" in bone[-1].lower():
+                hidden[part] = number(rows, "taken")
+        self.verdict("C2 head to body, hidden", all(hidden.values()) and near(max(hidden["head"]) / max(hidden["body"]), 2), hidden, bones)
 
     def clear(self):
         """Takes the last target out of the world and ends every fight with the hero."""
@@ -382,17 +419,7 @@ class Combat(Live):
 
     def first(self):
         """The first game run in one go. A failed case is reported and the next one goes on."""
-        def number(rows, name):
-            return [float(m.group(1)) for s in rows if (m := re.search(name + r" x?([\d.]+)", s))]
-
-        def verdict(case, ok, *facts):
-            result.append((case, ok))
-            print("PASS" if ok else "FAIL", case, *facts, flush=True)
-
-        def near(value, want):
-            return abs(value - want) <= .05 * want
-
-        result = []
+        self.result = []
         film = self.record(f"combat_first{len(list(self.run.glob('combat_first*.mp4'))) + 1}", 170)
         self.log("SETTING|watching|point|refused")
         self.ready_up()
@@ -405,19 +432,11 @@ class Combat(Live):
             rows = self.shot(aim, 2)
             taken[part] = number(rows, "taken")
         ok = all(taken.values())
-        verdict("C0 head to body, seen", ok and near(max(taken["head"]) / max(taken["body"]), 2), taken)
-        # A new target each time: the first arrow warns the one it hits.
-        hidden = {}
-        for part, aim in (("body", "body"), ("head", "head9")):
-            self.hidden_target(600)  # the farthest distance from which run c3 hit twenty heads
-            rows = self.shot(aim)
-            hidden[part] = number(rows, "taken")
-            print("sneak", number(rows, "sneak"), flush=True)
-        ok = all(hidden.values())
-        verdict("C2 head to body, hidden", ok and near(max(hidden["head"]) / max(hidden["body"]), 2), hidden)
+        self.verdict("C0 head to body, seen", ok and near(max(taken["head"]) / max(taken["body"]), 2), taken)
+        self.hidden_pair()
         self.hidden_target(1100)
         rows = self.swap()
-        verdict("C3 sword drawn in flight", any(x > 1 for x in number(rows, "sneak")), number(rows, "sneak"))
+        self.verdict("C3 sword drawn in flight", any(x > 1 for x in number(rows, "sneak")), number(rows, "sneak"))
         self.console(f"player.equipitem {BOW}")
         self.hidden_target(400)
         unseen = number([s for s in self.spell() if "EFFECT cast" in s and "FIDG" in s], "left")
@@ -428,17 +447,17 @@ class Combat(Live):
         self.step(250)
         time.sleep(2)
         seen = number([s for s in self.spell() if "EFFECT cast" in s and "FIDG" in s], "left")
-        verdict("C5 hidden spell to seen", bool(unseen and seen) and near(unseen[0] / seen[0], factor), unseen, seen, "wanted", factor, skills)
+        self.verdict("C5 hidden spell to seen", bool(unseen and seen) and near(unseen[0] / seen[0], factor), unseen, seen, "wanted", factor, skills)
         self.walk(150, "walk")
         self.walk(150)
         text = MSPR.read_text("utf-8", "replace")
         calls, wrong = max(((int(a), int(b)) for a, b in re.findall(r"calls (\d+), mirror wrong (\d+)", text)), default=(0, 0))
-        verdict("C1 mirror of the detection formula", calls > 50 and not wrong, f"{calls} calls, {wrong} different")
+        self.verdict("C1 mirror of the detection formula", calls > 50 and not wrong, f"{calls} calls, {wrong} different")
         for s in re.findall(r".*(?:FAULT|worst).*", text)[-6:]:
             print("   ", s[-200:])
         self.ask("controller():SetIgnoreLookInput(false) return 'look input on'")
         film.wait(180)
-        print("RESULT", sum(ok for _, ok in result), "of", len(result), flush=True)
+        print("RESULT", sum(ok for _, ok in self.result), "of", len(self.result), flush=True)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
-"""Game runs of KrinikOblivionCombat as one command: run.py go|control|stop <run> <folder with both DLLs>.
+"""Game runs of KrinikOblivionCombat as one command: run.py go|control|stop <run> <folder with both DLLs> [<step of cases.py>...].
 
 go: lock kumm-combat, module and probe in, the game through Play, `first`, `twenty` heads and `loot` of cases.py, quit, DLLs out, lock back.
+    With steps only these run after `ready_up`, for example `hidden_pair` for case C2 alone.
 control: the same way with the probe alone, thirty arrows: the game's own numbers and how often its TES side counts first.
 stop: the end by hand after a failed case. [NOT-TESTED]
 """
@@ -39,18 +40,26 @@ def alone(game):
     game.control()
 
 
-def go(run, dlls, module=True):
+def chosen(steps):
+    def play(game):
+        game.ready_up()
+        for step in steps:
+            getattr(game, step)()
+    return play
+
+
+def go(run, dlls, *steps, module=True):
     with session.with_lock(WHO, "headshots, hidden spells, stealth: one run", 25):
         stand("install" if module else "control", dlls)
         session.start(RUNS / run, WHO)
         from cases import Combat
-        (series if module else alone)(Combat(RUNS / run))
+        (chosen(steps) if steps else series if module else alone)(Combat(RUNS / run))
         finish(run, dlls)
     session.say("DONE")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] not in ("go", "control", "stop"):
+    if len(sys.argv) < 4 or sys.argv[1] not in ("go", "control", "stop"):
         raise SystemExit(__doc__)
     if sys.argv[1] == "stop":
         finish(*sys.argv[2:])
