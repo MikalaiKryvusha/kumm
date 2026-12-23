@@ -107,6 +107,15 @@ Learned with the texts of 0.4.3 on 23 December, [report](../../reports/2026-12-2
 - **Texts behind the menus:** `VStatsMenuViewModel.SkillItemProperties` (all 21 skills with description and rank), `VMapMenuViewModel` → `GetWorldMapMenuViewModel().MapIcons`, `VMessageMenuViewModel:GetMessage()` with `RegisterSendClickedButton(n)`.
 - **Esc toggles.** With no menu open it opens the pause menu. `Texts.play()` looks at `VFreezeInMenuSubsystem:IsFreezing()` before each press.
 
+Learned with the voices of 0.4.3 on 23 December, 04:28 to 04:53:
+
+- **`prid` with `disable` does not remove a placed person.** Ten of them stood at the shore, blocked the teleport and took the Activate of the next talk. `AWAY` in `komp-voices/talk.py` moves them off.
+- **Read the distance after every teleport.** Into water or a slope it does nothing and says nothing.
+- **Who does not talk may be an enemy:** a red health bar and no «Поговорить», for example Gogron gro-Bolmog of the Dark Brotherhood.
+- **Never close a talk in the middle of a line,** the game ended once, [bug 274](../../../bugs/274_komp_voice_demo_crashes.md). `talk.py` waits for three silent seconds.
+- **A person's own greeting hides behind the common ones.** `stopquest NQDGuard` and `startquest ImperialLegionDialogue` brought the 13 s of Adamus Phillida. `setstage` of a quest opens a window that stops the world.
+- `prid` with `say <topic>` was not heard with a placed announcer. Sheogorath, placed at the lake, opened the talk and said nothing.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

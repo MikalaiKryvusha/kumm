@@ -63,10 +63,13 @@ KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bu
 The coordinator 2beffd closed his chat and gave ALL game runs of 0.4.3 to this seat: T1 to T11, V1 to V11, P1 to P5, then E1 to E9 of the soul gems. After them the seat `creatures` asks for one short game.
 
 - [x] Both candidates built again with `--english`, 23 December 03:04: without voices **ca4293952ad1**, `.work/ft_build43/_work/cand3`, 15 new files, 10,779,363 bytes · with voices **7adb21c33264**, `cand4`. The older `cand1` and `cand2` have no English repair, do not install them.
-- [x] **The installation holds the published 0.4.2 again since 03:50,** 7c3aec8f4fc7, 681 files, Full in Russian. From a trial pack go back with `komp_restore.py <0.4.2 pack folder> .work/komp043/from042/installation.json <new backup folder>`, with the same language and voices as before.
+- [ ] 🔴 **The installation holds the trial pack WITH the voices since 04:30,** 7adb21c33264, 750 files, Full in Russian. Its backup of 0.4.2 is `.work/komp043/to_voices`, 5.4 GB, delete it after the return.
+- [x] 0.4.2 stood there from 03:50 to 04:28. From a trial pack go back with `komp_restore.py <0.4.2 pack folder> .work/komp043/from042/installation.json <new backup folder>`, with the same language and voices as before.
 - [x] T1 to T6, T8 and T9 pass on ca4293952ad1, 23 December 03:05 to 03:23, no crash, [report](testcases/reports/2026-12-23_komp043_game.md). T7 is blocked: the four camps are not on the map in any language. Not seen: the stone of the mod in T6, the class editor in T2, the window of the launcher in T1.
 - [x] T10 and T11 pass, 03:43 to 03:54. The English edition has its texts, 0.4.2 shows English or «<MISSING STRING TABLE ENTRY>» at the same places.
-- [ ] **Next, in this order, after the flight of the coordinator over the lake:** `cand4`, V1 to V11 with `komp-voices/talk.py` (adamus is V3, mouth is V2, thedret and sheogorath V6, argonian V7) · P1 to P5 · E1 to E9.
+- [ ] **V runs since 04:23,** lock kumm-voices, log `.work/komp043/chain.log`, runs v0, v1, v1b, then v2 (prison) and v3 (control with the author's archives, its files are put back by `queue043.py swap out`). Heard to the last word by the recordings: guard, beggar, Khajiit, Argonian, Dunmer, Sir Thedret. Frames standing 66.5, 66.1 on 0.4.2. One crash at 04:42:52 when the script closed a talk in the middle of a line, known since before the new voices, [bug 274](bugs/274_komp_voice_demo_crashes.md).
+- [ ] **Open for players:** Esc in the middle of a line, with a person of the world, on this pack and on 0.4.2.
+- [ ] Then P1 to P5, commands in [TC_komp043](testcases/TC_komp043.md), then E1 to E9 with `komp-souls/wear.py`.
 
 ### Handover of the seats voices, ru_texts and souls, session a7d5a4, 23 December 02:54
 

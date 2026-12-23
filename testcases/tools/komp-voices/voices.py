@@ -34,13 +34,17 @@ PEOPLE = {
     "beggar": ("0001C458", "imperial_f"),        # BeggarICMarketSimplicia
     "argonian": ("0003563B", "argonian_m"),      # Amusei, his faces have a track and a short end
     "khajiit": ("00030148", "khajiit_m"),        # JGhasta
-    "orc": ("00023E38", "orc_m"),                # GogrongroBolmog
+    "orc": ("0000BE7F", "orc_m"),                # LordRugdumph. GogrongroBolmog of the Dark Brotherhood is an enemy, nobody can talk to him
     "dunmer": ("00028E73", "dark_elf_f"),        # FalanuHlaalu
     "saint": ("00041712", "golden_saint_m"),     # SEGoldenSaintMaleMelee
     "adamus": ("0002FB2B", "imperial_m"),        # AdamusPhillida, his greeting is V3, 13.04 s, only at the first talk
     "mouth": ("00046653", "imperial_m"),         # ArenaMouth, the announcer of V2
     "sheogorath": ("00013640", "sheogorath_m"),  # SESheogorath, V6
     "thedret": ("0A000F76", "imperial_m"),       # NDSirThedret of Knights.esp, V6
+    # Greetings that ask for nothing but the person, the longest of the game, read from Oblivion.esm on 23 December.
+    "lovidicus": ("00038EDD", "imperial_m"),     # LordLovidicus, 23.55 s
+    "claudius": ("00071D4B", "imperial_m"),      # ClaudiusArcadia, 16.88 s
+    "jastira": ("0001783A", "imperial_f"),       # SEJastiraNanusDementia, 15.75 s, Shivering Isles
     "ilav": ("0002D6EC", "imperial_m"),          # IlavDralgoner, a voice of the neural network, V5
 }
 FREEZE = """
@@ -192,10 +196,16 @@ def heard(run):
             continue
         text = " ".join(shown.read_text("utf-8").split())
         found = [(line, key) for line, keys in russian.items() if len(line) > 12 and line in text for key in keys]
+        # A short line such as «Да?» stands inside many others. It counts when it is the whole subtitle and the person has that voice.
+        said = {" ".join(row.split("\t")[3].split()) for row in shown.read_text("utf-8").splitlines() if row.count("\t") > 2}
+        short = {key for line in said if 0 < len(line) <= 12 for key in russian.get(line, ())}
+        found += [(line, key) for line in said if len(line) <= 12 for key in russian.get(line, ())]
         rows = {}
         track = samples(record)
         for line, key in found:
             for name, _, number in lines.get(key, []):
+                if key in short and not name.startswith(PEOPLE[shown.stem][1]):
+                    continue
                 for language in ["en"] + [kind for kind in held if number in held[kind]]:
                     if (number, language) not in rows:
                         rows[(number, language)] = (*likeness(track, wav(number, language)), name, line)

@@ -16,6 +16,18 @@
 | 23:31:33 | character editor, hero import, run `demo_king1` | `UECC-Windows-E6F75EE0…`, reading 0x1d0525cf718 | **Probable.** `king.py` called SetCurrentName at 23:31:26, the editor reported ready about 2 s later. Without the remote the same import of «Криник_3» went through at 23:33:20. One run each, so not proven |
 | 23:27:50 | after the talk with M'aiq, run `demo_people` | `UECC-Windows-26D9955C…`, reading 0x8, +d890e0 +472c3bb +4590dbb | **Place found, trigger likely.** The game closed the subtitles of a speaker who was gone for it, see below. Before it the remote had switched off his movement (DisableMovement), begun the talk (startconversation player), closed the dialogue menu and sent `prid`. The new voices and lips were not in the game yet |
 
+## The place of 22 December 23:27 once more · 23 December 2026, 04:42:52
+
+`UECC-Windows-…`, newest of that morning: reading 0x8, +d890e0 +472c3bb +4590dbb, the three addresses of the talk with M'aiq. Pack 7adb21c33264 with the new voices, run `.work/komp043/v1`. Sir Thedret (0A000F76, placed, 110 units away, movement off) was speaking his third line when `talk.py` closed the menu by `RegisterSendClickedCloseIcon`. The game was gone 40 ms later.
+
+| Seen | Talk begun by | Person near | Line still running at the close | Crash |
+|---|---|---|---|---|
+| 22 December 23:27, M'aiq, voices of 0.4.2 | startconversation | no, by the note above | not recorded | yes |
+| 23 December 03:22 to 04:42, eight talks, guard, M'aiq, Adamus, beggar and others | the hero's own action | yes | no, the subtitle was already hidden | no |
+| 23 December 04:42, Sir Thedret | the hero's own action | yes | **yes** | yes |
+
+So the new voices are not needed for it, and the distance is not the condition either. The line that is cut off by the close is the suspect, seen once. **Open, matters for players:** does it happen when a player leaves with Esc in the middle of a line, with a person who belongs to the world? Until then `talk.py` waits for three silent seconds before it closes.
+
 ## What went wrong in the work
 
 The rebuilt animations were checked by size, by header and by reading the container back. No reader of Unreal assets had opened one, and the author's check sum had not been reached. Both were known and the file went into the game before the owner all the same.

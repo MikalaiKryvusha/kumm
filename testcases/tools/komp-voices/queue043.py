@@ -32,7 +32,7 @@ AUTHOR = ROOT / ".work/voice_lipsync/src/OBVR_RU_Voices_Legacy_0.4/OblivionRemas
 SAVE = ROOT / ".work/save276/overlay_clean"
 STEPS = ("before", "install", "talks", "prison", "control")
 # Seconds of recording. Short lines need 20, the longest ones their own length and a margin.
-PEOPLE = {"jailor": 20, "beggar": 20, "khajiit": 20, "argonian": 24, "orc": 20, "dunmer": 20, "saint": 20, "thedret": 24, "sheogorath": 24, "ilav": 24,
+PEOPLE = {"jailor": 20, "beggar": 20, "khajiit": 20, "argonian": 24, "orc": 20, "dunmer": 20, "thedret": 24, "sheogorath": 24, "ilav": 24,
           "adamus": 26, "mouth": 34}
 NECROMANCER = "00009ADD"
 
@@ -55,7 +55,7 @@ def cost(name):
     live.focus()
     time.sleep(30)
     live.measure("cost_still")
-    live.place(voices.PEOPLE["adamus"][0], 110)
+    live.place(voices.PEOPLE["jailor"][0], 110)  # not adamus: his greeting of V3 comes at the first talk only, with any copy of him
     live.ask(voices.FREEZE, live.state["target"])
     live.step(110, "front")
     live.first_person()
@@ -158,6 +158,9 @@ def talks():
     run("cost", "v1")
     for who, seconds in PEOPLE.items():
         run("person", "v1", who, seconds)
+    # Nobody may be missing, a silent person is a case that did not run.
+    silent = [who for who in PEOPLE if "\ttrue\t" not in (RUNS / "v1" / (who + ".txt")).read_text("utf-8")]
+    print("SILENT", silent, flush=True)
     run("fight", "v1")
     run("stop", "v1")
     run("heard", "v1")
