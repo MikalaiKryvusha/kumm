@@ -110,6 +110,7 @@ mechanized: `tools/pack050/foliage_find.py` of OblivionRemastered finds the shad
 
 ### EXP-0792 · 2026-12-23 · ❌→✅ · #oblivion #testing #claims #generator #stand
 class: expectation-from-the-wrong-source
+mechanized: none: which file has the last word is asked by hand, the whole load order is read before a number becomes an expectation
 **Context:** the first game runs of the creature generator with things and with groups the game makes itself, cases 273 and 274.
 **Tried / did:** three of our expectations turned a run red, and each time the game was right: 187 health from Oblivion.esm while AltarESPMain.esp has the last word (68 for 170), «a find is never above its owner» while his rule 3.6 gives up to 124 %, three things in the pockets while the console command of the stand copies the things of its source too.
 **Result:** ❌ two runs stopped at a check of ours. ✅ The cause was looked up in the memory of the open game and in the code before anything of the module was touched, the third run passed whole.
