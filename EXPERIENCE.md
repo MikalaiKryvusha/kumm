@@ -98,6 +98,24 @@
 
 ## Entries
 
+### EXP-0762 · 2026-12-23 · ✅ · #oblivion #launcher #tests #mutation #design #release
+class: data-in-code
+mechanized: `testcases/tools/komp052_shared.py`, `komp052_voice_name.py`, `komp052_old_reader.ps1`, `komp_launcher_tree.py`
+**Context:** launcher 0.5.2, large pack files as hard links, the name of the new voices. [Plan](plans/launcher052_disk_space.md), [report](testcases/reports/2026-12-23_launcher052.md).
+**Tried / did:** broke the finished launcher on purpose in six ways and ran the cases against each. Wrote the author of the voices into the code with a rule by pack number.
+**Result:** ✅ five broken launchers were caught, the sixth passed and so showed a check of 10 GB that was made twice in a row. ❌ The owner asked at once whether the name could come with the pack. It could, in half an hour, and the next voices need no launcher.
+**Lesson:** a broken version that passes points at work done twice or at a missing case, look which of the two. A fact about the pack belongs into the data of the pack: when a program asks «from which version on», look for the file that could say it itself. Before a field is added let the published readers read it.
+
+### EXP-0761 · 2026-12-23 · ❌→✅ · #oblivion #hang #dump #reporting #owner #driver
+class: claim-before-evidence
+mechanized: `testcases/tools/komp_loads.py` examines a failed start by itself, `tools/hang_gc.py`, `tools/hang_stack_room.py`
+**Context:** a load that hung once, two small dumps, the question whether the new voices are to blame. [Bug 202](bugs/202_komp_load_hang.md).
+**Tried / did:** followed the game thread down to the object it waits for, found a neat explanation and said it aloud to the owner. Then read what the threads were doing that should have finished the work.
+**Result:** ❌ the explanation was the end of the chain, not its beginning, and the owner was already thinking of a report to the author of a mod. ✅ LTSharpe's own hang record lay beside the game all the time: one thread had fallen inside the video driver and stood behind a message box nobody saw.
+**Lesson:** a waiting thread names the victim. Ask next who had to finish the work and what THAT thread does, and only then speak of a cause. Look for the records other programs keep beside the game before reading machine code. A sentence to the owner carries the word «version» until the last link is seen.
+**Repro:** `grep -n "handled fault" .work/hang_0835/OblivionPerfFix-crash.txt`
+**Trigger:** «the game hangs», a game thread in `SwitchToThread`, a cause that explains the waiting and not the missing work.
+
 ### EXP-0760 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #scripts #saves #owner-data
 class: stand-blames-the-product
 mechanized: `testcases/tools/komp-voices/king.py` (both steps), `testcases/tools/komp-combat/cases.py` (`hidden_target`, `STEP`), `testcases/tools/komp_saves_back.py`
