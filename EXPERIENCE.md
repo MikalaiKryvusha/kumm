@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0777 · 2026-12-23 · ❌→✅ · #oblivion #saves #stand #console #load-order #verdict
+class: red-from-the-stand
+mechanized: `testcases/tools/komp_order043.py` compares two save files, nothing goes into a chest by a command any more
+**Context:** does a save of 0.4.2 keep its things when a plugin leaves the load order. Three sabres were to go into a chest by `4B0016FE.additem`, the remote answered «OK submitted».
+**Tried / did:** after the update the chest gave no sabre. It looked like lost loot of the player and the release waited.
+**Result:** ❌ the red was the stand's: «submitted» only says that the line reached the console, and a command for a thing in the world does nothing there. ✅ the save file of the OLD version answered in a minute, the sabre was nowhere in it, and the same reading showed that every real thing had come through.
+**Lesson:** prove that the thing was there before you say that it is gone. For «is something lost» compare the two save files as a whole, `komp_save_changes.py` reads them, that covers everything and not one thing put there for the test.
+**Repro:** [run](testcases/reports/2026-12-23_komp043_old_save.md), runs 2, 4 and 6.
+**Trigger:** «OK submitted», a loss after an update, a console command with a number before the point.
+
 ### EXP-0776 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #film #evidence
 class: pass-without-the-condition
 mechanized: `testcases/tools/komp-combat/cases.py`, `AWAY` prints what the teleport and the hiding answered, `skill` reads the number back
