@@ -1,4 +1,4 @@
-"""The amulet of the hero in the game: run.py go <run name> without|with [effects]. Cases of testcases/TC_komp_amulet.md. Start it through komp_hidden.py. [NOT-TESTED]
+"""The amulet of the hero in the game: run.py go <run name> without|with [effects|after:<earlier run>]. Cases of testcases/TC_komp_amulet.md. Start it through komp_hidden.py. [NOT-TESTED]
 
 `without` is the control: only watch.lua, so the fault of the game itself is seen. `with` adds the module. One start of the game each, the same steps.
 `effects` shows the effects of effects.py after the cases, in the same game. main.lua of KrinikOblivionTweaks comes back byte for byte. Lock kumm-amulet. run.py stop <run name> finishes a run by hand.
@@ -21,7 +21,8 @@ LOG = SCRIPTS.parents[2] / "UE4SS.log"
 WHO = "kumm-amulet"
 SAVES = KUMM / ".work/save276/overlay_clean"
 AMULET = "0003802B"             # JewelryNecklace5Gold, a wide one that shows
-# MiddleShirt08, LowerShirt06, UpperShirt02, MiddleShirt02, LowerShirt13, UpperShirt06: the stand takes the first two that show an amulet.
+NECRO = "000146C6"              # the amulet of the necromancer, a comment on the page of 5865 says it still sinks sometimes
+# MiddleShirt08, LowerShirt06, UpperShirt02, MiddleShirt02, LowerShirt13, UpperShirt06: the stand takes the two whose numbers differ most.
 SHIRTS = ("00064F77", "00028732", "0001C887", "0001C831", "0002C0F6", "00064FE5")
 READ = """
  local p=controller():K2_GetPawn()
@@ -73,15 +74,20 @@ class Run:
         for line in ("tgm", "tcai", "set gamehour to 12", "set timescale to 0", f"player.additem {AMULET} 1", *(f"player.additem {s} 1" for s in SHIRTS)):
             g.console(line)
         self.person(1)
-        shown = []
+        shown = {}
         for shirt in SHIRTS:
             g.console("player.equipitem " + shirt)
             g.console("player.equipitem " + AMULET)
             time.sleep(2.5)
-            if "hidden=false" in g.ask(READ):
-                shown.append(shirt)
+            answer = g.ask(READ)
+            if "hidden=false" in answer:
+                shown[shirt] = float(re.search(r"want ([0-9.]+)", answer)[1])
         session.say("shirts that show an amulet", shown)
-        assert len(shown) > 1, "no two shirts show the amulet"
+        # In m3 both shirts wanted 0.900, so a number left over from one could not be told from the right one of the other.
+        first = max(shown, key=shown.get)
+        second = min(shown, key=shown.get)
+        assert shown[first] - shown[second] > .1, "no two shirts want different numbers"
+        shown = [first, second]
         g.console("player.equipitem " + shown[0])
         time.sleep(3)
         self.look("A1 a shirt put on under the amulet")
@@ -107,6 +113,23 @@ class Run:
         self.look("A6 after a travel into a town")
         time.sleep(60)      # people come and go, the cost of the module among them
         self.look("A7 a minute later", False)
+        g.console(f"player.additem {NECRO} 1")
+        g.console("player.equipitem " + NECRO)
+        time.sleep(3)
+        self.look("A10 the amulet of the necromancer")
+        g.console("player.equipitem " + AMULET)
+        time.sleep(2)
+        sys.path.append(str(HERE.parent / "komp-souls"))
+        from souls import Souls
+        Souls.save(g)               # for A8, a start of its own: go <name> without after:<this run>
+        self.result()
+
+    def loaded(self):
+        self.person(1)
+        self.look("A8 a save made with the amulet on, after a new start")
+        self.result()
+
+    def result(self):
         session.say("RESULT", "all pass" if not self.bad else "FAILED: " + ", ".join(self.bad))
 
 
@@ -134,9 +157,10 @@ def go(name, mode, more=""):
             # watch.lua loads the module itself, it times its callbacks.
             ours = (NEW / "main.lua").read_bytes().replace(b'require("KrinikAmulet")', b"")
             main.write_bytes(ours + f'\nAMULET_FIX = {"true" if mode == "with" else "false"}\nrequire("KrinikAmuletWatch")\n'.encode())
-            session.start(folder, WHO, SAVES)
+            before = more[6:] if more.startswith("after:") else ""
+            session.start(folder, WHO, WORK / "runs" / before / "after/SaveGames" if before else SAVES)
             run = Run(folder)
-            run.cases()
+            run.loaded() if before else run.cases()
             if more == "effects":
                 import effects
                 effects.show(run.g, session.say)
