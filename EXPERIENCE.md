@@ -103,13 +103,7 @@
 **Tried / did:** followed the setting to every place that reads it. Only the last step reads it, the search for the quests runs for the two keys and went on.
 **Result:** ❌ the claim, ✅ found by reading before the release.
 **Lesson:** a setting that hides a thing does not stop its work. Before «switched off» is written as a saving, find who reads the setting and measure again with it off.   → link: testcases/reports/2026-12-24_komp045_review.md
-
-### EXP-0806 · 2026-12-24 · ❌→✅ · #oblivion #performance #mods #review #claims #per-object-work-every-frame
-
-**Situation.** Mod 5886 cost 0.18 to 0.34 ms in every frame and up to 14 ms at once. We switched its name beside the compass off, `QuestNames=0`, and wrote in the settings file, in STATUS and in the README that this had been the cost. It had not been measured afterwards.
-**Cause.** The time went into another part: for the keys `]` and `[` the mod walked the whole journal and asked the game for the places of one quest ten times a second. The switch did not reach that code. The reviewer found it by reading, with a prediction that the next run could refute.
-**Lesson.** A setting named after a thing on the screen does not say which work it stops. Before a switch is called the remedy, follow it to the call that burns the time, or measure once with it. Work for a key belongs to the press of the key.
-**Guard.** The cost line of the library stands in `komp-mods045/run.py`, the case is M5886 cost and keys in `TC_komp_mods045.md`.
+**Guard:** the cost line of the library stands in `komp-mods045/run.py`, case M5886 cost and keys in `TC_komp_mods045.md`. Work for a key belongs to the press of the key.
 
 ### EXP-0805 · 2026-12-24 · ❌→✅ · #oblivion #testing #ue4ss #blueprint #claims
 
