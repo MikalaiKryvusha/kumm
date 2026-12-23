@@ -60,9 +60,11 @@ KNOWLEDGE: layers of the interface and saved settings on the [game map](games/Ob
 
 KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bug 191](bugs/191_komp_damage_scale.md), the soul capture event in [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md), the camera lengths and the lessons of Conan in [plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md), the voice pack in the notes above. EXP-0729 and EXP-0732.
 
-### Seat souls, session 43f0f0, runs of 0.4.3, since 23 December 03:02
+### Handover of the seat souls, session 43f0f0, 23 December 05:50
 
-The coordinator 2beffd closed his chat and gave ALL game runs of 0.4.3 to this seat: T1 to T11, V1 to V11, P1 to P5, then E1 to E9 of the soul gems. After them the seat `creatures` asks for one short game.
+The chat closed at 86 % of its window. The work is free: the rest of V, P1 to P5, the soul gems. A new window reads this section, takes the seat `souls` and asks the coordinator for the turn of the game. Commands run from KUMM. No file of this seat is left in the installation.
+
+KNOWLEDGE: how the remote places people, reads menus and why a talk is not closed in the middle of a line, [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · added strings, «<MISSING STRING TABLE ENTRY>» and the markers of the map on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · [bug 274](bugs/274_komp_voice_demo_crashes.md) · EXP-0758.
 
 - [x] Both candidates built again with `--english`, 23 December 03:04: without voices **ca4293952ad1**, `.work/ft_build43/_work/cand3`, 15 new files, 10,779,363 bytes · with voices **7adb21c33264**, `cand4`. The older `cand1` and `cand2` have no English repair, do not install them.
 - [x] **The installation holds the published 0.4.2 since 05:16,** 7c3aec8f4fc7, 681 files, Full in Russian, lock free. From the pack with the voices the way back has two steps: `komp_switch.ps1 -Pack .work/ft_build43/_work/cand3/… -Expect 7adb21c33264 -Lang ru -Voice SynthVoiceRu -Backup <new> -Apply`, then `komp_restore.py <0.4.2 pack folder> .work/komp043/from042/installation.json <new>`. The first backup is 11 GB, delete it.
@@ -75,19 +77,8 @@ The coordinator 2beffd closed his chat and gave ALL game runs of 0.4.3 to this s
   4. Sheogorath said nothing at the lake, try him in his palace.
 - [ ] P1 to P5, commands in [TC_komp043](testcases/TC_komp043.md). With the voices only after Nikolai's word about the free space.
 - [ ] **Soul gems E1 to E9** with `testcases/tools/komp-souls/wear.py`, never run: `souls.py start <run> .work/ft_soul_wear/_work/dll`, E2 first, «121/1271». The run of `wear_mutants.py` waits for Nikolai's own word, asked in the chat of session 43f0f0.
-- Keep `.work/komp043/v1`, `v1b` (recordings of the voices, 6 GB) until Nikolai has listened or the release is out. The older candidates `cand1` and `cand2` can go.
-
-### Handover of the seats voices, ru_texts and souls, session a7d5a4, 23 December 02:54
-
-[OWNER] 23 December 2026 02:52 Minsk · «Напиши в конце сам себе старт промпт, я скопирую и начну тебе новый чат». No game was started in this chat, the installation, the saves and the lock were not touched. [Earlier handover of ru_texts](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seat-ru_texts-moved-by-the-seat-souls).
-
-- [ ] **0.4.3 waits for its game run,** the coordinator gives the turn. Two candidates in `.work/ft_build43/_work`: `cand1`, 0472f44799bf, names and texts, a player loads 4.8 MB, first T1 to T11 of [TC_komp043](testcases/TC_komp043.md). `cand2`, ced288a27fab, the same with the voices, 11.46 GB, V1 to V11, then the launcher, P1 to P5. [Report of the build](testcases/reports/2026-12-23_komp043_build.md). T4 and T7 prove two conclusions nobody has seen: strings written straight into the tables, «Лагерь» by words.
-- Composer: `tools/pack043/build.py`, branch `0.4.3-build` of the private pack, c08258b, keys `--voices <built> <archives>` and `--english`. Row H goes into 0.4.3, [OWNER] 02:58 «3 чинить», so both candidates are built once more with that key. The four broken packs of bug 272 are its tests.
-- [ ] **For Nikolai, through the coordinator:** 24 GB of free space for the update, [epic 175](../OblivionRemastered/plans/175_EPIC_komp043.md) · the sentence that beggars and townspeople used to answer in English · the draft notes, local public branch `0.4.3-build`, d2c2fbe, not pushed.
-- [ ] **Wear of soul gems, module 0.3.0,** `feature/soul-wear`, bf1bbf7 private, 4c5938f public, folder `.work/ft_soul_wear`. Written and green on the game's own code without the game. `testcases/tools/komp-souls/wear_mutants.py` is repaired since 23 December 03:02 (it copies all of `tools/`, makes `_work`, lets a broken version compile and first asks that the sound source passes), syntax checked only. The run needs the word of Nikolai himself, asked in the chat of session 43f0f0. The DLLs in `_work/dll` belong to the committed source: built again on 23 December 03:43, equal byte for byte, c19655e10fe5. Then E1 to E9 of [TC_komp_souls101](testcases/TC_komp_souls101.md) in the game, E2 first: does Unreal show «121/1271».
-- Keep `.work/voice_lipsync/full/pack` and `full/archives` (11.5 GB, `cand2` links to them), `.work/voice_lipsync/files`, `.work/ft_voices43`, `.work/ft_ru_texts`, `.work/ft_build43`. `.work/voice_lipsync/src` (7 GB) can go, it comes back from `files` in a minute.
-
-KNOWLEDGE: how long a line lasts and the faces of the game on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the voice build on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · wear, recharge window and altar in research 200 of `feature/soul-wear` · EXP-0754.
+- [ ] **For Nikolai, through the coordinator:** the free space for the update with the voices, [epic 175](../OblivionRemastered/plans/175_EPIC_komp043.md) · the sentence that beggars and townspeople used to answer in English · the draft notes, local public branch `0.4.3-build`, d2c2fbe, not pushed.
+- Keep `.work/komp043/v1`, `v1b` (recordings of the voices, 6 GB) until Nikolai has listened or the release is out, `.work/ft_build43`, `.work/ft_soul_wear`, `.work/voice_lipsync/full/pack`, `full/archives` and `files`. `.work/voice_lipsync/src` holds the author's archives for V11. [Earlier handover of session a7d5a4](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seats-voices-ru_texts-and-souls-moved-by-session-43f0f0).
 
 ### Handover of the seat combat, session 835062, 23 December 00:05
 

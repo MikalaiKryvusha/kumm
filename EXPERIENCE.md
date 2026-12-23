@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0758 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #voices #control
+class: stand-reported-success
+mechanized: `testcases/tools/komp-voices/talk.py` (an empty subtitle is NO TALK, the distance is read after a teleport), `queue043.py`, `ends`
+**Context:** a queue of twelve talks in the game, then a scene and a control, [report](testcases/reports/2026-12-23_komp043_game.md).
+**Tried / did:** the queue ended with «exit 0» and I told Nikolai it had gone through.
+**Result:** ❌ the 0 belonged to the `echo` behind the command, the queue had stopped at the eleventh person. «TALK» was printed for six silent people, because the check asked for a word that is always there. The prison «passed» twice with nobody speaking. ✅ comparing the recording with the sound file, and its last 2.5 s, told the truth for every person.
+**Lesson:** a stand has to prove that the thing under test happened: ask for the content (which sound, which text, how far), never for the end of the script. And run the control early: the line chosen for the repaired archives was whole without the repair too, so it had proven nothing.
+**Repro:** `python -B -X utf8 testcases/tools/komp-voices/queue043.py ends .work/komp043/v1b`
+**Trigger:** a long run in the background, `; echo "exit $?"`, a check that has not failed yet.
+
 ### EXP-0757 · 2026-12-23 · ❌→✅ · #oblivion #rendering #measurement #raytracing #hidden-objects
 class: measured-standing-only
 mechanized: `testcases/tools/komp-water/flight.py`, the same flight for every variant with long frames and memory

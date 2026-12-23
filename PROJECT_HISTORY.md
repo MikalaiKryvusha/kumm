@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 23 December 2026 · Handover of the seats voices, ru_texts and souls, moved by session 43f0f0
+
+[OWNER] 23 December 2026 02:52 Minsk · «Напиши в конце сам себе старт промпт, я скопирую и начну тебе новый чат». No game was started in this chat, the installation, the saves and the lock were not touched. [Earlier handover of ru_texts](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seat-ru_texts-moved-by-the-seat-souls).
+
+- [ ] **0.4.3 waits for its game run,** the coordinator gives the turn. Two candidates in `.work/ft_build43/_work`: `cand1`, 0472f44799bf, names and texts, a player loads 4.8 MB, first T1 to T11 of [TC_komp043](testcases/TC_komp043.md). `cand2`, ced288a27fab, the same with the voices, 11.46 GB, V1 to V11, then the launcher, P1 to P5. [Report of the build](testcases/reports/2026-12-23_komp043_build.md). T4 and T7 prove two conclusions nobody has seen: strings written straight into the tables, «Лагерь» by words.
+- Composer: `tools/pack043/build.py`, branch `0.4.3-build` of the private pack, c08258b, keys `--voices <built> <archives>` and `--english`. Row H goes into 0.4.3, [OWNER] 02:58 «3 чинить», so both candidates are built once more with that key. The four broken packs of bug 272 are its tests.
+- [ ] **For Nikolai, through the coordinator:** 24 GB of free space for the update, [epic 175](../OblivionRemastered/plans/175_EPIC_komp043.md) · the sentence that beggars and townspeople used to answer in English · the draft notes, local public branch `0.4.3-build`, d2c2fbe, not pushed.
+- [ ] **Wear of soul gems, module 0.3.0,** `feature/soul-wear`, bf1bbf7 private, 4c5938f public, folder `.work/ft_soul_wear`. Written and green on the game's own code without the game. `testcases/tools/komp-souls/wear_mutants.py` is repaired since 23 December 03:02 (it copies all of `tools/`, makes `_work`, lets a broken version compile and first asks that the sound source passes), syntax checked only. The run needs the word of Nikolai himself, asked in the chat of session 43f0f0. The DLLs in `_work/dll` belong to the committed source: built again on 23 December 03:43, equal byte for byte, c19655e10fe5. Then E1 to E9 of [TC_komp_souls101](testcases/TC_komp_souls101.md) in the game, E2 first: does Unreal show «121/1271».
+- Keep `.work/voice_lipsync/full/pack` and `full/archives` (11.5 GB, `cand2` links to them), `.work/voice_lipsync/files`, `.work/ft_voices43`, `.work/ft_ru_texts`, `.work/ft_build43`. `.work/voice_lipsync/src` (7 GB) can go, it comes back from `files` in a minute.
+
+KNOWLEDGE: how long a line lasts and the faces of the game on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the voice build on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · wear, recharge window and altar in research 200 of `feature/soul-wear` · EXP-0754.
+
 ## 23 December 2026 · the handover of session 2beffd and of the seat ssr_marks, moved by the coordinator 1b5a33
 
 ### 23 December 2026 · 03:05 Minsk · handover of session 2beffd · pack 0.4.3 for the Russian version, then 0.5.0
