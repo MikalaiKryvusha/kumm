@@ -204,6 +204,10 @@ Read the applicable section before acting. The rule numbers refer to [HOUSE_RULE
    "<remote command>"…` (turn desktop HDR off before recording — `powershell -File SvarogsDream/tools/hdr.ps1 off`). Watch the clip before
    the verdict: the frame sheet next to the clip; transitions — `ffmpeg -ss <s> -t <s> -vf fps=10,scale=960:-1,tile=…`; what is seen — one
    line in the case. A UI case without a watched clip does not get `pass`.
+   **The footage of the release is collected during development.** Choose a fine place, a clean frame and good light for the run of a new feature,
+   keep the good recording in `docs/releases/media/<version>` of the branch or name its path and second in the run report. Before a release look
+   through these recordings first. A separate shoot only when nothing worthy was filmed. `[OWNER]` 2026-12-23 16:31 +03:00 · verbatim in
+   `researches/oblivion/KOMP_RELEASE_NOTES.md`, the checklist.
 
 ### Rule 8
 
