@@ -45,7 +45,17 @@ FIND = """local h=controller():K2_GetPawn() local best,d
 """
 STAND = FIND + """return ("distance=%.0f health=%d dead=%s"):format(d,best.ActorValuesPairingComponent:GetIntModifiedActorValue(8),tostring(best:IsDead()))"""
 # Animals have no bone in common with people, so aim at the middle of the body. A flying spell needs a short way.
-NEAR = FIND + """if d>320 then h:K2_TeleportTo({X=b.X+dx/d*260,Y=b.Y+dy/d*260,Z=b.Z+30},h:K2_GetActorRotation()) end return ("from %.0f"):format(d)"""
+# The engine refuses a place inside a slope and leaves the hero where he is, then every spell misses: higher places, then other sides.
+NEAR = FIND + """if d<=320 then return ("from %.0f"):format(d) end
+ local way=math.atan(dy,dx)
+ for _,turn in ipairs({0,40,-40,80,-80,130,-130,180}) do local a=way+math.rad(turn)
+  for _,up in ipairs({30,130,260}) do
+   if h:K2_TeleportTo({X=b.X+math.cos(a)*260,Y=b.Y+math.sin(a)*260,Z=b.Z+up},h:K2_GetActorRotation()) then
+    return ("from %.0f, %d degrees aside, %d up"):format(d,turn,up) end
+  end
+ end
+ return "no free place"
+"""
 # The target walks and the camera swings around the hero, so the aim is taken anew on every frame until the spell has left.
 CAST = FIND + """local pc=controller() local n=0
  local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
@@ -131,8 +141,8 @@ class Souls:
 
     def cast(self, spell, ref):
         self.console("SelectPlayerSpell " + spell)
-        self.lua(SAFE % NEAR, ref)
-        time.sleep(.6)
+        say(self.lua(SAFE % NEAR, ref))
+        time.sleep(.9)
         self.lua(SAFE % CAST, ref)
         time.sleep(2.8)
         return self.lua(SAFE % STAND, ref)

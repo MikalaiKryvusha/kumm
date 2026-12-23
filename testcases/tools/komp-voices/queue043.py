@@ -191,8 +191,9 @@ def talks():
 
 
 def new_game():
-    run("prison", "v2", limit=1500)
-    run("stop", "v2")
+    name = "prison_" + time.strftime("%H%M")
+    run("prison", name, limit=1500)
+    run("stop", name)
 
 
 def escape():
