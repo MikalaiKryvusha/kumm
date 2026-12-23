@@ -99,7 +99,7 @@ Learned with the water on 23 December, [report](../../reports/2026-12-23_komp_wa
 - **`wcam "x y z yaw pitch"`** is a free camera without hero and interface, `wcam stop` ends it, both through `scene.send`. It sways until `StopAllCameraShakes(true)`. Its numbers are those of Unreal: the position of the game times 1.42875, the sign of y turned, heading minus 90.
 - **A look at the frames comes before the numbers.** Four series of that night were void: a turning camera, a game left in the variant before, the load menu after a death.
 
-Learned with the texts of 0.4.3 on 23 December, [report](../../reports/2026-12-23_komp043_game.md), tools `komp-texts/texts.py` and `komp-voices/talk.py`:
+Learned with the texts of 0.4.3 on 23 December, [report](../../reports/2026-12-23_komp043_game.md), tools `komp-texts/texts.py` and `komp-voices/talk.py`. `komp-voices/queue043.py` runs the voice cases V1 to V11 as one queue, its `ends` says whether a line was heard to its last word. `komp-souls/wear.py` is for the wear of soul gems. Neither has been in the game on 23 December 04:20:
 
 - **`widgets` also lists texts that have faded out,** and the sample texts of widgets («Acrobatics increased to 20»). The name of a thing stays in the list after the hero has walked away. Take a still with every reading, `Texts.screen` does both.
 - **A placed thing** is found by `VTESObjectRefComponent.FormIDInstance`, 0xff000000 and higher for what was made in this game. `Texts.put` places it, looks at it and returns its number. Things that belong to the level answer 0. A new activator of a plugin (31000ED9) got no body from `placeatme`.
