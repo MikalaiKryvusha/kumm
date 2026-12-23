@@ -132,6 +132,8 @@ Learned with the creature generator on 23 December, 21:05 to 21:26, [report](../
 
 - **Every window has its buttons in its view model.** `FindFirstOf("VContainerMenuViewModel"):RegisterSendButtonExitHandler()` closes the pockets of a body, no key and no focus. The injected Back action of the interface does nothing. All names with their parameters stand in the reflection dump `.work/npcmanager/objects.txt`: `grep "Function /Script/Altar.VSpellMakingMenuViewModel" …`.
 - **A stand that stopped with the game open on a hidden desktop** goes on with `komp_hidden.py --join <lock name> <output> python …`. It refuses while the lock belongs to another session.
+- 🔴 **Never stop a program that speaks to the remote from outside.** On 23 December 21:37 a killed runner left its request open and its own lines in `actions.lua`. The channel stays shut until the game ends, the game cannot be asked to quit, and the next run refuses an unknown remote. Way out: end your own game by the number in `<run>/game.txt`, wait for `verified.txt`, cut everything from `actions.tempmenu = function(arg)` up to the last `return actions` out of `actions.lua` and compare with 5a74959b92d8. Release the lock last.
+- **A background wait for the lock takes it the moment it is free,** also when the queue has changed since. Ask for the queue before arming one.
 - **The things and the record of any form in the open game:** `komp_forms.py <pid> show|holds|created`, read from outside, the game is not asked.
 
 ### Cost of the effect repair

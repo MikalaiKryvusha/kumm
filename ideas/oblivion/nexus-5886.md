@@ -1,6 +1,6 @@
 # Show All Active Quest Markers on Map
 
-**Created:** 2026-12-23 21:15 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** read in full, not installed, never started in our game. Nikolai decides
+**Created:** 2026-12-23 21:15 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** read in full, not installed, never started in our game. **Decided:** Nikolai takes it into Full, 23 December 2026 21:36 to 21:37, passed on by the seat main050. How the goals become Russian and whether the other quests show on the compass is open
 **Outbound:** [compass and names](hud_compass_and_names.md) · [Additional Map Markers 479](nexus-479.md) · [No Starting Map Markers 259](nexus-259.md) · [Auto Local Map 1119](nexus-1119.md)
 
 **Source:** [Nexus Mods 5886](https://www.nexusmods.com/oblivionremastered/mods/5886), SmcBoyardee, 0.9.4 of 17 December 2026, beta, one file 24661 · [source code](https://github.com/SmcBoyardee/ShowAllActiveQuestMarkersOnMap), commit 1326e35, the same version.
