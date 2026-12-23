@@ -5,15 +5,41 @@
 **When/context:** 2026-12-20 12:53, Nikolai loading his save after the restart; reported 12:54
 **Fixing:** this session
 
-## 23 December 2026 08:35 · a hang while loading, without MoreQuickKeys
+## 23 December 2026 08:35 · the video driver fell while shaders were prepared, the game waited behind an unseen message box
 
-- **Seen once,** the stand of the voices, pack 7adb21c33264 (0.4.3 with the voices, not published), Full RU, Continue from the title into the test save `.work/save276/overlay_clean`. The same save had loaded on this pack at 08:31, and on 0.4.2 in about ten starts of the night. MoreQuickKeys has not been in the pack since 0.4.1, so this is another case than below.
-- The window did not answer from 08:35:44 on, UE4SS.log stands still at that moment, about one core busy, the process alive at 08:39.
-- Two dumps 30 s apart show the same stack of the game thread: `NtDelayExecution` ← `SwitchToThread` ← exe+0xF2F726 ← exe+0xF5ED14 ← exe+0x3D7D93E ← exe+0xDF2130 ← exe+0x102F175 ← exe+0x102F3DD and further into the engine tick. It turns in a waiting loop of the engine itself. No Lua function and no mod stands on that stack, only the ProcessEvent hook of UE4SS far below.
-- **The other threads,** `python -I -X utf8 tools/hang_groups.py <stacks.txt>`: 224 threads are 64 different stacks, nearly all asleep. Three stand out. tid 26516 and 40680 turn in the same waiting function as the game thread (return address exe+0xF5ED1E, called from exe+0xDF2130 ← exe+0x37F7571, and from exe+0x26B3B0B). tid 38368 waits in exe+0xE32330, called through version.dll+0x220798, the hooks of LTSharpe. [AI] So it looks like threads that wait for each other, and LTSharpe takes part in one of these waits. Neither is proven. [/AI]
-- Traces: `KUMM/.work/hang_0835`, `h.dmp`, `h2.dmp`, `h.cdb.txt`, `stacks.txt`, `UE4SS.log`.
-- [ ] Next: name exe+0xF2F726 and its caller, which queue or task it waits for, and look at the other threads in `stacks.txt` for the one that should have finished it. Then count loads on the pack with the voices as below, before 0.4.3 with the voices goes out.
-- [x] **Control, 0.4.2, 23 December 08:41 to 08:55:** eight starts in a row through Play and Continue into the same save, eight reached the world, 101 to 107 s each with the quit, `python -B -X utf8 testcases/tools/komp_loads.py v042 08:55`. With the pack of the voices two starts of the morning reached the world and one hung. Too few to blame the voices.
+**In one line.** Not a waiting loop of its own and not the voices: a thread that prepares shaders got an error out of the NVIDIA driver, the game opened the window «Out of video memory trying to allocate a rendering resource» and waited for a click on it, and the load waited for the shaders.
+
+- **Seen once,** pack 7adb21c33264 (0.4.3 with the voices, not published), Full RU, Continue from the title into the test save `.work/save276/overlay_clean`. The same save had loaded on this pack at 08:31. MoreQuickKeys has not been in the pack since 0.4.1, so this is another case than below.
+- **The witness is LTSharpe's own hang record,** `OblivionPerfFix-crash.txt` beside the game, every thread by name, once after 10 s and once after 20 s. The game rotates it away at the next record, so copy it first. Copy: `.work/hang_0835/OblivionPerfFix-crash.txt`.
+
+### What happened, in order
+
+1. 08:35:49. The world is loaded, frame 4307 begins. 14 threads `PSOPrecompilePool` and 4 driver threads compile shaders with all cores.
+2. The game thread starts a full garbage collection, exe+0x100DE10 → 0x102F375 → 0x102EFC0. That function asks every object of the list exe+0x9109130 «ready to be destroyed?» (virtual slot 0xB8) and sleeps 0 ms between the rounds. Three objects say no for ever, the count stands in r14 and rsi of both dumps. The last answer came from exe+0x3D7D930, which stands in one single virtual table, that of **NiagaraSystem** (`testcases/tools/komp_exe_class.py <exe> 0xb8:0x3d7d930`). It first asks the check of its parent FXSystemAsset, 0x34242C0, and that one says no while the field +0x30 is set. In the source of UE 5.3 this field is `PrecachePSOsEvent`, the event of the shaders still in preparation. [AI] The name of the field is from memory of the engine source, the test itself is read in the code. [/AI]
+3. 08:36:04. Thread 43236, `PSOPrecompilePool #13`: ACCESS_VIOLATION in the driver, nvwgf2umx.dll+0x38F762, version 32.0.16.2140 (621.40). It reads a field of an object whose address is null (`mov rax, [r14+0xD378]`, r14 from `[rcx+0xB8]`). The driver catches it itself.
+4. `ID3D12Device::CreatePipelineState` returns 0x8007000E, E_OUTOFMEMORY, the code lies on the stack of the thread. The engine goes the way of `D3D12Util.TerminateOnOutOfMemory`, exe+0x2567550 → 0xF4F8B0 → 0xF56900 → `GetMessageW`: a message box that waits for a click. Nobody saw it, the run was made without eyes on the desktop.
+5. The other 13 threads wait for a lock inside the driver (`RtlAcquireSRWLockShared` ← nvwgf2umx.dll+0xA32A62), which the fallen thread most likely never gave back. No shader is finished any more, the event of point 2 never comes, the load never ends.
+
+For a player this is the end of the game with a message about video memory, the hanging load is only what it looks like from outside.
+
+### What it is not
+
+- **Not video memory:** 6.2 of 14.9 GB in use.
+- **Not two threads that wait for each other,** the guess that stood here in the morning. 26516 and 40680 are loops of the engine that sleep by themselves, 38368 is the thread of LTSharpe that writes «alive» every 11 s, also during the hang.
+- **Not shown to be LTSharpe.** No code of it on the stack of the game thread or of the fallen one. `TaskWaitDeadlockGuard` is about another wait, task threads that wait for a wake-up call. `PsoCompileThreadPool=-1` does make 14 threads compile at once, on the engine's own pool with stacks of 512 KB, while the task threads the game would use have 11.5 MB.
+- **Not the stack.** A report on the web says the NVIDIA compiler can run over the small stack of a worker and is then refused as «out of memory». Read in both dumps with `python -X utf8 tools/hang_stack_room.py <dump> <record>`: the fallen thread never went deeper than 56 KB of its 512, the other 13 the same.
+- **Not shown to be the voices.** They bring sound files only, no effect and no shader.
+
+### Open
+
+- [ ] Why did the driver fall: its own fault, or no memory left?
+  - **For the driver:** 621.40 is on the list of a blog of 9 December 2026 about UE5 games that fail while shaders are prepared, with the very text `CreatePipelineState Failed (HR:0x8007000E)`, [DTG Reviews](https://www.dtgre.com/2026/12/nvidia-621-ue5-shader-compilation-crash-rollback-fix.html). It names 621.01 to 621.47 and says that going back to 617.42 helped some. The blog links no reports, NVIDIA has not confirmed anything. Many players name the same code in the [NVIDIA thread of 621.14](https://www.nvidia.com/en-us/geforce/forums/game-ready-drivers/13/592433/geforce-grd-62114-feedback-thread-released-11426/), seen in search results only.
+  - **For memory:** Windows had 1.55 GB of commit left at that moment. The page file could still grow by 26.8 GB, it lies on drive D and is limited by the free space there. Against it: in good runs the lowest value was even less, 0.28 GB (08:54), 0.28 and 0.37 GB (10:49), 0.31 GB (11:01), and the memory of the game stood still at 13.2 GB while the shaders were compiled.
+- [ ] [OWNER] 23 December 2026 11:09 Minsk, passed on by the main agent · «мод может быть и не виноват, но LTSharpe тот - что может быть заинтересован в починке таких косяков игры». A draft for his tracker follows after the series, it goes out only on Nikolai's word. His tracker on 23 December: nothing under «out of video memory» or «nvwgf2umx», the titles of the last 60 issues read.
+- [ ] Series on the pack with the voices, ten starts as the machine is, `python -B -X utf8 testcases/tools/komp_loads.py voices <until HH:MM> --starts 10`, every line with the least memory Windows had left. The page file stays as it is until then, that decision waits for this row of numbers. When it hangs: `python -I -X utf8 tools/hang_gc.py <pid>` names the objects, look for the message box, keep the record of LTSharpe, no full dumps while drive D is short of space.
+- [x] **Control, 0.4.2, 23 December 08:41 to 08:55:** eight starts in a row through Play and Continue into the same save, eight reached the world, 101 to 107 s each with the quit. With the pack of the voices two starts of the morning reached the world and one hung.
+
+**Correction.** At 11:05 I said aloud to Nikolai that the game locks itself while it destroys effects whose shaders are not ready. That was the second half of the chain taken for its beginning. Taken back aloud at 11:08 and in the message to the main agent. Nikolai's idea of an issue for LTSharpe (11:06, passed on by the main agent) rests on that sentence and has no ground so far.
 
 ## The owner's words
 
