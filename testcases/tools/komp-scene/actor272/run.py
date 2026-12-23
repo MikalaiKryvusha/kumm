@@ -3,7 +3,7 @@ Case 272 are two wolves, case 273 two goblins that also carry items of their own
 game makes itself where nobody has been yet, cell 9 7 of Tamriel (komp_encounter_points.py).
 
   run.py build            compile the probe twice, the game's and the fixture's
-  run.py check            offline: the six calls on a private copy of the game file, a foreign call, the numbers of both levels
+  run.py check            offline: the seven calls on a private copy of the game file, a foreign call, the numbers of both levels
   run.py go <run> [goblins|encounter]   everything in one go: lock, probe in, first game, cold start, probe out, saves back. About 12 minutes
   run.py stop <run>       after a failed case: quit, wait for the saves, take the probe out. Then release the lock by hand
 
@@ -29,7 +29,7 @@ sys.path[:0] = [str(TOOLS), str(TOOLS/"komp-combat"), str(HERE.parent/"actor271"
 import komp_session as session  # noqa: E402
 
 say = session.say
-NAME, WHO = "KompNative272", "kumm-creatures"
+NAME, WHO = "KompNative272", "kumm-altars"
 WIN = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64")
 EXE = WIN/"OblivionRemastered-Win64-Shipping.exe"
 DLL, LOG = WIN/"OBSE/Plugins"/(NAME+".dll"), WIN/"OBSE/Plugins"/(NAME+".log")
@@ -38,14 +38,19 @@ RUNS = ROOT/".work/creatures/runs"
 WOLF = "0006E912"
 EXPECTED = {9: dict(health=84, fatigue=77, combat=43, magic=23, stealth=43, attack=14),
             37: dict(health=308, fatigue=224, combat=99, magic=79, stealth=99, attack=42)}
-# CreatureGoblin3Berserker: level 8, health 170, fatigue 300, skills 70 5 20, attack 4. The things stand in native272.cpp too, `gifts`.
+# CreatureGoblin3Berserker as AltarESPMain.esp has it, the last plugin that carries it: level 8, health 68, fatigue 65, skills 70 5 20,
+# attack 8. Oblivion.esm says 170, 300 and 4, the first version of this case was written from there. `installed` compares with the game's
+# folder before every run. The things stand in native272.cpp too, `gifts`.
 GOBLIN = "0001FCB3"
-GOBLINS = {9: dict(health=187, fatigue=321, combat=72, magic=7, stealth=22, attack=5),
-           37: dict(health=688, fatigue=936, combat=128, magic=63, stealth=78, attack=33)}
+GOBLINS = {9: dict(health=75, fatigue=69, combat=72, magic=7, stealth=22, attack=9),
+           37: dict(health=275, fatigue=202, combat=128, magic=63, stealth=78, attack=37)}
+SPECIES = {0x6e912: (1, 20, 35, (25, 5, 25), 5), 0x1fcb3: (8, 68, 65, (70, 5, 20), 8)}  # level, health, fatigue, skills, attack
+# The lake Rumare with nobody alive around the hero. His newest save changes from day to day, on 23 December it stood on a bridge.
+STAND = ROOT/".work/save276/overlay_clean"
 THINGS = {9: {"000229bb": 1, "00025058": 1, "0000000f": 9}, 37: {"00035dd4": 1, "0003634a": 1, "0000000f": 37}}
 PLACE, HERO = "9 7", 40
 KINDS = dict(wolves=(WOLF, EXPECTED, {9: {}, 37: {}}), goblins=(GOBLIN, GOBLINS, THINGS))
-CALLS = {0x6a092a1: 0x66b01f0, 0x6a092ec: 0x6627c60, 0x670f3c4: 0x66b01f0, 0x475ccca: 0x47ad2a0, 0x6627fba: 0x6641ac0, 0x693e83d: 0x6627c60}
+CALLS = {0x6a092a1: 0x66b01f0, 0x6a092ec: 0x6627c60, 0x6a0934f: 0x6639500, 0x670f3c4: 0x66b01f0, 0x475ccca: 0x47ad2a0, 0x6627fba: 0x6641ac0, 0x693e83d: 0x6627c60}
 
 
 def digest(path):
@@ -71,6 +76,19 @@ def build():
         say("built", name, digest(OUT/(name+".dll"))[:12])
 
 
+def installed():
+    """The two species as the installed plugins have them, the last one wins. Another pack would make our expected numbers wrong."""
+    import komp_soul_records as plugins
+    rows = plugins.records(b"CREA")
+    for form, want in SPECIES.items():
+        plugin, row = rows[form]
+        parts = dict(row)
+        a, d = struct.unpack_from("<IHHHhHH", parts[b"ACBS"]), parts[b"DATA"]
+        got = (a[4], struct.unpack_from("<H", d, 6)[0], a[2], tuple(d[1:4]), struct.unpack_from("<H", d, 10)[0])
+        need(got == want, f"{plugin} has {form:08x} with {got}, this case was written for {want}")
+    say("both species stand in the installed plugins as this case expects them")
+
+
 def mapped():
     """The game file laid out as in memory, private and never run."""
     import pefile
@@ -91,6 +109,7 @@ def mapped():
 
 
 def check():
+    installed()
     fixture = ct.CDLL(str(OUT/(NAME+"_fixture.dll")))
     fixture.testInstall.restype = ct.c_uint32
     fixture.testInstall.argtypes = [ct.c_void_p, ct.c_size_t]
@@ -119,9 +138,9 @@ def check():
     need(fixture.testInstall(base, size) == min(CALLS, key=list(CALLS).index), "connected twice")
     say(len(CALLS), "calls connected, a foreign call refused, no second connection")
     goblin = (ct.c_ubyte*0x250)()
-    struct.pack_into("<IHHHhHH", goblin, 0x50, 0x244, 0, 300, 0, 8, 0, 0)
-    struct.pack_into("<H", goblin, 0xf0, 170)
-    struct.pack_into("<H", goblin, 0x1b0, 4)
+    struct.pack_into("<IHHHhHH", goblin, 0x50, 0x244, 0, 65, 0, 8, 0, 0)
+    struct.pack_into("<H", goblin, 0xf0, 68)
+    struct.pack_into("<H", goblin, 0x1b0, 8)
     struct.pack_into("<3B", goblin, 0x1e9, 70, 5, 20)
     for level, want in GOBLINS.items():
         record = (ct.c_ubyte*0x250).from_buffer_copy(goblin)
@@ -184,7 +203,8 @@ WORN = r"""
     for _,e in ipairs(list) do all[#all+1]=e:get() end
     for _,a in ipairs(all) do if valid(a) then
      for _,e in ipairs(a:K2_GetComponentsByClass(class)) do local c=e:get()
-      local ok,m=pcall(function() return c.StaticMesh or c:GetSkeletalMeshAsset() end)
+      local ok,m=pcall(function() return c.StaticMesh end)
+      if not (ok and valid(m)) then ok,m=pcall(function() return c:GetSkeletalMeshAsset() end) end  -- a bow
       if ok and valid(m) then out[#out+1]=m:GetFName():ToString()..(c:IsVisible() and "" or " (hidden)") end
      end end end
    end
@@ -192,6 +212,10 @@ WORN = r"""
  end
  return table.concat(out,", ")
 """
+
+
+FROZEN = 'return tostring(FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing())'
+EXIT = 'FindFirstOf("VContainerMenuViewModel"):RegisterSendButtonExitHandler() return "exit sent"'
 
 
 class Trial:
@@ -230,8 +254,14 @@ class Trial:
         g.track("spine_02", "Actions/IA_Game_Actions_Activate", 90, 93, 100)
         time.sleep(3.5)
         g.still("pockets_" + name, 1920)
-        g.key(27)
-        time.sleep(1)
+        self.close()
+
+    def close(self):
+        """The Exit button of the window by its view model: on a hidden desktop no real key arrives, and the injected Back action did nothing."""
+        g = self.game
+        g.ask(EXIT)
+        time.sleep(1.5)
+        need(g.ask(FROZEN) == "false", "the window of the pockets stays open")
 
     def wolf(self, ref, hp, name, kind="BP_Wolf"):
         seen = self.creatures().get(ref)
@@ -284,7 +314,7 @@ def first(run, kind="wolves"):
         time.sleep(3)
         rows = t.lines("first reading")
         need(rows, "the factory was not called")
-        say("LOG", ("\n    ").join(t.lines("born|given|first reading|unreal")[-9:]))
+        say("LOG", ("\n    ").join(t.lines("species|born|given|first reading|unreal")[-10:]))
         rows = [x for x in rows if " record " in x]
         m = re.search(r"ref (\w+) record (\w+) level (-?\d+) health (-?\d+) fatigue (-?\d+) combat (-?\d+) magic (-?\d+) stealth (-?\d+)", rows[-1])
         want = expected[level]
@@ -356,6 +386,11 @@ def members(t):
     return out
 
 
+def child(parent, throw):
+    """Unliminium 3.6, the rule of GOAL.md: rounded up, at least 1. A throw above 80 gives a child stronger than its parent."""
+    return max(1, -(-parent*throw//80))
+
+
 def meet(run, _=None):
     """Case 274, the first game. Nobody places anything: the hero arrives and the game fills the points."""
     t = Trial(run)
@@ -366,13 +401,21 @@ def meet(run, _=None):
     for line in (f"player.setlevel {HERO}", "player.setav health 5000", "player.setav chameleon 100", "tgm", "set gamehour to 12", "cow Tamriel "+PLACE):
         t.game.console(line)
     time.sleep(52)  # the remote takes no command for 45 s after a travel
+    judge(run)
+
+
+def judge(run, _=None):
+    """What the game has made, read after the arrival. Sends nothing twice, so a stopped series can start again here."""
+    t = Trial(run)
     made = [m for m in members(t) if "ref" in m]
     need(len(made) >= 3, f"only {len(made)} heads were made: "+" / ".join(t.lines("member|new record|factory")))
     bodies = t.creatures()
     for m in made:
         say(m["species"], "throw", m["throw"], "level", m["level"], "health", m["health"], "rolled", m["rolled"], "holds", m["things"], "body", bodies.get(m["ref"]))
-        need(m["level"] == max(1, -(-m["hero"]*m["throw"]//80)) and m["read"] == (m["level"], m["health"]), f"first reading {m}")
-        need(all(level <= m["level"] for _, _, level, _ in m["rolled"]) or m["level"] == 1, f"a thing above its owner without a throw for it {m}")
+        need(m["level"] == child(m["hero"], m["throw"]) and m["read"] == (m["level"], m["health"]), f"first reading {m}")
+        for form, throw, level, gives in m["rolled"]:
+            own = child(m["level"], throw)  # an open row that stays empty is asked again one level higher, at most up to its owner
+            need(level == own or own < level <= m["level"] + (gives == "nothing"), f"{m['ref']}: list {form} asked at {level}, throw {throw} of level {m['level']} is {own}")
     need(len({m["record"] for m in made}) == len(made), "two heads share a record")
     seen = [m for m in made if m["ref"] in bodies]
     need(seen, "none of them has a body yet")
@@ -407,7 +450,9 @@ def back(run, _=None):
             wrong.append(("record not loaded", m["record"], m["level"]))
         body = bodies.get(m["ref"])
         say(m["ref"], "level", m["level"], "health", m["health"], "body", body, "on the body:", t.game.ask(WORN, m["ref"]) if body else "")
-        if body and body["hp"] != m["health"]:
+        if body and body["hidden"] and body["mesh"] == "empty":
+            say(m["ref"], "is being taken out of the world by the game")  # run e1: a crab at the edge of the loaded area
+        elif body and body["hp"] != m["health"]:
             wrong.append(("health", m["ref"], body["hp"], m["health"]))
     t.game.still("cold")
     say("made in this start:", [(m["species"], m.get("ref")) for m in members(t)])
@@ -418,6 +463,18 @@ def back(run, _=None):
     say("the pockets have to show", armed["things"])
     t.pockets(armed["ref"], f"L{armed['level']}")
     say("PASS cold start")
+
+
+def resume(run, kind="encounter"):
+    """The rest of a series whose first game is still open, the lock is ours already. Run it on the desktop of the game."""
+    need(kind == "encounter" and session.running(), "only an open meeting can go on")
+    a, b = run+"a", run+"b"
+    judge(a)
+    subprocess.run([sys.executable, "-B", "-X", "utf8", str(Path(__file__).resolve()), "stop", a], check=True)
+    os.environ["KOMP_CALM"] = "1"
+    for args in (("start", b, RUNS/a/"after/SaveGames"), ("back", b), ("stop", b)):
+        subprocess.run([sys.executable, "-B", "-X", "utf8", str(Path(__file__).resolve()), *map(str, args)], check=True)
+    say("DONE")
 
 
 def start(run, saves=None):
@@ -446,7 +503,7 @@ def go(run, kind="wolves"):
     a, b = run+"a", run+"b"
     check()
     with session.with_lock(WHO, "creatures with records of their own, one start and one cold start", 20):
-        step("start", a)
+        step("start", a, STAND)
         step("meet" if kind == "encounter" else "first", a, kind)
         step("stop", a)
         # What the first game wrote, its list of saves too, so that Continue finds the quicksave.
@@ -460,7 +517,7 @@ def go(run, kind="wolves"):
 
 if __name__ == "__main__":
     action, *rest = sys.argv[1:] or ["help"]
-    commands = dict(build=build, check=check, go=go, start=start, first=first, second=second, meet=meet, back=back, stop=stop)
+    commands = dict(build=build, check=check, go=go, start=start, first=first, second=second, meet=meet, judge=judge, back=back, resume=resume, stop=stop)
     if action not in commands:
         raise SystemExit(__doc__)
     commands[action](*rest)

@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0792 · 2026-12-23 · ❌→✅ · #oblivion #testing #claims #generator #stand
+class: expectation-from-the-wrong-source
+**Context:** the first game runs of the creature generator with things and with groups the game makes itself, cases 273 and 274.
+**Tried / did:** three of our expectations turned a run red, and each time the game was right: 187 health from Oblivion.esm while AltarESPMain.esp has the last word (68 for 170), «a find is never above its owner» while his rule 3.6 gives up to 124 %, three things in the pockets while the console command of the stand copies the things of its source too.
+**Result:** ❌ two runs stopped at a check of ours. ✅ The cause was looked up in the memory of the open game and in the code before anything of the module was touched, the third run passed whole.
+**Lesson:** a red case is a claim about the thing and about the expectation. Ask first where the number of the expectation comes from: the last plugin of the installed load order, the rule in his words, the command the stand itself uses. Compute it from what the game holds in that moment. → link: testcases/reports/2026-12-23_komp050_native273.md
+**Repro:** `python -B -X utf8 testcases/tools/komp-scene/actor272/run.py check` compares both species with the installed plugins, `python -B testcases/tools/komp_forms.py <pid> holds <reference>` shows what a creature really holds
+**Trigger:** writing an expected number for a creature, an item or a spell → read it with `komp_soul_records.records(...)` over the whole load order, never from Oblivion.esm
+**Not for:** places and lists of the world, those were counted in Oblivion.esm and few plugins of Full change them
+
 ### EXP-0791 · 2026-12-23 · ❌→✅ · #oblivion #ui #assets #testing #eyes
 class: pin-of-a-part-stays-green
 mechanized: `linked()` and the name of the archive in `tools/pack050/hud.py` of the private pack, tests in `test_hud.py`, branch `feature/compass`

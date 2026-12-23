@@ -198,6 +198,9 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 - The native copy leaves out items, AI with packages, script, animations and attack damage. The save keeps none of the first four.
 - Unreal learns about the record by the message CreateDynamicFormFromCopy (66B01F0, receiver 475CB10). A person takes its looks from the source, a creature gets a record without a model.
 - SetTemporary (6612830) takes a form out of the list by number and marks it, the destructor of a marked form touches no list. The game uses it for its own copies while searching a path. Seen in the emulator, [stand 270](../../testcases/reports/2026-12-23_komp050_actor270.md).
+- **It works for the groups the game makes itself,** 23 December 2026 21:15, probe of case 274: 21 heads in one cell, each with a record, a level from the hero and things of its own from the first reading, the same after a cold start, [run](../../testcases/reports/2026-12-23_komp050_native273.md).
+- **A private record outlives its creature.** The game removed a reference at the edge of the loaded area and left the record in the list of forms.
+- The command CreateFullActorCopy also copies everything its source holds, 6A0934F. The things a reference holds beside its record are extra data of kind 1A.
 - All addresses and limits: `researches/132_birth_paths.md` of the private Oblivion repository, first paragraphs.
 
 ### Text language, class page and autosaves (22 December 2026, Steam 1.512.105.0, runs e1 and e2 of [plan 171](../../../OblivionRemastered/plans/171_epic169_2_game.md))

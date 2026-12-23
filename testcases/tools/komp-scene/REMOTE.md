@@ -128,6 +128,12 @@ Learned with the line of the sneak attack on 23 December, 15:56 to 16:01, run c8
 - **`setav` on a skill changed before lands elsewhere.** `skill` reads the number back by `GetIntModifiedActorValue`, 22 Destruction, 28 Marksman, 31 Sneak, and adds the rest with `modav`. Read back in the game once, Sneak 50 and 96.
 - **A line that stays two seconds is caught by a film,** `record` and then `frames`, not by stills one after the other.
 
+Learned with the creature generator on 23 December, 21:05 to 21:26, [report](../../reports/2026-12-23_komp050_native273.md):
+
+- **Every window has its buttons in its view model.** `FindFirstOf("VContainerMenuViewModel"):RegisterSendButtonExitHandler()` closes the pockets of a body, no key and no focus. The injected Back action of the interface does nothing. All names with their parameters stand in the reflection dump `.work/npcmanager/objects.txt`: `grep "Function /Script/Altar.VSpellMakingMenuViewModel" …`.
+- **A stand that stopped with the game open on a hidden desktop** goes on with `komp_hidden.py --join <lock name> <output> python …`. It refuses while the lock belongs to another session.
+- **The things and the record of any form in the open game:** `komp_forms.py <pid> show|holds|created`, read from outside, the game is not asked.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

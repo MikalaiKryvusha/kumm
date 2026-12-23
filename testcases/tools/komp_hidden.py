@@ -1,6 +1,8 @@
 """Run a stand on a desktop of its own: its windows never appear on the owner's screen and never take his keyboard. [TESTED: 2026-12-23 · Fixed 0.4.4 started, loaded a save and quit there · testcases/reports/2026-12-23_komp044_names.md]
 
 komp_hidden.py <output file> <program> [arguments]
+komp_hidden.py --join <lock name> <output file> <program> [arguments]   on the hidden desktop my game still stands on, after a stand that stopped with it
+                                                              open. Refused unless the machine lock carries that name, two sessions share this machine
 
 [OWNER] 23 December 2026 19:38 Minsk · «работай на отдельном экране» · «мне нужен тоже монитор, чтобы интервью пройти».
 
@@ -26,7 +28,24 @@ class Process(ct.Structure):
     _fields_ = [("process", wt.HANDLE), ("thread", wt.HANDLE), ("pid", wt.DWORD), ("tid", wt.DWORD)]
 
 
-def run(output, command, env=None):
+def standing(who):
+    """The name of the one hidden desktop that is alive, for the owner of the lock."""
+    lock = subprocess.run(["node", "D:/work/ai_sandbox/_tools/machine-lock.mjs", "status"], capture_output=True, text=True, encoding="utf8").stdout
+    if not lock.startswith(f"BUSY {who} "):
+        raise SystemExit("this game is not yours: " + lock.strip())
+    user, names = ct.WinDLL("user32", use_last_error=True), []
+    user.GetProcessWindowStation.restype = wt.HANDLE
+    user.EnumDesktopsW.argtypes = [wt.HANDLE, ct.c_void_p, wt.LPARAM]
+    each = ct.WINFUNCTYPE(wt.BOOL, wt.LPWSTR, wt.LPARAM)(lambda name, _: names.append(name) or True)
+    user.EnumDesktopsW(user.GetProcessWindowStation(), each, 0)
+    ours = [n for n in names if n.startswith("Komp") and len(n) == 16]
+    if len(ours) != 1:
+        raise SystemExit(f"{len(ours)} hidden desktops: {ours}")
+    return ours[0]
+
+
+def run(output, command, env=None, name=None):
+    """name: a desktop that exists already."""
     import msvcrt
     user, kernel = ct.WinDLL("user32", use_last_error=True), ct.WinDLL("kernel32", use_last_error=True)
     user.CreateDesktopW.restype = wt.HANDLE
@@ -34,10 +53,10 @@ def run(output, command, env=None):
     kernel.CreateProcessW.argtypes = [wt.LPCWSTR, wt.LPWSTR, ct.c_void_p, ct.c_void_p, wt.BOOL, wt.DWORD, ct.c_void_p, wt.LPCWSTR, ct.POINTER(Startup), ct.POINTER(Process)]
     kernel.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
     kernel.GetExitCodeProcess.argtypes = [wt.HANDLE, ct.POINTER(wt.DWORD)]
-    name = "Komp" + uuid.uuid4().hex[:12]
-    desktop = user.CreateDesktopW(name, None, None, 0, 0x1ff, None)
-    if not desktop:
-        raise ct.WinError(ct.get_last_error())
+    if not name:
+        name = "Komp" + uuid.uuid4().hex[:12]
+        if not user.CreateDesktopW(name, None, None, 0, 0x1ff, None):
+            raise ct.WinError(ct.get_last_error())
     with open(output, "wb") as out, open(os.devnull, "rb") as nothing:
         for f in (out, nothing):
             os.set_inheritable(f.fileno(), True)
@@ -58,7 +77,9 @@ def run(output, command, env=None):
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
-    Path(sys.argv[1]).parent.mkdir(parents=True, exist_ok=True)
-    result = run(sys.argv[1], sys.argv[2:])
+    who = sys.argv[2] if sys.argv[1] == "--join" else None
+    output, *command = sys.argv[3 if who else 1:]
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
+    result = run(output, command, name=standing(who) if who else None)
     print("exit", result)
     raise SystemExit(result)

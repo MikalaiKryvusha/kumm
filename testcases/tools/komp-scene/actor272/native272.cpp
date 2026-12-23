@@ -10,7 +10,7 @@
 // Case 274: the same for every member of a group the game itself makes at a point of the world. The level comes from the hero,
 // the level of each thing from the creature, one throw of 0 to 99 each. What a list gives at that level the game decides itself.
 //
-// Six calls get new targets, all others stay. When one of them is not the known call, nothing is changed.
+// Seven calls get new targets, all others stay. When one of them is not the known call, nothing is changed.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
@@ -158,6 +158,7 @@ void born(void* source, Byte* record) {
             complete(record, species);
             soundsLike(record, species);
             const int pair = static_cast<int>(turn++ % std::size(wanted));
+            show("species", species);  // what the game holds now, whatever plugin or module has written it
             write(record, species, wanted[pair]);
             remember(field<U>(record, idOf), kind, kind == goblin ? pair : none);
             show("born", record);
@@ -233,6 +234,17 @@ void filled(Byte* changes) {
     }
     line("given ref %08x record %08x things %d", field<U>(owner, idOf), field<U>(base, idOf), number);
 }
+// The console command goes on after the factory and copies everything the source actor holds, its rolled things and the lists of its
+// species, into the new one (6A0934F). Run i1 of 23 December showed it: nine rows in the pockets instead of three. The generator has no
+// source actor, so a creature that got its things from us is left alone here. Runs once per console command.
+void sourceThings(void* changes, void* source, Byte* target) {
+    const auto base = target ? (*reinterpret_cast<Byte* (***)(void*)>(target))[0x310 / 8](target) : nullptr;
+    if (base && base[kindOf] == creatureKind && giftOf(field<U>(base, idOf)) >= 0) {
+        line("things of the source kept away from ref %08x", field<U>(target, idOf));
+        return;
+    }
+    at<void (*)(void*, void*, void*)>(0x6639500)(changes, source, target);
+}
 // What the reference holds: rows of a form (+10), a count (+8) and the lists of its single things (+0).
 void held(const char* when, Byte* actor) {
     const auto container = at<void* (*)(void*)>(0x6580a20)(actor);
@@ -268,6 +280,7 @@ Byte* member(void* handler, Byte* species, void* a, void* b, void* c, void* d, v
     (*reinterpret_cast<void (***)(void*, void*)>(record))[0x168 / 8](record, species);
     complete(record, species);
     soundsLike(record, species);
+    show("species", species);
     const auto hero = field<Byte*>(game, 0x941f708);
     const int parent = hero ? at<std::int16_t (*)(void*)>(0x65b1630)(hero) : 1, thrown = face();
     write(record, species, childLevel(std::max(1, parent), thrown));
@@ -313,6 +326,7 @@ struct Call { U place, before; void* after; };
 const Call calls[]{
     {0x6a092a1, 0x66b01f0, reinterpret_cast<void*>(&born)},
     {0x6a092ec, 0x6627c60, reinterpret_cast<void*>(&made)},
+    {0x6a0934f, 0x6639500, reinterpret_cast<void*>(&sourceThings)},
     {0x670f3c4, 0x66b01f0, reinterpret_cast<void*>(&loaded)},
     {0x475ccca, 0x47ad2a0, reinterpret_cast<void*>(&entered)},
     {0x6627fba, 0x6641ac0, reinterpret_cast<void*>(&filled)},
