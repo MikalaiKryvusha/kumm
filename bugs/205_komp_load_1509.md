@@ -5,6 +5,15 @@
 **Public issue:** [krinik-oblivion-mod-pack #4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/4), Full RU 0.4.1, Steam 1.512.105.0, 22 December 2026
 **Fixing:** this session (22 December 2026)
 
+## Fixed Vanilla, ordered on 23 December 2026
+
+[OWNER] 23 December 2026 19:03 Minsk, to my question «Добавляем мод русских имён в «Исправленную ваниль» следующим выпуском?», typed in the English layout · «lj,fdkztv ctqxfc», that is «добавляем сейчас». Before that, 18:14 «ИСПРАВЛЕННАЯ ВАНИЛЬ ВСЕГДА ВЕДЕТСЯ И ОБНОВЛЯЕТСЯ СИНЗРОННО С ПОЛНОЙ СБОРКОЙ ВО ВСЕХ ВЫПУСКАХ!»
+
+- **The hole.** The editor of Fixed refuses Russian letters, but a player who goes from Full to Fixed brings such a hero along. Autosaves and named saves then crash the game at the same address, seen by helper6 in Fixed RU, [run](../testcases/reports/2026-12-23_komp044_fixed.md).
+- **What Fixed has:** `version.dll` (Performance Fix), `dwmapi.dll` with UE4SS, one script mod KrinikOblivionManager. No OBSE64, no address library, its profile has `launch: None`, Play starts `OblivionRemastered.exe`. In Full the repair is an OBSE64 plugin.
+- [AI] **Design.** The native half needs nothing of OBSE64, it compares two places and changes two bytes. As a Lua library, exported `luaopen_…`, loaded by its own `main.lua`, it runs wherever UE4SS runs: precedent `ue4ss/Mods/MagicSkillLevelingFixed/scripts/KrinikCast.dll`. The same file serves both editions, the plugin in `OBSE/Plugins` leaves Full. The other way, OBSE64 with its loader, two libraries and another start file for Fixed, brings five files and a new way to start for two bytes. [/AI]
+- Check before coding: when `main.lua` runs, the patch must stand before the first load of a save. Both halves in both languages: the script leaves an English game without Cyrillic fonts, the repair of the load does not depend on the language.
+
 ## Symptom
 
 The game closes 1–15 s after the loading screen: `EXCEPTION_ACCESS_VIOLATION reading 0x96` at `exe+0x48C4D94`, game thread. Expected: the save loads. The player met it as "I die during No Rest for the Righteous (KOTNInfinitum) and the game crashes". His log shows a load 10 s after the last fight event and the crash 19 s after that load. After a death the game opens the load menu and the player picks a save (observed in run 1).
