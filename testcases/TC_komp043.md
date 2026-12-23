@@ -83,3 +83,14 @@ The delivery with the voices, 11.5 GB, waits for Nikolai's word about the free s
 | P3 | boundary | An update with too little free space | The launcher says how much is missing and changes nothing | pass 23 December 16:17, launcher 0.5.3, a staged 0.4.3 with the voices: «Для установки на диске D: нужно 13,7 ГБ свободного места, а свободно 5,6 ГБ.», every installed file as before by hash, [run](reports/2026-12-23_komp043_space.md). Once more with the final candidate |
 | P4 | failure | The update is stopped in the middle and started again | It goes on, no file twice, no half installation | pass without the voices, 640 files by hash, from 0.4.1, [run](reports/2026-12-23_komp043_delivery.md) |
 | P5 | control | Fixed Vanilla, both languages, update from 0.4.2 | Nothing to load but the lists, every file equal by hash | pass for English through the window, «Нужно скачать 0 Б», from 0.4.1, [run](reports/2026-12-23_komp043_delivery.md). Pass for Russian from 0.4.2 on 23 December 16:19, 61 files by hash, only the lists loaded, [run](reports/2026-12-23_komp043_space.md). The release brings the guide to Fixed too, so its update weighs 5.6 MB more |
+
+## Names in conversations without the plate
+
+Basis: [OWNER] 23 December 2026 15:56 Minsk · «имя в разговоре нравится, делаем в 0.4.3.», his picture `.work/hud_mods/runs/now/now_talk1.webp`. Dimensions: language, light behind the letters, neighbours in the same window. Left out: other resolutions, the letters and their size are those of the game.
+
+| # | Kind | Case | Expected | Status |
+|---|---|---|---|---|
+| N1 | smoke | Full in Russian on the candidate, talk to the guard of the bridge by day, `.work/dialog_name/walk8.py ru` | The name stands on the picture with a dark outline, no plate and no dark cloud around it | not run |
+| N2 | boundary | Full in English, the same talk by night, over dark ground | The name can be read, no plate | not run |
+| N3 | control | A pack without the archive | The black plate is there | pass, the Emperor on candidate 4, `.work/komp043/prison_0802/talk1.webp`, 23 December 08:02 |
+| N4 | neighbours | The subtitle under the name, the options on the left, the footer | As before: subtitle below the name, options and footer in their places | not run |
