@@ -98,6 +98,23 @@
 
 ## Entries
 
+### EXP-0775 · 2026-12-23 · ❌→✅ · #oblivion #tests #release #pdf #parallel
+class: stand-moved-under-the-test
+mechanized: none, one line of habit
+**Context:** the 18 tests of the composer ran in the background, three minutes, and the guide was rendered anew at the same time.
+**Result:** ❌ two red tests, «not the bytes the steps make», the PDF of the first and of the second composition differed. ✅ the same tests on the tree at rest: 18 of 18.
+**Lesson:** a composer that reads the working tree is a reader of every file in it. While it runs, nothing it reads may be written. Red with one file in common is first a question to the stand.
+**Trigger:** a long test in the background and the wish to go on in the same folder → work in another tree or on files it does not read.
+
+### EXP-0774 · 2026-12-23 · ❌→✅ · #oblivion #retoc #conflicts #archives #check
+class: check-that-found-nothing-because-it-looked-at-nothing
+mechanized: `testcases/tools/komp_who_replaces.py <pack folder> <asset name>`
+**Context:** which archive of the pack already carries the widget we want to change.
+**Tried / did:** `find *.utoc` over a composed pack, then `retoc list` on each archive.
+**Result:** ❌ zero hits and zero archives read, a composed pack keeps its files under their digests. ❌ retoc refuses MagicLoader_P and GreenerGrass_P. ✅ the 12 byte id of the asset, taken from `retoc list` of the game, stands raw in the table of contents of every archive that replaces it: look for the bytes in all .utoc files, 67 archives in a second.
+**Lesson:** a search for a conflict prints how many archives it read and runs once on an asset that is known to be replaced. Zero hits without that count is no answer.
+**Trigger:** «does another mod touch this asset?» for any IoStore game.
+
 ### EXP-0773 · 2026-12-23 · ❌→✅ · #oblivion #release #branches #tests #review
 class: code-copied-without-its-tests
 mechanized: none-cheap: which tests belong to a copied module is a judgement. The check is one command, run every `test_*` of the release branch, not of the feature branch
