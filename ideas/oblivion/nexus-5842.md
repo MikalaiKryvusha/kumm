@@ -5,7 +5,7 @@
 
 [OWNER] 23 December 2026 Minsk · 21:16 «Хочется взять, чтобы дать игрокам возможность свои посохи зачаровывать» · «нужна будет локализация, проверка на совместимость»
 
-**Loot too, decided on 23 December 2026 22:08 Minsk.** [OWNER] «незачарованные посохи должны стать частью случайного лута, который может быть найден в контейнерах, и в некоторых врагах-магах, шачанах». Rindir is not the only source: the leveled lists of the game get the blank staves, chests and some hostile mages and shamans.
+**Loot too, decided on 23 December 2026 22:08 Minsk.** [OWNER] «незачарованные посохи должны стать частью случайного лута, который может быть найден в контейнерах, и в некоторых врагах-магах, шачанах». Rindir is not the only source: the leveled lists of the game get the blank staves, chests and some hostile mages and shamans. **22:32** · «не только в сундуках магов. посохи можно найти в пещерах, в планах обливиона - как редкий ценный лут, как кольца или амулеты». **22:34** · «не обязательно посохи привязывать в зависимсоть к амулетам» · «они самостоятельный ценный лут». So every container with loot in dungeons, camps and the planes of Oblivion can hold a blank staff: 10 of 100 in the chests of leaders and mages, 3 of 100 in all others. [AI] The two numbers are mine, about one staff in two or three dungeons. [/AI]
 
 **Source:** [Nexus 5842](https://www.nexusmods.com/oblivionremastered/mods/5842), RobertX13forNexus, version 1.1, files 24633 (generic), 24634 (rare), 24635 (replicas), 15 December 2026. No comments.
 
