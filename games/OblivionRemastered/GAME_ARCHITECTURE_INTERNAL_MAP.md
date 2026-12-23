@@ -140,7 +140,8 @@ A cast spawns UE blueprints `Art/FX/magic/<School>/BPCI_Spell_<Effect>_{Casting,
 ### Two archives with one asset, and the colours of the HUD (23 December 2026, measured in the game, Steam 1.512.105.0)
 
 - **In `~mods` the archive with the FIRST name in the alphabet wins** when two containers hold the same package. `WBP_ModernHud_Compass` stood in three of them: `0000_EvenSmaller_P` won over `000_BetterHUD_P`, `KrinikOblivionHUD_P` lost to it. A module of ours that replaces a file of another mod gets a name before it, for Better HUD `0000_…`.
-- **`M_UI_Compass` hands the linear value of a picture to the screen without encoding it.** Paper of 140 99 62 came out as 66 30 6, its opacity 0.35 stayed exact. A picture for this material is stored encoded once more. Measured from a day and a night frame, `.work/hud_mods/measure.py`: two skies give the opacity, then the colour.
+- **`M_UI_Compass` hands the linear value of `T_UI_Compass_Fill` to the screen without encoding it.** Paper of 140 99 62 came out as 66 30 6, its opacity 0.35 stayed exact. Stored encoded once more it came out as 136 97 55. `T_UI_Compass_Frame` comes out as painted. Measured from a day and a night frame, `.work/hud_mods/measure.py`: two skies give the opacity, then the colour.
+- **A widget unpacked from the archive of a mod alone loses its links to the game,** `retoc to-legacy` writes UnknownExport and UnknownPackage, and the `.uexp` stays the same byte for byte. The archives of the game have to lie in the same folder. The compass without its material drew no plate and let the marks run over the whole screen.
 
 ### How a loaded save is matched to the save list (bug 205, 22 December 2026, Steam 1.512.105.0)
 
