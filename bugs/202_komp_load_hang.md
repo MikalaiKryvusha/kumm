@@ -12,7 +12,8 @@
 - Two dumps 30 s apart show the same stack of the game thread: `NtDelayExecution` ← `SwitchToThread` ← exe+0xF2F726 ← exe+0xF5ED14 ← exe+0x3D7D93E ← exe+0xDF2130 ← exe+0x102F175 ← exe+0x102F3DD and further into the engine tick. It turns in a waiting loop of the engine itself. No Lua function and no mod stands on that stack, only the ProcessEvent hook of UE4SS far below.
 - **The other threads,** `python -I -X utf8 tools/hang_groups.py <stacks.txt>`: 224 threads are 64 different stacks, nearly all asleep. Three stand out. tid 26516 and 40680 turn in the same waiting function as the game thread (return address exe+0xF5ED1E, called from exe+0xDF2130 ← exe+0x37F7571, and from exe+0x26B3B0B). tid 38368 waits in exe+0xE32330, called through version.dll+0x220798, the hooks of LTSharpe. [AI] So it looks like threads that wait for each other, and LTSharpe takes part in one of these waits. Neither is proven. [/AI]
 - Traces: `KUMM/.work/hang_0835`, `h.dmp`, `h2.dmp`, `h.cdb.txt`, `stacks.txt`, `UE4SS.log`.
-- [ ] Next: name exe+0xF2F726 and its caller, which queue or task it waits for, and look at the other threads in `stacks.txt` for the one that should have finished it. Then count loads: twenty times Continue on 0.4.2 and on the pack with the voices, before 0.4.3 with the voices goes out.
+- [ ] Next: name exe+0xF2F726 and its caller, which queue or task it waits for, and look at the other threads in `stacks.txt` for the one that should have finished it. Then count loads on the pack with the voices as below, before 0.4.3 with the voices goes out.
+- [x] **Control, 0.4.2, 23 December 08:41 to 08:55:** eight starts in a row through Play and Continue into the same save, eight reached the world, 101 to 107 s each with the quit, `python -B -X utf8 testcases/tools/komp_loads.py v042 08:55`. With the pack of the voices two starts of the morning reached the world and one hung. Too few to blame the voices.
 
 ## The owner's words
 

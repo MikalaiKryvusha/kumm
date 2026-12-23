@@ -1,4 +1,4 @@
-"""How often does loading a save hang? komp_loads.py <name> <until HH:MM> [<folder with test saves>]     bug 202. [NOT-TESTED]
+"""How often does loading a save hang? komp_loads.py <name> <until HH:MM> [<folder with test saves>]     bug 202, first series of eight there.
 
 One start after the other through Play and Continue, half a minute in the world, quit, until the clock says so. The lock is taken and given
 back, the saves return after every start as in every run. A start that does not reach the world keeps its game open for the dumps
