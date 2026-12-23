@@ -152,7 +152,12 @@ with tempfile.TemporaryDirectory(dir=K/'.work/tmp') as temp, ThreadingHTTPServer
             assert sha(target)==digest and snapshot()==before and '/launcher' not in requests
         if '--published' in sys.argv:
             assert sha(published)==published_sha
-            # 0.5.0 refreshes the offer before transferring. Dry mode stops after that refresh.
+            # 0.5.0 refreshes the offer before transferring. Dry mode stops after that refresh. 0.4.x asks the feed once, its successor once more.
+            asked=3 if tuple(map(int,published.stem.rsplit('_',1)[1].split('.')))>=(0,5,0) else 2
+            # Without dry mode the launcher keeps to one window per Windows session. A launcher that runs anywhere, on another desktop too, makes
+            # the new one leave at once with code 0, and the old one takes that for a failed update (23 December 2026, a leftover of this very test).
+            held=win.kernel.OpenEventW(0x100000,False,'Local'+chr(92)+'KrinikOblivionLauncher.Window')
+            if held:raise SystemExit('another launcher runs in this Windows session, close it first')
             assert target.parent == root and base.startswith('http://127.0.0.1:')
             win.env.pop('KRINIK_LAUNCHER_DRY')
             target.write_bytes(published.read_bytes())
@@ -169,13 +174,19 @@ with tempfile.TemporaryDirectory(dir=K/'.work/tmp') as temp, ThreadingHTTPServer
                     assert requests==['/releases'] and sha(target)==published_sha
                 else:
                     click(button)
-                    wait(lambda:pid not in top() and requests.count('/releases')==3,'new launcher not ready',100)
+                    wait(lambda:pid not in top() and requests.count('/releases')==asked,'new launcher not ready',45)
                     successor=wait(lambda:next((p for p,h in top().items() if 'Play' in children(h)),None),'Play after restart')
-                    assert sha(target)==digest and requests==['/releases']*3
+                    assert sha(target)==digest and requests==['/releases']*asked
                     close(successor)
                 assert snapshot()==before and (state/'language.txt').read_text().lower()=='en'
                 print('PASS',case,requests)
     finally:
+        # The successor of an update is no child of this script. It lives on our private desktop, so it is ours to end, or it stays unseen for good.
+        # Do not cut this test short from outside, the leftover blocks every launcher of the session.
+        for p in top():
+            if p not in win.processes:
+                h=win.kernel.OpenProcess(0x100001,False,p)
+                if h:win.processes[p]=wt.HANDLE(h)
         for hw in top().values():user.PostMessageW(hw,16,0,0)
         for h in win.processes.values():
             if win.kernel.WaitForSingleObject(h,4000)==258:win.kernel.TerminateProcess(h,19)
