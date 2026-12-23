@@ -5,7 +5,9 @@
     rays.py <run folder> series <label> <variant>...     every variant forward and back: frame time, one 4K picture each
     rays.py <run folder> look <label> <x,y,w,h> <variant>...     one crop per variant on one sheet, without measuring
     rays.py <run folder> stock
-    rays.py <run folder> true_meshes      once, before `leaves`: rays see the true meshes instead of the simplified ones
+    rays.py <run folder> true_meshes [cut=40] [built=43000]
+                                          rays see the true meshes instead of the simplified ones. The mode goes on once, the values
+                                          may change again, always while the rays are off. `cut` is how coarse the true mesh may be
 
 Only console variables. Nothing is saved, the exit of the game ends it, `stock` puts the values back that stood before the
 first change (kept in <run folder>/water_stock.json). The names and their help come from the game's own executable,
@@ -20,7 +22,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from komp_live import Live, user  # noqa: E402
+from komp_live import Live, scene, user  # noqa: E402
 
 L, S = "r.Lumen.", "r.LumenScene."
 R, G = L + "Reflections.", "r.RayTracing.Geometry."
@@ -109,7 +111,11 @@ NAMES += [L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.
           "r.RayTracing.AutoInstance", "r.RayTracing.DynamicGeometryLastRenderTimeUpdateDistance", "r.RayTracing.ExcludeTranslucent", "r.RayTracing.ExcludeSky",
           L + "HardwareRayTracing.SkipTwoSidedHitDistance", L + "HardwareRayTracing.SkipBackFaceHitDistance", "r.RayTracing.Nanite.CutError",
           "r.RayTracing.Nanite.MaxBuiltPrimitivesPerFrame", "r.RayTracing.Nanite.StreamOut.MaxNumVertices", "r.RayTracing.Nanite.StreamOut.MaxNumIndices",
-          G + "MaxBuiltPrimitivesPerFrame", G + "Landscape.FractionalLODUpdateThreshold"]
+          G + "MaxBuiltPrimitivesPerFrame", G + "Landscape.FractionalLODUpdateThreshold", "r.RayTracing.Nanite.MaxStagingBufferSizeMB"]
+# How coarse the true meshes are and how many triangles of them the card builds in a frame. The buffers `StreamOut.Max…` of the same
+# family do not listen in a running game. [TESTED: 2026-12-23 · testcases/reports/2026-12-23_komp_water_leaves.md]
+N = "r.RayTracing.Nanite."
+MESH = {"cut": N + "CutError", "built": N + "MaxBuiltPrimitivesPerFrame"}
 ACTION = """actions.tempwater = function(arg)
  local pc=controller() pc:ExitVanityCamera() pc.PlayerCameraManager:StopVanityCameraTimer() pc.PlayerCameraManager:StopAllCameraShakes(true)
  local c,r=pc.PlayerCameraManager:GetCameraLocation(),pc.PlayerCameraManager:GetCameraRotation()
@@ -223,12 +229,14 @@ def main(folder, step, *more):
     elif step == "true_meshes":
         # Off to on once, with the rays off, and never back before the exit of the game. From then on it belongs to the stock state.
         w.use("stock")
-        w.stock["r.RayTracing.Nanite.Mode"] = 1
         # Without a limit the card builds every true mesh in one frame, probably what hung the driver. The value is that of
         # Rabbit's Real Lights and Landscapes, which gives Mode 1 to its players, research 84i.
-        w.stock["r.RayTracing.Nanite.MaxBuiltPrimitivesPerFrame"] = 43000
-        w.file.write_text(json.dumps(w.stock, indent=1))
+        wanted = {"built": 43000, **{k: float(v) for k, v in (m.split("=") for m in more)}}
+        w.stock |= {MESH[k]: v for k, v in wanted.items()} | {N + "Mode": 1}
         w.use("stock")
+        w.file.write_text(json.dumps(w.stock, indent=1))  # only what the game has taken
+        # Meshes that are built already keep their old shape until they are asked to change.
+        print(scene.send("kcscmd", N + "ForceUpdateVisible 1"))
     elif step == "stock":
         w.use("stock")
     elif step == "series":

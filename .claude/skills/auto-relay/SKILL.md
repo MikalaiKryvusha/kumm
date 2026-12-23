@@ -41,7 +41,8 @@ Modes: `/auto-relay <task>` — start · «resume auto-relay continue» — the 
 
 1. When `context-budget` orders it, run `/end-chat-soft` in full (from 92 % `/end-chat-force`) — the judge, the STATUS handover with the run block up to
    date, the bonsai trim, commit, push. **STATUS.md must be committed in this chat with no edits left**, or the next chat will not open.
-2. Right before the farewell: `node .claude/auto-relay/relay.mjs status`. It says one of three: the next chat opens itself · the run ENDS with this chat
+2. Holds this chat a seat on the team board → `node tools/team-board.mjs leave`, the next chat takes it with `join`. Only the session that holds a row may
+   close it: chat 2 of 23 December could not take over the seat of chat 1. Then, right before the farewell: `node .claude/auto-relay/relay.mjs status`. It says one of three: the next chat opens itself · the run ENDS with this chat
    (the chat limit) · the next chat will NOT open (and why — fix it: usually STATUS.md not committed). The farewell says that line to the owner instead
    of asking him to open a chat.
 3. The farewell ends with `<!-- farewell -->`, as always. After it — nothing. The Stop hook starts the opener: it waits until this chat is quiet

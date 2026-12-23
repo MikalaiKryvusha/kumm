@@ -1,6 +1,8 @@
 """One local page that compares the water variants of rays.py: pictures in 4K, a curtain, frame rates. Plan 143.
 
-    page.py <out folder> "<title>=<run folder>/<series label>[,<mode>:<run folder>/<label>]"... [--modes stock,night,base] [--note "<text>"]
+    page.py <out folder> "<title>=<run folder>/<series label>[,<mode>:<run folder>/<label>]"... [--modes stock,land] [--note "<text>"]
+
+Two or three variants.
 
 A mode may come from another series than the rest, a picture of an earlier run keeps its own frame rate.
 The page is the one of 16 December that Nikolai knows (releases/0.5.0/comparison/water/three.html), its style and script are
@@ -13,7 +15,7 @@ import subprocess
 
 SOURCE = Path(__file__).resolve().parents[4] / "OblivionRemastered/releases/0.5.0/comparison/water/three.html"
 NAMES = {"stock": "Как сейчас, SSR", "night": "Лучи, как ночью", "base": "Лучи только для воды", "leaves": "Лучи: листва на месте, но бывают рывки",
-         "far1300": "Лучи: чистая даль, часть деревьев без листвы"}
+         "far1300": "Лучи: чистая даль, часть деревьев без листвы", "land": "Вода лучами"}
 
 
 def shot(run, label, mode, out):
@@ -41,8 +43,8 @@ def main():
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     modes = a.modes.split(",")
-    if len(modes) != 3:
-        raise SystemExit("the page shows exactly three variants")
+    if len(modes) not in (2, 3):
+        raise SystemExit("the page shows two or three variants")
     data = dict(places=[], hours=["23 декабря"], scenes=[])
     for place in a.places:
         title, series = place.split("=", 1)
@@ -62,7 +64,14 @@ def main():
     page = swap(page, "place=Math.floor(n/3);hour=n%3", "place=n;hour=0")
     page = swap(page, "data.places[Math.floor(i/3)]+' · '+data.hours[i%3]", "data.places[i]")
     page = swap(page, "<h1>Вода Сиродила</h1>", "<h1>Вода лучами</h1>")
-    page = swap(page, "переключают три режима. ↑ ↓ меняют место и время.", "переключают три варианта. ↑ ↓ меняют место.")
+    page = swap(page, "переключают три режима. ↑ ↓ меняют место и время.",
+                f"переключают {'два' if len(modes) == 2 else 'три'} варианта. ↑ ↓ меняют место.")
+    if len(modes) == 2:
+        page = swap(page, "(i+3)%3", "(i+2)%2")
+        page = swap(page, "(mode+1)%3", "(mode+1)%2")
+        page = swap(page, "Math.floor(i/3)===key()&&i%3===mode", "Math.floor(i/2)===key()&&i%2===mode")
+        page = swap(page, "repeat(3,minmax(0,1fr))", "repeat(2,minmax(0,1fr))", 2)
+        page = swap(page, "<button class=\"variant\"><b></b><span></span></button>" * 3, "<button class=\"variant\"><b></b><span></span></button>" * 2)
     begin, end = page.index("<p>В каждой точке камера неподвижна."), page.index('<div id="results">')
     page = page[:begin] + f"<p>{a.note}</p>" + page[end:]
     target = a.out / "index.html"
