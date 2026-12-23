@@ -60,18 +60,17 @@ ul{margin:0;padding-left:22px}li{margin:5px 0}.state{list-style:none;padding:0}.
 <li><span>Потом</span><div>Сам модуль генератора, люди-враги и существа, расставленные поимённо.</div></li>
 </ul>
 
-<h2>Что нужно решить вам</h2>
-<div class="card"><p><strong>От чего бросать кость стражнику?</strong> Стражники получат случайный уровень, вы решили это 23 декабря. При герое 20 уровня бросок от уровня героя даст стражника от 1 до 25 уровня. Бросок от «герой + 10», как стражники устроены в игре сейчас, даст от 1 до 38, в среднем около 19.</p>
-<p style="margin:0">Советую второе: стража останется опасной для преступника. Ответить можно прямо в чате.</p></div>
+<h2>Что вы решили</h2>
+<div class="card"><p style="margin:0">Стражники получают уровень по той же формуле, что и все: бросок от уровня героя. Убитый стражник через 72 игровых часа вернётся на пост с новым броском. Решение от 23 декабря.</p></div>
 </main>
 <script>
-// [name, offset from the hero or null, low, high, fixed level, first level of the hero, second offset, generator applies]
+// [name, offset from the hero or null, low, high, fixed level, first level of the hero, second offset]
 const kinds = [
  ["Звери и чудовища"],["Крыса",null,0,0,1,1],["Волк",null,0,0,1,1],["Тролль",null,0,0,6,8],["Минотавр",null,0,0,12,14],["Бурый медведь",null,0,0,14,16],["Огр",-3,16,0,0,18],
  ["Гоблины"],["Гоблин",null,0,0,1,1],["Гоблин-берсерк",null,0,0,8,10],["Гоблин-вождь",0,18,0,0,20],
  ["Нежить"],["Скелет",null,0,0,1,1],["Скелет-чемпион",null,0,0,15,17],["Лич",0,24,0,0,23],
  ["Даэдра"],["Скамп",null,0,0,5,7],["Даэдрот",null,0,0,14,16],["Зивилай",-2,20,0,0,22],
- ["Люди"],["Бандит",-3,1,0,0,1,-1],["Мародёр",-4,1,0,0,1,-2],["Стражник",10,1,0,0,1,10,false]];
+ ["Люди"],["Бандит",-3,1,0,0,1,-1],["Мародёр",-4,1,0,0,1,-2],["Стражник",10,1,0,0,1]];
 const AXIS = 64, rows = document.getElementById("rows"), pos = l => (l - 1) / (AXIS - 1) * 100;
 const level = (hero, off, low, high) => { let l = Math.max(low, hero + off, 1); return high ? Math.min(l, high) : l; };
 function draw() {
@@ -79,12 +78,12 @@ function draw() {
   document.getElementById("o").textContent = hero;
   rows.innerHTML = kinds.map(k => {
     if (k.length === 1) return `<div class="group">${k[0]}</div>`;
-    const [name, off, low, high, fixed, step, off2 = off, gen = true] = k;
+    const [name, off, low, high, fixed, step, off2 = off] = k;
     const a = off === null ? fixed : level(hero, off, low, high), b = off === null ? fixed : level(hero, off2, low, high);
     const top = Math.max(1, Math.ceil(hero * 99 / 80)), early = hero < step;
     const now = a === b ? a : `${a}–${b}`, then = top === 1 ? "1" : `1–${top}`;
-    const text = early ? `появится с ${step} уровня героя` : `сейчас <strong>${now}</strong>, ` + (gen ? `с генератором <strong>${then}</strong>` : `с генератором <strong>1–${Math.ceil((hero + 10) * 99 / 80)}</strong> или <strong>1–${top}</strong>`);
-    const band = gen ? `<b style="left:${pos(1)}%;width:max(8px,${pos(top) - pos(1)}%)"></b>` : "";
+    const text = early ? `появится с ${step} уровня героя` : `сейчас <strong>${now}</strong>, ` + `с генератором <strong>${then}</strong>`;
+    const band = `<b style="left:${pos(1)}%;width:max(8px,${pos(top) - pos(1)}%)"></b>`;
     return `<div class="row${early ? " off" : ""}"><div class="name">${name}</div><div class="track"><u style="left:${pos(hero)}%"></u>${band}<s style="left:calc(${pos(a)}% - 7px);width:calc(${pos(b) - pos(a)}% + 14px)"></s></div><div class="val">${text}</div></div>`;
   }).join("");
 }
