@@ -32,7 +32,7 @@ FEES = {0x67c15d8: (1, SPELL), 0x67c1669: (6, SPELL), 0x67bcbd8: (0, SPELL), 0x6
         0x67c18a2: (0, ENCHANT), 0x67c1967: (6, ENCHANT), 0x67c1a3b: (0, ENCHANT), 0x67a6630: (0, ENCHANT), 0x67a66ce: (0, ENCHANT),
         0x67a8818: (0, ENCHANT), 0x67a9682: (0, ENCHANT), 0x67a9701: (0, ENCHANT)}
 LIMITS = {0x67c00c1: MAG, 0x67bfe01: AREA, 0x67c03f3: DUR}
-BLOCKS = {0x67a6301: 25, 0x678ce50: 14, 0x67bfb55: 13, 0x67bfb69: 16, 0x67a952f: 5}  # the staves since 0.2.0, komp_staves.py
+BLOCKS = {0x67a6301: 25, 0x678ce50: 14, 0x67bfb55: 13, 0x67bfb69: 16, 0x67a952f: 5, 0x67c170b: 20, 0x67a82c9: 5}  # the staves since 0.2.0, komp_staves.py, and constant effects since 0.3.0
 SHOP = (0x67c5b11, 0x67c5b2e, 0x67c6081)  # finished spells, never touched
 
 
@@ -52,6 +52,11 @@ def fee(cost, setting, mind):
 
 def single(x):
     return struct.unpack("<f", struct.pack("<f", x))[0]
+
+
+def fee_of_points(gold, mind):
+    """The same words for a constant effect: gold is what the game asks, points times the price of a point."""
+    return fee(gold, 1, mind) if gold else 0
 
 
 # --- The rules themselves -------------------------------------------------------------------------------------------------
@@ -265,6 +270,50 @@ for mind in (30, 50, 80, 100, 400):
         g.run(0x67a8809, 0x67a8829)
         assert struct.unpack("<i", u.mem_read(menu + 0x70, 4))[0] == fee(cost, 2.0, mind), (mind, cost)
 print("altar of enchanting: the stored sum is the fee, 15 cases")
+
+# --- Constant effects of armour and jewellery: the page of the effect, 67C1708 to 67C1723, and the sum of the altar, 67A829E to 67A8829 ------
+told = 0
+for mind in (None, 0, 30, 50, 80, 99, 100, 101, 400):
+    for points, price in ((61, 100.0), (31, 100.0), (6, 100.0), (1, 5.0), (25, 37.5), (0, 100.0)):
+        gold = math.floor(single(points * price))
+        g = Game(NOW, mind)
+        u = g.cpu
+        row, item, effect = HEAP + 0x2000, HEAP + 0x2200, HEAP + 0x2400
+        u.mem_write(row, struct.pack("<Q", item))
+        u.mem_write(item + 0x28, struct.pack("<Q", effect))
+        u.mem_write(effect + 0x10c, struct.pack("<f", price))
+        kept = {r: random.getrandbits(32) for r in (GPR[3], GPR[5], X.UC_X86_REG_R12, X.UC_X86_REG_R13, X.UC_X86_REG_R14)}
+        for r, value in kept.items():
+            u.reg_write(r, value)
+        u.reg_write(XMM[8], 0x1234)
+        u.reg_write(GPR[6], row)
+        u.reg_write(X.UC_X86_REG_R15, points)
+        u.reg_write(SP, STACK)
+        g.run(0x67c1708, 0x67c1723)
+        want = gold if mind is None else fee_of_points(gold, mind)
+        # The game compares the unrounded number with the purse, without a hero ours is that number.
+        assert u.reg_read(X.UC_X86_REG_EDI) == want and low(u.reg_read(XMM[6])) == (single(points * price) if mind is None else want), (mind, points, price, u.reg_read(X.UC_X86_REG_EDI), want)
+        assert all(u.reg_read(r) == v for r, v in kept.items()) and u.reg_read(XMM[8]) == 0x1234 and u.reg_read(SP) == STACK
+        told += 1
+    for golds in ((6100,), (6100, 3100), (4, 3), (0,)):
+        g = Game(NOW, mind)
+        u = g.cpu
+        menu, nodes = HEAP + 0x3000, HEAP + 0x3800
+        # The loop is entered where it adds one effect to the sum: xmm1 is its gold. The list behind it holds the rest.
+        g.mock(0x6640140, g.dirt)
+        for i, gold in enumerate(golds):
+            u.reg_write(XMM[1], struct.unpack("<I", struct.pack("<f", float(gold)))[0])
+            u.reg_write(X.UC_X86_REG_R13, menu)
+            u.reg_write(X.UC_X86_REG_R12, 0)
+            u.reg_write(GPR[6], nodes)
+            u.mem_write(nodes + 0x10, struct.pack("<Q", 0 if i == len(golds) - 1 else nodes + 0x108))
+            u.reg_write(SP, STACK)
+            g.run(0x67a8298, 0x67a8829 if i == len(golds) - 1 else 0x67a8220)
+        whole = sum(golds)
+        want = whole if mind is None else fee_of_points(whole, mind)
+        assert struct.unpack("<i", u.mem_read(menu + 0x70, 4))[0] == want and u.reg_read(SP) == STACK, (mind, golds, struct.unpack("<i", u.mem_read(menu + 0x70, 4))[0], want)
+        told += 1
+print(f"constant effects: {told} cases, page and altar, 6100 gold become 10 at 100, two effects are one work")
 
 # --- The slider of the strength: 67C00B8 to 67C0169, what the menu is told ----------------------------------------------------
 for mind in (10, 50, 100, 150):

@@ -8,7 +8,7 @@ ones, plays, puts the old files back, compares their check sums and gives the lo
   F2  the 21 bytes stand in the memory of the running game, read from outside. The places of the save repair and of OblivionPerfFix are not touched by it
   F3  Russian: Continue with the hero «Криник», 32 s in the world, then a second load from the load menu
   F4  English: the same hero with English settings, the script without the alphabet, Continue, 32 s in the world
-Menus are not opened: on a hidden desktop no key reaches the game. A load builds the text of all of them, that is how both crashes came.
+Menus are not opened: on a hidden desktop no key reaches the game. Run f1 asked for the inventory all the same and the remote was blocked by it, 23 December 23:09. A load builds the text of all of them, that is how both crashes came.
 A failure leaves the game open when it is in a step of the stand: look, then `komp_font280_run.py back <run>` after the game has been closed.
 The steps are those of the names run of 23 December, .work/names044/step.py, with its saves over_ru and over_fen.
 """
@@ -115,7 +115,6 @@ def go(run, made):
             bytes_now = memory(game)
             case(f"F2 {language}", all(x[2:6] == "0fb6" for x in bytes_now), len(bytes_now), "places", sorted({x[2:6] for x in bytes_now}))
             step(game, "cont", language)
-            step(game, "send", "inventory")
             if language == "ru":
                 step(game, "send", "kcscmd", "player.kill")
                 time.sleep(6)

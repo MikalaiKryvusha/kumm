@@ -1,4 +1,4 @@
-"""Seven broken versions of KrinikOblivionMagicAltars, each has to turn komp_altars.py red. komp_altars_mutants.py <feature folder> <game root>
+"""Nine broken versions of KrinikOblivionMagicAltars, each has to turn komp_altars.py red. komp_altars_mutants.py <feature folder> <game root>
 
 THREAT: a body that spoils a register, a wrong number or a changed price in the shop passes the stand and reaches the game.
 PROVED-AGAINST: one broken line each, the list below. GAP: the page of the game itself, what the slider of Unreal does with a longer range.
@@ -22,6 +22,8 @@ MUTANTS = {
     "the limits stop falling at 50": ("std::max<double>(intelligence, 1)", "std::max<double>(intelligence, from)"),
     "another attribute": ("intelligenceNumber = 1", "intelligenceNumber = 2"),
     "an empty altar asks for 10": ("mind < 0 || !(cost > 0)", "mind < 0"),
+    "a ring keeps the price of the game": ("if (mind >= 0 && sum > 0) sum =", "if (mind >= 0 && sum < 0) sum ="),
+    "the page of a ring reads another number": ("in<float>(effect, 0x10c)", "in<float>(effect, 0x108)"),
 }
 
 

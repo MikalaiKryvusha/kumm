@@ -46,7 +46,7 @@ STAND = ROOT / ".work/save276/overlay_clean"
 SPELLS, ENCHANTING, SWORD, RING, GOLD = "0001DFDB", "0001DFD8", "00000C0C", "00038015", "0000000F"
 FIRE = "000A97E2"  # 70 points of fire at once, the measure for the spell of 200
 GEMS = {1600: "000382DF", 1200: "000382DA", 800: "000382D6", 300: "000382D3", 150: "000382D1"}  # full gems of the game, charge / charge
-SWORDS, FIRES = ("короткий меч", "shortsword"), ("огн", "огон", "fire")
+SWORDS, FIRES = ("короткий меч", "shortsword", "железный длинный меч", "iron longsword"), ("огн", "огон", "fire")
 BREW = "000092F1"  # PotionFortifyIntelligenceS
 FORTIFY = "000A9809"  # StandardFortifyAttribAgility3Journeyman, teaches the effect
 WEAPON = 0x21
@@ -308,11 +308,16 @@ class Altars(Texts):
             self.console(f"player.additem {GEMS[int(charge)]} 1")
         self.skill("intelligence", int(mind))
         self.lay(SWORDS, int(charges[0]))
-        self.choose(FIRES)  # the page names its largest cost only while an effect lies on the altar
-        self.okay()
         out = {}
         for charge in map(int, charges):
-            out[charge] = numbers(self.put_gem(charge))["of"]
+            # Another gem takes the effects off the altar, the line of the cost keeps the old numbers until an effect lies there again.
+            if out:
+                self.put_gem(charge)
+            self.choose(FIRES)
+            self.okay()
+            page = self.table()
+            out[charge] = numbers(page)["of"]
+            say("limit", charge, page)
         self.still(f"gems_{mind}", 1920)
         self.leave()
         return out
@@ -352,23 +357,23 @@ class Altars(Texts):
         self.say(scene.send("altarcreate", name))
         time.sleep(2)
 
-    def ring(self, *charges):
-        """E11, E12: the strength of Fortify Attribute on a ring for each gem, as the page writes it."""
+    def ring(self, mind, *charges):
+        """The fee of Fortify Attribute on a ring for each gem. Every gem needs the effect laid anew, a change of the gem takes it off."""
         for charge in charges:
             self.console(f"player.additem {GEMS[charge]} 1")
         self.console(f"player.additem {RING} 1")
+        self.skill("intelligence", mind)
+        self.purse(9000)
         self.lay(("кольц", "ring"), charges[0])
-        self.choose(("характ", "атриб", "attrib"))
-        self.still("ring_page", 1280)
-        self.okay()
-        say("ring altar", self.table())
         out = {}
         for charge in charges:
-            self.put_gem(charge)
-            shown = [r for r in self.screen(f"ring_{charge}", "+;ед.;pt")]
-            points = [int(n) for r in shown for n in re.findall(r"(?<![\d/])(\d+)\s*(?:ед|pt|п\.)|\+(\d+)", r) for n in n if n]
-            say("ring", charge, points, shown[:6])
-            out[charge] = points
+            if out:
+                self.put_gem(charge)
+            self.choose(("характ", "атриб", "attrib"))
+            self.okay()
+            out[charge] = numbers(self.table())["fee"]
+            say("ring", mind, charge, self.table())
+        self.still(f"ring_{mind}", 1920)
         self.leave()
         return out
 
@@ -452,23 +457,26 @@ class Altars(Texts):
         purse, new = self.gold(), sorted(set(self.made(WEAPON)) - before)
         there = len(new) == 1
         self.facts["sword"] = new[0] if there else ""
-        self.note("B5", table["of"] == 800 and 760 <= table["cost"] <= 800 and table["fee"] == 10 and purse == 0 and there, name, points, "cost", table["cost"], "page", cost, "of", table["of"], "fee", table["fee"], "purse after", purse, "made", there)
+        seconds = int(re.search(r"for (\d+) s", points)[1])  # the time grows by whole seconds: one more would be too much
+        self.note("B5", table["of"] == 800 and table["cost"] <= 800 < table["cost"] * (seconds + 1) / seconds and table["fee"] == 10 and purse == 0 and there, name, points, "cost", table["cost"], "page", cost, "of", table["of"], "fee", table["fee"], "purse after", purse, "made", there)
 
     def e11(self):
-        got = self.ring(1600, 800, 150)
-        self.note("E11", all(want in got[c] for c, want in ((1600, 61), (800, 31), (150, 6))), got, "wanted 61, 31 and 6")
+        """The game asks 100 gold for a point of Fortify Attribute, at 50 this is the fee, at 100 the whole work costs 10."""
+        game = self.ring(50, 1600, 800, 150)
+        self.note("E11", game == {1600: 6100, 800: 3100, 150: 600}, game, "gold at 50, wanted 6100, 3100 and 600 for +61, +31 and +6")
+        ours = self.ring(100, 1600, 150)
+        self.note("E11 fee", set(ours.values()) == {10}, ours, "gold at 100, wanted 10")
 
     def e12(self):
-        """A weapon whose cost is above the limit of the smaller gem."""
-        for charge in (1600, 800):
-            self.console(f"player.additem {GEMS[charge]} 1")
+        """A weapon whose cost is above the limit of its gem, and below the one of a grand gem."""
+        self.console(f"player.additem {GEMS[800]} 1")
         self.purse(1000)
-        self.lay(SWORDS, 1600)
+        self.lay(SWORDS, 800)
         self.choose(FIRES)
         self.strong(limit(1600, 100))
         self.okay()
         before = set(self.made(WEAPON))
-        small = self.put_gem(800)
+        small = self.table()
         self.still("E12", 1920)
         self.guard("E12 create", self.finish, "Komp never")
         self.leave()

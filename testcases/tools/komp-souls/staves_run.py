@@ -2,16 +2,19 @@
 
   staves_run.py go <run> <folder with KrinikOblivionMagicAltars.dll> <folder with KrinikOblivionSmartSoulGems.dll> <folder with KrinikOblivionStaves.esp and .ini>
                                           lock, first game, a cold start WITHOUT both modules, everything out, saves back. Start it behind komp_hidden.py
+                                          With S-,E10,E12 at the end only the cases that begin so, both games. The second game looks at the staves alone then
   staves_run.py stop <run a or b>         by hand after a stop with the game open, then: staves_run.py back
   staves_run.py back                      the plugin out, Plugins.txt as it was
 
 The first game repeats B3, B5, E10, E11 and E12 of altars.py, whose corrections had not run, then the staves. The second one proves two things at once: an
 enchantment that is there and casts after a cold start without our modules is kept by the game itself.
-The plugin of the blank staves has no names in the text table yet, so the altar shows their keys, LOC_FN_KrinikUnenchantedStaff01.
+Without the composed pack the names are not in the text table, the altar then shows «<MISSING STRING TABLE ENTRY>», run t1 of 23 December.
 """
+import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -25,11 +28,33 @@ A.WHO = "kumm-staves"
 DATA = A.GAME.parents[1] / "Content/Dev/ObvData/Data"
 ORDER, KEEP, NAME = DATA / "Plugins.txt", A.ROOT / ".work/staves/his", "KrinikOblivionStaves"
 OURS = {".esp": DATA / (NAME + ".esp"), ".ini": DATA / "SyncMap" / (NAME + ".ini")}
-STAFF = ("unenchantedstaff01",)
+STAFF = ("unenchantedstaff01", "missing string table entry")
 HEAL = ("восстановление здоров", "восстановить здоров", "восстановл. здоров", "restore health")
 KNOWS = {"паралич": "paralyze", "очаров": "charm"}
 RANGE = 'local m=FindFirstOf("VEffectSettingsMenuViewModel") return tostring(m.bIsRangeVisible).."|"..m.RangeText:ToString()'
 HEALTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(8))"
+
+
+# What hangs on a body, as in actor272/run.py: the meshes of everything attached to it.
+WORN = r"""
+ local class=StaticFindObject("/Script/Engine.MeshComponent") local out={}
+ for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(p) and valid(p.ActorValuesPairingComponent) then
+   local o=p.ActorValuesPairingComponent.ObjectRefComponent
+   if valid(o) and ("%08x"):format(o.FormIDInstance)==arg then
+    local all,list={p},{} p:GetAttachedActors(list,true,true)
+    for _,e in ipairs(list) do all[#all+1]=e:get() end
+    for _,a in ipairs(all) do if valid(a) then
+     for _,e in ipairs(a:K2_GetComponentsByClass(class)) do local c=e:get()
+      local ok,m=pcall(function() return c.StaticMesh end)
+      if not (ok and valid(m)) then ok,m=pcall(function() return c:GetSkeletalMeshAsset() end) end
+      if ok and valid(m) then out[#out+1]=m:GetFName():ToString()..(c:IsVisible() and "" or " (hidden)") end
+     end end end
+   end
+  end
+ end
+ return table.concat(out,", ")
+"""
 
 
 def loaded():
@@ -173,17 +198,87 @@ class Staves(A.Altars):
         self.leave()
         self.note("S-B6 list", any("парал" in m or "paral" in m for m in more), "a staff takes more than a sword:", more[:12])
 
-    def first(self):
+    def first(self, only=""):
         self.dress()
         for spell in self.lessons():
             self.console("player.addspell " + spell)
         for case, step in (("S-B1", self.s1), ("S-B5", self.s5), ("S-B6", self.s6), ("S-B8", self.s8), ("B3", self.b3), ("E10", self.e10), ("B5", self.b5),
                            ("E12", self.e12), ("E11", self.e11)):
-            self.guard(case, step)
-        self.note("B6", self.facts["cases"].get("E10 at 100", [False])[0], "a gem of 800 at Intelligence 100, see E10")
+            if case.startswith(tuple(only.split(","))):
+                self.guard(case, step)
+        if not only:
+            self.note("B6", self.facts["cases"].get("E10 at 100", [False])[0], "a gem of 800 at Intelligence 100, see E10")
         from souls import Souls
         Souls.save(self)
+        for case, step in (("C2", self.c2), ("C3", self.c3)):
+            if case.startswith(tuple(only.split(","))):
+                self.guard(case, step)
         self.result_()
+
+    # -- the loot, after the save, so that nothing of it is in the second game ------------------------------------------------
+    def ours(self):
+        """({form: chance of 100} of the chests and shamans our plugin has changed, the forms of the blank staves)"""
+        import komp_soul_records as r
+        raw = OURS[".esp"].read_bytes()
+        own, rare = sum(t == b"MAST" for t, _ in r.fields(raw, 0)), {0x811: 10, 0x812: 3}
+        out = {}
+        for kind in (b"CONT", b"CREA"):
+            for form, (plugin, row) in r.records(kind).items():
+                if plugin == NAME + ".esp":
+                    refs = [struct.unpack_from("<I", v)[0] for t, v in row if t == b"CNTO"]
+                    out.update({form: rare[x & 0xffffff] for x in refs if x >> 24 == own and x & 0xffffff in rare})
+        return out, {f for f, (plugin, _) in r.records(b"WEAP").items() if plugin == NAME + ".esp"}, r.records(b"CONT")
+
+    def placed(self, form, count):
+        """New references of this form before the hero."""
+        before = {n for n, _ in Forms(self.pid).created()}
+        self.console(f"player.placeatme {form:08X} {count} 900 0")
+        time.sleep(1.5)
+        forms = Forms(self.pid)
+        return forms, [(n, k) for n, k in forms.created() if n not in before]
+
+    def c2(self):
+        """Chests as the game fills them: what lies inside is read from the memory."""
+        rare, blank, chests = self.ours()
+        for chance, times in ((10, 60), (3, 60)):
+            some = [f for f in sorted(rare) if rare[f] == chance and f in chests]
+            some = some[::max(1, len(some) // 12)][:12]
+            seen, filled, kinds = [], 0, set()
+            for form in some:
+                forms, new = self.placed(form, times // len(some))
+                kinds |= {k for _, k in new}
+                for number, _ in new:
+                    things = forms.holds(forms.form(number))
+                    if not things:  # a chest nobody has asked for its things yet
+                        self.console(f'"{number:08x}".additem {A.GOLD} 1')
+                        things = Forms(self.pid).holds(forms.form(number))
+                    filled += bool(things)
+                    seen += [f for f, _ in things if f in blank]
+            self.note(f"C2 {chance} of 100", filled >= times * .8 and 0 < len(seen) < times * .4, filled, "chests with things, blank staves", len(seen), [f"{x:08x}" for x in seen],
+                      "kinds", [f"{k:x}" for k in kinds])
+
+    def c3(self):
+        """A shaman and hostile mages with a blank staff beside their things: which weapon hangs on the body."""
+        people = {"shaman": 0x1fcb4, "conjurer": 0x9ad9, "necromancer": 0x9ad9 + 4}
+        worn = {}
+        for who, form in people.items():
+            forms, new = self.placed(form, 1)
+            bodies = [n for n, k in new if k in (0x32, 0x33)] or [n for n, _ in new]
+            if not bodies:
+                worn[who] = "nobody came"
+                continue
+            ref = f"{bodies[0]:08x}"
+            time.sleep(3)
+            first = self.ask(WORN, ref)
+            held = [f"{f:08x}" for f, _ in forms.holds(forms.form(bodies[0]))]
+            self.console(f'"{ref}".additem {self.blank} 1')
+            time.sleep(4)
+            worn[who] = [first, "now", self.ask(WORN, ref), "holds", held]
+            say("C3", who, ref, worn[who])
+            self.still("C3_" + who, 1920)
+        self.facts["worn"] = worn
+        # The model of the first blank staff is the one of the lesser staff of shock.
+        self.note("C3", all(len(w) > 2 and "shock" not in w[2].lower().replace(w[0].lower(), "") for w in worn.values()), worn)
 
     @staticmethod
     def lessons():
@@ -198,7 +293,7 @@ class Staves(A.Altars):
         return out.values()
 
     # -- the second game: a cold start without our modules ------------------------------------------------------------------
-    def second(self):
+    def second(self, only=""):
         self.dress()
         forms = Forms(self.pid)
         mine = {f"{f:08x}" for f, _ in forms.holds(forms.form(0x14))}
@@ -212,6 +307,8 @@ class Staves(A.Altars):
             self.note("S-B3 S-B4", self.near(max(far), 50, seventy), "without the modules, at 600 units", far, "beside", seventy, "for 70")
         else:
             self.note("S-B3 S-B4", False, "the staff", staff, "is not among", len(mine), "things of the hero")
+        if only:
+            return self.result_()
         there = self.facts.get("sword") in mine
         seventy, ours = self.cast(spell) if spell in self.made() else (70, 0)
         self.note("B9", there and self.near(ours, 200, seventy), "the sword", there, "the spell", spell, "damage", ours, "beside", seventy, "for 70")
@@ -239,19 +336,20 @@ def back():
     say("plugin out, Plugins.txt as it was", ORDER.read_bytes() == (KEEP / ORDER.name).read_bytes())
 
 
-def go(run, altars, gems, folder):
+def go(run, altars, gems, folder, *only):
     def step(*args):
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(Path(__file__).resolve()), *map(str, args)], check=True)
 
     a, b = run + "a", run + "b"
+    os.environ["KOMP_CALM"] = "1"  # in t1 the target of the first game killed the hero during the 32 s of the second one
     with session.with_lock(A.WHO, "staves and altars, one start and one cold start", 34):
         put(folder)
         try:
             step("start", a, altars, gems)
-            step("first", a)
+            step("first", a, *only)
             step("stop", a)
             step("bare", b, a)
-            step("second", b)
+            step("second", b, *only)
             step("stop", b)
         finally:
             if session.running():
@@ -274,7 +372,7 @@ if __name__ == "__main__":
     elif action == "back":
         back()
     elif action in ("first", "second"):
-        getattr(Staves(rest[0]), action)()
+        getattr(Staves(rest[0]), action)(*rest[1:])
     elif action == "case":
         print(getattr(Staves(rest[0]), rest[1])(*rest[2:]))
     else:

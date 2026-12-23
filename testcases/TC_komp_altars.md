@@ -20,7 +20,8 @@ Modules: KrinikOblivionMagicAltars 0.1.0 for the sliders and the fee, KrinikObli
 | A5 failure | One altered byte in any of the places | The module stays off and changes nothing | pass, 131 bytes |
 | A6 neighbour | The shop of finished spells | Its three places are untouched | pass |
 | A7 | The limit of an enchantment, 172 charges at nine values of Intelligence | 523 at 50, 800 at 100, 1077 at 150 for a full grand gem, half of it for 800 | pass |
-| A8 control | Seven broken versions of the module | Each turns the stand red | pass, 7 of 7 |
+| A8 control | Nine broken versions of the module | Each turns the stand red | pass, 9 of 9 |
+| A9 | The fee of a constant effect, page and altar, one and two effects, nine values of Intelligence | The game's own up to 50, 10 from 100 on, two effects are one work | pass, 90 cases, 0.3.0 |
 
 ## B · In the game, one run
 
@@ -30,12 +31,13 @@ Set the Intelligence through the remote, house rule 48c. The log `OBSE/Plugins/K
 |---|---|---|---|
 | B1 smoke | The altar of spells, Fire Damage on target, Intelligence 100 | The sliders end at 200, 200 and 240 s, the fee is 10 | pass |
 | B2 | The same at 30, 50 and 150 | 60, 100 and 269 for the strength. The fee at 30 and 50 is the one of the game | pass, 30 pays the least fee of 10 where the game asks 9 |
-| B3 | Buy the spell of strength 200 with exactly 10 gold, cast it | It is in the magic menu, the purse is empty, the damage is 200 | made for 10 gold, purse and damage not read |
+| B3 | Buy the spell of strength 200 with exactly 10 gold, cast it | It is in the magic menu, the purse is empty, the damage is 200 | pass, t1: the purse is empty, 132 of damage beside 46 of the spell of 70 |
 | B4 boundary | The same with 9 gold | The altar refuses | pass, «У вас недостаточно золота.» |
-| B5 | The altar of enchanting, a sword and a gem of 1600/1600 at 100 | The strongest effect costs 800, the fee is 10 and 10 gold leave the purse | the page says 800 and 10, the gold left, the strongest effect was not laid on |
+| B5 | The altar of enchanting, a sword and a gem of 1600/1600 at 100 | The strongest effect costs 800, the fee is 10 and 10 gold leave the purse | pass by its numbers, t1: strength 200 for 11 s costs 753 of 800, one second more would be 821. Fee 10, purse 0, the sword is there |
 | B6 | A gem of 800 in place of it | 400 | waits for the repeat |
 | B7 neighbour | The shop of a mage, the price of one spell before and after the module | The same price | pass by memory: the three places of the shop are the bytes of the game file, the shop was not opened |
 | B8 | A potion of Intelligence, then the altar | The limits of the higher value | pass, 120 gives 234 |
 | B9 | Save, quit, load | The spell and the sword as they were made | waits for the repeat |
+| B10 | A ring with Fortify Attribute and a grand gem at 50 and at 100, 0.3.0 | 6100 gold at 50 as in the game, 10 at 100 | waits for t2, before 0.3.0 it was 6100 at 100 too |
 
 **Refuted if** the page, the check and the purse show different sums, a slider jumps back to 100, or the shop is cheaper than before.
