@@ -93,7 +93,9 @@ def install(name, changed, added):
             digest = sha(body)
             put(PACK / "payload" / digest, body)
             put(path, body)
-            catalog["artifacts"]["full/" + names[path]].update(sha256=digest, size=len(body), source="payload/" + digest)
+            # The settings tables differ between the languages and have a key of their own.
+            key = next(k for k in ("full/" + names[path], f"full-{receipt['language']}/{names[path]}") if k in catalog["artifacts"])
+            catalog["artifacts"][key].update(sha256=digest, size=len(body), source="payload/" + digest)
             rows[names[path]].update(sha256=digest, bytes=len(body), writeTime=TICKS + path.stat().st_mtime_ns // 100)
         encoded = json.dumps(catalog, ensure_ascii=False, indent=1).encode()
         receipt["recipeId"] = sha(encoded)

@@ -107,7 +107,18 @@ VARIANTS |= {
     # The light of the sky at the hit as well: trees in the water are darker than on the shore without it.
     "bright": {**BASE, RADIUS: 130000, "r.RayTracing.AsyncBuild": 1, R + "AsyncCompute": 1, L + "HardwareRayTracing.LightingMode": 3},
 }
-NAMES += [L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.AsyncCompute", "r.RayTracing.AsyncBuild", "r.RayTracing.AllowInline",
+# 23 December 2026: the snow mountains stand in the lake with the screen trace and are missing with rays. The far copies of the land are in the
+# ray world at any distance, so the ray may simply end before them. Lumen has a far world of its own for that, off in this game. With it near
+# rays may no longer meet the far copies, then the true land would not have to reach out to 1300 m.
+FAR, LONG = S + "FarField", L + "TraceDistanceScale"
+LAND = VARIANTS["land"]
+VARIANTS |= {
+    "farworld": {**LAND, FAR: 1},
+    "farworld300": {**LAND, FAR: 1, RADIUS: 30000},
+    "long": {**LAND, LONG: 4},
+    "wide": {**LAND, RADIUS: 300000},
+}
+NAMES += [FAR, FAR + ".MaxTraceDistance", L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.AsyncCompute", "r.RayTracing.AsyncBuild", "r.RayTracing.AllowInline",
           "r.RayTracing.AutoInstance", "r.RayTracing.DynamicGeometryLastRenderTimeUpdateDistance", "r.RayTracing.ExcludeTranslucent", "r.RayTracing.ExcludeSky",
           L + "HardwareRayTracing.SkipTwoSidedHitDistance", L + "HardwareRayTracing.SkipBackFaceHitDistance", "r.RayTracing.Nanite.CutError",
           "r.RayTracing.Nanite.MaxBuiltPrimitivesPerFrame", "r.RayTracing.Nanite.StreamOut.MaxNumVertices", "r.RayTracing.Nanite.StreamOut.MaxNumIndices",

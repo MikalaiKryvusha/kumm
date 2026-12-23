@@ -1,0 +1,32 @@
+# The switch «Ray-traced water» of the Graphics page, Full 0.5.0
+
+> **Created:** 2026-12-23 11:46 +03:00 +03:00
+> **Parent:** [plan 143](../../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · [bug 256](../bugs/256_komp_graphics_reapply.md)
+> **Status:** written before the first run, nothing has been in the game
+> **Outbound:** module `github/mods/KrinikOblivionGraphics/Scripts/WaterRays.lua`, step `tools/pack050/water.py`, both in `feature/water-rays` · runner `testcases/tools/komp-water/menu.py`
+
+**Basis.** [OWNER] 23 December 2026 10:24 Minsk · «Да, добавляем настройки.» to the question whether the water by rays becomes a setting, off by default. 10:47 he asked whether the screen trace is off then, it is. The values are variant `land` of `rays.py` with the coarse true trees, seen and measured in the runs of the night.
+
+**Dimensions.** State of the switch (off, on, on at the start) · moment of a click (at rest, while the switch works) · level of reflection quality (0 to 3) · the player's own «Lumen Hardware RT» (off, on) · video card (with rays, without) · place (lake, bridge, underground, polished floor) · language. Not covered: cards with 8 to 12 GB, cards of AMD and Intel, the first start of a new player.
+
+## Hygiene, without the game
+
+`lua tools/pack050/test_water_rays.lua <Scripts>`: 14 cases against a small engine, twelve broken modules are refused. It watches every write: while the rays run, nothing of the ray world may change. `test_build.py`: the composer with the new row.
+
+## In the game
+
+| # | Kind | Case | Expected | Status |
+|---|---|---|---|---|
+| W1 | smoke | The page «Графика», the row below «Качество отражений» | «Трассировка лучей в воде», «Выкл.», its text fits. All variables of `rays.py read` equal those of the published pack | open |
+| W2 | smoke | One click to «Вкл.», back to the lake of his save | The log says «on». The variables of variant `land`, true trees. The water shows the shore without the trail of the bow, the trees with leaves. The game lives | open |
+| W3 | smoke | Leave the page, leave the game, start it again | The row says «Вкл.», the water is by rays from the first look at the world | open |
+| W4 | | Back to «Выкл.» | Every variable has its value of W1, but for the four of the true trees. The picture as in W1 | open |
+| W5 | boundary | On and off six times, the last clicks while the switch is still at work | The last click counts, no hang of the video driver | open |
+| W6 | | All four levels of reflection quality while the switch is on, then the same while it is off again | On: the water stays. Off: `Allow`, `DownsampleFactor` and `MaxRoughnessToTraceForFoliage` are those of the level | open |
+| W7 | neighbour | The player's own «Lumen Hardware RT» on and off, with the switch on | His light goes over to rays and comes back, the water stays | open |
+| W8 | neighbour | «Сброс» of the page with the switch on. A slider and a quality level beside it | The switch goes to «Выкл.», the water too. The sliders work as before | open |
+| W9 | | The snow mountains in the lake, his view | They stand in the water as on the screen trace, frames `rays23_3/lake4_*.webp` | open |
+| W10 | | Water underground, a polished floor, metal, on and off | No black or empty reflection | open |
+| W11 | cost | The lake and the Market District, off of this build against the published pack, then on | Off: no difference beyond the scatter. On: about 71 → 58 and 55 → 49 FPS as measured at night | open |
+| W12 | failure | A card without rays, simulated | The row goes back to «Выкл.», the screen trace stays | open |
+| W13 | | The English edition | «Ray-traced water», «Off» and «On» | open |
