@@ -5,10 +5,13 @@ sync     makes the draft when there is none and brings it to the state of <stage
          stopped, run it again. A draft needs no tag and only the owners of the repository see it.
 check    compares names, sizes and SHA-256 of every file and the text with the stage. Exit 1 on any difference.
 publish  only on the owner's word. Refuses unless check is clean and the tag v<version> is on GitHub, then makes it public and latest.
+A pack made of pieces (cumulative.json, format 3) takes files from earlier releases: check and publish also ask pack/pieces.py whether each of them
+lies there. The public tree is OblivionRemastered/github or KOMP_LAUNCHER_TREE.
 A release that is public already is never touched. [NOT-TESTED]
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess as sp
 import sys
@@ -55,6 +58,15 @@ def differences(stage, found, assets):
     return result
 
 
+def sources(stage):
+    """Do the earlier releases still hold what this one takes from them? The launcher refuses the pack otherwise."""
+    listed = stage / "patch/cumulative.json"
+    if not listed.exists() or json.loads(listed.read_bytes())["format"] != 3:
+        return True
+    tree = Path(os.environ.get("KOMP_LAUNCHER_TREE") or Path(__file__).resolve().parents[3] / "OblivionRemastered/github")
+    return sp.run([sys.executable, "-B", "-I", "-X", "utf8", tree / "pack/pieces.py", "check", stage / "patch"]).returncode == 0
+
+
 def main(version, action, stage):
     tag, stage = "v" + version, Path(stage)
     title = "Krinik Oblivion Mod Pack " + version
@@ -91,7 +103,7 @@ def main(version, action, stage):
     assert found, "no release of this tag"
     wrong = differences(stage, found, assets)
     print("draft" if found["draft"] else "public", found["id"], len(assets), "files", sum(a["size"] for a in assets.values()), "bytes", wrong or "equal to the stage")
-    if wrong:
+    if wrong or action != "sync" and not sources(stage):
         raise SystemExit(1)
     if action == "publish":
         assert found["draft"], "public already"
