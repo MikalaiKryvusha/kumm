@@ -24,6 +24,8 @@ The game's own function 0x65A7DF0 runs in an emulator on the tables written by t
 
 One target that stands still, the same spell and the same dagger, health read before and after. A named test save.
 
+**First game, 23 December 2026 14:56:** D1, D2, D6 for step 3, D9, D10 in Russian and D12 pass, D3 in part, D5, D7, D8 and D11 open, [run d1](reports/2026-12-23_komp_difficulty_d1.md).
+
 | # | Case | Expected |
 |---|---|---|
 | D1 smoke | Slider in the middle, spell and dagger | Damage as in the stock game on Adept |

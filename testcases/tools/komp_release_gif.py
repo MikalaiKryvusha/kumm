@@ -16,7 +16,7 @@ def video(path):
     return data["streams"][0], float(data["format"]["duration"])
 
 
-def convert(source, dest, start, duration, width, fps):
+def convert(source, dest, start, duration, width, fps, crop=None):
     if dest.suffix.lower() != ".gif" or dest.exists():
         raise ValueError("Choose a new .gif file")
     stream, length = video(source)
@@ -25,7 +25,7 @@ def convert(source, dest, start, duration, width, fps):
         raise ValueError("Check time range, length (0.5–10 s) and output width (no upscaling)")
     dest.parent.mkdir(parents=True, exist_ok=True)
     # Quantize only after the cut and resize. Ordered dithering avoids crawling shadows.
-    graph = (f"fps={fps},scale={width}:-2:flags=lanczos,split[frames][colors];"
+    graph = ((f"crop={crop}," if crop else "") + f"fps={fps},scale={width}:-2:flags=lanczos,split[frames][colors];"
              "[colors]palettegen=stats_mode=full:reserve_transparent=1[palette];"
              "[frames][palette]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle")
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
@@ -49,5 +49,6 @@ if __name__ == "__main__":
     parser.add_argument("--duration", type=float, required=True)
     parser.add_argument("--width", type=int, default=800)
     parser.add_argument("--fps", type=int, choices=(10, 12, 15, 20, 25), default=15)
+    parser.add_argument("--crop", help="w:h:x:y of the source picture, before the resize")
     a = parser.parse_args()
-    convert(a.source.resolve(), a.dest.resolve(), a.start, a.duration, a.width, a.fps)
+    convert(a.source.resolve(), a.dest.resolve(), a.start, a.duration, a.width, a.fps, a.crop)

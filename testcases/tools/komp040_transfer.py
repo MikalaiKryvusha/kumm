@@ -13,7 +13,7 @@ parser.add_argument('--edition',choices=['fixed','full'],default='fixed')
 parser.add_argument('--language',choices=['ru','en'],default='en')
 parser.add_argument('--cycle',action='store_true',help='cold Fixed EN, voice change, offline return, remove')
 parser.add_argument('--clean-voice', choices=['original','SynthVoiceRu'], help='install a specific cumulative profile and remove it')
-parser.add_argument('--fault', choices=['base','damaged','largest'], help='one failure before retrying on the same files')
+parser.add_argument('--fault', choices=['base','damaged','largest','space'], help='one failure before retrying on the same files. space: the drive is almost full, the update has to refuse and change nothing, 6 GB stay free for the machine')
 parser.add_argument('--window',choices=['ru','en'],help='update Fixed EN on a private desktop in this UI language')
 parser.add_argument('--cumulative',type=Path,help='local cumulative replay directory for the candidate')
 parser.add_argument('--from',dest='start',choices=['0.4.0','0.4.1'],default='0.4.0',help='installed pack before a cumulative update')
@@ -334,6 +334,25 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 before=empty()
                 if os.getenv("KOMP_HASH_LOG"):
                     with Path(os.environ["KOMP_HASH_LOG"]).open("a") as out:out.write("START\n")
+                if args.fault=='space':
+                    listing=lambda:{p.relative_to(target).as_posix():(p.stat().st_size,p.stat().st_mtime_ns) for p in target.rglob('*') if p.is_file()}
+                    snapshot,filler=listing(),root/'filler.bin'
+                    try:
+                        with filler.open('wb') as f:f.truncate(shutil.disk_usage(target).free-6*10**9)
+                        print(f'free now {shutil.disk_usage(target).free/1e9:.2f} GB',flush=True)
+                        assert shutil.disk_usage(target).free<10**10  # other programs of the machine write and delete meanwhile
+                        trial(launcher,'refuse-space').check_returncode()
+                    finally:
+                        filler.unlink(missing_ok=True)
+                    changed={k for k in snapshot.keys()|listing().keys() if snapshot.get(k)!=listing().get(k)}
+                    payload=[k for k,_,_ in Local.requests if k!=inventory]
+                    print('requests',Local.requests,'changed files',sorted(changed)[:5])
+                    assert not payload and not changed,(payload,sorted(changed)[:20])
+                    for key in next(p for p in oldcat['profiles'] if p['id']==edition and p['language']==language)['artifacts']:
+                        a=oldcat['artifacts'][key]
+                        with (target/a['path']).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==a['sha256'],a['path']
+                    print('PASS space: refused, nothing downloaded, nothing changed')
+                    raise SystemExit(0)
                 if args.fault=='damaged':
                     journal=target/'.komp/installation.json'
                     snapshot=journal.read_bytes()

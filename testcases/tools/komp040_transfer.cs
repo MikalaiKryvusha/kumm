@@ -109,6 +109,13 @@ class LocalTransfer {
             Check((string)Member(Run("KompPlanner","ReadJournal",game),"Voice")==voice,"voice "+voice);
             return 0;
         }
+        if(mode=="refuse-space") {
+            string error=Apply(prepare());
+            Console.WriteLine("answer "+error);
+            Check(error!=null && error.StartsWith(((string)Run("Ui","T","box.space")).Split('{')[0]),"refused for want of space");
+            Check((string)Member(Run("KompPlanner","ReadJournal",game),"Version")==args[4],"the old installation is still the installed one");
+            return 0;
+        }
         if(mode=="refuse-extra") {
             approvals=1;
             string error=Apply(prepare());
