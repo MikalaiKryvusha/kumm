@@ -35,7 +35,7 @@
 <!-- /updates -->
 
 <!-- mods045 -->
-## Seat mods045, session 48192f64, handed over on 23 December 2026, 23:52
+## Seat mods045, session 48192f64, handed over on 23 December 2026, 23:51
 
 🎯 **The run of candidate c2 belongs to a fresh chat,** agreed with main045 at 23:50. [OWNER] 23 December 2026 22:52 Minsk · «и поднимай себе новых помощников, когда старые закончатся. у них уже очень тяжелые чаты». It starts when main045 says in one line that the game is free of the staves and the amulet.
 
@@ -94,7 +94,7 @@ His game holds Full RU 0.4.4 with the far water, recipe aed5d8c2eebe, `.work/own
 - KNOWLEDGE: shaders of materials and archives that replace them, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · films of exact frames from a hidden desktop, `busy` with a free lock, in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · EXP-0794.
 <!-- /nexus -->
 
-[Parts moved on 23 December, 23:58](PROJECT_HISTORY.md#23-december-2026--closed-parts-of-statusmd-moved-by-the-seat-mods045-at-its-closing): the release of 0.4.2, the team of 22 December, helper5, mods31, the KNOWLEDGE of five sessions. Open there: the gallery of the README, bug 264, the difficulty slider before its first game, the button that deletes a spell, four unanswered questions to Nikolai.
+[Parts moved on 23 December, 23:56](PROJECT_HISTORY.md#23-december-2026--closed-parts-of-statusmd-moved-by-the-seat-mods045-at-its-closing): the release of 0.4.2, the team of 22 December, helper5, mods31, the KNOWLEDGE of five sessions. Open there: the gallery of the README, bug 264, the difficulty slider before its first game, the button that deletes a spell, four unanswered questions to Nikolai.
 [The day of session 6533ebc5](PROJECT_HISTORY.md#23-december-2026--the-day-of-session-6533ebc5-and-the-blocks-of-its-helpers-moved-at-its-closing) and [the handovers of the sessions eb1c91 and cf1bf3 of 23 December](PROJECT_HISTORY.md#23-december-2026--the-handovers-of-the-sessions-eb1c91-and-cf1bf3-moved-at-the-close-of-session-ef0443) stand in the history.
 
 ## 23 December 2026 · the works and their state
