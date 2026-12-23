@@ -1,6 +1,59 @@
 # KUMM — Project History (the chronicle)
 
 
+## 23 December 2026 · closed parts of STATUS.md, moved by the seat mods045 at its closing
+
+<!-- mods31 -->
+**From the seat mods31, session e287fda0, closed on 23 December 23:05.** The folder `.work/ft_font_crash` stays until the merge, the run needs `_work/names280` in it. [Bug 280](bugs/280_komp_cyrillic_font_crash.md), the crash by Russian letters, is repaired in `feature/font-crash`, public d5e0d92, private b49eea0, for 0.4.5 in both editions, its run `f1` is with main045.
+
+- [ ] 🎯 **The 31 mods:** 28 have a verdict, three are not finished (4676, 2369, 5873), the library of 5767 is not read. [State, files and tools](researches/oblivion/nexus_search_2026_12_23.md#state-of-the-31-he-chose-23-december-2026-2305-seat-mods31), [page for Nikolai](researches/oblivion/nexus_verdicts_ru.html), not shown to him yet. Then all «take it» together on the stand, one short run, house rule 46.
+<!-- /mods31 -->
+
+KNOWLEDGE of session f1b4d406: how an enchantment knows its thing, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the loot with staves, `komp_staff_lists.py`, who writes a field, `komp_exe_field.py` · how the game removes its own records, `researches/132_birth_paths.md` of `feature/creature-generator` · one localisation for both editions already, why a release is heavy, plan 178 · EXP-0795.
+KNOWLEDGE of session 705e7e06: levels, lists and who comes back, the hour in ATMSubsystem, how an amulet follows the shirt, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the skills in research 201 · three tools in the house rules reference · one index for all seats in the constitution · EXP-0764 paid twice, EXP-0793.
+KNOWLEDGE of session 43d2580a: the numbers of Oblivion.esm are not the numbers of the game, private records and what outlives them, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · windows without a key, back to a hidden desktop, a remote that was cut off in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · the forms of the open game `komp_forms.py` · EXP-0792 · mod 5886 in its [card](ideas/oblivion/nexus-5886.md).
+KNOWLEDGE of session 2674faba: which archive wins and the colours of the HUD on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the hidden desktop, groups in the load menu, names typed by keys in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · the guide in a worktree and `tools/open_chat.mjs` in the house rules reference · EXP-0789 to 0791.
+KNOWLEDGE: how the compass of the game is drawn, [notes](ideas/oblivion/hud_compass_and_names.md) · pictures by `codex exec -i`, the same notes · one picture for a mechanic, footage during development, no T-poses, in the [release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) · a value is proven where the game reads it, house rule 46f · EXP-0780 and 0782 to 0785 · `komp_switch.ps1` and `komp_run.ps1` take `-Beside <pid>` for a launcher window without effect · `qqq` through the remote hangs the game on closing, `quit` does not.
+
+<!-- helper5 -->
+**From the seat helper5, closed on 23 December 17:52, now with helper6.** The launcher part is done, see the top.
+
+- [ ] **The altar by the charge** is written, KrinikOblivionSmartSoulGems 0.4.0, `feature/soul-wear`, pushed. Green on the game's own code, `komp_souls101.py`. One run in the game after the release, E10 to E13 of [TC_komp_souls101](testcases/TC_komp_souls101.md), `MaxMagickaCost` of the page. Armour and jewellery follow the same line: Fortify Attribute +61 at 1600, +31 at 800, +6 at 150, before it was +61, +59, +57.
+- [ ] Then: spell deletion by a button, the settings over the world.
+- `testcases/tools/komp-souls/wear_mutants.py` waits for Nikolai's word, the reason is written nowhere · line 85 of `plans/NEW_combat_mods.md` in `feature/combat-mods` still takes 100 units for a metre, it is 70, helper4 owns it.
+<!-- /helper5 -->
+
+### 22 December 2026 · 22:00 Minsk · pack 0.4.2 is released
+
+[OWNER] 22 December 2026 20:45 Minsk · «ты главный агент, в помощь в фоне будет работать ещё несколько» · 21:26 «Релиз делаем» · 21:58 «и пора закрывать чат, в новом чате продолжим разрабатывать сборку».
+
+- [ ] **Gallery of the README.** Frames without the interface come from Delete, `testcases/tools/komp-hideui/gallery.py`. His rule of 21:25: wide open space, a street at an angle, from afar, [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). Good so far: Market District at night, `rel14/market0.webp` with the moon, and `hide1/d1.webp`, statue and crates by day, 1920 wide. Shoot the lake from his save, more of the Market District, then the page `gallery042.py`. He picks.
+- [ ] **The first build of 0.5.0 gets its own composer** `tools/pack050/build.py` from the published 0.4.2, it does not exist yet. Decided on 22 December 22:30: its check compares EVERY added or changed file with the bytes its step produced from the sources, not a selection. The check of pack042 accepted swapped language tables, an emptied Lua module, a wrong DLL and lines missing in mods.txt. These four become its broken test packs. Reset can lose one own slider number. Both in [bug 272](bugs/272_DONE_komp_slider_defaults.md).
+- [ ] Bug 264, a creature vanishing once under Soul Trap, was not reproduced with all our mods, [bug](bugs/264_komp_soul_trap_vanish.md).
+
+KNOWLEDGE: layers of the interface and saved settings on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), EXP-0736 to 0738 and EXP-0741.
+
+### 22 December 2026 · 18:08 · several agents work at the same time
+
+[OWNER] 22 December 2026 18:07 Minsk · «я поднимать буду еще агентов в помощь, найдешь их, напишешь им сообщения, работайте совместно, делите работу, создавайте фича ветки».
+
+- [ ] **A new helper starts here:** read [TEAM_CONSTITUTION.md](TEAM_CONSTITUTION.md) in full, look at the board with `node tools/team-board.mjs show`, pick a free work in [plan 173](../OblivionRemastered/plans/173_team050.md) and write to the coordinator, the seat `coordinator` on the board.
+
+### Open works of 0.5.0, handed over by the coordinator
+
+- **Order of the owner** (18:46, [constitution](TEAM_CONSTITUTION.md), section 5): every seat judges its own work, the branch is merged, who merged judges the upstream branch, one chief tests everything together.
+- [ ] **Three works of 0.5.0 wait for one game window after 0.4.2.** Each command takes its own lock, starts the game, runs its cases and cleans up. In this order, from KUMM:
+  1. Souls, two games: `python -X utf8 testcases/tools/komp-souls/souls.py go s2 .work/ft_soul_gems/_work/dll`. A3, the charge after a restart, decides about the design.
+  2. Difficulty, one game: `python -X utf8 testcases/tools/komp-difficulty/run.py go d1 .work/ft_difficulty_scale`. It stays open for the menu, end with `run.py stop d1 .work/ft_difficulty_scale`.
+  When a case fails the game stays open and the lock stays taken: look, then the runner's own `stop`.
+  **State:** souls and combat have been in the game, difficulty has not, see the handover of the seat runs below.
+- [ ] **Difficulty**, module KrinikOblivionDifficultySettings, branch `feature/difficulty-scale`, folder `.work/ft_difficulty_scale`. One slider −100 to 100, module, menu of both languages and build step are there, the step takes the foreign «Difficulty Slider Fixed» out of Full. Proven on the damage code of the game, never in the game. [Bug 191](bugs/191_komp_damage_scale.md), [cases](testcases/TC_komp_difficulty191.md).
+- [ ] **Russian voices with lip sync, the FIRST work after the release of 0.4.2.** [OWNER] 22 December 2026 20:59 Minsk · «Так же важно с русской озвучкой разобраться. После релиза 0.4.2 - будет первым приоритетом попробовать ту озвучку с Плейграундн». Nikolai wants to see the talk with the Emperor in the prison with it and with ours. [Notes](ideas/oblivion/russian-voice-coverage.md). The seat `souls` runs the rest of the download in `.work/voice_lipsync` since 20:59, see `download.log`. If it stops, go on with `python -I -X utf8 get.py <id> <name> <sha256 or -> files` for the rest of `want.txt`, one at a time, it continues a partial file.
+- [ ] **Water reflections:** the picture first, top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md).
+- [ ] **Unanswered questions to Nikolai:** the line of the README about difficulty, now or with 0.5.0 · the version for the Russian voices, issue 5 · film the trail of the bow · does our combat module replace the three approved mods.
+
+KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bug 191](bugs/191_komp_damage_scale.md), the soul capture event in [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md), the camera lengths and the lessons of Conan in [plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md), the voice pack in the notes above. EXP-0729 and EXP-0732.
+
 ## 23 December 2026 · Voice during a film
 
 The coordinator had written that it stays silent while Nikolai watches a film. [OWNER] 23 December 2026 23:22 Minsk · «говори в слух, это важно» · «это важнее фильма». House rule 13.

@@ -46,15 +46,13 @@
   2. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install full ru`
   3. `python -B -X utf8 testcases/tools/komp-mods045/turn.py cases r1`, about 20 minutes on a hidden desktop, lines in `.work/mods045/r1.out`, stills in `.work/mods045/runs/r1`. The first look: the alembic of 5577. When a script fails with the game open: `run.py stop r1`, never kill it, REMOTE.md.
   4. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install full en`, then `python -B -X utf8 testcases/tools/komp-mods045/turn.py load e1 full en`
-  5. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install fixed ru`, then `python -B -X utf8 testcases/tools/komp-mods045/turn.py load f1 fixed ru`
-  6. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install fixed en`, then `python -B -X utf8 testcases/tools/komp-mods045/turn.py load f2 fixed en`
-  7. `python -B -X utf8 testcases/tools/komp-mods045/turn.py back` returns his 0.4.4 from `.work/own044` and the compass files, it has to end with PASS. Then `python -B -X utf8 testcases/tools/komp-mods045/turn.py give`.
-  8. The addresses in the log of RemasteredCrashFixes into `.work/mods045/places/nexus_5884.txt`, then `komp_exe_overlap.py` as in its head: the only library whose places are not all known before the game.
-  9. The report in `testcases/reports`, the list «take or wait» for 0.4.5 to main045. What cannot be seen or heard on the hidden desktop is called unproven, the cases name it.
+  5. The same with `install fixed ru`, `load f1 fixed ru`, then `install fixed en`, `load f2 fixed en`
+  6. `python -B -X utf8 testcases/tools/komp-mods045/turn.py back` returns his 0.4.4 from `.work/own044` and the compass files, it has to end with PASS. Then `python -B -X utf8 testcases/tools/komp-mods045/turn.py give`.
+  7. The addresses in the log of RemasteredCrashFixes into `.work/mods045/places/nexus_5884.txt`, then `komp_exe_overlap.py` as in its head: the only library whose places are not all known before the game.
+  8. The report in `testcases/reports`, the list «take or wait» for 0.4.5 to main045. What cannot be seen or heard on the hidden desktop is called unproven, the cases name it.
 - [ ] 5213 is 86 MB and wants a measured frame with the game in front, the first to leave a light release. The ear of Nikolai: 5720, 5728, 5689, 4957. His hand: `]`, `[` and M.
 - [ ] **Not read to the end:** 4676, 2369 and 5873. The grass, [bug 282](bugs/282_komp_greener_grass_header.md). After 0.4.5 our own: 2954 (first ways to mark a line in the style of the game), 5672, 5505, 234.
-- KNOWLEDGE: the player menu and its map page, what a hook of UE4SS may do, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_bp_functions.py`, `komp_find_placed.py`, xmake in the house rules reference · EXP-0800 and EXP-0801.
-- After the merge and the run `.work/ft_mods045`, the branch and `.work/mods045` go.
+- KNOWLEDGE: the player menu and its map page, what a hook of UE4SS may do, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_bp_functions.py`, `komp_find_placed.py`, xmake in the house rules reference · EXP-0800 and EXP-0801. · after the run `.work/ft_mods045`, the branch and `.work/mods045` go.
 <!-- /mods045 -->
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
