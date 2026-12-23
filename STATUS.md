@@ -18,6 +18,8 @@
 [OWNER] 22 December 23:41 Minsk to the coordinator · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать» · 23:34 «Приоритеты: русская озвучка, боевой мод и камни душ, отражения на воде». [Handover of session 2beffd and the table of the night](PROJECT_HISTORY.md#23-december-2026--the-handover-of-session-2beffd-and-of-the-seat-ssr_marks-moved-by-the-coordinator-1b5a33).
 
 - **0.4.3:** T1 to T11 through, V and P with the seat souls, [cases](testcases/TC_komp043.md), [epic 175](../OblivionRemastered/plans/175_EPIC_komp043.md). The voices of GarikGrea are built, lips accepted by Nikolai in the prison, [bug 274](bugs/274_komp_voice_demo_crashes.md).
+- [ ] 🔴 **Before 0.4.3 goes out: does the game fall when a PLAYER leaves a talk in the middle of a line?** Seen once with the new voices, 23 December 04:42:52, when the script of the seat souls closed the talk while the man spoke. The same addresses as on 22 December with M'aiq and the old voices, [bug 274](bugs/274_komp_voice_demo_crashes.md), so probably older than the voices. Case: Escape or «Goodbye» in the middle of a line, twenty times, on 0.4.2 and on the pack with the voices.
+- P1 to P5 of 0.4.3 go to a fresh window or to the coordinator, the seat souls is at 77 % of its chat, the commands stand in [TC_komp043](testcases/TC_komp043.md).
 - **Souls** are in `0.5.0`. Wear of gems, module 0.3.0, waits for E1 to E9 in the game after V and P.
 - **Combat** build 3 has never been in the game, its two commands stand in the handover of the seat combat below. Nobody holds the seat.
 - **Water by rays,** the coordinator, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md).
