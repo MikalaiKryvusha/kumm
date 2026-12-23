@@ -1,0 +1,155 @@
+"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <pack 0.4.4> <staged new pack> <new pack folder>
+
+R1  Full in Russian: 0.4.4 is installed from its folder, then updated by the launcher to the staged pack. Only its own files are fetched.
+R2  one file of the pack is lost that lies in v0.4.4 and one that lies in v0.4.0: «Проверить» fetches both from the real releases on GitHub.
+R3  Fixed Vanilla in English on a clean game, about 210 MB, everything old comes from the real releases.
+After each step every file of the game folder is compared with the catalogue by SHA-256. The work folder holds feed.json, the live list of releases.
+The new release is served on 127.0.0.1. The original files of the game are copied from the installed game, nothing is written there. The payload of the
+old pack is linked, and every one of its files is hashed again at the end. The game must be closed. Work: two to three minutes, 15 GB of names, 2 GB of bytes.
+"""
+import hashlib
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess as sp
+import sys
+import tempfile
+import threading
+import time
+
+from concurrent.futures import ThreadPoolExecutor
+
+from komp247 import live, original, shipping
+import komp_updates_install as stand
+
+work, old_pack, staged, new_pack = (Path(a).resolve() for a in sys.argv[1:5])
+app = stand.app
+asked = []
+
+
+class Own(SimpleHTTPRequestHandler):
+    def __init__(self, *args):
+        super().__init__(*args, directory=str(staged))
+
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        asked.append(self.path[1:])
+        super().do_GET()
+
+
+def sha(path):
+    with open(path, "rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def catalog(folder):
+    return json.loads((folder / "catalog.json").read_bytes())
+
+
+def items(cat, profile):
+    row, = [p for p in cat["profiles"] + cat["voiceVariants"] if (p["id"], p["language"], p["voice"]) == profile]
+    return {cat["artifacts"][k]["path"]: cat["artifacts"][k] for k in row["artifacts"]}
+
+
+def fixture(name, cat, profile):
+    here = root / name
+    game = here / "game"
+    for rel in ["OblivionRemastered.exe", *cat["requiredFiles"]]:
+        (game / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(live / rel, game / rel)
+    (game / shipping).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(original, game / shipping)
+    for path, item in items(cat, profile).items():
+        if item["original"]:
+            (game / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(live / ".komp/originals" / path, game / path)
+    (game / "personal.sav").write_bytes(b"keep")
+    (here / "fixture-only").touch()
+    (here / "release.json").write_text(json.dumps(feed), "utf8")
+    return here
+
+
+def go(here, *args, limit="499999999"):
+    asked.clear()
+    started = time.time()
+    done = sp.run([driver, app, root, *args], cwd=here, capture_output=True, timeout=600, text=True, encoding="utf8", errors="replace",
+                  env=dict(os.environ, KRINIK_LAUNCHER_DRY="1", KRINIK_LAUNCHER_STATE_DIR=str(here / "state"), KRINIK_LAUNCHER_FEED="http://127.0.0.1:1/",
+                           KOMP_TRANSFER_LIMIT=limit, TMP=str(here), TEMP=str(here)))
+    assert done.returncode == 0, (done.stdout + done.stderr)[-1500:]
+    assert (here / "game/personal.sav").read_bytes() == b"keep"
+    offers = [int(n) for n in re.findall(r"proposal (\d+) bytes", done.stdout)]
+    return offers, time.time() - started
+
+
+def equal(here, cat, profile, gone=()):
+    game, want = here / "game", items(cat, profile)
+    state = json.loads((game / ".komp/installation.json").read_text("utf-8-sig"))
+    assert (state["version"], state["profile"], state["language"], state["voice"]) == (cat["release"], *profile), state["version"]
+    with ThreadPoolExecutor(6) as pool:
+        got = dict(zip(want, pool.map(lambda p: sha(game / p), want)))
+    wrong = [p for p, item in want.items() if got[p] != item["sha256"]]
+    left = [p for p in gone if p not in want and (game / p).exists()]
+    assert not wrong and not left, (wrong[:5], left[:5])
+    return len(want)
+
+
+def lose(here, source, small):
+    """Take one file of the pack away from the game and from the store, its piece lies alone in the release `source`."""
+    m = json.loads((staged / "cumulative.json").read_bytes())
+    names = set(m["sources"][source])
+    want = items(new, FULL)
+    by_sha = {i["sha256"]: p for p, i in want.items() if not i["original"]}
+    row = min((f for f in m["files"] if f.get("asset") in names and f["sha256"] in by_sha and f["size"] > small), key=lambda f: f["size"])
+    (here / "game" / by_sha[row["sha256"]]).unlink()
+    (here / "game" / folder / row["path"]).unlink()
+    return row["size"]
+
+
+if stand.game_runs():
+    raise SystemExit("The game runs, the launcher refuses to install beside it. Try again later.")
+old, new = catalog(old_pack), catalog(new_pack)
+FULL, PLAIN = ("full", "ru", "SynthVoiceRu"), ("fixed", "en", "original")
+folder = new_pack.name
+with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, ThreadingHTTPServer(("127.0.0.1", 0), Own) as site:
+    root = Path(tmp)
+    threading.Thread(target=site.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{site.server_port}"
+    rows = [dict(name=p.name, size=p.stat().st_size, digest="sha256:" + sha(p), state="uploaded", browser_download_url=f"{url}/{p.name}") for p in staged.iterdir()]
+    feed = [dict(tag_name="v" + new["release"], body=staged.with_name(staged.name + ".notes.md").read_text("utf8"), assets=rows)]
+    feed += [r for r in json.loads((work / "feed.json").read_text("utf8")) if r["tag_name"].startswith("v")]
+    driver = root / "trial.exe"
+    sp.run([stand.build["find_csc"](), "-nologo", "-langversion:latest", "-out:" + str(driver), Path(__file__).with_name("komp040_transfer.cs")], check=True)
+
+    here = fixture("full", old, FULL)
+    (here / "old/payload").mkdir(parents=True)
+    for p in (old_pack / "payload").iterdir():
+        os.link(p, here / "old/payload" / p.name)
+    shutil.copyfile(old_pack / "catalog.json", here / "old/catalog.json")
+    _, took = go(here, "full", "ru", old["release"], old["release"], old_pack.name, "old")
+    print(f"     {old['release']} stands, {equal(here, old, FULL)} files, {took:.0f} s", flush=True)
+    offers, took = go(here, "full", "ru", old["release"], new["release"], folder, "upgrade")
+    count = equal(here, new, FULL, gone=items(old, FULL))
+    assert set(asked) <= {p.name for p in staged.iterdir()}
+    print(f"PASS R1 {old['release']} to {new['release']}, Full in Russian · {offers[-1]} bytes offered, {len(set(asked))} files of the new release, "
+          f"{count} files equal the catalogue, {took:.0f} s", flush=True)
+
+    lost = lose(here, "v0.4.4", 1_100_000) + lose(here, "v0.4.0", 1_100_000)
+    offers, took = go(here, "full", "ru", old["release"], new["release"], folder, "profile", "verify", FULL[2])
+    assert offers[-1] == lost and not [a for a in asked if not a.endswith(".json")], (offers, lost, asked)
+    print(f"PASS R2 repair from GitHub · {lost} bytes from v0.4.4 and v0.4.0, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
+
+    here = fixture("plain", new, PLAIN)
+    offers, took = go(here, *PLAIN[:2], "0.0.0", new["release"], folder, "profile", "cold", PLAIN[2])
+    print(f"PASS R3 clean, Fixed Vanilla in English · {offers[-1]} bytes, of them {sum((staged / a).stat().st_size for a in set(asked))} from the new release, "
+          f"{equal(here, new, PLAIN)} files equal the catalogue, {took:.0f} s", flush=True)
+    site.shutdown()
+with ThreadPoolExecutor(6) as pool:
+    payload = list((old_pack / "payload").iterdir())
+    changed = [p.name for p, digest in zip(payload, pool.map(sha, payload)) if p.name != digest]
+assert not changed, changed[:5]
+print(f"the folder of {old['release']} is untouched, {len(payload)} files")
