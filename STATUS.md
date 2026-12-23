@@ -1,6 +1,6 @@
 # KUMM — Current Status
 
-## 23 December 2026 · 03:12 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
+## 23 December 2026 · 03:05 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
 
 [OWNER] 23 December 01:40 Minsk to the coordinator 2beffd · «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion» · order of the work: bug 276 · the water by rays, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), «Картинка мне нравится, но прожорливо. Сбей цену и сравни с SSR в двух моих местах» · the voices of GarikGrea, branch `0.4.3-voices`. 01:42 · «комп твой, работййй автономно». The seat `voices` works on the third since 01:42.
 
@@ -10,7 +10,7 @@
 
 [OWNER] 23:41 Minsk to the coordinator · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать». 23:59 about the lips in the prison · «Да, работает отлично.» · «Знаешь героев, которым через ИИ синтезировали озвучку? Дашь с таким поговорить?» He went on until 23 December 00:50 · «закрывай чат». What he looked at stands in the [report of the night](testcases/reports/2026-12-23_komp_owner_looks.md). Every seat is free. He names the voices or the reflections as the next work, advice: the voices, 0.4.3 needs them.
 
-**First steps of the next coordinator, handover of session 2beffd, 23 December 03:12:**
+**First steps of the next coordinator, handover of session 2beffd, 23 December 03:05:**
 
 [OWNER] 02:53 Minsk · «Напиши в конце сам себе старт промпт, я скопирую и начну тебе новый чат».
 
@@ -72,6 +72,14 @@ KNOWLEDGE: layers of the interface and saved settings on the [game map](games/Ob
 - [ ] **Unanswered questions to Nikolai:** the line of the README about difficulty, now or with 0.5.0 · the version for the Russian voices, issue 5 · film the trail of the bow · does our combat module replace the three approved mods.
 
 KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bug 191](bugs/191_komp_damage_scale.md), the soul capture event in [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md), the camera lengths and the lessons of Conan in [plan 139](../OblivionRemastered/plans/139_EPIC_komp050.md), the voice pack in the notes above. EXP-0729 and EXP-0732.
+
+### Seat souls, session 43f0f0, runs of 0.4.3, since 23 December 03:02
+
+The coordinator 2beffd closed his chat and gave ALL game runs of 0.4.3 to this seat: T1 to T11, V1 to V11, P1 to P5, then E1 to E9 of the soul gems. After them the seat `creatures` asks for one short game.
+
+- [x] Both candidates built again with `--english`, 23 December 03:04: without voices **ca4293952ad1**, `.work/ft_build43/_work/cand3`, 15 new files, 10,779,363 bytes · with voices **7adb21c33264**, `cand4`. The older `cand1` and `cand2` have no English repair, do not install them.
+- [ ] 🔴 **The installation holds the trial pack ca4293952ad1 since 03:05,** not the published 0.4.2. Way back: `testcases/tools/komp_restore.py <0.4.2 pack folder> .work/komp043/from042/installation.json <new backup folder>`. Lock kumm-komp043.
+- [ ] T1 to T11 are running, `.work/komp043`.
 
 ### Handover of the seats voices, ru_texts and souls, session a7d5a4, 23 December 02:54
 
