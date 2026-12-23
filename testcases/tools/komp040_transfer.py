@@ -16,7 +16,7 @@ parser.add_argument('--clean-voice', choices=['original','SynthVoiceRu'], help='
 parser.add_argument('--fault', choices=['base','damaged','largest','space'], help='one failure before retrying on the same files. space: the drive is almost full, the update has to refuse and change nothing, 6 GB stay free for the machine')
 parser.add_argument('--window',choices=['ru','en'],help='update Fixed EN on a private desktop in this UI language')
 parser.add_argument('--cumulative',type=Path,help='local cumulative replay directory for the candidate')
-parser.add_argument('--from',dest='start',choices=['0.4.0','0.4.1','0.4.2'],default='0.4.0',help='installed pack before a cumulative update')
+parser.add_argument('--from',dest='start',choices=['0.4.0','0.4.1','0.4.2','0.4.3'],default='0.4.0',help='installed pack before a cumulative update')
 parser.add_argument('--launcher',type=Path,help='the published launcher instead of a local build')
 parser.add_argument('--notes',type=Path,help='release text of the candidate')
 parser.add_argument('--work',type=Path,help='scratch folder, default beside the launcher tree')
@@ -43,6 +43,7 @@ if args.candidate:
     old=O/'releases/0.4.0-rc1/Krinik_Oblivion_Mod_Pack_0_4_0'
     if args.start=='0.4.1':old=K/'.work/komp041/_work/full05/Krinik_Oblivion_Mod_Pack_0_4_1'
     if args.start=='0.4.2':old=K/'.work/pack050/base042/Krinik_Oblivion_Mod_Pack_0_4_2'
+    if args.start=='0.4.3':old=K/'.work/ft_build43/_work/cand11/Krinik_Oblivion_Mod_Pack_0_4_3'  # the published one, 27e3cdfa1144
     deliver=args.candidate.resolve()
 else:
     library=O/'github/KrinikOblivionLauncher'
@@ -53,7 +54,7 @@ game=Path('D:/Games/Oblivion/Oblivion_Remastered')
 w=K/('.work/komp041/_work/transfer-'+edition+'-'+language if args.candidate else '.work/komp_research/plan96')
 if args.cycle:w=w.with_name('transfer-cycle')
 if args.cumulative:
-    w=(args.work.resolve() if args.work else K/'.work/komp042/_work')/(w.name+{'0.4.0':'','0.4.1':'-from041','0.4.2':'-from042'}[args.start])
+    w=(args.work.resolve() if args.work else K/'.work/komp042/_work')/(w.name+{'0.4.0':'','0.4.1':'-from041','0.4.2':'-from042','0.4.3':'-from043'}[args.start])
     from komp_launcher_tree import SRC as library
 
 w.mkdir(parents=True,exist_ok=True)
@@ -411,7 +412,7 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 else:expected.update(part['asset'] for part in item['parts'])
             requests=[key for key,_,_ in Local.requests if key!=inventory]
             (w/'requests.json').write_text(json.dumps(Local.requests,indent=2))
-            assert set(requests)==expected and len(requests)==len(expected)+int(edition=='full'),Local.requests
+            assert set(requests)==expected and len(requests)==len(expected)+int(Local.broken is not None),Local.requests  # the dropped transfer asks twice
             expected_size=sum((deliver/name).stat().st_size for name in expected)
             metadata=(deliver/next(x['group'] for x in selected if x['path']=='catalog.json')).stat().st_size
             wasted=routes[largest].stat().st_size if args.fault=='damaged' else 0
