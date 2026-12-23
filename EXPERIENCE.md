@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0793 · 2026-12-23 · ✅ · #oblivion #shaders #mods #research #coverage
+class: list-of-another-taken-for-the-whole
+mechanized: `tools/pack050/foliage_find.py` of OblivionRemastered finds the shaders by their arithmetic, `test_foliage.py` pins the count
+**Context:** a mod repairs 62 shaders of leaves by a table of checksums. We were to write the same repair ourselves.
+**Tried / did:** the finder looks for the fault itself in all 58 672 pixel shaders of the game, the table of the mod served only as a control: its 62 had to be among the hits.
+**Result:** ✅ 728 shaders with the very same fault. The mod knows the ones its author met on his own settings, the level Effects chooses others. ✅ A second scan over every formula of the wind showed that nothing else is wrong, so the count is the whole and not one more sample.
+**Lesson:** a list in somebody's mod is what he saw, not what there is. Write down the fault as a pattern, search the whole game for the pattern, and use the list to test the search.
+**Trigger:** taking over a repair from a mod that carries a table of assets, records or shaders.
+**Also:** a probe that must be seen comes before the repair that may be invisible. Red and green exchanged answered in one start whether the game takes shaders from `~mods`. And a test that expects a refusal found a number cut off without a word: a negative rest divided in Python rounds down and shortens where it should stop.
+
 ### EXP-0792 · 2026-12-23 · ❌→✅ · #oblivion #testing #claims #generator #stand
 class: expectation-from-the-wrong-source
 **Context:** the first game runs of the creature generator with things and with groups the game makes itself, cases 273 and 274.
