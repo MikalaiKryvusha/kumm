@@ -10,7 +10,9 @@
 
 **What a player gets.** Leaves and bushes that move in the wind smear and shimmer less with DLSS, FSR, TSR and TAA. The movement itself stays as it is.
 
-**Recommendation.** [AI] Not in this form. Take the repair, leave the add-on: it needs ReShade, which Nikolai took out of the pack on 13 December. Two ways without ReShade, below. [/AI]
+**Decided.** [OWNER] 23 December 2026 Minsk · 21:12 «Да, делаем свой мод на устранения мерцания листы, идет в KrinikOblivionTweaks» · 21:13 «ReShade нам не нужен». Way A below, Full only, branch `feature/foliage-motion`, the author of the repair is named in the mod list.
+
+**Recommendation before it.** [AI] Not in this form. Take the repair, leave the add-on: it needs ReShade, which Nikolai took out of the pack on 13 December. Two ways without ReShade, below. [/AI]
 
 ## What is wrong in the game
 
