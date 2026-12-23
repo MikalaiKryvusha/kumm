@@ -64,6 +64,16 @@ KNOWLEDGE of session 2674faba: which archive wins and the colours of the HUD on 
 KNOWLEDGE: how the compass of the game is drawn, [notes](ideas/oblivion/hud_compass_and_names.md) · pictures by `codex exec -i`, the same notes · one picture for a mechanic, footage during development, no T-poses, in the [release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) · a value is proven where the game reads it, house rule 46f · EXP-0780 and 0782 to 0785 · `komp_switch.ps1` and `komp_run.ps1` take `-Beside <pid>` for a launcher window without effect · `qqq` through the remote hangs the game on closing, `quit` does not.
 <!-- /main043 -->
 
+<!-- nexus -->
+**From the seat nexus, session 40dc3f92, 23 December 2026-12-23 23:05 +03:00.** Leaves in the wind, [run](testcases/reports/2026-12-23_komp_foliage_wind.md), [card](ideas/oblivion/nexus-5889.md), `feature/foliage-motion` ad4792f, pushed, holds 0.5.0 of 23:05. Leaves flicker 27 to 39 % less, grass and stones not. The composer passes with it, 15 tests, `test_foliage.py` 13.
+
+- [ ] ❓ Nikolai's eye: `../OblivionRemastered/releases/0.5.0/comparison/foliage_wind/index.html`. Shown to him by the coordinator, then the merge.
+- [ ] **The cost of a frame,** case G6 of [the cases](testcases/TC_komp_foliage.md), open. The game IN FRONT, three starts, without, with, without: `komp-foliage/run.py put <archive>` and `out`, `run.py start <run>`, `series.py go <run>`, `series.py cost <run>`, lock kumm-nexus, about 12 minutes. The archive: `python -B -X utf8 tools/pack050/foliage.py <game> <folder>` in the branch, 40 s.
+- [ ] After the merge the folder `.work/ft_foliage_motion` and the branch go. `.work/foliage/runs`, 150 MB, goes after his word about the films.
+- Search of Nexus: [what was read](researches/oblivion/nexus_search_2026_12_23.md), the 31 he chose are with mods31.
+- KNOWLEDGE: shaders of materials and archives that replace them, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · films of exact frames from a hidden desktop, `busy` with a free lock, in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · EXP-0794.
+<!-- /nexus -->
+
 <!-- helper5 -->
 **From the seat helper5, closed on 23 December 17:52, now with helper6.** The launcher part is done, see the top.
 

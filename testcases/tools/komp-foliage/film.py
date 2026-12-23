@@ -201,7 +201,7 @@ def cost(name, label, view):
         load.terminate()
         card = [[float(v) for v in line.split(",")] for line in load.communicate()[0].splitlines() if line.count(",") == 2]
         data = list(csv.DictReader(target.open(encoding="utf-8-sig")))[1:]
-        rows.append({key: round(statistics.median(float(r[key]) for r in data if r.get(key, "NA") != "NA"), 3) for key in ("MsBetweenPresents", "MsCPUBusy")}
+        rows.append({key: round(statistics.median(float(r[key]) for r in data if r.get(key, "NA") != "NA"), 3) for key in ("MsBetweenPresents", "MsCPUBusy", "MsGPUBusy")}
                     | dict(frames=len(data), card_percent_watt_mhz=[round(statistics.median(c), 1) for c in zip(*card)]))
         print(label, k, rows[-1], flush=True)
     (g.run / (label + "_cost.json")).write_text(json.dumps(rows, indent=1))
