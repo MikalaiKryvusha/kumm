@@ -194,6 +194,16 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 - Seen in the game on 23 December 21:31: the hour goes on in a cave, 11 new minutes in a minute at the timescale of 10. A compass widget takes a further text block: `retoc` and UAssetGUI accept two new exports at the end of the package, the block follows the plate by itself.
 - **Resource HUD (Nexus 5804) of Full does nothing in our game:** `MSPR.log` says «stays off: the exe is not Steam 19115871». On an exe it accepts it draws a clock of its own above the compass, so the setting `bClock` has to be 0 beside our clock.
 
+### How an enchantment knows its thing (23 December 2026, 1.512.105.0, read in the executable and in the records, not seen in the game yet)
+
+- Every enchantment has a kind at +90, the first number of ENIT in a plugin: 0 scroll, 1 staff, 2 weapon, 3 armour and clothes. A thing answers with its own kind through slot 20 of TESEnchantableForm, a weapon by its type at +118, 4 is a staff.
+- While linking forms the game compares both (69374B0) and takes an enchantment of another kind off the thing without a word to the player (698C96E). A mod that enchants staves as weapons loses them at the next load.
+- The altar (67A6301) and the sigil stone (678CE50) write 2 for every weapon, so for a staff too. The page of an effect asks the thing and would offer a staff all three ranges, the words «on strike» come from the kind.
+- All 273 effects on the 322 staves of the pack have the kind 1 and the range «target».
+- The altar hides things with the mark of a quest, record flag 400, and things that are enchanted. The type of a weapon is no question there.
+- Where staves lie in the loot: `testcases/tools/komp_staff_lists.py`. A list named 10, 25 or 50 says its chance only by its own byte: `LL2NPCStaff25` gives a staff in 75 of 100 cases.
+- Source: `researches/NEW_staves.md` in `feature/staves` of the private repository, stand `testcases/tools/komp_staves.py`. Who writes a field of a class: `komp_exe_field.py`.
+
 ### How an amulet follows the shirt (23 December 2026, read in the code of Nexus 5865 and with the remote, 1.512.105.0)
 
 - The upper body part holds the wanted value, `AmuletChestSnappingAlpha`, for a woman `AmuletFemaleChestSnappingAlpha`. The animation of the amulet holds the one in use, `ChestSnappingAlpha`. `VAmuletModularBodyPart:UpdateChestSnappingAlpha` brings it over. `bShouldHideAmulet` of the shirt hides the amulet, `bIgnoreChestSnapping` of the amulet leaves the rule out.
