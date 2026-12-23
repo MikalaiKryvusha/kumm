@@ -12,8 +12,8 @@ from pathlib import Path
 import subprocess
 
 SOURCE = Path(__file__).resolve().parents[4] / "OblivionRemastered/releases/0.5.0/comparison/water/three.html"
-NAMES = {"stock": "Как сейчас, SSR", "night": "Лучи, как ночью", "base": "Лучи только для воды", "leaves": "Лучи для воды, с листвой",
-         "far1300": "Лучи сейчас: чистая даль и листва"}
+NAMES = {"stock": "Как сейчас, SSR", "night": "Лучи, как ночью", "base": "Лучи только для воды", "leaves": "Лучи: листва на месте, но бывают рывки",
+         "far1300": "Лучи: чистая даль, часть деревьев без листвы"}
 
 
 def shot(run, label, mode, out):
