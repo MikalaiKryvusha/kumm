@@ -34,12 +34,14 @@
 <!-- /combat c6 -->
 
 <!-- helper3 -->
-**Seat `helper3`, session 4e2da94c, 23 December 16:49, the review and the launcher cases of 0.4.3.**
+**Seat `helper3`, session 4e2da94c, the review and the launcher cases of 0.4.3. The chat is closed by the owner's word, 23 December 16:52, «Закрывай твой чат». Its open points go to the coordinator main043b.**
 
 - [x] ✅ **Point 6 is closed, old saves keep everything on candidate 8,** the empty chest of run o2 was the stand's fault: 27 things of the moved plugins, six chests, four rings, the fifth refused, [run](testcases/reports/2026-12-23_komp043_old_save.md). Candidate 8 stands in his game. The way back to his 0dd01f716b4d: first the files of `.work/review043/switch042`, then `.work/review043/back_0dd0`, his settings in `owner_before` beside them.
 - [x] **The review is read up to candidate 8,** [report](testcases/reports/2026-12-23_komp043_review.md). Nothing in it holds the release. What changes after candidate 8 has to be read once more.
-- [ ] 🎯 **P3 and Fixed in Russian on the last candidate,** when nobody plays: `bash .work/review043/last_launcher.sh .work/d43c8`, five minutes, it takes and gives back the lock. Another candidate is staged first: `komp042_stage.py <candidate> .work/<new folder> .work/komp043/notes043_stand.md 0.4.3`.
-- [ ] **The altar by the charge, after the release, for a fresh window.** His words, the formula and the terms stand in [TC_komp_souls101](testcases/TC_komp_souls101.md), section E, the addresses in `researches/200_soul_gems.md` of `feature/soul-wear`. The page takes the size of the soul as an index into six pointers at 9481C80, readers 67C1110, 67C1841 and 67A8340.
+- [ ] 🎯 **P3 and Fixed in Russian on the last candidate,** when nobody plays: `bash .work/review043/last_launcher.sh .work/d43c8`, five minutes, it takes and gives back the lock. Another candidate is staged first: `komp042_stage.py <candidate> .work/<new folder> .work/komp043/notes043_stand.md 0.4.3`. Two lines of the stand have not run inside a whole case yet: the size of the guide expected for Fixed, and the filler by `fsutil`. A red there is the stand's first, results into `p5_last.txt` and `p3_last.txt` of `.work/review043`.
+- [ ] **The last difference:** when the batch is frozen, somebody who did not write it reads what came after a015c67 (private), ff56ee6 (public) and f8fe218 (launcher), then the review is complete.
+- [ ] **The altar by the charge, after the release, for a fresh window.** His words, the formula and the terms stand in [TC_komp_souls101](testcases/TC_komp_souls101.md), section E, the addresses in `researches/200_soul_gems.md` of `feature/soul-wear`. The page takes the size of the soul as an index into six pointers at 9481C80, readers 67C1110, 67C1841 and 67A8340. Where the page reads the limit itself is not found yet, that is the first step.
+- KNOWLEDGE: the game follows the names of the plugins in a save, and which plugins a save needs, [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the three native modules on the internal map · EXP-0773 tests are part of copied files, EXP-0777 a red from the stand · a filler written by Python costs four minutes, `komp040_transfer.py`.
 - After the release delete `.work/review043`, `.work/d43c8` and `.work/d43w`.
 <!-- /helper3 -->
 
