@@ -28,6 +28,7 @@ For a player this is the end of the game with a message about video memory, the 
 - **Not two threads that wait for each other,** the guess that stood here in the morning. 26516 and 40680 are loops of the engine that sleep by themselves, 38368 is the thread of LTSharpe that writes «alive» every 11 s, also during the hang.
 - **Not shown to be LTSharpe.** No code of it on the stack of the game thread or of the fallen one. `TaskWaitDeadlockGuard` is about another wait, task threads that wait for a wake-up call. `PsoCompileThreadPool=-1` does make 14 threads compile at once, on the engine's own pool with stacks of 512 KB, while the task threads the game would use have 11.5 MB.
 - **Not the stack.** A report on the web says the NVIDIA compiler can run over the small stack of a worker and is then refused as «out of memory». Read in both dumps with `python -X utf8 tools/hang_stack_room.py <dump> <record>`: the fallen thread never went deeper than 56 KB of its 512, the other 13 the same.
+- **Not our settings of LTSharpe:** the installed ini equals the one of v2.0.2 key by key, compared on 23 December 11:49.
 - **Not shown to be the voices.** They bring sound files only, no effect and no shader.
 
 ### Open

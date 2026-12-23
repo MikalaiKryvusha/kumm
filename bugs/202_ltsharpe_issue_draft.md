@@ -1,7 +1,7 @@
 # Draft of an issue for LTSharpe · a failed shader ends in an unseen message box and a load that never ends
 
 > **Created:** 2026-12-23 11:30 +03:00 Minsk · **Parent:** [bug 202](202_komp_load_hang.md)
-> **Status:** ❓ draft, NOT sent. It goes out only on Nikolai's word. The numbers in ⟦⟧-free square brackets wait for the series of loads.
+> **Status:** ❓ draft, NOT sent. It goes out only on Nikolai's word. [N] waits for the series of loads.
 > [OWNER] 23 December 2026 11:09 Minsk, passed on by the main agent · «мод может быть и не виноват, но LTSharpe тот - что может быть заинтересован в починке таких косяков игры»
 
 **Repository:** LTSharpe/OblivionRemasteredPerformanceFix · **Label by his forms:** a bug of the stock game
@@ -32,6 +32,6 @@ Hi LTSharpe, your HangReport found this one, thank you for it. I don't think you
 - A pipeline that only the precache asked for doesn't have to end the game. Skipping it, or asking once more, would cost a hitch later.
 - The purge waits without a limit for an effect whose PSO event is still open.
 
-**Setup.** Steam build, exe TimeDateStamp 0xF19077A4. Ryzen 7 5700G, 32 GB, RTX 5070 Ti, driver 621.40, Windows 11 26200. Krinik Oblivion Mod Pack, Full, with UE4SS and Mainspring Loader, your defaults apart from [list].
+**Setup.** Steam build, exe TimeDateStamp 0xF19077A4. Ryzen 7 5700G, 32 GB, RTX 5070 Ti, driver 621.40, Windows 11 26200. Krinik Oblivion Mod Pack, Full, with UE4SS and Mainspring Loader, your ini as you ship it with v2.0.2, not a single key changed.
 
 I can attach the hang record. It holds no personal paths as far as I can see, I will check it once more before sending.
