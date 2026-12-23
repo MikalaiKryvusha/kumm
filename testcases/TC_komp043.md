@@ -47,11 +47,11 @@
 | V10 | cost | The same walk and talk with 0.4.2 and with the candidate, the game in front | Frame time and spikes no worse. Three times as many files are open | not run |
 | V11 | control | V3 with the author's archive instead of the repaired one | The legionary ends after about 9.4 s. Without this row V3 proves nothing about the repair | not run |
 
-**One queue for V, prepared on 23 December 04:20, not run yet.** `python -B -X utf8 testcases/tools/komp-voices/queue043.py go`, about an hour, lock kumm-voices, starts from the published 0.4.2 (7c3aec8f4fc7). Its steps can be named one by one: `before` · `install` · `talks` · `prison` · `control`. It writes heard.txt (which sound file a recording holds) and ends.txt (was the line heard to its last word) into `.work/komp043/v*`. The end check was tried on the recordings of T9: the guard 10.60 s and M'aiq 6.86 s, both whole. V9 in the queue is a fight and the whole playing time, a shop and a book are still by hand.
+**One queue for V, prepared on 23 December 04:18, not run yet.** `python -B -X utf8 testcases/tools/komp-voices/queue043.py go`, lock kumm-voices, starts from the published 0.4.2 (7c3aec8f4fc7). Its steps can be named one by one: `before` · `install` · `talks` · `prison` · `control`. It writes heard.txt (which sound file a recording holds) and ends.txt (was the line heard to its last word) into `.work/komp043/v*`. The end check was tried on the recordings of T9: the guard 10.60 s and M'aiq 6.86 s, both whole. V9 in the queue is a fight and the whole playing time, a shop and a book are still by hand.
 
 ## The way to the player
 
-**Queue for P, prepared on 23 December 04:20, not run yet.** From KUMM, after V:
+**Queue for P, prepared on 23 December 04:18, not run yet.** From KUMM, after V:
 
 1. P1: `komp_switch.ps1 -Pack .work/ft_build43/_work/cand4/Krinik_Oblivion_Mod_Pack_0_4_3 -Expect 7adb21c33264 -Voice original -Backup .work/komp043/p1a -Apply`, then the same with `-Voice SynthVoiceRu -Backup .work/komp043/p1b`. The script hashes every file and the originals that come back. Seen already with ca4293952ad1 at 03:42 and 03:50, there three `.bsa`, here eleven. Each backup holds up to 11.5 GB, delete it before the next step.
 2. Staging without the voices: `python -B -X utf8 testcases/tools/komp042_stage.py .work/ft_build43/_work/cand3/Krinik_Oblivion_Mod_Pack_0_4_3 .work/d43 .work/komp043/notes043_stand.md 0.4.3`. The notes are those of 0.4.2 with the new number, for the stand only.
