@@ -56,11 +56,11 @@ Basis: [OWNER] 22 December 2026 23:15 to 23:41 Minsk, [plan 101](../../OblivionR
 | # | Case | Expected | Status |
 |---|---|---|---|
 | E1 smoke | A gem of 450/1600, a sword that lacks 329 | The sword is full, the gem stays with 121/1271, log line «worn» | pass, 450/1600 minus 16 is 434/1584, [run](reports/2026-12-23_komp_soul_wear.md) |
-| E2 smoke | The recharge window, the inventory row, its details, the altar row | «121/1271» in place of the word. No empty line, no raw key | fail, the wording: «Заключена: 450/1600 душа», [run](reports/2026-12-23_komp_soul_wear.md). The row, the details and the altar were not looked at |
+| E2 smoke | The recharge window, the inventory row, its details, the altar row | «121/1271» in place of the word. No empty line, no raw key | the window passes, «Заряд: 450/1600». The row at the altar fails, «Заряд: Малая», [run](reports/2026-12-23_komp_soul_sentence.md). The row and the details of the inventory were not looked at |
 | E3 | The same gem, a sword that lacks more than 121 | The gem reads 0/1150 and stays | pass, 434/1584 to 0/1150, [run](reports/2026-12-23_komp_soul_wear.md) |
 | E4 | A soul into the gem of E3 | It stops at 1150, the rest goes on | pass, a soul of 1200 stops at 1150, [run](reports/2026-12-23_komp_soul_wear.md) |
 | E5 boundary | A full petty gem 150/150 used up whole | The gem is gone, its quick key too | pass, 150/150 is gone, [run](reports/2026-12-23_komp_soul_wear.md). The quick key was not looked at |
-| E6 | Enchant with a gem of 950/1600 | The weapon gets 950, the gem reads 0/650 | |
+| E6 | Enchant with a gem of 950/1600 | The weapon gets 950, the gem reads 0/650 | pass with 450/1600: the altar offers 450, the gem reads 0/1150, [run](reports/2026-12-23_komp_soul_sentence.md) |
 | E7 | Azura's Star at 1600, a sword that lacks 329 | 1271/1600, never gone | pass, 1200/1600 to 1171/1600, [run](reports/2026-12-23_komp_soul_wear.md) |
 | E8 | A sold full gem 000382DF, a sword that lacks 100. Then the same until it is empty | 1500/1500. Drained, an empty gem of the same size lies in the inventory with the wear | partial, 1600/1600 to 1267/1267, [run](reports/2026-12-23_komp_soul_wear.md). Drained to nothing is open |
 | E9 | Save, quit, load with the gems of E3 and E8 | The same numbers | pass, three gems with the same numbers, [run](reports/2026-12-23_komp_soul_wear.md) |
