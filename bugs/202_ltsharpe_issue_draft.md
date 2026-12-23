@@ -1,7 +1,7 @@
 # Draft of an issue for LTSharpe · a failed shader ends in an unseen message box and a load that never ends
 
 > **Created:** 2026-12-23 11:30 +03:00 Minsk · **Parent:** [bug 202](202_komp_load_hang.md)
-> **Status:** ❓ draft, NOT sent. It goes out only on Nikolai's word. [N] waits for the series of loads.
+> **Status:** ❓ draft, NOT sent. It goes out only on Nikolai's word. The series of loads is in it.
 > [OWNER] 23 December 2026 11:09 Minsk, passed on by the main agent · «мод может быть и не виноват, но LTSharpe тот - что может быть заинтересован в починке таких косяков игры»
 
 **Repository:** LTSharpe/OblivionRemasteredPerformanceFix · **Label by his forms:** a bug of the stock game
@@ -24,7 +24,7 @@ Hi LTSharpe, your HangReport found this one, thank you for it. I don't think you
 
 **It was not video memory.** 6.2 of 14.9 GB were in use. Windows had 1.5 GB of commit left, with room for the page file to grow. Good loads on the same PC had even less.
 
-**How often.** Once in [N] loads of the same save. I can't trigger it on demand.
+**How often.** Once in 17 loads of this pack within one day, 10 of them counted in a row with your fix and the same save. I can't trigger it on demand.
 
 **What might help, if you are interested**
 
