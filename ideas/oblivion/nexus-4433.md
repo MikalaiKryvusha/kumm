@@ -15,6 +15,6 @@
 
 - **Conflicts.** Four answers of the topic AcceptYield. Only the game's own plugin has them, nobody in Full.
 - **Adaptation and text.** No text of its own, the lines stay those of the game.
-- **Quality.** One command in each answer, `SetPackDuration 0.01`, all other fields as in the game.
+- **Quality.** One command in each answer, `SetPackDuration 0.01`, all other fields as in the game. The topic names the same four quests in another order.
 
 **Open.** By the author: too close to the guard the loop can still catch the hero.

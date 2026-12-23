@@ -1,0 +1,40 @@
+# TC · The small mods and the map of pack 0.4.5
+
+> **Created:** 2026-12-23 23:42 +03:00 Minsk · seat mods045, session 48192f64
+> **Parent:** [plan 178](../../OblivionRemastered/plans/178_komp045.md) · cards `ideas/oblivion/nexus-<number>.md` · [bug 281](../bugs/281_komp_lua_second_thread.md)
+> **Status:** written, not run
+> **Outbound:** runner `testcases/tools/komp-mods045/run.py`, the report goes to `testcases/reports/`
+
+**Goal:** Achieve. Every mod Nikolai took does its one thing in the candidate and disturbs none of the others, the map opens as before without a second thread.
+**Basis:** the pages and files of the mods as the cards describe them, the behaviour of AutoLocalMap 1.4.2 as its author wrote it.
+**Dimensions covered:** town, dungeon and open world for the map; near and far for the gas; day and night for windows and Nirnroot; Russian text. **Left out on purpose:** English edition (the files are the same, only 5886 differs, its English goals pass on the bench), gamepad, frame cost in front.
+
+**Smoke first:** S1 to S3 pass before the rest counts.
+
+| Case | Steps | Expected | Status |
+|---|---|---|---|
+| S1 the game starts with the candidate | start, Continue, 32 s in the world | no crash, every library of the table below has written its line | open |
+| S2 the map in a dungeon | Wendelbek, open the inventory, turn to the map | the page is the local map, the log names the level | open |
+| S3 the map outside | lake Rumare, the same | the page is the world map | open |
+| K1 the map in a town | Leyawiin, the same | local map | open |
+| K2 opened on the map itself | dungeon, town, outside: the action of the key | local, local, world | open |
+| K3 from the quests | dungeon, quests, then the map | the page of the game stays | open |
+| K4 to the world by the button | dungeon, press the button of the map | world map, zoomed out, the hero in the middle | open |
+| K5 the other tabs | turn through all seven | each opens, no error in the log | open |
+| K6 the cost | the line «cost so far» after the cases | written down here | open |
+| M5577 | an alembic in the mages guild of Chorrol | the glass is there and is not white | open |
+| M5532 | a display case in the same house | the glass is not white, the things inside are seen | open |
+| M5732 | cabins of the Serpent's Wake and of the Marie Elena at noon | daylight through the panes | open |
+| M5262 | a street of Leyawiin | the street stands, no grass from under the feet while he runs | open |
+| M5229 | a Nirnroot at midnight | it glows | open |
+| M5213 | braziers of Fort Ash | wood burns in them | open |
+| M5891 | Wendelbek, 40 s further than 640 units from every trap, then beside one | health stays, then falls | open |
+| M5886 | the world map with the quests of the save | a marker for every quest, name and a Russian goal under the pointer | open |
+| M4994 | Protect, then Defend before it ends | the icon stays | open |
+| M5759, M4978, M5767, M5884 | their logs | the lines below | open |
+
+**Lines of the libraries:** ShieldArmorWearFix «OK - armor wear now ignores Shield» · ActiveEffectsFix and InventoryMenuFix without an error · ConfigurableUnvoicedDialogue «lines without a voice: duration now read» and «line timer (exe+67618A0) now waits» · RemasteredCrashFixes, one line for each guard · ShowAllActiveQuestMarkersOnMap «map hooks installed», «hover titles installed», «local map hover titles installed», «compass quest names installed», «cost: …».
+
+**What this run cannot show:** the ear: 5720, 5728, 5689, 4957. The hand: the keys `]` and `[` of 5886, the key M of MToCloseMap, both read the real keyboard. The behaviour behind 4433, 5759, 4978 and 5767, only that they stand in the game. The number of 2195, `test_nexus_mods.py` proves it in the plugin.
+
+**Neighbours:** the compass and its clock on the same stills · towns on the world map still named with the quest markers · the staves behind the new plugins in the load order · the camera and the menu after ten travels.

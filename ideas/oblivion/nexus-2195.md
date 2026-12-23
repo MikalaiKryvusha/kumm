@@ -7,7 +7,7 @@
 
 [OWNER] 23 December 2026 23:15 Minsk, to the seat main045 · «Отметки на карте - пока не делаем» · «Подсказки в алхимии - пишет аналогичный мод сами. Можно придумать, как выделять пункты, чтобы более нативно стилистически к UI ванильной игры было, а не просто зеленым.» · «Старые свитки - наверное, пока можно отложить. Или поробовать MVP  через imagegen + upscayl» · «все остальное по плану модов нравится».
 
-**Source:** [Nexus 2195](https://www.nexusmods.com/oblivionremastered/mods/2195), PolishNoble, version 1.0, three files: 200, 500 and 1000 instead of 4000.
+**Source:** [Nexus 2195](https://www.nexusmods.com/oblivionremastered/mods/2195), PolishNoble, version 1.0, the files are named 200, 500 and 1000 instead of 4000.
 
 **Read on 23 December 2026 by the seat mods31, session e287fda0, never started in our game.** Page, files and changes read whole through the browser with his account, comments: 30 of 30, no bugs.
 
@@ -17,4 +17,4 @@
 - **Adaptation and text.** No text.
 - **Quality.** 4000 units are 57 metres, 1000 are 14. The same number tells how far a guard hears a crime, so a theft in town becomes easier the smaller it is.
 
-**Open.** [AI] The variant 1000. [/AI] The number is his choice, it is balance.
+**Open.** He took the variant 1000. 🔴 The file named DetectionFix-1000 holds 200, the same bytes as the default one, read on 23 December 23:38. The step of the composer writes 1000 into it.

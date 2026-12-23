@@ -40,6 +40,20 @@
 - [ ] `GreenerGrass_P` of the pack has a table of an older engine that our reader refuses. Does the game take it at all? Look at the grass with and without it.
 <!-- /mods31 -->
 
+<!-- mods045 -->
+## Seat mods045, session 48192f64, 23 December 2026, 23:46
+
+[OWNER] 23 December 2026 23:15 Minsk, to main045 · «Отметки на карте - пока не делаем» · «все остальное по плану модов нравится», whole in every [card](ideas/oblivion/README.md#the-31-mods-he-chose-on-23-december-2026).
+
+`feature/mods045`, private 424b9de, public ae4af7c, holds 0.4.5, 18 tests of the composer pass. In it: 19 mods, a row each, `tools/pack050/nexus_mods.py`, and AutoLocalMap with MToCloseMap off the second thread, `map_mods.py`, bug 281. Nothing of it has been in the game.
+
+- [ ] 🎯 **One run on the candidate of main045,** about 20 minutes: `python -B -X utf8 testcases/tools/komp_hidden.py .work/mods045/r1.out python -B -X utf8 testcases/tools/komp-mods045/run.py go r1`, [cases](testcases/TC_komp_mods045.md), lock kumm-mods045, only when main045 gives the turn and the candidate is installed. The first look: the alembic of 5577. Then the report in `testcases/reports`.
+- [ ] 5213 is 86 MB and wants a measured frame, the first to leave a light release. The ear of Nikolai: 5720, 5728, 5689, 4957. His hand: `]`, `[` and M.
+- [ ] **Not finished, for a fresh chat:** the verdicts on 4676, 2369 and 5873, `GreenerGrass_P` with its table of version 3 (the Russian textures `SFRusTranslationTextures_P` have version 3 too and are seen in the game, so the version alone is no reason). After 0.4.5 our own: 2954, 5672, 5505, 234.
+- KNOWLEDGE: the player menu and its map page, what a hook of UE4SS may do, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_bp_functions.py`, `komp_find_placed.py`, xmake in the house rules reference · EXP-0800 and EXP-0801.
+- Files: `.work/mods045` with the unpacked menu blueprints, `.work/ft_mods045/_work/trial1` is an old trial pack of hard links. Both go after the run.
+<!-- /mods045 -->
+
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
 
 **Seat main044, session 2674faba.** [Pack 0.4.4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.4) is public since 20:30, «Latest», 71 files and the text compared without a login, every address answers. Candidate 5, catalogue 9f5bba768501, tag v0.4.4 on `main` of both repositories, private cfc32e2, public 4cf38fa. What came in: [bug 279](bugs/279_komp_fixed_ru_voices.md) and [bug 205](bugs/205_komp_load_1509.md), runs: [names](testcases/reports/2026-12-23_komp044_names.md) and [Fixed](testcases/reports/2026-12-23_komp044_fixed.md). `0.5.0` has taken it, private 3283c89, public 293715a, its composer takes 0.4.4 as the base, 15 tests pass. Nikolai works with one coordinator and no helpers, [OWNER] 23 December 2026 19:42 Minsk · «закрывай чат свой, коардинатор будет работать один».

@@ -98,6 +98,19 @@
 
 ## Entries
 
+### EXP-0801 · 2026-12-23 · ❌→✅ · #oblivion #mods #nexus #verify
+class: name-taken-for-content
+mechanized: yes — `tools/pack050/test_nexus_mods.py`, the number is read out of the finished plugin
+The file `DetectionFix-1000` of mod 2195 holds 200, the very bytes of the default file. The card, the page for Nikolai and his choice stood on the name. One look at the field before the file
+goes into the pack found it. A variant is chosen by the value inside, never by its file name, and a mod that differs from its page is corrected by a step of ours.
+
+### EXP-0800 · 2026-12-23 · ✅ · #oblivion #ue4ss #lua #umg #blueprint #polling
+class: poll-instead-of-event
+mechanized: yes — `tools/pack050/test_map_mods.py`, no second thread in the code, ten broken versions
+A foreign mod asked five times a second whether a menu is open. Moving the loop to the game thread would have kept the search. Reading the blueprints of the menu from the files
+(`komp_bp_functions.py`, twenty minutes) showed that the menu calls native functions of its view model at every step: tab changed, which page, page asked for, closed. A hook on a native function
+stands from the start of the game, and its return value answers the game, so one answer replaced a loop, a simulated click and 120 delayed calls. Before a timer: list what the widget calls.
+
 ### EXP-0799 · 2026-12-23 · ✅ · #oblivion #launcher #release #delivery #measuring
 class: the-second-copy-nobody-counted
 mechanized: `pack/pieces.py` of the public repository names the weight and the sources of every release, `komp043_publish.py` asks for them before a publication

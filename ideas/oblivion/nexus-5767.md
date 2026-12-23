@@ -17,4 +17,4 @@
 - **Adaptation and text.** No text, any language. OBSE64, Full only.
 - **Quality.** Better than 5763, whose author sends his players here: the time follows the length. Off when the code differs.
 
-**Open.** 🔴 The library was not read yet, neither its bytes in our game file. Our quests of guilds and bounties have such lines.
+**Open.** Read on 23 December by the seat mods045: three places, 65C9710, 65C9D6F and 67618A0, all stand in our game file, each is compared before it is changed, nobody else in the pack touches them. Our quests of guilds and bounties have such lines, a talk has not been tried.
