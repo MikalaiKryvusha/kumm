@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 11:46 +03:00 +03:00
 > **Parent:** [plan 143](../../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · [bug 256](../bugs/256_komp_graphics_reapply.md)
-> **Status:** W1 to W5 pass, 23 December 2026 13:04 to 13:21, [run](reports/2026-12-23_komp_water_switch.md). W6 to W13 are open. The switch is ON in Nikolai's own settings since 13:22, so a run with his settings starts with rays
+> **Status:** W1 to W5 pass, 23 December 2026 13:04 to 13:21, [run](reports/2026-12-23_komp_water_switch.md). W14 and W15 pass, [run](reports/2026-12-23_komp_trial2_bridge.md). W6 to W8 and W10 to W13 are open. The switch is ON in Nikolai's own settings since 13:22, so a run with his settings starts with rays
 > **Outbound:** module `github/mods/KrinikOblivionGraphics/Scripts/WaterRays.lua`, step `tools/pack050/water.py`, both in `feature/water-rays` · runner `testcases/tools/komp-water/menu.py`
 
 **Basis.** [OWNER] 23 December 2026 10:24 Minsk · «Да, добавляем настройки.» to the question whether the water by rays becomes a setting, off by default. 10:47 he asked whether the screen trace is off then, it is. The values are variant `land` of `rays.py` with the coarse true trees, seen and measured in the runs of the night.
@@ -26,9 +26,9 @@
 | W6 | | All four levels of reflection quality while the switch is on, then the same while it is off again | On: the water stays. Off: `Allow`, `DownsampleFactor` and `MaxRoughnessToTraceForFoliage` are those of the level | open |
 | W7 | neighbour | The player's own «Lumen Hardware RT» on and off, with the switch on | His light goes over to rays and comes back, the water stays | open |
 | W8 | neighbour | «Сброс» of the page with the switch on. A slider and a quality level beside it | The switch goes to «Выкл.», the water too. The sliders work as before | open |
-| W9 | | The snow mountains in the lake, his view | They stand in the water as on the screen trace, frames `rays23_3/lake4_*.webp` | pass for the values, [run](reports/2026-12-23_komp_water_far.md), the module is open |
-| W14 | | A far shore over open water: the Niben bridge, his save of 23 December 13:32, `.work/water_menu/bridge` | Forest, shore and rocks stand in the water up to the far bank, no brown strip with a straight edge, no sky between the trunks | open for the module, the values are seen |
-| W15 | neighbour | A door into a house and back, a journey to another town, a load, with the switch on | The log names new far land only when a new world came, the far water stays whole | open |
+| W9 | | The snow mountains in the lake, his view | They stand in the water as on the screen trace, frames `rays23_3/lake4_*.webp` | pass for the values, [run](reports/2026-12-23_komp_water_far.md). The module sets the same values, seen at the bridge, not at the lake |
+| W14 | | A far shore over open water: the Niben bridge, his save of 23 December 13:32, `.work/water_menu/bridge` | Forest, shore and rocks stand in the water up to the far bank, no brown strip with a straight edge, no sky between the trunks | pass with the installed module, 23 December 14:26, [run](reports/2026-12-23_komp_trial2_bridge.md) |
+| W15 | neighbour | A door into a house and back, a journey to another town, a load, with the switch on | The log names new far land only when a new world came, the far water stays whole | pass by `coc` and a load after death, 225 new pieces in 12 ms, [run](reports/2026-12-23_komp_trial2_bridge.md) |
 | W10 | | Water underground, a polished floor, metal, on and off | No black or empty reflection | open |
 | W11 | cost | The lake and the Market District, off of this build against the published pack, then on | Off: no difference beyond the scatter. On: about 71 → 58 and 55 → 49 FPS as measured at night | open |
 | W12 | failure | A card without rays, simulated | The row goes back to «Выкл.», the screen trace stays | open |

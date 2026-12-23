@@ -1,5 +1,20 @@
 # KUMM — Current Status
 
+<!-- main043 -->
+## 23 December 2026 · session ef0443, the main agent, at work · read this first
+
+[OWNER] 23 December 2026 Minsk · 14:38 «насколько мы близки к релизу 0.4.3?» · 14:41 «графики эти красивые у тебя получились, их бы в релиз ноутсы и в руководство пользователя» · 14:41 «а наш регулятор сложности готов? может его тоже в 0.4.3 можно взять?» · 14:42 «делаем сейчас, что навык скрытности выше 100 продолжжает делать героя менее заметным» · 14:43 «всё переводим на формулы» · 14:43 «на высоких уровнях скрытности оттадча от навыка все меньше и меньше по логарифму и закону убывающей отдати» · 14:44 «и до 100 тоже логарифм».
+
+- [x] ✅ **His game holds the far water, combat and the soul gems since 14:24,** trial pack 0dd01f716b4d, number 0.5.0, `.work/pack050/trial2`. Seen on his Niben bridge first, [run](testcases/reports/2026-12-23_komp_trial2_bridge.md). Called at 14:38. Shadows on «Высоко» in his own settings, copy of the old ones `.work/water_menu/owner_1425`. Way back in the report.
+- [ ] 🎯 **Combat module, build 4,** helper2 does it: no steps and no ceilings, one formula for the hero's skill, E(S) = 100·log2(1 + S/100), for hiding, footsteps, the hidden spell and the hidden shot. The table was shown to him at 14:45. An earlier formula with a linear part up to 100 is void. Then run c7 on build 4, c6off, c6en. Afterwards the hash and the build time go into `SEEN` and `COMBAT_BUILD` of `tools/pack043/build.py`, and his own game gets build 4.
+- [ ] 🎯 **The curves of stealth** into the notes and the guide, both languages, helper2. The paragraph on stealth waits for C9, C10 and C18.
+- [ ] 🎯 **Difficulty slider,** one game run after combat: `python -X utf8 testcases/tools/komp-difficulty/run.py go d1 .work/ft_difficulty_scale`. Passes at once, then it joins 0.4.3 with texts and guide, told to him at 14:42. A fault sends it to 0.5.0.
+- [ ] 🎯 **Launcher 0.5.3 is needed.** The guide cannot lie in the root of the game: every launcher refuses the whole pack then. It goes into `KrinikOblivionModPack/`, and 0.5.2 does not look there, it shows its own older guide. One line in `LocalGuide`, the guide of 0.4.3 embedded anew, Defender report. Published only on his word, together with the pack.
+- [x] ✅ **V8, the intro film speaks Russian,** [cases](testcases/TC_komp043.md).
+- [ ] **P3,** an update with too little space, then the whole candidate in the game in both languages, one independent reviewer, his word on the notes.
+- Candidate `cand6` efcaf2e2c22f is spoiled by the guide in the root, build `cand7` when combat 4 is there.
+<!-- /main043 -->
+
 ## 23 December 2026 · handover of session eb1c91, the main agent · resume here first
 
 [OWNER] 23 December 2026 Minsk, while he played · 13:22 «ты мне включи в настройках на постоянноку» · «я так играть тебпрь буду» · 13:31 «почему-то уроны в голову не работают» · «в момей сборке это стоит?» · 13:32 «стою на мосту Небей, вдали вода не отражает» · «в остальном красиво, но не хватате FPS» · 13:34 «может можно с увеличением расстояния упрощать лучи?» · 13:39 «А земля дальняя отражается?» · 13:41 «Туман дальний отражается?». All were answered in the chat.
