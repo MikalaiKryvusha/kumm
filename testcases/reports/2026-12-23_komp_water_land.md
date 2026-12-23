@@ -27,6 +27,7 @@ REAL WORLD: accumulated — his save, settings and shader cache; data and machin
 | 8 | 2026-12-23 03:56 +03:00 | run b2: `rays.py ... true_meshes`, `series lake2 stock far1300 cheap`, `look night`, `look rain`, `look bright` | exit 0 |
 | 9 | 2026-12-23 04:01 +03:00 | `flight.py .work/water143/runs/b2 f stock cheap` | exit 0, long frames with the rays |
 | 10 | 2026-12-23 04:07 +03:00 | `flight.py ... p part=36:64 cheap land budget base` | exit 0, the cause of most of them |
+| 12 | 2026-12-23 06:04 +03:00 | run b3, `.work/water143/go3.sh b3`, on 0.4.2 | exit 0, the long frames belong to the true meshes |
 | 11 | 2026-12-23 04:14 +03:00 | `flight.py ... f2 land`, `flight.py ... film film stock land` | exit 0 |
 
 Run b1 was closed by its window at 03:41, run b2 by the remote at 04:23, both exit 0, 64 saves and settings verified.
@@ -46,7 +47,8 @@ Functional run: the installed game at both places · read: the frames in 4K, fra
 | Cost, the lake | pass | video card 15.0 ms today, 17.6 brown, 18.4 with the true land · 66, 56 and 53 FPS |
 | Cost, `niben-above` | pass | 14.7, 17.4, 17.8, with leaves 18.0 ms · 67, 57, 55 and 55 FPS |
 | No hang while the world streams | pass | four whole flights of 107 s and four pieces with the true meshes |
-| Smooth in motion | fail | 62.6 FPS today, 46.5 with rays, 13 frames over 100 ms where today has none |
+| Smooth in motion, simplified trees, run b3 | pass | 51.8 FPS against 61.9, worst frame 41 ms against 63 |
+| Smooth in motion, true trees | fail | 62.6 FPS today, 46.5 with rays, 13 frames over 100 ms where today has none |
 | Memory of the card | pass | the same flight: 13.6 to 14.8 GB today, 14.0 to 15.3 with rays, of 16. Cards with less are not tested |
 
 ## 5. Found
@@ -61,4 +63,4 @@ Page with three variants at two places and both films: `OblivionRemastered/relea
 
 ## 7. Verdict
 
-partial — both defects of the picture are gone, by day, at night and in rain, and the driver does not hang. In motion the rays stutter, so they are not ready for a player.
+partial — both defects of the picture are gone, by day, at night and in rain, and the driver does not hang. In motion the clean far water is smooth, the true trees that bring the leaves back are not. The leaves need another way.
