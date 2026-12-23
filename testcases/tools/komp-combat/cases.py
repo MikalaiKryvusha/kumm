@@ -20,6 +20,7 @@ Learned on 22 December with the soul gems: the view can turn by itself through t
 TestArena02 of the game with 34464 health.
 """
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -194,7 +195,7 @@ class Combat(Live):
             f.seek(self.state["log"])
             text = f.read().decode("utf-8", "replace")
             self.keep(log=f.tell())
-        lines = self.last = [s.split(" INFO  ", 1)[-1] for s in text.splitlines() if re.search(r"CombatProbe|KrinikOblivionCombat|SDK|FAULT|handler", s)]
+        lines = self.last = [s.split(" INFO  ", 1)[-1] for s in text.splitlines() if re.search(r"CombatProbe|KrinikOblivionCombat|KrinikOblivionStealth|SDK|FAULT|handler", s)]
         for s in lines:
             if re.search(pattern, s):
                 print("   ", s[:260], flush=True)
@@ -319,7 +320,7 @@ class Combat(Live):
             self.first_person()
             self.track(part, "Combat/IA_Game_Combat_Attack", 25, 155, 230, swap)
             time.sleep(155 / 60 + 2.4)
-            out += [s for s in self.log("DAMAGE|SNEAK|HIT|SEND|TOUCH|touch|arrow into|headshot|sneak shot|crosshair|FAULT")
+            out += [s for s in self.log("DAMAGE|SNEAK|HIT|SEND|TOUCH|touch|arrow into|headshot|sneak attack|line|crosshair|FAULT")
                     if " HIT hit" in s or s.startswith("HIT")]
         self.look()
         return out
@@ -446,7 +447,7 @@ class Combat(Live):
         self.hidden_target(400)
         unseen = number([s for s in self.spell() if "EFFECT cast" in s and "FIDG" in s], "left")
         skills = [tuple(map(float, m)) for s in self.last for m in re.findall(r"Destruction (\d+) Sneak (\d+) -> x([\d.]+)", s)]
-        factor = min(3, 1 + skills[-1][0] // 25 / 4 + skills[-1][1] // 25 / 4) if skills else 0
+        factor = 1 + math.log2(1 + skills[-1][0] / 100) + math.log2(1 + skills[-1][1] / 100) if skills else 0
         self.crouch("off")
         self.skill("chameleon", 0)
         self.step(250)

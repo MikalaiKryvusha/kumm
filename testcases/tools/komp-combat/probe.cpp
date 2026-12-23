@@ -1,4 +1,4 @@
-// CombatProbe: watches the rule points KrinikOblivionCombat changes. A test tool, never part of a build.
+// CombatProbe: watches the rule points KrinikOblivionCombat and KrinikOblivionStealth change. A test tool, never part of a build.
 //
 // Mainspring calls handlers in the order they were hooked. This DLL is named to load before the module and hooks once at
 // the start (it sees the game's number) and once more when the first world is ready (it sees what the module left).
@@ -26,9 +26,9 @@ namespace {
 using Clock = std::chrono::steady_clock;
 const MsprSdkApi* sdk;
 MsprMod* owner;
-combat::Numbers stock;           // the game's row before the module widens the reach
+stealth::Numbers stock;           // the game's row before the module widens the reach
 const float* live[12]{};         // the same settings as they are now: the formula reads them on every call
-combat::Ambient ambient;
+stealth::Ambient ambient;
 std::atomic<bool> ready{false};
 
 bool off() {   // the TES thread only
@@ -95,17 +95,17 @@ void detectionLast(void*, MsprRuleCall* c) {
     const int ours = d.level;
     if (!ready.load(std::memory_order_acquire)) return;
     const auto is = [&](uint32_t f) { return int((d.detectFlags & f) != 0); };
-    const combat::Pair pair{d.distance, d.observerSneak, d.targetSneak, d.lightValue, d.chameleon, d.blindness, d.boots,
+    const stealth::Pair pair{d.distance, d.observerSneak, d.targetSneak, d.lightValue, d.chameleon, d.blindness, d.boots,
         d.visibility != 0, is(MSPR_DETECT_MOVING), is(MSPR_DETECT_SNEAKING), is(MSPR_DETECT_RUNNING),
         is(MSPR_DETECT_IN_COMBAT), is(MSPR_DETECT_ATTACK), is(MSPR_DETECT_UNDERWATER), is(MSPR_DETECT_SLEEPING),
         is(MSPR_DETECT_OUTSIDE)};
     static unsigned calls{}, wrong{};
     static uint32_t flags{~0u};
     static Clock::time_point said{};
-    combat::Numbers now;
+    stealth::Numbers now;
     for (int i = 0; i < 12; ++i) reinterpret_cast<float*>(&now)[i] = *live[i];
-    const int mirror = combat::detectionLevel(now, ambient, pair);
-    const int plain = combat::noticed(stock, ambient, pair, is(MSPR_DETECT_FRESH));   // the game without the module
+    const int mirror = stealth::detectionLevel(now, ambient, pair);
+    const int plain = stealth::noticed(stock, ambient, pair, is(MSPR_DETECT_FRESH));   // the game without the module
     if (off()) d.level = plain;
     ++calls;
     if (mirror != level0 && ++wrong <= 30)

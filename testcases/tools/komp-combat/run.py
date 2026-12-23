@@ -1,9 +1,12 @@
-"""Game runs of KrinikOblivionCombat as one command: run.py go|control|stop <run> <folder with both DLLs> [<step of cases.py>...].
+"""Game runs of KrinikOblivionCombat and KrinikOblivionStealth as one command:
+run.py go|newer|combat|stealth|control|english|stop <run> <folder of stand.py build> [<step of cases.py>...].
 
-go: lock kumm-combat, module and probe in, the game through Play, `first`, `twenty` heads and `loot` of cases.py, quit, DLLs out, lock back.
+go: lock kumm-combat, modules and probe in, the game through Play, `first`, `twenty` heads and `loot` of cases.py, quit, DLLs out, lock back.
     With steps only these run after `ready_up`, for example `hidden_pair` for case C2 alone. Steps of more.py count too.
     A step that breaks is reported and the next one goes on, the last line names all that broke. Before each step the world has to run:
     a window of a quest is closed and kept as a picture. Before the game starts no item of the steps may hang on a quest (EXP-0769).
+newer: like go, with the modules of the folder in place of another build in the installed pack. The pack's own come back at the end.
+combat, stealth: like newer with that module alone, for the step `apart`.
 control: the same way with the probe alone, thirty arrows: the game's own numbers and how often its TES side counts first. Steps as with go.
 english: like go, in English: the settings of the owner with another language, for this run only.
 stop: the end by hand after a failed case. [NOT-TESTED]
@@ -80,23 +83,24 @@ def english(folder):
     return str(folder)
 
 
-def go(run, dlls, *steps, module=True, lang="ru"):
+def go(run, dlls, *steps, way="install", lang="ru"):
     from komp_item_ties import tied
     from more import GIVEN, More
     if found := tied(GIVEN):
         raise SystemExit(f"an item of the steps hangs on a quest or a script: {found}")
     with session.with_lock(WHO, "headshots, hidden spells, stealth: one run", 25 + 3 * len(steps)):
-        stand("install" if module else "control", dlls)
+        stand(way, dlls)
         session.start(RUNS / run, WHO, english(RUNS.parent / "english") if lang == "en" else STAND, lang)
-        (chosen(steps) if steps else series if module else alone)(More(RUNS / run))
+        (chosen(steps) if steps else alone if way == "control" else series)(More(RUNS / run))
         finish(run, dlls)
     session.say("DONE")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4 or sys.argv[1] not in ("go", "control", "english", "stop"):
+    if len(sys.argv) < 4 or sys.argv[1] not in ("go", "newer", "combat", "stealth", "control", "english", "stop"):
         raise SystemExit(__doc__)
     if sys.argv[1] == "stop":
         finish(*sys.argv[2:])
     else:
-        go(*sys.argv[2:], module=sys.argv[1] != "control", lang="en" if sys.argv[1] == "english" else "ru")
+        # English runs take the newer module too while the pack has an older one, `newer` is harmless when both are the same file.
+        go(*sys.argv[2:], way={"go": "install", "english": "newer"}.get(sys.argv[1], sys.argv[1]), lang="en" if sys.argv[1] == "english" else "ru")

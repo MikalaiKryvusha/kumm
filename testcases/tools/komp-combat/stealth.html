@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Скрытность: обычная игра и боевой мод</title>
+<title>Скрытность: обычная игра и KrinikOblivionStealth</title>
 <style>
   .viz-root{color-scheme:light;--page:#f9f9f9;--surface-1:#fff;--text-primary:#191919;--text-secondary:#666;--grid:#e7e7e7;--game:#257de0;--mod:#f47230}
   @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--game:#338ced;--mod:#e76624}}
@@ -32,22 +32,32 @@
   #tip b{font-size:15px} #tip span{color:var(--text-secondary)} #tip i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:4px}
   table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--grid);vertical-align:top} td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
   details summary{cursor:pointer;color:var(--text-secondary);margin-top:12px}
+  /* ?picture=<card>: that card alone, narrow and with larger letters, stealth_pictures.cjs takes it for the release notes and the guide */
+  .picture main{max-width:none;width:900px;margin:0;padding:0} .picture main>:not(.shown),.picture details{display:none} .picture .card{margin:0} .picture .sub{font-size:15px;max-width:none}
+  .picture svg text{font-size:15px} .picture .legend{font-size:15px} .picture{background:none}
 </style>
 </head>
 <body class="viz-root">
 <main>
-  <h1>Как вас замечают: обычная игра и боевой мод</h1>
+  <h1>Как вас замечают: обычная игра и KrinikOblivionStealth</h1>
   <p>Враг примерно три раза в секунду решает, видит ли он героя. Игра складывает для этого свет, шум шагов и разницу навыков, а с расстоянием всё это слабеет. Мод оставляет сам расчёт игры и меняет числа в нём.</p>
   <ul class="main" id="facts"></ul>
 
+  <section class="card" id="card-worth">
+    <h2></h2>
+    <div class="sub"></div>
+    <div class="legend"><span><i class="line" style="background:var(--game)"></i>обычная игра</span><span><i class="line" style="background:var(--mod)"></i>с модом</span></div>
+    <svg id="worth" role="img" aria-label="Сколько даёт навык скрытности"></svg>
+  </section>
+
   <div class="filters" role="group" aria-label="Условия">
-    <label><span>Навык скрытности героя: <output id="skillOut"></output></span><input type="range" id="skill" min="0" max="100" step="5" value="50"></label>
+    <label><span>Навык скрытности героя: <output id="skillOut"></output></span><input type="range" id="skill" min="0" max="300" step="5" value="50"></label>
     <label>Враг<select id="sight"><option value="1">смотрит на вас</option><option value="0">стоит спиной или за стеной</option></select></label>
     <label>Время<select id="light"><option value="99">день, открытое место</option><option value="24">ночь, открытое место</option></select></label>
     <label>Обувь<select id="boots"><option value="2">лёгкая, вес 2</option><option value="18">тяжёлая, вес 18</option></select></label>
   </div>
 
-  <section class="card">
+  <section class="card" id="card-bars">
     <h2>С какого расстояния враг вас замечает</h2>
     <div class="sub">Метры. Чем короче полоса, тем ближе можно подойти.</div>
     <div class="legend" id="legendBars"></div>
@@ -55,14 +65,28 @@
     <details><summary>Те же числа таблицей</summary><table id="barsTable"></table></details>
   </section>
 
-  <section class="card">
-    <h2>Что даёт навык скрытности</h2>
+  <section class="card" id="card-skills">
+    <h2>Как навык скрытности меняет расстояние</h2>
     <div class="sub">Герой идёт пригнувшись, шагом. По вертикали расстояние в метрах, с которого его замечают.</div>
     <div class="legend"><span><i class="line" style="background:var(--game)"></i>обычная игра</span><span><i class="line" style="background:var(--mod)"></i>с модом</span></div>
     <svg id="skills" role="img" aria-label="Расстояние по навыку скрытности"></svg>
   </section>
 
-  <section class="card">
+  <section class="card" id="card-blow">
+    <h2></h2>
+    <div class="sub"></div>
+    <div class="legend"><span><i class="line" style="background:var(--game)"></i>обычная игра</span><span><i class="line" style="background:var(--mod)"></i>с модом</span></div>
+    <svg id="blow" role="img" aria-label="Множитель удара и выстрела из укрытия"></svg>
+  </section>
+
+  <section class="card" id="card-spell">
+    <h2></h2>
+    <div class="sub"></div>
+    <div class="legend"><span><i class="line" style="background:var(--game)"></i>обычная игра</span><span><i class="line" style="background:var(--mod)"></i>с модом</span></div>
+    <svg id="spell" role="img" aria-label="Множитель заклинания из укрытия"></svg>
+  </section>
+
+  <section class="card" id="card-multi">
     <h2>Почему так выходит: заметность на каждом шаге</h2>
     <div class="sub">По горизонтали расстояние до врага в метрах, по вертикали заметность, которую считает игра. Пока линия выше пунктира, враг видит героя. Там, где линия обрывается, враг уже не ищет героя.</div>
     <div class="legend"><span><i class="line" style="background:var(--game)"></i>обычная игра</span><span><i class="line" style="background:var(--mod)"></i>с модом</span></div>
@@ -80,12 +104,34 @@
 <script>
 /*STEALTH*/
 const MEASURED = /*MEASURED*/[];
-const WAYS = [["стоя",0,0,0],["шагом",0,1,0],["бегом",0,1,1],["пригнувшись, на месте",1,0,0],["пригнувшись, шагом",1,1,0],["пригнувшись, бегом",1,1,1]];
 const asked = new URLSearchParams(location.search); if (asked.get("theme")) document.documentElement.dataset.theme = asked.get("theme");
+// The page itself is Russian. The words of the cards exist in both languages, because the cards become pictures of the release.
+const PICTURE = asked.get("picture"), EN = asked.get("lang") === "en";
+const T = EN ? {ways: ["standing", "walking", "running", "crouched, still", "crouched, walking", "crouched, running"], locale: "en-US", game: "original game", mod: "with the mod",
+    none: "does not notice you", m: " m", border: "spotted above", measured: "measured in the game"}
+  : {ways: ["стоя", "шагом", "бегом", "пригнувшись, на месте", "пригнувшись, шагом", "пригнувшись, бегом"], locale: "ru-RU", game: "обычная игра", mod: "с модом",
+    none: "не замечает", m: " м", border: "выше враг видит", measured: "замер в игре"};
+const WAYS = [[0,0,0],[0,1,0],[0,1,1],[1,0,0],[1,1,0],[1,1,1]].map((way, i) => [T.ways[i], ...way]);
+// Title and note of a picture. The conditions stand in the note, a picture has no controls. The skill card and the levels need an enemy who looks at the hero.
+const CARDS = {
+  bars1: {ru: ["С какого расстояния вас заметит враг, который смотрит на вас", "День, открытое место, лёгкая обувь, навык скрытности 50. Расстояние указано в метрах. Чем короче полоса, тем ближе можно подойти."],
+    en: ["How far away an enemy who faces you notices you", "Daytime in the open, light boots, Sneak 50. Distances are in meters. The shorter the bar, the closer you can get."]},
+  bars0: {ru: ["С какого расстояния вас заметит враг, который стоит к вам спиной", "День, открытое место, лёгкая обувь, навык скрытности 50. Расстояние указано в метрах. Чем короче полоса, тем ближе можно подойти."],
+    en: ["How far away an enemy with his back to you notices you", "Daytime in the open, light boots, Sneak 50. Distances are in meters. The shorter the bar, the closer you can get."]},
+  worth: {ru: ["Сколько даёт навык скрытности", "По горизонтали отложен навык героя, по вертикали его сила. В обычной игре она упирается в 100. С модом первые пункты самые ценные, а потолка нет."],
+    en: ["What your Sneak skill is worth", "Your skill runs along the bottom, its strength up the side. In the original game it stops at 100. With the mod the first points are worth the most, and there is no ceiling."]},
+  skills: {ru: ["Как навык скрытности меняет расстояние", "Герой идёт пригнувшись, шагом, в лёгкой обуви. День, враг смотрит на героя. По горизонтали отложен навык, по вертикали расстояние в метрах, с которого героя замечают."],
+    en: ["How Sneak changes the distance", "You walk crouched in light boots. It is daytime, and the enemy faces you. Your skill runs along the bottom. The side shows the distance in meters at which you are noticed."]},
+  blow: {ru: ["Во сколько раз сильнее удар и выстрел из укрытия", "Лук, кулаки и одноручное оружие. По горизонтали отложен навык скрытности. В обычной игре множитель меняется один раз, на отметке 25."],
+    en: ["How much harder a blow or a shot from hiding hits", "Bows, fists and one-handed weapons. Your Sneak skill runs along the bottom. In the original game the multiplier changes once, at 25."]},
+  spell: {ru: ["Во сколько раз сильнее заклинание из укрытия", "Навыки «Скрытность» и «Разрушение» равны, оба отложены по горизонтали. В обычной игре укрытие не усиливает заклинания."],
+    en: ["How much harder a spell from hiding hits", "Sneak and Destruction are equal here and run along the bottom. In the original game hiding does not make spells stronger."]},
+  multi: {ru: ["Почему так выходит: заметность на каждом шаге", "По горизонтали отложено расстояние до врага в метрах, по вертикали заметность, которую считает игра. Пока линия выше пунктира, враг видит героя. Там, где линия обрывается, враг уже не ищет героя. День, лёгкая обувь, навык скрытности 50, враг смотрит на героя."],
+    en: ["Why it works this way: how visible you are at every distance", "The distance to the enemy in meters runs along the bottom. The side shows how visible the game considers you. While the line is above the dashes, the enemy sees you. Where the line ends, the enemy is no longer looking for you. Daytime, light boots, Sneak 50, the enemy faces you."]}};
 const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg", REACH = 50;
-const metres = d => (d / 100).toLocaleString("ru-RU", {maximumFractionDigits: 0});
+const metres = d => (d / 100).toLocaleString(T.locale, {maximumFractionDigits: 0});
 const from = d => { const n = Math.round(d / 100); return `с ${n} ${n % 10 === 1 && n % 100 !== 11 ? "метра" : "метров"}`; };
-const say = d => d ? metres(d) + " м" : "не замечает";
+const say = d => d ? metres(d) + T.m : T.none;
 function el(name, at, parent, text) { const e = document.createElementNS(NS, name); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; parent.append(e); return e; }
 function scene(way, more = {}) {
   return {light: +$("light").value, boots: +$("boots").value, sight: +$("sight").value, chameleon: 0, sneak: +$("skill").value, against: 20,
@@ -106,12 +152,12 @@ const hide = () => $("tip").style.display = "none";
 function hover(node, show) { node.addEventListener("pointermove", show); node.addEventListener("focus", show); node.addEventListener("pointerleave", hide); node.addEventListener("blur", hide); node.setAttribute("tabindex", 0); }
 
 function bars() {
-  const svg = $("bars"), W = 1180, left = 210, right = 90, step = 64, H = WAYS.length * step + 34; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const svg = $("bars"), W = PICTURE ? 860 : 1180, left = PICTURE ? 195 : 210, right = PICTURE ? 60 : 90, step = 64, H = WAYS.length * step + 34; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const x = d => left + d / 100 / REACH * (W - left - right);
   for (let m = 0; m <= REACH; m += 10) { el("line", {class: "grid", x1: x(m * 100), x2: x(m * 100), y1: 0, y2: H - 28}, svg); el("text", {x: x(m * 100), y: H - 8, "text-anchor": "middle"}, svg, m); }
   const table = [["Способ двигаться", "Обычная игра", "С модом"]];
   WAYS.forEach((way, i) => {
-    const y = i * step + 10, both = [["game", noticed(false, scene(way)), "обычная игра"], ["mod", noticed(true, scene(way)), "с модом"]];
+    const y = i * step + 10, both = [["game", noticed(false, scene(way)), T.game], ["mod", noticed(true, scene(way)), T.mod]];
     el("text", {class: "v", x: left - 14, y: y + 27, "text-anchor": "end"}, svg, way[0]);
     both.forEach(([color, d], k) => {
       const top = y + k * 22, w = x(d) - left, r = Math.min(4, w);
@@ -125,7 +171,7 @@ function bars() {
     table.push([way[0], say(both[0][1]), say(both[1][1])]);
   });
   fill($("barsTable"), table);
-  $("legendBars").innerHTML = '<span><i style="background:var(--game)"></i>обычная игра</span><span><i style="background:var(--mod)"></i>с модом</span>' + (MEASURED.length ? "<span>◆ замер в игре</span>" : "");
+  $("legendBars").innerHTML = '<span><i style="background:var(--game)"></i>' + T.game + '</span><span><i style="background:var(--mod)"></i>' + T.mod + '</span>' + (MEASURED.length ? "<span>◆ " + T.measured + "</span>" : "");
 }
 function fill(table, rows) {
   table.replaceChildren();
@@ -154,17 +200,27 @@ function lines(svg, {W, H, x0, x1, y0, y1, xs, ys, series, border, title, unit, 
   hit.addEventListener("pointerleave", () => cross.setAttribute("visibility", "hidden"));
 }
 function skills() {
-  const pts = mod => Array.from({length: 51}, (_, i) => [i * 2, noticed(mod, scene(WAYS[4], {sneak: i * 2})) / 100]);
-  lines($("skills"), {W: 1180, H: 300, x0: 0, x1: 100, y0: 0, y1: 40, xs: [0, 25, 50, 75, 100], ys: [0, 10, 20, 30, 40], title: "Расстояние по навыку",
+  const pts = mod => Array.from({length: 151}, (_, i) => [i * 2, noticed(mod, scene(WAYS[4], {sneak: i * 2})) / 100]);
+  lines($("skills"), {W: PICTURE ? 860 : 1180, H: PICTURE ? 270 : 300, x0: 0, x1: 300, y0: 0, y1: 40, xs: [0, 50, 100, 150, 200, 250, 300], ys: [0, 10, 20, 30, 40], title: "Расстояние по навыку",
     series: [{color: "game", name: "обычная игра", points: pts(false)}, {color: "mod", name: "с модом", points: pts(true)}],
     unit: v => v ? Math.round(v) + " м" : "не замечает", xname: v => "навык скрытности " + v});
+}
+// Three charts that depend on the skill alone. The game's two steps of a blow are those of its table, its spells know no hiding.
+function fixed() {
+  const show = (id, y1, ys, game, mod, unit) => lines($(id), {W: PICTURE ? 860 : 1180, H: PICTURE ? 270 : 300, x0: 0, x1: 400, y0: 0, y1, xs: [0, 50, 100, 150, 200, 250, 300, 350, 400], ys,
+    title: CARDS[id].ru[0], unit, xname: v => "навык " + v,
+    series: [["game", "обычная игра", game], ["mod", "с модом", mod]].map(([color, name, f]) => ({color, name, points: Array.from({length: 401}, (_, s) => [s, f(s)])}))});
+  const times = v => "×" + v.toLocaleString(T.locale, {maximumFractionDigits: 2});
+  show("worth", 250, [0, 50, 100, 150, 200, 250], s => Math.min(100, s), worth, v => String(Math.round(v)));
+  show("blow", 5, [0, 1, 2, 3, 4, 5], s => s < 25 ? 2 : 3, s => 2 + worth(s) / 100, times);
+  show("spell", 6, [0, 1, 2, 3, 4, 5, 6], () => 1, s => 1 + 2 * worth(s) / 100, times);
 }
 function multi() {
   const root = $("multi"); root.replaceChildren();
   for (const way of WAYS) {
     const box = document.createElement("div"), h = document.createElement("h3"), svg = document.createElementNS(NS, "svg"); h.textContent = way[0]; box.append(h, svg); root.append(box);
     const pts = mod => Array.from({length: 101}, (_, i) => { const v = level(mod, scene(way, {distance: i * 50})); return [i / 2, v === FAR ? null : v]; });
-    lines(svg, {W: 380, H: 230, x0: 0, x1: 50, y0: -100, y1: 300, xs: [0, 10, 20, 30, 40, 50], ys: [-100, 0, 100, 200, 300], border: "выше враг видит", title: way[0],
+    lines(svg, {W: PICTURE ? 285 : 380, H: PICTURE ? 205 : 230, x0: 0, x1: 50, y0: -100, y1: 300, xs: [0, 10, 20, 30, 40, 50], ys: [-100, 0, 100, 200, 300], border: T.border, title: way[0],
       series: [{color: "game", name: "обычная игра", points: pts(false)}, {color: "mod", name: "с модом", points: pts(true)}],
       unit: v => v == null ? "не ищет" : String(v), xname: v => `расстояние ${v.toLocaleString("ru-RU")} м`});
   }
@@ -191,7 +247,14 @@ function numbers() {
 function draw() { $("skillOut").textContent = $("skill").value; bars(); skills(); multi(); }
 for (const id of ["skill", "sight", "light", "boots"]) { if (asked.get(id)) $(id).value = asked.get(id); $(id).addEventListener("input", draw); }
 if (MEASURED.length) $("measured").textContent = "Ромбами отмечено расстояние, с которого крыса заметила героя в игре.";
-facts(); numbers(); draw();
+for (const id of ["worth", "blow", "spell"]) { const card = $("card-" + id); card.querySelector("h2").textContent = CARDS[id].ru[0]; card.querySelector(".sub").textContent = CARDS[id].ru[1]; }
+facts(); numbers(); fixed(); draw();
+if (PICTURE) {
+  const card = $("card-" + PICTURE), [title, note] = CARDS[PICTURE === "bars" ? "bars" + $("sight").value : PICTURE][EN ? "en" : "ru"];
+  document.documentElement.lang = EN ? "en" : "ru"; document.body.classList.add("picture"); card.classList.add("shown");
+  card.querySelector("h2").textContent = title; card.querySelector(".sub").textContent = note;
+  if (PICTURE !== "bars") card.querySelectorAll(".legend span").forEach((span, i) => span.lastChild.textContent = [T.game, T.mod][i]);
+}
 </script>
 </body>
 </html>

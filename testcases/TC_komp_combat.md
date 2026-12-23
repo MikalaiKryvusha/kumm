@@ -1,6 +1,6 @@
-# Test cases — KrinikOblivionCombat, headshots, hidden spells and stealth
+# Test cases — KrinikOblivionCombat and KrinikOblivionStealth: headshots, attacks from hiding, detection
 
-**Created:** 2026-12-22 18:34 +03:00 · **Under test:** KrinikOblivionCombat 1.0.0, build 3 since 23 December, not in the game yet, branch `feature/combat-mods` · **Game:** 1.512.105.0, development Full RU
+**Created:** 2026-12-22 18:34 +03:00 · **Under test:** KrinikOblivionCombat 1.0.0 (4) and KrinikOblivionStealth 1.0.0 (1) since 23 December 15:00, cases passed before that belong to build 3 of the one module · branch `feature/combat-mods` · **Game:** 1.512.105.0, development Full RU
 **Test basis:** the pages and scripts of [2745](../ideas/oblivion/nexus-2745.md), [4498](../ideas/oblivion/nexus-4498.md) and [1921](../ideas/oblivion/nexus-1921.md), approved by the owner on 13 December ([decision 104](../../OblivionRemastered/plans/104_after_review.md)) and confirmed on 22 December 17:48 ([bug 255](../bugs/255_komp_full_actions.md)). Design in the plan `NEW_combat_mods.md` of the branch.
 
 ## 1. Goal vector
@@ -12,12 +12,14 @@
 | # | Requirement | Fit criterion |
 |---|---|---|
 | R1 | WHEN the player's arrow hits a head, the module shall double the damage of that hit | health taken by the game (`healthTaken`), head to body, same draw and target · 2.0 ± 0.05 |
-| R2 | WHEN the game takes the player's bow shot as a sneak attack with a multiplier of 1 or less, the module shall use the game's own number for the Sneak rank | `sneakMult` left after the module · 2 below Sneak 25, 3 from 25 |
-| R3 | WHEN the player's spell takes health from a target that does not see the sneaking player, the module shall multiply it by 1 + ¼ per full 25 of Destruction and of Sneak, 3 at most | health taken, hidden to seen · the computed factor ± 0.05 |
+| R2 | WHEN the game takes the player's hit as a sneak attack, Stealth shall multiply it by novice + (master − novice) · E(Sneak) / 100 of the weapon's row, a bow that lost its number included | `sneakMult` left after the module · ± 0.01 |
+| R3 | WHEN the player's spell takes health from a target that does not see the sneaking player, Stealth shall multiply it by 1 + E(Destruction) / 100 + E(Sneak) / 100 | health taken, hidden to seen · the computed factor ± 0.05 |
 | R4 | WHILE an actor looks for the player, the module shall count the game's formula with the numbers of the player's posture | level left equals `rules.hpp`; with the game's numbers the same formula equals the game on every call |
 | R5 | The module shall leave alone every hit, spell and pair outside R1 to R4 | number before equals number after |
 | R7 | WHEN an arrow hits a head, it shall stay stuck in the head where it went in, as an arrow in the body does in the game | seen on the recording and on the body · 5 of 5 head hits |
 | R8 | WHEN an arrow hits a head, it shall get into the inventory of the one it hit by the game's own rule, no more and no less often than from the body | arrows in the inventory after 20 hits, head to body, module on to module off |
+| R9 | WHILE the hero hides, WHEN he strikes, shoots, casts or is looked for, Stealth shall count his skill as E(S) = 100 · log2(1 + S / 100), without steps and without a ceiling. [OWNER] 23 December 2026 14:42 to 14:48 Minsk, verbatim in the plan | level, multiplier and damage against the formula, Sneak 0 to 400 · ± 1 level, ± 0.01 multiplier |
+| R10 | WHERE only one of the two modules is installed, it shall do its own work and leave the other's to the game. [OWNER] 14:54 | case C22 |
 | R6 | The module shall stay inside the frame budget of all mods, 1 ms | sum and worst call per minute from its own log, frame time A-B-A |
 
 [OWNER] 23 December 2026 11:20 Minsk, on C9 and C18: «чтобы скрытность проверить, тебе придется поставить крысу на существенном расстоянии от героя, а герою - присесть» · 11:21 «было бы хорошо посмтроить мне графики визуализации того, как работает нативная скрытность, а как работает с модом. Я по графикам смогу понять, что меняется»
@@ -66,6 +68,11 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 | C15 | Search the body of the target after 20 head hits and 20 body hits → the arrows are there by the game's own share, the same with the module off | pair | pass with the module, 6 of 6 and 11 of 11 arrows in the pockets, [run c4](reports/2026-12-23_komp_combat_c4.md). The control without the module is open |
 | C17 | Twenty heads in a row at 100, 250 and 600 units → every arrow counted once, every head doubled once, whichever side of the game counts it first | series | pass twice, runs c3 and c4, 20 heads of 20 arrows, 10 and 4 of them counted by the TES side first, [run c4](reports/2026-12-23_komp_combat_c4.md) |
 | C13 | Cost of the handlers over 10 minutes of play, frame time A-B-A on one path | measurement | [NOT-TESTED] |
+| C19 | The rat of C18, the hero crouched and walking with Sneak 50, 100, 150 and 200 → each time he is noticed from nearer | series | [NOT-TESTED] |
+| C20 | A shot from hiding with Sneak 5, 50, 100 and 200 → ×2.07, ×2.58, ×3, ×3.58, taken by the game too | boundary | [NOT-TESTED] |
+| C21 | A sword, a dagger and a two-handed sword from behind at Sneak 50 → ×2.58, ×6.75, ×1 | partition | [NOT-TESTED] |
+| C22 | Combat alone, Stealth alone, neither → each does its own work, the rest stays the game's | decision table | [NOT-TESTED] |
+| C23 | The line on the screen: a fraction reads «2,58» in Russian and «2.58» in English, a whole number comes from the game, never two lines for one hit | localisation | [NOT-TESTED] |
 
 Neighbours: poisoned arrow, enchanted bow, wear of the bow, Marksman paralysis of the Expert, Kill Slow Motion on a headshot, experience for Marksman and Destruction.
 

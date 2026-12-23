@@ -14,16 +14,20 @@ const SOUND = [2, 1.6, 1.6, .8, .8, .8], LIGHT = 15, FAR = -50;
 const row = (mod, p) => !mod ? GAME : p.crouched ? (p.running ? MOD.crouch : MOD.crouchWalk) : p.running ? MOD.foot : MOD.footWalk;
 
 // p: distance, light, boots, sight, chameleon, sneak, against, crouched, moving, running, outside, sleeping, loop
+// ranks: the steps of KrinikOblivionCombat up to build 3, before KrinikOblivionStealth had its curve
+const worth = skill => 100 * Math.log2(1 + Math.max(0, skill) / 100);
 function level(mod, p) {
   const n = row(mod, p), reach = n.reach * (p.outside ? n.outside : 1);
   if (p.distance > reach) return p.loop === false ? 0 : FAR;
   const way = (reach - p.distance) / reach;
-  const rank = p.sneak < 25 ? 1 : p.sneak < 50 ? 2 : p.sneak < 75 ? 3 : p.sneak < 100 ? 4 : 5;
+  // The hero's Sneak has one curve for his points and for the loudness of his steps. The game, and builds before Stealth, have ranks.
+  const curve = mod && !p.ranks, rank = p.sneak < 25 ? 1 : p.sneak < 50 ? 2 : p.sneak < 75 ? 3 : p.sneak < 100 ? 4 : 5;
+  const loud = !p.crouched ? SOUND[0] : curve ? SOUND[1] * (SOUND[5] / SOUND[1]) ** (worth(p.sneak) / 100) : SOUND[rank];
   const noise = p.moving ? (n.boots + n.bootMult * p.boots) * (p.running ? n.run : 1) : 0;
-  const sound = Math.max(0, noise * way * (p.sight ? 1 : n.noSight) * SOUND[p.crouched ? rank : 0]);
+  const sound = Math.max(0, noise * way * (p.sight ? 1 : n.noSight) * loud);
   let seen = Math.max(0, n.light * (LIGHT + p.light) * way * (p.sight ? 1 : 0) * (100 - p.chameleon) / 100);
   if (p.sleeping) seen = n.sleep;
-  const skill = n.skill * (Math.min(100, p.against) * way - (p.crouched ? Math.min(100, p.sneak) : 0));
+  const skill = n.skill * (Math.min(100, p.against) * way - (p.crouched ? curve ? worth(p.sneak) : Math.min(100, p.sneak) : 0));
   const sum = n.base + sound + seen + skill;
   return sum > 0 && sum < 1 ? 1 : Math.trunc(sum);
 }
@@ -39,20 +43,22 @@ if (typeof require !== "undefined" && require.main === module) {
   const LINE = /PAIR (\w+) flags (\w+) distance (\d+) light (-?\d+) boots (\d+) sight (\d+) chameleon (\d+) Sneak (\d+) against (\d+) .*game (-?\d+) ours (-?\d+)/;
   const off = {game: 0, mod: 0}, bad = [];
   let lines = 0, fights = 0;
-  for (const file of process.argv.slice(2))
-    for (const text of require("fs").readFileSync(file, "utf8").split("\n")) {
+  for (const file of process.argv.slice(2)) {
+    const whole = require("fs").readFileSync(file, "utf8"), ranks = !/KrinikOblivionStealth 1\.0\.0 build/.test(whole);
+    for (const text of whole.split("\n")) {
       const m = LINE.exec(text);
       if (!m) continue;
       const f = parseInt(m[2], 16);
       if (f & 0xB0) { ++fights; continue; }  // a fight, an attack's run, water: other rules, not on the page
       const [distance, light, boots, sight, chameleon, sneak, against, game, ours] = m.slice(3).map(Number);
       const p = {distance, light, boots, sight, chameleon, sneak, against, moving: f & 2, crouched: f & 4, running: f & 8,
-        sleeping: f & 0x40, outside: f & 0x100, loop: !!(f & 1)};
+        sleeping: f & 0x40, outside: f & 0x100, loop: !!(f & 1), ranks};
       ++lines;
       // The log cuts the fraction of the distance, that alone can move a level by one point.
       for (const [name, want, got] of [["game", game, level(false, p)], ["mod", ours, level(true, p)]])
         if (Math.abs(want - got) > 1) { ++off[name]; if (bad.length < 6) bad.push(`${name}: written ${want}, counted ${got}: ${m[0].slice(0, 190)}`); }
     }
+  }
   console.log(`${lines} lines compared, ${fights} of a fight left out, differ: the game ${off.game}, the mod ${off.mod}`);
   bad.forEach(b => console.log(b));
   process.exit(lines && !off.game && !off.mod ? 0 : 1);

@@ -1,8 +1,8 @@
-"""stand.py on a false mods folder, without the game: every way the pack's module could be lost or replaced. python -B test_stand.py <scratch folder>
+"""stand.py on a false mods folder, without the game: every way the pack's modules could be lost or replaced. python -B test_stand.py <scratch folder>
 
 @guard combat-stand
-THREAT:         a run takes the pack's own module out of the game Nikolai plays, or leaves the probe in it
-PROVED-AGAINST: a stand without the hash check, one that deletes the module with its own files, one that forgets the module aside
+THREAT:         a run takes the pack's own modules out of the game Nikolai plays, or leaves the probe in it
+PROVED-AGAINST: a stand without the hash check, one that deletes the pack's module with its own files, one that forgets the modules aside
 GAP:            the installed game itself, a full disk, two runs at once (the machine lock)
 ON-REAL-PATH:   NOT YET
 """
@@ -13,19 +13,21 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import stand  # noqa: E402
 
-PACK, OTHER, PROBE = b"module of the pack", b"another build", b"probe"
+C, S, P = stand.COMBAT, stand.STEALTH, stand.PROBE
+OWN = {C: b"combat of the stand", S: b"stealth of the stand", P: b"probe"}
+OLD = b"another build"
 
 
-def world(base, module):
+def world(base, pack):
     shutil.rmtree(base, ignore_errors=True)
     out, mods = base / "out", base / "mods"
-    out.mkdir(parents=True)
-    mods.mkdir()
-    (out / stand.PROBE).write_bytes(PROBE)
-    (out / stand.MODULE).write_bytes(PACK)
+    mods.mkdir(parents=True)
+    for name, body in OWN.items():
+        stand.made(out, name).parent.mkdir(parents=True, exist_ok=True)
+        stand.made(out, name).write_bytes(body)
     (mods / "MSPRQuickbar.dll").write_bytes(b"somebody else")
-    if module:
-        (mods / stand.MODULE).write_bytes(module)
+    for name, body in pack.items():
+        (mods / name).write_bytes(body)
     return out, mods
 
 
@@ -43,51 +45,52 @@ def refused(call, *arguments):
 
 def cases(base):
     result = {}
-    for name, module, wanted, inside in (
-            ("pack with the module, run", PACK, True, {stand.PROBE: PROBE, stand.MODULE: PACK}),
-            ("pack with the module, control", PACK, False, {stand.PROBE: PROBE}),
-            ("pack without it, run", None, True, {stand.PROBE: PROBE, stand.MODULE: PACK}),
-            ("pack without it, control", None, False, {stand.PROBE: PROBE})):
-        out, mods = world(base, module)
+    both, one, none = {C: OWN[C], S: OWN[S]}, {C: OLD}, {}
+    # the pack, the command, what has to run
+    rows = (("both in the pack", both, "install", {C: OWN[C], S: OWN[S]}), ("both in the pack", both, "control", {}), ("both in the pack", both, "combat", {C: OWN[C]}),
+            ("both in the pack", both, "stealth", {S: OWN[S]}), ("nothing in the pack", none, "install", {C: OWN[C], S: OWN[S]}), ("nothing in the pack", none, "control", {}),
+            ("an old Combat alone", one, "newer", {C: OWN[C], S: OWN[S]}), ("an old Combat alone", one, "stealth", {S: OWN[S]}), ("an old Combat alone", one, "control", {}))
+    for name, pack, way, inside in rows:
+        out, mods = world(base, pack)
         before = files(mods)
-        stand.install(out, mods, wanted)
+        stand.install(out, mods, *stand.WAYS[way])
         during = {n: b for n, b in files(mods).items() if n != "MSPRQuickbar.dll"}
         (mods / stand.SWITCH).write_bytes(b"")
-        twice = refused(stand.install, out, mods, wanted)
+        twice = refused(stand.install, out, mods, *stand.WAYS[way])
         stand.remove(out, mods)
-        result[name] = during == inside and bool(twice) and files(mods) == before and not (out / "aside" / stand.MODULE).exists()
-    out, mods = world(base, OTHER)
+        result[f"{name}, {way}"] = during == {P: OWN[P], **inside} and bool(twice) and files(mods) == before and not any((out / "aside").glob("*"))
+    out, mods = world(base, one)
     before = files(mods)
-    result["another build in the pack is refused and stays"] = "another module" in refused(stand.install, out, mods, True) and files(mods) == before
-    stand.install(out, mods, False)
-    stand.remove(out, mods)
-    result["another build comes back after a control"] = files(mods) == before
-    # The machine stopped after the module had gone aside and before the probe was in.
-    out, mods = world(base, PACK)
-    before = files(mods)
-    stand.install(out, mods, False)
-    (mods / stand.PROBE).unlink()
-    stand.remove(out, mods)
-    result["a run that broke off is cleaned"] = files(mods) == before
-    # Somebody installed a new pack while the module was aside.
-    out, mods = world(base, PACK)
-    stand.install(out, mods, False)
-    (mods / stand.MODULE).write_bytes(OTHER)
+    result["another build in the pack is refused and stays"] = "another module" in refused(stand.install, out, mods, *stand.WAYS["install"]) and files(mods) == before
+    # The machine stopped after the modules had gone aside and before the probe was in, or with only one of them gone.
+    for broken_off in ((P,), (P, C), (P, S), (P, C, S)):
+        out, mods = world(base, both)
+        before = files(mods)
+        stand.install(out, mods, *stand.WAYS["control"])
+        (mods / P).unlink()
+        for m in broken_off[1:]:
+            shutil.copy2(out / "aside" / m, mods / m)
+        stand.remove(out, mods)
+        result[f"a run that broke off is cleaned, {len(broken_off) - 1} of the pack's still there"] = files(mods) == before
+    # Somebody installed a new pack while the modules were aside.
+    out, mods = world(base, both)
+    stand.install(out, mods, *stand.WAYS["control"])
+    (mods / S).write_bytes(OLD)
     said = refused(stand.remove, out, mods)
-    result["a new pack in between is not overwritten"] = "not the one" in said and (mods / stand.MODULE).read_bytes() == OTHER and (out / "aside" / stand.MODULE).exists()
-    out, mods = world(base, PACK)
-    result["remove without a run touches nothing"] = bool(refused(stand.remove, out, mods)) and files(mods)[stand.MODULE] == PACK
+    result["a new pack in between is not overwritten"] = "not my files" in said and (mods / S).read_bytes() == OLD and (out / "aside" / S).exists()
+    out, mods = world(base, both)
+    result["remove without a run touches nothing"] = bool(refused(stand.remove, out, mods)) and files(mods)[C] == OWN[C]
     shutil.rmtree(base, ignore_errors=True)
     return result
 
 
 def broken(base):
     """Three wrong stands. Each has to fail at least one case."""
-    source = (Path(stand.__file__)).read_text("utf-8")
+    source = Path(stand.__file__).read_text("utf-8")
     versions = {
-        "no hash check": ("if module and packs and packs != digest(out / MODULE):", "if False:"),
-        "takes the pack's module for its own": ("put = [PROBE] + ([MODULE] if module and not packs else [])", "put = [PROBE] + ([MODULE] if module else [])"),
-        "forgets the module aside": ('    if done["aside"]:\n        if not', '    if False:\n        if not')}
+        "no hash check": ("if other and not newer:", "if False:"),
+        "takes the pack's module for its own": ("put = {m: h for m, h in own.items() if packs.get(m) != h}", "put = dict(own)"),
+        "forgets the modules aside": ("        if not (mods / m).exists():\n            copied(aside / m, mods / m)\n", "        if not (mods / m).exists():\n            continue\n")}
     keep, caught = (stand.install, stand.remove), {}
     for name, (old, new) in versions.items():
         assert source.count(old) == 1, name
