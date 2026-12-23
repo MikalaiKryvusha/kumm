@@ -1,7 +1,7 @@
 # ReAjusted-Unenchanted Staves
 
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md)
-> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: the goods from here, the enchanting of staves in our own altar module. [/AI] His word is open.
+> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: the goods from here, the enchanting of staves in our own altar module. [/AI] **Decided:** 21:24 «5842, посохи - берем, зачарование мы делаем свое, да».
 
 [OWNER] 23 December 2026 Minsk · 21:16 «Хочется взять, чтобы дать игрокам возможность свои посохи зачаровывать» · «нужна будет локализация, проверка на совместимость»
 

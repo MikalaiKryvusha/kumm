@@ -1,7 +1,7 @@
 # Wet and Cold Breath
 
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md)
-> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: the idea as a module of our own on the events of the weather. [/AI] His word is open.
+> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: the idea as a module of our own on the events of the weather. [/AI] **Decided:** 21:24 «5868, пар и капли Пишем сами».
 
 [OWNER] 23 December 2026 Minsk · 21:15 «хочется взять»
 

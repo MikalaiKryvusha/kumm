@@ -1,7 +1,7 @@
 # Amulet Position Fix
 
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md)
-> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: the same repair as our own code in KrinikOblivionTweaks. [/AI] His word is open.
+> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: the same repair as our own code in KrinikOblivionTweaks. [/AI] **Decided:** 21:23 «5865, амулет Пишем сами».
 
 [OWNER] 23 December 2026 Minsk · 21:14 «хочется взять»
 

@@ -1,7 +1,7 @@
 # Welkynd and Varla Stone Sound Restoration
 
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md)
-> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: take it as it is, Full only. [/AI] His word is open.
+> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: take it as it is, Full only. [/AI] **Decided:** 21:24 «5874, звук камней - берем».
 
 [OWNER] 23 December 2026 Minsk · 21:15 «хочется взять»
 
