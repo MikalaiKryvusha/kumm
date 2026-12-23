@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 18:00 +03:00 Minsk · **Updated:** 2026-12-23 18:15 +03:00 +03:00 · **Severity:** S1, the owner's trust and every player of Fixed Vanilla
 > **Parent:** [epic 175, pack 0.4.3](../../OblivionRemastered/plans/175_EPIC_komp043.md)
-> **Status:** 🔴 OPEN in public pack 0.4.3. Fixed in the composer of 0.4.4, branch `0.4.4-fixed-ru`, seat helper6, the game runs are next
+> **Status:** ✅ released in pack 0.4.4 on 23 December 2026, 20:30. Both languages of Fixed ran in the game, four updates by the public launcher pass, [runs](../testcases/reports/2026-12-23_komp044_fixed.md). `tools/editions.py` refuses an edition that is behind
 > **Outbound:** [voice notes](../ideas/oblivion/russian-voice-coverage.md) · [house rules 46h and 46i](../HOUSE_RULES.md) · [bug 275](275_komp_lost_texts.md)
 
 ## The words of the owner, 23 December 2026, Minsk
