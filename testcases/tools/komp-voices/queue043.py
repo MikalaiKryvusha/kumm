@@ -7,6 +7,7 @@
   install   the pack with the voices by the launcher's own code, from 0.4.2                           V1
   talks     the same measurement, then one person of each kind, the longest lines, a fight            V2 to V7, V9, V10
   prison    a new game: the film, the editor, the whole scene with the Emperor                        V1, V8
+  escape    only by its name, on whatever is installed: a player leaves with Esc in the middle of a line           bug 274
   control   the two old archives of the author instead of the repaired ones, the greeting of V3       V11
 
 The lock is kumm-voices. A step that fails ends the queue, the lock stays taken when a game is left open. The runs lie in .work/komp043.
@@ -90,6 +91,29 @@ def fight(name):
         live.console(line)
 
 
+def leave(name, who):
+    """Bug 274: the talk of an ordinary player, the key Esc 5 s after its start, while the person speaks. Is the game alive after it?"""
+    from cases import Combat
+    from king import TALK
+    live = Combat(RUNS / name)
+    live.ready()
+    live.place(voices.PEOPLE[who][0], 110)
+    live.step(110, "front")
+    live.first_person()
+    live.say(live.look())
+    film = live.record("leave_" + who, 24)
+    time.sleep(1)
+    live.track("head", "Actions/IA_Game_Actions_Activate", 60, 63, 70)
+    time.sleep(5)
+    print("BEFORE ESC", live.ask(TALK)[:120], flush=True)
+    live.key(0x1B)
+    time.sleep(3)
+    alive = session.running()
+    print("AFTER ESC, game", "ALIVE" if alive else "GONE", live.ask(TALK)[:120] if alive else "", flush=True)
+    assert film.wait(40) == 0 and session.running(), "the game ended"
+    live.still("left_" + who)
+
+
 def prison(name):
     import king
     king.RUNS, king.WHO = RUNS, WHO
@@ -171,6 +195,14 @@ def new_game():
     run("stop", "v2")
 
 
+def escape():
+    name = "esc_" + time.strftime("%H%M")
+    run("start", name)
+    for who in ("claudius", "jastira", "adamus"):
+        run("leave", name, who)
+    run("stop", name)
+
+
 def control():
     run("swap", "in")
     try:
@@ -186,10 +218,10 @@ def control():
 
 def go(*names):
     wanted = names or STEPS
-    assert set(wanted) <= set(STEPS), STEPS
-    parts = dict(before=before, install=install, talks=talks, prison=new_game, control=control)
+    assert set(wanted) <= {*STEPS, "escape"}, STEPS
+    parts = dict(before=before, install=install, talks=talks, prison=new_game, control=control, escape=escape)
     with session.with_lock(WHO, "0.4.3 with the voices, V1 to V11: " + " ".join(wanted), 90):
-        for name in STEPS:
+        for name in (*STEPS, "escape"):
             if name in wanted:
                 print(time.strftime("%H:%M:%S"), "=====", name, flush=True)
                 parts[name]()
@@ -197,7 +229,7 @@ def go(*names):
 
 
 if __name__ == "__main__":
-    single = dict(go=go, start=start, cost=cost, person=person, fight=fight, prison=prison, swap=swap, heard=heard, ends=ends,
+    single = dict(go=go, start=start, cost=cost, person=person, leave=leave, fight=fight, prison=prison, swap=swap, heard=heard, ends=ends,
                   stop=lambda name: session.stop(RUNS / name))
     if len(sys.argv) < 2 or sys.argv[1] not in single:
         raise SystemExit(__doc__)
