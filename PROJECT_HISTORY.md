@@ -1,5 +1,26 @@
 # KUMM — Project History (the chronicle)
 
+## 23 December 2026 · combat, moved out of STATUS.md at the close of session e59ca89d
+
+The seat `helper2` took this work over at 14:20, the state after it stands in STATUS.md, «Combat and Stealth».
+
+### 23 December 2026 · handover of the seat combat, session 0774a9, closed at the owner's word
+
+[OWNER] 23 December 2026 11:51 Minsk · «закрывай твой чат»
+
+- [x] **Bug 202:** 10 of 10 loads of the pack with the voices reached the world, 11:37 to 11:56, the least memory Windows had left was 0.27 to 0.52 GB, no fault of the driver, no window. [Report](testcases/reports/2026-12-23_komp202_loads.md), [bug](bugs/202_komp_load_hang.md). One hang in 17 loads, cause not proven, nothing points at the voices. The main agent decides whether it still holds 0.4.3. The [draft for LTSharpe](bugs/202_ltsharpe_issue_draft.md) is complete, **not sent, it waits for Nikolai's word.**
+- [ ] 🎯 **Combat goes on in a new chat, nothing of the new cases has run in the game.** When the turn comes, 0.4.2 installed, from KUMM, one command after the other: `python -B -X utf8 testcases/tools/komp-combat/run.py go c6 .work/combat_src/run3 beast spells tools posture rat message again cost` · `… run.py control c6off .work/combat_src/run3 plain cost arrows_of_the_body` · `… run.py english c6en .work/combat_src/run3 message`. The runner takes the lock kumm-combat itself, reports a step that breaks and goes on. A broken step can be a silent remote, EXP-0763: play the rest again under a new run name. Cases C4, C6 to C13, C15, C16, C18, K1 in [TC_komp_combat](testcases/TC_komp_combat.md).
+- [ ] **After the rat:** `python -X utf8 testcases/tools/komp-combat/stealth_page.py D:/work/ai_sandbox/OblivionRemastered/releases/0.5.0/comparison/stealth .work/combat_src/runs/c6/rat.json` puts the measured marks on the page Nikolai asked for at 11:21. He has the page without them. Tell him the measured distances.
+- [ ] **Then the merge of combat:** a row in `tools/pack050/build.py` as soon as `feature/soul-wear` has brought the third argument `read`, dossiers 2745, 4498, 1921, bug 255, credits and guide.
+- [ ] **Difficulty, marks, camera:** first runs, commands in the section of 23 December below. The branches hold `0.5.0` and are pushed. The offline tests of combat and difficulty pass, those of the camera and the marks were not run after the merge.
+- KNOWLEDGE: shaders, the garbage collector and the end of a load, values of light and sight, all on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the stealth numbers in metres in `plans/NEW_combat_mods.md` of `feature/combat-mods` · EXP-0761 · the newest LTSharpe is 2.0.2 and the newest UORP 1.0.9, both are in the pack, looked up on 23 December 11:50.
+- Kept on disk: `.work/hang_0835` (14 MB) until bug 202 is closed, `.work/combat_src`, `.work/ft_combat_mods`, `ft_difficulty_scale`, `ft_camera_wheel`, `ft_ssr_marks`.
+
+From the section «the works and their state»:
+
+- **Combat, the seat is free since 23 December 11:56,** then difficulty, the marks and the camera. The open cases are steps of `testcases/tools/komp-combat/more.py`: `run.py go c6 .work/combat_src/run3 beast spells tools posture rat message again cost`, then `run.py control c6off .work/combat_src/run3 plain cost arrows_of_the_body`, then `run.py english c6en .work/combat_src/run3 message`. None has run yet. All four branches hold `0.5.0`, the offline tests of combat and difficulty pass. Page about stealth for Nikolai: `../OblivionRemastered/releases/0.5.0/comparison/stealth/index.html`.
+- **Combat** build 3: head shots 40 of 40, from hiding the head takes twice the body and the sneak bonus holds, a hidden spell x2.5 and x3, arrows stay in the head and every one reaches the pockets, [run c4](testcases/reports/2026-12-23_komp_combat_c4.md), 07:11 to 07:28. Open before the merge: C4, C6 to C13, the controls without the module, listed in the verdict of the report. Nobody holds the seat.
+
 ## 23 December 2026 · the handover of session 39679f, moved by session cf1bf3 at its closing
 
 Launcher 0.5.2 of point 1 is released since 12:21, point 3 is sent as issue 125, point 4 is seen in the game since 12:47.

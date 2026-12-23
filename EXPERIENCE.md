@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0772 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #stealth #verdict
+class: pass-without-the-condition
+mechanized: `testcases/tools/komp-combat/more.py`, the step `rat` says NOT REACHED while the observer never had the hero in view
+**Context:** run c7b, a rat had to notice the hero from different distances.
+**Tried / did:** the verdict compared the distances, «crouched is noticed later than running», «heavy boots not later than light».
+**Result:** ❌ two PASS lines with 0 against 0: grass and a slope hid the hero, the rat saw him in 2 of 411 lines. ✅ the count «0 in view» beside each way showed it.
+**Lesson:** a verdict first asks whether the condition of the case was there at all, then compares. A comparison that holds for zeros proves nothing. The same day a line in a log was called «on the screen» before anybody had seen the screen.
+**Repro:** `run.py newer <run> .work/combat_src/run4 rat` at the lake.
+**Trigger:** equal numbers, zeros, a PASS that comes too easily, the word «shown» with a log behind it.
+
 ### EXP-0771 · 2026-12-23 · ❌→✅ · #oblivion #testing #audio #recording #evidence
 class: check-that-cannot-pass
 mechanized: `.work/komp043/film2.py` compared piece by piece, the search for a whole sound stays in `voices.py:likeness` for lines, which are recorded whole

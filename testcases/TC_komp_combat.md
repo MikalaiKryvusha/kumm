@@ -53,26 +53,26 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 | C1 | Mirror: every detection call of the run → zero differences from the game with the game's numbers | comparison | pass, 27 039 calls, 0 different, [run c1](reports/2026-12-22_komp_combat_c1.md) |
 | C2 | Body and head from hiding → 1 : 2, the message names the game's multiplier | pair | pass, 11.969 and 23.945, sneak x3 in both, [run c4](reports/2026-12-23_komp_combat_c4.md) |
 | C3 | Shot from hiding, sword in the hand before the impact → the bow's multiplier stays | state | pass, x3 stays, [run c4](reports/2026-12-23_komp_combat_c4.md) |
-| C4 | Head of a creature → twice; a miss and an NPC's arrow in the hero → nothing changes | partition | the head passes, 8 of 8 on a bear, and a miss changes nothing. The body of a creature and an archer's arrow are open, [run c6](reports/2026-12-23_komp_combat_c6.md) |
+| C4 | Head of a creature → twice; a miss and an NPC's arrow in the hero → nothing changes | partition | pass, head 9 of 9 exactly twice, the back, the hip and the pelvis of a bear that may not turn x1, a miss and an archer's arrows change nothing, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
 | C5 | Fire on target, seen and hidden, Destruction and Sneak 100/50 → 1 : 2.5; 24/24 → 1 : 1; 120/120 → 1 : 3 | boundary | pass at 100/50 and 120/120, below 25 not reached: the strong spell trains the hero in flight, [run c4](reports/2026-12-23_komp_combat_c4.md) |
 | C6 | Fire by touch, a spell over time, a spell with two damage effects → each effect grows by the same factor | partition | pass, x2.5 on every effect, [run c6](reports/2026-12-23_komp_combat_c6.md) |
-| C7 | Area spell on one target that sees the hero and one that does not → only the second grows, one message | decision table | not reached, [run c6](reports/2026-12-23_komp_combat_c6.md) |
-| C8 | Staff grows. Enchanted sword, healing spell, reflected spell do not | partition | [NOT-TESTED] |
-| C9 | Standing, walking, running, sneaking or not, at one distance → the level follows the table of the plan | state | [NOT-TESTED] |
-| C18 | A rat far away, the hero crouches and comes nearer until it notices him. The same on foot, running, in heavy boots, by night → the distance of the notice in units for each way, crouched and light the nearest | use case | [NOT-TESTED] |
-| C10 | Heavy boots and bare feet, light and dark, behind a wall → the level moves the way the page of Better Sneak says | pair | [NOT-TESTED] |
-| C11 | Save, load, death, second load → C0 and C1 hold | state | [NOT-TESTED] |
-| C12 | English and Russian text of the hidden spell's message | localisation | [NOT-TESTED] |
+| C7 | Area spell on one target that sees the hero and one that does not → only the second grows, one message | decision table | not reached, twice only one of two neighbours was counted, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C8 | Staff grows. Enchanted sword, healing spell, reflected spell do not | partition | pass for staff, enchanted sword and healing, the reflected spell is open, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C9 | Standing, walking, running, sneaking or not, at one distance → the level follows the table of the plan | state | pass by 4428 detection lines, Sneak 0 to 247, 0 differ. The step itself stood in a fight, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C18 | A rat far away, the hero crouches and comes nearer until it notices him. The same on foot, running, in heavy boots, by night → the distance of the notice in units for each way, crouched and light the nearest | use case | not reached, the rat had him in view in 2 of 411 lines, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C10 | Heavy boots and bare feet, light and dark, behind a wall → the level moves the way the page of Better Sneak says | pair | not reached, the rat never saw the hero, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C11 | Save, load, death, second load → C0 and C1 hold | state | pass, both loads 1 : 2, mirror 0 wrong, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C12 | English and Russian text of the hidden spell's message | localisation | open, the Russian line is in the log and was not seen on the screen, English not run, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
 | C14 | Arrows in the head stay visible in it, on a living and on a dead target, with and without a helmet → like the body | pair | pass under a hood, one arrow in a living head, six in a dead one, [run c4](reports/2026-12-23_komp_combat_c4.md). A steel helmet is open |
 | C16 neighbour | An arrow in the body → stays, disappears and gets into the inventory as with the module off | pair | [NOT-TESTED] |
 | C15 | Search the body of the target after 20 head hits and 20 body hits → the arrows are there by the game's own share, the same with the module off | pair | pass with the module, 6 of 6 and 11 of 11 arrows in the pockets, [run c4](reports/2026-12-23_komp_combat_c4.md). The control without the module is open |
 | C17 | Twenty heads in a row at 100, 250 and 600 units → every arrow counted once, every head doubled once, whichever side of the game counts it first | series | pass twice, runs c3 and c4, 20 heads of 20 arrows, 10 and 4 of them counted by the TES side first, [run c4](reports/2026-12-23_komp_combat_c4.md) |
-| C13 | Cost of the handlers over 10 minutes of play, frame time A-B-A on one path | measurement | [NOT-TESTED] |
-| C19 | The rat of C18, the hero crouched and walking with Sneak 50, 100, 150 and 200 → each time he is noticed from nearer | series | [NOT-TESTED] |
-| C20 | A shot from hiding with Sneak 5, 50, 100 and 200 → ×2.07, ×2.58, ×3, ×3.58, taken by the game too | boundary | [NOT-TESTED] |
-| C21 | A sword, a dagger and a two-handed sword from behind at Sneak 50 → ×2.58, ×6.75, ×1 | partition | [NOT-TESTED] |
+| C13 | Cost of the handlers over 10 minutes of play, frame time A-B-A on one path | measurement | handlers pass, about 0.01 ms a frame, worst call 0.66 ms. Frame time A-B-A is open, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C19 | The rat of C18, the hero crouched and walking with Sneak 50, 100, 150 and 200 → each time he is noticed from nearer | series | not reached, same reason, the level itself follows the formula at 100, 150, 198 and 247, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C20 | A shot from hiding with Sneak 5, 50, 100 and 200 → ×2.07, ×2.58, ×3, ×3.58, taken by the game too | boundary | pass, Sneak 96, 43, 40, 137: x2.97, x2.52, x2.49, x3.24, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
+| C21 | A sword, a dagger and a two-handed sword from behind at Sneak 50 → ×2.58, ×6.75, ×1 | partition | pass for the sword x2.88 and the dagger x6.17, the two-handed sword is open, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
 | C22 | Combat alone, Stealth alone, neither → each does its own work, the rest stays the game's | decision table | [NOT-TESTED] |
-| C23 | The line on the screen: a fraction reads «2,58» in Russian and «2.58» in English, a whole number comes from the game, never two lines for one hit | localisation | [NOT-TESTED] |
+| C23 | The line on the screen: a fraction reads «2,58» in Russian and «2.58» in English, a whole number comes from the game, never two lines for one hit | localisation | open, see C12, [run c7](reports/2026-12-23_komp_stealth_c7.md) |
 
 Neighbours: poisoned arrow, enchanted bow, wear of the bow, Marksman paralysis of the Expert, Kill Slow Motion on a headshot, experience for Marksman and Destruction.
 

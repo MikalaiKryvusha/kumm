@@ -186,6 +186,8 @@ class More(Combat):
         self.console("fw 00038EEE")  # the clear sky of Oblivion.esm
         self.skill("chameleon", 0)
         self.skill("sneak", 96)
+        self.console(f"player.equipitem {BOW}")  # run c7b filmed him with the claymore of the step before
+        time.sleep(2)
         self.crouch("off")
         self.place()
         self.step(300)
@@ -554,6 +556,10 @@ class More(Combat):
                 self.console(f"player.unequipitem {BOOTS}")
         (self.run / "rat.json").write_text(json.dumps(marks))
         near_, far = notice["crouched, walking"][0], notice["running"][0]
+        if not all(v[0] for v in notice.values()):
+            print("NOT REACHED C10 C18 C19: on some way the rat never had him in view", notice, "lines off the formula", wrong[:4], flush=True)
+            self.skill("sneak", 50)
+            return
         self.verdict("C18 crouched is noticed later than running", near_ < far and not wrong, notice, "seen above", least, "wrong", wrong[:4])
         heavy, night = notice["crouched, walking, heavy boots"][0], notice["crouched, walking, night"][0]
         self.verdict("C10 heavy boots earlier, night later", heavy >= near_ >= night, "heavy", heavy, "light", near_, "night", night)
