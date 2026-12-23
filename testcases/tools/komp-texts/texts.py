@@ -4,6 +4,7 @@
   texts.py <run folder> whistle         T4: the spell by its name in the Magic menu, cast without a horse, the message
   texts.py <run folder> delete <x> <y>  T5: Left Shift and left click at a point of a 1600 wide still of the Magic menu
   texts.py <run folder> look <base>     T6: a thing placed before the hero, the name under the crosshair
+  texts.py <run folder> use <base> [words]  T8: a shrine or a bag placed before the hero and used, what the game says
   texts.py <run folder> travel <cell>   T6: coc, the name of the place on the screen and in the save
   texts.py <run folder> screen [words]  every text on the screen now, a still beside it
 
@@ -30,6 +31,27 @@ ROWS = r"""
  return table.concat(out,"\n")
 """
 
+# Every created thing carries its reference in a component, people and creatures too.
+REFS = r"""
+ local out={}
+ for _,o in ipairs(FindAllOf("VTESObjectRefComponent") or {}) do
+  if valid(o) and o.FormIDInstance>=0xff000000 then out[#out+1]=("%08x"):format(o.FormIDInstance) end end
+ return table.concat(out," ")
+"""
+FACE = r"""
+ local pc=controller() local h=pc:K2_GetPawn()
+ for _,o in ipairs(FindAllOf("VTESObjectRefComponent") or {}) do
+  if valid(o) and ("%08x"):format(o.FormIDInstance)==arg then
+   local owner=o:GetOwner() local at,size={},{} owner:GetActorBounds(true,at,size,false)
+   local t=owner:K2_GetActorLocation() if at.Origin then t=at.Origin end
+   local c=pc.PlayerCameraManager:GetCameraLocation() local x,y,z=t.X-c.X,t.Y-c.Y,t.Z-c.Z
+   pc:SetControlRotation({Pitch=math.deg(math.atan(z,math.sqrt(x*x+y*y))),Yaw=math.deg(math.atan(y,x)),Roll=0})
+   return owner:GetFullName():match("[^.]+$")..(" at %.0f"):format(math.sqrt(x*x+y*y+z*z))
+  end
+ end
+ return "gone"
+"""
+
 
 class Texts(Combat):
     def screen(self, label, words=""):
@@ -51,6 +73,40 @@ class Texts(Combat):
     def close(self):
         self.key(0x1B)
         time.sleep(1)
+
+    def play(self):
+        """Back to the running world from whatever menu is open. One Esc too many opens the pause menu, so look before each one."""
+        for _ in range(4):
+            if self.ask('return FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing()') == "false":
+                return self.ready()
+            self.close()
+        raise RuntimeError("a menu stays open")
+
+    def put(self, base, distance=120):
+        """Place a thing before the hero, look at it, return its reference number."""
+        before = set(self.ask(REFS).split())
+        self.console(f"player.placeatme {base} 1 {distance} 0")
+        fresh = set()
+        for _ in range(10):
+            time.sleep(.5)
+            fresh = set(self.ask(REFS).split()) - before
+            if fresh:
+                break
+        assert len(fresh) == 1, f"new things: {fresh}"
+        ref = fresh.pop()
+        time.sleep(1)
+        self.say(base, ref, self.ask(FACE, ref))
+        time.sleep(1)
+        return ref
+
+    def use(self, base, words="", waits=3):
+        """T8: place it, press the player's own Activate, read what the game says."""
+        self.put(base)
+        self.say("under the crosshair", self.screen("use_" + base))
+        self.press("Actions/IA_Game_Actions_Activate", 3)
+        for second in range(int(waits)):
+            time.sleep(1)
+            self.say("after", second + 1, self.screen(f"use_{base}_{second}", words))
 
     def names(self):
         for form in THINGS:
@@ -90,9 +146,8 @@ class Texts(Combat):
         self.say("question", self.screen("T5_question", "удал;delete;LOC_;да;нет"))
 
     def look_at(self, base):
-        self.console(f"player.placeatme {base} 1 120 0")
-        time.sleep(3)
-        self.say(base, self.screen("T6_" + base)[-25:])
+        self.put(base)
+        self.say(base, self.screen("T6_" + base))
 
     def travel(self, cell):
         self.console("coc " + cell)
@@ -101,7 +156,7 @@ class Texts(Combat):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[2] not in ("names", "whistle", "delete", "look", "travel", "screen"):
+    if len(sys.argv) < 3 or sys.argv[2] not in ("names", "whistle", "delete", "look", "use", "travel", "screen", "play"):
         raise SystemExit(__doc__)
     game = Texts(sys.argv[1])
     action, *rest = sys.argv[2:]

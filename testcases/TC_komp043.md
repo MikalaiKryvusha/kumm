@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 02:30 +03:00
 > **Parent:** [epic 175](../../OblivionRemastered/plans/175_EPIC_komp043.md) · [bug 273](../bugs/273_komp_ru_alt_voice.md) · [bug 274](../bugs/274_komp_voice_demo_crashes.md) · [bug 275](../bugs/275_komp_lost_texts.md)
-> **Status:** written before the first candidate. Nothing has run in the game
+> **Status:** T1 to T9 have run on the first pack ca4293952ad1, T10, T11, V and P are open
 > **Outbound:** [report of the voice build](reports/2026-12-23_komp_voices_whole.md) · composer `tools/pack043/build.py`, branch `0.4.3-build` of the private pack
 
 **Basis.** [OWNER] 22 December 2026 23:41 Minsk · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать». The expected texts and lengths come from the files, each named in its row.
@@ -19,15 +19,15 @@
 
 | # | Kind | Case | Expected | Status |
 |---|---|---|---|---|
-| T1 | smoke | Update 0.4.2 to the candidate through the launcher, Play, load a named test save | The game loads, «0.4.3» in the main menu, settings and save as before | not run |
-| T2 | smoke | Class editor, Block next to an untouched skill | Description and four ranks in Russian with the highlights of the remaster. The same for Light Armor, Heavy Armor and Sneak | not run |
-| T3 | | The steel cutlass 000055AB in the inventory | «Хорошая стальная сабля» | not run |
-| T4 | | Magic: the whistle spell, cast without a horse | «Свисток для лошади», then «У вас нет лошади, которую можно вызвать.» Written straight into the string table, so this row proves that way for all 18 strings | not run |
-| T5 | | Magic: Left Shift and left click on a spell | «Удалить это заклинание?» | not run |
-| T6 | | Enter Bawn, cell 0009DE73. A gold vein 0011939F, a varla stone of the mod, a cloak 00005FD8 of RobesUnlocker | Russian names | not run |
-| T7 | | A camp of LittleLocations on the map | «Лагерь». Rests on the lookup by words, concluded from the data only | not run |
-| T8 | | A shrine with too little fame. The stuffed bag searched to its end | Russian messages, the bag names its find and not the next line | not run |
-| T9 | | The guard 0018D1F4 and M'aiq, the talk begun by the hero | Russian speech, the recording fits its sound file best | not run |
+| T1 | smoke | Update 0.4.2 to the candidate through the launcher, Play, load a named test save | The game loads, «0.4.3» in the main menu, settings and save as before | pass 23 December 03:05, installed by the launcher's code without its window, [run](reports/2026-12-23_komp043_game.md) |
+| T2 | smoke | Class editor, Block next to an untouched skill | Description and four ranks in Russian with the highlights of the remaster. The same for Light Armor, Heavy Armor and Sneak | pass 03:21, read in the character menu, not in the class editor, Blade beside it, [run](reports/2026-12-23_komp043_game.md) |
+| T3 | | The steel cutlass 000055AB in the inventory | «Хорошая стальная сабля» | pass 03:07, [run](reports/2026-12-23_komp043_game.md) |
+| T4 | | Magic: the whistle spell, cast without a horse | «Свисток для лошади», then «У вас нет лошади, которую можно вызвать.» Written straight into the string table, so this row proves that way for all 18 strings | pass 03:08, [run](reports/2026-12-23_komp043_game.md) |
+| T5 | | Magic: Left Shift and left click on a spell | «Удалить это заклинание?» | pass 03:08, [run](reports/2026-12-23_komp043_game.md) |
+| T6 | | Enter Bawn, cell 0009DE73. A gold vein 0011939F, a varla stone of the mod, a cloak 00005FD8 of RobesUnlocker | Russian names | pass 03:07 to 03:17 for «Баун Латта», «Золотая жила», «Плащ отвода чар». The stone of the mod was not seen, [run](reports/2026-12-23_komp043_game.md) |
+| T7 | | A camp of LittleLocations on the map | «Лагерь». Rests on the lookup by words, concluded from the data only | blocked: the game shows none of the four markers, in no language, [run](reports/2026-12-23_komp043_game.md) |
+| T8 | | A shrine with too little fame. The stuffed bag searched to its end | Russian messages, the bag names its find and not the next line | pass 03:19 and 03:20, [run](reports/2026-12-23_komp043_game.md) |
+| T9 | | The guard 0018D1F4 and M'aiq, the talk begun by the hero | Russian speech, the recording fits its sound file best | pass 03:22 and 03:23, by the recordings, [run](reports/2026-12-23_komp043_game.md) |
 | T10 | boundary | English Full with `--english`: the journal of TG05 at stage 15, the whistle | English text, no key and no empty line | not run |
 | T11 | control | The same places of T2 to T6 on 0.4.2 | The English or missing text is there, so the rows can fail | seen in the files, not in the game |
 
