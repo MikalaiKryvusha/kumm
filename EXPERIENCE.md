@@ -98,6 +98,12 @@
 
 ## Entries
 
+### EXP-0807 · 2026-12-24 · ❌→✅ · #oblivion #performance #review #claims
+**Context:** the review of pack 0.4.5. Mod 5886 cost 0.2 ms a frame and up to 17 ms at once, `QuestNames=0` was set and written down as the cure.
+**Tried / did:** followed the setting to every place that reads it. Only the last step reads it, the search for the quests runs for the two keys and went on.
+**Result:** ❌ the claim, ✅ found by reading before the release.
+**Lesson:** a setting that hides a thing does not stop its work. Before «switched off» is written as a saving, find who reads the setting and measure again with it off.   → link: testcases/reports/2026-12-24_komp045_review.md
+
 ### EXP-0806 · 2026-12-24 · ❌→✅ · #oblivion #performance #mods #review #claims #per-object-work-every-frame
 
 **Situation.** Mod 5886 cost 0.18 to 0.34 ms in every frame and up to 14 ms at once. We switched its name beside the compass off, `QuestNames=0`, and wrote in the settings file, in STATUS and in the README that this had been the cost. It had not been measured afterwards.
