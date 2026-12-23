@@ -1,7 +1,8 @@
 """The open cases of KrinikOblivionCombat: creatures, spells, staffs, stealth, a save, the cost. Steps of cases.py, played by run.py.
 
-  beast            C4   a bear: head to body by the arrow's own line, a miss, then an archer's arrow in the hero
-  spells           C6 C7   touch, over time, two damage effects, an area spell on one who sees the hero and one who does not
+  window           the stand's own case: a reward opens the window of its quest, the stand has to see and close it
+  beast            C4   a bear: the head from the front, the body from its flank, a miss, then an archer's arrow in the hero
+  spells           C6 C7   (C7 alone: area) touch, over time, two damage effects, an area spell on one who sees the hero and one who does not
   tools            C8   a staff, an enchanted sword, a healing spell, a reflected spell
   posture          C9   standing, walking, running, each crouched or not, every detection line against the table of the plan
   rat              C18  a rat far away, the hero comes nearer crouched, on foot, running, in heavy boots, by night
@@ -22,11 +23,15 @@ import time
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
 from komp_live import user  # noqa: E402
-from cases import FIND, FIRE, TARGET, VICTIM, BOW, SWORD, Combat, near, number  # noqa: E402
+from cases import ARROWS, FIND, FIRE, TARGET, VICTIM, BOW, SWORD, Combat, near, number  # noqa: E402
 
 BEAR, RAT = "00097A16", "00185412"
 TOUCH, LONG, TWO, AREA, HEAL = "000A97E6", "000359BA", "0004DC27", "000A97E8", "000A9822"
-STAFF, FLAMING, REFLECT, BOOTS = "000E944B", "0008E9FE", "0000CF4B", "0003E9B6"
+# StaffofFireDamage, 40 of fire at once. Nothing hangs on it: komp_item_ties.py, run.py asks it for every item of GIVEN before the game starts.
+STAFF, FLAMING, REFLECT, BOOTS = "00091325", "0008E9FE", "0000CF4B", "0003E9B6"
+REWARD = "000E944B"  # MG08RewardStaffFire15 ends the quest «Посох мага» in his save, for the step `window` alone
+ARCHER = "00027064"  # TestHawkeye: 200 health, a bow and arrows and nothing else (komp_people.py), no script, no crime to report
+GIVEN = (BOW, ARROWS, SWORD, FIRE, TOUCH, LONG, TWO, AREA, HEAL, STAFF, FLAMING, REFLECT, BOOTS)
 # On foot, on foot walking, crouched, crouched walking. Order: base, boots, boots x, reach, reach outside x, running x, skill x,
 # without sight x, fight, light x, sleep, attack.
 TABLE = ((-25, 14, 1.5, 2000, 2.5, 1.3, .5, .5, 75, 1.4, -10, 100), (-30, 14, 1.5, 2000, 2.5, 1.3, .5, .5, 75, 1.4, -10, 100),
@@ -39,6 +44,28 @@ TURN = FIND + """
  local a,b=h:K2_GetActorLocation(),best:K2_GetActorLocation()
  local yaw=math.deg(math.atan(a.Y-b.Y,a.X-b.X))
  best:K2_SetActorRotation({Pitch=0,Yaw=yaw,Roll=0},false) return "it faces the hero"
+"""
+# The first one beside the second, so that both stand inside the area of one spell. Answers with their distance.
+BESIDE = FIND + """
+ local other
+ for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(p) and valid(p.ActorValuesPairingComponent) then
+   local o=p.ActorValuesPairingComponent.ObjectRefComponent
+   if valid(o) and ("%08x"):format(o.FormIDInstance)==part then other=p end
+  end
+ end
+ if not best or not other then return "gone" end
+ local b,way=other:K2_GetActorLocation(),math.rad(other:K2_GetActorRotation().Yaw)
+ for _,turn in ipairs({90,-90,60,-60,120,-120}) do
+  for _,up in ipairs({10,60,130}) do
+   local a=way+math.rad(turn)
+   if best:K2_TeleportTo({X=b.X+math.cos(a)*120,Y=b.Y+math.sin(a)*120,Z=b.Z+up},best:K2_GetActorRotation()) then
+    local n=best:K2_GetActorLocation()
+    return ("apart %.0f"):format(math.sqrt((n.X-b.X)^2+(n.Y-b.Y)^2+(n.Z-b.Z)^2))
+   end
+  end
+ end
+ return "no free place beside it"
 """
 HEALTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(8))"
 
@@ -61,6 +88,33 @@ def wanted(flags, distance, light, boots, sight, chameleon, sneak, against):
 
 
 class More(Combat):
+    def look(self):
+        """Posture and distance. A window that stops the world is closed first: with it open no answer below means anything (EXP-0769)."""
+        answer = super().look()
+        if "frozen=true" in answer:
+            self.world()
+            answer = super().look()
+        return answer
+
+    def frozen(self):
+        return self.ask("return FindFirstOf('VFreezeInMenuSubsystem'):IsFreezing()") == "true"
+
+    def world(self):
+        """The world has to run. The window of a finished quest has one button in the middle, the one of a new quest «Continue» on the right,
+        lower when the text is longer. Each window is kept as a picture, the report has to name what opened it."""
+        if not self.frozen():
+            return
+        self.windows = getattr(self, "windows", 0) + 1
+        self.still(f"window_{int(time.time())}", 1200)
+        for x, y in ((1920, 1397), (2541, 1428), (2541, 1586), (2541, 1507), (1920, 1500), (1920, 1300)):
+            self.click(x, y)
+            time.sleep(1.5)
+            if not self.frozen():
+                print("WINDOW closed at", x, y, "the world runs again", flush=True)
+                return
+        self.still(f"window_stays_{int(time.time())}", 1200)
+        raise AssertionError("a window stops the world and does not close")
+
     def film(self, label):
         """Until communicate(b"q"): the length of a way is not known before. terminate() leaves a file of 36 bytes, EXP-0763."""
         self.focus()
@@ -81,6 +135,17 @@ class More(Combat):
         """Lines outside a fight whose level is not the table's. The distance is written without its fraction, one point is that."""
         return [r for r in rows if not r[0] & 0xF0 and abs(wanted(*r[:8]) - r[9]) > 1]
 
+    def window(self):
+        """The window that broke run c6, opened on purpose: seen, closed, and the hero moves again."""
+        self.console(f"player.additem {REWARD} 1")
+        time.sleep(4)
+        opened = self.frozen()
+        self.world()
+        self.console(f"player.equipitem {BOW}")
+        self.crouch("on")
+        self.crouch("off")
+        self.verdict("STAND the window of a quest is seen and closed", opened and not self.frozen(), "opened", opened, "windows", getattr(self, "windows", 0))
+
     # ------------------------------------------------------------------ C4
 
     def beast(self):
@@ -88,8 +153,10 @@ class More(Combat):
         self.crouch("off")
         self.place(BEAR)
         doubled, plain, wrong = [], [], []
-        for aim in ("head9", "body", "head16", "body", "head4", "head24", "body", "head12"):
-            self.step(230)
+        # From the front every arrow at the spine goes into the head that hangs before it (run c6), so the body is shot from the flank.
+        for aim, side in (("head9", "front"), ("body", "left"), ("head16", "front"), ("body", "right"), ("body", "behind"), ("head4", "front"),
+                          ("body", "left"), ("head12", "front"), ("body", "right")):
+            self.step(230, side)
             self.shot(aim)
             text = "\n".join(self.last)
             bones = re.findall(r"arrow into «([^»]*)»", text)
@@ -98,7 +165,7 @@ class More(Combat):
                 (doubled if head else plain).append(round(ratio, 3))
                 if not near(ratio, 2 if head else 1):
                     wrong.append((aim, bones, ratio))
-            print("bear", aim, bones, flush=True)
+            print("bear", aim, side, bones, flush=True)
             if len(doubled) >= 2 and len(plain) >= 2:
                 break
         self.verdict("C4 a creature", len(doubled) >= 2 and len(plain) >= 2 and not wrong, "head", doubled, "elsewhere", plain, wrong)
@@ -109,18 +176,20 @@ class More(Combat):
         self.archer()
 
     def archer(self):
-        """An arrow of somebody else in the hero. The fight AI is off since ready_up, so it is switched on for this case."""
+        """An arrow of somebody else in the hero. The fight AI is off since ready_up, so it is switched on for this case. The guard of run c6
+        owned a sword too and was held in his place, he never shot. This one has a bow alone, walks freely and is shot at first."""
         self.clear()
-        self.console("tcai")
-        self.place("00045946")  # SEGoldenSaintGuardWilderness1 of the game carries a bow
+        self.place(ARCHER, hold=False)
         ref = self.state["target"]
         self.step(700)
+        self.shot("body")
+        self.console("tcai")
         before = int(self.ask(HEALTH))
         self.log("^$")
         self.console(f"prid {ref}")
         self.console("startcombat player")
         arrows = []
-        for _ in range(14):
+        for _ in range(25):
             time.sleep(2)
             arrows += [s for s in self.log("^$") if re.search(r"SEND|TOUCH|headshot|arrow into|sneak shot", s)]
             if sum("TOUCH" in s or "SEND" in s for s in arrows) >= 3:
@@ -163,10 +232,12 @@ class More(Combat):
 
     def area(self):
         """C7. One stands with his back to the hero, one between them faces him. The hero is dimmed until only that one sees him."""
+        self.console("player.addspell " + AREA)
         self.hidden_target(520)
         blind = self.state["target"]
         self.place()
         sees = self.state["target"]
+        apart = self.ask(BESIDE, f"{sees} {blind}")
         self.console("set gamehour to 12")
         states = {}
         for dim in (80, 60, 40, 20, 0):
@@ -187,10 +258,10 @@ class More(Combat):
         rows = [(e[5], e[6]) for e in self.effects() if e[0] == "FIDG"]
         both = {s[1] for s in said} == {"0", "1"}
         if not both:
-            print("NOT REACHED C7: both targets have the same view of the hero", said, states, rows, flush=True)
+            print("NOT REACHED C7: the spell did not reach both", apart, said, states, rows, flush=True)
             return
         ok = all((float(x) > 1) == (seen == "0") for _, seen, x in said) and not lines
-        self.verdict("C7 an area spell", ok, said, rows)
+        self.verdict("C7 an area spell", ok, apart, said, rows)
 
     # ------------------------------------------------------------------ C8
 

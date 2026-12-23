@@ -98,7 +98,8 @@ PRESS = r"""
  frame() return "pressing "..frames
 """
 LOOK = FIND + r"""
- local out=("crouched=%s walking=%s"):format(tostring(h.bIsCrouched),tostring(pc:IsWalking()))
+ local out=("frozen=%s crouched=%s walking=%s"):format(tostring(FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing()),
+  tostring(h.bIsCrouched),tostring(pc:IsWalking()))
  if best then
   local a,b=h:K2_GetActorLocation(),best:K2_GetActorLocation()
   out=out..(" distance=%.0f health=%d dead=%s"):format(math.sqrt((a.X-b.X)^2+(a.Y-b.Y)^2+(a.Z-b.Z)^2),
@@ -106,16 +107,16 @@ LOOK = FIND + r"""
  end
  return out
 """
-# In front of the target or behind its back, part is the distance. The engine refuses a place inside a slope and leaves the hero where he
+# In front of the target, behind its back or at its left or right flank, part is the distance. The engine refuses a place inside a slope and leaves the hero where he
 # is (run c5 of 23 December), so higher places and then other directions are tried. He falls the rest of the way.
 STEP = FIND + r"""
  if not best then return "gone" end
  local d,b=tonumber(part),best:K2_GetActorLocation()
- local yaw=math.rad(best:K2_GetActorRotation().Yaw) local side=action=="behind" and -1 or 1
+ local yaw=math.rad(best:K2_GetActorRotation().Yaw+(({behind=180,left=-90,right=90})[action] or 0))
  for _,turn in ipairs({0,25,-25,50,-50}) do
   local a=yaw+math.rad(turn)
   for _,up in ipairs({30,130,260,420}) do
-   if h:K2_TeleportTo({X=b.X+math.cos(a)*d*side,Y=b.Y+math.sin(a)*d*side,Z=b.Z+up},h:K2_GetActorRotation()) then
+   if h:K2_TeleportTo({X=b.X+math.cos(a)*d,Y=b.Y+math.sin(a)*d,Z=b.Z+up},h:K2_GetActorRotation()) then
     return ("%s at %s, %d degrees aside, %d up"):format(action,part,turn,up)
    end
   end
@@ -214,7 +215,7 @@ class Combat(Live):
         time.sleep(2)
         self.say(scene.send("gear")[:300])
 
-    def place(self, base=TARGET, distance=300):
+    def place(self, base=TARGET, distance=300, hold=True):
         before, fresh = set(self.ask(NEW).split()), set()
         self.console(f"player.placeatme {base} 1 {distance} 0")
         for _ in range(12):
@@ -225,7 +226,8 @@ class Combat(Live):
         assert len(fresh) == 1, f"new actors: {fresh}"
         self.keep(target=fresh.pop())
         time.sleep(2)
-        self.ask(HOLD, self.state["target"])
+        if hold:
+            self.ask(HOLD, self.state["target"])
         self.look()
 
     def level(self):

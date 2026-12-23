@@ -2,7 +2,8 @@
 
 go: lock kumm-combat, module and probe in, the game through Play, `first`, `twenty` heads and `loot` of cases.py, quit, DLLs out, lock back.
     With steps only these run after `ready_up`, for example `hidden_pair` for case C2 alone. Steps of more.py count too.
-    A step that breaks is reported and the next one goes on, the last line names all that broke.
+    A step that breaks is reported and the next one goes on, the last line names all that broke. Before each step the world has to run:
+    a window of a quest is closed and kept as a picture. Before the game starts no item of the steps may hang on a quest (EXP-0769).
 control: the same way with the probe alone, thirty arrows: the game's own numbers and how often its TES side counts first. Steps as with go.
 english: like go, in English: the settings of the owner with another language, for this run only.
 stop: the end by hand after a failed case. [NOT-TESTED]
@@ -53,8 +54,9 @@ def chosen(steps):
         for step in steps:
             session.say("STEP", step)
             try:
+                game.world()
                 getattr(game, step)()
-            except Exception as e:  # a stand that slips in one case must not cost the others, but a dead game ends all
+            except (Exception, SystemExit) as e:  # a stand that slips in one case must not cost the others, but a dead game ends all
                 broken.append(step)
                 print("BROKEN", step, type(e).__name__, str(e)[:300], flush=True)
                 if not session.running():
@@ -79,10 +81,13 @@ def english(folder):
 
 
 def go(run, dlls, *steps, module=True, lang="ru"):
+    from komp_item_ties import tied
+    from more import GIVEN, More
+    if found := tied(GIVEN):
+        raise SystemExit(f"an item of the steps hangs on a quest or a script: {found}")
     with session.with_lock(WHO, "headshots, hidden spells, stealth: one run", 25 + 3 * len(steps)):
         stand("install" if module else "control", dlls)
         session.start(RUNS / run, WHO, english(RUNS.parent / "english") if lang == "en" else STAND, lang)
-        from more import More
         (chosen(steps) if steps else series if module else alone)(More(RUNS / run))
         finish(run, dlls)
     session.say("DONE")

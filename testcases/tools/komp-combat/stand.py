@@ -1,14 +1,16 @@
-"""Put KrinikOblivionCombat and its probe into the installed game for one run, and take them out again.
+"""Put KrinikOblivionCombat and its probe into the installed game for one run, and give the game back as it was.
 
 stand.py build <SDK include folder> <module source folder> <out> [build number]     compiles both DLLs
-stand.py install <out>        copies them into MSPR/mods, refuses when anything of that name is there
-stand.py control <out>        the same without the module: the probe alone watches the game's own arrows
-stand.py remove <out>         removes exactly the files it installed, checks their hashes first
+stand.py install <out>        the probe, and the module when the installed pack has none. The pack's own module stays when it is the same file
+stand.py control <out>        the probe alone watches the game's own arrows: the pack's module waits in <out>/aside until `remove`
+stand.py remove <out>         takes out what `install` or `control` put in and brings the pack's module back, every hash checked
 stand.py off | on             control without a restart: the game's own numbers, or the module's
-The game has to be closed for install and remove. Nothing is registered in the receipt, so a forgotten file is a foreign file.
+The game has to be closed for install, control and remove. <out>/installed.json tells what this stand did, so a run that broke off is
+cleaned by the same `remove`. Nothing is registered in the receipt of the pack.
 """
 import datetime as dt
 import hashlib
+import json
 from pathlib import Path
 import runpy
 import shutil
@@ -19,9 +21,9 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 WIN = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64")
 MODS = WIN / "MSPR/mods"
-SWITCH = MODS / "CombatProbe_off"
 # The probe has to load first: Mainspring loads by name.
-NAMES = ("CombatProbe.dll", "KrinikOblivionCombat.dll")
+PROBE, MODULE = "CombatProbe.dll", "KrinikOblivionCombat.dll"
+SWITCH = "CombatProbe_off"
 
 
 def closed():
@@ -33,6 +35,14 @@ def closed():
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def copied(source, target):
+    """A copy that is proven before anybody deletes the original."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+    if digest(source) != digest(target):
+        raise SystemExit(f"the copy differs: {target}")
 
 
 def build(sdk, source, out, number=1):
@@ -55,32 +65,63 @@ def build(sdk, source, out, number=1):
     print("probe", digest(out / "CombatProbe.dll")[:12])
 
 
+def install(out, mods, module=True):
+    note, aside = out / "installed.json", out / "aside" / MODULE
+    if note.exists() or aside.exists():
+        raise SystemExit(f"an earlier run is not cleaned up, use remove: {note}")
+    if (mods / PROBE).exists() or (mods / SWITCH).exists():
+        raise SystemExit("already there: the probe or its switch")
+    packs = digest(mods / MODULE) if (mods / MODULE).exists() else None
+    if module and packs and packs != digest(out / MODULE):
+        raise SystemExit(f"the pack holds another module: {packs[:12]}, the stand has {digest(out / MODULE)[:12]}")
+    put = [PROBE] + ([MODULE] if module and not packs else [])
+    away = packs if packs and not module else None
+    # The note comes first: whatever breaks after it is found and undone by remove.
+    note.write_text(json.dumps({"mods": mods.as_posix(), "put": {n: digest(out / n) for n in put}, "aside": away}, indent=1))
+    if away:
+        copied(mods / MODULE, aside)
+        (mods / MODULE).unlink()
+    for n in put:
+        copied(out / n, mods / n)
+    print("installed", *put, "· the pack's module", "waits aside" if away else "stays" if packs else "is not there")
+
+
+def remove(out, mods):
+    note, aside = out / "installed.json", out / "aside" / MODULE
+    if not note.exists():
+        raise SystemExit(f"nothing of this stand is installed: no {note}")
+    done = json.loads(note.read_text())
+    if Path(done["mods"]) != mods:
+        raise SystemExit(f"installed into another folder: {done['mods']}")
+    foreign = [n for n, h in done["put"].items() if (mods / n).exists() and digest(mods / n) != h]
+    if foreign:
+        raise SystemExit(f"not my files: {foreign}")
+    for n in done["put"]:
+        (mods / n).unlink(missing_ok=True)
+    if done["aside"]:
+        if not (mods / MODULE).exists():
+            copied(aside, mods / MODULE)
+        if digest(mods / MODULE) != done["aside"]:
+            raise SystemExit(f"the pack's module is not the one that was there: {done['aside'][:12]}")
+        aside.unlink(missing_ok=True)
+    (mods / SWITCH).unlink(missing_ok=True)
+    note.unlink()
+    print("removed", *done["put"], "· the pack's module", "is back, " + done["aside"][:12] if done["aside"] else "was not touched")
+
+
 def main(argv):
     if len(argv) in (5, 6) and argv[1] == "build":
         build(*map(Path, argv[2:5]), *map(int, argv[5:]))
     elif len(argv) == 3 and argv[1] in ("install", "control"):
         closed()
-        names = NAMES if argv[1] == "install" else NAMES[:1]
-        taken = [n for n in NAMES if (MODS / n).exists()]
-        if taken or SWITCH.exists():
-            raise SystemExit(f"already there: {taken or SWITCH.name}")
-        for n in names:
-            shutil.copy(Path(argv[2]) / n, MODS / n)
-        print("installed", *names)
+        install(Path(argv[2]), MODS, argv[1] == "install")
     elif len(argv) == 3 and argv[1] == "remove":
         closed()
-        present = [n for n in NAMES if (MODS / n).exists()]
-        foreign = [n for n in present if digest(MODS / n) != digest(Path(argv[2]) / n)]
-        if foreign:
-            raise SystemExit(f"not my files: {foreign}")
-        for n in present:
-            (MODS / n).unlink()
-        SWITCH.unlink(missing_ok=True)
-        print("removed", *present)
+        remove(Path(argv[2]), MODS)
     elif argv[1:] == ["off"]:
-        SWITCH.write_bytes(b"")
+        (MODS / SWITCH).write_bytes(b"")
     elif argv[1:] == ["on"]:
-        SWITCH.unlink(missing_ok=True)
+        (MODS / SWITCH).unlink(missing_ok=True)
     else:
         raise SystemExit(__doc__)
 
