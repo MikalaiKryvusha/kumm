@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0781 · 2026-12-23 · ❌→✅ · #launcher #winforms #testing #painting
+
+**Context:** snow in the window of the launcher, drawn past WM_PAINT. All checks of the picture in memory were green.
+**Tried / did:** the stand read the pixels that really stood in the window and held them against the picture, after steps and after a WM_PAINT.
+**Result:** ❌ after a WM_PAINT 23,171 pixels were wrong, every flake was gone for a frame. Windows sends WM_ERASEBKGND into the middle of WM_PAINT, and a mark set by «is this message WM_PAINT» was wiped by the nested one. ✅ Only WM_PAINT itself touches the mark.
+**Also:** a small copy to the window costs the same 13 µs as a large one, so many small rectangles lose against the whole window from about 130 on. Measure in turns on one window.
+**Trigger:** a mark that lives for the time of a window message: ask which messages arrive inside it. Drawing: compare the surface of the window, not only the buffer.
+**Repro:** `python -B -X utf8 testcases/tools/komp054_snow.py cost`.
+
 ### EXP-0780 · 2026-12-23 · ❌→✅ · #oblivion #units #charts #review #release
 class: number-shown-in-the-wrong-unit
 mechanized: none yet, the check is one distance of the game's log against one label of the chart before a chart is shown
