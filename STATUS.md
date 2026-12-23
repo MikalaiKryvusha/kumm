@@ -25,6 +25,14 @@
 
 **Waiting for Nikolai:** horses in the generator, the advice is to leave them out · size and colour of the clock, it goes into 0.4.5. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
 
+<!-- updates -->
+**From the seat updates, session 259c0fee, 23 December 23:45.** His request of 22:48 is written: a release holds only its news, the list names for every file the earlier release where it lies. Launcher 0.5.5 and `pack/pieces.py`, `feature/updates`, private b451daf, public ab8aea5, [plan and cases](../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md) in `plans/NEW_piecewise_updates.md` of the branch. The published launchers know one base, X.Y.0, so 0.5.5 has to come out before pack 0.4.5. The trial 0.4.5 weighs 216 MB against 11.7 GB, 209 MB of them the leaves.
+
+- [ ] 🎯 **Next, with the game closed, five minutes,** from KUMM with `KOMP_LAUNCHER_TREE=D:/work/ai_sandbox/KUMM/.work/ft_updates/github`: `python -B -X utf8 testcases/tools/komp_updates_install.py` · `komp_updates_window.py <pictures> .work/updates/exe/0.5.4/KrinikOblivionLauncher_0.5.4.exe` · `komp_updates_real.py .work/updates .work/ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4 .work/updates/c1/patch .work/komp045/c1/Krinik_Oblivion_Mod_Pack_0_4_5`. None of them has run. Passed so far: 70 cases on the live list of releases, 9 of the publisher.
+- [ ] Then the report, Defender, the review with the batch of 0.4.5. Right after the publication of 0.5.5 step 8 of the plan, the old launchers take the new one from GitHub only.
+- [ ] ❓ For Nikolai, through the coordinator: v0.4.1 and v0.4.3, 19.2 GB on GitHub, are needed by no other release, v0.4.1 is the newest pack for launchers 0.4 · is 0.5.0 a light release too, or a full one by his word of 21 December.
+<!-- /updates -->
+
 <!-- mods31 -->
 **From the seat mods31, session e287fda0, closed on 23 December 23:05.** The folder `.work/ft_font_crash` stays until the merge, the run needs `_work/names280` in it. [Bug 280](bugs/280_komp_cyrillic_font_crash.md), the crash by Russian letters, is repaired in `feature/font-crash`, public d5e0d92, private b49eea0, for 0.4.5 in both editions, its run `f1` is with main045.
 
