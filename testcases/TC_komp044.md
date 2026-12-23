@@ -29,10 +29,10 @@
 
 | # | Case | Expected | Status |
 |---|---|---|---|
-| L1 smoke | Fixed RU, 0.4.3 to 0.4.4 | Every file by hash, about 11.5 GB, the dropped transfer goes on from its half | |
-| L2 | Fixed EN, 0.4.3 to 0.4.4 | Every file by hash, 35.5 MB | |
-| L3 | Fixed RU, 0.4.0 to 0.4.4 | As L1 | |
-| L4 | Full RU, 0.4.3 to 0.4.4 | About 6 MB | |
+| L1 smoke | Fixed RU, 0.4.3 to 0.4.4 | Every file by hash, everything new is the file of Full | pass 19:00 |
+| L2 | Fixed EN, 0.4.3 to 0.4.4 | Every file by hash | pass 19:00 |
+| L3 | Fixed RU, 0.4.0 to 0.4.4 | Every file by hash, 11.5 GB fetched, the dropped transfer goes on from its half | running at 19:05, `.work/fixed044/launcher.txt` |
+| L4 | Full RU, 0.4.3 to 0.4.4 | About 6 MB | pass 19:04 |
 
 ## Left out
 

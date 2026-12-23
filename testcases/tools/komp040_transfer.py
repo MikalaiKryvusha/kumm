@@ -380,7 +380,14 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                     watcher=threading.Thread(target=watch,daemon=True)
                     watcher.start()
                     clock=time.monotonic()
-                    test=trial(launcher,edition)
+                    # The largest file is dropped at its half when this update asks for it. Then the driver has to expect one failure, in Fixed too.
+                    new=json.loads((deliver.parent/manifest['root']/'catalog.json').read_bytes())
+                    owner,=[p for p in new['profiles'] if p['id']==edition and p['language']==language]
+                    sources={new['artifacts'][k]['source'] for k in owner['artifacts']}
+                    known={a['sha256'] for a in oldcat['artifacts'].values()}
+                    asked={x for f in manifest['files'] if f['path'] in sources and f['sha256'] not in known
+                           for x in ([part['asset'] for part in f['parts']] if 'parts' in f else [f.get('asset') or f['group']])}
+                    test=trial(launcher,'dropped' if edition=='full' or largest in asked else edition)
                     ready.set();watcher.join()
                     print(f'room taken at most {(start-low[0])/1e9:.2f} GB, at the end {(start-free())/1e9:.2f} GB, {time.monotonic()-clock:.0f} s',flush=True)
             else:
@@ -419,16 +426,19 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
             assert Local.total==expected_size+routes[inventory].stat().st_size+wasted,Local.requests
             if args.fault=='damaged':
                 assert requests.count(largest)==2
-            elif edition=='full':
+            elif Local.broken:
                 assert Local.resumed==(deliver/Local.broken).stat().st_size//2
                 # Completed units before the interrupted one cost nothing on the retry.
                 prior=sum((deliver/name).stat().st_size for name in requests[1:requests.index(Local.broken)])
                 assert (root/'offers.txt').read_text().splitlines()==list(map(str,[expected_size-metadata,expected_size-metadata-prior-Local.resumed]))
             else:
-                # Fixed changes in nothing but the guide since 0.4.3, before that in nothing at all. The window names just this size.
                 assert (root/'offers.txt').read_text().splitlines()==[str(expected_size-metadata)]
-                fresh={a['path'] for a in map(current['artifacts'].get,profile['artifacts']) if a['sha256'] not in oldfiles}
-                assert fresh<={f"KrinikOblivionModPack/Krinik_Oblivion_Mod_Pack_{manifest['version']}_guide.pdf"},fresh
+            if edition=='fixed':
+                # House rule 46i: whatever is new in Fixed is the file of Full. Until 0.4.3 this line demanded an unchanged Fixed, bug 279.
+                rows={i:{(current['artifacts'][k]['path'],current['artifacts'][k]['sha256']) for k in next(p for p in current['profiles'] if p['id']==i and p['language']==language)['artifacts']} for i in ('fixed','full')}
+                fresh={row for row in rows['fixed'] if row[1] not in oldfiles}
+                assert fresh<=rows['full'],fresh-rows['full']
+                print('new in Fixed',len(fresh),'files, all of them the files of Full')
             print('payload',expected_size-metadata,'bytes',len(expected)-1,'units plus catalogue and manifest')
             def paths(c):
                 owner,=[p for p in c['profiles'] if p['id']==edition and p['language']==language]

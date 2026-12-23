@@ -12,6 +12,8 @@
 - 18:09, to the coordinator · «возьми себе за правило, что то, что обновляем в полноцй - и оно есть часть исправленной ванили - автоматически и для исправленной ванили обновляем.»
 - 18:13 and 18:14, to the coordinator, at the main menu of the first run · «а что это за ужас?» · «ну так а чего в исправленной ванили не наш последний МОД!!!!!!!!».
 
+- 19:03, to the coordinator, who had asked whether the mod of Russian names goes into Fixed Vanilla with the next release · «lj,fdkztv ctqxfc», typed in the English layout, «добавляем сейчас».
+
 ## Symptom
 
 The published 0.4.3, both text languages. Read from the catalogue 27e3cdfa1144, `.work/fixed044/shared.py`.
@@ -35,7 +37,8 @@ Not lost: the Russian texts. The walk of bug 275 over the plugins of Fixed finds
 - [x] The guard for the class, `together()` in the same file: any difference between the editions without a reason in the list `APART` stops the build, a missing piece of a shared part too, and a reason that is no longer needed. THREAT: an edition is released behind the other one. PROVED-AGAINST: the published 0.4.3 as a whole, then each of its ten left-behind files alone. GAP: it looks at files, not at what a mod of Full changes in the game. ON-REAL-PATH: candidate 3 of 0.4.4.
 - [x] `testcases/tools/komp_perffix_latest.py <pack>`: is the Performance Fix of every edition the latest of its author. Red on 0.4.3.
 - [x] The game, [run](../testcases/reports/2026-12-23_komp044_fixed.md): Fixed RU and Fixed EN, the main menu beside the one of Full, the prison scene with Russian speech and lips, a minute of play.
-- [ ] The launcher: the update of an installed Fixed RU 0.4.0 to 0.4.3.
+- [x] The launcher, public 0.5.4: Fixed RU, Fixed EN and Full RU from 0.4.3 pass, section 8 of the run. From 0.4.0 was still running at 19:05.
+- [ ] **KrinikOblivionRussianNames goes into both Fixed languages, candidate 5,** his word of 19:03. The design is the coordinator's, first point of [STATUS](../STATUS.md): the native half becomes a library that `main.lua` loads through UE4SS, OBSE stays out of Fixed. `test_fixed_gets_no_mod` and `expected()` of `tools/pack044` forbid a new module now, the notes in `.work/pages044/pages.py` say that the mods stay the same. The save that ended the game for the run: `.work/fixed044/overlay_en2`.
 - [x] README, notes, guide and thanks name one author of the Russian voices for both editions.
 - [ ] Publication only on his word.
 
@@ -43,4 +46,4 @@ TWINS: searched every shared path of all four Fixed variants against Full — fo
 
 ## Decisions made without the owner
 
-[AI] The names in conversations without a dark plate (KrinikOblivionDialogueNames) and the Russian name of the hero (KrinikOblivionRussianNames) stay in Full, both are mods of their own. The second one needs OBSE, which Fixed does not have. A hero named in Russian in Full ends the game when his named save is loaded in Fixed, [bug 205](205_komp_load_1509.md). To be told to him.
+[AI] The names in conversations without a dark plate (KrinikOblivionDialogueNames) stay in Full, a mod of its own. The Russian name of the hero stayed out of candidates 1 to 4 too, until he decided at 19:03. A hero named in Russian in Full ends the game when his named save is loaded in Fixed, [bug 205](205_komp_load_1509.md). To be told to him.

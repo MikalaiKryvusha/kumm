@@ -98,6 +98,24 @@
 
 ## Entries
 
+### EXP-0787 · 2026-12-23 · ❌→✅ · #testing #claims #shell #stand
+class: exit-code-of-another-command
+mechanized: none: the last line of a run's own output is read beside every exit code
+**Context:** Four updates by the launcher in one script, each followed by `echo "$(date +%T) … exit $?"`.
+**Tried / did:** Two rows said «exit 0». The line below them was an AssertionError.
+**Result:** ❌ `$?` was the exit code of `date` inside the same string. ✅ `local code=$?` on its own before anything else.
+**Lesson:** Save the exit code first, print later. A green code with a traceback under it is a red run.
+**Trigger:** `$?` in a string that also holds `$( … )`.
+
+### EXP-0786 · 2026-12-23 · ❌→✅ · #owner-words #scope #release #editions
+class: freeze-read-wider-than-ordered
+mechanized: `tools/editions.py` of the private pack refuses an edition that is behind the other one, `testcases/tools/komp_perffix_latest.py` an old Performance Fix
+**Context:** House rule 46 of 11 December froze Fixed Vanilla for new mods. Pack 0.4.3 brought new Russian voices.
+**Tried / did:** Three composers read the freeze as «no byte of Fixed may change» and guarded that. So the voices, the Performance Fix, UE4SS and our menu module stayed old there, and a stand of the launcher demanded it too.
+**Result:** ❌ The owner found it 12 minutes after the release. ✅ 0.4.4 takes every shared file from Full, a difference needs a written reason.
+**Lesson:** A guard holds the sentence it was written from, so quote the owner's words beside it and test it against their purpose. When a plan leaves an edition out, tell him in one line what its players will not get. After a rule changes, search every stand for the old assertion.
+**Trigger:** «stays as it is» about something players use, without his words for it.
+
 ### EXP-0785 · 2026-12-23 · ❌→✅ · #owner-words #scope #release #launcher
 class: wish-moved-to-a-later-version-without-his-word
 mechanized: none: his words are held against the plan before a question about publishing
