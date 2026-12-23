@@ -1,6 +1,10 @@
 # KUMM — Project History (the chronicle)
 
 
+## 23 December 2026 · Voice during a film
+
+The coordinator had written that it stays silent while Nikolai watches a film. [OWNER] 23 December 2026 23:22 Minsk · «говори в слух, это важно» · «это важнее фильма». House rule 13.
+
 ## 23 December 2026 · three points of STATUS.md, moved by the seat main050b
 
 - [ ] 🎯 **1a. A search of Nexus for more good mods.** [OWNER] 23 December 2026 20:52 Minsk · «и нужно будет сделать размедку по нексусу, какие есть ещё хорошие моды, делающие полезное, улучшающие игру и удобство от игры, не конфликтные, полезные» · «разведку». For one helper, after the two mods of point 1. Read first what was looked at already: 162 cards in `ideas/oblivion`, [PACK_CANDIDATES.md](games/OblivionRemastered/PACK_CANDIDATES.md), researches 86 and 89 of OblivionRemastered with the refused ones. New since then and what they had passed over. **First page for him,** opened at 21:24: [offers](researches/oblivion/nexus_offers_ru.html), 50 mods sorted by their descriptions, he ticks what he wants, only those are read by files. **His choice,** 21:36 «Хочу взять моды: 5886, 4978, 2195, 4433, 5891, 5759, 4994, 998, 5577 5532, 5672, 5732, 5689, 5728, 5720, 5262, 5505, 5213, 5229, 4676, 2369, 3786, 5767 5763, 5873, 2954, 234, 4957, 5349, 5880, 5884». 31 mods, 5767 and 5763 do the same, one stays. The files lie in `.work/nexus31/zip`. Next, by a helper: conflicts against `cand5` and `0.5.0`, Russian text, quality and cost for each, then all together into a stand and one smoke, house rule 46. He gets the result. [The search](researches/oblivion/nexus_search_2026_12_23.md). The result is a short Russian list for him: what a player gets, conflicts with our files, Russian text, how it is made. He decides, house rule 46.
