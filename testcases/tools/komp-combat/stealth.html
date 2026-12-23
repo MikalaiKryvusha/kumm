@@ -35,6 +35,8 @@
   /* ?picture=<card>: that card alone, narrow and with larger letters, stealth_pictures.cjs takes it for the release notes and the guide */
   .picture main{max-width:none;width:900px;margin:0;padding:0} .picture main>:not(.shown),.picture details{display:none} .picture .card{margin:0} .picture .sub{font-size:15px;max-width:none}
   .picture svg text{font-size:15px} .picture .legend{font-size:15px} .picture{background:none}
+  /* ?small: half the width with the same letters, stealth_sheet.cjs puts six of them on one sheet with one legend */
+  .small main{width:480px} .small .legend{display:none} .small .card{padding:16px} .small h2{font-size:18px} .small .sub{font-size:14px;margin:0 0 8px}
 </style>
 </head>
 <body class="viz-root">
@@ -106,7 +108,8 @@
 const MEASURED = /*MEASURED*/[];
 const asked = new URLSearchParams(location.search); if (asked.get("theme")) document.documentElement.dataset.theme = asked.get("theme");
 // The page itself is Russian. The words of the cards exist in both languages, because the cards become pictures of the release.
-const PICTURE = asked.get("picture"), EN = asked.get("lang") === "en";
+const PICTURE = asked.get("picture"), SMALL = asked.has("small"), EN = asked.get("lang") === "en";
+const WIDE = SMALL ? 446 : 860, HIGH = SMALL ? 220 : 270;
 const T = EN ? {ways: ["standing", "walking", "running", "crouched, still", "crouched, walking", "crouched, running"], locale: "en-US", game: "original game", mod: "with the mod",
     none: "does not notice you", m: " m", border: "spotted above", measured: "measured in the game"}
   : {ways: ["стоя", "шагом", "бегом", "пригнувшись, на месте", "пригнувшись, шагом", "пригнувшись, бегом"], locale: "ru-RU", game: "обычная игра", mod: "с модом",
@@ -151,8 +154,17 @@ function tip(event, title, rows) {
 const hide = () => $("tip").style.display = "none";
 function hover(node, show) { node.addEventListener("pointermove", show); node.addEventListener("focus", show); node.addEventListener("pointerleave", hide); node.addEventListener("blur", hide); node.setAttribute("tabindex", 0); }
 
+// The words of the small cards. The sheet says once what the colors mean and that the mod is compared with the original game.
+const SHORT = {
+  worth: {ru: ["Сила навыка", "Навык по горизонтали, его сила по вертикали."], en: ["Strength of the skill", "Your skill along the bottom, its strength up the side."]},
+  skills: {ru: ["С какого расстояния вас замечают", "В метрах. Герой крадётся днём, враг смотрит на него."], en: ["How far away you are noticed", "In meters. You sneak by day, the enemy faces you."]},
+  blow: {ru: ["Удар и выстрел из укрытия", "Во сколько раз больше урон. Лук, кулаки, одноручное оружие."], en: ["A blow or a shot from hiding", "Damage multiplier. Bows, fists, one-handed weapons."]},
+  spell: {ru: ["Заклинание из укрытия", "Во сколько раз больше урон. «Скрытность» и «Разрушение» равны."], en: ["A spell from hiding", "Damage multiplier. Sneak and Destruction are equal."]},
+  bars1: {ru: ["Враг смотрит на вас", "Метры, с которых враг вас заметит. День, лёгкая обувь, навык 50."], en: ["The enemy faces you", "Meters at which you are noticed. Daytime, light boots, Sneak 50."]},
+  bars0: {ru: ["Враг стоит к вам спиной", "Метры, с которых враг вас заметит. День, лёгкая обувь, навык 50."], en: ["The enemy has his back to you", "Meters at which you are noticed. Daytime, light boots, Sneak 50."]}};
+
 function bars() {
-  const svg = $("bars"), W = PICTURE ? 860 : 1180, left = PICTURE ? 195 : 210, right = PICTURE ? 60 : 90, step = 64, H = WAYS.length * step + 34; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const svg = $("bars"), W = PICTURE ? WIDE : 1180, left = PICTURE ? SMALL ? 176 : 195 : 210, right = PICTURE ? 60 : 90, step = 64, H = WAYS.length * step + 34; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const x = d => left + d / 100 / REACH * (W - left - right);
   for (let m = 0; m <= REACH; m += 10) { el("line", {class: "grid", x1: x(m * 100), x2: x(m * 100), y1: 0, y2: H - 28}, svg); el("text", {x: x(m * 100), y: H - 8, "text-anchor": "middle"}, svg, m); }
   const table = [["Способ двигаться", "Обычная игра", "С модом"]];
@@ -201,13 +213,13 @@ function lines(svg, {W, H, x0, x1, y0, y1, xs, ys, series, border, title, unit, 
 }
 function skills() {
   const pts = mod => Array.from({length: 151}, (_, i) => [i * 2, noticed(mod, scene(WAYS[4], {sneak: i * 2})) / 100]);
-  lines($("skills"), {W: PICTURE ? 860 : 1180, H: PICTURE ? 270 : 300, x0: 0, x1: 300, y0: 0, y1: 40, xs: [0, 50, 100, 150, 200, 250, 300], ys: [0, 10, 20, 30, 40], title: "Расстояние по навыку",
+  lines($("skills"), {W: PICTURE ? WIDE : 1180, H: PICTURE ? HIGH : 300, x0: 0, x1: 300, y0: 0, y1: 40, xs: [0, 50, 100, 150, 200, 250, 300], ys: [0, 10, 20, 30, 40], title: "Расстояние по навыку",
     series: [{color: "game", name: "обычная игра", points: pts(false)}, {color: "mod", name: "с модом", points: pts(true)}],
     unit: v => v ? Math.round(v) + " м" : "не замечает", xname: v => "навык скрытности " + v});
 }
 // Three charts that depend on the skill alone. The game's two steps of a blow are those of its table, its spells know no hiding.
 function fixed() {
-  const show = (id, y1, ys, game, mod, unit) => lines($(id), {W: PICTURE ? 860 : 1180, H: PICTURE ? 270 : 300, x0: 0, x1: 400, y0: 0, y1, xs: [0, 50, 100, 150, 200, 250, 300, 350, 400], ys,
+  const show = (id, y1, ys, game, mod, unit) => lines($(id), {W: PICTURE ? WIDE : 1180, H: PICTURE ? HIGH : 300, x0: 0, x1: 400, y0: 0, y1, xs: [0, 50, 100, 150, 200, 250, 300, 350, 400], ys,
     title: CARDS[id].ru[0], unit, xname: v => "навык " + v,
     series: [["game", "обычная игра", game], ["mod", "с модом", mod]].map(([color, name, f]) => ({color, name, points: Array.from({length: 401}, (_, s) => [s, f(s)])}))});
   const times = v => "×" + v.toLocaleString(T.locale, {maximumFractionDigits: 2});
@@ -250,7 +262,8 @@ if (MEASURED.length) $("measured").textContent = "Ромбами отмечен�
 for (const id of ["worth", "blow", "spell"]) { const card = $("card-" + id); card.querySelector("h2").textContent = CARDS[id].ru[0]; card.querySelector(".sub").textContent = CARDS[id].ru[1]; }
 facts(); numbers(); fixed(); draw();
 if (PICTURE) {
-  const card = $("card-" + PICTURE), [title, note] = CARDS[PICTURE === "bars" ? "bars" + $("sight").value : PICTURE][EN ? "en" : "ru"];
+  const card = $("card-" + PICTURE), [title, note] = (SMALL ? SHORT : CARDS)[PICTURE === "bars" ? "bars" + $("sight").value : PICTURE][EN ? "en" : "ru"];
+  if (SMALL) document.body.classList.add("small");
   document.documentElement.lang = EN ? "en" : "ru"; document.body.classList.add("picture"); card.classList.add("shown");
   card.querySelector("h2").textContent = title; card.querySelector(".sub").textContent = note;
   if (PICTURE !== "bars") card.querySelectorAll(".legend span").forEach((span, i) => span.lastChild.textContent = [T.game, T.mod][i]);
