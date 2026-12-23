@@ -47,5 +47,5 @@
 | ReplicaWabbajack | Ложный Ваббаджек | Немой Ваббаджек | False Wabbajack |
 | ReplicaStaffofSheogorath | Посох безумца | Ложный посох Шеогората | Madman's Staff |
 
-- [ ] A page with a still of each of the 13 beside its two names, for his eye.
+✅ **Chosen.** [OWNER] 24 December 2026 00:09 Minsk · «Ледяной посох Немой Череп Немой Ваббаджек в остальном А». So column A, and from column B the ice, the skull and the Wabbajack: Ice Staff, Silent Skull, Silent Wabbajack in English. In the step since 00:10, not in c2.
 - [ ] His choice into `STAVES` of `tools/pack050/staves.py`, branch `0.4.5`, both languages, the test compares the tables. Then a new candidate.
