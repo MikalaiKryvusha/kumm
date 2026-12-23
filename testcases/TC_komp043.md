@@ -79,7 +79,7 @@ The delivery with the voices, 11.5 GB, waits for Nikolai's word about the free s
 | # | Kind | Case | Expected | Status |
 |---|---|---|---|---|
 | P1 | smoke | Launcher: Russian voices, then English, then Russian again | Each time the chosen speech, the eleven `.bsa` files of the game come back by hash | pass 23 December 08:29: Russian, English, Russian, 750, 678 and 750 files by hash, eleven originals back, by the launcher code without its window, [run](reports/2026-12-23_komp043_delivery.md) |
-| P2 | | Remove the pack | The game folder equals the clean one by hash | not run |
+| P2 | | Remove the pack | The game folder equals the clean one by hash | pass 23 December 12:08 on a copy of the game, by the final launcher 0.5.2: a clean installation of 750 files, then the removal, 15 originals back, [run 18](reports/2026-12-23_launcher052.md) |
 | P3 | boundary | An update with too little free space | The launcher says how much is missing and changes nothing | not run |
 | P4 | failure | The update is stopped in the middle and started again | It goes on, no file twice, no half installation | pass without the voices, 640 files by hash, from 0.4.1, [run](reports/2026-12-23_komp043_delivery.md) |
 | P5 | control | Fixed Vanilla, both languages, update from 0.4.2 | Nothing to load but the lists, every file equal by hash | pass for English through the window, «Нужно скачать 0 Б», from 0.4.1, [run](reports/2026-12-23_komp043_delivery.md). Russian and the start from 0.4.2 are open |

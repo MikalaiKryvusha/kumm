@@ -72,7 +72,7 @@ Achieve: a player with about 13 GB free can update to 0.4.3 with the Russian voi
   - G4 no game and no network: the window names 0.4.3 before that pack is out. Nobody can install anything in this state, left as it is
   - G5 a newer PDF of the same name in the root of the game wins
 - [x] The eight suites once more on these sources, 11:57 to 11:58, exit 0 each. Two equal builds, 171caa1342ac, Defender clean, `check.py` passes
-- [ ] The real update with this EXE on a copy of the game, and P2 of [the cases of 0.4.3](../testcases/TC_komp043.md), started 12:01
+- [x] The real update with this EXE on a copy of the game, 12:00 to 12:04: 688 files by hash, 14.72 GB asked for, 12.56 GB taken at most, 7.31 GB at the end, the largest file broken off and continued. Then P2 of [the cases of 0.4.3](../testcases/TC_komp043.md), 12:04 to 12:08: a clean installation of 750 files and the removal, the game back by hash
 - The guide is made by `.work/guide043/all.sh` from the committed sources of 0.4.2. The README keeps the old descriptions of the mods until 0.4.3, then it takes the texts of `mods.json`
 
 ## Release
