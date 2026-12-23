@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const SRC = join(dirname(fileURLToPath(import.meta.url)), '..', '..');   // <project>
 mkdirSync(join(SRC, '.work'), { recursive: true });
 const ROOT = mkdtempSync(join(SRC, '.work', 'auto-relay-e2e-'));         // fake project
-for (const f of ['.claude/auto-relay/relay.mjs', '.claude/hooks/relay-hook.mjs', '.claude/hooks/context-budget.mjs', 'tools/hooks/farewell-capture.mjs',
+for (const f of ['.claude/auto-relay/relay.mjs', '.claude/auto-relay/next-chat.mjs', '.claude/hooks/relay-hook.mjs', '.claude/hooks/context-budget.mjs', 'tools/hooks/farewell-capture.mjs',
   'tools/hooks/autonomy-guard.mjs']) { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); copyFileSync(join(SRC, f), join(ROOT, f)); }
 const RELAY = join(ROOT, '.claude/auto-relay/relay.mjs');
 const HOOK = join(ROOT, '.claude/hooks/relay-hook.mjs');

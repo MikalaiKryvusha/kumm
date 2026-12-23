@@ -46,7 +46,22 @@ never a key pressed into the owner's work.
 | C5 | `CLAUDE_CODE_SESSION_ID` in the agent's shell (check 5) | not empty | — |
 | C4 | the hooks' `os.tmpdir()` (check 4) | `F:\Temp`, never `D:\Temp`; the relay keeps no tmp memory at all | — |
 
+### Part N · the next chat opens in RemoteLLM, 2026-12-23
+
+The VS Code route (R7, R8, L0 to L2) is gone together with `open-chat.ps1`: the owner works in RemoteLLM now. His order of 2026-12-23 03:09 stands in STATUS.md, the run block.
+
+| ID | Case | Expected | Status |
+|---|---|---|---|
+| N1 | `next-chat.mjs --look` in a live chat | names this chat, its mode, model and effort, opens nothing | pass 03:13 |
+| N2 | `next-chat.mjs --way remote` with a harmless prompt | a chat in RemoteLLM answers by itself, same mode and model, project hooks run | pass 03:13, chat 190ea313, answer «готово», mode auto, archived afterwards |
+| N3 | the same `--way cli` | a background session answers | blocked 03:13: «Workspace not trusted», the consent is the owner's |
+| N4 | `e2e-remote.mjs`: `relay.mjs open` against a fake server | nine cases, among them: the mode is copied and never raised, a chat without its message is no reason for a second one, the key is in no log | pass 9/9, red with the mode raised on purpose |
+| N5 | `--until`: a second before and at the time | before: next chat, at the time: the run ends | pass, self-test 24/24 |
+| L3 | the live chain: a real closure opens the next chat, its first command is `relay.mjs continue` | `relay.log` relay → open → RemoteLLM chat …; continue | open, comes with the first closure of the run |
+
 ## 4. Not covered (risks named)
+
+- The old chat was archived before its farewell: RemoteLLM does not list it, the opener goes to the CLI.
 
 - The extension's Stop hook kills a detached child when the hook exits — only L3 shows it (the opener writes «open: waiting…» first).
 - A Windows foreground lock when the owner is in another app (a game, a browser): the window may not come forward → `FAILED`, Enter not sent; the owner

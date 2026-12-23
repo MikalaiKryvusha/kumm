@@ -1,6 +1,16 @@
 # KUMM — Current Status
 
-## 23 December 2026 · 03:05 Minsk · resume here · pack 0.4.3 for the Russian version, then 0.5.0
+## AUTO-RELAY RUN of the coordinator · chat 1 · until 09:00 of 23 December · resume here first <!-- claim-ok: the end named by the owner -->
+
+[OWNER] 23 December 2026 to the coordinator 1b5a33 · 03:08 «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion» · «Компьютер твой, работай автономно» · 03:09 «Научись пересоздать твой чат в ремоут LLM, или в CLI Claude» · 03:09 «Накончится контект этого чата - создавай новый и работай дальше автономно» · 03:10 «До 9 утра работай самостоятельно открывая новые чаты».
+
+- **Goal, his order of 03:08:** 1. Water, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md): no brown far water, no spot at the islet, then the leaves back on the trees in the water without a hang of the driver. 2. 0.4.3 is checked in the game by the seat souls, ask it for the state, never run it a second time. 3. After 0.4.3 one short game for the seat creatures, then combat.
+- **Done when:** [ ] the far water keeps its colour at the lake and at `niben-above` · [ ] the two trees at the lake have their crowns in the water, no driver hang in a walk · [ ] cost measured again at three views · [ ] a page with pictures for him · [ ] T, V and P of 0.4.3 reported by souls · [ ] run n1 of creatures · [ ] combat c3 and c3off.
+- **Boundaries:** no release, no publication, no merge into `main`. Game only under the machine lock and in turn. No restart of the video driver by switching `r.RayTracing.Nanite.Mode` in a running game.
+- **Turn of the game:** souls since 03:04 · the water in a pause of souls · creatures, `python -B -X utf8 testcases/tools/komp-scene/actor272/run.py go n1`, 20 minutes, the seat starts it itself after a message · combat, two commands in its handover below.
+- **Next chat:** `node .claude/auto-relay/relay.mjs continue`, `/resume`, then this block. At nine `/end-chat-soft` with `owner: «До 9 утра работай самостоятельно открывая новые чаты»`, no next chat opens then.
+
+## 23 December 2026 · 03:05 Minsk · handover of session 2beffd · pack 0.4.3 for the Russian version, then 0.5.0
 
 [OWNER] 23 December 01:40 Minsk to the coordinator 2beffd · «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion» · order of the work: bug 276 · the water by rays, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), «Картинка мне нравится, но прожорливо. Сбей цену и сравни с SSR в двух моих местах» · the voices of GarikGrea, branch `0.4.3-voices`. 01:42 · «комп твой, работййй автономно». The seat `voices` works on the third since 01:42.
 

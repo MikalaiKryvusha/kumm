@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0756 · 2026-12-23 · ❌→✅ · #auto-relay #remotellm #environment #node #windows
+class: old-host-assumed
+mechanized: `.claude/auto-relay/e2e-remote.mjs`, nine cases against a fake server
+**Context:** Nikolai wanted the next chat to open by itself. The relay of November did that through VS Code and waited for his Enter.
+**Tried / did:** looked where this very session runs before repairing the old way: `CLAUDE_CODE_EXECPATH` points into his own RemoteLLM. Its local interface creates a chat and sends the first message in three calls.
+**Result:** ✅ a real chat answered within 13 seconds, same mode, model and hooks. ❌ `claude --bg` is refused until he accepts the trust question of the folder himself. ❌ `process.exit` right after a `fetch` ends with a crash code on Windows, set `process.exitCode`.
+**Lesson:** ask first which program hosts the session, a workaround for the former host is no base. A chat opened by an agent takes over the rights of the old chat and never more, and the test has to go red when they are raised.
+**Repro:** `node .claude/auto-relay/next-chat.mjs --look`
+**Trigger:** «open a new chat», «restart yourself», an environment recipe older than a month.
+
 ### EXP-0755 · 2026-12-23 · ❌→✅ · #oblivion #creatures #native #recon #reports
 class: false-negative-search
 mechanized: `testcases/tools/komp_exe_refs.py`, mode `text`, the search by names inside the game file

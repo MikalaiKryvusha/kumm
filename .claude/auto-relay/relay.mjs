@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// auto-relay — a long autonomous run hops from chat to chat (Claude Code, VS Code extension, Windows 11). KUMM's local build of the KAIF
+// auto-relay — a long autonomous run hops from chat to chat (Claude Code in RemoteLLM, Windows 11). KUMM's local build of the KAIF
 // skill from the owner's guide `KAIF/ideas/auto_relay_windows_guide.md` (KAIF e34fd93, decision №160), the owner's task relayed by the KAIF
 // session 2026-11-17 11:02 («в KUMM мне УЖЕ нужен этот навык»). Three field changes against the guide, agreed with the KAIF session the same day:
 //   1. The window gauge is `.claude/hooks/context-budget.mjs`. It owns the Claude Code thresholds.
@@ -10,11 +10,11 @@
 //      mark), with STATUS.md committed after the chat started, and only when the old chat is QUIET (`open` below: ≥ 10 s without a write and the
 //      last record a text answer) — a Stop blocked by another hook (autonomy-guard, knowledge-hook) never opens a second agent beside the first.
 //
-//   node .claude/auto-relay/relay.mjs start --task "<one line>" [--max 10]   # chat 1 of the run; the autonomy mode goes ON (.kaif/autonomy.json)
+//   node .claude/auto-relay/relay.mjs start --task "<one line>" [--max 10] [--until <ISO time>] [--title "<text>"]   # chat 1 of the run; autonomy ON (.kaif/autonomy.json)
 //   node .claude/auto-relay/relay.mjs continue                              # first command of every next chat: binds this chat, autonomy ON
 //   node .claude/auto-relay/relay.mjs status                                # run state + whether the next chat would open after a farewell now
 //   node .claude/auto-relay/relay.mjs stop --reason "<why>"                 # the run ends; the autonomy mode goes OFF if the relay set it
-//   node .claude/auto-relay/relay.mjs open --transcript <path>              # spawned detached by the Stop hook: waits for quiet, runs open-chat.ps1
+//   node .claude/auto-relay/relay.mjs open --transcript <path>              # spawned detached by the Stop hook: waits for quiet, opens by next-chat.mjs
 //   node .claude/auto-relay/relay.mjs --check                               # self-test of the decisions, no files touched
 // Env: AUTO_RELAY_DRY=1 — `open` logs «would open» instead of opening a chat · AUTO_RELAY_QUIET_MS · AUTO_RELAY_POLL_MS · AUTO_RELAY_WAIT_MS.
 // [NOT-TESTED] the live chain on the owner's machine — testcases/TC_auto_relay_2026-11-17.md
@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync, statSync, mkdirSync, appendFileSync, openS
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { openNext } from './next-chat.mjs';
 
 export const DIR = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(DIR, '..', '..');
@@ -41,13 +42,15 @@ export const CONTINUE_PROMPT = /^\s*(?:\/?resume\s+)?\/?auto-relay\s+continue(?!
 
 /** What the Stop hook does: { action: 'none'|'spawn'|'limit', reason }. f = { farewell, statusCommitted } measured by the hook. Never 'block':
  *  pushing an early stop is the autonomy guard's job. */
-export function stopDecision(state, ev, f) {
+export function stopDecision(state, ev, f, at = Date.now()) {
   const none = (reason) => ({ action: 'none', reason });
   if (!state.active) return none('auto-relay is off');
   if (state.sessionId && ev.session_id && state.sessionId !== ev.session_id) return none('not the chat of the run');
   if (state.spawnedFrom && state.spawnedFrom === ev.session_id) return none('the next chat is already opening');
   if (!f.farewell) return none('not the farewell of an accepted closure');
   if (!f.statusCommitted) return none('STATUS.md is not committed after this chat started (or has uncommitted edits) — the handover is not saved');
+  // The owner's time is over: this chat closes and nobody goes on.
+  if (state.until && at >= Date.parse(state.until)) return { action: 'limit', reason: `the owner's time ${state.until} is over` };
   const max = state.maxChats || 10, chain = state.chain || 1;
   if (chain >= max) return { action: 'limit', reason: `chat limit ${max} reached` };
   return { action: 'spawn', reason: `chat ${chain + 1} of ${max}` };
@@ -64,9 +67,6 @@ export function statusCommittedSince(root, chatStartedAt) {
   if (ct.status !== 0 || st.status !== 0) return false;
   return committedAfter(Number(String(ct.stdout).trim()), String(st.stdout).trim() !== '', chatStartedAt);
 }
-
-// open-chat.ps1's own waits: two idle gates (-IdleWaitSec 600 each), `code --status` (20 s), the window (15 s) — plus slack. Past it the opener is killed.
-const OPENER_TIMEOUT_MS = 25 * 60 * 1000;
 
 // Records that are bookkeeping of the harness, not a turn of the chat: they follow the final answer (stop_hook_summary) or precede a turn.
 const BOOKKEEPING = new Set(['system', 'api-request', 'api-request-blob', 'last-prompt', 'ai-title', 'custom-title', 'session-owner', 'atis-latch',
@@ -112,8 +112,8 @@ export function setAutonomy(on, by) {
 function arg(name, def) { const i = process.argv.indexOf(name); return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : def; }
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-// `open`: wait until the old chat is quiet and its turn is over, then open the next chat (open-chat.ps1). Runs detached from the Stop hook.
-function open() {
+// `open`: wait until the old chat is quiet and its turn is over, then open the next chat (next-chat.mjs). Runs detached from the Stop hook.
+async function open() {
   const transcript = arg('--transcript', '');
   const quiet = Number(process.env.AUTO_RELAY_QUIET_MS) || 10_000;
   const poll = Number(process.env.AUTO_RELAY_POLL_MS) || 1_000;
@@ -127,16 +127,10 @@ function open() {
     catch (e) { log(`open FAILED: transcript unreadable (${e.code || e.message}) — open a chat and send «${PROMPT}» by hand`); return 1; }
     if (done) {
       if (process.env.AUTO_RELAY_DRY === '1') { log(`open: [dry] would open a new chat in ${ROOT} with «${PROMPT}»`); return 0; }
-      if (process.platform !== 'win32') { log(`open: only Windows is wired — open a chat and send «${PROMPT}» by hand`); return 1; }
-      // -NoEnter until TC L2 passes: on 2026-11-17 11:37 and 11:41 the deep link opened NO tab — the cause (found 15:21): ELECTRON_RUN_AS_NODE=1 from the
-      // extension host made the link's handler run as Node (open-chat.ps1 note 4, fixed). The next guard is the owner's: VS Code asks once «Allow …
-      // to open this URI?» — until he ticks «Do not ask me again», an Enter would answer that box, not send the prompt. The title check is not enough.
-      // The opener is bounded: two idle gates of up to 10 min each plus the open itself — a hung opener must not stall the relay silently (relay judge).
-      const r = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', join(DIR, 'open-chat.ps1'),
-        '-Folder', ROOT, '-Prompt', PROMPT], { stdio: 'ignore', windowsHide: true, timeout: OPENER_TIMEOUT_MS });   // no -Enter yet (opt-in, note 7)
-      if (r.error) log(`open: open-chat.ps1 stopped: ${r.error.message}`);
-      log(`open: open-chat.ps1 exit ${r.status}`);
-      return r.status === 0 ? 0 : 1;
+      const s = readState();
+      const r = await openNext({ from: s.spawnedFrom, prompt: PROMPT, title: `${s.title || 'Эстафета'} · чат ${s.chain}`, cwd: ROOT });
+      log(`open${r.ok ? '' : ' FAILED'}: ${r.text}${r.ok ? '' : ` — open a chat and send «${PROMPT}» by hand`}`);
+      return r.ok ? 0 : 1;
     }
     sleep(poll);
   }
@@ -156,6 +150,9 @@ function check() {
   ok('stop: another chat of the project → none', stopDecision(s, { session_id: 'side' }, yes).action === 'none');
   ok('stop: no bound id (env missing) → the farewell chat spawns', stopDecision({ ...s, sessionId: '' }, { session_id: 'x' }, yes).action === 'spawn');
   ok('stop: second farewell stop of the same chat → none (one spawn per chat)', stopDecision({ ...s, spawnedFrom: 'run' }, { session_id: 'run' }, yes).action === 'none');
+  const end = 1700000000_000, till = { ...s, until: new Date(end).toISOString() };
+  ok('stop: a second before the end of the time → spawn', stopDecision(till, { session_id: 'run' }, yes, end - 1000).action === 'spawn');
+  ok('stop: at the end of the time → limit, no next chat', stopDecision(till, { session_id: 'run' }, yes, end).action === 'limit');
   ok('stop: chat limit → limit', stopDecision({ ...s, chain: 3 }, { session_id: 'run' }, yes).action === 'limit');
   ok('stop: never blocks', ![stopDecision(s, { session_id: 'run' }, { farewell: false, statusCommitted: false })].some((d) => d.action === 'block'));
   ok('STATUS committed in the start second counts', committedAfter(1700000000, false, new Date(1700000000_400).toISOString()));
@@ -188,7 +185,7 @@ function status() {
   const d = stopDecision(s, { session_id: s.sessionId }, { farewell: true, statusCommitted: committed });
   const next = d.action === 'spawn' ? `after the farewell the next chat opens itself (${d.reason})`
     : d.action === 'limit' ? `the run ENDS with this chat (${d.reason}) — say so in the farewell` : `the next chat will NOT open: ${d.reason}`;
-  return `auto-relay ON · chat ${s.chain || 1} of ${s.maxChats || 10} · task: ${s.task}\n${next}`;
+  return `auto-relay ON · chat ${s.chain || 1} of ${s.maxChats || 10}${s.until ? ` · until ${s.until}` : ''} · task: ${s.task}\n${next}`;
 }
 
 // Direct run: compare REAL paths — a junction or symlinked folder breaks a plain compare.
@@ -201,7 +198,9 @@ if (process.argv[1] && directRun()) {
   else if (cmd === 'start') {
     const task = arg('--task');
     if (!task) { console.error('start needs --task "<one line>"'); process.exit(2); }
-    writeState({ active: true, task, chain: 1, maxChats: Number(arg('--max', 10)), startedAt: now(), chatStartedAt: now(), sessionId: sessionId(),
+    const until = arg('--until', '');
+    if (until && !(Date.parse(until) > Date.now())) { console.error(`--until ${until} is no time ahead`); process.exit(2); }
+    writeState({ active: true, task, title: arg('--title', ''), until, chain: 1, maxChats: Number(arg('--max', 10)), startedAt: now(), chatStartedAt: now(), sessionId: sessionId(),
       spawnedFrom: '' });
     setAutonomy(true, 'auto-relay start');
     log(`start · chat 1 of ${readState().maxChats} · session ${sessionId() || '(none)'} · task: ${task}`);
@@ -212,14 +211,14 @@ if (process.argv[1] && directRun()) {
     writeState({ ...s, chatStartedAt: now(), sessionId: sessionId(), spawnedFrom: '' });
     setAutonomy(true, 'auto-relay continue');
     log(`continue · chat ${s.chain} of ${s.maxChats} · session ${sessionId() || '(none)'}`);
-    console.log(`auto-relay chat ${s.chain} of ${s.maxChats} · autonomy ON · task: ${s.task}\nnow /resume in full, then the run block in STATUS.md «Where to continue»`);
+    console.log(`auto-relay chat ${s.chain} of ${s.maxChats} · autonomy ON${s.until ? ` · work until ${s.until}, then close softly` : ''} · task: ${s.task}\nnow /resume in full, then the run block in STATUS.md «Where to continue»`);
   } else if (cmd === 'stop') {
     writeState({ ...s, active: false, stoppedAt: now(), stopReason: arg('--reason', '') });
     const off = setAutonomy(false, 'auto-relay stop');
     log(`stop · ${arg('--reason', '')}`);
     console.log(`auto-relay OFF${off ? ' · autonomy OFF' : ''}`);
   } else if (cmd === 'status') console.log(status());
-  else if (cmd === 'open') code = open();
+  else if (cmd === 'open') code = await open();
   else { console.error('usage: relay.mjs start|continue|status|stop|open|--check'); code = 2; }
-  process.exit(code);
+  process.exitCode = code;   // not process.exit: after a fetch it aborts on Windows (e2e-remote, 2026-12-23)
 }
