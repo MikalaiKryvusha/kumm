@@ -1,0 +1,68 @@
+# Foliage Motion Fix - Reduced Shimmer
+
+> **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md)
+> **Status:** read and checked against the files of the game and of pack 0.4.4, never started. Nikolai decides. Nothing entered the pack.
+> **Outbound:** [our shrub comparison](../../testcases/reports/2026-12-21_komp_foliage166.md) · [plan of KrinikOblivionGraphics](../../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · [the sister add-on for the clouds](../../../OblivionRemastered/researches/153_cloud_coverage_fix.md)
+
+[OWNER] 23 December 2026 20:50 Minsk · «моды, которые хочется взять в сборку» · «проверить на конфликтность, нужна ли адаптация, нужна ли ликализация, оптимально ли сделаны».
+
+**Source:** [Nexus 5889](https://www.nexusmods.com/oblivionremastered/mods/5889), kernel0010, version 1, one file of 97 KB, 17 December 2026 · [source code](https://github.com/viktor2097/OblivionFoliageMotionFix), viktor2097, commit fb14163, the shader code written with AI by the author's own words. 82 downloads on 23 December.
+
+**What a player gets.** Leaves and bushes that move in the wind smear and shimmer less with DLSS, FSR, TSR and TAA. The movement itself stays as it is.
+
+**Recommendation.** [AI] Not in this form. Take the repair, leave the add-on: it needs ReShade, which Nikolai took out of the pack on 13 December. Two ways without ReShade, below. [/AI]
+
+## What is wrong in the game
+
+The game works out where a leaf was one frame ago and hands that to DLSS and the others. Read in the game's own shaders of 1.512.105.0: the place in the wind texture is computed for this frame as `x + 1 − phase − time + offset` and for the previous frame as `x + 1 + offset − phase − time`. On paper this is one number. In single precision the last digits differ, so a leaf gets a small false movement every frame.
+
+- The repair puts the previous frame into the order of this frame, 12 changed lines in each shader ([wind.py](https://github.com/viktor2097/OblivionFoliageMotionFix/blob/fb14163/developer/wind.py)).
+- The false part grows with the clock of the game. Computed here with single precision and assumed sizes: the worst difference is 6e-5 of the texture coordinate after 10 minutes, 2.4e-4 after an hour, 1e-3 after four hours. [AI] So the gain should be small right after a start and larger in a long session. This is a calculation, nobody has looked at it in the game. [/AI]
+- All these operations carry the mark `fast`, so a driver may reorder them itself. The size of the effect can differ between cards.
+
+## 1. Conflicts
+
+Checked with [foliage5889.py](../../testcases/tools/komp-shaders/foliage5889.py) against Full 0.4.4, `cand5`, both languages.
+
+| What | Result |
+|---|---|
+| Files of the mod | One, `FoliageMotionFix.addon64` in `Binaries/Win64`. No path of the pack is the same |
+| Materials it repairs | 62 pixel shaders, 144 materials of trees and bushes. None of the 64 archives of Full replaces one of them, none brings shaders of its own. 62 of the 64 do replace some package of the game, so the search is able to find one |
+| Records, Lua, keys | The mod has no plugin and no script. ReShade itself opens on Home |
+| `r.Velocity.EnableVertexDeformation` | Must not be 0. Nothing in Full names it, 1095 packages, all Lua, INI, JSON and DLL read. The game leaves it at 2, automatic, and `r.VelocityOutputPass=0` in its `DefaultEngine.ini` makes that «on». So the wrong movement is at work in our pack today |
+| Our foliage work | No overlap. KrinikOblivionGraphics sets how far and how dense plants are drawn, the mod changes how their movement is reported. Greener Grass and Enhanced Tree Bark are in the pack and do not touch these materials |
+| 🔴 LTSharpe Performance Fix | A real loss. `GpuMenuShot` switches itself off when ReShade stands in as `dxgi.dll`, written in `OblivionPerfFix.ini` of 2.0.2 and in the text of its DLL. Every opening of the inventory, the map or the magic page then waits again for the picture behind the menu, about 45 ms at 4K by the author's number |
+| Branches of 0.5.0 | None does the same. `feature/ssr-fix` listens to the same Direct3D 12 calls that ReShade wraps, the two were never tried together |
+
+ReShade was excluded by Nikolai: «Исключаем ReShade, нативная графика», [plan 104](../../../OblivionRemastered/plans/104_after_review.md), review of 13 December 2026.
+
+## 2. Adaptation
+
+- **The game version fits.** All 62 shaders of its table lie in our 1.512.105.0, byte for byte, 127 353 shaders read. Every shader is compared by SHA-256 before it is replaced, a changed game keeps its own.
+- **As it is,** the mod needs ReShade with full add-on support, a new program in the pack and in the launcher.
+- **Without ReShade, way A.** The same 12 lines corrected in the shader archive of the game and shipped as one more archive in `~mods`: 62 pieces, 19 MB, and the list of the library, 6 MB. No DLL, no work while the game runs, nothing for a menu, and it would suit both editions. [AI] Small to medium work. Open: whether the game takes a replaced shader library from `~mods`, nobody here has tried it. [/AI]
+- **Without ReShade, way B.** LTSharpe takes it into OblivionPerfFix, as he did with the cloud repair of the same author in 2.0.2. He wrote under this mod on 19 December: «This has been bothering me a lot in tree-heavy areas next to Skingrad». The pack takes his newest version in every release anyway. Nothing about foliage motion stands in his repository on 23 December.
+
+## 3. Localisation
+
+One checkbox and four status lines, English only, inside the window of ReShade. Nothing in the menus of the game. A search for «foliage» and «motion» on Nexus on 23 December finds no translation. Without ReShade there is no text at all.
+
+## 4. Quality
+
+- Good: it works once, when the game builds a shader. No timer, no search through the scene, no reading of files while playing. Before and after the repair the bytes are checked by SHA-256. The archive holds the add-on and three text files.
+- Its price: a second copy of every foliage pipeline is built at the start, and every change of a pipeline goes through a short look into a table, both only because of the checkbox that switches the fix.
+- The real price is ReShade, which stands between the game and Direct3D 12 on every call, and the lost `GpuMenuShot`. Neither was measured here.
+- The table inside the shipped add-on is the same as in the public source, byte for byte.
+
+## Comments
+
+All 3 comments on the one page read on 23 December 2026, 20:58, Bugs 0, no change list on the page. The page text is kept in the private pack, `_library/_nexus_notes/5889.md`.
+
+- Madrok9 sees no difference in the screenshots. The author: hard to catch in a still, the 4K video shows it, «This mod does the most if you don't use Ultra+».
+- LTSharpe26: «Another impressive mod!»
+
+## Not checked
+
+- Nobody of us has seen the effect. The author's video was not watched. For the game: two films of the same trees in wind, near Skingrad, DLSS as Nikolai plays, at the start and after an hour, with and without the repair.
+- The cost of ReShade on our machine.
+- The repair was not applied to the shaders here. A run that used the author's own checker was stopped by the permission check, rightly, downloaded code is not to be run. What the repair changes was read in its source.
