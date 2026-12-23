@@ -24,7 +24,7 @@
 **Waiting for Nikolai:** horses in the generator, the advice is to leave them out · size and colour of the clock, it goes into 0.4.5. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
 
 <!-- mods31 -->
-**From the seat mods31, session e287fda0, closed on 23 December 23:15.** [Bug 280](bugs/280_komp_cyrillic_font_crash.md), the crash by Russian letters, is repaired in `feature/font-crash`, public d5e0d92, private b49eea0, for 0.4.5 in both editions, its run `f1` is with main045.
+**From the seat mods31, session e287fda0, closed on 23 December 23:05.** The folder `.work/ft_font_crash` stays until the merge, the run needs `_work/names280` in it. [Bug 280](bugs/280_komp_cyrillic_font_crash.md), the crash by Russian letters, is repaired in `feature/font-crash`, public d5e0d92, private b49eea0, for 0.4.5 in both editions, its run `f1` is with main045.
 
 - [ ] 🎯 **The 31 mods:** 28 have a verdict, three are not finished (4676, 2369, 5873), the library of 5767 is not read. [State, files and tools](researches/oblivion/nexus_search_2026_12_23.md#state-of-the-31-he-chose-23-december-2026-2305-seat-mods31), [page for Nikolai](researches/oblivion/nexus_verdicts_ru.html), not shown to him yet. Then all «take it» together on the stand, one short run, house rule 46.
 - [ ] `GreenerGrass_P` of the pack has a table of an older engine that our reader refuses. Does the game take it at all? Look at the grass with and without it.
