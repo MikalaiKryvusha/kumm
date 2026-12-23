@@ -2,6 +2,7 @@
 
 Title -> Continue -> confirm -> 32 s in the world. Prints the version stamps and errors of this boot. [TESTED: 2026-12-22 · testcases/reports/2026-12-22_komp042_game.md]
 """
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -72,6 +73,10 @@ def main(folder, lang):
     say("loaded")
     time.sleep(4)
     Live(folder).no_idle_camera()
+    if os.environ.get("KOMP_CALM"):
+        # Two runs of 23 December were lost to a crab that killed the hero during the 32 s. Both commands are toggles, sent once.
+        call("kcscmd", "tcai")
+        call("kcscmd", "tai")
     time.sleep(28)
     alive(pid)
     call("status")

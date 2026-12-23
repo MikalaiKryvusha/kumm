@@ -89,6 +89,16 @@ Learned with the soul gems on 22 December, [report](../../reports/2026-12-22_kom
 - **One process speaks to one start of the game.** A second game needs a new process.
 - **`tasklist` cuts the process name** in its table form. Use `/FO CSV`, or `running()` of `komp_session.py`, which also holds lock, start and stop for a runner.
 
+Learned with the water on 23 December, [report](../../reports/2026-12-23_komp_water_rays.md):
+
+- **The idle camera is off in every guarded run** since `komp_enter.py` calls `Live.no_idle_camera()`. [OWNER] 23 December 2026 02:13 Minsk · «Камера при неактивности начинает крутиться. Можешь отключить? Это машеает нам».
+- **`KOMP_CALM=1` before `komp_enter.py`** sends `tcai` and `tai` right after the load. Both are toggles: an even number of calls wakes everybody again. A save with an enemy beside the hero kills him within the 32 s.
+- **Better: a test save with nobody alive.** [OWNER] 23 December 2026 02:59 Minsk · «Да убей ты его и сохранись». `KUMM/.work/save276/overlay_clean` is the lake Rumare with the crab and four others dead, for `komp_run.ps1 -Overlay`. `clean_save.py` beside it makes such a save anywhere.
+- **`SetEssential <kind> 1` is refused** by `channel_guard.py`, it marks the whole kind and stays in the save, [bug 276](../../../bugs/276_DONE_komp_unconscious_creatures.md).
+- **`komp_enter.py` still speaks to the game during its 32 s.** Start the next program after its last line.
+- **`wcam "x y z yaw pitch"`** is a free camera without hero and interface, `wcam stop` ends it, both through `scene.send`. It sways until `StopAllCameraShakes(true)`. Its numbers are those of Unreal: the position of the game times 1.42875, the sign of y turned, heading minus 90.
+- **A look at the frames comes before the numbers.** Four series of that night were void: a turning camera, a game left in the variant before, the load menu after a death.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

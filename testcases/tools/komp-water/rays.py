@@ -98,7 +98,8 @@ class Water(Live):
     def __init__(self, run):
         super().__init__(run)
         self.file = self.run / "water_stock.json"
-        self.view, self.now = None, None
+        self.ready()  # not the load menu after the death of the hero
+        self.view = None
         self.have = self.values()
         kept = json.loads(self.file.read_text()) if self.file.exists() else {}
         # A series that stopped halfway leaves its variant on. Taken for the stock state it made two series of 23 December void.
@@ -119,8 +120,7 @@ class Water(Live):
         wanted, before = {**self.stock, **VARIANTS[variant]}, self.have
         sets = [f"{n} {wanted[n]:g}" for n in NAMES if abs(before[n] - wanted[n]) > 1e-6]
         self.say("variant", variant, "changes", len(sets))
-        assert sets or variant in ("stock", self.now), "nothing to change, so this is not the variant it is called"
-        self.now = variant
+        assert variant == "stock" or any(abs(self.stock[n] - v) > 1e-6 for n, v in VARIANTS[variant].items()), "this variant is the stock state"
         if not sets:
             return
         self.have = self.values(sets)

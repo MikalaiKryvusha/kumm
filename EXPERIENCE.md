@@ -54,7 +54,7 @@
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
 > <!-- classes: missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
->      shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
+>      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
      census-by-own-pattern, verified-on-the-easy-case, hook-after-event, mod-breaks-game-flow, demo-voice-ahead-of-frame, wrong-model-of-the-cost,
@@ -118,6 +118,16 @@ mechanized: `tools/pack043/voices/table.py` of branch `0.4.3-voices`, red with t
 **Lesson:** where a thing is put together from two sources, check the joint over the whole set, the accepted example lies inside one source. Before asking how to compress, count how often the same content lies there. And a row of a table is a name, not yet something a player hears: ask first whether the game still uses it.
 **Repro:** `python -B -X utf8 table.py <built> <bsa> <lines.tsv> <table.tsv>`, the commands stand in the README beside it.
 **Trigger:** a demo was accepted and the full set is built → a check over every item first, then the next demo.
+
+### EXP-0754 · 2026-12-23 · ❌→✅ · #oblivion #measurement #rendering #owner-eye
+class: measurement-of-another-state
+mechanized: `testcases/tools/komp-water/rays.py`, refuses a moved view, a dead hero and a changed stock state
+**Context:** the cost of the water by rays, a series of variants forward and back.
+**Tried / did:** the numbers of the first series were told to Nikolai before the frames were opened. The idle camera had turned the view, another session was loading the processor. A later series ran while the game was still in the variant before, because the tool had stopped halfway and I had deleted its note of the stock state.
+**Result:** ❌ «half as expensive» was wrong: rays for the reflections alone take a fifth off the added time, all savings together 38 %, and «no difference from above» compared the rays with themselves. ✅ both were taken back in the chat, clean series agree within 0.2 ms in three games.
+**Lesson:** open the frames of every variant before the first number leaves the machine. A tool that switches a state proves the state it starts from, and an even result between two variants is a reason to read the variables back.
+**Repro:** `python -B -X utf8 testcases/tools/komp-water/rays.py <run> read` before a series, then the sheet of its frames
+**Trigger:** a comparison shows no difference, or the first number of a series looks fine → read the state back and look at the frames.
 
 ### EXP-0753 · 2026-12-23 · ❌→✅ · #git #parallel-sessions #dirty-tree
 class: shared-tree-reverted
