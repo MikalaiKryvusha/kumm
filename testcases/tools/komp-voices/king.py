@@ -51,17 +51,14 @@ WHERE = """
 """
 # Read in the scripts of Oblivion.esm on 23 December 2026. Valen Dreth begins when the hero is closer than 610 units to
 # CGValenDrethTauntMarker, and the hero starts 619 away: without a step nobody ever speaks. The guards open the door only when he stands
-# in CGTriggerZoneCell by the window (stage 13 to 14). Places in Unreal units, the start is 811 77.
-GRATE, WINDOW, GUARDS_NEAR = "620 90 177", "1158 385 160", 650
-STEP = """
- local p=controller():K2_GetPawn() local l=p:K2_GetActorLocation() local x,y,yaw=arg:match("(%S+) (%S+) (%S+)")
- p:K2_TeleportTo({X=tonumber(x),Y=tonumber(y),Z=l.Z+5},p:K2_GetActorRotation()) controller():SetControlRotation({Pitch=0,Yaw=tonumber(yaw),Roll=0})
- l=p:K2_GetActorLocation() return ("the hero stands at %.0f %.0f %.0f"):format(l.X,l.Y,l.Z)
-"""
+# in CGTriggerZoneCell by the window (stage 13 to 14). He looks at the grate from the start, so half a second of W wakes Dreth and three
+# times 0.9 s of S lead to the window, as a player goes. A teleport to the middle of that trigger puts him behind the wall, he dies.
+# [TESTED: 2026-12-23 08:10 · testcases/reports/2026-12-23_komp043_prison.md]
+GUARDS_NEAR = 900
 NEAREST = """
  local p=controller():K2_GetPawn() local l=p:K2_GetActorLocation() local best=99999
  for _,a in ipairs(FindAllOf("VPairedPawn") or {}) do
-  if valid(a) and a~=p then local b=a:K2_GetActorLocation() best=math.min(best,math.sqrt((b.X-l.X)^2+(b.Y-l.Y)^2+(b.Z-l.Z)^2)) end
+  if valid(a) and a~=p and not a:GetFName():ToString():find("ValenDreth") then local b=a:K2_GetActorLocation() best=math.min(best,math.sqrt((b.X-l.X)^2+(b.Y-l.Y)^2+(b.Z-l.Z)^2)) end
  end
  return ("%.0f"):format(best)
 """
@@ -96,7 +93,10 @@ def listen(live, seconds, until=None):
                 looked = now
                 if int(live.ask(NEAREST)) < GUARDS_NEAR:
                     back = True
-                    live.say("the guards are here", live.ask(STEP, WINDOW))
+                    live.say("the guards are here")
+                    for _ in range(3):
+                        live.key(0x53, .9)
+                        time.sleep(.3)
                     live.still("guards")
             if row != last:
                 log.write(f"{now - begin:.1f}\t{row}\n")
@@ -181,7 +181,8 @@ def play(run):
         # An empty text only reads the question. On 23 December the race question stayed open for eight minutes, no prison came.
         scene.send("message", "Вы уверены, что хотите выбрать")
         prison = both(live, "prison", PRISON)
-        live.say(live.ask(STEP, GRATE))
+        time.sleep(6)  # the editor closes
+        live.key(0x57, .5)
         live.say(live.ask(WHERE))
         listen(live, PRISON - 10)
         assert all(p.wait(60) == 0 for p in prison), "no recording of the prison"
