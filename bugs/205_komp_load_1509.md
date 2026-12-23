@@ -9,6 +9,20 @@
 
 [OWNER] 23 December 2026 19:03 Minsk, to my question «Добавляем мод русских имён в «Исправленную ваниль» следующим выпуском?», typed in the English layout · «lj,fdkztv ctqxfc», that is «добавляем сейчас». Before that, 18:14 «ИСПРАВЛЕННАЯ ВАНИЛЬ ВСЕГДА ВЕДЕТСЯ И ОБНОВЛЯЕТСЯ СИНЗРОННО С ПОЛНОЙ СБОРКОЙ ВО ВСЕХ ВЫПУСКАХ!»
 
+### Done in candidate 5, 23 December 2026
+
+The design below was built as written, with three decisions. [AI]
+
+1. **The library answers without the Lua API.** `repair` returns 1 or 0, that is «my result is the top value of the stack», and the top value is the argument of the caller. So it needs neither the headers of UE4SS nor an import, and stays the same build as before.
+2. **The path is relative to the exe,** `ue4ss\Mods\…`. By its documentation LoadLibrary searches such a path from the folder of the exe, so Russian letters in the path of the game should not matter. Such a folder was not tried.
+3. **`main.lua` is made of two files,** `repair.lua` in every variant and `alphabet.lua` only beside Russian text, by `tools/pack050/names.py`. No `require`, one file less to find.
+
+The place of the plugin in `OBSE/Plugins` is empty in Full now. The library answers «ready» 0.7 ms after its script has started, before the title screen. A second call, after a reload of the mods, changes nothing.
+
+Runs in the game: [report](../testcases/reports/2026-12-23_komp044_names.md). Seen on the way: a name typed by keys goes to the core as a key, so Fixed writes clean save names without NL-Tag Remover. The «[NL]…» save of candidate 3 came from the stand. [/AI]
+
+### The order and the design
+
 - **The hole.** The editor of Fixed refuses Russian letters, but a player who goes from Full to Fixed brings such a hero along. Autosaves and named saves then crash the game at the same address, seen by helper6 in Fixed RU, [run](../testcases/reports/2026-12-23_komp044_fixed.md).
 - **What Fixed has:** `version.dll` (Performance Fix), `dwmapi.dll` with UE4SS, one script mod KrinikOblivionManager. No OBSE64, no address library, its profile has `launch: None`, Play starts `OblivionRemastered.exe`. In Full the repair is an OBSE64 plugin.
 - [AI] **Design.** The native half needs nothing of OBSE64, it compares two places and changes two bytes. As a Lua library, exported `luaopen_…`, loaded by its own `main.lua`, it runs wherever UE4SS runs: precedent `ue4ss/Mods/MagicSkillLevelingFixed/scripts/KrinikCast.dll`. The same file serves both editions, the plugin in `OBSE/Plugins` leaves Full. The other way, OBSE64 with its loader, two libraries and another start file for Fixed, brings five files and a new way to start for two bytes. [/AI]

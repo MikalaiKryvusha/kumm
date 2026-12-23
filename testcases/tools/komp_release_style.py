@@ -44,13 +44,18 @@ def check(body, tag):
     require(subtitle and subtitle.get_text().startswith('Krinik Oblivion Mod Pack '+tag[1:]+' · Oblivion Remastered '),
             'Wrong subtitle or release version')
     expected = [(label, 'https://img.shields.io/badge/'+label+'-'+color+'?style=for-the-badge',
-                 f'{URL}/blob/main/docs/releases/{tag[1:]}.{lang}.md')
+                 f'{URL}/blob/main/docs/releases/{tag[1:]}.md#{label.lower()}' if one_file(tag) else f'{URL}/blob/main/docs/releases/{tag[1:]}.{lang}.md')
                 for lang,label,color in [('ru','Русский','C0392B'),('en','English','2C7BE5')]]
     require(badges(doc) == expected, 'Check badge labels, style, order, colors and versioned destinations')
     bar = subtitle.parent.find_next_sibling('p')
     require(bar and bar.get('align') == 'center' and badges(bar) == expected and '\xa0' in bar.get_text(),
             'Missing centered language row or spacing')
     require(cover.find_next('h3') == subtitle.parent, 'Header order changed')
+
+
+def one_file(tag):
+    """Since pack 0.4.4 both languages stand in one file and the buttons lead to its headings. [OWNER] 23 December 2026 19:45 Minsk."""
+    return tag[1:2].isdigit() and tuple(map(int, tag[1:].split('.'))) >= (0, 4, 4)
 
 
 def main():

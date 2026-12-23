@@ -26,7 +26,10 @@ STRDEL = 0xd989c0
 fixture = ct.CDLL(str(work/"fixture.dll"))
 fixture.testCopy.argtypes = [ct.c_void_p]
 fixture.testCopy.restype = ct.c_bool
-assert not hasattr(ct.CDLL(str(work/"KrinikOblivionRussianNames.dll")), "testCopy"), "test entry in the shipped DLL"
+shipped = ct.CDLL(str(work/"KrinikOblivionRussianNames.dll"))
+assert not hasattr(shipped, "testCopy"), "test entry in the shipped DLL"
+# The entry Lua calls. This process is not the game, so it has to answer with no result.
+assert shipped.repair(None) == 0, "the library takes another program for the game"
 
 
 def fresh():
@@ -57,8 +60,12 @@ image = fresh()
 assert fixture.testCopy(image)
 touched = changed(image)
 assert touched and set(touched) <= set(range(0x4768c1a, 0x4768c1e)), touched
-assert not fixture.testCopy(image) and changed(image) == touched
-print("install: refusals", 6, "hooked prologue ok, bytes changed", [hex(x) for x in touched])
+# UE4SS runs the script again when it reloads its mods: done already, nothing written, and a damaged handler is still refused.
+assert fixture.testCopy(image) and changed(image) == touched
+image[0x4768c94] = bytes([image[0x4768c94][0] ^ 0xff])
+assert not fixture.testCopy(image)
+image[0x4768c94] = bytes([image[0x4768c94][0] ^ 0xff])
+print("install: refusals", 7, "hooked prologue ok, second call harmless, bytes changed", [hex(x) for x in touched])
 patched = image
 
 

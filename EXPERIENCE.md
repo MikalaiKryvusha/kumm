@@ -98,6 +98,26 @@
 
 ## Entries
 
+### EXP-0790 · 2026-12-23 · ❌→✅ · #testing #launcher #parallel #stand
+class: two-stands-one-machine
+mechanized: none: `.work/helper7/launcher.sh` belongs to one release, the lock knows one seat and not two stands of it
+**Context:** Four updates by the launcher and a game run of the same seat at the same time, to save eight minutes.
+**Tried / did:** The updates only read the game folder, so I took them for independent.
+**Result:** ❌ Four red rows. The text was «Игра запущена. Закройте её и нажмите <Install> ещё раз»: the launcher under test looks for a running game and rightly refuses. ✅ Repeated without a game.
+**Lesson:** Before two stands run side by side, ask what the PRODUCT of each looks at, not only what files it touches. A launcher looks at the processes of the whole machine.
+**Repro:** decode the log first, `python -I -X utf8 -c "print(open(r'<log>','rb').read().decode('cp866','replace'))"`, the reason stands there in words.
+**Trigger:** starting a second stand while the game or the launcher runs.
+
+### EXP-0789 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #names #claims
+class: stand-writes-past-the-ui
+mechanized: a line in `testcases/tools/komp-scene/REMOTE.md`, names are typed by keys
+**Context:** A save of the hero «Криник» made in Fixed Vanilla was called «[NL]» and broken letters. It looked like a second defect beside bug 205.
+**Tried / did:** The stand had written the name with `SetCurrentName` on the view model. Typed by keys into the same field, the game wrote a clean name.
+**Result:** ✅ No defect, one planned repair less. The field gives the core a key and keeps the letters in Unreal, the model call hands over the letters themselves.
+**Lesson:** A strange state is first repeated by the path of a player, before anybody plans its repair. A call past the interface tests another product.
+**Repro:** `.work/names044/step.py <run> type <x> <y> <name>`: a click, then SendInput with KEYEVENTF_UNICODE.
+**Trigger:** a defect seen only in a state that a stand had made.
+
 ### EXP-0788 · 2026-12-23 · ✅ · #oblivion #reverse-engineering #altars #blast-radius
 class: shared-setting-two-users
 mechanized: `testcases/tools/komp_altars.py` asserts that the three places of the shop stay untouched
