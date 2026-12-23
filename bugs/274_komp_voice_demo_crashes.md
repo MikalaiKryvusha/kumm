@@ -26,7 +26,7 @@
 | 23 December 03:22 to 04:42, eight talks, guard, M'aiq, Adamus, beggar and others | the hero's own action | yes | no, the subtitle was already hidden | no |
 | 23 December 04:42, Sir Thedret | the hero's own action | yes | **yes** | yes |
 
-So the new voices are not needed for it, and the distance is not the condition either. The line that is cut off by the close is the suspect, seen once. **Open, matters for players:** does it happen when a player leaves with Esc in the middle of a line, with a person who belongs to the world? Until then `talk.py` waits for three silent seconds before it closes.
+So the new voices are not needed for it, and the distance is not the condition either. The line that is cut off by the close is the suspect, seen once. **Esc of a player, 23 December 05:27, 0.4.2, run `esc_0525`:** pressed 5 s into the line of Claudius Arcadia and of Jastira Nan. The game lived both times. With Jastira the line stopped and the talk stayed open. So the first Esc does not close the menu over a running line, our remote did. Not settled: leaving the talk by Esc did not work on this stand, where the AI of people is off, and nobody tried it with a person of the world or with the new voices. Until then `talk.py` waits for three silent seconds before it closes.
 
 ## What went wrong in the work
 
