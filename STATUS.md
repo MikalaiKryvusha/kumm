@@ -23,8 +23,12 @@
 - [ ] 📦 **The last candidate,** then `pieces.py stage`, the six steps of [plan 179](../OblivionRemastered/plans/179_piecewise_updates.md) in the branch `0.4.5`, his look, his word. After it v0.4.3 leaves GitHub, his word of 23 December 23:55 stands in plan 179.
 - [ ] `0.5.0` takes `0.4.5` in both repositories, `git merge`, in a folder of its own: public `main` with launcher 0.5.5 is in `0.4.5` already.
 
+**The contents of 0.4.5 are frozen.** [OWNER] 24 December 2026 02:28 Minsk · «хорошо, 0.4.5 выпускаем такой, какая она уже есть» · «Картинок и гифок наделаете красивых?» He looks at the page of the release, then comes the word to publish.
+
 **After 0.4.5, decided on 24 December, nothing begun:**
 
+- 🪟 **0.4.6: the settings of graphics are transparent over the game,** all but the row in use fades away. [OWNER] 24 December 2026 02:29 Minsk · «В 0.4.6 хочется сделать меню настроек графики прозрачное поверх игры, с исчезающими опциями, когда с одной из взаимодействуют. Я заказывал раньше». His words of 22 December and the steps stand in [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), the mockup comes first.
+- ⚖️ **Every mod of the pack is judged once more,** [epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), his order of 24 December 02:26.
 - 🎨 **The quality of things,** [idea 37](ideas/oblivion/37_item_level_and_quality.md): colours, numerals, names, the curve, damage, weight, price, rounding and the card are all agreed with him. It needs an epic plan.
 - 🧠 **KrinikOblivionHeroLeveling,** [epic 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md): one mod for all skills, KrinikCast and KrinikOblivionStealth move in. First step the audit, `.work/team050/skills.txt`, its text names an old coordinator.
 - [Bug 282](bugs/282_komp_greener_grass_header.md), Greener Grass, wants two stills to compare.
@@ -154,7 +158,7 @@ See [engine phases](MASTER_PLAN.md#from-here-to-there--the-phased-path) for the 
 
 - [ ] Quality selectors of the graphics menu, a reversible Minimum for each group: [state and open step](PROJECT_HISTORY.md#22-december-2026--sections-moved-out-of-statusmd-at-the-close-of-session-fb0b67).
 - [ ] [Soul accumulation in gems](../OblivionRemastered/plans/101_smart_soul_gems.md) · the owner called it important on 22 December 17:46. State and next steps are in the handover of the seat souls at the top.
-- [ ] [Transparent settings over the world](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · on 22 December 17:42 the owner described the behavior: everything except the slider in use fades out while it is held, and for 3 s after a step. Not started. The mockup and the owner of the pause come first.
+- [ ] [Transparent settings over the world](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · **0.4.6 since 24 December, see the top** · on 22 December 17:42 the owner described the behavior: everything except the slider in use fades out while it is held, and for 3 s after a step. Not started. The mockup and the owner of the pause come first.
 
 - [ ] [Full gameplay follow-up](bugs/255_komp_full_actions.md) · Restore the three approved combat mods to the test plan, the owner confirmed on 22 December 17:48 that they are important. Verify headshots and both stealth mods together. Review poison confirmation and [HUD time](bugs/181_komp_clock_widget.md). Do not reintroduce MoreQuickKeys.
 
