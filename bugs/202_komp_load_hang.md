@@ -5,6 +5,14 @@
 **When/context:** 2026-12-20 12:53, Nikolai loading his save after the restart; reported 12:54
 **Fixing:** this session
 
+## 23 December 2026 08:35 · a hang while loading, without MoreQuickKeys
+
+- **Seen once,** the stand of the voices, pack 7adb21c33264 (0.4.3 with the voices, not published), Full RU, Continue from the title into the test save `.work/save276/overlay_clean`. The same save had loaded on this pack at 08:31, and on 0.4.2 in about ten starts of the night. MoreQuickKeys has not been in the pack since 0.4.1, so this is another case than below.
+- The window did not answer from 08:35:44 on, UE4SS.log stands still at that moment, about one core busy, the process alive at 08:39.
+- Two dumps 30 s apart show the same stack of the game thread: `NtDelayExecution` ← `SwitchToThread` ← exe+0xF2F726 ← exe+0xF5ED14 ← exe+0x3D7D93E ← exe+0xDF2130 ← exe+0x102F175 ← exe+0x102F3DD and further into the engine tick. It turns in a waiting loop of the engine itself. No Lua function and no mod stands on that stack, only the ProcessEvent hook of UE4SS far below.
+- Traces: `KUMM/.work/hang_0835`, `h.dmp`, `h2.dmp`, `h.cdb.txt`, `stacks.txt`, `UE4SS.log`.
+- [ ] Next: name exe+0xF2F726 and its caller, which queue or task it waits for, and look at the other threads in `stacks.txt` for the one that should have finished it. Then count loads: twenty times Continue on 0.4.2 and on the pack with the voices, before 0.4.3 with the voices goes out.
+
 ## The owner's words
 
 - 2026-12-20 12:54 «опять зависла загрузка, уже который раз за два дня. Нужно разобраться!»

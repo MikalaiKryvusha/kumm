@@ -92,7 +92,7 @@ def fight(name):
 
 
 def leave(name, who):
-    """Bug 274: the talk of an ordinary player, the key Esc 5 s after its start, while the person speaks. Is the game alive after it?"""
+    """Bug 274: the talk of an ordinary player who skips the line with E 5 s after its start, while the person speaks. Is the game alive after it?"""
     from cases import Combat
     from king import TALK
     live = Combat(RUNS / name)
@@ -107,8 +107,13 @@ def leave(name, who):
     live.track("head", "Actions/IA_Game_Actions_Activate", 60, 63, 70)
     time.sleep(5)
     print("BEFORE ESC", live.ask(TALK)[:120], flush=True)
+    # Esc does nothing while a person speaks, seen on 23 December 08:32. A player skips the line with E, and leaves with Esc at the answers.
+    for pause in (1.2, .4, 1.5):  # in the middle of a line, then twice in a hurry
+        live.key(0x45)
+        time.sleep(pause)
+        print("AFTER E", live.ask(TALK)[:110], flush=True)
     live.key(0x1B)
-    time.sleep(3)
+    time.sleep(2)
     alive = session.running()
     print("AFTER ESC, game", "ALIVE" if alive else "GONE", live.ask(TALK)[:120] if alive else "", flush=True)
     assert film.wait(40) == 0 and session.running(), "the game ended"
