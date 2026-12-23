@@ -1,0 +1,17 @@
+# Wet and Cold Breath
+
+> **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md)
+> **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: the idea as a module of our own on the events of the weather. [/AI] His word is open.
+
+[OWNER] 23 December 2026 Minsk · 21:15 «хочется взять»
+
+**Source:** [Nexus 5868](https://www.nexusmods.com/oblivionremastered/mods/5868), acai0121, version 1.4, files 24725 (UE4SS 1164) and 24726 (stable), 21 KB, 22 December 2026. All 15 comments and the one bug read.
+
+**What a player gets.** Breath in the cold for the hero, people and horses near him. Drops and small splashes after rain and swimming.
+
+- **Conflicts.** One UE4SS folder, no asset, no plugin. It uses three effects of the game: `NS_CharacterEffect_DisintegrateArmor`, `NS_Static_GasCloud_01`, `NS_CharStep_Water_01`. The place of the snow regions is a table of its own.
+- **Adaptation.** Two builds, one for UE4SS 1164. A comment tells of an endless loading screen with UE4SS 4.0 and the wrong build. The pack carries 4.0.0 (30afe5ff), so it needs a run first.
+- **Localisation.** No text in the game. The comments in the code are Chinese.
+- **Quality.** 1831 lines of Lua hang on `BP_OblivionPlayerCharacter_C:ReceiveTick`, that is every frame. `FindAllOf("VPairedCharacter")` and `FindAllOf("VPairedCreature")` every 180 frames. That is against house rule 7, the price was not measured. The effects appear and vanish at once by a comment.
+
+**Way for our own.** `VWeatherAudioPlayer:SetRainIntensity` tells the rain, the weather actor the snow. Effects hang on the character and live by themselves, so nothing has to run in a frame.

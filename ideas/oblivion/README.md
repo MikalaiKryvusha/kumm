@@ -114,6 +114,10 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 5804 | [Resource HUD - MSPR](nexus-5804.md) |
 | 5809 | [Arena Alive](nexus-5809.md) |
 | 5850 | [Prison Chains Redux](nexus-5850.md) |
+| 5842 | [ReAjusted-Unenchanted Staves](nexus-5842.md) |
+| 5865 | [Amulet Position Fix](nexus-5865.md) |
+| 5868 | [Wet and Cold Breath](nexus-5868.md) |
+| 5874 | [Welkynd and Varla Stone Sound Restoration](nexus-5874.md) |
 | 5889 | [Foliage Motion Fix - Reduced Shimmer](nexus-5889.md) |
 | 5886 | [Show All Active Quest Markers on Map](nexus-5886.md) |
 
