@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0764 · 2026-12-23 · ❌→✅ · #oblivion #build #retoc #determinism #tests
+class: nondeterministic-build
+mechanized: `tools/pack050/graphics_sliders.py` (`--no-parallel`), `tools/pack050/test_build.py` (two compositions have to be equal)
+**Context:** the composer of 0.5.0 makes every pack twice and compares. The Russian settings archive differed once, four builds after it were equal.
+**Tried / did:** took the one suspicious step out of the long build and ran it alone: `retoc to-zen` over the same two tables, 200 times with threads, 200 times without.
+**Result:** ✅ with threads 11 of 200 archives came out in another order of bytes, without threads none, and the published archive is still reproduced. The content was right every time, only the check by hash saw it.
+**Lesson:** a red that comes once is a finding, not noise. Isolate the step that uses threads and repeat it hundreds of times instead of the whole build. Every `to-zen` with more than one asset needs `--no-parallel`. Open twins: `character_editor_menu.py`, `spell_light_pak.py`, to be changed when their mods get a new build anyway.
+**Repro:** `python -B -X utf8 .work/water_menu/zen.py 200`
+**Trigger:** two builds of the same sources differ, a hash in a release changes without a change of the source.
+
 ### EXP-0763 · 2026-12-23 · ❌→✅ · #oblivion #remote #ue4ss #stand #ffmpeg #dialogue
 class: stand-blames-the-product
 mechanized: `testcases/tools/komp-voices/skip274.py` (own recorder) · none-yet for the remote itself
