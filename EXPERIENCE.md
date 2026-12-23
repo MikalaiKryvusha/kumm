@@ -98,6 +98,25 @@
 
 ## Entries
 
+### EXP-0803 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #loot #claims
+class: green-by-the-wrong-word
+mechanized: `c3` of `testcases/tools/komp-souls/staves_run.py` compares forms before and after death, not names of meshes
+**Context:** do living mages take a blank staff into the hand, case C3 of the staves.
+**Tried / did:** the stand read the meshes on the body and searched for the word «shock», the model the map file names. The model in the game is called `SM_Staff01`.
+**Result:** ❌ The stand said PASS while a conjurer and a necromancer had thrown their weapons away for the staff. ✅ The printed row told it: a dagger before, a staff after. The staff is a death item now.
+**Lesson:** a check that looks for a guessed name can only be green. Compare the state before with the state after, and read the row behind every first PASS.
+**Trigger:** a new case passes at its first run, and its condition is «this word is not there».
+**Also:** half of the red cases of t1 and t2 were the stand: its own altar and its older targets stood in the line of fire, a spell was the measure for a staff. One 4K still answered each in a minute.
+
+### EXP-0802 · 2026-12-23 · ❌→✅ · #oblivion #ue4ss #crash #lua #cross-project
+class: lesson-of-one-game-not-carried-to-the-next
+mechanized: `test_no_lua_of_ours_loops_on_a_second_thread` in `tools/pack050/test_build.py` of OblivionRemastered, branch `0.4.5`
+**Context:** the control run of the amulet fell inside UE4SS half a second after a travel, no module of ours on the stack.
+**Tried / did:** the stack, then the list of everything that calls Lua outside the game thread, then EXP-0062 and bug 85 of Conan.
+**Result:** ✅ Our FPS counter had used `LoopAsync` since 0.4.1, AutoLocalMap polled the game five times a second from the same foreign thread, MToCloseMap closed a menu from the thread of the keys. All three belong to a class we had paid for in Conan and guarded there only. [Bug 281](bugs/281_komp_lua_second_thread.md).
+**Lesson:** a guard born in one game goes to every other pack on the same loader in the same week. When a crash has only the loader on its stack, search the lessons of the other games first.
+**Trigger:** a crash with frames of UE4SS alone, a new pack on UE4SS, `LoopAsync`, `ExecuteAsync`, `ExecuteWithDelay` or `RegisterKeyBind` in any Lua of a pack.
+
 ### EXP-0801 · 2026-12-23 · ❌→✅ · #oblivion #mods #nexus #verify
 class: name-taken-for-content
 mechanized: yes — `tools/pack050/test_nexus_mods.py`, the number is read out of the finished plugin
