@@ -37,7 +37,6 @@
 **From the seat mods31, session e287fda0, closed on 23 December 23:05.** The folder `.work/ft_font_crash` stays until the merge, the run needs `_work/names280` in it. [Bug 280](bugs/280_komp_cyrillic_font_crash.md), the crash by Russian letters, is repaired in `feature/font-crash`, public d5e0d92, private b49eea0, for 0.4.5 in both editions, its run `f1` is with main045.
 
 - [ ] 🎯 **The 31 mods:** 28 have a verdict, three are not finished (4676, 2369, 5873), the library of 5767 is not read. [State, files and tools](researches/oblivion/nexus_search_2026_12_23.md#state-of-the-31-he-chose-23-december-2026-2305-seat-mods31), [page for Nikolai](researches/oblivion/nexus_verdicts_ru.html), not shown to him yet. Then all «take it» together on the stand, one short run, house rule 46.
-- [ ] `GreenerGrass_P` of the pack has a table of an older engine that our reader refuses. Does the game take it at all? Look at the grass with and without it.
 <!-- /mods31 -->
 
 <!-- mods045 -->
@@ -47,9 +46,9 @@
 
 `feature/mods045`, private 424b9de, public ae4af7c, holds 0.4.5, 18 tests of the composer pass. In it: 19 mods, a row each, `tools/pack050/nexus_mods.py`, and AutoLocalMap with MToCloseMap off the second thread, `map_mods.py`, bug 281. Nothing of it has been in the game.
 
-- [ ] 🎯 **One run on the candidate of main045,** about 20 minutes: `python -B -X utf8 testcases/tools/komp_hidden.py .work/mods045/r1.out python -B -X utf8 testcases/tools/komp-mods045/run.py go r1`, [cases](testcases/TC_komp_mods045.md), lock kumm-mods045, only when main045 gives the turn and the candidate is installed. The first look: the alembic of 5577. Then the report in `testcases/reports`.
+- [ ] 🎯 **The turn on candidate c2 of main045,** `.work/komp045/c2`, he names the time, about 00:15: `python -B -X utf8 testcases/tools/komp-mods045/turn.py` with `take`, `install full ru`, `cases r1`, then `install` and `load` for `full en`, `fixed ru`, `fixed en`, `back` and `give`, [cases](testcases/TC_komp_mods045.md), lock kumm-mods045, only when main045 gives the turn and the candidate is installed. The first look: the alembic of 5577. Then the report in `testcases/reports`.
 - [ ] 5213 is 86 MB and wants a measured frame, the first to leave a light release. The ear of Nikolai: 5720, 5728, 5689, 4957. His hand: `]`, `[` and M.
-- [ ] **Not finished, for a fresh chat:** the verdicts on 4676, 2369 and 5873, `GreenerGrass_P` with its table of version 3 (the Russian textures `SFRusTranslationTextures_P` have version 3 too and are seen in the game, so the version alone is no reason). After 0.4.5 our own: 2954, 5672, 5505, 234.
+- [ ] **Not finished, for a fresh chat:** the verdicts on 4676, 2369 and 5873, the look at the grass, [bug 282](bugs/282_komp_greener_grass_header.md): one wrong byte of the author in the head of `GreenerGrass_P`, probably the mod does nothing. After 0.4.5 our own: 2954, 5672, 5505, 234.
 - KNOWLEDGE: the player menu and its map page, what a hook of UE4SS may do, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_bp_functions.py`, `komp_find_placed.py`, xmake in the house rules reference · EXP-0800 and EXP-0801.
 - Files: `.work/mods045` with the unpacked menu blueprints, `.work/ft_mods045/_work/trial1` is an old trial pack of hard links. Both go after the run.
 <!-- /mods045 -->

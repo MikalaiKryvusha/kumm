@@ -3,6 +3,7 @@
 The candidate has to be installed already. One start of the game, about ten travels. Every case prints PASS, FAIL or SEE, the last one means a still for the eye.
 A case that breaks does not stop the others. run.py stop <run name> finishes a run by hand. run.py logs <run name> reads the logs of the libraries again.
 """
+from contextlib import nullcontext
 from pathlib import Path
 import math
 import re
@@ -69,8 +70,9 @@ MOVE = """
 
 class Run:
     def __init__(self, folder):
-        from texts import MENU as OPEN, Texts, scene
+        from texts import MENU as OPEN, ROWS, Texts, form, scene
         self.g, self.open_action, self.scene, self.bad, self.see = Texts(folder), OPEN, scene, [], []
+        self.rows, self.form = ROWS, form
         self.g.no_idle_camera()
         self.since = LOG.stat().st_size
 
@@ -240,6 +242,16 @@ class Run:
         time.sleep(5)
         self.around("M5229_nirnroot", (x, y, z), 260, 90)
 
+    def pack(self):
+        """The pack itself, asked for by main045: the staff by its Russian name, the compass with the hour and the counter of frames. The number stands on the title still."""
+        self.g.still("P_compass_and_counter", 3840)
+        self.g.console("player.additem " + self.form(("KrinikOblivionStaves.esp", 0x800)) + " 1")
+        self.open("Inventory")
+        names = [x for x in self.g.ask(self.rows).splitlines() if "осох" in x or "taff" in x]
+        self.close()
+        self.check("P the blank staff has a Russian name", any("осох" in x for x in names), names)
+        self.say("SEE", "P compass, hour, counter, number under the logo")
+
     def libraries(self):
         libraries(self.g.run)
         problems = [x for x in LOG.read_text("utf8", "replace").splitlines() if re.search(r"AutoLocalMap\] Error|MToCloseMap.*rror|\[Lua\].*rror", x)]
@@ -249,6 +261,7 @@ class Run:
         g = self.g
         for line in ("tgm", "set timescale to 0"):
             g.console(line)
+        self.case("P", self.pack)
         self.map_cases("the open world", 1)
         self.case("M5886", self.quests)
         self.travel("positionworld -51250 25450 6650 0 Tamriel")
@@ -284,10 +297,11 @@ def libraries(folder):
                 print("\n".join(file.read_text("utf8", "replace").splitlines()[-24:]), flush=True)
 
 
-def go(name):
+def go(name, held=""):
+    """held: turn.py has the lock and keeps it."""
     folder = WORK / "runs" / name
     assert not folder.exists(), "the run name is taken"
-    with session.with_lock(WHO, "the small mods and the map of 0.4.5, one start", 25):
+    with nullcontext() if held else session.with_lock(WHO, "the small mods and the map of 0.4.5, one start", 25):
         try:
             session.start(folder, WHO, SAVES)
             Run(folder).all()
@@ -298,7 +312,7 @@ def go(name):
 
 if __name__ == "__main__":
     if sys.argv[1] == "go":
-        go(sys.argv[2])
+        go(*sys.argv[2:4])
     elif sys.argv[1] == "logs":
         libraries(WORK / "runs" / sys.argv[2])
     else:
