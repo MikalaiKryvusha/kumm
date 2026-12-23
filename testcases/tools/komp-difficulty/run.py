@@ -3,7 +3,6 @@
 go: lock kumm-difficulty, module, script and Russian menu archive in, the game through Play, one fire spell at one target
 at seven places of the scale, then the game stays open for the menu cases D9 and D10 with the look input back on.
 The places are sent as the game's own setting, the same command the menu sends.
-blows.py beside it plays the enemy's blows, the restart and the English page.
 stop: quit, saves back, every file out, the lock released.
 """
 import hashlib
@@ -25,33 +24,28 @@ RUNS = HERE.parents[2] / ".work/difficulty191/runs"
 PLACES = {2: 0, 0: -100, 1: -50, 1.3: -35, 3.5: 40, 4: 50, 5: 100}
 
 
-def sources(tree, lang="ru"):
+def sources(tree):
     tree = Path(tree)
     out = {MODS / f"MSPR/mods/{NAME}.dll": tree / f"_work/run1/{NAME}.dll",
            MODS / f"ue4ss/Mods/{NAME}/Scripts/main.lua": tree / f"github/mods/{NAME}/Scripts/main.lua"}
-    out.update({PAKS / f"{NAME}_P{ext}": tree / f"_work/menu/{lang}/{NAME}_P{ext}" for ext in (".pak", ".utoc", ".ucas")})
+    out.update({PAKS / f"{NAME}_P{ext}": tree / f"_work/menu/ru/{NAME}_P{ext}" for ext in (".pak", ".utoc", ".ucas")})
     return out
 
 
-def there(tree, lang):
-    """Do the files of this language lie in the game?"""
-    return all(t.exists() and t.read_bytes() == s.read_bytes() for t, s in sources(tree, lang).items())
-
-
-def put(tree, lang="ru"):
-    if session.running() or any(p.exists() for p in sources(tree, lang)) or (MODS / f"ue4ss/Mods/{NAME}").exists():
+def put(tree):
+    if session.running() or any(p.exists() for p in sources(tree)) or (MODS / f"ue4ss/Mods/{NAME}").exists():
         raise SystemExit("the game runs or the module is there already")
-    for target, source in sources(tree, lang).items():
+    for target, source in sources(tree).items():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, target)
     (MODS / f"ue4ss/Mods/{NAME}/enabled.txt").write_bytes(b"")
     session.say("files in", len(sources(tree)) + 1)
 
 
-def take(tree, lang="ru"):
+def take(tree):
     def digest(p):
         return hashlib.sha256(p.read_bytes()).hexdigest()
-    for target, source in sources(tree, lang).items():
+    for target, source in sources(tree).items():
         if target.exists():
             if digest(target) != digest(source):
                 raise SystemExit(f"not my file: {target}")
