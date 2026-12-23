@@ -1,4 +1,4 @@
-param([string]$Launcher,[string]$Root,[string]$State,[string]$Cases,[string]$GuideHash)
+param([string]$Launcher,[string]$Root,[string]$State,[string]$Cases,[string]$GuideHash,[string]$Carried)
 # Called by komp052_guide.py, which says what the cases are for. ASCII only: Windows PowerShell 5.1 reads a file without a mark as ANSI.
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
@@ -31,12 +31,12 @@ function Test-Case([string]$id,[string]$what,[scriptblock]$body) {
     catch { $script:failed++; "FAIL $id $what : $($_.Exception.Message)" }
 }
 $online='https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/blob/main/docs/guide/'
-Test-Case 'G1' '0.4.3 installed, the embedded guide' {
-    $copy=Get-Copy '0.4.3'
+Test-Case 'G1' "$Carried installed, the embedded guide" {
+    $copy=Get-Copy $Carried
     if($copy.Kind.ToString() -ne 'Krinik'){throw "the made-up game counts as $($copy.Kind)"}
     Set-Game $copy
     $target=Invoke-Guide
-    if($target -ne (Join-Path $State (& $name '0.4.3'))){throw "opens $target"}
+    if($target -ne (Join-Path $State (& $name $Carried))){throw "opens $target"}
     if((Get-FileHash -LiteralPath $target).Hash -ne $GuideHash){throw 'other bytes than the guide of the repository'}
     'shown '+(Get-Shown)+', '+(Split-Path -Leaf $target)+' equal by hash'
 }
@@ -73,8 +73,8 @@ Test-Case 'G4' 'no game and no network' {
     'shown '+(Get-Shown)+', the embedded guide'
 }
 Test-Case 'G5' 'a newer guide in the root of the game wins' {
-    $copy=Get-Copy '0.4.3'
-    $own=Join-Path (Join-Path $Root 'game-0.4.3') (& $name '0.4.3')
+    $copy=Get-Copy $Carried
+    $own=Join-Path (Join-Path $Root "game-$Carried") (& $name $Carried)
     [IO.File]::WriteAllText($own,'%PDF-1.7 newer')
     Set-Game $copy
     $target=Invoke-Guide
@@ -82,10 +82,10 @@ Test-Case 'G5' 'a newer guide in the root of the game wins' {
     'the file of the pack'
 }
 Test-Case 'G6' 'the guide the pack brings wins over every other one' {
-    $copy=Get-Copy '0.4.3'
-    $folder=Join-Path (Join-Path $Root 'game-0.4.3') 'KrinikOblivionModPack'
+    $copy=Get-Copy $Carried
+    $folder=Join-Path (Join-Path $Root "game-$Carried") 'KrinikOblivionModPack'
     [void](New-Item -ItemType Directory -Force $folder)
-    $own=Join-Path $folder (& $name '0.4.3')
+    $own=Join-Path $folder (& $name $Carried)
     [IO.File]::WriteAllText($own,'%PDF-1.7 of the pack')
     Set-Game $copy
     $target=Invoke-Guide

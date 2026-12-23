@@ -22,7 +22,8 @@ game = runpy.run_path(str(HERE / "komp052_voice_name.py"))["game"]
 def run(launcher, guide, cases):
     with tempfile.TemporaryDirectory(dir=HERE.parents[1] / ".work/tmp") as tmp:
         root = Path(tmp)
-        for version in ("0.4.2", "0.4.3"):
+        carried = guide.name.split("_")[-2]          # the release whose guide the launcher carries
+        for version in ("0.4.2", carried):
             game(root, version)
         state = root / "state"
         state.mkdir()
@@ -30,7 +31,7 @@ def run(launcher, guide, cases):
                    KRINIK_LAUNCHER_FEED="http://127.0.0.1:1/", KRINIK_LAUNCHER_STEAM=tmp, KRINIK_LAUNCHER_SEARCH_ROOTS=tmp)
         return subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "komp052_guide.ps1"),
                                "-Launcher", str(launcher), "-Root", tmp, "-State", str(state), "-Cases", cases,
-                               "-GuideHash", hashlib.sha256(guide.read_bytes()).hexdigest()], env=env, timeout=60).returncode
+                               "-GuideHash", hashlib.sha256(guide.read_bytes()).hexdigest(), "-Carried", carried], env=env, timeout=60).returncode
 
 
 def main():
