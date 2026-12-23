@@ -122,7 +122,7 @@ mechanized: `testcases/tools/komp_item_ties.py` finds what hangs on an item, `ko
 **Context:** run c6 of the combat mod, eight steps in one game, [report](testcases/reports/2026-12-23_komp_combat_c6.md).
 **Tried / did:** the step `tools` gave the hero a staff by the console. Four steps after it failed with four different messages.
 **Result:** ❌ the staff was the reward of a quest, the game opened «Посох мага» and paused the world. ✅ one still of the screen explained all four reds at once.
-**Lesson:** several different reds behind one step are one cause of the stand, take a picture before reading any of them. An item for a test is looked up in the data first: a script on the item itself acts at once, a foreign script that only names it (the iron bow) does not. A runner asks before each step whether the world runs.
+**Lesson:** several different reds behind one step are one cause of the stand, take a picture before reading any of them. The same day run c7 fell the same way and the picture showed another cause, the load menu: the hero had died of his own reflected spell. A second seat saw an arrest talk behind the same signs. So the picture first, each time, and the runner looks at the hero's health before it blames a window. An item for a test is looked up in the data first: a script on the item itself acts at once, a foreign script that only names it (the iron bow) does not. A runner asks before each step whether the world runs.
 **Repro:** `player.additem 000E944B 1` in his save at the lake.
 **Trigger:** «the posture did not change», a hero who does not react, a series that falls from one step on.
 

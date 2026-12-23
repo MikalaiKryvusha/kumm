@@ -122,6 +122,13 @@ def wanted(flags, distance, light, boots, sight, chameleon, sneak, against, rank
 
 
 class More(Combat):
+    def ready_up(self):
+        """setav health 5000 left him at 186. In run c7 an archer took 102 of them and his own reflected spell the rest: the load menu opened and
+        six steps blamed the posture. God mode keeps him alive, the damage of others is still written down by the probe."""
+        super().ready_up()
+        self.console("tgm")
+        self.console("player.setcrimegold 0")
+
     def look(self):
         """Posture and distance. A window that stops the world is closed first: with it open no answer below means anything (EXP-0769)."""
         answer = super().look()
@@ -138,6 +145,9 @@ class More(Combat):
         lower when the text is longer. Each window is kept as a picture, the report has to name what opened it."""
         if not self.frozen():
             return
+        if int(self.ask(HEALTH)) <= 0:
+            self.still(f"dead_{int(time.time())}", 1200)
+            raise AssertionError("the hero is dead, the load menu is open")
         self.windows = getattr(self, "windows", 0) + 1
         self.still(f"window_{int(time.time())}", 1200)
         for x, y in ((1920, 1397), (2541, 1428), (2541, 1586), (2541, 1507), (1920, 1500), (1920, 1300)):
@@ -584,10 +594,12 @@ class More(Combat):
         komp_live.scene.send("quicksave")
         time.sleep(8)
         for turn in ("first load", "second load"):
+            self.console("tgm")  # he has to be able to die here
             self.console("player.kill")
             time.sleep(5)
             load(str(self.run), "quicksave", "ru", "8")
             self.keep(target="")
+            self.console("tgm")
             self.ask("controller():SetIgnoreLookInput(true) return 'look input off'")
             self.console("player.setav health 5000")
             self.console(f"player.equipitem {BOW}")

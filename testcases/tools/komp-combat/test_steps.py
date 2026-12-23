@@ -47,12 +47,15 @@ def lua(folder, body, arg, yaw=0, blocked=0):
 
 class False_(more.More):
     """No game behind it: the answers come from a list, the clicks are kept."""
-    def __init__(self, opens_at=None, never=False):
+    def __init__(self, opens_at=None, never=False, alive=True):
+        self.alive = alive
         self.state, self.clicks, self.stills = {"target": ""}, [], []
         self.held, self.opens_at, self.never = bool(opens_at) or never, opens_at, never
 
     def ask(self, body, arg=""):
         held = str(self.held).lower()
+        if body == more.HEALTH:
+            return "186" if self.alive else "0"
         return held if "frozen=" not in body else f"frozen={held} crouched=false walking=false"
 
     def still(self, label, width=1600):
@@ -76,6 +79,12 @@ def windows(kind):
         result["a window that stays is an error"] = False
     except AssertionError:
         result["a window that stays is an error"] = True
+    game = kind(never=True, alive=False)
+    try:
+        game.look()
+        result["a dead hero is called dead, nothing is clicked"] = False
+    except AssertionError as e:
+        result["a dead hero is called dead, nothing is clicked"] = "dead" in str(e) and not game.clicks
     return result
 
 
