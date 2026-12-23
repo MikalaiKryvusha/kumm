@@ -15,6 +15,7 @@ import ctypes as ct
 import ctypes.wintypes as wt
 import hashlib
 import json
+import os
 from pathlib import Path
 import statistics
 import subprocess as sp
@@ -125,9 +126,15 @@ class Live:
                         creationflags=sp.CREATE_NO_WINDOW)
 
     def still(self, label, width=1600):
-        """One frame of the game window as <label>.webp. The game must be in front."""
-        self.focus()
+        """One frame of the game window as <label>.webp. The game must be in front. On a hidden desktop of komp_hidden.py nothing is in front."""
         path = self.run / (label + ".webp")
+        if os.environ.get("KOMP_HIDDEN"):
+            from komp_hidden_still import snap
+            answer = snap(self.pid, path, width)
+            assert answer[0] and answer[3] > .02, f"no picture of the hidden window: {answer}"
+            self.say("still", path)
+            return
+        self.focus()
         sp.run(["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-y", "-filter_complex",
                 f"gfxcapture=hwnd={user.GetForegroundWindow()}:capture_cursor=0:max_framerate=60,hwdownload,format=bgra,scale={width}:-2",
                 "-frames:v", "1", "-c:v", "libwebp", "-quality", "88", str(path)], check=True, creationflags=sp.CREATE_NO_WINDOW)

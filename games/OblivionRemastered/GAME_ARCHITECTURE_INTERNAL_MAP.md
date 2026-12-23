@@ -137,6 +137,11 @@ A cast spawns UE blueprints `Art/FX/magic/<School>/BPCI_Spell_<Effect>_{Casting,
 
 `Config/Windows/Engine.ini`: the game adds `[WindowsApplication.Accessibility]` (StickyKeys, ToggleKeys and FilterKeys hotkeys and confirmations = False) while it runs; a normal exit removes the section, a killed process leaves it. `SaveGames/saves_meta.sav` indexes all saves (12 entries on this machine). Writing a save sets its `SaveHash` (32 hex characters); the next start clears every `SaveHash` (5 × 33 bytes smaller here) and keeps names, character ids and the save files. Both changes are normal; compare a changed copy before any restore ([diff before restore](../../bugs/199_komp_character_import.md)).
 
+### Two archives with one asset, and the colours of the HUD (23 December 2026, measured in the game, Steam 1.512.105.0)
+
+- **In `~mods` the archive with the FIRST name in the alphabet wins** when two containers hold the same package. `WBP_ModernHud_Compass` stood in three of them: `0000_EvenSmaller_P` won over `000_BetterHUD_P`, `KrinikOblivionHUD_P` lost to it. A module of ours that replaces a file of another mod gets a name before it, for Better HUD `0000_…`.
+- **`M_UI_Compass` hands the linear value of a picture to the screen without encoding it.** Paper of 140 99 62 came out as 66 30 6, its opacity 0.35 stayed exact. A picture for this material is stored encoded once more. Measured from a day and a night frame, `.work/hud_mods/measure.py`: two skies give the opacity, then the colour.
+
 ### How a loaded save is matched to the save list (bug 205, 22 December 2026, Steam 1.512.105.0)
 
 `VAltarSaveSystem` keeps a table FString → save details (`+0xC8` → map at `+0x58`, stride 0xD0), filled from `saves_meta.sav` and the files. Names: `quicksave`, `autosave N - <hero> (<id>)`, `Save N, Playing Time … - <hero> - <place>, Level N`. The core receives a name in UTF-8. After a load it posts `Notify_Oblivion_Load_Completed` to the game thread, `exe+0x4768BF0` converts the name back byte by byte and `exe+0x48C4C80` reads the missing entry when the hero's name is not Latin. [Bug 205](../../bugs/205_komp_load_1509.md) holds the evidence and the fix. After the hero's death the game opens the load menu (`WBP_ModernMenu_SaveLoad_C`), it loads nothing by itself. Typed names cross the boundary as Latin keys (`UI_UserInputText_…`), the letters stay in Unreal.
