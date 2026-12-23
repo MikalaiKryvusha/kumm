@@ -24,3 +24,28 @@
 **All three ranges,** [OWNER] 23 December 2026 23:29 Minsk · «должны работать все три типа посохов»: at the target, by touch, on the hero himself. [Cases](../../testcases/TC_komp_staves.md).
 
 **The shares in 0.4.5:** 10 of 100 in the chests of leaders and mages, 3 of 100 in every other container with loot in dungeons, camps and Oblivion, 10 of 100 on a dead hostile mage or shaman. Seen in the game for the chests, [run t2](../../testcases/reports/2026-12-23_komp045_t2.md). Nikolai was asked in the chat of main045 whether this is too often or too seldom, 23 December 2026 23:47 Minsk, no answer yet.
+
+## New names of the blank staves, asked for on 24 December 2026
+
+[OWNER] 24 December 2026 00:05 Minsk · «Деревянный посох с синими полосами это плохое название. Давай придумаем короткие красивые. Предложи таблицей варианты, я отсмотрю».
+
+[AI] Shown to him in the chat of main045 at 00:06, advice: column A. No answer yet. Only the first model was seen in the game, its top is forked like horns. [/AI]
+
+| Editor id | A | B | English for A |
+|---|---|---|---|
+| UnenchantedStaff01 | Рогатый посох | Посох странника | Horned Staff |
+| UnenchantedStaff02 | Сумеречный посох | Посох звездочёта | Dusk Staff |
+| UnenchantedStaff03 | Янтарный посох | Посох паломника | Amber Staff |
+| UnenchantedGoblinStaff | Шаманский посох | Гоблинский посох | Shaman's Staff |
+| UnenchantedBonesStaff | Костяной посох | Посох мертвеца | Bone Staff |
+| UnenchantedNatureStaff | Живая ветвь | Лесной посох | Living Branch |
+| UnenchantedCrystalStaff | Хрустальный посох | Посох граней | Crystal Staff |
+| UnenchantedIceStaff | Посох зимы | Ледяной посох | Winter Staff |
+| UnenchantedScampStaff | Коготь скампа | Посох скампа | Scamp's Claw |
+| ReplicaSanguineRose | Ложная Роза | Роза без шипов | False Rose |
+| ReplicaSkullofCorruption | Ложный Череп | Немой Череп | False Skull |
+| ReplicaWabbajack | Ложный Ваббаджек | Немой Ваббаджек | False Wabbajack |
+| ReplicaStaffofSheogorath | Посох безумца | Ложный посох Шеогората | Madman's Staff |
+
+- [ ] A page with a still of each of the 13 beside its two names, for his eye.
+- [ ] His choice into `STAVES` of `tools/pack050/staves.py`, branch `0.4.5`, both languages, the test compares the tables. Then a new candidate.

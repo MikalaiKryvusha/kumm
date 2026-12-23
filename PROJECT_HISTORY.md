@@ -1,6 +1,26 @@
 # KUMM — Project History (the chronicle)
 
 
+## 24 December 2026 · closed parts of STATUS.md, moved at the close of session 3f8a29f1
+
+The two altars, the leaves, the mods of the evening are in candidate c2 of 0.4.5. Open of them: the cost of the leaves, points 1 to 7 at the top of STATUS.md.
+
+- [ ] 🎯 **1. Two mods he wants in the pack.** [OWNER] 23 December 2026 20:50 Minsk · «моды, которые хочется взять в сборку» · [5889](https://www.nexusmods.com/oblivionremastered/mods/5889) · [5886](https://www.nexusmods.com/oblivionremastered/mods/5886) · «проверить на конфликтность, нужна ли адаптация, нужна ли ликализация, оптимально ли сделаны». **5889 is read,** [card](ideas/oblivion/nexus-5889.md): a real defect of the game, the mod needs ReShade, **decided:** [OWNER] 23 December 2026 Minsk · 21:12 «Да, делаем свой мод на устранения мерцания листы, идет в KrinikOblivionTweaks» · 21:13 «ReShade нам не нужен». The seat nexus makes it, `feature/foliage-motion`, first step: does the game take shaders from an archive in `~mods`. Full only. 5886 is with the seat altars. A card each in `ideas/oblivion/nexus-<id>.md` by house rule 46, conflicts by asset paths and records against `cand5`, his four questions answered one by one, then his word. Nexus answers 403 to a plain fetch, the page is read through the browser with his account.
+- [ ] 🎯 **1b. Four more mods he wants,** 23 December 21:14 to 21:16, read by main050, never started, cards with his words: [amulet 5865](ideas/oblivion/nexus-5865.md), [breath and drops 5868](ideas/oblivion/nexus-5868.md), [sound of the stones 5874](ideas/oblivion/nexus-5874.md), [staves 5842](ideas/oblivion/nexus-5842.md). **Decided by him,** 21:23 and 21:24: 5874 is taken as it is, a row of the composer already · 5842 is taken, thirteen Russian names, the enchanting of staves is our own in KrinikOblivionMagicAltars · 5865 our own code in KrinikOblivionTweaks, point 3a · 5868 our own module. Full only. Nobody has begun, order: stones, amulet, staves with the altars, breath.
+- [ ] **5886, quest markers,** read by the seat altars, [card](ideas/oblivion/nexus-5886.md), advice: take it, the markers of other quests on the compass off, told to him at 21:16.
+  1. **Altars: the altar of spells holds in the game, the altar of enchanting needs one repeat.** [Report](testcases/reports/2026-12-23_komp050_altars.md): B1, B2, B4, B7, B8 pass, B3 and B5 in part. Both branches hold 0.5.0 of 22:05 with 15 tests each, `feature/magic-altars` d5479cc with the row `altars`, `feature/soul-wear` 5ebf0c8. **Next, one command, 9 minutes, after the lock is free:** `python -B -X utf8 testcases/tools/komp_hidden.py .work/altars/a6.out python -B -X utf8 testcases/tools/komp-souls/altars.py go a6 .work/altars/dll .work/altars/dll_gems`. It takes the lock kumm-altars itself. Its corrections for B3, B5, B6, B9, E10 and E12 have not run. E11, the ring: look at `ring_page.webp` of that run, how the page takes the attribute is open. After a stop with the game open: `altars.py stop a6a`, never kill the runner, REMOTE.md. Staves at the altar are written down as the next work in `researches/NEW_magic_altars.md`, the seat main050b does them.
+  2. Build: `python -B -X utf8 tools/pack050/plugin.py KrinikOblivionMagicAltars <game root> <folder>`, gems with `souls.py`. The game root needs `OBSE/Plugins/versionlib-1-512-105-0.bin`, Fixed Vanilla does not have it: put the exe and the library of a stage (asset 15ed36e9c64310c8) into a folder of your own.
+- [x] ✅ **Creatures for 0.5.0:** both commands of helper4 ran on 23 December, 21:05 to 21:26, see point 3 above.
+<!-- nexus -->
+**From the seat nexus, session 40dc3f92, 23 December 2026, 23:05.** Leaves in the wind, [run](testcases/reports/2026-12-23_komp_foliage_wind.md), [card](ideas/oblivion/nexus-5889.md), `feature/foliage-motion` ad4792f, pushed, holds 0.5.0 of 23:05. Leaves flicker 27 to 39 % less, grass and stones not. The composer passes with it, 15 tests, `test_foliage.py` 13.
+
+- [ ] ❓ Nikolai's eye: `../OblivionRemastered/releases/0.5.0/comparison/foliage_wind/index.html`. Shown to him by the coordinator, then the merge.
+- [ ] **The cost of a frame,** case G6 of [the cases](testcases/TC_komp_foliage.md), open. The game IN FRONT, three starts, without, with, without: `komp-foliage/run.py put <archive>` and `out`, `run.py start <run>`, `series.py go <run>`, `series.py cost <run>`, lock kumm-nexus, about 12 minutes. The archive: `python -B -X utf8 tools/pack050/foliage.py <game> <folder>` in the branch, 40 s.
+- [ ] After the merge the folder `.work/ft_foliage_motion` and the branch go. `.work/foliage/runs`, 150 MB, goes after his word about the films.
+- Search of Nexus: [what was read](researches/oblivion/nexus_search_2026_12_23.md), the 31 he chose are with mods31.
+- KNOWLEDGE: shaders of materials and archives that replace them, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · films of exact frames from a hidden desktop, `busy` with a free lock, in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · EXP-0794.
+<!-- /nexus -->
+
 ## 23 December 2026 · closed parts of STATUS.md, moved by the seat mods045 at its closing
 
 <!-- mods31 -->
