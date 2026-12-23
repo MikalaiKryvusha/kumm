@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0804 · 2026-12-24 · ❌→✅ · #oblivion #mods #testing #mspr #ue4ss
+class: a-place-read-in-the-file-taken-for-the-running-game
+mechanized: `testcases/tools/komp_exe_live.py <pid> all` names every changed place of the open game and its owner, `test_map_mods.lua` pretends the empty answer of the game
+**Context:** candidate c3 of 0.4.5, two mods red in the first minutes of the first run: 5759 «armor rating call not found», our AutoLocalMap «no world behind the menu».
+**Tried / did:** both had passed every check without a game. The place of 5759 stands in the game file, the pretended menu of our test answered `GetWorld()` with a level.
+**Result:** ❌ In the open game MSPR holds two calls before 5759, and the models of the menu belong to no level. ✅ The owner of a place was named in five seconds by comparing the memory of the open game with its file, read from outside beside a running stand.
+**Lesson:** a file shows what the game is, its memory shows who came first. Compare the memory once for every candidate, before the cases, and read all logs of the libraries in the first minute. A pretended game answers what its author believes, so an answer nobody has read in the game is marked in the test.
+**Trigger:** a library that patches the game joins a pack with a loader that patches it too; a stand that gives an engine call a convenient answer.
+
 ### EXP-0803 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #loot #claims
 class: green-by-the-wrong-word
 mechanized: `c3` of `testcases/tools/komp-souls/staves_run.py` compares forms before and after death, not names of meshes

@@ -1,8 +1,8 @@
-"""The turn of the seat mods045 on the candidate of 0.4.5, one step after the other: turn.py <step>. The lock kumm-mods045 is held from `take` to `give`. [NOT-TESTED]
+"""The turn of the seat mods045 on the candidate of 0.4.5, one step after the other: turn.py <step>. The lock kumm-mods045 is held from `take` to `give`. [TESTED: 2026-12-24 · take, install full ru, cases, back · testcases/reports/2026-12-24_komp045_r1.md · load and give NOT-TESTED]
 
   take                          the lock, a copy of the receipt, the three compass files Nikolai has by hand go out of ~mods, with their digests
   install <full|fixed> <ru|en>  the candidate over what is installed, komp_switch.ps1
-  cases <run name>              run.py on a hidden desktop, Full RU
+  cases <run name> [again]      run.py on a hidden desktop, Full RU, `again` is the second set
   load <run name> <full|fixed> <ru|en>  start, Continue, 32 s in the world, a still, the logs, quit
   back                          the build he had, the compass files, every digest compared
   give                          the lock, only when `back` has said PASS
@@ -123,6 +123,6 @@ if __name__ == "__main__":
     step, *rest = sys.argv[1:]
     if step == "cases":
         mine()
-        hidden(WORK / f"{rest[0]}.out", HERE / "run.py", "go", rest[0], "held")
+        hidden(WORK / f"{rest[0]}.out", HERE / "run.py", "go", rest[0], "held", *rest[1:])
     else:
         {f.__name__: f for f in (take, install, load, inside, back, give)}[step](*rest)

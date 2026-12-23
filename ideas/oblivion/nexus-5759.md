@@ -18,3 +18,7 @@
 - **Quality.** The source was read. It looks for one place by its bytes and stands aside when they differ: in our game file they stand once, at 65A5F37. No timer.
 
 **Open.** The log has to end with «OK - armor wear now ignores Shield».
+
+🔴 **It did not work in candidate c3 of 0.4.5,** its log of 24 December 2026, 00:19: «NOT PATCHED: armor rating call not found». The place stands in the game file, so no look at the files could show it. In the open game the loader MSPR has redirected two calls just before it, the armour rating at 65A5EE9 and the actor value at 65A5E7F, read by `testcases/tools/komp_exe_live.py`. The library only looks at these two to be sure of its place, it changes a third call, 65A5F41, which nobody else touches.
+
+**Repaired in the branch 0.4.5,** `CHANGES` in `tools/pack050/nexus_mods.py`: twelve bytes, the two jumps to the refusal are out, its other checks stay. Test `test_the_shield_library_stands_beside_mspr`. Not in the game yet.

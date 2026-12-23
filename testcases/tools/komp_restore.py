@@ -38,7 +38,9 @@ def main(pack, saved, backup):
     have, want = ({f["path"]: f for f in r["files"]} for r in (now, old))
     changed = [p for p in want if p not in have or have[p]["sha256"] != want[p]["sha256"]]
     gone = [p for p in have if p not in want]
-    assert not any((want.get(p) or have[p]).get("original") for p in changed + gone), "a stock original is involved"
+    # A file of the game that both installations replace keeps its stock copy, only our file changes: Plugins.txt between 0.4.5 and 0.4.4, 24 December 2026.
+    same = {p for p in changed if p in have and have[p].get("original") == want[p].get("original")}
+    assert not any((want.get(p) or have[p]).get("original") for p in changed + gone if p not in same), "a stock original is involved"
     for p in changed:
         assert digest(pack / "payload" / want[p]["sha256"]) == want[p]["sha256"], p
         assert p in have or not (GAME / p).exists(), "foreign file " + p

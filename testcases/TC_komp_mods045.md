@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 23:42 +03:00 Minsk · seat mods045, session 48192f64
 > **Parent:** [plan 178](../../OblivionRemastered/plans/178_komp045.md) · cards `ideas/oblivion/nexus-<number>.md` · [bug 281](../bugs/281_komp_lua_second_thread.md)
-> **Status:** written, not run
+> **Status:** run r1 of 24 December 2026 on c3, stopped after two thirds, [report](reports/2026-12-24_komp045_r1.md). Statuses below are of that run
 > **Outbound:** runner `testcases/tools/komp-mods045/run.py`, the report goes to `testcases/reports/`
 
 **Goal:** Achieve. Every mod Nikolai took does its one thing in the candidate and disturbs none of the others, the map opens as before without a second thread.
@@ -13,25 +13,25 @@
 
 | Case | Steps | Expected | Status |
 |---|---|---|---|
-| S1 the game starts with the candidate | start, Continue, 32 s in the world | no crash, every library of the table below has written its line | open |
-| S2 the map in a dungeon | Wendelbek, open the inventory, turn to the map | the page is the local map, the log names the level | open |
-| S3 the map outside | lake Rumare, the same | the page is the world map | open |
-| K1 the map in a town | Leyawiin, the same | local map | open |
-| K2 opened on the map itself | dungeon, town, outside: the action of the key | local, local, world | open |
-| K3 from the quests | dungeon, quests, then the map | the page of the game stays | open |
-| K4 to the world by the button | dungeon, press the button of the map | world map, zoomed out, the hero in the middle | open |
-| K5 the other tabs | turn through all seven | each opens, no error in the log | open |
-| K6 the cost | the line «cost so far» after the cases | written down here | open |
-| M5577 | an alembic in the mages guild of Chorrol | the glass is there and is not white | open |
-| M5532 | a display case in the same house | the glass is not white, the things inside are seen | open |
-| M5732 | cabins of the Serpent's Wake and of the Marie Elena at noon | daylight through the panes | open |
-| M5262 | a street of Leyawiin | the street stands, no grass from under the feet while he runs | open |
-| M5229 | a Nirnroot at midnight | it glows | open |
-| M5213 | braziers of Fort Ash | wood burns in them | open |
-| M5891 | Wendelbek, 40 s further than 640 units from every trap, then beside one | health stays, then falls | open |
-| M5886 | the world map with the quests of the save | a marker for every quest, name and a Russian goal under the pointer | open |
-| M4994 | Protect, then Defend before it ends | the icon stays | open |
-| M5759, M4978, M5767, M5884 | their logs | the lines below | open |
+| S1 the game starts with the candidate | start, Continue, 32 s in the world | no crash, every library of the table below has written its line | fail: 5759, repaired |
+| S2 the map in a dungeon | Wendelbek, open the inventory, turn to the map | the page is the local map, the log names the level | not run |
+| S3 the map outside | lake Rumare, the same | the page is the world map | pass |
+| K1 the map in a town | Leyawiin, the same | local map | fail, repaired |
+| K2 opened on the map itself | dungeon, town, outside: the action of the key | local, local, world | fail in a town, repaired |
+| K3 from the quests | dungeon, quests, then the map | the page of the game stays | not run |
+| K4 to the world by the button | dungeon, press the button of the map | world map, zoomed out, the hero in the middle | not run |
+| K5 the other tabs | turn through all seven | each opens, no error in the log | not run |
+| K6 the cost | the line «cost so far» after the cases | written down here | not run |
+| M5577 | an alembic in the mages guild of Chorrol | the glass is there and is not white | pass by eye |
+| M5532 | a display case in the same house | the glass is not white, the things inside are seen | pass by eye |
+| M5732 | cabins of the Serpent's Wake and of the Marie Elena at noon | daylight through the panes | pass by eye |
+| M5262 | a street of Leyawiin | the street stands, no grass from under the feet while he runs | pass by eye |
+| M5229 | a Nirnroot at midnight | it glows | small one pass by eye, outdoors not run |
+| M5213 | braziers of Fort Ash | wood burns in them | pass by eye, cost open |
+| M5891 | Wendelbek, 40 s further than 640 units from every trap, then beside one | health stays, then falls | not run |
+| M5886 | the world map with the quests of the save | a marker for every quest, name and a Russian goal under the pointer | partial: one quest |
+| M4994 | Protect, then Defend before it ends | the icon stays | pass |
+| M5759, M4978, M5767, M5884 | their logs | the lines below | 5759 fail, repaired, the others pass |
 
 **Lines of the libraries:** ShieldArmorWearFix «OK - armor wear now ignores Shield» · ActiveEffectsFix and InventoryMenuFix without an error · ConfigurableUnvoicedDialogue «lines without a voice: duration now read» and «line timer (exe+67618A0) now waits» · RemasteredCrashFixes, one line for each guard · ShowAllActiveQuestMarkersOnMap «map hooks installed», «hover titles installed», «local map hover titles installed», «compass quest names installed», «cost: …».
 

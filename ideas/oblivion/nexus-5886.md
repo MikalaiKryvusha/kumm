@@ -57,6 +57,8 @@ It is made for 1.512.105.0 and finds everything in our game file. For the pack: 
 
 [AI] Take it into Full. Map, names, click and keys on. The faint markers of other quests on the compass off by default, Nikolai sees both on pictures. For the goals way (2). [/AI]
 
+**First numbers from the game,** 24 December 2026, run r1 on c3: every part installed, one quest icon, a compass name, 0.08 to 0.32 ms for each update of the HUD, the longest once 15 ms, the search of the game itself included. The library of the branch `0.4.5` since ead8369 names both parts apart.
+
 **Not checked, needs the game:** the log of the mod in Full with all parts installed · the map opened twice in a row with OblivionPerfFix, towns still clickable · overlapping markers · the compass with many quests · the cost per frame · a saved game after «no quest tracked».
 
 The downloaded files and both sources are deleted, the file is 24661 on Nexus. Scripts of the reading: `.work/altars/scripts` (`sites5886.py`, `hooks_overlap.py`, `widget_names.py`). Not in git.

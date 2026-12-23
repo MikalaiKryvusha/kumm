@@ -51,24 +51,26 @@ KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md
 <!-- /updates -->
 
 <!-- mods045 -->
-## Seat mods045, session 48192f64, handed over on 23 December 2026, 23:51
+## The small mods of 0.4.5, seat run045, session a49398ad, closed on 24 December 2026 by his word
 
-🎯 **The run of candidate c2 belongs to a fresh chat,** agreed with main045 at 23:50. [OWNER] 23 December 2026 22:52 Minsk · «и поднимай себе новых помощников, когда старые закончатся. у них уже очень тяжелые чаты». It starts when main045 says in one line that the game is free of the staves and the amulet.
+[OWNER] 24 December 2026 00:38 Minsk · «закрывай свой чат, пусть работает один координатор». The game, the lock `kumm-mods045` and what follows belong to main045b.
 
-`feature/mods045`, private 424b9de, public ae4af7c, is merged into `0.4.5` by main045. In it: 19 mods, a row each, `tools/pack050/nexus_mods.py`, AutoLocalMap with MToCloseMap off the second thread, `map_mods.py`, bug 281. Nothing of it has been in the game. [OWNER] 23 December 2026 23:15 Minsk · «Отметки на карте - пока не делаем» · «все остальное по плану модов нравится», whole in every [card](ideas/oblivion/README.md#the-31-mods-he-chose-on-23-december-2026).
+**[Run r1](testcases/reports/2026-12-24_komp045_r1.md) on c3, two thirds of [the cases](testcases/TC_komp_mods045.md).** Pass: staves, clock, map in the open world, 5577, 5532, 5732, 5262, 5213, 4994. Red and repaired in branch `0.4.5`, private ead8369, public b7171ed, **not in the game yet**: 5759 beside MSPR, AutoLocalMap in a town. In the same commit the clock a little larger, [OWNER] 24 December 2026 00:30 Minsk · «часы чуть-чуть больше», and a cost line of 5886 that tells the game's own part apart.
 
-- [ ] **The turn,** from KUMM, one command after the other, [cases](testcases/TC_komp_mods045.md). Candidate `.work/komp045/c2/Krinik_Oblivion_Mod_Pack_0_4_5`, catalogue 216e07e3cea2. Neither script has run in the game, the first corrections are likely. Only when Nikolai does not play himself.
-  1. `python -B -X utf8 testcases/tools/komp-mods045/turn.py take` takes the lock kumm-mods045 for an hour, keeps his receipt aed5d8c2eebe and moves the three compass files out of `~mods`.
-  2. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install full ru`
-  3. `python -B -X utf8 testcases/tools/komp-mods045/turn.py cases r1`, about 20 minutes on a hidden desktop, lines in `.work/mods045/r1.out`, stills in `.work/mods045/runs/r1`. The first look: the alembic of 5577. When a script fails with the game open: `run.py stop r1`, never kill it, REMOTE.md.
-  4. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install full en`, then `python -B -X utf8 testcases/tools/komp-mods045/turn.py load e1 full en`
-  5. The same with `install fixed ru`, `load f1 fixed ru`, then `install fixed en`, `load f2 fixed en`
-  6. `python -B -X utf8 testcases/tools/komp-mods045/turn.py back` returns his 0.4.4 from `.work/own044` and the compass files, it has to end with PASS. Then `python -B -X utf8 testcases/tools/komp-mods045/turn.py give`.
-  7. The addresses in the log of RemasteredCrashFixes into `.work/mods045/places/nexus_5884.txt`, then `komp_exe_overlap.py` as in its head: the only library whose places are not all known before the game.
-  8. The report in `testcases/reports`, the list «take or wait» for 0.4.5 to main045. What cannot be seen or heard on the hidden desktop is called unproven, the cases name it.
+State of the machine at 00:40: his 0.4.4, aed5d8c2eebe, and the three compass files are back, PASS. The lock is still held for main045b.
+
+- [ ] 🎯 **c4, then the rest,** from KUMM. `turn.py` is `python -B -X utf8 testcases/tools/komp-mods045/turn.py`, CANDIDATE in it says c3, change it:
+  1. All tests of the composer, `build.py` into `.work/komp045/c4`.
+  2. `turn.py give`, `turn.py take`, `turn.py install full ru`. The two first ones take the compass files out of `~mods` again.
+  3. `turn.py cases r2 again`: clock, five quests on the map, Nirnroot at night, town, dungeon, the button of the map, the wear under a shield, logs. Not in it: the gas trap M5891, `gas()` in `run.py`. First of all look for «OK - armor wear now ignores Shield» in `OBSE/Plugins/ShieldArmorWearFix.log`.
+  4. `turn.py cases p1 photos`, the pictures «with». After `turn.py back`, on his 0.4.4, `python -B -X utf8 testcases/tools/komp_hidden.py .work/mods045/p0.out python -B -X utf8 testcases/tools/komp-mods045/run.py go p0 held photos`, the same points «without». Stills of r1 with a list: `.work/mods045/notes`.
+  5. The other three editions, `install` and `load` as the head of `turn.py` says, then `back` with PASS and `give`.
+  `again` and `photos` have never run, corrections are likely.
+- [ ] The cost of 5886 on the compass: 0.08 to 0.32 ms a frame, once 15 ms, with the search of the game in it. The new line in its log decides, `QuestNames=0` in its ini switches that part off.
 - [ ] 5213 is 86 MB and wants a measured frame with the game in front, the first to leave a light release. The ear of Nikolai: 5720, 5728, 5689, 4957. His hand: `]`, `[` and M.
 - [ ] **Not read to the end:** 4676, 2369 and 5873. The grass, [bug 282](bugs/282_komp_greener_grass_header.md). After 0.4.5 our own: 2954 (first ways to mark a line in the style of the game), 5672, 5505, 234.
-- KNOWLEDGE: the player menu and its map page, what a hook of UE4SS may do, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_bp_functions.py`, `komp_find_placed.py`, xmake in the house rules reference · EXP-0800 and EXP-0801. · after the run `.work/ft_mods045`, the branch and `.work/mods045` go.
+- KNOWLEDGE: the damage and wear function 65A5220 and what MSPR holds in it, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_exe_live.py`, who has changed the code of the open game, in the house rules reference · EXP-0804 · `quit` and `positionworld` in REMOTE.md.
+- KNOWLEDGE of the seat mods045: the player menu and its map page, what a hook of UE4SS may do, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_bp_functions.py`, `komp_find_placed.py`, xmake in the house rules reference · EXP-0800 and EXP-0801. · after the run `.work/ft_mods045`, the branch and `.work/mods045` go.
 <!-- /mods045 -->
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first

@@ -32,6 +32,7 @@ We had paid for it in Conan: EXP-0062, [bug 85](85_DONE_conan_crash_keybind_lua_
 - [ ] KrinikOblivionManager: two places, both call back once. After 0.4.5: the one behind the button «Отзыв» closes a pipe and could hold the game thread, the other one runs only without the new functions.
 - [ ] KrinikOblivionCharacterSaver: `portrait.lua` and `shutter.lua`, only while a hero is saved. After 0.4.5, with a run in the editor.
 - [x] A guard in the composer, `test_no_lua_of_ours_loops_on_a_second_thread`: it sees the fault of 0.4.4 and names the three files above and KrinikOblivionHideUI, one key and no hook.
+- [ ] 🔴 **The rewritten AutoLocalMap opened the world map in a town,** run r1 of 24 December 2026: `GetWorld()` of the view models is empty in the game. It asks the window of the game now, branch `0.4.5` ead8369, tests pass, not in the game yet. [Report](../testcases/reports/2026-12-24_komp045_r1.md).
 - [x] AutoLocalMap polled five times a second from the foreign thread, the map closed or not. No loop any more, the mod answers the native calls of the menu, seat mods045, `feature/mods045` aa54be8. MToCloseMap closed the menu from the thread of the keys, repaired by the same step. Not in the game yet.
 - [ ] The counter in the game: it counts, the switch of the game turns it on and off, its cost line comes once a minute.
 

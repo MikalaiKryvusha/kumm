@@ -1,4 +1,4 @@
-"""The small mods and the map of 0.4.5 in the game: run.py go <run name>, cases of testcases/TC_komp_mods045.md. Start it through komp_hidden.py. [NOT-TESTED]
+"""The small mods and the map of 0.4.5 in the game: run.py go <run name> [held [all|again|photos]], cases of testcases/TC_komp_mods045.md. Start it through komp_hidden.py. [TESTED in part: 2026-12-24 · all() up to the dungeon · testcases/reports/2026-12-24_komp045_r1.md · button, gas, wear, again and photos NOT-TESTED]
 
 The candidate has to be installed already. One start of the game, about ten travels. Every case prints PASS, FAIL or SEE, the last one means a still for the eye.
 A case that breaks does not stop the others. run.py stop <run name> finishes a run by hand. run.py logs <run name> reads the logs of the libraries again.
@@ -24,6 +24,10 @@ LOG = WIN / "ue4ss/UE4SS.log"
 LOGS = [WIN / "OBSE/Plugins", Path.home() / "Documents/My Games/Oblivion Remastered/OBSE/Logs"]
 UNREAL = 1.42875                # game units to Unreal units, the sign of y turns
 INVENTORY, MAP, QUEST = 1, 3, 4
+# What a library writes when it has found its places, TC_komp_mods045.md.
+LINES = {"ShieldArmor": ["OK - armor wear now ignores Shield"], "ActiveEffects": [], "InventoryMenu": [], "CrashFixes": [],
+         "UnvoicedDialogue": ["duration now read", "line timer (exe+67618A0) now waits"],
+         "QuestMarkers": ["map hooks installed", "hover titles installed", "local map hover titles installed", "compass quest names installed"]}
 MENU = """
  local menu for _,m in ipairs(FindAllOf("WBP_ModernMenu_Player_C") or {}) do if valid(m) and m:IsActivated() then menu=m end end
 """
@@ -49,6 +53,28 @@ BUTTON = MENU + """
  page.MapWidget.ZoomSliderSmooth:BndEvt__WBP_Modern_MapSmoothZoomSlider_LocalMapButton_K2Node_ComponentBoundEvent_4_OnButtonClickedEvent__DelegateSignature()
  return "pressed"
 """
+# The window of a new quest stands still with the world until somebody presses its button.
+POPUP = """
+ for _,p in ipairs(FindAllOf("WBP_ModernMenu_QuestAdded_C") or {}) do
+  if valid(p) and p:IsVisible() and valid(p.qadd_button_quit) then
+   p.BndEvt__WBP_ModernMenu_QuestAdded_qadd_button_quit_K2Node_ComponentBoundEvent_2_CommonButtonBaseClicked__DelegateSignature(p,p.qadd_button_quit) return "closed"
+  end
+ end
+ return "no window"
+"""
+# The whole province on the screen, else an icon under the pointer may lie outside of it.
+WHOLE = MENU + """
+ if not menu then return "no menu" end
+ local w=menu.MapQuestMenu.WorldMapPage.MapWidget local z=w:GetSmallestPossibleZoomValue() w.ZoomSliderSmooth:SetValue(z) w:SetMapZoom(z,true) return "zoom "..z
+"""
+WORN = """
+ local out={}
+ for _,e in ipairs(inventory():GetInventory()) do local r=e:get()
+  if r.bIsEquiped and r.ArmorRating>0 then out[#out+1]=("%s=%.3f"):format(r.Name:ToString(),r.Health) end end
+ return table.concat(out,";")
+"""
+# Quests far from each other with a target from their first stage, read from Oblivion.esm.
+QUESTS = ("MS93 10", "SQ05 10", "MS06 10", "SQ02 10", "MS91 5")
 # Quest icons of the open map. The pointer on one of them is the widget's own call.
 ICONS = MENU + """
  if not menu then return "no menu" end
@@ -86,24 +112,33 @@ class Run:
     def case(self, name, body):
         try:
             body()
-        except Exception as e:      # the next case may still be told apart, a dead game may not
+        except (Exception, SystemExit) as e:    # the errors of the remote are SystemExit, a refused command (ActionError) has sent nothing
             self.say("FAIL", name, "stopped:", repr(e)[:300])
             if not session.running():
                 raise SystemExit("the game is gone")
+            if isinstance(e, SystemExit) and type(e).__name__ != "ActionError":
+                raise
+            self.scene.send("wcam", "stop")
+            if self.g.ask('return FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing()') == "true":
+                self.close()
 
     def fresh(self, pattern):
         """New lines of UE4SS.log since the last call."""
         with LOG.open("rb") as f:
             f.seek(self.since)
             new = f.read().decode("utf8", "replace")
-        self.since += len(new.encode("utf8", "replace"))
+            self.since = f.tell()
         return [x.split("] ", 1)[-1].strip() for x in new.splitlines() if re.search(pattern, x)]
 
     # places
-    def travel(self, line, seconds=50):
+    def travel(self, line, to=None, seconds=50):
+        """to: where the hero has to be afterwards. `positionworld` without `player.` moved nobody in run r1 and the remote said OK."""
         self.g.console(line)
         time.sleep(seconds)         # REMOTE.md: no command within 45 s of a travel
-        session.say("at", self.g.ask(WHERE), "after", line)
+        at = self.g.ask(WHERE)
+        session.say("at", at, "after", line)
+        if to:
+            self.check("the hero has moved", math.dist(to, list(map(float, at.split()[:2]))) < 3000, at)
 
     def around(self, case, spot, distance, height, turns=(0, 120, 240)):
         """Stills of a thing from the free camera. spot: its place in game units."""
@@ -112,11 +147,28 @@ class Run:
             a = math.radians(turn)
             cx, cy, cz = x + math.cos(a) * distance, y + math.sin(a) * distance, z + height
             pitch = math.degrees(math.atan2(z + height * .25 - cz, distance))
-            self.scene.send("wcam", f"{cx:.0f} {cy:.0f} {cz:.0f} {turn + 180:.0f} {pitch:.0f}")
-            time.sleep(2)
-            self.g.still(f"{case}_{turn}", 3840)
+            self.look_from(f"{case}_{turn}", cx, cy, cz, turn + 180, pitch)
         self.scene.send("wcam", "stop")
         self.say("SEE", case, len(turns), "stills")
+
+    def look_from(self, label, x, y, z, yaw, pitch, wait=2):
+        """One still of the free camera, no hero, no interface. Unreal units."""
+        answer = self.scene.send("wcam", f"{x:.0f} {y:.0f} {z:.0f} {yaw:.0f} {pitch:.0f}")
+        assert "moved" in answer, answer
+        time.sleep(wait)
+        self.g.still(label, 3840)
+
+    def panorama(self, case, spot=None, turns=(0, 90, 180, 270), pitch=-6, up=90):
+        """Stills all around from one point: spot in game units, or above the hero."""
+        if spot:
+            x, y, z = spot[0] * UNREAL, -spot[1] * UNREAL, spot[2] * UNREAL
+        else:
+            x, y, z = (float(v) for v in self.g.ask(WHERE).split()[:3])
+            z += up
+        for turn in turns:
+            self.look_from(f"{case}_{turn}", x, y, z, turn, pitch)
+        self.scene.send("wcam", "stop")
+        self.say("SEE", case, len(turns), "stills around one point")
 
     @staticmethod
     def where(base, cell):
@@ -151,7 +203,8 @@ class Run:
             self.check(f"map in {place}, by the tab", at.get("tab") == "3" and at.get("page") == str(page), at, self.fresh(r"AutoLocalMap"))
             self.turn(QUEST)
             at = self.turn(MAP)
-            self.check(f"map in {place}, from the quests", at.get("page") == "1", at, self.fresh(r"AutoLocalMap"))
+            lines = self.fresh(r"AutoLocalMap")
+            self.check(f"map in {place}, from the quests", at.get("tab") == "3" and not any("map in " in x for x in lines), at, lines)
             self.close()
             at = self.open("Map")
             self.check(f"map in {place}, opened on it", at.get("tab") == "3" and at.get("page") == str(page), at, self.fresh(r"AutoLocalMap"))
@@ -177,12 +230,24 @@ class Run:
         self.close()
         self.say("SEE", "K6 cost", self.fresh(r"cost so far"))
 
+    def more_quests(self):
+        for row in QUESTS:
+            self.g.console("startquest " + row.split()[0])
+            self.g.console("setstage " + row)
+            for _ in range(4):
+                time.sleep(1.2)
+                if self.g.ask(POPUP) == "no window":
+                    break
+        self.g.ready()
+
     def quests(self):
         self.open("Map")
+        self.g.ask(WHOLE)
+        time.sleep(1)
         text = self.g.ask(ICONS, "1")
         session.say(text)
         count = int(text.split()[0])
-        for i in range(1, min(count, 4) + 1):
+        for i in range(1, min(count, 6) + 1):
             self.g.ask(ICONS, str(i))
             time.sleep(1)
             self.g.still(f"M5886_{i}", 3840)
@@ -213,34 +278,50 @@ class Run:
     def icons(self):
         for spell in ("000A97A7", "000A97A8"):     # Protect, Defend
             self.g.console("player.addspell " + spell)
-        for n, spell in enumerate(("000A97A7", "000A97A8")):
-            self.g.console(f"player.cast {spell} player")
-            time.sleep(3)
-            self.g.still(f"M4994_{n}", 3840)
-        self.say("SEE", "M4994 icons of both spells")
+        begin = time.time()
+        for second, label, spell in ((0, "protect", "000A97A7"), (18, "both", "000A97A8"), (36, "defend_alone", ""), (54, "none", "")):
+            time.sleep(max(0, begin + second - time.time()))
+            if spell:
+                self.g.console(f"player.cast {spell} player")
+                time.sleep(2)
+            self.g.still(f"M4994_{label}", 3840)
+        self.say("SEE", "M4994 the icon stays while Defend works alone, 36 s, and is gone at 54 s")
 
     def chorrol(self):
         alembic, case = (self.where(base, "^ChorrolMagesGuild$")[0] for base in ("ApparatusAlembicNovice", "DisplayCaseRed02Door"))
         self.around("M5577_alembic", alembic, 75, 45)
         self.around("M5532_case", case, 170, 90)
 
-    def cabin(self, name):
+    def cabin(self, name, spot=(-110, 10, -30), pitch=-6):
+        for hour, turns in ((12, (0, 90, 180, 270)), (0, (0, 180))):
+            self.g.console(f"set gamehour to {hour}")
+            time.sleep(4)
+            self.panorama(f"M5732_{name}_{hour}h", spot, turns, pitch)
         self.g.console("set gamehour to 12")
-        time.sleep(4)
-        self.g.still(f"M5732_{name}", 3840)
-        self.say("SEE", f"M5732 {name} at noon")
 
     def street(self):
-        self.g.ask('controller():SetControlRotation({Pitch=-25,Yaw=controller():K2_GetPawn():K2_GetActorRotation().Yaw,Roll=0}) return "down"')
-        self.g.walk(90)
-        self.g.still("M5262_street", 3840)
-        self.say("SEE", "M5262 a street of Leyawiin")
+        from cases import VIEW
+        self.g.console("set gamehour to 12")
+        self.g.console("player.setav strength 200")     # an overloaded hero does not run
+        self.panorama("M5262_town")
+        for _ in range(3):
+            if "pov 0" not in self.g.ask(VIEW):
+                break
+            self.g.press("Actions/IA_Game_Actions_TogglePOV", 1)
+            time.sleep(1.5)
+        self.g.ask('controller():SetControlRotation({Pitch=-20,Yaw=controller():K2_GetPawn():K2_GetActorRotation().Yaw,Roll=0}) return "down"')
+        self.g.press("Movement/IA_Game_Movement_MovementForward", 400)
+        for n in range(3):
+            time.sleep(.8)
+            self.g.still(f"M5262_run{n}", 3840)
+        self.say("SEE", "M5262 the hero runs in Leyawiin", self.g.ask(WHERE))
 
     def nirnroot(self):
-        x, y, z = -51528, 25602, 6597
+        spot = (-51529, 25566, 6530)
         self.g.console("set gamehour to 0")
         time.sleep(5)
-        self.around("M5229_nirnroot", (x, y, z), 260, 90)
+        self.around("M5229_nirnroot", spot, 260, 90)
+        self.around("M5229_far", spot, 1100, 260, (60, 240))
 
     def pack(self):
         """The pack itself, asked for by main045: the staff by its Russian name, the compass with the hour and the counter of frames. The number stands on the title still."""
@@ -251,9 +332,48 @@ class Run:
         self.close()
         self.check("P the blank staff has a Russian name", any("осох" in x for x in names), names)
         self.say("SEE", "P compass, hour, counter, number under the logo")
+        from komp_staves_look import FACE       # the last of the 13 staves, the hero of the run look1 was dead by then
+        staff = self.form(("KrinikOblivionStaves.esp", 0x80C))
+        self.g.console(f"player.additem {staff} 1")
+        self.scene.send("draw")
+        self.g.console(f"player.equipitem {staff}")
+        time.sleep(1.5)
+        for turn in (200, 160):
+            self.g.ask(FACE, str(turn))
+            time.sleep(.9)
+            self.g.still(f"ReplicaStaffofSheogorath_{turn}", 3840)
+        self.g.ask("controller():SetIgnoreLookInput(false) return 'look input on'")
+
+    def wear(self):
+        """5759: the same wolves, first without a Shield effect, then with 60 points of it. The game takes far more from the armour the second time, ours the same."""
+        def round_of(seconds):
+            self.open("Inventory")
+            before = dict(x.rsplit("=", 1) for x in self.g.ask(WORN).split(";"))
+            self.close()
+            time.sleep(seconds)
+            self.open("Inventory")
+            after = dict(x.rsplit("=", 1) for x in self.g.ask(WORN).split(";"))
+            self.close()
+            return sum(float(before[k]) - float(after[k]) for k in before if k in after), self.g.ask(WHERE).split()[3]
+        self.g.console("player.setav health 9000")
+        for _ in range(3):
+            self.g.console("player.placeatme 0006E912 1 200 0")
+        time.sleep(4)
+        health = self.g.ask(WHERE).split()[3]
+        plain, first = round_of(40)
+        self.g.console("player.modav defendbonus 60")
+        shield, second = round_of(40)
+        self.g.console("player.modav defendbonus -60")
+        lost = int(health) - int(first), int(first) - int(second)
+        session.say("M5759 wear without and with the shield", f"{plain:.3f} {shield:.3f}", "health lost", *lost)
+        self.check("M5759 the shield wears nothing out", plain > 0 and lost[1] > 0 and shield <= 2 * plain, f"{plain:.3f} then {shield:.3f}")
 
     def libraries(self):
         libraries(self.g.run)
+        for file, wanted in LINES.items():
+            text = "\n".join(p.read_text("utf8", "replace") for p in Path(self.g.run).glob(f"*{file}*.log"))
+            missing = [w for w in wanted if w not in text]
+            self.check(f"S1 {file}", text and not missing, "not there: " + "; ".join(missing) if missing else f"{len(text.splitlines())} lines")
         problems = [x for x in LOG.read_text("utf8", "replace").splitlines() if re.search(r"AutoLocalMap\] Error|MToCloseMap.*rror|\[Lua\].*rror", x)]
         self.check("no error of a script", not problems, problems[:5])
 
@@ -264,7 +384,7 @@ class Run:
         self.case("P", self.pack)
         self.map_cases("the open world", 1)
         self.case("M5886", self.quests)
-        self.travel("positionworld -51250 25450 6650 0 Tamriel")
+        self.travel("player.positionworld -51250 25450 6650 0 Tamriel", (-73223, -36362))
         self.case("M5229", self.nirnroot)
         self.travel("coc LeyawiinExterior14")
         self.map_cases("a town", 0)
@@ -276,6 +396,8 @@ class Run:
         self.case("M5732", lambda: self.cabin("SerpentsWake"))
         self.travel("coc ICWaterfrontMarieElenaCaptainsCabin")
         self.case("M5732", lambda: self.cabin("MarieElena"))
+        self.case("M5577", lambda: self.around("M5577_hourglass", (-430, -92, -75), 80, 35))
+        self.case("M5229", lambda: self.around("M5229_small", (61, 33, -41), 110, 50))
         self.travel("coc FortAsh01")
         self.case("M5213", lambda: self.around("M5213_brazier", self.where("^Brazier02$", "^FortAsh01$")[0], 330, 120))
         self.travel("coc Wendelbek")
@@ -283,6 +405,50 @@ class Run:
         self.case("K4 K5 K6", self.button)
         g.console("tgm")            # mortal for the gas
         self.case("M5891", self.gas)
+        self.case("logs", self.libraries)
+        session.say("RESULT", "nothing failed" if not self.bad else "FAILED: " + "; ".join(self.bad), "· for the eye:", "; ".join(self.see))
+
+    def photos(self):
+        """For the notes of the release: one point, one hour, one weather, no interface. Run it on the candidate and on the build before it, the names of the stills are the same."""
+        g = self.g
+        for line in ("tgm", "set timescale to 0"):
+            g.console(line)
+        self.case("map", self.more_quests)
+        self.case("map", self.quests)
+        self.travel("player.positionworld -51250 25450 6650 0 Tamriel", (-73223, -36362))
+        self.case("nirnroot", self.nirnroot)
+        self.travel("coc LeyawiinExterior14")
+        self.case("street", self.street)
+        self.travel("coc ChorrolMagesGuild")
+        for label, base, distance, height in (("alembic", "ApparatusAlembicNovice", 75, 45), ("case", "DisplayCaseRed02Door", 170, 90)):
+            self.case(label, lambda: self.around("photo_" + label, self.where(base, "^ChorrolMagesGuild$")[0], distance, height, (0,)))
+        self.travel("coc AnvilTheSerpentsWake")
+        self.case("cabin", lambda: self.cabin("SerpentsWake"))
+        self.travel("coc ICWaterfrontMarieElenaCaptainsCabin")
+        self.case("cabin", lambda: self.cabin("MarieElena", (-105, 20, 2), -13))    # over the back of the chair
+        self.case("hourglass", lambda: self.around("M5577_hourglass", (-430, -92, -75), 80, 35))
+        self.case("small nirnroot", lambda: self.around("M5229_small", (61, 33, -41), 110, 50))
+        self.travel("coc FortAsh01")
+        self.case("brazier", lambda: self.around("M5213_brazier", self.where("^Brazier02$", "^FortAsh01$")[0], 330, 120))
+        session.say("RESULT", "nothing failed" if not self.bad else "FAILED: " + "; ".join(self.bad), "·", len(self.see), "sets of pictures")
+
+    def again(self):
+        """Run r2: what r1 could not show or what was repaired after it."""
+        for line in ("tgm", "set timescale to 0"):
+            self.g.console(line)
+        self.case("clock", lambda: self.g.still("P_clock", 3840))
+        self.case("M5886", self.more_quests)
+        self.case("M5886", self.quests)
+        self.map_cases("the open world", 1)
+        self.travel("player.positionworld -51250 25450 6650 0 Tamriel", (-73223, -36362))
+        self.case("M5229", self.nirnroot)
+        self.travel("coc LeyawiinExterior14")
+        self.map_cases("a town", 0)
+        self.travel("coc Wendelbek")
+        self.map_cases("a dungeon", 0)
+        self.case("K4 K5 K6", self.button)
+        self.g.console("tgm")
+        self.case("M5759", self.wear)
         self.case("logs", self.libraries)
         session.say("RESULT", "nothing failed" if not self.bad else "FAILED: " + "; ".join(self.bad), "· for the eye:", "; ".join(self.see))
 
@@ -297,14 +463,14 @@ def libraries(folder):
                 print("\n".join(file.read_text("utf8", "replace").splitlines()[-24:]), flush=True)
 
 
-def go(name, held=""):
-    """held: turn.py has the lock and keeps it."""
+def go(name, held="", what="all"):
+    """held: turn.py has the lock and keeps it. what: all, again for the second set, photos for the pictures of the notes."""
     folder = WORK / "runs" / name
     assert not folder.exists(), "the run name is taken"
     with nullcontext() if held else session.with_lock(WHO, "the small mods and the map of 0.4.5, one start", 25):
         try:
             session.start(folder, WHO, SAVES)
-            Run(folder).all()
+            getattr(Run(folder), what)()
         finally:
             if folder.exists():
                 session.stop(folder)
@@ -312,7 +478,7 @@ def go(name, held=""):
 
 if __name__ == "__main__":
     if sys.argv[1] == "go":
-        go(*sys.argv[2:4])
+        go(*sys.argv[2:5])
     elif sys.argv[1] == "logs":
         libraries(WORK / "runs" / sys.argv[2])
     else:
