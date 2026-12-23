@@ -40,7 +40,7 @@
 
 KNOWLEDGE of session 3f8a29f1: the fee of a constant effect and the gem that takes the effects off, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · Lua on a second thread, bug 281, EXP-0802 · a PASS by a guessed word, EXP-0803 · `komp_exe_overlap.py` in the house rules reference · a mage takes a blank staff into his hand, a death item does not, `tools/pack050/staves.py`.
 
-**Waiting for Nikolai:** horses in the generator, the advice is to leave them out · the names of the qualities and how the quality changes the weight, [idea 37](ideas/oblivion/37_item_level_and_quality.md). The clock a little larger, [OWNER] 24 December 2026 00:30 Minsk · «часы чуть-чуть больше», is in the branch for candidate c4. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
+**Waiting for Nikolai:** horses in the generator, the advice is to leave them out · how the quality changes the weight, [idea 37](ideas/oblivion/37_item_level_and_quality.md). The clock a little larger, [OWNER] 24 December 2026 00:30 Minsk · «часы чуть-чуть больше», is in the branch for candidate c4. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
 
 <!-- updates -->
 **From the seat updates, session 259c0fee, closed on 24 December 00:22.** His request for cumulative updates is done: a release holds only its news, the list names for every file the earlier release where it lies. [Launcher 0.5.5](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.5) is public since 00:15, public `main` e1fb51b, reports: [the mechanism](testcases/reports/2026-12-23_launcher055_pieces.md), [the release](testcases/reports/2026-12-24_launcher055_release.md).

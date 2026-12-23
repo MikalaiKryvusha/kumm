@@ -44,7 +44,7 @@ Eleven steps: normal in the middle with 0 %, five above it with +10, +20, +40, +
 
 [OWNER] 24 December 2026 Minsk, to the seat run045 · 00:28 «Ну и качествам нужно дать имена» · «в карточке подробной там будет написано текстом название качетсва» · 00:29 «в свароге были названия» · «и из TESO можно брать». So the word stands in the card, the numeral in the list.
 
-[AI] The row shown to him, his yes is awaited, two words he has used himself, «ужасное» and «мифическое»: [/AI]
+The row of the seat run045, he has accepted it:
 
 | Step | Russian | English |
 |---|---|---|
@@ -60,7 +60,7 @@ Eleven steps: normal in the middle with 0 %, five above it with +10, +20, +40, +
 | −IV | Скверное | Wretched |
 | −V | Ужасное | Terrible |
 
-- [ ] 🎯 His yes to the names.
+- [x] ✅ **Decided.** [OWNER] 24 December 2026 00:40 Minsk, to main045b · «да, имена качеств шикартные».
 
 ## What the quality changes
 
