@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0768 · 2026-12-23 · ❌→✅ · #oblivion #ue4ss #lua #mocks #tests #menu
+class: wrong-api-assumption
+mechanized: `tools/pack050/test_water_page.lua` of `feature/water-rays`, its row is wrapped as in the game now, the old module fails 3 of 8
+**Context:** the row «Трассировка лучей в воде» of the Graphics page. Eight cases of the module were green without the game, nine broken versions had been refused. [Cases](testcases/TC_komp_water_rays.md).
+**Tried / did:** looked at the page in the game first. The reader of the stand failed on the first row, and the module held the same expression inside a `pcall`.
+**Result:** ❌ the row went to «Вкл.» and not one of 60 variables changed. The false object of the test had been built from the same belief as the code, so both agreed. ✅ asked the game what an element really is: an array inside a returned struct holds wrapped elements, `[1]:get()`. Repaired in the module, in the test and in the stand, then 21 variables changed and the lake showed the shore.
+**Lesson:** a test object that copies a structure of the game is a claim about the game. Read the structure once in the running game before the test object is written, and keep the reading beside it. A `pcall` that turns an error into «not mine» hides exactly this, let it write the first error into the log.
+**Repro:** run w2, `menu.py click w2 on` with the old module, then `menu.py diff w2 stock oldmod_on`: 0 differ.
+**Trigger:** all green without the game, a `pcall` around a read of game data, a feature nobody has seen yet.
+
 ### EXP-0766 · 2026-12-23 · ❌→✅ · #oblivion #launcher #stand #process #timeout #owner
 class: stand-blames-the-product
 mechanized: `none-yet: komp165_handoff.py should refuse to start while a launcher from .work/tmp is alive, and end its own launcher in every case`

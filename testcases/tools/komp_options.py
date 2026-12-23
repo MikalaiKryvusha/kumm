@@ -84,11 +84,11 @@ class Options(Live):
         (x1, y1, x2, y2), row = self._row(cvar)
         self.focus()
         y, start, end = (y1 + y2) / 2, x1 + (x2 - x1) * float(row[2] or 0), x1 + (x2 - x1) * float(share)
-        user.SetCursorPos(round(start), round(y))
+        self.hover(start, y)
         time.sleep(.2)
         user.mouse_event(2, 0, 0, 0, 0)
         for i in range(1, 31):
-            user.SetCursorPos(round(start + (end - start) * i / 30), round(y))
+            self.hover(start + (end - start) * i / 30, y)
             time.sleep(.02)
         user.mouse_event(4, 0, 0, 0, 0)
         time.sleep(.6)

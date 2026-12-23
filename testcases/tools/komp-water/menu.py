@@ -6,7 +6,7 @@
   menu.py click <run> on|off         the arrow of the row with the mouse, as a player
   menu.py row <run>                  every switch of the page: command, choice, place
   menu.py step <run> <command> <n>   another row with fixed choices to choice n through its own arrows, e.g. ReflectionQuality 0
-  menu.py leave <run>                Escape until the world runs again
+  menu.py leave <run> [keep|discard]  Escape, the answer to «save the changes?», the world runs again
   menu.py vars <run> <label>         the variables of rays.py and the saved settings, <label>.json
   menu.py diff <run> <a> <b>         what differs between two of them, without the game
   menu.py log <run>                  lines of KrinikOblivionGraphics
@@ -47,27 +47,23 @@ VARS = """
  return table.concat(out," ")
 """
 # The page may keep rows of earlier visits in memory. Only those with a parent belong to it, bug 257.
-ROWS = """
- local help=StaticFindObject("/Script/UMG.Default__SlateBlueprintLibrary") local out={}
- local function place(w)
-  local g=w:GetCachedGeometry() local a,b,size={},{},help:GetLocalSize(g)
-  help:LocalToViewport(controller(),g,{X=0,Y=0},a,b)
-  local e,f={},{}
-  help:LocalToViewport(controller(),g,{X=size.X,Y=size.Y},e,f)
-  return ("%.0f %.0f %.0f %.0f"):format(a.X,a.Y,e.X,e.Y)
- end
+# Where a widget lies on the screen cannot be asked: FGeometry reaches Lua as an empty table and every place is 0. So the list
+# puts the row into its middle itself, and the arrows of a row have a fixed place there.
+EACH = """
+ local function name(w) return w:GetSettingRow().StepProperties.Steps[1]:get().Command.ConsoleCommand:ToString() end
+ local out={}
  for _,w in ipairs(FindAllOf("WBP_Modern_Settings_StepsWidget_C") or {}) do
-  if valid(w) then local p=w:GetParent()
-   if valid(p) then
-    local ok,row=pcall(function() return w:GetSettingRow() end)
-    local command=ok and row.StepProperties.Steps[1].Command.ConsoleCommand:ToString() or "no row "..tostring(row)
-    out[#out+1]=table.concat({command,tostring(w:GetCurrentWidgetValue()),w.SettingsLabel:GetText():ToString(),place(w),place(w.LeftArrowButton),place(w.RightArrowButton),tostring(w:IsLocked())},"\\t")
-   end
+  if valid(w) and valid(w:GetParent()) then
+   local read,line=pcall(function()
+    return table.concat({name(w),tostring(w:GetCurrentWidgetValue()),w:GetSettingRow().Name:ToString(),tostring(w:IsLocked())},"\\t")
+   end)
+   out[#out+1]=read and line or "unreadable "..tostring(line)
+   if read and arg~="" and line:find(arg,1,true) then w:GetParent():ScrollWidgetIntoView(w,false,2,0) end
   end
  end
  return table.concat(out,"\\n")
 """
-
+MIDDLE, ARROW = 1164, {"left": 1186, "right": 1776}  # of a 3840 x 2160 picture
 
 def files():
     """{installed path: body} changed, {path: body} added. The Lua parts come fresh from the branch, the table from TABLES."""
@@ -94,48 +90,36 @@ def stop(name):
 
 
 class Menu(Live):
-    def rows(self):
-        text = self.lua(ROWS)
-        assert text.startswith("OK"), text
-        out = []
-        for line in text[3:].splitlines():
-            command, value, title, *places, locked = line.split("\t")
-            out.append(dict(command=command, value=float(value), title=title, locked=locked, row=places[0], left=places[1], right=places[2]))
-        return out
+    def rows(self, middle=""):
+        """Every row with fixed choices. `middle`: part of a command, that row is put into the middle of the list."""
+        text = self.lua(EACH, middle)
+        assert text.startswith("OK") and "unreadable" not in text, text
+        return [dict(zip(("command", "value", "title", "locked"), line.split("\t"))) for line in text[3:].splitlines()]
 
-    def find(self, part):
-        got = [r for r in self.rows() if part in r["command"]]
+    def find(self, part, middle=False):
+        got = [r for r in self.rows(part if middle else "") if part in r["command"]]
         assert len(got) == 1, f"{part}: {len(got)} rows"
-        return {k: [float(x) for x in v.split()] if k in ("row", "left", "right") else v for k, v in got[0].items()}
-
-    def into_view(self, part):
-        """The mouse wheel over the list. The list shows about y 330 to 1900 of a 4K picture."""
-        user.SetCursorPos(1300, 1100)
-        for _ in range(60):
-            top, bottom = self.find(part)["row"][1::2]
-            if 420 < top and bottom < 1800:
-                return self.find(part)
-            user.mouse_event(0x0800, 0, 0, 120 if top <= 420 else -120 & 0xFFFFFFFF, 0)
-            time.sleep(.25)
-        raise AssertionError("the row does not come into view: " + part)
+        return got[0] | dict(value=float(got[0]["value"]))
 
     def page(self, label):
         self.focus()
-        self.lua(OPEN)
-        time.sleep(2)
+        if "false" in self.lua("return tostring(FindFirstOf('VFreezeInMenuSubsystem'):IsFreezing())"):
+            self.lua(OPEN)
+            time.sleep(2)
         self.click(1920, 233)
         time.sleep(1.5)
-        row = self.into_view(KEY)
-        self.say(row)
+        self.say(self.find(KEY, True))
+        time.sleep(.5)
+        self.hover(1300, MIDDLE)
+        time.sleep(.5)
         self.still(label)
 
     def arrow(self, part, side):
-        row = self.into_view(part)
-        x1, y1, x2, y2 = row["row"]
-        user.SetCursorPos(round((x1 + x2) / 2), round((y1 + y2) / 2))  # the arrows appear under the mouse
+        self.find(part, True)
+        time.sleep(.5)
+        self.hover(1300, MIDDLE)  # the arrows appear under the mouse
         time.sleep(.3)
-        x1, y1, x2, y2 = self.find(part)[side]
-        self.click((x1 + x2) / 2, (y1 + y2) / 2)
+        self.click(ARROW[side], MIDDLE)
 
     def step(self, part, wanted):
         for _ in range(5):
@@ -146,12 +130,18 @@ class Menu(Live):
             time.sleep(.4)
         raise AssertionError(f"{part} stays at {now}")
 
-    def leave(self):
-        for _ in range(4):
+    def leave(self, answer="keep"):
+        """Escape. After a change the game asks whether to save it, a second Escape would only take the question back."""
+        for _ in range(3):
+            self.key(0x1B)
+            time.sleep(1.3)
             if "false" in self.lua("return tostring(FindFirstOf('VFreezeInMenuSubsystem'):IsFreezing())"):
                 return
-            self.key(0x1B)
-            time.sleep(1.5)
+            self.still("question_" + answer, 1000)
+            self.click({"keep": 1507, "discard": 2002}[answer], 1243)
+            time.sleep(1.3)
+            if "false" in self.lua("return tostring(FindFirstOf('VFreezeInMenuSubsystem'):IsFreezing())"):
+                return
         self.still("stays_open")
         raise AssertionError("the menu stays open")
 

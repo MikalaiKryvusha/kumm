@@ -141,10 +141,14 @@ class Live:
         user.keybd_event(code, scan, 2, 0)
         time.sleep(.4)
 
+    def hover(self, x, y):
+        """Move the mouse to a point of the 3840 x 2160 screen. SetCursorPos counts in scaled points here, 1280 x 720."""
+        user.mouse_event(0x8001, round(x * 65535 / 3840), round(y * 65535 / 2160), 0, 0)
+
     def click(self, x, y):
         """Click at a point of the 3840 x 2160 screen."""
         self.focus()
-        user.mouse_event(0x8001, round(x * 65535 / 3840), round(y * 65535 / 2160), 0, 0)
+        self.hover(x, y)
         time.sleep(.2)
         user.mouse_event(2, 0, 0, 0, 0)
         time.sleep(.07)

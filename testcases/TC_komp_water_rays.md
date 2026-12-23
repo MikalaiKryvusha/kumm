@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 11:46 +03:00 +03:00
 > **Parent:** [plan 143](../../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · [bug 256](../bugs/256_komp_graphics_reapply.md)
-> **Status:** written before the first run, nothing has been in the game
+> **Status:** W1 to W5 pass, 23 December 2026 13:04 to 13:21, [run](reports/2026-12-23_komp_water_switch.md). W6 to W13 are open. The switch is ON in Nikolai's own settings since 13:22, so a run with his settings starts with rays
 > **Outbound:** module `github/mods/KrinikOblivionGraphics/Scripts/WaterRays.lua`, step `tools/pack050/water.py`, both in `feature/water-rays` · runner `testcases/tools/komp-water/menu.py`
 
 **Basis.** [OWNER] 23 December 2026 10:24 Minsk · «Да, добавляем настройки.» to the question whether the water by rays becomes a setting, off by default. 10:47 he asked whether the screen trace is off then, it is. The values are variant `land` of `rays.py` with the coarse true trees, seen and measured in the runs of the night.
@@ -17,12 +17,12 @@
 
 | # | Kind | Case | Expected | Status |
 |---|---|---|---|---|
-| W1 | smoke | The page «Графика», the row below «Качество отражений» | «Трассировка лучей в воде», «Выкл.», its text fits. All variables of `rays.py read` equal those of the published pack | open |
-| W2 | smoke | One click to «Вкл.», back to the lake of his save | The log says «on». The variables of variant `land`, true trees. The water shows the shore without the trail of the bow, the trees with leaves. The game lives | open |
-| W3 | smoke | «Применить изменения» (F), leave the page, leave the game, start it again | The row says «Вкл.», the water is by rays from the first look at the world | open |
-| W3b | boundary | «Вкл.», then leave the page without F and refuse to keep the changes | The row and the water are back at «Выкл.» | open |
-| W4 | | Back to «Выкл.» | Every variable has its value of W1, but for the four of the true trees. The picture as in W1 | open |
-| W5 | boundary | On and off six times, the last clicks while the switch is still at work | The last click counts, no hang of the video driver | open |
+| W1 | smoke | The page «Графика», the row below «Качество отражений» | «Трассировка лучей в воде», «Выкл.», its text fits. All variables of `rays.py read` equal those of the published pack | pass |
+| W2 | smoke | One click to «Вкл.», back to the lake of his save | The log says «on». The variables of variant `land`, true trees. The water shows the shore without the trail of the bow, the trees with leaves. The game lives | pass, after a repair |
+| W3 | smoke | «Применить изменения» (F), leave the page, leave the game, start it again | The row says «Вкл.», the water is by rays from the first look at the world | pass |
+| W3b | boundary | «Вкл.», then leave the page without F and refuse to keep the changes | The row and the water are back at «Выкл.» | pass |
+| W4 | | Back to «Выкл.» | Every variable has its value of W1, but for the four of the true trees. The picture as in W1 | pass |
+| W5 | boundary | On and off six times, the last clicks while the switch is still at work | The last click counts, no hang of the video driver | pass |
 | W6 | | All four levels of reflection quality while the switch is on, then the same while it is off again | On: the water stays. Off: `Allow`, `DownsampleFactor` and `MaxRoughnessToTraceForFoliage` are those of the level | open |
 | W7 | neighbour | The player's own «Lumen Hardware RT» on and off, with the switch on | His light goes over to rays and comes back, the water stays | open |
 | W8 | neighbour | «Сброс» of the page with the switch on. A slider and a quality level beside it | The switch goes to «Выкл.», the water too. The sliders work as before | open |
