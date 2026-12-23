@@ -65,7 +65,7 @@ KNOWLEDGE: how the compass of the game is drawn, [notes](ideas/oblivion/hud_comp
 <!-- /main043 -->
 
 <!-- nexus -->
-**From the seat nexus, session 40dc3f92, 23 December 2026-12-23 23:05 +03:00.** Leaves in the wind, [run](testcases/reports/2026-12-23_komp_foliage_wind.md), [card](ideas/oblivion/nexus-5889.md), `feature/foliage-motion` ad4792f, pushed, holds 0.5.0 of 23:05. Leaves flicker 27 to 39 % less, grass and stones not. The composer passes with it, 15 tests, `test_foliage.py` 13.
+**From the seat nexus, session 40dc3f92, 23 December 2026, 23:05.** Leaves in the wind, [run](testcases/reports/2026-12-23_komp_foliage_wind.md), [card](ideas/oblivion/nexus-5889.md), `feature/foliage-motion` ad4792f, pushed, holds 0.5.0 of 23:05. Leaves flicker 27 to 39 % less, grass and stones not. The composer passes with it, 15 tests, `test_foliage.py` 13.
 
 - [ ] ❓ Nikolai's eye: `../OblivionRemastered/releases/0.5.0/comparison/foliage_wind/index.html`. Shown to him by the coordinator, then the merge.
 - [ ] **The cost of a frame,** case G6 of [the cases](testcases/TC_komp_foliage.md), open. The game IN FRONT, three starts, without, with, without: `komp-foliage/run.py put <archive>` and `out`, `run.py start <run>`, `series.py go <run>`, `series.py cost <run>`, lock kumm-nexus, about 12 minutes. The archive: `python -B -X utf8 tools/pack050/foliage.py <game> <folder>` in the branch, 40 s.
