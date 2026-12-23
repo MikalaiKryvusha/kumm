@@ -49,6 +49,7 @@ Achieve: a player with about 13 GB free can update to 0.4.3 with the Russian voi
 - [ ] L8 The pack folder is gone, then an update: it is rebuilt without a second copy of the large files.
 - [ ] L9 The label of the voices: Full 0.4.3, Full 0.4.2, Fixed 0.4.3, both languages of the window, by picture.
 - [ ] L10 The real way: 0.4.2 with the voices installed by 0.5.1, updated by 0.5.2 to the staged 0.4.3 with the voices, space measured.
+- [ ] L11 The published launchers 0.5.0 and 0.5.1 read a pack with `voiceAuthors`, `komp052_old_reader.ps1`: pass on 23 December 11:14 with the staged 0.4.3, 8 variants, 730 files.
 - [ ] Neighbours: `komp262.py`, `komp159_recovery.py`, `komp160_interruption.py`, `komp040_selfupdate.py`, `komp040_transfer.py`.
 
 ## Release

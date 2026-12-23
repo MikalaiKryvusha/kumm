@@ -10,9 +10,11 @@ from pathlib import Path
 import subprocess
 import sys
 
+from komp_launcher_tree import REPO
+
 K = Path(__file__).resolve().parents[2]
 BASE = K.parent / "OblivionRemastered/releases/0.4.0-rc1/release_v0.4.0"
-TOOL = K / ".work/komp042/github/pack"
+TOOL = REPO / "pack"
 
 
 def run(name, *args):

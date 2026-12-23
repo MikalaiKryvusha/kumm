@@ -22,7 +22,7 @@ static class VoiceName
         foreach (var folder in Directory.GetDirectories(Environment.CurrentDirectory, "game-*"))
         {
             string version = Path.GetFileName(folder).Substring(5);
-            string full = ReleaseNumber.Parse(version) >= ReleaseNumber.Parse("0.4.3") ? "GarikGrea" : "SynthVoiceRu";
+            string full = version == "0.4.3" ? "GarikGrea" : "SynthVoiceRu";
             Games.Choose(folder);
             var launcher = new Launcher();
             using (var form = launcher.Form)
@@ -53,12 +53,17 @@ static class VoiceName
                     Check(dialog.VoiceLabel("ru") == word + " (" + full + ")", version + " Full again");
                     dialog.Cancel();
                 }
-                // First installation: the number comes from the offered release, without one the old name stays.
-                dialog.OpenForm(true, form.Picture(dialog), form.Zoom, folder, "full", "ru", null, "SynthVoiceRu", true, ReleaseNumber.Parse(version));
-                Check(dialog.VoiceLabel("ru") == "Russian (" + full + ")", version + " first installation");
+                // First installation, nothing of the pack on the disk: the names come from the checked list of the offered release.
+                Directory.Delete(Path.Combine(folder, "Krinik_Oblivion_Mod_Pack_" + version.Replace('.', '_')), true);
+                var offer = new Feed.Release { Tag = "v" + version, Number = ReleaseNumber.Parse(version), VoiceChoices = true, CheckedInventory = File.ReadAllBytes("list-" + version + ".json") };
+                typeof(Launcher).GetMethod("OpenSetup", Flags).Invoke(launcher, new object[] { offer });
+                Check(dialog.Visible && dialog.Installing && dialog.SeparateVoice && dialog.Target == "full", version + " first installation is open");
+                Check(dialog.VoiceLabel("ru") == "Russian (" + full + ")", version + " first installation · " + dialog.VoiceLabel("ru"));
+                dialog.PickTarget("fixed");
+                Check(dialog.VoiceLabel("ru") == "Russian (SynthVoiceRu)", version + " first installation, Fixed · " + dialog.VoiceLabel("ru"));
                 dialog.Cancel();
                 dialog.OpenForm(true, form.Picture(dialog), form.Zoom, folder, "full", "ru", null, "SynthVoiceRu", true);
-                Check(dialog.VoiceLabel("ru") == "Russian (SynthVoiceRu)" && dialog.VoiceLabel("en") == "English (original)", version + " no release known");
+                Check(dialog.VoiceLabel("ru") == "Russian (SynthVoiceRu)" && dialog.VoiceLabel("en") == "English (original)", version + " no pack known");
                 dialog.Cancel();
             }
         }
