@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0759 · 2026-12-23 · ❌→✅ · #oblivion #rendering #raytracing #nanite #measurement #control
+class: control-in-a-warm-game
+mechanized: `testcases/tools/komp-water/rays.py true_meshes cut=40`, the comparison of fresh games in `flight.py`
+**Context:** trees without leaves in the water of the rays. The true meshes had brought them back with frames of 0.3 s, the plan said: build own meshes for 25 trees. [Plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md).
+**Tried / did:** first read the help texts of all settings of that family in the executable. One of them sets how coarse the true mesh is. One game with it was smooth, I wrote that it had cured the long frames. Then the control: the old value in the same game was smooth as well.
+**Result:** ❌ the control in the running game said nothing, the coarse meshes stay built after the value goes back. ✅ two fresh games, one per value, decided it: 307 and 203 ms against 62 and 42.
+**Lesson:** before building something of your own read the whole family of the engine's settings, the answer can be one number. A setting that shapes what is built once is compared in fresh games only, one value per start. And a cure is called a cure after its control, not before.
+**Repro:** `python -X utf8 testcases/tools/komp_cvar_help.py r.RayTracing.Nanite`
+**Trigger:** «we need our own meshes», a control that is green too, a setting that is changed there and back in one session.
+
 ### EXP-0758 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #voices #control
 class: stand-reported-success
 mechanized: `testcases/tools/komp-voices/talk.py` (an empty subtitle is NO TALK, the distance is read after a teleport), `queue043.py`, `ends`
