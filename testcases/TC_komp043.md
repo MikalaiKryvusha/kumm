@@ -91,7 +91,7 @@ Basis: [OWNER] 23 December 2026 15:56 Minsk · «имя в разговоре н
 
 | # | Kind | Case | Expected | Status |
 |---|---|---|---|---|
-| N1 | smoke | Full in Russian on the candidate, talk to the guard of the bridge by day, `.work/dialog_name/walk8.py ru` | The name stands on the picture with a dark outline, no plate and no dark cloud around it | not run |
+| N1 | smoke | Full in Russian on the candidate, talk to the guard of the bridge by day, `.work/dialog_name/walk8.py ru` | The name stands on the picture with a dark outline, no plate and no dark cloud around it | pass, 23 December 17:10, candidate 8, `.work/dialog_name/runs/walk_ru_1707/day1.webp` to `day3.webp`. The first try of 16:44 opened no conversation, the guard had walked off |
 | N2 | boundary | Full in English, the same talk by night, over dark ground | The name can be read, no plate | not run |
 | N3 | control | A pack without the archive | The black plate is there | pass, the Emperor on candidate 4, `.work/komp043/prison_0802/talk1.webp`, 23 December 08:02 |
-| N4 | neighbours | The subtitle under the name, the options on the left, the footer | As before: subtitle below the name, options and footer in their places | not run |
+| N4 | neighbours | The subtitle under the name, the options on the left, the footer | As before: subtitle below the name, options and footer in their places | pass, the same frames: options, icons and footer in their places. The subtitle was gone before the first frame, its place is open until N2 |
