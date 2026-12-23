@@ -90,9 +90,10 @@ KNOWLEDGE (22 December, 18:50): the difficulty tables and the formula are in [bu
 The coordinator 2beffd closed his chat and gave ALL game runs of 0.4.3 to this seat: T1 to T11, V1 to V11, P1 to P5, then E1 to E9 of the soul gems. After them the seat `creatures` asks for one short game.
 
 - [x] Both candidates built again with `--english`, 23 December 03:04: without voices **ca4293952ad1**, `.work/ft_build43/_work/cand3`, 15 new files, 10,779,363 bytes · with voices **7adb21c33264**, `cand4`. The older `cand1` and `cand2` have no English repair, do not install them.
-- [ ] 🔴 **The installation holds the trial pack ca4293952ad1 since 03:05,** not the published 0.4.2. Way back: `testcases/tools/komp_restore.py <0.4.2 pack folder> .work/komp043/from042/installation.json <new backup folder>`. Lock kumm-komp043.
+- [x] **The installation holds the published 0.4.2 again since 03:50,** 7c3aec8f4fc7, 681 files, Full in Russian. From a trial pack go back with `komp_restore.py <0.4.2 pack folder> .work/komp043/from042/installation.json <new backup folder>`, with the same language and voices as before.
 - [x] T1 to T6, T8 and T9 pass on ca4293952ad1, 23 December 03:05 to 03:23, no crash, [report](testcases/reports/2026-12-23_komp043_game.md). T7 is blocked: the four camps are not on the map in any language. Not seen: the stone of the mod in T6, the class editor in T2, the window of the launcher in T1.
-- [ ] **Next, in this order, after the water of the coordinator:** T10, `komp_switch.ps1 -Lang en -Voice original`, start with `.work/komp043/overlay_en` and `lang="en"`, `.work/komp043/t10.py <run> UOPPlayerIsArchmage` · T11 on 0.4.2 · `cand4`, V1 to V11 with `komp-voices/talk.py` (adamus is V3, mouth is V2, thedret and sheogorath V6, argonian V7) · P1 to P5 · E1 to E9.
+- [x] T10 and T11 pass, 03:43 to 03:54. The English edition has its texts, 0.4.2 shows English or «<MISSING STRING TABLE ENTRY>» at the same places.
+- [ ] **Next, in this order, after the flight of the coordinator over the lake:** `cand4`, V1 to V11 with `komp-voices/talk.py` (adamus is V3, mouth is V2, thedret and sheogorath V6, argonian V7) · P1 to P5 · E1 to E9.
 
 ### Handover of the seats voices, ru_texts and souls, session a7d5a4, 23 December 02:54
 

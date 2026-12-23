@@ -11,7 +11,7 @@
   texts.py <run folder> journal <var>   T10: TG05 at stage 15 with its second text, var is UOPPlayerIsArchmage
   texts.py <run folder> round           names, whistle, skills and delete in one go, for the English edition and the control
 
-Everything is read from the widgets the player sees, a still goes with it. Form numbers belong to the load order of 0.4.3. [TESTED: 2026-12-23 · testcases/reports/2026-12-23_komp043_game.md, without journal and round]
+Everything is read from the widgets the player sees, a still goes with it. Numbers given by hand belong to the installed load order, the Russian and the English one differ. [TESTED: 2026-12-23 · testcases/reports/2026-12-23_komp043_game.md, without journal and round]
 """
 from pathlib import Path
 import sys
@@ -21,8 +21,19 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).res
 from cases import Combat, scene  # noqa: E402
 from komp_live import user  # noqa: E402
 
-THINGS = {"000055AB": "steel cutlass, T3", "32005FD8": "cloak of RobesUnlocker, T6", "00000194": "varla stone of the game"}
-WHISTLE = "2D002A2A"
+PLUGINS = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Content/Dev/ObvData/Data/Plugins.txt")
+
+
+def form(what):
+    """The number for the console. The Russian edition loads more plugins than the English one, so their first byte differs."""
+    if isinstance(what, str):
+        return what
+    order = [x.strip().lower() for x in PLUGINS.read_text("utf-8-sig").splitlines() if x.strip() and x[0] != "#"]
+    return f"{order.index(what[0].lower()):02X}{what[1]:06X}"
+
+
+THINGS = ("000055AB", ("RobesUnlocker.esp", 0x5FD8), "00000194")  # steel cutlass, cloak, varla stone
+WHISTLE = ("Horse Whistle.esp", 0x2A2A)
 MENU = r"""
  local i=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
  local a=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Default/IA_Game_Default_Open"..arg.."Menu.IA_Game_Default_Open"..arg.."Menu")
@@ -119,8 +130,8 @@ class Texts(Combat):
             self.say("after", second + 1, self.screen(f"use_{base}_{second}", words))
 
     def names(self):
-        for form in THINGS:
-            self.console(f"player.additem {form} 1")
+        for thing in THINGS:
+            self.console(f"player.additem {form(thing)} 1")
         self.say("message", self.screen("T3_message", "саб;cutlass;плащ;cloak;варл;varla;LOC_"))
         self.open("Inventory")
         rows = self.ask(ROWS).splitlines()
@@ -130,13 +141,13 @@ class Texts(Combat):
         self.close()
 
     def whistle(self):
-        self.console("player.addspell " + WHISTLE)
+        self.console("player.addspell " + form(WHISTLE))
         self.play()
         self.open("Magic")
         self.say("magic menu", self.screen("T4_menu", "свист;whistle;LOC_"))
         self.close()
         self.ready()
-        self.console("SelectPlayerSpell " + WHISTLE)
+        self.console("SelectPlayerSpell " + form(WHISTLE))
         self.press("Combat/IA_Game_Combat_Cast", 3)
         for second in range(5):
             time.sleep(1)

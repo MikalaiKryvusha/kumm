@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 00:06 +03:00 Minsk · **Severity:** S2
 > **Parent:** [epic 175, pack 0.4.3](../../OblivionRemastered/plans/175_EPIC_komp043.md)
-> **Status:** 🔧 the Russian edition is seen in the game on the trial pack ca4293952ad1, 23 December 2026, 03:05 to 03:23, [report](../testcases/reports/2026-12-23_komp043_game.md). The English edition (case 5) and the control on 0.4.2 are open. Four map markers «Лагерь» do not appear on the map in any language
+> **Status:** 🔧 the Russian edition is seen in the game on the trial pack ca4293952ad1, 23 December 2026, 03:05 to 03:23, [report](../testcases/reports/2026-12-23_komp043_game.md). The English edition (case 5) and the control on 0.4.2 are seen too, 03:45 to 03:54. Waits for the release. Four map markers «Лагерь» do not appear on the map in any language
 > **Outbound:** [bug 254](254_komp_skill_descriptions.md) · [bug 251](251_komp_delete_spells_ru.md) · [scan of 21 December](../testcases/reports/2026-12-21_komp_ru_overrides.md) · [bug 273](273_komp_ru_alt_voice.md)
 
 Published pack 0.4.2, catalogue 7c3aec8f4fc7, game 1.512.105.0. Read from the files on 22 December 2026, no game run.
@@ -15,7 +15,7 @@ The remaster keeps its texts in a table and puts keys into the plugins, for exam
 2. **Texts that were never delivered.** `HorseWhistleRU.json` lies in the author's archive (Nexus 3155) and is not in the pack: the name of the whistle spell and ten messages have a key without a text. Five cloaks of RobesUnlocker and two activators of the respawning stones carry English names although the game has a key for the same object. Eleven messages of scripts in the Bashed Patch are English again (nine shrines, the statue of Vaermina, the prisoner of the vampire), brought back by No Annoying Messages. Four map markers «Camp» have no Russian text. Four lines of the stuffed bag of LittleLocations have none or a wrong one, its translation numbers the lines of another version of the script.
 3. **The Bashed Patch was built with the Russian plugins and stands in both editions.** 35 places of the ENGLISH Full have a key without a text: five journal entries of TG05 Misdirection, five alchemy abilities, eight lines of dialogue and a topic, a rock to sit on, the whistle with its ten messages, four other messages.
 
-What a player really sees at a key without a text is not checked in the game.
+At a key without a text the player reads «<MISSING STRING TABLE ENTRY>», seen on 0.4.2 on 23 December 2026, 03:53, in the Magic menu and as a message, [report](../testcases/reports/2026-12-23_komp043_game.md).
 
 ## The repair, step one: the plugins
 

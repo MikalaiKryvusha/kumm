@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 02:30 +03:00
 > **Parent:** [epic 175](../../OblivionRemastered/plans/175_EPIC_komp043.md) · [bug 273](../bugs/273_komp_ru_alt_voice.md) · [bug 274](../bugs/274_komp_voice_demo_crashes.md) · [bug 275](../bugs/275_komp_lost_texts.md)
-> **Status:** T1 to T9 have run on the first pack ca4293952ad1, T10, T11, V and P are open
+> **Status:** T1 to T11 have run on the first pack ca4293952ad1, V and P are open
 > **Outbound:** [report of the voice build](reports/2026-12-23_komp_voices_whole.md) · composer `tools/pack043/build.py`, branch `0.4.3-build` of the private pack
 
 **Basis.** [OWNER] 22 December 2026 23:41 Minsk · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать». The expected texts and lengths come from the files, each named in its row.
@@ -28,8 +28,8 @@
 | T7 | | A camp of LittleLocations on the map | «Лагерь». Rests on the lookup by words, concluded from the data only | blocked, not a pass: the player does not see this translation, the game shows none of the four markers in any language, [run](reports/2026-12-23_komp043_game.md) |
 | T8 | | A shrine with too little fame. The stuffed bag searched to its end | Russian messages, the bag names its find and not the next line | pass 03:19 and 03:20, [run](reports/2026-12-23_komp043_game.md) |
 | T9 | | The guard 0018D1F4 and M'aiq, the talk begun by the hero | Russian speech, the recording fits its sound file best | pass 03:22 and 03:23, by the recordings, [run](reports/2026-12-23_komp043_game.md) |
-| T10 | boundary | English Full with `--english`: the journal of TG05 at stage 15, the whistle | English text, no key and no empty line | not run |
-| T11 | control | The same places of T2 to T6 on 0.4.2 | The English or missing text is there, so the rows can fail | seen in the files, not in the game |
+| T10 | boundary | English Full with `--english`: the journal of TG05 at stage 15, the whistle | English text, no key and no empty line | pass 23 December 03:45 to 03:49, [run](reports/2026-12-23_komp043_game.md) |
+| T11 | control | The same places of T2 to T6 on 0.4.2 | The English or missing text is there, so the rows can fail | pass 23 December 03:53, English or «<MISSING STRING TABLE ENTRY>» at the places of T2 to T6, the place name was not looked at, [run](reports/2026-12-23_komp043_game.md) |
 
 ## Candidate 2, the voices of GarikGrea
 
