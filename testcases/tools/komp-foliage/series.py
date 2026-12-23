@@ -8,7 +8,7 @@
                                            about 25 minutes, then the table
 
 The cost needs the game IN FRONT, without komp_hidden.py, for the time of the video card: on a hidden desktop MsGPUBusy is 0 and two equal starts differed
-by 5.6 ms. The fault does not grow with the clock, G4 of the report, so every start is measured at the clock 170 s. [NOT-TESTED in this form, a scratch script with the same steps, place, camera and clocks shot the films of testcases/reports/2026-12-23_komp_foliage_wind.md]
+by 5.6 ms, in front by 0.05. The fault does not grow with the clock, G4 of the report, so every start is measured at the clock 170 s. [TESTED: 2026-12-24 · ab, four starts, two equal ones 0.05 ms apart · testcases/reports/2026-12-24_komp045_leaves_cost.md · films of 23 December by a scratch script with the same steps]
 """
 import json
 from pathlib import Path

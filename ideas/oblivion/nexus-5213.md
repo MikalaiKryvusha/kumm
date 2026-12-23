@@ -17,4 +17,4 @@
 - **Adaptation and text.** No text. Every version.
 - **Quality.** The meshes keep 54 MB in memory instead of 4 and collide by their triangles, the game uses simple shapes. A comment of 12 December 2026: white flames over orange embers look odd, and some braziers glow without a flame.
 
-**Open.** Frame time in a fort with several of them, with and without.
+**Its cost, 24 December 2026:** none beside a brazier of Fort Ash, four starts with the game in front, [report](../../testcases/reports/2026-12-24_komp045_leaves_cost.md). A castle hall with many of them was not measured.

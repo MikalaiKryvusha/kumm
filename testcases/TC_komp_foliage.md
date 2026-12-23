@@ -1,7 +1,7 @@
 # Leaves in the wind, KrinikOblivionTweaks_FoliageMotion
 
 > **Created:** 2026-12-23 21:44 +03:00 · **Parent:** [card of 5889](../ideas/oblivion/nexus-5889.md), section «Our own repair»
-> **Status:** L1 to L6 passed without the game, G1 to G5 and G7 passed in the game, G6, the cost, is open
+> **Status:** L1 to L6 passed without the game, G1 to G7 passed in the game, [the cost](reports/2026-12-24_komp045_leaves_cost.md)
 > **Outbound:** step `tools/pack050/foliage.py` of `feature/foliage-motion` · stand [run.py](tools/komp-foliage/run.py), [film.py](tools/komp-foliage/film.py)
 
 **Goal.** Achieve: a leaf in the wind reports its own movement and nothing else, so DLSS smears and flickers less. Maintain: colours, shapes, the wind itself, the cost of a frame. Basis: Nikolai's order of 23 December 2026 21:12 and the coordinator's five points.
@@ -30,7 +30,7 @@ Hidden desktop, test save `.work/save276/overlay_clean`, settings of Nikolai wit
 | G3 | Film of 5 s at the clock 600 s, without and with the repair | less flicker and smear on leaves with it, the wind moves the same way | pass, flicker 34 % less |
 | G4 | The same at the clock over 3600 s | the difference is larger than in G3 | pass, 34 % less, the expected growth with the clock is refuted |
 | G5 control | The steps between the frames of every film | exactly 1/60 s, no frame twice, none lost | pass |
-| G6 cost | A-B-A, three starts of the game: without, with, without again. Three samples of ten seconds at the camera in each | the same time of the video card within the spread of the samples | 🔴 open, two starts without the repair differ by 5.6 ms on the hidden desktop. Next: the game in front |
+| G6 cost | A-B-A, three starts of the game: without, with, without again. Three samples of ten seconds at the camera in each | the same time of the video card within the spread of the samples | pass, no slower in four starts with the game in front, [report](reports/2026-12-24_komp045_leaves_cost.md) |
 | G7 neighbours | Grass, ivy, bark and the ground in the same films | no change | pass, grass and stones did not gain, they are the control |
 
 **What refutes the repair:** films that do not differ by eye at 60 frames a second, or a measured flicker of leaves that is not lower with it. Then the archive of 209 MB is not worth its place, and Nikolai is told so.
