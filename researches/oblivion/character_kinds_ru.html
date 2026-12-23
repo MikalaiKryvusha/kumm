@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Created 2026-12-23. Parent: RESEARCH_INDEX_ru.md. Numbers: Oblivion.esm of 1.512.105.0, testcases/tools/komp_world_actors.py and the plugins of Full 0.4.4. Rule of the generator: OblivionRemastered/researches/105_unliminium_levels_ru.md. -->
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кто живёт в Oblivion и откуда у него уровень</title>
+<style>
+:root{color-scheme:dark;--bg:#141414;--card:#1c1c1c;--text:#efefef;--soft:#b5b5b5;--line:#343434;--gen:#338ced;--now:#e76624}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--text:#191919;--soft:#555;--line:#ddd;--gen:#257de0;--now:#f47230}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 24px 64px}h1{font-size:32px;line-height:1.2;margin:0 0 8px}h2{font-size:23px;margin:40px 0 10px}p{margin:0 0 12px;max-width:900px}.soft{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.hero output{font-size:30px;font-weight:600;min-width:52px}.hero input{flex:1;min-width:260px;height:32px;accent-color:var(--gen)}
+.legend{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 10px;color:var(--soft);font-size:16px}.legend i{display:inline-block;vertical-align:middle;margin-right:8px}
+.k-now{width:14px;height:14px;border-radius:7px;background:var(--now)}.k-gen{width:44px;height:8px;border-radius:4px;background:var(--gen);opacity:.55}.k-hero{width:0;height:18px;border-left:2px dashed var(--soft)}
+.row{display:grid;grid-template-columns:210px 1fr 250px;gap:14px;align-items:center;min-height:32px;border-radius:6px;padding:0 6px}.row:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+.group{margin:14px 0 2px;color:var(--soft);font-size:16px;padding-left:6px}.track{position:relative;height:28px}.track b,.track s,.track u{position:absolute;display:block}
+.track b{top:10px;height:8px;border-radius:4px;background:var(--gen);opacity:.55}.track s{top:7px;height:14px;border-radius:7px;background:var(--now);box-shadow:0 0 0 2px var(--card)}.track u{top:0;bottom:0;border-left:2px dashed var(--soft);opacity:.6}
+.val{font-size:16px;color:var(--soft)}.val strong{color:var(--text);font-weight:600}.off .track s,.off .track b{opacity:.18}.off .name{color:var(--soft)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:980px;font-size:17px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:500;font-size:16px}td:first-child{font-weight:600;width:170px}
+ul{margin:0;padding-left:22px}li{margin:5px 0}.state{list-style:none;padding:0}.state li{display:grid;grid-template-columns:190px 1fr;gap:12px;margin:8px 0}.state span{color:var(--soft)}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:0;padding:6px}.state li{grid-template-columns:1fr;gap:0}}
+</style></head><body><main>
+<h1>Кто живёт в Oblivion и откуда у него уровень</h1>
+<p>Для самой игры есть только два рода персонажей: <strong>существа</strong> (914 записей) и <strong>люди</strong> (2482 записи). К людям она относит и вампиров, и дремор. Уровень каждого задан одним из двух способов: он либо постоянный у всего вида, либо считается от уровня героя.</p>
+
+<h2>Кого и какого уровня встретит герой</h2>
+<div class="card">
+<div class="hero"><label for="h">Уровень героя</label><output id="o" for="h">20</output><input id="h" type="range" min="1" max="50" value="20"></div>
+<div class="legend"><span><i class="k-now"></i>сейчас</span><span><i class="k-gen"></i>с генератором, случайный уровень для каждого</span><span><i class="k-hero"></i>уровень героя</span></div>
+<div id="rows"></div>
+</div>
+<p class="soft" style="margin-top:12px">Бледная строка означает, что игра пока не выпускает этот вид: герой ещё слаб. В нашей полной сборке слабые виды не пропадают, когда герой растёт. Обычная игра отбрасывает из списка виды, которые отстали больше чем на 8 уровней, у нас этот предел равен 1000.</p>
+
+<h2>Типы персонажей</h2>
+<div class="wrap"><table><thead><tr><th>Кто</th><th>Примеры</th><th>Уровень сейчас</th><th>Как попадает в мир</th><th>Что с генератором</th></tr></thead><tbody>
+<tr><td>Звери и чудовища</td><td>крысы, волки, медведи, тролли, огры, минотавры, гоблины</td><td>У большинства видов постоянный. Сильнейшие виды растут за героем.</td><td>Почти всех выбирает игра из списка места. Ещё 696 мест расставлены поимённо, на 198 убитый вернётся.</td><td>Каждый получит свой уровень. Два волка проверены в игре.</td></tr>
+<tr><td>Нежить</td><td>скелеты, зомби, призраки, личи</td><td>У большинства постоянный. Лич равен герою, но не ниже 24 уровня.</td><td>Из списков и поимённо на 659 местах, вернутся только 13.</td><td>То же правило. Лича проверим отдельно.</td></tr>
+<tr><td>Даэдра</td><td>скампы, кланфиры, даэдроты, атронахи, зивилаи</td><td>У большинства постоянный. Зивилай на 2 уровня ниже героя, но не ниже 20.</td><td>Почти все из списков, поимённо только 47 мест.</td><td>То же правило.</td></tr>
+<tr><td>Люди-враги</td><td>бандиты, мародёры, некроманты, заклинатели, вампиры, дреморы, культисты Мифического Рассвета</td><td>Почти все растут за героем и держатся на 1–4 уровня ниже. Часть дремор постоянного уровня, от 6 до 15.</td><td>Почти все из списков. Место заполняется заново новым врагом.</td><td>Код ещё не написан. У людей кроме чисел есть лицо, класс и одежда, это отдельная работа.</td></tr>
+<tr><td>Стражники</td><td>городская стража, Имперский легион</td><td>Обычный стражник всегда на 10 уровней сильнее героя.</td><td>Поимённо, 390 мест. На 341 игра вернёт убитого.</td><td>Ждёт вашего решения, см. ниже.</td></tr>
+<tr><td>Жители</td><td>горожане, торговцы, люди гильдий</td><td>Примерно у половины постоянный, чаще всего 1 или 4. У остальных зависит от героя.</td><td>Поимённо. Убитый вернётся только на 104 местах из 1373.</td><td>Не нужен: они почти не дерутся.</td></tr>
+<tr><td>Сюжет и задания</td><td>Мартин, Джоффри, заказчики и цели заданий</td><td>Разный. 249 человек игра не даёт убить.</td><td>Поимённо или по ходу задания.</td><td>Не трогаем, как вы решили 15 декабря.</td></tr>
+<tr><td>Остальные</td><td>лошади, бойцы арены, призванные заклинанием</td><td>У лошадей постоянный, бойцы арены почти все растут за героем.</td><td>Призванных создаёт заклинание, этот путь мы ещё не изучали.</td><td>Не начато.</td></tr>
+</tbody></table></div>
+
+<h2>Как игра выбирает врага</h2>
+<ul>
+<li>В мире 8005 точек, где игра сама выбирает, кто появится. На 5962 точках бывают только существа, на 945 только люди, на 1098 и те и другие.</li>
+<li>У точки есть список с порогами. В лесу с 1 уровня героя выходят волк и крыса, с 8 тролль, с 13 спригган, с 16 бурый медведь.</li>
+<li>Когда место обновляется, игра выбирает заново. Генератор в этот выбор не вмешивается, он только даёт выбранному существу личный уровень и считает под него здоровье, навыки, силу удара и вещи.</li>
+</ul>
+
+<h2>Что делает формула генератора</h2>
+<p>Уровень существа равен уровню героя, умноженному на случайное число от 0 до 99 и делённому на 80. При герое 20 уровня выйдет от 1 до 25. Примерно четыре врага из пяти слабее героя, каждый пятый равен ему или сильнее. Уровень даётся один раз на всю жизнь.</p>
+
+<h2>Где мы сейчас</h2>
+<ul class="state">
+<li><span>Проверено в игре</span><div>Два волка, 9 и 37 уровня. У каждого свои числа, оба пережили перезапуск игры вместе с раной.</div></li>
+<li><span>Идёт первым</span><div>Два гоблина, 9 и 37 уровня, со своим оружием, щитом и золотом.</div></li>
+<li><span>Следом</span><div>Обычная встреча в поле, которую игра заселяет сама.</div></li>
+<li><span>Потом</span><div>Сам модуль генератора, люди-враги и существа, расставленные поимённо.</div></li>
+</ul>
+
+<h2>Что нужно решить вам</h2>
+<div class="card"><p><strong>Получат ли стражники случайный уровень?</strong> Тогда при герое 20 уровня один стражник будет 3 уровня, а другой 25, и преступнику станет проще.</p>
+<p style="margin:0">Советую оставить их сильнее героя на 10 уровней, а случайный уровень дать только врагам без имени. Ответить можно прямо в чате.</p></div>
+</main>
+<script>
+// [name, offset from the hero or null, low, high, fixed level, first level of the hero, second offset, generator applies]
+const kinds = [
+ ["Звери и чудовища"],["Крыса",null,0,0,1,1],["Волк",null,0,0,1,1],["Тролль",null,0,0,6,8],["Минотавр",null,0,0,12,14],["Бурый медведь",null,0,0,14,16],["Огр",-3,16,0,0,18],
+ ["Гоблины"],["Гоблин",null,0,0,1,1],["Гоблин-берсерк",null,0,0,8,10],["Гоблин-вождь",0,18,0,0,20],
+ ["Нежить"],["Скелет",null,0,0,1,1],["Скелет-чемпион",null,0,0,15,17],["Лич",0,24,0,0,23],
+ ["Даэдра"],["Скамп",null,0,0,5,7],["Даэдрот",null,0,0,14,16],["Зивилай",-2,20,0,0,22],
+ ["Люди"],["Бандит",-3,1,0,0,1,-1],["Мародёр",-4,1,0,0,1,-2],["Стражник",10,1,0,0,1,10,false]];
+const AXIS = 64, rows = document.getElementById("rows"), pos = l => (l - 1) / (AXIS - 1) * 100;
+const level = (hero, off, low, high) => { let l = Math.max(low, hero + off, 1); return high ? Math.min(l, high) : l; };
+function draw() {
+  const hero = +document.getElementById("h").value;
+  document.getElementById("o").textContent = hero;
+  rows.innerHTML = kinds.map(k => {
+    if (k.length === 1) return `<div class="group">${k[0]}</div>`;
+    const [name, off, low, high, fixed, step, off2 = off, gen = true] = k;
+    const a = off === null ? fixed : level(hero, off, low, high), b = off === null ? fixed : level(hero, off2, low, high);
+    const top = Math.max(1, Math.ceil(hero * 99 / 80)), early = hero < step;
+    const now = a === b ? a : `${a}–${b}`, then = top === 1 ? "1" : `1–${top}`;
+    const text = early ? `появится с ${step} уровня героя` : `сейчас <strong>${now}</strong>, ` + (gen ? `с генератором <strong>${then}</strong>` : 'дальше решаете вы');
+    const band = gen ? `<b style="left:${pos(1)}%;width:max(8px,${pos(top) - pos(1)}%)"></b>` : "";
+    return `<div class="row${early ? " off" : ""}"><div class="name">${name}</div><div class="track"><u style="left:${pos(hero)}%"></u>${band}<s style="left:calc(${pos(a)}% - 7px);width:calc(${pos(b) - pos(a)}% + 14px)"></s></div><div class="val">${text}</div></div>`;
+  }).join("");
+}
+document.getElementById("h").addEventListener("input", draw);
+draw();
+</script></body></html>

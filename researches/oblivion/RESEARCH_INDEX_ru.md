@@ -16,6 +16,8 @@
 
 ## Моды и совместимость
 
+- [Кто живёт в Oblivion и откуда у него уровень](character_kinds_ru.html). Страница с ползунком уровня героя: типы персонажей, как игра их выбирает и что даст генератор. 23 декабря 2026.
+
 - [Боевая система и замедление](../../games/OblivionRemastered/mods/KrinikOblivionSlowMotion.md). В [конспекте исследования](../../../OblivionRemastered/researches/139_spell_kill_attribution.md) сохранены разбор исходного мода и проверка событий. [Первые гипотезы и ссылки](../../bugs/203_komp_kill_credit.md).
 - [Загрузчик Mainspring](../../ideas/oblivion/nexus-5799.md) и [панель Quickbar](../../ideas/oblivion/nexus-5803.md). [Состояние остальных досье](../../ideas/oblivion/nexus_coverage.md).
 - [Доверие к выпуску](KOMP_RELEASE_TRUST_ru.md). Сохранили контрольные суммы и выбрали проверку лаунчера на VirusTotal при выпуске. [Процедура выпуска](KOMP_RELEASE_VERIFICATION.md).
