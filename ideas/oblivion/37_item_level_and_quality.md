@@ -53,3 +53,11 @@ First step, no work started: which blueprint fills that panel and what hides it 
 
 1. The first stage of the creature generator runs in the game: items from the tables of the game, the level of each item from its creature. The level is kept with the item from the first day.
 2. Then an epic of its own for level and quality, with the interface: where the player reads both.
+
+## The quality in the lists, asked on 24 December 2026
+
+[OWNER] 24 December 2026 00:04 Minsk · «по моду качества оружия и брони: прошу предложить варианты, как можно было бы качество отображать в списках. Понятно, что подробно будем писать внизу справа в карточке, но для беглого понимания качества предмета - было бы хорошо придумать, как это отображаться в списке.» · «Сварог пишет качество цифрой в скобках соответствующего цвета (1), (2) и так далее - как пример» · «В Космических рейнджерах рядом с каждым предметом есть римская цифра I, II, III, IV и так далее».
+
+[AI] Five ways were named to him in the chat, a normal thing carries no mark in any of them: 1. a Roman numeral behind the name in the letters of the game, gold for good, dark red with a minus for bad · 2. a number in brackets in the colour of the quality, as in Svarog · 3. one to five small diamonds beside the number at the right, the menus of the game have them in their ornaments · 4. the frame of the icon · 5. the colour of the name. Advice: the first, it stands in the name and so in every list by itself, the diamonds for the card. [/AI] No answer yet.
+
+- [ ] Pictures of 1 and 3 on a real still of the inventory, not ASCII, for his eye.

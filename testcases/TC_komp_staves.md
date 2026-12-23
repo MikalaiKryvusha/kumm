@@ -26,10 +26,10 @@
 | # | Case | Expected | Status |
 |---|---|---|---|
 | B1 smoke | A blank staff, a grand gem, Fire Damage on the target, create | the staff stands in the list, the words say «target», it lies in the pockets under its new name | pass, t2 |
-| B2 smoke | Take it into the hand and cast at a target at 600 units | a ball of fire flies, the target loses what the page said, the staff loses the charge of one use | not run |
-| B3 smoke | Save, quit, start, load | the enchantment is still there and casts | not run |
-| B4 | The same save without the module | the staff still has its enchantment | not run |
-| B5 | The button of the range: touch, self with Shield | the words follow, the cast does what they say: touch needs the enemy within reach and throws nothing, self works on the hero | the button gives target, self and touch, a touch staff takes health at 90 units, t2. Far and self wait for t3 |
+| B2 smoke | Take it into the hand and cast at a target at 600 units | a ball of fire flies, the target loses what the page said, the staff loses the charge of one use | pass, [t3](reports/2026-12-24_komp045_t3.md): 53 points for 2 s take 70, as a staff of the game would. The charge was not read |
+| B3 smoke | Save, quit, start, load | the enchantment is still there and casts | pass, [t3](reports/2026-12-24_komp045_t3.md) |
+| B4 | The same save without the module | the staff still has its enchantment | pass, [t3](reports/2026-12-24_komp045_t3.md), it casts too |
+| B5 | The button of the range: touch, self with Shield | the words follow, the cast does what they say: touch needs the enemy within reach and throws nothing, self works on the hero | the button gives target, self and touch, pass, [t3](reports/2026-12-24_komp045_t3.md): touch 83 of 84 at 90 units and nothing at 600, self 23 points of Strength |
 | B6 | Paralysis and Charm on a staff | they stand in the list and work | not run |
 | B7 | A sigil stone on a staff | the effect flies to the target, it survives the restart | not run |
 | B8 neighbour | A sword and a bow at the altar | no button, «on strike», the damage as before | pass for the sword, t1 and t2 |
@@ -42,7 +42,7 @@
 |---|---|---|---|
 | C1 | 10 000 draws of each changed list, before and after | the share of blank staves as written, everything else keeps its proportions | not run |
 | C2 smoke | 120 containers of the changed records in the game | blank staves turn up among them | pass, [t2](reports/2026-12-23_komp045_t2.md): 5 of 60 with 10 of 100, 3 of 60 with 3 of 100 |
-| C3 | 20 hostile mages and 10 shamans | each fights with a working staff or by hand, nobody alive carries a blank one, some leave one when dead | fail, [t2](reports/2026-12-23_komp045_t2.md): two mages took it into the hand. Death item since 7dd2fbb, waits for t3 |
+| C3 | 20 hostile mages and 10 shamans | each fights with a working staff or by hand, nobody alive carries a blank one, some leave one when dead | fail, [t2](reports/2026-12-23_komp045_t2.md): two mages took it into the hand. Death item since 7dd2fbb, pass, [t3](reports/2026-12-24_komp045_t3.md) |
 | C4 neighbour | Rindir | his 13 staves and his old goods | not run |
 
 **Refuted if** a staff loses its magic at a load, a sword gets a button of the range, or a mage stands with a blank staff in his hand.

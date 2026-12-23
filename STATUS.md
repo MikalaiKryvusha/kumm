@@ -9,20 +9,29 @@
 
 ✅ **Proven in the game on 23 December:** [the letters](testcases/reports/2026-12-23_komp_font280.md), [both altars and the soul gems](testcases/reports/2026-12-23_komp045_t2.md), the chests with blank staves. **Piecewise updates** hold on the stand, 56 of 56 and 6 of 6: 0.4.5 weighs some hundred MB instead of 11.7 GB. They need launcher 0.5.5, seat `updates`, `feature/updates`, its list of what is left stands in its own section. 🔴 [Bug 281](bugs/281_komp_lua_second_thread.md), our Lua on a second thread, repaired, waits for its run.
 
+**Closed by his word.** [OWNER] 24 December 2026 00:02 Minsk · «и закрывай твой чат, пожалуйста, открывай нового кооринатора».
+
+✅ **All three kinds of staves work,** [run t3](testcases/reports/2026-12-24_komp045_t3.md), the dead leave them, the living carry none.
+
+**The order of the game:** the run `m3` of the amulet goes on by itself since 00:03, closes the game about 00:10 and gives the lock `kumm-amulet` back · then the seat `updates` has five minutes without a game and releases launcher 0.5.5, its own word from him: «выпускай 0.5.5 лаунчер по твоей готовности», 23:59 · only after its line «опубликовано» the next game.
+
 **Next, in this order:**
 
-1. **Read `t3`:** `grep -a "PASS\|FAIL\|RESULT" .work/staves/t3.out`. All three ranges have to work, [OWNER] 23 December 2026 23:29 Minsk · «должны работать все три типа посохов». Then who is dead leaves a staff and who lives does not, C3, then the restart, S-B3, S-B4, B9. Cases and results go into [TC_komp_staves](testcases/TC_komp_staves.md).
-2. **Read the amulet:** `.work/amulet/m3.txt` without the module, `m4.txt` with it and with the effects for the breath. They start by themselves after `t3`. In m1 the control showed no fault before a travel, so A5 and A6 decide. The FPS counter is in the same module: a number on the stills, its cost line in `m3.log`.
-3. **A fresh chat runs c2:** `node tools/open_chat.mjs .work/team045/run045.txt "Помощник: прогон кандидата 0.4.5"`, when the game is free. If `t3` or the amulet changes code, compose c3 first: `python -B -X utf8 tools/pack050/build.py ../ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4 D:/Games/Oblivion/Oblivion_Remastered ../komp045/c3/Krinik_Oblivion_Mod_Pack_0_4_5` from `.work/ft_045`, two minutes.
-4. **The cost of the leaves with the game in front,** 12 minutes, he turns his film off when he is asked: `python -B -X utf8 testcases/tools/komp-foliage/series.py ab ab .work/team045/leaves`. Not through `komp_hidden.py`. [OWNER] 23 December 2026 23:17 Minsk · «Попросишь, я фильм выключу, когда замерить захочешь».
-5. The steps 4 to 7 of [plan 178](../OblivionRemastered/plans/178_komp045.md): one strict review of the batch, notes in one file, the guide, the README, the candidate into his game, his word. The guide goes in by itself when `docs/guide/Krinik_Oblivion_Mod_Pack_0.4.5_guide.pdf` is printed.
-6. Then the audit of the skills, `.work/team050/skills.txt`, its text still names main050b as the coordinator.
+1. **The amulet:** read `.work/amulet/m3.txt`, the control without the module. Then `python -B -X utf8 testcases/tools/komp_hidden.py .work/amulet/m4.txt python -B -X utf8 testcases/tools/komp-amulet/run.py go m4 with effects`, 6 minutes. A5 and A6 decide, m1 showed no fault before a travel. If `m3` left the game open: `run.py stop m3`, then release `kumm-amulet`. The FPS counter of [bug 281](bugs/281_komp_lua_second_thread.md) is in the same module: a number on the stills, its cost line in the log.
+2. **A fresh helper runs candidate c2,** the seat mods045 is closed: `node tools/open_chat.mjs .work/team045/run045.txt "Помощник: прогон кандидата 0.4.5"`. First of all the names of the blank staves, he saw «MISSING STRING TABLE ENTRY» on a still of t3 at 00:04 and called it a bug: that run had the plugin without the text table, c2 has the names, nobody has seen them yet. In the same run films and stills of the new things for the notes.
+3. **After the launcher is out:** public `main` has two commits more, `0.5.0` and `0.4.5` take it, `git merge main`.
+4. **The cost of the leaves with the game in front,** 12 minutes, he turns his film off when he is asked: `python -B -X utf8 testcases/tools/komp-foliage/series.py ab ab .work/team045/leaves`, not through `komp_hidden.py`.
+5. **Pictures for the quality of things in the lists,** [idea 37](ideas/oblivion/37_item_level_and_quality.md), his question of 00:04.
+6. Steps 4 to 7 of [plan 178](../OblivionRemastered/plans/178_komp045.md): `0.5.0` takes `0.4.5`, the strict review, notes, guide, README, his look, his word.
+7. Then the audit of the skills, `.work/team050/skills.txt`, its text names an old coordinator. [Bug 282](bugs/282_komp_greener_grass_header.md), Greener Grass, wants two stills to compare.
 
-🎯 **Launcher 0.5.5 may be released, the pack not yet.** [OWNER] 23 December 2026 23:54 Minsk · «Лаунчер можем релизить, но сборку, наверное, рано, там столько модов прошло - их тестировать и снимать для рекламы в релизноутсах нужно». The seat `updates` releases it, with the guide of 0.4.4 inside. The pack waits for its run in the game and for films and stills of the new things, taken while testing, [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска).
+🎯 **The launcher may be released, the pack not yet.** [OWNER] 23 December 2026 23:54 Minsk · «Лаунчер можем релизить, но сборку, наверное, рано, там столько модов прошло - их тестировать и снимать для рекламы в релизноутсах нужно». To the seat `updates`, 23:55 to 23:57: v0.4.3 leaves GitHub after 0.4.5 is out, «Да, давай удалим, раз советуешь» · «0.5.0 будет полноценной сборкой, а все до неё удалим потом».
 
-**Asked, no answer yet:** may v0.4.3 leave GitHub after 0.4.5, 11.5 GB nobody takes a file from, the advice is yes · may 0.5.0 be light too, the advice is yes · are blank staves too often or too seldom, 10 of 100 in the chests of leaders and mages, 3 of 100 in others, 10 of 100 on dead mages and shamans, 23 December 23:47.
+**Asked, no answer yet:** are blank staves too often or too seldom, 10 of 100 in the chests of leaders and mages, 3 of 100 in others, 10 of 100 on dead mages and shamans.
 
-**He wants to hear the voice during a film too,** 23:22, [history](PROJECT_HISTORY.md). House rule 13 has the line in the working copy only: HOUSE_RULES.md holds an older uncommitted rewrite.
+**He wants to hear the voice during a film too,** 23:22, [history](PROJECT_HISTORY.md). House rule 13 has the line in the working copy only, HOUSE_RULES.md holds an older uncommitted rewrite.
+
+KNOWLEDGE of session 3f8a29f1: the fee of a constant effect and the gem that takes the effects off, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · Lua on a second thread, bug 281, EXP-0802 · a PASS by a guessed word, EXP-0803 · `komp_exe_overlap.py` in the house rules reference · a mage takes a blank staff into his hand, a death item does not, `tools/pack050/staves.py`.
 
 **Waiting for Nikolai:** horses in the generator, the advice is to leave them out · size and colour of the clock, it goes into 0.4.5. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
 
