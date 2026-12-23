@@ -21,7 +21,7 @@
 
 ## In the game
 
-Hidden desktop, test save `.work/save276/overlay_clean`, settings of Nikolai with his DLSS. One camera for all films, the plants near Skingrad.
+Hidden desktop, test save `.work/save276/overlay_clean`, settings of Nikolai with his DLSS. One camera for all films, the plants near Skingrad. The game reads shaders at its start, so every change of the archive is a start of its own.
 
 | Case | Steps | Expected | Status |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Hidden desktop, test save `.work/save276/overlay_clean`, settings of Nikolai wit
 | G3 | Film of 5 s at the clock 600 s, without and with the repair | less flicker and smear on leaves with it, the wind moves the same way | |
 | G4 | The same at the clock over 3600 s | the difference is larger than in G3 | |
 | G5 control | The steps between the frames of every film | exactly 1/60 s, no frame twice, none lost | |
-| G6 cost | Three samples of ten seconds at the camera, without and with | the same time of the video card within the spread of the samples | |
+| G6 cost | A-B-A, three starts of the game: without, with, without again. Three samples of ten seconds at the camera in each | the same time of the video card within the spread of the samples | |
 | G7 neighbours | Grass, ivy, bark and the ground in the same films | no change | |
 
 **What refutes the repair:** films that do not differ by eye at 60 frames a second, or a measured flicker of leaves that is not lower with it. Then the archive of 209 MB is not worth its place, and Nikolai is told so.
