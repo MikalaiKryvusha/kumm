@@ -5,6 +5,7 @@
 # Copies saves and settings, starts the game, waits for its exit, then puts every file back and checks the hashes.
 # Files the run wrote or changed move to <Out>/<run>/after. They never stay among the owner's saves.
 # -Overlay adds or replaces saves for this run only, -Without takes saves away for this run only.
+# -Beside <pid> lets a launcher window stay open that was started with KRINIK_LAUNCHER_DRY=1, its buttons do nothing.
 # Windows PowerShell 5.1. Run it in the background and drive the game with scene.py. ASCII only.
 param(
     [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_]+$')][string]$Name,
@@ -12,6 +13,7 @@ param(
     [switch]$LegacyCap240,
     [string[]]$Without=@(),
     [string]$Who='kumm-komp042',
+    [int[]]$Beside=@(),
     [string]$Out='D:/work/ai_sandbox/KUMM/.work/komp042/_work/runs'
 )
 $ErrorActionPreference='Stop'
@@ -23,7 +25,7 @@ $lock=(node D:/work/ai_sandbox/_tools/machine-lock.mjs status) -join ' '
 if($lock -notmatch "^BUSY $([regex]::Escape($Who))\b"){throw "take the machine lock as $Who first: $lock"}
 . .work/komp_research/quest_actions/tools/BenchBridge.ps1
 if((Get-GameBusyReason) -or (Test-Path "$script:BenchRun/game.lock") -or (Test-Path "$script:BenchRun/save-guard/pending.json") -or
-   (Get-Process 'Oblivion*','CrashReportClient*','KrinikOblivionLauncher*' -ErrorAction SilentlyContinue)){throw 'busy'}
+   (Get-Process 'Oblivion*','CrashReportClient*','KrinikOblivionLauncher*' -ErrorAction SilentlyContinue | Where-Object {$Beside -notcontains $_.Id})){throw 'busy'}
 # The shortcut carries the number of the launcher, so it is found by its name without the number. One has to lie there, not two.
 $links=@(Get-ChildItem -LiteralPath ([Environment]::GetFolderPath('Desktop')) -Filter 'Krinik Oblivion *.lnk')
 if($links.Count -ne 1){throw "$($links.Count) launcher shortcuts on the desktop"}

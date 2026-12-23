@@ -98,6 +98,24 @@
 
 ## Entries
 
+### EXP-0783 · 2026-12-23 · ✅ · #privacy #dump #ltsharpe #publishing
+class: private-data-in-a-technical-file
+mechanized: `tools/minidump_clean.py`
+**Context:** LTSharpe asked for two small dumps and the hang record, they become public with the answer.
+**Tried / did:** a search for private words before sending. A «small» dump of 6.5 MB held the whole environment of the process: user and computer name, home paths, the list of installed tools, a session key.
+**Result:** ✅ every run of text in the heap ranges zeroed, numbers and pointers kept: all stacks equal line by line in cdb. ❌ the first copy lost its module list, a shortened stream needs its new size in the directory.
+**Lesson:** a dump is a copy of the process with everything its parent gave it. It leaves the computer only cleaned, and the clean copy is opened with the tool of the receiver before it is sent.
+**Trigger:** «attach the dump», a log or a record for a stranger.
+
+### EXP-0782 · 2026-12-23 · ❌→✅ · #testing #background #claims #release
+class: exit-code-of-the-wrapper-read-as-the-verdict
+mechanized: none, one line of habit: `R=$?` right after the test, `exit $R` at the end, and the line «Ran N tests» is read before the word
+**Context:** the composer tests of 0.5.0 on the released 0.4.3, in the background with `tail` behind them.
+**Tried / did:** the notice said «exit code 0», I wrote «all tests pass» into the commit and told Nikolai so, then opened the output.
+**Result:** ❌ «Ran 0 tests, FAILED»: a work folder was missing, the zero was that of `tail`. ✅ told him at once, folder made, 11 of 11 on the same tree, a minute later.
+**Lesson:** the verdict of a test is the line with the number of tests. A commit with a claim is written after that line was read, never in the same command.
+**Trigger:** a background notice with code 0, `| tail`, `; echo`, a commit message that is written before the output was read.
+
 ### EXP-0781 · 2026-12-23 · ❌→✅ · #launcher #winforms #testing #painting
 
 **Context:** snow in the window of the launcher, drawn past WM_PAINT. All checks of the picture in memory were green.

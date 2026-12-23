@@ -19,6 +19,8 @@ The real window and the real class, compiled with the stand. `check` on a deskto
 | 3 | 2026-12-23 17:43 +03:00 | `komp054_same.py` | on 21 January the window is that of 0.5.3 pixel by pixel, only the number on the plate differs |
 | 4 | 2026-12-23 17:44 +03:00 | `komp054_window.py` on the build before the repairs, a457b63 | no hole counted, so this counter proves nothing yet, see Found |
 | 5 | 2026-12-23 17:45 +03:00 | `komp_defender.ps1`, `komp054_pages.py --write`, `komp_launcher_pages.py` | no threats, both pages PASS |
+| 6 | 2026-12-23 18:09 +03:00, seat main043c | `komp_launcher_pages.py`, `komp_launcher_publish.py 0.5.4 draft`, `komp052_guide.py` after the merge of `main` 3cafa65 | both pages PASS, draft 494774436 equal to the tree, guide PASS |
+| 7 | 2026-12-23 18:10 +03:00, seat main043c | `KOMP_PLAYER_LAUNCHER=<public 0.5.3> python -B -X utf8 testcases/tools/komp165_handoff.py` | exit 0, read: cold, warm, older and changed offer, 0.5.4 opens with Play each time, 1.2 to 4.1 s |
 
 ## 4. Checks
 

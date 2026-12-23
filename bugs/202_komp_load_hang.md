@@ -33,7 +33,7 @@ For a player this is the end of the game with a message about video memory, the 
 
 ### Open
 
-- [x] Reported to LTSharpe, [issue 125](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/125), 23 December 12:21. Watch it for his questions: he may ask for the hang record, look through it for personal paths before it goes out.
+- [x] Reported to LTSharpe, [issue 125](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/125), 23 December 12:21. He confirmed the chain on 23 December 17:51 and asked for the record and both dumps, «you are right about how it gets stuck». Sent at 18:02 without private data, [run](../testcases/reports/2026-12-23_hang125_clean.md). His fix decides, watch the issue.
 - [x] Series: 10 of 10 loads went well, [report](../testcases/reports/2026-12-23_komp202_loads.md). The main agent does not hold 0.4.3 for this bug, told to Nikolai at 12:02.
 
 - [ ] Why did the driver fall: its own fault, or no memory left?

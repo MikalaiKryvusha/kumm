@@ -1,25 +1,28 @@
 # Switch the installed Krinik Oblivion Mod Pack to a local catalogue with the launcher's own transaction. [TESTED: 2026-12-22, testcases/reports/2026-12-22_komp042_game.md]
 #
-#   komp_switch.ps1 -Pack <folder with catalog.json and payload> -Expect <recipe installed now> [-Lang ru|en] [-Voice id] [-Backup <new folder>] [-Apply]
+#   komp_switch.ps1 -Pack <folder with catalog.json and payload> -Expect <recipe installed now> [-Edition full|fixed] [-Lang ru|en] [-Voice id] [-Backup <new folder>] [-Apply]
 #
 # Without -Apply it only prints the plan. With -Apply it first copies the receipt and every file the plan replaces
 # or removes into -Backup, then runs KompInstall of the installed launcher, then hashes the whole installation.
 # Windows PowerShell 5.1. The game and the launcher must be closed. Take the machine lock first.
+# -Beside <pid> lets a launcher window stay open that was started with KRINIK_LAUNCHER_DRY=1, its buttons do nothing.
 # The launcher refuses a lower release number by design. To go back from a newer release use komp_restore.py.
 param(
     [Parameter(Mandatory)][string]$Pack,
     [Parameter(Mandatory)][string]$Expect,
+    [ValidateSet('full','fixed')][string]$Edition='full',
     [ValidateSet('ru','en')][string]$Lang='ru',
     [string]$Voice,
     [string]$Backup,
     [string]$Launcher='D:/Games/Oblivion/Oblivion_Remastered/KrinikOblivionLauncher_0.5.0.exe',
+    [int[]]$Beside=@(),
     [switch]$Apply
 )
 $ErrorActionPreference='Stop'
 $game=(Resolve-Path 'D:/Games/Oblivion/Oblivion_Remastered').Path
 $folder=(Resolve-Path $Pack).Path
 $receipt="$game/.komp/installation.json"
-if(Get-Process 'Oblivion*','KrinikOblivionLauncher*' -ErrorAction SilentlyContinue){throw 'The game or the launcher is running'}
+if(Get-Process 'Oblivion*','KrinikOblivionLauncher*' -ErrorAction SilentlyContinue | Where-Object {$Beside -notcontains $_.Id}){throw 'The game or the launcher is running'}
 if($Apply -and !$Backup){throw 'Name a new -Backup folder'}
 if($Backup -and (Test-Path $Backup)){throw 'The backup folder already exists'}
 $state0=Get-Content -Raw -Encoding utf8 -LiteralPath $receipt | ConvertFrom-Json
@@ -39,7 +42,7 @@ $planner=Call $asm.GetType('KompPlanner') 'Load' @($folder)
 $state=Call $planner 'Inspect' @($game,$false,$false)
 "before: $($state.Status) $($state.Installed.Version) $($state.Installed.Profile) $($state.Installed.Language) $($state.Installed.Voice) files $($state.Installed.Files.Count)"
 if(!$Voice){$Voice=$state.Installed.Voice}
-$payload=Call $planner 'Payload' @('full',$Lang,$Voice)
+$payload=Call $planner 'Payload' @($Edition,$Lang,$Voice)
 $want=@{}; foreach($f in $payload){$want[$f.Path]=$f.Sha256}
 $have=@{}; foreach($f in $state0.files){$have[$f.path]=$f.sha256}
 $replace=@($have.Keys | Where-Object {$want[$_] -ne $have[$_]})
@@ -59,7 +62,7 @@ foreach($p in $replace){
 }
 "backed up $($replace.Count) files"
 $installer=$asm.GetType('KompInstall').GetConstructors($flags)[0].Invoke([object[]]@($planner.psobject.BaseObject))
-$done=Call $installer 'InstallChoice' @($state,'full',$Lang,$Voice,$null,$null)
+$done=Call $installer 'InstallChoice' @($state,$Edition,$Lang,$Voice,$null,$null)
 if(!$done.Applicable){$done.Operations | Where-Object Kind -eq 'conflict' | Format-List; throw 'Conflict, nothing was installed'}
 $after=Get-Content -Raw -Encoding utf8 -LiteralPath $receipt | ConvertFrom-Json
 $recipe=(Get-FileHash "$folder/catalog.json").Hash.ToLower()
