@@ -11,7 +11,9 @@
 
 What is known about the window: `MetalWindow` paints the background picture itself and keeps it as a cache, the panels and buttons are controls with a transparent back colour that paint the parent's background under themselves. So a flake that moves behind a panel repaints that panel too.
 
-Acceptance:
+**State on 23 December 17:47:** built, [run](../../testcases/reports/2026-12-23_launcher054_snow.md). Up to 340 flakes, on this picture 90 pale ones looked like dust. [OWNER] 17:33 Minsk · «снег нравится. а какие там периоды и диапазоны густоты и ветра?» · 17:36 «давай больше снега на максимальных снегопадах, и больше скорость ветра на максимальных бурях». Ordinary snow 60 to 170 flakes in waves of about half a minute, a storm up to 332 flakes and a common wind of up to 138 px/s instead of 48.
+
+Acceptance, the first five pass on the stand, his eye is open:
 - [ ] It snows by itself from 20 December to 20 January, both days included, by the local date of the computer. Cases: 19 December no, 20 and 31 December yes, 1 and 20 January yes, 21 January no. On the other days the window is the one of 0.5.3.
 - [ ] The picture behind a flake is copied from the cache, only the rectangles of the flakes are repainted, never the whole window ([efficient code](../../researches/efficient-code/EFFICIENT_CODE.md)).
 - [ ] One step of the snow costs less than 4 ms at 3840×2160 and 300 %, no step runs while the window is minimized. Meter: the `Perf` marks of the launcher.

@@ -23,6 +23,16 @@
 KNOWLEDGE: the widget of the name in conversations on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · one picture for a mechanic, footage during development, no T-poses, in the [release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) · a value is proven where the game reads it, house rule 46f · EXP-0774, 0775 and 0780 · tools `komp_who_replaces.py`, `komp043_publish.py`, `komp_launcher_publish.py`, `stealth_sheet.cjs`.
 <!-- /main043 -->
 
+<!-- helper5 -->
+**Launcher 0.5.4 and the altar, seat `helper5`, session b3fb0620, 23 December 17:47.**
+
+- [ ] 🎯 **Launcher 0.5.4, snow with storms,** `.work/launcher054`, branch `release/launcher-0.5.4`, local, [run](testcases/reports/2026-12-23_launcher054_snow.md). Bugs 277 and 278 are repaired and pass on the stand. EXE 83a02c81d017 with the guide of 3cafa65, its Defender report and the pages lie in the branch. A window that starts right before a storm waits minimized in the taskbar of Nikolai, buttons without effect. **Next:** his word about the storm and both bugs · after any change `build.py`, `komp_defender.ps1`, `komp054_pages.py --write`, `komp_launcher_pages.py .work/launcher054 .work/launcher054_out 0.5.4` · when the pack is public take `main` into the branch · `komp_launcher_publish.py 0.5.4 check` and `draft` · `komp165_handoff.py` from the public 0.5.3 · publication by the coordinator, only on his word.
+- [ ] **Asked, no answer yet:** four kinds of weather with soft changes, quiet 45 %, ordinary 35 %, thick 15 %, storm 5 %, or the smooth chance as it is now.
+- [ ] **The altar by the charge** is written, KrinikOblivionSmartSoulGems 0.4.0, `feature/soul-wear`, pushed. Green on the game's own code, `komp_souls101.py`. One run in the game after the release, E10 to E13 of [TC_komp_souls101](testcases/TC_komp_souls101.md), `MaxMagickaCost` of the page. Armour and jewellery follow the same line: Fortify Attribute +61 at 1600, +31 at 800, +6 at 150, before it was +61, +59, +57.
+- [ ] Then: spell deletion by a button, the settings over the world.
+- After the release of 0.5.4 delete `.work/launcher054_out` and `st1`, `st2`, `snow`, `stealth`, `guide_pages` in `.work/tmp`.
+<!-- /helper5 -->
+
 [The day of session 6533ebc5](PROJECT_HISTORY.md#23-december-2026--the-day-of-session-6533ebc5-and-the-blocks-of-its-helpers-moved-at-its-closing) and [the handovers of the sessions eb1c91 and cf1bf3 of 23 December](PROJECT_HISTORY.md#23-december-2026--the-handovers-of-the-sessions-eb1c91-and-cf1bf3-moved-at-the-close-of-session-ef0443) stand in the history.
 
 ## 23 December 2026 · the works and their state

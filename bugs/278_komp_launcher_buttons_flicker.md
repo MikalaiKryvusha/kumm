@@ -1,6 +1,6 @@
 # Bug 278 — the buttons of the launcher flicker when its window comes to the front
 
-**Status:** 🔴 OPEN · **Severity:** S3 in weight, his own finding, so before the publication of 0.5.4
+**Status:** 🔧 repaired in 7cd2968, 23 December 17:47, passes on [the stand](../testcases/reports/2026-12-23_launcher054_snow.md), waits for his eye: the window threw its finished picture away on every trip to the taskbar and drew it anew, and every button paints itself later. Now the picture is kept and the window is cloaked until all its parts are painted. The public 0.5.3 has the same code, whether it flickers was not filmed · **Severity:** S3 in weight, his own finding, so before the publication of 0.5.4
 **Version/build:** launcher 0.5.4, a457b63, not published. Whether the public 0.5.3 does it too is the first thing to look at · **When:** 23 December 2026 17:39 Minsk
 **Fixing:** helper5, with [bug 277](277_komp_launcher_snow_wakes_late.md), before 0.5.4 is published
 

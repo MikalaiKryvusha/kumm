@@ -25,6 +25,8 @@ static class SnowStand
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr window, System.Text.StringBuilder name, int max);
 
     [DllImport("kernel32.dll")] static extern IntPtr GetCurrentThread();
+    [DllImport("user32.dll")] static extern bool GetUpdateRect(IntPtr window, IntPtr r, bool erase);
+    [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr window, int what, out int value, int size);
     [DllImport("kernel32.dll")] static extern bool GetThreadTimes(IntPtr thread, out long born, out long gone, out long inside, out long own);
 
     static T Get<T>(object from, string name) => (T)from.GetType().GetField(name, Hidden).GetValue(from);
@@ -156,6 +158,31 @@ static class SnowStand
             w.WindowState = FormWindowState.Normal;
             Application.DoEvents();
             Need(timer.Enabled, "no timer after the window came back");
+            // Bug 278: the window comes back cloaked and is shown when no part of it waits to be painted
+            for (int turn = 0; turn < 20; turn++)
+            {
+                w.WindowState = FormWindowState.Minimized;
+                Application.DoEvents();
+                int before = w.BackdropVersion, cloaked = -1;
+                w.WindowState = FormWindowState.Normal;
+                DwmGetWindowAttribute(w.Handle, 14, out cloaked, 4);
+                if (turn == 0) Console.WriteLine($"     the window on its way back: cloaked {cloaked}");
+                Call(w, "Reveal");
+                var late = w.Controls.Cast<Control>().Where(c => c.Visible && c.IsHandleCreated && GetUpdateRect(c.Handle, IntPtr.Zero, false)).Select(c => c.Name + c.GetType().Name).ToArray();
+                Need(late.Length == 0, "shown before it was painted: " + string.Join(" ", late));
+                Need(w.BackdropVersion == before, "the picture of the window was drawn anew after the taskbar");
+                Application.DoEvents();
+            }
+            Console.WriteLine("ok   twenty times to the taskbar and back: the picture is kept, nothing waits to be painted when the window is shown");
+            // Bug 277: a covered window wakes with its activation, not with the slow timer
+            timer.Interval = 250;
+            live.GetType().GetField("seen", Hidden).SetValue(live, false);
+            double stood = Get<double>(live, "time");
+            Thread.Sleep(30);
+            var woke = Stopwatch.StartNew();
+            Call(w, "OnActivated", EventArgs.Empty);
+            Need(Get<double>(live, "time") > stood && timer.Interval < 40, "the snow sleeps on in an active window");
+            Console.WriteLine($"ok   activated: the next step came at once, {woke.Elapsed.TotalMilliseconds:0} ms");
             live.Pause(true);
             Console.WriteLine("ok   minimized: no timer, back: the timer runs");
 
@@ -252,6 +279,13 @@ static class SnowStand
                     if (ln > 5 && rn > 5) apart = Math.Max(apart, Math.Abs(left / ln - right / rn));
                     if (Math.Abs(mean) > 4 && Math.Sign(mean) != sign) { sign = Math.Sign(mean); turns++; }
                 }
+                int thickSteps = 0, galeSteps = 0, both = 0;
+                for (double t = 0; t < 7200; t += .5)
+                {
+                    bool a = (float)Call(s, "Snowstorm", t) > .5f, b = (float)Call(s, "Gale", t) > .5f;
+                    if (a) thickSteps++; if (b) galeSteps++; if (a && b) both++;
+                }
+                Console.WriteLine($"     two hours: thick snow {thickSteps / 144.0:0} % of the time, strong wind {galeSteps / 144.0:0} %, both {both / 144.0:0} %");
                 Console.WriteLine($"     ten minutes: density {thin:0.00} to {thick:0.00}, wind {west:0} to {east:0} px/s, it turns {turns} times, left and right side up to {apart:0} px/s apart, largest change in a tenth of a second {jerk:0.0} px/s");
                 Need(thick - thin > .3f, "the density hardly changes");
                 Need(east > 8 && west < -8 && turns >= 6, "the wind does not turn");
@@ -341,6 +375,16 @@ static class SnowStand
             used = Used();
             for (int n = 0; n < 1500; n++) snow.Step(1f / 60);
             double each = (Used() - used) / 10000.0 / 1500;
+            // The peak of a storm: every one of the flakes is there
+            var ranks = Flakes(snow).Cast<object>().ToArray();
+            foreach (var f in ranks) f.GetType().GetField("Rank", Hidden).SetValue(f, -9f);
+            for (int n = 0; n < 50; n++) snow.Step(1f / 60);
+            var peak = new List<double>();
+            used = Used();
+            for (int n = 0; n < 1200; n++) { watch.Restart(); snow.Step(1f / 60); peak.Add(watch.Elapsed.TotalMilliseconds); if (n % 4 == 0) Thread.Sleep(1); }
+            double top = (Used() - used) / 10000.0 / 1200;
+            peak.Sort();
+            Console.WriteLine($"peak, {Drawn(snow).Count(r => !r.IsEmpty)} flakes: {top:0.00} ms of the processor, by the clock median {peak[600]:0.00}, 99 % {peak[1188]:0.00}");
             // Where the time goes: the flakes in memory, then the copies to the window
             double show = 0;
             for (int n = 0; n < 300; n++)
@@ -356,7 +400,7 @@ static class SnowStand
             Console.WriteLine($"window {w.ClientSize.Width}x{w.ClientSize.Height} at {w.Zoom:0.00}, behind another one: seen {seen}");
             Console.WriteLine($"step: {each:0.00} ms of the processor");
             Console.WriteLine($"by the clock, other programs included: mean {times.Average():0.00} ms, 99 % under {times[(int)(times.Count * .99)]:0.00}, worst {times.Last():0.00} · first picture {first:0} ms · garbage collections {GC.CollectionCount(0) - gc}");
-            Need(each < 4 && times[times.Count / 2] < 4, "a step costs too much");
+            Need(each < 4 && top < 4 && times[times.Count / 2] < 4, "a step costs too much");
             Need(!seen, "the window is covered and the snow does not see it");
             w.Close();
         }

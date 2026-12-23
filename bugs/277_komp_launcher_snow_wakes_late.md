@@ -1,6 +1,6 @@
 # Bug 277 — the snow of launcher 0.5.4 stands still for a moment when its window becomes active
 
-**Status:** 🔴 OPEN · **Severity:** S3 in weight, but his own finding on a window he likes, so before the publication of 0.5.4
+**Status:** 🔧 repaired in 7cd2968, 23 December 17:47, passes on [the stand](../testcases/reports/2026-12-23_launcher054_snow.md), waits for his eye: the snow wakes in `OnActivated`, on the way back from the taskbar and when the chooser closes, the next step comes after 3 ms. A covered window looks four times a second · **Severity:** S3 in weight, but his own finding on a window he likes, so before the publication of 0.5.4
 **Version/build:** launcher 0.5.4, a457b63, not published · **When:** 23 December 2026 17:38 Minsk, Nikolai on the living window
 **Fixing:** helper5, together with the storm, before 0.5.4 is published
 
