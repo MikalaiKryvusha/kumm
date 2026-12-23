@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0780 · 2026-12-23 · ❌→✅ · #oblivion #units #charts #review #release
+class: number-shown-in-the-wrong-unit
+mechanized: none yet, the check is one distance of the game's log against one label of the chart before a chart is shown
+**Context:** the charts of stealth for the notes, the guide and the README show at how many meters an enemy notices the hero.
+**Tried / did:** the page divided the units of the game by 100, as if a unit were a centimeter of Unreal. Nikolai approved the shape of the curves, I put them on one sheet and into every page.
+**Result:** ❌ a unit of the 2006 game is 1.42875 cm, all meters were 1.43 times too small. The report of run c10 said 2508 units and 36 m, the sheet said 26, and I read both without holding them against each other. ✅ helper5 found it while reading the frozen difference, before the publication.
+**Lesson:** a number with a unit for the player is checked once against a measured distance of the game, not against the formula it came from. Two sources that name the same thing with different numbers stop the work.
+**Trigger:** a chart or a text with meters, seconds or percent that comes from the numbers of an engine.
+
 ### EXP-0779 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #process #installation
 class: killed-parent-living-child
 mechanized: `.work/combat_src/verify_install.py` compares every installed file with the receipt; the rule below is a habit

@@ -131,9 +131,11 @@ const CARDS = {
     en: ["How much harder a spell from hiding hits", "Sneak and Destruction are equal here and run along the bottom. In the original game hiding does not make spells stronger."]},
   multi: {ru: ["Почему так выходит: заметность на каждом шаге", "По горизонтали отложено расстояние до врага в метрах, по вертикали заметность, которую считает игра. Пока линия выше пунктира, враг видит героя. Там, где линия обрывается, враг уже не ищет героя. День, лёгкая обувь, навык скрытности 50, враг смотрит на героя."],
     en: ["Why it works this way: how visible you are at every distance", "The distance to the enemy in meters runs along the bottom. The side shows how visible the game considers you. While the line is above the dashes, the enemy sees you. Where the line ends, the enemy is no longer looking for you. Daytime, light boots, Sneak 50, the enemy faces you."]}};
-const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg", REACH = 50;
-const metres = d => (d / 100).toLocaleString(T.locale, {maximumFractionDigits: 0});
-const from = d => { const n = Math.round(d / 100); return `с ${n} ${n % 10 === 1 && n % 100 !== 11 ? "метра" : "метров"}`; };
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg", REACH = 70;
+// Units of the game in a metre: one unit is 1.42875 cm, held against Unreal in the log of run c10. Until 23 December 17:35 it was 100 here.
+const METRE = 100 / 1.42875;
+const metres = d => (d / METRE).toLocaleString(T.locale, {maximumFractionDigits: 0});
+const from = d => { const n = Math.round(d / METRE); return `с ${n} ${n % 10 === 1 && n % 100 !== 11 ? "метра" : "метров"}`; };
 const say = d => d ? metres(d) + T.m : T.none;
 function el(name, at, parent, text) { const e = document.createElementNS(NS, name); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; parent.append(e); return e; }
 function scene(way, more = {}) {
@@ -165,8 +167,8 @@ const SHORT = {
 
 function bars() {
   const svg = $("bars"), W = PICTURE ? WIDE : 1180, left = PICTURE ? SMALL ? 176 : 195 : 210, right = PICTURE ? 60 : 90, step = 64, H = WAYS.length * step + 34; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const x = d => left + d / 100 / REACH * (W - left - right);
-  for (let m = 0; m <= REACH; m += 10) { el("line", {class: "grid", x1: x(m * 100), x2: x(m * 100), y1: 0, y2: H - 28}, svg); el("text", {x: x(m * 100), y: H - 8, "text-anchor": "middle"}, svg, m); }
+  const x = d => left + d / METRE / REACH * (W - left - right);
+  for (let m = 0; m <= REACH; m += 10) { el("line", {class: "grid", x1: x(m * METRE), x2: x(m * METRE), y1: 0, y2: H - 28}, svg); el("text", {x: x(m * METRE), y: H - 8, "text-anchor": "middle"}, svg, m); }
   const table = [["Способ двигаться", "Обычная игра", "С модом"]];
   WAYS.forEach((way, i) => {
     const y = i * step + 10, both = [["game", noticed(false, scene(way)), T.game], ["mod", noticed(true, scene(way)), T.mod]];
@@ -212,8 +214,8 @@ function lines(svg, {W, H, x0, x1, y0, y1, xs, ys, series, border, title, unit, 
   hit.addEventListener("pointerleave", () => cross.setAttribute("visibility", "hidden"));
 }
 function skills() {
-  const pts = mod => Array.from({length: 151}, (_, i) => [i * 2, noticed(mod, scene(WAYS[4], {sneak: i * 2})) / 100]);
-  lines($("skills"), {W: PICTURE ? WIDE : 1180, H: PICTURE ? HIGH : 300, x0: 0, x1: 300, y0: 0, y1: 40, xs: [0, 50, 100, 150, 200, 250, 300], ys: [0, 10, 20, 30, 40], title: "Расстояние по навыку",
+  const pts = mod => Array.from({length: 151}, (_, i) => [i * 2, noticed(mod, scene(WAYS[4], {sneak: i * 2})) / METRE]);
+  lines($("skills"), {W: PICTURE ? WIDE : 1180, H: PICTURE ? HIGH : 300, x0: 0, x1: 300, y0: 0, y1: 50, xs: [0, 50, 100, 150, 200, 250, 300], ys: [0, 10, 20, 30, 40, 50], title: "Расстояние по навыку",
     series: [{color: "game", name: "обычная игра", points: pts(false)}, {color: "mod", name: "с модом", points: pts(true)}],
     unit: v => v ? Math.round(v) + " м" : "не замечает", xname: v => "навык скрытности " + v});
 }
@@ -231,8 +233,8 @@ function multi() {
   const root = $("multi"); root.replaceChildren();
   for (const way of WAYS) {
     const box = document.createElement("div"), h = document.createElement("h3"), svg = document.createElementNS(NS, "svg"); h.textContent = way[0]; box.append(h, svg); root.append(box);
-    const pts = mod => Array.from({length: 101}, (_, i) => { const v = level(mod, scene(way, {distance: i * 50})); return [i / 2, v === FAR ? null : v]; });
-    lines(svg, {W: PICTURE ? 285 : 380, H: PICTURE ? 205 : 230, x0: 0, x1: 50, y0: -100, y1: 300, xs: [0, 10, 20, 30, 40, 50], ys: [-100, 0, 100, 200, 300], border: T.border, title: way[0],
+    const pts = mod => Array.from({length: 101}, (_, i) => { const v = level(mod, scene(way, {distance: i * REACH / 100 * METRE})); return [i * REACH / 100, v === FAR ? null : v]; });
+    lines(svg, {W: PICTURE ? 285 : 380, H: PICTURE ? 205 : 230, x0: 0, x1: REACH, y0: -100, y1: 300, xs: [0, 10, 20, 30, 40, 50, 60, 70], ys: [-100, 0, 100, 200, 300], border: T.border, title: way[0],
       series: [{color: "game", name: "обычная игра", points: pts(false)}, {color: "mod", name: "с модом", points: pts(true)}],
       unit: v => v == null ? "не ищет" : String(v), xname: v => `расстояние ${v.toLocaleString("ru-RU")} м`});
   }
@@ -248,7 +250,7 @@ function facts() {
 }
 function numbers() {
   const M = MOD, all = (name, key, words) => [name, GAME[key], M.foot[key], M.footWalk[key], M.crouch[key], M.crouchWalk[key], words].map(v => typeof v === "number" ? v.toLocaleString("ru-RU") : v);
-  const far = n => Math.round(n.reach * n.outside / 100) + " м";
+  const far = n => Math.round(n.reach * n.outside / METRE) + " м";
   fill($("numbers"), [["Число", "Обычная игра", "Мод, бегом", "Мод, стоя и шагом", "Мод, пригнувшись бегом", "Мод, пригнувшись", "Что это значит для героя"],
     ["Предел под открытым небом", far(GAME), far(M.foot), far(M.footWalk), far(M.crouch), far(M.crouchWalk), "Дальше враг вас не ищет."],
     all("Начальная заметность", "base", "Чем ниже, тем легче спрятаться."), all("Сила света", "light", "Пригнувшегося героя на свету мод выдаёт сильнее."),

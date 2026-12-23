@@ -32,7 +32,7 @@ function level(mod, p) {
   return sum > 0 && sum < 1 ? 1 : Math.trunc(sum);
 }
 
-// The farthest place where the level is above the border, in units. 100 units are a metre.
+// The farthest place where the level is above the border, in units of the game, 1.42875 cm each.
 function noticed(mod, p, border = 0) {
   for (let d = 5000; d >= 0; d -= 5) if (level(mod, {...p, distance: d}) > border) return d;
   return 0;

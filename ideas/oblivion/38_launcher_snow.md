@@ -19,6 +19,8 @@ Acceptance:
 - [ ] Windows without animations («Show animations in Windows» off) show a still picture.
 - [ ] He has picked the density on a living window.
 
+**After the first living window.** [OWNER] 23 December 2026 Minsk · 17:33 «снег нравится. а какие там периоды и диапазоны густоты и ветра?» · 17:36 «давай больше снега на максимальных снегопадах, и больше скорость ветра на максимальных бурях». The quiet snow between the peaks stays as it was.
+
 ## How others draw it
 
 [OWNER] 23 December 2026 17:06 Minsk · «Чтобы случайно ветер снежинки колыхал, чтобы случайно вариатировались и потоки ветра, и интенсивность снега» · «Погугли, как такое делают? Чтобы не навязчиво, но красиво»
