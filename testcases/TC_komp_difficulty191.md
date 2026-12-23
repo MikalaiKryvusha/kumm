@@ -22,6 +22,8 @@ The game's own function 0x65A7DF0 runs in an emulator on the tables written by t
 
 **Put in for a run, nothing of it is installed now:** the DLL of `github/mods/KrinikOblivionDifficultySettings/build.py` into `MSPR/mods`, the folder `KrinikOblivionDifficultySettings` with `Scripts/main.lua` and an empty `enabled.txt` into `ue4ss/Mods`, the three files of `_work/menu/ru` into `Content/Paks/~mods`. Look first at the row itself: name, number, both ends, arrow keys, Reset.
 
+**The rest is short.** [OWNER] 23 December 2026 16:51 Minsk · «Не понимаю, что по сложности можно так долго проверять. Если видно, что игра коэффициенты получила в тот же путь, которым нативно пользуется». The module writes into the table the game reads its damage from, so the positions are proven by reading the coefficients there, and one blow at the hero right of the middle proves the way into the damage. D3 needs no blow at every position, D5 needs the coefficient after a restart.
+
 One target that stands still, the same spell and the same dagger, health read before and after. A named test save.
 
 **First game, 23 December 2026 14:56:** D1, D2, D6 for step 3, D9, D10 in Russian and D12 pass, D3 in part, D5, D7, D8 and D11 open, [run d1](reports/2026-12-23_komp_difficulty_d1.md).
