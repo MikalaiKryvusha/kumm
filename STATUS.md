@@ -58,6 +58,20 @@ KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md
 - KNOWLEDGE: the damage and wear function 65A5220 and what MSPR holds in it, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_exe_live.py`, who has changed the code of the open game, in the house rules reference · EXP-0804 · `quit` and `positionworld` in REMOTE.md. · from the seat mods045: the player menu and its map page, what a hook of UE4SS may do, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_bp_functions.py`, `komp_find_placed.py`, xmake in the house rules reference · EXP-0800 and EXP-0801. · after the run `.work/ft_mods045`, the branch and `.work/mods045` go.
 <!-- /mods045 -->
 
+<!-- docs045 -->
+## The texts and the review of 0.4.5, seat docs045, session 881dc0a2, closed on 24 December 2026 02:28
+
+[OWNER] 24 December 2026 02:26 Minsk · «Закрывай чат, открывай себе новый, отпиши координатору». The new chat takes the seat `arch045`, its order is `.work/team045c/architecture.txt`.
+
+- **Done:** README, notes, guide and pictures of 0.4.5 in the public branch, 8d0a39d. [The review of the batch](testcases/reports/2026-12-24_komp045_review.md), partial. [The architecture, part 1](testcases/reports/2026-12-24_komp045_architecture.md), one third.
+- [ ] **First, seat arch045:** the launcher `github/KrinikOblivionLauncher`, 11 601 lines, nobody has read it. `github/launcher` is the old one.
+- [ ] **The coordinator prints the texts once more** for the last candidate, ten commands, eleven promises and the checks after it: `.work/docs045/HANDOVER.md`. The PDF in the branch is older than the last changes of the list of mods and of the guide, and `show/index.html` older than the brazier.
+- [ ] Nobody independent has read the repair of `main.cpp` of 5886, and no commit after 45399b2 and 19075a2.
+- ⚠️ Force-closed 2026-12-24 02:28: ceremonies skipped (judge pass, bonsai trim, README of KUMM, showcase linters), the first /end-chat-soft pays this debt.
+- Standing falsehood: «about 1 MB» for the update of Fixed Vanilla → still stands in README.md and docs/releases/0.4.5.md of the public branch, both languages. The guide in the pack alone weighs 7.6 MB, `weight.json` gets the measured number.
+- KNOWLEDGE: a setting that hides a thing does not stop its work, EXP-0807 · how the release texts are made, `.work/docs045/HANDOVER.md` · the sheet of the altars, `testcases/tools/komp-souls/magic_sheet.cjs` · two launchers lie in the public tree, the architecture report.
+<!-- /docs045 -->
+
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
 
 **Seat main044, session 2674faba.** [Pack 0.4.4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.4) is public since 20:30, «Latest», 71 files and the text compared without a login, every address answers. Candidate 5, catalogue 9f5bba768501, tag v0.4.4 on `main` of both repositories, private cfc32e2, public 4cf38fa. What came in: [bug 279](bugs/279_komp_fixed_ru_voices.md) and [bug 205](bugs/205_komp_load_1509.md), runs: [names](testcases/reports/2026-12-23_komp044_names.md) and [Fixed](testcases/reports/2026-12-23_komp044_fixed.md). `0.5.0` has taken it, private 3283c89, public 293715a, its composer takes 0.4.4 as the base, 15 tests pass. Nikolai works with one coordinator and no helpers, [OWNER] 23 December 2026 19:42 Minsk · «закрывай чат свой, коардинатор будет работать один».
