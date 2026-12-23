@@ -1,6 +1,6 @@
 # Bug 273 — our Bashed Patch gives 236 people of the Russian voices their English voice back
 
-**Status:** 🔧 the build step is ready and checked on the published catalogue, not heard in the game yet
+**Status:** 🔧 heard in the game on the trial pack ca4293952ad1, 23 December 2026, 03:22: the prison guard and M'aiq speak Russian, both named by the recordings, «Хорошая стальная сабля» has its name, [report](../testcases/reports/2026-12-23_komp043_game.md). Waits for the release of 0.4.3
 **Severity:** S2, with Russian voices people speak English in towns, forts and quests
 **Version/build:** public Full 0.4.2 with SynthVoiceRu, `Bashed Patch, 0.esp` sha256 db12beb92263, `AllOriginalVoices.esp` 4a7072ad7ab9 · **When/context:** 2026-12-22 22:13 +03:00, seat `voices`, while measuring the Russian voices for [issue 5](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/5)
 **Goal:** Achieve. Every person who has a Russian line speaks it, when the player chose the Russian voices.

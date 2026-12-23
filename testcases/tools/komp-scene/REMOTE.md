@@ -99,6 +99,14 @@ Learned with the water on 23 December, [report](../../reports/2026-12-23_komp_wa
 - **`wcam "x y z yaw pitch"`** is a free camera without hero and interface, `wcam stop` ends it, both through `scene.send`. It sways until `StopAllCameraShakes(true)`. Its numbers are those of Unreal: the position of the game times 1.42875, the sign of y turned, heading minus 90.
 - **A look at the frames comes before the numbers.** Four series of that night were void: a turning camera, a game left in the variant before, the load menu after a death.
 
+Learned with the texts of 0.4.3 on 23 December, [report](../../reports/2026-12-23_komp043_game.md), tools `komp-texts/texts.py` and `komp-voices/talk.py`:
+
+- **`widgets` also lists texts that have faded out,** and the sample texts of widgets («Acrobatics increased to 20»). The name of a thing stays in the list after the hero has walked away. Take a still with every reading, `Texts.screen` does both.
+- **A placed thing** is found by `VTESObjectRefComponent.FormIDInstance`, 0xff000000 and higher for what was made in this game. `Texts.put` places it, looks at it and returns its number. Things that belong to the level answer 0. A new activator of a plugin (31000ED9) got no body from `placeatme`.
+- **`cow` can put the hero under the ground,** he died twice, once with `setav health 9000`. `tgm` once before it, or `coc` to a cell with a name.
+- **Texts behind the menus:** `VStatsMenuViewModel.SkillItemProperties` (all 21 skills with description and rank), `VMapMenuViewModel` → `GetWorldMapMenuViewModel().MapIcons`, `VMessageMenuViewModel:GetMessage()` with `RegisterSendClickedButton(n)`.
+- **Esc toggles.** With no menu open it opens the pause menu. `Texts.play()` looks at `VFreezeInMenuSubsystem:IsFreezing()` before each press.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

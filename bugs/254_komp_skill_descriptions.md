@@ -1,6 +1,6 @@
 # Bug 254 · Four skill descriptions revert to English in Full RU
 
-Open · 21 December 2026 18:15–18:16 Minsk · Full RU 0.4.1 · class editor, main skills
+Open · 21 December 2026 18:15–18:16 Minsk · Full RU 0.4.1 · class editor, main skills · **23 December 03:21:** all four are Russian again with their ranks in the character menu of the trial pack 0.4.3, [report](../testcases/reports/2026-12-23_komp043_game.md). The class editor itself was not opened
 
 [OWNER] «откуда это?» · «ты же делал переводы, как это упустили?» Four screenshots show English Sneak, Light Armor, Block and Heavy Armor descriptions within the Russian editor.
 
