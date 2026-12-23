@@ -21,6 +21,8 @@ Acceptance:
 
 **After the first living window.** [OWNER] 23 December 2026 Minsk · 17:33 «снег нравится. а какие там периоды и диапазоны густоты и ветра?» · 17:36 «давай больше снега на максимальных снегопадах, и больше скорость ветра на максимальных бурях». The quiet snow between the peaks stays as it was.
 
+17:36 «сколько разных состояний погоды есть для снега и шансы их выпадения?» Answered: none in a457b63, density and wind are two independent noises. Counted over 400 windows of ten minutes: density 43 to 93 %, thin (under 60 %) a quarter of the time, thick (from 76 %) a quarter, calm (under 5 points a second) 29 %, strong wind (from 15) 26 %, thick and strong together 6 %. [AI] Proposed four states with smooth changes, 1 to 3 minutes each: quiet snow 45 %, ordinary 35 %, thick 15 %, storm 5 %. No answer yet. [/AI]
+
 ## How others draw it
 
 [OWNER] 23 December 2026 17:06 Minsk · «Чтобы случайно ветер снежинки колыхал, чтобы случайно вариатировались и потоки ветра, и интенсивность снега» · «Погугли, как такое делают? Чтобы не навязчиво, но красиво»
