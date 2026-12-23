@@ -1,7 +1,8 @@
 """One local page that compares the water variants of rays.py: pictures in 4K, a curtain, frame rates. Plan 143.
 
-    page.py <out folder> "<title of the place>=<run folder>/<series label>"... [--modes stock,night,base] [--note "<text>"]
+    page.py <out folder> "<title>=<run folder>/<series label>[,<mode>:<run folder>/<label>]"... [--modes stock,night,base] [--note "<text>"]
 
+A mode may come from another series than the rest, a picture of an earlier run keeps its own frame rate.
 The page is the one of 16 December that Nikolai knows (releases/0.5.0/comparison/water/three.html), its style and script are
 taken from there and only the data change. Pictures lie beside it as WebP. Frame rates are the mean of both passes.
 """
@@ -11,12 +12,13 @@ from pathlib import Path
 import subprocess
 
 SOURCE = Path(__file__).resolve().parents[4] / "OblivionRemastered/releases/0.5.0/comparison/water/three.html"
-NAMES = {"stock": "Как сейчас, SSR", "night": "Лучи, как ночью", "base": "Лучи только для воды", "leaves": "Лучи для воды, с листвой"}
+NAMES = {"stock": "Как сейчас, SSR", "night": "Лучи, как ночью", "base": "Лучи только для воды", "leaves": "Лучи для воды, с листвой",
+         "far1300": "Лучи сейчас: чистая даль и листва"}
 
 
 def shot(run, label, mode, out):
     passes = [json.loads((run / f"{label}_{mode}{n}.json").read_text()) for n in (1, 2)]
-    picture = run / f"{label}_{mode}1.bmp"
+    picture = next(p for p in (run / f"{label}_{mode}1.bmp", run / f"{label}_{mode}1.webp") if p.exists())
     name = f"{label}_{mode}.webp"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-c:v", "libwebp", "-quality", "94", str(out / name)], check=True)
     mean = lambda key, i: sum(p[key][i] for p in passes) / 2  # noqa: E731
@@ -44,9 +46,10 @@ def main():
     data = dict(places=[], hours=["23 декабря"], scenes=[])
     for place in a.places:
         title, series = place.split("=", 1)
-        run, label = Path(series).parent, Path(series).name
+        series, *others = series.split(",")
+        where = {m: Path(series) for m in modes} | {o.split(":", 1)[0]: Path(o.split(":", 1)[1]) for o in others}
         data["places"].append(title)
-        data["scenes"].append(dict(shots=[shot(run, label, m, a.out) for m in modes]))
+        data["scenes"].append(dict(shots=[shot(where[m].parent, where[m].name, m, a.out) for m in modes]))
     page = SOURCE.read_text("utf-8")
     begin, end = page.index("const data="), page.index(", $=s=>document.querySelector(s)")
     page = page[:begin] + "const data=" + json.dumps(data, ensure_ascii=False) + page[end:]

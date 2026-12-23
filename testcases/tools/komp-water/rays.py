@@ -94,6 +94,8 @@ VARIANTS |= {
     "far600": {**BASE, RADIUS: 60000},
     "far1300": {**BASE, RADIUS: 130000},                                  # as far as the true land is loaded
     "far1300i": {**BASE, RADIUS: 130000, CLUSTER: 60000},                 # trees and rocks farther as well
+    # Work of the card moved beside the picture instead of before it. Only the times can tell whether that saves anything here.
+    "cheap": {**BASE, RADIUS: 130000, "r.RayTracing.AsyncBuild": 1, R + "AsyncCompute": 1},
 }
 NAMES += [L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.AsyncCompute", "r.RayTracing.AsyncBuild", "r.RayTracing.AllowInline",
           "r.RayTracing.AutoInstance", "r.RayTracing.DynamicGeometryLastRenderTimeUpdateDistance", "r.RayTracing.ExcludeTranslucent", "r.RayTracing.ExcludeSky",
