@@ -49,4 +49,5 @@
 
 ✅ **Chosen.** [OWNER] 24 December 2026 00:09 Minsk · «Ледяной посох Немой Череп Немой Ваббаджек в остальном А». So column A, and from column B the ice, the skull and the Wabbajack: Ice Staff, Silent Skull, Silent Wabbajack in English. In the step since 00:10, not in c2.
 ✅ **Approved with pictures.** [OWNER] 24 December 2026 00:13 Minsk · «да, названия посохов одобрены». He had the page with the icons of the game, where the three wooden staves and the one of the goblin share one icon. Candidate c3 has the names, catalogue eff6e0464731, 19 tests pass.
+- [x] The names in the game, candidate c3, run look1 of 24 December 2026 00:21: 13 of 13 rows of the inventory, no «MISSING STRING TABLE ENTRY». Twelve stills in the hand at the lake, `.work/mods045/runs/look1/*_200.webp`, good for the notes of the release. The Madman's Staff is missing, a mage with a scamp killed the hero.
 - [x] His choice into `STAVES` of `tools/pack050/staves.py`, branch `0.4.5`, both languages, the test compares the tables. Then a new candidate.
