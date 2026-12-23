@@ -1,8 +1,9 @@
 """The same flight over the lake Rumare for every variant of rays.py: frame time, long frames, memory of the card, a film. Plan 143.
 
-    flight.py <run folder> <label> [film] [part=15:60] <variant>...      110 s each, the hero is immortal and flies, 14:00, clear
+    flight.py <run folder> <label> [film] [part=15:60] [slow=3] <variant>...      110 s each, the hero is immortal and flies, 14:00, clear
 
-`part` flies only these seconds of the way, for the search of a cause. 40 to 45 s, south-west of the city, is the hardest piece.
+`slow` stretches the time: the kit flies 17 to 36 m/s, slow=3 is about a horse. `part` counts the seconds of the fast flight. It
+flies only these seconds of the way, for the search of a cause. 40 to 45 s, south-west of the city, is the hardest piece.
 
 The way is the showcase flight of the LTSharpe kit, 138 points around the island of the Imperial City, twice under bridges.
 The hero is moved by the velocity of his own movement component as the kit does it. Putting him to a new place in every frame
@@ -83,7 +84,9 @@ def main(folder, label, *more):
     film = "film" in more
     part = next((m[5:] for m in more if m.startswith("part=")), "0:999")
     a, b = (int(float(v) / STEP) for v in part.split(":"))
+    slow = int(next((m[5:] for m in more if m.startswith("slow=")), "1"))
     way = route()[a:b]
+    way = [tuple(p + (q - p) * i / slow for p, q in zip(u, v)) for u, v in zip(way, way[1:]) for i in range(slow)]
     first = [round(v) for v in (way[0][0] / SCALE, -way[0][1] / SCALE, way[0][2] / SCALE)]
     path = Path(folder).resolve() / "way.txt"
     path.write_text("\n".join("%.1f %.1f %.1f" % p for p in way))
@@ -92,7 +95,7 @@ def main(folder, label, *more):
         print("tgm", scene.send("kcscmd", "tgm"))
         (w.run / "god.txt").write_text("on")
     fly = FLY.replace("PATHFILE", path.as_posix()).replace("STEP", str(STEP)).replace("PITCH", "-4")
-    for variant in [v for v in more if v != "film" and not v.startswith("part=")]:
+    for variant in [v for v in more if v != "film" and "=" not in v]:
         name = f"{label}_{variant}"
         w.lua(fly, "land")
         w.cmd(f"positionworld {first[0]} {first[1]} {first[2]} 330 Tamriel")
