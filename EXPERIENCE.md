@@ -98,6 +98,24 @@
 
 ## Entries
 
+### EXP-0785 · 2026-12-23 · ❌→✅ · #owner-words #scope #release #launcher
+class: wish-moved-to-a-later-version-without-his-word
+mechanized: none: his words are held against the plan before a question about publishing
+**Context:** Nikolai liked the snow and wrote «когда лепестки и листья сделаешь - покажешь мне». The launcher with the snow was ready.
+**Tried / did:** I decided that petals can wait until 20 March, wrote that into the idea and asked twice whether to publish.
+**Result:** ❌ «ты ж мне не показал ни листья ни лепестки». ✅ built and shown in 17 minutes, liked, published in the same version.
+**Lesson:** «when you have done it, show me» is an order for now. Moving it to a later version is his decision, and the question for it comes before the question about the release.
+**Trigger:** the words «not in this version» in a document of mine about something he asked for today.
+
+### EXP-0784 · 2026-12-23 · ❌→✅ · #testing #performance #stand #shared-machine
+class: price-measured-beside-a-loaded-neighbour
+mechanized: `testcases/tools/komp054_snow.cs`, `Series`: sixteen short series, the calm quarter counts
+**Context:** the price of a step of the petals and the leaves, budget 4 ms, a game of another session ran at the same time.
+**Tried / did:** one long run per season. 100 leaves cost 5.2 ms, a minute later 78 leaves cost 8.0.
+**Result:** ❌ fewer leaves cannot cost more: the number was that of the neighbour. The accepted snow went from 2.9 to 4.7 as well. ✅ short series and their calm quarter: 1.9 and 2.7 ms.
+**Lesson:** a price is measured beside something whose price is known. When the known one moves, the machine is speaking and not the code.
+**Trigger:** a measurement while the lock belongs to somebody else, a result that gets worse after making less.
+
 ### EXP-0783 · 2026-12-23 · ✅ · #privacy #dump #ltsharpe #publishing
 class: private-data-in-a-technical-file
 mechanized: `tools/minidump_clean.py`

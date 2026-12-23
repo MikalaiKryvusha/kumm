@@ -13,19 +13,14 @@ ROOT = Path(__file__).resolve().parents[2] / ".work/launcher054"
 OLD, NEW = "0.5.3", "0.5.4"
 EXE = ROOT / f"KrinikOblivionLauncher/bin/KrinikOblivionLauncher_{NEW}.exe"
 sha = hashlib.sha256(EXE.read_bytes()).hexdigest()
+# [OWNER] 23 December 2026 18:39 Minsk · «много рекламировать нововведение не нужно, пусть будет сюрпризом». So the pages do not name it.
 NEWS = {
-    "ru": ("**Окно лаунчера меняется вместе с временем года.** Сейчас в нём идёт снег. Нажмите «Обновить лаунчер», и он появится сам.",
-           ["С 20 декабря по 20 января в окне падает снег.",
-            "С 20 марта по 20 мая летят белые и розовые лепестки цветущих садов.",
-            "С 20 сентября по 20 ноября падают жёлтые, оранжевые и красные листья клёна, дуба и берёзы.",
-            "Ветер меняет силу и направление, иногда поднимается буря. Снежинки, лепестки и листья пролетают за логотипом, надписями и кнопками: весь текст легко прочитать.",
-            "Когда окно свёрнуто, движение останавливается. Если в Windows отключены анимации, картинка стоит на месте."]),
-    "en": ("**The launcher window follows the seasons.** Right now it snows there. Click “Update launcher”, and the snow comes by itself.",
-           ["Snow falls in the window from December 20 to January 20.",
-            "White and pink petals of blossoming gardens drift by from March 20 to May 20.",
-            "Yellow, orange and red leaves of maple, oak and birch fall from September 20 to November 20.",
-            "The wind changes its strength and direction, and now and then a storm comes up. Flakes, petals and leaves pass behind the logo, the text and the buttons, so everything stays easy to read.",
-            "Everything stops while the window is minimized. If animations are turned off in Windows, the picture stands still."]),
+    "ru": ("**Небольшое обновление с сюрпризом.** Нажмите «Обновить лаунчер» и загляните в окно.",
+           ["Окно лаунчера возвращается с панели задач сразу целиком, вместе с кнопками.",
+            "Внутри лежит обновлённое руководство по сборке 0.4.3 с точными расстояниями на графиках скрытности."]),
+    "en": ("**A small update with a surprise.** Click “Update launcher” and take a look at the window.",
+           ["The launcher window comes back from the taskbar all at once, buttons included.",
+            "It carries the updated guide to pack 0.4.3, with exact distances on the stealth charts."]),
 }
 
 

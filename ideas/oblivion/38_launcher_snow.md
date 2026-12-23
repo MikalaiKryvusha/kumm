@@ -1,6 +1,6 @@
 # Snow in the window of the launcher
 
-**Created:** 2026-12-23 17:05 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** ordered by Nikolai on 23 December 17:06, given to helper5, launcher 0.5.4
+**Created:** 2026-12-23 17:05 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** public in launcher 0.5.4 since 23 December 2026 18:41. Open: the four states of the weather, no answer yet
 **Outbound:** launcher sources `KrinikOblivionLauncher/KrinikOblivionWidgets.cs`, branch `release/launcher-0.5.3` · [house rules 41 and 49](../../HOUSE_RULES.md)
 
 [OWNER] 23 December 2026 17:05 Minsk · «Можем сделать внутри лаунчера чтобы падал снег?» · 17:06 «Автоматически с 20-го декабря по 20-е января чтобы в окне лаунчера шел снег»
