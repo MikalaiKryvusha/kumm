@@ -34,13 +34,13 @@ Not lost: the Russian texts. The walk of bug 275 over the plugins of Fixed finds
 - [x] `tools/pack044/build.py`, `shared()`: a file with the same path in both editions is the file of Full, a part that Fixed has comes whole. 
 - [x] The guard for the class, `together()` in the same file: any difference between the editions without a reason in the list `APART` stops the build, a missing piece of a shared part too, and a reason that is no longer needed. THREAT: an edition is released behind the other one. PROVED-AGAINST: the published 0.4.3 as a whole, then each of its ten left-behind files alone. GAP: it looks at files, not at what a mod of Full changes in the game. ON-REAL-PATH: candidate 3 of 0.4.4.
 - [x] `testcases/tools/komp_perffix_latest.py <pack>`: is the Performance Fix of every edition the latest of its author. Red on 0.4.3.
-- [ ] The game: Fixed RU and Fixed EN, the main menu beside the one of Full, the prison scene with Russian speech and lips, a minute of play. The first run of 18:12 ended at the title screen: the remote does not understand the old core.
+- [x] The game, [run](../testcases/reports/2026-12-23_komp044_fixed.md): Fixed RU and Fixed EN, the main menu beside the one of Full, the prison scene with Russian speech and lips, a minute of play.
 - [ ] The launcher: the update of an installed Fixed RU 0.4.0 to 0.4.3.
-- [ ] README, notes, guide and thanks name one author of the Russian voices for both editions.
+- [x] README, notes, guide and thanks name one author of the Russian voices for both editions.
 - [ ] Publication only on his word.
 
 TWINS: searched every shared path of all four Fixed variants against Full — found 9 files behind and 3 missing, all in the table above.
 
 ## Decisions made without the owner
 
-[AI] The names in conversations without a dark plate (KrinikOblivionDialogueNames) and the Russian name of the hero (KrinikOblivionRussianNames) stay in Full, both are mods of their own. The second one needs OBSE, which Fixed does not have. To be told to him.
+[AI] The names in conversations without a dark plate (KrinikOblivionDialogueNames) and the Russian name of the hero (KrinikOblivionRussianNames) stay in Full, both are mods of their own. The second one needs OBSE, which Fixed does not have. A hero named in Russian in Full ends the game when his named save is loaded in Fixed, [bug 205](205_komp_load_1509.md). To be told to him.
