@@ -1,0 +1,187 @@
+"""Films of plants in the wind from a game that no screen shows, every frame of 60 a second, 4K. On the running game of run.py.
+
+  film.py scout <run> <cell>...                     the hero to a cell with a name, six directions, 1600 wide, for choosing a view
+  film.py place <run> <x> <y> <z>                   the hero to this place of Oblivion, then its place in Unreal numbers
+  film.py clock <run>                               the clock the wind is computed with, seconds of the world
+  film.py age <run> <seconds>                       lets the world run 20 times faster until its clock shows this
+  film.py film <run> <label> "<x y z yaw pitch>" <frames>    free camera without hero and interface, then the film <label>.mp4
+  film.py cost <run> <label> "<x y z yaw pitch>"    three samples of ten seconds at the same camera, PresentMon
+
+How a film gets its 60 frames a second: the engine counts every frame as 1/60 s (GEngine.FixedFrameRate) and a function of ours holds each one for
+HOLD seconds, long enough to be shown and copied. So the picture is that of a machine that makes exactly 60, what DLSS sees too, only the film takes
+longer to shoot. The counter of the game is read before and after every copy: a frame that was missed or taken twice ends the film.
+[NOT-TESTED]
+"""
+import ctypes as ct
+import ctypes.wintypes as wt
+import json
+from pathlib import Path
+import subprocess as sp
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent), str(HERE)]
+from komp_hidden_still import Header, gdi, user, window  # noqa: E402
+from komp_live import PRESENTMON, Live, scene  # noqa: E402
+from run import RUNS, TURN  # noqa: E402
+
+HOLD = .35
+CLOCK = """local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+ return ("%.4f"):format(k:GetGameTimeInSeconds(controller()))"""
+SPEED = """StaticFindObject("/Script/Engine.Default__GameplayStatics"):SetGlobalTimeDilation(controller(),tonumber(arg)) return "speed "..arg"""
+STEPS = """local e=FindFirstOf("GameEngine") local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") local pc=controller()
+ local total,hold=arg:match("(%d+) (%S+)") total,hold=tonumber(total),tonumber(hold)
+ local kept={e.bUseFixedFrameRate,e.FixedFrameRate} e.FixedFrameRate=60 e.bUseFixedFrameRate=true
+ local me={} KompFilm=me local n=0
+ local function frame()
+  if KompFilm~=me then return end
+  n=n+1
+  local f=io.open("COUNTER","w") f:write(("%d %.6f end"):format(n,k:GetGameTimeInSeconds(pc))) f:close()
+  local t=os.clock()+hold while os.clock()<t do end
+  if n<total then ExecuteInGameThreadAfterFrames(1,frame)
+  else e.bUseFixedFrameRate=kept[1] e.FixedFrameRate=kept[2] KompFilm=nil end
+ end
+ ExecuteInGameThreadAfterFrames(2,frame) return "fixed "..tostring(e.bUseFixedFrameRate).." "..e.FixedFrameRate"""
+
+
+class Window:
+    """The picture of the game window again and again, without files in between."""
+
+    def __init__(self, pid):
+        user.SetProcessDpiAwarenessContext(ct.c_void_p(-4))
+        self.h, r = window(pid), wt.RECT()
+        user.GetClientRect(self.h, ct.byref(r))
+        self.w, self.t = r.right, r.bottom
+        self.dc = user.GetWindowDC(self.h)
+        self.mem = gdi.CreateCompatibleDC(self.dc)
+        self.bmp = gdi.CreateCompatibleBitmap(self.dc, self.w, self.t)
+        gdi.SelectObject(self.mem, self.bmp)
+        self.head, self.data = Header(40, self.w, -self.t, 1, 32), ct.create_string_buffer(self.w * self.t * 4)
+
+    def grab(self):
+        assert user.PrintWindow(self.h, self.mem, 3), "no picture of the window"
+        gdi.GetDIBits(self.mem, self.bmp, 0, self.t, self.data, ct.byref(self.head), 0)
+        return self.data.raw
+
+
+def game(name):
+    return Live(RUNS / name)
+
+
+def clock(name):
+    return float(game(name).lua(CLOCK).split()[-1])
+
+
+def scout(name, *cells):
+    g = game(name)
+    for cell in cells:
+        assert scene.send("kcscmd", "coc " + cell) == "OK submitted"
+        time.sleep(47)      # the remote refuses commands for 45 s after a travel
+        g.no_idle_camera()
+        for yaw in range(0, 360, 60):
+            place = g.lua(TURN, f"{yaw} 0")
+            time.sleep(2.5)
+            g.still(f"{cell}_{yaw}", 1600)
+        print(cell, place, flush=True)
+
+
+def place(name, x, y, z):
+    g = game(name)
+    g.cmd(f"positionworld {x} {y} {z} 0 Tamriel")
+    time.sleep(47)
+    g.no_idle_camera()
+    print(g.lua(TURN, "0 0"))
+
+
+def age(name, seconds):
+    g, wanted = game(name), float(seconds)
+    now = float(g.lua(CLOCK).split()[-1])
+    if now >= wanted:
+        print("the clock shows", now, "already")
+        return
+    g.lua(SPEED, "20")
+    begin = time.time()
+    try:
+        while now < wanted - 25:
+            time.sleep(min(20, max(.5, (wanted - now) / 25)))
+            now = float(g.lua(CLOCK).split()[-1])
+            assert time.time() - begin < 600, "the clock does not run"
+    finally:
+        g.lua(SPEED, "1")
+    print("the clock shows", g.lua(CLOCK).split()[-1], "after", round(time.time() - begin), "s")
+
+
+def camera(g, view):
+    answer = scene.send("wcam", view)
+    assert answer.startswith("OK"), answer
+    time.sleep(1)
+    g.lua("""local n=0 for _,c in ipairs(FindAllOf("PlayerCameraManager") or {}) do if c:IsValid() then pcall(function() c:StopAllCameraShakes(true) end) n=n+1 end end return "cameras "..n""")
+    time.sleep(3)
+
+
+def film(name, label, view, frames):
+    g, frames = game(name), int(frames)
+    camera(g, view)
+    target, counter = g.run / (label + ".mp4"), g.run / "counter.txt"
+    assert not target.exists(), label
+    counter.write_text("0 0 end")
+    picture = Window(g.pid)
+    encoder = sp.Popen(["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{picture.w}x{picture.t}",
+                        "-r", "60", "-i", "pipe:0", "-c:v", "hevc_nvenc", "-preset", "p5", "-cq", "14", "-b:v", "0", "-pix_fmt", "yuv420p", str(target)],
+                       stdin=sp.PIPE, creationflags=sp.CREATE_NO_WINDOW)
+
+    def shown():
+        for _ in range(200):
+            part = counter.read_text().split()
+            if len(part) == 3:
+                return int(part[0]), float(part[1])
+            time.sleep(.002)
+        raise SystemExit("no counter")
+    print(g.lua(STEPS.replace("COUNTER", counter.as_posix()), f"{frames + 3} {HOLD}"), flush=True)
+    last, times, begin = 0, [], time.time()
+    while len(times) < frames:
+        n, world = shown()
+        if n == last:
+            assert time.time() - begin < 60 + frames * HOLD * 4, "the game does not go on"
+            time.sleep(.004)
+            continue
+        assert n == last + 1, f"lost a frame: {last} to {n}"
+        time.sleep(.15)     # until the picture of the frame before is on the desktop
+        raw = picture.grab()
+        assert shown()[0] == n, "the copy took longer than the frame"
+        encoder.stdin.write(raw)
+        times.append(world)
+        last = n
+    encoder.stdin.close()
+    assert encoder.wait() == 0
+    steps = [round(b - a, 5) for a, b in zip(times, times[1:])]
+    (g.run / (label + ".json")).write_text(json.dumps(dict(view=view, first=times[0], last=times[-1], steps=sorted(set(steps))), indent=1))
+    print("film", target.name, "frames", len(times), "clock", times[0], "to", times[-1], "steps", sorted(set(steps))[:4], "shot in", round(time.time() - begin), "s")
+
+
+def cost(name, label, view):
+    """The same three numbers as Live.measure, but the game need not be in front: nothing is in front on a hidden desktop. Compare only runs of this kind."""
+    import csv
+    import statistics
+    g = game(name)
+    camera(g, view)
+    time.sleep(30)          # house rule 7
+    rows = []
+    for k in range(3):
+        target = g.run / f"{label}_{k}.csv"
+        sp.run([str(PRESENTMON), "--process_id", str(g.pid), "--output_file", str(target), "--no_console_stats", "--session_name", "KOMP_FOLIAGE",
+                "--terminate_on_proc_exit", "--timed", "10", "--terminate_after_timed"], check=True, creationflags=sp.CREATE_NO_WINDOW)
+        data = list(csv.DictReader(target.open(encoding="utf-8-sig")))[1:]
+        rows.append({key: round(statistics.median(float(r[key]) for r in data if r.get(key, "NA") != "NA"), 3) for key in ("MsBetweenPresents", "MsCPUBusy", "MsGPUBusy")}
+                    | dict(frames=len(data)))
+        print(label, k, rows[-1], flush=True)
+    (g.run / (label + "_cost.json")).write_text(json.dumps(rows, indent=1))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3 or sys.argv[1] not in ("scout", "place", "clock", "age", "film", "cost"):
+        raise SystemExit(__doc__)
+    answer = globals()[sys.argv[1]](*sys.argv[2:])
+    if answer is not None:
+        print(answer)

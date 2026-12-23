@@ -1,10 +1,22 @@
 # Foliage Motion Fix - Reduced Shimmer
 
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md)
-> **Status:** read and checked against the files of the game and of pack 0.4.4, never started. Nikolai decides. Nothing entered the pack.
+> **Status:** the add-on itself stays out, never started. 🎯 Our own repair is being made for Full 0.5.0, see the next section.
 > **Outbound:** [our shrub comparison](../../testcases/reports/2026-12-21_komp_foliage166.md) · [plan of KrinikOblivionGraphics](../../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · [the sister add-on for the clouds](../../../OblivionRemastered/researches/153_cloud_coverage_fix.md)
 
 [OWNER] 23 December 2026 20:50 Minsk · «моды, которые хочется взять в сборку» · «проверить на конфликтность, нужна ли адаптация, нужна ли ликализация, оптимально ли сделаны».
+
+## Our own repair in KrinikOblivionTweaks
+
+[OWNER] 23 December 2026 21:12 Minsk · «Да, делаем свой мод на устранения мерцания листы, идет в KrinikOblivionTweaks».
+
+Way A of point 2 below, branch `feature/foliage-motion` of OblivionRemastered, step `tools/pack050/foliage.py`, archive `KrinikOblivionTweaks_FoliageMotion_P`, Full only. For the list of mods: the fault was found by viktor2097, on Nexus kernel0010, [source](https://github.com/viktor2097/OblivionFoliageMotionFix).
+
+- **The fault sits in 728 shaders, not in 62.** The level Effects in the settings chooses the form of every material (`r.MaterialQualityLevel` 0, 0, 1, 3), and every form has two shaders, with and without the light of the sky. The add-on knows one of them for 62 forms out of 364. On another level of Effects it repairs less or nothing, ours repairs all.
+- **The game takes shaders from `~mods`,** seen on 23 December, 21:33 to 21:35, run p1: a probe archive with red and green exchanged turned yellow bushes bright green and spruces brown at the lake Rumare. Nobody here had tried that before.
+- **Only instructions change places.** Twelve lines in each shader, the same values, the same size. The validator of Microsoft in the Windows SDK takes all 728 and signs them as our code does.
+- **209 MB,** because the game keeps shaders in packed groups and a group is replaced whole. Smaller would mean another list of all shaders of the game, dangerous after an update of Steam. A changed group gets a new id with an update, then ours is not asked for. Settled with the coordinator on 23 December, 21:32.
+- Open: the repair itself in the game, two films at one camera, the cost of a frame.
 
 **Source:** [Nexus 5889](https://www.nexusmods.com/oblivionremastered/mods/5889), kernel0010, version 1, one file of 97 KB, 17 December 2026 · [source code](https://github.com/viktor2097/OblivionFoliageMotionFix), viktor2097, commit fb14163, the shader code written with AI by the author's own words. 82 downloads on 23 December.
 
@@ -42,7 +54,7 @@ ReShade was excluded by Nikolai: «Исключаем ReShade, нативная 
 
 - **The game version fits.** All 62 shaders of its table lie in our 1.512.105.0, byte for byte, 127 353 shaders read. Every shader is compared by SHA-256 before it is replaced, a changed game keeps its own.
 - **As it is,** the mod needs ReShade with full add-on support, a new program in the pack and in the launcher.
-- **Without ReShade, way A.** The same 12 lines corrected in the shader archive of the game and shipped as one more archive in `~mods`: 62 pieces, 19 MB, and the list of the library, 6 MB. No DLL, no work while the game runs, nothing for a menu, and it would suit both editions. [AI] Small to medium work. Open: whether the game takes a replaced shader library from `~mods`, nobody here has tried it. [/AI]
+- **Without ReShade, way A.** The same 12 lines corrected in the shader archive of the game and shipped as one more archive in `~mods`: 62 pieces, 19 MB, and the list of the library, 6 MB. No DLL, no work while the game runs, nothing for a menu, and it would suit both editions. This way was taken, without the list of the library.
 - **Without ReShade, way B.** LTSharpe takes it into OblivionPerfFix, as he did with the cloud repair of the same author in 2.0.2. He wrote under this mod on 19 December: «This has been bothering me a lot in tree-heavy areas next to Skingrad». The pack takes his newest version in every release anyway. Nothing about foliage motion stands in his repository on 23 December.
 
 ## 3. Localisation
