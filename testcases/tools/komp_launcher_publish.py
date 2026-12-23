@@ -41,6 +41,8 @@ def main():
     sha = hashlib.sha256(exe.read_bytes()).hexdigest()
     joined = pages / f"launcher-{a.version}.md"
     for page, times in ((joined, 2), (pages / f"launcher-{a.version}.ru.md", 1), (pages / f"launcher-{a.version}.en.md", 1)):
+        if page != joined and not page.exists():        # both languages stand in one file since 23 December 2026, 19:45
+            continue
         text = page.read_text("utf8")
         assert text.count(sha) == times and "PENDING" not in text, f"{page.name} names another digest"
     report = (pages / f"{exe.stem}_Defender.txt").read_text("utf-8-sig")

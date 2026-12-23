@@ -83,6 +83,7 @@ for exe in launchers:
             case(f"U9 {order}, no new launcher", exe, turn([launcher(v), released()] + packs), "v0.4.4 None")
             case(f"U10 {order}, nothing installed", exe, turn([launcher(v), released()] + packs), "v0.4.4 Unavailable", installed="0.0.1")
 mine = launcher(number(newest))
+case("U15 the releases of today, 0.4.4 installed", newest, [mine] + packs, "v0.4.4 None", data=(work / "m0.4.4.json").read_bytes())
 case("U12 the published 0.4.4", newest, [mine] + packs, "v0.4.4 Pack", data=(work / "m0.4.4.json").read_bytes(), installed="0.4.3")
 case("U12 the published 0.4.1", newest, [mine] + [p for p in packs if p["tag_name"] in ("v0.4.0", "v0.4.1")], "v0.4.1 Pack",
      data=(work / "m0.4.1.json").read_bytes(), installed="0.4.0")

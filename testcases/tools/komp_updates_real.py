@@ -1,5 +1,6 @@
 """The real packs in a made-up game folder: komp_updates_real.py <work folder> <pack 0.4.4> <staged new pack> <new pack folder>
 
+R0  the releases of today, without the staged pack: a clean Fixed Vanilla 0.4.4 in English, about 205 MB, all from GitHub.
 R1  Full in Russian: 0.4.4 is installed from its folder, then updated by the launcher to the staged pack. Only its own files are fetched.
 R2  one file of the pack is lost that lies in v0.4.4 and one that lies in v0.4.0: «Проверить» fetches both from the real releases on GitHub.
 R3  Fixed Vanilla in English on a clean game, about 210 MB, everything old comes from the real releases.
@@ -124,6 +125,12 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     feed += [r for r in json.loads((work / "feed.json").read_text("utf8")) if r["tag_name"].startswith("v")]
     driver = root / "trial.exe"
     sp.run([stand.build["find_csc"](), "-nologo", "-langversion:latest", "-out:" + str(driver), Path(__file__).with_name("komp040_transfer.cs")], check=True)
+
+    here = fixture("today", old, PLAIN)
+    (here / "release.json").write_text(json.dumps(feed[1:]), "utf8")
+    offers, took = go(here, *PLAIN[:2], "0.0.0", old["release"], old_pack.name, "profile", "cold", PLAIN[2])
+    assert not asked
+    print(f"PASS R0 the releases of today, clean {old['release']}, Fixed Vanilla in English · {offers[-1]} bytes, {equal(here, old, PLAIN)} files equal the catalogue, {took:.0f} s", flush=True)
 
     here = fixture("full", old, FULL)
     (here / "old/payload").mkdir(parents=True)

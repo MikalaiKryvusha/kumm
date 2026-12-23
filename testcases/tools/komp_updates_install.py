@@ -1,8 +1,8 @@
 """Install, update, repair and break a pack that is assembled from pieces: komp_updates_install.py [the beginning of the case names]
 
-Six small packs, 0.4.0 to 0.5.0, are made by the real publisher tools and served on 127.0.0.1. The built launcher of KOMP_LAUNCHER_TREE installs
-them by its own methods into throwaway folders, without a window. 0.4.0 is a full release, 0.4.2 to 0.4.4 hang on it by format 2 as the published ones do,
-0.4.5 and 0.5.0 are made of pieces. What a run may ask the server for is computed here from the catalogues, not taken from the launcher.
+Seven small packs, 0.4.0 to 0.5.1, are made by the real publisher tools and served on 127.0.0.1. The built launcher of KOMP_LAUNCHER_TREE installs
+them by its own methods into throwaway folders, without a window. 0.4.0 and 0.5.0 are full releases, 0.4.2 to 0.4.4 hang on 0.4.0 by format 2 as the published ones
+do, 0.4.5 and 0.5.1 are made of pieces. What a run may ask the server for is computed here from the catalogues, not taken from the launcher.
 Cases U1 to U5, U7, U8 and P2 to P5 of plan NEW_piecewise_updates. The launcher refuses while the game runs, so then only the cases of the
 publisher run, «komp_updates_install.py P». Exit 1 when a case fails.
 """
@@ -41,7 +41,7 @@ DATA = "OblivionRemastered/Content/Dev/ObvData/Data/"
 SHIP = "OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe"
 VOICES = ("original", "SynthVoiceRu")
 PROFILES = [(e, l, v) for e in ("fixed", "full") for l in ("en", "ru") for v in VOICES]
-VERSIONS = ("0.4.0", "0.4.2", "0.4.3", "0.4.4", "0.4.5", "0.5.0")
+VERSIONS = ("0.4.0", "0.4.2", "0.4.3", "0.4.4", "0.4.5", "0.5.0", "0.5.1")
 digest = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
 fp = digest(b"game")
 NOTES = f"<!-- krinik-game: 1.512.105.0 sha256:{fp} -->\n<!-- krinik-voice: independent -->\n\nText\n"
@@ -73,11 +73,17 @@ def contents(version, edition, language, voice):
         files["news-045"] = blob("new in 0.4.5", 5000)
     if n >= (0, 5, 0):
         files["epoch"] = BIG["mod-050"]
+    if n >= (0, 5, 1):
+        files["news-051"] = blob("new in 0.5.1", 5000)
     return files
 
 
 root = url = driver = None
 objects, logs, faults, releases, lists, feeds = {}, {}, {}, {}, {}, {}
+
+
+def inventory(version):
+    return f"{version}/" + ("manifest.json" if version.endswith(".0") else "cumulative.json")
 
 
 def publish(version):
@@ -98,11 +104,11 @@ def publish(version):
                                                        profiles=paired, voiceVariants=[p for p in rows if p not in paired])), "utf8")
     notes, out = folder / "notes.md", folder / "patch"
     notes.write_text(NOTES, "utf8")
-    if version in ("0.4.5", "0.5.0"):
+    if version in ("0.4.5", "0.5.1"):
         (folder / "feed.json").write_text(json.dumps(feed_of("make", VERSIONS[:VERSIONS.index(version)])), "utf8")
         pieces.stage(pack, out, version, notes, pieces.Shelves(folder / "feed.json", root / "cache"))
     else:
-        base = None if version == "0.4.0" else root / "made/0.4.0/patch"
+        base = None if version.endswith(".0") else root / "made/0.4.0/patch"
         cmd = [sys.executable, "-B", "-I", REPO / "pack/make_manifest.py", pack, "--version", version, "--tag", "v" + version, "--out", folder / "full",
                "--part-size", str(CUT)] + (["--previous", base / "manifest.json"] if base else [])
         sp.run(cmd, check=True, stdout=sp.DEVNULL)
@@ -110,7 +116,7 @@ def publish(version):
     for f in out.iterdir():
         objects[f"{version}/{f.name}"] = f.read_bytes()
     releases[version] = (folder / "patch.notes.md").read_text("utf8")
-    lists[version] = json.loads(objects[f"{version}/" + ("manifest.json" if version == "0.4.0" else "cumulative.json")])
+    lists[version] = json.loads(objects[inventory(version)])
 
 
 def feed_of(run, versions):
@@ -211,7 +217,7 @@ def expected(version, profile, have=()):
     source = {n: t[1:] for t, names in pieces.sources_of(m).items() for n in names}
     have = {digest(b) for b in have}
     need = {digest(b) for b in contents(version, *profile).values()} - have
-    result = {f"{version}/" + ("manifest.json" if version == "0.4.0" else "cumulative.json")}
+    result = {inventory(version)}
     for f in m["files"]:
         if f["path"] == "catalog.json" or f["sha256"] in need:
             for name in [p["asset"] for p in f["parts"]] if "parts" in f else [f.get("asset") or f["group"]]:
@@ -244,7 +250,7 @@ def held(version, profile):
 
 
 for number, profile in enumerate(PROFILES):
-    for version in ("0.4.5", "0.5.0"):
+    for version in ("0.4.5", "0.5.0", "0.5.1"):
         def clean(player, version=version, profile=profile):
             return good(player.go(version, profile, "cold"), player, version, profile)
         case(f"U1 clean {version} {' '.join(profile)}")(clean)
@@ -258,16 +264,26 @@ for old in ("0.4.0", "0.4.2", "0.4.3", "0.4.4"):
 for old in ("0.4.0", "0.4.4", "0.4.5"):
     def leap(player, old=old, profile=PROFILES[7]):
         good(player.go(old, profile, "cold"), player, old, profile)
-        return good(player.go("0.5.0", profile, "upgrade", old), player, "0.5.0", profile, held(old, profile))
-    case(f"U2 {old} to 0.5.0")(leap)
+        good(player.go("0.5.0", profile, "upgrade", old), player, "0.5.0", profile, held(old, profile))
+        return good(player.go("0.5.1", profile, "upgrade", "0.5.0"), player, "0.5.1", profile, held("0.5.0", profile))
+    case(f"U2 {old} to 0.5.0 to 0.5.1")(leap)
 
 
-@case("U2 step by step 0.4.0 0.4.3 0.4.5 0.5.0")
+@case("U14 every release before 0.5.0 is deleted")
+def swept(player, profile=PROFILES[7]):
+    good(player.go("0.4.5", profile, "cold"), player, "0.4.5", profile)
+    left = VERSIONS[VERSIONS.index("0.5.0"):]
+    update = good(player.go("0.5.1", profile, "upgrade", "0.4.5", versions=left), player, "0.5.1", profile, held("0.4.5", profile))
+    fresh = Player("U14 fresh")
+    return f"update {update}, clean {good(fresh.go('0.5.1', profile, 'cold', versions=left), fresh, '0.5.1', profile)}"
+
+
+@case("U2 step by step 0.4.0 0.4.3 0.4.5 0.5.0 0.5.1")
 def steps(player, profile=PROFILES[7]):
     good(player.go("0.4.0", profile, "cold"), player, "0.4.0", profile)
     code, said, _ = player.go("0.4.3", profile, "upgrade", "0.4.0")
     assert code == 0, said[-900:]
-    for before, version in (("0.4.3", "0.4.5"), ("0.4.5", "0.5.0")):
+    for before, version in (("0.4.3", "0.4.5"), ("0.4.5", "0.5.0"), ("0.5.0", "0.5.1")):
         code, said, asked = player.go(version, profile, "upgrade", before)
         assert code == 0, said[-900:]
         player.is_on(version, profile)
@@ -443,6 +459,7 @@ def spoil(pack):
 case("P2 a file outside the catalogue")(lambda p: refuses(p, "Not in the catalogue", change=lambda d: (d / "payload/extra").write_bytes(b"x")))
 case("P2 a payload with other bytes")(lambda p: refuses(p, "Missing or mismatched catalog payload", change=spoil))
 case("P2 a folder of another version")(lambda p: refuses(p, "is not the pack", version="0.4.6"))
+case("P2 a full release")(lambda p: refuses(p, "is a full release", version="0.5.0"))
 case("P2 a version that is public")(lambda p: refuses(p, "public already", feed=feed_of(p.run, VERSIONS[:5])))
 case("P2 a text without the marks")(lambda p: refuses(p, "does not begin with the marks", notes="Text"))
 
@@ -524,7 +541,7 @@ def opened():
             new = lists["0.4.5"]
             assert set(new["sources"]) == {"v0.4.0", "v0.4.4"}, new["sources"].keys()
             assert any(n.startswith("small-") for names in new["sources"].values() for n in names), "no archive of small files is taken again"
-            assert lists["0.5.0"]["format"] == 3 and any("parts" in f for f in new["files"])
+            assert lists["0.5.0"]["format"] == 1 and set(lists["0.5.1"]["sources"]) == {"v0.5.0"} and any("parts" in f for f in new["files"])
             yield root
         finally:
             site.shutdown()
