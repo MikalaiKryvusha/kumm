@@ -41,6 +41,13 @@ try {
   const stress = [];
   if (/́/.test(text)) stress.push('the combining acute accent (Silero ignores it; write «+» before the stressed vowel)');
   if (/обл(?!\+)и́?вион/iu.test(text)) stress.push('«Обливион» without «Обл+ивион»');
+  // The project is spelled out. [OWNER] 2026-12-23 18:55 «ты опять неправильно себя называешь. Кумм» · 18:56 «кей ю эм эм»: helpers wrote «это КУММ»,
+  // Cyrillic letters, so the Latin check below let it pass.
+  if (/(^|[^а-яё+])к\+?у\+?мм?(?![а-яё])/iu.test(text)) {
+    process.stderr.write('KUMM guard (tools/hooks/voice-cyrillic-gate.mjs): the project is named «Кумм» in the voice phrase. It is spelled out: ' +
+      '«Николай, это Кей Ю Эм Эм.» (HOUSE_RULES rule 13).\n');
+    process.exit(2);
+  }
   if (stress.length) {
     process.stderr.write('KUMM guard (tools/hooks/voice-cyrillic-gate.mjs): the voice phrase has a stress defect: ' + stress.join('; ') + '.\n' +
       'Mark stress as Silero reads it: «Обл+ивион», «Обл+ивиона» (HOUSE_RULES rule 13).\n');
