@@ -115,6 +115,7 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 5809 | [Arena Alive](nexus-5809.md) |
 | 5850 | [Prison Chains Redux](nexus-5850.md) |
 | 5889 | [Foliage Motion Fix - Reduced Shimmer](nexus-5889.md) |
+| 5886 | [Show All Active Quest Markers on Map](nexus-5886.md) |
 
 ## Full additions reviewed on 12 December
 
