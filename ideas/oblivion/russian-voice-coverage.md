@@ -97,6 +97,6 @@ The eleven `.bsa` files replace files of the game, the rest is added. Our own vo
 ## Next step, after 0.4.2
 
 - [ ] Count the lines without a Russian file. Compare the voice archives of the game with those of SynthVoiceRu and list the missing topics.
-- [ ] Look for current voice packs, Shimon Mood first: version, coverage, permission to redistribute.
+- [ ] Look for current voice packs, Shimon Mood first: version, coverage.
 - [ ] If the missing lines can be taken alone, add only them beside SynthVoiceRu and listen to them in the game for length and lip sync.
 - [ ] The owner chooses by ear.

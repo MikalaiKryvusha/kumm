@@ -626,6 +626,7 @@ Read the applicable section before acting. The rule numbers refer to [HOUSE_RULE
     does and the technical work required to integrate it, then records the decision with its source. The rule covers base, historical, new community
     and project-authored mods. The owner's additions supplement the old Krinik mod list. `[OWNER]` 2026-12-10 · verbatim in idea 28's first commit `5eefed0d`.
     Discuss candidate effects and concrete overlaps in chat. `[OWNER]` 2026-12-10 18:44 +03:00 · plan 66, Skin and face compatibility patch.
+    Mods of other authors go into the pack, with credit and the source link in the mod list. Mod notes, plans and proposals carry no remarks about their upload terms. `[OWNER]` 2026-12-23 15:59–16:01 +03:00 · verbatim in `ideas/oblivion/hud_compass_and_names.md`.
     Group agreed changes into larger playable review batches for the owner. `[OWNER]` 2026-12-10 18:50 +03:00 · plan 66, Skin and face compatibility patch.
     Extract competing KOMP textures from their source archives for a side-by-side owner comparison before selecting the version for each shared asset path. `[OWNER]` 2026-12-10 19:21 +03:00 · plan 66, Progression above 100 and texture intake.
     Keep the Fixed Vanilla profiles of the pack frozen in both languages. Every new mod goes into the full Krinik pack. `[OWNER]` 2026-12-11 21:07–21:08 +03:00 · OblivionRemastered plan 84, the candidate check row of step 17.

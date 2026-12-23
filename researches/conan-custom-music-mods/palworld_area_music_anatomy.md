@@ -38,7 +38,7 @@ rewritten every second there reloads the mod endlessly). Fields:
 
 | Carries over (the design) | Does not (Palworld-only or unfit) |
 |---|---|
-| Detector in Lua → `state.json` → a player outside the game thread | Their `main.dll`: no source, a Debug build against another UE4SS tree (Conan runs UE4SS v3.0.1 Beta, SHA 83330635 — a C++ mod's ABI is tied to the UE4SS build), redistribution not granted in the archive |
+| Detector in Lua → `state.json` → a player outside the game thread | Their `main.dll`: no source, a Debug build against another UE4SS tree (Conan runs UE4SS v3.0.1 Beta, SHA 83330635 — a C++ mod's ABI is tied to the UE4SS build) |
 | Folders per scene + fallback chain + `*_enabled.txt` switches + `track_gains.txt` | The polygons and the position polling (Conan's own music system already knows the area and the fight — hook it instead; HOUSE_RULES rule 7: events, not timers) |
 | Random track, crossfade, grace period, follow the game's volume sliders | Their German folder names with spaces (our rule: English letters, digits, underscores) |
 | Temp-file + rename write, `State/` outside `scripts/` | One README for all — the owner wants a README.md IN EACH folder |
