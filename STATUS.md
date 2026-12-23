@@ -3,9 +3,11 @@
 <!-- main043 -->
 ## 23 December 2026, 22:19 · seat main050b, session f1b4d406, coordinator of 0.5.0 · read this first
 
+🎯 **The next release is 0.4.5,** [plan 178](../OblivionRemastered/plans/178_komp045.md), its contents and steps. [OWNER] 23 December 2026 22:43 Minsk · «сделаем небольшую промежуточную версию 0.4.5, в неё возьмем то, что у нас уже готово или будет готово сегодня...завтра». The generator and the skills stay for 0.5.0.
+
 **In `0.5.0`:** the compass, the hour above it, the sound of the stones, the soul gems. **Two helpers work:** `nexus` films the leaves, `feature/foliage-motion`, and closes its chat after the report, its window is at 75 %. `mods31` gives verdicts on the 31 mods, point 3b, since 22:18. The seat `altars` is closed, its handover stands below.
 
-🔴 **[Bug 280](bugs/280_komp_cyrillic_font_crash.md), a Russian letter can crash the game,** in the released 0.4.4 too, found by the seat mods31 at 22:42, the signed read at 68E3BC5 checked by the coordinator in the exe. [Mod 5884](ideas/oblivion/nexus-5884.md) repairs it, only its library, for Full and Fixed. mods31 prepares `feature/font-crash`, its game turn comes after the runs below. **Asked Nikolai on 23 December, no answer yet:** a pack 0.4.5 of its own, my advice, or with 0.5.0.
+🔴 **[Bug 280](bugs/280_komp_cyrillic_font_crash.md), a Russian letter can crash the game,** in the released 0.4.4 too, found by the seat mods31 at 22:42, the signed read at 68E3BC5 checked by the coordinator in the exe. [Mod 5884](ideas/oblivion/nexus-5884.md) repairs it, only its library, for Full and Fixed. mods31 prepares `feature/font-crash`, its game turn comes after the runs below. It is the first row of 0.4.5.
 
 **Runs that start by themselves from this chat,** after nexus, whose lock ends at 23:01: `t1`, staves and altars, output `.work/staves/t1.out`, then the amulet `m1` and `m2`, output `.work/amulet/m1.txt`, `m2.txt`. When this chat is gone and the files are missing, start them by the commands in 1 and 4.
 
@@ -17,7 +19,7 @@
 4. **The amulet,** point 3a: `python -B -X utf8 testcases/tools/komp_hidden.py .work/amulet/m1.txt python -B -X utf8 testcases/tools/komp-amulet/run.py go m1 without`, then `m2 with`, 6 minutes each. [Cases](testcases/TC_komp_amulet.md).
 5. The films of the leaves to Nikolai, the merge after his word · the audit of the skills for the seat that nexus leaves, `node tools/open_chat.mjs .work/team050/skills.txt "Помощник: проверка 21 навыка"` · the breath, point 1b, the effects to look at come with the run `m2` · the generator: its branch has taken 0.5.0, 09814d2, and `researches/132_birth_paths.md` there names the one call where unused records can go before a save.
 
-**Waiting for Nikolai:** horses in the generator, the advice is to leave them out · size and colour of the clock · the version of the skill epic.
+**Waiting for Nikolai:** horses in the generator, the advice is to leave them out · size and colour of the clock, it goes into 0.4.5. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
 
