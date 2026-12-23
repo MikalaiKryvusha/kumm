@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0773 · 2026-12-23 · ❌→✅ · #oblivion #release #branches #tests #review
+class: code-copied-without-its-tests
+mechanized: none-cheap: which tests belong to a copied module is a judgement. The check is one command, run every `test_*` of the release branch, not of the feature branch
+**Context:** the independent review of pack 0.4.3. A module was split in its feature branch, the release branch took the new sources by copying files.
+**Tried / did:** ran the module's tests inside the release branch.
+**Result:** ❌ three of three failed, they still belonged to the build before the split, and the new module had no test there at all. The composer's own tests were green, because they compare bytes and never ask what the module does. ✅ the feature branch's tests pass on the same sources.
+**Lesson:** when files are copied between branches in place of a merge, the tests are part of the files. After every copy run the tests of the TARGET branch, green tests in the source branch say nothing about it.
+**Repro:** [review, runs 3 and 4](testcases/reports/2026-12-23_komp043_review.md).
+**Trigger:** «take the files, do not merge that branch», a module that was split or renamed, a comment that names a test file.
+
 ### EXP-0772 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #stealth #verdict
 class: pass-without-the-condition
 mechanized: `testcases/tools/komp-combat/more.py`, the step `rat` says NOT REACHED while the observer never had the hero in view
