@@ -1,7 +1,7 @@
-"""The amulet of the hero in the game: run.py go <run name> without|with [KrinikAmulet.lua]. Cases of testcases/TC_komp_amulet.md. Start it through komp_hidden.py. [NOT-TESTED]
+"""The amulet of the hero in the game: run.py go <run name> without|with [effects]. Cases of testcases/TC_komp_amulet.md. Start it through komp_hidden.py. [NOT-TESTED]
 
 `without` is the control: only watch.lua, so the fault of the game itself is seen. `with` adds the module. One start of the game each, the same steps.
-main.lua of KrinikOblivionTweaks comes back byte for byte. Lock kumm-amulet. run.py stop <run name> finishes a run by hand.
+`effects` shows the effects of effects.py after the cases, in the same game. main.lua of KrinikOblivionTweaks comes back byte for byte. Lock kumm-amulet. run.py stop <run name> finishes a run by hand.
 """
 from pathlib import Path
 import re
@@ -11,7 +11,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 KUMM = HERE.parents[2]
-sys.path[:0] = [str(HERE.parent), str(HERE.parent / "komp-combat")]
+sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "komp-combat")]
 import komp_session as session  # noqa: E402
 
 WORK = KUMM / ".work/amulet"
@@ -119,7 +119,7 @@ def restore(keep):
         (SCRIPTS / name).unlink(missing_ok=True)
 
 
-def go(name, mode, module=MODULE):
+def go(name, mode, more=""):
     folder, keep = WORK / "runs" / name, WORK / "his"
     assert mode in ("with", "without") and not folder.exists()
     keep.mkdir(parents=True, exist_ok=True)
@@ -130,10 +130,14 @@ def go(name, mode, module=MODULE):
         try:
             shutil.copyfile(HERE / "watch.lua", SCRIPTS / "KrinikAmuletWatch.lua")
             if mode == "with":
-                shutil.copyfile(module, SCRIPTS / "KrinikAmulet.lua")
+                shutil.copyfile(MODULE, SCRIPTS / "KrinikAmulet.lua")
             main.write_bytes(main.read_bytes() + f'\nAMULET_FIX = {"true" if mode == "with" else "false"}\nrequire("KrinikAmuletWatch")\n'.encode())
             session.start(folder, WHO, SAVES)
-            Run(folder).cases()
+            run = Run(folder)
+            run.cases()
+            if more == "effects":
+                import effects
+                effects.show(run.g, session.say)
         finally:
             lines = [x for x in LOG.read_text("utf8", "replace").splitlines() if "[AmuletWatch]" in x or "amulet: " in x or "KrinikAmulet" in x]
             (WORK / f"{name}.log").write_text("\n".join(lines), "utf8")
@@ -144,7 +148,7 @@ def go(name, mode, module=MODULE):
 
 if __name__ == "__main__":
     if sys.argv[1] == "go":
-        go(sys.argv[2], sys.argv[3], *map(Path, sys.argv[4:5]))
+        go(*sys.argv[2:5])
     else:
         session.stop(WORK / "runs" / sys.argv[2])
         restore(WORK / "his")

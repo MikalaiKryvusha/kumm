@@ -15,3 +15,9 @@
 - **Quality.** 1831 lines of Lua hang on `BP_OblivionPlayerCharacter_C:ReceiveTick`, that is every frame. `FindAllOf("VPairedCharacter")` and `FindAllOf("VPairedCreature")` every 180 frames. That is against house rule 7, the price was not measured. The effects appear and vanish at once by a comment.
 
 **Way for our own.** `VWeatherAudioPlayer:SetRainIntensity` tells the rain, the weather actor the snow. Effects hang on the character and live by themselves, so nothing has to run in a frame.
+
+**Read further on 23 December, the seat main050b, not seen in the game.**
+
+- The game tells the snow too: `VWeatherAudioPlayer:SetSnowIntensity`, beside `SetRainIntensity` and `SetWindIntensity`. These three are the triggers, no table of regions and no look at the weather in a frame.
+- The foreign mod dresses up effects that are made for something else, a gas cloud and a dissolving armour. The game has better ones: `NS_Static_DrippingWater_01`, `NS_Static_BreathBottle_01`, `NS_se09breathactivate_vfx_Idle`. `testcases/tools/komp-amulet/effects.py` shows each on the hero in Bruma, the choice is for the eye.
+- Open: how often the three functions are called while the weather changes, whether an effect lets its rate be set, how a breath comes and goes without a timer in every person.
