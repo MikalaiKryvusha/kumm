@@ -1,0 +1,281 @@
+"""Staves at the altar in the running game, TC_komp_staves B1 to B9, and the open cases of both altars with them. [NOT-TESTED]
+
+  staves_run.py go <run> <folder with KrinikOblivionMagicAltars.dll> <folder with KrinikOblivionSmartSoulGems.dll> <folder with KrinikOblivionStaves.esp and .ini>
+                                          lock, first game, a cold start WITHOUT both modules, everything out, saves back. Start it behind komp_hidden.py
+  staves_run.py stop <run a or b>         by hand after a stop with the game open, then: staves_run.py back
+  staves_run.py back                      the plugin out, Plugins.txt as it was
+
+The first game repeats B3, B5, E10, E11 and E12 of altars.py, whose corrections had not run, then the staves. The second one proves two things at once: an
+enchantment that is there and casts after a cold start without our modules is kept by the game itself.
+The plugin of the blank staves has no names in the text table yet, so the altar shows their keys, LOC_FN_KrinikUnenchantedStaff01.
+"""
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import altars as A  # noqa: E402
+from komp_forms import Forms  # noqa: E402
+
+session, say = A.session, A.say
+A.WHO = "kumm-staves"
+DATA = A.GAME.parents[1] / "Content/Dev/ObvData/Data"
+ORDER, KEEP, NAME = DATA / "Plugins.txt", A.ROOT / ".work/staves/his", "KrinikOblivionStaves"
+OURS = {".esp": DATA / (NAME + ".esp"), ".ini": DATA / "SyncMap" / (NAME + ".ini")}
+STAFF = ("unenchantedstaff01",)
+HEAL = ("восстановление здоров", "восстановить здоров", "восстановл. здоров", "restore health")
+KNOWS = {"паралич": "paralyze", "очаров": "charm"}
+RANGE = 'local m=FindFirstOf("VEffectSettingsMenuViewModel") return tostring(m.bIsRangeVisible).."|"..m.RangeText:ToString()'
+HEALTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(8))"
+
+
+def loaded():
+    names = [x.strip() for x in ORDER.read_text("utf-8-sig").splitlines() if x.strip() and x[0] != "#"]
+    return names.index(NAME + ".esp")
+
+
+class Staves(A.Altars):
+    def __init__(self, run):
+        super().__init__(run)
+        self.blank = f"{loaded():02X}000800"
+
+    def dress(self, mind=100):
+        """In the second game the modules are out, there are no logs to look at."""
+        names, A.NAMES = A.NAMES, tuple(n for n in A.NAMES if (A.PLUGINS / (n + ".dll")).exists())
+        try:
+            super().dress(mind)
+        finally:
+            A.NAMES = names
+
+    def range(self):
+        shown, text = self.ask(RANGE).split("|", 1)
+        return shown == "true", text
+
+    def make(self, words, name, magnitude, clicks=0):
+        """A staff with one effect. clicks: how often the button of the range is pressed. Answers (the new form, what the page said)."""
+        for thing in (self.blank, A.GEMS[1600]):
+            self.console(f"player.additem {thing} 1")
+        self.purse(1000)
+        before = set(self.made(A.WEAPON))
+        self.lay(STAFF, 1600)
+        effect = self.choose(words)
+        seen = [self.range()]
+        for _ in range(clicks):
+            self.ask('FindFirstOf("VEffectSettingsMenuViewModel"):RegisterSendClickedRange() return "range"')
+            time.sleep(.6)
+            seen.append(self.range())
+        self.scroll(0, magnitude)
+        self.scroll(2, 1)
+        self.still("page_" + name.replace(" ", "_"), 1920)
+        self.okay()
+        table, rows = self.table(), self.screen("altar_" + name.replace(" ", "_"), "сек;sec;цел;target;удар;strike;кас;touch;себя;self")
+        self.finish(name)
+        self.leave()
+        new = sorted(set(self.made(A.WEAPON)) - before)
+        assert len(new) == 1, f"new weapons {new}, the page said {table}"
+        say("staff", name, new[0], effect, seen, table, rows[:5])
+        return new[0], seen, rows
+
+    def shoot(self, staff, distance):
+        """One cast of the staff at the target from this distance, what the target loses."""
+        self.console("player.equipitem " + staff)
+        time.sleep(1)
+        self.step(distance)
+        before = int(re.findall(r"health=(-?\d+)", self.look())[0])
+        self.first_person()
+        self.track("body", "Combat/IA_Game_Combat_Attack", 20, 30, 110)
+        time.sleep(4)
+        return before - int(re.findall(r"health=(-?\d+)", self.look())[0])
+
+    def drawn(self):
+        from komp_live import scene
+        self.say(scene.send("draw"))
+        time.sleep(2)
+
+    def near(self, got, want, seventy):
+        return abs(got / max(seventy, 1) - want / 70) < .2
+
+    # -- the cases of the first game --------------------------------------------------------------------------------------
+    def s1(self):
+        """B1, B2: fire on the target, as the page opens."""
+        staff, seen, rows = self.make(A.FIRES, "Komp fire staff", 50)
+        self.facts["staff"] = staff
+        first = seen[0]
+        words = any(re.search("цел|target|расст", r.lower()) for r in rows)
+        self.note("S-B1", first[0] and re.search("цел|target|расст", first[1].lower()) and words, "button and range", first, "rows", rows[:4])
+        self.place()
+        self.console("player.equipitem " + staff)
+        self.drawn()
+        seventy = max(self.damage(A.FIRE) for _ in range(2))
+        far = [self.shoot(staff, 600) for _ in range(2)]
+        self.still("staff_in_hand", 3840)
+        self.facts["seventy"] = seventy
+        self.note("S-B2", self.near(max(far), 50, seventy), "at 600 units", far, "beside", seventy, "for 70")
+
+    def s5(self):
+        """B5: touch and self."""
+        staff, seen, _ = self.make(A.FIRES, "Komp touch staff", 60, clicks=3)
+        ranges = [t for _, t in seen]
+        self.note("S-B5 button", len(set(ranges[:3])) >= 2, ranges)
+        turns = next((i for i, t in enumerate(ranges) if re.search("кас|touch", t.lower())), None)
+        assert turns is not None, f"no touch among {ranges}"
+        if turns != 3:
+            staff, seen, _ = self.make(A.FIRES, "Komp touch two", 60, clicks=turns)
+        self.place()
+        self.console("player.equipitem " + staff)
+        self.drawn()
+        close, far = max(self.shoot(staff, 90) for _ in range(2)), self.shoot(staff, 600)
+        self.note("S-B5 touch", self.near(close, 60, self.facts.get("seventy", 70)) and far == 0, "at 90 units", close, "at 600", far)
+
+    def s6(self):
+        """B5, B6: a staff that heals its owner, an effect the list for weapons does not have."""
+        staff, seen, _ = self.make(HEAL, "Komp healing staff", 80)
+        turns = 0
+        if not re.search("себ|self", seen[-1][1].lower()):
+            for turns in (1, 2):
+                staff, seen, _ = self.make(HEAL, "Komp healing two", 80, clicks=turns)
+                if re.search("себ|self", seen[-1][1].lower()):
+                    break
+        self.console("player.equipitem " + staff)
+        self.drawn()
+        self.console("player.modav health -1000")
+        time.sleep(1)
+        before = int(self.ask(HEALTH))
+        self.press("Combat/IA_Game_Combat_Attack", 8)
+        time.sleep(4)
+        after = int(self.ask(HEALTH))
+        self.note("S-B6", 70 <= after - before <= 90, "range", seen[-1], "health", before, "->", after)
+
+    def s8(self):
+        """B8, B9: a sword and a ring have no button of the range, the sword strikes."""
+        self.console(f"player.additem {A.GEMS[1600]} 1")
+        self.lay(A.SWORDS, 1600)
+        offered = {r["name"].lower() for r in self.items() if r["list"] == "EffectsList"}
+        self.choose(A.FIRES)
+        sword = self.range()
+        self.okay()
+        rows = self.screen("sword_altar", "удар;strike;цел;target")
+        self.leave()
+        self.console(f"player.additem {A.RING} 1")
+        self.lay(("кольц", "ring"), 1600)
+        self.choose(("характ", "атриб", "attrib"))
+        ring = self.range()
+        self.leave()
+        strikes = any(re.search("удар|strike", r.lower()) for r in rows)
+        self.note("S-B8", not sword[0] and strikes, "sword", sword, rows[:3])
+        self.note("S-B9", not ring[0], "ring", ring)
+        self.console(f"player.additem {self.blank} 1")
+        self.lay(STAFF, 1600)
+        more = sorted({r["name"].lower() for r in self.items() if r["list"] == "EffectsList"} - offered)
+        self.leave()
+        self.note("S-B6 list", any("парал" in m or "paral" in m for m in more), "a staff takes more than a sword:", more[:12])
+
+    def first(self):
+        self.dress()
+        for spell in self.lessons():
+            self.console("player.addspell " + spell)
+        for case, step in (("S-B1", self.s1), ("S-B5", self.s5), ("S-B6", self.s6), ("S-B8", self.s8), ("B3", self.b3), ("E10", self.e10), ("B5", self.b5),
+                           ("E12", self.e12), ("E11", self.e11)):
+            self.guard(case, step)
+        self.note("B6", self.facts["cases"].get("E10 at 100", [False])[0], "a gem of 800 at Intelligence 100, see E10")
+        from souls import Souls
+        Souls.save(self)
+        self.result_()
+
+    @staticmethod
+    def lessons():
+        """One spell of the game for Paralysis, Charm, Restore Health and Resist Fire, so that the hero knows the effects."""
+        import komp_soul_records as r
+        out = {}
+        for form, (_, row) in sorted(r.records(b"SPEL").items()):
+            codes = [v[:4] for t, v in row if t == b"EFID"]
+            if form >> 24 == 0 and len(codes) == 1 and codes[0] in (b"PARA", b"CHRM", b"REHE", b"RSFI") and r.text(row, b"EDID").startswith("Standard"):
+                out.setdefault(codes[0], f"{form:08X}")
+        say("lessons", out)
+        return out.values()
+
+    # -- the second game: a cold start without our modules ------------------------------------------------------------------
+    def second(self):
+        self.dress()
+        forms = Forms(self.pid)
+        mine = {f"{f:08x}" for f, _ in forms.holds(forms.form(0x14))}
+        staff, spell = self.facts.get("staff"), self.facts.get("spell")
+        self.place()
+        if staff in mine:
+            self.console("player.equipitem " + staff)
+            self.drawn()
+            seventy, far = max(self.damage(A.FIRE) for _ in range(2)), [self.shoot(staff, 600) for _ in range(2)]
+            self.still("staff_after_restart", 3840)
+            self.note("S-B3 S-B4", self.near(max(far), 50, seventy), "without the modules, at 600 units", far, "beside", seventy, "for 70")
+        else:
+            self.note("S-B3 S-B4", False, "the staff", staff, "is not among", len(mine), "things of the hero")
+        there = self.facts.get("sword") in mine
+        seventy, ours = self.cast(spell) if spell in self.made() else (70, 0)
+        self.note("B9", there and self.near(ours, 200, seventy), "the sword", there, "the spell", spell, "damage", ours, "beside", seventy, "for 70")
+        self.result_()
+
+
+def put(folder):
+    KEEP.mkdir(parents=True, exist_ok=True)
+    if any(p.exists() for p in OURS.values()):
+        raise SystemExit("the plugin of the staves is there already")
+    shutil.copyfile(ORDER, KEEP / ORDER.name)
+    for end, path in OURS.items():
+        shutil.copyfile(Path(folder) / (NAME + end), path)
+    text = ORDER.read_bytes()
+    line = b"\r\n" if b"\r\n" in text else b"\n"
+    ORDER.write_bytes(text.rstrip(b"\r\n") + line + NAME.encode() + b".esp" + line)
+    say("plugin in, number", f"{loaded():02X}")
+
+
+def back():
+    for path in OURS.values():
+        path.unlink(missing_ok=True)
+    if (KEEP / ORDER.name).exists():
+        shutil.copyfile(KEEP / ORDER.name, ORDER)
+    say("plugin out, Plugins.txt as it was", ORDER.read_bytes() == (KEEP / ORDER.name).read_bytes())
+
+
+def go(run, altars, gems, folder):
+    def step(*args):
+        subprocess.run([sys.executable, "-B", "-X", "utf8", str(Path(__file__).resolve()), *map(str, args)], check=True)
+
+    a, b = run + "a", run + "b"
+    with session.with_lock(A.WHO, "staves and altars, one start and one cold start", 34):
+        put(folder)
+        try:
+            step("start", a, altars, gems)
+            step("first", a)
+            step("stop", a)
+            step("bare", b, a)
+            step("second", b)
+            step("stop", b)
+        finally:
+            if session.running():
+                say("THE GAME IS STILL OPEN: staves_run.py stop, then back")
+            else:
+                back()
+    say("DONE")
+
+
+if __name__ == "__main__":
+    action, *rest = sys.argv[1:] or ["help"]
+    if action == "go":
+        go(*rest)
+    elif action == "start":
+        A.start(rest[0], rest[1], rest[2], A.STAND)
+    elif action == "bare":
+        session.start(A.RUNS / rest[0], A.WHO, A.RUNS / rest[1] / "after/SaveGames")
+    elif action == "stop":
+        A.stop(rest[0])
+    elif action == "back":
+        back()
+    elif action in ("first", "second"):
+        getattr(Staves(rest[0]), action)()
+    elif action == "case":
+        print(getattr(Staves(rest[0]), rest[1])(*rest[2:]))
+    else:
+        raise SystemExit(__doc__)

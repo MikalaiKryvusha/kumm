@@ -1,15 +1,19 @@
 # KUMM — Current Status
 
 <!-- main043 -->
-## 23 December 2026, 21:53 · seat main050, session 705e7e06, coordinator of 0.5.0 · read this first
+## 23 December 2026, 22:19 · seat main050b, session f1b4d406, coordinator of 0.5.0 · read this first
 
-**Now in `0.5.0`:** the compass, the hour above it, the sound of the stones, the soul gems. 15 tests of the composer pass. **Two helpers work:** `altars` runs both altars in the game until about 22:30, then closes its chat, `feature/magic-altars` and `feature/soul-wear` wait for the merge after its report. `nexus` makes the repair of the leaves, `feature/foliage-motion`, and takes the game after the altars for two films and the frame cost.
+**In `0.5.0`:** the compass, the hour above it, the sound of the stones, the soul gems. **Two helpers work:** `nexus` films the leaves, `feature/foliage-motion`, and closes its chat after the report, its window is at 75 %. `mods31` gives verdicts on the 31 mods, point 3b, since 22:18. The seat `altars` is closed, its handover stands below.
 
-**Next for the coordinator, in this order:** the reports of both and the merges by section 5 of the [constitution](TEAM_CONSTITUTION.md) · when `altars` is gone, a helper for the 31 mods, point 3b · the audit of the skills, point 3c, for the next free seat · the amulet, 3a · staves with the altars, breath last, point 1b · the generator: people and guards, the return after 72 hours, records of the dead, the price of a birth.
+**Next for the coordinator, in this order:**
 
-**The next chat was ordered by him.** [OWNER] 23 December 2026 21:53 Minsk · «можешь нового коардинактора поднять, когда твой чат закроешь».
+1. **One run for the altars and the staves together**, in place of the command `a6` of the seat altars: `python -B -X utf8 testcases/tools/komp_hidden.py .work/staves/t1.out python -B -X utf8 testcases/tools/komp-souls/staves_run.py go t1 .work/staves/dll .work/altars/dll_gems .work/staves/esp`, about 15 minutes, after nexus has released the game. It repeats B3, B5, E10, E11, E12 and tries [the staves](testcases/TC_komp_staves.md). The DLL in `.work/staves/dll` is KrinikOblivionMagicAltars 0.2.0, it holds everything of 0.1.0.
+2. After it the merges by section 5 of the [constitution](TEAM_CONSTITUTION.md): `feature/soul-wear`, `feature/magic-altars`, then `feature/staves`, which grew from magic-altars. One conflict is known: soul-wear gives every step of `build.py` a fourth argument `read`, the steps `stones`, `hud` and `altars` need it too.
+3. **Staves,** `feature/staves` 5ce6276, public 5629763, `researches/NEW_staves.md` there. [OWNER] 23 December 2026 22:08 Minsk · «незачарованные посохи должны стать частью случайного лута, который может быть найден в контейнерах, и в некоторых врагах-магах, шачанах». The altar and the plugin of the loot are written, never in the game. Open: the row in the composer, the 13 Russian names in the text table, cases C.
+4. **The amulet,** point 3a: `python -B -X utf8 testcases/tools/komp_hidden.py .work/amulet/m1.txt python -B -X utf8 testcases/tools/komp-amulet/run.py go m1 without`, then `m2 with`, 6 minutes each. [Cases](testcases/TC_komp_amulet.md).
+5. The films of the leaves to Nikolai, the merge after his word · the audit of the skills, point 3c, for the seat that nexus leaves · the breath, point 1b · the generator.
 
-**Waiting for Nikolai:** horses in the generator, my advice is to leave them out · size and colour of the clock · his word on the films of the leaves · the version of the skill epic.
+**Waiting for Nikolai:** horses in the generator, the advice is to leave them out · size and colour of the clock · the version of the skill epic.
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
 
