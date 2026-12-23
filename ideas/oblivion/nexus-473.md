@@ -7,6 +7,8 @@
 
 **Effect.** Owner brief: Убирает тег [NL] из названий предметов, добавленных или изменённых ESP-плагинами. Сверить запуск с журналом OBSE.
 
+**How it works** (23 December 2026, 1.512.105.0). Its log names the offset 0x7D7B56C and says «Tag patch applied», in the game file the text `[NL]` stands there. The code of the plugin was not read. [Game map, «The tag [NL]»](../../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md).
+
 **Compatibility.** Identify the candidate file and compare the changed records, loose paths and container chunks to the active build. Use the existing catalog evidence as the starting point.
 
 **Integration and remaining work.** Verify the exact version, dependencies and applicable localization. Record any overlap before installing.
