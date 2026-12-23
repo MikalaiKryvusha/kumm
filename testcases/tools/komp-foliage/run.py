@@ -1,6 +1,6 @@
 """The foliage archives of KrinikOblivionTweaks in the installed game. Branch feature/foliage-motion, step tools/pack050/foliage.py.
 
-  run.py put <folder>              the three files of an archive into ~mods of the closed game, remembers them
+  run.py put <folder>              every archive of the folder, three files each, into ~mods of the closed game, remembers them
   run.py out                       takes exactly them out again, ~mods is as before
   run.py start <run>               the game through Play at the lake Rumare of the clean test save, 32 s in the world
   run.py look <run> <label> <yaw>[/<pitch>] ...     one 4K still of the hero's own view for each direction
@@ -43,9 +43,10 @@ def listing():
 def put(folder):
     if session.running() or NOTE.exists():
         raise SystemExit("the game runs or an archive is in already: " + str(NOTE))
-    files = sorted(Path(folder).glob("KrinikOblivionTweaks_*"))
-    if {f.suffix for f in files} != {".pak", ".utoc", ".ucas"} or any((MODS / f.name).exists() for f in files):
-        raise SystemExit(f"not one whole archive or its name is taken: {files}")
+    files = sorted(f for f in Path(folder).iterdir() if f.is_file())
+    whole = {f.stem + end for f in files for end in (".pak", ".utoc", ".ucas")}
+    if not files or {f.name for f in files} != whole or any((MODS / f.name).exists() for f in files):
+        raise SystemExit(f"not whole archives or a name is taken: {files}")
     NOTE.parent.mkdir(parents=True, exist_ok=True)
     NOTE.write_text(json.dumps(dict(before=listing(), files={f.name: digest(f) for f in files}), indent=1), "utf8")
     for f in files:

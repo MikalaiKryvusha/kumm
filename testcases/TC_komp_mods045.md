@@ -30,6 +30,7 @@
 | M5213 | braziers of Fort Ash | wood burns in them | pass by eye, cost open |
 | M5891 | Wendelbek, 40 s further than 640 units from every trap, then beside one | health stays, then falls | not run |
 | M5886 | the world map with the quests of the save | a marker for every quest, name and a Russian goal under the pointer | partial: one quest |
+| M5886 cost and keys, c6 | two minutes in the world with several quests, read «cost:» in its log. Then `]` three times, `[` once, real keys, the game in front, then both keys in the open inventory | below 0.02 ms each and no peak above 1 ms, the search of the game itself apart. Every press tracks the next quest that has a marker, the log names how many were asked and the time. In the inventory nothing | not run |
 | M4994 | Protect, then Defend before it ends | the icon stays | pass |
 | M5759, M4978, M5767, M5884 | their logs | the lines below | 5759 fail, repaired, the others pass |
 

@@ -17,6 +17,7 @@ the game running, the rest of the hold with a held one. The counter of the game 
 import ctypes as ct
 import ctypes.wintypes as wt
 import json
+import os
 from pathlib import Path
 import subprocess as sp
 import sys
@@ -184,11 +185,16 @@ def day(name, hour="13"):
 
 
 def cost(name, label, view):
-    """Frame time without the game in front: nothing is in front on a hidden desktop. PresentMon knows no time of the video card there, it stays 0, so
-    the load of the card is asked from nvidia-smi: near 100 % the card decides about the frame. Compare only runs of this kind."""
+    """Frame time at a still camera. On a hidden desktop nothing is in front and PresentMon knows no time of the video card there, it stays 0, so the load of
+    the card is asked from nvidia-smi: near 100 % the card decides about the frame. On the screen the game has to be in front the whole time, and the
+    waiting for the monitor is off, else the card rests and its clock falls. Compare only runs of one kind."""
     import csv
     import statistics
     g = game(name)
+    shown = not os.environ.get("KOMP_HIDDEN")
+    if shown:
+        g.focus()
+        print(scene.send("kcscmd", "r.VSync 0"), scene.send("kcscmd", "t.MaxFPS 0"))
     camera(g, view)
     time.sleep(30)          # house rule 7
     rows = []
@@ -202,8 +208,9 @@ def cost(name, label, view):
         card = [[float(v) for v in line.split(",")] for line in load.communicate()[0].splitlines() if line.count(",") == 2]
         data = list(csv.DictReader(target.open(encoding="utf-8-sig")))[1:]
         rows.append({key: round(statistics.median(float(r[key]) for r in data if r.get(key, "NA") != "NA"), 3) for key in ("MsBetweenPresents", "MsCPUBusy", "MsGPUBusy")}
-                    | dict(frames=len(data), card_percent_watt_mhz=[round(statistics.median(c), 1) for c in zip(*card)]))
+                    | dict(frames=len(data), sync=sorted({r["SyncInterval"] for r in data}), card_percent_watt_mhz=[round(statistics.median(c), 1) for c in zip(*card)]))
         print(label, k, rows[-1], flush=True)
+        assert not shown or g.focused(), "something else came in front, the sample is worth nothing"
     (g.run / (label + "_cost.json")).write_text(json.dumps(rows, indent=1))
 
 

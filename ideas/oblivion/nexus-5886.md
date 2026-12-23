@@ -11,7 +11,9 @@
 
 ## Its cost, measured on candidate c4, 24 December 2026
 
-With the names of the quests beside the compass: 0.180 ms in every frame, 11.4 ms the longest in a minute, the search of the game itself 0.002 ms, a fight and a journal of 28 entries, run r2. All mods together have 1 ms in the worst frame, house rule 7. So `QuestNames=0` in our ini since c5, the map keeps its markers, names and clicks, the world map is counted once at 17 ms when it opens. To be read again on c5.
+With the names of the quests beside the compass: 0.180 ms in every frame, 11.4 ms the longest in a minute, the search of the game itself 0.002 ms, a fight and a journal of 28 entries, run r2. All mods together have 1 ms in the worst frame, house rule 7. So `QuestNames=0` stood in our ini in c5, the map keeps its markers, names and clicks, the world map is counted once at 17 ms when it opens.
+
+**Corrected on 24 December, 02:13, by the review of the batch:** the name was not the cost. `RefreshHudQuests` ran for the keys `]` and `[` ten times a second, through the whole journal, and asked the game for the places of one quest each time. Since c6 the next quest is looked for when the key is pressed, from the tracked one on until one has a place, and nothing is gathered when nobody reads it. The name is back, `QuestNames=1`, the settings are the defaults of the source. [NOT-TESTED in the game, case M5886 cost and keys]
 
 ## What the player gets
 
