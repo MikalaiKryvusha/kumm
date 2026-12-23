@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 10:29 +03:00
 > **Parent:** [Epic 175, pack 0.4.3](../../OblivionRemastered/plans/175_EPIC_komp043.md) · [interview 060, Q2](../interviews/interview_060_komp_water_and_043.md) · [launcher backlog](launcher050_backlog.md)
-> **Status:** In work. Branch `release/launcher-0.5.2` of the public repository, folder `.work/launcher052`, grown from public `main` 1380c09.
+> **Status:** Finished on 23 December 2026, 11:36, all cases pass on the final build, publication waits for his word. Branch `release/launcher-0.5.2` of the public repository, folder `.work/launcher052`, grown from public `main` 1380c09.
 > **Outbound:** [release checklist](../researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) · [Defender procedure](../researches/oblivion/KOMP_RELEASE_VERIFICATION.md)
 
 [OWNER] 23 December 2026 10:24 Minsk · «А что нужно в лаунчере доработать? Давай сделаем доработку.»
@@ -40,21 +40,21 @@ Achieve: a player with about 13 GB free can update to 0.4.3 with the Russian voi
 
 ## Cases
 
-- [ ] L1 Install with large files: every large file has two names, the small ones one. All hashes equal the catalogue.
-- [ ] L2 The space asked for equals the sum of the copied files, and the free space of the drive falls by no more than that.
-- [ ] L3 The same with links switched off (`KRINIK_LAUNCHER_NO_HARDLINKS=1`): copies, the full number.
-- [ ] L4 Stop after the first replaced large file: rolled back, every file as before, a second try succeeds.
-- [ ] L5 One byte of an installed large file is changed in place: the check reports it, the pack folder is not trusted, the repair leaves the right bytes in both places.
-- [ ] L6 A read-only file in the pack folder.
-- [ ] L7 Removal returns the game to its first state by hash.
-- [ ] L8 The pack folder is gone, then an update: it is rebuilt without a second copy of the large files.
-- [ ] L9 The label of the voices: Full 0.4.3, Full 0.4.2, Fixed 0.4.3, both languages of the window, by picture.
-- [ ] L10 The real way: 0.4.2 with the voices installed by 0.5.1, updated by 0.5.2 to the staged 0.4.3 with the voices, space measured.
-- [ ] L12 A pack file is open in another program: update, a short wait, recovery after a power cut.
-- [ ] L13 The receipt is lost, the installed files are there: install and remove.
-- [ ] L14 The process is killed after every change and between the two renames of one file: recovered each time.
-- [ ] L11 The published launchers 0.5.0 and 0.5.1 read a pack with `voiceAuthors`, `komp052_old_reader.ps1`: pass on 23 December 11:14 with the staged 0.4.3, 8 variants, 730 files.
-- [ ] Neighbours: `komp262.py`, `komp159_recovery.py`, `komp160_interruption.py`, `komp040_selfupdate.py`, `komp040_transfer.py`.
+- [x] L1 Install with large files: every large file has two names, the small ones one. All hashes equal the catalogue.
+- [x] L2 The space asked for equals the sum of the copied files, and the free space of the drive falls by no more than that.
+- [x] L3 The same with links switched off (`KRINIK_LAUNCHER_NO_HARDLINKS=1`): copies, the full number.
+- [x] L4 Stop after the first replaced large file: rolled back, every file as before, a second try succeeds.
+- [x] L5 One byte of an installed large file is changed in place: the check reports it, the pack folder is not trusted, the repair leaves the right bytes in both places.
+- [x] L6 A read-only file in the pack folder.
+- [x] L7 Removal returns the game to its first state by hash.
+- [x] L8 The pack folder is gone, then an update: it is rebuilt without a second copy of the large files.
+- [x] L9 The label of the voices: Full 0.4.3, Full 0.4.2, Fixed 0.4.3, both languages of the window, by picture.
+- [x] L10 The real way: 0.4.2 with the voices installed by 0.5.1, updated by 0.5.2 to the staged 0.4.3 with the voices, space measured.
+- [x] L12 A pack file is open in another program: update, a short wait, recovery after a power cut.
+- [x] L13 The receipt is lost, the installed files are there: install and remove.
+- [x] L14 The process is killed after every change and between the two renames of one file: recovered each time.
+- [x] L11 The published launchers 0.5.0 and 0.5.1 read a pack with `voiceAuthors`, `komp052_old_reader.ps1`: pass on 23 December 11:14 with the staged 0.4.3, 8 variants, 730 files.
+- [x] Neighbours: `komp262.py`, `komp159_recovery.py`, `komp160_interruption.py`, `komp040_selfupdate.py`, `komp040_transfer.py`.
 
 ## Release
 
