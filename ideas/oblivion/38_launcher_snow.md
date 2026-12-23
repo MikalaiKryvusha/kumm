@@ -18,3 +18,23 @@ Acceptance:
 - [ ] No flake lies over text or a button. A press and a hover stay inside 16 ms with the snow on.
 - [ ] Windows without animations («Show animations in Windows» off) show a still picture.
 - [ ] He has picked the density on a living window.
+
+## How others draw it
+
+[OWNER] 23 December 2026 17:06 Minsk · «Чтобы случайно ветер снежинки колыхал, чтобы случайно вариатировались и потоки ветра, и интенсивность снега» · «Погугли, как такое делают? Чтобы не навязчиво, но красиво»
+
+Web search of 23 December 2026, 17:07, result summaries read, not the pages in full.
+
+| What makes it beautiful | Source |
+|---|---|
+| Three depths, back, middle, front: a small flake is slow, dim and soft, a large one faster and clearer. That alone gives depth | [React Cinematic Snow](https://gh.r-mj.com/lo-cafe/react-cinematic-snow), [Kirupa, falling snow](https://www.kirupa.com/html5/the_falling_snow_effect.htm) |
+| The wind is smooth noise by place and time, centred around zero, so neighbours drift together and the direction turns by itself | [Observable notebook](https://observablehq.com/d/0a9bb05d8db73730), [Bekk, snow with Perlin noise](https://bekk-christmas.vercel.app/post/2020/16/let-it-snow-with-perlin-noise-in-p5.js) |
+| What makes it quiet | Source |
+| Few flakes, and the number is found on the living window. No source gives a number for opacity | [OpenReplay](https://blog.openreplay.com/add-snowfall-effect-website/) |
+| No reaction to the mouse, it stops while nobody sees the window | the same |
+| Somebody who has switched animations off sees a still picture | [web.dev](https://web.dev/articles/prefers-reduced-motion) |
+| What makes it cheap | Source |
+| A flake is drawn once into a small bitmap and copied from there, GDI+ is slow with lines | [CodeProject 20726](https://www.codeproject.com/Articles/20726/list_articles.asp) |
+| The step counts real time, not frames, or the speed follows the load of the computer | [CodeProject, WPF snowfall](https://www.codeproject.com/Tips/854117/Snowfall-in-WPF-Application) |
+
+[AI] The recipe for our window: three depths of soft round sprites, not drawn stars. One slow noise for the density, one for the wind of the whole window, one with a place in it for the gusts, a small sway of its own for each flake. The picture stays the main thing: the start values are 40 to 90 flakes, opacity 25 to 70 %, a fall of 8 to 20 s through the window, all three to be judged by his eye. [/AI]
