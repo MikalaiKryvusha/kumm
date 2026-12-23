@@ -95,12 +95,21 @@ VARIANTS |= {
     "far1300": {**BASE, RADIUS: 130000},                                  # as far as the true land is loaded
     "far1300i": {**BASE, RADIUS: 130000, CLUSTER: 60000},                 # trees and rocks farther as well
     # Work of the card moved beside the picture instead of before it. Only the times can tell whether that saves anything here.
+    # 23 December 03:57 at the lake: 0.3 ms less, the picture is the same.
     "cheap": {**BASE, RADIUS: 130000, "r.RayTracing.AsyncBuild": 1, R + "AsyncCompute": 1},
+    # In motion `cheap` stutters, frames up to 0.76 s in the flight of 23 December 04:04. By default the card builds everything new
+    # in the same frame, and a piece of land again with every step of the hero. One limit against each.
+    "land": {**BASE, RADIUS: 130000, "r.RayTracing.AsyncBuild": 1, R + "AsyncCompute": 1, G + "Landscape.FractionalLODUpdateThreshold": .5},
+    "budget": {**BASE, RADIUS: 130000, "r.RayTracing.AsyncBuild": 1, R + "AsyncCompute": 1, G + "Landscape.FractionalLODUpdateThreshold": .5,
+               G + "MaxBuiltPrimitivesPerFrame": 200000},
+    # The light of the sky at the hit as well: trees in the water are darker than on the shore without it.
+    "bright": {**BASE, RADIUS: 130000, "r.RayTracing.AsyncBuild": 1, R + "AsyncCompute": 1, L + "HardwareRayTracing.LightingMode": 3},
 }
 NAMES += [L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.AsyncCompute", "r.RayTracing.AsyncBuild", "r.RayTracing.AllowInline",
           "r.RayTracing.AutoInstance", "r.RayTracing.DynamicGeometryLastRenderTimeUpdateDistance", "r.RayTracing.ExcludeTranslucent", "r.RayTracing.ExcludeSky",
           L + "HardwareRayTracing.SkipTwoSidedHitDistance", L + "HardwareRayTracing.SkipBackFaceHitDistance", "r.RayTracing.Nanite.CutError",
-          "r.RayTracing.Nanite.MaxBuiltPrimitivesPerFrame", "r.RayTracing.Nanite.StreamOut.MaxNumVertices", "r.RayTracing.Nanite.StreamOut.MaxNumIndices"]
+          "r.RayTracing.Nanite.MaxBuiltPrimitivesPerFrame", "r.RayTracing.Nanite.StreamOut.MaxNumVertices", "r.RayTracing.Nanite.StreamOut.MaxNumIndices",
+          G + "MaxBuiltPrimitivesPerFrame", G + "Landscape.FractionalLODUpdateThreshold"]
 ACTION = """actions.tempwater = function(arg)
  local pc=controller() pc:ExitVanityCamera() pc.PlayerCameraManager:StopVanityCameraTimer() pc.PlayerCameraManager:StopAllCameraShakes(true)
  local c,r=pc.PlayerCameraManager:GetCameraLocation(),pc.PlayerCameraManager:GetCameraRotation()
