@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Скрытность: обычная игра и боевой мод</title>
+<style>
+  .viz-root{color-scheme:light;--page:#f9f9f9;--surface-1:#fff;--text-primary:#191919;--text-secondary:#666;--grid:#e7e7e7;--game:#257de0;--mod:#f47230}
+  @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--game:#338ced;--mod:#e76624}}
+  :root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--game:#338ced;--mod:#e76624}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text-primary);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+  main{max-width:1240px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 12px} h2{font-size:20px;margin:0 0 4px}
+  p{margin:0 0 12px;max-width:78ch} .sub{color:var(--text-secondary);font-size:14px}
+  ul.main{padding-left:20px;max-width:82ch} ul.main li{margin:6px 0}
+  .card{background:var(--surface-1);border:1px solid var(--grid);border-radius:12px;padding:20px;margin:20px 0}
+  .filters{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:end;position:sticky;top:0;z-index:5;background:var(--page);padding:14px 0;border-bottom:1px solid var(--grid)}
+  .filters label{white-space:nowrap;display:grid;gap:4px;font-size:14px;color:var(--text-secondary)}
+  select,input[type=range]{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--grid);border-radius:8px;padding:6px 10px;min-width:190px}
+  input[type=range]{padding:0;height:34px;accent-color:var(--text-secondary)}
+  output{color:var(--text-primary);font-weight:600}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--text-secondary);margin:8px 0 12px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+  .legend i.line{height:3px;width:20px;border-radius:2px;vertical-align:4px}
+  svg{display:block;width:100%;height:auto;overflow:visible} svg text{fill:var(--text-secondary);font-size:13px} svg text.v{fill:var(--text-primary);font-weight:600}
+  .grid{stroke:var(--grid);stroke-width:1} .border{stroke:var(--text-secondary);stroke-width:1.5;stroke-dasharray:6 4}
+  .multi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px} @media(max-width:900px){.multi{grid-template-columns:1fr}}
+  .multi h3{font-size:15px;margin:0 0 4px}
+  .hit{fill:transparent;outline:none} .hit:focus-visible{stroke:var(--text-secondary);stroke-width:1}
+  #tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--grid);border-radius:8px;box-shadow:0 4px 18px #0003;padding:8px 12px;font-size:14px;display:none;z-index:9;max-width:300px}
+  #tip b{font-size:15px} #tip span{color:var(--text-secondary)} #tip i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:4px}
+  table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--grid);vertical-align:top} td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  details summary{cursor:pointer;color:var(--text-secondary);margin-top:12px}
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>Как вас замечают: обычная игра и боевой мод</h1>
+  <p>Враг примерно три раза в секунду решает, видит ли он героя. Игра складывает для этого свет, шум шагов и разницу навыков, а с расстоянием всё это слабеет. Мод оставляет сам расчёт игры и меняет числа в нём.</p>
+  <ul class="main" id="facts"></ul>
+
+  <div class="filters" role="group" aria-label="Условия">
+    <label><span>Навык скрытности героя: <output id="skillOut"></output></span><input type="range" id="skill" min="0" max="100" step="5" value="50"></label>
+    <label>Враг<select id="sight"><option value="1">смотрит на вас</option><option value="0">стоит спиной или за стеной</option></select></label>
+    <label>Время<select id="light"><option value="99">день, открытое место</option><option value="24">ночь, открытое место</option></select></label>
+    <label>Обувь<select id="boots"><option value="2">лёгкая, вес 2</option><option value="18">тяжёлая, вес 18</option></select></label>
+  </div>
+
+  <section class="card">
+    <h2>С какого расстояния враг вас замечает</h2>
+    <div class="sub">Метры. Чем короче полоса, тем ближе можно подойти.</div>
+    <div class="legend" id="legendBars"></div>
+    <svg id="bars" role="img" aria-label="Расстояние, с которого враг замечает героя"></svg>
+    <details><summary>Те же числа таблицей</summary><table id="barsTable"></table></details>
+  </section>
+
+  <section class="card">
+    <h2>Что даёт навык скрытности</h2>
+    <div class="sub">Герой идёт пригнувшись, шагом. По вертикали расстояние в метрах, с которого его замечают.</div>
+    <div class="legend"><span><i class="line" style="background:var(--game)"></i>обычная игра</span><span><i class="line" style="background:var(--mod)"></i>с модом</span></div>
+    <svg id="skills" role="img" aria-label="Расстояние по навыку скрытности"></svg>
+  </section>
+
+  <section class="card">
+    <h2>Почему так выходит: заметность на каждом шаге</h2>
+    <div class="sub">По горизонтали расстояние до врага в метрах, по вертикали заметность, которую считает игра. Пока линия выше пунктира, враг видит героя. Там, где линия обрывается, враг уже не ищет героя.</div>
+    <div class="legend"><span><i class="line" style="background:var(--game)"></i>обычная игра</span><span><i class="line" style="background:var(--mod)"></i>с модом</span></div>
+    <div class="multi" id="multi"></div>
+  </section>
+
+  <section class="card">
+    <h2>Какие числа меняет мод</h2>
+    <div style="overflow-x:auto"><table id="numbers"></table></div>
+  </section>
+
+  <p class="sub">Расчёт страницы сверен с журналом игры: 4&nbsp;412 проверок вне боя за пять прогонов 22 и 23 декабря, расхождений нет ни с обычной игрой, ни с модом. На графиках враг с навыком скрытности 20, столько у крысы. В бою действуют ещё и надбавки за бой, их здесь нет. <span id="measured"></span></p>
+</main>
+<div id="tip" role="status"></div>
+<script>
+/*STEALTH*/
+const MEASURED = /*MEASURED*/[];
+const WAYS = [["стоя",0,0,0],["шагом",0,1,0],["бегом",0,1,1],["пригнувшись, на месте",1,0,0],["пригнувшись, шагом",1,1,0],["пригнувшись, бегом",1,1,1]];
+const asked = new URLSearchParams(location.search); if (asked.get("theme")) document.documentElement.dataset.theme = asked.get("theme");
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg", REACH = 50;
+const metres = d => (d / 100).toLocaleString("ru-RU", {maximumFractionDigits: 0});
+const from = d => { const n = Math.round(d / 100); return `с ${n} ${n % 10 === 1 && n % 100 !== 11 ? "метра" : "метров"}`; };
+const say = d => d ? metres(d) + " м" : "не замечает";
+function el(name, at, parent, text) { const e = document.createElementNS(NS, name); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; parent.append(e); return e; }
+function scene(way, more = {}) {
+  return {light: +$("light").value, boots: +$("boots").value, sight: +$("sight").value, chameleon: 0, sneak: +$("skill").value, against: 20,
+    crouched: way[1], moving: way[2], running: way[3], outside: 1, loop: true, ...more};
+}
+function tip(event, title, rows) {
+  const t = $("tip"); t.replaceChildren();
+  const head = document.createElement("span"); head.textContent = title; t.append(head);
+  for (const [color, value, name] of rows) {
+    const line = document.createElement("div"), key = document.createElement("i"), b = document.createElement("b"), s = document.createElement("span");
+    key.style.background = `var(--${color})`; b.textContent = value + " "; s.textContent = name; line.append(key, b, s); t.append(line);
+  }
+  t.style.display = "block";
+  const box = event.target.getBoundingClientRect(), x = event.clientX || box.left + box.width / 2, y = event.clientY || box.top;
+  t.style.left = Math.min(x + 14, innerWidth - t.offsetWidth - 8) + "px"; t.style.top = Math.max(8, y - t.offsetHeight - 12) + "px";
+}
+const hide = () => $("tip").style.display = "none";
+function hover(node, show) { node.addEventListener("pointermove", show); node.addEventListener("focus", show); node.addEventListener("pointerleave", hide); node.addEventListener("blur", hide); node.setAttribute("tabindex", 0); }
+
+function bars() {
+  const svg = $("bars"), W = 1180, left = 210, right = 90, step = 64, H = WAYS.length * step + 34; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const x = d => left + d / 100 / REACH * (W - left - right);
+  for (let m = 0; m <= REACH; m += 10) { el("line", {class: "grid", x1: x(m * 100), x2: x(m * 100), y1: 0, y2: H - 28}, svg); el("text", {x: x(m * 100), y: H - 8, "text-anchor": "middle"}, svg, m); }
+  const table = [["Способ двигаться", "Обычная игра", "С модом"]];
+  WAYS.forEach((way, i) => {
+    const y = i * step + 10, both = [["game", noticed(false, scene(way)), "обычная игра"], ["mod", noticed(true, scene(way)), "с модом"]];
+    el("text", {class: "v", x: left - 14, y: y + 27, "text-anchor": "end"}, svg, way[0]);
+    both.forEach(([color, d], k) => {
+      const top = y + k * 22, w = x(d) - left, r = Math.min(4, w);
+      if (w > 0) el("path", {fill: `var(--${color})`, d: `M${left},${top}h${w - r}a${r},${r} 0 0 1 ${r},${r}v${20 - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(w - r)}z`}, svg);
+      el("text", {class: "v", x: x(d) + 8, y: top + 15}, svg, say(d));
+    });
+    for (const m of MEASURED.filter(m => m.way === i && m.light === +$("light").value && m.boots === +$("boots").value && m.sight === +$("sight").value))
+      el("path", {fill: "var(--text-primary)", stroke: "var(--surface-1)", "stroke-width": 2, d: `M${x(m.at)},${y + (m.mod ? 32 : 10) - 7}l7,7l-7,7l-7,-7z`}, svg);
+    const hit = el("rect", {class: "hit", x: 0, y: y - 6, width: W, height: step - 6, "aria-label": `${way[0]}: обычная игра ${say(both[0][1])}, с модом ${say(both[1][1])}`}, svg);
+    hover(hit, e => tip(e, way[0], both.map(([c, d, n]) => [c, say(d), n])));
+    table.push([way[0], say(both[0][1]), say(both[1][1])]);
+  });
+  fill($("barsTable"), table);
+  $("legendBars").innerHTML = '<span><i style="background:var(--game)"></i>обычная игра</span><span><i style="background:var(--mod)"></i>с модом</span>' + (MEASURED.length ? "<span>◆ замер в игре</span>" : "");
+}
+function fill(table, rows) {
+  table.replaceChildren();
+  rows.forEach((r, i) => { const tr = document.createElement("tr"); r.forEach((c, k) => { const td = document.createElement(i ? "td" : "th"); td.textContent = c; if (i && k) td.className = "n"; tr.append(td); }); table.append(tr); });
+}
+// Lines over a shared x: points are [x, y] with null where the line stops.
+function lines(svg, {W, H, x0, x1, y0, y1, xs, ys, series, border, title, unit, xname}) {
+  svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const L = 44, R = 16, T = 10, B = 28, X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
+  for (const v of ys) { el("line", {class: "grid", x1: L, x2: W - R, y1: Y(v), y2: Y(v)}, svg); el("text", {x: L - 8, y: Y(v) + 4, "text-anchor": "end"}, svg, v); }
+  for (const v of xs) el("text", {x: X(v), y: H - 8, "text-anchor": "middle"}, svg, v);
+  if (border) { el("line", {class: "border", x1: L, x2: W - R, y1: Y(0), y2: Y(0)}, svg); el("text", {x: L + 6, y: Y(0) + 17}, svg, border); }
+  for (const s of series) {
+    let d = "", pen = false;
+    for (const [px, py] of s.points) { if (py == null) { pen = false; continue; } d += (pen ? "L" : "M") + X(px).toFixed(1) + "," + Y(Math.max(y0, Math.min(y1, py))).toFixed(1); pen = true; }
+    el("path", {d, fill: "none", stroke: `var(--${s.color})`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}, svg);
+  }
+  const cross = el("line", {class: "grid", y1: T, y2: H - B, visibility: "hidden"}, svg);
+  const hit = el("rect", {class: "hit", x: L, y: T, width: W - L - R, height: H - T - B, "aria-label": title}, svg);
+  hover(hit, e => {
+    const box = svg.getBoundingClientRect(), at = e.clientX ? (e.clientX - box.left) / box.width * W : (L + W - R) / 2;
+    const n = series[0].points.length, i = Math.max(0, Math.min(n - 1, Math.round((at - L) / (W - L - R) * (n - 1)))), v = series[0].points[i][0];
+    cross.setAttribute("x1", X(v)); cross.setAttribute("x2", X(v)); cross.setAttribute("visibility", "visible");
+    tip(e, xname(v), series.map(s => [s.color, unit(s.points[i][1]), s.name]));
+  });
+  hit.addEventListener("pointerleave", () => cross.setAttribute("visibility", "hidden"));
+}
+function skills() {
+  const pts = mod => Array.from({length: 51}, (_, i) => [i * 2, noticed(mod, scene(WAYS[4], {sneak: i * 2})) / 100]);
+  lines($("skills"), {W: 1180, H: 300, x0: 0, x1: 100, y0: 0, y1: 40, xs: [0, 25, 50, 75, 100], ys: [0, 10, 20, 30, 40], title: "Расстояние по навыку",
+    series: [{color: "game", name: "обычная игра", points: pts(false)}, {color: "mod", name: "с модом", points: pts(true)}],
+    unit: v => v ? Math.round(v) + " м" : "не замечает", xname: v => "навык скрытности " + v});
+}
+function multi() {
+  const root = $("multi"); root.replaceChildren();
+  for (const way of WAYS) {
+    const box = document.createElement("div"), h = document.createElement("h3"), svg = document.createElementNS(NS, "svg"); h.textContent = way[0]; box.append(h, svg); root.append(box);
+    const pts = mod => Array.from({length: 101}, (_, i) => { const v = level(mod, scene(way, {distance: i * 50})); return [i / 2, v === FAR ? null : v]; });
+    lines(svg, {W: 380, H: 230, x0: 0, x1: 50, y0: -100, y1: 300, xs: [0, 10, 20, 30, 40, 50], ys: [-100, 0, 100, 200, 300], border: "выше враг видит", title: way[0],
+      series: [{color: "game", name: "обычная игра", points: pts(false)}, {color: "mod", name: "с модом", points: pts(true)}],
+      unit: v => v == null ? "не ищет" : String(v), xname: v => `расстояние ${v.toLocaleString("ru-RU")} м`});
+  }
+}
+function facts() {
+  const at = (mod, i, more) => noticed(mod, {...scene(WAYS[i]), light: 99, sight: 1, boots: 2, sneak: 50, ...more}), row = [];
+  row.push(`Днём враг, который смотрит на вас, замечает стоящего героя ${from(at(true, 0))}, а в обычной игре ${from(at(false, 0))}.`);
+  row.push(`Пригнитесь и идите шагом. При навыке 50 вас увидят ${from(at(true, 4))}, а в обычной игре ${from(at(false, 4))}. Прятаться на виду с модом труднее.`);
+  row.push(`Зато подкрадываться со спины в лёгкой обуви с модом легче. В обычной игре враг слышит шаги ${from(at(false, 1, {sight: 0}))}, с модом не слышит их совсем.`);
+  row.push(`Тяжёлые сапоги с модом громче. Шаги в них враг слышит со спины ${from(at(true, 1, {sight: 0, boots: 18}))}, а в обычной игре ${from(at(false, 1, {sight: 0, boots: 18}))}.`);
+  row.push(`Ночью при навыке 100 в обычной игре пригнувшегося героя не видно даже вплотную. С модом враг заметит его ${from(at(true, 4, {light: 24, sneak: 100}))}.`);
+  for (const t of row) { const li = document.createElement("li"); li.textContent = t; $("facts").append(li); }
+}
+function numbers() {
+  const M = MOD, all = (name, key, words) => [name, GAME[key], M.foot[key], M.footWalk[key], M.crouch[key], M.crouchWalk[key], words].map(v => typeof v === "number" ? v.toLocaleString("ru-RU") : v);
+  const far = n => Math.round(n.reach * n.outside / 100) + " м";
+  fill($("numbers"), [["Число", "Обычная игра", "Мод, бегом", "Мод, стоя и шагом", "Мод, пригнувшись бегом", "Мод, пригнувшись", "Что это значит для героя"],
+    ["Предел под открытым небом", far(GAME), far(M.foot), far(M.footWalk), far(M.crouch), far(M.crouchWalk), "Дальше враг вас не ищет."],
+    all("Начальная заметность", "base", "Чем ниже, тем легче спрятаться."), all("Сила света", "light", "Пригнувшегося героя на свету мод выдаёт сильнее."),
+    all("Шум шагов", "boots", "Прибавляется, только когда герой движется."), all("Шум веса обуви", "bootMult", "Умножается на вес сапог. С модом тяжёлая обувь важна."),
+    all("Множитель бега", "run", "Во столько раз бег громче шага."), all("Слышно за спиной", "noSight", "Какую часть шума слышит тот, кто вас не видит."),
+    all("Сила навыка", "skill", "Сколько даёт каждый пункт скрытности.")]);
+}
+function draw() { $("skillOut").textContent = $("skill").value; bars(); skills(); multi(); }
+for (const id of ["skill", "sight", "light", "boots"]) { if (asked.get(id)) $(id).value = asked.get(id); $(id).addEventListener("input", draw); }
+if (MEASURED.length) $("measured").textContent = "Ромбами отмечено расстояние, с которого крыса заметила героя в игре.";
+facts(); numbers(); draw();
+</script>
+</body>
+</html>

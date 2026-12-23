@@ -20,6 +20,8 @@
 | R8 | WHEN an arrow hits a head, it shall get into the inventory of the one it hit by the game's own rule, no more and no less often than from the body | arrows in the inventory after 20 hits, head to body, module on to module off |
 | R6 | The module shall stay inside the frame budget of all mods, 1 ms | sum and worst call per minute from its own log, frame time A-B-A |
 
+[OWNER] 23 December 2026 11:20 Minsk, on C9 and C18: «чтобы скрытность проверить, тебе придется поставить крысу на существенном расстоянии от героя, а герою - присесть» · 11:21 «было бы хорошо посмтроить мне графики визуализации того, как работает нативная скрытность, а как работает с модом. Я по графикам смогу понять, что меняется»
+
 [OWNER] 22 December 2026 22:32 Minsk, on R7 and R8: «ну и нужно, чтобы стрелы физически в голове застревали» · «и в инфентарь врага клались, как в нативной логике».
 
 ## 3. Coverage matrix
@@ -53,6 +55,7 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 | C7 | Area spell on one target that sees the hero and one that does not → only the second grows, one message | decision table | [NOT-TESTED] |
 | C8 | Staff grows. Enchanted sword, healing spell, reflected spell do not | partition | [NOT-TESTED] |
 | C9 | Standing, walking, running, sneaking or not, at one distance → the level follows the table of the plan | state | [NOT-TESTED] |
+| C18 | A rat far away, the hero crouches and comes nearer until it notices him. The same on foot, running, in heavy boots, by night → the distance of the notice in units for each way, crouched and light the nearest | use case | [NOT-TESTED] |
 | C10 | Heavy boots and bare feet, light and dark, behind a wall → the level moves the way the page of Better Sneak says | pair | [NOT-TESTED] |
 | C11 | Save, load, death, second load → C0 and C1 hold | state | [NOT-TESTED] |
 | C12 | English and Russian text of the hidden spell's message | localisation | [NOT-TESTED] |
