@@ -22,7 +22,7 @@
 3. **After the launcher is out:** public `main` has two commits more, `0.5.0` and `0.4.5` take it, `git merge main`.
 4. **The cost of the leaves with the game in front,** 12 minutes, he turns his film off when he is asked: `python -B -X utf8 testcases/tools/komp-foliage/series.py ab ab .work/team045/leaves`, not through `komp_hidden.py`.
 5. 🎯 **New names of the 13 blank staves,** he called «Деревянный посох с синими полосами» a bad name at 00:05, the table with two names each stands in the [card](ideas/oblivion/nexus-5842.md#new-names-of-the-blank-staves-asked-for-on-24-december-2026), his choice is awaited. A page with a still of each staff makes it easy for him. His choice goes into the step before the candidate is run for its names.
-   **Pictures for the quality of things in the lists,** [idea 37](ideas/oblivion/37_item_level_and_quality.md), his question of 00:04.
+   **The quality of things in the lists,** [six mockups](ideas/oblivion/mockups/quality_in_lists.html) opened for him at 00:09, [idea 37](ideas/oblivion/37_item_level_and_quality.md), his choice is awaited.
 6. Steps 4 to 7 of [plan 178](../OblivionRemastered/plans/178_komp045.md): `0.5.0` takes `0.4.5`, the strict review, notes, guide, README, his look, his word.
 7. Then the audit of the skills, `.work/team050/skills.txt`, its text names an old coordinator. [Bug 282](bugs/282_komp_greener_grass_header.md), Greener Grass, wants two stills to compare.
 

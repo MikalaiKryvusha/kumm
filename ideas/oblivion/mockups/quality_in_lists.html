@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Качество предметов в списках · варианты</title>
+<style>
+ body{margin:0;background:#17150f;color:#e9dfc8;font:18px/1.5 Georgia,serif}
+ main{max-width:1760px;margin:0 auto;padding:24px}
+ h1{font-size:32px;margin:0 0 6px} h2{font-size:23px;margin:0 0 4px} p{margin:0 0 12px;max-width:1100px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(817px,1fr));gap:34px 40px;margin-top:22px}
+ .panel{position:relative;width:817px;height:486px;background:url(quality_list.webp);border-radius:4px;overflow:hidden}
+ .panel span{position:absolute;transform:translateY(-50%);white-space:nowrap;line-height:1}
+ .mark{font:600 25px/1 Constantia,"Palatino Linotype",Georgia,serif}
+ .good{color:#8a5a08}.bad{color:#8c1d14}
+ .advice{color:#e0b45c}
+ .soft{color:#b9ad92;font-size:16px}
+</style>
+<main>
+<h1>Как показать качество в списках</h1>
+<p>Под метками настоящий снимок списка из игры. Все варианты показывают одни и те же вещи: кираса +3, перчатки −1, сапоги обычные, шлем +1, щит −2, меч +5, кинжал обычный, кольцо +2, поножи −4. У обычной вещи метки нет.</p>
+<p class="soft">Статус всех меток: механики качества в игре ещё нет, это предложения. Шрифт меток приблизительный, в игре будет родной.</p>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+const items=[[339,3],[367,-1],[338,0],[331,1],[320,-2],[345,5],[289,0],[256,2],[272,-4]];
+const roman=["","I","II","III","IV","V"], minus="\u2212";
+const ramp={1:"#3f7a2c",2:"#2a5fa8",3:"#6d35a0",4:"#b3541a",5:"#a88400","-1":"#6f6656","-2":"#7a5a44","-3":"#84422f","-4":"#8c2a1c","-5":"#7d0f0f"};
+const y=i=>26+54*i, tone=q=>q>0?"good":"bad", sign=q=>q<0?minus:"";
+const put=(x,i,html,cls="",css="")=>`<span class="${cls}" style="left:${x}px;top:${y(i)}px;${css}">${html}</span>`;
+const diamond=(fill,line)=>`<svg width="17" height="21" viewBox="0 0 17 21"><path d="M8.5 1 15.5 10.5 8.5 20 1.5 10.5Z" fill="${fill}" stroke="${line}" stroke-width="1.8"/></svg>`;
+const variants=[
+ ["1. Римская цифра после имени","Мой совет. Цифра стоит в самом имени, поэтому появится и в сундуке, и в торговле, и у алтаря.",(x,q,i)=>put(x+12,i,sign(q)+roman[Math.abs(q)],"mark "+tone(q))],
+ ["2. Цифра в скобках цветом качества","Как в Свароге. У каждой ступени свой цвет.",(x,q,i)=>put(x+12,i,`(${sign(q)}${Math.abs(q)})`,"mark",`color:${ramp[q]}`)],
+ ["3. Ромбы рядом с числом","Золотые для хорошего качества, пустые красные для плохого. Такие ромбы уже есть в узорах меню.",(x,q,i)=>put(676-Math.abs(q)*19,i,Array(Math.abs(q)).fill(q>0?diamond("#c08a1e","#6b4a0c"):diamond("none","#8c1d14")).join("&#8202;"))],
+ ["4. Рамка вокруг значка","Чем лучше вещь, тем ярче рамка. Соседние ступени легко спутать.",(x,q,i)=>put(33,i,"","",`width:50px;height:46px;box-sizing:border-box;border:${1+Math.ceil(Math.abs(q)/2)}px solid ${ramp[q]};border-radius:6px;box-shadow:0 0 ${3*Math.abs(q)}px ${ramp[q]}`)],
+ ["5. Цвет самого имени","Ничего не добавляет в строку, но на пергаменте близкие цвета читаются с трудом.",(x,q,i)=>put(97,i,"","",`width:${x-94}px;height:40px;background:${ramp[q]};mix-blend-mode:lighten`)],
+ ["6. Римская цифра в кружке у значка","Имя не меняется, а цифра стоит на картинке, как печать.",(x,q,i)=>put(62,i,sign(q)+roman[Math.abs(q)],"",`margin-top:14px;min-width:15px;text-align:center;padding:3px 5px;border-radius:12px;font:700 14px/1 Georgia,serif;color:#f4e6c4;background:${q>0?"#7b5410":"#7d1f16"};border:1px solid #2c2013`)],
+];
+document.getElementById("grid").innerHTML=variants.map(([name,why,draw])=>`<section><h2${name[0]=="1"?' class="advice"':""}>${name}</h2><p class="soft">${why}</p><div class="panel">${items.map(([x,q],i)=>q?draw(x,q,i):"").join("")}</div></section>`).join("");
+</script>
+</html>
