@@ -1,4 +1,4 @@
-"""Bug 280 in the running game: KrinikOblivionRussianNames build 5 in Russian and in English. [NOT-TESTED]
+"""Bug 280 in the running game: KrinikOblivionRussianNames build 5 in Russian and in English. [TESTED: 2026-12-23 · f2, both languages · testcases/reports/2026-12-23_komp_font280.md]
 
   python -B -X utf8 testcases/tools/komp_hidden.py .work/font280/<run>.out python -B -X utf8 testcases/tools/komp_font280_run.py go <run> <folder made by names.py>
 

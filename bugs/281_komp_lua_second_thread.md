@@ -1,0 +1,43 @@
+# Bug 281 — our own Lua runs on a second thread and can crash the game inside UE4SS
+
+**Status:** 🔧 repair written 2026-12-23 23:17 +03:00, not in the game yet
+**Severity:** S1, a crash to the desktop, the code is in every Full from 0.4.1 to 0.4.4
+**Version/build:** UE4SS 4.0.0 30afe5ff, KrinikOblivionTweaks builds 1 to 10 · **When/context:** 23 December 2026 23:13 +03:00, the control run m1 of [the amulet](../testcases/TC_komp_amulet.md)
+**Goal:** Avoid. No Lua of ours runs outside the game thread while the player plays.
+**Fixing:** this session, pack 0.4.5.
+
+## Symptom
+
+Half a second after a travel into a cave the game is gone: EXCEPTION_ACCESS_VIOLATION, reading 0x10068746206, at UE4SS.dll+C81470, the whole upper stack is UE4SS. No module of ours or of OblivionPerfFix stands on it.
+
+## Forensics
+
+- `OblivionPerfFix-crash.1.txt` of 23:13:46, record `UECC-Windows-E07AC3E2…`. The travel began 3.9 s before, cell 0002EE57.
+- The run had `watch.lua` of the stand in KrinikOblivionTweaks: five hooks and three delayed calls for every event of the body of the hero, 238 events in two minutes. The amulet module itself was NOT loaded.
+- The same mod starts `LoopAsync(500, …)` for the FPS counter, since 0.4.1.
+
+## Root cause
+
+`LoopAsync`, `ExecuteAsync` and `ExecuteWithDelay` call the Lua of a mod on a worker thread of UE4SS. The hooks and the delayed calls of the game thread run in the same Lua state without a common lock. When both meet, the memory of Lua is damaged and the next access falls, UE4SS issue 1180. UE4SS marks both functions as deprecated for this reason ([upgrade guide](https://github.com/ue4ss-re/re-ue4ss/blob/main/docs/upgrade-guide.md)) and offers `LoopInGameThreadWithDelay`, which our build has.
+
+We had paid for it in Conan: EXP-0062, [bug 85](85_DONE_conan_crash_keybind_lua_races_game_thread.md), guard `ConanExiles/_config/check-lua-game-thread.py`. The rule never came over to the Oblivion pack.
+
+[AI] That this very crash came from the loop is likely and not proven: a race leaves no witness, and the remote of the stand, KompScene, uses `LoopAsync` too, in a state of its own. [/AI] The repair does not depend on it, the pattern is a fault by itself.
+
+**INTENT:** code does two calls a second on a foreign thread; the counter needs one call a half second; UE4SS says such work belongs to the game thread.
+
+## Fix
+
+- [ ] KrinikOblivionTweaks: `LoopInGameThreadWithDelay` in place of `LoopAsync` with `ExecuteInGameThread` inside.
+- [ ] KrinikOblivionManager: `ExecuteInGameThreadWithDelay` at two places, both happen once.
+- [ ] KrinikOblivionCharacterSaver: `portrait.lua` and `shutter.lua`, only while a hero is saved.
+- [ ] A guard in the composer: no Lua of ours in the pack names one of the three functions, proven on 0.4.4.
+- [ ] The counter in the game: it counts, the switch of the game turns it on and off, its cost line comes once a minute.
+
+**TWINS:** searched `LoopAsync|ExecuteAsync|ExecuteWithDelay` in all Lua of the installed Full — found in ours 5 places in 4 files, above; in mods of others AutoLocalMap (7), DynamicMagicCrafting (1, only without the new functions), TesSyncMapInjector (2, before the world), the remote of the stand (4, never shipped). AutoLocalMap has no frequent hook, to be read.
+
+**Hygiene:** NONE yet. **Functional run:** NONE yet.
+
+## Links
+
+[the amulet](../ideas/oblivion/nexus-5865.md) · [plan 178](../../OblivionRemastered/plans/178_komp045.md) · [bug 171](171_komp_manager_worker.md), an earlier crash of the manager on a worker

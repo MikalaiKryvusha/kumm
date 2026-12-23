@@ -1,6 +1,6 @@
 # Bug 280 — a Russian letter can crash the game: the old fonts read it as a negative number
 
-**Status:** 🔧 repaired in KrinikOblivionRussianNames build 5, `feature/font-crash`, public d5e0d92, private b49eea0. Proven on the game's own code, the run in the game is with the coordinator
+**Status:** 🔧 repaired in KrinikOblivionRussianNames build 5, `feature/font-crash`, public d5e0d92, private b49eea0. Proven on the game's own code and, 23 December 2026 23:15 to 23:19 +03:00, in the game in Russian and in English, run f2. Closed when 0.4.5 is out
 **Severity:** S1, a crash to the desktop, in the released Full RU and Fixed RU too
 **Version/build:** Steam 1.512.105.0, every pack with Russian text · **When/context:** found 2026-12-23 22:42 +03:00 by the seat mods31 while reading [mod 5884](../ideas/oblivion/nexus-5884.md)
 **Goal:** Avoid. No name, spell or message in Russian brings the game down.
@@ -50,12 +50,12 @@ stands in between. Our own KrinikOblivionRussianNames.dll stands in all eight va
 - [x] A row «names» of the composer 0.5.0 and two tests, 17 pass. Build 5 of the module.
 - [x] On the game's own code, `testcases/tools/komp_font280.py`: 504 altered bytes refused, 21 × 256 characters. The loop that breaks lines, with nothing
   mapped in front of the font table: a Russian line dies at exe+68E3BD1 before, exactly as in both records, and is broken right after. English is the same.
-- [ ] The run, one command, about seven minutes, Russian and English, the 21 bytes read in the memory of the game:
-  `python -B -X utf8 testcases/tools/komp_hidden.py .work/font280/f1.out python -B -X utf8 testcases/tools/komp_font280_run.py go f1 .work/ft_font_crash/_work/names280`.
-  The coordinator (main045) starts it. The script has never run.
+- [x] The run in the game, five minutes, [report](../testcases/reports/2026-12-23_komp_font280.md): both repairs say «ready», the 21 bytes stand in the
+  memory of the game, the hero «Криник» loads by Continue and by the load menu and stays 32 s in the world, the same in English. f1 before it was
+  stopped by the stand, it had asked for the inventory on a hidden desktop.
 - [ ] The import of the hero «Криник» in the character editor, where Nikolai saw it, is not in that run: it needs the editor open.
 
-**Hygiene:** `komp_font280.py`, `komp_names205.py` 16 names, composer 17 of 17, `test_mod_versions.py` 9 of 9. **Functional run:** NONE yet.
+**Hygiene:** `komp_font280.py`, `komp_names205.py` 16 names, composer 17 of 17, `test_mod_versions.py` 9 of 9. **Functional run:** the installed Full with build 5, two starts, Russian and English, read: the log of the module, the memory of the game, the hero in the world.
 
 **TWINS:** searched «signed character times 0x38» in the whole code — found 21 places in the fonts, listed above, and 4 at 1B09D1C to 1B0E5CE, another part of the engine that was not read.
 

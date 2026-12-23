@@ -16,7 +16,7 @@ import komp_session as session  # noqa: E402
 
 WORK = KUMM / ".work/amulet"
 SCRIPTS = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionTweaks/Scripts")
-MODULE = KUMM / ".work/ft_hud_clock/github/mods/KrinikOblivionTweaks/Scripts/KrinikAmulet.lua"
+NEW = KUMM / ".work/ft_045/github/mods/KrinikOblivionTweaks/Scripts"  # main.lua of the branch: the released one loops on a second thread, bug 281
 LOG = SCRIPTS.parents[2] / "UE4SS.log"
 WHO = "kumm-amulet"
 SAVES = KUMM / ".work/save276/overlay_clean"
@@ -130,8 +130,10 @@ def go(name, mode, more=""):
         try:
             shutil.copyfile(HERE / "watch.lua", SCRIPTS / "KrinikAmuletWatch.lua")
             if mode == "with":
-                shutil.copyfile(MODULE, SCRIPTS / "KrinikAmulet.lua")
-            main.write_bytes(main.read_bytes() + f'\nAMULET_FIX = {"true" if mode == "with" else "false"}\nrequire("KrinikAmuletWatch")\n'.encode())
+                shutil.copyfile(NEW / "KrinikAmulet.lua", SCRIPTS / "KrinikAmulet.lua")
+            # watch.lua loads the module itself, it times its callbacks.
+            ours = (NEW / "main.lua").read_bytes().replace(b'require("KrinikAmulet")', b"")
+            main.write_bytes(ours + f'\nAMULET_FIX = {"true" if mode == "with" else "false"}\nrequire("KrinikAmuletWatch")\n'.encode())
             session.start(folder, WHO, SAVES)
             run = Run(folder)
             run.cases()
