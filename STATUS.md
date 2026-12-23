@@ -29,12 +29,13 @@
 - Keep: `.work/pack050/water1` (his installed pack), `.work/water_menu/backup042`, `settings_before`, `bridge`, `bridge_off`, `runs/br1`.
 
 <!-- combat c6 -->
-**Combat run c6, 23 December 14:02 to 14:11, [report](testcases/reports/2026-12-23_komp_combat_c6.md). His game holds no combat files, the lock is free.**
+**Combat and Stealth, seat `helper2`, 23 December 15:10.** [OWNER] 14:42 to 14:54 Minsk: the skill has no ceiling and one formula, hiding is a module of its own, KrinikOblivionStealth. His words and the design: `plans/NEW_combat_mods.md` of `feature/combat-mods`, «Two modules and one formula».
 
-- Pass: a creature's head exactly twice, 8 of 8 · a miss changes nothing · a hidden spell by touch, over time and with two effects, x2.5 each.
-- [x] **The stand is repaired,** 23 December 14:28, seat `helper2`: a free staff 00091325, the bear's body from its flank, an archer with a bow alone, both targets of the area spell side by side, a quest window is closed before each step. Offline `test_stand.py` and `test_steps.py` of `testcases/tools/komp-combat`, in the game not yet.
-- `stand.py` works on a pack that holds the module: the same file stays, only the probe goes in. For `control` the pack's module waits in `run3/aside` and comes back with its hash checked. 🔴 After a run that broke off: `run.py stop <run> .work/combat_src/run3`, otherwise his game has no combat module.
-- [ ] 🎯 **Seat `helper2` plays when the coordinator gives the game:** `go c7 .work/combat_src/run3 beast area tools posture rat message cost again window`, `control c6off … plain cost arrows_of_the_body`, `english c6en … message cost`.
+- [x] Built 15:07:22, `.work/combat_src/run4`: KrinikOblivionCombat 1.0.0 (4) d317dc2881cd, the arrow in the head, and KrinikOblivionStealth 1.0.0 (1) 1f38b73bece5, detection, attacks and spells from hiding, `100 × log2(1 + S / 100)`. Offline tests pass, `test_stealth.py`, `test_combat_handlers.py`, `test_combat_places.py`. **Never seen in the game.** Build 3 in his pack 0dd01f716b4d still holds the old hiding, the two must not run together.
+- [x] The pages of 0.4.3 with six charts for each language, 127 mods, 17 of ours, `ft_build43/github` 861a377, not approved. Made again by `.work/komp043/feature_docs.py souls,combat,stealth`, `.work/komp043/ledger.py .work/combat_src/run4`, `notes.py --write`, `render.cjs`.
+- [ ] 🎯 **The runs, as soon as the lock is free,** voice to Nikolai first. From KUMM: `python -B -X utf8 testcases/tools/komp-combat/run.py newer c7 .work/combat_src/run4 beast area tools posture rat attacks message cost again window` · `… combat c7c .work/combat_src/run4 apart` · `… stealth c7s .work/combat_src/run4 apart` · `… control c7off .work/combat_src/run4 plain apart cost arrows_of_the_body` · `… english c7en .work/combat_src/run4 message cost`. 🔴 After a run that broke off: `run.py stop <run> .work/combat_src/run4`, it brings the pack's modules back.
+- [ ] **After them:** marks of the rat on the page and on the charts (`stealth_page.py`, `stealth_pictures.cjs`), digests to the coordinator for `SEEN`, cases and report. Open with Nikolai: the scale 100 or 25 for attacks from hiding, `SNEAK_ATTACK_SCALE`, he has the table.
+- Run c6 with build 3: a creature's head twice, 8 of 8, a miss changes nothing, hidden spells x2.5, [report](testcases/reports/2026-12-23_komp_combat_c6.md).
 <!-- /combat c6 -->
 
 ## 23 December 2026 12:53 · handover of session cf1bf3, the main agent
