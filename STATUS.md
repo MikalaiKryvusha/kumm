@@ -70,7 +70,7 @@ The coordinator 2beffd closed his chat and gave ALL game runs of 0.4.3 to this s
 - [x] **V, 04:23 to 05:11, pack 7adb21c33264:** eleven people heard to the last word, up to 16.88 s, Knights, Shivering Isles and the neural network among them. Frames standing as on 0.4.2. State of every row in [TC_komp043](testcases/TC_komp043.md), [report](testcases/reports/2026-12-23_komp043_game.md).
 - [ ] **Open before the release of the voices, in this order:**
   1. [x] Esc of a player in the middle of a line on 0.4.2: the game lives, twice, 05:27, [bug 274](bugs/274_komp_voice_demo_crashes.md). Open there: the same with the voices and leaving the talk with a person of the world.
-  2. The prison (V1) and the film (V8): `queue043.py go install prison`. `king.py` answers the question of the race since 05:13, that has not run yet.
+  2. The prison (V1) and the film (V8). Run again 05:30 to 05:45, exit 0, 64 saves equal: `king.py` answers the question of the race now, the hero stands in the cell, Valen Dreth is 1169 units away, and nobody spoke for eight minutes. None of twelve sounds of Dreth's taunts is in prison.wav. The hero looked at the back wall. Likely, not proven: the scene waits until he walks to the grate, so `king.py` has to lead him there. Then `queue043.py go install prison`. The film is in `.work/komp043/v2/movie.*`, its sound was not compared.
   3. A line that the author's archives really cut in the game. V11 did not fail, so the repair of the 505 lengths is not proven in the game.
   4. Sheogorath said nothing at the lake, try him in his palace.
 - [ ] P1 to P5, commands in [TC_komp043](testcases/TC_komp043.md). With the voices only after Nikolai's word about the free space.
