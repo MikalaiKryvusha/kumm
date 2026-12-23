@@ -4,12 +4,14 @@
   film.py place <run> <x> <y> <z>                   the hero to this place of Oblivion, then its place in Unreal numbers
   film.py clock <run>                               the clock the wind is computed with, seconds of the world
   film.py age <run> <seconds>                       lets the world run 20 times faster until its clock shows this
-  film.py film <run> <label> "<x y z yaw pitch>" <frames>    free camera without hero and interface, then the film <label>.mp4
+  film.py day <run> [hour]                          clear sky at this hour, before every film
+  film.py film <run> <label> "<x y z yaw pitch>" <frames> [clock]    free camera, the film <label>.mp4 begins at this clock
   film.py cost <run> <label> "<x y z yaw pitch>"    three samples of ten seconds at the same camera, PresentMon
 
 How a film gets its 60 frames a second: the engine counts every frame as 1/60 s (GEngine.FixedFrameRate) and a function of ours holds each one for
 HOLD seconds, long enough to be shown and copied. So the picture is that of a machine that makes exactly 60, what DLSS sees too, only the film takes
-longer to shoot. The counter of the game is read before and after every copy: a frame that was missed or taken twice ends the film.
+longer to shoot. Windows gives the copy of a window only when the game looks at its messages, once a frame, measured on 23 December 2026: 0.05 s with
+the game running, the rest of the hold with a held one. The counter of the game is read around every copy: a missed frame ends the film.
 [NOT-TESTED]
 """
 import ctypes as ct
@@ -26,16 +28,17 @@ from komp_hidden_still import Header, gdi, user, window  # noqa: E402
 from komp_live import PRESENTMON, Live, scene  # noqa: E402
 from run import RUNS, TURN  # noqa: E402
 
-HOLD = .35
+HOLD = .2
 CLOCK = """local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
  return ("%.4f"):format(k:GetGameTimeInSeconds(controller()))"""
 SPEED = """StaticFindObject("/Script/Engine.Default__GameplayStatics"):SetGlobalTimeDilation(controller(),tonumber(arg)) return "speed "..arg"""
 STEPS = """local e=FindFirstOf("GameEngine") local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") local pc=controller()
- local total,hold=arg:match("(%d+) (%S+)") total,hold=tonumber(total),tonumber(hold)
+ local total,hold,at=arg:match("(%d+) (%S+) (%S+)") total,hold,at=tonumber(total),tonumber(hold),tonumber(at)
  local kept={e.bUseFixedFrameRate,e.FixedFrameRate} e.FixedFrameRate=60 e.bUseFixedFrameRate=true
  local me={} KompFilm=me local n=0
  local function frame()
   if KompFilm~=me then return end
+  if n==0 and k:GetGameTimeInSeconds(pc)<at then ExecuteInGameThreadAfterFrames(1,frame) return end
   n=n+1
   local f=io.open("COUNTER","w") f:write(("%d %.6f end"):format(n,k:GetGameTimeInSeconds(pc))) f:close()
   local t=os.clock()+hold while os.clock()<t do end
@@ -120,7 +123,7 @@ def camera(g, view):
     time.sleep(3)
 
 
-def film(name, label, view, frames):
+def film(name, label, view, frames, at="0"):
     g, frames = game(name), int(frames)
     camera(g, view)
     target, counter = g.run / (label + ".mp4"), g.run / "counter.txt"
@@ -138,18 +141,18 @@ def film(name, label, view, frames):
                 return int(part[0]), float(part[1])
             time.sleep(.002)
         raise SystemExit("no counter")
-    print(g.lua(STEPS.replace("COUNTER", counter.as_posix()), f"{frames + 3} {HOLD}"), flush=True)
+    print(g.lua(STEPS.replace("COUNTER", counter.as_posix()), f"{frames + 3} {HOLD} {at}"), flush=True)
     last, times, begin = 0, [], time.time()
     while len(times) < frames:
         n, world = shown()
         if n == last:
-            assert time.time() - begin < 60 + frames * HOLD * 4, "the game does not go on"
+            assert time.time() - begin < 90 + frames * HOLD * 4, "the game does not go on"
             time.sleep(.004)
             continue
         assert n == last + 1, f"lost a frame: {last} to {n}"
-        time.sleep(.15)     # until the picture of the frame before is on the desktop
-        raw = picture.grab()
-        assert shown()[0] == n, "the copy took longer than the frame"
+        time.sleep(.08)     # until the picture of the frame before is on the desktop
+        raw = picture.grab()        # comes back when the game looks at its messages, that is between this frame and the next
+        assert shown()[0] in (n, n + 1), "the copy took longer than the frame"
         encoder.stdin.write(raw)
         times.append(world)
         last = n
@@ -158,6 +161,12 @@ def film(name, label, view, frames):
     steps = [round(b - a, 5) for a, b in zip(times, times[1:])]
     (g.run / (label + ".json")).write_text(json.dumps(dict(view=view, first=times[0], last=times[-1], steps=sorted(set(steps))), indent=1))
     print("film", target.name, "frames", len(times), "clock", times[0], "to", times[-1], "steps", sorted(set(steps))[:4], "shot in", round(time.time() - begin), "s")
+
+
+def day(name, hour="13"):
+    """Clear sky at one hour. The world has its own calendar, an hour of its clock is ten of them."""
+    print(scene.send("whour", hour), scene.send("kcscmd", "fw 38EEE"))
+    time.sleep(8)
 
 
 def cost(name, label, view):
@@ -180,7 +189,7 @@ def cost(name, label, view):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("scout", "place", "clock", "age", "film", "cost"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("scout", "place", "clock", "age", "day", "film", "cost"):
         raise SystemExit(__doc__)
     answer = globals()[sys.argv[1]](*sys.argv[2:])
     if answer is not None:
