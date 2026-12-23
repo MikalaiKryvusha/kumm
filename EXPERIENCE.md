@@ -98,6 +98,24 @@
 
 ## Entries
 
+### EXP-0771 · 2026-12-23 · ❌→✅ · #oblivion #testing #audio #recording #evidence
+class: check-that-cannot-pass
+mechanized: `.work/komp043/film2.py` compared piece by piece, the search for a whole sound stays in `voices.py:likeness` for lines, which are recorded whole
+**Context:** does the intro film speak Russian, case V8 of [TC_komp043](testcases/TC_komp043.md).
+**Tried / did:** the whole sound of 115.5 s was looked for in a recording, likeness 0.02, «neither the Russian nor the English sound is there». The recording had begun 2.9 s after the film, so the whole sound could not lie inside it.
+**Result:** ✅ eight pieces of 8 s each, all at one and the same offset, likeness 0.40 to 0.70. The answer lay in the old recording, no new game run was needed.
+**Lesson:** before a red is believed, ask whether the check could have passed at all with this material. A long sound is compared in pieces, one common offset of all pieces is the proof.
+**Trigger:** «not found» for something that must be there, a likeness near zero for BOTH answers.
+
+### EXP-0770 · 2026-12-23 · ❌→✅ · #oblivion #launcher #release #composer #paths
+class: wrong-api-assumption
+mechanized: `tools/pack043/build.py` holds every path of the finished pack against `check_destination` of the launcher, a test with three wrong paths
+**Context:** the guide of 0.4.3 inside the pack. Three documents said «in the root of the game», because the launcher LOOKS there for it.
+**Tried / did:** the composer took it in, 17 tests were green, the pack passed its own check.
+**Result:** ❌ every launcher refuses a pack with a file outside OblivionRemastered/, MagicLoader/ and KrinikOblivionModPack/, the whole pack could not have been installed. Found by the staging of the release, half an hour later. ✅ the guide lies in KrinikOblivionModPack/, launcher 0.5.3 opens it from there.
+**Lesson:** where a program reads a file and where it may WRITE one are two questions. A plan that names a path is checked against the rule of the program that will put the file there, on the same day the plan is written.
+**Trigger:** a new kind of file in a pack, a path no earlier release has used.
+
 ### EXP-0769 · 2026-12-23 · ❌ · #oblivion #testing #stand #quests #combat
 class: stand-blames-the-product
 mechanized: `testcases/tools/komp_item_ties.py` finds what hangs on an item, `komp-combat/run.py` refuses to start with a tied one, every step of `more.py` asks VFreezeInMenuSubsystem:IsFreezing() and closes the window. Offline in `test_steps.py`, the real window is the step `window` of run c7

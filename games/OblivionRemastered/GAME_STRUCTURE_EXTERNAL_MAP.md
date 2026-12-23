@@ -25,6 +25,7 @@ The [candidate catalog](PACK_CANDIDATES.md) reconciles the historical library an
 - <game root>/OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe — UE5 shipping executable.
 - <game root>/OblivionRemastered/Binaries/Win64/ue4ss/ — UE4SS runtime, Mods, and UE4SS.log.
 - <game root>/OblivionRemastered/Binaries/Win64/OBSE/ — OBSE64 plugins and Address Library.
+- <game root>/OblivionRemastered/Content/Movies/Modern/ — films, Bink 2. `Intro_21_9.bk2` 3480 frames, 116 s, `Outro_21_9.bk2` 1740 frames, 58 s, both without a sound track of their own (header field 9 is 0). Their sound comes from the voice paks: 205096107 and 248543775, 115.5 and 58.0 s, so a voice pack changes the films too. [Heard in a recording](../../testcases/TC_komp043.md), V8, 23 December 2026.
 - <game root>/OblivionRemastered/Content/Paks/~mods/ — user-installed text and texture paks.
 - <game root>/OblivionRemastered/Content/Paks/~mods/KOMP_SKIN_PATCH/ — the local Realistic body-only container and unchanged Young face container. Reproducible builder: `tools/build-oblivion-skin-patch.py`. [Startup check](../../testcases/reports/2026-12-10_komp_skin_patch.md).
 - <game root>/OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/ and ~mods/ÿÿÿÿ_MagicLoader/ — MagicLoader 2.9b output (MagicLoader_P.* and the string-table pak ML_LocRes_P.pak), observed 2026-12-07. A cook rewrites `MagicLoader_P.ucas/.utoc` with new bytes even on identical inputs; `ML_LocRes_P.pak` is byte-stable (2026-12-11).

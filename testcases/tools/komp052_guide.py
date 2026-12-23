@@ -1,6 +1,6 @@
 """Which guide does the button of a launcher open? komp052_guide.py <launcher.exe> <guide.pdf> [--control <older launcher.exe>]
 
-Cases G1 to G5 of plans/launcher052_disk_space.md. The guide that a launcher carries belongs to one release of the pack, and a player may have
+Cases G1 to G6 of plans/launcher052_disk_space.md. The guide that a launcher carries belongs to one release of the pack, and a player may have
 another one installed. The real EXE is loaded, its own button is pressed, KRINIK_LAUNCHER_DRY makes it write the target down instead of opening it.
 --control runs G1 on a launcher that carries an older guide: that case has to fail there, or it proves nothing.
 Trigger: by hand, before a launcher release. Work: two made-up games of one file each, one PowerShell process per launcher, a few seconds.
@@ -39,7 +39,7 @@ def main():
     p.add_argument("guide", type=Path)
     p.add_argument("--control", type=Path)
     a = p.parse_args()
-    if run(a.launcher.resolve(), a.guide, "G1,G2,G3,G4,G5"):
+    if run(a.launcher.resolve(), a.guide, "G1,G2,G3,G4,G5,G6"):
         sys.exit("FAIL")
     if a.control:
         print("control, a launcher with another guide:")

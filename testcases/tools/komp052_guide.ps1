@@ -81,5 +81,20 @@ Test-Case 'G5' 'a newer guide in the root of the game wins' {
     if($target -ne $own){throw "opens $target"}
     'the file of the pack'
 }
+Test-Case 'G6' 'the guide the pack brings wins over every other one' {
+    $copy=Get-Copy '0.4.3'
+    $folder=Join-Path (Join-Path $Root 'game-0.4.3') 'KrinikOblivionModPack'
+    [void](New-Item -ItemType Directory -Force $folder)
+    $own=Join-Path $folder (& $name '0.4.3')
+    [IO.File]::WriteAllText($own,'%PDF-1.7 of the pack')
+    Set-Game $copy
+    $target=Invoke-Guide
+    if($target -ne $own){throw "opens $target"}
+    # A file that is no PDF is passed over, the guide in the root of G5 comes next
+    [IO.File]::WriteAllText($own,'<html>')
+    $target=Invoke-Guide
+    if($target -eq $own){throw 'opens a file that is no PDF'}
+    'KrinikOblivionModPack, and a broken file there is passed over'
+}
 $l.Form.Dispose()
 exit $failed
