@@ -32,6 +32,36 @@ Eleven steps: normal in the middle with 0 %, five above it with +10, +20, +40, +
 
 [AI] Advice: divide. The scale is then a true mirror, the worst sword is about as much worse as the best is better, and every step exists. [/AI]
 
+## How often each quality appears
+
+[OWNER] 24 December 2026 Minsk, to the seat run045 · 00:30 «кривую гаусового распередения редкости качеств нарисуете мне?» · «и таблицы процентов распределения» · 00:35 «двавай гауса таким, чтобы ужасное и мифическое давали 0.5%». ✅ **Decided:** the curve of Gauss with a spread of 1.747 (4.5 / 2.5758). A step k takes the piece from k − 0.5 to k + 0.5, the two ends take the tails. [Page with a slider and the table](mockups/quality_curve.html), made by the seat run045.
+
+| Step | 0 | ±I | ±II | ±III | ±IV | ±V |
+|---|---|---|---|---|---|---|
+| each, per cent | 22.53 | 19.21 | 11.91 | 5.36 | 1.76 | 0.50 |
+
+## The names of the qualities
+
+[OWNER] 24 December 2026 Minsk, to the seat run045 · 00:28 «Ну и качествам нужно дать имена» · «в карточке подробной там будет написано текстом название качетсва» · 00:29 «в свароге были названия» · «и из TESO можно брать». So the word stands in the card, the numeral in the list.
+
+[AI] The row shown to him, his yes is awaited, two words he has used himself, «ужасное» and «мифическое»: [/AI]
+
+| Step | Russian | English |
+|---|---|---|
+| V | Мифическое | Mythic |
+| IV | Легендарное | Legendary |
+| III | Великолепное | Epic |
+| II | Отличное | Superior |
+| I | Добротное | Fine |
+| 0 | Обычное | Normal |
+| −I | Сносное | Passable |
+| −II | Посредственное | Mediocre |
+| −III | Плохое | Poor |
+| −IV | Скверное | Wretched |
+| −V | Ужасное | Terrible |
+
+- [ ] 🎯 His yes to the names.
+
 ## What the quality changes
 
 [OWNER] 24 December 2026 00:22 Minsk · «качество как минимум должно влиять на - урон/защиту - вес - цену». So at least the damage of a weapon or the armor of a piece, the weight and the price. The factor of a step is the one of the scale: 1.1, 1.2, 1.4, 1.8, 2.6, below normal divided by it. [AI] A better thing is lighter, as in Svarog. By the full factor the worst daedric claymore would weigh 161, a hero carries 150, so the advice is 5 % of the weight for a step, 25 % at the ends, damage, armor and price by the full scale. [/AI]
