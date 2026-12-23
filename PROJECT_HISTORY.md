@@ -1,6 +1,49 @@
 # KUMM — Project History (the chronicle)
 
 
+## 24 December 2026 · The top of STATUS.md at the closing of main045b
+
+### 24 December 2026, 00:16 · the coordinator is the seat main045b, session 334c8fab, since 00:09 · read this first
+
+🎯 **The next release is 0.4.5,** [plan 178](../OblivionRemastered/plans/178_komp045.md), its contents and steps. [OWNER] 23 December 2026 22:43 Minsk · «сделаем небольшую промежуточную версию 0.4.5, в неё возьмем то, что у нас уже готово или будет готово сегодня...завтра». The generator and the skills stay for 0.5.0.
+
+**The folder of the version is `.work/ft_045`, branch `0.4.5` in both repositories, pushed.** Candidate **c2**: `.work/komp045/c2/Krinik_Oblivion_Mod_Pack_0_4_5`, catalogue 216e07e3cea2, 69 new objects, 382 MB, 19 tests of the composer pass. In it: soul gems, both altars, staves, amulet, compass with the hour, the sound of the stones, the leaves, the letters, the counter in the game thread, 19 mods he chose, the repaired maps. The old guide is still in it.
+
+✅ **Proven in the game on 23 December:** [the letters](testcases/reports/2026-12-23_komp_font280.md), [both altars and the soul gems](testcases/reports/2026-12-23_komp045_t2.md), the chests with blank staves. **Piecewise updates** hold on the stand, 56 of 56 and 6 of 6: 0.4.5 weighs some hundred MB instead of 11.7 GB. They need launcher 0.5.5, seat `updates`, `feature/updates`, its list of what is left stands in its own section. 🔴 [Bug 281](bugs/281_komp_lua_second_thread.md), our Lua on a second thread, repaired, waits for its run.
+
+**Closed by his word.** [OWNER] 24 December 2026 00:02 Minsk · «и закрывай твой чат, пожалуйста, открывай нового кооринатора».
+
+✅ **All three kinds of staves work,** [run t3](testcases/reports/2026-12-24_komp045_t3.md), the dead leave them, the living carry none.
+
+✅ **Launcher 0.5.5 is public** since 24 December 00:15, `main` e1fb51b, checked without a login, 0.5.0 to 0.5.4 update to it by themselves. Public `0.4.5` has that `main`, 0666dc2, `0.5.0` takes it together with `0.4.5`. For the files of pack 0.4.5: `pack/pieces.py stage`, then `komp_updates_live.py` and `komp_updates_real.py` on the last candidate.
+
+**The order of the game:** since 00:18 candidate c3 is installed over his 0.4.4 under the lock `kumm-mods045`, his three compass files are in `.work/mods045/his`. First the stills of the inventory and the staves by main045b, then the seat `run045` runs the cases and gives his build back, `turn.py back` and `give`.
+
+⏸ **PARKED on 24 December 2026, 01:04 Minsk,** [OWNER] 01:03 · «пауза пока временно». The seat main045b, session 334c8fab, goes on in its own chat, no helpers, [OWNER] 00:37 and 00:39 · «лимитов 5 часов осталось мало» · «ты работай». After the run r3 his 0.4.4, aed5d8c2eebe, and the three compass files come back by themselves, `turn.py back` with PASS, then `give`. **To go on:**
+
+- [ ] **c5,** `.work/komp045/c5`: `build_c5.txt`, `test_c5_mods.txt`, `test_c5.txt` in `.work/main045b` have to end with a catalogue and OK. In it: the map by the tab in a town, seen in the game at 01:02, the amulet out, the counter of frames kept, `QuestNames=0` of 5886, the clock a little larger, the guide of 0.4.5. CANDIDATE in `turn.py` says c4, change it.
+- [ ] Read `.work/mods045/r3.out`: the dungeon, the change from the local map to the world, the wear under a shield (5759).
+- [ ] On c5: `turn.py take`, `install full ru`, a short look, `cases p1 photos`, the other three editions by `install` and `load`, `back`, `give`, then `run.py go p0 held photos` on his 0.4.4 for the pairs.
+- [ ] The leaves with the game in front, 12 minutes, he turns his film off when asked.
+- [ ] Notes `docs/releases/0.4.5.md` and the guide are written in both languages, first text, public f78280f and 5017e6e. Missing: pictures, the README with its 151 mods and new numbers, `builds.py` once more on the last candidate, the strict review, `pieces.py stage`.
+
+**Next, in this order:**
+
+1. ✅ **The amulet is done:** no fault in the runs m3, m4 and m5 without our module, [card](ideas/oblivion/nexus-5865.md). The amulet leaves the composer of `0.4.5`, the counter of frames in the game thread stays.
+4. **The cost of the leaves with the game in front,** 12 minutes, he turns his film off when he is asked: `python -B -X utf8 testcases/tools/komp-foliage/series.py ab ab .work/team045/leaves`, not through `komp_hidden.py`.
+5. ✅ **The names of the 13 blank staves are chosen** and stand in the step of branch `0.4.5`, [OWNER] 24 December 2026 00:09 Minsk · «Ледяной посох Немой Череп Немой Ваббаджек в остальном А», [card](ideas/oblivion/nexus-5842.md). Approved again with pictures at 00:13. ✅ **c3 is composed with them,** `.work/komp045/c3`, catalogue eff6e0464731, 19 tests pass, the run takes c3 and no more c2. Made by `build.py` as in `.work/team045/build_c2.txt`: from `.work/ft_045` `python -B -X utf8 tools/pack050/build.py ../ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4 D:/Games/Oblivion/Oblivion_Remastered ../komp045/c3/Krinik_Oblivion_Mod_Pack_0_4_5`.
+   **The quality of things in the lists,** ✅ decided, a Roman numeral behind the name, [OWNER] 24 December 2026 00:09 Minsk · «Уровни делаем как 1. Римская цифра после имени», [idea 37](ideas/oblivion/37_item_level_and_quality.md). The colours are those of The Elder Scrolls Online, white for normal, greys below it, [OWNER] 24 December 2026 00:19 Minsk · «вот эту шкалу берем». Open: the mockup on a whole 4K still of the inventory. The module of quality itself is not begun and is not in 0.4.5.
+6. Steps 4 to 7 of [plan 178](../OblivionRemastered/plans/178_komp045.md): `0.5.0` takes `0.4.5`, the strict review, notes, guide, README, his look, his word.
+7. Then the audit of the skills, `.work/team050/skills.txt`, its text names an old coordinator. [Bug 282](bugs/282_komp_greener_grass_header.md), Greener Grass, wants two stills to compare.
+
+🎯 **The launcher may be released, the pack not yet.** [OWNER] 23 December 2026 23:54 Minsk · «Лаунчер можем релизить, но сборку, наверное, рано, там столько модов прошло - их тестировать и снимать для рекламы в релизноутсах нужно». To the seat `updates`, 23:55 to 23:57: v0.4.3 leaves GitHub after 0.4.5 is out, «Да, давай удалим, раз советуешь» · «0.5.0 будет полноценной сборкой, а все до неё удалим потом».
+
+**He wants to hear the voice during a film too,** 23:22, [history](PROJECT_HISTORY.md). House rule 13 has the line in the working copy only, HOUSE_RULES.md holds an older uncommitted rewrite.
+
+KNOWLEDGE of session 3f8a29f1: the fee of a constant effect and the gem that takes the effects off, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · Lua on a second thread, bug 281, EXP-0802 · a PASS by a guessed word, EXP-0803 · `komp_exe_overlap.py` in the house rules reference · a mage takes a blank staff into his hand, a death item does not, `tools/pack050/staves.py`.
+
+**Waiting for Nikolai:** horses in the generator, the advice is to leave them out. The clock a little larger, [OWNER] 24 December 2026 00:30 Minsk · «часы чуть-чуть больше», is in the branch for candidate c4. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
+
 ## 24 December 2026 · closed parts of STATUS.md, moved at the close of session 3f8a29f1
 
 The two altars, the leaves, the mods of the evening are in candidate c2 of 0.4.5. Open of them: the cost of the leaves, points 1 to 7 at the top of STATUS.md.
