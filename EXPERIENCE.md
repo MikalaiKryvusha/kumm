@@ -98,6 +98,18 @@
 
 ## Entries
 
+### EXP-0796 · 2026-12-23 · ❌→✅ · #oblivion #crash #mods #own-records
+A mod page that names the address of a crash is a key to our own records: `68E3BD1` from the page of Nexus 5884 stood in two of our 43 crash records, one of them had been blamed on our remote for a day (bug 274, bug 280). When a page, a log or a bug of somebody else names an address, search `Saved/Crashes/*/CrashContext.runtime-xml` for it first, and when a crash of ours has an address, look who else on Nexus names it.
+**Mechanization:** none, one `grep` over the records.
+
+### EXP-0797 · 2026-12-23 · ❌→✅ · #oblivion #assets #tools #silent-empty
+A comparison that finds nothing has to say what it could not read. `komp_mod_batch.py` compared assets by their path and took an archive its reader refused (GreenerGrass_P, an old table) as empty: 11 meshes of a mod under the project name `CastleIntBrazier` and two Russian pictures overwritten by 5880 were reported as «no conflict». Compare by the key the engine uses, here the chunk id, and print every file that was not readable.
+**Mechanization:** the tool reads the ids from the table itself and names the archives without readable names.
+
+### EXP-0798 · 2026-12-23 · ✅ · #oblivion #editions #third-party #occam
+Before a library of somebody else goes into both editions, ask what loads it. 5884 needs OBSE64, Fixed Vanilla has none, so the repair would have been missing there in silence. The same 21 bytes in a library of ours that stands in every variant already cost no new file, and reading the machine code of the other one showed the place it misses.
+**Mechanization:** the composer test `test_the_repaired_names_are_in_every_variant`.
+
 ### EXP-0795 · 2026-12-23 · ✅ · #oblivion #reverse-engineering #mods #research #altars
 **Context:** staves at the altar. The foreign mod loses the magic at every reload, its author does not know why, and we had planned a way of our own with the range, the texts and the saving.
 **Tried / did:** before a line of code the page of the altar was read from the list of things to the purchase, and beside it the data of all 322 staves of the game.

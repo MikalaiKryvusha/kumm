@@ -24,6 +24,15 @@
 | Life of the world | 234 greetings of passers-by · 5349 idle lines of named people · 4957 sounds of containers · 4650 road signs · 5880 aged paper of notes · 4177 walk into a gate |
 | Large, each a decision of its own | 5839 body in first person · 5893 and 5688 fighting from the saddle · 5884 guard against crashes of UE4SS scripts |
 
+## State of the 31 he chose, 23 December 2026, 23:05, seat mods31
+
+- **Page for him:** [verdicts](nexus_verdicts_ru.html), not shown to him yet. Each mod has its [card](../../ideas/oblivion/README.md#the-31-mods-he-chose-on-23-december-2026) with files, conflicts, faults and what is open.
+- **Read whole, 27 and 5886:** page, comments, bugs, files. By the content: records field by field against the load order of Full, materials and forms value by value, levels object by object, sounds measured, sources of 4978, 4994, 5759 read, the guards of 5884 read in its machine code.
+- **Not finished, 3:** 4676 (990 assets of its Primary archive, 18 forms), 2369 (source on GitHub), 5873 (library without a source). Of 5767 the library is not read, only its page.
+- **Nothing has been in the game.** The common smoke of all «take it» waits for the queue, house rule 46. For 0.4.5 only small ones: 5532, 5720, 5728, 5262, 5732, 4433, 5891, 5689, 5577 without its alembic glass if that is gone, then 5759, 4994, 4978.
+- **Files:** `.work/nexus31/zip` holds the versions made for 1.512, `zip2` the Lua of 3786, `other_versions` the wrong ones, they can go. `x/<number>` the unpacked, `pages/<number>.txt` the whole pages, `out` unpacked assets beside the game's own (`out/stock`). `scripts`: `differ.py` and `jdiff.py`, `mic.py`, `props.py` for assets, `rec.py`, `placed.py`, `gmst.py`, `scpt.py` for plugins, `sig.py`, `sites.py`, `xref.py`, `callers.py` for libraries, `cards.py` makes all cards, the index and the page from one table.
+- 🔴 **The file named automatically was the wrong one for eight mods:** electionis publishes NEW for 1.512 beside OLD, two had their source on top, one another plugin.
+
 ## Next step
 
 For each kept number: the file by `node kumm.mjs get <id> --game oblivionremastered`, its own empty folder, assets and records against Full 0.4.4 `cand5`, Posts with the author's answers, Russian text. Seven good ones for Nikolai are better than thirty. The refused ones of 86, 92, 97, 99, 102 and plan 104 stay out.

@@ -1,6 +1,6 @@
 # Bug 274 — the game crashed three times in the live demo of the Russian voices
 
-**Status:** 🟡 the lips are repaired and accepted, [report](../testcases/reports/2026-12-22_komp_lips274.md) · the crash after M'aiq and Sir Thedret comes from our remote, a player who skips with E does not cause it, [run](../testcases/reports/2026-12-23_komp043_skip274.md) · the crash of the editor probably from the remote too, open
+**Status:** 🟡 the lips are repaired and accepted, [report](../testcases/reports/2026-12-22_komp_lips274.md) · the crash after M'aiq and Sir Thedret comes from our remote, a player who skips with E does not cause it, [run](../testcases/reports/2026-12-23_komp043_skip274.md) · the crash of the editor comes from [bug 280](280_komp_cyrillic_font_crash.md), Russian letters in the old fonts
 **Severity:** S1, Nikolai saw all three live. Nothing of it is in a published pack.
 **Version/build:** Full RU 0.4.2 with the repaired Bashed Patch (catalogue 2997bf217660), Steam 1.512.105.0 · **When/context:** 22 December 2026, 23:27 to 23:33, seat `voices`
 **Goal:** Avoid. No file or command of a test brings the game down before the owner.
@@ -13,7 +13,7 @@
 | Time | Where | Record | Cause |
 |---|---|---|---|
 | 23:33:29 | prison cell, run `king_owner1`, no remote in use | `UECC-Windows-…`, newest of 22 December | **Proven.** ObjectSerializationError, `Facial/ValenDreth/A_charactergen_chargentaunt2_0003333d_1`: Bad name index 3918591/782, AsyncLoading2.cpp:1793. Our rebuilt mouth animation cannot be read by the engine |
-| 23:31:33 | character editor, hero import, run `demo_king1` | `UECC-Windows-E6F75EE0…`, reading 0x1d0525cf718 | **Probable.** `king.py` called SetCurrentName at 23:31:26, the editor reported ready about 2 s later. Without the remote the same import of «Криник_3» went through at 23:33:20. One run each, so not proven |
+| 23:31:33 | character editor, hero import, run `demo_king1` | `UECC-Windows-E6F75EE0…`, reading 0x1d0525cf718 | **Another cause than we thought, 23 December 22:42:** the record stands at exe+68E3BD1, where the old fonts read a Russian letter as a negative number, [bug 280](280_komp_cyrillic_font_crash.md). The same address crashed on 14 December without this scene. The remote (`king.py`, SetCurrentName at 23:31:26) wrote the Russian name that was laid out, it was the occasion and not the fault. That the same import went through at 23:33:20 fits: it depends on what lies in memory in front of the font |
 | 23:27:50 | after the talk with M'aiq, run `demo_people` | `UECC-Windows-26D9955C…`, reading 0x8, +d890e0 +472c3bb +4590dbb | **Place found, trigger likely.** The game closed the subtitles of a speaker who was gone for it, see below. Before it the remote had switched off his movement (DisableMovement), begun the talk (startconversation player), closed the dialogue menu and sent `prid`. The new voices and lips were not in the game yet |
 
 ## The place of 22 December 23:27 once more · 23 December 2026, 04:42:52

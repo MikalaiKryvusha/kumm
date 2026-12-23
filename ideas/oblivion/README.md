@@ -177,3 +177,43 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 4428 | [Blessings Rework](nexus-4428.md) |
 | 4498 | [SpellSneak](nexus-4498.md) |
 | 732 | [Higher Thieves' Guild Fence Amounts](nexus-732.md) |
+
+<!-- mods31 -->
+## The 31 mods he chose on 23 December 2026
+
+[Page of the verdicts for him](../../researches/oblivion/nexus_verdicts_ru.html). Advice of the agent, he decides. Nothing of it has been in the game.
+
+| Nexus ID | Mod notes | Advice |
+|---:|---|---|
+| 5886 | [Show All Active Quest Markers on Map](nexus-5886.md) | taken by him |
+| 5577 | [Clutter Glare Fix](nexus-5577.md) | take it as it is |
+| 5532 | [Display Case Glare Fix](nexus-5532.md) | take it as it is |
+| 5672 | [Dead Skeleton Fix](nexus-5672.md) | write our own |
+| 5732 | [Cabin Window Fix](nexus-5732.md) | take it as it is |
+| 5689 | [Anvil Lighthouse Fire SFX Fix](nexus-5689.md) | take it as it is |
+| 5728 | [Nenalata Ruin Muffle Fix](nexus-5728.md) | take it as it is |
+| 5720 | [IC Arboretum Echo Fix](nexus-5720.md) | take it as it is |
+| 5262 | [Leyawiin Grass Ground Fix](nexus-5262.md) | take it as it is |
+| 5505 | [Oh Well](nexus-5505.md) | write our own |
+| 5213 | [Brazier Meets Wood](nexus-5213.md) | take it as it is |
+| 5229 | [Nirnroot Glow Fix](nexus-5229.md) | take it as it is |
+| 998 | [Finger of the Mountain Fix](nexus-998.md) | not worth it |
+| 2195 | [Dungeon Detection Fix](nexus-2195.md) | take it as it is |
+| 4433 | [Stop combat guard fix](nexus-4433.md) | take it as it is |
+| 5891 | [Gas Trap Bug Fix](nexus-5891.md) | take it as it is |
+| 5759 | [Shield Spell Durability Bug Fix](nexus-5759.md) | take it as it is |
+| 4978 | [Container and Inventory Menu Fix](nexus-4978.md) | take it as it is |
+| 4994 | [Active Effects HUD Icons Fix](nexus-4994.md) | take it as it is |
+| 5884 | [UE4SS Stability Fixes](nexus-5884.md) | take it as it is |
+| 3786 | [Map Icon Completion Markers](nexus-3786.md) | write our own |
+| 5767 | [Configurable Unvoiced Dialogue](nexus-5767.md) | take it as it is |
+| 5763 | [Longer Unvoiced Dialogue](nexus-5763.md) | not worth it |
+| 234 | [NPC Socialization Tweaks](nexus-234.md) | write our own |
+| 2954 | [Alchemy Menu Enhanced](nexus-2954.md) | write our own |
+| 4957 | [Unique Container Sound](nexus-4957.md) | take it as it is |
+| 5349 | [Idle Dialogue Remaster](nexus-5349.md) | not worth it |
+| 5880 | [Roll Up The Scrolls](nexus-5880.md) | write our own |
+| 4676 | [Oblivion Unreal Fixes](nexus-4676.md) | no verdict yet |
+| 2369 | [Which Key OB64](nexus-2369.md) | no verdict yet |
+| 5873 | [Auto arrow](nexus-5873.md) | no verdict yet |
+<!-- /mods31 -->

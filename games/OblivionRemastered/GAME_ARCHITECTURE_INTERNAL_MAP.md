@@ -137,6 +137,12 @@ A cast spawns UE blueprints `Art/FX/magic/<School>/BPCI_Spell_<Effect>_{Casting,
 
 `Config/Windows/Engine.ini`: the game adds `[WindowsApplication.Accessibility]` (StickyKeys, ToggleKeys and FilterKeys hotkeys and confirmations = False) while it runs; a normal exit removes the section, a killed process leaves it. `SaveGames/saves_meta.sav` indexes all saves (12 entries on this machine). Writing a save sets its `SaveHash` (32 hex characters); the next start clears every `SaveHash` (5 × 33 bytes smaller here) and keeps names, character ids and the save files. Both changes are normal; compare a changed copy before any restore ([diff before restore](../../bugs/199_komp_character_import.md)).
 
+### The old fonts read a letter with its sign (23 December 2026, Steam 1.512.105.0, read in the executable and run in Unicorn, [bug 280](../../bugs/280_komp_cyrillic_font_crash.md))
+
+- The Oblivion core measures and breaks the text of its menus with the fonts of 2006: `[font + 68]` is a table, its first float the height of a line, glyph n of 256 lies at `n × 38` from there, its width is the sum of the floats at +14C and +158. The loop that breaks a line stands at 68E3AB0, its function begins at 68E3690, the one that draws at 68E1999, a glyph at 68DE280.
+- 21 places take the character by `movsx`. From 0x80 up, each byte of a Russian letter in UTF-8, they read in front of the table. A width there is garbage, and without memory there the game crashes. KrinikOblivionRussianNames build 5 repairs all 21.
+- **An asset is known to the game by its chunk id, never by its path.** Mods cooked in a project of another name (`../../../Misc/Content/…`, `../../../nirnroot/…`) replace assets of the game all the same. `komp_mod_batch.py` compares by the id since 23 December.
+
 ### Two archives with one asset, and the colours of the HUD (23 December 2026, measured in the game, Steam 1.512.105.0)
 
 - **In `~mods` the archive with the FIRST name in the alphabet wins** when two containers hold the same package. `WBP_ModernHud_Compass` stood in three of them: `0000_EvenSmaller_P` won over `000_BetterHUD_P`, `KrinikOblivionHUD_P` lost to it. A module of ours that replaces a file of another mod gets a name before it, for Better HUD `0000_…`.
