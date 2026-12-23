@@ -2,7 +2,9 @@
 
   attacks          C20 C21   shots from hiding with Sneak 5, 50, 100 and 200, then a sword, a dagger and a claymore from behind, each against the curve
   apart            C22  what the module that runs alone does, and that the other one's work stays the game's
+  clips            no case: a head shot with the arrow in the head, a hidden spell and a hidden shot with their lines, by day, for the release notes
   window           the stand's own case: a reward opens the window of its quest, the stand has to see and close it
+  flank            C4   a bear that may not turn, shot from four sides, the module's bone beside the game's own trace
   beast            C4   a bear: the head from the front, the body from its flank, a miss, then an archer's arrow in the hero
   spells           C6 C7   (C7 alone: area) touch, over time, two damage effects, an area spell on one who sees the hero and one who does not
   tools            C8   a staff, an enchanted sword, a healing spell, a reflected spell
@@ -71,6 +73,30 @@ BESIDE = FIND + """
   end
  end
  return "no free place beside it"
+"""
+# The target keeps its rotation for so many sixtieths of a second. A creature turns to the hero while he draws.
+STAY = FIND + """
+ if not best then return "gone" end
+ local turned,began,left=best:K2_GetActorRotation(),os.clock(),tonumber(part)/60
+ local function frame()
+  if os.clock()-began>left or not valid(best) then return end
+  best:K2_SetActorRotation(turned,false) ExecuteInGameThreadAfterFrames(1,frame)
+ end
+ frame() return ("yaw %.0f held"):format(turned.Yaw)
+"""
+# The question of the module, asked from outside: which bone lies first on a level line through the middle of the back, from four sides.
+LINES = FIND + """
+ if not best then return "gone" end
+ local mesh=best.Mesh local at,yaw=mesh:GetSocketLocation(FName("Spine2_M")),best:K2_GetActorRotation().Yaw
+ local head=mesh:GetSocketLocation(FName("Head_M"))
+ local out={("yaw %.0f head at %.0f"):format(yaw,math.deg(math.atan(head.Y-at.Y,head.X-at.X)))}
+ for _,side in ipairs({{"front",0},{"left",-90},{"right",90},{"behind",180}}) do
+  local a=math.rad(yaw+side[2]) local x,y=math.cos(a)*300,math.sin(a)*300
+  local where,normal,bone,hit={},{},{},{}
+  local met=mesh:K2_LineTraceComponent({X=at.X+x,Y=at.Y+y,Z=at.Z},{X=at.X-x,Y=at.Y-y,Z=at.Z},false,false,false,where,normal,bone,hit)
+  local name=bone.BoneName out[#out+1]=side[1].." "..tostring(met).." "..(name and name:ToString() or "?")
+ end
+ return table.concat(out," | ")
 """
 HEALTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(8))"
 
@@ -143,6 +169,38 @@ class More(Combat):
         """Lines outside a fight whose level is not the table's. The distance is written without its fraction, one point is that."""
         return [r for r in rows if not r[0] & 0xF0 and abs(wanted(*r[:8]) - r[9]) > 1]
 
+    def clips(self):
+        """Three short films of an open view, the hero visible, no menu. From behind nobody notices a crouched hero in light boots, so no spell hides him."""
+        self.clear()
+        self.console("set gamehour to 11")
+        self.console("fw 00038EEE")  # the clear sky of Oblivion.esm
+        self.skill("chameleon", 0)
+        self.skill("sneak", 96)
+        self.crouch("off")
+        self.place()
+        self.step(300)
+        self.first_person()
+        film = self.record("clip_head", 14)
+        time.sleep(1)
+        self.shot("head9")
+        self.step(120)
+        self.track("head", "Combat/IA_Game_Combat_Attack", 900, 901, 240)
+        film.wait(30)
+        for name, distance, act in (("clip_spell", 420, lambda: self.spell(FIRE)), ("clip_shot", 420, self.draw)):
+            self.clear()
+            self.crouch("on")
+            self.place()
+            self.step(distance, "behind")
+            self.crouch("on")
+            time.sleep(2.5)
+            film = self.record(name, 11)
+            time.sleep(1)
+            act()
+            film.wait(30)
+            self.log("sneak attack|line|spell|FAULT")
+        self.crouch("off")
+        self.skill("sneak", 50)
+
     def window(self):
         """The window that broke run c6, opened on purpose: seen, closed, and the hero moves again."""
         self.console(f"player.additem {REWARD} 1")
@@ -182,6 +240,27 @@ class More(Combat):
         text = "\n".join(self.last)
         self.verdict("C4 a miss", " HIT hit" not in text and "headshot" not in text, re.findall(r"HIT hit.*|headshot.*", text))
         self.archer()
+
+    def flank(self):
+        """C4, the body of a creature: its rotation held, the bone by the game's own trace beside the bone the module names."""
+        self.console("set gamehour to 12")
+        self.crouch("off")
+        self.place(BEAR)
+        rows = []
+        for side in ("left", "right", "behind", "front"):
+            self.step(230, side)
+            print("lines", side, self.ask(LINES, self.state["target"]), flush=True)
+            self.ask(STAY, f"{self.state['target']} 330")
+            self.shot("body")
+            text = "\n".join(self.last)
+            bones = re.findall(r"arrow into «([^»]*)»", text)
+            damage = [round(float(b) / float(a), 2) for a, b in re.findall(r"DAMAGE hit .* game ([\d.]+) left ([\d.]+)", text)]
+            rows.append((side, bones, damage))
+            if side == "left":
+                self.still("flank", 1600)
+            print("flank", rows[-1], flush=True)
+        body = [r for r in rows if r[1] and "head" not in r[1][-1].lower()]
+        self.verdict("C4 the body of a creature", len(body) >= 2 and all(r[2] == [1.0] for r in body), rows)
 
     def archer(self):
         """An arrow of somebody else in the hero. The fight AI is off since ready_up, so it is switched on for this case. The guard of run c6
