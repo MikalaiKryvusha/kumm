@@ -16,10 +16,12 @@ The numbers a line is compared with are typed from the table of the plan and the
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import time
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
+from komp_live import user  # noqa: E402
 from cases import FIND, FIRE, TARGET, VICTIM, BOW, SWORD, Combat, near, number  # noqa: E402
 
 BEAR, RAT = "00097A16", "00185412"
@@ -59,6 +61,14 @@ def wanted(flags, distance, light, boots, sight, chameleon, sneak, against):
 
 
 class More(Combat):
+    def film(self, label):
+        """Until communicate(b"q"): the length of a way is not known before. terminate() leaves a file of 36 bytes, EXP-0763."""
+        self.focus()
+        return subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-filter_complex",
+                                 f"gfxcapture=hwnd={user.GetForegroundWindow()}:capture_cursor=0:max_framerate=30", "-r", "30", "-fps_mode", "cfr",
+                                 "-c:v", "h264_nvenc", "-preset", "p4", "-cq", "28", "-b:v", "0", str(self.run / (label + ".mp4"))],
+                                stdin=subprocess.PIPE, creationflags=subprocess.CREATE_NO_WINDOW)
+
     def pairs(self, ref=None):
         """Detection lines since the last log(): flags, distance, light, boots, sight, chameleon, Sneak, against, game, ours."""
         rows = []
@@ -282,7 +292,7 @@ class More(Combat):
             self.crouch(down)
             time.sleep(1.5)
             self.log("^$")
-            film = self.record("rat_" + "_".join(re.findall("[a-z]+", name)), 45)
+            film = self.film("rat_" + "_".join(re.findall("[a-z]+", name)))
             rows = []
             for _ in range(9):
                 self.go(240, pace)
@@ -291,7 +301,7 @@ class More(Combat):
                 rows += self.pairs(ref)
                 if rows and rows[-1][1] < 1300:
                     break
-            film.terminate()
+            film.communicate(b"q", timeout=20)
             wrong += self.held(rows)
             watched = [r for r in rows if r[4]]  # the rat has him in view, the page counts that
             now, old = [r[1] for r in watched if r[9] > least], [r[1] for r in watched if r[8] > least]
