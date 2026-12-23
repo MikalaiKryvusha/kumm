@@ -32,6 +32,17 @@ Eleven steps: normal in the middle with 0 %, five above it with +10, +20, +40, +
 
 [AI] Advice: divide. The scale is then a true mirror, the worst sword is about as much worse as the best is better, and every step exists. [/AI]
 
+## Where the player reads it
+
+[OWNER] 23 December 2026 03:09 Minsk · «Сейчас в ваниле у не зачарованного оружия и брони внизу справа нет плашки эффектов. Мы сделаем что у каждого предмета будет эта плашка, как минимум, там будет Качество каждого предмета»
+
+- Situation. A sword without an enchantment is selected in the inventory.
+- Action. The player looks at the lower right corner of the item page.
+- Result. The panel of effects is there, as for an enchanted sword, with at least the line of the quality.
+- Check. The widget tree read by the remote shows the panel and the line for a weapon, an armor and an enchanted sword.
+
+First step, no work started: which blueprint fills that panel and what hides it for an ordinary item. Candidates by name in the reflection dump of KUMM, folder `/Game/UI/Original/GameMenuLayer/Inventory/ItemDetails/Specific/`: `WBP_OriginalMenu_InventoryItemSpecificContentEffects`, `…ContentWeapon`, `WBP_OriginalMenu_InventoryEffectsTitle`. Before a mockup: [the manuals](../../manuals/README.md) and the approved component sheet, house rules 34 and 48a.
+
 ## What is known
 
 - **Svarog's Dream** has 13 steps from Terrible (0) to Absolute (12), nothing below zero. Each step gives +5 % damage, −5 % weight and +2 to the chance of a critical hit, armor, health and mana grow too, [map](../../games/SvarogsDream/GAME_ARCHITECTURE_INTERNAL_MAP.md), [recon](../../researches/svarogs-dream/item-properties-recon.md). Nikolai's scale for Oblivion is a different one, it doubles from step to step.
