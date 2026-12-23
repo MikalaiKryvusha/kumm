@@ -1,0 +1,41 @@
+# Test cases · the two altars by the Intelligence of the hero
+
+> **Created:** 2026-12-23 19:44 +03:00 Minsk · by the seat `helper7`
+> **Parent:** `researches/NEW_magic_altars.md` of `feature/magic-altars` · the gems in [TC_komp_souls101](TC_komp_souls101.md), section E
+> **Status:** [NOT-TESTED in the game]. Section A passes without the game, section B waits for one run in Full
+> **Outbound:** [stand](tools/komp_altars.py) · [broken versions](tools/komp_altars_mutants.py) · [stand of the gems](tools/komp_souls101.py)
+
+**Basis.** His words of 13 December in plan 96 of the pack: 200, 200 and 240 at Intelligence 100, an ever flatter curve above, «условно 10 золотых на интеллекте 100, а после этого сохраняется этот минимальный ценник», the natural logarithm, 800 for the grand gem. <!-- attribution-ok: his words stand in ../../OblivionRemastered/plans/96_mod_queue.md, lines 43 and 56 --> Interview 061 Q2, B: below 50 the formula goes on down. His line of 23 December 16:07: 1600 is twice as strong as 800.
+
+Modules: KrinikOblivionMagicAltars 0.1.0 for the sliders and the fee, KrinikOblivionSmartSoulGems 0.5.0 for the limit of an enchantment.
+
+## A · Without the game, 23 December 2026 19:43
+
+| # | Case | Expected | Status |
+|---|---|---|---|
+| A1 smoke | The agreed table, 30 to 300 | 60/72 at 30, 100/120 at 50, 200/240 at 100, 269/323 at 150, 361/433 at 300 | pass |
+| A2 boundary | Every Intelligence from 0 to 1000 | Limits never fall, fees never rise | pass |
+| A3 | The 16 changed places in the game's own code, 208 runs | The right number, every other register and the flags as the game leaves them | pass |
+| A4 | A spell bought with 9, 10 and more gold | At 100 nine are refused, ten are enough | pass, 168 purchases |
+| A5 failure | One altered byte in any of the places | The module stays off and changes nothing | pass, 131 bytes |
+| A6 neighbour | The shop of finished spells | Its three places are untouched | pass |
+| A7 | The limit of an enchantment, 172 charges at nine values of Intelligence | 523 at 50, 800 at 100, 1077 at 150 for a full grand gem, half of it for 800 | pass |
+| A8 control | Seven broken versions of the module | Each turns the stand red | pass, 7 of 7 |
+
+## B · In the game, one run
+
+Set the Intelligence through the remote, house rule 48c. The log `OBSE/Plugins/KrinikOblivionMagicAltars.log` has a line for every new value.
+
+| # | Case | Expected | Status |
+|---|---|---|---|
+| B1 smoke | The altar of spells, Fire Damage on target, Intelligence 100 | The sliders end at 200, 200 and 240 s, the fee is 10 | not run |
+| B2 | The same at 30, 50 and 150 | 60, 100 and 269 for the strength. The fee at 30 and 50 is the one of the game | not run |
+| B3 | Buy the spell of strength 200 with exactly 10 gold, cast it | It is in the magic menu, the purse is empty, the damage is 200 | not run |
+| B4 boundary | The same with 9 gold | The altar refuses | not run |
+| B5 | The altar of enchanting, a sword and a gem of 1600/1600 at 100 | The strongest effect costs 800, the fee is 10 and 10 gold leave the purse | not run |
+| B6 | A gem of 800 in place of it | 400 | not run |
+| B7 neighbour | The shop of a mage, the price of one spell before and after the module | The same price | not run |
+| B8 | A potion of Intelligence, then the altar | The limits of the higher value | not run |
+| B9 | Save, quit, load | The spell and the sword as they were made | not run |
+
+**Refuted if** the page, the check and the purse show different sums, a slider jumps back to 100, or the shop is cheaper than before.

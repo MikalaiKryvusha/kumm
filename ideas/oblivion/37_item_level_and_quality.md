@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 03:07 +03:00 Minsk · the owner's words in the chat with the seat `creatures`
 > **Parent:** [GOAL.md, generation and inheritance](../../GOAL.md#generation-and-inheritance-in-krinik-oblivion)
-> **Status:** The owner's direction for the future. Not planned, not started. One question to him is open.
+> **Status:** The owner's direction for the future. Not planned, not started. The scale is decided, interview 061.
 > **Outbound:** `plans/NEW_native_birth.md` of `feature/creature-generator`, the first stage · rules of Unliminium 3.6 and 6.1 to 6.4
 
 [OWNER] 23 December 2026 03:06 Minsk · «И хочется в будущем ввести уровень предметам в игре, и уровень их качества, например, как в Сварог Дрим это сделано.» · «Будут уровни кчества вверх и вниз от нормального. Нормальное дает 0% бонуса всем характеристикам. Более высокие качества: +10%, +20%, +40%, +80%, +160%. Низкие качества - те же проценты но снижение характеристик»
@@ -20,7 +20,7 @@ Achieve: two swords of one kind differ, by their level and by their quality, and
 
 Eleven steps: normal in the middle with 0 %, five above it with +10, +20, +40, +80 and +160 %, five below it with the same per cents as a reduction.
 
-❓ **Open, one question to Nikolai.** A reduction by 160 % would leave less than nothing, by 80 % a fifth. Two readings:
+✅ **Decided: divide.** Nikolai, [interview 061](../../interviews/interview_061_komp_people_altars_quality.md) Q3, answer A, 23 December 2026 19:41. How often a quality appears, his comment there: chance along the curve of Gauss, normal most often, the extremes rarely, «Если память не изменяет - в свароге делали ей. Но могу ошибаться.» How Svarog does it is to be read before the plan. The question was: a reduction by 160 % would leave less than nothing, by 80 % a fifth. Two readings:
 
 | Step below normal | Per cent taken away | Divided by the same factor |
 |---|---|---|

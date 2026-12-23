@@ -115,9 +115,12 @@ def use(gem, wanted, scale):
     return taken, (form, charge - taken, wear + taken)
 
 
-def limit(charge, scale, limits):
-    """His words of 23 December 16:07: 1600 is twice as strong as 800. One line from 0 to the limit of the grand soul."""
-    return min(charge, limits[5] * charge // scale[5])
+def limit(charge, scale, limits, mind):
+    """His words of 23 December 16:07: 1600 is twice as strong as 800. One line from 0 to the limit of the grand soul. That limit
+    follows the Intelligence, 13 and 14 December: 800 at 100, «натуральный логарифм - да нравится», 523 at 50 and 1077 at 150."""
+    away = 50 * math.log(1 + abs(mind - 100) / 50)
+    grand = math.floor(limits[5] * (100 + math.copysign(away, mind - 100)) / 50 + .5)
+    return min(charge, grand * charge // scale[5])
 
 
 def strength(cost, factor, charge, scale, offset):
@@ -155,8 +158,8 @@ DLL_BYTES = ct.string_at(DLL_AT, DLL_SIZE)
 class Game:
     """One world: an inventory of soul gems in the memory of the emulator."""
 
-    def __init__(self, code, scale=CHARGE, altar=PACK):
-        self.scale = scale
+    def __init__(self, code, scale=CHARGE, altar=PACK, mind=100):
+        self.scale, self.mind = scale, mind
         self.cpu = u = Uc(UC_ARCH_X86, UC_MODE_64)
         for a, b in CODE:
             u.mem_map(BASE + a, b - a)
@@ -193,10 +196,12 @@ class Game:
         u.hook_add(UC_HOOK_CODE, self.mock)
         self.creature, self.person, self.dead = (self.new(0x200) for _ in range(3))
         self.types = {self.creature: 0x8fe5280, self.person: 0x8fe4be8}
-        vtable = self.new(0x400)
+        vtable = self.new(0x600)
         u.mem_write(vtable + 0x310, struct.pack("<Q", STOP + 0x100))
         u.mem_write(vtable + 0x350, struct.pack("<Q", STOP + 0x110))  # is it an actor
         u.mem_write(STOP + 0x100, b"\xc3")
+        u.mem_write(vtable + 0x578, struct.pack("<Q", STOP + 0x150))  # the value of an attribute
+        u.mem_write(STOP + 0x150, b"\xc3")
         u.mem_write(STOP + 0x110, b"\xb0\x01\xc3")
         u.mem_write(self.dead, struct.pack("<Q", vtable))
         self.container = self.new(0x40)
@@ -240,6 +245,10 @@ class Game:
     def mock(self, u, x, _size, _):
         if x == STOP + 0x100:
             u.reg_write(AX, self.base)
+            return
+        if x == STOP + 0x150:
+            assert u.reg_read(CX) == self.q(BASE + 0x941f708) and u.reg_read(DX) & 0xffffffff == 1, "Intelligence of the hero"
+            u.reg_write(AX, self.mind & 0xffffffff)
             return
         if x == STOP + HASH:
             u.reg_write(AX, (u.reg_read(DX) & 0xffffffff) % 37)
@@ -668,7 +677,8 @@ for scale in (CHARGE, OTHER):
             if charge > scale[5]:
                 continue
             gem = new.item(0x15b8e, 1, [new.data_list(charge, 1)])
-            assert largest_cost(new, gem) == (limit(charge, scale, altar[0]),) * 2, (scale, altar, charge, largest_cost(new, gem))
+            for new.mind in (0, 14, 50, 99, 100, 101, 150, 300, 1000):
+                assert largest_cost(new, gem) == (limit(charge, scale, altar[0], new.mind),) * 2, (scale, altar, charge, new.mind, largest_cost(new, gem))
             for name, (cost, factor) in EFFECTS.items():
                 assert constant(new, gem, cost, factor) == [strength(cost, factor, charge, scale, altar[1])] * 3, (name, charge, constant(new, gem, cost, factor))
             looked += 1
@@ -679,7 +689,8 @@ for scale in (CHARGE, OTHER):
             for name, (cost, factor) in EFFECTS.items():
                 assert constant(old, gem, cost, factor) == [math.floor(cost * factor * size + altar[1] + 0.5)] * 3, (name, size)
         full = [g.item(0x15b8e, 1, [g.data_list(scale[5], 1)]) for g in (old, new)]
-        assert largest_cost(old, full[0]) == largest_cost(new, full[1])
+        new.mind = 100
+        assert largest_cost(old, full[0])[0] == min(scale[5], altar[0][5]) and largest_cost(new, full[1])[0] == min(scale[5], 2 * altar[0][5])
         for cost, factor in EFFECTS.values():
             assert constant(old, full[0], cost, factor) == constant(new, full[1], cost, factor)
 # The numbers told to him on 23 December, worn gems and gems of other kinds: only the charge counts.
@@ -689,12 +700,15 @@ for form, charge, wear, cost, ring in ((0x15b8e, 1600, 0, 400, 61), (0x15b8e, 15
                                        (0x23d67, 150, 0, 37, 6), (0x192, 1600, 0, 400, 61), (0x193, 1271, 0, 317, 49), (0x382df, 1600, 0, 400, 61)):
     lists = () if form in BORN and not wear else [new.data_list(charge, 1, wear=wear)]
     gem = new.item(form, 1, lists)
-    assert largest_cost(new, gem) == (cost, cost), (hex(form), charge, wear, largest_cost(new, gem))
+    assert [largest_cost(new, gem) for new.mind in (50, 100, 150)] == [(limit(charge, CHARGE, PACK[0], m),) * 2 for m in (50, 100, 150)]
+    new.mind = 100
+    assert largest_cost(new, gem)[0] in (2 * cost, 2 * cost + 1), (hex(form), charge, wear, largest_cost(new, gem))  # told at 400, 800 at 100
     assert constant(new, gem, *EFFECTS["fortify attribute"]) == [ring] * 3, (hex(form), charge, constant(new, gem, *EFFECTS["fortify attribute"]))
 # A gem of another mod follows the same line, a gem without a soul allows nothing.
 new.form(0x5000123, base_soul=3, capacity=5)
-assert largest_cost(new, new.item(0x5000123, 1)) == (200, 200) and largest_cost(new, new.item(0x23d67, 1)) == (0, 0)
-print("altar:", looked, "charges on one line with two scales and two sets of limits, five constant effects, 12 gems with the numbers told to the owner")
+assert largest_cost(new, new.item(0x5000123, 1)) == (400, 400) and largest_cost(new, new.item(0x23d67, 1)) == (0, 0)
+assert [limit(1600, CHARGE, PACK[0], m) for m in (50, 100, 150, 200)] == [523, 800, 1077, 1239], "the table he agreed to"
+print("altar:", looked, "charges on one line with two scales, two sets of limits and nine values of Intelligence, five constant effects, 12 gems with the numbers told to the owner")
 
 # --- What the menus write -------------------------------------------------------------------------------------------
 def text(g, at):

@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0788 · 2026-12-23 · ✅ · #oblivion #reverse-engineering #altars #blast-radius
+class: shared-setting-two-users
+mechanized: `testcases/tools/komp_altars.py` asserts that the three places of the shop stay untouched
+**Context:** The fee of the altar of spells had to follow the Intelligence. The trial of 14 December changed the setting fSpellmakingGoldMult.
+**Tried / did:** Listed every reader of the setting, then asked the vtables which menu owns each reader.
+**Result:** ✅ Three of eleven readers belong to SpellPurchaseMenu, the shop of finished spells. A changed setting would have made every spell of every mage cheap, and nobody would have looked there.
+**Lesson:** Before a value of the game is changed, name the owner of EVERY reader. The address alone does not say it, the class does.
+**Repro:** `python -B -X utf8 testcases/tools/komp_exe_refs.py <exe> refs 8fb5b08`, then `komp_exe_vtable.py <exe> SpellPurchaseMenu,SpellMakingMenu`.
+**Trigger:** writing to a game setting, or replacing the code that reads it.
+
 ### EXP-0787 · 2026-12-23 · ❌→✅ · #testing #claims #shell #stand
 class: exit-code-of-another-command
 mechanized: none: the last line of a run's own output is read beside every exit code

@@ -1,0 +1,27 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_061_komp_people_altars_quality.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-23T16:41:35.063Z",
+  "atHuman": "23 декабря 2026, 19:41 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "D",
+      "text": "стражники однажды сгенерируются и новые появляться не будут? или игра их тоже умеет спавнить?",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "B",
+      "text": "",
+      "comment": ""
+    },
+    "Q3": {
+      "choice": "A",
+      "text": "",
+      "comment": "И частота встречи того или иного качества предмета полностью подчиняется случайности по кровой гауса. Если память не изменяет - в свароге делали ей. Но могу ошибаться."
+    }
+  },
+  "rev": "48e2a734e20b188e1e262becc59c75ebebc7f00621277402abb526a0bfd70c43",
+  "revAfter": "86a29059c841f7f2d528834cc30b05b226f484c5a69ff9681efff464cd2e2da8"
+}

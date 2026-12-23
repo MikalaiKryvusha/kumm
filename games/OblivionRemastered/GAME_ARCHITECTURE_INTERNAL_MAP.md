@@ -166,6 +166,14 @@ The first byte of a form is the index of its plugin. Full has two plugins near t
 
 A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`, type 0x2F). The charge is not stored: `exe+0x69303D0` turns the size into one of five integer settings (`iSoulLevelValue…`), `exe+0x66401D0` gives the charge of an item to the altar and the enchanting page. Capture is `exe+0x66486C0` with one caller, it takes only empty gems. The size is also an index into a table of six pointers at `exe+0x9481C80`, so a size above 5 reads foreign memory. All readers and the design of the poured charge: `researches/200_soul_gems.md` in branch `feature/soul-gems` of the private pack. Tools: [komp_extra_users.py](../../testcases/tools/komp_extra_users.py) lists who uses one kind of item data, [komp_exe_refs.py](../../testcases/tools/komp_exe_refs.py) who uses an address.
 
+### Who lives in the world and how they get there (23 December 2026, counted in Oblivion.esm, `komp_world_actors.py`)
+
+- 8005 points of the world roll a list: 5962 give creatures only, 945 persons only, 1098 either. These go through the factory call 693E83D.
+- Placed by name: about 1400 places with creatures (696 animals and monsters, goblins, ogres and minotaurs among them, 659 undead, 47 daedra) and 2190 with persons. They enter by another way, not read for the generator yet.
+- Persons: 2482 records, 1568 follow the level of the hero. Guards and legion stand at hero + 10 (251 of 349 guards), most bandits at hero - 1 to hero - 3.
+- **Who comes back after death:** 341 of the 390 places of guards carry the respawn flag (ACBS 8), the game puts the same person there again when the cell is reset. No bandit, marauder, necromancer or vampire placed by name comes back, their lists fill the place anew.
+- The shop of finished spells reads the same fee setting as the altar of spells, `exe+0x8FB5B08`, so a changed setting changes the shop too. Slot 0x578 of an actor's vtable is `int GetActorValue(int)`, PlayerCharacter has its own, 65F7DA0. Both altars: `researches/NEW_magic_altars.md` of `feature/magic-altars`.
+
 ### Personal records of creatures and temporary forms (23 December 2026, Steam 1.512.105.0, read in the executable, nothing called)
 
 - The game can give one creature a record of its own: CreateFullActorCopy (6A091D8) copies the record of the species, calls the ordinary factory (6627C60) with the copy and enters it into the save (6703220). While loading 670F1A0 reads these records. Trial 207 of 15 December ran this command in the game.
