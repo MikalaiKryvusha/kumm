@@ -108,6 +108,15 @@ class: expectation-from-the-wrong-source
 **Trigger:** writing an expected number for a creature, an item or a spell → read it with `komp_soul_records.records(...)` over the whole load order, never from Oblivion.esm
 **Not for:** places and lists of the world, those were counted in Oblivion.esm and few plugins of Full change them
 
+### EXP-0792 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #remote #red
+class: red-of-the-stand
+mechanized: `.work/compass/run_clock.py` reads the line through the tree of the widget and waits 50 s after `coc`
+**Context:** The first run of the clock above the compass. Ten cases said FAIL, «0 line(s)».
+**Tried / did:** Read the log of the module and one 4K frame before touching the code.
+**Result:** ✅ The module had the line and the frame showed 13:00. The stand searched all text blocks by a part of their path that the game does not use. After `coc` it also sent a command within 45 s: the remote was blocked and could not even quit.
+**Lesson:** A red of a new stand is checked against a second witness first, the log of the product or a frame. Read the same object the product reads, by the same way.
+**Trigger:** every case of a new stand is red, and the product's own log says it works.
+
 ### EXP-0791 · 2026-12-23 · ❌→✅ · #oblivion #ui #assets #testing #eyes
 class: pin-of-a-part-stays-green
 mechanized: `linked()` and the name of the archive in `tools/pack050/hud.py` of the private pack, tests in `test_hud.py`, branch `feature/compass`

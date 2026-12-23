@@ -194,6 +194,11 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 - Seen in the game on 23 December 21:31: the hour goes on in a cave, 11 new minutes in a minute at the timescale of 10. A compass widget takes a further text block: `retoc` and UAssetGUI accept two new exports at the end of the package, the block follows the plate by itself.
 - **Resource HUD (Nexus 5804) of Full does nothing in our game:** `MSPR.log` says «stays off: the exe is not Steam 19115871». On an exe it accepts it draws a clock of its own above the compass, so the setting `bClock` has to be 0 beside our clock.
 
+### How an amulet follows the shirt (23 December 2026, read in the code of Nexus 5865 and with the remote, 1.512.105.0)
+
+- The upper body part holds the wanted value, `AmuletChestSnappingAlpha`, for a woman `AmuletFemaleChestSnappingAlpha`. The animation of the amulet holds the one in use, `ChestSnappingAlpha`. `VAmuletModularBodyPart:UpdateChestSnappingAlpha` brings it over. `bShouldHideAmulet` of the shirt hides the amulet, `bIgnoreChestSnapping` of the amulet leaves the rule out.
+- Seen on the save of the bridge, first person, a shirt that hides amulets: 0.400 in use, 1.000 wanted, right after putting it on and after a travel. Whether this is the fault of a visible amulet or only a hidden one nobody updates is open.
+
 ### Personal records of creatures and temporary forms (23 December 2026, Steam 1.512.105.0, read in the executable, nothing called)
 
 - The game can give one creature a record of its own: CreateFullActorCopy (6A091D8) copies the record of the species, calls the ordinary factory (6627C60) with the copy and enters it into the save (6703220). While loading 670F1A0 reads these records. Trial 207 of 15 December ran this command in the game.
