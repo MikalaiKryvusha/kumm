@@ -1,6 +1,6 @@
 # Bug 205 · Loading a save of a hero with a Russian name crashes the game
 
-**Status:** ✅ Full since 0.4.2, 22 December 2026. Fixed Vanilla since 0.4.4, 23 December 2026, 20:30, [report](../testcases/reports/2026-12-23_komp044_names.md). The public issue 4 is closed by the owner's word
+**Status:** ✅ Full since 0.4.2, 22 December 2026. Fixed Vanilla since 0.4.4, 23 December 2026, 20:30, [report](../testcases/reports/2026-12-23_komp044_names.md). The public issue 4 is closed, commit 5435ac60
 **Severity:** S1 · the player loses access to every autosave and named save of that hero
 **Public issue:** [krinik-oblivion-mod-pack #4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/4), Full RU 0.4.1, Steam 1.512.105.0, 22 December 2026
 **Fixing:** this session (22 December 2026)
