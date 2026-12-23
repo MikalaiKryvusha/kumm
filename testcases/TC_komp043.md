@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 02:30 +03:00
 > **Parent:** [epic 175](../../OblivionRemastered/plans/175_EPIC_komp043.md) · [bug 273](../bugs/273_komp_ru_alt_voice.md) · [bug 274](../bugs/274_komp_voice_demo_crashes.md) · [bug 275](../bugs/275_komp_lost_texts.md)
-> **Status:** T1 to T11 have run on the first pack ca4293952ad1, V and P are open
+> **Status:** T1 to T11 have run on the first pack ca4293952ad1, V has run once, see the rows, P is open
 > **Outbound:** [report of the voice build](reports/2026-12-23_komp_voices_whole.md) · composer `tools/pack043/build.py`, branch `0.4.3-build` of the private pack
 
 **Basis.** [OWNER] 22 December 2026 23:41 Minsk · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать». The expected texts and lengths come from the files, each named in its row.
@@ -35,19 +35,19 @@
 
 | # | Kind | Case | Expected | Status |
 |---|---|---|---|---|
-| V1 | smoke | Update by the launcher from candidate 1, then a talk in the prison | The game loads, Valen Dreth speaks Russian, the mouth moves to the end of the line | not run |
-| V2 | boundary | The announcer of the Arena, `arenaic_icannouncer_00048377`, 20.95 s, the longest line | Heard to the last word, the mouth with it | not run |
-| V3 | boundary | Lines with a length of `archives.py` that the game uses: the greeting of a legionary, `imperiallegiondialogue_greeting_0004762c`, 13.04 s, 9.43 in the author's archive. An Orc at the shrine of Malacath, 00026b66, 11.84 s, 9.20 | Heard to the last word | not run |
-| V4 | | A guard with `altvoice`, a beggar of the Imperial City, a Khajiit, an Argonian, an Orc | Russian speech, one of each race is enough | not run |
-| V5 | | Ilav Dralgoner, `DEAk01` at 10, a voice of the neural network | As Nikolai heard it on 23 December 00:28 | not run |
-| V6 | | Shivering Isles: Sheogorath, se08, 00091351. Knights: Sir Thedret or another knight, nd00 | Russian speech and mouth | not run |
-| V7 | | Amusei, tg04, 00010708. His four faces have the odd form that `lips_check.py` had refused | The mouth moves, no crash | not run |
-| V8 | | The intro film of a new game | Its Russian sound, the music is there | not run |
-| V9 | neighbours | A shop, a fight with shouts, a book, footsteps and music for ten minutes | No silent person, no missing sound, no crash record | not run |
-| V10 | cost | The same walk and talk with 0.4.2 and with the candidate, the game in front | Frame time and spikes no worse. Three times as many files are open | not run |
-| V11 | control | V3 with the author's archive instead of the repaired one | The legionary ends after about 9.4 s. Without this row V3 proves nothing about the repair | not run |
+| V1 | smoke | Update by the launcher from candidate 1, then a talk in the prison | The game loads, Valen Dreth speaks Russian, the mouth moves to the end of the line | partial 23 December 04:30: installed from 0.4.2 by the launcher's code, 750 files verified, the game loads. The prison did not start, the script left the race question open, [run](reports/2026-12-23_komp043_game.md) |
+| V2 | boundary | The announcer of the Arena, `arenaic_icannouncer_00048377`, 20.95 s, the longest line | Heard to the last word, the mouth with it | blocked: the placed announcer said nothing. Instead Claudius Arcadia, 16.88 s, whole to the last word, the mouth with it. Lord Lovidicus, 23.55 s, did not talk, [run](reports/2026-12-23_komp043_game.md) |
+| V3 | boundary | Lines with a length of `archives.py` that the game uses: the greeting of a legionary, `imperiallegiondialogue_greeting_0004762c`, 13.04 s, 9.43 in the author's archive. An Orc at the shrine of Malacath, 00026b66, 11.84 s, 9.20 | Heard to the last word | pass 04:52 for Adamus Phillida, 13.04 s, whole. The Orc at the shrine not run, [run](reports/2026-12-23_komp043_game.md) |
+| V4 | | A guard with `altvoice`, a beggar of the Imperial City, a Khajiit, an Argonian, an Orc | Russian speech, one of each race is enough | pass 04:33 to 04:48: guard, beggar, Khajiit, Argonian, Dunmer, Orc, all by the recordings, [run](reports/2026-12-23_komp043_game.md) |
+| V5 | | Ilav Dralgoner, `DEAk01` at 10, a voice of the neural network | As Nikolai heard it on 23 December 00:28 | pass 04:50, «Договор нарушен. Враг победил.», 5.13 s, whole. By ear nobody, [run](reports/2026-12-23_komp043_game.md) |
+| V6 | | Shivering Isles: Sheogorath, se08, 00091351. Knights: Sir Thedret or another knight, nd00 | Russian speech and mouth | pass for Knights, Sir Thedret, two lines whole, and for a woman of Dementia, 5.55 s. Sheogorath opened the talk and said nothing, open, [run](reports/2026-12-23_komp043_game.md) |
+| V7 | | Amusei, tg04, 00010708. His four faces have the odd form that `lips_check.py` had refused | The mouth moves, no crash | pass 04:34, «Продолжай.», the mouth opens and closes with the line, [run](reports/2026-12-23_komp043_game.md) |
+| V8 | | The intro film of a new game | Its Russian sound, the music is there | not judged: the film ran and was recorded, movie.wav in v2, nobody compared its sound, [run](reports/2026-12-23_komp043_game.md) |
+| V9 | neighbours | A shop, a fight with shouts, a book, footsteps and music for ten minutes | No silent person, no missing sound, no crash record | partial: a fight of 40 s and 25 minutes of play in two games. One crash at 04:42:52, bug 274, when the script closed a talk in the middle of a line. A shop, a book and music not looked at, [run](reports/2026-12-23_komp043_game.md) |
+| V10 | cost | The same walk and talk with 0.4.2 and with the candidate, the game in front | Frame time and spikes no worse. Three times as many files are open | pass standing: 66.5 frames a second and 14.7 ms CPU, 66.1 and 14.8 on 0.4.2, worst 1 % 17.2 and 19.4. In a talk 89 and 68, with different people, so no comparison, [run](reports/2026-12-23_komp043_game.md) |
+| V11 | control | V3 with the author's archive instead of the repaired one | The legionary ends after about 9.4 s. Without this row V3 proves nothing about the repair | fail as a control 05:11: with the author's two archives the line of V3 is whole too. So V3 does not prove the repair of the archives, [run](reports/2026-12-23_komp043_game.md) |
 
-**One queue for V, prepared on 23 December 04:18, not run yet.** `python -B -X utf8 testcases/tools/komp-voices/queue043.py go`, lock kumm-voices, starts from the published 0.4.2 (7c3aec8f4fc7). Its steps can be named one by one: `before` · `install` · `talks` · `prison` · `control`. It writes heard.txt (which sound file a recording holds) and ends.txt (was the line heard to its last word) into `.work/komp043/v*`. The end check was tried on the recordings of T9: the guard 10.60 s and M'aiq 6.86 s, both whole. V9 in the queue is a fight and the whole playing time, a shop and a book are still by hand.
+**One queue for V, run on 23 December 04:23 to 05:11.** `python -B -X utf8 testcases/tools/komp-voices/queue043.py go`, lock kumm-voices, starts from the published 0.4.2 (7c3aec8f4fc7). Its steps can be named one by one: `before` · `install` · `talks` · `prison` · `control`. It writes heard.txt (which sound file a recording holds) and ends.txt (was the line heard to its last word) into `.work/komp043/v*`. The end check was tried on the recordings of T9: the guard 10.60 s and M'aiq 6.86 s, both whole. V9 in the queue is a fight and the whole playing time, a shop and a book are still by hand.
 
 ## The way to the player
 

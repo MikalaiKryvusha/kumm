@@ -155,7 +155,8 @@ def play(run):
         time.sleep(2)
         live.say("asks", scene.send("message", "")[:120])
         live.still("after_done")
-        scene.send("message", "")
+        # An empty text only reads the question. On 23 December the race question stayed open for eight minutes, no prison came.
+        scene.send("message", "Вы уверены, что хотите выбрать")
         prison = both(live, "prison", PRISON)
         live.say(live.ask(WHERE))
         listen(live, PRISON - 10)
