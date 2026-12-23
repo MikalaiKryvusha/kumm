@@ -8,7 +8,7 @@
 1. At 80 % of the window bring the work to a cut, at 85 % `/end-chat-soft`: this section, commits, pushes, the game back if it is yours.
 2. Write the order for the next coordinator into `.work/team045c/coordinator_<n>.txt`, first word `resume`, the seat `main045d`, then `e`, this rule in it. Open it: `node tools/open_chat.mjs .work/team045c/coordinator_<n>.txt "<title>"`. Tell the open helpers in one line who coordinates.
 3. **Both releases have his word.** [OWNER] 24 December 2026 02:40 Minsk · «На релиз нового лаунчена 0.5.6 есть добро, на релиз сборки 0.4.5 есть добро» · «Буду нужен - зовите голосом, пожалуйста». So they are published as soon as their checks are done, the launcher first. No check is left out because he sleeps.
-4. Two helpers at the most, as before: `game045` and `arch045`. A helper at its end hands over the same way, one goes, one comes.
+4. **At least one helper is always at work beside the coordinator,** two at the most. [OWNER] 24 December 2026 02:47 Minsk · «Следи, чтобы всегда с тобой работало минимум один помощник». Now `game045` and `arch045`, after it `launcher056`. A helper at its end hands over the same way, one goes, one comes. Before a helper closes, its next order is ready. Work that needs neither the game nor his word for a free one: phase 1 of [epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md).
 
 [OWNER] 24 December 2026 01:49 Minsk · «закрывай чат, поднимай нового координатора и двух ему помощников». The seat main045b, session 334c8fab, is closed. The new seats: `main045c` coordinates, `game045` has the game, `docs045` writes and reviews. Their orders stand in `.work/team045c/`. [What was here before](PROJECT_HISTORY.md#24-december-2026--the-top-of-statusmd-at-the-closing-of-main045b).
 
