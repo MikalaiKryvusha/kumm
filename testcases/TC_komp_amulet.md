@@ -9,7 +9,7 @@
 
 | # | Kind | Steps | Expected | Status |
 |---|---|---|---|---|
-| A0 | control | the whole set WITHOUT the module | at least one of A1 to A6 shows two different numbers and an amulet inside the chest on the still | refuted in run m3 of 24 December 2026 00:03 to 00:08: all six show 0.900 of 0.900, the fault is not reproduced with these two shirts |
+| A0 | control | the whole set WITHOUT the module | at least one of A1 to A6 shows two different numbers and an amulet inside the chest on the still | refuted. Run m3 of 24 December 2026 00:03: all six show 0.900 of 0.900. Run m4 of 00:40, shirts of 1.000 and 0.600: A1 to A7 and A10 hold their numbers. Run m5 of 00:47, a save made with the amulet on: A8 holds. The still of A10 shows the back of the hero, so only its number is known |
 | A1 | smoke | third person, amulet on, another shirt that shows it | the two numbers are the same, the amulet lies on the shirt | |
 | A2 | | the amulet off and on | the same | |
 | A3 | | a shirt with another number | the number of the new shirt | |

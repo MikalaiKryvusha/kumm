@@ -5,6 +5,8 @@
 
 [OWNER] 23 December 2026 Minsk · 21:14 «хочется взять»
 
+🔴 **The fault does not exist on our version of the game,** three control runs without the module on 24 December 2026, [cases](../../testcases/TC_komp_amulet.md): two shirts with different numbers, a cave, a town, both views, the necromancer's amulet, a save loaded with the amulet on. The number in use was the right one each time. So the module would repair nothing and leaves 0.4.5. The page is about another build of the game, its author names a file of 160 654 648 bytes. Taken up again when a player shows a sunken amulet.
+
 **Source:** [Nexus 5865](https://www.nexusmods.com/oblivionremastered/mods/5865), LinnuteeInnovations, version 1, file 24556, 9 KB, 11 December 2026. All 7 comments read, the bug «Menu Lags» by its title only.
 
 **What a player gets.** After a load, a door or a fast travel the amulet no longer sinks into the chest of the hero.
