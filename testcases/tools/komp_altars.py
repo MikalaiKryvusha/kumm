@@ -23,7 +23,7 @@ work = Path(sys.argv[1]).resolve()
 exe = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe")
 pe = pefile.PE(str(exe), fast_load=True)
 BASE, SIZE = pe.OPTIONAL_HEADER.ImageBase, pe.OPTIONAL_HEADER.SizeOfImage
-CODE = [(0x67a6000, 0x67aa000), (0x67bb000, 0x67c7000)]
+CODE = [(0x67a6000, 0x67aa000), (0x67bb000, 0x67c7000), (0x678c000, 0x678e000), (0x6881000, 0x6882000), (0x6937000, 0x6938000), (0x6617000, 0x6618000), (0x6820000, 0x6821000)]
 SPELL, ENCHANT, MAG, AREA, DUR = 0x8fb5b08, 0x8fb5b18, 0x9485380, 0x9485410, 0x94853c8
 MIN = {MAG: 0x94853a8, AREA: 0x94853e0, DUR: 0x9485390}
 STOCK = {MAG: 100.0, AREA: 100.0, DUR: 120.0}
@@ -32,6 +32,7 @@ FEES = {0x67c15d8: (1, SPELL), 0x67c1669: (6, SPELL), 0x67bcbd8: (0, SPELL), 0x6
         0x67c18a2: (0, ENCHANT), 0x67c1967: (6, ENCHANT), 0x67c1a3b: (0, ENCHANT), 0x67a6630: (0, ENCHANT), 0x67a66ce: (0, ENCHANT),
         0x67a8818: (0, ENCHANT), 0x67a9682: (0, ENCHANT), 0x67a9701: (0, ENCHANT)}
 LIMITS = {0x67c00c1: MAG, 0x67bfe01: AREA, 0x67c03f3: DUR}
+BLOCKS = {0x67a6301: 25, 0x678ce50: 14, 0x67bfb55: 13, 0x67bfb69: 16, 0x67a952f: 5}  # the staves since 0.2.0, komp_staves.py
 SHOP = (0x67c5b11, 0x67c5b2e, 0x67c6081)  # finished spells, never touched
 
 
@@ -89,8 +90,12 @@ def changed():
 
 
 spans = {**{p: 8 for p in FEES}, **{p: 9 for p in LIMITS}}
+fresh()
+assert fixture.testCopy(BASE, SIZE) == 0
+with_staves = 0x67a6303 in changed()  # the first two bytes of the block stay
+checked = {**spans, **(BLOCKS if with_staves else {})}
 refused = 0
-for place, size in spans.items():
+for place, size in checked.items():
     for i in range(size):
         fresh()
         ct.c_ubyte.from_address(BASE + place + i).value ^= 0xff
@@ -99,7 +104,7 @@ for place, size in spans.items():
 fresh()
 assert fixture.testCopy(BASE, SIZE) == 0
 touched = changed()
-assert set(touched) <= {p + i for p, n in spans.items() for i in range(n)} and all(any(p <= t < p + n for t in touched) for p, n in spans.items())
+assert set(touched) <= {p + i for p, n in checked.items() for i in range(n)} and all(any(p <= t < p + n for t in touched) for p, n in checked.items())
 assert not any(s <= t < s + 8 for s in SHOP for t in touched), "the shop of finished spells"
 assert fixture.testCopy(BASE, SIZE) and changed() == touched, "second installation"
 NOW = {a: ct.string_at(BASE + a, b - a) for a, b in CODE}

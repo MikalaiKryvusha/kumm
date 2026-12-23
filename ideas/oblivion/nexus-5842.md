@@ -5,6 +5,8 @@
 
 [OWNER] 23 December 2026 Minsk · 21:16 «Хочется взять, чтобы дать игрокам возможность свои посохи зачаровывать» · «нужна будет локализация, проверка на совместимость»
 
+**Loot too, decided on 23 December 2026 22:08 Minsk.** [OWNER] «незачарованные посохи должны стать частью случайного лута, который может быть найден в контейнерах, и в некоторых врагах-магах, шачанах». Rindir is not the only source: the leveled lists of the game get the blank staves, chests and some hostile mages and shamans.
+
 **Source:** [Nexus 5842](https://www.nexusmods.com/oblivionremastered/mods/5842), RobertX13forNexus, version 1.1, files 24633 (generic), 24634 (rare), 24635 (replicas), 15 December 2026. No comments.
 
 **What a player gets.** Rindir in the Imperial City sells blank staves. The replica version has 13: three wooden ones, goblin, crystal, bones, nature, ice, scamp, and copies of Sanguine's Rose, the Skull of Corruption, Wabbajack and the staff of Sheogorath.
