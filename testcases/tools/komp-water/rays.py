@@ -117,8 +117,24 @@ VARIANTS |= {
     "farworld300": {**LAND, FAR: 1, RADIUS: 30000},
     "long": {**LAND, LONG: 4},
     "wide": {**LAND, RADIUS: 300000},
+    # 23 December 13:36, the Niben bridge, Nikolai's own place: `land` leaves the water brown from 660 m on and loses the far forest. `wide` takes the
+    # brown away. Trees that look smaller than CullAngle, 2 degrees, about 700 m for a tree, stay out of the ray world.
+    "wide_trees": {**LAND, RADIUS: 300000, CLUSTER: 150000},
+    "wide_small": {**LAND, RADIUS: 300000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": .5},
+    "mid_small": {**LAND, RADIUS: 200000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": .5},
+    # With them the crowns stand in the water, cut off by a straight line: a near ray ends before the trees.
+    "wide_long2": {**LAND, RADIUS: 300000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": .5, LONG: 2},
+    "wide_long4": {**LAND, RADIUS: 300000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": .5, LONG: 4},
+    # In motion wide_long4 costs 3.5 FPS more than `land` (flight of 13:49, 54.7 and 51.2). Fewer small trees, and the mountains beyond 3 km.
+    "deg1": {**LAND, RADIUS: 300000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": 1, LONG: 4},
+    "far10": {**LAND, RADIUS: 1000000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": 1, LONG: 4},
+    "far10long": {**LAND, RADIUS: 1000000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": 1, LONG: 14},
+    # His question of 13:41: is the far mist in the water? No, a ray brings the colour of the tree only. The help text of SampleFog: «Sample the
+    # fog contribution in Lumen tracing. Disabled by default.»
+    "fog": {**LAND, RADIUS: 300000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": .5, LONG: 4, L + "SampleFog": 1},
+    "mid_long2": {**LAND, RADIUS: 200000, CLUSTER: 150000, G + "InstancedStaticMeshes.CullAngle": .5, LONG: 2},
 }
-NAMES += [FAR, FAR + ".MaxTraceDistance", L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.AsyncCompute", "r.RayTracing.AsyncBuild", "r.RayTracing.AllowInline",
+NAMES += [L + "SampleFog", FAR, FAR + ".MaxTraceDistance", L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.AsyncCompute", "r.RayTracing.AsyncBuild", "r.RayTracing.AllowInline",
           "r.RayTracing.AutoInstance", "r.RayTracing.DynamicGeometryLastRenderTimeUpdateDistance", "r.RayTracing.ExcludeTranslucent", "r.RayTracing.ExcludeSky",
           L + "HardwareRayTracing.SkipTwoSidedHitDistance", L + "HardwareRayTracing.SkipBackFaceHitDistance", "r.RayTracing.Nanite.CutError",
           "r.RayTracing.Nanite.MaxBuiltPrimitivesPerFrame", "r.RayTracing.Nanite.StreamOut.MaxNumVertices", "r.RayTracing.Nanite.StreamOut.MaxNumIndices",

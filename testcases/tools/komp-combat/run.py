@@ -8,6 +8,7 @@ english: like go, in English: the settings of the owner with another language, f
 stop: the end by hand after a failed case. [NOT-TESTED]
 """
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -17,6 +18,9 @@ import komp_session as session  # noqa: E402
 
 WHO = "kumm-combat"
 RUNS = HERE.parents[2] / ".work/combat_src/runs"
+# His save at the lake Rumare and his settings without the water by rays, as a player of 0.4.3 has them. His newest save changes from
+# day to day. Made from .work/save276/overlay_clean and .work/water_menu/settings_before.
+STAND = RUNS.parent / "stand"
 
 
 def stand(*arguments):
@@ -61,14 +65,15 @@ def chosen(steps):
 
 
 def english(folder):
-    """The owner's settings with the other language, komp_run.ps1 takes them for one run and returns his own."""
-    source = Path.home() / "Documents/My Games/Oblivion Remastered/Saved/SaveGames/Save_Settings.sav"
-    b = bytearray(source.read_bytes())
+    """The saves of the stand with the other language, komp_run.ps1 takes them for one run and returns the owner's."""
+    b = bytearray((STAND / "Save_Settings.sav").read_bytes())
     i = b.index(b"culture=")
     j = b.index(b"ru\0", i)
     assert j - i < 64
     b[j:j + 2] = b"en"
     folder.mkdir(parents=True, exist_ok=True)
+    for save in STAND.glob("*.sav"):
+        shutil.copy2(save, folder)
     (folder / "Save_Settings.sav").write_bytes(b)
     return str(folder)
 
@@ -76,7 +81,7 @@ def english(folder):
 def go(run, dlls, *steps, module=True, lang="ru"):
     with session.with_lock(WHO, "headshots, hidden spells, stealth: one run", 25 + 3 * len(steps)):
         stand("install" if module else "control", dlls)
-        session.start(RUNS / run, WHO, english(RUNS.parent / "english") if lang == "en" else None, lang)
+        session.start(RUNS / run, WHO, english(RUNS.parent / "english") if lang == "en" else STAND, lang)
         from more import More
         (chosen(steps) if steps else series if module else alone)(More(RUNS / run))
         finish(run, dlls)

@@ -24,6 +24,8 @@
 
 [OWNER] 22 December 2026 22:32 Minsk, on R7 and R8: «ну и нужно, чтобы стрелы физически в голове застревали» · «и в инфентарь врага клались, как в нативной логике».
 
+[OWNER] 23 December 2026 13:31 Minsk, playing 0.4.2 with the water: «почему-то уроны в голову не работают» · «в момей сборке это стоит?». The module was not installed, he expects it in his own game. Install it there as soon as the open cases pass.
+
 ## 3. Coverage matrix
 
 | Dimension | Covered | Not covered, risk |

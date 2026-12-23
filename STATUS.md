@@ -1,6 +1,27 @@
 # KUMM — Current Status
 
-## 23 December 2026 12:53 · handover of session cf1bf3, the main agent · resume here first
+## 23 December 2026 · handover of session eb1c91, the main agent · resume here first
+
+[OWNER] 23 December 2026 Minsk, while he played · 13:22 «ты мне включи в настройках на постоянноку» · «я так играть тебпрь буду» · 13:31 «почему-то уроны в голову не работают» · «в момей сборке это стоит?» · 13:32 «стою на мосту Небей, вдали вода не отражает» · «в остальном красиво, но не хватате FPS» · 13:34 «может можно с увеличением расстояния упрощать лучи?» · 13:39 «А земля дальняя отражается?» · 13:41 «Туман дальний отражается?». All were answered in the chat.
+
+- [ ] 🎯 **1. The new far water into his game.** `feature/water-rays` 650d830 and 692dd60, build 13: far shore, far forest and snow mountains stand in the water, [notebook](../OblivionRemastered/researches/132_instances.md#23-december--water-by-hardware-rays-what-it-costs-and-what-it-loses). The VALUES were seen in the game, the MODULE with them not yet. Cases W14 and W15 of [TC_komp_water_rays](testcases/TC_komp_water_rays.md): `.work/water_menu/start_at.py <run> bridge` starts at his bridge with his settings, rays on. Then compose and install for him, together with combat and the soul gems. He plays now with build 12, 778cfc4772d8, rays ON in his settings.
+- [ ] 🎯 **2. His word is awaited:** shadows and global illumination from «Ультра» to «Высоко»? Bridge 58 → 69 FPS, lake in the sun 53 → 56. [Page with three pairs](../OblivionRemastered/releases/0.5.0/comparison/water/far/index.html), link given at 14:03. On his yes write `ShadowQuality` and `GlobalIlluminationQuality` 2 through the page of the game (`testcases/tools/komp-water/levels.py` shows how), keep a copy of his settings first.
+- [ ] 🎯 **3. Combat for 0.4.3 and for his own game.** Results of the runs stand below this list. He expects head shots in his game.
+- [ ] 🎯 **4. Pack 0.4.3, folder `.work/ft_build43`.** Soul gems and combat are joined into `tools/pack043/build.py` (`--combat <SDK>`, SDK = `.work/komp112/manager215/sdk/src/include`), the plugins are pinned to the bytes seen in the game, `combat.py` had left out the four variants with the other speech, repaired. Tests: `test_build.py` needs PACK042, GAME, WHISTLE (`OblivionRemastered/_library/_downloads/batch6_qol2/Horse Whistle RU 3155 …zip`), SCRATCH, SDK. The pages are written for both features, 126 mods, 16 of ours: `.work/komp043/feature_docs.py souls,combat` makes them anew from the approved 13f2fe8, with `souls` alone when combat stays out, then `.work/komp043/ledger.py`, then `tools/pack043/notes.py . --write`. **Next:** the guide as PDF, the cover one page · the guide into the root of the game, all four editions · compose with `--english --voices --combat` · one independent reviewer · the runs of point 5 below in the older section · show him the notes.
+- [ ] **5. After 0.4.3:** his settings for more FPS, the plates in the dialogues, as in the older section.
+- Tools of today: `testcases/tools/komp_owner_play.ps1` starts the game for him, never `komp_run.ps1` · `komp-water/menu.py`, `hot.py`, `levels.py` · the combat stand has its own save and settings without rays, `.work/combat_src/stand`.
+- KNOWLEDGE: EXP-0768, a test object that copies the game is a claim about the game · rows of the settings page, wrapped array elements, 300 % screen scale on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the notebook on far water, the mist that changes the whole light, the price of his quality levels.
+- Keep: `.work/pack050/water1` (his installed pack), `.work/water_menu/backup042`, `settings_before`, `bridge`, `bridge_off`, `runs/br1`.
+
+<!-- combat c6 -->
+**Combat run c6, 23 December 14:02, installed pack 778cfc4772d8 with the DLLs of `.work/combat_src/run3`, log `.work/combat_src/c6.txt`. Still running at 14:09, the lock is `kumm-combat`.**
+
+- Pass: a creature's head takes exactly twice, 8 of 8 on the bear · a miss changes nothing · a hidden spell by touch, over time and with two effects, each x2.5.
+- The stand failed, not the module, play again: the body of the bear was never hit, every aim ended in the head (C4) · the archer did not shoot · the area spell found no target that did not see the hero (C7) · the step `tools` stopped, the target still saw the hero (C8 staff, sword, healing, reflection).
+- Then `control c6off … plain cost arrows_of_the_body` and `english c6en … message`, commands in the section of the seat combat below.
+<!-- /combat c6 -->
+
+## 23 December 2026 12:53 · handover of session cf1bf3, the main agent
 
 [OWNER] 23 December 2026 12:52 Minsk · «До выпуска 0.4.3 осталось:» · «Делаем» · «в новом чате, этот закрывай, дай промпт для нового чата». 12:53 «воду лучами мне локально сделай, я поиграю посмотрю» · «Боевой мод» · «тоже хотелось бы в 0.4.3». Earlier today: 11:47 «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion» · 11:50 «Главная фича - русская озвучка. что успеем еще сделать - тоже войдет в 0.4.3».
 

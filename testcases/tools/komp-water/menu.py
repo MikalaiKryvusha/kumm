@@ -117,6 +117,8 @@ class Menu(Live):
     def arrow(self, part, side):
         self.find(part, True)
         time.sleep(.5)
+        self.hover(1300, MIDDLE - 330)  # the list has moved under a mouse that stood still, the game sees a row only after a movement
+        time.sleep(.2)
         self.hover(1300, MIDDLE)  # the arrows appear under the mouse
         time.sleep(.3)
         self.click(ARROW[side], MIDDLE)
