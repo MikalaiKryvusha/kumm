@@ -75,6 +75,11 @@ WORN = """
 """
 # Quests far from each other with a target from their first stage, read from Oblivion.esm.
 QUESTS = ("MS93 10", "SQ05 10", "MS06 10", "SQ02 10", "MS91 5")
+# What the button ends in: the menu of the map asks for the other page itself. The press on the button of the slider by its event changed nothing in r2.
+SWITCH = MENU + """
+ if not menu then return "no menu" end
+ menu.MapQuestMenu:RequestSwitchPage(tonumber(arg)) return "asked for page "..arg
+"""
 # Quest icons of the open map. The pointer on one of them is the widget's own call.
 ICONS = MENU + """
  if not menu then return "no menu" end
@@ -181,9 +186,13 @@ class Run:
         return dict(x.split("=") for x in text.split())
 
     def open(self, name):
-        self.g.ask(self.open_action, name)
-        time.sleep(2.5)
-        return self.state()
+        for _ in range(4):          # a hero who is being bitten does not always open it at the first press, run r2
+            self.g.ask(self.open_action, name)
+            time.sleep(2.5)
+            at = self.state()
+            if at["tab"] != "-":
+                break
+        return at
 
     def turn(self, tab):
         self.g.ask(TURN, str(tab))
@@ -368,6 +377,32 @@ class Run:
         session.say("M5759 wear without and with the shield", f"{plain:.3f} {shield:.3f}", "health lost", *lost)
         self.check("M5759 the shield wears nothing out", plain > 0 and lost[1] > 0 and shield <= 2 * plain, f"{plain:.3f} then {shield:.3f}")
 
+    def third(self):
+        """What was red in r2, on the repaired map script: the tab in a town, the change to the world in a dungeon, the wear under a shield."""
+        self.g.console("tgm")
+        self.travel("coc LeyawiinExterior14")
+        self.map_cases("a town", 0)
+        self.travel("coc Wendelbek")
+        self.map_cases("a dungeon", 0)
+
+        def change():
+            at = self.open("Map")
+            assert at["page"] == "0", at
+            self.g.ask(SWITCH, "1")
+            time.sleep(3)
+            at = self.state()
+            self.g.still("K4_world", 3840)
+            self.check("K4 from the local map to the world", at["page"] == "1" and float(at["zoom"]) - float(at["least"]) < .02, at, self.fresh(r"AutoLocalMap"))
+            self.g.ask(SWITCH, "0")
+            time.sleep(3)
+            self.check("K4 back to the local map", self.state()["page"] == "0", self.state())
+            self.close()
+        self.case("K4", change)
+        self.g.console("tgm")       # an immortal hero is not wounded, the armour has to wear
+        self.case("M5759", self.wear)
+        self.libraries()
+        session.say("RESULT", "FAILED: " + "; ".join(self.bad) if self.bad else "nothing failed")
+
     def libraries(self):
         libraries(self.g.run)
         for file, wanted in LINES.items():
@@ -464,7 +499,7 @@ def libraries(folder):
 
 
 def go(name, held="", what="all"):
-    """held: turn.py has the lock and keeps it. what: all, again for the second set, photos for the pictures of the notes."""
+    """held: turn.py has the lock and keeps it. what: all, again for the second set, third for what was red in r2, photos for the pictures of the notes."""
     folder = WORK / "runs" / name
     assert not folder.exists(), "the run name is taken"
     with nullcontext() if held else session.with_lock(WHO, "the small mods and the map of 0.4.5, one start", 25):
