@@ -3,7 +3,7 @@
 Seven small packs, 0.4.0 to 0.5.1, are made by the real publisher tools and served on 127.0.0.1. The built launcher of KOMP_LAUNCHER_TREE installs
 them by its own methods into throwaway folders, without a window. 0.4.0 and 0.5.0 are full releases, 0.4.2 to 0.4.4 hang on 0.4.0 by format 2 as the published ones
 do, 0.4.5 and 0.5.1 are made of pieces. What a run may ask the server for is computed here from the catalogues, not taken from the launcher.
-Cases U1 to U5, U7, U8 and P2 to P5 of plan NEW_piecewise_updates. The launcher refuses while the game runs, so then only the cases of the
+Cases U1 to U5, U7, U8 and P2 to P5 of plan 179. The launcher refuses while the game runs, so then only the cases of the
 publisher run, «komp_updates_install.py P». Exit 1 when a case fails.
 """
 from concurrent.futures import ThreadPoolExecutor

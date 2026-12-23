@@ -13,7 +13,9 @@
 
 ✅ **All three kinds of staves work,** [run t3](testcases/reports/2026-12-24_komp045_t3.md), the dead leave them, the living carry none.
 
-**The order of the game:** the run `m3` of the amulet goes on by itself since 00:03, closes the game about 00:10 and gives the lock `kumm-amulet` back · then the seat `updates` has five minutes without a game and releases launcher 0.5.5, its own word from him: «выпускай 0.5.5 лаунчер по твоей готовности», 23:59 · only after its line «опубликовано» the next game.
+✅ **Launcher 0.5.5 is public** since 24 December 00:15, `main` e1fb51b, checked without a login, 0.5.0 to 0.5.4 update to it by themselves. Public `0.4.5` has that `main`, 0666dc2, `0.5.0` takes it together with `0.4.5`. For the files of pack 0.4.5: `pack/pieces.py stage`, then `komp_updates_live.py` and `komp_updates_real.py` on the last candidate.
+
+**The order of the game:** since 00:18 candidate c3 is installed over his 0.4.4 under the lock `kumm-mods045`, his three compass files are in `.work/mods045/his`. First the stills of the inventory and the staves by main045b, then the seat `run045` runs the cases and gives his build back, `turn.py back` and `give`.
 
 **Next, in this order:**
 
@@ -22,7 +24,7 @@
 3. **After the launcher is out:** public `main` has two commits more, `0.5.0` and `0.4.5` take it, `git merge main`.
 4. **The cost of the leaves with the game in front,** 12 minutes, he turns his film off when he is asked: `python -B -X utf8 testcases/tools/komp-foliage/series.py ab ab .work/team045/leaves`, not through `komp_hidden.py`.
 5. ✅ **The names of the 13 blank staves are chosen** and stand in the step of branch `0.4.5`, [OWNER] 24 December 2026 00:09 Minsk · «Ледяной посох Немой Череп Немой Ваббаджек в остальном А», [card](ideas/oblivion/nexus-5842.md). Approved again with pictures at 00:13. ✅ **c3 is composed with them,** `.work/komp045/c3`, catalogue eff6e0464731, 19 tests pass, the run takes c3 and no more c2. Made by `build.py` as in `.work/team045/build_c2.txt`: from `.work/ft_045` `python -B -X utf8 tools/pack050/build.py ../ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4 D:/Games/Oblivion/Oblivion_Remastered ../komp045/c3/Krinik_Oblivion_Mod_Pack_0_4_5`.
-   **The quality of things in the lists,** ✅ decided, a Roman numeral behind the name, [OWNER] 24 December 2026 00:09 Minsk · «Уровни делаем как 1. Римская цифра после имени», [idea 37](ideas/oblivion/37_item_level_and_quality.md). The module of quality itself is not begun and is not in 0.4.5.
+   **The quality of things in the lists,** ✅ decided, a Roman numeral behind the name, [OWNER] 24 December 2026 00:09 Minsk · «Уровни делаем как 1. Римская цифра после имени», [idea 37](ideas/oblivion/37_item_level_and_quality.md). The colours are those of The Elder Scrolls Online, white for normal, greys below it, [OWNER] 24 December 2026 00:19 Minsk · «вот эту шкалу берем». Open: the mockup on a whole 4K still of the inventory. The module of quality itself is not begun and is not in 0.4.5.
 6. Steps 4 to 7 of [plan 178](../OblivionRemastered/plans/178_komp045.md): `0.5.0` takes `0.4.5`, the strict review, notes, guide, README, his look, his word.
 7. Then the audit of the skills, `.work/team050/skills.txt`, its text names an old coordinator. [Bug 282](bugs/282_komp_greener_grass_header.md), Greener Grass, wants two stills to compare.
 
@@ -37,7 +39,7 @@ KNOWLEDGE of session 3f8a29f1: the fee of a constant effect and the gem that tak
 **Waiting for Nikolai:** horses in the generator, the advice is to leave them out · size and colour of the clock, it goes into 0.4.5. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
 
 <!-- updates -->
-**From the seat updates, session 259c0fee, 23 December 23:59.** His request of 22:48 is written: a release holds only its news, the list names for every file the earlier release where it lies. Launcher 0.5.5 and `pack/pieces.py`, `feature/updates`, private b451daf, public ab8aea5, [plan and cases](../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md) in `plans/NEW_piecewise_updates.md` of the branch. The published launchers know one base, X.Y.0, so 0.5.5 has to come out before pack 0.4.5. The candidate c2 of 0.4.5 weighs 383 MB against 11.9 GB, a player with 0.4.4 fetches 380 MB for Full and 0.7 MB for Fixed Vanilla.
+**From the seat updates, session 259c0fee, 23 December 23:59.** His request of 22:48 is written: a release holds only its news, the list names for every file the earlier release where it lies. Launcher 0.5.5 and `pack/pieces.py`, `feature/updates`, private b451daf, public ab8aea5, [plan and cases](../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md) in `plans/179_piecewise_updates.md` of the branch. The published launchers know one base, X.Y.0, so 0.5.5 has to come out before pack 0.4.5. The candidate c2 of 0.4.5 weighs 383 MB against 11.9 GB, a player with 0.4.4 fetches 380 MB for Full and 0.7 MB for Fixed Vanilla.
 
 - [x] ✅ **All cases pass,** [report](testcases/reports/2026-12-23_launcher055_pieces.md): installation 56 of 56, the buttons 6 of 6, the live list 70 of 70, the real 0.4.4 to the trial 0.4.5 with pieces from GitHub, seven neighbours.
 - [x] ✅ **Launcher 0.5.5 is public** since 24 December 00:15, [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.5), public `main` e1fb51b, [report](testcases/reports/2026-12-24_launcher055_release.md). The published 0.5.0 to 0.5.4 have taken it from GitHub on the stand. No independent review yet, it goes with the batch of 0.4.5. His word for it stands in the report.

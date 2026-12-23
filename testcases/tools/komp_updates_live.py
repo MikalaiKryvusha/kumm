@@ -2,7 +2,7 @@
 
 The work folder holds feed.json, the live list of releases. The staged folder is the output of pack/pieces.py stage, the pack folder has its catalog.json.
 Every launcher is asked in both orders of the feed, with and without a newer launcher in it. Then every way to break a source is tried on the newest
-launcher given. Cases U5, U6, U9, U11 and U12 of plan NEW_piecewise_updates. Reads only, no window, no network. Exit 1 when a case fails.
+launcher given. Cases U5, U6, U9, U11 and U12 of plan 179. Reads only, no window, no network. Exit 1 when a case fails.
 """
 from concurrent.futures import ThreadPoolExecutor
 import copy
