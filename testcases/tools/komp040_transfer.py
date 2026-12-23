@@ -16,7 +16,7 @@ parser.add_argument('--clean-voice', choices=['original','SynthVoiceRu'], help='
 parser.add_argument('--fault', choices=['base','damaged','largest','space'], help='one failure before retrying on the same files. space: the drive is almost full, the update has to refuse and change nothing, 6 GB stay free for the machine')
 parser.add_argument('--window',choices=['ru','en'],help='update Fixed EN on a private desktop in this UI language')
 parser.add_argument('--cumulative',type=Path,help='local cumulative replay directory for the candidate')
-parser.add_argument('--from',dest='start',choices=['0.4.0','0.4.1'],default='0.4.0',help='installed pack before a cumulative update')
+parser.add_argument('--from',dest='start',choices=['0.4.0','0.4.1','0.4.2'],default='0.4.0',help='installed pack before a cumulative update')
 parser.add_argument('--launcher',type=Path,help='the published launcher instead of a local build')
 parser.add_argument('--notes',type=Path,help='release text of the candidate')
 parser.add_argument('--work',type=Path,help='scratch folder, default beside the launcher tree')
@@ -42,6 +42,7 @@ if args.candidate:
     launcher=library/'bin/KrinikOblivionLauncher_0.4.1.exe'
     old=O/'releases/0.4.0-rc1/Krinik_Oblivion_Mod_Pack_0_4_0'
     if args.start=='0.4.1':old=K/'.work/komp041/_work/full05/Krinik_Oblivion_Mod_Pack_0_4_1'
+    if args.start=='0.4.2':old=K/'.work/pack050/base042/Krinik_Oblivion_Mod_Pack_0_4_2'
     deliver=args.candidate.resolve()
 else:
     library=O/'github/KrinikOblivionLauncher'
@@ -52,7 +53,7 @@ game=Path('D:/Games/Oblivion/Oblivion_Remastered')
 w=K/('.work/komp041/_work/transfer-'+edition+'-'+language if args.candidate else '.work/komp_research/plan96')
 if args.cycle:w=w.with_name('transfer-cycle')
 if args.cumulative:
-    w=(args.work.resolve() if args.work else K/'.work/komp042/_work')/(w.name+('-from041' if args.start=='0.4.1' else ''))
+    w=(args.work.resolve() if args.work else K/'.work/komp042/_work')/(w.name+{'0.4.0':'','0.4.1':'-from041','0.4.2':'-from042'}[args.start])
     from komp_launcher_tree import SRC as library
 
 w.mkdir(parents=True,exist_ok=True)
@@ -338,20 +339,26 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                     listing=lambda:{p.relative_to(target).as_posix():(p.stat().st_size,p.stat().st_mtime_ns) for p in target.rglob('*') if p.is_file()}
                     snapshot,filler=listing(),root/'filler.bin'
                     try:
-                        with filler.open('wb') as f:f.truncate(shutil.disk_usage(target).free-6*10**9)
+                        # truncate() of Python writes every zero: 80 GB and four minutes a run. fsutil only takes the room.
+                        sp.run(['fsutil','file','createnew',str(filler),str(shutil.disk_usage(target).free-6*10**9)],check=True,capture_output=True)
                         print(f'free now {shutil.disk_usage(target).free/1e9:.2f} GB',flush=True)
                         assert shutil.disk_usage(target).free<10**10  # other programs of the machine write and delete meanwhile
                         trial(launcher,'refuse-space').check_returncode()
                     finally:
                         filler.unlink(missing_ok=True)
-                    changed={k for k in snapshot.keys()|listing().keys() if snapshot.get(k)!=listing().get(k)}
-                    payload=[k for k,_,_ in Local.requests if k!=inventory]
-                    print('requests',Local.requests,'changed files',sorted(changed)[:5])
-                    assert not payload and not changed,(payload,sorted(changed)[:20])
+                    after=listing()
+                    changed={k for k in snapshot.keys()|after.keys() if snapshot.get(k)!=after.get(k)}
+                    # The launcher counts the room from the new catalogue, so it has to fetch that one first. It keeps it in its own
+                    # download folder for the next try. Everything else has to wait for the room, and nothing outside may change.
+                    catalogue,=[f['group'] for f in manifest['files'] if f['path']=='catalog.json']
+                    payload=[k for k,_,_ in Local.requests if k not in (inventory,catalogue)]
+                    kept={k for k in changed if k.startswith('.komp/downloads/') and k not in snapshot}
+                    print('requests',Local.requests,'kept for the next try',sorted(kept),sum(after[k][0] for k in kept),'bytes')
+                    assert not payload and changed==kept,(payload,sorted(changed-kept)[:20])
                     for key in next(p for p in oldcat['profiles'] if p['id']==edition and p['language']==language)['artifacts']:
                         a=oldcat['artifacts'][key]
                         with (target/a['path']).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==a['sha256'],a['path']
-                    print('PASS space: refused, nothing downloaded, nothing changed')
+                    print('PASS space: refused, only the catalogue fetched, every installed file as before by hash')
                     raise SystemExit(0)
                 if args.fault=='damaged':
                     journal=target/'.komp/installation.json'
