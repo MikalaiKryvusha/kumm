@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0791 · 2026-12-23 · ❌→✅ · #oblivion #ui #assets #testing #eyes
+class: pin-of-a-part-stays-green
+mechanized: `linked()` and the name of the archive in `tools/pack050/hud.py` of the private pack, tests in `test_hud.py`, branch `feature/compass`
+**Context:** The compass passed its tests offline: hashes, a read back of the archive, the opacity.
+**Tried / did:** Four runs in the game, each frame laid beside the accepted drawing and measured.
+**Result:** ❌ Three defects no test had seen. Another mod drew its own widget over ours. The widget had lost its links to the game, and the pinned `.uexp` was the same byte for byte. The material changed the colour of the paper. ✅ The fourth run is the drawing.
+**Lesson:** A hash proves the part it was taken from. For a picture on the screen the check is the screen: the frame beside the drawing, then numbers from two backgrounds.
+**Repro:** `.work/hud_mods/measure.py <run>` gives opacity and colour of a plate from a day and a night frame.
+**Trigger:** an asset of the interface that is «ready» without one frame from the game.
+
 ### EXP-0790 · 2026-12-23 · ❌→✅ · #testing #launcher #parallel #stand
 class: two-stands-one-machine
 mechanized: none: `.work/helper7/launcher.sh` belongs to one release, the lock knows one seat and not two stands of it
