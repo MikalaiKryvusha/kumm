@@ -230,7 +230,7 @@ class More(Combat):
         """Lines outside a fight whose level is not the table's. The distance is written without its fraction, one point is that."""
         return [r for r in rows if not r[0] & 0xF0 and abs(wanted(*r[:8]) - r[9]) > 1]
 
-    def clips(self):
+    def clips(self, only=()):
         """Three short films of an open view, the hero visible, no menu. From behind nobody notices a crouched hero in light boots, so no spell hides him."""
         self.clear()
         self.console("set gamehour to 11")
@@ -239,6 +239,28 @@ class More(Combat):
         self.skill("sneak", 96)
         self.console(f"player.equipitem {BOW}")  # run c7b filmed him with the claymore of the step before
         time.sleep(2)
+        if not only or "clip_head" in only:
+            self.head_clip()
+        for name, act in (("clip_spell", lambda: self.spell(FIRE)), ("clip_shot", self.draw)):
+            if only and name not in only:
+                continue
+            # By day and without chameleon, or the film shows a hero of glass. From 3 m the eyes are level and the view stays in the picture.
+            self.hidden_target(300, dim=0, hour=11)
+            self.first_person()
+            self.track("body", "Combat/IA_Game_Combat_Attack", 900, 901, 60)  # the film begins with the eyes on him
+            time.sleep(1.2)
+            if not self.seen_fit(name):
+                continue
+            film = self.record(name, 11)
+            time.sleep(1)
+            act()
+            film.wait(30)
+            self.log("sneak attack|line|spell|FAULT")
+            self.frames(name)
+        self.crouch("off")
+        self.skill("sneak", 50)
+
+    def head_clip(self):
         self.crouch("off")
         self.ground(420)
         self.place()
@@ -255,22 +277,6 @@ class More(Combat):
         self.step(120)
         self.track("head", "Combat/IA_Game_Combat_Attack", 900, 901, 240)
         film.wait(30)
-        for name, act in (("clip_spell", lambda: self.spell(FIRE)), ("clip_shot", self.draw)):
-            # By day and without chameleon, or the film shows a hero of glass. From 3 m the eyes are level and the mountains stay in the picture.
-            self.hidden_target(300, dim=0, hour=11)
-            self.first_person()
-            self.track("body", "Combat/IA_Game_Combat_Attack", 900, 901, 60)  # the film begins with the eyes on him
-            time.sleep(1.2)
-            if not self.seen_fit(name):
-                continue
-            film = self.record(name, 11)
-            time.sleep(1)
-            act()
-            film.wait(30)
-            self.log("sneak attack|line|spell|FAULT")
-            self.frames(name)
-        self.crouch("off")
-        self.skill("sneak", 50)
 
     def window(self):
         """The window that broke run c6, opened on purpose: seen, closed, and the hero moves again."""
@@ -576,7 +582,12 @@ class More(Combat):
         """A grown person on the open field, eyes above the grass, who fights nobody. The rat of run c7b had the hero in view in 2 of 411 lines."""
         self.approach(ARCHER)
 
-    def approach(self, base):
+    def brief(self):
+        """What the notes say and no metre more, the coordinator's order of 23 December 16:51: seen in the open (the first way of `watcher`), not
+        noticed from behind, heavy boots give him away earlier. By night the boots count for more than the light."""
+        self.approach(ARCHER, ("crouched, walking, night", "crouched, walking, night, heavy boots", "crouched, walking, from behind"))
+
+    def approach(self, base, only=()):
         """[OWNER] 23 December 2026: put a rat far away and let the hero crouch. Each way starts at the same place with a new observer, one that
         has noticed the hero once is no judge of the next way. The distances of the log are units of the game, 1.42875 cm each."""
         found = re.findall(r"SneakSeenMin (-?[\d.]+)", MSPR.read_text("utf-8", "replace"))
@@ -588,8 +599,12 @@ class More(Combat):
         ways = (("crouched, walking", "on", "walk", 12, 4, 50), ("crouched, running", "on", "run", 12, 5, 50), ("walking", "off", "walk", 12, 1, 50),
                 ("running", "off", "run", 12, 2, 50), ("crouched, walking, night", "on", "walk", 1, 4, 50),
                 ("crouched, walking, Sneak 100", "on", "walk", 12, 4, 100), ("crouched, walking, Sneak 150", "on", "walk", 12, 4, 150),
-                ("crouched, walking, Sneak 200", "on", "walk", 12, 4, 200), ("crouched, walking, heavy boots", "on", "walk", 12, 4, 50))
+                ("crouched, walking, Sneak 200", "on", "walk", 12, 4, 200), ("crouched, walking, from behind", "on", "walk", 12, 4, 50),
+                ("crouched, walking, night, heavy boots", "on", "walk", 1, 4, 50), ("crouched, walking, heavy boots", "on", "walk", 12, 4, 50))
         for name, down, pace, hour, way, sneak in ways:
+            if only and name not in only:
+                continue
+            behind = "behind" in name
             self.clear()
             self.quiet()
             self.console(f"set gamehour to {hour}")
@@ -600,8 +615,12 @@ class More(Combat):
             self.ground(0)
             self.place(base)
             ref = self.state["target"]
-            self.step(4600 if down == "on" else 7200)  # just outside the reach of the table, 4286 and 7144 cm
-            self.ask(TURN, ref)
+            if behind:
+                self.step(1500)  # on the line that is known to be open, he looks the other way
+                self.ask(TURN.replace("a.Y-b.Y,a.X-b.X", "b.Y-a.Y,b.X-a.X"), ref)
+            else:
+                self.step(4600 if down == "on" else 7200)  # just outside the reach of the table, 4286 and 7144 cm
+                self.ask(TURN, ref)
             self.crouch(down)
             time.sleep(1.5)
             self.log("^$")
@@ -609,11 +628,14 @@ class More(Combat):
             film, rows = self.film("watch_" + label), []
             for _ in range(16):
                 self.go(240, pace)
-                self.ask(TURN, ref)
+                if not behind:
+                    self.ask(TURN, ref)
                 self.log("^$")
                 rows += self.pairs(ref)
+                if behind and rows and rows[-1][1] < 200:
+                    break
                 both = any(r[9] > least for r in rows) and any(r[8] > least for r in rows)
-                if rows and (both or rows[-1][1] < 900):
+                if rows and not behind and (both or rows[-1][1] < 900):
                     break
             film.communicate(b"q", timeout=20)
             wrong += self.held(rows)
@@ -621,6 +643,11 @@ class More(Combat):
             now, old = (max((r for r in watched if r[k] > least), key=lambda r: r[1], default=None) for k in (9, 8))
             notice[name] = (now[1] if now else 0, old[1] if old else 0, min((r[1] for r in rows), default=0))
             want = self.expected(rows, least)
+            if behind:
+                heard = [r for r in rows if r[9] > least]
+                self.verdict("C10 from behind nobody notices him", bool(rows) and not heard and rows[-1][1] < 500, "from", rows[0][1] if rows else "?", "to",
+                             rows[-1][1] if rows else "?", "units, highest level", max((r[9] for r in rows), default="?"), "noticed", heard[:2])
+                continue
             print("watch", name, "noticed at", notice[name][0], "· by the formula at", want, "· by the game's own numbers at", notice[name][1], "· nearest",
                   notice[name][2], "·", len(rows), "lines,", len(watched), "in view, light, boots, Sneak, against", rows[-1][2:4] + rows[-1][6:8] if rows else "?",
                   flush=True)
@@ -632,6 +659,10 @@ class More(Combat):
         self.skill("sneak", 50)
         self.crouch("off")
         self.console("set gamehour to 12")
+        if only:
+            light, heavy = (notice.get(n, (0,))[0] for n in ("crouched, walking, night", "crouched, walking, night, heavy boots"))
+            self.verdict("C10 heavy boots give him away earlier", heavy > light > 0 and not wrong, "heavy", heavy, "light", light, "wrong", wrong[:4])
+            return
         if not all(v[0] for v in notice.values()):
             print("NOT REACHED C10 C18 C19: on some way nobody ever had him in view", notice, "lines off the formula", wrong[:4], flush=True)
             return

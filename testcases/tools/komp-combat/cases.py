@@ -331,6 +331,7 @@ class Combat(Live):
         if old:
             self.console(f"prid {old}")
             self.console("disable")
+            self.console(f'"{old}".kill')  # the living go on looking for the hero, disabled and hidden, and the game asks them all in turn (run c10)
             self.ask(AWAY, old)
             self.keep(target="")
         self.console("player.scaonactor")

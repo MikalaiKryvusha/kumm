@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0778 · 2026-12-23 · ❌→✅ · #oblivion #testing #difficulty #scope #owner-words
+class: measuring-the-effect-where-the-cause-can-be-read
+mechanized: `testcases/tools/komp-difficulty/blows.py`, `tables` reads the twelve numbers the game's damage functions use
+**Context:** does the difficulty slider reach the damage the hero takes.
+**Tried / did:** blows of an enemy at six places of the scale, 30 s each. Two runs were lost on a legionary, a switch and an order that did not arrive.
+**Result:** ❌ hours for one row of the table. ✅ Nikolai asked why it takes so long when one can see that the game got the factors on its own path. The tables were read in two seconds, all four places right, one pair of blows confirmed the end of the path.
+**Lesson:** a value the game reads from a known place is checked at that place, for the whole range. The visible effect is shown once, to prove that the place is the right one. A series of effects is for a value nobody can read.
+**Trigger:** a stand that has to provoke somebody else's action many times, a case that costs more time than the feature.
+
 ### EXP-0777 · 2026-12-23 · ❌→✅ · #oblivion #saves #stand #console #load-order #verdict
 class: red-from-the-stand
 mechanized: `testcases/tools/komp_order043.py` compares two save files, nothing goes into a chest by a command any more
