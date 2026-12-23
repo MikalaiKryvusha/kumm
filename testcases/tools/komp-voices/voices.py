@@ -37,6 +37,11 @@ PEOPLE = {
     "orc": ("00023E38", "orc_m"),                # GogrongroBolmog
     "dunmer": ("00028E73", "dark_elf_f"),        # FalanuHlaalu
     "saint": ("00041712", "golden_saint_m"),     # SEGoldenSaintMaleMelee
+    "adamus": ("0002FB2B", "imperial_m"),        # AdamusPhillida, his greeting is V3, 13.04 s, only at the first talk
+    "mouth": ("00046653", "imperial_m"),         # ArenaMouth, the announcer of V2
+    "sheogorath": ("00013640", "sheogorath_m"),  # SESheogorath, V6
+    "thedret": ("0A000F76", "imperial_m"),       # NDSirThedret of Knights.esp, V6
+    "ilav": ("0002D6EC", "imperial_m"),          # IlavDralgoner, a voice of the neural network, V5
 }
 FREEZE = """
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
