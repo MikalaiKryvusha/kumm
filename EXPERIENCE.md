@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0757 · 2026-12-23 · ❌→✅ · #oblivion #rendering #measurement #raytracing #hidden-objects
+class: measured-standing-only
+mechanized: `testcases/tools/komp-water/flight.py`, the same flight for every variant with long frames and memory
+**Context:** water by hardware rays, brown far water and a cost of 3 ms, both looked at from still views, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md).
+**Tried / did:** three guesses about the brown fell by one picture each: rays from below, ground too high, coarse textures. Then I asked which model stands at that pixel, hidden ones too, and which setting draws the line between the two lands. Afterwards a flight.
+**Result:** ✅ one setting instead of a patch for 225 models. The trial of the night before had switched only models the screen draws, the guilty one is hidden and still seen by the rays. ❌ Two games of clean still series said «3 ms», the flight said 42 FPS instead of 63 and frames of 0.7 s.
+**Lesson:** an effect that depends on what is loaded is measured in motion before anybody hears a price. When a list of suspects comes from the engine, take the hidden and the culled ones in, the pass that errs has its own rules of who is seen. After the third fallen guess look for the border of the defect, not for a fourth guess.
+**Repro:** `who_reflects.py <run> list <x,y>`, `flight.py <run> <label> stock <variant>`
+**Trigger:** «costs only N ms», a straight edge in a picture, a control that changed nothing.
+
 ### EXP-0756 · 2026-12-23 · ❌→✅ · #auto-relay #remotellm #environment #node #windows
 class: old-host-assumed
 mechanized: `.claude/auto-relay/e2e-remote.mjs`, nine cases against a fake server
