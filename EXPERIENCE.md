@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0799 · 2026-12-23 · ✅ · #oblivion #launcher #release #delivery #measuring
+class: the-second-copy-nobody-counted
+mechanized: `pack/pieces.py` of the public repository names the weight and the sources of every release, `komp043_publish.py` asks for them before a publication
+**Context:** every pack release since the Russian voices weighed 11.5 GB, «cumulative» by its name and by its plan. Nikolai had asked for real ones more than once.
+**Tried / did:** the list of files on GitHub was compared by SHA-256 across all releases before any design. Then the published launchers were asked by reflection which base they take, five files, six forms of the next version.
+**Result:** ✅ 99.5 % of 0.4.4 lay on GitHub already. And 45.8 MB of the rest were 0.7 MB of new small files in an archive that had been grouped anew. The next version weighs what is new in it.
+**Lesson:** count what a release repeats, not what its format promises. A rule «one base, X.Y.0» was right on the day it was written and turned wrong with the first big file that came later. And when a list names places, ask at once what each place costs to keep: 1.6 MB would have held a release of 11.5 GB for good.
+**Trigger:** anything sent out again and again: packs, builds, copies, caches.
+**Also:** the player had been downloading only what he lacked all along, measured before the notes were written. A saving of ours is not a promise to him.
+
 ### EXP-0796 · 2026-12-23 · ❌→✅ · #oblivion #crash #mods #own-records
 A mod page that names the address of a crash is a key to our own records: `68E3BD1` from the page of Nexus 5884 stood in two of our 43 crash records, one of them had been blamed on our remote for a day (bug 274, bug 280). When a page, a log or a bug of somebody else names an address, search `Saved/Crashes/*/CrashContext.runtime-xml` for it first, and when a crash of ours has an address, look who else on Nexus names it.
 **Mechanization:** none, one `grep` over the records.
