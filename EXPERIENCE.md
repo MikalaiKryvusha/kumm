@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0769 · 2026-12-23 · ❌ · #oblivion #testing #stand #quests #combat
+class: stand-blames-the-product
+mechanized: `none-yet: the steps of komp-combat/more.py should ask VFreezeInMenuSubsystem:IsFreezing() before each step and close the quest window`
+**Context:** run c6 of the combat mod, eight steps in one game, [report](testcases/reports/2026-12-23_komp_combat_c6.md).
+**Tried / did:** the step `tools` gave the hero a staff by the console. Four steps after it failed with four different messages.
+**Result:** ❌ the staff was the reward of a quest, the game opened «Посох мага» and paused the world. ✅ one still of the screen explained all four reds at once.
+**Lesson:** several different reds behind one step are one cause of the stand, take a picture before reading any of them. An item for a test is looked up in the data first: a reward or a quest item starts scripts. A runner asks before each step whether the world runs.
+**Repro:** `player.additem 000E944B 1` in his save at the lake.
+**Trigger:** «the posture did not change», a hero who does not react, a series that falls from one step on.
+
 ### EXP-0768 · 2026-12-23 · ❌→✅ · #oblivion #ue4ss #lua #mocks #tests #menu
 class: wrong-api-assumption
 mechanized: `tools/pack050/test_water_page.lua` of `feature/water-rays`, its row is wrapped as in the game now, the old module fails 3 of 8

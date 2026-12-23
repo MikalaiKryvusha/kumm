@@ -26,7 +26,7 @@
 | W6 | | All four levels of reflection quality while the switch is on, then the same while it is off again | On: the water stays. Off: `Allow`, `DownsampleFactor` and `MaxRoughnessToTraceForFoliage` are those of the level | open |
 | W7 | neighbour | The player's own «Lumen Hardware RT» on and off, with the switch on | His light goes over to rays and comes back, the water stays | open |
 | W8 | neighbour | «Сброс» of the page with the switch on. A slider and a quality level beside it | The switch goes to «Выкл.», the water too. The sliders work as before | open |
-| W9 | | The snow mountains in the lake, his view | They stand in the water as on the screen trace, frames `rays23_3/lake4_*.webp` | open |
+| W9 | | The snow mountains in the lake, his view | They stand in the water as on the screen trace, frames `rays23_3/lake4_*.webp` | pass for the values, [run](reports/2026-12-23_komp_water_far.md), the module is open |
 | W14 | | A far shore over open water: the Niben bridge, his save of 23 December 13:32, `.work/water_menu/bridge` | Forest, shore and rocks stand in the water up to the far bank, no brown strip with a straight edge, no sky between the trunks | open for the module, the values are seen |
 | W15 | neighbour | A door into a house and back, a journey to another town, a load, with the switch on | The log names new far land only when a new world came, the far water stays whole | open |
 | W10 | | Water underground, a polished floor, metal, on and off | No black or empty reflection | open |

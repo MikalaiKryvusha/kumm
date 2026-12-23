@@ -51,10 +51,10 @@ Machinery: `testcases/tools/komp-combat/` — `stand.py` installs the module wit
 | C1 | Mirror: every detection call of the run → zero differences from the game with the game's numbers | comparison | pass, 27 039 calls, 0 different, [run c1](reports/2026-12-22_komp_combat_c1.md) |
 | C2 | Body and head from hiding → 1 : 2, the message names the game's multiplier | pair | pass, 11.969 and 23.945, sneak x3 in both, [run c4](reports/2026-12-23_komp_combat_c4.md) |
 | C3 | Shot from hiding, sword in the hand before the impact → the bow's multiplier stays | state | pass, x3 stays, [run c4](reports/2026-12-23_komp_combat_c4.md) |
-| C4 | Head of a creature → twice; a miss and an NPC's arrow in the hero → nothing changes | partition | [NOT-TESTED] |
+| C4 | Head of a creature → twice; a miss and an NPC's arrow in the hero → nothing changes | partition | the head passes, 8 of 8 on a bear, and a miss changes nothing. The body of a creature and an archer's arrow are open, [run c6](reports/2026-12-23_komp_combat_c6.md) |
 | C5 | Fire on target, seen and hidden, Destruction and Sneak 100/50 → 1 : 2.5; 24/24 → 1 : 1; 120/120 → 1 : 3 | boundary | pass at 100/50 and 120/120, below 25 not reached: the strong spell trains the hero in flight, [run c4](reports/2026-12-23_komp_combat_c4.md) |
-| C6 | Fire by touch, a spell over time, a spell with two damage effects → each effect grows by the same factor | partition | [NOT-TESTED] |
-| C7 | Area spell on one target that sees the hero and one that does not → only the second grows, one message | decision table | [NOT-TESTED] |
+| C6 | Fire by touch, a spell over time, a spell with two damage effects → each effect grows by the same factor | partition | pass, x2.5 on every effect, [run c6](reports/2026-12-23_komp_combat_c6.md) |
+| C7 | Area spell on one target that sees the hero and one that does not → only the second grows, one message | decision table | not reached, [run c6](reports/2026-12-23_komp_combat_c6.md) |
 | C8 | Staff grows. Enchanted sword, healing spell, reflected spell do not | partition | [NOT-TESTED] |
 | C9 | Standing, walking, running, sneaking or not, at one distance → the level follows the table of the plan | state | [NOT-TESTED] |
 | C18 | A rat far away, the hero crouches and comes nearer until it notices him. The same on foot, running, in heavy boots, by night → the distance of the notice in units for each way, crouched and light the nearest | use case | [NOT-TESTED] |
