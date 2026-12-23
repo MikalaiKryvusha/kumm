@@ -108,6 +108,16 @@ mechanized: `none-yet: komp165_handoff.py should refuse to start while a launche
 **Repro:** `timeout 55 python testcases/tools/komp165_handoff.py --published`, then the same without the timeout.
 **Trigger:** `timeout` before a test with windows or services, «the window does not open», a series where everything fails after one point.
 
+### EXP-0767 · 2026-12-23 · ❌→✅ · #cleanup #disk #stand #dependencies #oblivion
+class: deleted-what-a-tool-reads
+mechanized: `testcases/tools/komp_live_read.lua` lies in git now · none-yet for the search itself
+**Context:** 56 GB of old work folders were deleted at Nikolai's word. The next game run stopped: `komp_live.py` read `.work/effect263/read.lua`.
+**Tried / did:** before the deletion the tools were searched for the full names of the folders, together with a list of file types, and the output was cut at 50 lines. The reader stood below the cut. The file was rebuilt from a stored output of a chat of 22 December, 611 lines.
+**Result:** ✅ nothing is lost, ten minutes of the run are. ✅ the same search had saved `komp112`, where the creature generator reads its records.
+**Lesson:** before deleting a work folder count the hits per folder over ALL tools, never read a cut list. What a tool needs does not belong into `.work`, it goes into git on the day the tool learns to read it.
+**Repro:** `grep -rnE "<folder>" testcases/tools tools ../OblivionRemastered/tools | grep -v pycache`, without `head`.
+**Trigger:** a cleanup of `.work`, a tool that names a path in `.work`.
+
 ### EXP-0765 · 2026-12-23 · ❌→✅ · #oblivion #dialogue #quests #voices #stand
 class: stand-blames-the-product
 mechanized: `testcases/tools/komp-voices/palace.py greet` (starts the quest, then talks as a player)

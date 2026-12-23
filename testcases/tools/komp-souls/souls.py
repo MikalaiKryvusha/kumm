@@ -27,7 +27,7 @@ say, running = session.say, session.running
 NAME, WHO = "KrinikOblivionSmartSoulGems", "kumm-souls"
 PLUGINS = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/OBSE/Plugins")
 DLL, LOG = PLUGINS / (NAME + ".dll"), PLUGINS / (NAME + ".log")
-RUNS = ROOT / ".work/ft_soul_gems/_work/runs"
+RUNS = ROOT / ".work/souls_runs"
 TRAP, SHOCK = "000AA050", "000C48A7"  # Soul Trap for 30 s at a distance · 200 points of shock
 # Souls of size 1, 3 and 4. [OWNER] 22 December 2026 21:05 «Спамь себе смертных крых и на них тестуруй»: sheep only faint.
 RAT, SCAMP, ATRONACH = "00025314", "00002366", "0001FF22"

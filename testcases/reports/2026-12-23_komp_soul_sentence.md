@@ -45,3 +45,20 @@ Functional run: the installed game · read: the texts of the widgets, stills, th
 ## 7. Verdict
 
 partial — the sentence and the wear at the altar hold in the game. Open: the row of the gems at the altar.
+
+## 8. Second run, module 0.3.1, the list at the altar
+
+Main agent, session cf1bf3, `feature/soul-wear` c2838b0, `dll31`, the same contour, published 0.4.2 Full RU.
+
+| # | Moment | Command | Exit / outcome |
+|---|---|---|---|
+| 5 | 2026-12-23 12:38 +03:00 | `sentence.py start altar31 .work/ft_soul_wear/_work/dll31 <0.4.2> .work/ft_soul_wear` | exit 1, another window was in front at the title screen. The entry went on with `komp_enter.py <run> ru menu` at 12:45 |
+| 6 | 2026-12-23 12:46 to 12:47 +03:00 | `wear.py … ready`, `fill 3`, the altar by `altar1.py` and `altar3.py` | exit 0 |
+| 7 | 2026-12-23 12:48 +03:00 | `sentence.py stop altar31` | exit 0, 64 saves verified, the container of the pack back, both hashes equal |
+
+| Case | Status | Observation |
+|---|---|---|
+| E2, the row at the altar | pass | «Великий камень душ · Заряд: 450/1600» in the list of the second tab, read from the widgets and in the picture `C3.webp` |
+| E2, the inventory | not judged | the gem is there, one piece, the page «Подробности» was not opened |
+
+**Found:** none in the module. **Traces:** `.work/souls_runs/altar31`. **Verdict of 0.3.1:** pass for the altar. The branch can be merged into `0.5.0`, and into 0.4.3 when Nikolai wants it there.

@@ -13,8 +13,8 @@ if '--baseline' in sys.argv:
     assert '--published' not in sys.argv
     import runpy
     import subprocess as sp
-    folder=K/'.work/launcher_release050/base'
-    folder.mkdir(exist_ok=True)
+    folder=K/'.work/launcher_old/base'
+    folder.mkdir(parents=True,exist_ok=True)
     b=runpy.run_path(str(win.src/'build.py'))
     app=folder/'Baseline.exe'
     files=sp.check_output(['git','-C',win.src.parent,'ls-tree','--name-only','48fff93:KrinikOblivionLauncher'],text=True).splitlines()
@@ -27,7 +27,7 @@ if '--baseline' in sys.argv:
             *['-r:'+str(b['FRAMEWORK_DIR']/n) for n in b['REFERENCES']],
             *['-resource:'+str(f)+',res.'+f.name for f in b['RES_DIR'].glob('*') if f.is_file()],*inputs],check=True)
 player=os.environ.get('KOMP_PLAYER_LAUNCHER')  # another published EXE that a player may have now, its digest is read from the file
-published=Path(player) if player else K/'.work/launcher_release050/published/KrinikOblivionLauncher_0.5.0.exe'
+published=Path(player) if player else K/'.work/launcher_old/files/KrinikOblivionLauncher_0.5.0.exe'
 published_sha=sha(published) if player else 'e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'
 payload=app.read_bytes()
 digest=hashlib.sha256(payload).hexdigest()

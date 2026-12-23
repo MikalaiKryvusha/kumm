@@ -46,13 +46,15 @@ def boot(log):
             say("log", line[:220])
 
 
-def main(folder, lang):
+def main(folder, lang="ru", at="title"):
     pid = scene.channel.wait(95)[0]
     assert pid == int((Path(folder) / "game.txt").read_text()), "another game process"
     call("selftest")
-    wait("TitleScreen")
-    call("titleclick")
-    time.sleep(6)
+    # "menu": an entry that broke off because another window was in front goes on from the main menu, the title screen lies behind it already.
+    if at == "title":
+        wait("TitleScreen")
+        call("titleclick")
+        time.sleep(6)
     wait(TEXT[lang][0])
     Live(folder).still("menu")
     call("continue")
@@ -85,4 +87,4 @@ def main(folder, lang):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "ru")
+    main(*sys.argv[1:4])

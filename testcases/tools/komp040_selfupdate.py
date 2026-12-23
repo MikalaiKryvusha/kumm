@@ -19,7 +19,7 @@ name=f'KrinikOblivionLauncher_{version}.exe'
 latest=(src/'bin'/name).read_bytes()
 old=src/'bin'/name if candidate else src/'bin/KrinikOblivionLauncher_0.3.0.exe'
 # The published launcher the players have, it has to update itself to this one.
-PUBLISHED = {'0.5.1': ('.work/launcher_release050/published/KrinikOblivionLauncher_0.5.0.exe', 'e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'),
+PUBLISHED = {'0.5.1': ('.work/launcher_old/files/KrinikOblivionLauncher_0.5.0.exe', 'e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'),
              '0.5.2': ('.work/komp042/github/KrinikOblivionLauncher/bin/KrinikOblivionLauncher_0.5.1.exe', 'a31d05129d64594be58eccf35d75e2848bf487171b687ecdd6cbdccc2fe1fee7')}
 if candidate and version in PUBLISHED:
     old = K/PUBLISHED[version][0]

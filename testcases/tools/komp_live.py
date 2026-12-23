@@ -1,7 +1,7 @@
 """Helpers for live cases inside a run started by komp_run.ps1. Import it, or: komp_live.py <run folder> <probe mode>. [TESTED: 2026-12-22 · testcases/reports/2026-12-22_komp042_game.md]
 
 Live(run) checks the process, then offers
-  probe(mode, label)  one read or view change from .work/effect263/read.lua, added to the remote for one call
+  probe(mode, label)  one read or view change from komp_live_read.lua, added to the remote for one call
   lua(body, arg)      one temporary action, the same way as komp-scene/temp_action.py
   cmd(text)           a player console command, "player." is added
   record(label, s)    a 60 FPS recording of the game window, returns the ffmpeg process
@@ -37,7 +37,7 @@ class Live:
         assert scene.channel.current()[0] == self.pid, "another game process"
         self.original = ACTIONS.read_bytes()
         assert hashlib.sha256(self.original).hexdigest().startswith("5a74959b92d8"), "unknown remote"
-        self.reader = (ROOT / ".work/effect263/read.lua").read_text("utf-8")
+        self.reader = (ROOT / "testcases/tools/komp_live_read.lua").read_text("utf-8")
 
     def say(self, *text):
         print(time.strftime("%H:%M:%S"), *text, flush=True)
