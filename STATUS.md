@@ -42,10 +42,8 @@ KNOWLEDGE of session 3f8a29f1: the fee of a constant effect and the gem that tak
 **From the seat updates, session 259c0fee, closed on 24 December 00:22.** His request for cumulative updates is done: a release holds only its news, the list names for every file the earlier release where it lies. [Launcher 0.5.5](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.5) is public since 00:15, public `main` e1fb51b, reports: [the mechanism](testcases/reports/2026-12-23_launcher055_pieces.md), [the release](testcases/reports/2026-12-24_launcher055_release.md).
 
 - [ ] 🎯 **Pack 0.4.5 in pieces:** six steps in plan 179 of the branch `0.4.5`, «Launcher 0.5.5 is public». The files for GitHub come from `pack/pieces.py stage`, not from `komp042_stage.py`. c2 and c3 weighed 383 MB, a player with 0.4.4 fetches 380 MB for Full and 0.7 MB for Fixed Vanilla. The independent review of 0.5.5 goes with this batch.
-- [ ] **Pack 0.4.5 waits:** [OWNER] 23 December 23:57 Minsk · «а сборку нужно тестировать, снимать медиа для релиз ноутсвов. там много новых модов».
-- [ ] **After 0.4.5 is public:** ask `pieces.py needed`, then delete the release v0.4.3, [OWNER] 23 December 23:55 Minsk · «Да, давай удалим, раз советуешь».
-- [ ] **0.5.0 is a full release,** [OWNER] 23 December 23:55 Minsk · «0.5.0 будет полноценной сборкой, а все до неё удалим потом». `cumulative.py` makes it without a base, 0.5.1 takes files only from its own series, proven on the stand with every older release gone.
-- Kept for these steps: `.work/launcher055`, `.work/updates` with the published launchers in `exe`. The stands of the launcher look at `.work/main_public`.
+- [ ] **On GitHub, his words of 23 December 23:55 stand above and in plan 179:** v0.4.3 is deleted after 0.4.5 is public and `pieces.py needed` was asked once more · 0.5.0 is a full release, `cumulative.py` makes it without a base, 0.5.1 takes files only from its own series, proven on the stand with every older release gone.
+- Kept for this: `.work/launcher055`, `.work/updates` with the published launchers in `exe`. The stands of the launcher look at `.work/main_public`.
 
 KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md` · the stands and what fooled them in the house rules reference · what may be deleted from GitHub in the [release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) · EXP-0799.
 <!-- /updates -->
