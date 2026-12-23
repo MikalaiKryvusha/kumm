@@ -22,6 +22,7 @@ Working tree `.work/ft_045`, public 733527b and 8d0a39d. The stand runs the publ
 | 2026-12-24 02:36 +03:00 | `.work/arch045/disk.py`, only reading | who holds the bytes in the folder of his game |
 | 2026-12-24 02:37 +03:00 | `.work/arch045/layers.py who` | which old layers of the composer are reached |
 | 2026-12-24 02:41 +03:00 | `.work/arch045/dead.py`, `keys.py` | sizes of the parts nobody reaches |
+| 2026-12-24 02:51 +03:00 | `komp_arch045.py` once more, at the closing | D1 to D4 as before, exit 0 |
 
 ## Checks
 
@@ -65,7 +66,7 @@ Functional run: the installer inside the real EXE 0.5.5, four cases on throwaway
 5. **A damaged receipt is the end (D2).** Unlikely, it is written in one step and flushed. The screen offers «Отзыв» or another copy of the game. Simplest: write it anew from the catalogue in the folder of the pack when every file has its digest.
 6. **The window of Conan is still inside.** 13 branches `Skin.On`, 8 of `Paper == null`, 15 methods and classes with 426 lines, `collect_report.cmd`, four fonts nobody embeds. The pictures are always there, so the other side is never drawn. Price: `Relayout()` has 164 lines for two windows, every start writes four lines about missing fonts, 1 352 in the log of this machine, and it starts with «шрифт не найден» for whoever reads a report.
 7. **The road of a release as one archive.** No live release has parts, v0.4.0 to v0.4.4 have lists. `Unpack`, `Extract`, `ConcatStream`, `HasZipEnd`, `DeleteParts`, the stop marks, `Ready`, `Beside`, four screens. `BuildUpdate.Run` has 175 lines for three roads. The question for the «whole» archive has its texts and is asked by nobody. Format 2 of the list is alive as long as 0.4.4 can be repaired.
-8. **Guards nobody arms.** `Children.Track` is called by nobody, so `AnyAlive` is always false and three refusals «сначала закройте окно» never come. Price: a reader believes in a protection. It is not needed, the installer is no console any more.
+8. **Guards nobody arms.** `Children.Track` is called by nobody, so `AnyAlive` is always false and its two refusals, in `BuildUpdate.Run` and in `UpdateAllowed`, never come. Price: a reader believes in a protection. It is not needed, the installer is no console any more.
 9. **Names and borders.** `BuildUpdate` installs, updates, changes the edition and repairs. The log and the timing live in the window class, 160 calls out of ten files, so `Delivery.cs`, «no game files or network calls», leans on the window, and a stand cannot load the installer without it. The start and the end of a job are written four times: `RecoverInstall`, `RemovePack`, `RunJob`, `UpdateLauncher`. Simplest: a class `Log`, one method `Work(stage, action, done)`.
 10. **Two answers to «is the game running».** `BuildUpdate.GameRunning` by the name of the process, `Komp.GameRunningFrom` by the folder. With a second copy of the game open the window refuses what the installer would allow.
 11. **The installer reads each file several times.** By the code a replaced file is hashed three or four times before and after its place, an unchanged one two to four times. The largest edition has 14.3 GB. NOT MEASURED: count the bytes the process reads (`GetProcessIoCounters`) for an update of 4 KB on the stand. On 12 December 61 operations took 42 to 67 s.
@@ -85,7 +86,7 @@ Functional run: the installer inside the real EXE 0.5.5, four cases on throwaway
 
 ## Built well
 
-- The installer. Everything is prepared beside the game, one record before the first change, two renames instead of a replacement, every state between them known to the way back. Fourteen interruptions stand in the tests.
+- The installer. Everything is prepared beside the game, one record before the first change, two renames instead of a replacement, every state between them known to the way back. The stand kills it at seven points of one update, `komp052_shared.py` L14, and the old pack is whole each time.
 - What comes from outside is not believed: digests of GitHub, of the list and of the catalogue have to agree, paths cannot leave the folder of the game, a list of an unknown form is refused whole.
 - The self-update. The new launcher proves that it lives, otherwise the old one comes back.
 - The snow. One timer, small rectangles, a budget that was measured, and it ends itself on an error.

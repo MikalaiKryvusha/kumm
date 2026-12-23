@@ -78,20 +78,19 @@ KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md
 - **Done:** README, notes, guide and pictures of 0.4.5 in the public branch, 8d0a39d. [The review of the batch](testcases/reports/2026-12-24_komp045_review.md), partial. [The architecture, part 1](testcases/reports/2026-12-24_komp045_architecture.md), one third.
 - [x] The launcher `github/KrinikOblivionLauncher` has been read by the seat arch045, its block stands below. `github/launcher` is the old one.
 - [ ] **The coordinator prints the texts once more** for the last candidate, ten commands, eleven promises and the checks after it: `.work/docs045/HANDOVER.md`. The PDF in the branch is older than the last changes of the list of mods and of the guide, and `show/index.html` older than the brazier.
-- [ ] Nobody independent has read the repair of `main.cpp` of 5886, and no commit after 45399b2 and 19075a2.
+- [ ] The repair of `main.cpp` of 5886, 733527b, has been read by the seat arch045 and is right. The other commits after 45399b2 and 19075a2 have been read by nobody independent.
 - ⚠️ Force-closed 2026-12-24 02:28: ceremonies skipped (judge pass, bonsai trim, README of KUMM, showcase linters), the first /end-chat-soft pays this debt.
 - Standing falsehood: «about 1 MB» for the update of Fixed Vanilla → still stands in README.md and docs/releases/0.4.5.md of the public branch, both languages. The guide in the pack alone weighs 7.6 MB, `weight.json` gets the measured number.
 - KNOWLEDGE: a setting that hides a thing does not stop its work, EXP-0807 · how the release texts are made, `.work/docs045/HANDOVER.md` · the sheet of the altars, `testcases/tools/komp-souls/magic_sheet.cjs` · two launchers lie in the public tree, the architecture report.
 <!-- /docs045 -->
 
 <!-- arch045 -->
-## The review of the architecture, seat arch045, session f00ca80e, handed over on 24 December 2026 02:45
+## The review of the architecture, seat arch045, session f00ca80e, closed on 24 December 2026 by his word of 02:50
 
-- **Done:** the launcher, the modules and the layers of the composer are read, [report](testcases/reports/2026-12-24_komp045_architecture.md), [short summary in Russian for Nikolai](reports/komp045_architecture_2026_12_24_ru.md), he has not seen it yet. Stand `testcases/tools/komp_arch045.py`, four cases on the real EXE 0.5.5.
-- [ ] 🚀 **Launcher 0.5.6 is written by the seat `launcher056`,** a new chat, order `.work/team045c/launcher056.txt`. No code of it existed at the handover.
-- [ ] **After 0.4.5:** findings 4 to 18 want one plan. First the two dead ends of the installer, a file that changes after a power cut and a damaged receipt, cases D1 and D2.
-- [ ] Not measured: how often the installer reads each file, finding 11.
-- KNOWLEDGE: EXP-0808, files guarded by a digest that the player is invited to change · which old layers are alive, finding 18 · the repair of 5886 in 733527b is right, in the next run look at the line «key pressed … asked in … ms» with a long journal. `.work/arch045` goes when launcher 0.5.6 is out.
+- Done, the report and the summary stand in the list at the top, launcher 0.5.6 belongs to the seat `launcher056`.
+- [ ] **After 0.4.5** findings 4 to 18 want one plan, first the two dead ends of the installer, cases D1 and D2 of `testcases/tools/komp_arch045.py`. Finding 11, how often the installer reads each file, is not measured.
+- KNOWLEDGE: EXP-0808, files guarded by a digest that the player is invited to change · which old layers of the composer are alive, finding 18 · in the next run look at the line «key pressed … asked in … ms» of 5886 with a long journal. `.work/arch045` goes when launcher 0.5.6 is out.
+- The budget door is red: STATUS.md has over 200 lines. The seat trimmed its own block only, the rest is being edited by the coordinator.
 <!-- /arch045 -->
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first

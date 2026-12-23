@@ -105,6 +105,7 @@ class: guarded-files-the-user-is-invited-to-change
 **Result:** ❌ in launcher 0.5.5, shown on the real EXE, `komp_arch045.py` case D4. The repair is ordered for 0.5.6.
 **Lesson:** a guard by digest needs a list of the files that belong to the user as soon as they are installed. Test it with the change a user really makes, and follow the advice of each refusal to its end: does the way it names go through?
 **Repro:** `python -B -X utf8 testcases/tools/komp_arch045.py D4`
+mechanized: `testcases/tools/komp_arch045.py` (case D4 on the real EXE, the seat launcher056 turns it into the wanted behaviour)
 **Trigger:** putting a mod with an ini into the pack, writing a refusal for the player.
 
 ### EXP-0807 · 2026-12-24 · ❌→✅ · #oblivion #performance #review #claims
