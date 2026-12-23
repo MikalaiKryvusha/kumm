@@ -78,9 +78,27 @@ VARIANTS |= {
     "nocull": {**WATER, "r.RayTracing.Culling": 0, G + "InstancedStaticMeshes.Culling": 0},
     "noinline": {**WATER, L + "HardwareRayTracing.Inline": 0},
 }
+# Far water is brown where a ray leaves the water under a coarse far copy of the ground and hits it from below. The game has a
+# setting for a ray world that does not fit the picture: back faces within this distance do not count, 5 units by default.
+BACK, TWO = L + "HardwareRayTracing.SkipBackFaceHitDistance", L + "HardwareRayTracing.SkipTwoSidedHitDistance"
+VARIANTS |= {
+    "back100": {**BASE, BACK: 100},
+    "back1000": {**BASE, BACK: 1000},
+    "back10000": {**BASE, BACK: 10000},
+    "backtwo": {**BASE, BACK: 10000, TWO: 10000},                         # ground with a two-sided material too
+    "sky": {**BASE, L + "HardwareRayTracing.LightingMode": 3},            # the light of the sky at the hit as well
+}
+# The true land stands in the ray world within the culling radius only, 300 m. Behind it rays hit the coarse brown far copies.
+RADIUS, CLUSTER = "r.RayTracing.Culling.Radius", G + "InstancedStaticMeshes.CullClusterRadius"
+VARIANTS |= {
+    "far600": {**BASE, RADIUS: 60000},
+    "far1300": {**BASE, RADIUS: 130000},                                  # as far as the true land is loaded
+    "far1300i": {**BASE, RADIUS: 130000, CLUSTER: 60000},                 # trees and rocks farther as well
+}
 NAMES += [L + "AsyncCompute", L + "DiffuseIndirect.AsyncCompute", S + "Lighting.AsyncCompute", "r.RayTracing.AsyncBuild", "r.RayTracing.AllowInline",
           "r.RayTracing.AutoInstance", "r.RayTracing.DynamicGeometryLastRenderTimeUpdateDistance", "r.RayTracing.ExcludeTranslucent", "r.RayTracing.ExcludeSky",
-          L + "HardwareRayTracing.SkipTwoSidedHitDistance", L + "HardwareRayTracing.SkipBackFaceHitDistance"]
+          L + "HardwareRayTracing.SkipTwoSidedHitDistance", L + "HardwareRayTracing.SkipBackFaceHitDistance", "r.RayTracing.Nanite.CutError",
+          "r.RayTracing.Nanite.MaxBuiltPrimitivesPerFrame", "r.RayTracing.Nanite.StreamOut.MaxNumVertices", "r.RayTracing.Nanite.StreamOut.MaxNumIndices"]
 ACTION = """actions.tempwater = function(arg)
  local pc=controller() pc:ExitVanityCamera() pc.PlayerCameraManager:StopVanityCameraTimer() pc.PlayerCameraManager:StopAllCameraShakes(true)
  local c,r=pc.PlayerCameraManager:GetCameraLocation(),pc.PlayerCameraManager:GetCameraRotation()
@@ -195,6 +213,9 @@ def main(folder, step, *more):
         # Off to on once, with the rays off, and never back before the exit of the game. From then on it belongs to the stock state.
         w.use("stock")
         w.stock["r.RayTracing.Nanite.Mode"] = 1
+        # Without a limit the card builds every true mesh in one frame, probably what hung the driver. The value is that of
+        # Rabbit's Real Lights and Landscapes, which gives Mode 1 to its players, research 84i.
+        w.stock["r.RayTracing.Nanite.MaxBuiltPrimitivesPerFrame"] = 43000
         w.file.write_text(json.dumps(w.stock, indent=1))
         w.use("stock")
     elif step == "stock":

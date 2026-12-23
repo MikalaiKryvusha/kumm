@@ -22,7 +22,7 @@ REAL WORLD: accumulated — his save, settings and shader cache; data and machin
 | 4 | 2026-12-23 02:35 +03:00 | `series bridgeA` and `look above` | void, the game had been left in `base` |
 | 5 | 2026-12-23 02:37 +03:00 | `series bridge stock night base`, `series above stock night base` | clean |
 | 6 | 2026-12-23 02:40 +03:00 | `rays.py ... true_meshes`, `set leaves`, then parts of the ray world off by hand | leaves are back, then the driver hung again at 02:42, exit 3 |
-| 7 | 2026-12-23 02:51 +03:00 | parts of the ray world off one after the other at `niben-above`, `far_land.py` | exit 0 |
+| 7 | 2026-12-23 02:51 +03:00 | parts of the ray world off one after the other at `niben-above`, `far_land.py`, replaced by `who_reflects.py` at 03:42 | exit 0 |
 | 8 | 2026-12-23 02:57 +03:00 | `rays.py .work/save276/runs/lake3 series lake stock night base`, `bow_turn.py ... lake stock base` | exit 0 |
 
 64 saves and settings were verified after every game.
