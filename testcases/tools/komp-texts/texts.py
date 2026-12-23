@@ -7,8 +7,11 @@
   texts.py <run folder> use <base> [words]  T8: a shrine or a bag placed before the hero and used, what the game says
   texts.py <run folder> travel <cell>   T6: coc, the name of the place on the screen and in the save
   texts.py <run folder> screen [words]  every text on the screen now, a still beside it
+  texts.py <run folder> skills          T2: the 21 descriptions of the character menu
+  texts.py <run folder> journal <var>   T10: TG05 at stage 15 with its second text, var is UOPPlayerIsArchmage
+  texts.py <run folder> round           names, whistle, skills and delete in one go, for the English edition and the control
 
-Everything is read from the widgets the player sees, a still goes with it. Form numbers belong to the load order of 0.4.3. [NOT-TESTED]
+Everything is read from the widgets the player sees, a still goes with it. Form numbers belong to the load order of 0.4.3. [TESTED: 2026-12-23 · testcases/reports/2026-12-23_komp043_game.md, without journal and round]
 """
 from pathlib import Path
 import sys
@@ -50,6 +53,13 @@ FACE = r"""
   end
  end
  return "gone"
+"""
+
+SKILLS = r"""
+ local out={} local function s(x) return type(x)=="string" and x or x:ToString() end
+ FindFirstOf("VStatsMenuViewModel").SkillItemProperties:ForEach(function(_,e) local r=e:get()
+  out[#out+1]=s(r.Name).."|"..s(r.LevelName).."|"..s(r.Description) end)
+ return table.concat(out,"@@")
 """
 
 
@@ -111,7 +121,7 @@ class Texts(Combat):
     def names(self):
         for form in THINGS:
             self.console(f"player.additem {form} 1")
-        self.say("message", self.screen("T3_message", "саб;cutlass;плащ;cloak;варл;varla"))
+        self.say("message", self.screen("T3_message", "саб;cutlass;плащ;cloak;варл;varla;LOC_"))
         self.open("Inventory")
         rows = self.ask(ROWS).splitlines()
         (self.run / "T3_rows.txt").write_text("\n".join(rows), "utf-8")
@@ -121,6 +131,7 @@ class Texts(Combat):
 
     def whistle(self):
         self.console("player.addspell " + WHISTLE)
+        self.play()
         self.open("Magic")
         self.say("magic menu", self.screen("T4_menu", "свист;whistle;LOC_"))
         self.close()
@@ -145,6 +156,34 @@ class Texts(Combat):
         time.sleep(1)
         self.say("question", self.screen("T5_question", "удал;delete;LOC_;да;нет"))
 
+    def skills(self):
+        self.play()
+        self.open("Stats")
+        rows = self.ask(SKILLS).split("@@")
+        (self.run / "T2_skills.txt").write_text("\n\n".join(rows), "utf-8")
+        self.say(len(rows), "skills")
+        for row in rows:
+            if row.lower().startswith(("блок", "легк", "тяж", "скрыт", "клинк", "block", "light", "heavy", "sneak", "blade")):
+                self.say("*", row)
+        self.play()
+
+    def journal(self, variable):
+        self.play()
+        self.console("setstage TG05Misdirection 4")
+        time.sleep(2)
+        self.console(f"set TG05Misdirection.{variable} to 1")
+        self.console("setstage TG05Misdirection 15")
+        for second in range(3):
+            time.sleep(1.5)
+            self.say("journal", self.screen(f"T10_journal{second}", "Traven;Травен;Mages Guild;Гильдия магов;LOC_;Methredhel;Метредель"))
+
+    def round(self):
+        self.names()
+        self.whistle()
+        self.skills()
+        self.open("Magic")
+        self.delete(290, 377)
+
     def look_at(self, base):
         self.put(base)
         self.say(base, self.screen("T6_" + base))
@@ -156,7 +195,7 @@ class Texts(Combat):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[2] not in ("names", "whistle", "delete", "look", "use", "travel", "screen", "play"):
+    if len(sys.argv) < 3 or sys.argv[2] not in ("names", "whistle", "delete", "look", "use", "travel", "screen", "play", "skills", "journal", "round"):
         raise SystemExit(__doc__)
     game = Texts(sys.argv[1])
     action, *rest = sys.argv[2:]
