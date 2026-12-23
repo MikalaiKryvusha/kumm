@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-[OWNER] 23 December 2026 22:49 Minsk · «когда обновление собирается по кусочкам по всем прошлым версиям». The cases U1 to U13, P1 to P5 and the neighbours of `plans/NEW_piecewise_updates.md`, branch `feature/updates` of OblivionRemastered. The question behind them: does a release that holds only its news install the same pack, and what happens to a player with an old launcher.
+[OWNER] 23 December 2026 22:49 Minsk · «когда обновление собирается по кусочкам по всем прошлым версиям». The cases U1 to U13, P1 to P5 and the neighbours of `plans/179_piecewise_updates.md`, branch `feature/updates` of OblivionRemastered. The question behind them: does a release that holds only its news install the same pack, and what happens to a player with an old launcher.
 
 ## 2. Contour
 
@@ -66,7 +66,7 @@ From KUMM with `KOMP_LAUNCHER_TREE=D:/work/ai_sandbox/KUMM/.work/ft_updates/gith
 
 ## 6. Traces
 
-`.work/updates`: `install3.txt`, `real1.txt`, `win1`, `win2/sheet.webp`, `reg`, `c1/patch` with `cumulative.json`. The published launchers in `exe` stay for step 8.
+`.work/updates`: `install3.txt`, `real1.txt`, `win2/sheet.webp`, `reg`. The published launchers in `exe` stay for pack 0.4.5. The staged trial packs and the first pictures were removed on 24 December.
 
 ## 7. Verdict
 

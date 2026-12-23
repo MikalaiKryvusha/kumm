@@ -39,13 +39,15 @@ KNOWLEDGE of session 3f8a29f1: the fee of a constant effect and the gem that tak
 **Waiting for Nikolai:** horses in the generator, the advice is to leave them out · size and colour of the clock, it goes into 0.4.5. The skill epic is not in 0.4.5, whether it is in 0.5.0 is open.
 
 <!-- updates -->
-**From the seat updates, session 259c0fee, 23 December 23:59.** His request of 22:48 is written: a release holds only its news, the list names for every file the earlier release where it lies. Launcher 0.5.5 and `pack/pieces.py`, `feature/updates`, private b451daf, public ab8aea5, [plan and cases](../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md) in `plans/179_piecewise_updates.md` of the branch. The published launchers know one base, X.Y.0, so 0.5.5 has to come out before pack 0.4.5. The candidate c2 of 0.4.5 weighs 383 MB against 11.9 GB, a player with 0.4.4 fetches 380 MB for Full and 0.7 MB for Fixed Vanilla.
+**From the seat updates, session 259c0fee, closed on 24 December 00:22.** His request for cumulative updates is done: a release holds only its news, the list names for every file the earlier release where it lies. [Launcher 0.5.5](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.5) is public since 00:15, public `main` e1fb51b, reports: [the mechanism](testcases/reports/2026-12-23_launcher055_pieces.md), [the release](testcases/reports/2026-12-24_launcher055_release.md).
 
-- [x] ✅ **All cases pass,** [report](testcases/reports/2026-12-23_launcher055_pieces.md): installation 56 of 56, the buttons 6 of 6, the live list 70 of 70, the real 0.4.4 to the trial 0.4.5 with pieces from GitHub, seven neighbours.
-- [x] ✅ **Launcher 0.5.5 is public** since 24 December 00:15, [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.5), public `main` e1fb51b, [report](testcases/reports/2026-12-24_launcher055_release.md). The published 0.5.0 to 0.5.4 have taken it from GitHub on the stand. No independent review yet, it goes with the batch of 0.4.5. His word for it stands in the report.
-- [ ] 🎯 **Pack 0.4.5 in pieces:** six points stand in the plan, «Launcher 0.5.5 is public». The private branch `feature/updates` holds the plan and the research, it waits for its numbers and the merge.
-- [ ] **Pack 0.4.5 waits:** [OWNER] 23:57 «а сборку нужно тестировать, снимать медиа для релиз ноутсвов. там много новых модов». Its files for GitHub come from `pack/pieces.py stage`, not from `komp042_stage.py`.
-- [ ] **After 0.4.5 is public:** delete the release v0.4.3, [OWNER] 23:55 «Да, давай удалим, раз советуешь», after `pieces.py needed` was asked once more. 0.5.0 is a full release, [OWNER] 23:55 «0.5.0 будет полноценной сборкой, а все до неё удалим потом», `cumulative.py` makes it without a base.
+- [ ] 🎯 **Pack 0.4.5 in pieces:** six steps in plan 179 of the branch `0.4.5`, «Launcher 0.5.5 is public». The files for GitHub come from `pack/pieces.py stage`, not from `komp042_stage.py`. c2 and c3 weighed 383 MB, a player with 0.4.4 fetches 380 MB for Full and 0.7 MB for Fixed Vanilla. The independent review of 0.5.5 goes with this batch.
+- [ ] **Pack 0.4.5 waits:** [OWNER] 23 December 23:57 Minsk · «а сборку нужно тестировать, снимать медиа для релиз ноутсвов. там много новых модов».
+- [ ] **After 0.4.5 is public:** ask `pieces.py needed`, then delete the release v0.4.3, [OWNER] 23 December 23:55 Minsk · «Да, давай удалим, раз советуешь».
+- [ ] **0.5.0 is a full release,** [OWNER] 23 December 23:55 Minsk · «0.5.0 будет полноценной сборкой, а все до неё удалим потом». `cumulative.py` makes it without a base, 0.5.1 takes files only from its own series, proven on the stand with every older release gone.
+- Kept for these steps: `.work/launcher055`, `.work/updates` with the published launchers in `exe`. The stands of the launcher look at `.work/main_public`.
+
+KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md` · the stands and what fooled them in the house rules reference · what may be deleted from GitHub in the [release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) · EXP-0799.
 <!-- /updates -->
 
 <!-- mods045 -->
