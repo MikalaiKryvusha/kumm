@@ -98,6 +98,14 @@
 
 ## Entries
 
+### EXP-0795 · 2026-12-23 · ✅ · #oblivion #reverse-engineering #mods #research #altars
+**Context:** staves at the altar. The foreign mod loses the magic at every reload, its author does not know why, and we had planned a way of our own with the range, the texts and the saving.
+**Tried / did:** before a line of code the page of the altar was read from the list of things to the purchase, and beside it the data of all 322 staves of the game.
+**Result:** ✅ The game can enchant staves already. One line notes every weapon as «struck with», and the check while loading takes such an enchantment off a staff. Words, ranges and saving follow from that one number.
+**Lesson:** the known fault of a mod is a pointer into the game. Ask which check of the game throws its result away, and look what the game's own things of that kind carry. Then repair the line that lies, not its consequences.
+**Trigger:** a feature a mod could only make half, with «unsure why» on its page.
+**Also:** his «rare like rings» was a picture of the rarity, not a rule to tie one find to the other. The first version read the place from the jewellery and he took it back two minutes later. Ask what the thing itself is before borrowing the rule of another.
+
 ### EXP-0794 · 2026-12-23 · ✅ · #oblivion #shaders #mods #research #coverage
 class: list-of-another-taken-for-the-whole
 mechanized: `tools/pack050/foliage_find.py` of OblivionRemastered finds the shaders by their arithmetic, `test_foliage.py` pins the count
