@@ -5,7 +5,7 @@ copy, then its own machine code runs in Unicorn beside the game's. The game's li
 are real. Mocks: allocator, memset, locks, dynamic_cast, the message and the container of the owner's base form.
 Oracle for the choice of gems: pour() below, written from the rules of plan 101. On 22 December it gave the same gems
 as soul.lua, the older rules model, in every inventory. Since 0.3.0 also the wear: use() below holds the owner's rules of
-22 December 23:15, the blocks of the recharge window and of the altar run with it, the texts of the four menus too.
+22 December 23:15, the blocks of the recharge window and of the altar run with it, the texts of the menus too.
 
 Usage: PYTHONPATH=.work/poison255/python python komp_souls101.py <folder with the plugin and fixture.dll> [cases]
 """
@@ -34,7 +34,7 @@ BASE, SIZE = pe.OPTIONAL_HEADER.ImageBase, pe.OPTIONAL_HEADER.SizeOfImage
 CODE = [(0x6579000, 0x6581000), (0x6614000, 0x6623000), (0x6640000, 0x664a000), (0x675d000, 0x675e000),
         (0x6770000, 0x6771000), (0x67b4000, 0x67b5000), (0x67fc000, 0x67ff000), (0x6930000, 0x6931000),
         (0x69ab000, 0x69ac000), (0x6841000, 0x6842000), (0x683e000, 0x683f000),
-        (0x663d000, 0x663f000), (0x67a6000, 0x67a7000), (0x677a000, 0x677b000)]
+        (0x663d000, 0x663f000), (0x67a6000, 0x67a7000), (0x67a9000, 0x67aa000), (0x677a000, 0x677b000)]
 DATA = [(0x861f000, 0x8620000), (0x8648000, 0x864a000), (0x870f000, 0x8711000)]
 WRITABLE = [(0x8fab000, 0x8fae000), (0x8fb8000, 0x8fb9000), (0x941e000, 0x9420000), (0x947f000, 0x9480000),
             (0x94e3000, 0x94e4000)]
@@ -111,7 +111,8 @@ def use(gem, wanted, scale):
 
 # --- Installation -----------------------------------------------------------------------------------------------------
 calls = [0x69ab633, 0x675d9ee, 0x675d9f5, 0x67702b0, 0x67702b7, 0x67b40f6, 0x67b40fd, 0x67b41b1, 0x67b41b8,
-         0x675da2a, 0x67702ec, 0x675da35, 0x675da3c, 0x67702fe, 0x6770305, 0x67b418a, 0x67b4191, 0x677a5d5, 0x67b49ac]
+         0x675da2a, 0x67702ec, 0x675da35, 0x675da3c, 0x67702fe, 0x6770305, 0x67b418a, 0x67b4191, 0x677a5d5, 0x67b49ac,
+         0x67a9287, 0x67a928e]
 blocks = [(0x67b4b5e, 0x67b4bd3), (0x67a6c71, 0x67a6cd8), (0x677a5bc, 0x677a5ce)]
 refused = 0
 for spot in [0x66401d0, 0x6640271, *calls, *(c + 1 for c in calls), *(c + 4 for c in calls), *(a for a, _ in blocks), *(b - 1 for _, b in blocks)]:
@@ -606,7 +607,7 @@ def text(g, at):
 
 
 WORDS = {"altar row": (0x675da32, 0x675da41, "BX"), "inventory row": (0x67702fb, 0x677030a, "BX"), "recharge page": (0x67b4187, 0x67b4196, "DI"),
-         "details": (0x677a5bc, 0x677a5da, "SI")}
+         "details": (0x677a5bc, 0x677a5da, "SI"), "altar list": (0x67a9284, 0x67a9293, "DI")}
 FULL = {(0x675d9eb, 0x675d9fa): 0x675da2a, (0x67702ad, 0x67702bc): 0x67702ec}
 shown = 0
 for form, charge, wear, want in ((0x15b8e, 121, 329, "121/1271"), (0x15b8e, 0, 329, "0/1271"), (0x15b8e, 0, 0, "0/1600"), (0x193, 1271, 0, "1271/1600"),
@@ -637,7 +638,7 @@ for site, (start, stop, register) in WORDS.items():
     assert answers[0] == answers[1], site
 b.run(0x675d9eb, 0x675d9fa, DX=b.foreign)
 assert b.run(0x675da2a, 0x675da2f, CX=5) == CHARGE[5]
-print("texts:", shown, "gems in four menus read charge/capacity, a gem of another mod keeps its word")
+print("texts:", shown, "gems in five places read charge/capacity, a gem of another mod keeps its word")
 
 # --- The log line, written by the plugin's own code in this process ---------------------------------------------------
 sample = work / "log.txt"
