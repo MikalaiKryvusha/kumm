@@ -23,10 +23,13 @@ KIT = ROOT / ".work/komp112/lt202/kit/bench/scenarios/showcase.json"
 SCALE, STEP = 1.42875, 0.1
 FLY = """local pc=controller() local pawn=pc:K2_GetPawn() local m=pawn.CharacterMovement
  if arg=="land" then
-  KompFly=nil m.GravityScale=1 pawn:SetActorEnableCollision(true) m:SetMovementMode(3,0) pc:SetIgnoreLookInput(false) return "landed"
+  KompFly=nil local was=KompWalk if not was then return "on foot" end
+  KompWalk=nil m.GravityScale,m.BrakingDecelerationFlying,m.MaxFlySpeed=was[1],was[2],was[3]
+  pawn:SetActorEnableCollision(true) m:SetMovementMode(3,0) pc:SetIgnoreLookInput(false) return "landed"
  end
  local p={} for line in io.lines("PATHFILE") do local x,y,z=line:match("(%S+) (%S+) (%S+)") p[#p+1]={tonumber(x),tonumber(y),tonumber(z)} end
  local me={} KompFly=me me.state="lift"
+ KompWalk=KompWalk or {m.GravityScale,m.BrakingDecelerationFlying,m.MaxFlySpeed}
  pc:SetIgnoreLookInput(true) pawn:SetActorEnableCollision(false) m.GravityScale=0 m.BrakingDecelerationFlying=0 m.MaxFlySpeed=30000 m:SetMovementMode(5,0)
  local start,last,yaw,near=nil,os.clock(),nil,0
  local function at(t) local i=math.max(0,math.min(#p-1.001,t/STEP)) local k=math.floor(i) local f=i-k local a,b=p[k+1],p[k+2] return a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f end
