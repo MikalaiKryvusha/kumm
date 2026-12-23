@@ -1,0 +1,25 @@
+# Bug 278 — the buttons of the launcher flicker when its window comes to the front
+
+**Status:** 🔴 OPEN · **Severity:** S3 in weight, his own finding, so before the publication of 0.5.4
+**Version/build:** launcher 0.5.4, a457b63, not published. Whether the public 0.5.3 does it too is the first thing to look at · **When:** 23 December 2026 17:39 Minsk
+**Fixing:** helper5, with [bug 277](277_komp_launcher_snow_wakes_late.md), before 0.5.4 is published
+
+[OWNER] 23 December 2026 17:39 Minsk · «баг второй 0 некоторые кнопки мерцают при делании лаунчера то неактивным то активным»
+
+## Symptom
+The launcher is made inactive and active again. «Играть», «Настройки сборки», «О сборке», «Руководство» and «Отзыв» flicker. Expected: the whole window is there in one frame.
+
+## Repro
+Click the launcher in the taskbar again and again while a light window lies behind it. Record at 60 frames a second.
+
+## Forensics
+`.work/launcher_bugs/rec1.mp4`, 5.87 s, picture `flick.webp`, second frame of ten: the wallpaper of the window is painted, in the rectangles of the buttons stands what lies BEHIND the window, the browser. One frame later the buttons are there. So the buttons are not wrong, they are painted a frame late, and until then their places are holes.
+
+## Hypotheses, to be proven before a change
+1. The window clips its children out of its own painting (WS_CLIPCHILDREN, `KrinikOblivionSnow.cs` speaks of it). Each button is a window of its own and paints itself with its own message, after the wallpaper. If the style came with the snow, 0.5.3 shows the wallpaper in these places and not holes.
+2. The surface of the window is empty after the taskbar, so every restore shows the order of painting.
+
+## Fix plan
+- [ ] Record 0.5.3 and 0.5.4 the same way, 60 frames a second, count frames with holes.
+- [ ] On the way back nothing is shown before everything is painted: hide the window from the desktop with DWMWA_CLOAK before the restore, `RedrawWindow` with RDW_UPDATENOW and RDW_ALLCHILDREN, one `DwmFlush`, then uncover. Or paint the pictures of the children with the wallpaper on the first WM_PAINT after an activation.
+- [ ] Case on the stand: twenty times to the taskbar and back, no frame in which a pixel of the window behind stands in the rectangle of a button. The build before has to fail.

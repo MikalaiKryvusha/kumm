@@ -22,4 +22,4 @@ Open the launcher, bring the browser over it for more than a second, click the l
 - [ ] `Wake()`: `nextLook = 0`, `timer.Interval = STEP_MS`, one step at once. Called from `OnActivated` of the window, from `Pause(false)` and when the chooser closes. Before this step the wind and the flakes go on from where they were, no jump.
 - [ ] The other way a window gets free without being activated, the browser in front of it is closed or moved: `LOOK_MS` 1000 → 250 while unseen, twelve `WindowFromPoint` four times a second cost nothing to speak of. Measure it.
 - [ ] Case on the stand: from hidden to active, the time to the first changed pixel under 50 ms, the build before has to fail.
-- [ ] His second bug of the same recording: he names it, a document of its own.
+- [ ] His second bug of the same recording: [bug 278](278_komp_launcher_buttons_flicker.md).
