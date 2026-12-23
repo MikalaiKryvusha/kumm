@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0808 · 2026-12-24 · ❌→✅ · #oblivion #launcher #settings #integrity #review
+class: guarded-files-the-user-is-invited-to-change
+**Context:** the review of launcher 0.5.5. The installer compares every file with its digest and refuses a changed one, for good reason.
+**Tried / did:** asked which installed files a player changes himself. 18 settings files lie in the pack, one says «Restart the game after changing anything here». One changed letter refused the update and the removal, and the message sent the player to the removal.
+**Result:** ❌ in launcher 0.5.5, shown on the real EXE, `komp_arch045.py` case D4. The repair is ordered for 0.5.6.
+**Lesson:** a guard by digest needs a list of the files that belong to the user as soon as they are installed. Test it with the change a user really makes, and follow the advice of each refusal to its end: does the way it names go through?
+**Repro:** `python -B -X utf8 testcases/tools/komp_arch045.py D4`
+**Trigger:** putting a mod with an ini into the pack, writing a refusal for the player.
+
 ### EXP-0807 · 2026-12-24 · ❌→✅ · #oblivion #performance #review #claims
 **Context:** the review of pack 0.4.5. Mod 5886 cost 0.2 ms a frame and up to 17 ms at once, `QuestNames=0` was set and written down as the cure.
 **Tried / did:** followed the setting to every place that reads it. Only the last step reads it, the search for the quests runs for the two keys and went on.
