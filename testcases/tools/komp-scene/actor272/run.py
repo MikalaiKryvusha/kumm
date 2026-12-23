@@ -1,13 +1,14 @@
 """272 and 273. Two creatures with records of their own: born by the ordinary factory, saved, loaded, found again after a cold start.
-Case 272 are two wolves, case 273 two goblins that also carry items of their own from the moment they are made.
+Case 272 are two wolves, case 273 two goblins that also carry items of their own from the moment they are made, case 274 the groups the
+game makes itself where nobody has been yet, cell 9 7 of Tamriel (komp_encounter_points.py).
 
   run.py build            compile the probe twice, the game's and the fixture's
-  run.py check            offline: the five calls on a private copy of the game file, a foreign call, the numbers of both levels
-  run.py go <run> [goblins]   everything in one go: lock, probe in, first game, cold start, probe out, saves back. About 12 minutes
+  run.py check            offline: the six calls on a private copy of the game file, a foreign call, the numbers of both levels
+  run.py go <run> [goblins|encounter]   everything in one go: lock, probe in, first game, cold start, probe out, saves back. About 12 minutes
   run.py stop <run>       after a failed case: quit, wait for the saves, take the probe out. Then release the lock by hand
 
 A case that fails stops the series and leaves the game open for a look, the lock stays taken. Plan NEW_native_birth.md,
-reports 2026-12-23_komp050_native272.md for the wolves. The goblins are [NOT-TESTED in the game]
+reports 2026-12-23_komp050_native272.md for the wolves. The goblins and the encounter are [NOT-TESTED in the game]
 """
 import ctypes as ct
 import hashlib
@@ -42,8 +43,9 @@ GOBLIN = "0001FCB3"
 GOBLINS = {9: dict(health=187, fatigue=321, combat=72, magic=7, stealth=22, attack=5),
            37: dict(health=688, fatigue=936, combat=128, magic=63, stealth=78, attack=33)}
 THINGS = {9: {"000229bb": 1, "00025058": 1, "0000000f": 9}, 37: {"00035dd4": 1, "0003634a": 1, "0000000f": 37}}
+PLACE, HERO = "9 7", 40
 KINDS = dict(wolves=(WOLF, EXPECTED, {9: {}, 37: {}}), goblins=(GOBLIN, GOBLINS, THINGS))
-CALLS = {0x6a092a1: 0x66b01f0, 0x6a092ec: 0x6627c60, 0x670f3c4: 0x66b01f0, 0x475ccca: 0x47ad2a0, 0x6627fba: 0x6641ac0}
+CALLS = {0x6a092a1: 0x66b01f0, 0x6a092ec: 0x6627c60, 0x670f3c4: 0x66b01f0, 0x475ccca: 0x47ad2a0, 0x6627fba: 0x6641ac0, 0x693e83d: 0x6627c60}
 
 
 def digest(path):
@@ -101,7 +103,7 @@ def check():
     before = {p: target(p) for p in CALLS}
     need(before == CALLS, f"other game: {before}")
     # A foreign call in the last place: nothing may change.
-    last = 0x6627fba
+    last = 0x693e83d
     kept = ct.string_at(base+last+1, 4)
     ct.memmove(base+last+1, struct.pack("<i", 0x1234), 4)
     need(fixture.testInstall(base, size) == last, "foreign call not seen")
@@ -144,6 +146,9 @@ def check():
         need(got == want and l == level and flags == 592 and not low and not high and not mp, (level, got, l, flags))
         need(bytes(record[0x100:0x108]) == original[0x100:0x108], "attributes")
     need(bytes(species) == original, "the species was changed")
+    # GOAL.md, 23 December 2026: an item of level 20 comes from a creature of level 10 never, of 16 in 4 throws of 100, of 20 in 23, of 40 in 61.
+    child = [sum(fixture.testChild(parent, face) >= 20 for face in range(100)) for parent in (10, 16, 20, 40)]
+    need(child == [0, 4, 23, 61] and fixture.testChild(1, 0) == 1, child)
     say("numbers of level 9 and 37 for a wolf and a goblin, the species untouched")
 
 
@@ -331,6 +336,90 @@ def second(run, kind="wolves"):
     say("PASS cold start")
 
 
+def members(t):
+    """The heads of all groups made in this start of the game: what was thrown, what the factory answered, what each one holds."""
+    out, last = [], None
+    for x in t.lines("member of a group|born record|first reading|given|row "):
+        if m := re.search(r"member of a group: species (\w+) hero (\d+) throw (\d+)", x):
+            last = dict(species=m[1], hero=int(m[2]), throw=int(m[3]), things={}, rolled=[])
+            out.append(last)
+        elif last is None:
+            continue
+        elif m := re.search(r"born record (\w+) level (-?\d+) .* health (\d+)", x):
+            last.update(record=m[1], level=int(m[2]), health=int(m[3]))
+        elif m := re.search(r"first reading ref (\w+) record \w+ level (-?\d+) health (-?\d+)", x):
+            last.update(ref=m[1], read=(int(m[2]), int(m[3])))
+        elif m := re.search(r"holds (\w+) x(-?\d+)", x):
+            last["things"][m[1]] = int(m[2])
+        elif m := re.search(r"row \d+ form (\w+) kind 2b throw (\d+) level (\d+) gives (\w+)", x):
+            last["rolled"].append((m[1], int(m[2]), int(m[3]), m[4]))
+    return out
+
+
+def meet(run, _=None):
+    """Case 274, the first game. Nobody places anything: the hero arrives and the game fills the points."""
+    t = Trial(run)
+    t.game.ready()
+    t.game.no_idle_camera()
+    t.calm()
+    need(t.lines(NAME+" on"), "the probe is not connected")
+    for line in (f"player.setlevel {HERO}", "player.setav health 5000", "player.setav chameleon 100", "tgm", "set gamehour to 12", "cow Tamriel "+PLACE):
+        t.game.console(line)
+    time.sleep(52)  # the remote takes no command for 45 s after a travel
+    made = [m for m in members(t) if "ref" in m]
+    need(len(made) >= 3, f"only {len(made)} heads were made: "+" / ".join(t.lines("member|new record|factory")))
+    bodies = t.creatures()
+    for m in made:
+        say(m["species"], "throw", m["throw"], "level", m["level"], "health", m["health"], "rolled", m["rolled"], "holds", m["things"], "body", bodies.get(m["ref"]))
+        need(m["level"] == max(1, -(-m["hero"]*m["throw"]//80)) and m["read"] == (m["level"], m["health"]), f"first reading {m}")
+        need(all(level <= m["level"] for _, _, level, _ in m["rolled"]) or m["level"] == 1, f"a thing above its owner without a throw for it {m}")
+    need(len({m["record"] for m in made}) == len(made), "two heads share a record")
+    seen = [m for m in made if m["ref"] in bodies]
+    need(seen, "none of them has a body yet")
+    for m in seen:
+        b = bodies[m["ref"]]
+        need(b["mesh"] not in ("none", "empty") and not b["hidden"] and b["hp"] == m["health"], f"{m['ref']}: {b}")
+        say(m["ref"], "level", m["level"], "on the body:", t.game.ask(WORN, m["ref"]))
+    armed = sorted(seen, key=lambda m: -len(m["things"]))
+    for n, m in enumerate(armed[:3]):
+        t.game.keep(target=m["ref"])
+        t.game.step(260)
+        t.game.first_person()
+        t.game.track("spine_02", "Combat/IA_Game_Combat_Attack", 900, 901, 60)
+        time.sleep(1.2)
+        t.game.still(f"met_{n}_L{m['level']}", 1920)
+    t.facts.write_text(json.dumps(made))
+    t.save()
+    say("PASS the game made", len(made), "heads,", len(seen), "with a body")
+
+
+def back(run, _=None):
+    """Case 274 after a cold start: the same heads, nobody rolled again."""
+    t = Trial(run)
+    t.game.ready()
+    t.game.no_idle_camera()
+    t.calm()
+    t.game.console("tgm")
+    made = json.loads(t.facts.read_text())
+    loaded, bodies, wrong = t.lines("loaded"), t.creatures(), []
+    for m in made:
+        if not any(f"record {m['record']} level {m['level']} " in x for x in loaded):
+            wrong.append(("record not loaded", m["record"], m["level"]))
+        body = bodies.get(m["ref"])
+        say(m["ref"], "level", m["level"], "health", m["health"], "body", body, "on the body:", t.game.ask(WORN, m["ref"]) if body else "")
+        if body and body["hp"] != m["health"]:
+            wrong.append(("health", m["ref"], body["hp"], m["health"]))
+    t.game.still("cold")
+    say("made in this start:", [(m["species"], m.get("ref")) for m in members(t)])
+    need(any(m["ref"] in bodies for m in made), "none of them came back")
+    need(not wrong, wrong)
+    t.game.console("tgm")
+    armed = max((m for m in made if m["ref"] in bodies), key=lambda m: len(m["things"]))
+    say("the pockets have to show", armed["things"])
+    t.pockets(armed["ref"], f"L{armed['level']}")
+    say("PASS cold start")
+
+
 def start(run, saves=None):
     need(not session.running() and not DLL.exists() and not LOG.exists(), "the game runs or the probe is there")
     shutil.copy(OUT/(NAME+".dll"), DLL)
@@ -358,20 +447,20 @@ def go(run, kind="wolves"):
     check()
     with session.with_lock(WHO, "creatures with records of their own, one start and one cold start", 20):
         step("start", a)
-        step("first", a, kind)
+        step("meet" if kind == "encounter" else "first", a, kind)
         step("stop", a)
         # What the first game wrote, its list of saves too, so that Continue finds the quicksave.
         # The peace of the AI is not in the save, a wolf of level 37 killed the hero while the world settled.
         os.environ["KOMP_CALM"] = "1"
         step("start", b, RUNS/a/"after/SaveGames")
-        step("second", b, kind)
+        step("back" if kind == "encounter" else "second", b, kind)
         step("stop", b)
     say("DONE")
 
 
 if __name__ == "__main__":
     action, *rest = sys.argv[1:] or ["help"]
-    commands = dict(build=build, check=check, go=go, start=start, first=first, second=second, stop=stop)
+    commands = dict(build=build, check=check, go=go, start=start, first=first, second=second, meet=meet, back=back, stop=stop)
     if action not in commands:
         raise SystemExit(__doc__)
     commands[action](*rest)

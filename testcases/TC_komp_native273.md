@@ -23,7 +23,23 @@ The pair: CreatureGoblin3Berserker 0001FCB3, level 8 in the game, a weapon and a
 | I6 | Number of goblins near the hero after the restart | Three: the copied one and the two | not run |
 | I7 control | The wolves of case 272 with the same probe, `go w2 wolves` | As on 23 December 05:17, no thing given | not run |
 
-**What would refute the way:** another row in I2 · empty hands in I3 while I2 holds · things missing or doubled in I4 or I5 · a crash inside 67DD960, because the creature has no cell yet.
+## Case 274 · a group the game makes by itself
+
+**Command:** `python -B -X utf8 testcases/tools/komp-scene/actor272/run.py go e1 encounter`, the same lock, 20 minutes, two starts. Nobody places anything: the hero is set to level 40 and travels to cell 9 7 of Tamriel, where [the points](tools/komp_encounter_points.py) give goblins and mud crabs. The level of each head is thrown from the hero, the level of each find from the head, what a list gives at that level the game decides.
+
+| # | Case | Expected | Status |
+|---|---|---|---|
+| E1 smoke | The hero arrives in a cell nobody has seen | At least three heads, each with a record of its own, level = ⌈40 × throw / 80⌉, at least 1, the first reading has that level and its health | not run |
+| E2 smoke | Their bodies, pictures `met_0` to `met_2` | A body with a mesh each, armed goblins hold what the log says, the plate shows the level of the log | not run |
+| E3 | Levels of the finds | Never above the level of the head, except where an open row has nothing lower to give | not run |
+| E4 | Quicksave, quit, start, Continue | The same heads with the same level and health, nothing rolled again for them | not run |
+| E5 | The pockets of the best armed one, picture | The things of the log and nothing else | not run |
+
+**What would refute the case:** a head with the level of the stock game · a body that stands without its weapon while the log gave one · a second group at the same point after the restart · an empty place where the stock game has goblins.
+
+**Not covered:** the reset of a cell after three days, a point the save had filled before, summons, people, creatures of quests (left alone by design), the pelt of a wolf (a plain row, given as it stands), cost of a birth.
+
+**What would refute the way of case 273:** another row in I2 · empty hands in I3 while I2 holds · things missing or doubled in I4 or I5 · a crash inside 67DD960, because the creature has no cell yet.
 
 **Not covered here:** a natural encounter, things with an enchantment or a script, arrows and a bow, the things of death (`Profile::death`), a reset of the cell, persons (NPC_), theft from the pockets, cost.
 

@@ -7,7 +7,10 @@
 // Case 273: the prepared items of that creature go in at the step where the factory rolls the lists of its base, before it
 // enters the cell, by the two calls the game itself makes there.
 //
-// Five calls get new targets, all others stay. When one of them is not the known call, nothing is changed.
+// Case 274: the same for every member of a group the game itself makes at a point of the world. The level comes from the hero,
+// the level of each thing from the creature, one throw of 0 to 99 each. What a list gives at that level the game decides itself.
+//
+// Six calls get new targets, all others stay. When one of them is not the known call, nothing is changed.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
@@ -18,6 +21,7 @@
 #include <cstring>
 #include <iterator>
 #include <mutex>
+#include <random>
 
 #define NAME "KompNative272"
 
@@ -70,11 +74,13 @@ constexpr Gift gifts[2][3]{{{0x229bb, 1}, {0x25058, 1}, {0xf, 9}},    // steel m
                            {{0x35dd4, 1}, {0x3634a, 1}, {0xf, 37}}};  // dwarven war axe, dwarven shield, gold
 
 // Which species a personal record comes from. Written on the TES thread before Unreal hears of the record.
+// gift: 0 and 1 the fixed things above, none for a bare record, tables for the lists of the species.
+constexpr int none = -1, tables = -2;
 struct Pair { U record, species; int gift; };
-std::array<Pair, 64> pairs{};
+std::array<Pair, 1024> pairs{};
 std::size_t used{};
 std::mutex gate;
-void remember(U record, U species, int gift = -1) {
+void remember(U record, U species, int gift = none) {
     std::scoped_lock lock(gate);
     for (std::size_t i = 0; i < used; ++i) if (pairs[i].record == record) { pairs[i] = {record, species, gift}; return; }
     if (used < pairs.size()) pairs[used++] = {record, species, gift};
@@ -82,7 +88,7 @@ void remember(U record, U species, int gift = -1) {
 int giftOf(U record) {
     std::scoped_lock lock(gate);
     for (std::size_t i = 0; i < used; ++i) if (pairs[i].record == record) return pairs[i].gift;
-    return -1;
+    return none;
 }
 U speciesOf(U record) {
     std::scoped_lock lock(gate);
@@ -109,10 +115,16 @@ void soundsLike(Byte* record, Byte* species) {
     field<void*>(record, sounds) = species;
 }
 
+// Unliminium 3.6 and 6.1, childLevel of encounter.hpp: the parent's level times a throw of 0 to 99, by 80, rounded up, at least 1.
+int childLevel(int parent, int face) { return std::max(1, (parent * face + 79) / 80); }
+int face() {
+    static std::mt19937_64 dice{[] { LARGE_INTEGER t{}; QueryPerformanceCounter(&t); return static_cast<std::uint64_t>(t.QuadPart); }()};
+    return std::uniform_int_distribution<int>(0, 99)(dice);
+}
+
 constexpr int wanted[]{9, 37};
 std::size_t turn{};
-int write(Byte* record, Byte* species) {
-    const int turnNow = static_cast<int>(turn++ % std::size(wanted)), l = wanted[turnNow];
+void write(Byte* record, Byte* species, int l) {
     const int hp = field<std::uint16_t>(species, health), ft = field<std::uint16_t>(species, fatigue);
     // The growth of mob_init.hpp from the level the species has in its own record. Written as final values.
     const bool automatic = field<U>(species, flags) & scaledByHero;
@@ -127,7 +139,6 @@ int write(Byte* record, Byte* species) {
     for (U i = 0; i < 3; ++i) record[skills + i] = static_cast<Byte>(std::clamp(species[skills + i] + 2 * more, 0, 255));
     const int hit = field<std::uint16_t>(species, attack);
     field<std::uint16_t>(record, attack) = static_cast<std::uint16_t>(hit ? std::max(1, hit + more) : 0);
-    return turnNow;
 }
 void show(const char* what, Byte* r) {
     line("%s record %08x level %d (%u to %u) flags %x health %u fatigue %u attack %u skills %u %u %u sounds of %08x", what,
@@ -146,8 +157,9 @@ void born(void* source, Byte* record) {
         if (kind == wolf || kind == goblin) {
             complete(record, species);
             soundsLike(record, species);
-            const int gift = write(record, species);
-            remember(field<U>(record, idOf), kind, kind == goblin ? gift : -1);
+            const int pair = static_cast<int>(turn++ % std::size(wanted));
+            write(record, species, wanted[pair]);
+            remember(field<U>(record, idOf), kind, kind == goblin ? pair : none);
             show("born", record);
         }
     }
@@ -165,6 +177,39 @@ void loaded(void* source, Byte* record) {
     }
     at<Announce>(0x66b01f0)(source, record);
 }
+// The rows of the species, one bag each. A list is rolled by the game at the level of that find, everything else is given as it stands.
+// An open row gives something: a list without a chance of nothing that stays empty, because a list inside it starts higher, is asked
+// again one level higher, up to the level of the creature.
+void fromTables(Byte* changes, Byte* owner, Byte* base) {
+    const auto species = at<Byte* (*)(U)>(0x66114b0)(speciesOf(field<U>(base, idOf)));
+    if (!species) return;
+    struct Row { std::int32_t count; Byte* form; };
+    struct Node { Row* row; Node* next; };
+    const int creature = field<std::int16_t>(base, level);
+    int number = 0;
+    for (auto node = &field<Node>(species, 0x88); node && node->row && number < 64; node = node->next, ++number) {
+        const auto form = node->row->form;
+        const int count = std::abs(node->row->count);
+        if (!form || !count) continue;
+        alignas(16) Byte bag[0x20];
+        at<void (*)(void*)>(0x67dd220)(bag);
+        const auto empty = [&] { return !field<void*>(bag, 0x10) && !field<void*>(bag, 0x18); };
+        int thrown = -1, own = 0;
+        if (form[kindOf] == 0x2b) {
+            thrown = face();
+            own = childLevel(creature, thrown);
+            const Byte chanceOfNothing = form[0x48 + 0x18];
+            do at<void (*)(void*, std::int16_t, std::uint16_t, void*)>(0x68b5ed0)(form + 0x48, static_cast<std::int16_t>(own), static_cast<std::uint16_t>(count), bag);
+            while (empty() && !chanceOfNothing && own++ < creature);
+        } else {
+            at<void (*)(void*, void*, int, int)>(0x67dda50)(bag, form, count, 0);
+        }
+        if (!empty()) at<void (*)(void*, int, void*)>(0x67dd960)(bag, number, changes);
+        line("  row %d form %08x kind %02x throw %d level %d gives %s", number, field<U>(form, idOf), form[kindOf], thrown, own, empty() ? "nothing" : "things");
+        at<void (*)(void*)>(0x67dd240)(bag);
+    }
+    line("given ref %08x record %08x level %d rows of %08x: %d", field<U>(owner, idOf), field<U>(base, idOf), creature, field<U>(species, idOf), number);
+}
 // The items. The factory asks here for the leveled lists of the base, 6627FBA, before the creature enters the cell. The record of
 // ours has an empty container, so nothing is rolled, and the prepared things go in the way a rolled one does: a bag, one thing,
 // a number of its own, handed over by 67DD960.
@@ -173,7 +218,8 @@ void filled(Byte* changes) {
     const auto owner = field<Byte*>(changes, 8);
     if (!owner) return;
     const auto base = (*reinterpret_cast<Byte* (***)(void*)>(owner))[0x310 / 8](owner);
-    const int gift = base && base[kindOf] == creatureKind ? giftOf(field<U>(base, idOf)) : -1;
+    const int gift = base && base[kindOf] == creatureKind ? giftOf(field<U>(base, idOf)) : none;
+    if (gift == tables) return fromTables(changes, owner, base);
     if (gift < 0) return;
     int number = 0;
     for (const auto& one : gifts[gift]) {
@@ -205,7 +251,37 @@ Byte* made(void* handler, Byte* base, void* a, void* b, void* c, void* d, void* 
     const auto value = [&](int which) { return at<int (*)(void*, int)>(0x666d180)(actor, which); };
     line("first reading ref %08x record %08x level %d health %d fatigue %d combat %d magic %d stealth %d aggression %d", field<U>(actor, idOf),
          field<U>(base, idOf), at<std::int16_t (*)(void*)>(0x65b1630)(actor), value(8), value(10), value(12), value(19), value(26), value(33));
-    if (giftOf(field<U>(base, idOf)) >= 0) held("first reading", actor);
+    if (giftOf(field<U>(base, idOf)) != none) held("first reading", actor);
+    return actor;
+}
+
+// A member of a group. The game has rolled the list of the point and calls the factory once for every head, 693E83D. The head gets a
+// record of its own first, by the calls of CreateFullActorCopy (6A091D8). Creatures of quests stay what they are: a script, essential.
+bool plain(Byte* base) {
+    return base && base[kindOf] == creatureKind && field<U>(base, idOf) < 0xff000000 && !field<void*>(base, script + 8) && !(field<U>(base, flags) & 2);
+}
+Byte* member(void* handler, Byte* species, void* a, void* b, void* c, void* d, void* e) {
+    const auto stock = at<Factory>(0x6627c60);
+    if (e || !plain(species)) return stock(handler, species, a, b, c, d, e);
+    const auto record = at<Byte* (*)(Byte)>(0x66270e0)(creatureKind);
+    if (!record || record[kindOf] != creatureKind) { line("no new record for %08x", field<U>(species, idOf)); return stock(handler, species, a, b, c, d, e); }
+    (*reinterpret_cast<void (***)(void*, void*)>(record))[0x168 / 8](record, species);
+    complete(record, species);
+    soundsLike(record, species);
+    const auto hero = field<Byte*>(game, 0x941f708);
+    const int parent = hero ? at<std::int16_t (*)(void*)>(0x65b1630)(hero) : 1, thrown = face();
+    write(record, species, childLevel(std::max(1, parent), thrown));
+    remember(field<U>(record, idOf), field<U>(species, idOf), tables);
+    line("member of a group: species %08x hero %d throw %d", field<U>(species, idOf), parent, thrown);
+    show("born", record);
+    at<Announce>(0x66b01f0)(nullptr, record);
+    const auto actor = made(handler, record, a, b, c, d, e);
+    if (!actor) {
+        (*reinterpret_cast<void* (***)(void*, int)>(record))[0x20 / 8](record, 1);
+        return nullptr;
+    }
+    at<void (*)(void*, void*)>(0x6622dd0)(field<void*>(game, 0x9480018), record);
+    at<void (*)(void*, void*)>(0x6703220)(field<void*>(game, 0x9482e80), record);
     return actor;
 }
 
@@ -240,6 +316,7 @@ const Call calls[]{
     {0x670f3c4, 0x66b01f0, reinterpret_cast<void*>(&loaded)},
     {0x475ccca, 0x47ad2a0, reinterpret_cast<void*>(&entered)},
     {0x6627fba, 0x6641ac0, reinterpret_cast<void*>(&filled)},
+    {0x693e83d, 0x6627c60, reinterpret_cast<void*>(&member)},
 };
 
 bool put(Byte* place, const void* bytes, std::size_t size) {
@@ -300,7 +377,8 @@ void openLog() {
 #ifdef KOMP_FIXTURE
 // A private copy of the image, no game. Returns the first unknown address or 0, and shows the arithmetic of a level.
 extern "C" __declspec(dllexport) U testInstall(Byte* image, std::size_t size) { return install(image, size); }
-extern "C" __declspec(dllexport) void testWrite(Byte* record, Byte* species) { write(record, species); }
+extern "C" __declspec(dllexport) void testWrite(Byte* record, Byte* species) { write(record, species, wanted[turn++ % std::size(wanted)]); }
+extern "C" __declspec(dllexport) int testChild(int parent, int thrown) { return childLevel(parent, thrown); }
 #endif
 
 extern "C" __declspec(dllexport) const VersionData OBSEPlugin_Version{
