@@ -78,7 +78,7 @@ Update your row when you take a work, start to wait, become free and close the c
   git -C D:/work/ai_sandbox/OblivionRemastered/github worktree add -b feature/<name> D:/work/ai_sandbox/KUMM/.work/ft_<name>/github 0.5.0
   ```
 - Nobody runs `switch`, `checkout`, `stash`, `reset` or `clean` in the shared folders KUMM, OblivionRemastered and OblivionRemastered/github. Uncommitted work of others lies there.
-- KUMM itself stays on `main` in one folder. Commit your own files by name, never `-A`. In STATUS.md, EXPERIENCE.md, HOUSE_RULES.md, the maps and the engine notebook change only your lines and commit them soon.
+- KUMM itself stays on `main` in one folder. Commit your own files by name, never `-A`. All seats share one index, so name the files in the commit itself: `git -C D:/work/ai_sandbox/KUMM commit -F <message file> -- <files>`. A file that is only staged goes away with the next commit of another seat, on 23 December at 21:14 four files of the coordinator stood in a commit of the seat nexus. A new file needs `git add <file>` right before it. In STATUS.md, EXPERIENCE.md, HOUSE_RULES.md, the maps and the engine notebook change only your lines and commit them soon.
 - Push your own branch yourself. Into `0.5.0` merges the coordinator, after the report of a game run. Into `main` goes only a released version, by its release session.
 - **From a branch to the common result, four steps.** [OWNER] 22 December 2026 18:46 Minsk · «Каждый судит свое» · «Потом мержится» · «Потом тот, кто мержил судит апстим ветку, корректно ли сменилось» · «И кто-то один главный потом тестирует всё вместе».
   1. **The seat judges its own work.** Its tests, its cases in the game, its own claims through `/fable-judge`: what was run, what was seen, what stays open.
