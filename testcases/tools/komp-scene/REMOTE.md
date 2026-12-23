@@ -116,6 +116,13 @@ Learned with the voices of 0.4.3 on 23 December, 04:28 to 04:53:
 - **A person's own greeting hides behind the common ones.** `stopquest NQDGuard` and `startquest ImperialLegionDialogue` brought the 13 s of Adamus Phillida. `setstage` of a quest opens a window that stops the world.
 - `prid` with `say <topic>` was not heard with a placed announcer. Sheogorath, placed at the lake, opened the talk and said nothing.
 
+Learned with the line of the sneak attack on 23 December, 15:56 to 16:01, run c8, steps in `komp-combat/more.py`:
+
+- **A target that has begun to fight never stops while `tcai` holds the combat AI off.** Flag 10 stays in its detection lines, and in a fight nobody sneaks. It hears a hero who lands behind it from a height. Give it up for a new one, `hidden_target` does.
+- **`disable` leaves the body standing,** seen on the film: one old champion beside the target, one right before the hero. `AWAY` lies in `komp-combat/cases.py` now, `clear` calls it. Its «1 moved away» counted who was asked: in run c9 five such people stood in the next films. Since then it hides them as well and prints what the teleport answered [NOT-TESTED].
+- **`setav` on a skill changed before lands elsewhere.** `skill` reads the number back by `GetIntModifiedActorValue`, 22 Destruction, 28 Marksman, 31 Sneak, and adds the rest with `modav`. Read back in the game once, Sneak 50 and 96.
+- **A line that stays two seconds is caught by a film,** `record` and then `frames`, not by stills one after the other.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

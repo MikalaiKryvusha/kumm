@@ -137,6 +137,9 @@ VIEW = r"""
  local c,p=pc.PlayerCameraManager:GetCameraLocation(),pc:K2_GetPawn():K2_GetActorLocation()
  return ("pov %d away %.0f"):format(pc.POV,math.sqrt((c.X-p.X)^2+(c.Y-p.Y)^2))
 """
+# The hero's number as the game counts with it, by the index of the actor value.
+VALUE = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(tonumber(arg)))"
+VALUES = {"destruction": 22, "marksman": 28, "sneak": 31}
 NEW = r"""
  local rows={}
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
@@ -146,6 +149,28 @@ NEW = r"""
   end
  end
  return table.concat(rows," ")
+"""
+
+
+# `disable` leaves the body standing where it was. In run c8 one old target filled the picture and another took the arrow of the next film.
+AWAY = """
+ local n,said=0,{}
+ for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(p) and valid(p.ActorValuesPairingComponent) then
+   local o=p.ActorValuesPairingComponent.ObjectRefComponent
+   if valid(o) and (("%08x"):format(o.FormIDInstance)==arg or arg=="all" and o.FormIDInstance>=0xff000000) then
+    local t=p:K2_GetActorLocation() n=n+1
+    p.CharacterMovement:StopMovementImmediately() p.CharacterMovement:DisableMovement()
+    local went=p:K2_TeleportTo({X=t.X+n*400,Y=t.Y,Z=t.Z+9000},p:K2_GetActorRotation())
+    -- In run c9 the answer was «1 moved away» five times and all five stood in the next films, so nobody sees or touches them either.
+    p:SetActorHiddenInGame(true) p:SetActorEnableCollision(false)
+    local own={} pcall(function() p:GetAttachedActors(own,true,true) end)
+    for _,e in ipairs(own) do local a=e:get() if valid(a) then a:SetActorHiddenInGame(true) end end
+    said[#said+1]=("teleport %s hidden %s, %d things of his"):format(tostring(went),tostring(p.bHidden),#own)
+   end
+  end
+ end
+ return n.." moved away "..table.concat(said," ")
 """
 
 
@@ -239,26 +264,46 @@ class Combat(Live):
         rows = re.findall(rf"PAIR {self.state['target'].upper()} flags (\w+) .* game (-?\d+) ours (-?\d+)", text)
         return (rows[-1][0], int(rows[-1][1]), int(rows[-1][2])) if rows else None
 
-    def hidden_target(self, distance, side="behind", dim=95):
+    def hidden_target(self, distance, side="behind", dim=95, hour=1):
         """[NOT-TESTED] A new target that has never noticed the hero. Run c3 of 23 December: a target that had seen him six seconds before
         gave no sneak bonus although it had lost him, and while an earlier target still fought him the game let nobody sneak (flag 10).
-        So first the old target goes and the fight ends, then night, a dim hero and his posture, the new target comes last."""
-        self.clear()
-        self.console("set gamehour to 1")
-        self.skill("chameleon", dim)  # with 60 at 400 units the target still saw him, level 8 on 22 December
-        self.crouch("on")
-        self.place()
-        now = None
-        for _ in range(4):
-            self.step(distance, side)
-            self.crouch("on")  # the teleport ends the posture
-            for _ in range(4):
-                time.sleep(1)
-                now, away = self.level(), int(re.findall(r"distance=(\d+)", self.look())[0])
-                if now and now[2] < 0 and not int(now[0], 16) & 0x10 and away < 1.5 * distance:
-                    self.say("hidden", *now, "distance", away)
-                    return
+        So first the old target goes and the fight ends, then night, a dim hero and his posture, the new target comes last.
+        A target that begins to fight never stops, the combat AI is off: in run c8 the hero fell from a rock behind it, it heard him and stood
+        in its fight for two minutes. Such a target is given up for a new one."""
+        now = away = None
+        for _ in range(3):
+            self.clear()
+            self.quiet()
+            self.console(f"set gamehour to {hour}")
+            self.skill("chameleon", dim)  # with 60 at 400 units the target still saw him, level 8 on 22 December
+            self.ground(distance)
+            self.crouch("on")
+            self.place()
+            for _ in range(3):
+                self.step(distance, side)
+                self.crouch("on")  # the teleport ends the posture
+                for _ in range(4):
+                    time.sleep(1)
+                    now, away = self.level(), int(re.findall(r"distance=(\d+)", self.look())[0])
+                    if now and now[2] < 0 and not int(now[0], 16) & 0x10 and away < 1.5 * distance:
+                        self.say("hidden", *now, "distance", away)
+                        return
+                if now and int(now[0], 16) & 0x10:
+                    break
         raise AssertionError(f"the target still sees the hero or stands elsewhere: {now} at {away}")
+
+    def ground(self, distance):
+        """Where the hero stands before a target comes. Here: where he is."""
+
+    def quiet(self, longest=75):
+        """A fight goes on for 40 to 60 s after its last enemy is gone (run c7b), and the game lets nobody sneak in it."""
+        ends = time.time() + longest
+        while time.time() < ends:
+            self.log("^$")
+            time.sleep(2.5)
+            if not any(int(f, 16) & 0x10 for s in self.log("^$") for f in re.findall(r"PAIR \w+ flags (\w+)", s)):
+                return
+        self.say("somebody still fights the hero after", longest, "s")
 
     def verdict(self, case, ok, *facts):
         self.result.append((case, bool(ok)))
@@ -286,6 +331,7 @@ class Combat(Live):
         if old:
             self.console(f"prid {old}")
             self.console("disable")
+            self.ask(AWAY, old)
             self.keep(target="")
         self.console("player.scaonactor")
         time.sleep(1.5)
@@ -384,7 +430,16 @@ class Combat(Live):
         return out
 
     def skill(self, name, value):
+        """setav lands elsewhere when the skill was changed before: 5 became 96 and 96 became -25 in run c7b. So the number is read back and
+        the rest is added. An effect that raises the skill is part of that number, the module counts with it too. [NOT-TESTED]"""
         self.console(f"player.setav {name} {value}")
+        index, now = VALUES.get(name), None
+        for _ in range(4 if index else 0):
+            now = int(self.ask(VALUE, str(index)))
+            if now == value:
+                return
+            self.console(f"player.modav {name} {value - now}")
+        assert index is None or abs(int(self.ask(VALUE, str(index))) - value) <= 1, f"{name} was {now} at last, wanted {value}"
 
     def walk(self, frames, pace="run"):
         if f"walking={'true' if pace == 'walk' else 'false'}" not in self.look():

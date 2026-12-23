@@ -9,9 +9,10 @@
   spells           C6 C7   (C7 alone: area) touch, over time, two damage effects, an area spell on one who sees the hero and one who does not
   tools            C8   a staff, an enchanted sword, a healing spell, a reflected spell
   posture          C9   standing, walking, running, each crouched or not, every detection line against the table of the plan
-  rat              C18  a rat far away, the hero comes nearer crouched, on foot, running, in heavy boots, by night
-                   C19  crouched with Sneak 100, 150 and 200
-  message          C12  the lines of a hidden spell and of a hidden shot as pictures, with their fraction
+  watcher          C10 C18 C19  a person far away, the hero comes nearer crouched, on foot, running, in heavy boots, by night, then crouched with
+                   Sneak 100, 150 and 200. Wants `field` before it. rat: the same with a rat
+  lake, field      no case: where the steps after it play, before the lake and the mountains or on the open field
+  message          C12 C23  films of the lines of a hidden spell, a hidden shot and a shot with a whole number
   again            C11  quicksave, death, load, then one arrow in the body, one in the head and the mirror of the formula
   plain            K1   with the probe alone: body, head, from hiding, a sword drawn in flight, a hidden spell: the game's own numbers
   cost             C13  20 s without people around and 20 s with six of them, frame times
@@ -98,6 +99,22 @@ LINES = FIND + """
  end
  return table.concat(out," | ")
 """
+# The hero to a place, his eyes along yaw. A target that comes then stands before him with its back to him.
+STAND_AT = """
+ local x,y,z,yaw=arg:match("^(%S+) (%S+) (%S+) (%S+)$") x,y,z,yaw=tonumber(x),tonumber(y),tonumber(z),tonumber(yaw)
+ local pc=controller() local h=pc:K2_GetPawn()
+ pc:SetControlRotation({Pitch=0,Yaw=yaw,Roll=0})
+ for _,up in ipairs({10,60,130,260}) do
+  if h:K2_TeleportTo({X=x,Y=y,Z=z+up},{Pitch=0,Yaw=yaw,Roll=0}) then
+   local a=h:K2_GetActorLocation() return ("stands at %.0f %.0f %.0f"):format(a.X,a.Y,a.Z)
+  end
+ end
+ return "no free place"
+"""
+WHERE = "local a=controller():K2_GetPawn():K2_GetActorLocation() return ('%.0f %.0f %.0f'):format(a.X,a.Y,a.Z)"
+# Where a target stands and which way it looks, in centimetres of Unreal. LAKE: his save at the lake Rumare, the water and the snow of the
+# mountains behind the target. FIELD: komp_open_ground.py 5400, 76 m without a tree or a rock, cell 16 -10.
+LAKE, FIELD, FIELD_CELL = (86137, -66942, 407, -90), (97658, 56327, 1063, -59.8), "16 -10"
 HEALTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(8))"
 
 
@@ -136,6 +153,39 @@ class More(Combat):
             self.world()
             answer = super().look()
         return answer
+
+    spot = None
+
+    def ground(self, distance):
+        if self.spot:
+            x, y, z, yaw = self.spot
+            way = math.radians(yaw)
+            answer = self.ask(STAND_AT, f"{x - math.cos(way) * distance:.0f} {y - math.sin(way) * distance:.0f} {z} {yaw}")
+            assert answer.startswith("stands"), answer
+            time.sleep(1.5)
+
+    def lake(self):
+        """A step of its own: everything after it happens before the lake and the mountains."""
+        self.spot = LAKE
+
+    def field(self):
+        """A step of its own: the open field. The first time the hero travels, `cow` may drop him under the ground, he cannot die (tgm)."""
+        self.clear()
+        self.spot = FIELD
+        x, y = map(float, self.ask(WHERE).split()[:2])
+        if math.hypot(x - FIELD[0], y - FIELD[1]) > 9000:
+            self.console(f"cow Tamriel {FIELD_CELL}")
+            time.sleep(50)  # the remote takes no command for 45 s after a travel
+        for _ in range(2):  # the ground may come only after the first one
+            self.ground(0)
+            time.sleep(6)
+        x, y, z = map(float, self.ask(WHERE).split())
+        assert math.hypot(x - FIELD[0], y - FIELD[1]) < 300 and abs(z - FIELD[2]) < 500, f"he stands at {x} {y} {z}"
+        self.console("set gamehour to 12")
+        self.console("fw 00038EEE")
+        time.sleep(4)
+        self.first_person()
+        self.still(f"field_{int(time.time())}", 1920)
 
     def frozen(self):
         return self.ask("return FindFirstOf('VFreezeInMenuSubsystem'):IsFreezing()") == "true"
@@ -189,27 +239,31 @@ class More(Combat):
         self.console(f"player.equipitem {BOW}")  # run c7b filmed him with the claymore of the step before
         time.sleep(2)
         self.crouch("off")
+        self.ground(420)
         self.place()
+        self.ask(TURN, self.state["target"])
         self.step(300)
         self.first_person()
+        self.track("head", "Combat/IA_Game_Combat_Attack", 900, 901, 60)
+        time.sleep(1.2)
         film = self.record("clip_head", 14)
         time.sleep(1)
         self.shot("head9")
         self.step(120)
         self.track("head", "Combat/IA_Game_Combat_Attack", 900, 901, 240)
         film.wait(30)
-        for name, distance, act in (("clip_spell", 420, lambda: self.spell(FIRE)), ("clip_shot", 420, self.draw)):
-            self.clear()
-            self.crouch("on")
-            self.place()
-            self.step(distance, "behind")
-            self.crouch("on")
-            time.sleep(2.5)
+        for name, act in (("clip_spell", lambda: self.spell(FIRE)), ("clip_shot", self.draw)):
+            # By day and without chameleon, or the film shows a hero of glass. From 3 m the eyes are level and the mountains stay in the picture.
+            self.hidden_target(300, dim=0, hour=11)
+            self.first_person()
+            self.track("body", "Combat/IA_Game_Combat_Attack", 900, 901, 60)  # the film begins with the eyes on him
+            time.sleep(1.2)
             film = self.record(name, 11)
             time.sleep(1)
             act()
             film.wait(30)
             self.log("sneak attack|line|spell|FAULT")
+            self.frames(name)
         self.crouch("off")
         self.skill("sneak", 50)
 
@@ -454,6 +508,7 @@ class More(Combat):
         combat, stealth = (f"{name} 1.0.0 build" in text for name in ("KrinikOblivionCombat", "KrinikOblivionStealth"))
         self.console("set gamehour to 12")
         self.crouch("off")
+        self.ground(420)
         self.place()
         ratios = {}
         for part, aims in (("body", ("body", "body")), ("head", ("head9", "head14", "head6"))):
@@ -486,7 +541,8 @@ class More(Combat):
     def posture(self):
         self.console("set gamehour to 12")
         self.skill("chameleon", 0)
-        self.place()
+        self.ground(0)
+        self.place(ARCHER)  # a champion of the arena fights whoever he notices, and the numbers of a fight are others
         ref, wrong, seen = self.state["target"], [], {}
         for down in ("off", "on"):
             for pace in ("stand", "walk", "run"):
@@ -509,89 +565,120 @@ class More(Combat):
         self.crouch("off")
 
     def rat(self):
-        """[OWNER] 23 December 2026: put a rat far away and let the hero crouch. Each way starts at the same place."""
-        least = 0  # above it the game calls the target seen
-        for s in self.log("SETTING SneakSeenMin"):
-            if m := re.search(r"SneakSeenMin (-?[\d.]+)", s):
-                least = float(m[1])
+        self.approach(RAT)
+
+    def watcher(self):
+        """A grown person on the open field, eyes above the grass, who fights nobody. The rat of run c7b had the hero in view in 2 of 411 lines."""
+        self.approach(ARCHER)
+
+    def approach(self, base):
+        """[OWNER] 23 December 2026: put a rat far away and let the hero crouch. Each way starts at the same place with a new observer, one that
+        has noticed the hero once is no judge of the next way. The distances of the log are units of the game, 1.42875 cm each."""
+        found = re.findall(r"SneakSeenMin (-?[\d.]+)", MSPR.read_text("utf-8", "replace"))
+        least = float(found[-1]) if found else 0  # above it the game calls the target seen
         self.skill("chameleon", 0)
-        self.place(RAT)
-        ref, notice, wrong, marks = self.state["target"], {}, [], []
-        # name, posture, pace, hour, way of the page, Sneak
+        self.console("fw 00038EEE")
+        notice, wrong, marks = {}, [], []
+        # name, posture, pace, hour, way of the page, Sneak. The boots come last: taken off they leave him barefoot.
         ways = (("crouched, walking", "on", "walk", 12, 4, 50), ("crouched, running", "on", "run", 12, 5, 50), ("walking", "off", "walk", 12, 1, 50),
-                ("running", "off", "run", 12, 2, 50), ("crouched, walking, heavy boots", "on", "walk", 12, 4, 50),
-                ("crouched, walking, night", "on", "walk", 1, 4, 50), ("crouched, walking, Sneak 100", "on", "walk", 12, 4, 100),
-                ("crouched, walking, Sneak 150", "on", "walk", 12, 4, 150), ("crouched, walking, Sneak 200", "on", "walk", 12, 4, 200))
+                ("running", "off", "run", 12, 2, 50), ("crouched, walking, night", "on", "walk", 1, 4, 50),
+                ("crouched, walking, Sneak 100", "on", "walk", 12, 4, 100), ("crouched, walking, Sneak 150", "on", "walk", 12, 4, 150),
+                ("crouched, walking, Sneak 200", "on", "walk", 12, 4, 200), ("crouched, walking, heavy boots", "on", "walk", 12, 4, 50))
         for name, down, pace, hour, way, sneak in ways:
+            self.clear()
+            self.quiet()
             self.console(f"set gamehour to {hour}")
-            self.skill("sneak", sneak - 4)  # he has 4 of his own on top, the lines of c3 to c6 show 54 for 50 and 124 for 120
+            self.skill("sneak", sneak)
             if "boots" in name:
                 self.console(f"player.additem {BOOTS} 1")
                 self.console(f"player.equipitem {BOOTS}")
-            self.step(3400 if down == "on" else 5000)  # outside the reach of the table, 3000 to 3400 crouched and 5000 on foot
+            self.ground(0)
+            self.place(base)
+            ref = self.state["target"]
+            self.step(4600 if down == "on" else 7200)  # just outside the reach of the table, 4286 and 7144 cm
             self.ask(TURN, ref)
             self.crouch(down)
             time.sleep(1.5)
             self.log("^$")
-            film = self.film("rat_" + "_".join(re.findall("[a-z0-9]+", name.lower())))
-            rows = []
-            for _ in range(9):
+            label = re.sub("[^a-z0-9]+", "_", name.lower())
+            film, rows = self.film("watch_" + label), []
+            for _ in range(16):
                 self.go(240, pace)
                 self.ask(TURN, ref)
                 self.log("^$")
                 rows += self.pairs(ref)
-                if rows and rows[-1][1] < 1300:
+                both = any(r[9] > least for r in rows) and any(r[8] > least for r in rows)
+                if rows and (both or rows[-1][1] < 900):
                     break
             film.communicate(b"q", timeout=20)
             wrong += self.held(rows)
-            watched = [r for r in rows if r[4]]  # the rat has him in view, the page counts that
-            now, old = [r[1] for r in watched if r[9] > least], [r[1] for r in watched if r[8] > least]
-            notice[name] = (max(now, default=0), max(old, default=0), min((r[1] for r in rows), default=0))
-            print("rat", name, "noticed at", notice[name][0], "· by the game's own numbers at", notice[name][1], "· nearest", notice[name][2],
-                  "·", len(rows), "lines,", len(watched), "in view, Sneak", rows[-1][6] if rows else "?", flush=True)
+            watched = [r for r in rows if r[4]]  # he has the hero in view, the page counts that
+            now, old = (max((r for r in watched if r[k] > least), key=lambda r: r[1], default=None) for k in (9, 8))
+            notice[name] = (now[1] if now else 0, old[1] if old else 0, min((r[1] for r in rows), default=0))
+            want = self.expected(rows, least)
+            print("watch", name, "noticed at", notice[name][0], "· by the formula at", want, "· by the game's own numbers at", notice[name][1], "· nearest",
+                  notice[name][2], "·", len(rows), "lines,", len(watched), "in view, light, boots, Sneak, against", rows[-1][2:4] + rows[-1][6:8] if rows else "?",
+                  flush=True)
             for mod, at in ((1, now), (0, old)):
                 if at:
-                    marks.append({"way": way, "light": 99 if hour == 12 else 24, "boots": 18 if "boots" in name else 2, "sight": 1, "mod": mod, "at": max(at), "sneak": rows[-1][6]})
-            if "boots" in name:
-                self.console(f"player.unequipitem {BOOTS}")
+                    marks.append({"way": way, "light": at[2], "boots": at[3], "sight": 1, "mod": mod, "at": at[1], "sneak": at[6]})
+        self.console(f"player.unequipitem {BOOTS}")
         (self.run / "rat.json").write_text(json.dumps(marks))
-        near_, far = notice["crouched, walking"][0], notice["running"][0]
-        if not all(v[0] for v in notice.values()):
-            print("NOT REACHED C10 C18 C19: on some way the rat never had him in view", notice, "lines off the formula", wrong[:4], flush=True)
-            self.skill("sneak", 50)
-            return
-        self.verdict("C18 crouched is noticed later than running", near_ < far and not wrong, notice, "seen above", least, "wrong", wrong[:4])
-        heavy, night = notice["crouched, walking, heavy boots"][0], notice["crouched, walking, night"][0]
-        self.verdict("C10 heavy boots earlier, night later", heavy >= near_ >= night, "heavy", heavy, "light", near_, "night", night)
-        trained = [notice[f"crouched, walking, Sneak {n}"][0] for n in (100, 150, 200)]
-        self.verdict("C19 Sneak above 100 goes on hiding him", near_ > trained[0] > trained[1] > trained[2], "Sneak 50, 100, 150, 200:", near_, *trained)
         self.skill("sneak", 50)
         self.crouch("off")
         self.console("set gamehour to 12")
+        if not all(v[0] for v in notice.values()):
+            print("NOT REACHED C10 C18 C19: on some way nobody ever had him in view", notice, "lines off the formula", wrong[:4], flush=True)
+            return
+        near_, far = notice["crouched, walking"][0], notice["running"][0]
+        self.verdict("C18 crouched is noticed later than running", near_ < far and not wrong, notice, "seen above", least, "wrong", wrong[:4])
+        heavy, night = notice["crouched, walking, heavy boots"][0], notice["crouched, walking, night"][0]
+        self.verdict("C10 heavy boots earlier, night later", heavy > near_ > night, "heavy", heavy, "light", near_, "night", night)
+        trained = [notice[f"crouched, walking, Sneak {n}"][0] for n in (100, 150, 200)]
+        self.verdict("C19 Sneak above 100 goes on hiding him", near_ > trained[0] > trained[1] > trained[2], "Sneak 50, 100, 150, 200:", near_, *trained)
+
+    @staticmethod
+    def expected(rows, least):
+        """The distance the typed table gives for the light, boots and skill of these lines."""
+        seen = [r for r in rows if r[4]]
+        if not seen:
+            return 0
+        flags, _, light, boots, _, chameleon, sneak, against = seen[-1][:8]
+        return next((d for d in range(6000, 0, -10) if wanted(flags & ~0xF0, d, light, boots, 1, chameleon, sneak, against) > least), 0)
 
     # ------------------------------------------------------------------ C12, C11, K1, C13
 
     def message(self):
-        """The line stays two seconds. The arrow of time: the spell flies at once, so the picture is taken in between."""
-        self.hidden_target(400)
-        self.console("SelectPlayerSpell " + FIRE)
-        self.first_person()
-        self.track("body", "Combat/IA_Game_Combat_Cast", 20, 24, 75)
-        for n in range(4):
-            time.sleep(.5)
-            self.still(f"message_spell_{n}", 1920)
-        self.log("spell|line|FAULT|no place|refused")
-        self.console(f"player.equipitem {BOW}")
-        self.hidden_target(500)
-        self.first_person()
-        self.track("body", "Combat/IA_Game_Combat_Attack", 25, 155, 230)
-        time.sleep(155 / 60)
-        for n in range(5):
-            time.sleep(.3)
-            self.still(f"message_shot_{n}", 1920)
-        self.log("sneak attack|line|FAULT|no place|refused")
-        lines = [x for s in self.last for x in re.findall(r"line «([^»]*)»", s)]
-        self.verdict("C12 the module says the fraction, look at message_*.webp", bool(lines) and not lines[-1].count("{"), lines)
+        """C12 C23. Three films: a hidden spell, a hidden shot, and a shot at Sneak 100, where the number is whole and the game says it itself.
+        The line stays two seconds, stills taken one after the other can miss it. Somebody has to READ the pictures of frames()."""
+        said = {}
+        for name, sneak, distance, act, seconds in (("message_spell", 50, 400, lambda: self.spell(FIRE), 8), ("message_shot", 50, 500, self.draw, 9),
+                                                    ("message_whole", 100, 500, self.draw, 9)):
+            self.skill("sneak", sneak)
+            self.console(f"player.equipitem {BOW}")
+            self.hidden_target(distance, dim=0, hour=11)
+            self.first_person()
+            film, before = self.record(name, seconds), len(self.lines_said())
+            time.sleep(1)
+            act()
+            film.wait(30)
+            self.log("sneak attack|line|FAULT|no place|refused")
+            said[name] = self.lines_said()[before:]
+            self.frames(name)
+        fraction = re.compile(r"\d[.,]\d\d")
+        ok = all(len(said[n]) == 1 and fraction.search(said[n][0]) for n in ("message_spell", "message_shot")) and not said["message_whole"]
+        self.verdict("C12 C23 the module speaks once, and only for a fraction. READ message_*.webp", ok, said)
+        self.skill("sneak", 50)
+
+    def lines_said(self):
+        """Every line the module gave the game since the start of the game."""
+        return re.findall(r"line «([^»]*)»", MSPR.read_text("utf-8", "replace"))
+
+    def frames(self, name, rate=2):
+        """The film as numbered pictures, two a second, without its first second."""
+        subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-y", "-ss", "1", "-i", str(self.run / (name + ".mp4")),
+                        "-vf", f"fps={rate},scale=1920:-2", "-c:v", "libwebp", "-quality", "88", str(self.run / (name + "_%02d.webp"))],
+                       check=True, creationflags=subprocess.CREATE_NO_WINDOW)
 
     def again(self):
         from komp_load import main as load

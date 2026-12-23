@@ -12,6 +12,7 @@ import time
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import voices  # noqa: E402
+from cases import AWAY  # noqa: E402
 from king import TALK  # noqa: E402
 
 # What the line of a case needs before the talk.
@@ -22,20 +23,6 @@ SAID = {"mouth": "ICAnnouncer"}
 
 # `prid` and `disable` do not reach a placed person: on 23 December ten of them stood at the shore, the hero had no room in front of the
 # next one and pressed Activate at a neighbour. So whoever has spoken is moved out of the way. His movement is off, he stays there.
-AWAY = """
- local n=0
- for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
-  if valid(p) and valid(p.ActorValuesPairingComponent) then
-   local o=p.ActorValuesPairingComponent.ObjectRefComponent
-   if valid(o) and (("%08x"):format(o.FormIDInstance)==arg or arg=="all" and o.FormIDInstance>=0xff000000) then
-    local t=p:K2_GetActorLocation() n=n+1
-    p.CharacterMovement:StopMovementImmediately() p.CharacterMovement:DisableMovement()
-    p:K2_TeleportTo({X=t.X+n*400,Y=t.Y,Z=t.Z+9000},p:K2_GetActorRotation())
-   end
-  end
- end
- return n.." moved away"
-"""
 # The window of a new quest stops the world. Its second button is «Continue».
 CONTINUE = """
  for _,b in ipairs(FindAllOf("WBP_ModernMenu_Quest_Popup_C") or {}) do if valid(b) and b:IsVisible() then return "quest window" end end

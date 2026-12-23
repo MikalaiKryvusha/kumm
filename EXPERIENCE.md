@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0776 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #film #evidence
+class: pass-without-the-condition
+mechanized: `testcases/tools/komp-combat/cases.py`, `AWAY` prints what the teleport and the hiding answered, `skill` reads the number back
+**Context:** the line of the sneak attack had to be SEEN, and three films were wanted for the release notes.
+**Tried / did:** a target was waited for until it «no longer sees the hero», old targets were sent off with `disable` and a teleport.
+**Result:** ❌ the target was in a fight and would never have stopped, two minutes of waiting. ❌ «1 moved away» came five times and five people stood in the next film, the script counted who was asked. ✅ a target that fights is given up for a new one, and a film of the whole attack shows a line that stills taken one after the other missed.
+**Lesson:** a helper of the stand answers with what HAPPENED, read back from the game, never with what it asked for. A wait names the condition that can end it, and gives up at once when that condition cannot come any more. What lasts two seconds on the screen is filmed.
+**Repro:** `run.py newer <run> .work/combat_src/run4 lake message`.
+**Trigger:** «moved», «set», «hidden» in the output of an own tool, a wait that runs to its end, a short thing on the screen.
+
 ### EXP-0775 · 2026-12-23 · ❌→✅ · #oblivion #tests #release #pdf #parallel
 class: stand-moved-under-the-test
 mechanized: none, one line of habit

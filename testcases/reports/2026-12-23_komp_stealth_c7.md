@@ -29,7 +29,7 @@ Functional run: the hero's shots, blows, spells and steps in the installed game 
 | C8 | pass but for one part | staff x2.58 at Sneak 54 and Destruction 100, enchanted sword and healing unchanged. The reflected spell was not caught by the step |
 | C9 | pass by the lines, the step is not | every detection line of both runs equals the formula, Sneak 0, 35, 44, 47, 50, 54, 88, 100, 141, 150, 198 and 247. The step itself stood in a leftover fight |
 | C11 | pass | head to body 7.984 to 3.992 after both loads, the mirror 0 wrong |
-| C13 | measured in part | Stealth 84 000 detection calls and 34 ms in the busiest minute, about 0.01 ms a frame, worst call 0.25 ms. One sneak hit up to 0.66 ms, one line up to 0.63 ms, one arrow up to 0.38 ms. Frame time with and without the modules was not compared |
+| C13 | measured in part | Stealth 84 000 detection calls and 34 ms in the busiest minute, about 0.01 ms a frame, worst call 0.25 ms. One sneak hit up to 0.66 ms, one line up to 0.63 ms, one arrow up to 0.38 ms, all of run c7b. The first use after the start costs more, run c7 has each once: the line 1.17 ms, detection 0.82 ms, an arrow 0.70 ms, so the frame of the first line is over the 1 ms of all mods. Frame time with and without the modules was not compared |
 | C20 | pass | bow at Sneak 96, 43, 40 and 137: x2.97, x2.52, x2.49, x3.24, the hit took the same number |
 | C21 | pass but for one part | sword at 84 x2.88, dagger at 31 x6.17. The two-handed sword was not reached |
 | C12, C23 | open | the log has six lines such as «Скрытная атака: урон х 2,97!», handed to the game without an error. **Nobody has seen one on the screen yet.** English not run |
