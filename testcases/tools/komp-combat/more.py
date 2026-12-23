@@ -14,6 +14,7 @@
   lake, field      no case: where the steps after it play, before the lake and the mountains or on the open field
   message          C12 C23  films of the lines of a hidden spell, a hidden shot and a shot with a whole number
   again            C11  quicksave, death, load, then one arrow in the body, one in the head and the mirror of the formula
+  slider           D3 D10  the difficulty slider of the pack, blows of an enemy and the page. The last step of a run
   plain            K1   with the probe alone: body, head, from hiding, a sword drawn in flight, a hidden spell: the game's own numbers
   cost             C13  20 s without people around and 20 s with six of them, frame times
 The numbers a line is compared with are typed from the table of the plan and the formula on the game map, not taken from rules.hpp.
@@ -246,6 +247,8 @@ class More(Combat):
         self.first_person()
         self.track("head", "Combat/IA_Game_Combat_Attack", 900, 901, 60)
         time.sleep(1.2)
+        if not self.seen_fit("clip_head"):
+            return
         film = self.record("clip_head", 14)
         time.sleep(1)
         self.shot("head9")
@@ -258,6 +261,8 @@ class More(Combat):
             self.first_person()
             self.track("body", "Combat/IA_Game_Combat_Attack", 900, 901, 60)  # the film begins with the eyes on him
             time.sleep(1.2)
+            if not self.seen_fit(name):
+                continue
             film = self.record(name, 11)
             time.sleep(1)
             act()
@@ -758,6 +763,26 @@ class More(Combat):
         """C15 and C16: the same without the module, the head first. The pockets stay open, so this is the last step."""
         for aim in ("head9", "body"):
             self.loot(aim, VICTIM)
+
+    def seen_fit(self, name, longest=90):
+        """No film before somebody has read the picture: nobody in a T-pose, no old target, an open view. [OWNER] 23 December 2026 16:38 Minsk,
+        his words in the release checklist. Answer with an empty file <run>/fit_<name> or no_<name>, silence means no film."""
+        self.still("pose_" + name, 1600)
+        ends = time.time() + longest
+        while time.time() < ends:
+            if (self.run / ("fit_" + name)).exists():
+                return True
+            if (self.run / ("no_" + name)).exists():
+                break
+            time.sleep(1)
+        print("NO FILM", name, flush=True)
+        return False
+
+    def slider(self):
+        """D3 and D10 of the difficulty slider, komp-difficulty/blows.py. The page stays at +50 for the restart after it, so this step is the last."""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "komp-difficulty"))
+        import blows
+        blows.first(self)
 
     def swords_out(self):
         self.console(f"player.equipitem {SWORD}")

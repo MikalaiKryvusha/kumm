@@ -4,8 +4,10 @@
 // same one after a cold start? The console command CreateFullActorCopy does the whole recipe. The probe changes the
 // copy between the native copying and the factory, reads the creature in the call that made it, and gives the Unreal
 // record the looks of the species. Plan NEW_native_birth.md.
+// Case 273: the prepared items of that creature go in at the step where the factory rolls the lists of its base, before it
+// enters the cell, by the two calls the game itself makes there.
 //
-// Four calls get new targets, all others stay. When one of them is not the known call, nothing is changed.
+// Five calls get new targets, all others stay. When one of them is not the known call, nothing is changed.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
@@ -60,17 +62,27 @@ constexpr U idOf = 0x10, kindOf = 8, flags = 0x50, level = 0x5a, lowest = 0x5c, 
 constexpr U magicka = 0x54, fatigue = 0x56, health = 0xf0, attributes = 0x100, attack = 0x1b0, sounds = 0x1e0, skills = 0x1e9;
 constexpr U scaledByHero = 0x80, ownSounds = 0x100;
 constexpr U ai = 0xc0, animations = 0x108, script = 0x168, attackPart = 0x1a8;
-constexpr U wolf = 0x6e912;
+constexpr U wolf = 0x6e912, goblin = 0x1fcb3;  // CreatureGoblin3Berserker: level 8, a weapon and a shield from lists
+
+// What a life carries. The items of a wolf are none, the ones of the goblin differ by its level.
+struct Gift { U form, count; };
+constexpr Gift gifts[2][3]{{{0x229bb, 1}, {0x25058, 1}, {0xf, 9}},    // steel mace, leather shield, gold
+                           {{0x35dd4, 1}, {0x3634a, 1}, {0xf, 37}}};  // dwarven war axe, dwarven shield, gold
 
 // Which species a personal record comes from. Written on the TES thread before Unreal hears of the record.
-struct Pair { U record, species; };
+struct Pair { U record, species; int gift; };
 std::array<Pair, 64> pairs{};
 std::size_t used{};
 std::mutex gate;
-void remember(U record, U species) {
+void remember(U record, U species, int gift = -1) {
     std::scoped_lock lock(gate);
-    for (std::size_t i = 0; i < used; ++i) if (pairs[i].record == record) { pairs[i].species = species; return; }
-    if (used < pairs.size()) pairs[used++] = {record, species};
+    for (std::size_t i = 0; i < used; ++i) if (pairs[i].record == record) { pairs[i] = {record, species, gift}; return; }
+    if (used < pairs.size()) pairs[used++] = {record, species, gift};
+}
+int giftOf(U record) {
+    std::scoped_lock lock(gate);
+    for (std::size_t i = 0; i < used; ++i) if (pairs[i].record == record) return pairs[i].gift;
+    return -1;
 }
 U speciesOf(U record) {
     std::scoped_lock lock(gate);
@@ -99,20 +111,23 @@ void soundsLike(Byte* record, Byte* species) {
 
 constexpr int wanted[]{9, 37};
 std::size_t turn{};
-void write(Byte* record, Byte* species) {
-    const int l = wanted[turn++ % std::size(wanted)];
+int write(Byte* record, Byte* species) {
+    const int turnNow = static_cast<int>(turn++ % std::size(wanted)), l = wanted[turnNow];
     const int hp = field<std::uint16_t>(species, health), ft = field<std::uint16_t>(species, fatigue);
-    // The growth of a species with the anchor 1, the same numbers as numeric_init.hpp. Written as final values.
+    // The growth of mob_init.hpp from the level the species has in its own record. Written as final values.
+    const bool automatic = field<U>(species, flags) & scaledByHero;
+    const int anchor = automatic ? 1 : std::max<int>(1, field<std::int16_t>(species, level)), more = l - (automatic ? 0 : anchor);
     field<U>(record, flags) &= ~scaledByHero;
     field<std::int16_t>(record, level) = static_cast<std::int16_t>(l);
     field<std::uint16_t>(record, lowest) = field<std::uint16_t>(record, highest) = 0;
-    field<std::uint16_t>(record, health) = static_cast<std::uint16_t>(hp + 2 * (l - 1) * hp / 5);
-    field<std::uint16_t>(record, fatigue) = static_cast<std::uint16_t>(ft + 3 * (l - 1) * ft / 20);
+    field<std::uint16_t>(record, health) = static_cast<std::uint16_t>(hp * (2 * l + 3) / (2 * anchor + 3));
+    field<std::uint16_t>(record, fatigue) = static_cast<std::uint16_t>(ft * (3 * l + 17) / (3 * anchor + 17));
     field<std::uint16_t>(record, magicka) = field<std::uint16_t>(species, magicka);
     std::memcpy(record + attributes, species + attributes, 8);
-    for (U i = 0; i < 3; ++i) record[skills + i] = static_cast<Byte>(std::min(255, species[skills + i] + 2 * l));
+    for (U i = 0; i < 3; ++i) record[skills + i] = static_cast<Byte>(std::clamp(species[skills + i] + 2 * more, 0, 255));
     const int hit = field<std::uint16_t>(species, attack);
-    field<std::uint16_t>(record, attack) = static_cast<std::uint16_t>(hit ? hit + l : 0);
+    field<std::uint16_t>(record, attack) = static_cast<std::uint16_t>(hit ? std::max(1, hit + more) : 0);
+    return turnNow;
 }
 void show(const char* what, Byte* r) {
     line("%s record %08x level %d (%u to %u) flags %x health %u fatigue %u attack %u skills %u %u %u sounds of %08x", what,
@@ -127,11 +142,12 @@ using Announce = void (*)(void*, Byte*);
 void born(void* source, Byte* record) {
     if (record && record[kindOf] == creatureKind && source) {
         const auto species = (*reinterpret_cast<Byte* (***)(void*)>(source))[0x310 / 8](source);
-        if (species && field<U>(species, idOf) == wolf) {
+        const U kind = species ? field<U>(species, idOf) : 0;
+        if (kind == wolf || kind == goblin) {
             complete(record, species);
             soundsLike(record, species);
-            write(record, species);
-            remember(field<U>(record, idOf), wolf);
+            const int gift = write(record, species);
+            remember(field<U>(record, idOf), kind, kind == goblin ? gift : -1);
             show("born", record);
         }
     }
@@ -149,6 +165,38 @@ void loaded(void* source, Byte* record) {
     }
     at<Announce>(0x66b01f0)(source, record);
 }
+// The items. The factory asks here for the leveled lists of the base, 6627FBA, before the creature enters the cell. The record of
+// ours has an empty container, so nothing is rolled, and the prepared things go in the way a rolled one does: a bag, one thing,
+// a number of its own, handed over by 67DD960.
+void filled(Byte* changes) {
+    at<void (*)(void*)>(0x6641ac0)(changes);
+    const auto owner = field<Byte*>(changes, 8);
+    if (!owner) return;
+    const auto base = (*reinterpret_cast<Byte* (***)(void*)>(owner))[0x310 / 8](owner);
+    const int gift = base && base[kindOf] == creatureKind ? giftOf(field<U>(base, idOf)) : -1;
+    if (gift < 0) return;
+    int number = 0;
+    for (const auto& one : gifts[gift]) {
+        const auto form = at<void* (*)(U)>(0x66114b0)(one.form);
+        if (!form) { line("no form %08x", one.form); continue; }
+        alignas(16) Byte bag[0x20];
+        at<void (*)(void*)>(0x67dd220)(bag);
+        at<void (*)(void*, void*, int, int)>(0x67dda50)(bag, form, static_cast<int>(one.count), 0);
+        at<void (*)(void*, int, void*)>(0x67dd960)(bag, number++, changes);
+        at<void (*)(void*)>(0x67dd240)(bag);
+    }
+    line("given ref %08x record %08x things %d", field<U>(owner, idOf), field<U>(base, idOf), number);
+}
+// What the reference holds: rows of a form (+10), a count (+8) and the lists of its single things (+0).
+void held(const char* when, Byte* actor) {
+    const auto container = at<void* (*)(void*)>(0x6580a20)(actor);
+    const auto changes = container ? at<Byte* (*)(void*, void*)>(0x663d620)(actor, container) : nullptr;
+    struct Node { Byte* row; Node* next; };
+    int rows = 0;
+    for (auto node = changes ? field<Node*>(changes, 0) : nullptr; node && node->row && rows < 24; node = node->next, ++rows)
+        line("%s ref %08x holds %08x x%d", when, field<U>(actor, idOf), field<U>(field<Byte*>(node->row, 0x10), idOf), field<std::int32_t>(node->row, 8));
+    line("%s ref %08x rows %d", when, field<U>(actor, idOf), rows);
+}
 // The factory. The first reading is taken before anybody else can see the creature through this call.
 using Factory = Byte* (*)(void*, Byte*, void*, void*, void*, void*, void*);
 Byte* made(void* handler, Byte* base, void* a, void* b, void* c, void* d, void* e) {
@@ -157,6 +205,7 @@ Byte* made(void* handler, Byte* base, void* a, void* b, void* c, void* d, void* 
     const auto value = [&](int which) { return at<int (*)(void*, int)>(0x666d180)(actor, which); };
     line("first reading ref %08x record %08x level %d health %d fatigue %d combat %d magic %d stealth %d aggression %d", field<U>(actor, idOf),
          field<U>(base, idOf), at<std::int16_t (*)(void*)>(0x65b1630)(actor), value(8), value(10), value(12), value(19), value(26), value(33));
+    if (giftOf(field<U>(base, idOf)) >= 0) held("first reading", actor);
     return actor;
 }
 
@@ -190,6 +239,7 @@ const Call calls[]{
     {0x6a092ec, 0x6627c60, reinterpret_cast<void*>(&made)},
     {0x670f3c4, 0x66b01f0, reinterpret_cast<void*>(&loaded)},
     {0x475ccca, 0x47ad2a0, reinterpret_cast<void*>(&entered)},
+    {0x6627fba, 0x6641ac0, reinterpret_cast<void*>(&filled)},
 };
 
 bool put(Byte* place, const void* bytes, std::size_t size) {

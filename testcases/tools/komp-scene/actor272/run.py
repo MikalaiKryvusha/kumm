@@ -1,12 +1,13 @@
-"""272. Two wolves with records of their own: born by the ordinary factory, saved, loaded, found again after a cold start.
+"""272 and 273. Two creatures with records of their own: born by the ordinary factory, saved, loaded, found again after a cold start.
+Case 272 are two wolves, case 273 two goblins that also carry items of their own from the moment they are made.
 
   run.py build            compile the probe twice, the game's and the fixture's
-  run.py check            offline: the four calls on a private copy of the game file, a foreign call, the numbers of both levels
-  run.py go <run>         everything in one go: lock, probe in, first game, cold start, probe out, saves back. About 12 minutes
+  run.py check            offline: the five calls on a private copy of the game file, a foreign call, the numbers of both levels
+  run.py go <run> [goblins]   everything in one go: lock, probe in, first game, cold start, probe out, saves back. About 12 minutes
   run.py stop <run>       after a failed case: quit, wait for the saves, take the probe out. Then release the lock by hand
 
 A case that fails stops the series and leaves the game open for a look, the lock stays taken. Plan NEW_native_birth.md,
-report testcases/reports/<date>_komp050_actor272.md. [NOT-TESTED in the game]
+reports 2026-12-23_komp050_native272.md for the wolves. The goblins are [NOT-TESTED in the game]
 """
 import ctypes as ct
 import hashlib
@@ -36,7 +37,13 @@ RUNS = ROOT/".work/creatures/runs"
 WOLF = "0006E912"
 EXPECTED = {9: dict(health=84, fatigue=77, combat=43, magic=23, stealth=43, attack=14),
             37: dict(health=308, fatigue=224, combat=99, magic=79, stealth=99, attack=42)}
-CALLS = {0x6a092a1: 0x66b01f0, 0x6a092ec: 0x6627c60, 0x670f3c4: 0x66b01f0, 0x475ccca: 0x47ad2a0}
+# CreatureGoblin3Berserker: level 8, health 170, fatigue 300, skills 70 5 20, attack 4. The things stand in native272.cpp too, `gifts`.
+GOBLIN = "0001FCB3"
+GOBLINS = {9: dict(health=187, fatigue=321, combat=72, magic=7, stealth=22, attack=5),
+           37: dict(health=688, fatigue=936, combat=128, magic=63, stealth=78, attack=33)}
+THINGS = {9: {"000229bb": 1, "00025058": 1, "0000000f": 9}, 37: {"00035dd4": 1, "0003634a": 1, "0000000f": 37}}
+KINDS = dict(wolves=(WOLF, EXPECTED, {9: {}, 37: {}}), goblins=(GOBLIN, GOBLINS, THINGS))
+CALLS = {0x6a092a1: 0x66b01f0, 0x6a092ec: 0x6627c60, 0x670f3c4: 0x66b01f0, 0x475ccca: 0x47ad2a0, 0x6627fba: 0x6641ac0}
 
 
 def digest(path):
@@ -94,7 +101,7 @@ def check():
     before = {p: target(p) for p in CALLS}
     need(before == CALLS, f"other game: {before}")
     # A foreign call in the last place: nothing may change.
-    last = 0x475ccca
+    last = 0x6627fba
     kept = ct.string_at(base+last+1, 4)
     ct.memmove(base+last+1, struct.pack("<i", 0x1234), 4)
     need(fixture.testInstall(base, size) == last, "foreign call not seen")
@@ -106,11 +113,22 @@ def check():
         board = base+target(place)
         need(ct.string_at(board, 6) == b"\xff\x25\0\0\0\0", "no jump on the board")
         ends.add(struct.unpack("<Q", ct.string_at(board+6, 8))[0])
-    need(len(ends) == 4, "two calls share one handler")
+    need(len(ends) == len(CALLS), "two calls share one handler")
     need(fixture.testInstall(base, size) == min(CALLS, key=list(CALLS).index), "connected twice")
-    say("four calls connected, a foreign call refused, no second connection")
+    say(len(CALLS), "calls connected, a foreign call refused, no second connection")
+    goblin = (ct.c_ubyte*0x250)()
+    struct.pack_into("<IHHHhHH", goblin, 0x50, 0x244, 0, 300, 0, 8, 0, 0)
+    struct.pack_into("<H", goblin, 0xf0, 170)
+    struct.pack_into("<H", goblin, 0x1b0, 4)
+    struct.pack_into("<3B", goblin, 0x1e9, 70, 5, 20)
+    for level, want in GOBLINS.items():
+        record = (ct.c_ubyte*0x250).from_buffer_copy(goblin)
+        fixture.testWrite(record, goblin)
+        got = dict(health=struct.unpack_from("<H", record, 0xf0)[0], fatigue=struct.unpack_from("<H", record, 0x56)[0], combat=record[0x1e9],
+                   magic=record[0x1ea], stealth=record[0x1eb], attack=struct.unpack_from("<H", record, 0x1b0)[0])
+        need(got == want, ("goblin", level, got))
     species = (ct.c_ubyte*0x250)()
-    struct.pack_into("<IHHHhHH", species, 0x50, 592, 0, 35, 0, 0, 1, 0)  # the wolf of the game, fatigue 35
+    struct.pack_into("<IHHHhHH", species, 0x50, 592 | 0x80, 0, 35, 0, 0, 1, 0)  # the wolf of the game, fatigue 35, level by the hero
     struct.pack_into("<H", species, 0xf0, 20)
     struct.pack_into("<8B", species, 0x100, 30, 25, 35, 40, 25, 35, 10, 45)
     struct.pack_into("<H", species, 0x1b0, 5)
@@ -126,7 +144,7 @@ def check():
         need(got == want and l == level and flags == 592 and not low and not high and not mp, (level, got, l, flags))
         need(bytes(record[0x100:0x108]) == original[0x100:0x108], "attributes")
     need(bytes(species) == original, "the species was changed")
-    say("numbers of level 9 and 37, the species untouched")
+    say("numbers of level 9 and 37 for a wolf and a goblin, the species untouched")
 
 
 # -- in the game --------------------------------------------------------------------------------------------------------
@@ -150,6 +168,27 @@ READ = r"""
 """
 
 
+# What hangs on a body: the meshes of the creature and of everything attached to it.
+WORN = r"""
+ local class=StaticFindObject("/Script/Engine.MeshComponent") local out={}
+ for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(p) and valid(p.ActorValuesPairingComponent) then
+   local o=p.ActorValuesPairingComponent.ObjectRefComponent
+   if valid(o) and ("%08x"):format(o.FormIDInstance)==arg then
+    local all,list={p},{} p:GetAttachedActors(list,true,true)
+    for _,e in ipairs(list) do all[#all+1]=e:get() end
+    for _,a in ipairs(all) do if valid(a) then
+     for _,e in ipairs(a:K2_GetComponentsByClass(class)) do local c=e:get()
+      local ok,m=pcall(function() return c.StaticMesh or c:GetSkeletalMeshAsset() end)
+      if ok and valid(m) then out[#out+1]=m:GetFName():ToString()..(c:IsVisible() and "" or " (hidden)") end
+     end end end
+   end
+  end
+ end
+ return table.concat(out,", ")
+"""
+
+
 class Trial:
     def __init__(self, run):
         from cases import Combat
@@ -169,11 +208,31 @@ class Trial:
         text = LOG.read_text("ascii", "replace") if LOG.exists() else ""
         return [x for x in text.splitlines() if re.search(pattern, x)]
 
-    def wolf(self, ref, hp, name):
+    def items(self, ref, things, name):
+        """What the reference held in the call that made it, from the log, and what hangs on the body now."""
+        held = {m[1]: int(m[2]) for x in self.lines(f"first reading ref {ref} holds") if (m := re.search(r"holds (\w{8}) x(-?\d+)", x))}
+        need(held == things, f"{name}: holds {held} instead of {things}")
+        say(name, "holds", held, "· on the body:", self.game.ask(WORN, ref))
+
+    def pockets(self, ref, name):
+        """Its death and the window of its pockets as a picture: the things and the number of gold pieces have to be read there."""
+        g = self.game
+        g.console(f'"{ref}".kill')
+        time.sleep(4)
+        g.keep(target=ref)
+        g.step(110)
+        g.first_person()
+        g.track("spine_02", "Actions/IA_Game_Actions_Activate", 90, 93, 100)
+        time.sleep(3.5)
+        g.still("pockets_" + name, 1920)
+        g.key(27)
+        time.sleep(1)
+
+    def wolf(self, ref, hp, name, kind="BP_Wolf"):
         seen = self.creatures().get(ref)
         say(name, ref, seen)
         need(seen, f"{name}: {ref} has no body in Unreal")
-        need(seen["body"].startswith("BP_Wolf") and seen["mesh"] not in ("none", "empty") and not seen["hidden"], f"{name}: no looks {seen}")
+        need(seen["body"].startswith(kind) and seen["mesh"] not in ("none", "empty") and not seen["hidden"], f"{name}: no looks {seen}")
         need(seen["hp"] == hp and not seen["dead"], f"{name}: health {seen['hp']} instead of {hp}")
 
     def calm(self):
@@ -198,47 +257,56 @@ class Trial:
         need(False, "no quicksave")
 
 
-def first(run):
+def first(run, kind="wolves"):
+    form, expected, things = KINDS[kind]
     t = Trial(run)
     t.game.ready()
     t.game.no_idle_camera()
     t.calm()
     need(t.lines(NAME+" on"), "the probe is not connected")
     t.game.console("player.setav health 5000")
+    t.game.console("tgm")
     before = set(t.creatures())
-    t.game.console(f"player.placeatme {WOLF} 1 450 0")
+    t.game.console(f"player.placeatme {form} 1 450 0")
     time.sleep(3)
     source = next(iter(set(t.creatures())-before), None)
-    need(source, "no wolf to copy")
+    need(source, "no creature to copy")
+    body = t.creatures()[source]["body"]
     say("species", source, t.creatures()[source])
     born = {}
-    for level in EXPECTED:
+    for level in expected:
         t.game.console(source+".CreateFullActorCopy")
         time.sleep(3)
         rows = t.lines("first reading")
         need(rows, "the factory was not called")
-        say("LOG", ("\n    ").join(t.lines("born|first reading|unreal")[-3:]))
+        say("LOG", ("\n    ").join(t.lines("born|given|first reading|unreal")[-9:]))
+        rows = [x for x in rows if " record " in x]
         m = re.search(r"ref (\w+) record (\w+) level (-?\d+) health (-?\d+) fatigue (-?\d+) combat (-?\d+) magic (-?\d+) stealth (-?\d+)", rows[-1])
-        want = EXPECTED[level]
+        want = expected[level]
         got = dict(zip(("health", "fatigue", "combat", "magic", "stealth"), map(int, m.groups()[3:])))
         need(int(m[3]) == level and all(got[k] == want[k] for k in got), f"first reading {rows[-1]}")
         born[level] = dict(ref=m[1], record=m[2])
-        t.facts.write_text(json.dumps(dict(source=source, born=born)))
+        t.facts.write_text(json.dumps(dict(source=source, body=body, born=born)))
     need(born[9]["record"] != born[37]["record"], "one record for both")
     for level, w in born.items():
-        t.wolf(w["ref"], EXPECTED[level]["health"], f"born L{level}")
+        t.wolf(w["ref"], expected[level]["health"], f"born L{level}", body)
+        if things[level]:
+            t.items(w["ref"], things[level], f"born L{level}")
     t.game.still("born")
-    # A controlled wound of the first wolf only.
+    # A controlled wound of the first one only.
     t.game.console(born[9]["ref"]+".modav health -6")
     time.sleep(1)
-    t.wolf(born[9]["ref"], 78, "wounded L9")
-    t.wolf(born[37]["ref"], 308, "neighbor L37")
+    t.wolf(born[9]["ref"], expected[9]["health"]-6, "wounded L9", body)
+    t.wolf(born[37]["ref"], expected[37]["health"], "neighbor L37", body)
+    # A saved hero nobody can see: while the world settles after a load the peace of the AI is not back yet and L37 killed him twice.
+    t.game.console("player.setav chameleon 100")
     t.save()
     say("PASS first game")
 
 
-def second(run):
+def second(run, kind="wolves"):
     """The same two after a cold start: no command has touched them in this process."""
+    _, expected, things = KINDS[kind]
     t = Trial(run)
     t.game.ready()
     t.game.no_idle_camera()
@@ -247,13 +315,19 @@ def second(run):
     say("LOG", ("\n    ").join(t.lines("loaded|unreal")))
     t.game.still("cold")
     found = t.creatures()
-    for level, hp in (("9", 78), ("37", 308)):
+    for level, hp in (("9", expected[9]["health"]-6), ("37", expected[37]["health"])):
         w = facts["born"][level]
         need(any(f"record {w['record']} level {level} " in x for x in t.lines("loaded")), f"record of L{level} was not loaded")
-        t.wolf(w["ref"], hp, "cold L"+level)
+        t.wolf(w["ref"], hp, "cold L"+level, facts["body"])
+        if things[int(level)]:
+            say("cold L"+level, "on the body:", t.game.ask(WORN, w["ref"]))
     ours = {facts["source"], *(w["ref"] for w in facts["born"].values())}
-    wolves = {r for r, v in found.items() if v["body"].startswith("BP_Wolf") and v["away"] < 3000}
-    need(wolves == ours, f"wolves {wolves}, expected {ours}")
+    near = {r for r, v in found.items() if v["body"] == facts["body"] and v["away"] < 3000}
+    need(near == ours, f"creatures {near}, expected {ours}")
+    if things[9]:
+        t.game.console("tgm")
+        for level, w in facts["born"].items():
+            t.pockets(w["ref"], "L"+level)
     say("PASS cold start")
 
 
@@ -275,7 +349,7 @@ def stop(run):
     say("probe out")
 
 
-def go(run):
+def go(run, kind="wolves"):
     """Every step is a process of its own, the remote refuses a second game in the process that spoke to the first one."""
     def step(*args):
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(Path(__file__).resolve()), *map(str, args)], check=True)
@@ -284,13 +358,13 @@ def go(run):
     check()
     with session.with_lock(WHO, "creatures with records of their own, one start and one cold start", 20):
         step("start", a)
-        step("first", a)
+        step("first", a, kind)
         step("stop", a)
         # What the first game wrote, its list of saves too, so that Continue finds the quicksave.
         # The peace of the AI is not in the save, a wolf of level 37 killed the hero while the world settled.
         os.environ["KOMP_CALM"] = "1"
         step("start", b, RUNS/a/"after/SaveGames")
-        step("second", b)
+        step("second", b, kind)
         step("stop", b)
     say("DONE")
 

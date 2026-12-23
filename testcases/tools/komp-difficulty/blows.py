@@ -1,38 +1,42 @@
-"""The difficulty slider, what run d1 left open: D3 to the right, D5 the restart, D10 in English. TC_komp_difficulty191.
+"""The difficulty slider on a pack that holds it, what run d1 left open: D3 to the right, D5 the restart, D10 in English. TC_komp_difficulty191.
 
-    blows.py first <run> <worktree of feature/difficulty-scale>                a champion of the arena strikes the hero at six places of the scale,
-                                                                              then the page is set to +50 with the keyboard, quicksave, quit
-    blows.py again <run> <worktree of feature/difficulty-scale> <first run>    a new start in English with that save and those settings: one spell
-                                                                              before the page was ever opened, then the page as a picture
-    blows.py stop <run> <worktree>                                             the end by hand after a failed case
+    the step `slider` of komp-combat/run.py     a champion of the arena strikes the hero at six places of the scale, then the page is set to +50
+                                                with the keyboard and a quicksave is made. The last step of its run
+    blows.py again <run> <folder of that run>   a new start in English with that save and those settings: a spell before the page was ever opened,
+                                                then the page as a picture. The English menu archive takes the place of the Russian one meanwhile
+    blows.py stop <run>                         the end by hand after a failed case: quit, saves back, the archive back, the lock released
 
-The stand is the lake of komp-combat, not his bridge: there a legionary came to arrest the hero and his talk stopped the world (run d1).
-A blow varies with its kind, so the most frequent loss of health counts, all of them are printed. [NOT-TESTED]
+A blow varies with its kind, so the most frequent loss of health counts, all of them are printed. No legionary comes to the lake or the field
+of komp-combat, on his bridge one stopped the world (run d1). [NOT-TESTED]
 """
 import collections
 import contextlib
+import hashlib
 import io
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import time
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "komp-combat")]
 import komp_session as session  # noqa: E402
-import run as slider  # noqa: E402
-from cases import FIRE  # noqa: E402
 from komp_options import OPEN, Options  # noqa: E402
-from more import HEALTH, LAKE, More  # noqa: E402
 
-STAND = slider.RUNS.parents[1] / "combat_src/stand"
+ROOT = HERE.parents[2]
+RUNS, WHO, NAME = ROOT / ".work/difficulty191/runs", "kumm-difficulty", "KrinikOblivionDifficultySettings_P"
+PAKS = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Content/Paks/~mods")
+MENU = ROOT / ".work/ft_difficulty_scale/_work/menu"
 CVAR = "Altar.GameDamageDealtDifficulty"
 PLACES = ((2, 0), (4, 50), (5, 100), (1, -50), (0, -100), (2, 0))
 RIGHT, LEFT = 0x27, 0x25
 
 
 def blows(g):
-    g.spot = LAKE
+    from more import HEALTH, LAKE
+    g.spot = g.spot or LAKE
+    g.clear()
     g.crouch("off")
     g.console("set gamehour to 12")
     g.console("player.modav health 20000")
@@ -57,7 +61,7 @@ def blows(g):
         want = middle * 2 ** (place / 50)
         ok = len(lost) >= 3 and abs(usual - want) <= max(1.5, .1 * want)
         bad += not ok
-        session.say("PASS" if ok else "FAIL", f"D3 place {place:4}: the hero lost {lost}, most often {usual}, expected {want:.1f}")
+        g.verdict(f"D3 place {place}", ok, "the hero lost", lost, "most often", usual, "expected", round(want, 1))
     g.console("tcai")
     g.console(f"{CVAR} 2")
     g.clear()
@@ -83,15 +87,15 @@ def opened(g, label):
     return page
 
 
-def first(g, name):
-    bad = blows(g)
+def first(g):
+    blows(g)
     page = opened(g, "page_first")
     for _ in range(45):
         page.key(LEFT, .05)
     for _ in range(30):  # -100 to +50 in steps of five
         page.key(RIGHT, .05)
     time.sleep(.5)
-    session.say("set to", row(page))
+    shown = row(page)
     page.key(ord("F"))
     time.sleep(1.2)
     page.still("page_applied", 1920)
@@ -100,14 +104,14 @@ def first(g, name):
             break
         g.key(27)
         time.sleep(1.2)
+    g.verdict("D10 the page takes +50 by keyboard", bool(shown) and abs(float(shown[0]) - 4) < .01, shown)
     from komp_live import scene
     scene.send("quicksave")
     time.sleep(8)
-    session.say("D3", "PASS" if not bad else f"{bad} wrong")
 
 
-def again(g, name):
-    g.spot = LAKE
+def again(g):
+    g.field()
     g.crouch("off")
     g.ground(420)
     g.place()
@@ -115,16 +119,16 @@ def again(g, name):
     taken = []
     for _ in range(3):
         before = g.look()
-        g.spell(FIRE)
+        g.spell()
         taken.append(int(before.split("health=")[1].split()[0]) - int(g.look().split("health=")[1].split()[0]))
-    session.say("PASS" if max(taken) == 32 else "FAIL", "D5 the spell of 64 after the restart, the page not opened yet:", taken, "expected 32 at +50")
+    g.verdict("D5 after a restart, the page not opened yet", max(taken) == 32, "a spell of 64 took", taken, "expected 32 at +50")
     opened(g, "page_english")
     g.key(27)
 
 
 def saves(old, folder):
     """The save and the settings the first run left behind, the language turned to English."""
-    left = slider.RUNS / old / "after/SaveGames"
+    left = Path(old) / "after/SaveGames"
     folder.mkdir(parents=True, exist_ok=True)
     for name in ("quicksave.sav", "saves_meta.sav", "Save_Settings.sav"):
         shutil.copy2(left / name, folder)
@@ -137,26 +141,41 @@ def saves(old, folder):
     return str(folder)
 
 
-def finish(name, tree, lang):
-    session.stop(slider.RUNS / name)
-    slider.take(tree, lang)
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def archive(target, source, expected):
+    """One language of the menu archive takes the place of another. Whatever else lies there is not ours and stops this."""
+    for ext in (".pak", ".utoc", ".ucas"):
+        there, new, old = target / (NAME + ext), source / (NAME + ext), expected / (NAME + ext)
+        if digest(there) not in (digest(old), digest(new)):
+            raise SystemExit(f"another archive: {there}")
+    for ext in (".pak", ".utoc", ".ucas"):
+        shutil.copyfile(source / (NAME + ext), target / (NAME + ext))
+        assert digest(target / (NAME + ext)) == digest(source / (NAME + ext))
+    session.say("the menu archive is now", source.name)
+
+
+def finish(name):
+    session.stop(RUNS / name)
+    archive(PAKS, MENU / "ru", MENU / "en")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4 or sys.argv[1] not in ("first", "again", "stop"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("again", "stop"):
         raise SystemExit(__doc__)
-    action, name, tree = sys.argv[1:4]
-    language = "en" if action == "again" else "ru"
-    if action == "stop":
-        finish(name, tree, "en" if slider.there(tree, "en") else "ru")
-        session.subprocess.run([*session.LOCK, "release", "--who", slider.WHO], check=True)
-    else:
-        with session.with_lock(slider.WHO, "difficulty slider: blows at the hero, restart, English page", 20):
-            overlay = saves(sys.argv[4], slider.RUNS / "english") if action == "again" else STAND
-            slider.put(tree, language)
-            session.start(slider.RUNS / name, slider.WHO, overlay, language)
-            game = More(slider.RUNS / name)
-            game.ready_up()
-            {"first": first, "again": again}[action](game, name)
-            finish(name, tree, language)
-        session.say("DONE")
+    if sys.argv[1] == "stop":
+        finish(sys.argv[2])
+        subprocess.run([*session.LOCK, "release", "--who", WHO], check=True)
+        raise SystemExit
+    from more import More
+    with session.with_lock(WHO, "difficulty slider: restart and the English page", 15):
+        overlay = saves(sys.argv[3], RUNS / "english")
+        archive(PAKS, MENU / "en", MENU / "ru")
+        session.start(RUNS / sys.argv[2], WHO, overlay, "en")
+        game = More(RUNS / sys.argv[2])
+        game.ready_up()
+        again(game)
+        finish(sys.argv[2])
+    print("RESULT", game.result)

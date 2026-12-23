@@ -3,6 +3,7 @@
 go: lock kumm-difficulty, module, script and Russian menu archive in, the game through Play, one fire spell at one target
 at seven places of the scale, then the game stays open for the menu cases D9 and D10 with the look input back on.
 The places are sent as the game's own setting, the same command the menu sends.
+For a pack that holds the module already: blows.py beside it.
 stop: quit, saves back, every file out, the lock released.
 """
 import hashlib
