@@ -98,6 +98,13 @@
 
 ## Entries
 
+### EXP-0805 · 2026-12-24 · ❌→✅ · #oblivion #testing #ue4ss #blueprint #claims
+
+**Situation.** The rewritten AutoLocalMap passed its test with twelve broken versions and never opened a local map by the tab in the game, runs r1 and r2.
+**Cause.** Code and test were written from the same sentence of the game map, and the order of two calls in it was wrong. The list of calls of `komp_bp_functions.py` follows the bytes, not the flow: `PushExecutionFlow` runs the later part first.
+**Lesson.** A pretended game proves only the reading it was made from. When a hook lives by an order of calls, read that function with `--code` and follow the jumps, then see it once in the game before the word «repaired». I had told Nikolai aloud that the map was right after one of two ways had passed: say which way.
+**Guard.** The order in `test_map_mods.lua` is the one of `SendPageChanged`, the case «by the tab» stands in `komp-mods045/run.py`.
+
 ### EXP-0804 · 2026-12-24 · ❌→✅ · #oblivion #mods #testing #mspr #ue4ss
 class: a-place-read-in-the-file-taken-for-the-running-game
 mechanized: `testcases/tools/komp_exe_live.py <pid> all` names every changed place of the open game and its owner, `test_map_mods.lua` pretends the empty answer of the game

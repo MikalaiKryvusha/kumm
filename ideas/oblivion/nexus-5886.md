@@ -9,6 +9,10 @@
 
 **Read on 23 December 2026, 20:57 to 21:14:** the description, the Files tab, all three posts, the permissions and the AI note, through the browser with his account. Bugs tab and change list are empty. All 4,278 lines of the source except the text table, which was counted by a script. OblivionPerfFix 2.0.2 was read in its own source, the version of the pack. Nothing was started.
 
+## Its cost, measured on candidate c4, 24 December 2026
+
+With the names of the quests beside the compass: 0.180 ms in every frame, 11.4 ms the longest in a minute, the search of the game itself 0.002 ms, a fight and a journal of 28 entries, run r2. All mods together have 1 ms in the worst frame, house rule 7. So `QuestNames=0` in our ini since c5, the map keeps its markers, names and clicks, the world map is counted once at 17 ms when it opens. To be read again on c5.
+
 ## What the player gets
 
 - Map, world and local: a marker for every quest he is on, not only for the tracked one. Pointing at one shows the name of the quest and a short goal, a click tracks this quest, a second click stops. The tracked one has a gold outline. Where markers overlap, the label lists all of them.
