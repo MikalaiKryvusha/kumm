@@ -65,7 +65,7 @@ The row of the seat run045, he has accepted it:
 ## What the quality changes
 
 [OWNER] 24 December 2026 00:22 Minsk · «качество как минимум должно влиять на - урон/защиту - вес - цену». So at least the damage of a weapon or the armor of a piece, the weight and the price. The factor of a step is the one of the scale: 1.1, 1.2, 1.4, 1.8, 2.6, below normal divided by it. [AI] A better thing is lighter, as in Svarog. By the full factor the worst daedric claymore would weigh 161, a hero carries 150, so the advice is 5 % of the weight for a step, 25 % at the ends, damage, armor and price by the full scale. [/AI]
-- [ ] 🎯 The weight: softer, 5 % for a step, or by the full scale. Asked in the chat on 24 December 2026 at 00:23.
+- [x] ✅ **The weight goes by the full scale, the other way round.** [OWNER] 24 December 2026 00:41 Minsk · «давай вес по полной шкале, только в обратную сторону. Хорошие - легче, плохие - тяжелее». So the weight is divided by the factor above normal and multiplied by it below: a daedric claymore of 62 weighs 24 at V and 161 at −V, he was shown the whole row.
 
 ## Where the player reads it
 

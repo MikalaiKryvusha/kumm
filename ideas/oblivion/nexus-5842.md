@@ -23,7 +23,7 @@
 
 **All three ranges,** [OWNER] 23 December 2026 23:29 Minsk · «должны работать все три типа посохов»: at the target, by touch, on the hero himself. [Cases](../../testcases/TC_komp_staves.md).
 
-**The shares in 0.4.5:** 10 of 100 in the chests of leaders and mages, 3 of 100 in every other container with loot in dungeons, camps and Oblivion, 10 of 100 on a dead hostile mage or shaman. Seen in the game for the chests, [run t2](../../testcases/reports/2026-12-23_komp045_t2.md). Nikolai was asked in the chat of main045 whether this is too often or too seldom, 23 December 2026 23:47 Minsk, no answer yet.
+**The shares in 0.4.5:** 10 of 100 in the chests of leaders and mages, 3 of 100 in every other container with loot in dungeons, camps and Oblivion, 10 of 100 on a dead hostile mage or shaman. Seen in the game for the chests, [run t2](../../testcases/reports/2026-12-23_komp045_t2.md). ✅ **It stays so for now,** [OWNER] 24 December 2026 00:41 Minsk · «частота посохов пока норм».
 
 ## New names of the blank staves, asked for on 24 December 2026
 
