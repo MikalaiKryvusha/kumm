@@ -20,6 +20,7 @@ REAL WORLD: accumulated — his save and the mods of Full RU, among them the pas
 | 2 | 2026-12-23 07:41 +03:00 | `flurry.py`, `window`, `charge`, a soul of 1200 | exit 0, E3 and E4 |
 | 3 | 2026-12-23 07:43 +03:00 | `e58.py` | exit 0, E5 |
 | 4 | 2026-12-23 07:45 +03:00 | `e78.py`, a quicksave at the end | exit 0, E7 and E8 |
+| 5 | 2026-12-23 07:57 +03:00 | `e_run.py start e4` with that save, everybody calm at once, `e9b.py` | exit 0, E9. Two earlier starts, e2 and e3, lost the hero to the people placed for the blows |
 
 ## 4. Checks
 
@@ -36,6 +37,7 @@ Functional run: the installed game · read: the text of the recharge window, the
 | E6 the altar | not run | |
 | E7 Azura's Star | pass | 1200/1600 gives 29, then 1171/1600, the maximum stays |
 | E8 a sold full gem | pass for the first half | 1600/1600 gives 333, then 1267/1267. Draining it to nothing is open |
+| E9 save, quit, load | pass | the same after the restart: the star 1171/1600, the sold gem 1267/1267, the old gem 865/865 |
 
 ## 5. Found
 
@@ -49,4 +51,4 @@ Functional run: the installed game · read: the text of the recharge window, the
 
 ## 7. Verdict
 
-partial — the rule of the wear holds in the game at the window. Open: the sentence, E6 at the altar, the row and the details of the inventory, a sold gem drained to nothing.
+partial — the rule of the wear holds in the game at the window and survives a restart. Open: the sentence, E6 at the altar, the row and the details of the inventory, a sold gem drained to nothing.

@@ -63,7 +63,7 @@ Basis: [OWNER] 22 December 2026 23:15 to 23:41 Minsk, [plan 101](../../OblivionR
 | E6 | Enchant with a gem of 950/1600 | The weapon gets 950, the gem reads 0/650 | |
 | E7 | Azura's Star at 1600, a sword that lacks 329 | 1271/1600, never gone | pass, 1200/1600 to 1171/1600, [run](reports/2026-12-23_komp_soul_wear.md) |
 | E8 | A sold full gem 000382DF, a sword that lacks 100. Then the same until it is empty | 1500/1500. Drained, an empty gem of the same size lies in the inventory with the wear | partial, 1600/1600 to 1267/1267, [run](reports/2026-12-23_komp_soul_wear.md). Drained to nothing is open |
-| E9 | Save, quit, load with the gems of E3 and E8 | The same numbers | |
+| E9 | Save, quit, load with the gems of E3 and E8 | The same numbers | pass, three gems with the same numbers, [run](reports/2026-12-23_komp_soul_wear.md) |
 
 Not covered by the stand: pouring into worn gems beside random others (one case only), the six broken versions of `komp-souls/wear_mutants.py`, which has not run.
 
