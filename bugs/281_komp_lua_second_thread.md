@@ -22,19 +22,20 @@ Half a second after a travel into a cave the game is gone: EXCEPTION_ACCESS_VIOL
 
 We had paid for it in Conan: EXP-0062, [bug 85](85_DONE_conan_crash_keybind_lua_races_game_thread.md), guard `ConanExiles/_config/check-lua-game-thread.py`. The rule never came over to the Oblivion pack.
 
-[AI] That this very crash came from the loop is likely and not proven: a race leaves no witness, and the remote of the stand, KompScene, uses `LoopAsync` too, in a state of its own. [/AI] The repair does not depend on it, the pattern is a fault by itself.
+[AI] That this very crash came from the loop is likely and not proven: a race leaves no witness, and the remote of the stand, KompScene, uses `LoopAsync` too, in a state of its own. [/AI] The repair does not depend on it, the pattern is a fault by itself. The seat mods045 read the source of UE4SS 30afe5ff on 23 December: neither the hook of a native function nor the background thread takes the lock, so the cause stands.
 
 **INTENT:** code does two calls a second on a foreign thread; the counter needs one call a half second; UE4SS says such work belongs to the game thread.
 
 ## Fix
 
-- [ ] KrinikOblivionTweaks: `LoopInGameThreadWithDelay` in place of `LoopAsync` with `ExecuteInGameThread` inside.
-- [ ] KrinikOblivionManager: `ExecuteInGameThreadWithDelay` at two places, both happen once.
-- [ ] KrinikOblivionCharacterSaver: `portrait.lua` and `shutter.lua`, only while a hero is saved.
-- [ ] A guard in the composer: no Lua of ours in the pack names one of the three functions, proven on 0.4.4.
+- [x] KrinikOblivionTweaks: `LoopInGameThreadWithDelay` in place of `LoopAsync` with `ExecuteInGameThread` inside, build 12, branch `0.4.5`, public 4d9ce6a.
+- [ ] KrinikOblivionManager: two places, both call back once. After 0.4.5: the one behind the button «Отзыв» closes a pipe and could hold the game thread, the other one runs only without the new functions.
+- [ ] KrinikOblivionCharacterSaver: `portrait.lua` and `shutter.lua`, only while a hero is saved. After 0.4.5, with a run in the editor.
+- [x] A guard in the composer, `test_no_lua_of_ours_loops_on_a_second_thread`: it sees the fault of 0.4.4 and names the three files above and KrinikOblivionHideUI, one key and no hook.
+- [x] AutoLocalMap polled five times a second from the foreign thread, the map closed or not. No loop any more, the mod answers the native calls of the menu, seat mods045, `feature/mods045` aa54be8. MToCloseMap closed the menu from the thread of the keys, repaired by the same step. Not in the game yet.
 - [ ] The counter in the game: it counts, the switch of the game turns it on and off, its cost line comes once a minute.
 
-**TWINS:** searched `LoopAsync|ExecuteAsync|ExecuteWithDelay` in all Lua of the installed Full — found in ours 5 places in 4 files, above; in mods of others AutoLocalMap (7), DynamicMagicCrafting (1, only without the new functions), TesSyncMapInjector (2, before the world), the remote of the stand (4, never shipped). AutoLocalMap has no frequent hook, to be read.
+**TWINS:** searched `LoopAsync|ExecuteAsync|ExecuteWithDelay` in all Lua of the installed Full — found in ours 5 places in 4 files, above; in mods of others AutoLocalMap (7), DynamicMagicCrafting (1, only without the new functions), TesSyncMapInjector (2, before the world), the remote of the stand (4, never shipped). MToCloseMap was found by the seat mods045.
 
 **Hygiene:** NONE yet. **Functional run:** NONE yet.
 

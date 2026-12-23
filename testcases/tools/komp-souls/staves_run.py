@@ -36,7 +36,8 @@ CONTROL = "00091325"  # StaffofFireDamage of the game, 40 points at the target, 
 HEAL = ("восст. здоров", "восстановление здоров", "восстановить здоров", "восстановл. здоров", "restore health")
 KNOWS = {"паралич": "paralyze", "очаров": "charm"}
 RANGE = 'local m=FindFirstOf("VEffectSettingsMenuViewModel") return tostring(m.bIsRangeVisible).."|"..m.RangeText:ToString()'
-HEALTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(8))"
+STRENGTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(0))"
+FORTIFY = ("повышение атриб", "повыш. атриб", "fortify attrib")
 
 
 # What hangs on a body, as in actor272/run.py: the meshes of everything attached to it.
@@ -83,7 +84,7 @@ class Staves(A.Altars):
         shown, text = self.ask(RANGE).split("|", 1)
         return shown == "true", text
 
-    def make(self, words, name, magnitude, clicks=0):
+    def make(self, words, name, magnitude, clicks=0, seconds=1):
         """A staff with one effect. clicks: how often the button of the range is pressed. Answers (the new form, what the page said)."""
         for thing in (self.blank, A.GEMS[1600]):
             self.console(f"player.additem {thing} 1")
@@ -97,7 +98,7 @@ class Staves(A.Altars):
             time.sleep(.6)
             seen.append(self.range())
         self.scroll(0, magnitude)
-        self.scroll(2, 1)
+        self.scroll(2, seconds)
         self.still("page_" + name.replace(" ", "_"), 1920)
         self.okay()
         table, rows = self.table(), self.screen("altar_" + name.replace(" ", "_"), "сек;sec;цел;target;удар;strike;кас;touch;себя;self")
@@ -118,12 +119,15 @@ class Staves(A.Altars):
         self.keep(altars={})
         time.sleep(1)
 
-    def place(self, *arguments, **named):
-        """One target at a time: in t2 four of them stood in a row and the shots took the wrong one."""
+    def sweep(self):
+        """The targets go: in t2 four of them stood in a row and the shots took the wrong one, and the save with them killed the hero after a load."""
         from cases import NEW
         for ref in set(self.ask(NEW).split()) - set(self.state.get("altars", {}).values()):
             self.console(f'"{ref}".disable')
         time.sleep(1)
+
+    def place(self, *arguments, **named):
+        self.sweep()
         return super().place(*arguments, **named)
 
     def cast(self, spell):
@@ -190,23 +194,20 @@ class Staves(A.Altars):
         self.note("S-B5 touch", self.near(close, 60, self.facts.get("forty", 0)) and far == 0, "60 points at 90 units take", close, "at 600", far, "the staff of the game with 40 takes", self.facts.get("forty"))
 
     def s6(self):
-        """B5, B6: a staff that heals its owner, an effect the list for weapons does not have."""
-        staff, seen, _ = self.make(HEAL, "Komp healing staff", 80)
-        turns = 0
-        if not re.search("себ|self", seen[-1][1].lower()):
-            for turns in (1, 2):
-                staff, seen, _ = self.make(HEAL, "Komp healing two", 80, clicks=turns)
-                if re.search("себ|self", seen[-1][1].lower()):
-                    break
+        """B5, B6: a staff that works on its owner, read from his Strength, and one with an effect the list for weapons does not have."""
+        staff, seen, _ = self.make(FORTIFY, "Komp strong staff", 20, clicks=1, seconds=120)
+        assert re.search("себ|self", seen[-1][1].lower()), f"the first press is not the hero himself: {seen}"
+        self.place()
         self.console("player.equipitem " + staff)
         self.drawn()
-        self.console("player.modav health -1000")
-        time.sleep(1)
-        before = int(self.ask(HEALTH))
+        before = int(self.ask(STRENGTH))
         self.press("Combat/IA_Game_Combat_Attack", 8)
         time.sleep(4)
-        after = int(self.ask(HEALTH))
-        self.note("S-B6", 70 <= after - before <= 90, "range", seen[-1], "health", before, "->", after)
+        after = int(self.ask(STRENGTH))
+        self.still("staff_on_self", 3840)
+        self.note("S-B5 self", after - before == 20, "range", seen[-1], "the Strength of the hero", before, "->", after)
+        staff, seen, rows = self.make(HEAL, "Komp healing staff", 40)
+        self.note("S-B6", staff, "an effect weapons do not have is on a staff", rows[:2])
 
     def s8(self):
         """B8, B9: a sword and a ring have no button of the range, the sword strikes."""
@@ -243,6 +244,8 @@ class Staves(A.Altars):
         if not only:
             self.note("B6", self.facts["cases"].get("E10 at 100", [False])[0], "a gem of 800 at Intelligence 100, see E10")
         from souls import Souls
+        self.sweep()
+        self.clear()
         Souls.save(self)
         for case, step in (("C2", self.c2), ("C3", self.c3)):
             if case.startswith(tuple(only.split(","))):
@@ -292,27 +295,26 @@ class Staves(A.Altars):
                       "kinds", [f"{k:x}" for k in kinds])
 
     def c3(self):
-        """A shaman and hostile mages with a blank staff beside their things: which weapon hangs on the body."""
-        people = {"shaman": 0x1fcb4, "conjurer": 0x9ad9, "necromancer": 0x9ad9 + 4}
-        worn = {}
-        for who, form in people.items():
-            forms, new = self.placed(form, 1)
-            bodies = [n for n, k in new if k in (0x32, 0x33)] or [n for n, _ in new]
-            if not bodies:
-                worn[who] = "nobody came"
+        """Two mages and a shaman. Alive they carry no blank staff, in t2 a conjurer threw his dagger away for one. Dead they leave it. The plugin of the
+        run gives it always (.work/team045/esp_sure), the share of the pack is counted by test_staves.py."""
+        import komp_soul_records as r
+        people = {r.text(row, b"EDID"): f for kind in (b"NPC_", b"CREA") for f, (plugin, row) in r.records(kind).items() if plugin == NAME + ".esp"}
+        blank, seen = self.ours()[1], {}
+        for who in ("ConjurerMaleBreton3", "NecromancerFemaleBreton3", "GoblinTribeShamanA"):
+            _, new = self.placed(people[who], 1)
+            body = next((n for n, k in new if k in (0x32, 0x33)), None)
+            if not body:
+                seen[who] = "nobody came", [hex(k) for _, k in new]
                 continue
-            ref = f"{bodies[0]:08x}"
             time.sleep(3)
-            first = self.ask(WORN, ref)
-            held = [f"{f:08x}" for f, _ in forms.holds(forms.form(bodies[0]))]
-            self.console(f'"{ref}".additem {self.blank} 1')
-            time.sleep(4)
-            worn[who] = [first, "now", self.ask(WORN, ref), "holds", held]
-            say("C3", who, ref, worn[who])
-            self.still("C3_" + who, 1920)
-        self.facts["worn"] = worn
-        # The model of the first blank staff is the one of the lesser staff of shock.
-        self.note("C3", all(len(w) > 2 and "shock" not in w[2].lower().replace(w[0].lower(), "") for w in worn.values()), worn)
+            holds = lambda: [f for f, _ in Forms(self.pid).holds(Forms(self.pid).form(body))]
+            alive, worn = holds(), self.ask(WORN, f"{body:08x}")
+            self.console(f'"{body:08x}".kill')
+            time.sleep(5)
+            dead = holds()
+            seen[who] = not blank & set(alive), bool(blank & set(dead)), worn, len(alive), len(dead)
+            say("C3", who, seen[who])
+        self.note("C3", all(x[0] is True and x[1] is True for x in seen.values()), seen)
 
     @staticmethod
     def lessons():
