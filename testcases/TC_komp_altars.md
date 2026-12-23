@@ -34,10 +34,10 @@ Set the Intelligence through the remote, house rule 48c. The log `OBSE/Plugins/K
 | B3 | Buy the spell of strength 200 with exactly 10 gold, cast it | It is in the magic menu, the purse is empty, the damage is 200 | pass, t1: the purse is empty, 132 of damage beside 46 of the spell of 70 |
 | B4 boundary | The same with 9 gold | The altar refuses | pass, «У вас недостаточно золота.» |
 | B5 | The altar of enchanting, a sword and a gem of 1600/1600 at 100 | The strongest effect costs 800, the fee is 10 and 10 gold leave the purse | pass by its numbers, t1: strength 200 for 11 s costs 753 of 800, one second more would be 821. Fee 10, purse 0, the sword is there |
-| B6 | A gem of 800 in place of it | 400 | waits for the repeat |
+| B6 | A gem of 800 in place of it | 400 | pass, [t2](reports/2026-12-23_komp045_t2.md) |
 | B7 neighbour | The shop of a mage, the price of one spell before and after the module | The same price | pass by memory: the three places of the shop are the bytes of the game file, the shop was not opened |
 | B8 | A potion of Intelligence, then the altar | The limits of the higher value | pass, 120 gives 234 |
 | B9 | Save, quit, load | The spell and the sword as they were made | waits for the repeat |
-| B10 | A ring with Fortify Attribute and a grand gem at 50 and at 100, 0.3.0 | 6100 gold at 50 as in the game, 10 at 100 | waits for t2, before 0.3.0 it was 6100 at 100 too |
+| B10 | A ring with Fortify Attribute and a grand gem at 50 and at 100, 0.3.0 | 6100 gold at 50 as in the game, 10 at 100 | pass, [t2](reports/2026-12-23_komp045_t2.md), before 0.3.0 it was 6100 at 100 too |
 
 **Refuted if** the page, the check and the purse show different sums, a slider jumps back to 100, or the shop is cheaper than before.

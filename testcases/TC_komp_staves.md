@@ -41,8 +41,8 @@
 | # | Case | Expected | Status |
 |---|---|---|---|
 | C1 | 10 000 draws of each changed list, before and after | the share of blank staves as written, everything else keeps its proportions | not run |
-| C2 smoke | 40 containers with staff loot in the game | blank staves turn up among them | not run |
-| C3 | 20 hostile mages and 10 shamans | each fights with a working staff or by hand, some carry a blank one | not run |
+| C2 smoke | 120 containers of the changed records in the game | blank staves turn up among them | pass, [t2](reports/2026-12-23_komp045_t2.md): 5 of 60 with 10 of 100, 3 of 60 with 3 of 100 |
+| C3 | 20 hostile mages and 10 shamans | each fights with a working staff or by hand, nobody alive carries a blank one, some leave one when dead | fail, [t2](reports/2026-12-23_komp045_t2.md): two mages took it into the hand. Death item since 7dd2fbb, waits for t3 |
 | C4 neighbour | Rindir | his 13 staves and his old goods | not run |
 
 **Refuted if** a staff loses its magic at a load, a sword gets a button of the range, or a mage stands with a blank staff in his hand.
