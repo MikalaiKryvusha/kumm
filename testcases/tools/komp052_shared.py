@@ -1,10 +1,11 @@
-"""Launcher 0.5.2: a large pack file lies on the disk once. Cases L1 to L8 of plans/launcher052_disk_space.md.
+"""Launcher 0.5.2: a large pack file lies on the disk once. Cases L1 to L8 and L12 to L14 of plans/launcher052_disk_space.md.
 
     python -B -X utf8 testcases/tools/komp052_shared.py [launcher folder] [case ...]
 
 A made-up game and made-up packs of a few hundred megabytes, the installer of the real EXE. Nothing of the installed game is read or written.
 Each case is a folder of its own, so the cases run side by side.
 """
+import ctypes
 import hashlib
 import json
 import os
@@ -14,6 +15,7 @@ import stat
 import subprocess as sp
 import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -48,6 +50,8 @@ FILES = {
     MODS + 'Below_P.pak': (LARGE - 1, False),
     DATA + 'Stock.bsa': (72 * MB, True),
     DATA + 'Small.esp': (4096, False),
+    # MagicLoader, a tool of the pack, writes this one anew in place.
+    MODS + 'x_MagicLoader/ML_LocRes_P.pak': (66 * MB, False),
 }
 SHARED = {MODS + 'Edge_P.pak', MODS + 'Large_P.pak'}
 
@@ -96,6 +100,18 @@ class Stand:
         assert r.returncode == 0, (self.home.name, mode, r.stdout, r.stderr[-2500:])
         return r.stdout.replace(chr(13), '')
 
+    def kill(self, bundle, changes):
+        """Install until so many files have changed, then end the process as a power cut does."""
+        flag = self.home / 'checkpoint'
+        flag.unlink(missing_ok=True)
+        with sp.Popen([self.root / 'host.exe', APP, self.root, bundle, 'hang', str(changes)], cwd=self.home, env=self.env,
+                      stdout=sp.PIPE, stderr=sp.STDOUT) as p:
+            deadline = time.monotonic() + 60
+            while not flag.exists() and p.poll() is None and time.monotonic() < deadline:
+                time.sleep(.02)
+            assert flag.exists() and p.poll() is None, ('no checkpoint', changes, p.stdout.read()[-1500:] if p.poll() is not None else '')
+            p.kill()
+
     def state(self):
         """Everything of the game but the launcher's own folders, by hash."""
         out = {}
@@ -130,6 +146,19 @@ class Stand:
         left = [p for p in self.game.rglob('*') if '.krinik_tmp' in p.name or p.name == 'transaction']
         left += [p for p in self.packs.rglob('*.krinik_tmp')]
         assert not left, left
+
+
+def hold(path, share):
+    """Another program reads the file. share 7: it lets others rename it, 1: it does not. Returns the way to let go."""
+    k = ctypes.WinDLL('kernel32', use_last_error=True)
+    k.CreateFileW.restype = ctypes.c_void_p
+    h = k.CreateFileW(str(path), 0x80000000, share, None, 3, 0, None)
+    assert h and h != ctypes.c_void_p(-1).value, ctypes.get_last_error()
+    return lambda: k.CloseHandle(ctypes.c_void_p(h))
+
+
+def whole(*packs):
+    assert all(digest(p) == p.name for f in packs for p in (f / 'payload').iterdir()), 'a pack folder lost bytes'
 
 
 def copied(shared=SHARED):
@@ -266,7 +295,25 @@ def l6(root):
     s.tidy()
     for p in (pack / 'payload').iterdir():
         p.chmod(stat.S_IWRITE)
-    return 'installed, updated and removed'
+    # Marked after the installation: the installed names carry the mark too.
+    t = Stand(root, 'read_only_later')
+    pack = t.pack('0.5.0')
+    t.run(pack, 'install')
+    for p in (pack / 'payload').iterdir():
+        p.chmod(stat.S_IREAD)
+    t.run(pack, 'remove')
+    assert t.state() == t.first
+    t.tidy()
+    assert 'status installed' in t.run(pack, 'install')
+    for p in (pack / 'payload').iterdir():
+        p.chmod(stat.S_IREAD)
+    new = t.pack('0.5.1', {MODS + 'Large_P.pak', DATA + 'Small.esp'})
+    assert 'status installed' in t.run(new, 'install')
+    t.tidy()
+    for p in (pack / 'payload').iterdir():
+        p.chmod(stat.S_IWRITE)
+    whole(pack, new)
+    return 'installed, updated and removed, marked before and after'
 
 
 def l8(root):
@@ -286,7 +333,97 @@ def l8(root):
     return 'rebuilt, large files with one body'
 
 
-CASES = {'L1': l1_l2_l7, 'L3': l3, 'L4': l4, 'L5': l5, 'L6': l6, 'L8': l8}
+def l12(root):
+    """Another program reads the new or the old pack file during the update, and during the recovery after a power cut."""
+    large = MODS + 'Large_P.pak'
+    for which in ('new', 'old'):
+        s = Stand(root, 'busy_' + which)
+        old = s.pack('0.5.0')
+        s.run(old, 'install')
+        new = s.pack('0.5.1', {large})
+        free = hold(s.source(new if which == 'new' else old, large), 7)
+        try:
+            assert 'status installed' in s.run(new, 'install'), which
+        finally:
+            free()
+        s.tidy()
+        assert (s.game / large).samefile(s.source(new, large))
+    # A reader of the pack file never stops a rename, one of the installed file does. It goes away after a moment, the launcher waits.
+    s = Stand(root, 'busy_moment')
+    old = s.pack('0.5.0')
+    s.run(old, 'install')
+    new = s.pack('0.5.1', {large})
+    free, undo = hold(s.game / large, 1), s.game / '.komp/transaction/undo.json'
+
+    def reader():
+        while not undo.exists():
+            time.sleep(.01)
+        time.sleep(3)   # the launcher stands before the file by now
+        free()
+    threading.Thread(target=reader, daemon=True).start()
+    assert 'status installed' in s.run(new, 'install')
+    # After a power cut, with a reader on the old pack file.
+    s = Stand(root, 'busy_recovery')
+    old = s.pack('0.5.0')
+    s.run(old, 'install')
+    kept = s.state()
+    new = s.pack('0.5.1', {large, DATA + 'Small.esp'})
+    s.kill(new, 2)
+    free = hold(s.source(old, large), 7)
+    try:
+        s.run(new, 'recover')
+    finally:
+        free()
+    assert s.state() == kept
+    s.names(old)
+    return 'update twice, a short wait, a recovery'
+
+
+def l13(root):
+    """The receipt is lost, the installed files are there: install, then remove."""
+    s = Stand(root, 'lost_receipt')
+    pack = s.pack('0.5.0')
+    s.run(pack, 'install')
+    shutil.rmtree(s.game / '.komp')
+    assert 'status installed' in s.run(pack, 'install')
+    s.names(pack)
+    s.run(pack, 'remove')
+    s.tidy()
+    whole(pack)
+    return 'installed over its own files and removed'
+
+
+def l14(root):
+    """The process ends after every single change, and between the two renames of one file."""
+    changed = {MODS + 'Large_P.pak', MODS + 'Edge_P.pak', DATA + 'Small.esp'}
+    s = Stand(root, 'killed')
+    old = s.pack('0.5.0')
+    s.run(old, 'install')
+    kept = s.state()
+    new = s.pack('0.5.1', changed)
+    work = s.game / '.komp/transaction'
+    for changes in (1, 2, 3, 4):   # three files and the receipt
+        s.kill(new, changes)
+        s.run(new, 'recover')
+        assert s.state() == kept, changes
+        s.names(old)
+        s.tidy()
+    for half in range(3):
+        s.kill(new, half + 1)
+        rows = json.loads((work / 'undo.json').read_text('utf8'))
+        at = next(i for i, r in enumerate(rows) if not (work / f'{i}.previous').exists())
+        os.replace(s.game / rows[at]['path'], work / f'{at}.previous')
+        s.run(new, 'recover')
+        assert s.state() == kept, rows[at]['path']
+        s.names(old)
+        s.tidy()
+    assert 'status installed' in s.run(new, 'install')
+    s.names(new, {MODS + 'Large_P.pak', MODS + 'Edge_P.pak'})
+    whole(old, new)
+    return 'four kills and three halves, the old pack whole each time'
+
+
+CASES = {'L1': l1_l2_l7, 'L3': l3, 'L4': l4, 'L5': l5, 'L6': l6, 'L8': l8, 'L12': l12, 'L13': l13, 'L14': l14}
 
 
 def main():

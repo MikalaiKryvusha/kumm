@@ -161,6 +161,7 @@ The [original owner brief](28_oblivion_krinik_additional_mod_candidates.md) pres
 | 2745 | [Bow Headshot UE4SS (fix 1x sneak damage WIP)](nexus-2745.md) |
 | 3200 | [Unlimited Shop Investments](nexus-3200.md) |
 | 3776 | [Less Alchemy Double Yield Potion Crafting](nexus-3776.md) |
+| 3289 | [Better Dialogue Menu, beside it Dialog UI Tweaks 2529](nexus-3289.md) |
 | 3782 | [Marksman Fatigue Perk Rebalanced](nexus-3782.md) |
 | 3787 | [Longer Arrow Duration](nexus-3787.md) |
 | 3944 | [Vicious Trolls Sound Replacer Remastered](nexus-3944.md) |

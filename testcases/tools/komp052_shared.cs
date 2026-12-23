@@ -40,6 +40,21 @@ static class SharedStand
             Console.WriteLine("space " + Call(T("KompPlanner"), "StagingBytes", game, bundle, payload, receipt, verify));
         else if (mode == "need")
             Console.WriteLine("need " + Member(Call(T("BuildUpdate"), "PrepareLocalVoice", game, bundle, "full", "ru", "original"), "Need"));
+        else if (mode == "recover")
+            Call(installer, "Recover", state);
+        else if (mode == "hang")
+        {
+            // Stops after so many changes of the game and waits to be killed by the stand.
+            int wanted = int.Parse(args[4]), changes = 0;
+            Action<int, int> step = (done, total) =>
+            {
+                if (!File.Exists(Path.Combine(game, ".komp/transaction/undo.json")) || ++changes != wanted) return;
+                File.WriteAllText("checkpoint", "");
+                System.Threading.Thread.Sleep(60000);
+            };
+            Call(installer, "InstallChoice", state, "full", "ru", "original", step, null);
+            throw new Exception("not killed");
+        }
         else if (mode == "remove")
         {
             var plan = Call(planner, "Plan", state, "remove", "clean", "ru");
