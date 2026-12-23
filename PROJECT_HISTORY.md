@@ -1,5 +1,15 @@
 # KUMM — Project History (the chronicle)
 
+
+## 23 December 2026 · the finished points of session a5aa1e2c, coordinator, moved at its closing
+
+- [x] ✅ **[Pack 0.4.3](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.3) is public since 17:46** and «Latest», [run](testcases/reports/2026-12-23_komp043_release.md). `main` and tag v0.4.3 stand at 18ec9a5 and 3cafa65, `0.5.0` has taken them, 46f0c07 and 6a570a8. Issue 5 and its milestone are closed.
+- [x] ✅ **His own game:** Full RU 0.4.3 with the far water, recipe 15c7db41fb36, the menu says 0.4.3. A run puts back exactly this pack, `.work/own043/Krinik_Oblivion_Mod_Pack_0_4_3`. Way back to candidate 8: `.work/own043/back_7900`. His settings before the trials: `.work/review043/owner_before`, `.work/water_menu/owner_1425`.
+- [x] ✅ **[Launcher 0.5.4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.4) is public since 18:41,** snow, petals and leaves by the date, [run](testcases/reports/2026-12-23_launcher054_release.md). Public `main` 69f8082, `0.5.0` has taken it, 2b8344a, `0.4.4-fixed-ru` takes it before its release. [OWNER] 18:39 Minsk · «можем готовить 0.5.4 к релизу и релизить, много рекламировать нововведение не нужно, пусть будет сюрпризом»: no public text names the snow, the petals or the leaves.
+- [x] ✅ **LTSharpe has the hang record and two clean dumps,** 18:02, [his issue 125](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/125), [run](testcases/reports/2026-12-23_hang125_clean.md). A dump never leaves this computer without `tools/minidump_clean.py`. Originals in `.work/hang_0835` until the issue is closed.
+- [x] ✅ **0.5.0, both editions in step.** [OWNER] 18:15 Minsk, to the check that demanded an unchanged Fixed · «который пока требует обратного - НЕПРАВИЛЬНО ТРЕБУЕТ!» Repaired in d250c66 of `0.5.0`: `tools/editions.py` takes every shared file of Fixed from Full and refuses a difference without a reason. It refuses the public 0.4.3 and lets candidate 3 of 0.4.4 pass, 15 tests. Open: the digest of the released 0.4.4 joins `BASES` in `tools/pack050/build.py`, `feature/water-rays` takes `0.5.0`.
+- [x] **Not a fault of the far water:** I had written that the title stands still for 16 s with it. 33 starts of 23 December read at 18:47: the log is silent for 6 to 27 s in the first minute with the water and without it, on 0.4.2, 0.4.3 and Fixed. LTSharpe's hang record of the start notes the same moment every time.
+
 ## 23 December 2026 · the day of session 6533ebc5 and the blocks of its helpers, moved at its closing
 
 <!-- main043 -->
