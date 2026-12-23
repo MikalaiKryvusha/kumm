@@ -108,7 +108,7 @@ class: expectation-from-the-wrong-source
 **Trigger:** writing an expected number for a creature, an item or a spell → read it with `komp_soul_records.records(...)` over the whole load order, never from Oblivion.esm
 **Not for:** places and lists of the world, those were counted in Oblivion.esm and few plugins of Full change them
 
-### EXP-0792 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #remote #red
+### EXP-0793 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #remote #red
 class: red-of-the-stand
 mechanized: `.work/compass/run_clock.py` reads the line through the tree of the widget and waits 50 s after `coc`
 **Context:** The first run of the clock above the compass. Ten cases said FAIL, «0 line(s)».
