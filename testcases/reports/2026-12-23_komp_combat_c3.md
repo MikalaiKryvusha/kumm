@@ -30,7 +30,7 @@ Functional run: the installed game, shots of the hero at one man at 100, 250 and
 | Case | Status | Observation |
 |---|---|---|
 | C0 body and head, seen | pass | 3.992 twice in the body, 7.977 and 7.984 in the head, 1 : 2 |
-| C2 body and head, hidden | blocked | the target still saw the hero, detection 62, so the body shot had no sneak bonus. The stand, not the module |
+| C2 body and head, hidden | blocked | the stand, not the module, read again from the log at 06:34. Body: the target had seen the hero six seconds before the shot and only lost him, the game itself gave no sneak bonus, 3.992. «Head»: the target had never seen him, bonus x3, but at 1058 units the arrow went into `spine_04`, so 11.969 without the double of a head is right. Third target: flag 0x10, an earlier target still fought the hero, and in a fight the game lets nobody sneak |
 | C14 twenty heads | pass | 20 arrows, 20 heads, 20 hits, 10 counted by the TES side first, 0 wrong |
 | Control without the module | pass | 31 arrows, none doubled, 10 counted by the TES side first |
 | Arrows on the dead man | observed | 6 arrows that hit him, the picture of one in a head was not taken |
@@ -38,7 +38,7 @@ Functional run: the installed game, shots of the hero at one man at 100, 250 and
 ## 5. Found
 
 - The cause of the late head shots is confirmed: the old core counts about every third arrow first, with and without the module. Build 3 lets such a touch wait and loses none
-- Open: the hidden shots C2 and the hidden spell, the stand has to hide the hero first · C15 and C16, arrows that stay in the head · C4 and C6 to C13
+- Open: the hidden shots C2 and the hidden spell. The stand takes the old target away, ends the fight, hides the hero and places the new target last since 23 December 06:35, `hidden_target` in `cases.py`, not in the game yet · C15 and C16, arrows that stay in the head · C4 and C6 to C13
 
 ## 6. Traces
 

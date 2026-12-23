@@ -49,6 +49,22 @@ WHERE = """
  end
  return ("%.0f %.0f %.0f | "):format(l.X,l.Y,l.Z)..table.concat(who," ")
 """
+# Read in the scripts of Oblivion.esm on 23 December 2026. Valen Dreth begins when the hero is closer than 610 units to
+# CGValenDrethTauntMarker, and the hero starts 619 away: without a step nobody ever speaks. The guards open the door only when he stands
+# in CGTriggerZoneCell by the window (stage 13 to 14). Places in Unreal units, the start is 811 77.
+GRATE, WINDOW, GUARDS_NEAR = "620 90 177", "1158 385 160", 650
+STEP = """
+ local p=controller():K2_GetPawn() local l=p:K2_GetActorLocation() local x,y,yaw=arg:match("(%S+) (%S+) (%S+)")
+ p:K2_TeleportTo({X=tonumber(x),Y=tonumber(y),Z=l.Z+5},p:K2_GetActorRotation()) controller():SetControlRotation({Pitch=0,Yaw=tonumber(yaw),Roll=0})
+ l=p:K2_GetActorLocation() return ("the hero stands at %.0f %.0f %.0f"):format(l.X,l.Y,l.Z)
+"""
+NEAREST = """
+ local p=controller():K2_GetPawn() local l=p:K2_GetActorLocation() local best=99999
+ for _,a in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(a) and a~=p then local b=a:K2_GetActorLocation() best=math.min(best,math.sqrt((b.X-l.X)^2+(b.Y-l.Y)^2+(b.Z-l.Z)^2)) end
+ end
+ return ("%.0f"):format(best)
+"""
 
 
 def containers(folder, into):
@@ -69,12 +85,19 @@ def both(live, label, seconds):
 
 
 def listen(live, seconds, until=None):
-    """Writes every change of speaker, line or answers with the time since the start of the recording. Answers when asked."""
-    begin, last, since = time.time(), None, time.time()
+    """Writes every change of speaker, line or answers with the time since the start of the recording. Answers when asked.
+    Steps back to the window once somebody has come to the door."""
+    begin, last, since, looked, back = time.time(), None, time.time(), 0, False
     with (live.run / "talk.tsv").open("a", encoding="utf-8") as log:
         while time.time() - begin < seconds:
             row = live.ask(TALK)
             now = time.time()
+            if not back and now - looked > 3:
+                looked = now
+                if int(live.ask(NEAREST)) < GUARDS_NEAR:
+                    back = True
+                    live.say("the guards are here", live.ask(STEP, WINDOW))
+                    live.still("guards")
             if row != last:
                 log.write(f"{now - begin:.1f}\t{row}\n")
                 log.flush()
@@ -158,6 +181,7 @@ def play(run):
         # An empty text only reads the question. On 23 December the race question stayed open for eight minutes, no prison came.
         scene.send("message", "Вы уверены, что хотите выбрать")
         prison = both(live, "prison", PRISON)
+        live.say(live.ask(STEP, GRATE))
         live.say(live.ask(WHERE))
         listen(live, PRISON - 10)
         assert all(p.wait(60) == 0 for p in prison), "no recording of the prison"

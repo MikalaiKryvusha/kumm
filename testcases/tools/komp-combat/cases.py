@@ -216,19 +216,36 @@ class Combat(Live):
         rows = re.findall(rf"PAIR {self.state['target'].upper()} flags (\w+) .* game (-?\d+) ours (-?\d+)", text)
         return (rows[-1][0], int(rows[-1][1]), int(rows[-1][2])) if rows else None
 
-    def hide(self, distance, side="behind"):
-        """Night, a dim hero and the posture taken after the teleport, which ends it. Returns only when the target does not see him."""
+    def hidden_target(self, distance, side="behind"):
+        """[NOT-TESTED] A new target that has never noticed the hero. Run c3 of 23 December: a target that had seen him six seconds before
+        gave no sneak bonus although it had lost him, and while an earlier target still fought him the game let nobody sneak (flag 10).
+        So first the old target goes and the fight ends, then night, a dim hero and his posture, the new target comes last."""
+        self.clear()
         self.console("set gamehour to 1")
         self.skill("chameleon", 95)  # with 60 at 400 units the target still saw him, level 8 on 22 December
-        self.step(distance, side)
         self.crouch("on")
-        for _ in range(12):
-            time.sleep(1)
-            now = self.level()
-            if now and now[2] < 0:
-                self.say("hidden", *now)
-                return
-        raise AssertionError(f"the target still sees the hero: {now}")
+        self.place()
+        now = None
+        for _ in range(4):
+            self.step(distance, side)
+            self.crouch("on")  # the teleport ends the posture
+            for _ in range(4):
+                time.sleep(1)
+                now, away = self.level(), int(re.findall(r"distance=(\d+)", self.look())[0])
+                if now and now[2] < 0 and not int(now[0], 16) & 0x10 and abs(away - distance) < 150:
+                    self.say("hidden", *now, "distance", away)
+                    return
+        raise AssertionError(f"the target still sees the hero or stands elsewhere: {now} at {away}")
+
+    def clear(self):
+        """Takes the last target out of the world and ends every fight with the hero."""
+        old = self.state.get("target")
+        if old:
+            self.console(f"prid {old}")
+            self.console("disable")
+            self.keep(target="")
+        self.console("player.scaonactor")
+        time.sleep(1.5)
 
     def step(self, distance=350, side="front"):
         self.ask(STEP, f"{self.state['target']} {distance} {side}")
@@ -392,20 +409,17 @@ class Combat(Live):
         # A new target each time: the first arrow warns the one it hits.
         hidden = {}
         for part, aim in (("body", "body"), ("head", "head9")):
-            self.place()
-            self.hide(700)
+            self.hidden_target(600)  # the farthest distance from which run c3 hit twenty heads
             rows = self.shot(aim)
             hidden[part] = number(rows, "taken")
             print("sneak", number(rows, "sneak"), flush=True)
         ok = all(hidden.values())
         verdict("C2 head to body, hidden", ok and near(max(hidden["head"]) / max(hidden["body"]), 2), hidden)
-        self.place()
-        self.hide(1100)
+        self.hidden_target(1100)
         rows = self.swap()
         verdict("C3 sword drawn in flight", any(x > 1 for x in number(rows, "sneak")), number(rows, "sneak"))
         self.console(f"player.equipitem {BOW}")
-        self.place()
-        self.hide(400)
+        self.hidden_target(400)
         unseen = number([s for s in self.spell() if "EFFECT cast" in s and "FIDG" in s], "left")
         skills = [tuple(map(float, m)) for s in self.last for m in re.findall(r"Destruction (\d+) Sneak (\d+) -> x([\d.]+)", s)]
         factor = min(3, 1 + skills[-1][0] // 25 / 4 + skills[-1][1] // 25 / 4) if skills else 0
