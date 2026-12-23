@@ -26,7 +26,7 @@
 | M5532 | a display case in the same house | the glass is not white, the things inside are seen | pass by eye |
 | M5732 | cabins of the Serpent's Wake and of the Marie Elena at noon | daylight through the panes | pass by eye |
 | M5262 | a street of Leyawiin | the street stands, no grass from under the feet while he runs | pass by eye |
-| M5229 | a Nirnroot at midnight | it glows | small one pass by eye, outdoors not run |
+| M5229 | a Nirnroot at midnight | it glows | pass by eye, the small one in r1, the one outdoors on 5 of 5 stills of r2, `.work/mods045/runs/r2/M5229_*.webp`, looked at by docs045 on 24 December 01:58. The pulse beside the hum was not looked at |
 | M5213 | braziers of Fort Ash | wood burns in them | pass by eye, cost open |
 | M5891 | Wendelbek, 40 s further than 640 units from every trap, then beside one | health stays, then falls | not run |
 | M5886 | the world map with the quests of the save | a marker for every quest, name and a Russian goal under the pointer | partial: one quest |
