@@ -16,7 +16,7 @@ Achieve: a player with about 13 GB free can update to 0.4.3 with the Russian voi
 1. **A large pack file is linked, not copied.** A file of 64 MB and more that replaces no file of the game gets a hard link from the pack folder into the game. Everything else stays a copy. A replaced stock file must stay a copy, Steam may rewrite it in place.
 2. **The space the launcher asks for** counts those files as nothing, but only after a real trial link between the two folders.
 3. **A lost pack folder** is rebuilt from the installed game. Large files of the pack are linked there too, by the same rule.
-4. **The name of the voices.** Full from pack 0.4.3 on: «Русская (GarikGrea)». Fixed Vanilla and every older pack: «Русская (SynthVoiceRu)».
+4. **The name of the voices comes with the pack.** [OWNER] 23 December 2026 10:50 Minsk · «название озвучки можно будет из кода в манифест вынести?» Field `voiceAuthors`, {"fixed": "SynthVoiceRu", "full": "GarikGrea"}, in catalog.json and in the list of the release. The launcher reads the list before a download and the catalogue of an installed pack. Without the field, so for every pack before 0.4.3, it says «SynthVoiceRu». Older launchers skip the field. The next voices need no new launcher.
 
 ## Six answers (house rule 41)
 
