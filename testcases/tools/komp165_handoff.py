@@ -26,8 +26,9 @@ if '--baseline' in sys.argv:
     sp.run([b['find_csc'](),'-nologo','-target:winexe','-langversion:latest','-optimize+','-out:'+str(app),
             *['-r:'+str(b['FRAMEWORK_DIR']/n) for n in b['REFERENCES']],
             *['-resource:'+str(f)+',res.'+f.name for f in b['RES_DIR'].glob('*') if f.is_file()],*inputs],check=True)
-published=K/'.work/launcher_release050/published/KrinikOblivionLauncher_0.5.0.exe'
-published_sha='e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'
+player=os.environ.get('KOMP_PLAYER_LAUNCHER')  # another published EXE that a player may have now, its digest is read from the file
+published=Path(player) if player else K/'.work/launcher_release050/published/KrinikOblivionLauncher_0.5.0.exe'
+published_sha=sha(published) if player else 'e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'
 payload=app.read_bytes()
 digest=hashlib.sha256(payload).hexdigest()
 requests=[]

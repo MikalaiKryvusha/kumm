@@ -33,6 +33,9 @@ For a player this is the end of the game with a message about video memory, the 
 
 ### Open
 
+- [x] Reported to LTSharpe, [issue 125](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/125), 23 December 12:21. Watch it for his questions: he may ask for the hang record, look through it for personal paths before it goes out.
+- [x] Series: 10 of 10 loads went well, [report](../testcases/reports/2026-12-23_komp202_loads.md). The main agent does not hold 0.4.3 for this bug, told to Nikolai at 12:02.
+
 - [ ] Why did the driver fall: its own fault, or no memory left?
   - **For the driver:** 621.40 is on the list of a blog of 9 December 2026 about UE5 games that fail while shaders are prepared, with the very text `CreatePipelineState Failed (HR:0x8007000E)`, [DTG Reviews](https://www.dtgre.com/2026/12/nvidia-621-ue5-shader-compilation-crash-rollback-fix.html). It names 621.01 to 621.47 and says that going back to 617.42 helped some. The blog links no reports, NVIDIA has not confirmed anything. Many players name the same code in the [NVIDIA thread of 621.14](https://www.nvidia.com/en-us/geforce/forums/game-ready-drivers/13/592433/geforce-grd-62114-feedback-thread-released-11426/), seen in search results only.
   - **For memory:** Windows had 1.55 GB of commit left at that moment. The page file could still grow by 26.8 GB, it lies on drive D and is limited by the free space there. Against it: in good runs the lowest value was even less, 0.28 GB (08:54), 0.28 and 0.37 GB (10:49), 0.31 GB (11:01), and the memory of the game stood still at 13.2 GB while the shaders were compiled.

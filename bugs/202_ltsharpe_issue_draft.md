@@ -1,7 +1,7 @@
 # Draft of an issue for LTSharpe · a failed shader ends in an unseen message box and a load that never ends
 
 > **Created:** 2026-12-23 11:30 +03:00 Minsk · **Parent:** [bug 202](202_komp_load_hang.md)
-> **Status:** ❓ draft, NOT sent. It goes out only on Nikolai's word. The series of loads is in it.
+> **Status:** ✅ sent 2026-12-23 12:23 +03:00, [issue 125](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/125), [OWNER] 12:19 Minsk · «Отправляем сообщение LTSharpe , может он сможет что-то с этим сделать». The last sentence was sent as «I can attach the hang record if it helps you.»
 > [OWNER] 23 December 2026 11:09 Minsk, passed on by the main agent · «мод может быть и не виноват, но LTSharpe тот - что может быть заинтересован в починке таких косяков игры»
 
 **Repository:** LTSharpe/OblivionRemasteredPerformanceFix · **Label by his forms:** a bug of the stock game

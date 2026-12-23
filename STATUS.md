@@ -4,10 +4,10 @@
 
 [OWNER] 23 December 2026 11:47 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion» · 11:48 «движемся к релизу лаунчера 0.5.2» · 11:49 «так же движемся к релизу сборки 0.4.3» · «Руководство пользователя 0.4.3 уже можно готовить и зашивать его в лаунчер 0.5.2» · 11:50 «Главная фича - русская озвучка. что успеем еще сделать - тоже войдет в 0.4.3».
 
-- [ ] 🎯 **1. Launcher 0.5.2 with the guide of 0.4.3 inside,** [plan](plans/launcher052_disk_space.md#the-guide-of-043-inside-the-launcher). Build 218794081deb is not the final one any more. The notes were shown to him in the chat at 11:48. Publication only on his word.
-- [ ] **2. Pack 0.4.3 right after it.** The voices are the main feature, whatever else is finished and proven by then goes in too.
+- [x] ✅ **1. Launcher 0.5.2 is released,** 23 December 12:21, [launcher-v0.5.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.2), the guide of 0.4.3 inside, public `main` f921db4, [plan](plans/launcher052_disk_space.md), [runs](testcases/reports/2026-12-23_launcher052.md). It lies in his game, his shortcut names 0.5.2.
+- [ ] 🎯 **2. Pack 0.4.3 now.** The voices are the main feature, whatever else is finished and proven by then goes in too. Done today: P2, V6, bug 202 does not hold it. Open: P3 (too little space), V8 (the sound of the intro film, `.work/komp043/film.py` found neither the Russian nor the English sound in the recording), the README with the descriptions of `mods.json`, the table of our mods in the notes, his approval. Reported to LTSharpe, [issue 125](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/125).
 - The seat on the board is `release043`. The row `coordinator` belongs to the closed chat 5e55c007, only that session can free it. Both helpers know the new main agent.
-- After the ten loads of bug 202 the pack with the voices STAYS installed for the open case V6, then the main agent puts 0.4.2 back from `.work/komp043/back274` and gives the turn to combat.
+- The game holds the published 0.4.2 again since 12:20. The turn in the game: water since 12:23, then the altar of the soul gems, then combat, whose seat is free.
 
 The next section is the state this began with. It holds where nothing here replaces it.
 

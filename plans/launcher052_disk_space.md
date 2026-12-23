@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 10:29 +03:00
 > **Parent:** [Epic 175, pack 0.4.3](../../OblivionRemastered/plans/175_EPIC_komp043.md) · [interview 060, Q2](../interviews/interview_060_komp_water_and_043.md) · [launcher backlog](launcher050_backlog.md)
-> **Status:** Finished on 23 December 2026, 11:36, all cases pass on the final build, publication waits for his word. Branch `release/launcher-0.5.2` of the public repository, folder `.work/launcher052`, grown from public `main` 1380c09.
+> **Status:** ✅ Published on 23 December 2026, 12:21, [launcher-v0.5.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.2), [OWNER] 12:19 Minsk · «и выпускаем релиз лаунчера 0.5.2». Branch `release/launcher-0.5.2` of the public repository, folder `.work/launcher052`, grown from public `main` 1380c09.
 > **Outbound:** [release checklist](../researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) · [Defender procedure](../researches/oblivion/KOMP_RELEASE_VERIFICATION.md)
 
 [OWNER] 23 December 2026 10:24 Minsk · «А что нужно в лаунчере доработать? Давай сделаем доработку.»
@@ -66,7 +66,7 @@ Achieve: a player with about 13 GB free can update to 0.4.3 with the Russian voi
 
 [OWNER] 11:55 · «может где-то в руководсвте фразы некрасиво сформулированы? может где-то можно рксивее художественнее написать?» · «может можно чем-то похвастаться на титульнике?» · 11:56 «написать что полный липсикн русской озвучки» · 11:58 «то, что мы наделали тонких настроек графики - очень достойная вещь». Done: 64 texts in both languages, a strip of five numbers on the cover (124 mods, 43,271 lines, 11 graphics controls, 100+ places, 5 guilds and orders), full lip sync and the graphics controls among the points of the cover. The page «Состав сборки» left the cover, the number 124 says it. Lip sync counted from the files: 107,792 of 108,343 faces.
 
-- [x] Guide 0.4.3, both languages, 35 pages, the changed pages looked at as pictures. **His word on it is open,** shown to him 2026-12-23 12:00 +03:00
+- [x] Guide 0.4.3, both languages, 35 pages, the changed pages looked at as pictures. Accepted with the release, 12:19, shown to him 2026-12-23 12:00 +03:00
 - [x] G1 to G5 with the button of the real EXE, `python -B -X utf8 testcases/tools/komp052_guide.py <exe> <pdf> --control <0.5.1>`, 23 December 12:00, launcher 0.5.1 fails G1 as it should
   - G1 pack 0.4.3 installed: the embedded PDF, equal by hash · G2 pack 0.4.2: the page of its own PDF · G3 no pack, the feed offers 0.4.2: that page
   - G4 no game and no network: the window names 0.4.3 before that pack is out. Nobody can install anything in this state, left as it is
@@ -78,5 +78,6 @@ Achieve: a player with about 13 GB free can update to 0.4.3 with the Russian voi
 ## Release
 
 - [x] Independent review of the whole batch, house rule 31, 23 December 10:47 to 11:16. No loss of player data. Taken over: renames instead of File.Replace (four refusals 0.5.1 did not have), read-only marks set after the installation, the file of MagicLoader, the sentences of the notes that did not hold for every player. Kept as it is: linking changes the change time of a pack file, so its hash is read once more at the next check, and an installed large file keeps the permissions of the pack file.
-- [ ] Notes in Russian and English, README, Defender report, two equal builds, by the release checklist.
-- [ ] Publication on Nikolai's word. Then 0.4.3 with the voices.
+- [x] Notes in Russian and English, README, Defender report, two equal builds, by the release checklist.
+- [x] Published 12:21, latest stays v0.4.2, public `main` f921db4. The downloaded EXE has the checked digest, every link of the page answers, the cover and both language buttons are in place, [run 19 to 22](../testcases/reports/2026-12-23_launcher052.md).
+- [ ] Then 0.4.3 with the voices, [epic 175](../../OblivionRemastered/plans/175_EPIC_komp043.md).
