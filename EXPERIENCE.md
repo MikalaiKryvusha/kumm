@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0763 · 2026-12-23 · ❌→✅ · #oblivion #remote #ue4ss #stand #ffmpeg #dialogue
+class: stand-blames-the-product
+mechanized: `testcases/tools/komp-voices/skip274.py` (own recorder) · none-yet for the remote itself
+**Context:** cutting spoken lines with E, bug 274. In the middle of the third person the remote did not answer any more, in a case that looks for a crash. [Report](testcases/reports/2026-12-23_komp043_skip274.md).
+**Tried / did:** process list, crash folder and UE4SS.log before any verdict: the game lived, no new record, the log said «Ref was not function», UE4SS issue 1180.
+**Result:** ✅ the stand had done it, on the 126th request of that game. The remote takes requests in a background thread (`LoopAsync`) and hands them to the game thread, the pattern of that issue. ❌ My first explanation, the aim that runs frame by frame at the same moment, was written down before the log was read: ten seconds and three good requests lay between them. The blocked game closes by `CloseMainWindow` of its own process, exit 0, and the guard returns the saves. ❌ ffmpeg ended by `terminate()` left films of 36 bytes, although the file is written in fragments. Ended by the key q on its input it is whole.
+**Lesson:** a lost answer is not a dead game, read the process and the log first. It can hit any run by chance, so a long series is cut into steps that can go on in a new game. A recording that shall stop early gets its stdin.
+**Repro:** none, a race. The log: `.work/skip274/runs/s1/logs/UE4SS.log`, 11:05:02.
+**Trigger:** NO_REPLY or CHANNEL_BLOCKED, a film that nobody can open.
+
 ### EXP-0762 · 2026-12-23 · ✅ · #oblivion #launcher #tests #mutation #design #release
 class: data-in-code
 mechanized: `testcases/tools/komp052_shared.py`, `komp052_voice_name.py`, `komp052_old_reader.ps1`, `komp_launcher_tree.py`

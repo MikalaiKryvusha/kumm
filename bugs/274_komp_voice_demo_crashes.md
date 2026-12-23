@@ -1,6 +1,6 @@
 # Bug 274 — the game crashed three times in the live demo of the Russian voices
 
-**Status:** 🟡 the lips are repaired and accepted, [report](../testcases/reports/2026-12-22_komp_lips274.md) · the crash of the editor probably, the crash after M'aiq likely from our remote, both open
+**Status:** 🟡 the lips are repaired and accepted, [report](../testcases/reports/2026-12-22_komp_lips274.md) · the crash after M'aiq and Sir Thedret comes from our remote, a player who skips with E does not cause it, [run](../testcases/reports/2026-12-23_komp043_skip274.md) · the crash of the editor probably from the remote too, open
 **Severity:** S1, Nikolai saw all three live. Nothing of it is in a published pack.
 **Version/build:** Full RU 0.4.2 with the repaired Bashed Patch (catalogue 2997bf217660), Steam 1.512.105.0 · **When/context:** 22 December 2026, 23:27 to 23:33, seat `voices`
 **Goal:** Avoid. No file or command of a test brings the game down before the owner.
@@ -27,6 +27,8 @@
 | 23 December 04:42, Sir Thedret | the hero's own action | yes | **yes** | yes |
 
 So the new voices are not needed for it, and the distance is not the condition either. The line that is cut off by the close is the suspect, seen once. **Esc of a player, 23 December 05:27, 0.4.2, run `esc_0525`:** pressed 5 s into the line of Claudius Arcadia and of Jastira Nan. The game lived both times. With Jastira the line stopped and the talk stayed open. So the first Esc does not close the menu over a running line, our remote did. **Seen again on 23 December 08:32 with the new voices, by film:** while Claudius Arcadia speaks, Esc does nothing at all, the game offers only «E Пропустить», he goes on to the end. A player can cut a line only by skipping it with E. That case has not run: the next start hung while loading, [bug 202](202_komp_load_hang.md). `queue043.py leave <run> <who>` skips with E three times now and leaves with Esc at the answers. Not settled: leaving the talk by Esc did not work on this stand, where the AI of people is off, and nobody tried it with a person of the world or with the new voices. Until then `talk.py` waits for three silent seconds before it closes.
+
+**A player cuts lines with E, 23 December 2026, 11:02 to 11:31, pack with the voices: no crash.** 55 lines of eleven people, in 35 of them the talk ended together with the line, one to six presses, the Emperor in the prison twice, Sir Thedret of 04:42 too. [Run](../testcases/reports/2026-12-23_komp043_skip274.md), tool `skip274.py`. Why, read in the executable: skip stops the voice first (`Stop_Dialogue`) and takes the next line while the menu is whole. Our `RegisterSendClickedCloseIcon` fades the menu out over the running voice, [notebook](../../OblivionRemastered/researches/132_instances.md#22-december--messages-from-the-old-core-to-unreal-may-arrive-without-their-actor). The window offers no «leave» while somebody speaks. Nothing to repair in the pack. Not covered: a gamepad, an attack in the middle of a talk.
 
 ## What went wrong in the work
 

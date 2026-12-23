@@ -49,6 +49,21 @@
 
 **One queue for V, run on 23 December 04:23 to 05:11.** `python -B -X utf8 testcases/tools/komp-voices/queue043.py go`, lock kumm-voices, starts from the published 0.4.2 (7c3aec8f4fc7). Its steps can be named one by one: `before` · `install` · `talks` · `prison` · `control`. It writes heard.txt (which sound file a recording holds) and ends.txt (was the line heard to its last word) into `.work/komp043/v*`. The end check was tried on the recordings of T9: the guard 10.60 s and M'aiq 6.86 s, both whole. V9 in the queue is a fight and the whole playing time, a shop and a book are still by hand.
 
+## A line cut short by the player, bug 274
+
+**Basis.** [Bug 274](../bugs/274_komp_voice_demo_crashes.md): on 23 December 04:42 the game ended when our script closed a talk in the middle of a line. A player has one way to cut a line, E, «Пропустить». Question: does the game live after it? Tool `testcases/tools/komp-voices/skip274.py`, the real key E, the pack with the voices.
+
+**Dimensions.** What follows the line: the answers, or the end of the talk (flag Goodbye of the line, the menu closes while the voice is being stopped) · moment of the press: 0.2 s, 2.5 s after the start · number of presses: one, two within 0.08 s, six within half a second, one every half second · who begins the talk: the hero, or the person (the Emperor) · add-ons: Knights, Shivering Isles. Not covered: a gamepad, a person who dies or is attacked during the talk.
+
+| # | Kind | Case | Expected | Status |
+|---|---|---|---|---|
+| S1 | smoke | A greeting that ends the talk, Claudius Arcadia, one press early and one in the middle | The voice stops, the menu closes, the game lives | pass 23 December 11:02, [run](reports/2026-12-23_komp043_skip274.md) |
+| S2 | boundary | The same with two and six quick presses, the last ones meet a menu that is closing | The game lives. The talk may begin again, E is also the key to talk | pass 11:03, the talk begins again, [run](reports/2026-12-23_komp043_skip274.md) |
+| S3 | | Ocato, Gregory Arne, Ortis, the arena recruit, Casta Flavus, the same | as S1 and S2 | pass 11:04 and 11:29 to 11:31, 25 lines, [run](reports/2026-12-23_komp043_skip274.md) |
+| S4 | | A greeting that leads to the answers: Adamus Phillida, Jastira Nanus, Sir Thedret of the crash, a beggar. Then Esc at the answers | The answers appear at once, Esc leaves the talk, the game lives | pass 11:23 to 11:29, [run](reports/2026-12-23_komp043_skip274.md) |
+| S5 | smoke | The prison at the start of a new game, every line of the guards and the Emperor is skipped, the answers are taken with E | The scene goes on to the secret door, the game lives | pass twice, 11:12 and 11:20, [run](reports/2026-12-23_komp043_skip274.md) |
+| S6 | control | The place of the crash can be reached at all: the record of 23 December 04:42 with our script | The same three addresses | seen on 22 and 23 December, not repeated on purpose, [house rule 46c](../HOUSE_RULES.md) |
+
 ## The way to the player
 
 **Queue for P, prepared on 23 December 04:18, not run yet.** From KUMM, after V:
