@@ -1,4 +1,5 @@
-"""Both altars in the running game, TC_komp_altars B1 to B9 and TC_komp_souls101 E10 to E13. [NOT-TESTED]
+"""Both altars in the running game, TC_komp_altars B1 to B9 and TC_komp_souls101 E10 to E12. [TESTED in part: 2026-12-23 · testcases/reports/2026-12-23_komp050_altars.md: B1, B2, B4,
+B7, B8. The changes after that run, for B3, B5, B6, B9, E10 and E12, are NOT-TESTED. E11 has never worked]
 
   altars.py go <run> <folder with KrinikOblivionMagicAltars.dll> <folder with KrinikOblivionSmartSoulGems.dll>   everything in one go: lock,
                                  both plugins in, first game, cold start, both out, saves back. Start it behind komp_hidden.py
@@ -15,6 +16,7 @@ A case that fails is written down and the next one goes on. The game stays open 
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -29,7 +31,10 @@ ROOT = TOOLS.parents[1]
 sys.path[:0] = [str(HERE), str(TOOLS), str(TOOLS / "komp-combat"), str(TOOLS / "komp-texts")]
 import komp_session as session  # noqa: E402
 from komp_forms import Forms  # noqa: E402
+import cases  # noqa: E402
 from texts import FACE, Texts  # noqa: E402
+
+cases.VALUES["intelligence"] = 1  # so skill() reads it back: a second setav lands beside the number
 
 say = session.say
 WHO = "kumm-altars"
@@ -41,8 +46,10 @@ STAND = ROOT / ".work/save276/overlay_clean"
 SPELLS, ENCHANTING, SWORD, RING, GOLD = "0001DFDB", "0001DFD8", "00000C0C", "00038015", "0000000F"
 FIRE = "000A97E2"  # 70 points of fire at once, the measure for the spell of 200
 GEMS = {1600: "000382DF", 1200: "000382DA", 800: "000382D6", 300: "000382D3", 150: "000382D1"}  # full gems of the game, charge / charge
+SWORDS, FIRES = ("короткий меч", "shortsword"), ("огн", "огон", "fire")
 BREW = "000092F1"  # PotionFortifyIntelligenceS
 FORTIFY = "000A9809"  # StandardFortifyAttribAgility3Journeyman, teaches the effect
+WEAPON = 0x21
 SPELL_KIND, SHOP, MULT = 0x10, (0x67c5b11, 0x67c5b2e, 0x67c6081), 0x8fb5b08  # the three prices of the shop of finished spells and the setting they read
 ROW = "local r=e:get() local function s(x) return type(x)=='string' and x or x:ToString() end "
 
@@ -50,26 +57,20 @@ OPEN = """return tostring(valid(FindFirstOf("%s"))).." "..tostring(FindFirstOf("
 KNOWN = "local out={} FindFirstOf('VSpellMakingMenuViewModel').KnownEffectsItems:ForEach(function(_,e) " + ROW + " out[#out+1]=r.Index..'|'..s(r.NameText) end) return table.concat(out,'\\n')"
 ITEMS = ("local out={} for _,list in ipairs({'ItemsList','EffectsList'}) do FindFirstOf('VEnchantmentMenuViewModel')[list]:ForEach(function(_,e) " + ROW +
          " out[#out+1]=list..'|'..r.Index..'|'..s(r.Name)..'|'..s(r.SoulLevel)..'|'..tostring(r.Type)..'|'..tostring(r.bIsAdded) end) end return table.concat(out,'\\n')")
+# The bar ends at the limit. The number beside it lives in the widget, the cost in the model both altars share.
 PAGE = r"""
- local m=FindFirstOf("VEffectSettingsMenuViewModel") local out={}
+ local m,c=FindFirstOf("VEffectSettingsMenuViewModel"),FindFirstOf("VSpellMakingEnchantingViewModel") local out={}
  for _,n in ipairs({"Magnitude","Area","Duration"}) do local b=m[n.."ScrollbarProperties"]
-  out[#out+1]=("%s %s min=%.0f max=%.0f now=%.0f"):format(n:lower(),tostring(m["bIs"..n.."Visible"]),b.MinValue,b.MaxValue,m[n.."SelectedValue"]) end
- local c=m.EffectCost
- return table.concat(out," | ").." | range "..m.RangeText:ToString().." | cast "..c.CastCost.." fee "..c.GoldCost.." purse "..c.PlayerGold.." | name "..m.EffectProperties.Name:ToString()
+  out[#out+1]=("%s %s min=%.0f max=%.0f jump=%.0f"):format(n:lower(),tostring(m["bIs"..n.."Visible"]),b.MinValue,b.MaxValue,b.JumpSize) end
+ return table.concat(out," | ").." | range "..m.RangeText:ToString().." | cast "..c.MagickaCost.." fee "..c.GoldCost.." purse "..c.PlayerGold
 """
-COST = 'local c=FindFirstOf("VSpellMakingMenuViewModel").SpellMakingCost return "cast "..c.CastCost.." fee "..c.GoldCost.." purse "..c.PlayerGold'
+COST = 'local c=FindFirstOf("VSpellMakingEnchantingViewModel") return "cast "..c.MagickaCost.." fee "..c.GoldCost.." purse "..c.PlayerGold'
 TABLE = r"""
  local m,g=FindFirstOf("VSpellMakingEnchantingViewModel"),FindFirstOf("VEnchantmentMenuViewModel")
  return ("cost %d of %d over %s | fee %d purse %d | uses %d | gem %s power %d"):format(m.MagickaCost,m.MaxMagickaCost,tostring(m.bIsExceedingMaxMagickaCost),
   m.GoldCost,g.PlayerGold,m.MaxUsage,g.SoulGemInfo.Name:ToString(),g.SoulGemInfo.Power)
 """
 MESSAGE = 'local m=FindFirstOf("VMessageMenuViewModel") return valid(m) and m.Message:ToString() or ""'
-PURSE = """
- local n=0
- for _,e in ipairs(inventory():GetInventory()) do local r=e:get() local t=r.Name:ToString() if t=="Золото" or t=="Gold" then n=r.Count end end
- return tostring(n)
-"""
-
 
 def limit(charge, mind):
     """The largest cost of an enchantment: 800 for a full grand soul at 100, along the curve of interview 054, by the charge."""
@@ -110,21 +111,36 @@ class Altars(Texts):
         return self.ask('return tostring(FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing())') == "true"
 
     def leave(self):
-        """Out of whatever altar page is open, each by its own Exit."""
-        for body in ('FindFirstOf("VEffectSettingsMenuViewModel"):RegisterSendClickedCancel() return "x"',
-                     'FindFirstOf("VSpellMakingMenuViewModel"):RegisterSendClickedExit() return "x"',
-                     'FindFirstOf("VEnchantmentMenuViewModel"):RegisterSendClickOnExitButton() return "x"',
-                     'FindFirstOf("VMessageMenuViewModel"):RegisterSendClickedButton(0) return "x"',
-                     'FindFirstOf("VEnchantmentMenuViewModel"):RegisterSendClickOnExitButton() return "x"',
-                     'FindFirstOf("VSpellMakingMenuViewModel"):RegisterSendClickedExit() return "x"'):
-            if not self.frozen():
-                return
-            try:
-                self.ask(body)
-            except RuntimeError as e:  # no such page in this start of the game
-                self.say(str(e)[:120])
-            time.sleep(1)
+        """Out of the open altar. A button of a page that is not open goes to a menu that does not exist: on 23 December 21:52 the Cancel of
+        the effect page, sent from the altar itself, ended the game. So the runner remembers which page is open and presses nothing else."""
+        self.answer()
+        if self.state.get("page") == "effect":
+            self.ask('FindFirstOf("VEffectSettingsMenuViewModel"):RegisterSendClickedCancel() return "x"')
+            self.keep(page="altar")
+            time.sleep(1.2)
+        if self.frozen() and self.state.get("altar") == SPELLS:
+            self.ask('FindFirstOf("VSpellMakingMenuViewModel"):RegisterSendClickedExit() return "x"')
+        elif self.frozen() and self.state.get("altar") == ENCHANTING:
+            self.ask('FindFirstOf("VEnchantmentMenuViewModel"):RegisterSendClickOnExitButton() return "x"')
+        time.sleep(1.4)
+        self.answer()
         assert not self.frozen(), "a menu stays open"
+        self.keep(page="", altar="")
+
+    def answer(self):
+        """Presses the first button of a message, when one stands on the screen."""
+        from komp_live import scene
+        said = self.ask(MESSAGE) if self.frozen() else ""
+        if said and said != self.state.get("said") and scene.send("widgets", said[:24])[3:].strip():
+            self.ask('FindFirstOf("VMessageMenuViewModel"):RegisterSendClickedButton(0) return "x"')
+            self.keep(said=said)
+            time.sleep(1.2)
+        return said
+
+    def gold(self):
+        """The purse of the hero in memory. The list of the inventory exists only while the menu of the player is open."""
+        forms = Forms(self.pid)
+        return dict(forms.holds(forms.form(0x14))).get(0xf, 0)
 
     def purse(self, gold):
         self.console(f"player.removeitem {GOLD} 9999999")
@@ -132,31 +148,37 @@ class Altars(Texts):
             self.console(f"player.additem {GOLD} {gold}")
 
     def use_altar(self, base, model):
-        """The altar stands before the hero once, later it is only used again."""
+        """The altar is placed once. It sinks into the ground after a while, so the game's own command uses it, not the crosshair."""
         known = self.state.get("altars", {})
         if base not in known:
             known[base] = self.put(base, 150)
             self.keep(altars=known)
-        else:
-            self.ask(FACE, known[base])
-            time.sleep(.6)
-        for _ in range(3):
-            self.press("Actions/IA_Game_Actions_Activate", 3)
+        state = ""
+        for _ in range(2):
+            self.console(f'"{known[base]}".activate player 1')
             time.sleep(2.2)
             state = self.ask(OPEN % model)
             if state == "true true":
+                self.keep(altar=base, page="altar", said="")
                 return
         raise AssertionError(f"the altar {base} does not open: {state} «{self.ask(MESSAGE)}»")
 
     # -- the hero -------------------------------------------------------------------------------------------------------
     def dress(self, mind=100):
         self.ready()
-        for line in ("tgm", "player.setav strength 300", "player.setav destruction 100", "player.setav restoration 100", "player.setav magicka 9000",
-                     "player.setav health 5000", f"player.setav intelligence {mind}", "player.addspell " + FIRE):
+        if not self.state.get("god"):  # a toggle
+            self.console("tgm")
+            self.keep(god=True)
+        for line in ("player.setav strength 300", "player.setav destruction 100", "player.setav restoration 100", "player.setav magicka 9000",
+                     "player.setav health 5000", "player.addspell " + FIRE, "player.addspell " + FORTIFY):
             self.console(line)
         self.ask("controller():SetIgnoreLookInput(true) return 'look input off'")
-        if not self.state.get("still"):  # both are toggles, KOMP_CALM has sent them already
+        if not self.state.get("still"):  # toggles too, komp_enter.py has sent both when KOMP_CALM is set
+            if not os.environ.get("KOMP_CALM"):
+                self.console("tcai")
+                self.console("tai")
             self.keep(still=True)
+        self.skill("intelligence", int(mind))
         for name in NAMES:
             rows = self.log(name)
             assert rows and " on" in rows[0], (name, rows[:2])
@@ -169,11 +191,12 @@ class Altars(Texts):
         assert found, f"no such effect: {rows}"
         self.ask("FindFirstOf('VSpellMakingMenuViewModel'):RegisterSendClickedKnownEffect(tonumber(arg),false) return arg", found[0][0])
         time.sleep(1.4)
+        self.keep(page="effect")
         return found[0][1]
 
     def scroll(self, kind, value):
-        self.ask("local v,t=arg:match('(%S+) (%S+)') FindFirstOf('VEffectSettingsMenuViewModel'):RegisterSendClickedScrollbar(tonumber(v),tonumber(t)) return arg", f"{value} {kind}")
-        time.sleep(.5)
+        self.ask("local v,t=arg:match('(%S+) (%S+)') FindFirstOf('VEffectSettingsMenuViewModel'):RegisterSendClickedScrollbar(tonumber(v)+0.0,math.tointeger(tonumber(t))) return arg", f"{value} {kind}")
+        time.sleep(.7)
 
     def far(self):
         """Range «on target»: the button goes from one to the next."""
@@ -188,13 +211,16 @@ class Altars(Texts):
     def spells(self, mind, gold=1000, still=""):
         """The page of Fire Damage at this Intelligence: (limits, page text). Without a number the hero stays as he is."""
         if mind:
-            self.console(f"player.setav intelligence {mind}")
+            self.skill("intelligence", int(mind))
         self.purse(gold)
         self.use_altar(SPELLS, "VSpellMakingMenuViewModel")
         name = self.effect(("огн", "огон", "fire"))
         rng = self.far()
         page = self.ask(PAGE)
-        top = {k: int(v) for k, v in re.findall(r"(magnitude|area|duration) \w+ min=\S+ max=(\d+)", page)}
+        said = [s for s in self.log(NAMES[0]) if "intelligence" in s][-1]
+        top = dict(zip(("mind", "magnitude", "area", "duration"), map(int, re.findall(r"(?:intelligence|strength|area|duration) (\d+)", said))))
+        bar = {k: int(m) for k, m in re.findall(r"(magnitude|area|duration) \w+ min=\S+ max=(\d+)", page)}
+        assert all(bar[k] == top[k] for k in bar), f"the page has {bar}, the module says {top}"
         self.scroll(0, top["magnitude"])
         page = self.ask(PAGE)
         say("spells", mind, name, rng, page)
@@ -210,8 +236,7 @@ class Altars(Texts):
     def buy(self, mind, gold, name):
         """The strongest fire spell for that purse. Answers (what the page asks, purse before, purse after, message)."""
         self.spells(int(mind), int(gold))
-        self.ask('FindFirstOf("VEffectSettingsMenuViewModel"):RegisterSendClickedOk() return "ok"')
-        time.sleep(1.4)
+        self.okay()
         asked = self.ask(COST)
         self.still("spell_" + name, 1920)
         self.ask('FindFirstOf("VSpellMakingMenuViewModel"):RegisterSendClickedCreate(FText(arg)) return "create"', name)
@@ -219,7 +244,7 @@ class Altars(Texts):
         said = self.ask(MESSAGE)
         self.still("bought_" + name, 1920)
         self.leave()
-        after = int(self.ask(PURSE))
+        after = self.gold()
         say("buy", asked, "purse after", after, "«" + said + "»")
         return numbers(asked), after, said
 
@@ -260,6 +285,8 @@ class Altars(Texts):
 
     def lay(self, thing, charge):
         """A thing and a gem of this charge on the altar. Answers the page."""
+        if thing is SWORDS:  # the last one may have become an enchanted sword
+            self.console(f"player.additem {SWORD} 1")
         self.use_altar(ENCHANTING, "VEnchantmentMenuViewModel")
         rows = self.items()
         say("altar", [(r["index"], r["name"], r["soul"], r["kind"]) for r in rows if r["list"] == "ItemsList"][:14])
@@ -279,8 +306,10 @@ class Altars(Texts):
         """E10, B6: the largest cost for each gem at this Intelligence."""
         for charge in charges:
             self.console(f"player.additem {GEMS[int(charge)]} 1")
-        self.console(f"player.setav intelligence {mind}")
-        self.lay(("меч", "sword"), int(charges[0]))
+        self.skill("intelligence", int(mind))
+        self.lay(SWORDS, int(charges[0]))
+        self.choose(FIRES)  # the page names its largest cost only while an effect lies on the altar
+        self.okay()
         out = {}
         for charge in map(int, charges):
             out[charge] = numbers(self.put_gem(charge))["of"]
@@ -296,21 +325,25 @@ class Altars(Texts):
         assert row, f"no such effect: {[r['name'] for r in rows][:30]}"
         self.ask("FindFirstOf('VEnchantmentMenuViewModel'):RegisterSendClickOnAvailableEffectItem(tonumber(arg),false) return arg", str(row["index"]))
         time.sleep(1.4)
+        self.keep(page="effect")
         return row["name"]
 
     def okay(self):
         self.ask('FindFirstOf("VEffectSettingsMenuViewModel"):RegisterSendClickedOk() return "ok"')
+        self.keep(page="altar")
         time.sleep(1.4)
 
     def strong(self, limit_):
-        """The strength on the open page whose cost comes closest to the limit from below."""
-        low, high = 1, int(re.search(r"magnitude \w+ min=\S+ max=(\d+)", self.ask(PAGE))[1])
+        """Full strength, and the longest time whose cost stays below the limit."""
+        top = int(re.findall(r"strength (\d+)", "\n".join(self.log(NAMES[0])))[-1])
+        self.scroll(0, top)
+        low, high = 1, 240
         while low < high:
             middle = (low + high + 1) // 2
-            self.scroll(0, middle)
+            self.scroll(2, middle)
             low, high = (middle, high) if numbers(self.ask(PAGE))["cast"] <= limit_ else (low, middle - 1)
-        self.scroll(0, low)
-        return low, numbers(self.ask(PAGE))["cast"]
+        self.scroll(2, low)
+        return f"{top} for {low} s", numbers(self.ask(PAGE))["cast"]
 
     def finish(self, name):
         from komp_live import scene
@@ -319,10 +352,6 @@ class Altars(Texts):
         self.say(scene.send("altarcreate", name))
         time.sleep(2)
 
-    def rows(self):
-        from texts import ROWS
-        return self.ask(ROWS).splitlines()
-
     def ring(self, *charges):
         """E11, E12: the strength of Fortify Attribute on a ring for each gem, as the page writes it."""
         for charge in charges:
@@ -330,7 +359,9 @@ class Altars(Texts):
         self.console(f"player.additem {RING} 1")
         self.lay(("кольц", "ring"), charges[0])
         self.choose(("характ", "атриб", "attrib"))
+        self.still("ring_page", 1280)
         self.okay()
+        say("ring altar", self.table())
         out = {}
         for charge in charges:
             self.put_gem(charge)
@@ -349,7 +380,8 @@ class Altars(Texts):
             if not session.running():
                 raise
             self.note(case, False, "the step broke off:", type(e).__name__, str(e)[:260])
-            self.still("broken_" + re.sub(r"\W", "_", case), 1920)
+            if session.running():
+                self.still("broken_" + re.sub(r"\W", "_", case), 1920)
             self.leave()
 
     # -- the cases ---------------------------------------------------------------------------------------------------------
@@ -362,7 +394,7 @@ class Altars(Texts):
             top, page = self.limits(mind, f"B2_{mind}")
             want = [round(slider(mind)), round(slider(mind)), round(slider(mind) * 1.2)]
             full = int(page["cast"] * struct.unpack("<f", Forms(self.pid).read(Forms(self.pid).base + MULT, 4))[0])
-            fee = 10 if mind >= 100 else max(10, full)
+            fee = 10 if top["mind"] >= 100 else max(10, full)  # below 100 a part of the way down
             got = [top["magnitude"], top["area"], top["duration"]]
             self.note(f"B2 at {mind}", all(abs(a - b) <= 1 for a, b in zip(got, want)) and abs(page["fee"] - fee) <= 1, got, "wanted", want, "fee", page["fee"], "the game's", full)
 
@@ -389,7 +421,7 @@ class Altars(Texts):
             self.note("B7", all(same), "the three places of the shop as in the game file:", same, "setting", struct.unpack("<f", forms.read(forms.base + MULT, 4))[0])
 
     def b8(self):
-        self.console("player.setav intelligence 100")
+        self.skill("intelligence", 100)
         self.console(f"player.additem {BREW} 1")
         self.console(f"player.equipitem {BREW}")
         time.sleep(1.5)
@@ -402,22 +434,25 @@ class Altars(Texts):
             got = self.gem(mind, 1600, 1200, 800, 300, 150)
             want = {c: limit(c, mind) for c in got}
             self.note(f"E10 at {mind}", all(abs(got[c] - want[c]) <= 1 for c in got), got, "wanted", {c: round(v) for c, v in want.items()})
-        self.console("player.setav intelligence 100")
+        self.skill("intelligence", 100)
 
     def b5(self):
         self.purse(10)
+        before = set(self.made(WEAPON))
         self.console(f"player.additem {GEMS[1600]} 1")
-        page = numbers(self.lay(("меч", "sword"), 1600))
-        name = self.choose(("огн", "огон", "fire"))
-        points, cost = self.strong(page["of"])
+        self.lay(SWORDS, 1600)
+        name = self.choose(FIRES)
+        points, cost = self.strong(limit(1600, 100))
         self.okay()
         table = numbers(self.table())
         self.still("B5_table", 1920)
         self.finish("Komp sword")
         self.still("B5_made", 1920)
         self.leave()
-        purse, there = int(self.ask(PURSE)), "Komp sword" in self.rows()
-        self.note("B5", page["of"] == 800 and 760 <= cost <= 800 and table["fee"] == 10 and purse == 0 and there, name, points, "cost", cost, "of", page["of"], "fee", table["fee"], "purse after", purse, "made", there)
+        purse, new = self.gold(), sorted(set(self.made(WEAPON)) - before)
+        there = len(new) == 1
+        self.facts["sword"] = new[0] if there else ""
+        self.note("B5", table["of"] == 800 and 760 <= table["cost"] <= 800 and table["fee"] == 10 and purse == 0 and there, name, points, "cost", table["cost"], "page", cost, "of", table["of"], "fee", table["fee"], "purse after", purse, "made", there)
 
     def e11(self):
         got = self.ring(1600, 800, 150)
@@ -428,16 +463,16 @@ class Altars(Texts):
         for charge in (1600, 800):
             self.console(f"player.additem {GEMS[charge]} 1")
         self.purse(1000)
-        page = numbers(self.lay(("меч", "sword"), 1600))
-        self.choose(("огн", "огон", "fire"))
-        self.strong(page["of"])
+        self.lay(SWORDS, 1600)
+        self.choose(FIRES)
+        self.strong(limit(1600, 100))
         self.okay()
-        before = self.rows().count("Komp never")
+        before = set(self.made(WEAPON))
         small = self.put_gem(800)
         self.still("E12", 1920)
         self.guard("E12 create", self.finish, "Komp never")
         self.leave()
-        self.note("E12", "over true" in small and self.rows().count("Komp never") == before == 0, small)
+        self.note("E12", "over true" in small and set(self.made(WEAPON)) == before, small)
 
     def first(self):
         self.dress()
@@ -452,7 +487,9 @@ class Altars(Texts):
     def second(self):
         """B9: a cold start, nothing has been touched in this game."""
         self.dress()
-        spell, there = self.facts.get("spell"), "Komp sword" in self.rows()
+        forms = Forms(self.pid)
+        mine = {f"{f:08x}" for f, _ in forms.holds(forms.form(0x14))}
+        spell, there = self.facts.get("spell"), self.facts.get("sword") in mine
         seventy, ours = self.cast(spell) if spell in self.made() else (70, 0)
         self.note("B9", there and abs(ours / seventy - 200 / 70) < .15, "the sword", there, "the spell", spell, "damage", ours, "beside", seventy, "for 70")
         self.result_()

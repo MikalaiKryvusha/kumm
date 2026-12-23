@@ -66,6 +66,15 @@ def start(folder, who, saves=None, lang="ru"):
     subprocess.run([sys.executable, "-X", "utf8", str(TOOLS / "komp_enter.py"), str(folder), lang], check=True)
 
 
+def crash_window(folder):
+    """House rule 9: the report window of a game of this run goes at once, by its number. On 23 December it held up another seat for eleven minutes."""
+    began = (Path(folder) / "game.txt").stat().st_mtime
+    command = (f"Get-Process CrashReportClient -ErrorAction SilentlyContinue | Where-Object {{ ([DateTimeOffset]$_.StartTime).ToUnixTimeSeconds() -ge {int(began)} }} | "
+               "ForEach-Object { Stop-Process -Id $_.Id -Force; $_.Id }")
+    for pid in subprocess.run(["powershell.exe", "-NoProfile", "-Command", command], capture_output=True, text=True).stdout.split():
+        say("окно отчёта о падении закрыто, PID", pid)
+
+
 def stop(folder):
     folder = Path(folder)
     if running():
@@ -78,4 +87,5 @@ def stop(folder):
         time.sleep(1)
     else:
         raise SystemExit("the saves are not verified, look at " + str(folder))
+    crash_window(folder)
     say(*((folder / n).read_text("utf-16" if (folder / n).read_bytes()[:2] == b"\xff\xfe" else "utf-8-sig").strip() for n in ("exit.txt", "verified.txt")))

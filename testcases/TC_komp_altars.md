@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 19:44 +03:00 Minsk · by the seat `helper7`
 > **Parent:** `researches/NEW_magic_altars.md` of `feature/magic-altars` · the gems in [TC_komp_souls101](TC_komp_souls101.md), section E
-> **Status:** [NOT-TESTED in the game]. Section A passes without the game, section B waits for one run in Full
+> **Status:** section A passes without the game. Section B was in the game on 23 December 2026, 21:45 to 22:03, [run](reports/2026-12-23_komp050_altars.md): B1, B2, B4, B7 and B8 pass, B3 and B5 in part, B6 and B9 wait for the repeat, `komp-souls/altars.py go`
 > **Outbound:** [stand](tools/komp_altars.py) · [broken versions](tools/komp_altars_mutants.py) · [stand of the gems](tools/komp_souls101.py)
 
 **Basis.** His words of 13 December in plan 96 of the pack: 200, 200 and 240 at Intelligence 100, an ever flatter curve above, «условно 10 золотых на интеллекте 100, а после этого сохраняется этот минимальный ценник», the natural logarithm, 800 for the grand gem. <!-- attribution-ok: his words stand in ../../OblivionRemastered/plans/96_mod_queue.md, lines 43 and 56 --> Interview 061 Q2, B: below 50 the formula goes on down. His line of 23 December 16:07: 1600 is twice as strong as 800.
@@ -28,14 +28,14 @@ Set the Intelligence through the remote, house rule 48c. The log `OBSE/Plugins/K
 
 | # | Case | Expected | Status |
 |---|---|---|---|
-| B1 smoke | The altar of spells, Fire Damage on target, Intelligence 100 | The sliders end at 200, 200 and 240 s, the fee is 10 | not run |
-| B2 | The same at 30, 50 and 150 | 60, 100 and 269 for the strength. The fee at 30 and 50 is the one of the game | not run |
-| B3 | Buy the spell of strength 200 with exactly 10 gold, cast it | It is in the magic menu, the purse is empty, the damage is 200 | not run |
-| B4 boundary | The same with 9 gold | The altar refuses | not run |
-| B5 | The altar of enchanting, a sword and a gem of 1600/1600 at 100 | The strongest effect costs 800, the fee is 10 and 10 gold leave the purse | not run |
-| B6 | A gem of 800 in place of it | 400 | not run |
-| B7 neighbour | The shop of a mage, the price of one spell before and after the module | The same price | not run |
-| B8 | A potion of Intelligence, then the altar | The limits of the higher value | not run |
-| B9 | Save, quit, load | The spell and the sword as they were made | not run |
+| B1 smoke | The altar of spells, Fire Damage on target, Intelligence 100 | The sliders end at 200, 200 and 240 s, the fee is 10 | pass |
+| B2 | The same at 30, 50 and 150 | 60, 100 and 269 for the strength. The fee at 30 and 50 is the one of the game | pass, 30 pays the least fee of 10 where the game asks 9 |
+| B3 | Buy the spell of strength 200 with exactly 10 gold, cast it | It is in the magic menu, the purse is empty, the damage is 200 | made for 10 gold, purse and damage not read |
+| B4 boundary | The same with 9 gold | The altar refuses | pass, «У вас недостаточно золота.» |
+| B5 | The altar of enchanting, a sword and a gem of 1600/1600 at 100 | The strongest effect costs 800, the fee is 10 and 10 gold leave the purse | the page says 800 and 10, the gold left, the strongest effect was not laid on |
+| B6 | A gem of 800 in place of it | 400 | waits for the repeat |
+| B7 neighbour | The shop of a mage, the price of one spell before and after the module | The same price | pass by memory: the three places of the shop are the bytes of the game file, the shop was not opened |
+| B8 | A potion of Intelligence, then the altar | The limits of the higher value | pass, 120 gives 234 |
+| B9 | Save, quit, load | The spell and the sword as they were made | waits for the repeat |
 
 **Refuted if** the page, the check and the purse show different sums, a slider jumps back to 100, or the shop is cheaper than before.

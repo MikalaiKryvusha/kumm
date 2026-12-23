@@ -23,7 +23,7 @@ One library, one ini, one licence. No archive, no plugin, no line in Engine.ini,
 | Neighbour in Full 0.4.4 | What was compared | Result |
 |---|---|---|
 | Our game file 1.512.105.0 | the 17 calls and one more place the mod changes, read from the file, `sites5886.py` | 17 of 17 are the calls it expects. It tests each one itself and leaves a part off when a call is another |
-| 26 libraries of Full | the numbers and addresses of the 25 functions of the mod, `hooks_overlap.py` | nobody names them. Three hits were chance, looked at one by one |
+| 26 libraries of Full | the numbers and addresses of the 25 functions of the mod, `hooks_overlap.py` | no small library names them. Three hits were chance, looked at one by one. Six numbers stand somewhere in the large UE4SS.dll, not looked at, it resolves the engine by patterns and not by this library |
 | OblivionPerfFix 2.0.2, the closest neighbour: it keeps map icons between two openings | its source, `map_spread.cpp` and `map_icon_build_once.cpp` | other places inside the same functions. A kept icon is handed out by its name, a quest icon has none and is always made new, so a changed quest icon never turns into a town |
 | Better Map Menu 2159, Better HUD 13 | the 14 names the mod looks up in their widgets, `widget_names.py` | all 14 are there. The author plays with Better Map Menu himself |
 | Maps 944, 1464, our Russian gold map | what they replace | pictures only. The author plays with 1464 |
@@ -59,4 +59,4 @@ It is made for 1.512.105.0 and finds everything in our game file. For the pack: 
 
 **Not checked, needs the game:** the log of the mod in Full with all parts installed · the map opened twice in a row with OblivionPerfFix, towns still clickable · overlapping markers · the compass with many quests · the cost per frame · a saved game after «no quest tracked».
 
-Files of the reading: `.work/altars/m5886`, scripts in `.work/altars/scripts`. Not in git.
+The downloaded files and both sources are deleted, the file is 24661 on Nexus. Scripts of the reading: `.work/altars/scripts` (`sites5886.py`, `hooks_overlap.py`, `widget_names.py`). Not in git.
