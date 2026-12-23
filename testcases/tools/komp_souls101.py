@@ -5,12 +5,15 @@ copy, then its own machine code runs in Unicorn beside the game's. The game's li
 are real. Mocks: allocator, memset, locks, dynamic_cast, the message and the container of the owner's base form.
 Oracle for the choice of gems: pour() below, written from the rules of plan 101. On 22 December it gave the same gems
 as soul.lua, the older rules model, in every inventory. Since 0.3.0 also the wear: use() below holds the owner's rules of
-22 December 23:15, the blocks of the recharge window and of the altar run with it, the texts of the menus too.
+22 December 23:15, the blocks of the recharge window and of the altar run with it, the texts of the menus too. Since 0.4.0
+the altar: limit() and strength() hold the straight line he ordered on 23 December 16:07, both places that look up the
+largest cost and all three that work out a constant effect run with it.
 
 Usage: PYTHONPATH=.work/poison255/python python komp_souls101.py <folder with the plugin and fixture.dll> [cases]
 """
 from collections import Counter
 import ctypes as ct
+import math
 from pathlib import Path
 import msvcrt
 import random
@@ -22,7 +25,7 @@ import time as clock
 import pefile
 from unicorn import Uc, UcError, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_64
 from unicorn.x86_const import (UC_X86_REG_GS_BASE, UC_X86_REG_RAX as AX, UC_X86_REG_RCX as CX, UC_X86_REG_RDI as DI,
-                               UC_X86_REG_RDX as DX, UC_X86_REG_RIP, UC_X86_REG_RSP as SP, UC_X86_REG_R8 as R8, UC_X86_REG_R9 as R9, UC_X86_REG_XMM1 as XMM1, UC_X86_REG_XMM0 as XMM0,
+                               UC_X86_REG_RDX as DX, UC_X86_REG_RIP, UC_X86_REG_RSP as SP, UC_X86_REG_R8 as R8, UC_X86_REG_R9 as R9, UC_X86_REG_XMM1 as XMM1, UC_X86_REG_XMM0 as XMM0, UC_X86_REG_XMM6 as XMM6, UC_X86_REG_XMM7 as XMM7, UC_X86_REG_R15 as R15,
                                UC_X86_REG_R12 as R12, UC_X86_REG_R13 as R13, UC_X86_REG_RBX as BX, UC_X86_REG_RSI as SI)
 
 NAME = "KrinikOblivionSmartSoulGems"
@@ -34,10 +37,11 @@ BASE, SIZE = pe.OPTIONAL_HEADER.ImageBase, pe.OPTIONAL_HEADER.SizeOfImage
 CODE = [(0x6579000, 0x6581000), (0x6614000, 0x6623000), (0x6640000, 0x664a000), (0x675d000, 0x675e000),
         (0x6770000, 0x6771000), (0x67b4000, 0x67b5000), (0x67fc000, 0x67ff000), (0x6930000, 0x6931000),
         (0x69ab000, 0x69ac000), (0x6841000, 0x6842000), (0x683e000, 0x683f000),
-        (0x663d000, 0x663f000), (0x67a6000, 0x67a7000), (0x67a9000, 0x67aa000), (0x677a000, 0x677b000)]
+        (0x663d000, 0x663f000), (0x67a6000, 0x67a7000), (0x67a9000, 0x67aa000), (0x677a000, 0x677b000),
+        (0x67a7000, 0x67a9000), (0x67c1000, 0x67c2000), (0x68a9000, 0x68aa000)]
 DATA = [(0x861f000, 0x8620000), (0x8648000, 0x864a000), (0x870f000, 0x8711000)]
 WRITABLE = [(0x8fab000, 0x8fae000), (0x8fb8000, 0x8fb9000), (0x941e000, 0x9420000), (0x947f000, 0x9480000),
-            (0x94e3000, 0x94e4000)]
+            (0x94e3000, 0x94e4000), (0x8fb6000, 0x8fb7000), (0x9481000, 0x9483000)]
 SETTINGS = (0x8fb8490, 0x8fb84b0, 0x8fb84d0, 0x8fb84f0, 0x8fb8510)
 ALLOC, CAST, MEMSET, FREE = 0x4702cb0, 0x6bfc4d6, 0x4597b10, 0xd989c0
 LOCK, UNLOCK, SHOW, IN_BASE, BASE_COUNT = 0x4ed3c50, 0x4ed3fd0, 0x656c7f0, 0x67de410, 0x67de3a0
@@ -47,6 +51,8 @@ HASH, ADD, REMOVE = 0x120, 0x130, 0x140  # beside STOP: the hash of the form tab
 TIB, HEAP, STACK, STOP = 0x10000, 0x1000000, 0x800000, 0x700000
 # What a soul of size 1 to 5 gives. The game's numbers, and others to prove that the plugin reads the settings.
 CHARGE, OTHER, STEP = (0, 150, 300, 800, 1200, 1600), (0, 100, 250, 600, 900, 2000), 50
+# The five limits of the altar and the offset of a constant effect: the pack with Better Enchanting, the game without it.
+PACK, BARE = ((0, 60, 80, 120, 200, 400), 56.0), ((0, 15, 25, 40, 60, 85), 5.0)
 EMPTY = {0x23d67: 1, 0x23d69: 2, 0x15b8b: 3, 0x15b8c: 4, 0x15b8e: 5, 0x192: 5, 0x193: 5}
 # The gems that are born with a soul: form -> (soul, capacity).
 BORN = dict(zip(range(0x382d1, 0x382e0), [(soul, size) for size in range(1, 6) for soul in range(1, size + 1)]))
@@ -109,11 +115,21 @@ def use(gem, wanted, scale):
     return taken, (form, charge - taken, wear + taken)
 
 
+def limit(charge, scale, limits):
+    """His words of 23 December 16:07: 1600 is twice as strong as 800. One line from 0 to the limit of the grand soul."""
+    return min(charge, limits[5] * charge // scale[5])
+
+
+def strength(cost, factor, charge, scale, offset):
+    """The same line for armour and jewellery, rounded like the game, never below 1."""
+    return max(1, math.floor((cost * factor * 5 + offset) * charge / scale[5] + 0.5))
+
+
 # --- Installation -----------------------------------------------------------------------------------------------------
 calls = [0x69ab633, 0x675d9ee, 0x675d9f5, 0x67702b0, 0x67702b7, 0x67b40f6, 0x67b40fd, 0x67b41b1, 0x67b41b8,
          0x675da2a, 0x67702ec, 0x675da35, 0x675da3c, 0x67702fe, 0x6770305, 0x67b418a, 0x67b4191, 0x677a5d5, 0x67b49ac,
-         0x67a9287, 0x67a928e]
-blocks = [(0x67b4b5e, 0x67b4bd3), (0x67a6c71, 0x67a6cd8), (0x677a5bc, 0x677a5ce)]
+         0x67a9287, 0x67a928e, 0x67a7d88, 0x67a7d99, 0x67a8269, 0x67a827a, 0x67c11fc, 0x67c120d]
+blocks = [(0x67b4b5e, 0x67b4bd3), (0x67a6c71, 0x67a6cd8), (0x677a5bc, 0x677a5ce), (0x67c1839, 0x67c1871), (0x67a833b, 0x67a837e)]
 refused = 0
 for spot in [0x66401d0, 0x6640271, *calls, *(c + 1 for c in calls), *(c + 4 for c in calls), *(a for a, _ in blocks), *(b - 1 for _, b in blocks)]:
     fresh()
@@ -139,7 +155,7 @@ DLL_BYTES = ct.string_at(DLL_AT, DLL_SIZE)
 class Game:
     """One world: an inventory of soul gems in the memory of the emulator."""
 
-    def __init__(self, code, scale=CHARGE):
+    def __init__(self, code, scale=CHARGE, altar=PACK):
         self.scale = scale
         self.cpu = u = Uc(UC_ARCH_X86, UC_MODE_64)
         for a, b in CODE:
@@ -167,6 +183,12 @@ class Game:
         for place, value in zip(SETTINGS, scale[1:]):
             u.mem_write(BASE + place, struct.pack("<i", value))
         self.top, self.freed, self.messages, self.types, self.forms = HEAP, 0, 0, {}, {}
+        # The table of the five limits: pointers to settings, the value first. Number 0 is empty in the game too.
+        for number, value in enumerate(altar[0][1:], 1):
+            at = self.new(0x10)
+            u.mem_write(at, struct.pack("<f", value))
+            u.mem_write(BASE + 0x9481c80 + 8 * number, struct.pack("<Q", at))
+        u.mem_write(BASE + 0x8fb6158, struct.pack("<f", altar[1]))
         self.base = None
         u.hook_add(UC_HOOK_CODE, self.mock)
         self.creature, self.person, self.dead = (self.new(0x200) for _ in range(3))
@@ -600,6 +622,79 @@ assert spent(g, gem, g.lists(gem)[0], 0, True) is None and not g.gems(), "650/65
 g = Game(MINE, OWNER)
 gem = g.item(0x382df, 1)
 assert spent(g, gem, None, 1500, False) == 0 and not g.gems() and g.used == 1, "800/800 minus 800: the gem is gone"
+
+# --- The altar: how strong an enchantment may be ----------------------------------------------------------------------
+def single(x):
+    return struct.unpack("<I", struct.pack("<f", x))[0]
+
+
+def menus(g, item):
+    """The altar's menu with this gem in it, and the page of an effect that points to it."""
+    altar, page, enchantment = g.new(0x140), g.new(0x140), g.new(0x40)
+    g.cpu.mem_write(altar + 0x58, struct.pack("<Q", item))
+    g.cpu.mem_write(altar + 0x68, struct.pack("<Q", enchantment))
+    g.cpu.mem_write(page + 0xf0, struct.pack("<Q", altar))
+    return altar, page
+
+
+def largest_cost(g, item):
+    altar, page = menus(g, item)
+    g.run(0x67a8321, 0x67a837e, R13=altar)
+    seen = [signed(g.cpu.reg_read(R15))]
+    g.run(0x67c1817, 0x67c1871, SI=page)
+    return *seen, signed(g.cpu.reg_read(R12))
+
+
+def constant(g, item, cost, factor):
+    altar, page = menus(g, item)
+    seen = []
+    for start, stop, registers in ((0x67a7d7c, 0x67a7d9e, dict(R13=altar)), (0x67a825e, 0x67a827f, dict(R13=altar, DX=item)),
+                                   (0x67c11e9, 0x67c1212, dict(SI=page))):
+        g.cpu.reg_write(XMM6, single(factor))
+        g.cpu.reg_write(XMM7, single(cost))
+        g.run(start, stop, **registers)
+        assert (g.cpu.reg_read(XMM6) & 0xffffffff, g.cpu.reg_read(XMM7) & 0xffffffff) == (single(factor), single(cost)), "registers of the menu"
+        seen.append(struct.unpack("<f", struct.pack("<I", g.cpu.reg_read(XMM0) & 0xffffffff))[0])
+    return seen
+
+
+# cost and factor of a constant effect, from the installed load order on 23 December 2026
+EFFECTS = {"fortify attribute": (0.6, 1.8), "shield": (0.45, 2.0), "chameleon": (0.63, 4.8), "feather": (0.01, 890.0), "resist fire": (0.5, 10.0)}
+looked = 0
+for scale in (CHARGE, OTHER):
+    for altar in (PACK, BARE):
+        old, new = Game(STOCK, scale, altar), Game(MINE, scale, altar)
+        for charge in sorted({1, 2, 3, 4, 149, 1271, 1500, 1599, *scale[1:], *range(STEP, scale[5] + 1, STEP)}):
+            if charge > scale[5]:
+                continue
+            gem = new.item(0x15b8e, 1, [new.data_list(charge, 1)])
+            assert largest_cost(new, gem) == (limit(charge, scale, altar[0]),) * 2, (scale, altar, charge, largest_cost(new, gem))
+            for name, (cost, factor) in EFFECTS.items():
+                assert constant(new, gem, cost, factor) == [strength(cost, factor, charge, scale, altar[1])] * 3, (name, charge, constant(new, gem, cost, factor))
+            looked += 1
+        # The stock game, so that the addresses are the right ones: five steps, and a full grand gem as strong as with the plugin.
+        for size in range(1, 6):
+            gem = old.item(0x15b8e, 1, [old.data_list(scale[size], 1)])
+            assert largest_cost(old, gem) == (min(scale[size], altar[0][size]),) * 2, (scale, altar, size)
+            for name, (cost, factor) in EFFECTS.items():
+                assert constant(old, gem, cost, factor) == [math.floor(cost * factor * size + altar[1] + 0.5)] * 3, (name, size)
+        full = [g.item(0x15b8e, 1, [g.data_list(scale[5], 1)]) for g in (old, new)]
+        assert largest_cost(old, full[0]) == largest_cost(new, full[1])
+        for cost, factor in EFFECTS.values():
+            assert constant(old, full[0], cost, factor) == constant(new, full[1], cost, factor)
+# The numbers told to him on 23 December, worn gems and gems of other kinds: only the charge counts.
+new = Game(MINE)
+for form, charge, wear, cost, ring in ((0x15b8e, 1600, 0, 400, 61), (0x15b8e, 1500, 100, 375, 58), (0x15b8e, 1200, 0, 300, 46), (0x15b8e, 800, 0, 200, 31),
+                                       (0x15b8e, 800, 800, 200, 31), (0x15b8b, 800, 0, 200, 31), (0x15b8e, 950, 0, 237, 36), (0x15b8e, 450, 0, 112, 17),
+                                       (0x23d67, 150, 0, 37, 6), (0x192, 1600, 0, 400, 61), (0x193, 1271, 0, 317, 49), (0x382df, 1600, 0, 400, 61)):
+    lists = () if form in BORN and not wear else [new.data_list(charge, 1, wear=wear)]
+    gem = new.item(form, 1, lists)
+    assert largest_cost(new, gem) == (cost, cost), (hex(form), charge, wear, largest_cost(new, gem))
+    assert constant(new, gem, *EFFECTS["fortify attribute"]) == [ring] * 3, (hex(form), charge, constant(new, gem, *EFFECTS["fortify attribute"]))
+# A gem of another mod follows the same line, a gem without a soul allows nothing.
+new.form(0x5000123, base_soul=3, capacity=5)
+assert largest_cost(new, new.item(0x5000123, 1)) == (200, 200) and largest_cost(new, new.item(0x23d67, 1)) == (0, 0)
+print("altar:", looked, "charges on one line with two scales and two sets of limits, five constant effects, 12 gems with the numbers told to the owner")
 
 # --- What the menus write -------------------------------------------------------------------------------------------
 def text(g, at):
