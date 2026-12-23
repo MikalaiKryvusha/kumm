@@ -13,45 +13,18 @@
 - **Turn of the game:** souls since 03:04 · the water in a pause of souls · creatures, `python -B -X utf8 testcases/tools/komp-scene/actor272/run.py go n1`, 20 minutes, the seat starts it itself after a message · combat, two commands in its handover below.
 - **Next chat:** `node .claude/auto-relay/relay.mjs continue`, `/resume`, then this block. At nine `/end-chat-soft` with `owner: «До 9 утра работай самостоятельно открывая новые чаты»`, no next chat opens then.
 
-## 23 December 2026 · 03:05 Minsk · handover of session 2beffd · pack 0.4.3 for the Russian version, then 0.5.0
+## 23 December 2026 · the works and their state
 
-[OWNER] 23 December 01:40 Minsk to the coordinator 2beffd · «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion» · order of the work: bug 276 · the water by rays, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), «Картинка мне нравится, но прожорливо. Сбей цену и сравни с SSR в двух моих местах» · the voices of GarikGrea, branch `0.4.3-voices`. 01:42 · «комп твой, работййй автономно». The seat `voices` works on the third since 01:42.
+[OWNER] 22 December 23:41 Minsk to the coordinator · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать» · 23:34 «Приоритеты: русская озвучка, боевой мод и камни душ, отражения на воде». [Handover of session 2beffd and the table of the night](PROJECT_HISTORY.md#23-december-2026--the-handover-of-session-2beffd-and-of-the-seat-ssr_marks-moved-by-the-coordinator-1b5a33).
 
-[OWNER] 22 December 2026 22:02 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР» · «Вас будет трое агентов. Два тебе в помощь по фичам. Ты ведешь архидектуру и приоритеты». 22:04 · «сейчас будет важно - руссская озвучка - тесты камней душ, боевых модов - SSR доделать, если его возможно доделать».
-
-[OWNER] 23:34 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion 0.5.0» · «Приоритеты: русская озвучка, боевой мод и камни душ, отражения на воде» · «большую работу раздаёшь свежим окнам». The coordinator is 883953 since then, the seats voices and ssr_marks were told at 23:35.
-
-[OWNER] 23:41 Minsk to the coordinator · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать». 23:59 about the lips in the prison · «Да, работает отлично.» · «Знаешь героев, которым через ИИ синтезировали озвучку? Дашь с таким поговорить?» He went on until 23 December 00:50 · «закрывай чат». What he looked at stands in the [report of the night](testcases/reports/2026-12-23_komp_owner_looks.md). Every seat is free. He names the voices or the reflections as the next work, advice: the voices, 0.4.3 needs them.
-
-**First steps of the next coordinator, handover of session 2beffd, 23 December 03:05:**
-
-[OWNER] 02:53 Minsk · «Напиши в конце сам себе старт промпт, я скопирую и начну тебе новый чат».
-
-1. `/resume`, the [constitution](TEAM_CONSTITUTION.md), `node tools/team-board.mjs join coordinator --session "<window [ref]>" --work "Coordination of 0.4.3 and 0.5.0" --branch "0.4.3"`. `ListAgents` first: a window «Сборка 0.4.3, износ камней душ» (seat souls) and one of the seat creatures were at work at 03:03.
-2. **0.4.3 in the game belongs to the seat souls,** told by me at 03:02 and accepted: both candidates again with `--english`, then T1 to T11, V1 to V11, P1 to P5 of [TC_komp043](testcases/TC_komp043.md), after that the gems E1 to E9. Do not run them a second time, ask for the state. Next in the order of the game: one short run of the seat creatures, then combat build 3.
-3. **The water, your own work, first the brown far water,** top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md), [report](testcases/reports/2026-12-23_komp_water_rays.md). Rays for the water alone cost 53 FPS instead of 62 at both his places, 48 as at night. Open: brown far water with a spot at the islet, he asked for it at 02:44 · leaves missing on half of the kinds of trees, cause proven · then his decision about an option in the menu. Tools `testcases/tools/komp-water`, test save without enemies `.work/save276/overlay_clean`.
-4. **Ask Nikolai, he has not answered yet:** what he says to the page of the water, `../OblivionRemastered/releases/0.5.0/comparison/water/rays23/index.html` · the voices need 11.46 GB of download and about 24 GB of free space for the update, because the launcher keeps the pack a second time, accept it or teach the launcher to link the files · the sentence of the draft of 0.4.3 that beggars and many citizens used to answer in English, his rule of 20 December forbids remarks about the coverage of the voices · may the hero lose his reflection in the water, question of 22 December.
-5. The guide and the composer are done, see the run block above. `0.5.0` and `0.4.3` still take public `main` (1380c09).
-
-**Done in this chat:** [bug 276](bugs/276_DONE_komp_unconscious_creatures.md), the crabs and sheep die again. A test command of 20 December had made both kinds immortal and stood in four of his saves, the pack was never affected. The originals of these saves lie in `.work/save276/original`, delete them when he has played on. · The cost of the water by rays. · The seats voices, ru_texts, souls and creatures were given out and reported.
-
-KNOWLEDGE (coordinator 2beffd): what a save remembers about records in [bug 276](bugs/276_DONE_komp_unconscious_creatures.md) and `komp_save_changes.py` · the water by rays, simplified meshes, two driver hangs in the [engine notebook](../OblivionRemastered/researches/132_instances.md#23-december--water-by-hardware-rays-what-it-costs-and-what-it-loses) · rules of the remote in [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · EXP-0752 to EXP-0754.
-
-**State at 00:51.**
-
-| Priority | Work | Seat | State |
-|---|---|---|---|
-| 1 | Russian voices with lips | voices | **The whole pack is built, 23 December 02:18,** 11.46 GB to download, [report](testcases/reports/2026-12-23_komp_voices_whole.md). Next the composer with `--voices`, then the game, V1 to V11 of [TC_komp043](testcases/TC_komp043.md). Accepted by Nikolai in the prison scene, [report](testcases/reports/2026-12-22_komp_lips274.md), cause and repair in [bug 274](bugs/274_komp_voice_demo_crashes.md). The pack of GarikGrea replaces SynthVoiceRu, [OWNER] 23:18 «1 Новая озвучка заменяет старую, такой вариант пока предварительно.» By the files 358 lines stay English instead of 43,629. Built so far: the prison and the two quests of Ilav |
-| 1 | English speech in the Russian edition, [bug 273](bugs/273_komp_ru_alt_voice.md) | free | Step one, 236 people, is committed (f3660f9). Step two, nine names, two rewards and four lists of bound armor, is committed (6d363a4) by his «Разрешаю, да» of 23:38, 14 of 14 tests pass. It goes into 0.4.3 after one more run in the game |
-| 2 | Souls, then combat | free | **Wear of gems is written, module 0.3.0, not in the game yet,** handover of the seats voices, ru_texts and souls. **Souls are in `0.5.0` since 23:28** (88118a2 private, cd45163 public), the plugin built from the merge equals the tested one. Next there: the owner's rule, any charge taken from a gem wears it, at the altar too, only Azura's Star never wears, verbatim at the top of [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md). Combat: build 2 doubles a head hit exactly, in 5 of 23 shots the damage leaves one frame earlier. Cause read in the code, build 3 written on 22 December 23:56, its two games are ready as commands, handover of the seat combat below. Seat free since 23 December 00:05. Difficulty not started |
-| 3 | Water, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) | coordinator | 🎯 **His goal, [OWNER] 23 December 00:54** «Я ищу способ сделать красие реалистичное в воде отражение», the bow must not touch it. Path A leads: rays for the water alone, 53 FPS against 62 today, measured at both his places. Two defects open, brown far water and missing leaves. The plugin (path B) rests, its three defects of 00:36 to 00:45 stand in the plan |
-| later | Camera on the wheel, ready for its run · difficulty | free | |
-
-**Order of the game:** the guard and the cutlass of bug 273 with the cases of bug 275, combat, `python -B -X utf8 .work/ssr267/go_far.py third1 record`, the marks, the camera.
-
-**The installation holds the published 0.4.2,** 7c3aec8f4fc7, nothing was installed in this chat, only console variables. 64 saves and settings verified after every game, last at 03:02, lock free at 03:02. Four saves of Криник were repaired at 02:14, bug 276.
-
-- [ ] **Merges into 0.5.0** wait for reports. `feature/voices` comes with 0.4.3 first. Every branch still open takes `0.5.0` once more. The coordinator merges, or the next one ([constitution](TEAM_CONSTITUTION.md), section 5). `feature/ssr-marks` needs `KrinikHeroMarks.lua` in the build step, without the file the whole effect repair fails.
+- **0.4.3:** T1 to T11 through, V and P with the seat souls, [cases](testcases/TC_komp043.md), [epic 175](../OblivionRemastered/plans/175_EPIC_komp043.md). The voices of GarikGrea are built, lips accepted by Nikolai in the prison, [bug 274](bugs/274_komp_voice_demo_crashes.md).
+- **Souls** are in `0.5.0`. Wear of gems, module 0.3.0, waits for E1 to E9 in the game after V and P.
+- **Combat** build 3 has never been in the game, its two commands stand in the handover of the seat combat below. Nobody holds the seat.
+- **Water by rays,** the coordinator, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md).
+- **Difficulty, the marks on the hero, the camera on the wheel** wait for their first game. Marks: the two commands `komp-marks/run.py` in plan 143, `feature/ssr-marks` needs `KrinikHeroMarks.lua` in the build step. Camera: one command in `plans/NEW_camera_wheel.md` of `feature/camera-wheel`, Nikolai turns the wheel himself before the merge.
+- [ ] **Merges into 0.5.0** wait for reports. Every branch still open takes `0.5.0` once more, then a row in `tools/pack050/build.py`.
+- [ ] The originals of the four saves of Криник that were repaired in [bug 276](bugs/276_DONE_komp_unconscious_creatures.md) lie in `.work/save276/original`. Delete them when he has played on.
+- Kept on disk for their works: `.work/ssr267/far2` (1.1 GB) until its pictures are judged, `.work/ssr_marks/lip`, `.work/voice_lipsync`, `.work/ft_*`.
 
 ## 22 December 2026 · 22:00 Minsk · pack 0.4.2 is released
 
@@ -119,16 +92,6 @@ KNOWLEDGE: how long a line lasts and the faces of the game on the [game map](gam
 - Keep `.work/ft_combat_mods` and `.work/combat_src/run3` (both DLLs for the run) and `runs`.
 
 KNOWLEDGE: the two sources of an arrow's damage on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «An arrow that hits somebody» · the module and two readers of the executable on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · EXP-0747 corrected.
-
-### Handover of the seat ssr_marks, session fb0b67, 23:52
-
-The chat closed at 86 % of its window. No game, no lock and no file of this seat is left in the installation, 0.4.2 (7c3aec8f4fc7), 681 files equal at 23:50.
-- [ ] **Reflections, first here:** the list «Resume here» on top of [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) with every command: judge `quick*` and `smooth_*` of run far2, `go_far.py third1 record`, the marks with and without the plugin, the hero in shallow water. [Report far2](testcases/reports/2026-12-22_ssrfar267_far2.md): no flicker in a held block, Nikolai has not looked yet. Plugin ba49983288c4 in `.work/ssr267/diag`, `feature/ssr-fix` a1993da.
-- [ ] **Marks on the whole hero:** `feature/ssr-marks`, ddf69ff public, 9e50a7b private, [cases](testcases/TC_komp_ssr_marks.md). Green without the game, never run in it. The build step `tools/pack050/reflections.py` is there and tested.
-- [ ] **Camera on the wheel:** `feature/camera-wheel`, 72f3293 and 73c6931, one command in `plans/NEW_camera_wheel.md`, «Next step». The middle button is repaired in the module, the first game run is open. Nikolai turns the wheel himself before the merge.
-- [ ] **Lips:** with the coordinator, [bug 274](bugs/274_komp_voice_demo_crashes.md). Run king_fix1, Nikolai played it from 23:45 to 23:50: exit 0, no new crash record, the mouth closes early because the length of the animation stayed English. Picture without sound in `.work/voice_lipsync/runs/king_fix1/owner2.mp4`, 23:46 to 23:49.
-- Kept on disk: `.work/ssr_marks/lip` (420 MB) and `lengths.py` for the lips, `.work/ssr267/far2` (1.1 GB) until it is judged, `.work/voice_lipsync/{lips_broken,lips_fixed,scene_fixed}`. Delete them when these works close.
-- KNOWLEDGE: events of the hero's gear and custom depth, and the messages of the core without their actor, in the [engine notebook](../OblivionRemastered/researches/132_instances.md) · the format of a mouth animation in bug 274 and `lips_check.py` · `testcases/tools/komp_dev_files.py` puts development files over the pack and takes them out to the byte · EXP-0744.
 
 - [ ] Kept from the [seat runs](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seat-runs-moved-by-the-seat-combat): the difficulty module has not been in the game, its command stands under «Three works of 0.5.0» above.
 - [ ] Kept from the [seat souls of 21:50](PROJECT_HISTORY.md#22-december-2026--handover-of-the-seat-souls-2150): growth of the world by the difficulty slider (plan 132 in `feature/difficulty-scale`) · the texts and the chart of 0.5.0, [bug 191](bugs/191_komp_damage_scale.md) · [bug 264](bugs/264_komp_soul_trap_vanish.md), the rat.
