@@ -136,6 +136,10 @@ Related requests: [independent language selection](../ideas/oblivion/29_komp_lau
 
 [Published evidence](../testcases/reports/2026-12-21_launcher050_release.md#published-release-and-owner-installation) · [Local method](../KAIF_FRAMEWORK.md#plans-and-checklists-in-kumm) · [Upstream proposal](https://github.com/MikalaiKryvusha/KAIF/issues/244).
 
+## 23 December 2026 · launcher 0.5.2
+
+Large files of the pack lie on the disk once, the voices are called by their author. [Plan](launcher052_disk_space.md).
+
 ## 23 December 2026 · the name of the desktop shortcut
 
 - [ ] [OWNER] 00:32 Minsk · «и почему у меня на рабочем столе 0.5.0. мы же выпустили след версию». The shortcut is called «Krinik Oblivion 0.5.0», the number of the LAUNCHER, he took it for the pack, which is 0.4.2. [AI] Proposal, waits for his word: call the shortcut «Krinik Oblivion» without a number. The pack and the launcher name their versions inside the window. His machine still runs launcher 0.5.0, 0.5.1 is public since 22 December and he was told about the button «Обновить лаунчер». `komp_switch.ps1` names the 0.5.0 file as its default, look at it after his update. [/AI]

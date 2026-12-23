@@ -7,7 +7,7 @@ import tempfile
 
 tools = Path(__file__).resolve().parent
 kumm = tools.parents[1]
-src = kumm / ".work/komp042/github/KrinikOblivionLauncher"
+from komp_launcher_tree import SRC as src
 build = runpy.run_path(str(src / "build.py"))
 out = kumm / ".work/komp042/_work/ui"
 out.mkdir(exist_ok=True, parents=True)

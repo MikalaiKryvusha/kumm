@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 k=Path(__file__).resolve().parents[2]
-repo=k/'.work/komp042/github'
+from komp_launcher_tree import REPO as repo
 here=repo/'KrinikOblivionLauncher'
 facts=runpy.run_path(str(here/'build.py'))
 version=facts['version']()

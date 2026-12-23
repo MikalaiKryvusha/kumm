@@ -6,8 +6,8 @@ from PIL import Image
 
 k = Path(__file__).resolve().parents[2]
 work = k / '.work/komp_issue_1'
-src = k / '.work/komp042/github/KrinikOblivionLauncher'
-app = src / 'bin/KrinikOblivionLauncher_0.5.1.exe'
+from komp_launcher_tree import SRC as src
+app = max((src / 'bin').glob('KrinikOblivionLauncher_*.exe'), key=lambda p: p.stat().st_mtime)
 live = Path('D:/Games/Oblivion/Oblivion_Remastered')
 shipping = Path('OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe')
 data = Path('OblivionRemastered/Content/Dev/ObvData/Data')

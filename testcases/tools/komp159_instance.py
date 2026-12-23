@@ -14,7 +14,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 K = Path(__file__).resolve().parents[2]
-src = K / ".work/komp042/github/KrinikOblivionLauncher"
+from komp_launcher_tree import SRC as src
 version = runpy.run_path(str(src/"build.py"))["version"]()
 app = src/"bin"/f"KrinikOblivionLauncher_{version}.exe"
 user, kernel = c.WinDLL("user32", use_last_error=True), c.WinDLL("kernel32", use_last_error=True)

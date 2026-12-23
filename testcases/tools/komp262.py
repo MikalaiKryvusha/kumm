@@ -91,7 +91,8 @@ with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
     inode = target.stat().st_ino
     result = run('install')
     assert 'target replace' in result and target.stat().st_ino != inode
-    size = sum(items[i]['size'] for i in profile['artifacts'])
+    # Since launcher 0.5.2 a pack file of 64 MB and more that replaces nothing is linked and needs no space.
+    size = sum(items[i]['size'] for i in profile['artifacts'] if items[i]['original'] or items[i]['size'] < 64 * 1024 * 1024)
     assert f'stage {size + existing}\n' in result
     saved = {f['path']: f for f in json.loads(journal.read_bytes())['files']}
     for key in keys:

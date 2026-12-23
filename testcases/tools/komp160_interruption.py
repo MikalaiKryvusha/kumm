@@ -12,7 +12,7 @@ import threading
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 
 k=Path(__file__).resolve().parents[2]
-src=k/'.work/komp042/github/KrinikOblivionLauncher'
+from komp_launcher_tree import SRC as src
 build=runpy.run_path(str(src/'build.py'))
 version=build['version']()
 current=src/'bin'/f'KrinikOblivionLauncher_{version}.exe'

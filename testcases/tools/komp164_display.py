@@ -2,7 +2,7 @@
 import tempfile, subprocess as sp, runpy, os
 from pathlib import Path
 k=Path(__file__).resolve().parents[2]
-src=k/'.work/komp042/github/KrinikOblivionLauncher'
+from komp_launcher_tree import SRC as src
 b=runpy.run_path(str(src/'build.py'))
 with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
     root=Path(tmp)

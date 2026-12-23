@@ -1,0 +1,104 @@
+// Drives the installer of the built launcher in a disposable game folder, one process per step.
+// Cases L1 to L8 of plans/launcher052_disk_space.md, called by komp052_shared.py.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+
+static class SharedStand
+{
+    const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
+    static Assembly app;
+    static Type T(string name) => app.GetType(name, true);
+    static object Call(object owner, string method, params object[] args) =>
+        (owner as Type ?? owner.GetType()).GetMethod(method, Flags).Invoke(owner is Type ? null : owner, args);
+    static object Member(object owner, string name) =>
+        owner.GetType().GetField(name, Flags)?.GetValue(owner) ?? owner.GetType().GetProperty(name, Flags)?.GetValue(owner);
+    static void Check(bool good, string message) { if (!good) throw new Exception(message); }
+
+    // args: launcher, scratch root, pack folder, mode, optional path the interruption waits for
+    static int Main(string[] args)
+    {
+        string root = Directory.GetCurrentDirectory();
+        Check(File.Exists("fixture-only") && root.StartsWith(args[1] + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) &&
+              Environment.GetEnvironmentVariable("KRINIK_LAUNCHER_DRY") == "1", "stand only");
+        string game = Path.Combine(root, "game"), bundle = args[2], mode = args[3];
+        app = Assembly.LoadFile(args[0]);
+        Call(T("Ui"), "Init");
+        Func<bool> never = () => false;
+        object NewJob() => Activator.CreateInstance(T("Job"), true);
+        var planner = Call(T("KompPlanner"), "Load", bundle);
+        var installer = Activator.CreateInstance(T("KompInstall"), Flags, null, new object[] { planner }, null);
+        var state = Call(planner, "Inspect", game, false, false);
+        var receipt = Call(T("KompPlanner"), "ReadJournal", game);
+        var payload = Call(planner, "Payload", "full", "ru", "original");
+        var verify = new HashSet<string>(StringComparer.Ordinal);
+
+        if (mode == "space")
+            Console.WriteLine("space " + Call(T("KompPlanner"), "StagingBytes", game, bundle, payload, receipt, verify));
+        else if (mode == "need")
+            Console.WriteLine("need " + Member(Call(T("BuildUpdate"), "PrepareLocalVoice", game, bundle, "full", "ru", "original"), "Need"));
+        else if (mode == "remove")
+        {
+            var plan = Call(planner, "Plan", state, "remove", "clean", "ru");
+            Check((bool)Member(plan, "Applicable"), "removal refused");
+            Call(installer, "Apply", state, "remove", plan, null);
+        }
+        else if (mode == "rebuild")
+        {
+            // The pack folder lost its files. The launcher takes them back from the installed game.
+            var sources = Call(T("Delta"), "FromCatalog", Member(planner, "Release"), payload);
+            var plan = Call(T("Delta"), "MakePlan", sources, game, bundle, root, NewJob(), never, receipt, verify);
+            Console.WriteLine("fetch " + ((ICollection)Member(plan, "Fetch")).Count + " copies " + Member(plan, "CopyBytes"));
+            Call(T("Delta"), "Assemble", plan, null, bundle, NewJob(), never, "", Call(T("Delta"), "DownloadRoot", game), null);
+        }
+        else if (mode == "verify" || mode == "repair")
+        {
+            var audit = Call(planner, "Verify", game, receipt, NewJob(), never);
+            var files = (IDictionary)Member(audit, "Files");
+            Console.WriteLine("clean " + Member(audit, "Clean") + " stage " + Member(audit, "StageBytes") + " backup " + Member(audit, "BackupBytes"));
+            foreach (var path in files.Keys) Console.WriteLine("dirty " + path);
+            if (mode == "verify" && files.Count > 0)
+            {
+                // The same question the launcher asks before a repair: which pack files can still be trusted.
+                var damaged = Array.CreateInstance(T("KompArtifact"), files.Count);
+                int n = 0;
+                foreach (var a in (IEnumerable)payload)
+                    if (files.Contains((string)Member(a, "Path"))) { damaged.SetValue(a, n++); verify.Add((string)Member(a, "Sha256")); }
+                var sources = Call(T("Delta"), "FromCatalog", Member(planner, "Release"), damaged);
+                var plan = Call(T("Delta"), "MakePlan", sources, game, bundle, root, NewJob(), never, receipt, verify);
+                Console.WriteLine("untrusted " + ((ICollection)Member(plan, "Fetch")).Count);
+            }
+            if (mode == "repair")
+                Check((bool)Member(Call(installer, "InstallChoice", state, "full", "ru", "original", null, audit), "Applicable"), "repair refused");
+        }
+        else
+        {
+            string stop = args.Length > 4 ? Path.Combine(game, args[4]) : null;
+            DateTime before = stop != null && File.Exists(stop) ? File.GetCreationTimeUtc(stop) : default;
+            long size = stop != null && File.Exists(stop) ? new FileInfo(stop).Length : -1;
+            bool stopped = false;
+            Action<int, int> step = (done, total) =>
+            {
+                if (stop == null || stopped || !File.Exists(Path.Combine(game, ".komp/transaction/undo.json"))) return;
+                if (!File.Exists(stop) || new FileInfo(stop).Length == size) return;
+                stopped = true;
+                throw new IOException("stand stop");
+            };
+            try
+            {
+                var plan = Call(installer, "InstallChoice", state, "full", "ru", "original", step, null);
+                Check(stop == null && (bool)Member(plan, "Applicable"), "installation: missed stop or refusal");
+            }
+            catch (TargetInvocationException ex) when (stopped && ex.InnerException.Message == "stand stop")
+            {
+                Check(!File.Exists(Path.Combine(game, ".komp/transaction/undo.json")), "undo record is left");
+                Console.WriteLine("rolled back");
+            }
+        }
+        Console.WriteLine("status " + Member(Call(planner, "Inspect", game, false, false), "Status"));
+        return 0;
+    }
+}

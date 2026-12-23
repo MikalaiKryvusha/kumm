@@ -40,7 +40,7 @@ class Test262
             return;
         }
         var files = Call(planner, "Payload", "fixed", language, voice);
-        var bytes = Call(T("KompPlanner"), "StagingBytes", root, files, saved, new HashSet<string>());
+        var bytes = Call(T("KompPlanner"), "StagingBytes", root, args[1], files, saved, new HashSet<string>());
         Console.WriteLine("stage " + bytes);
         bool injected = false;
         Action<int,int> progress = (done, total) => {

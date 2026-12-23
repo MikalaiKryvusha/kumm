@@ -59,7 +59,7 @@ Functional run: the installed game at both places · read: the frames in 4K, fra
 
 ## 6. Traces
 
-Page with three variants at two places and both films: `OblivionRemastered/releases/0.5.0/comparison/water/rays23_2/index.html`. Frames and series in `KUMM/.work/water143/runs/b1` and `b2`, single models in `b1/who`. Not in git.
+Page with three variants at two places and both films: deleted on 23 December 10:27 on the word of Nikolai, replaced by `rays23_3`. Frames and series in `KUMM/.work/water143/runs/b1` and `b2`, single models in `b1/who`. Not in git.
 
 ## 7. Verdict
 

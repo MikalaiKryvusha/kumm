@@ -8,7 +8,9 @@ src=K.parent/'OblivionRemastered/github/KrinikOblivionLauncher'
 work=K/'.work/komp_research/launcher96'
 candidate=os.environ.get('KOMP_TEST_TREE')
 if candidate:
+    # komp042 holds the public tree in a folder of its own, launcher052 is that tree itself.
     src=K/'.work'/candidate/'github/KrinikOblivionLauncher'
+    if not src.is_dir():src=K/'.work'/candidate/'KrinikOblivionLauncher'
     work=K/'.work'/candidate/'_work/selfupdate'
 work.mkdir(exist_ok=True,parents=True)
 build=runpy.run_path(str(src/'build.py'))
@@ -16,9 +18,12 @@ version=build['version']() if candidate else '0.4.0'
 name=f'KrinikOblivionLauncher_{version}.exe'
 latest=(src/'bin'/name).read_bytes()
 old=src/'bin'/name if candidate else src/'bin/KrinikOblivionLauncher_0.3.0.exe'
-if candidate and version == '0.5.1':
-    old = K/'.work/launcher_release050/published/KrinikOblivionLauncher_0.5.0.exe'
-    assert hashlib.sha256(old.read_bytes()).hexdigest() == 'e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'
+# The published launcher the players have, it has to update itself to this one.
+PUBLISHED = {'0.5.1': ('.work/launcher_release050/published/KrinikOblivionLauncher_0.5.0.exe', 'e8a7801cdb6678c60011e0e167f99816baa52f0669f512ad28ef00e7494d04cb'),
+             '0.5.2': ('.work/komp042/github/KrinikOblivionLauncher/bin/KrinikOblivionLauncher_0.5.1.exe', 'a31d05129d64594be58eccf35d75e2848bf487171b687ecdd6cbdccc2fe1fee7')}
+if candidate and version in PUBLISHED:
+    old = K/PUBLISHED[version][0]
+    assert hashlib.sha256(old.read_bytes()).hexdigest() == PUBLISHED[version][1]
 # Only the disposable host can become the update target. Its private directory has no game data.
 host=Path(__file__).with_suffix('.cs').read_text('utf8')
 
@@ -59,7 +64,7 @@ with tempfile.TemporaryDirectory(dir=work,ignore_cleanup_errors=True) as tmp:
                 (here/'release.json').write_text(json.dumps(release),'utf8')
                 env=dict(os.environ,TEMP=str(here),TMP=str(here),KRINIK_LAUNCHER_FEED=url+'/releases',KRINIK_LAUNCHER_DRY='1',
                          KRINIK_LAUNCHER_STATE_DIR=str(here/'state'),KRINIK_LAUNCHER_NOACTIVATE='1',KRINIK_LAUNCHER_SNAPSHOT=str(here/'new.png')+';96')
-                previous = test == 'legacy' or (candidate and version == '0.5.1' and test == 'modern')
+                previous = test == 'legacy' or (candidate and version in PUBLISHED and test == 'modern')
                 if previous and test == 'modern':
                     cut = json.dumps(release).replace('/launcher', '/cut')
                     (here/'release.json').write_text(cut,'utf8')

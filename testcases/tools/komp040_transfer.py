@@ -1,6 +1,6 @@
 """Local-only release simulation: pause one asset midway, then repeat against the same staging folder."""
 import argparse
-import os,hashlib, json,subprocess as sp,threading, tempfile, shutil, runpy
+import os,hashlib, json,subprocess as sp,threading, tempfile, shutil, runpy, time
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import unquote
@@ -21,6 +21,8 @@ parser.add_argument('--launcher',type=Path,help='the published launcher instead 
 parser.add_argument('--notes',type=Path,help='release text of the candidate')
 parser.add_argument('--work',type=Path,help='scratch folder, default beside the launcher tree')
 parser.add_argument('--signed',action='store_true',help='Use a disposable copy of the original Bethesda executable')
+parser.add_argument('--installed-by',type=Path,help='launcher that installs the old pack, default the tested one')
+parser.add_argument('--limit',type=int,default=499999999,help='largest download the update may ask for, in bytes')
 args=parser.parse_args()
 if args.window and (not args.cumulative or args.start!='0.4.1' or args.edition!='fixed' or args.language!='en' or args.cycle or args.clean_voice or args.fault):
     parser.error('--window requires a cumulative update of Fixed EN from 0.4.1')
@@ -51,7 +53,7 @@ w=K/('.work/komp041/_work/transfer-'+edition+'-'+language if args.candidate else
 if args.cycle:w=w.with_name('transfer-cycle')
 if args.cumulative:
     w=(args.work.resolve() if args.work else K/'.work/komp042/_work')/(w.name+('-from041' if args.start=='0.4.1' else ''))
-    library=K/'.work/komp042/github/KrinikOblivionLauncher'
+    from komp_launcher_tree import SRC as library
 
 w.mkdir(parents=True,exist_ok=True)
 b=runpy.run_path(str(library/'build.py'))
@@ -160,7 +162,9 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
         dst=target/rel
         assert dst.resolve().is_relative_to(target)
         dst.parent.mkdir(exist_ok=True,parents=True)
-        shutil.copyfile((game/'.komp/originals' if orig else game)/rel,dst)
+        # A stock file that the installed pack leaves alone has no backup, the game still holds it. The launcher checks its hash.
+        saved=game/'.komp/originals'/rel
+        shutil.copyfile(saved if orig and saved.is_file() else game/rel,dst)
     for name in ['OblivionRemastered.exe','OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe',*oldcat['requiredFiles']]:
         copy(name)
     if args.signed:
@@ -219,11 +223,11 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
         t=threading.Thread(target=http.serve_forever,daemon=True)
         t.start()
         try:
-            env=dict(os.environ,TMP=str(root),TEMP=str(root),KRINIK_LAUNCHER_STATE_DIR=str(root/'state'),KRINIK_LAUNCHER_DRY='1', KRINIK_LAUNCHER_FEED=url)
+            env=dict(os.environ,TMP=str(root),TEMP=str(root),KRINIK_LAUNCHER_STATE_DIR=str(root/'state'),KRINIK_LAUNCHER_DRY='1', KRINIK_LAUNCHER_FEED=url,KOMP_TRANSFER_LIMIT=str(args.limit))
             exe=root/'trial.exe'
             sp.run([str(b['find_csc']()),'-nologo','-langversion:latest','-out:'+str(exe),str(Path(__file__).with_suffix('.cs'))],env=env,check=True)
             def trial(app,*mode):
-                return sp.run([exe,app,w,edition,language,oldcat['release'],manifest['version'],manifest['root'],*mode],cwd=root,env=env,timeout=420)
+                return sp.run([exe,app,w,edition,language,oldcat['release'],manifest['version'],manifest['root'],*mode],cwd=root,env=env,timeout=420 if args.limit<10**9 else 1700)
             # Plan 172 D3/D6/D8. Verify the selected files on disk independently of the receipt.
             if args.clean_voice:
                 voice=args.clean_voice
@@ -311,7 +315,7 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 print('PASS cold',before,'voice',price,'offline and removal 0, originals',len(originals))
                 raise SystemExit(0)
             if args.candidate:
-                trial(launcher if args.cumulative else old.parent/'KrinikOblivionLauncher_0.4.0.exe','old').check_returncode()
+                trial((args.installed_by.resolve() if args.installed_by else launcher) if args.cumulative else old.parent/'KrinikOblivionLauncher_0.4.0.exe','old').check_returncode()
                 if args.window:
                     import sys
                     sys.path.insert(0,str(Path(__file__).parent))
@@ -340,7 +344,18 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                         with (target/a['path']).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==a['sha256'],a['path']
                     print('refused damaged',largest,'previous installation intact')
                     test=trial(launcher,'upgrade')
-                else:test=trial(launcher,edition)
+                else:
+                    # The room the update really takes: free bytes of the drive before it, at the lowest moment and after it.
+                    free=lambda:shutil.disk_usage(target).free
+                    start,low,ready=free(),[free()],threading.Event()
+                    def watch():
+                        while not ready.wait(.25):low[0]=min(low[0],free())
+                    watcher=threading.Thread(target=watch,daemon=True)
+                    watcher.start()
+                    clock=time.monotonic()
+                    test=trial(launcher,edition)
+                    ready.set();watcher.join()
+                    print(f'room taken at most {(start-low[0])/1e9:.2f} GB, at the end {(start-free())/1e9:.2f} GB, {time.monotonic()-clock:.0f} s',flush=True)
             else:
                 test=trial(launcher)
         finally:
@@ -348,7 +363,7 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
             t.join()
             log=root/'KrinikOblivionLauncher.log'
             if log.is_file():shutil.copyfile(log,w/'transfer-log.txt')
-        assert test.returncode==0 and 0<Local.total<500000000,(test.returncode,Local.requests)
+        assert test.returncode==0 and 0<Local.total<max(500000000,args.limit*1.05),(test.returncode,Local.requests)
         if (not args.candidate or edition=='full') and args.fault!='damaged':
             assert Local.broken and Local.resumed,Local.requests
         selected=manifest['files']

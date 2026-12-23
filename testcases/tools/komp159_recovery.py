@@ -10,7 +10,7 @@ import time
 
 tools=Path(__file__).resolve().parent
 k=tools.parents[1]
-repo=k/'.work/komp042/github'
+from komp_launcher_tree import REPO as repo
 src=repo/'KrinikOblivionLauncher'
 build=runpy.run_path(str(src/'build.py'))
 app=src/'bin'/f"KrinikOblivionLauncher_{build['version']()}.exe"

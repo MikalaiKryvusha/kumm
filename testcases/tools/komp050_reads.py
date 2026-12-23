@@ -4,7 +4,7 @@ from pathlib import Path
 
 tools=Path(__file__).resolve().parent
 k=tools.parents[1]
-repo=k/'.work/komp042/github'
+from komp_launcher_tree import REPO as repo
 src=repo/'KrinikOblivionLauncher'
 b=runpy.run_path(str(src/'build.py'))
 old=sys.argv[1]=='before'

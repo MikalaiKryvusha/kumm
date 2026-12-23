@@ -16,14 +16,16 @@ class LocalTransfer {
     static object Job()=>Activator.CreateInstance(T("Job"),true);
     static bool decline;
     static int approvals = int.MaxValue;
-    static long limit = 499999999;
+    static long limit = long.Parse(Environment.GetEnvironmentVariable("KOMP_TRANSFER_LIMIT") ?? "499999999");
     static bool Confirm(long bytes,int count,bool whole){
         Console.WriteLine("proposal "+bytes+" bytes, "+count+" files, full="+whole);
         File.AppendAllText("offers.txt",bytes+Environment.NewLine);
         return !decline && !whole && bytes>=0 && bytes<=limit && approvals-->0;
     }
     static string Apply(object update) {
-        return (string)Call(update,"Run",Job(),new Func<bool>(()=>false),new Action<bool>(x=>{}),"Install",new Func<long,int,bool,bool>(Confirm));
+        var answer=(string)Call(update,"Run",Job(),new Func<bool>(()=>false),new Action<bool>(x=>{}),"Install",new Func<long,int,bool,bool>(Confirm));
+        Console.WriteLine("asked for "+update.GetType().GetProperty("RequiredSpace",Flags)?.GetValue(update)+" bytes of free space");
+        return answer;
     }
     static int Main(string[] args) {
         lib=Assembly.LoadFile(args[0]);

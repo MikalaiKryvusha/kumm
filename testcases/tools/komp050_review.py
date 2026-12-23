@@ -4,7 +4,7 @@ from pathlib import Path
 
 tools=Path(__file__).resolve().parent
 k=tools.parents[1]
-src=k/'.work/komp042/github/KrinikOblivionLauncher'
+from komp_launcher_tree import SRC as src
 b=runpy.run_path(str(src/'build.py'))
 with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
     exe=Path(tmp)/'Review050.exe'
@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory(dir=k/'.work/tmp') as tmp:
                     requests.append(self.path)
                     n=len(requests)
                     fp=hashlib.sha256(b'stand' if n==1 else b'stand changed').hexdigest()
-                    v='0.5.0' if n<=2 else '0.5.1'
+                    v='0.5.0' if n<=2 else b['version']().rsplit('.',1)[0]+'.99' # newer than the build
                     asset=dict(state='uploaded',size=100,digest='sha256:'+fp,name='Krinik_Oblivion_Mod_Pack_0_4_1.zip.001',browser_download_url=address+'/part.001')
                     file=dict(asset,name='KrinikOblivionLauncher_'+v+'.exe',browser_download_url=address+'/launcher.exe')
                     body=[dict(tag_name='v0.4.1',body='krinik-game: 1.512.105.0 sha256:'+fp,assets=[asset]),
