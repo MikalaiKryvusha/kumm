@@ -25,7 +25,7 @@ The head names the packages of the archive. When the game cannot unpack it eithe
 - [ ] One start each on a meadow by day, the file as it is and the file with the byte, the same place, two stills. Equal pictures and a changed third one without the archive answer the hypothesis.
 - [ ] When it holds: a step of the composer that sets the byte, digest before and after, the pictures to Nikolai.
 
-**TWINS:** searched the first block of every archive in `~mods` of Full with `komp` reader of the seat mods31, `utoc.py` and `retoc list` of 41 archives: only this one is refused.
+**TWINS:** `retoc info` on all 64 archives in `~mods` of the installed Full on 23 December 23:49: only this one is refused.
 
 **Hygiene:** the copy with the byte is read by retoc 5.8. **Functional run:** NONE.
 
