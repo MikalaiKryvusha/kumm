@@ -316,7 +316,7 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                     import sys
                     sys.path.insert(0,str(Path(__file__).parent))
                     from komp042_window import walk
-                    walk(root,launcher,env,args.window,w)
+                    walk(root,launcher,env,args.window,w,manifest['version'])
                     receipt=json.loads((target/'.komp/installation.json').read_text('utf-8-sig'))
                     assert receipt['version']==manifest['version'] and receipt['profile']==edition
                     assert receipt['language']==language and receipt['voice']=='original'

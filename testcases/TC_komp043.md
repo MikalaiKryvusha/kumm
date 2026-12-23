@@ -57,7 +57,7 @@
 2. Staging without the voices: `python -B -X utf8 testcases/tools/komp042_stage.py .work/ft_build43/_work/cand3/Krinik_Oblivion_Mod_Pack_0_4_3 .work/d43 .work/komp043/notes043_stand.md 0.4.3`. The notes are those of 0.4.2 with the new number, for the stand only.
 3. The update button of the published Launcher 0.5.1, P5 with it: `python -B -X utf8 testcases/tools/komp040_transfer.py --candidate .work/d43/delivery --cumulative .work/d43/patch --launcher .work/ft_042_delivery/download/KrinikOblivionLauncher_0.5.1.exe --notes .work/komp043/notes043_stand.md --work .work/d43w --edition fixed --language en --from 0.4.1 --window ru`, on a private desktop, in a copy of the game.
 4. P4: the same command without `--window`, with `--edition full --language ru`. The stand breaks the largest file off in the middle and goes on.
-5. P2 and P3 have no command yet: the removal on the installed game, and a disk with too little space, the launcher has no switch for it.
+5. P2 on a copy: command 3 without `--window` and `--from`, with `--edition full --language ru --clean-voice SynthVoiceRu`, it installs on a clean copy and removes the pack. No game may run beside P2, P4 and P5, the launcher refuses then. P2 on the installed game and P3 have no command yet: the removal on the installed game, and a disk with too little space, the launcher has no switch for it.
 
 The delivery with the voices, 11.5 GB, waits for Nikolai's word about the free space ([epic 175](../../OblivionRemastered/plans/175_EPIC_komp043.md)): 47 GB were free at 04:17, and another launcher would change the very thing that is tested.
 
@@ -66,5 +66,5 @@ The delivery with the voices, 11.5 GB, waits for Nikolai's word about the free s
 | P1 | smoke | Launcher: Russian voices, then English, then Russian again | Each time the chosen speech, the eleven `.bsa` files of the game come back by hash | not run |
 | P2 | | Remove the pack | The game folder equals the clean one by hash | not run |
 | P3 | boundary | An update with too little free space | The launcher says how much is missing and changes nothing | not run |
-| P4 | failure | The update is stopped in the middle and started again | It goes on, no file twice, no half installation | not run |
-| P5 | control | Fixed Vanilla, both languages, update from 0.4.2 | Nothing to load but the lists, every file equal by hash | not run |
+| P4 | failure | The update is stopped in the middle and started again | It goes on, no file twice, no half installation | pass without the voices, 640 files by hash, from 0.4.1, [run](reports/2026-12-23_komp043_delivery.md) |
+| P5 | control | Fixed Vanilla, both languages, update from 0.4.2 | Nothing to load but the lists, every file equal by hash | pass for English through the window, «Нужно скачать 0 Б», from 0.4.1, [run](reports/2026-12-23_komp043_delivery.md). Russian and the start from 0.4.2 are open |

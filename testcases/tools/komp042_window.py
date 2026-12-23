@@ -29,7 +29,7 @@ def click(hwnd):
     win.user.PostMessageW(hwnd, 0x202, 0, 0x80008)
 
 
-def walk(root, launcher, env, lang, output):
+def walk(root, launcher, env, lang, output, wanted):
     assert (root/'fixture-only').is_file() and root.parent == output
     assert env['KRINIK_LAUNCHER_FEED'].startswith('http://127.0.0.1:')
     game = root/'game'
@@ -103,15 +103,15 @@ def walk(root, launcher, env, lang, output):
                                 click(buttons[key])
                             pressed=True
                     elif dry:
-                        if '/releases/tag/v0.4.2#' in lines():
-                            print('notes',next(l for l in lines().splitlines() if '/releases/tag/v0.4.2#' in l))
+                        if f'/releases/tag/v{wanted}#' in lines():
+                            print('notes',next(l for l in lines().splitlines() if f'/releases/tag/v{wanted}#' in l))
                             break
-                    elif version()=='0.4.2' and ('Играть' if lang=='ru' else 'Play') in buttons:
+                    elif version()==wanted and ('Играть' if lang=='ru' else 'Play') in buttons:
                         time.sleep(.7)
                         break
                     else:
                         yes = next((k for k in buttons if k.lower().replace('&','') in ('да','yes','подтвердить','confirm')),None)
-                        if yes and any('0.4.2' in k and '0.4.1' in k for k in buttons):
+                        if yes and any(wanted in k and '0.4.1' in k for k in buttons):
                             win.user.PostMessageW(buttons[yes],0xf5,0,0)
                 else:
                     raise TimeoutError('No expected transition')
