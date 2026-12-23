@@ -98,7 +98,7 @@
 
 ## Entries
 
-### EXP-0793 · 2026-12-23 · ✅ · #oblivion #shaders #mods #research #coverage
+### EXP-0794 · 2026-12-23 · ✅ · #oblivion #shaders #mods #research #coverage
 class: list-of-another-taken-for-the-whole
 mechanized: `tools/pack050/foliage_find.py` of OblivionRemastered finds the shaders by their arithmetic, `test_foliage.py` pins the count
 **Context:** a mod repairs 62 shaders of leaves by a table of checksums. We were to write the same repair ourselves.
