@@ -189,7 +189,7 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 
 - `ATMSubsystem` (`/Script/AtmosphericToolRuntime`) keeps the hour of the day as a float from 0 to 24 at +0x2C, `GetTime` only returns it. `SetTime` (exec 0x45889E0) and `SetDeltaTime` (exec 0x4588840, step at +0x30) hand a new hour to one function, `exe+0x4568570` (subsystem, hour), which has two more callers inside the subsystem, 0x45847B6 and 0x45849EF.
 - `VAltarGameDateTimeSystem` holds day, month, year and days passed, no hour.
-- Open, for the first run in the game: how often 0x4568570 is called, and whether the hour goes on inside a building.
+- Seen in the game on 23 December 21:31: the hour goes on in a cave, 11 new minutes in a minute at the timescale of 10. A compass widget takes a further text block: `retoc` and UAssetGUI accept two new exports at the end of the package, the block follows the plate by itself.
 - **Resource HUD (Nexus 5804) of Full does nothing in our game:** `MSPR.log` says «stays off: the exe is not Steam 19115871». On an exe it accepts it draws a clock of its own above the compass, so the setting `bClock` has to be 0 beside our clock.
 
 ### Personal records of creatures and temporary forms (23 December 2026, Steam 1.512.105.0, read in the executable, nothing called)
