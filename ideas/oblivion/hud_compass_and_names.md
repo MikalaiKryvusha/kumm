@@ -21,7 +21,7 @@ Compared by `.work/hud_mods/compare.py`, names of the assets only.
 - [ ] His choice into his own game.
 - [x] Compass in the pack: our own module KrinikOblivionCompass. [OWNER] 23 December 2026 15:41 Minsk · «свой мод компаса напишем». After 0.4.3. He picks the look from the pictures: colour, size, opacity. First step: the variant `glass` of the runner, it changes the opacity of the plate in the running game.
   - **The look he ordered.** [OWNER] 23 December 2026 15:54 Minsk, to the seat helper3 · «компас старайтесь нарисовать формы оригинальной» · «только меньше размером, и фон полупрозрачный». So: the shape of the game's own compass, smaller, a half transparent background. [AI] «Original» is read as the compass of the game, not the one of Better HUD that the pack shows now. How much smaller and how transparent is open, his eye decides on the pictures. [/AI]
-- [ ] The name plate in the pack: permission of Caites or our own change, open.
+- [ ] 🎯 The names without the plate go into 0.4.3 as our own change of the game's asset. [OWNER] 23 December 2026 15:56 Minsk · «имя в разговоре нравится, делаем в 0.4.3.».
 - [ ] The pack carries Better HUD 13 already. A recorded decision about its terms was not found on 23 December, look before the release and tell him.
 
 **His order for the look,** [OWNER] 23 December 2026 15:55 Minsk · «меньше и прозрачнее в цвет бумаги хочу увидеть вариант» · «формы как оригинальный». Two drawings A and B, plate 55 % and 30 % opaque, 65 % size, stand first on the page `../OblivionRemastered/releases/0.5.0/comparison/hud/index.html`, made by `.work/hud_mods/paper.py` over his own pictures. They are drawings, not the game. He has not picked yet.
