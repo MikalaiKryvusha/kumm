@@ -48,4 +48,5 @@
 | ReplicaStaffofSheogorath | Посох безумца | Ложный посох Шеогората | Madman's Staff |
 
 ✅ **Chosen.** [OWNER] 24 December 2026 00:09 Minsk · «Ледяной посох Немой Череп Немой Ваббаджек в остальном А». So column A, and from column B the ice, the skull and the Wabbajack: Ice Staff, Silent Skull, Silent Wabbajack in English. In the step since 00:10, not in c2.
-- [ ] His choice into `STAVES` of `tools/pack050/staves.py`, branch `0.4.5`, both languages, the test compares the tables. Then a new candidate.
+✅ **Approved with pictures.** [OWNER] 24 December 2026 00:13 Minsk · «да, названия посохов одобрены». He had the page with the icons of the game, where the three wooden staves and the one of the goblin share one icon. Candidate c3 has the names, catalogue eff6e0464731, 19 tests pass.
+- [x] His choice into `STAVES` of `tools/pack050/staves.py`, branch `0.4.5`, both languages, the test compares the tables. Then a new candidate.

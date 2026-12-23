@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цвета качества · три привычные шкалы</title>
+<style>
+ body{margin:0;background:#17150f;color:#e9dfc8;font:18px/1.5 Georgia,serif}
+ main{max-width:1760px;margin:0 auto;padding:24px}
+ h1{font-size:32px;margin:0 0 6px} h2{font-size:23px;margin:0 0 4px} p{margin:0 0 12px;max-width:1100px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(817px,1fr));gap:34px 40px;margin-top:22px}
+ .panel{position:relative;width:817px;height:486px;background:url(quality_list.webp);border-radius:4px;overflow:hidden}
+ .panel span{position:absolute;transform:translateY(-50%);white-space:nowrap;font:600 25px/1 Constantia,"Palatino Linotype",Georgia,serif}
+ .advice{color:#e0b45c} .soft{color:#b9ad92;font-size:16px}
+ .chips{display:flex;gap:8px;margin:0 0 10px;align-items:center;font-size:15px;color:#b9ad92}
+ .chips i{display:inline-block;width:34px;height:18px;border-radius:3px;border:1px solid #0008}
+ table{border-collapse:collapse;margin-top:34px} td,th{border:1px solid #4a412f;padding:7px 14px;text-align:left;font-weight:400} th{color:#e0b45c}
+ td i{display:inline-block;width:20px;height:20px;border-radius:3px;margin-right:4px;vertical-align:-4px}
+</style>
+<main>
+<h1>Цвета качества: три привычные шкалы</h1>
+<p>На каждом списке видна вся шкала сверху вниз: лучшие вещи V, IV, III, II, I, затем обычный меч без метки, затем вещи хуже обычных. Цвета приглушены до чернил на пергаменте. Рядом с названием стоят исходные яркие цвета.</p>
+<p class="soft">Вещи хуже обычных во всех трёх вариантах серые: так делают World of Warcraft и Grim Dawn. Качества в игре ещё нет, это предложение. Шрифт цифр приблизительный, в игре будет родной.</p>
+<div class="grid" id="grid"></div>
+<table id="games"></table>
+</main>
+<script>
+const rows=[[339,5],[367,4],[338,3],[331,2],[320,1],[345,0],[289,-1],[256,-3],[272,-5]];
+const roman=["","I","II","III","IV","V"];
+// Ink of a hue on the parchment: the lightness is close to the letters of the game, the colour is muted.
+const ink={green:"#3d6b3a",blue:"#2f5f8f",purple:"#6b4689",orange:"#a4521c",red:"#8e2a22",gold:"#86650f",yellow:"#7d6a1c",grey:"#77706a"};
+const raw={green:"#1eff00",blue:"#0070dd",purple:"#a335ee",orange:"#ff8000",red:"#e02020",gold:"#e6b93c",yellow:"#ffff55",grey:"#9d9d9d",white:"#ffffff"};
+const variants=[
+ ["1. Как в World of Warcraft и Borderlands","Мой совет. Первые четыре цвета игроки знают лучше всего, и ни одну ступень не спутать с соседней. Красный для высшей ступени взят из Vermintide 2.",["green","blue","purple","orange","red"]],
+ ["2. Как в The Elder Scrolls Online","Игра той же серии. Золотой и оранжевый на пергаменте похожи, поэтому ступени IV и V различает в основном цифра.",["green","blue","purple","gold","orange"]],
+ ["3. Как в Diablo 4","Жёлтый, оранжевый и золотой на пергаменте почти сливаются.",["blue","yellow","orange","gold","purple"]],
+];
+const games=[
+ ["World of Warcraft",["grey","white","green","blue","purple","orange"],"серый у хлама"],
+ ["The Elder Scrolls Online",["white","green","blue","purple","gold","orange"],"оранжевый у мифических вещей"],
+ ["Borderlands 4",["white","green","blue","purple","orange"],""],
+ ["Destiny",["white","green","blue","purple","gold"],"золотой у экзотики"],
+ ["Vermintide 2",["green","blue","orange","red"],"красный выше оранжевого"],
+ ["Diablo 4",["white","blue","yellow","orange","gold"],"высшие вещи светятся фиолетовым"],
+];
+const chip=c=>`<i style="background:${raw[c]}"></i>`;
+document.getElementById("grid").innerHTML=variants.map(([name,why,steps],n)=>`<section><h2${n?"":' class="advice"'}>${name}</h2><p class="soft">${why}</p>
+ <div class="chips">I ${steps.map(chip).join("")} V</div>
+ <div class="panel">${rows.map(([x,q],i)=>q?`<span style="left:${x+12}px;top:${26+54*i}px;color:${ink[q>0?steps[q-1]:"grey"]}">${q<0?"\u2212":""}${roman[Math.abs(q)]}</span>`:"").join("")}</div></section>`).join("");
+document.getElementById("games").innerHTML="<tr><th>Игра</th><th>От худших вещей к лучшим</th><th></th></tr>"+games.map(([g,s,t])=>`<tr><td>${g}</td><td>${s.map(chip).join("")}</td><td class="soft">${t}</td></tr>`).join("");
+</script>
+</html>

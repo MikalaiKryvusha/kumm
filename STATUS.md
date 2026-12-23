@@ -1,7 +1,7 @@
 # KUMM — Current Status
 
 <!-- main043 -->
-## 23 December 2026, 22:51 · the coordinator is the seat main045, session 3f8a29f1 · read this first
+## 24 December 2026, 00:16 · the coordinator is the seat main045b, session 334c8fab, since 00:09 · read this first
 
 🎯 **The next release is 0.4.5,** [plan 178](../OblivionRemastered/plans/178_komp045.md), its contents and steps. [OWNER] 23 December 2026 22:43 Minsk · «сделаем небольшую промежуточную версию 0.4.5, в неё возьмем то, что у нас уже готово или будет готово сегодня...завтра». The generator and the skills stay for 0.5.0.
 
@@ -21,7 +21,7 @@
 2. **A fresh helper runs candidate c2,** the seat mods045 is closed: `node tools/open_chat.mjs .work/team045/run045.txt "Помощник: прогон кандидата 0.4.5"`. First of all the names of the blank staves, he saw «MISSING STRING TABLE ENTRY» on a still of t3 at 00:04 and called it a bug: that run had the plugin without the text table, c2 has the names, nobody has seen them yet. In the same run films and stills of the new things for the notes.
 3. **After the launcher is out:** public `main` has two commits more, `0.5.0` and `0.4.5` take it, `git merge main`.
 4. **The cost of the leaves with the game in front,** 12 minutes, he turns his film off when he is asked: `python -B -X utf8 testcases/tools/komp-foliage/series.py ab ab .work/team045/leaves`, not through `komp_hidden.py`.
-5. ✅ **The names of the 13 blank staves are chosen** and stand in the step of branch `0.4.5`, [OWNER] 24 December 2026 00:09 Minsk · «Ледяной посох Немой Череп Немой Ваббаджек в остальном А», [card](ideas/oblivion/nexus-5842.md). 🔴 c2 has the old names, so compose **c3** before the run, two minutes, `build.py` as in `.work/team045/build_c2.txt`: from `.work/ft_045` `python -B -X utf8 tools/pack050/build.py ../ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4 D:/Games/Oblivion/Oblivion_Remastered ../komp045/c3/Krinik_Oblivion_Mod_Pack_0_4_5`.
+5. ✅ **The names of the 13 blank staves are chosen** and stand in the step of branch `0.4.5`, [OWNER] 24 December 2026 00:09 Minsk · «Ледяной посох Немой Череп Немой Ваббаджек в остальном А», [card](ideas/oblivion/nexus-5842.md). Approved again with pictures at 00:13. ✅ **c3 is composed with them,** `.work/komp045/c3`, catalogue eff6e0464731, 19 tests pass, the run takes c3 and no more c2. Made by `build.py` as in `.work/team045/build_c2.txt`: from `.work/ft_045` `python -B -X utf8 tools/pack050/build.py ../ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4 D:/Games/Oblivion/Oblivion_Remastered ../komp045/c3/Krinik_Oblivion_Mod_Pack_0_4_5`.
    **The quality of things in the lists,** ✅ decided, a Roman numeral behind the name, [OWNER] 24 December 2026 00:09 Minsk · «Уровни делаем как 1. Римская цифра после имени», [idea 37](ideas/oblivion/37_item_level_and_quality.md). The module of quality itself is not begun and is not in 0.4.5.
 6. Steps 4 to 7 of [plan 178](../OblivionRemastered/plans/178_komp045.md): `0.5.0` takes `0.4.5`, the strict review, notes, guide, README, his look, his word.
 7. Then the audit of the skills, `.work/team050/skills.txt`, its text names an old coordinator. [Bug 282](bugs/282_komp_greener_grass_header.md), Greener Grass, wants two stills to compare.
