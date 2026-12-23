@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0766 · 2026-12-23 · ❌→✅ · #oblivion #launcher #stand #process #timeout #owner
+class: stand-blames-the-product
+mechanized: `none-yet: komp165_handoff.py should refuse to start while a launcher from .work/tmp is alive, and end its own launcher in every case`
+**Context:** four old launchers one after another through `komp165_handoff.py --published`, each under `timeout 55`, to save time.
+**Tried / did:** `timeout` killed the test after its last PASS and before its clean-up. The launcher it had opened lived on for eight minutes and held the signal «one window per session».
+**Result:** ❌ The next two versions failed, I wrote the red down as an open question about the product, and the owner could not have opened his own launcher from the desktop. ✅ The main agent found the process, it was stopped by its number after a look at its path.
+**Lesson:** a test that opens programs is never cut off by `timeout`, it gets an end of its own that closes them. After every such run list the processes that are left. Two reds after a run that was cut off are first a question to the machine.
+**Repro:** `timeout 55 python testcases/tools/komp165_handoff.py --published`, then the same without the timeout.
+**Trigger:** `timeout` before a test with windows or services, «the window does not open», a series where everything fails after one point.
+
 ### EXP-0765 · 2026-12-23 · ❌→✅ · #oblivion #dialogue #quests #voices #stand
 class: stand-blames-the-product
 mechanized: `testcases/tools/komp-voices/palace.py greet` (starts the quest, then talks as a player)
