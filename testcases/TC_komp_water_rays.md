@@ -19,7 +19,8 @@
 |---|---|---|---|---|
 | W1 | smoke | The page «Графика», the row below «Качество отражений» | «Трассировка лучей в воде», «Выкл.», its text fits. All variables of `rays.py read` equal those of the published pack | open |
 | W2 | smoke | One click to «Вкл.», back to the lake of his save | The log says «on». The variables of variant `land`, true trees. The water shows the shore without the trail of the bow, the trees with leaves. The game lives | open |
-| W3 | smoke | Leave the page, leave the game, start it again | The row says «Вкл.», the water is by rays from the first look at the world | open |
+| W3 | smoke | «Применить изменения» (F), leave the page, leave the game, start it again | The row says «Вкл.», the water is by rays from the first look at the world | open |
+| W3b | boundary | «Вкл.», then leave the page without F and refuse to keep the changes | The row and the water are back at «Выкл.» | open |
 | W4 | | Back to «Выкл.» | Every variable has its value of W1, but for the four of the true trees. The picture as in W1 | open |
 | W5 | boundary | On and off six times, the last clicks while the switch is still at work | The last click counts, no hang of the video driver | open |
 | W6 | | All four levels of reflection quality while the switch is on, then the same while it is off again | On: the water stays. Off: `Allow`, `DownsampleFactor` and `MaxRoughnessToTraceForFoliage` are those of the level | open |
