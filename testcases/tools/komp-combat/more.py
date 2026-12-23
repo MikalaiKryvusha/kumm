@@ -1,0 +1,432 @@
+"""The open cases of KrinikOblivionCombat: creatures, spells, staffs, stealth, a save, the cost. Steps of cases.py, played by run.py.
+
+  beast            C4   a bear: head to body by the arrow's own line, a miss, then an archer's arrow in the hero
+  spells           C6 C7   touch, over time, two damage effects, an area spell on one who sees the hero and one who does not
+  tools            C8   a staff, an enchanted sword, a healing spell, a reflected spell
+  posture          C9   standing, walking, running, each crouched or not, every detection line against the table of the plan
+  rat              C18  a rat far away, the hero comes nearer crouched, on foot, running, in heavy boots, by night
+  message          C12  the line of a hidden spell as a picture
+  again            C11  quicksave, death, load, then one arrow in the body, one in the head and the mirror of the formula
+  plain            K1   with the probe alone: body, head, from hiding, a sword drawn in flight, a hidden spell: the game's own numbers
+  cost             C13  20 s without people around and 20 s with six of them, frame times
+The numbers a line is compared with are typed from the table of the plan and the formula on the game map, not taken from rules.hpp.
+`more.py check <MSPR.log>...` compares that table with old logs, without the game.
+[NOT-TESTED] in the game
+"""
+import json
+from pathlib import Path
+import re
+import sys
+import time
+
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
+from cases import FIND, FIRE, TARGET, VICTIM, BOW, SWORD, Combat, near, number  # noqa: E402
+
+BEAR, RAT = "00097A16", "00185412"
+TOUCH, LONG, TWO, AREA, HEAL = "000A97E6", "000359BA", "0004DC27", "000A97E8", "000A9822"
+STAFF, FLAMING, REFLECT, BOOTS = "000E944B", "0008E9FE", "0000CF4B", "0003E9B6"
+# On foot, on foot walking, crouched, crouched walking. Order: base, boots, boots x, reach, reach outside x, running x, skill x,
+# without sight x, fight, light x, sleep, attack.
+TABLE = ((-25, 14, 1.5, 2000, 2.5, 1.3, .5, .5, 75, 1.4, -10, 100), (-30, 14, 1.5, 2000, 2.5, 1.3, .5, .5, 75, 1.4, -10, 100),
+         (-10, 20, 4, 2000, 1.7, 1.5, .6, .3, 50, 2.5, -10, 100), (-15, 15, 3, 2000, 1.5, 1.5, .5, .2, 50, 2.5, -15, 100))
+SOUND, LIGHT = (2.0, 1.6, 1.6, .8, .8, .8), 15.0  # not sneaking, then by rank of Sneak. SETTING lines of run c4
+LINE = re.compile(r"PAIR (\w+) flags (\w+) distance (\d+) light (-?\d+) boots (\d+) sight (\d+) chameleon (\d+) Sneak (\d+) against (\d+) "
+                  r".*game (-?\d+) ours (-?\d+)")
+TURN = FIND + """
+ if not best then return "gone" end
+ local a,b=h:K2_GetActorLocation(),best:K2_GetActorLocation()
+ local yaw=math.deg(math.atan(a.Y-b.Y,a.X-b.X))
+ best:K2_SetActorRotation({Pitch=0,Yaw=yaw,Roll=0},false) return "it faces the hero"
+"""
+HEALTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(8))"
+
+
+def wanted(flags, distance, light, boots, sight, chameleon, sneak, against):
+    """The level Better Sneak's table gives, by the formula on the game map."""
+    crouched, running, moving = flags & 4, flags & 8, flags & 2
+    n = TABLE[(2 if crouched else 0) + (0 if running else 1)]
+    reach = n[3] * (n[4] if flags & 0x100 else 1)
+    if distance > reach:
+        return -50 if flags & 1 else 0
+    way = (reach - distance) / reach
+    rank = 1 + min(4, sneak // 25) if crouched else 0
+    noise = (n[1] + n[2] * boots) * (n[5] if running else 1) if moving else 0
+    sound = max(0, noise * way * (1 if sight else n[7]) * SOUND[rank])
+    seen = max(0, n[9] * (light + LIGHT) * way * (1 if sight else 0) * (100 - chameleon) / 100)
+    skill = n[6] * (min(100, against) * way - (min(100, sneak) if crouched else 0))
+    level = n[0] + sound + seen + skill
+    return 1 if 0 < level < 1 else int(level)
+
+
+class More(Combat):
+    def pairs(self, ref=None):
+        """Detection lines since the last log(): flags, distance, light, boots, sight, chameleon, Sneak, against, game, ours."""
+        rows = []
+        for s in self.last:
+            if (m := LINE.search(s)) and (ref is None or m[1].lower() == ref):
+                rows.append((int(m[2], 16), *map(int, m.groups()[2:])))
+        return rows
+
+    def held(self, rows):
+        """Lines outside a fight whose level is not the table's. The distance is written without its fraction, one point is that."""
+        return [r for r in rows if not r[0] & 0xF0 and abs(wanted(*r[:8]) - r[9]) > 1]
+
+    # ------------------------------------------------------------------ C4
+
+    def beast(self):
+        self.console("set gamehour to 12")
+        self.crouch("off")
+        self.place(BEAR)
+        doubled, plain, wrong = [], [], []
+        for aim in ("head9", "body", "head16", "body", "head4", "head24", "body", "head12"):
+            self.step(230)
+            self.shot(aim)
+            text = "\n".join(self.last)
+            bones = re.findall(r"arrow into «([^»]*)»", text)
+            for before, after in re.findall(r"DAMAGE hit .* game ([\d.]+) left ([\d.]+)", text):
+                ratio, head = float(after) / float(before), bool(bones) and "head" in bones[-1].lower()
+                (doubled if head else plain).append(round(ratio, 3))
+                if not near(ratio, 2 if head else 1):
+                    wrong.append((aim, bones, ratio))
+            print("bear", aim, bones, flush=True)
+            if len(doubled) >= 2 and len(plain) >= 2:
+                break
+        self.verdict("C4 a creature", len(doubled) >= 2 and len(plain) >= 2 and not wrong, "head", doubled, "elsewhere", plain, wrong)
+        self.step(250)
+        self.shot("head160")
+        text = "\n".join(self.last)
+        self.verdict("C4 a miss", " HIT hit" not in text and "headshot" not in text, re.findall(r"HIT hit.*|headshot.*", text))
+        self.archer()
+
+    def archer(self):
+        """An arrow of somebody else in the hero. The fight AI is off since ready_up, so it is switched on for this case."""
+        self.clear()
+        self.console("tcai")
+        self.place("00045946")  # SEGoldenSaintGuardWilderness1 of the game carries a bow
+        ref = self.state["target"]
+        self.step(700)
+        before = int(self.ask(HEALTH))
+        self.log("^$")
+        self.console(f"prid {ref}")
+        self.console("startcombat player")
+        arrows = []
+        for _ in range(14):
+            time.sleep(2)
+            arrows += [s for s in self.log("^$") if re.search(r"SEND|TOUCH|headshot|arrow into|sneak shot", s)]
+            if sum("TOUCH" in s or "SEND" in s for s in arrows) >= 3:
+                break
+        lost = before - int(self.ask(HEALTH))
+        self.console("tcai")
+        self.clear()
+        foreign = [s for s in arrows if "player 0" in s]
+        ours = [s for s in arrows if re.search("headshot|arrow into|sneak shot", s)]
+        if not foreign:
+            print("NOT REACHED C4 an archer's arrow: nobody shot", "health lost", lost, flush=True)
+        else:
+            self.verdict("C4 an archer's arrow", not ours, len(foreign), "arrows of the archer, health lost", lost, "lines of the module", ours)
+
+    # ------------------------------------------------------------------ C6, C7
+
+    def effects(self):
+        """Of the last casts: code, item, type, flags, shot, the game's strength, what is left."""
+        return [(m[1], m[2], int(m[3]), int(m[4], 16), int(m[5], 16), float(m[6]), float(m[7])) for s in self.last
+                if (m := re.search(r"EFFECT cast \d+ (\w+) item (\w+) type (\d+) range \d+ flags (\w+) shot (\w+) game ([\d.]+) left ([\d.]+)", s))]
+
+    def factor(self):
+        found = [float(x) for s in self.last for x in re.findall(r"seen \d+ Destruction \d+ Sneak \d+ -> x([\d.]+)", s)]
+        return found[-1] if found else 0
+
+    def hidden_cast(self, case, form, distance, codes, dim=95):
+        self.hidden_target(distance, dim=dim)
+        self.spell(form)
+        rows, want = [e for e in self.effects() if e[0] in codes], self.factor()
+        ok = want > 1 and {e[0] for e in rows} == set(codes) and all(near(e[6] / e[5], want) for e in rows)
+        self.verdict(case, ok, "factor", want, [(e[0], e[5], e[6]) for e in rows])
+
+    def spells(self):
+        for form in (TOUCH, LONG, TWO, AREA, HEAL):
+            self.console("player.addspell " + form)
+        self.hidden_cast("C6 by touch", TOUCH, 130, ("FIDG",), 99)
+        self.hidden_cast("C6 over five seconds", LONG, 500, ("FIDG",))
+        self.hidden_cast("C6 fire and frost at once", TWO, 400, ("FIDG", "FRDG"))
+        self.area()
+
+    def area(self):
+        """C7. One stands with his back to the hero, one between them faces him. The hero is dimmed until only that one sees him."""
+        self.hidden_target(520)
+        blind = self.state["target"]
+        self.place()
+        sees = self.state["target"]
+        self.console("set gamehour to 12")
+        states = {}
+        for dim in (80, 60, 40, 20, 0):
+            self.skill("chameleon", dim)
+            self.crouch("on")
+            self.ask(TURN, sees)
+            time.sleep(2.5)
+            self.log("^$")
+            rows = {ref: self.pairs(ref)[-1:] for ref in (blind, sees)}
+            states = {ref: r[0][9] for ref, r in rows.items() if r}
+            print("area, chameleon", dim, states, flush=True)
+            if states.get(sees, -99) > 0 >= states.get(blind, -99):
+                break
+        self.spell(AREA)
+        text = "\n".join(self.last)
+        said = re.findall(r"on a target: sneaking (\d) seen (\d) .* -> x([\d.]+)", text)
+        lines = text.count("AddNotification refused")
+        rows = [(e[5], e[6]) for e in self.effects() if e[0] == "FIDG"]
+        both = {s[1] for s in said} == {"0", "1"}
+        if not both:
+            print("NOT REACHED C7: both targets have the same view of the hero", said, states, rows, flush=True)
+            return
+        ok = all((float(x) > 1) == (seen == "0") for _, seen, x in said) and not lines
+        self.verdict("C7 an area spell", ok, said, rows)
+
+    # ------------------------------------------------------------------ C8
+
+    def tools(self):
+        self.console(f"player.additem {STAFF} 1")
+        self.console(f"player.equipitem {STAFF}")
+        time.sleep(2)
+        self.hidden_target(400)
+        self.first_person()
+        self.track("body", "Combat/IA_Game_Combat_Attack", 20, 24, 90)
+        time.sleep(3.5)
+        self.log("EFFECT|spell|FAULT")
+        rows, want = [e for e in self.effects() if e[0] == "FIDG"], self.factor()
+        self.verdict("C8 a staff grows", want > 1 and bool(rows) and all(near(e[6] / e[5], want) for e in rows), "factor", want, rows)
+
+        self.console(f"player.additem {FLAMING} 1")
+        self.console(f"player.equipitem {FLAMING}")
+        time.sleep(2)
+        self.hidden_target(110, dim=99)
+        self.first_person()
+        self.track("body", "Combat/IA_Game_Combat_Attack", 20, 24, 90)
+        time.sleep(3)
+        self.log("EFFECT|HIT|spell|FAULT")
+        rows = [e for e in self.effects() if e[0] in ("FIDG", "ABHE")]
+        self.verdict("C8 an enchanted sword does not", bool(rows) and all(e[5] == e[6] for e in rows), rows)
+
+        self.crouch("on")
+        self.spell(HEAL)
+        rows = [e for e in self.effects() if e[0] == "REHE"]
+        self.verdict("C8 healing does not", bool(rows) and all(e[5] == e[6] for e in rows), rows)
+
+        self.console(f"player.equipitem {BOW}")
+        self.hidden_target(400)
+        self.console(f"prid {self.state['target']}")
+        self.console("addspell " + REFLECT)
+        before = int(self.ask(HEALTH))
+        self.spell(FIRE)
+        rows = [e for e in self.effects() if e[0] == "FIDG"]
+        back = [e for e in rows if e[3] & 2]
+        if back:
+            self.verdict("C8 a reflected spell does not", all(e[5] == e[6] for e in back), back, "health lost", before - int(self.ask(HEALTH)))
+        else:
+            print("NOT REACHED C8 a reflected spell: nothing came back", rows, flush=True)
+
+    # ------------------------------------------------------------------ C9, C10, C18
+
+    def go(self, frames, pace):
+        """Forward with the eyes on the target."""
+        if f"walking={'true' if pace == 'walk' else 'false'}" not in self.look():
+            self.press("Movement/IA_Game_Movement_ToggleWalk")
+            time.sleep(.4)
+        self.track("body", "Movement/IA_Game_Movement_MovementForward", 1, frames, frames)
+        time.sleep(frames / 60 + .4)
+
+    def posture(self):
+        self.console("set gamehour to 12")
+        self.skill("chameleon", 0)
+        self.place()
+        ref, wrong, seen = self.state["target"], [], {}
+        for down in ("off", "on"):
+            for pace in ("stand", "walk", "run"):
+                self.step(1500)
+                self.crouch(down)
+                self.log("^$")
+                if pace == "stand":
+                    time.sleep(3)
+                else:
+                    self.go(150, pace)
+                self.log("^$")
+                rows = self.pairs(ref)
+                wrong += self.held(rows)
+                name = ("crouched " if down == "on" else "") + pace
+                want = {"stand": 0, "walk": 2, "run": 10}[pace] | (4 if down == "on" else 0)
+                hit = [r for r in rows if r[0] & 0xE == want]
+                seen[name] = [(r[1], r[8], r[9]) for r in hit[:2]]
+                print("posture", name, "distance, game, ours", seen[name], "of", len(rows), "lines", flush=True)
+        self.verdict("C9 the table of the plan", all(seen.values()) and not wrong, {k: v[:1] for k, v in seen.items()}, "wrong", wrong[:4])
+        self.crouch("off")
+
+    def rat(self):
+        """[OWNER] 23 December 2026: put a rat far away and let the hero crouch. Each way starts at the same place."""
+        least = 0  # above it the game calls the target seen
+        for s in self.log("SETTING SneakSeenMin"):
+            if m := re.search(r"SneakSeenMin (-?[\d.]+)", s):
+                least = float(m[1])
+        self.skill("chameleon", 0)
+        self.place(RAT)
+        ref, notice, wrong, marks = self.state["target"], {}, [], []
+        # name, posture, pace, hour, way of the page
+        ways = (("crouched, walking", "on", "walk", 12, 4), ("crouched, running", "on", "run", 12, 5), ("walking", "off", "walk", 12, 1),
+                ("running", "off", "run", 12, 2), ("crouched, walking, heavy boots", "on", "walk", 12, 4), ("crouched, walking, night", "on", "walk", 1, 4))
+        for name, down, pace, hour, way in ways:
+            self.console(f"set gamehour to {hour}")
+            if "boots" in name:
+                self.console(f"player.additem {BOOTS} 1")
+                self.console(f"player.equipitem {BOOTS}")
+            self.step(3400 if down == "on" else 5000)  # outside the reach of the table, 3000 to 3400 crouched and 5000 on foot
+            self.ask(TURN, ref)
+            self.crouch(down)
+            time.sleep(1.5)
+            self.log("^$")
+            film = self.record("rat_" + "_".join(re.findall("[a-z]+", name)), 45)
+            rows = []
+            for _ in range(9):
+                self.go(240, pace)
+                self.ask(TURN, ref)
+                self.log("^$")
+                rows += self.pairs(ref)
+                if rows and rows[-1][1] < 1300:
+                    break
+            film.terminate()
+            wrong += self.held(rows)
+            watched = [r for r in rows if r[4]]  # the rat has him in view, the page counts that
+            now, old = [r[1] for r in watched if r[9] > least], [r[1] for r in watched if r[8] > least]
+            notice[name] = (max(now, default=0), max(old, default=0), min((r[1] for r in rows), default=0))
+            print("rat", name, "noticed at", notice[name][0], "· by the game's own numbers at", notice[name][1], "· nearest", notice[name][2],
+                  "·", len(rows), "lines,", len(watched), "in view, Sneak", rows[-1][6] if rows else "?", flush=True)
+            for mod, at in ((1, now), (0, old)):
+                if at:
+                    marks.append({"way": way, "light": 99 if hour == 12 else 24, "boots": 18 if "boots" in name else 2, "sight": 1, "mod": mod, "at": max(at)})
+            if "boots" in name:
+                self.console(f"player.unequipitem {BOOTS}")
+        (self.run / "rat.json").write_text(json.dumps(marks))
+        near_, far = notice["crouched, walking"][0], notice["running"][0]
+        self.verdict("C18 crouched is noticed later than running", near_ < far and not wrong, notice, "seen above", least, "wrong", wrong[:4])
+        heavy, night = notice["crouched, walking, heavy boots"][0], notice["crouched, walking, night"][0]
+        self.verdict("C10 heavy boots earlier, night later", heavy >= near_ >= night, "heavy", heavy, "light", near_, "night", night)
+        self.crouch("off")
+        self.console("set gamehour to 12")
+
+    # ------------------------------------------------------------------ C12, C11, K1, C13
+
+    def message(self):
+        """The line stays two seconds. The arrow of time: the spell flies at once, so the picture is taken in between."""
+        self.hidden_target(400)
+        self.console("SelectPlayerSpell " + FIRE)
+        self.first_person()
+        self.track("body", "Combat/IA_Game_Combat_Cast", 20, 24, 75)
+        for n in range(4):
+            time.sleep(.5)
+            self.still(f"message_{n}", 1920)
+        self.log("spell|FAULT|no place|refused")
+
+    def again(self):
+        from komp_load import main as load
+        import komp_live
+        self.console("set gamehour to 12")
+        komp_live.scene.send("quicksave")
+        time.sleep(8)
+        for turn in ("first load", "second load"):
+            self.console("player.kill")
+            time.sleep(5)
+            load(str(self.run), "quicksave", "ru", "8")
+            self.keep(target="")
+            self.ask("controller():SetIgnoreLookInput(true) return 'look input off'")
+            self.console("player.setav health 5000")
+            self.console(f"player.equipitem {BOW}")
+            komp_live.scene.send("draw")
+            time.sleep(3)
+            self.skill("chameleon", 0)
+            self.place()
+            self.crouch("off")
+            taken = {}
+            for part, aims in (("body", ("body", "body")), ("head", ("head9", "head14", "head6"))):
+                for aim in aims:
+                    self.step(250)
+                    rows = self.shot(aim)
+                    bone = re.findall(r"arrow into «([^»]*)»", "\n".join(self.last))
+                    if rows and bone and ("head" in bone[-1].lower()) == (part == "head"):
+                        taken[part] = number(rows, "taken")[-1]
+                        break
+            text = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/MSPR/logs/MSPR.log").read_text("utf-8", "replace")
+            wrong = max((int(b) for b in re.findall(r"calls \d+, mirror wrong (\d+)", text)), default=-1)
+            self.verdict("C11 " + turn, len(taken) == 2 and near(taken["head"] / taken["body"], 2) and wrong == 0, taken, "mirror wrong", wrong)
+
+    def plain(self):
+        """Without the module nobody names a bone, so the shots count by their aim: every ratio has to be the game's 1."""
+        self.console("set gamehour to 12")
+        self.place()
+        self.crouch("off")
+        self.step(250)
+        ratios, taken = [], {}
+        for aim in ("body", "head9"):
+            rows = self.shot(aim, 2)
+            taken[aim] = number(rows, "taken")
+            ratios += [float(b) / float(a) for s in self.last for a, b in re.findall(r"DAMAGE hit .* game ([\d.]+) left ([\d.]+)", s)]
+        same = all(taken.values()) and near(max(taken["head9"]) / max(taken["body"]), 1)
+        self.verdict("K1 seen, head like body", same and all(near(r, 1) for r in ratios), taken)
+        hidden = {}
+        for aim in ("body", "head16"):
+            self.hidden_target(600)
+            rows = self.shot(aim)
+            hidden[aim] = (number(rows, "sneak"), number(rows, "taken"))
+        self.verdict("K1 hidden, head like body", all(v[1] for v in hidden.values()) and near(hidden["head16"][1][0] / hidden["body"][1][0], 1), hidden)
+        self.hidden_target(1100)
+        rows = self.swap()
+        self.verdict("K1 the sword drawn in flight loses the bonus", bool(number(rows, "sneak")) and max(number(rows, "sneak")) <= 1, number(rows, "sneak"))
+        self.console(f"player.equipitem {BOW}")
+        self.hidden_target(400)
+        self.spell(FIRE)
+        rows = [e for e in self.effects() if e[0] == "FIDG"]
+        self.verdict("K1 a hidden spell stays as it is", bool(rows) and all(e[5] == e[6] for e in rows), rows)
+
+    def cost(self):
+        self.clear()
+        self.crouch("off")
+        self.console("set gamehour to 12")
+        time.sleep(30)  # house rule 7: the world stands still before the measurement
+        n = len(list(self.run.glob("alone_*.json")))
+        self.measure(f"alone_{n}", 20)
+        for k in range(6):
+            self.place(TARGET, 300 + 120 * k)
+        time.sleep(10)
+        self.measure(f"six_{n}", 20)
+
+    def arrows_of_the_body(self):
+        """C15 and C16: the same without the module, the head first. The pockets stay open, so this is the last step."""
+        for aim in ("head9", "body"):
+            self.loot(aim, VICTIM)
+
+    def swords_out(self):
+        self.console(f"player.equipitem {SWORD}")
+
+
+def check(files):
+    """Without the game: every detection line of old logs against the table typed above."""
+    lines = fights = wrong = 0
+    for file in files:
+        for s in Path(file).read_text("utf-8", "replace").splitlines():
+            if m := LINE.search(s):
+                r = (int(m[2], 16), *map(int, m.groups()[2:]))
+                if r[0] & 0xF0:
+                    fights += 1
+                    continue
+                lines += 1
+                if abs(wanted(*r[:8]) - r[9]) > 1:
+                    wrong += 1
+                    if wrong < 5:
+                        print("wanted", wanted(*r[:8]), s[-230:])
+    print(lines, "lines,", fights, "of a fight or a sleeper left out,", wrong, "wrong")
+    return wrong
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        raise SystemExit(__doc__)
+    if sys.argv[1] == "check":
+        raise SystemExit(bool(check(sys.argv[2:])))
+    getattr(More(sys.argv[1]), sys.argv[2])(*sys.argv[3:])

@@ -52,8 +52,11 @@ TRACK = FIND + r"""
  if not valid(input) or not valid(ia) then return "no input" end
  -- head100_8: 100 units above the bone and 8 to the left of it, an arrow lands below and to the right of the crosshair
  local lift,left=tonumber(part:match("%d+")) or 0,tonumber(part:match("_(%d+)")) or 0 part=part:match("%a+")
- local bone=part=="head" and "head" or "spine_02"
- local socket=best.Mesh:DoesSocketExist(FName(bone)) and FName(bone) or nil
+ -- people have head and spine_02, creatures Head_M and other backs
+ local bone,socket="",nil
+ for _,name in ipairs(part=="head" and {"head","Head_M","Head","head_01"} or {"spine_02","Spine_02","Spine2_M","Chest_M"}) do
+  if not socket and best.Mesh:DoesSocketExist(FName(name)) then bone,socket=name,FName(name) end
+ end
  first,last,total=tonumber(first),tonumber(last),tonumber(total)
  local began=os.clock()
  local function frame()
@@ -233,13 +236,13 @@ class Combat(Live):
         rows = re.findall(rf"PAIR {self.state['target'].upper()} flags (\w+) .* game (-?\d+) ours (-?\d+)", text)
         return (rows[-1][0], int(rows[-1][1]), int(rows[-1][2])) if rows else None
 
-    def hidden_target(self, distance, side="behind"):
+    def hidden_target(self, distance, side="behind", dim=95):
         """[NOT-TESTED] A new target that has never noticed the hero. Run c3 of 23 December: a target that had seen him six seconds before
         gave no sneak bonus although it had lost him, and while an earlier target still fought him the game let nobody sneak (flag 10).
         So first the old target goes and the fight ends, then night, a dim hero and his posture, the new target comes last."""
         self.clear()
         self.console("set gamehour to 1")
-        self.skill("chameleon", 95)  # with 60 at 400 units the target still saw him, level 8 on 22 December
+        self.skill("chameleon", dim)  # with 60 at 400 units the target still saw him, level 8 on 22 December
         self.crouch("on")
         self.place()
         now = None
