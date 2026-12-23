@@ -39,17 +39,26 @@
 <!-- /mods31 -->
 
 <!-- mods045 -->
-## Seat mods045, session 48192f64, 23 December 2026, 23:46
+## Seat mods045, session 48192f64, handed over on 23 December 2026, 23:52
 
-[OWNER] 23 December 2026 23:15 Minsk, to main045 · «Отметки на карте - пока не делаем» · «все остальное по плану модов нравится», whole in every [card](ideas/oblivion/README.md#the-31-mods-he-chose-on-23-december-2026).
+🎯 **The run of candidate c2 belongs to a fresh chat,** agreed with main045 at 23:50. [OWNER] 23 December 2026 22:52 Minsk · «и поднимай себе новых помощников, когда старые закончатся. у них уже очень тяжелые чаты». It starts when main045 says in one line that the game is free of the staves and the amulet.
 
-`feature/mods045`, private 424b9de, public ae4af7c, holds 0.4.5, 18 tests of the composer pass. In it: 19 mods, a row each, `tools/pack050/nexus_mods.py`, and AutoLocalMap with MToCloseMap off the second thread, `map_mods.py`, bug 281. Nothing of it has been in the game.
+`feature/mods045`, private 424b9de, public ae4af7c, is merged into `0.4.5` by main045. In it: 19 mods, a row each, `tools/pack050/nexus_mods.py`, AutoLocalMap with MToCloseMap off the second thread, `map_mods.py`, bug 281. Nothing of it has been in the game. [OWNER] 23 December 2026 23:15 Minsk · «Отметки на карте - пока не делаем» · «все остальное по плану модов нравится», whole in every [card](ideas/oblivion/README.md#the-31-mods-he-chose-on-23-december-2026).
 
-- [ ] 🎯 **The turn on candidate c2 of main045,** `.work/komp045/c2`, catalogue 216e07e3cea2, he names the time in one line, about 00:12, a fresh chat may do it, everything is scripted: `python -B -X utf8 testcases/tools/komp-mods045/turn.py` with `take`, `install full ru`, `cases r1`, then `install` and `load` for `full en`, `fixed ru`, `fixed en`, `back` and `give`, [cases](testcases/TC_komp_mods045.md), lock kumm-mods045, only when main045 gives the turn and the candidate is installed. The first look: the alembic of 5577. Then the report in `testcases/reports`.
-- [ ] 5213 is 86 MB and wants a measured frame, the first to leave a light release. The ear of Nikolai: 5720, 5728, 5689, 4957. His hand: `]`, `[` and M.
-- [ ] **Not finished, for a fresh chat:** the verdicts on 4676, 2369 and 5873, the look at the grass, [bug 282](bugs/282_komp_greener_grass_header.md): one wrong byte of the author in the head of `GreenerGrass_P`, probably the mod does nothing. After 0.4.5 our own: 2954, 5672, 5505, 234.
+- [ ] **The turn,** from KUMM, one command after the other, [cases](testcases/TC_komp_mods045.md). Candidate `.work/komp045/c2/Krinik_Oblivion_Mod_Pack_0_4_5`, catalogue 216e07e3cea2. Neither script has run in the game, the first corrections are likely. Only when Nikolai does not play himself.
+  1. `python -B -X utf8 testcases/tools/komp-mods045/turn.py take` takes the lock kumm-mods045 for an hour, keeps his receipt aed5d8c2eebe and moves the three compass files out of `~mods`.
+  2. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install full ru`
+  3. `python -B -X utf8 testcases/tools/komp-mods045/turn.py cases r1`, about 20 minutes on a hidden desktop, lines in `.work/mods045/r1.out`, stills in `.work/mods045/runs/r1`. The first look: the alembic of 5577. When a script fails with the game open: `run.py stop r1`, never kill it, REMOTE.md.
+  4. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install full en`, then `python -B -X utf8 testcases/tools/komp-mods045/turn.py load e1 full en`
+  5. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install fixed ru`, then `python -B -X utf8 testcases/tools/komp-mods045/turn.py load f1 fixed ru`
+  6. `python -B -X utf8 testcases/tools/komp-mods045/turn.py install fixed en`, then `python -B -X utf8 testcases/tools/komp-mods045/turn.py load f2 fixed en`
+  7. `python -B -X utf8 testcases/tools/komp-mods045/turn.py back` returns his 0.4.4 from `.work/own044` and the compass files, it has to end with PASS. Then `python -B -X utf8 testcases/tools/komp-mods045/turn.py give`.
+  8. The addresses in the log of RemasteredCrashFixes into `.work/mods045/places/nexus_5884.txt`, then `komp_exe_overlap.py` as in its head: the only library whose places are not all known before the game.
+  9. The report in `testcases/reports`, the list «take or wait» for 0.4.5 to main045. What cannot be seen or heard on the hidden desktop is called unproven, the cases name it.
+- [ ] 5213 is 86 MB and wants a measured frame with the game in front, the first to leave a light release. The ear of Nikolai: 5720, 5728, 5689, 4957. His hand: `]`, `[` and M.
+- [ ] **Not read to the end:** 4676, 2369 and 5873. The grass, [bug 282](bugs/282_komp_greener_grass_header.md). After 0.4.5 our own: 2954 (first ways to mark a line in the style of the game), 5672, 5505, 234.
 - KNOWLEDGE: the player menu and its map page, what a hook of UE4SS may do, on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · `komp_bp_functions.py`, `komp_find_placed.py`, xmake in the house rules reference · EXP-0800 and EXP-0801.
-- Files: `.work/mods045` with the unpacked menu blueprints, `.work/ft_mods045/_work/trial1` is an old trial pack of hard links. Both go after the run.
+- After the merge and the run `.work/ft_mods045`, the branch and `.work/mods045` go.
 <!-- /mods045 -->
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
