@@ -11,6 +11,7 @@ report testcases/reports/<date>_komp050_actor272.md. [NOT-TESTED in the game]
 import ctypes as ct
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -33,8 +34,8 @@ DLL, LOG = WIN/"OBSE/Plugins"/(NAME+".dll"), WIN/"OBSE/Plugins"/(NAME+".log")
 OUT = ROOT/".work/creatures/native272"
 RUNS = ROOT/".work/creatures/runs"
 WOLF = "0006E912"
-EXPECTED = {9: dict(health=84, fatigue=220, combat=43, magic=23, stealth=43, attack=14),
-            37: dict(health=308, fatigue=640, combat=99, magic=79, stealth=99, attack=42)}
+EXPECTED = {9: dict(health=84, fatigue=77, combat=43, magic=23, stealth=43, attack=14),
+            37: dict(health=308, fatigue=224, combat=99, magic=79, stealth=99, attack=42)}
 CALLS = {0x6a092a1: 0x66b01f0, 0x6a092ec: 0x6627c60, 0x670f3c4: 0x66b01f0, 0x475ccca: 0x47ad2a0}
 
 
@@ -109,7 +110,7 @@ def check():
     need(fixture.testInstall(base, size) == min(CALLS, key=list(CALLS).index), "connected twice")
     say("four calls connected, a foreign call refused, no second connection")
     species = (ct.c_ubyte*0x250)()
-    struct.pack_into("<IHHHhHH", species, 0x50, 592, 0, 100, 0, 0, 1, 0)
+    struct.pack_into("<IHHHhHH", species, 0x50, 592, 0, 35, 0, 0, 1, 0)  # the wolf of the game, fatigue 35
     struct.pack_into("<H", species, 0xf0, 20)
     struct.pack_into("<8B", species, 0x100, 30, 25, 35, 40, 25, 35, 10, 45)
     struct.pack_into("<H", species, 0x1b0, 5)
@@ -176,6 +177,8 @@ class Trial:
         need(seen["hp"] == hp and not seen["dead"], f"{name}: health {seen['hp']} instead of {hp}")
 
     def calm(self):
+        if os.environ.get("KOMP_CALM") and not self.game.state.get("still"):
+            self.game.keep(still=True)  # komp_enter.py has sent both right after the load
         if not self.game.state.get("still"):  # both commands are toggles
             self.game.console("tcai")
             self.game.console("tai")
@@ -214,7 +217,7 @@ def first(run):
         time.sleep(3)
         rows = t.lines("first reading")
         need(rows, "the factory was not called")
-        say("LOG", *t.lines("born|first reading|unreal")[-3:], sep="\n    ")
+        say("LOG", ("\n    ").join(t.lines("born|first reading|unreal")[-3:]))
         m = re.search(r"ref (\w+) record (\w+) level (-?\d+) health (-?\d+) fatigue (-?\d+) combat (-?\d+) magic (-?\d+) stealth (-?\d+)", rows[-1])
         want = EXPECTED[level]
         got = dict(zip(("health", "fatigue", "combat", "magic", "stealth"), map(int, m.groups()[3:])))
@@ -241,7 +244,7 @@ def second(run):
     t.game.no_idle_camera()
     t.calm()
     facts = json.loads(t.facts.read_text())
-    say("LOG", *t.lines("loaded|unreal"), sep="\n    ")
+    say("LOG", ("\n    ").join(t.lines("loaded|unreal")))
     t.game.still("cold")
     found = t.creatures()
     for level, hp in (("9", 78), ("37", 308)):
@@ -284,6 +287,8 @@ def go(run):
         step("first", a)
         step("stop", a)
         # What the first game wrote, its list of saves too, so that Continue finds the quicksave.
+        # The peace of the AI is not in the save, a wolf of level 37 killed the hero while the world settled.
+        os.environ["KOMP_CALM"] = "1"
         step("start", b, RUNS/a/"after/SaveGames")
         step("second", b)
         step("stop", b)
