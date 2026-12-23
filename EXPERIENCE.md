@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0779 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #process #installation
+class: killed-parent-living-child
+mechanized: `.work/combat_src/verify_install.py` compares every installed file with the receipt; the rule below is a habit
+**Context:** a runner that switches the installed edition, plays and switches back was killed to squeeze one more start in before the switch back.
+**Tried / did:** the process was killed by its number four seconds after the game had quit, a new start began at once.
+**Result:** ❌ the switch had begun two seconds earlier as a child process and went on alone, while the new start opened the launcher over half written files. ✅ the new start was stopped, the child finished, the saves were verified, 764 files hashed, 0 wrong.
+**Lesson:** before a runner is killed, list its children. One that writes the installation is waited for, not raced. A runner that changes the installation takes a stop file instead of a kill.
+**Trigger:** the wish to save two minutes by stopping an own script in its last step.
+
 ### EXP-0778 · 2026-12-23 · ❌→✅ · #oblivion #testing #difficulty #scope #owner-words
 class: measuring-the-effect-where-the-cause-can-be-read
 mechanized: `testcases/tools/komp-difficulty/blows.py`, `tables` reads the twelve numbers the game's damage functions use
