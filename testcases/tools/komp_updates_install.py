@@ -1,6 +1,6 @@
 """Install, update, repair and break a pack that is assembled from pieces: komp_updates_install.py [the beginning of the case names]
 
-Seven small packs, 0.4.0 to 0.5.0, are made by the real publisher tools and served on 127.0.0.1. The built launcher of KOMP_LAUNCHER_TREE installs
+Six small packs, 0.4.0 to 0.5.0, are made by the real publisher tools and served on 127.0.0.1. The built launcher of KOMP_LAUNCHER_TREE installs
 them by its own methods into throwaway folders, without a window. 0.4.0 is a full release, 0.4.2 to 0.4.4 hang on it by format 2 as the published ones do,
 0.4.5 and 0.5.0 are made of pieces. What a run may ask the server for is computed here from the catalogues, not taken from the launcher.
 Cases U1 to U5, U7, U8 and P2 to P5 of plan NEW_piecewise_updates. The launcher refuses while the game runs, so then only the cases of the
@@ -158,7 +158,7 @@ class Player:
 
     def __init__(self, name):
         self.run = "".join(c if c.isalnum() else "-" for c in name)
-        self.here = root / "play" / self.run
+        self.here = root / digest(name.encode())[:6]          # short: the pieces have names of 80 letters and Windows stops at 260
         self.game = self.here / "game"
         for rel in (SHIP, "OblivionRemastered.exe"):
             (self.game / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -194,9 +194,9 @@ class Player:
         return {p.stem: p.read_bytes() for p in (self.game / DATA).glob("*.txt")}
 
     def tree(self):
-        """Everything the player would notice: the game folder without the launcher's own store."""
+        """Everything the player would notice: the game folder without the launcher's own store of downloads and its list of hashes."""
         return {str(p.relative_to(self.game)): digest(p.read_bytes()) for p in self.game.rglob("*")
-                if p.is_file() and "downloads" not in p.parts and ".staging" not in str(p)}
+                if p.is_file() and "downloads" not in p.parts and p.name != ".krinik_hashes.tsv" and ".staging" not in str(p)}
 
     def is_on(self, version, profile):
         s = self.state()
@@ -386,11 +386,17 @@ def older(player, profile=PROFILES[0]):
     before = player.tree()
     code, said, asked = player.go("0.4.5", ("fixed", "en", "SynthVoiceRu"), "switch", exe=OLD)
     assert code != 0 and not asked, (said[-500:], asked)
-    assert player.tree() == before, "the old launcher changed the game folder"
+    after = player.tree()
+    assert after == before, sorted(k for k in before.keys() | after.keys() if after.get(k) != before.get(k))
     player.is_on("0.4.5", profile)
     code, said, asked = player.go("0.4.5", profile, "offline", exe=OLD)
     assert code == 0 and not asked, said[-500:]
-    good(player.go("0.4.5", ("fixed", "en", "SynthVoiceRu"), "switch"), player, "0.4.5", ("fixed", "en", "SynthVoiceRu"), held("0.4.5", profile))
+    other = ("fixed", "en", "SynthVoiceRu")
+    code, said, asked = player.go("0.4.5", other, "switch")
+    assert code == 0, said[-500:]
+    player.is_on("0.4.5", other)
+    voices = {k for k in expected("0.4.5", other, held("0.4.5", profile)) if k.startswith("0.4.4/")}
+    assert voices and voices <= set(asked), asked           # the list and the catalogue are kept from the installation
     return "cannot fetch other voices and changes nothing, the new launcher then does it"
 
 

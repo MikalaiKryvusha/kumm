@@ -4,18 +4,21 @@ The small packs and the site of komp_updates_install.py, the launcher on a priva
 W1  0.4.4 is installed, 0.4.5 lies in pieces: the button «Обновить сборку», the question, then 0.4.5 is installed and «Играть» is there.
 W2  the release that holds the voices is gone: the sentence about it and «Играть», no button for the pack.
 W3  a published old launcher sees the new pack and the new launcher: it offers the launcher and no pack, «Играть» stays.
-Russian and English each. The launcher draws its pictures itself, <folder>/<case>/NNN_<screen>_<language>.png. Exit 1 when a case fails.
+Russian and English each. The launcher draws its pictures itself, <folder>/<case>/NNN_<screen>_<language>.png, end.webp is the window at the end of the case: look at it, the
+sentence of W2 is compared with the log only. A third argument names the one case to run. Exit 1 when a case fails.
 """
 import ctypes as c
 from ctypes import wintypes as wt
-import json
 import os
 from pathlib import Path
 import re
 import shutil
 import sys
+import threading
 import time
 import uuid
+
+from PIL import Image
 
 import komp159_instance as win
 from komp042_window import click, controls
@@ -56,6 +59,34 @@ def seen(pid, main):
     return result
 
 
+def still(window, file):
+    """The window as it is painted at this moment. The launcher's own pictures come only when the screen changes, a new line in it is not one."""
+    gdi, box = c.WinDLL("gdi32"), wt.RECT()
+    for f in (win.user.GetWindowDC, gdi.CreateCompatibleDC, gdi.CreateCompatibleBitmap, gdi.SelectObject):
+        f.restype = wt.HANDLE
+
+    def paint():
+        win.user.SetThreadDesktop(win.desktop)
+        win.user.SetThreadDpiAwarenessContext(c.c_void_p(-4))
+        win.user.GetWindowRect(window, c.byref(box))
+        w, h = box.right - box.left, box.bottom - box.top
+        source = wt.HANDLE(win.user.GetWindowDC(window))
+        copy = wt.HANDLE(gdi.CreateCompatibleDC(source))
+        picture = wt.HANDLE(gdi.CreateCompatibleBitmap(source, w, h))
+        gdi.SelectObject(copy, picture)
+        win.user.PrintWindow(window, copy, 0)
+        head = (c.c_uint32 * 10)(40, w, 2 ** 32 - h, 1 | 32 << 16)
+        bits = c.create_string_buffer(w * h * 4)
+        gdi.GetDIBits(copy, picture, 0, h, bits, head, 0)
+        Image.frombuffer("RGB", (w, h), bits.raw, "raw", "BGRX").save(file, lossless=True)
+        gdi.DeleteObject(picture)
+        gdi.DeleteDC(copy)
+        win.user.ReleaseDC(window, source)
+    thread = threading.Thread(target=paint)
+    thread.start()
+    thread.join(20)
+
+
 def walk(name, launcher, lang, feed, act):
     """Start the launcher over a game folder with 0.4.4 and let `act` look at the captions until it returns a sentence."""
     player = stand.Player(name + lang)
@@ -89,6 +120,7 @@ def walk(name, launcher, lang, feed, act):
                 answer = act(player, seen(pid, main), stand.logs[player.run], (player.here / "KrinikOblivionLauncher.log"))
                 if answer:
                     time.sleep(1)
+                    still(main, frames / "end.webp")
                     return answer
         raise TimeoutError(f"captions at the end: {list(seen(pid, main)) if main else 'no window'}")
     finally:
@@ -153,7 +185,7 @@ if __name__ == "__main__":
     failed = 0
     with stand.opened():
         for case, action in {"W1 update by the button": update, "W2 the source is gone": gone, "W3 an old launcher": old if older else None}.items():
-            for lang in ("ru", "en") if action else ():
+            for lang in ("ru", "en") if action and case.startswith(sys.argv[3] if len(sys.argv) > 3 else "") else ():
                 try:
                     print("PASS", case, lang, "·", action(lang), flush=True)
                 except Exception as error:  # noqa: BLE001 - every failure is printed with its case
