@@ -5,8 +5,7 @@
   series.py cost <run>                     half a minute still, then three samples of ten seconds
 
 The cost needs the game IN FRONT, without komp_hidden.py, for the time of the video card: on a hidden desktop MsGPUBusy is 0 and two equal starts differed
-by 5.6 ms. Three starts, without, with, without again, all at the clock 760 s. [TESTED: 2026-12-23 · hidden desktop only ·
-testcases/reports/2026-12-23_komp_foliage_wind.md]
+by 5.6 ms. Three starts, without, with, without again, all at the clock 760 s. [NOT-TESTED in this form, a scratch script with the same steps, place, camera and clocks shot the films of testcases/reports/2026-12-23_komp_foliage_wind.md]
 """
 import sys
 
