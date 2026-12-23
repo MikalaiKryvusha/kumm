@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0760 · 2026-12-23 · ❌→✅ · #oblivion #testing #stand #scripts #saves #owner-data
+class: stand-blames-the-product
+mechanized: `testcases/tools/komp-voices/king.py` (both steps), `testcases/tools/komp-combat/cases.py` (`hidden_target`, `STEP`), `testcases/tools/komp_saves_back.py`
+**Context:** four red cases of one night, a silent prison, shots from hiding without a bonus, souls that missed, an update that did not go on. [Prison](testcases/reports/2026-12-23_komp043_prison.md), [combat](testcases/reports/2026-12-23_komp_combat_c4.md), [delivery](testcases/reports/2026-12-23_komp043_delivery.md).
+**Tried / did:** read the scripts of the game and the log of the moment before touching the product.
+**Result:** ✅ all four belonged to the stand: the hero 9 units too far from a marker, a target that had seen him before, a teleport refused inside a slope (the function answers false and nobody read that), a version number written into the stand. ❌ Stopping my own background task took the guard of the owner's saves along, and my quick repair swept 123 foreign files out of his folder for a minute.
+**Lesson:** what a scene waits for stands in its script, look there before a second run. Read the answer of every engine call the stand depends on. Before a task is stopped ask what it still has to give back. A tool that moves files of the owner names its folders one by one and first only prints what it would do.
+**Repro:** `python -I -X utf8 .work/komp043/scriptsrc.py "scn ValenDrethScript" --full`
+**Trigger:** «nobody speaks», «still sees the hero», TaskStop on a run of the game, `rglob` over a folder of the owner.
+
 ### EXP-0759 · 2026-12-23 · ❌→✅ · #oblivion #rendering #raytracing #nanite #measurement #control
 class: control-in-a-warm-game
 mechanized: `testcases/tools/komp-water/rays.py true_meshes cut=40`, the comparison of fresh games in `flight.py`

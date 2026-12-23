@@ -53,3 +53,10 @@ if bad:
     raise SystemExit(f"NOT equal: {bad}")
 (run / "verified.txt").write_text(f"verified {len(rows)} by komp_saves_back.py\n", "utf-8")
 print("verified", len(rows))
+# The stopped guard also leaves its game.lock, the next start then says «busy». Only the lock of this very run goes, and only when its process is dead.
+lock = Path(__file__).resolve().parents[2] / ".work/komp_research/quest_actions/run/game.lock"
+if lock.exists() and lock.read_text("utf-8", "replace").strip().endswith("KOMP_" + run.name):
+    pid = lock.read_text("utf-8", "replace").split("pid=")[1].split()[0]
+    if pid.encode() not in subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True).stdout:
+        lock.unlink()
+        print("stale lock of", run.name, "removed")

@@ -21,6 +21,7 @@ REAL WORLD: accumulated — a copy of the game made by the stand, with foreign f
 | 3 | 2026-12-23 07:29 +03:00 | P5 again | exit 1, the stand waited for the number 0.4.2, fixed in `komp042_window.py` and now given by the pack |
 | 4 | 2026-12-23 07:30 +03:00 | P4: `komp040_transfer.py … --edition full --language ru --from 0.4.1` | exit 0 |
 | 5 | 2026-12-23 07:32 +03:00 | P5 a third time | exit 0 |
+| 6 | 2026-12-23 08:24 to 08:29 +03:00 | P1 on the installed game with 7adb21c33264: `komp_switch.ps1 … -Voice original`, then `-Voice SynthVoiceRu` | exit 0 twice |
 
 ## 4. Checks
 
@@ -31,12 +32,13 @@ Functional run: the published launcher on a copy of the game · read: its button
 |---|---|---|
 | P5 Fixed Vanilla, English, by the window in Russian | pass | «Обновить сборку» appears, «Что нового» leads to v0.4.3, the question reads «Обновить сборку с 0.4.1 до 0.4.3? Нужно скачать 0 Б», «Да», then «Играть» is back and the receipt says 0.4.3. Served: 819,560 bytes, the lists alone |
 | P4 Full, Russian, broken off in the middle | pass | after the cut the old installation is whole, the second try goes on at byte 1,306,304, 640 files equal by hash, voices and language kept, 26 files of the old pack removed, three foreign folders untouched |
+| P1 speech Russian, English, Russian | pass, without the window | 678 files verified with the English speech, the eleven .bsa files of the game back, 750 files with the Russian speech afterwards |
 | The launcher beside a running game | pass, by chance in run 2 | «Игра запущена. Закройте её и нажмите …», nothing was installed |
 
 ## 5. Found
 
 - none in the pack and in the launcher
-- Not covered: P5 in Russian and from 0.4.2 as the installed version, both runs start from 0.4.1 · P1 to P3 · the pack with the voices
+- Not covered: P5 in Russian and from 0.4.2 as the installed version, both runs start from 0.4.1 · P2 and P3 · the update button with the voices
 - My mistake: P5 was started while a game ran, run 2 is lost to that
 
 ## 6. Traces
@@ -45,4 +47,4 @@ Functional run: the published launcher on a copy of the game · read: its button
 
 ## 7. Verdict
 
-partial — P4 and P5 pass for the pack without the voices. Open: P1, P2, P3 and everything with the voices.
+partial — P4 and P5 pass for the pack without the voices, P1 for the pack with them. Open: P2, P3 and the update button with the voices.

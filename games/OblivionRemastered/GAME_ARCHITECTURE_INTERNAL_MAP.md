@@ -160,12 +160,12 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 - The console command `showclassmenu` opens Class Selection for a hero in the world, with Custom Class and its name field. The choice asks twice («Replace class?», then «Are you sure you want to select the class») and the world stays frozen until Continue.
 - An autosave is written when the wait window is confirmed. The commands `coc` and `cow` wrote one at once when the hero moved between Bruma's own world and Tamriel (17:42:56 and 17:48:23, MSPR.log of run e2). They wrote none from Tamriel into a building and from the building to Bruma (50 and 70 s, run e1). The slot number is reused, so check the time of the file before calling an autosave old.
 
-### The scene in the prison, what it waits for (read in the script texts of Oblivion.esm, 23 December 2026, no game run)
+### The scene in the prison, what it waits for (read in the script texts of Oblivion.esm, seen in the game on 23 December 2026 08:08 to 08:17)
 
 - **Valen Dreth** (ValenDrethScript 032AE0) begins his taunts at stage 6 of CharacterGen when the hero is closer than 610 units to `CGValenDrethTauntMarker` 04F702, TES −48 −87 −51. The hero starts at `CGPlayerStartMarker` 032AB5, TES 568 −54 −102, that is 619 units away. One step towards the grate starts the scene, a hero who does not move hears nobody. Between two taunts he waits 10 s.
 - **The guards** open the cell only at stage 14. Stage 13 becomes 14 when the hero stands in the trigger `CGTriggerZoneCell` 097A3B by the window, TES 811 −270 −39.
 - The later distances (CharGenQuest 02480B): ambush A when the hero is within 480 units of `CGMarkerCEmperor`, the talk of the Emperor within 500 and 300 units of him.
-- Readers of the script texts and places: `KUMM/.work/komp043/scriptsrc.py`, `refpos.py`, `trigpos.py`. The stand `testcases/tools/komp-voices/king.py` takes both steps.
+- Readers of the script texts and places: `KUMM/.work/komp043/scriptsrc.py`, `refpos.py`, `trigpos.py`. The stand `testcases/tools/komp-voices/king.py` takes both steps with W and S. The middle of that trigger lies behind the wall of the cell, a hero put there falls and dies.
 
 ### Driving the character editor from a mod (bug 199, 19 December 2026)
 

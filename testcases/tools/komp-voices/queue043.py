@@ -101,6 +101,7 @@ def leave(name, who):
     live.step(110, "front")
     live.first_person()
     live.say(live.look())
+    who += time.strftime("_%H%M%S")  # the same person may be asked again in one game
     film = live.record("leave_" + who, 24)
     time.sleep(1)
     live.track("head", "Actions/IA_Game_Actions_Activate", 60, 63, 70)

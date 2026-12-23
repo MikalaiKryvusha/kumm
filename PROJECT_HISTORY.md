@@ -1,5 +1,45 @@
 # KUMM — Project History (the chronicle)
 
+## 23 December 2026 · handovers of the seats souls (43f0f0) and combat (835062), moved by the coordinator e8a542
+
+Their open points stand in STATUS.md, «the works and their state», as of 23 December 08:30.
+
+### Handover of the seat souls, session 43f0f0, 23 December 05:50
+
+The chat closed at 86 % of its window. The work is free: the rest of V, P1 to P5, the soul gems. A new window reads this section, takes the seat `souls` and asks the coordinator for the turn of the game. Commands run from KUMM. No file of this seat is left in the installation.
+
+KNOWLEDGE: how the remote places people, reads menus and why a talk is not closed in the middle of a line, [REMOTE.md](testcases/tools/komp-scene/REMOTE.md) · added strings, «<MISSING STRING TABLE ENTRY>» and the markers of the map on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · [bug 274](bugs/274_komp_voice_demo_crashes.md) · EXP-0758.
+
+- [x] Both candidates built again with `--english`, 23 December 03:04: without voices **ca4293952ad1**, `.work/ft_build43/_work/cand3`, 15 new files, 10,779,363 bytes · with voices **7adb21c33264**, `cand4`. The older `cand1` and `cand2` have no English repair, do not install them.
+- [x] **The installation holds the published 0.4.2 since 05:16,** 7c3aec8f4fc7, 681 files, Full in Russian, lock free. From the pack with the voices the way back has two steps: `komp_switch.ps1 -Pack .work/ft_build43/_work/cand3/… -Expect 7adb21c33264 -Lang ru -Voice SynthVoiceRu -Backup <new> -Apply`, then `komp_restore.py <0.4.2 pack folder> .work/komp043/from042/installation.json <new>`. The first backup is 11 GB, delete it.
+- [x] T1 to T6, T8 to T11 pass, T7 is a translation the player does not see. Not seen: the stone of the mod in T6, the class editor in T2.
+- [x] **V, 04:23 to 05:11, pack 7adb21c33264:** eleven people heard to the last word, up to 16.88 s, Knights, Shivering Isles and the neural network among them. Frames standing as on 0.4.2. State of every row in [TC_komp043](testcases/TC_komp043.md), [report](testcases/reports/2026-12-23_komp043_game.md).
+- [ ] **Open before the release of the voices, in this order:**
+  1. [x] Esc of a player in the middle of a line on 0.4.2: the game lives, twice, 05:27, [bug 274](bugs/274_komp_voice_demo_crashes.md). Open there: the same with the voices and leaving the talk with a person of the world.
+  2. The prison (V1) and the film (V8). Run again 05:30 to 05:45, exit 0, 64 saves equal: `king.py` answers the question of the race now, the hero stands in the cell, Valen Dreth is 1169 units away, and nobody spoke for eight minutes. None of twelve sounds of Dreth's taunts is in prison.wav. The hero looked at the back wall. Likely, not proven: the scene waits until he walks to the grate, so `king.py` has to lead him there. Then `queue043.py go install prison`. The film is in `.work/komp043/v2/movie.*`, its sound was not compared.
+  3. A line that the author's archives really cut in the game. V11 did not fail, so the repair of the 505 lengths is not proven in the game.
+  4. Sheogorath said nothing at the lake, try him in his palace.
+- [ ] P1 to P5, commands in [TC_komp043](testcases/TC_komp043.md). With the voices only after Nikolai's word about the free space.
+- [ ] **Soul gems E1 to E9** with `testcases/tools/komp-souls/wear.py`, run on 23 December 07:33, what is open stands in «the works and their state». The way it was meant: `souls.py start <run> .work/ft_soul_wear/_work/dll`, E2 first, «121/1271». The run of `wear_mutants.py` waits for Nikolai's own word, asked in the chat of session 43f0f0.
+- [ ] **For Nikolai, through the coordinator:** the free space for the update with the voices, [epic 175](../OblivionRemastered/plans/175_EPIC_komp043.md) · the sentence that beggars and townspeople used to answer in English · the draft notes, local public branch `0.4.3-build`, d2c2fbe, not pushed.
+- Keep `.work/komp043/v1`, `v1b` (recordings of the voices, 6 GB) until Nikolai has listened or the release is out, `.work/ft_build43`, `.work/ft_soul_wear`, `.work/voice_lipsync/full/pack`, `full/archives` and `files`. `.work/voice_lipsync/src` holds the author's archives for V11. [Earlier handover of session a7d5a4](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seats-voices-ru_texts-and-souls-moved-by-session-43f0f0).
+
+### Handover of the seat combat, session 835062, 23 December 00:05
+
+[OWNER] 23 December 2026 00:02 Minsk · «Закрывай чат, продолжим завтра.» The work is free. No game was started in this chat, the installation, the saves and the lock were not touched.
+
+- [ ] **The late head shot: cause read in the code, build 3 written, never in the game.** An arrow's damage has two sources. Besides Unreal the TES side counts a touch in its own physics and is sometimes a frame earlier. Build 3 lets that touch wait a moment until Unreal has named the bone. Offline: 97 checks, 28 broken versions caught, a race of two threads over 60 000 arrows, the places compared with the executable. All of that is hygiene, no game test.
+- [ ] **First thing next, two games as two commands, ready:** `python -X utf8 testcases/tools/komp-combat/run.py go c3 .work/combat_src/run3`, then `… run.py control c3off .work/combat_src/run3`. What to read and what would refute the cause: `plans/NEW_combat_mods.md` of `feature/combat-mods`, «Next step». The changed probe, `cases.py` and `run.py` have not been in the game either. The turn: after ru_texts, look at the lock and tell the coordinator before the start.
+- [ ] After that C14 with a picture of an arrow in a HEAD, C15, C16, the other cases of [TC_komp_combat](testcases/TC_komp_combat.md), take `0.5.0` in, report to the coordinator.
+- [ ] **Wear of soul gems is not started.** First step without the game: which second field of a gem's data the save keeps, top of [plan 101](../OblivionRemastered/plans/101_smart_soul_gems.md). New branch `feature/soul-wear` from `0.5.0`, folder `.work/ft_soul_wear`, both do not exist yet.
+- Two of the 15 arrows of run c2 were missing on the dead man. Likely the game's own rule: the TES side puts an arrow into the inventory by the old `iArrowInventoryChance`, Unreal by 100 %. Read in the code, C15 decides.
+- Keep `.work/ft_combat_mods` and `.work/combat_src/run3` (both DLLs for the run) and `runs`.
+
+KNOWLEDGE: the two sources of an arrow's damage on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «An arrow that hits somebody» · the module and two readers of the executable on the [internal map](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · EXP-0747 corrected.
+
+- [ ] Kept from the [seat runs](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seat-runs-moved-by-the-seat-combat): the difficulty module has not been in the game, its command stands under «Three works of 0.5.0» above.
+- [ ] Kept from the [seat souls of 21:50](PROJECT_HISTORY.md#22-december-2026--handover-of-the-seat-souls-2150): growth of the world by the difficulty slider (plan 132 in `feature/difficulty-scale`) · the texts and the chart of 0.5.0, [bug 191](bugs/191_komp_damage_scale.md) · [bug 264](bugs/264_komp_soul_trap_vanish.md), the rat.
+
 ## 23 December 2026 · Handover of the seats voices, ru_texts and souls, moved by session 43f0f0
 
 [OWNER] 23 December 2026 02:52 Minsk · «Напиши в конце сам себе старт промпт, я скопирую и начну тебе новый чат». No game was started in this chat, the installation, the saves and the lock were not touched. [Earlier handover of ru_texts](PROJECT_HISTORY.md#23-december-2026--handover-of-the-seat-ru_texts-moved-by-the-seat-souls).
