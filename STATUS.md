@@ -1,5 +1,16 @@
 # KUMM — Current Status
 
+## 23 December 2026 · the main agent since 11:47, session cf1bf3 · resume here first
+
+[OWNER] 23 December 2026 11:47 Minsk · «ТЫ ГЛАВНЫЙ АГЕНТ - КООРДИНАТОР сборки Krinik Oblivion» · 11:48 «движемся к релизу лаунчера 0.5.2» · 11:49 «так же движемся к релизу сборки 0.4.3» · «Руководство пользователя 0.4.3 уже можно готовить и зашивать его в лаунчер 0.5.2» · 11:50 «Главная фича - русская озвучка. что успеем еще сделать - тоже войдет в 0.4.3».
+
+- [ ] 🎯 **1. Launcher 0.5.2 with the guide of 0.4.3 inside,** [plan](plans/launcher052_disk_space.md#the-guide-of-043-inside-the-launcher). Build 218794081deb is not the final one any more. The notes were shown to him in the chat at 11:48. Publication only on his word.
+- [ ] **2. Pack 0.4.3 right after it.** The voices are the main feature, whatever else is finished and proven by then goes in too.
+- The seat on the board is `release043`. The row `coordinator` belongs to the closed chat 5e55c007, only that session can free it. Both helpers know the new main agent.
+- After the ten loads of bug 202 the pack with the voices STAYS installed for the open case V6, then the main agent puts 0.4.2 back from `.work/komp043/back274` and gives the turn to combat.
+
+The next section is the state this began with. It holds where nothing here replaces it.
+
 ## 23 December 2026 · handover of the seat combat, session 0774a9, closed at the owner's word
 
 [OWNER] 23 December 2026 11:51 Minsk · «закрывай твой чат»
@@ -12,7 +23,7 @@
 - KNOWLEDGE: shaders, the garbage collector and the end of a load, values of light and sight, all on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · the stealth numbers in metres in `plans/NEW_combat_mods.md` of `feature/combat-mods` · EXP-0761 · the newest LTSharpe is 2.0.2 and the newest UORP 1.0.9, both are in the pack, looked up on 23 December 11:50.
 - Kept on disk: `.work/hang_0835` (14 MB) until bug 202 is closed, `.work/combat_src`, `.work/ft_combat_mods`, `ft_difficulty_scale`, `ft_camera_wheel`, `ft_ssr_marks`.
 
-## 23 December 2026 · handover of session 39679f, the main agent · resume here first
+## 23 December 2026 · handover of session 39679f, the main agent
 
 [OWNER] 10:24 Minsk · «Да, добавляем настройки.» (rays for the water) · «А что нужно в лаунчере доработать? Давай сделаем доработку.» · 10:55 «я поднял помощников, чтобы они разрабатывали сборку» · 11:17 «плжалуйста, работаем над лаунчером 0.5.2. Совершенствуем его код.» [Interview 060](interviews/interview_060_komp_water_and_043.md) is closed.
 

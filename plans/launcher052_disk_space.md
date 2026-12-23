@@ -56,6 +56,25 @@ Achieve: a player with about 13 GB free can update to 0.4.3 with the Russian voi
 - [x] L11 The published launchers 0.5.0 and 0.5.1 read a pack with `voiceAuthors`, `komp052_old_reader.ps1`: pass on 23 December 11:14 with the staged 0.4.3, 8 variants, 730 files.
 - [x] Neighbours: `komp262.py`, `komp159_recovery.py`, `komp160_interruption.py`, `komp040_selfupdate.py`, `komp040_transfer.py`.
 
+## The guide of 0.4.3 inside the launcher
+
+[OWNER] 23 December 2026 11:49 Minsk · «Руководство пользователя 0.4.3 уже можно готовить и зашивать его в лаунчер 0.5.2» · 11:50 «соответстветственно, после релиза лаунчена 0.5.2, беремся за подготовку сборки 0.4.3 к релизу» · «Главная фича - русская озвучка. что успеем еще сделать - тоже войдет в 0.4.3».
+
+- The launcher embeds the PDF named by `PackVersion` of `BuildInfo.g.cs`, `res.guide.pdf`. So `PackVersion` becomes 0.4.3, and with it the label `pack/labels/0.4.3.png` and the PDF of 0.4.3 come from the local public branch `0.4.3-build`. Build 218794081deb is not the final one any more: new bytes, new Defender report, new digest in all four places.
+- Who sees what, read in `OpenGuide` and `LocalGuide`: a player with 0.4.2 gets the guide of 0.4.2 from GitHub, a player with 0.4.3 the embedded one, without a network too. Without an installed pack the window names the release offered by the feed, 0.4.3 only when the feed gives no answer.
+- The contents of 0.4.3 may still grow after the launcher is out. The launcher looks for the PDF in the pack folder and in the root of the game before it takes the embedded one, so a later guide can come with the pack itself, one artifact of 4.5 MB. Only when something is added.
+
+[OWNER] 11:55 · «может где-то в руководсвте фразы некрасиво сформулированы? может где-то можно рксивее художественнее написать?» · «может можно чем-то похвастаться на титульнике?» · 11:56 «написать что полный липсикн русской озвучки» · 11:58 «то, что мы наделали тонких настроек графики - очень достойная вещь». Done: 64 texts in both languages, a strip of five numbers on the cover (124 mods, 43,271 lines, 11 graphics controls, 100+ places, 5 guilds and orders), full lip sync and the graphics controls among the points of the cover. The page «Состав сборки» left the cover, the number 124 says it. Lip sync counted from the files: 107,792 of 108,343 faces.
+
+- [x] Guide 0.4.3, both languages, 35 pages, the changed pages looked at as pictures. **His word on it is open,** shown to him 2026-12-23 12:00 +03:00
+- [x] G1 to G5 with the button of the real EXE, `python -B -X utf8 testcases/tools/komp052_guide.py <exe> <pdf> --control <0.5.1>`, 23 December 12:00, launcher 0.5.1 fails G1 as it should
+  - G1 pack 0.4.3 installed: the embedded PDF, equal by hash · G2 pack 0.4.2: the page of its own PDF · G3 no pack, the feed offers 0.4.2: that page
+  - G4 no game and no network: the window names 0.4.3 before that pack is out. Nobody can install anything in this state, left as it is
+  - G5 a newer PDF of the same name in the root of the game wins
+- [x] The eight suites once more on these sources, 11:57 to 11:58, exit 0 each. Two equal builds, 171caa1342ac, Defender clean, `check.py` passes
+- [ ] The real update with this EXE on a copy of the game, and P2 of [the cases of 0.4.3](../testcases/TC_komp043.md), started 12:01
+- The guide is made by `.work/guide043/all.sh` from the committed sources of 0.4.2. The README keeps the old descriptions of the mods until 0.4.3, then it takes the texts of `mods.json`
+
 ## Release
 
 - [x] Independent review of the whole batch, house rule 31, 23 December 10:47 to 11:16. No loss of player data. Taken over: renames instead of File.Replace (four refusals 0.5.1 did not have), read-only marks set after the installation, the file of MagicLoader, the sentences of the notes that did not hold for every player. Kept as it is: linking changes the change time of a pack file, so its hash is read once more at the next check, and an installed large file keeps the permissions of the pack file.
