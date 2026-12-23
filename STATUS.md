@@ -33,6 +33,16 @@
 - KNOWLEDGE: the game's table of sneak attacks and the rounding of its line on the [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · EXP-0769 and EXP-0772 · tools `komp_item_ties.py`, `komp_guide_check.py`, `stealth_pictures.cjs` in the house rules reference, section 6.
 <!-- /combat c6 -->
 
+<!-- helper3 -->
+**Seat `helper3`, session 4e2da94c, 23 December 16:49, the review and the launcher cases of 0.4.3.**
+
+- [x] ✅ **Point 6 is closed, old saves keep everything on candidate 8,** the empty chest of run o2 was the stand's fault: 27 things of the moved plugins, six chests, four rings, the fifth refused, [run](testcases/reports/2026-12-23_komp043_old_save.md). Candidate 8 stands in his game. The way back to his 0dd01f716b4d: first the files of `.work/review043/switch042`, then `.work/review043/back_0dd0`, his settings in `owner_before` beside them.
+- [x] **The review is read up to candidate 8,** [report](testcases/reports/2026-12-23_komp043_review.md). Nothing in it holds the release. What changes after candidate 8 has to be read once more.
+- [ ] 🎯 **P3 and Fixed in Russian on the last candidate,** when nobody plays: `bash .work/review043/last_launcher.sh .work/d43c8`, five minutes, it takes and gives back the lock. Another candidate is staged first: `komp042_stage.py <candidate> .work/<new folder> .work/komp043/notes043_stand.md 0.4.3`.
+- [ ] **The altar by the charge, after the release, for a fresh window.** His words, the formula and the terms stand in [TC_komp_souls101](testcases/TC_komp_souls101.md), section E, the addresses in `researches/200_soul_gems.md` of `feature/soul-wear`. The page takes the size of the soul as an index into six pointers at 9481C80, readers 67C1110, 67C1841 and 67A8340.
+- After the release delete `.work/review043`, `.work/d43c8` and `.work/d43w`.
+<!-- /helper3 -->
+
 ## 23 December 2026 · the works and their state
 
 [OWNER] 22 December 23:41 Minsk to the coordinator · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать» · 23:34 «Приоритеты: русская озвучка, боевой мод и камни душ, отражения на воде». [Handover of session 2beffd and the table of the night](PROJECT_HISTORY.md#23-december-2026--the-handover-of-session-2beffd-and-of-the-seat-ssr_marks-moved-by-the-coordinator-1b5a33).

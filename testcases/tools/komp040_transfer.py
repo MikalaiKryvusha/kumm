@@ -424,7 +424,10 @@ with tempfile.TemporaryDirectory(dir=w,prefix='loopback-') as tmp:
                 prior=sum((deliver/name).stat().st_size for name in requests[1:requests.index(Local.broken)])
                 assert (root/'offers.txt').read_text().splitlines()==list(map(str,[expected_size-metadata,expected_size-metadata-prior-Local.resumed]))
             else:
-                assert (root/'offers.txt').read_text().splitlines()==['0'] and expected_size==metadata
+                # Fixed changes in nothing but the guide since 0.4.3, before that in nothing at all. The window names just this size.
+                assert (root/'offers.txt').read_text().splitlines()==[str(expected_size-metadata)]
+                fresh={a['path'] for a in map(current['artifacts'].get,profile['artifacts']) if a['sha256'] not in oldfiles}
+                assert fresh<={f"KrinikOblivionModPack/Krinik_Oblivion_Mod_Pack_{manifest['version']}_guide.pdf"},fresh
             print('payload',expected_size-metadata,'bytes',len(expected)-1,'units plus catalogue and manifest')
             def paths(c):
                 owner,=[p for p in c['profiles'] if p['id']==edition and p['language']==language]
