@@ -1,0 +1,34 @@
+# Bug 284 — the folders of older packs stay on the disk for good
+
+**Status:** 🔧 repair in work, launcher 0.5.6, when it needs no new window
+**Severity:** S2, up to 14 GB of a player's disk after a removal, and he is not told
+**Version/build:** launcher 0.5.5 · **When/context:** 24 December 2026 02:36, review of the architecture, seat arch045
+**Goal:** Achieve. After an update and after a removal the player knows which folder is of no use any more and can let the launcher delete it.
+**Fixing:** with [bug 283](283_komp_launcher_settings_lock.md)
+
+## Symptom
+
+`Krinik_Oblivion_Mod_Pack_0_4_x` in the folder of the game stays after every update, the last one after the removal. No text of the launcher says so. In the game of Nikolai the folders 0.4.0, 0.4.1 and 0.4.2 hold 13.6 GB alone, a removed Full in Russian leaves about 14 GB.
+
+## Repro (deterministic)
+
+`python -B -X utf8 testcases/tools/komp_arch045.py`, case D3: two older folders hold 692 MB for nothing, deleting them harms nothing.
+
+## Root cause
+
+`OfferOldBundle` waits for the argument `--old-bundle`, which nobody passes, and for `pack\modpack.json`, a file of the Conan launcher. [Report](../testcases/reports/2026-12-24_komp045_architecture.md), finding 2.
+
+## Fix plan
+
+- [ ] One question with the size in gigabytes after a finished update and after a removal, nothing is deleted without a yes.
+- [ ] Only folders of our own name, only files their catalogue names. A file of somebody else keeps its folder.
+- [ ] Never the folder of the installed pack while it is installed, the repair and the change of voices read it.
+- [ ] The README of 0.4.5 says that the folder may be deleted after the removal.
+
+## Decisions made without the owner
+
+none. His own three old folders are not touched, he is asked about them.
+
+## Links
+
+[Bug 283](283_komp_launcher_settings_lock.md) · [the review](../testcases/reports/2026-12-24_komp045_architecture.md)
