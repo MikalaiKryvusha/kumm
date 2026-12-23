@@ -38,7 +38,7 @@
 | C5 | Fixed RU: a class «Ёж Леса», a named save, a cold start | It loads, the health bonus of the class is there | pass 19:36 |
 | C6 smoke | Fixed EN: the save of C5 | 32 s in the world | pass 19:44 |
 | C7 smoke | Full RU without the old plugin: named save, autosave | 32 s in the world each | pass 19:52 |
-| C8 | Full EN: the save of C5 | 32 s in the world | open |
+| C8 | Full EN: the save of C5 | 32 s in the world | pass 20:06 |
 | C9 | The library is ready before the first load | One line in UE4SS.log before the title screen | pass 19:19 |
 
 ## The launcher, its own code on a copy of the game

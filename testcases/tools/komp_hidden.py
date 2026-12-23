@@ -6,7 +6,7 @@ komp_hidden.py <output file> <program> [arguments]
 
 CreateDesktop makes a second Windows desktop in the same session. A process started there keeps all its windows there, its children too: the runner, the
 launcher, the game. Real keys and clicks do not reach it, so only cases of the remote fit. The desktop is gone when its last process has ended.
-Prints the exit code, everything the program writes goes to the output file. No stills there: the window has no screen and HighResShot of the game wrote no file.
+Prints the exit code, everything the program writes goes to the output file. Stills: komp_hidden_still.py, from a process on the same desktop. HighResShot of the game wrote no file.
 """
 import ctypes as ct
 import ctypes.wintypes as wt
