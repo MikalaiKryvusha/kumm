@@ -7,6 +7,8 @@
 
 **Basis.** [OWNER] 23 December 2026 Minsk · 21:16 «Хочется взять, чтобы дать игрокам возможность свои посохи зачаровывать» · 21:24 «зачарование мы делаем свое, да» · 22:08 «незачарованные посохи должны стать частью случайного лута, который может быть найден в контейнерах, и в некоторых врагах-магах, шачанах».
 
+**All three ranges have to work.** [OWNER] 23 December 2026 Minsk · 23:28 «посох На касание - он болты не кидает хоть, верно? им нужно каснуться врага, да?» · «а На себя - кастует на самого героя, верно?» · 23:29 «должны работать все три типа посохов». So a range that does nothing is repaired, it does not leave the module.
+
 **Dimensions.** The thing: staff, sword, bow, armour, clothes · the source of the magic: soul gem, sigil stone · the range: target, touch, self · time: at once, after a restart, without the module. Left out: every single one of the 13 models.
 
 ## A · Without the game, 23 December 2026
@@ -23,15 +25,15 @@
 
 | # | Case | Expected | Status |
 |---|---|---|---|
-| B1 smoke | A blank staff, a grand gem, Fire Damage on the target, create | the staff stands in the list, the words say «target», it lies in the pockets under its new name | not run |
+| B1 smoke | A blank staff, a grand gem, Fire Damage on the target, create | the staff stands in the list, the words say «target», it lies in the pockets under its new name | pass, t2 |
 | B2 smoke | Take it into the hand and cast at a target at 600 units | a ball of fire flies, the target loses what the page said, the staff loses the charge of one use | not run |
 | B3 smoke | Save, quit, start, load | the enchantment is still there and casts | not run |
 | B4 | The same save without the module | the staff still has its enchantment | not run |
-| B5 | The button of the range: touch, self with Shield | the words follow, the cast does what they say. A range that does nothing goes out of the module | not run |
+| B5 | The button of the range: touch, self with Shield | the words follow, the cast does what they say: touch needs the enemy within reach and throws nothing, self works on the hero | the button gives target, self and touch, a touch staff takes health at 90 units, t2. Far and self wait for t3 |
 | B6 | Paralysis and Charm on a staff | they stand in the list and work | not run |
 | B7 | A sigil stone on a staff | the effect flies to the target, it survives the restart | not run |
-| B8 neighbour | A sword and a bow at the altar | no button, «on strike», the damage as before | not run |
-| B9 neighbour | A ring | constant effect, no button | not run |
+| B8 neighbour | A sword and a bow at the altar | no button, «on strike», the damage as before | pass for the sword, t1 and t2 |
+| B9 neighbour | A ring | constant effect, no button | pass, t1 and t2 |
 | B10 | Recharge the staff with a soul gem | the charge comes back | not run |
 
 ## C · The loot

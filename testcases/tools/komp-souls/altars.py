@@ -415,7 +415,7 @@ class Altars(Texts):
         assert len(new) == 1, f"new spells {new}, purse {after}, «{said}»"
         self.facts["spell"] = new[0]
         seventy, ours = self.cast(new[0])
-        self.note("B3", asked["fee"] == 10 and after == 0 and abs(ours / seventy - 200 / 70) < .15, "fee", asked["fee"], "purse after", after, "spell", new[0], "damage", ours, "beside", seventy, "for 70")
+        self.note("B3", asked["fee"] == 10 and after == 0 and abs(ours / max(seventy, 1) - 200 / 70) < .15, "fee", asked["fee"], "purse after", after, "spell", new[0], "damage", ours, "beside", seventy, "for 70")
 
     def b7(self):
         """The shop itself is not opened here: its three places and the setting they read are compared with the game file."""

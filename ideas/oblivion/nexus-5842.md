@@ -20,3 +20,5 @@
 **The mod behind it,** [Custom Staff Enchanting 1245](https://www.nexusmods.com/oblivionremastered/mods/1245), lobsteractivity, 6 June 2025, is not fit for the pack. Its author: the effects of a staff disappear on reload. Comments: without the mod the saves crash on load (28 May 2025), it knows a staff by its English name, sigil stones come out as «on strike».
 
 **Way for our own.** KrinikOblivionMagicAltars and the soul gems already work on this page of the game. Needed: a staff is accepted, the range Self, Touch or Target instead of Strike, the enchantment is saved with its right type and survives a restart and the removal of the module. Cases also for a sigil stone.
+
+**All three ranges,** [OWNER] 23 December 2026 23:29 Minsk · «должны работать все три типа посохов»: at the target, by touch, on the hero himself. [Cases](../../testcases/TC_komp_staves.md).

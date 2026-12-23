@@ -3,6 +3,8 @@
   staves_run.py go <run> <folder with KrinikOblivionMagicAltars.dll> <folder with KrinikOblivionSmartSoulGems.dll> <folder with KrinikOblivionStaves.esp and .ini>
                                           lock, first game, a cold start WITHOUT both modules, everything out, saves back. Start it behind komp_hidden.py
                                           With S-,E10,E12 at the end only the cases that begin so, both games. The second game looks at the staves alone then
+  staves_run.py on <run> [cases]          the first game stopped in a case and is still open, its lock too: the cases again in this game, then the rest of go.
+                                          Behind komp_hidden.py --join kumm-staves
   staves_run.py stop <run a or b>         by hand after a stop with the game open, then: staves_run.py back
   staves_run.py back                      the plugin out, Plugins.txt as it was
 
@@ -10,6 +12,7 @@ The first game repeats B3, B5, E10, E11 and E12 of altars.py, whose corrections 
 enchantment that is there and casts after a cold start without our modules is kept by the game itself.
 Without the composed pack the names are not in the text table, the altar then shows «<MISSING STRING TABLE ENTRY>», run t1 of 23 December.
 """
+import json
 import os
 from pathlib import Path
 import re
@@ -29,7 +32,8 @@ DATA = A.GAME.parents[1] / "Content/Dev/ObvData/Data"
 ORDER, KEEP, NAME = DATA / "Plugins.txt", A.ROOT / ".work/staves/his", "KrinikOblivionStaves"
 OURS = {".esp": DATA / (NAME + ".esp"), ".ini": DATA / "SyncMap" / (NAME + ".ini")}
 STAFF = ("unenchantedstaff01", "missing string table entry")
-HEAL = ("восстановление здоров", "восстановить здоров", "восстановл. здоров", "restore health")
+CONTROL = "00091325"  # StaffofFireDamage of the game, 40 points at the target, nothing else
+HEAL = ("восст. здоров", "восстановление здоров", "восстановить здоров", "восстановл. здоров", "restore health")
 KNOWS = {"паралич": "paralyze", "очаров": "charm"}
 RANGE = 'local m=FindFirstOf("VEffectSettingsMenuViewModel") return tostring(m.bIsRangeVisible).."|"..m.RangeText:ToString()'
 HEALTH = "return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(8))"
@@ -104,8 +108,31 @@ class Staves(A.Altars):
         say("staff", name, new[0], effect, seen, table, rows[:5])
         return new[0], seen, rows
 
+    def clear(self):
+        """The altars of the stand out of the line of fire: in t2 the ball of fire struck the altar between the hero and his target. The second
+        game finds those of the first one in the save."""
+        first = A.RUNS / (self.run.name[:-1] + "a") / "combat.json"
+        for known in (self.state.get("altars", {}), json.loads(first.read_text("utf8")).get("altars", {}) if first.exists() else {}):
+            for ref in known.values():
+                self.console(f'"{ref}".disable')
+        self.keep(altars={})
+        time.sleep(1)
+
+    def place(self, *arguments, **named):
+        """One target at a time: in t2 four of them stood in a row and the shots took the wrong one."""
+        from cases import NEW
+        for ref in set(self.ask(NEW).split()) - set(self.state.get("altars", {}).values()):
+            self.console(f'"{ref}".disable')
+        time.sleep(1)
+        return super().place(*arguments, **named)
+
+    def cast(self, spell):
+        self.clear()
+        return super().cast(spell)
+
     def shoot(self, staff, distance):
         """One cast of the staff at the target from this distance, what the target loses."""
+        self.clear()
         self.console("player.equipitem " + staff)
         time.sleep(1)
         self.step(distance)
@@ -120,8 +147,16 @@ class Staves(A.Altars):
         self.say(scene.send("draw"))
         time.sleep(2)
 
-    def near(self, got, want, seventy):
-        return abs(got / max(seventy, 1) - want / 70) < .2
+    def control(self):
+        """What the staff of the game with 40 points takes at 600 units. A spell is no measure, armour weakens it and leaves a staff alone, t2."""
+        self.console(f"player.additem {CONTROL} 1")
+        forty = max(self.shoot(CONTROL, 600) for _ in range(2))
+        say("the staff of the game, 40 points, takes", forty)
+        self.facts["forty"] = forty
+        return forty
+
+    def near(self, got, want, forty):
+        return forty > 0 and abs(got / forty - want / 40) < .15
 
     # -- the cases of the first game --------------------------------------------------------------------------------------
     def s1(self):
@@ -134,11 +169,10 @@ class Staves(A.Altars):
         self.place()
         self.console("player.equipitem " + staff)
         self.drawn()
-        seventy = max(self.damage(A.FIRE) for _ in range(2))
+        forty = self.control()
         far = [self.shoot(staff, 600) for _ in range(2)]
         self.still("staff_in_hand", 3840)
-        self.facts["seventy"] = seventy
-        self.note("S-B2", self.near(max(far), 50, seventy), "at 600 units", far, "beside", seventy, "for 70")
+        self.note("S-B2", self.near(max(far), 50, forty), "50 points at 600 units take", far, "the staff of the game with 40 takes", forty)
 
     def s5(self):
         """B5: touch and self."""
@@ -153,7 +187,7 @@ class Staves(A.Altars):
         self.console("player.equipitem " + staff)
         self.drawn()
         close, far = max(self.shoot(staff, 90) for _ in range(2)), self.shoot(staff, 600)
-        self.note("S-B5 touch", self.near(close, 60, self.facts.get("seventy", 70)) and far == 0, "at 90 units", close, "at 600", far)
+        self.note("S-B5 touch", self.near(close, 60, self.facts.get("forty", 0)) and far == 0, "60 points at 90 units take", close, "at 600", far, "the staff of the game with 40 takes", self.facts.get("forty"))
 
     def s6(self):
         """B5, B6: a staff that heals its owner, an effect the list for weapons does not have."""
@@ -302,16 +336,16 @@ class Staves(A.Altars):
         if staff in mine:
             self.console("player.equipitem " + staff)
             self.drawn()
-            seventy, far = max(self.damage(A.FIRE) for _ in range(2)), [self.shoot(staff, 600) for _ in range(2)]
+            forty, far = self.control(), [self.shoot(staff, 600) for _ in range(2)]
             self.still("staff_after_restart", 3840)
-            self.note("S-B3 S-B4", self.near(max(far), 50, seventy), "without the modules, at 600 units", far, "beside", seventy, "for 70")
+            self.note("S-B3 S-B4", self.near(max(far), 50, forty), "without the modules, 50 points at 600 units take", far, "the staff of the game with 40 takes", forty)
         else:
             self.note("S-B3 S-B4", False, "the staff", staff, "is not among", len(mine), "things of the hero")
         if only:
             return self.result_()
         there = self.facts.get("sword") in mine
         seventy, ours = self.cast(spell) if spell in self.made() else (70, 0)
-        self.note("B9", there and self.near(ours, 200, seventy), "the sword", there, "the spell", spell, "damage", ours, "beside", seventy, "for 70")
+        self.note("B9", there and abs(ours / max(seventy, 1) - 200 / 70) < .2, "the sword", there, "the spell", spell, "damage", ours, "beside", seventy, "for 70")
         self.result_()
 
 
@@ -336,21 +370,35 @@ def back():
     say("plugin out, Plugins.txt as it was", ORDER.read_bytes() == (KEEP / ORDER.name).read_bytes())
 
 
-def go(run, altars, gems, folder, *only):
-    def step(*args):
-        subprocess.run([sys.executable, "-B", "-X", "utf8", str(Path(__file__).resolve()), *map(str, args)], check=True)
+def step(*args):
+    subprocess.run([sys.executable, "-B", "-X", "utf8", str(Path(__file__).resolve()), *map(str, args)], check=True)
 
+
+def rest_of(run, *only):
     a, b = run + "a", run + "b"
+    step("first", a, *only)
+    step("stop", a)
+    step("bare", b, a)
+    step("second", b, *only)
+    step("stop", b)
+
+
+def on(run, *only):
+    os.environ["KOMP_CALM"] = "1"
+    rest_of(run, *only)
+    back()
+    subprocess.run([*session.LOCK, "release", "--who", A.WHO], check=True)
+    say("DONE")
+
+
+def go(run, altars, gems, folder, *only):
+    a = run + "a"
     os.environ["KOMP_CALM"] = "1"  # in t1 the target of the first game killed the hero during the 32 s of the second one
     with session.with_lock(A.WHO, "staves and altars, one start and one cold start", 34):
         put(folder)
         try:
             step("start", a, altars, gems)
-            step("first", a, *only)
-            step("stop", a)
-            step("bare", b, a)
-            step("second", b, *only)
-            step("stop", b)
+            rest_of(run, *only)
         finally:
             if session.running():
                 say("THE GAME IS STILL OPEN: staves_run.py stop, then back")
@@ -361,8 +409,8 @@ def go(run, altars, gems, folder, *only):
 
 if __name__ == "__main__":
     action, *rest = sys.argv[1:] or ["help"]
-    if action == "go":
-        go(*rest)
+    if action in ("go", "on"):
+        dict(go=go, on=on)[action](*rest)
     elif action == "start":
         A.start(rest[0], rest[1], rest[2], A.STAND)
     elif action == "bare":
