@@ -1,8 +1,13 @@
-"""The green bar over a creature the hero has summoned, Enemy Threat 5805, before and after the repair of KUMM bug 287, case W9. [NOT-TESTED in the game]
+"""The green bar over a creature the hero has summoned, Enemy Threat 5805, before and after the repair of KUMM bug 287, case W9.
+[TESTED: 24 December 2026 08:29, testcases/reports/2026-12-24_komp046_walks.md, with a wolf. The champion is NOT-TESTED]
 
   komp_summon_bar.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
-                                         desktop, the hero calls a zombie, a wolf attacks. The library counts its allies itself, 87E60, and four stills show the
-                                         bar. The libraries of `after` are those of komp_mspr_walks.py make. The installed ones come back, komp_swap.py. Six minutes
+                                         desktop, a champion of the arena fights the hero, the hero calls a zombie. The library counts its allies itself, 87E60, and
+                                         six stills show the bar. The libraries of `after` are those of komp_mspr_walks.py make. The installed ones come back,
+                                         komp_swap.py. Six minutes
+
+A fight is a fight with the HERO: the library asks the loader for `hostiles`, the set HostileAIs of the player's controller, and gives an ally its bar from there.
+In the runs before_0825 and after_0825 a wolf fought the zombie alone, the set stayed empty and no start could show a bar.
 """
 import json
 import os
@@ -24,7 +29,7 @@ from komp_swap import swapped  # noqa: E402
 WORK, WHO = KUMM / ".work/summon", os.environ.get("KOMP_SUMMON_WHO", "kumm-summon")
 turn.WHO = WHO
 ALLIES, FIGHTERS = 0x87E60, 0x87E40      # MSPREnemyThreat 1.1.4, proven by its own status function on 24 December 2026
-ZOMBIE, WOLF = "000AA063", "0006E912"    # StandardSummonZombieApprentice, the wolf of the fight in run r8a
+ZOMBIE = "000AA063"                      # StandardSummonZombieApprentice
 WHO_IS = """
  local out={}
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
@@ -53,8 +58,19 @@ def inside(name):
         def count(place):
             return struct.unpack("<I", live.read(base + place, 4))[0]
 
-        for line in ("tgm", "player.setav magicka 9000", "player.setav conjuration 100", "player.addspell " + ZOMBIE, "SelectPlayerSpell " + ZOMBIE):
+        for line in ("tgm", "set gamehour to 12", "player.setav magicka 9000", "player.setav conjuration 100", "player.addspell " + ZOMBIE, "SelectPlayerSpell " + ZOMBIE):
             game.console(line)
+        # The champion has 34464 health, so the fight outlives the zombie. `prid` does not reach a placed person, his own number does.
+        game.place(distance=600)
+        for _ in range(3):
+            game.console(f'"{game.state["target"]}".startcombat player')
+            ends = time.monotonic() + 12
+            while time.monotonic() < ends and not count(FIGHTERS):
+                time.sleep(.5)
+            if count(FIGHTERS):
+                break
+        fought = count(FIGHTERS)
+        session.say("PASS" if fought else "FAIL", name, "W9 the hero is in a fight, only then an ally gets a bar", "fighters", fought)
         before = count(ALLIES)
         game.press("Combat/IA_Game_Combat_Cast", 4)
         seen, ends = 0, time.monotonic() + 12
@@ -63,12 +79,11 @@ def inside(name):
             seen = count(ALLIES)
         session.say(name, "creatures and IsSummon:", game.ask(WHO_IS)[:400])
         session.say("PASS" if seen > before else "FAIL", name, "W9 the library knows the summoned creature", f"allies {before} to {seen}")
-        game.console(f"player.placeatme {WOLF} 1 500 0")
-        for n in range(4):
-            time.sleep(2.5)
+        for n in range(6):
+            time.sleep(1.5)
             game.still(f"bar{n}", 2560)
             session.say(name, "fighters", count(FIGHTERS), "allies", count(ALLIES))
-        session.say("SEE", name, "W9 a green bar over the zombie:", folder / "bar0.webp", "to bar3.webp")
+        session.say("SEE", name, "W9 a green bar over the zombie:", folder / "bar0.webp", "to bar5.webp")
     finally:
         if folder.exists():
             session.stop(folder)

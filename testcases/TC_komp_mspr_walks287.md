@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 04:43 +03:00 Minsk · seat lua046b
 > **Parent:** [bug 287](../bugs/287_komp_mspr_walks.md) · queue 3 of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · pack 0.4.6
-> **Status:** W1 to W8 have passed on 24 December 2026, [report](reports/2026-12-24_komp046_walks.md), W9 waits
+> **Status:** W1 to W9 have passed on 24 December 2026, [report](reports/2026-12-24_komp046_walks.md)
 > **Outbound:** runner `testcases/tools/komp_mspr_walks.py`, reader `testcases/tools/komp_mspr_cost.py`, the report goes to `testcases/reports/`
 
 **Goal:** Avoid. No module of the loader stops the game for a millisecond while the hero plays, and the Mods page, the bars and the names stay as they were.
@@ -29,6 +29,6 @@ Two starts on the hidden desktop, about nine minutes. The installed libraries co
 | W6 control | the log | lines «diag: no player menu up» | none | **pass**, 24 December 07:54, [report](reports/2026-12-24_komp046_walks.md) |
 | W7 | the log | — | «the loader finds actors of a class by the game's list», and its cost once a minute | **pass**, 24 December 07:54, [report](reports/2026-12-24_komp046_walks.md) |
 | W8 neighbour | the log | no fault of a module | the same | **pass**, 24 December 07:54, [report](reports/2026-12-24_komp046_walks.md) |
-| W9 | a creature is summoned, a wolf attacks | the library counts an ally, a green bar over it | the same | [NOT-TESTED], a runner of its own, `testcases/tools/komp_summon_bar.py guest <lock name>` |
+| W9 | a creature is summoned, somebody attacks the hero | the library counts an ally, a green bar over it | the same | **pass**, by eye, 24 December 08:29, [report](reports/2026-12-24_komp046_walks.md), a runner of its own, `testcases/tools/komp_summon_bar.py guest <lock name>` |
 
 **By eye:** `world`, `system` and `page` of both starts in `.work/walks/runs/`: the clock above the compass, the bars, the page with its rows.
