@@ -15,6 +15,6 @@
 
 - **Conflicts.** All places stand in our game file, `komp_font280.py --other`. Two guards step aside for OblivionPerfFix, which has the same. No library of Full names the rest. KompScene and UE4SS 4.0.0: nothing shared, the crash trace only reads.
 - **Adaptation and text.** No text. OBSE64, Full only. Only the library and its ini, not the Lua part, which does nothing by itself.
-- **Quality.** Its most important guard led to [bug 280](../../bugs/280_komp_cyrillic_font_crash.md), our own crash by Russian letters. We repair that in KrinikOblivionRussianNames, in both editions and one place more, both get along. Once a second it looks through the running effects.
+- **Quality.** Its most important guard led to [bug 280](../../bugs/280_DONE_komp_cyrillic_font_crash.md), our own crash by Russian letters. We repair that in KrinikOblivionRussianNames, in both editions and one place more, both get along. Once a second it looks through the running effects.
 
 **Open.** The cost of that look. Its log has to name every guard. The page speaks of OutfitPartsFix, the archive does not hold it.

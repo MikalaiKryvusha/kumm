@@ -1,7 +1,7 @@
 # Pack 0.4.3, the Russian version, in the game
 
 > **Created:** 2026-12-23 02:30 +03:00
-> **Parent:** [epic 175](../../OblivionRemastered/plans/175_EPIC_komp043.md) · [bug 273](../bugs/273_komp_ru_alt_voice.md) · [bug 274](../bugs/274_komp_voice_demo_crashes.md) · [bug 275](../bugs/275_komp_lost_texts.md)
+> **Parent:** [epic 175](../../OblivionRemastered/plans/175_EPIC_komp043.md) · [bug 273](../bugs/273_DONE_komp_ru_alt_voice.md) · [bug 274](../bugs/274_DONE_komp_voice_demo_crashes.md) · [bug 275](../bugs/275_DONE_komp_lost_texts.md)
 > **Status:** T1 to T11 have run on the first pack ca4293952ad1, V has run once, see the rows, P is open
 > **Outbound:** [report of the voice build](reports/2026-12-23_komp_voices_whole.md) · composer `tools/pack043/build.py`, branch `0.4.3-build` of the private pack
 
@@ -51,7 +51,7 @@
 
 ## A line cut short by the player, bug 274
 
-**Basis.** [Bug 274](../bugs/274_komp_voice_demo_crashes.md): on 23 December 04:42 the game ended when our script closed a talk in the middle of a line. A player has one way to cut a line, E, «Пропустить». Question: does the game live after it? Tool `testcases/tools/komp-voices/skip274.py`, the real key E, the pack with the voices.
+**Basis.** [Bug 274](../bugs/274_DONE_komp_voice_demo_crashes.md): on 23 December 04:42 the game ended when our script closed a talk in the middle of a line. A player has one way to cut a line, E, «Пропустить». Question: does the game live after it? Tool `testcases/tools/komp-voices/skip274.py`, the real key E, the pack with the voices.
 
 **Dimensions.** What follows the line: the answers, or the end of the talk (flag Goodbye of the line, the menu closes while the voice is being stopped) · moment of the press: 0.2 s, 2.5 s after the start · number of presses: one, two within 0.08 s, six within half a second, one every half second · who begins the talk: the hero, or the person (the Emperor) · add-ons: Knights, Shivering Isles. Not covered: a gamepad, a person who dies or is attacked during the talk.
 

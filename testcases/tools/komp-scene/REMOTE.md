@@ -27,7 +27,7 @@ The offline tests use Lua 5.4 and a temporary directory. Doctor is passive and d
 
 ## Background work while the owner plays
 
-Keep the game window, keyboard, mouse and saves under the owner's control. Do not fall back to foreground automation on a failed channel without agreement. [Incident 252](../../../bugs/252_komp_remote_menu.md) covers the separate menu and console actions. Use the matching receiver and actions files from the same revision. The receiver loads at game startup. The local installation also has private probes, so preserve those when updating actions.lua.
+Keep the game window, keyboard, mouse and saves under the owner's control. Do not fall back to foreground automation on a failed channel without agreement. [Incident 252](../../../bugs/252_DONE_komp_remote_menu.md) covers the separate menu and console actions. Use the matching receiver and actions files from the same revision. The receiver loads at game startup. The local installation also has private probes, so preserve those when updating actions.lua.
 
 - `scene.py menustate` reports quick key overlay visibility and native menu visibility separately. Each field can be true, false or unknown. Unknown is insufficient evidence to close or open a menu.
 - `scene.py kcscmd "player.getlevel"` submits a single line through the local controller without keyboard input. Check independent game output. `OK submitted` confirms submission only. Use dedicated travel actions for world changes. No command batches, no automatic retries.
@@ -42,7 +42,7 @@ Keep the game window, keyboard, mouse and saves under the owner's control. Do no
 | NO_REPLY, ERROR after start, PROTOCOL, CHANNEL_BLOCKED | Stop. Do not retry or enqueue quit. Preserve the journal and runtime log. Never clear a pending lock on a live process. Inspect its actual state outside the command channel. Use the normal closed-game restore after exit. |
 | OK | Only the handler returned. Verify the effect independently using the live widget tree, engine state, save event or process exit code. |
 
-If Windows temporarily denies reading a published reply, the Python client retries that file until the original deadline. The request keeps the same ID. There is no second dispatch. A permanent lock follows the NO_REPLY rule above. [Evidence](../../../bugs/252_komp_remote_menu.md#reply-read--21-december-2026-214824-minsk).
+If Windows temporarily denies reading a published reply, the Python client retries that file until the original deadline. The request keeps the same ID. There is no second dispatch. A permanent lock follows the NO_REPLY rule above. [Evidence](../../../bugs/252_DONE_komp_remote_menu.md#reply-read--21-december-2026-214824-minsk).
 
 Each session has a client journal in .work/komp_remote. Match the ID against [KompScene] received, started and returned or action-error in UE4SS.log. A missing stage does not prove that the game caused a failure. Record uncertain outcomes as inconclusive. A status read must refer to the current world after load completion. Keep all probes outside timed captures.
 
@@ -119,7 +119,7 @@ Learned with the voices of 0.4.3 on 23 December, 04:28 to 04:53:
 - **`prid` with `disable` does not remove a placed person.** Ten of them stood at the shore, blocked the teleport and took the Activate of the next talk. `AWAY` in `komp-voices/talk.py` moves them off.
 - **Read the distance after every teleport.** Into water or a slope it does nothing and says nothing.
 - **Who does not talk may be an enemy:** a red health bar and no «Поговорить», for example Gogron gro-Bolmog of the Dark Brotherhood.
-- **Never close a talk in the middle of a line,** the game ended once, [bug 274](../../../bugs/274_komp_voice_demo_crashes.md). `talk.py` waits for three silent seconds.
+- **Never close a talk in the middle of a line,** the game ended once, [bug 274](../../../bugs/274_DONE_komp_voice_demo_crashes.md). `talk.py` waits for three silent seconds.
 - **A person's own greeting hides behind the common ones.** `stopquest NQDGuard` and `startquest ImperialLegionDialogue` brought the 13 s of Adamus Phillida. `setstage` of a quest opens a window that stops the world.
 - `prid` with `say <topic>` was not heard with a placed announcer. Sheogorath, placed at the lake, opened the talk and said nothing.
 

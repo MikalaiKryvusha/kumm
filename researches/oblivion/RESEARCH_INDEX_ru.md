@@ -20,6 +20,6 @@
 
 - [Разведка Nexus, декабрь 2026](nexus_search_2026_12_23.md). Просмотрены названия и описания всех 4465 модов, отобраны кандидаты для проверки по файлам. Разведка на паузе.
 
-- [Боевая система и замедление](../../games/OblivionRemastered/mods/KrinikOblivionSlowMotion.md). В [конспекте исследования](../../../OblivionRemastered/researches/139_spell_kill_attribution.md) сохранены разбор исходного мода и проверка событий. [Первые гипотезы и ссылки](../../bugs/203_komp_kill_credit.md).
+- [Боевая система и замедление](../../games/OblivionRemastered/mods/KrinikOblivionSlowMotion.md). В [конспекте исследования](../../../OblivionRemastered/researches/139_spell_kill_attribution.md) сохранены разбор исходного мода и проверка событий. [Первые гипотезы и ссылки](../../bugs/203_DONE_komp_kill_credit.md).
 - [Загрузчик Mainspring](../../ideas/oblivion/nexus-5799.md) и [панель Quickbar](../../ideas/oblivion/nexus-5803.md). [Состояние остальных досье](../../ideas/oblivion/nexus_coverage.md).
 - [Доверие к выпуску](KOMP_RELEASE_TRUST_ru.md). Сохранили контрольные суммы и выбрали проверку лаунчера на VirusTotal при выпуске. [Процедура выпуска](KOMP_RELEASE_VERIFICATION.md).

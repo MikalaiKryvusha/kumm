@@ -1,6 +1,6 @@
 # KOMP · Read-only death and damage trace
 
-2026-12-20 14:04 +03:00 · [Bug 203](../bugs/203_komp_kill_credit.md). [OWNER] «я могу поубивать врагов, чтобы ты логи почитал» then «гоу». Four ordinary fights. The agent verifies the observer, records the events and interprets the sample. This is not a fix.
+2026-12-20 14:04 +03:00 · [Bug 203](../bugs/203_DONE_komp_kill_credit.md). [OWNER] «я могу поубивать врагов, чтобы ты логи почитал» then «гоу». Four ordinary fights. The agent verifies the observer, records the events and interprets the sample. This is not a fix.
 
 Stand: installed Full RU, guarded desktop Play with a fresh verified backup. No changes to player state, spells, saves, remote or gameplay settings by the observer. Confirm a fresh supported loader, successful subscriptions and an active game. Use a disposable controlled target only in a dedicated agent test scene. Leave the owner's world under his control.
 

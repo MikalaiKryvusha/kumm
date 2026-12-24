@@ -1,6 +1,6 @@
 # Test cases — one smooth difficulty slider
 
-**Created:** 2026-12-22 18:29 +03:00 Minsk · **Under test:** KrinikOblivionDifficultySettings, branch `feature/difficulty-scale` · **Basis:** the owner's word of 22 December 17:47 in [bug 191](../bugs/191_komp_damage_scale.md)
+**Created:** 2026-12-22 18:29 +03:00 Minsk · **Under test:** KrinikOblivionDifficultySettings, branch `feature/difficulty-scale` · **Basis:** the owner's word of 22 December 17:47 in [bug 191](../bugs/191_DONE_komp_damage_scale.md)
 
 WHEN the player moves the slider, the damage the hero deals and the damage he takes shall change at once by 2^(|d| / 50), one up and the other down, d from −100 to +100: 2 at 50, 4 at 100 ([OWNER] 22 December 2026 21:48, verbatim in the bug).
 

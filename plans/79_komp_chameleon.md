@@ -24,7 +24,7 @@ INTENT: The player and each item can have different local effect states. Drive t
 
 Сохранить прежнюю пробу 100% как кандидат для сравнения. Проверить десять ступеней на неподвижном герое. Усилить именно видимость фона через тело при максимуме. Не увеличивать для этого разводы, не возвращать отвергнутую сетку точек. Параметры обнаружения остаются игровыми. [Повторная съёмка](../testcases/reports/2026-12-15_komp040_chameleon227.md).
 
-**Опыт проведён 15 декабря.** [Результаты](../testcases/reports/komp040_chameleon79.md) · [Сравнение](../.work/komp112/chameleon79/index.html). Выбор и внедрение внешнего вида остаются открытыми. Кисть с луком в этом ракурсе не видна. Опытным путём отделить видимость модели от искажения фона и изменения фактуры. Дать Кринику кадры для выбора. Не считать заранее, что прозрачностью управляет SpellStrength. [Предыдущая проверка](../bugs/168_komp_chameleon.md) меняла два параметра одновременно.
+**Опыт проведён 15 декабря.** [Результаты](../testcases/reports/komp040_chameleon79.md) · [Сравнение](../.work/komp112/chameleon79/index.html). Выбор и внедрение внешнего вида остаются открытыми. Кисть с луком в этом ракурсе не видна. Опытным путём отделить видимость модели от искажения фона и изменения фактуры. Дать Кринику кадры для выбора. Не считать заранее, что прозрачностью управляет SpellStrength. [Предыдущая проверка](../bugs/168_DONE_komp_chameleon.md) меняла два параметра одновременно.
 
 **Готово, когда** по каждому параметру есть воспроизводимое сравнение, направление изменения и границы вывода. Показать, через какие части модели виден фон, как меняются контур, лицо, волосы и одежда. Отдельно отметить смещение линий фона и зернистость. Если причина не установлена, указать, что осталось проверить. Не переводить число параметра в процент прозрачности без измерения.
 
@@ -50,7 +50,7 @@ INTENT: The player and each item can have different local effect states. Drive t
 
 ## KrinikOblivionChameleon
 
-[OWNER] 21 December 2026 23:36 Minsk · «KrinikOblivionChameleon». Approved name for the player Chameleon work. [Dossier](../games/OblivionRemastered/mods/KrinikOblivionChameleon.md) · [equipment and first cast](../bugs/201_komp_chameleon_bow_quiver.md). The installed development build currently uses StatusEffectFix hooks. Keep technical dependencies separate from authorship.
+[OWNER] 21 December 2026 23:36 Minsk · «KrinikOblivionChameleon». Approved name for the player Chameleon work. [Dossier](../games/OblivionRemastered/mods/KrinikOblivionChameleon.md) · [equipment and first cast](../bugs/201_DONE_komp_chameleon_bow_quiver.md). The installed development build currently uses StatusEffectFix hooks. Keep technical dependencies separate from authorship.
 
 [OWNER] 21 December 2026 23:37 Minsk · «Никакого авторства исходного мода!» Do not credit the original mod author as the author of KrinikOblivionChameleon.
 

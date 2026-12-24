@@ -47,7 +47,7 @@
 
 ### Q3. Говорить ли в описании 0.4.3, что нищие отвечали по-английски
 
-<!-- archaeology: search "нищ|попрошайк" → 4 hits · read: PROJECT_HISTORY.md, bugs/273_komp_ru_alt_voice.md · prior: «the sentence that beggars and townspeople used to answer in English» PROJECT_HISTORY.md § Handover of the seats voices, ru_texts and souls. -->
+<!-- archaeology: search "нищ|попрошайк" → 4 hits · read: PROJECT_HISTORY.md, bugs/273_DONE_komp_ru_alt_voice.md · prior: «the sentence that beggars and townspeople used to answer in English» PROJECT_HISTORY.md § Handover of the seats voices, ru_texts and souls. -->
 <!-- Origin: coordinator e8a542 · 23 December 2026 · asked by session 43f0f0 through the coordinator, not answered yet. -->
 
 В русской версии 0.4.2 нищие, часть стражников и горожан отвечают по-английски. В 0.4.3 все они говорят по-русски. В черновике описания выпуска стоит предложение об этом.

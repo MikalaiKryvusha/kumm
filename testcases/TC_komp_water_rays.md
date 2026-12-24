@@ -1,7 +1,7 @@
 # The switch «Ray-traced water» of the Graphics page, Full 0.5.0
 
 > **Created:** 2026-12-23 11:46 +03:00 +03:00
-> **Parent:** [plan 143](../../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · [bug 256](../bugs/256_komp_graphics_reapply.md)
+> **Parent:** [plan 143](../../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md) · [bug 256](../bugs/256_DONE_komp_graphics_reapply.md)
 > **Status:** W1 to W5 pass, 23 December 2026 13:04 to 13:21, [run](reports/2026-12-23_komp_water_switch.md). W14 and W15 pass, [run](reports/2026-12-23_komp_trial2_bridge.md). W5 to W8 and W16 pass in the menu «Графика», 24 December, [run](reports/2026-12-24_komp_menu_with_water.md). W10 to W13 are open. The switch is ON in Nikolai's own settings since 13:22, so a run with his settings starts with rays
 > **Outbound:** module `github/mods/KrinikOblivionGraphics/Scripts/WaterRays.lua`, step `tools/pack050/water.py`, both in `feature/water-rays` · runner `testcases/tools/komp-water/menu.py`
 

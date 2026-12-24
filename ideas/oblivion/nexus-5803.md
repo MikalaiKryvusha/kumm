@@ -1,6 +1,6 @@
 # [Quickbar MSPR](https://www.nexusmods.com/oblivionremastered/mods/5803)
 
-> **Created:** 2026-12-20 · [Quickbar visibility](../../bugs/204_komp_quickbar_weapon_switch.md)
+> **Created:** 2026-12-20 · [Quickbar visibility](../../bugs/204_DONE_komp_quickbar_weapon_switch.md)
 > **Status:** Installed in Full RU. [Files](https://www.nexusmods.com/oblivionremastered/mods/5803?tab=files) checked at 14:45 Minsk on 20 December. Latest 1.0.1, file 24364, 27 November 2026. Old 1.0.0, file 24313.
 > **Outbound:** None. Local archive in the private pack's `_library/_nexus_notes/5803.md`.
 

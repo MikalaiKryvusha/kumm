@@ -60,4 +60,4 @@ TWINS: searched `SetEssential` in all tools, records and chats of both agents 鈥
 
 ## Links
 
-[Bug 264](264_komp_soul_trap_vanish.md) 路 [bug 203](203_komp_kill_credit.md), the slowdown counts unconsciousness as a kill 路 [research 139](../../OblivionRemastered/researches/139_spell_kill_attribution.md), the first trace with the essential flag
+[Bug 264](264_komp_soul_trap_vanish.md) 路 [bug 203](203_DONE_komp_kill_credit.md), the slowdown counts unconsciousness as a kill 路 [research 139](../../OblivionRemastered/researches/139_spell_kill_attribution.md), the first trace with the essential flag

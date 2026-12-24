@@ -1,6 +1,6 @@
 # Camera 176 · paired measurement plan
 
-[Scope](../../bugs/176_komp_camera_callbacks.md). Compare 70336665c9c7 with a fresh control (4da2f2f26403) derived from that exact deployment with only PlayerCamera/scripts/main.lua set to its pinned input. Match profile, UE4SS, clock start, player and room. Desktop Play and a new protected copy of the same test data for each run. One process per sample. Active / control / control / active. Only change the camera script via the installer and leave the active recipe on exit.
+[Scope](../../bugs/176_DONE_komp_camera_callbacks.md). Compare 70336665c9c7 with a fresh control (4da2f2f26403) derived from that exact deployment with only PlayerCamera/scripts/main.lua set to its pinned input. Match profile, UE4SS, clock start, player and room. Desktop Play and a new protected copy of the same test data for each run. One process per sample. Active / control / control / active. Only change the camera script via the installer and leave the active recipe on exit.
 
 Enter the sewer and stabilize in first person, no input, effects or capture tools except PresentMon during a measured interval. Check view, position and focus before and after each window. Reject drift. Record median CPU busy, median and p99 frame intervals and intervals above max(40 ms, 2 × median). Treat a difference within run variation as inconclusive. Record a failure if the budget in rule 7 is not met. Verify the 58 originals after each run and the installation again at end.
 ## 15 December, 05:20 Minsk · measurements

@@ -37,7 +37,7 @@ Functional run: Clicked the Windows launcher's install, language switch, downgra
 
 ## 5. Found
 
-- [Startup stack overflow](../../bugs/165_komp_010_startup_game_thread_stack_overflow.md).
+- [Startup stack overflow](../../bugs/165_DONE_komp_010_startup_game_thread_stack_overflow.md).
 - The system tar rejected the exact ZIP64 from SynthVoiceRu. The final executable read and applied it through .NET. System tar handled the tested RAR and 7z inputs.
 
 ## 6. Traces

@@ -26,7 +26,7 @@ The inventory, the magic and the quests did not open by their own actions here. 
 
 ## Root cause
 
-When the page of the settings is made, the game writes all its saved settings into the engine once more, in native code within that frame, after `r.Color.Grading 0` and before `r.Water.WaterMesh.Enabled 0`, `probe_water3.py`. Among them stand `Altar.GraphicsOptions.ScreenSpaceReflection 1` and `Altar.GraphicsOptions.ReflectionQuality 3`, and they set the three numbers. It is the mechanism of [bug 256](256_komp_graphics_reapply.md). The module heard only a change the player makes.
+When the page of the settings is made, the game writes all its saved settings into the engine once more, in native code within that frame, after `r.Color.Grading 0` and before `r.Water.WaterMesh.Enabled 0`, `probe_water3.py`. Among them stand `Altar.GraphicsOptions.ScreenSpaceReflection 1` and `Altar.GraphicsOptions.ReflectionQuality 3`, and they set the three numbers. It is the mechanism of [bug 256](256_DONE_komp_graphics_reapply.md). The module heard only a change the player makes.
 
 ## Fix
 

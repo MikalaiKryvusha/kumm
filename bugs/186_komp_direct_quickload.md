@@ -1,3 +1,0 @@
-# Direct quickload request can leave the scene black
-
-Open · developer harness · 15 December 02:48. RequestQuickLoad in the dungeon left the world black for over one minute. Menu remained responsive, position still in the dungeon. No load-complete message for that request. F9 recovered to the exact shore save. Re-entered the sewer, switched to third person and F9 worked again. Use the actual quickload input with the isolated test save and verify the loaded destination and visible world. No player-path failure established. See .work/komp112/camera176a/confirm.webp, exitinv.webp, fkeyafter.webp and keyload.mp4.

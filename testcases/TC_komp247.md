@@ -1,6 +1,6 @@
 # Launcher 0.5.0 · Steam detection and version warning
 
-Basis: [issue](../bugs/247_komp_steam_detection.md), [owner decision](../interviews/interview_059_komp_version.md).
+Basis: [issue](../bugs/247_DONE_komp_steam_detection.md), [owner decision](../interviews/interview_059_komp_version.md).
 Run on isolated copies, no changes to live files. Recheck the same cases after correction.
 
 - [x] Control 60fad99. Steam discovery of signed Bethesda 1.512.105.0 should currently reach noversion against 0.4.1. The development file should get an offer.

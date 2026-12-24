@@ -1,6 +1,6 @@
 # KOMP 0.4.0 · Full RU extra quick slots, 15 December 2026
 
-[Bug 175](../../bugs/175_komp_empty_quickkey.md) · [icons](../../bugs/179_komp_extra_slot_icon.md) · [probe incident](../../bugs/180_komp_inventory_probe_hang.md) · [date display](../../bugs/181_komp_clock_widget.md). Evidence under .work/komp112/keys175 and suffixed b through g. All desktop runs used the current player path, disposable KOMP Test and fresh copies of player data. Hardware keyboard events were sent to the focused game only. Assignment changes used the wheel. The remote selected the shirt by InventoryIndex in the last comparison. No claim about manual hover over that row.
+[Bug 175](../../bugs/175_DONE_komp_empty_quickkey.md) · [icons](../../bugs/179_DONE_komp_extra_slot_icon.md) · [probe incident](../../bugs/180_DONE_komp_inventory_probe_hang.md) · [date display](../../bugs/181_komp_clock_widget.md). Evidence under .work/komp112/keys175 and suffixed b through g. All desktop runs used the current player path, disposable KOMP Test and fresh copies of player data. Hardware keyboard events were sent to the focused game only. Assignment changes used the wheel. The remote selected the shirt by InventoryIndex in the last comparison. No claim about manual hover over that row.
 
 ## Cases and observations
 

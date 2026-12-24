@@ -39,7 +39,7 @@ Functional run: three launches through Play. Read: engine variables, labels of t
 | G4 | pass | — | button «Сбросить» in the question: 0.5 in the menu and in the engine |
 | G5 | — | **fail** | 30, 200 and the last step give t.MaxFPS 30, 200, 0. **The sign ∞ is not drawn in English**, neither beside the slider nor in the description. Russian draws it |
 | G6 | — | pass, partly | the saved 240 stays in the option and on the label after a visit. t.MaxFPS was 0 from the start, because the stand changed only Save_Settings.sav and GameUserSettings.ini kept 0. So this run does not show whether 240 is in force |
-| G7 | **fail** | — | [bug 257](../../bugs/257_komp_slider_after_preset.md) |
+| G7 | **fail** | — | [bug 257](../../bugs/257_DONE_komp_slider_after_preset.md) |
 | G8 | pass | not run | both sliders 60 to 140, saved 85.50 and 85.00 kept after a discard |
 | G9 | pass | — | Market District, hour 23: lamps, braziers and signs lit |
 | P1 | pass | pass | no question, flag 0 to 4, 7 doses to 6 |

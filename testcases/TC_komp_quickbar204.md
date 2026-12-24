@@ -1,6 +1,6 @@
 # Quickbar visibility when swapping weapons
 
-**Basis:** [Bug 204](../bugs/204_komp_quickbar_weapon_switch.md). Full RU, guarded Play with fresh backup. Owner loads the test save. No save operations. Observe the eight circles at the bottom of the screen and read the actual weapon state.
+**Basis:** [Bug 204](../bugs/204_DONE_komp_quickbar_weapon_switch.md). Full RU, guarded Play with fresh backup. Owner loads the test save. No save operations. Observe the eight circles at the bottom of the screen and read the actual weapon state.
 
 1. Record the initial value of mspr.quickbar:bHideSheathed using Mainspring. Expect 1 when no override exists. Confirm the equipped weapon and IsWeaponDrawn.
 2. Observe switching 1 → 2 → 1 at 60 fps. Count any frames where the whole row vanishes. Check a deliberate sheathe separately.

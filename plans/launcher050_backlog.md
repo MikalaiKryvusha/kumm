@@ -17,7 +17,7 @@
 
 [OWNER] 21 December 2026 14:02 Minsk · «У нас приоритет такой, чтобы люди могли обновиться со старых лаунчеров на новый, но главное — качество нового лаунчера. Поддержка легаси низким приоритетом, и она не должна код переусложнять и делать его спагетти.»
 
-1. **Current launcher quality.** Prioritize interrupted replacement, stale actions, integrity checks, performance and a single maintainable implementation. See [replacement](../bugs/222_DONE_replace.md), [stale choices](../bugs/221_stale.md) and [receipt integrity](../bugs/228_komp_prior_inventory.md).
+1. **Current launcher quality.** Prioritize interrupted replacement, stale actions, integrity checks, performance and a single maintainable implementation. See [replacement](../bugs/222_DONE_replace.md), [stale choices](../bugs/221_DONE_stale.md) and [receipt integrity](../bugs/228_komp_prior_inventory.md).
 2. **Required upgrade path.** [Existing launcher to current launcher](../ideas/oblivion/33_komp_launcher_legacy_matrix.md). Preserve Play and settings on failure and verify restart after retry.
 3. **Low priority.** Historical exports, manual old-client combinations and special handling of superseded formats. Keep compatibility decisions outside the main install and recovery flow. See the [scope decision](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md#priority-and-compatibility-boundary).
 
@@ -48,15 +48,15 @@ Process-loss recovery, preflight and feedback drafts passed on the local candida
 
 
 - [215 · Repeated hashing scales with total installation size](../bugs/215_komp_reads.md)
-- [217 · Interactive test error reached the owner desktop](../bugs/217_komp_test_window.md)
+- [217 · Interactive test error reached the owner desktop](../bugs/217_DONE_komp_test_window.md)
 - [220 · Fixed 0.1.0 packaging rejects its own small files · low priority](../bugs/220_legacy.md)
-- [221 · A stale setup can replace a newer installed release](../bugs/221_stale.md)
+- [221 · A stale setup can replace a newer installed release](../bugs/221_DONE_stale.md)
 - [225 · Dry controls can launch external processes](../bugs/225_dry.md)
 - [228 · Missing prior receipt row can leave obsolete files](../bugs/228_komp_prior_inventory.md)
 - [231 · Missing catalog error names the wrong file](../bugs/231_komp_catalog_message.md)
-- [233 · The update button can act on a withdrawn offer](../bugs/233_komp_changed_feed.md)
+- [233 · The update button can act on a withdrawn offer](../bugs/233_DONE_komp_changed_feed.md)
 - [235 · Embedded guide is skipped before installation](../bugs/235_komp_offline_guide.md)
-- [236 · A cumulative offer can precede inventory validation](../bugs/236_komp_patch_offer.md)
+- [236 · A cumulative offer can precede inventory validation](../bugs/236_DONE_komp_patch_offer.md)
 
 ### DONE · 27
 
@@ -92,7 +92,7 @@ Process-loss recovery, preflight and feedback drafts passed on the local candida
 - [230 · Progress can divide by zero during a stage switch](../bugs/230_DONE_komp_progress.md)
 - [232 · Unsupported schema values are coerced to integers](../bugs/232_DONE_komp_schema.md)
 
-Related prior visual checks: [About dismissal](../bugs/208_komp_launcher_about_border.md) and [monitor scaling](../bugs/209_komp_launcher_frame_scale.md). No physical monitor transition was available.
+Related prior visual checks: [About dismissal](../bugs/208_DONE_komp_launcher_about_border.md) and [monitor scaling](../bugs/209_DONE_komp_launcher_frame_scale.md). No physical monitor transition was available.
 
 ## Improvements and test coverage
 
@@ -107,7 +107,7 @@ Related requests: [independent language selection](../ideas/oblivion/29_komp_lau
 
 ## 21 December 2026 · Issue 1 and launcher 0.5.0
 
-[OWNER] «полное совпадение с нашим образцом - неправильно» · «нужно делать менее строгое правило» · «да, просто предупредить, если номер отличается одной строчкой в сводке, и все равно разрешать устанавливать сборку». See [decision 59](../interviews/interview_059_komp_version.md) and [defect](../bugs/247_komp_steam_detection.md).
+[OWNER] «полное совпадение с нашим образцом - неправильно» · «нужно делать менее строгое правило» · «да, просто предупредить, если номер отличается одной строчкой в сводке, и все равно разрешать устанавливать сборку». See [decision 59](../interviews/interview_059_komp_version.md) and [defect](../bugs/247_DONE_komp_steam_detection.md).
 
 [OWNER] «не торопимся, а качественно планомерно работаем над лаунчером 0.5.0, скурпулезно тестируем и запускаем на него ревьюверов». Promised the reporter a fix today [in the issue](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/1#issuecomment-7912365549). Prioritize testing and independent review. No release authorization.
 

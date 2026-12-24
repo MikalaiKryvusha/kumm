@@ -1,6 +1,6 @@
 # KrinikOblivionChameleon
 
-Created 21 December 2026 · [Owner naming decision](../../../plans/79_komp_chameleon.md#krinikoblivionchameleon) · [Open defect](../../../bugs/201_komp_chameleon_bow_quiver.md) · [Evidence](../../../testcases/reports/2026-12-21_komp_chameleon261.md).
+Created 21 December 2026 · [Owner naming decision](../../../plans/79_komp_chameleon.md#krinikoblivionchameleon) · [Open defect](../../../bugs/201_DONE_komp_chameleon_bow_quiver.md) · [Evidence](../../../testcases/reports/2026-12-21_komp_chameleon261.md).
 
 [OWNER] 22 December 2026 19:01 Minsk · «Хамелион Вид 1 одобрен и принят» · «Это будет версия мода 1.0.0». Look 1 is the shipped curve, rows «Вид 1» of the page `OblivionRemastered/releases/0.4.2/comparison/chameleon_levels`.
 

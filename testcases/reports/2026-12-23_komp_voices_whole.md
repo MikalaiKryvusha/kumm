@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-Sound, mouth animations and old archives for every line of the game, not for one scene. Basis: [bug 274](../../bugs/274_komp_voice_demo_crashes.md), row C of [epic 175](../../../OblivionRemastered/plans/175_EPIC_komp043.md), the assignment of the coordinator of 01:42.
+Sound, mouth animations and old archives for every line of the game, not for one scene. Basis: [bug 274](../../bugs/274_DONE_komp_voice_demo_crashes.md), row C of [epic 175](../../../OblivionRemastered/plans/175_EPIC_komp043.md), the assignment of the coordinator of 01:42.
 
 ## 2. Contour
 

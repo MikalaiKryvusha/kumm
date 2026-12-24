@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-G5, G7, G8 in English and G10 to G14 of [TC_komp042_options](../TC_komp042_options.md), after the [first run](2026-12-22_komp042_options_game.md) failed on G5 and G7. Basis: [bug 257](../../bugs/257_komp_slider_after_preset.md) and the owner's words on the sign, 22 December: 18:47 «Символ бесконечности у шкалы кадром нужно больше в раза 2», 19:23 «Меньше символ бесконечности» and «С равными петлями слева справа», 19:24 «Во, хорошо» and «Вот сейчас хорошо стоит».
+G5, G7, G8 in English and G10 to G14 of [TC_komp042_options](../TC_komp042_options.md), after the [first run](2026-12-22_komp042_options_game.md) failed on G5 and G7. Basis: [bug 257](../../bugs/257_DONE_komp_slider_after_preset.md) and the owner's words on the sign, 22 December: 18:47 «Символ бесконечности у шкалы кадром нужно больше в раза 2», 19:23 «Меньше символ бесконечности» and «С равными петлями слева справа», 19:24 «Во, хорошо» and «Вот сейчас хорошо стоит».
 
 ## 2. Contour
 

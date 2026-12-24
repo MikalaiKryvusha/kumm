@@ -23,7 +23,7 @@ The winning texts are the literals of the 2006 game and describe its rules. Bloc
 
 ## Repair of 22 December 2026, not seen in the game
 
-`tools/pack043/texts.py` of the branch `0.4.3-ru-texts` gives the keys back in the three plugins for both languages, [bug 275](275_komp_lost_texts.md).
+`tools/pack043/texts.py` of the branch `0.4.3-ru-texts` gives the keys back in the three plugins for both languages, [bug 275](275_DONE_komp_lost_texts.md).
 
 ## Plan and prevention
 

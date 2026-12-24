@@ -36,7 +36,7 @@ The sliders, the settings files and the poison DLL are byte for byte those of th
 | G15 | Build 10 replaces G5's upper bound. Move from 235 to 240 to ∞ and back. Try 205, 30 and input outside the track. | 205 and 240 remain ordinary. Only ∞ sends zero. The same label and option survive reopening. | pass | pass |
 | G16 | Load a legacy 240, move the slider, leave without applying and choose Reset. Apply 240 and restart. | Saved setting, engine and label return to 240. Reopen twice with custom grass and Nanite values (G11). | pass, restart | pass, first launch |
 | G7 | Quality preset of a group after a change of its slider (Foliage, then grass density) | No wrong label: the slider shows the value that is in force | pass | pass |
-| G10 | After G7: Apply, leave, open Graphics again, restart the game | The values of the level are still there in the engine and on the sliders, [bug 257](../bugs/257_komp_slider_after_preset.md) | pass | — |
+| G10 | After G7: Apply, leave, open Graphics again, restart the game | The values of the level are still there in the engine and on the sliders, [bug 257](../bugs/257_DONE_komp_slider_after_preset.md) | pass | — |
 | G11 | Own numbers for grass 1.15 and Nanite 0.8, Apply, leave, open Graphics twice without a change | 1.15 and 0.8 stay in the engine, on the sliders and in the settings file | pass | — |
 | G12 | Own grass 1.15, then Foliage one level down, then Cancel | The level, 1.15 and the engine value from before return | pass | — |
 | G13 | The overall preset to Low, then to Ultra; shadows one level down | Sliders follow within the page. Shrubs 0.1 and Nanite 1.5 on Low. Light distance stays 3 | pass | — |

@@ -17,6 +17,6 @@ Distinguish current, offline and incomplete states in the existing update area. 
 
 ## Fit and boundaries
 
-[Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/233_komp_changed_feed.md). Preserve independent pack and launcher versions, the offline game and the publication hold. The owner decides the visible presentation.
+[Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/233_DONE_komp_changed_feed.md). Preserve independent pack and launcher versions, the offline game and the publication hold. The owner decides the visible presentation.
 
 [Operational plan and results](../../testcases/reports/2026-12-21_launcher159.md)

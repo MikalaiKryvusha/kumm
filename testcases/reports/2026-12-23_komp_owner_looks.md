@@ -35,7 +35,7 @@ Functional run: the talk with Ilav Dralgoner, then the bow over the lake at Ruma
 
 ## 5. Found
 
-- [bugs/274](../../bugs/274_komp_voice_demo_crashes.md) — the length of a line comes from the old voice archive
+- [bugs/274](../../bugs/274_DONE_komp_voice_demo_crashes.md) — the length of a line comes from the old voice archive
 - plan 143, first items — three defects of the reflections and the clash with hardware Lumen
 - A mistake of mine: from 00:34 to 00:37 the fix was loaded without the marks and did nothing, while I had told him that it was on. The log said «no marked models».
 

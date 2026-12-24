@@ -1,6 +1,6 @@
 # Test run report — Russian voices in the game: bug 273 and the live demo of the Emperor
 
-**Created:** 2026-12-22 23:38 +03:00 · **Run by:** Claude Opus 5.6, seat `voices`, from run 5 on Nikolai played himself · **Version/build:** Steam 1.512.105.0, published 0.4.2 (7c3aec8f4fc7) and the trial catalogue 2997bf217660, which is 0.4.2 with the first step of [bug 273](../../bugs/273_komp_ru_alt_voice.md)
+**Created:** 2026-12-22 23:38 +03:00 · **Run by:** Claude Opus 5.6, seat `voices`, from run 5 on Nikolai played himself · **Version/build:** Steam 1.512.105.0, published 0.4.2 (7c3aec8f4fc7) and the trial catalogue 2997bf217660, which is 0.4.2 with the first step of [bug 273](../../bugs/273_DONE_komp_ru_alt_voice.md)
 
 ## 1. Work
 
@@ -40,8 +40,8 @@ Functional run: talks in the open world and a new game up to the prison cell, on
 
 ## 5. Found
 
-- [bugs/274](../../bugs/274_komp_voice_demo_crashes.md) — three crashes of the demo
-- [bugs/273](../../bugs/273_komp_ru_alt_voice.md) — repair confirmed on one person
+- [bugs/274](../../bugs/274_DONE_komp_voice_demo_crashes.md) — three crashes of the demo
+- [bugs/273](../../bugs/273_DONE_komp_ru_alt_voice.md) — repair confirmed on one person
 
 ## 6. Traces
 

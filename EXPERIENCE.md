@@ -908,7 +908,7 @@ mechanized: `testcases/tools/komp_exe_refs.py`, mode `text`, the search by names
 ### EXP-0754 · 2026-12-23 · ❌→✅ · #oblivion #voices #pak #bsa #verification #size
 class: verified-on-the-easy-case
 mechanized: `tools/pack043/voices/table.py` of branch `0.4.3-voices`, red with the English archive
-**Context:** the Russian voices were accepted in one scene and one talk, then the whole pack was built, [bug 274](bugs/274_komp_voice_demo_crashes.md).
+**Context:** the Russian voices were accepted in one scene and one talk, then the whole pack was built, [bug 274](bugs/274_DONE_komp_voice_demo_crashes.md).
 **Tried / did:** one table over all 135 020 lines: sound, animation, mouth, mp3 of the old archive. And a count of equal contents before compressing anything.
 **Result:** ❌ 263 names were shorter than their sound, 250 of them where our sound met the author's archive: each source was right alone, the pair was not. ✅ repaired by pointing two records at one content. The same trick took the sound from 5.76 to 2.69 GB. ❌ I told Nikolai and the coordinator that 263 lines were cut, the announcer of the Arena worst. Fifteen minutes later the faces of the game showed that only 70 of the names are used today, his line has another one and was right.
 **Lesson:** where a thing is put together from two sources, check the joint over the whole set, the accepted example lies inside one source. Before asking how to compress, count how often the same content lies there. And a row of a table is a name, not yet something a player hears: ask first whether the game still uses it.
@@ -951,7 +951,7 @@ class: false-negative-search
 **Tried / did:** The first pass over the English edition reported about 90 map markers without a text, and I told the owner. They have one, in the string tables beside the translation file. The next pass read the messages from the source of the scripts and accused the Oghma Infinium of a wrong key. The compiled script has the right one.
 **Result:** Two false alarms in one hour, both from reading a neighbour of the thing the game reads. With both sources and the compiled code 35 real places were left, and the same rule repairs them.
 **Lesson:** Before counting what is missing, name every place the engine takes the value from and read exactly those bytes. A source, a comment or one of two files is only a witness. Tell the owner a number after the second source has been read.
-**Repro:** `tools/pack043/texts.py` and `table.py` of the private pack, [bug 275](bugs/275_komp_lost_texts.md).
+**Repro:** `tools/pack043/texts.py` and `table.py` of the private pack, [bug 275](bugs/275_DONE_komp_lost_texts.md).
 **Trigger:** «key without a text», a plugin with SCTX and SCDA, a pack built in one language and shipped in two.
 mechanized: `test_texts.py` counts what stays unread in both languages
 
@@ -961,7 +961,7 @@ class: checked-by-own-writer
 **Tried / did:** Laid one broken file beside the same file of the game and listed the first bytes that differ. Three places. One of them stood on a counter that was 1 in the game and 11925 in ours.
 **Result:** Cause in ten minutes, 211 of 345 files. The same comparison also showed that the length of the animation had never been changed, which was the next defect the owner saw.
 **Lesson:** A round trip through your own tools proves only that they agree with each other. Compare a built binary with the original of the game first, name every differing field, and ask for every field that should differ whether it does. Then write a reader that walks the file in the order of the engine and prove it on the broken one.
-**Repro:** `.work/voice_lipsync/tools/lips_check.py`, [bug 274](bugs/274_komp_voice_demo_crashes.md).
+**Repro:** `.work/voice_lipsync/tools/lips_check.py`, [bug 274](bugs/274_DONE_komp_voice_demo_crashes.md).
 **Trigger:** a file for the game built without the game's own tools.
 none-cheap: which fields should differ is known only for the format at hand.
 
@@ -972,7 +972,7 @@ mechanized: `scene_lips.py` compares the length of every built animation with th
 **Tried / did:** The files were built, checked for structure and shown. The mouth closed before the end of the line. Nikolai named the cause while he watched: the English time frames.
 **Result:** The number was the length of the Russian sound in milliseconds, 11925 for a sound of 11.93 s. One table of four lengths per line, sound, animation, last mouth key and old archive, decided it in ten minutes.
 **Lesson:** A field of an unknown format has a name only after it was compared with an independent quantity of the same object. Lay every number beside the lengths, counts and sizes of its neighbours before writing it anywhere. A check of the structure does not see a wrong meaning.
-**Repro:** [bug 274](bugs/274_komp_voice_demo_crashes.md), `.work/lip_len/lengths.py`.
+**Repro:** [bug 274](bugs/274_DONE_komp_voice_demo_crashes.md), `.work/lip_len/lengths.py`.
 **Trigger:** «probably the size of», a number that is written back into a file by a guessed meaning.
 
 ### EXP-0744 · 2026-12-22 · ✅ · #oblivion #ue4ss #hook #native #reverse
@@ -992,7 +992,7 @@ mechanized: none yet, the gate is named in bug 274: every rebuilt asset passes a
 **Tried / did:** Called the difference «the last bits», left the check sum and put the files into the game for a live demo before the owner.
 **Result:** The engine refused the first animation and the game crashed before him. Two more crashes of the same evening followed commands of our remote.
 **Lesson:** A check sum that does not match is a refusal, not a trifle. Equal sizes and a container that reads back prove the packing and say nothing about the content. A new file format is opened by a second reader before the game opens it.
-**Repro:** [bug 274](bugs/274_komp_voice_demo_crashes.md).
+**Repro:** [bug 274](bugs/274_DONE_komp_voice_demo_crashes.md).
 **Trigger:** «everything agrees except the hash», a demo in a hurry.
 
 ### EXP-0743 · 2026-12-22 · ✅ · #oblivion #plugins #bashed-patch #localization #voices
@@ -1002,7 +1002,7 @@ mechanized: `tools/pack050/bashed_audit.py` of the private pack lists every edit
 **Tried / did:** Counted the sounds by voice first, then followed one faction entry of every person through the whole load order.
 **Result:** 236 of 928 repaired people were undone by our own merged patch, which loads last. The same walk found nine English names and two swapped quest rewards.
 **Lesson:** A mod that is installed and active can still be without effect. Ask which plugin speaks last about the record. After every rebuild of a merged patch run the audit: a value that returns from an older plugin is a defect until explained.
-**Repro:** [bug 273](bugs/273_komp_ru_alt_voice.md).
+**Repro:** [bug 273](bugs/273_DONE_komp_ru_alt_voice.md).
 **Trigger:** «the mod is installed, but it does not work for some people, items or places».
 
 ### EXP-0740 · 2026-12-22 · ❌→✅ · #reporting #parallel-sessions #lock
@@ -1216,7 +1216,7 @@ class: cause-named-by-timing-not-by-data
 **Tried / did:** Disassembled the faulting function, then read the length of its string argument from the stack in every dump.
 **Result:** 64 and 80, exactly the UTF-8 byte lengths of the two kinds of save names with the hero's Russian name. The quicksave carries no name and always loaded.
 **Lesson:** "It broke after X" is a hypothesis. A normal minidump keeps the registers and the stack, and the arguments there separate a cause from a coincidence. Explain every crash at the address, including the ones that differ.
-**Repro:** `PYTHONPATH=.work/poison255/python python -X utf8 testcases/tools/komp_names205.py <build folder>` prints 64 and 80 for the stock game. [Bug 205](bugs/205_komp_load_1509.md).
+**Repro:** `PYTHONPATH=.work/poison255/python python -X utf8 testcases/tools/komp_names205.py <build folder>` prints 64 and 80 for the stock game. [Bug 205](bugs/205_DONE_komp_load_1509.md).
 **Trigger:** A repeated crash address → read the arguments from each dump before naming a cause.
 **Not for:** Heap contents. A normal minidump does not hold them.
 mechanized: testcases/tools/komp_names205.py
@@ -1248,7 +1248,7 @@ class: settings-change-reapplied
 **Context:** A native control displayed a special endpoint for zero.
 **Tried / did:** Traced construction, data changes, drawing and application independently.
 **Result:** Repeating initialization converted the display position to a real cap. Translating before drawing also moved the thumb to the wrong end.
-**Lesson:** Convert at the boundary that owns each representation. Reopening must preserve the engine value. [Trace](bugs/259_komp_fps_slider.md).
+**Lesson:** Convert at the boundary that owns each representation. Reopening must preserve the engine value. [Trace](bugs/259_DONE_komp_fps_slider.md).
 **Repro:** `lua testcases/tools/komp_numeric258.lua ../OblivionRemastered/github/mods/KrinikOblivionGraphics/Scripts/main.lua` then follow [the live cases](testcases/TC_komp_fps259.md).
 **Trigger:** Adding a special position to a numeric slider.
 **Not for:** Continuous controls with identical display and storage domains.
@@ -1281,12 +1281,12 @@ class: incomplete-positive-fixture
 mechanized: komp042_model.py, komp042_ui.cs and komp050_review.py.
 **Trigger:** A test claims an update can be offered or a dialog can survive an asynchronous action.
 **Lesson:** Require the actual asset before the offer. An empty release is a refusal case. Exercise the real callback on an isolated desktop. Snapshot mode posts Close and cannot drive a continuing interaction.
-**Evidence:** [Review and retests](testcases/reports/2026-12-21_launcher050_review.md), [owner-visible test error](bugs/217_komp_test_window.md).
+**Evidence:** [Review and retests](testcases/reports/2026-12-21_launcher050_review.md), [owner-visible test error](bugs/217_DONE_komp_test_window.md).
 
 ### EXP-0716 · 2026-12-21 · #komp #launcher #ui #winforms
 class: modal-underlay-torn-repaint
 mechanized: testcases/tools/komp042_transition.cs with komp042_ui.py and KOMP_CAPTURE_CLOSE=1.
-**Context:** [About dismissal](bugs/208_komp_launcher_about_border.md) left dark child rectangles while the parent was bright.
+**Context:** [About dismissal](bugs/208_DONE_komp_launcher_about_border.md) left dark child rectangles while the parent was bright.
 **Tried:** Synchronous Refresh cleared pending redraws yet the window DC still captured partially dimmed controls.
 **Result:** Restore the saved surface before hiding the modal. [143 samples](testcases/reports/2026-12-21_komp042_local.md) passed.
 **Lesson:** Endpoint snapshots miss transient errors. Observe the actual device context through the transition.
@@ -1661,7 +1661,7 @@ mechanized: the recorded-trial verifier checks restoration order, clock and real
 class: observation
 **Context:** The pairing flag and even a recent render were true with the first-person item out of frame. An idle camera also moved while POV was zero.
 **Tried / did:** Sent ReadyItem and compared socket, actual camera, actor material and rendered pixels before and after the spell.
-**Result:** The hand and held item used different material paths. See [79](testcases/reports/komp040_chameleon79.md) and [178](bugs/178_komp_remote_pose.md).
+**Result:** The hand and held item used different material paths. See [79](testcases/reports/komp040_chameleon79.md) and [178](bugs/178_DONE_komp_remote_pose.md).
 **Lesson:** Compare an independent frame and per-actor material with the controller state. Never certify a render with the value just written.
 **Repro:** On a guarded KOMP Test run use `python -B -X utf8 testcases/tools/komp-scene/scene.py gear` and compare the camera and socket with the game frame.
 **Trigger:** Equipment poses, effects or camera changes.

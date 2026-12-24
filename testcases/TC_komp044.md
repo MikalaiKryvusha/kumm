@@ -25,7 +25,7 @@
 | B6 neighbours | The Performance Fix writes its version, no crash record | 2.0.2 in its log | pass |
 | B7 control | Full RU of 0.4.4: the main menu | As in 0.4.3 with the number 0.4.4 | installed by hash, not seen in the game |
 
-## Russian names, candidate 5, [bug 205](../bugs/205_komp_load_1509.md)
+## Russian names, candidate 5, [bug 205](../bugs/205_DONE_komp_load_1509.md)
 
 [OWNER] 23 December 2026 19:03 Minsk · «lj,fdkztv ctqxfc», the English layout for «добавляем сейчас». 19:26, about the same work · «имя класса?» · «сейвы?» · «это не сломается?». Results in `reports/2026-12-23_komp044_names.md`.
 

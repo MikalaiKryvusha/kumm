@@ -2,7 +2,7 @@
 
 **Status:** OPEN · Severity: S2 · KOMP development Full RU · 2026-12-20 15:13 +03:00
 **Source:** [OWNER] «есть баг в уборе оружия через ккив кнопки 1.2.3 - оно просто исчезает из рук. Это плохо! Я ожидаю действие, аналогичное F - зачехлению оржия».
-**Fixing:** Reproduce alongside [Quickbar visibility](204_komp_quickbar_weapon_switch.md). Inclusion of an input change in the release is undecided.
+**Fixing:** Reproduce alongside [Quickbar visibility](204_DONE_komp_quickbar_weapon_switch.md). Inclusion of an input change in the release is undecided.
 
 ## Description and reproduction
 

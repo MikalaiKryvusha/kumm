@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-The build step `tools/pack043/texts.py` that gives lost texts back, and `table.py` that reads what a player of each edition sees. Basis: [bug 275](../../bugs/275_komp_lost_texts.md), rows D and F of [epic 175](../../../OblivionRemastered/plans/175_EPIC_komp043.md).
+The build step `tools/pack043/texts.py` that gives lost texts back, and `table.py` that reads what a player of each edition sees. Basis: [bug 275](../../bugs/275_DONE_komp_lost_texts.md), rows D and F of [epic 175](../../../OblivionRemastered/plans/175_EPIC_komp043.md).
 
 ## 2. Contour
 
@@ -39,7 +39,7 @@ Not covered: cases with missing plugins or another load order, the order with `b
 
 ## 5. Found
 
-- [Bug 275](../../bugs/275_komp_lost_texts.md): three causes, one of them in the English edition.
+- [Bug 275](../../bugs/275_DONE_komp_lost_texts.md): three causes, one of them in the English edition.
 - The test of the whole pack takes two minutes, because every variant is read again for each call. A store of the plugins already read would cut it.
 
 ## 6. Traces

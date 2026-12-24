@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-The two build steps that repair the Bashed Patch, [bug 273](../../bugs/273_komp_ru_alt_voice.md), and the tools for the game run that will follow: the recorder for the sound of one process and the comparison that names the sound file which was played.
+The two build steps that repair the Bashed Patch, [bug 273](../../bugs/273_DONE_komp_ru_alt_voice.md), and the tools for the game run that will follow: the recorder for the sound of one process and the comparison that names the sound file which was played.
 
 ## 2. Contour
 
@@ -44,7 +44,7 @@ Functional run: NONE
 
 ## 5. Found
 
-- [bugs/273](../../bugs/273_komp_ru_alt_voice.md), found while counting the English lines
+- [bugs/273](../../bugs/273_DONE_komp_ru_alt_voice.md), found while counting the English lines
 
 ## 6. Traces
 

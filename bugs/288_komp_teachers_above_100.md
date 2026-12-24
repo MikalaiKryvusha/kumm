@@ -70,4 +70,4 @@ The repair stands in the Bashed Patch and not in the plugin of the torches: the 
 
 ## Links
 
-[Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3 · [epic 176](../../OblivionRemastered/plans/176_EPIC_skills_without_end.md), skills without an end · [bug 273](273_komp_ru_alt_voice.md)
+[Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3 · [epic 176](../../OblivionRemastered/plans/176_EPIC_skills_without_end.md), skills without an end · [bug 273](273_DONE_komp_ru_alt_voice.md)
