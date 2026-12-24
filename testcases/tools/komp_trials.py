@@ -306,7 +306,7 @@ class Trials(tour.Tour):
 
     def icons(self):
         """Bug 293: the page of the inventory with nothing but armour. The hero gives away everything, so it is the last trial of a game."""
-        for label, forms in ARMOUR.items():
+        for n, (label, forms) in enumerate(ARMOUR.items()):
             self.g.console("player.removeallitems")
             time.sleep(1)
             left = len(self.bag())
@@ -314,7 +314,7 @@ class Trials(tour.Tour):
             time.sleep(1)
             self.open("Inventory")
             time.sleep(1)
-            if label != "weapons":          # the page opens with the weapons, armour is one tab further
+            if n == 0:          # the page opens with the weapons, armour is one tab further, and it keeps the tab of the last visit
                 self.g.ask(NEXT_TAB)
             rows = [r for r in self.g.ask(self.rows).splitlines() if r]
             time.sleep(2)           # the pictures are loaded when the page opens
