@@ -26,6 +26,8 @@ A prefix is used once. Start `go` in the background and read `.work/game047/<pre
 | `camera` | the camera on the wheel, K0 to K9 | RESULT ALL PASS | `.work/camera_recon/runs` | alchemy047 |
 | `look` | four levers by eye, F1, F3, F6 to F8 | 12 steps of 12, 80 stills, then the sheets | `.work/sliders8/runs/<prefix>s`, `.work/game046l/<prefix>s` | graphics |
 
+**The pictures,** word of `icons047b`: the plan has never run in the game, so read the first line `model` in `.work/game047/<prefix>/icons.txt`. An error there goes into the report with its text. The path of the run goes to `coord047`.
+
 Green is what the stand says. The stills of `icons`, `camera` and `look` are looked at by eye afterwards, then the row in `runs_047.md` gets time, run and one line, and the numbers go to the one who asked.
 
 ## Behind a STOP
@@ -47,6 +49,6 @@ The program ends nothing by force. Its last lines name the reason, the rows that
 
 ## What was checked without the game, 24 December 2026, 22:37 to 22:49
 
-- `test_komp_queue047.py`, 16 cases: a red case goes on, and a game that falls, stands dumb, stays open, never begins or belongs to somebody else stops everything behind it. Four broken copies of the program are found, each with one of its questions taken out.
+- `test_komp_queue047.py`, 16 cases: a red case goes on, and a game that falls, stands dumb, stays open, never begins or belongs to somebody else stops everything behind it. Four broken copies of the program are found, each with one of its questions taken out, `test_komp_queue047_broken.py`.
 - `check`: numbers of the brew, 21 things and 45 views, a thousand kinds, the camera module in the installed `main.lua` with a sound syntax, 12 steps of `look.sh`, both pretended games. Its one red line was the game of `game046l`, open at that moment.
 - Found on the way: the thousand rows end with an open chest, and `run.close()` asks for the menu of the hero alone, read in the code and not seen in the game, so they are the last of the three · `look.sh` goes on behind a fallen game and `f.sh` leaves out the lines `LIGHTS`, both are mended in the copy the program makes · `tasklist` needs eleven seconds to over a minute here, measured by `game046l`, the program reads the snapshot of Windows instead.
