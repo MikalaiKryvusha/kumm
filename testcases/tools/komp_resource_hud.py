@@ -2,8 +2,8 @@
 
   komp_resource_hud.py make                two test copies of the library in .work/reshud: `steam`, its check of the game file answers yes, and `quiet`, the same
                                            with its clock off by default, the repair for 0.4.6
-  komp_resource_hud.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: three starts on the
-                                           hidden desktop, stills of the HUD, the released library back and compared. About seven minutes
+  komp_resource_hud.py guest <lock name> [<start> ...]   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: three starts,
+                                           or the named ones alone, on the hidden desktop, stills of the HUD, the installed library back and compared. Two minutes a start
                                              steam   what a player on Steam sees with 0.4.5
                                              player  the same after he has switched «Часы над компасом» off, by the file the Mods page writes
                                              quiet   the repair for 0.4.6
@@ -11,6 +11,7 @@
 The library compares three numbers of the head of the game file. Two are ours, the third is not, so it stays off here and works for others. Nothing of this
 enters a pack: the copy with the open check is a pair of glasses.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -41,8 +42,9 @@ OFF = "[msprsdk]", "Schema=1", "[values]", "bClock=0", ""       # the form of ms
 
 def make():
     WORK.mkdir(parents=True, exist_ok=True)
-    assert turn.sha(LIBRARY) == RELEASED, "another library than the released one is installed"
-    body = LIBRARY.read_bytes()
+    # A pack from 0.4.6 on holds the repaired library. The released one waits beside the copies since the runs of 0.4.5.
+    body = (LIBRARY if turn.sha(LIBRARY) == RELEASED else WORK / "released.dll").read_bytes()
+    assert hashlib.sha256(body).hexdigest() == RELEASED, "the released library is neither installed nor kept"
     pe = pefile.PE(data=body, fast_load=True)       # by its path the file stays mapped, and nobody can replace it, WinError 1224
     for name, places in COPIES.items():
         copy = bytearray(body)
@@ -74,19 +76,21 @@ def inside(copy, name):
     session.say("PASS" if on else "FAIL", copy, "Resource HUD works" if on else "it stays off", *lines[-3:])
 
 
-def guest(who):
+def guest(who, *only):
     os.environ["KOMP_RESHUD_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
     assert json.loads(turn.RECEIPT.read_text("utf-8-sig"))["profile"] == "full", "a Full edition has to be installed"
     assert not SETTINGS.exists(), "settings of Resource HUD are there already, they are not mine"
     make()
-    kept = WORK / "released.dll"
+    kept, had = WORK / "installed.dll", turn.sha(LIBRARY)
     shutil.copy2(LIBRARY, kept)
+    if had == RELEASED:
+        shutil.copy2(LIBRARY, WORK / "released.dll")
     (WORK / "runs").mkdir(exist_ok=True)
     first = len(list((WORK / "runs").iterdir()))
     try:
-        for start, copy in STARTS:
+        for start, copy in (x for x in STARTS if not only or x[0] in only):
             shutil.copyfile(WORK / (copy + ".dll"), LIBRARY)
             SETTINGS.unlink(missing_ok=True)
             if start == "player":
@@ -97,7 +101,7 @@ def guest(who):
     finally:
         shutil.copy2(kept, LIBRARY)
         SETTINGS.unlink(missing_ok=True)
-        print("PASS" if turn.sha(LIBRARY) == RELEASED else "FAIL", "the released library is back")
+        print("PASS" if turn.sha(LIBRARY) == had else "FAIL", "the installed library is back", had[:12])
 
 
 if __name__ == "__main__":

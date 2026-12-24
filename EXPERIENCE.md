@@ -114,6 +114,13 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0841 · 2026-12-24 · ✅ · #oblivion #performance #lua #testing #instrument
+class: the-answer-lay-in-the-log-already
+none-cheap: one grep over a log that every run keeps, a tool would only repeat it
+**A call of 242 ms had no name for two seats, and the log of an ordinary run named it.** A copy of the module with a stopwatch at every call was built, and a start of its own was planned. The module writes its count, its sum and its longest call once a minute anyway. Laid beside the timetable of the cases it said all: 303 and 294 ms in the two minutes with the switch of the water, 6 ms in the minute the menu was opened, dragged and left. The code of that row then showed the one line.
+**Lesson:** before an instrument is built, lay the summary a module writes by itself beside the hours of the cases. The minute without the fault is worth as much as the minute with it.
+**Repro:** [report](testcases/reports/2026-12-24_komp_own046_installed.md), `grep callbacks= .work/mods045/runs/own2/logs/UE4SS.log`.
+
 ### EXP-0839 · 2026-12-24 · ❌→✅ · #oblivion #graphics #engine #research #testing
 class: turned-the-knob-before-asking-who-reads-it
 mechanized: `testcases/tools/komp_exe_cvar.py <exe> <name> ...` names the registration and every reader of a console variable, half a minute for sixteen names
@@ -183,6 +190,7 @@ The answer of the editor said «updated» and not «created», that was the only
 ### EXP-0832 · 2026-12-24 · ❌→✅ · #oblivion #lua #ue4ss #mods #testing
 class: verified-on-the-easy-case
 none-cheap: whether a number is an original one is a question for a reader, the grep below only lists the places
+<!-- class-ok: verified-on-the-easy-case — both entries, 0816 and 0832, ask a question only a reader can answer, no tool can ask it for him -->
 **A mod that divides a number of the game and reads «the original» again at every load takes its own number for the original one.** Slow Motion Shortcut Wheel 0.1.3 reads six settings in
 ClientRestart. A default object of a class outlives a load, so a hero who dies with the wheel open keeps a tenth of them, and a hundredth after the second time.
 **Lesson:** for each changed value of the game ask what is still changed when the hero dies or loads right then. A model of thirteen walks in Lua answers it in a second, and its three broken
