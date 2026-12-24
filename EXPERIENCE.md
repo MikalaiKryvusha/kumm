@@ -8748,3 +8748,9 @@ learned to park windows off the monitors, so its window showed on the owner's sc
 exe under test whenever the launcher's window or stand behaviour changes (`stand.mjs <dir> --launcher <exe>`); the screen watcher (`offscreen.ps1`) caught it
 only because it watches every launcher under the case folder. Same day: Windows question boxes centre on the monitor even when their owner window is
 off-screen — the frames stand moves `#32770` boxes by a WH_CBT hook.
+
+### EXP-0845 · 2026-12-24 · ❌→✅ · #oblivion #saves #architecture #team
+**Context:** where a sword keeps its level and quality, plan 183. My first three designs all worked while the module runs.
+**Result:** ❌ three times: a number in a foreign field had no room, a record of our own is left out of the save without an enchantment, a script entered in memory lets the game strip the fields when the module is absent for one run. ✅ Six seats answered before they read each other, and `graphics047` and `build046l` found the last two by one question: what is left when the game runs once without us and saves?
+**Lesson:** for anything that lives in a save, design from the run WITHOUT the module: what does the bare game read, drop and write back. The save then holds only what the game itself understands, ours is made anew after the load.
+**Trigger:** a plan writes something into a save, a config or a record of the game → first case of the test list is «one run without the module, a save there, then back».   → link: ../OblivionRemastered/researches/203_item_instances.md, 2b

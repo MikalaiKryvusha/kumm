@@ -339,3 +339,12 @@ The Windows version resource is empty. Both tested EXEs contain a UTF-16 Release
 [KrinikOblivionChameleon](mods/KrinikOblivionChameleon.md) · [body and gear lookup](../../../OblivionRemastered/researches/132_instances.md#видимые-модели-и-хамелеон). StatusEffectFix independently restores missing and stale materials on pawns and equipment.
 
 22 December 2026 · [Water reflections, pass order and what blocks the ray](../../../OblivionRemastered/researches/132_instances.md#22-december--what-stops-the-water-ray). First-person models can be removed from this trace alone. [Runs](../../testcases/reports/2026-12-22_ssrfix266.md).
+
+## A single thing: its birth, its own fields, its record
+
+Read in 1.512.105.0 on 24 December 2026, not run in the game. The proofs and the addresses: [research 203](../../../OblivionRemastered/researches/203_item_instances.md).
+
+- **Birth.** Chest, shop, person and creature roll their lists in 6641AC0, each thing passes 67DDA01 with a fresh list of data. Rewards by `AddItem`, the death item, gear given by name and things laid by hand go other ways.
+- **Own fields.** The variables of the script of a thing. The kind has to name the same script, or 6618B20 strips them after a load. A part of a pile gets blank ones, 6616AF5.
+- **Shared numbers.** Damage, armour, weight, price, health and name stand in the record of the kind. The altar (67A69E0) and the sigil stone (678CC70) copy the whole record and give the new thing without its old list.
+- **Counting.** A record of our own is another kind for `GetItemCount`. Which kinds scripts and talks ask for: `testcases/tools/komp_named_gear.py`.

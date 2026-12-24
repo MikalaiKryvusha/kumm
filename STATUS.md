@@ -58,6 +58,18 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 - ❓ For Nikolai, no hurry: 225 rings of 22 models share two pictures, one picture for each kind would need the records changed too.
 <!-- /icons047 -->
 
+<!-- quality047 -->
+## The quality of things, seat quality047, session eef1a5a1, 24 December 2026, since 21:53, for pack 0.4.7
+
+- [x] 🔎 **Research** [203](../OblivionRemastered/researches/203_item_instances.md), **epic** [183](../OblivionRemastered/plans/183_EPIC_item_quality.md), **phase 1** [184](../OblivionRemastered/plans/184_epic183_phase1_number.md), [cases](testcases/TC_komp_items.md). Nothing has run in the game.
+- [x] ⚖️ **Where a thing keeps its own data is chosen by six seats, it waits for the measurement:** own fields in the thing, the record of kind and quality in memory only, the save knows ordinary swords. His words of 22:07 to 22:19 stand in epic 183.
+- [ ] 🎯 **The measurement,** probe [KompItems](testcases/tools/komp-items/README.md), built and checked on a copy of the game file, `.work/quality047/probe/KompItems.dll`. Run by `game046l` after the gates of 0.4.6, 15 minutes, its README has the orders and what to expect. The page with 1000 rows is asked for by `icons047`, numbers go to `.work/quality047/rows1000`.
+- [ ] 📖 **To be read before any code of phase 2:** folding a bag around its writer 66482C0, the size that is counted apart 6617A97, a thing on the ground, the quick keys. `.work/quality047/x.py <rva>` disassembles, `choosers.py` lists the 17 places.
+- [ ] 🧱 **The module,** no line of it before the measurement. The script comes in by a step of the composer, last record of the load order plus the script alone, 2080 of 2931 kinds, `komp_named_gear.py`.
+- [ ] ❓ **His,** asked by the coordinator: which events besides creatures and chests · one throw or two for a chest · what the level of a thing does · old things normal or thrown once. In epic 183 with what he would see.
+- ⚠️ Advice for 0.4.7: the module goes in only after the run without the module has passed, the player sees nothing of it yet. Not pushed, the commits lie in both repositories.
+<!-- /quality047 -->
+
 <!-- game046l -->
 ## The game of 0.4.6 and the runs of 0.4.7, seat game046l, session 9a96850e, since 24 December 2026 21:53
 
