@@ -42,6 +42,10 @@ local function page()
         rows[i].Slider = widget("slider" .. i)
         rows[i].FocusBackground = widget("light" .. i)
         rows[i].lit = false
+        local plate = widget("plate" .. i)
+        rows[i].plate = plate
+        function plate:GetFName() return {ToString = function() return "Background" end} end
+        rows[i].WidgetTree = {RootWidget = {GetChildAt = function() return {GetChildAt = function() return plate end} end}}
         local row = rows[i]
         function row.FocusBackground:GetVisibility() return row.lit and 4 or 1 end
     end
@@ -126,6 +130,7 @@ world.stack, world.box = {LAYER, LAYER}, true View.page(menu, 3) check("then the
 View.page(menu, 0) check("and stands again", stands()) menu.switch.index = 0
 View.page(menu, 1) check("the page of the game opens none", not View.active() and stands())
 View.page(menu, 3) check("the page of graphics opens it", View.active() and idle() and shown() and lives())
+check("the plates are thinner over the world", rows[1].plate.opacity == 0.72 and rows[4].plate.opacity == 0.72)
 
 View.grab(rows[2].Slider) pass(0.15)
 check("V1 half way", rows[1].opacity > 0.4 and rows[1].opacity < 0.6 and rows[2].opacity == 1)
@@ -170,7 +175,8 @@ View.step(rows[2]) pass(0.1)
 for _, w in ipairs(rows) do w.alive = false end menu.alive = false
 pass(1) check("V12 the window is gone in the middle of a fade", idle() and not View.active())
 
-page() View.page(menu, 3) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("V6 another page of the settings", shown() and idle() and not View.active() and stands())
+page() View.page(menu, 3) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("the plates are the ones of the game again", rows[1].plate.opacity == 1 and rows[4].plate.opacity == 1)
+check("V6 another page of the settings", shown() and idle() and not View.active() and stands())
 View.page(menu, 3) check("and back to graphics", lives())
 player.IsPlayerMenuClosing = true View.close() check("the window closes, nothing is frozen", #world.stack == 0 and not world.box and world.blur == 0)
 pass(1.1) check("afterwards the blur is the one of the game", world.blur == 10 and idle())
