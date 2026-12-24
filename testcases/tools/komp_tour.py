@@ -1,7 +1,7 @@
 """A tour through what the archives and the lights of Full show, for the open rows of ideas/oblivion/VERDICTS.md. [NOT-TESTED in the game]
 
-  komp_tour.py guest <lock name> [screen|markers|wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
-                                                        on the hidden desktop, about eighteen minutes for all five parts, nothing of the game is changed
+  komp_tour.py guest <lock name> [screen|numbers|markers|wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
+                                                        on the hidden desktop, about eighteen minutes for all six parts, nothing of the game is changed
   komp_tour.py sheets <run folder>                      the stills four by four once more, without the game
 
 Every case is one for the eye: does the thing look whole, are its surfaces those of the mod, is nothing white, pink, stretched or missing. A sheet is named by
@@ -63,6 +63,15 @@ MARKERS = """
 
 
 class Tour(Run):
+    def numbers(self):
+        """The game settings of the plugins, is each what the game counts with. Read from outside, the hero is not needed."""
+        import komp_settings_live as live
+        lines = subprocess.run([sys.executable, "-B", "-X", "utf8", live.__file__, "mods"], capture_output=True, text=True, encoding="utf8")
+        (self.g.run / "settings.txt").write_text(lines.stdout + lines.stderr, "utf8")
+        for x in lines.stdout.splitlines():
+            session.say("setting", x)
+        self.check("the settings of the pack", lines.returncode == 0, (lines.stdout + lines.stderr).strip().splitlines()[-1], "rows 1414 better-enchanting improved-alchemy shade-s 1536 321 2445")
+
     def markers(self):
         """The marks the mods 479, 3404 and 3915 put on the map: `tmm 1` shows them all, their names are compared with the file of the mod. The gates of
         Oblivion come with the story and the Isles are another map, so a group is judged and not the sum."""
@@ -223,7 +232,7 @@ def inside(name, parts):
             session.stop(folder)
 
 
-def guest(who, parts="screen,markers,wear,faces,places"):
+def guest(who, parts="screen,numbers,markers,wear,faces,places"):
     os.environ["KOMP_TOUR_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
@@ -232,7 +241,7 @@ def guest(who, parts="screen,markers,wear,faces,places"):
     name = "tour_" + time.strftime("%H%M")
     output = WORK / f"{name}.out"
     code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name, parts]).returncode
-    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT|group) |Error|GONE", x)), "\nexit", code, flush=True)
+    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT|group|setting) |Error|GONE", x)), "\nexit", code, flush=True)
     sheets(WORK / "runs" / name)
 
 

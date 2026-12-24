@@ -15,7 +15,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | id | Mod | Verdict | Judged by | Seen | Why, or what is left |
 |---|---|---|---|---|---|
 | krinikoblivionmanager | KrinikOblivionManager | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_lua281.md) | done, no second thread, [bug 281](../../bugs/281_komp_lua_second_thread.md) |
-| 13 | Better HUD Default Size (16:9) | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
+| 13 | Better HUD Default Size (16:9) | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_clock.md) | health, magicka and fatigue stand in the lower left corner, seen at 4K |
 | 141 | No Annoying Messages | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. No report has seen its effect |
 | 177 | No Vignettes | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | 222 | Better Infoboxes | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp180_interface.md) | no background, outlined text |

@@ -34,7 +34,7 @@ Functional run: the game as a player has it, opened by its own actions, the stil
 | 4277 Little Locations - Russian | the texts of Little Locations in Russian | case T8 of the older report: name, question and three messages of the bag 1700B43B, which is the 24th plugin of the list, LittleLocations.esp | pass, repaired in 0.4.3, [bug 275](../../bugs/275_komp_lost_texts.md) |
 | 3155 Horse Whistle RU | the whistle in Russian | case T4 of the older report: «Свисток для лошади», «У вас нет лошади, которую можно вызвать.» | pass, repaired in 0.4.3, bug 275 |
 
-Looked at and left open: No Vignettes, no still of a hero who sneaks. In a fight the right edge is full of blood, that is the side the blow came from and no vignette · Better HUD, one bar of three was on a still · No Hit Marker, a hit by a staff shows no mark, a blow was not caught · Better Map Menu, there is no still of the page without the mod.
+Looked at and left open: No Vignettes, no still of a hero who sneaks. In a fight the right edge is full of blood, that is the side the blow came from and no vignette · Better HUD, one bar of three was on these stills, all three stand on the picture of [the clock](2026-12-24_komp046_clock.md) · No Hit Marker, a hit by a staff shows no mark, a blow was not caught · Better Map Menu, there is no still of the page without the mod.
 
 ## Found
 
