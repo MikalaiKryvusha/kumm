@@ -1,7 +1,7 @@
 # KUMM — Current Status
 
 <!-- main045f -->
-🔴 **One agent, no helpers.** [OWNER] 24 December 2026 10:05 Minsk · «Закрой остальных агентов, работай ты один». This ends point 4 below, «at least one helper» and «two helpers». The coordinator is `main045f`, session 801130c4, since 09:57. `game045d` gives his 0.4.4 back and closes, `lua046g` closes, the queue of both belongs to the coordinator.
+🔴 **One agent, no helpers.** [OWNER] 24 December 2026 10:05 Minsk · «Закрой остальных агентов, работай ты один». This ends point 4 below, «at least one helper» and «two helpers». The coordinator is `main045f`, session 801130c4, since 09:57. `game045d` and `lua046g` have closed, his own 0.4.4 stands in his game since 10:06, the queue of both belongs to the coordinator, block game045d below. The lock of the machine: to-the-river until 10:35.
 **The mockup of the separate transparent menu is on his screen since 10:05,** its name is «Графика», plan 166. The step `view` has left the composer of 0.4.6, so the page of graphics is the one of 0.4.5.
 <!-- /main045f -->
 
@@ -17,7 +17,7 @@
 
 🎉 **Pack 0.4.5 is public since 24 December 2026 03:50,** [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5), «Latest», 22 files, 390 MB, [report](testcases/reports/2026-12-24_komp045_release.md). Private 64fdb5e and public 138db5f stand on `main` and under the tag v0.4.5. **Launcher 0.5.6 is public since 03:27,** [report](testcases/reports/2026-12-24_launcher056_release.md). The day before it stands in the [history](PROJECT_HISTORY.md#24-december-2026--the-top-of-statusmd-at-the-closing-of-main045c).
 
-**Seats since 24 December 06:54:** coordinator `main045e`, session 297ce438, opened by the scheduler, its task is removed, closed at 08:42 without a handover · **`main045f`, opened at 09:56, [OWNER] 24 December 2026 09:56 Minsk · «Открой координатора»**, session 3a961860, order `.work/team045c/coordinator_f2.txt` · `game045d`, session 38f1917e, after `game045c`, holds the game and the lock kumm-mods045 · `lua046e`, opened at 08:26 after `lua046d`, the texts of 0.4.6, the green bar of the summoned, bug 288 and the reports of the runs. The night before closed at 05:06, [OWNER] 24 December 2026 05:05 Minsk · «Закрывай скорее себя и коллег».
+**Seats since 24 December 06:54:** coordinator `main045e`, session 297ce438, opened by the scheduler, its task is removed, closed at 08:42 without a handover · **`main045f`, opened at 09:56, [OWNER] 24 December 2026 09:56 Minsk · «Открой координатора»**, session 801130c4, alone since 10:05 · `game045d`, session 38f1917e, after `game045c`, holds the game and the lock kumm-mods045 · `lua046e`, opened at 08:26 after `lua046d`, the texts of 0.4.6, the green bar of the summoned, bug 288 and the reports of the runs. The night before closed at 05:06, [OWNER] 24 December 2026 05:05 Minsk · «Закрывай скорее себя и коллег».
 
 **In the game folder** his own 0.4.4 has to stand again, aed5d8c2eebe, and the three compass files: `game045b` did `turn.py back`, PASS at 05:06:12. Since 06:56 the seats `game045c` and `game045d` have the candidate in again, the last of them brings his build back. Look before the first run: the receipt, the lock, and that `Mods/KrinikOblivionGraphics/Scripts` holds no `view.lua`. He says when he wants 0.4.5 in his game.
 
