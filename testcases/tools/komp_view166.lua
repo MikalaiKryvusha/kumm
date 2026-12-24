@@ -28,6 +28,9 @@ local function widget(name, opacity)
     function w:IsValid() return self.alive end
     function w:GetAddress() return self.id end
     function w:GetRenderOpacity() return self.opacity end
+    w.see = 4
+    function w:GetVisibility() return self.see end
+    function w:SetVisibility(v) assert(self.alive, "a dead widget was touched: " .. name) self.see = v end
     function w:SetRenderOpacity(o) assert(self.alive, "a dead widget was touched: " .. name) self.opacity = o calls = calls + 1 end
     return w
 end
@@ -43,6 +46,9 @@ local function page()
         function row.FocusBackground:GetVisibility() return row.lit and 4 or 1 end
     end
     local list = widget("list")
+    list.ScrollBarVisibility = 0
+    function list:SetScrollBarVisibility(v) assert(self.alive) self.ScrollBarVisibility = v end
+    rows.list = list
     function list:GetChildrenCount() return #rows end
     function list:GetChildAt(i) return rows[i + 1] end
     local panel = widget("panel")
@@ -51,6 +57,7 @@ local function page()
     function switch:GetActiveWidget() return panel end
     menu = widget("menu")
     menu.IsInPlayerMenu = true
+    menu.bIsSettingsLocked = false
     menu.PageSwitcher = {GetSwitcher = function() return switch end}
     for _, n in ipairs({"Header", "PageIcon", "PageTitle", "DetailsSwitcher", "Footer", "Version"}) do menu[n] = widget(n) end
     player = widget("player")
@@ -70,10 +77,14 @@ local function hidden(row)
     for i, r in ipairs(rows) do
         if i ~= row and r.opacity ~= 0 then return false end
     end
+    if not menu.bIsSettingsLocked or rows.list.ScrollBarVisibility ~= 2 then return false end
+    for i, r in ipairs(rows) do if r.see ~= (i == row and 4 or 3) then return false end end
     return rows[row].opacity == (row == 4 and 0.5 or 1) and player.modern_header.opacity == 0 and player.modern_footer.opacity == 0 and menu.DetailsSwitcher.opacity == 0
 end
 local function shown()
     for i, r in ipairs(rows) do if r.opacity ~= (i == 4 and 0.5 or 1) then return false end end
+    if menu.bIsSettingsLocked or rows.list.ScrollBarVisibility ~= 0 then return false end
+    for _, r in ipairs(rows) do if r.see ~= 4 then return false end end
     return player.modern_header.opacity == 1 and player.modern_footer.opacity == 1 and menu.DetailsSwitcher.opacity == 1 and menu.Header.opacity == 1
 end
 
@@ -104,13 +115,24 @@ View.step(rows[1]) pass(0.5) light(rows[2]) pass(0.35) check("V6 another row get
 View.grab(rows[1].Slider) pass(0.5) light(rows[2]) pass(0.35) check("V1 the light elsewhere while held changes nothing", hidden(1))
 View.release() pass(0.5)
 
-View.step(rows[1]) pass(1) View.back() pass(0.35) check("V6 back at once", shown() and idle())
+View.step(rows[1]) pass(1) View.key() pass(0.35) check("V6 Escape, back at once", shown() and idle())
 pass(4) check("V6 and nothing comes later", shown() and idle())
 
 View.grab(rows[3].Slider) pass(0.1) View.step(rows[3]) pass(5) check("V1 a new number while held does not start the time", hidden(3) and idle())
+View.key() check("V6 Escape while the button is down changes nothing", hidden(3))
 View.release() pass(0.1) View.close() check("V8 closed in the middle of a fade", shown() and idle() and not View.active())
 
-View.page(menu, 1) View.step(rows[2]) pass(0.1)
+View.page(menu, 1) View.key() check("a key at rest does nothing", shown() and idle())
+menu.Header.see = 1 View.step(rows[2]) pass(0.5) check("a collapsed part stays collapsed", menu.Header.see == 1) pass(4) check("and is still collapsed", menu.Header.see == 1)
+menu.Header.see = 4 rows[3].opacity = 0.5 View.step(rows[2]) pass(4) check("a row the game has made pale since stays pale", rows[3].opacity == 0.5)
+rows[3].opacity = 1
+do -- the game has built a row anew
+    local fresh = widget("row3 anew") fresh.Slider, fresh.FocusBackground, fresh.lit = widget("s"), rows[3].FocusBackground, false
+    rows[3].alive = false rows[3] = fresh
+    function fresh.FocusBackground:GetVisibility() return fresh.lit and 4 or 1 end
+    View.step(rows[3]) pass(0.5) check("a row built anew is known", hidden(3)) pass(4)
+end
+View.step(rows[2]) pass(0.1)
 for _, w in ipairs(rows) do w.alive = false end menu.alive = false
 pass(1) check("V12 the window is gone in the middle of a fade", idle() and not View.active())
 
