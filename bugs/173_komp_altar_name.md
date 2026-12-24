@@ -9,3 +9,12 @@ Check a clean copy of the shore test hero on the current runtime. Go through the
 ## 15 December, 00:06 Minsk
 
 The remote now uses altarname and altarcreate, which pass an FText through the input widget, compare the exact readback, verify validity, price and gold and invoke the native Create input. A wrong name and an inactive screen were both refused. The clean test used the same fc9e549f6e1b catalogue that failed on the malformed save. «Кольцо света» was present and equipped before and after the full process restart. The index changed from 11 to 4, while form FF000824 stayed equipped with the same three ordinary rings. See .work/komp112/rings128/save128.log, reload128.log, equip128.log and loaded128.log. The earlier failed test file stays outside SaveGames. The test strongly implicates the direct text injection, but does not establish safety for all names.
+
+## 24 December 2026, 03:05 Minsk · Russian names for spells and potions
+
+[OWNER] 24 December 2026 03:05 Minsk, to the seat launcher056 · «При зачаровании и создании заклинаний русские имена можно давать? Не сломается игра?» · «И при варке зелий? (Не помню, можно ли зельям имена кастомные задавать?»
+
+Told to him: an enchanted item with a Russian name is proven, above. Letters that crash the menu are repaired in 0.4.5, [bug 280](280_komp_cyrillic_font_crash.md). Nobody has tried a spell or a potion with a Russian name and a restart. The game has functions of its own for the name of a potion, `SetPotionName`, `GetPotionName`, `Update_Potion_Name_Handler`, strings of the game file 1.512.105.0, so a potion can be named.
+
+- [ ] A spell with a Russian name: made, seen in the list, saved, seen after a restart. Asked of the seat game045 at 03:06.
+- [ ] A potion with a Russian name, the same.
