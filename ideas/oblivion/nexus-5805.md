@@ -26,13 +26,15 @@
 
 Для [проверки генератора](../../../OblivionRemastered/plans/132_EPIC_actor_levels.md) пройти от дальней дистанции до ближней без атаки. Зафиксировать момент, когда уровень читается, сверить с Actor::GetLevel. Проверить возможность отступить. Сохранить зависимость размера от расстояния. Если идея пойдёт в работу, отдельно проверить пять секунд на неподвижной и движущейся цели, перевод прицела, потерю цели, попадание до конца ожидания и разговор. Перед изменением согласовать, для кого именно нужна задержка и в каких секундах считать удержание.
 
-## Verdict of the audit, epic 180, 24 December 2026: keep, the price in our game is still to be read
+## Verdict of the audit, epic 180, 24 December 2026: repair, the green bar of a summoned creature stops the game once a second
 
 Version 1.1.4, sha256 82bc353fbde7, read without a source by `komp_dll_read.py`, seat lua046b.
 
-- **In every frame,** before the interface is drawn, 123D0: it asks the loader for the fighters near the hero and moves the bars, 16 of them made once. No search of the scene. It takes the time of this work itself.
-- **11 times a second** the numbers and labels, 16AB0. **Once in two seconds** it looks whether its classes are still there, 11420.
+- **In every frame,** before the interface is drawn, 123D0: it asks the loader for the fighters near the hero and moves the bars, 16 of them made once. 47 us a frame in our game, 68 in a fight.
+- 🔴 **Once a second it walks through every object of the game,** 15950, 7 to 13 ms at a stroke. It looks for creatures with `IsSummon`, they get a green bar. The first version of this verdict said that it searches nothing, the measurement showed the opposite. [Bug 287](../../bugs/287_komp_mspr_walks.md).
+- **11 times a second** the numbers and labels, 16AB0, 0.17 ms each. **Once in two seconds** it looks whether its classes are still there, 11420.
 - **On the thread of the old core, in every tick, several hundred a second,** 241C0: the values of each fighter on its list. The author gives about 3 us for one fighter, and this part is NOT in its own clock.
 - It changes two functions of the game through the loader, `Actor::DamageActorValueFloat` 65ADE90 and `Actor::DamageActorValueInt` 65ADD50. None of our modules names either address. It gives the loader no leave to sit on the jump of a stranger, so a library that patches these two without the loader has to come after it, or the numbers of the damage are gone.
-- By the author in a fight with three bandits: 87 to 95 us a frame, the worst 310 us. **Ours:** `komp_mspr_cost.py <pid>`, a minute in a fight. [NOT-TESTED in the game]
+- By the author in a fight with three bandits: 87 to 95 us a frame, the worst 310 us. His clock takes the bars alone, the labels with the walk have another one.
+- **The repair** changes nothing in his library: KrinikOblivionHUD build 3 answers the loader's question for actors from the game's own list. [NOT-TESTED in the game]
 - 🔎 The middle mouse button locks the camera on the nearest enemy, and that is on by default. Neither the README nor the guide of the pack says so. A line for the guide of 0.4.6, or the key unbound, is a question of taste.

@@ -17,13 +17,13 @@ Retrieved 2026-12-20 14:47–14:48 +03:00 via the project browser. Both pages re
 - Reports included Linux startup trouble, mixed loader configurations, controller navigation and an executable version mismatch. For conflicts compare the loaded files and matching run logs. The author distinguishes Mainspring from a mod manager and warns about other loaders competing for hid.dll.
 - No confirmed remedy for the Quickbar weapon-switch blink in the visible replies. The knockout value mismatch observed locally is separate.
 
-## The Mods page, MSPRModMenu.dll 1.1.2, verdict of the audit, epic 180, 24 December 2026: keep
+## The Mods page, MSPRModMenu.dll 1.1.2, verdict of the audit, epic 180, 24 December 2026: repair, two bytes
 
-sha256 29a9d086ba6b, read without a source by `komp_dll_read.py`, seats lua046 and lua046b.
+sha256 29a9d086ba6b, read without a source by `komp_dll_read.py` and measured in the open game by `komp_mspr_cost.py`, seats lua046 and lua046b.
 
+- 🔴 **The closed page stops the game for 2 to 5 ms, twice a second at 60 frames.** Run r8a, Full RU 0.4.5 c7, hidden desktop, 24 December 04:26 to 04:28: 62 of 1853 frames took a millisecond and more, the worst 4.8 ms, all other frames 1 to 60 us. The limit for all mods together is 1 ms.
+- **Why:** in play no menu of the player is up. The library then writes a line «diag: no player menu up» for its author, 10320, and for the word `live=` in that line it walks through every object of the game once in 30 frames, 11FE0 with the filter UserWidget. The answer is used in that line alone, ED1C8 has no other reader. The walk ends for good after 30 different lines of this kind, so a long evening gets rid of it and a new start brings it back.
+- **The repair:** the branch at 10511, `0f 8d`, jge, becomes `90 e9`, jmp, two bytes. The author's own way out after 30 lines is then taken from the first frame on. The button of the page is found by other code, before and after it. [Bug 287](../../bugs/287_komp_mspr_walks.md). [NOT-TESTED in the game]
 - The hook for messages belongs to the window of the game alone and stands only while the page is open. It hears no key of another program.
-- One handler in every frame, 137E0, also with the page closed. It takes its own time in every frame and writes a line for a slow one. In the log of run r7a, 24 December 03:50: page closed, ours 0 ms in each of the slow frames, 1 ms once in the main menu.
-- The page is built ahead in the main menu, 444 widgets in 13 frames, the longest 2.1 ms. Not during play.
-- The list of 176 other mods is read on another thread, 8 ms.
-- **The average in the game:** `komp_mspr_cost.py <pid>`. [NOT-TESTED in the game]
+- The page is built ahead in the main menu, 444 widgets in 13 frames, the longest 2.1 ms. The list of 176 other mods is read on another thread, 8 ms.
 - The loader itself, hid.dll, is not judged yet: it stands on the tick of the old core and on every call of ProcessEvent, for ten modules, five of them ours.

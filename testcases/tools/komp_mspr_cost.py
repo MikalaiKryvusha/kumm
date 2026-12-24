@@ -1,6 +1,6 @@
 """What Enemy Threat, Quickbar and the Mods page cost, by their own clocks. Epic 180, queue 3.
 
-  komp_mspr_cost.py <pid> [<seconds>]   reads the open game from outside once a quarter of a second, 60 s by default, and prints one line for each library
+  komp_mspr_cost.py <pid> [<seconds>]   reads the open game from outside in every frame, 60 s by default, and prints one line for each library
   komp_mspr_cost.py proof <folder>      without the game: writes numbers into the places and asks the library's own status function to print them. The folder
                                         holds the three libraries, a pack or .work/tmp/lua046_mspr
 
@@ -18,15 +18,15 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-# library: the head of its SHA-256, its status function, name in the text of that function -> place and kind.
+# library: the heads of its SHA-256, the released build and our repaired one, its status function, name in the text of that function -> place and kind.
 # A name with a dot in front is no part of the text, its place comes from the listing.
 PLACES = {
-    "MSPREnemyThreat.dll": ("82bc353fbde7", "MsprEnemyThreatStatus", {
+    "MSPREnemyThreat.dll": (("82bc353fbde7",), "MsprEnemyThreatStatus", {
         "updates": (0x87B08, "I"), "lastMs": (0x87B48, "d"), "worstMs": (0x87B50, "d"),
         "frameUs": (0x87BA0, "d"), "meanUs": (0x87BA8, "d"), "windowWorstUs": (0x87BB0, "d"), "worstUs": (0x87BB8, "d")}),
-    "MSPRQuickbar.dll": ("9f6fb85ff38b", "MsprQuickbarStatus", {
+    "MSPRQuickbar.dll": (("9f6fb85ff38b",), "MsprQuickbarStatus", {
         "updates": (0x4C15C, "I"), "hudTicks": (0x4C160, "I"), "lastMs": (0x4C198, "d"), "worstMs": (0x4C1A0, "d")}),
-    "MSPRModMenu.dll": ("29a9d086ba6b", "MsprModMenuDebugCost", {
+    "MSPRModMenu.dll": (("29a9d086ba6b", "65263b89b05b"), "MsprModMenuDebugCost", {
         "costFrames": (0xECEA0, "I"), ".sumUs": (0xECEA8, "d"), "ourMaxUs": (0xECEB0, "d"), ".sumFrames": (0xECEB8, "d"), ".maxFrame": (0xECEC0, "d")}),
 }
 
@@ -41,7 +41,7 @@ def attach(pid):
     game, found = Game(pid), {}
     for base, _, path in game.modules:
         if path.name in PLACES:
-            assert sha(path) == PLACES[path.name][0], f"another build of {path.name}, its places are unknown"
+            assert sha(path) in PLACES[path.name][0], f"another build of {path.name}, its places are unknown"
             found[path.name] = lambda base=base, name=path.name: {
                 key: struct.unpack("<" + kind, game.read(base + rva, struct.calcsize(kind)))[0] for key, (rva, kind) in PLACES[name][2].items()}
     missing = set(PLACES) - set(found)
@@ -49,35 +49,48 @@ def attach(pid):
     return found
 
 
+def line(name, values, frames, rare=""):
+    """us: the average over all frames, the median and the worst of the calls, how many of them took a millisecond or more."""
+    if not values:
+        return f"{name:<22} did no work in this time"
+    row = sorted(values)
+    return (f"{name:<22} {sum(row) / frames:7.1f} us a frame · {len(row)} calls{rare}: median {row[len(row) // 2]:.0f}, one in a hundred {row[int(len(row) * .99)]:.0f}, "
+            f"worst {row[-1]:.0f} us, {sum(v >= 1000 for v in row)} of a millisecond and more")
+
+
 def measure(pid, seconds):
     libraries = attach(pid)
-    first = {name: read() for name, read in libraries.items()}
-    threat, bar, windows, end = [], [], [], time.monotonic() + seconds
-    before = dict(first)
+    first = before = {name: read() for name, read in libraries.items()}
+    threat, labels, bar, page, spikes, end = [], [], [], [], [], time.monotonic() + seconds
     while time.monotonic() < end:
-        time.sleep(0.25)
         now = {name: read() for name, read in libraries.items()}
-        enemy, quick = now["MSPREnemyThreat.dll"], now["MSPRQuickbar.dll"]
+        enemy, quick, menu = (now[name] for name in PLACES)
+        enemy0, quick0, menu0 = (before[name] for name in PLACES)
+        passed = menu["costFrames"] - menu0["costFrames"]
+        if not passed:
+            time.sleep(0.0005)
+            continue
+        ours = (menu[".sumUs"] - menu0[".sumUs"]) / passed
+        page += [ours] * passed
         threat.append(enemy["frameUs"])
-        if quick["updates"] != before["MSPRQuickbar.dll"]["updates"]:
+        if enemy["updates"] != enemy0["updates"]:
+            labels.append(enemy["lastMs"] * 1000)
+            ours += labels[-1]
+        if quick["updates"] != quick0["updates"]:
             bar.append(quick["lastMs"] * 1000)
-        if enemy["meanUs"] != before["MSPREnemyThreat.dll"]["meanUs"]:
-            windows.append((enemy["meanUs"], enemy["windowWorstUs"]))
+            ours += bar[-1]
+        spikes.append(ours + threat[-1])
         before = now
-    enemy, quick, page = (before[name] for name in PLACES)
-    enemy0, quick0, page0 = (first[name] for name in PLACES)
-    frames = page["costFrames"] - page0["costFrames"]
-    assert frames > 0, "no frame was drawn in this time, nothing is measured"
-    real = page[".sumFrames"] - page0[".sumFrames"]
-    updates = quick["updates"] - quick0["updates"]
-    print(f"frames {frames} in {real:.1f} s of the game, {frames / real:.0f} a second")
-    mean = sum(m for m, _ in windows) / len(windows) if windows else sum(threat) / len(threat)
-    source = f"{len(windows)} windows of 300 frames" if windows else f"{len(threat)} single frames, no window of 300 was full"
-    print(f"Enemy Threat   {mean:7.1f} us a frame, worst {max([w for _, w in windows], default=max(threat)):7.1f} in {source}, worst since the start {enemy['worstUs']:.1f}, "
-          f"labels {enemy['updates'] - enemy0['updates']} times, last {enemy['lastMs'] * 1000:.0f}, worst {enemy['worstMs'] * 1000:.0f} us")
-    one = sum(bar) / len(bar) if bar else 0.0
-    print(f"Quickbar       {one * updates / frames:7.1f} us a frame, {updates} updates of {one:.0f} us, worst seen {max(bar, default=0):.0f}, worst since the start {quick['worstMs'] * 1000:.0f}")
-    print(f"the Mods page  {(page['.sumUs'] - page0['.sumUs']) / frames:7.1f} us a frame, worst since the start {page['ourMaxUs']:.0f}, longest frame of the game {page['.maxFrame'] * 1000:.0f} ms")
+    frames, real = len(page), before["MSPRModMenu.dll"][".sumFrames"] - first["MSPRModMenu.dll"][".sumFrames"]
+    assert frames, "no frame was drawn in this time, nothing is measured"
+    print(f"frames {frames} in {real:.1f} s of the game, {frames / real:.0f} a second" + ("" if frames / real >= 20 else " · NOT VALID, the game was loading or stood still"))
+    calls = {"Enemy Threat, bars": threat, "Enemy Threat, labels": labels, "Quickbar": bar, "the Mods page": page, "all of it in one frame": spikes}
+    for name, values in calls.items():
+        print(line(name, values, len(values) if values in (threat, spikes) else frames))
+    print("the longest frame of the game since its start", round(before["MSPRModMenu.dll"][".maxFrame"] * 1000), "ms, the worst of ours since the start:",
+          ", ".join(f"{k} {v:.0f} us" for k, v in (("bars", before["MSPREnemyThreat.dll"]["worstUs"]), ("labels", before["MSPREnemyThreat.dll"]["worstMs"] * 1000),
+                                                   ("Quickbar", before["MSPRQuickbar.dll"]["worstMs"] * 1000), ("the Mods page", before["MSPRModMenu.dll"]["ourMaxUs"]))), flush=True)
+    return frames, real, calls
 
 
 def ask(path):
@@ -105,7 +118,7 @@ def ask(path):
 def proof(folder):
     for name in PLACES:
         path = next(p for p in Path(folder).rglob("*" + name))
-        assert sha(path) == PLACES[name][0], f"another build of {name}"
+        assert sha(path) in PLACES[name][0], f"another build of {name}"
         copy = Path(__file__).resolve().parents[2] / ".work/tmp/mspr_cost" / name
         copy.parent.mkdir(parents=True, exist_ok=True)
         copy.write_bytes(path.read_bytes())
