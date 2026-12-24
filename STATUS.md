@@ -63,7 +63,7 @@ Order: `.work/team045c/helper_build046j.txt`, confirmed by `main045j` at 18:14. 
 - [x] **The four stand in `feature/transparent-settings`,** folder `.work/ft_transparent`, private 284cee5, public df407e0, pushed by nobody yet. Models green with their broken copies. `fog_distance.py` is not connected in `build.py`, it runs behind `fog_pace.py`.
 - [x] **Twelve icons** taken from the models of the game, `testcases/tools/komp_icon_shot.py`, in 0.4.6 since 18:07 · [bug 300](bugs/300_DONE_komp_attack_cancelling.md) closed, the mod works.
 - [ ] **Next seat `game046j`,** its order `.work/team045c/helper_game046j.txt`: build the page, step 5, N1 to N10 of [the cases](testcases/TC_komp_sliders8.md), a second view for three of the silent four, M5 and the long call of the menu, T15 with the robes, Full EN. The rows of the silent four lie in `.work/sliders8/patch_sliders.py` and `patch_main.py`.
-- [ ] **The price of a frame** wants the game in front, his screen, the coordinator asks him. On the hidden desktop it cannot be read.
+- [ ] **The price of a frame** ⏳ ждёт владельца, case S3 of the sliders: it wants the game in front, on his screen, the coordinator main045j asks him for the time. On the hidden desktop it cannot be read.
 - **To clean when the report is read and the sliders are decided:** `.work/sliders8`, `.work/icons293`.
 - KNOWLEDGE: EXP-0837 · which numbers of graphics do nothing in this game, in the engine notebook, chapter on the weathers.
 <!-- /game046i -->

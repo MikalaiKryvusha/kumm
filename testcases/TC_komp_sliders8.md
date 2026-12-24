@@ -16,7 +16,7 @@ For every row: own, low, high, own, low, high from one camera while the clock st
 |---|---|---|
 | S1 taken | the engine answers with the number at once, without a load | pass, all |
 | S2 seen | low and high differ by more than the two stills of `own`, and the eye sees what the name of the row promises | pass: fog distance, blur, lamps, clouds · fail: shrubs, particles · open: textures after a restart, detail of the fog in another place |
-| S3 cost | the frame of the video card at both ends, written into the description when it is heavy | blocked, it wants the game in front |
+| S3 cost | the frame of the video card at both ends, written into the description when it is heavy | open, waits for the owner: the game has to stand on his screen, the coordinator main045j asks him for the time, 24 December 2026 18:17. For the four sliders that work |
 | S4 back | the number of the game stands again at the end | pass, all |
 
 A number that fails S2 goes to Nikolai with its stills, he decides about it again.
