@@ -57,16 +57,17 @@ The next one takes over with `.work/team045c/lua046b.txt`.
 <!-- /lua046 -->
 
 <!-- docs056 -->
-## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b after docs056, session a31f0619, state of 24 December 2026 04:14 Minsk
+## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b after docs056, session a31f0619, state of 24 December 2026 04:20 Minsk
 
 - [x] **Launcher 0.5.6 and pack 0.4.5 are public** with notes, README and guide, 03:27 and 03:50.
 - [x] **The Russian compass moves, the staff on the altar is in 4K:** on the page of the release since 04:05. **The staff in a fight,** one film for both halves, 6a890a6 and 25bc711 on `main`, the coordinator puts it on the page together with the map.
 - [ ] **The Russian map with the pointer and the click:** the film needs the real mouse, so `game045` waits until Nikolai leaves the screen. Then `komp_release_clip.py <film> 40,165,2290,1710 1 7.6 1200 map_ru.webp --fps 30 --quality 90`, commit, `.work/docs045/notes.py <commit> apply`, commit. Till then the still of the map stands there.
 - [x] **The golden Russian map is no longer promised,** README and `docs/guide/mods.json`, 5f3d967, [bug 285](bugs/285_komp_ru_gold_map.md). The PDF of 0.4.5 still names it.
 - [ ] **Promises left out,** nobody has seen or heard them: `sounds`, `unvoiced`, `guard`, `noise` in `.work/docs045/ready.json`.
-- [ ] **Transparent settings, 0.4.6:** live mockup, `feature/transparent-settings` e333412, folder `.work/ft_transparent`, `tools/pack050/design/live.html`. The stills of the grass lay one below the other and would never have changed, repaired and proven on five grey stills. The page fits one window, the answer takes two words. Next: `game045` runs `.work/m166/grass_series.py` on the hidden desktop, before bug 281. Then `worlds.py D:/work/ai_sandbox/KUMM/.work/m166/frames/yaw60` or `yaw120`, `live_check.cjs`, `sheet.py`, KUIPS, a commit, and the coordinator calls Nikolai to the page.
+- [ ] **Transparent settings, 0.4.6:** live mockup, `feature/transparent-settings` b1d2226, folder `.work/ft_transparent`, `tools/pack050/design/live.html`. The stills of the grass lay one below the other and would never have changed, repaired and proven on five grey stills. The page fits one window, the answer takes two words. Every part of the real page is compared and its fate stands in plan 166 of the branch. Next: `game045` runs `.work/m166/grass_series.py` on the hidden desktop, before bug 281. Then `worlds.py D:/work/ai_sandbox/KUMM/.work/m166/frames/yaw60` or `yaw120`, `live_check.cjs`, `sheet.py`, KUIPS, a commit, and the coordinator calls Nikolai to the page.
 - [ ] **Resource HUD,** [bug 286](bugs/286_komp_two_clocks_resource_hud.md): the words for README, guide source and notes lie ready in `.work/docs045/resource_hud.py`, nothing is written before the stills of lua046.
-- Nobody independent has read the texts of the two releases. The order with the pitfalls: `.work/team045c/docs056b.txt`, the commands: `.work/docs045/STATE056.md`.
+- [ ] The notes of both releases were read by a second reader, corrections fd946fd on `main`. Both release pages want the new text: `launcher-0.5.6.md` and `0.4.5.md`, the coordinator edits them. Nobody but the author has read the guide and the lower part of the README.
+- The order with the pitfalls: `.work/team045c/docs056b.txt`, the commands: `.work/docs045/STATE056.md`.
 - KNOWLEDGE: EXP-0813, a stand-in hides what only many can show · `komp_page_moves.cjs` in the house rules reference.
 <!-- /docs056 -->
 
