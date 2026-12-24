@@ -145,6 +145,7 @@ Learned with the creature generator on 23 December, 21:05 to 21:26, [report](../
 Learned with candidates c5 and c6 of 0.4.5 on 24 December 2026, 02:23 to 03:37, [report](../../reports/2026-12-24_komp045_c5_c6.md), `komp-mods045/run.py open` and `step`:
 
 - **A chest and a shop share one model,** `VContainerMenuViewModel`. `ContainerItems[i].Name` and `.Count` are the goods of the other side, `GetInventory()` the hero's. The element comes without `:get()` by index and with it by `ForEach`.
+- **A service is an icon and no answer of the talk.** `FindFirstOf("VDialogueMenuViewModel")`: `RegisterSendClickedTrainingIcon`, `BarterIcon`, `SpellBarterIcon`, `RechargingIcon`, `RepairingIcon`, `PersuasionIcon`, `CloseIcon`, all of them `RegisterSendClicked…`. After `setstage` close the window of the quest first, `POPUP` in `komp-mods045/run.py`, the world stands still behind it. 24 December 2026, `komp_teacher.py`.
 - **A shop by hand:** the round button with two arrows in a talk, 340 1784 on the 4K screen, opens the trade. A chest shows its things first, F opens both sides, a click on a row moves it.
 - **Vendor chests hold nothing for `Forms.holds` before the trade is open,** ask the menu.
 - **A quest label on the map needs the real pointer.** `OnCursorHoverIcon` shows the name alone and leaves labels standing, a player sees one label with name and goal.
