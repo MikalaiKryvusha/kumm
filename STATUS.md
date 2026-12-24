@@ -73,18 +73,18 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 <!-- /icons047 -->
 
 <!-- alchemy047 -->
-## Alchemy without an end, the camera on the wheel, the slowing of the shortcut wheel, seat alchemy047
+## Alchemy without an end and the camera on the wheel, seat alchemy047
 
-Session 611b1a5f, 24 December 2026 22:03 to 22:34, closed at Nikolai's word of 22:32 through `coord047`. The next chat of this seat begins with `.work/team045c/helper_alchemy047.txt`. 🔴 No code of Alchemy before Nikolai's answers.
+Session 611b1a5f, 24 December 2026, cut at 22:48. Coordinator `coord047`. Beside it works `alchemy047b`, he holds the model of the wrappers of plan 185. 🔴 No code of Alchemy before Nikolai's answers, his «гоу, не стоим, программируем» of 22:33 is no answer to them.
 
-- [x] ⚗️ **The reading of Alchemy is done,** [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), [report](testcases/reports/2026-12-24_komp_alchemy_reading.md): 22 numbers seen in the running game, the formula proven on the code, 9870 numbers. How it is built, old saves, risks: [plan 185](../OblivionRemastered/plans/185_epic176_alchemy.md). The limit of 100 goes by four bytes of a plugin.
+- [ ] 🖱️ **The camera, to be merged into 0.4.7 behind a green run.** `feature/camera-wheel-047`, grown from `0.4.6`, pushed: public 4a49890, private 0501fb0 and the notes behind it. It brings `Scripts/KrinikCameraDistance.lua`, one line of `main.lua` and the step of the composer. Without the game 16 cases pass, 23 broken variants are caught. NOBODY has seen it in the game. The old `feature/camera-wheel` is not merged, it grew from `0.5.0`.
+- [ ] 🎮 **Next step: read two runs,** both in the queue of game047, hidden desktop, five to six minutes each. The camera, K0 to K10: `python -B -X utf8 testcases/tools/komp-camera/run.py guest <lock> .work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts` · the first bottle, A3, A4, B3, B5, B6: `python -B -X utf8 testcases/tools/komp_brew201.py guest <lock>`. A red line is looked for in the stand first, both are new. Then a report, the statuses in [the cases](testcases/TC_komp_alchemy.md) and in `plans/NEW_camera_wheel.md` of the branch.
+- [ ] Behind it: the second part of the stand of the camera, written down in that plan, not begun: sprint, bow, load, cave, horse, the film. Then Nikolai turns the wheel himself and picks minimum, maximum, step and speed.
+- [x] ⚗️ **The reading of Alchemy is done,** [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), [report](testcases/reports/2026-12-24_komp_alchemy_reading.md), [plan 185](../OblivionRemastered/plans/185_epic176_alchemy.md).
 - [ ] ❓ **Four questions lie with Nikolai,** [the page](researches/oblivion/alchemy_questions_ru.md), `main045l` carries it: his chain gives a master fewer bottles than today, 1.72 and not 2 · 10, 20, 40 points or half · does the duration grow · does a raised skill count.
-- [ ] 🎮 **Two runs wait in the queue of game046l,** fifth and sixth, five minutes each, `.work/team045c/QUEUE_game.md`. Neither stand has seen the game yet, both pass their check without it. The camera, K0 to K9: `python -B -X utf8 testcases/tools/komp-camera/run.py guest kumm-mods045 .work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts` · the first bottle, A3, A4, B3, B5, B6: `python -B -X utf8 testcases/tools/komp_brew201.py guest kumm-mods045`.
-- [ ] 🖱️ **The camera** stands on `feature/camera-wheel-047`, both halves, grown from `0.4.6`. After a green run: the film for the notes, sprint, horse, bow, walls, then Nikolai turns the wheel himself and picks minimum, maximum, step and speed.
-- [ ] 🐢 **The slowing of the shortcut wheel by our own module,** [card 1201](ideas/oblivion/nexus-1201.md), nothing begun.
 - [ ] Open for epic 180: `fMagicDurMagBaseCostMult` of Better Enchanting makes potions without a strength last ten times longer, a paralysis of 25 s. Case B5 shows whether it is so.
 - To clean when both runs are read: `.work/alchemy047`, `.work/brew201`, `.work/camera_recon/runs`.
-- ⚠️ Owed: the judge pass over the works of this seat, nobody else has read them.
+- ⚠️ Owed: the judge pass over the works of this seat.
 <!-- /alchemy047 -->
 
 <!-- quality047 -->
