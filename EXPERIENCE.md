@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0817 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #background #claims
+class: green-by-nothing
+mechanized: `Live.ready()` refuses a dead hero or a standing world, `grass_mem.py` asserts that the page has opened before it counts an opening
+**Context:** the game had grown to 39 GB. A chain of pieces in the background asked for the memory after ten openings of the menu, twelve changes of the grass, ten changes of the page.
+**Tried / did:** the first chain broke off at once and with it the step that makes the hero invulnerable. The next chain began at the first piece and not at that step. An older chain had been told by an edit of its script to leave out the last film.
+**Result:** ❌ the hero was dead, no menu opened in twenty openings, and «ten menus, +0.16 GB» went to Nikolai and to the coordinator. ❌ The film ran all the same, the script had read its file eleven seconds before the edit. It held every frame of the game for 0.2 s while the cases of another version ran in it, and the version got the blame for a window that did not answer. ✅ Both withdrawn within minutes, the memory was the grass: 0.4 GB for a change, collected once a minute.
+**Lesson:** a piece that measures «nothing happened» proves first that the thing it measures did happen. After a chain has broken off, the preparation is run anew, never only the rest. A running script is not changed by an edit of its file: look for its process before the next one speaks to the same game.
+**Trigger:** a flat number after an action, a second chain while the first may live, «I have edited the step it has not reached yet».
+**Not for:** a step that is started by its own command after the edit, that one reads the new file.
+
 ### EXP-0815 · 2026-12-24 · ❌→✅ · #oblivion #mods #audit #performance #claims
 class: verified-on-the-easy-case
 mechanized: `testcases/tools/komp_mspr_cost.py <pid>` looks at every frame of the open game and counts the calls of a millisecond and more
