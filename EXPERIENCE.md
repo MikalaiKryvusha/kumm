@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0824 · 2026-12-24 · ✅ · #oblivion #reverse #ui #menus #ue4ss
+class: meaning-by-name
+mechanized: no, the note stands in the game map at `VFreezeInMenuSubsystem`
+**Context:** bug 289, no menu of the game opened any more after our page had stopped the world again. Our module called `Freeze(name, true)`, nobody had read what the second argument means.
+**Tried / did:** two ways at once. The seat with the game turned one step on and off at a time and read the numbers I had named. I read the native function: with `true` it sends the old core a task that lays a 4 into the stack of its menus. Then I looked how the game itself calls the same function: always with `false`.
+**Result:** ✅ the cause in fifteen minutes, the measured 4 and the 4 in the code are the same one, the repair is one word.
+**Lesson:** a native function called from outside is called the way the game calls it. Before the first use ask for its callers, `komp_exe_read.py <exe> calls <rva>`, and read the arguments there. A reflection dump gives the address: the native pointer minus the base, 7FF624820000 in ours.
+**Trigger:** a native call with a flag whose name was guessed, a state that lives in the old core and not in Unreal.
+**Not for:** blueprint events, their arguments stand in the graph.
+
 ### EXP-0823 · 2026-12-24 · ❌→✅ · #oblivion #testing #ui #state #claims
 class: verified-on-the-easy-case
 mechanized: planned, `visits` of `komp_view166.py` closes from every page, bug 289
