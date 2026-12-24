@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 12:22 +03:00 Minsk · seat lua046c
 > **Parent:** [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 4 · the change: `tools/pack050/fog_pace.py`, branch `feature/lua-one-thread` of the pack
-> **Status:** the stand is written, no case has run
+> **Status:** the stand is written, no case has run. They wait for the game, which main045g holds on 24 December until about 13:30, then seat lua046h runs them
 > **Outbound:** [card 3795](../ideas/oblivion/nexus-3795.md) · stand [komp_fog_pace.py](tools/komp_fog_pace.py) · [the cost of every script](reports/2026-12-24_komp180_cost.md)
 
 **Goal.** Maintain: the fog of Dynamic Fog Control does what it did. Achieve: outdoors the script no longer takes 0.1 ms of every frame.

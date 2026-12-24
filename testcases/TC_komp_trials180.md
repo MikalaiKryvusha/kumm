@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 12:40 +03:00 Minsk · seat lua046c
 > **Parent:** [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3 · [table of verdicts](../ideas/oblivion/VERDICTS.md)
-> **Status:** the stand is written, no case has run
+> **Status:** the stand is written, no case has run. They wait for the game, which main045g holds on 24 December until about 13:30, then seat lua046h runs them
 > **Outbound:** stand [komp_trials.py](tools/komp_trials.py) · places, armour and quests are cases of [komp_tour.py](tools/komp_tour.py) · numbers of the records [komp_records_live.py](tools/komp_records_live.py)
 
 **Goal.** Achieve: every script, rule and number of the open rows is seen doing what the guide promises, or is named as a fault.
