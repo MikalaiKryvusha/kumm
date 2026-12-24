@@ -1,0 +1,143 @@
+"""The middle mouse button locks the camera on an enemy, Enemy Threat 5805 1.1.4, no text of the pack said so before 0.4.6. [NOT-TESTED in the game]
+
+  komp_camera_lock.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start on the hidden
+                                          desktop, a wolf comes at the hero, the button is pressed twice. Nothing of the game is changed. About four minutes
+
+No mouse is used. The press goes to the window of the game as a message of Windows, WM_MBUTTONDOWN and WM_MBUTTONUP, from a process on the same desktop. The
+library watches this key through the loader, MSPR.log says so.
+How the lock is seen: the look of the hero is turned 60 degrees away from the wolf. While nothing is locked it stays there, that is the control. While the lock
+holds, the camera comes back to the wolf by itself. After the second press it stays away again.
+Cases: C0 the key is watched · C1 control, no lock · C2 the first press, the camera comes back · C3 by eye, a golden diamond over the wolf · C4 the second press lets go.
+When C2 fails, C5 presses Escape the same way: a menu that opens says that messages reach the game and the fault lies with the lock.
+"""
+import ctypes as ct
+import ctypes.wintypes as wt
+import json
+import os
+from pathlib import Path
+import re
+import statistics
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+KUMM = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(HERE / "komp-mods045"), str(HERE / "komp-combat")]
+import komp_session as session  # noqa: E402
+import turn  # noqa: E402
+
+WORK, WHO = KUMM / ".work/cameralock", os.environ.get("KOMP_LOCK_WHO", "kumm-lock")
+turn.WHO = WHO
+WOLF = "0006E912"
+# How far the camera looks past the nearest living wolf, in degrees, and how far away he is in metres. A number as argument turns the look that far off him first.
+OFF = """
+ local pc=controller() local h=pc:K2_GetPawn() local l=h:K2_GetActorLocation() local best,near
+ for _,a in ipairs(FindAllOf("BP_Wolf_C") or {}) do
+  if valid(a) and not a:IsDead() then
+   local b=a:K2_GetActorLocation() local d=(b.X-l.X)^2+(b.Y-l.Y)^2
+   if not near or d<near then best,near=a,d end
+  end
+ end
+ if not best then return "nobody" end
+ local b,c=best:K2_GetActorLocation(),pc.PlayerCameraManager:GetCameraLocation()
+ local want=math.deg(math.atan(b.Y-c.Y,b.X-c.X))
+ if arg~="" then pc:SetControlRotation({Pitch=-5,Yaw=want+tonumber(arg),Roll=0}) end
+ return ("off=%.1f far=%.1f"):format((pc.PlayerCameraManager:GetCameraRotation().Yaw-want+180)%360-180,math.sqrt(near)/100)
+"""
+MENU = 'for _,m in ipairs(FindAllOf("WBP_ModernMenu_Player_C") or {}) do if valid(m) and m:IsActivated() then return "open" end end return "closed"'
+DOWN, UP, KEYDOWN, KEYUP, MIDDLE, ESCAPE = 0x207, 0x208, 0x100, 0x101, 0x10, 0x1B
+
+
+def post(pid, *messages):
+    from komp_hidden_still import user, window
+    user.PostMessageW.argtypes = [wt.HWND, wt.UINT, wt.WPARAM, wt.LPARAM]
+    h, r = window(pid), wt.RECT()
+    user.GetClientRect(h, ct.byref(r))
+    middle = (r.bottom // 2) << 16 | r.right // 2
+    for message, wide in messages:
+        assert user.PostMessageW(h, message, wide, middle if message in (DOWN, UP) else 1), "Windows has not taken the message"
+        time.sleep(.08)
+
+
+def inside(name):
+    """On the hidden desktop."""
+    from cases import Combat
+    folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
+    bad = []
+
+    def check(case, ok, *facts):
+        session.say("PASS" if ok else "FAIL", case, *facts)
+        if not ok:
+            bad.append(case)
+
+    try:
+        session.start(folder, WHO, turn.SAVES["full", language], language)
+        game = Combat(folder)
+        game.ready()
+        game.no_idle_camera()
+
+        def away(degrees=60):
+            """The look is turned off the wolf, then the middle of six samples: where does it rest?"""
+            game.ask(OFF, str(degrees))
+            time.sleep(1.5)
+            seen = []
+            for _ in range(6):
+                said = game.ask(OFF)
+                assert said != "nobody", "the wolf is gone"
+                seen.append(abs(float(said.split()[0][4:])))
+                time.sleep(.2)
+            return statistics.median(seen), [round(x) for x in seen]
+
+        game.console("player.setav health 5000")
+        game.console(f"player.placeatme {WOLF} 1 900 0")
+        time.sleep(5)
+        middle, seen = away()
+        check("C1 without a lock the look stays where it was turned", middle > 30, seen)
+        game.ask(OFF, "4")                                 # the enemy nearest the crosshair is taken
+        time.sleep(.3)
+        post(game.pid, (DOWN, MIDDLE), (UP, 0))
+        time.sleep(1)
+        game.still("locked", 2560)
+        middle, seen = away()
+        held = middle < 12
+        check("C2 the first press locks the camera, it comes back to the wolf", held, seen)
+        session.say("SEE", "C3 a golden diamond over the wolf:", folder / "locked.webp")
+        if held:
+            post(game.pid, (DOWN, MIDDLE), (UP, 0))
+            time.sleep(1)
+            middle, seen = away()
+            check("C4 the second press lets go", middle > 30, seen)
+        else:
+            post(game.pid, (KEYDOWN, ESCAPE), (KEYUP, ESCAPE))
+            time.sleep(3)
+            session.say("INFO", "C5 a key sent the same way has opened a menu:", game.ask(MENU))
+            game.still("escape", 1280)
+    finally:
+        if folder.exists():
+            session.stop(folder)
+    log = (folder / "logs/MSPR.log").read_text("utf8", "replace")
+    check("C0 the library watches the key", "the target lock key is watched (ok)" in log)
+    faults = [x[:200] for x in log.splitlines() if re.search(r"faulted|switched off|ERROR", x)]
+    check("no fault of a module", not faults, *faults[:3])
+    session.say("RESULT", "FAILED: " + "; ".join(bad) if bad else "nothing failed")
+
+
+def guest(who):
+    os.environ["KOMP_LOCK_WHO"] = turn.WHO = who
+    turn.mine()
+    assert not session.running(), "a game is open"
+    assert json.loads(turn.RECEIPT.read_text("utf-8-sig"))["profile"] == "full", "a Full edition has to be installed"
+    (WORK / "runs").mkdir(parents=True, exist_ok=True)
+    name = "l" + time.strftime("%H%M")
+    output = WORK / f"{name}.out"
+    code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name]).returncode
+    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|INFO|RESULT) |Error|GONE", x)), "\nexit", code)
+
+
+if __name__ == "__main__":
+    step, *rest = sys.argv[1:] or [""]
+    steps = {"guest": guest, "inside": inside}
+    if step not in steps:
+        raise SystemExit(__doc__)
+    steps[step](*rest)
