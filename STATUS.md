@@ -12,7 +12,7 @@
 
 [OWNER] 24 December 2026 01:49 Minsk · «закрывай чат, поднимай нового координатора и двух ему помощников». The seat main045b, session 334c8fab, is closed. The new seats: `main045c` coordinates, `game045` has the game, `docs045` writes and reviews. Their orders stand in `.work/team045c/`. [What was here before](PROJECT_HISTORY.md#24-december-2026--the-top-of-statusmd-at-the-closing-of-main045b).
 
-🎯 **The next release is pack 0.4.5,** [plan 178](../OblivionRemastered/plans/178_komp045.md) · [OWNER] 23 December 2026 22:43 Minsk · «сделаем небольшую промежуточную версию 0.4.5, в неё возьмем то, что у нас уже готово или будет готово сегодня...завтра». ✅ Launcher 0.5.5, which it needs, is public since 24 December 00:15. **The pack waits for his word,** [OWNER] 23 December 2026 23:54 Minsk · «Лаунчер можем релизить, но сборку, наверное, рано, там столько модов прошло - их тестировать и снимать для рекламы в релизноутсах нужно».
+🎯 **The next release is pack 0.4.5,** [plan 178](../OblivionRemastered/plans/178_komp045.md) · [OWNER] 23 December 2026 22:43 Minsk · «сделаем небольшую промежуточную версию 0.4.5, в неё возьмем то, что у нас уже готово или будет готово сегодня...завтра». ✅ Launcher 0.5.6 is public since 24 December 03:27. **The pack waits for his word,** [OWNER] 23 December 2026 23:54 Minsk · «Лаунчер можем релизить, но сборку, наверное, рано, там столько модов прошло - их тестировать и снимать для рекламы в релизноутсах нужно».
 
 **In his game** stands his Full RU 0.4.4, aed5d8c2eebe, with the three compass files by hand in `~mods`, given back at 01:05 with PASS. The lock is free.
 
