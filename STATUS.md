@@ -45,8 +45,8 @@ KNOWLEDGE of session f12abe6a, `main045i`: the picture of a thing has a man's an
 
 Order: `.work/team045c/helper_game046k.txt`, confirmed by `main045j` at 19:46. The game is this seat's, lock kumm-mods045, hidden desktop only. In the end his game holds the newest build out of `.work/own046`, not a trial and not a candidate.
 
-- [ ] 1. **His newest build,** `.work/own046/install.py`, then `look.sh own2`. Waits for the pack, `main045j` composes it.
-- [ ] 2. **The call of the menu that lasts 242 ms:** run k1 on his standing build c698f30c6f5d, one file swapped for a copy that names its calls, `.work/g46k/name_calls.sh`, `timed.py`. ⚠️ When it broke off: `python -B -X utf8 testcases/tools/komp_swap.py back .work/g46k/kept_main`. M5 is repeated on the newest build, on a quiet machine.
+- [x] 1. **His newest build stands in his game** since 24 December 2026 19:59, e43cde00c62b, 828 files verified, looked at until 20:07, [report](testcases/reports/2026-12-24_komp_own046_installed.md): water 32 of 32, 15 sliders of ours, the ends 9 of 9, menu 16 of 17. After the candidate it is installed once more, `python -B -X utf8 .work/g46k/inst.py .work/own046/Krinik_Oblivion_Mod_Pack_0_4_6 full ru`.
+- [x] 2. **The call of 242 ms** is the press of the row of the water in his own build, the release does not have it, same report. Open of it: M5 once more on a quiet machine.
 - [ ] 3. **Full EN:** the menu, M20, M21, N10, the lesson and the clock.
 - [ ] 4. **The candidate** in both editions and languages.
 - [ ] 5. **The robe 005527** on the hero beside its icon, `.work/g46k/robe.py`, not run yet.

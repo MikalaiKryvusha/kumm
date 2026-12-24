@@ -38,6 +38,8 @@ Functional run: the page and the menu over the living world in his installed bui
 
 - The module counts its own calls once a minute: 97 calls, 1250 ms together, the longest 371 ms. In run w2 on a quieter machine 101 calls, 855 ms, the longest 242 ms. No report has named which call that is: the opening of the menu, which happens once, or the step of a row, which a player would feel. `game046i` takes the calls apart by kind on a quiet machine, before the candidate of 0.4.6, house rule 7.
 
+- ✅ Both are answered in [the next report](2026-12-24_komp_own046_installed.md), 24 December 2026 20:08: the late fade is the stand beside a long frame of the grass, the long call is the press of the row of the water.
+
 ## 6. Traces
 
 `.work/mods045/runs/own1` · `.work/m166/out/own1_water.out`, `own1_cases.out` · `.work/own044b/build.txt`, `back_*`, `compass`
