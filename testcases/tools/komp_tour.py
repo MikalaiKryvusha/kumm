@@ -1,7 +1,7 @@
 """A tour through what the archives and the lights of Full show, for the open rows of ideas/oblivion/VERDICTS.md. [NOT-TESTED in the game]
 
-  komp_tour.py guest <lock name> [screen|wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
-                                                        on the hidden desktop, about seventeen minutes for all four parts, nothing of the game is changed
+  komp_tour.py guest <lock name> [screen|markers|wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
+                                                        on the hidden desktop, about eighteen minutes for all five parts, nothing of the game is changed
   komp_tour.py sheets <run folder>                      the stills four by four once more, without the game
 
 Every case is one for the eye: does the thing look whole, are its surfaces those of the mod, is nothing white, pink, stretched or missing. A sheet is named by
@@ -54,7 +54,40 @@ POINTS = """
 """
 
 
+NAMES = turn.GAME / "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/AdditionalMapMarkers.json"
+MARKERS = """
+ local out={} local vm=FindFirstOf("VMapMenuViewModel"):GetWorldMapMenuViewModel()
+ vm.MapIcons:ForEach(function(_,e) local r=e:get() local n=r.Name n=type(n)=="string" and n or n:ToString() out[#out+1]=n.."|"..tostring(r.Type) end)
+ return table.concat(out,"\\n")
+"""
+
+
 class Tour(Run):
+    def markers(self):
+        """The marks the mods 479, 3404 and 3915 put on the map: `tmm 1` shows them all, their names are compared with the file of the mod. The gates of
+        Oblivion come with the story and the Isles are another map, so a group is judged and not the sum."""
+        self.con("tmm 1")
+        time.sleep(1)
+        self.open("Map")
+        rows = [r.split("|") for r in self.g.ask(MARKERS).splitlines()]
+        (self.g.run / "markers.txt").write_text("\n".join("|".join(r) for r in rows), "utf-8")
+        self.g.still("markers_0", 3840)
+        self.close()
+        seen = [r[0].strip() for r in rows]
+        wanted = json.loads(NAMES.read_text("utf-8-sig"))["NewStrings"]
+        groups = {}
+        for key, name in wanted.items():
+            group = groups.setdefault(re.sub("LOC_FN_|[0-9]+|MapMarker", "", key), [0, 0, []])
+            group[0] += 1
+            group[1] += name in seen
+            if name not in seen:
+                group[2].append(name)
+        for key, (all_, found, missing) in groups.items():
+            session.say("group", key, f"{found} of {all_}", "" if found in (0, all_) else "missing: " + ", ".join(missing[:6]))
+        bad = [n for n in seen if not n or "LOC_" in n or "MISSING" in n or (json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"] == "ru" and re.search("[A-Za-z]{2,}", n))]
+        self.check("the names of the marks", not bad and groups["ARWell"][1] == groups["ARWell"][0], len(seen), "marks,", sum(g[1] for g in groups.values()), "of", len(wanted), "names of the mod, odd names:", bad[:8])
+        self.say("SEE", "markers", "rows 479 3404 3915 2159")
+
     def person(self, base):
         """Placed before the hero and held. His number."""
         from cases import HOLD, NEW
@@ -190,7 +223,7 @@ def inside(name, parts):
             session.stop(folder)
 
 
-def guest(who, parts="screen,wear,faces,places"):
+def guest(who, parts="screen,markers,wear,faces,places"):
     os.environ["KOMP_TOUR_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
@@ -199,7 +232,7 @@ def guest(who, parts="screen,wear,faces,places"):
     name = "tour_" + time.strftime("%H%M")
     output = WORK / f"{name}.out"
     code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name, parts]).returncode
-    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Error|GONE", x)), "\nexit", code, flush=True)
+    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT|group) |Error|GONE", x)), "\nexit", code, flush=True)
     sheets(WORK / "runs" / name)
 
 
