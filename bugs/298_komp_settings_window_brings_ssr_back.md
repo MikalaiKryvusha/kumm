@@ -1,6 +1,6 @@
 # Bug 298 — The window of the settings brings the trace of the screen back into the water by rays
 
-**Status:** 🔧 repaired in `feature/water-rays`, KrinikOblivionGraphics 1.1.0 build 30, run w2 passes 32 of 32. His own game gets it with the menu «Графика», his eye is open
+**Status:** 🔧 repaired in `feature/water-rays`, KrinikOblivionGraphics 1.1.0 build 30, run w2 passes 32 of 32. In his own game since 24 December 2026 17:15, 32 of 32 there too, [report](../testcases/reports/2026-12-24_komp_own_menu_installed.md), his eye is open
 **Severity:** S2: with the water by rays on, the reflection of the finished picture lies in the water again, the trail of the bow with it, and nothing says so
 **Version/build:** KrinikOblivionGraphics 1.1.0 build 13, his own 0.4.4 since 23 December 2026 14:26. No published pack has the water by rays · **When/context:** 2026-12-24 16:06 +03:00, run w1, the join of the menu with the water, seat main045h
 **Goal:** Maintain. While the row says «Вкл.», all numbers of the water are those of the water by rays.

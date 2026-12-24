@@ -107,6 +107,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0835 · 2026-12-24 · ❌→✅ · #oblivion #archive #pictures #audit #claims
+class: right-place-old-content
+mechanized: `test_oblivion_ui.py` of the pack, no thing shows the drawing of the game while the set has a new one for it
+**The archive had every path right and two things still looked old.** 50 of the 272 pictures of armour in OblivionUI are copies of the game's own drawings, most of them in the places of women. The search
+had asked for paths, for separate bulk data and for a second set in the game, all in order. The answer came from laying the pictures of the archive beside those of the game.
+**Lesson:** a replacement is checked by its content, new against original, for every file, not by its place. The distance showed the border by itself: 0.4 to 4.1 for copies, 18 and more for new ones. And ask
+which records use a file before it is made: of six drawings that seemed to be missing two are asked for by nobody.
+**Repro:** `.work/icons293/same_icons.py`, `asked_all.py`, KUMM bug 293.
+
 ### EXP-0834 · 2026-12-24 · ❌→✅ · #oblivion #lua #testing #model #claims
 class: model-knows-only-its-own-paths
 mechanized: `test_wheel.lua` of the pack has the walk «loads in the same world», red on the released script and on the first repair
