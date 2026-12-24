@@ -2,6 +2,7 @@
 
 Title -> Continue -> confirm -> 32 s in the world. Prints the version stamps and errors of this boot. [TESTED: 2026-12-22 · testcases/reports/2026-12-22_komp042_game.md]
 """
+import json
 import os
 from pathlib import Path
 import re
@@ -12,6 +13,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from komp_live import Live, scene  # noqa: E402
 
+RECEIPT = Path("D:/Games/Oblivion/Oblivion_Remastered/.komp/installation.json")
 TEXT = {"ru": ("Продолжить", "Продолжить с последнего сохранения"), "en": ("Continue", "Continue from your last saved game")}
 
 
@@ -39,6 +41,16 @@ def wait(text, tries=60):
     raise RuntimeError("no widget: " + text)
 
 
+def in_world(folder):
+    """KrinikStatus, whose line tells the load, is a mod of Full. In Fixed Vanilla a hero with health in a world that is not the main menu is the sign.
+    Run f1b of 24 December 2026 had waited 90 s for that line while the hero stood in his cell."""
+    try:
+        Live(folder).ready()
+        return "MainMenu" not in Live(folder).lua("return controller():K2_GetPawn():GetFullName()")
+    except (AssertionError, SystemExit, RuntimeError):
+        return False
+
+
 def boot(log):
     text = log.read_text("utf-8", "replace")
     for line in text.splitlines():
@@ -56,20 +68,23 @@ def main(folder, lang="ru", at="title"):
         call("titleclick")
         time.sleep(6)
     wait(TEXT[lang][0])
-    Live(folder).still("menu")
+    Live(folder).still("menu", 3840)
     call("continue")
     time.sleep(3)
     wait(TEXT[lang][1])
     log = scene.channel.log
     pos = log.stat().st_size
     call("confirmload")
-    for _ in range(180):
+    fixed = json.loads(RECEIPT.read_text("utf-8-sig"))["profile"] == "fixed"
+    for turn in range(180):
         time.sleep(.5)
         alive(pid)
         with log.open("rb") as f:
             f.seek(pos)
             if b"KrinikStatus] after load:" in f.read():
                 break
+        if fixed and turn >= 40 and turn % 6 == 0 and in_world(folder):
+            break
     else:
         raise RuntimeError("no load event")
     say("loaded")

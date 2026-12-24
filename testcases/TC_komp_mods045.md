@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 23:42 +03:00 Minsk · seat mods045, session 48192f64
 > **Parent:** [plan 178](../../OblivionRemastered/plans/178_komp045.md) · cards `ideas/oblivion/nexus-<number>.md` · [bug 281](../bugs/281_komp_lua_second_thread.md)
-> **Status:** run r1 of 24 December 2026 on c3, stopped after two thirds, [report](reports/2026-12-24_komp045_r1.md). Statuses below are of that run
+> **Status:** r1 on c3, [report](reports/2026-12-24_komp045_r1.md), r2 and r3 on c4, [report](reports/2026-12-24_komp045_r2_r3.md), c5 and c6 with all four editions, [report](reports/2026-12-24_komp045_c5_c6.md). A status below names its build when it is not of r1
 > **Outbound:** runner `testcases/tools/komp-mods045/run.py`, the report goes to `testcases/reports/`
 
 **Goal:** Achieve. Every mod Nikolai took does its one thing in the candidate and disturbs none of the others, the map opens as before without a second thread.
