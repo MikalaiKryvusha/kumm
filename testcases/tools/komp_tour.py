@@ -1,4 +1,5 @@
-"""A tour through what the archives and the lights of Full show, for the open rows of ideas/oblivion/VERDICTS.md. [NOT-TESTED in the game]
+"""A tour through what the archives and the lights of Full show, for the open rows of ideas/oblivion/VERDICTS.md. [TESTED in part: 2026-12-24 · screen, numbers, markers,
+wear and three places · testcases/reports/2026-12-24_komp180_tour.md · towns by night, inns and quests NOT-TESTED]
 
   komp_tour.py guest <lock name> [screen|numbers|markers|wear|faces|places|quests]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
                                                         on the hidden desktop, about twenty minutes for all seven parts, nothing of the game is changed
@@ -229,6 +230,7 @@ class Tour(Run):
     def faces(self):
         for label, (rows, base) in FACES.items():
             ref = self.person(base)
+            time.sleep(8)           # seven seconds after his coming one still looks through him, run tour_1227
             self.portrait(label, ref, 62, (15, -60), False)
             self.gone(ref)
             self.say("SEE", label, "rows", rows)

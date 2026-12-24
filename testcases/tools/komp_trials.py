@@ -1,0 +1,303 @@
+"""Trials for the open rows of ideas/oblivion/VERDICTS.md that a still cannot answer: a script does its work, a number goes up, the camera turns. One start by the lake.
+Cases of testcases/TC_komp_trials180.md. [NOT-TESTED in the game]
+
+  komp_trials.py open <lock name> <run>          inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: the game opens on the
+                                                 hidden desktop and stays open, the hero cannot die, nobody fights or walks, noon, the time stands still
+  komp_trials.py step <lock name> <run> <trial>[,<trial>...]   one or more trials in that game, the names stand in TRIALS below
+  komp_trials.py close <lock name> <run>         the game ends, the saves are compared
+
+Nothing is saved. A trial gives the hero what it needs and reads the answer in the memory of the game or in the models of its menus, `komp_forms.py` and the remote.
+"""
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+KUMM = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
+import komp_session as session  # noqa: E402
+import komp_tour as tour  # noqa: E402
+import turn  # noqa: E402
+from komp_forms import Forms  # noqa: E402
+
+WORK, WHO = KUMM / ".work/trials", os.environ.get("KOMP_TRIALS_WHO", "kumm-trials")
+turn.WHO = WHO
+HERO, SELF, GOLD, STONE = 0x14, 0x7, 0xF, 0x191      # the reference of the hero, his record, a coin, a Welkynd stone
+STRENGTH, HEALTH, MARKSMAN = 0, 8, 28
+DISABLED = 0x800
+CHILLREND = [0x68BFC, 0x68BFD, 0x68BFE, 0x68BFF, 0x68C00]                    # for level 1, 5, 10, 15 and 20
+ROBE, SHIELDED = "000748AB", "00049663"                                      # the robe of a conjurer, a steel shield with a lasting shield
+GREAVES = {"iron": "0001C6D0", "leather": "00023198", "ebony": "00036354"}
+ROBED = {"umbacano": "0002AB4E", "lady_rogbut": "0000BE80", "lucien": "000224ED", "arriana": "000234AA"}
+SWORD, BOW = "00000C0C", "00025231"
+BAG = """
+ local out={} for _,e in ipairs(inventory():GetInventory()) do local r=e:get() out[#out+1]=("%s|%.3f|%.3f|%s"):format(r.Name:ToString(),r.WeaponDamage,r.Weight,tostring(r.bIsEquiped)) end
+ return table.concat(out,";")
+"""
+SPELLS = """
+ local out={} local v=FindFirstOf("VMagicMenuViewModel") if not valid(v) then return "no page" end
+ v.Inventory:ForEach(function(_,e) local r=e:get() out[#out+1]=r.Name:ToString().."|"..r.Property end) return table.concat(out,";")
+"""
+BODY = 'local h=controller():K2_GetPawn() return ("%.1f %.1f %s"):format(h:K2_GetActorRotation().Yaw,controller():GetControlRotation().Yaw,tostring(h.bInCombatStance))'
+LOOK = "controller():SetControlRotation({Pitch=-8,Yaw=tonumber(arg),Roll=0}) return arg"
+BASE = 'local v=controller():K2_GetPawn().ActorValuesPairingComponent return v:GetIntBaseActorValue(tonumber(arg)).." "..v:GetIntModifiedActorValue(tonumber(arg))'
+LIGHTS = """
+ local h=controller():K2_GetPawn():K2_GetActorLocation() local out={}
+ for _,kind in ipairs({"PointLightComponent","SpotLightComponent"}) do for _,l in ipairs(FindAllOf(kind) or {}) do
+  if valid(l) and l:IsVisible() then local p=l:K2_GetComponentLocation() local d=math.sqrt((p.X-h.X)^2+(p.Y-h.Y)^2+(p.Z-h.Z)^2)
+   if d<400 then out[#out+1]=("%s radius=%.0f intensity=%.1f away=%.0f"):format(l:GetFullName():match("[^.]+%.[^.]+$"),l.AttenuationRadius,l.Intensity,d) end end
+ end end
+ return table.concat(out," ; ")
+"""
+REST = """
+ local v=FindFirstOf("VSleepWaitMenuViewModel") if not valid(v) then return "no model" end
+ if arg=="functions" then local out={} for _,o in ipairs({v,FindFirstOf("WBP_ModernMenu_SleepWait_C")}) do if valid(o) then local c=o:GetClass()
+  while valid(c) and not c:GetFullName():find("ViewModelBase") and not c:GetFullName():find("CommonActivatableWidget") do
+   c:ForEachFunction(function(f) out[#out+1]=f:GetFName():ToString() end) c=c:GetSuperStruct() end end end return table.concat(out," ") end
+ return ("visible=%s sleep=%s busy=%s hours=%s"):format(tostring(v.bVisible),tostring(v.bIsSleep),tostring(v.bIsWaitingInProgress),tostring(v.TimeToWait))
+"""
+
+
+class Trials(tour.Tour):
+    def __init__(self, folder):
+        super().__init__(folder)
+        self.forms = Forms(self.g.pid)
+        self.ahead = float(self.g.ask("return tostring(controller():GetControlRotation().Yaw)"))
+
+    # what the hero has, what stands in the world
+    def count(self, thing):
+        return sum(n for f, n in self.forms.holds(self.forms.form(HERO)) if f == thing)
+
+    def placed(self, base, away=150):
+        """A thing of the world before the hero. Its number."""
+        before = {n for n, _ in self.forms.created()}
+        self.g.console(f"player.placeatme {base:08X} 1 {away} 0")
+        time.sleep(1.5)
+        fresh = [n for n, _ in self.forms.created() if n not in before]
+        assert len(fresh) == 1, [hex(n) for n in fresh]
+        return fresh[0]
+
+    def number(self, plugin, low):
+        return int(self.form((plugin, low)), 16)
+
+    def off(self, ref):
+        return bool(self.forms.u32(self.forms.form(ref) + 0xC) & DISABLED)
+
+    def bag(self):
+        """{name: (damage, weight, worn)} by the page of the inventory, which the game counts anew when it opens."""
+        self.open("Inventory")
+        rows = [r.split("|") for r in self.g.ask(BAG).split(";") if r.count("|") == 3]
+        self.close()
+        return {n: (float(d), float(w), e == "true") for n, d, w, e in rows}
+
+    # the trials
+    def stones(self):
+        """1895: a Welkynd stone of the mod is taken, is gone, and stands there again on the next day, not before."""
+        base = self.number("RespawningVarlaAndWelkyndStones.esp", 0xEDA)
+        self.g.console("set gamedayspassed to 900")
+        ref, had = self.placed(base), self.count(STONE)
+        self.check("stone: it stands there", not self.off(ref), hex(ref))
+        self.g.console(f'"{ref:08x}".activate player')
+        time.sleep(2)
+        self.check("stone: the hero has one more and it is gone", self.count(STONE) == had + 1 and self.off(ref), had, "to", self.count(STONE), "off:", self.off(ref))
+        time.sleep(6)
+        self.check("stone: on the same day it stays away", self.off(ref))
+        self.g.console("set gamedayspassed to 901")
+        time.sleep(6)
+        self.check("stone: on the next day it is back", not self.off(ref), "rows 1895")
+
+    def bounty(self):
+        """5519: three fingers on the tray are 300 coins."""
+        tray, finger = (self.number("Basic Bounty System.esp", n) for n in (0xED7, 0xED8))
+        self.g.console(f"player.additem {finger:08X} 3")
+        time.sleep(1)
+        gold, fingers, ref = self.count(GOLD), self.count(finger), self.placed(tray)
+        self.g.console(f'"{ref:08x}".activate player')
+        time.sleep(2)
+        self.check("bounty: 100 coins for a finger", fingers == 3 and self.count(GOLD) == gold + 300 and self.count(finger) == 0,
+                   f"fingers {fingers} to {self.count(finger)}, coins {gold} to {self.count(GOLD)}, rows 5519")
+
+    def upgrade(self):
+        """567: Chillrend of level 1 grows when the hero reaches the next step. The script looks every nine seconds."""
+        level = struct.unpack("<h", self.forms.read(self.forms.form(SELF) + 0x5A, 2))[0]
+        self.g.console(f"player.additem {CHILLREND[0]:08X} 1")
+        time.sleep(11)
+        self.check("upgrade: the same level changes nothing", self.count(CHILLREND[0]) == 1, "the hero's level", level)
+        self.g.console(f"player.setlevel {max(level + 1, 12)}")
+        time.sleep(22)
+        now = struct.unpack("<h", self.forms.read(self.forms.form(SELF) + 0x5A, 2))[0]
+        want = CHILLREND[min(now // 5, 4)]
+        self.check("upgrade: the sword goes with the hero", self.count(CHILLREND[0]) == 0 and self.count(want) == 1, "level", now, [(hex(c), self.count(c)) for c in CHILLREND], "rows 567")
+
+    def attributes(self):
+        """2323: strength 120 stays 120, its base goes to 95, so that the page of the next level can still raise it."""
+        self.g.console("player.setav strength 120")
+        self.say("SEE", "attributes, at once: base and whole", self.g.ask(BASE, str(STRENGTH)))
+        time.sleep(7)
+        base, whole = map(int, self.g.ask(BASE, str(STRENGTH)).split())
+        self.check("attributes: strength above 100 stays and its base is free", base == 95 and whole == 120, f"base {base}, whole {whole}, rows 2323")
+
+    def damage(self):
+        """1846 and 2068: the damage the game itself shows for a bow and a sword, at 50, 100 and 200 of the skill and of strength, and the price of a spell."""
+        for thing in (SWORD, BOW):
+            self.con(f"player.additem {thing} 1")
+        out = {}
+        for skill, strength in ((50, 50), (100, 100), (200, 100), (100, 200)):
+            self.g.skill("marksman", skill)
+            self.g.console(f"player.setav blade {skill}")
+            self.g.console(f"player.setav strength {strength}")
+            time.sleep(7)
+            bag = self.bag()
+            out[skill, strength] = {n: d for n, (d, _, _) in bag.items() if d > 0}
+            self.say("SEE", f"damage at skill {skill}, strength {strength}, really", self.g.ask(BASE, str(MARKSMAN)), "and", self.g.ask(BASE, str(STRENGTH)), out[skill, strength])
+        names = set.intersection(*(set(v) for v in out.values()))
+        self.check("damage: a skill of 200 beats 100", names and all(out[200, 100][n] > out[100, 100][n] * 1.05 for n in names), "rows 1846")
+        self.check("damage: strength of 200 beats 100", any(out[100, 200][n] > out[100, 100][n] * 1.05 for n in names), "rows 2068")
+
+    def spell_price(self):
+        """1846: the magicka of a spell at destruction 50, 100 and 200."""
+        seen = {}
+        for value in (50, 100, 200):
+            self.g.console(f"player.setav destruction {value}")
+            time.sleep(1)
+            self.open("Magic")
+            seen[value] = dict(r.rsplit("|", 1) for r in self.g.ask(SPELLS).split(";") if "|" in r)
+            self.close()
+        falls = [n for n in seen[50] if n in seen[100] and n in seen[200] and float(seen[50][n]) > float(seen[100][n]) > float(seen[200][n]) > 0]
+        self.check("spells: they go on getting cheaper above 100", falls, {n: [seen[v][n] for v in seen] for n in falls[:4]} or {k: list(v.items())[:5] for k, v in seen.items()}, "rows 1846")
+
+    def turning(self):
+        """2998: with the weapon put away the camera goes around the hero and he stays, with the weapon drawn he turns with it."""
+        self.view(1)
+        for drawn in (False, True):
+            for _ in range(4):
+                if self.g.ask(BODY).endswith(str(drawn).lower()):
+                    break
+                self.g.press("Combat/IA_Game_Combat_ReadyItem", 2)
+                time.sleep(2.5)
+            body, eye, stance = self.g.ask(BODY).split()
+            self.g.ask(LOOK, str(float(eye) + 130))
+            time.sleep(2)
+            after = self.g.ask(BODY).split()
+            turned = abs((float(after[0]) - float(body) + 180) % 360 - 180)
+            self.g.still(f"turn_{'drawn' if drawn else 'away'}", 1920)
+            self.check(f"camera: weapon {'drawn, he turns with it' if drawn else 'put away, he stays'}", stance == str(drawn).lower() and (turned > 60 if drawn else turned < 10), f"he turned by {turned:.0f} of 130 degrees, stance {stance}, rows 2998")
+        self.view(0)
+
+    def robed(self):
+        """Bug 292: people who wear trousers under a robe since Robe Unlocker, and an Imperial with three greaves."""
+        for label, base in ROBED.items():
+            ref = self.person(base)
+            time.sleep(6)
+            self.portrait(label, ref, 170, (20, -60, 140), True)
+            self.gone(ref)
+            self.say("SEE", label, "bug 292")
+        for label, greaves in GREAVES.items():
+            ref = self.person(tour.IMPERIAL)
+            self.con(f'"{ref}".removeallitems', *(f'"{ref}".{what} {form}{" 1" if what == "additem" else ""}' for form in (ROBE, greaves) for what in ("additem", "equipitem")))
+            time.sleep(6)
+            self.portrait(f"robe_{label}", ref, 170, (20, -60), True)
+            self.gone(ref)
+            self.say("SEE", f"robe over {label} greaves", "rows 836, bug 292")
+
+    def fronts(self):
+        """The faces from before, which had not faded in yet in run tour_1227."""
+        for label, (rows, base) in tour.FACES.items():
+            ref = self.person(base)
+            time.sleep(8)
+            self.portrait(f"front_{label}", ref, 55, (8,), False)
+            self.gone(ref)
+            self.say("SEE", label, "from the front, rows", rows)
+
+    def horse(self):
+        """698: Shadowmere, the saddle black and the bridle brown."""
+        ref = self.person("00032BF4")
+        time.sleep(6)
+        self.portrait("shadowmere", ref, 420, (75, 150), True)
+        self.gone(ref)
+        self.say("SEE", "shadowmere rows 698")
+
+    def shield(self):
+        """5851: a lasting shield draws no blue line around him who has it."""
+        ref = self.person(tour.IMPERIAL)
+        self.con(f'"{ref}".additem {SHIELDED} 1', f'"{ref}".equipitem {SHIELDED}')
+        time.sleep(8)
+        self.portrait("shielded", ref, 210, (20, 200), True)
+        self.gone(ref)
+        self.say("SEE", "a person with a lasting shield, no blue line, rows 5851")
+
+    def torch(self):
+        """2821: midnight, a torch in the hand."""
+        self.con("set gamehour to 0", "player.additem 0002CF9F 1", "player.equipitem 0002CF9F")
+        self.view(1)
+        time.sleep(4)
+        self.say("SEE", "torch, the lights around the hero:", self.g.ask(LIGHTS), "rows 2821")
+        self.g.still("torch_0", 3840)
+        self.con("player.unequipitem 0002CF9F", "set gamehour to 12")
+        self.view(0)
+
+    def rest(self):
+        """1659, first the page and what it can do."""
+        self.g.ask(self.open_action, "Rest")
+        time.sleep(2.5)
+        self.say("SEE", "the page of waiting:", self.g.ask(REST))
+        self.say("SEE", "its functions:", self.g.ask(REST, "functions"))
+        self.g.still("rest_0", 1920)
+
+
+TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest")
+
+
+def begin(name):
+    """On the hidden desktop. The game stays open."""
+    folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
+    session.start(folder, WHO, turn.SAVES["full", language], language)
+    run = Trials(folder)
+    run.g.ready()
+    run.god(True)
+    run.calm(True)
+    run.con("set timescale to 0", "set gamehour to 12")
+    session.say("RESULT", name, "the game is open")
+
+
+def inside(name, trials):
+    run = Trials(WORK / "runs" / name)
+    for trial in trials.split(","):
+        assert trial in TRIALS, f"{trial} is none of {TRIALS}"
+        run.case(trial, getattr(run, trial))
+    session.say("RESULT", name, "FAILED: " + "; ".join(run.bad) if run.bad else "nothing failed")
+
+
+def hidden(who, name, label, *words, join=False):
+    os.environ["KOMP_TRIALS_WHO"] = turn.WHO = who
+    turn.mine()
+    (WORK / "runs").mkdir(parents=True, exist_ok=True)
+    output = WORK / f"{name}_{label}.out"
+    code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), *(("--join", who) if join else ()), str(output), sys.executable, "-B", "-X", "utf8", __file__, *words]).returncode
+    print("\n".join(x[:600] for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Traceback|Error:|GONE", x)), "\nexit", code, flush=True)
+
+
+if __name__ == "__main__":
+    step, *rest = sys.argv[1:] or [""]
+    if step == "open":
+        assert not session.running(), "a game is open"
+        assert json.loads(turn.RECEIPT.read_text("utf-8-sig"))["profile"] == "full", "a Full edition has to be installed"
+        hidden(rest[0], rest[1], "open", "begin", rest[1])
+    elif step == "step":
+        hidden(rest[0], rest[1], rest[2].split(",")[0], "inside", rest[1], rest[2], join=True)
+    elif step == "close":
+        hidden(rest[0], rest[1], "close", "end", rest[1], join=True)
+        tour.sheets(WORK / "runs" / rest[1])
+    elif step == "begin":
+        begin(rest[0])
+    elif step == "inside":
+        inside(*rest)
+    elif step == "end":
+        session.stop(WORK / "runs" / rest[0])
+    else:
+        raise SystemExit(__doc__)

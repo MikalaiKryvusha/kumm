@@ -1,0 +1,30 @@
+# Test cases · trials for the mods a still cannot judge
+
+> **Created:** 2026-12-24 12:40 +03:00 Minsk · seat lua046c
+> **Parent:** [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3 · [table of verdicts](../ideas/oblivion/VERDICTS.md)
+> **Status:** the stand is written, no case has run
+> **Outbound:** stand [komp_trials.py](tools/komp_trials.py) · places, armour and quests are cases of [komp_tour.py](tools/komp_tour.py) · numbers of the records [komp_records_live.py](tools/komp_records_live.py)
+
+**Goal.** Achieve: every script, rule and number of the open rows is seen doing what the guide promises, or is named as a fault.
+**Test basis.** The sentence of each mod in `docs/guide/mods.json`, and the text of its script.
+
+**The stand.** Full RU, a hero by the lake Rumare, nobody fights and nobody walks, the hero cannot die, noon, the time stands still, no enemy near. All in one start of the game, nothing is saved.
+
+| Case | Row | Steps | Expected | Control | Status |
+|---|---|---|---|---|---|
+| T1 stones | 1895 | a Welkynd stone of the mod is taken, the day is moved on by one | one stone more, the place is empty, a day later it stands there | on the same day it stays away | [NOT-TESTED] |
+| T2 bounty | 5519 | three fingers in the bag, the tray is used | 300 coins more, no finger left | — | [NOT-TESTED] |
+| T3 upgrade | 567 | Chillrend of level 1 in the bag, the hero's level rises to 12 or higher | the sword of his step in its place | on the same level it does not change | [NOT-TESTED] |
+| T4 attributes | 2323 | strength 120, seven seconds | the whole is 120, the base 95, so the next level can raise it | the numbers at once after the command | [NOT-TESTED] |
+| T5 damage | 1846, 2068 | a bow and a sword at skill and strength 50, 100 and 200, read from the page of the inventory | more damage above 100, by the skill and by strength | 100 and 100 | [NOT-TESTED] |
+| T6 price of a spell | 1846 | destruction 50, 100 and 200, the page of magic | the price falls from step to step | 50 | [NOT-TESTED] |
+| T7 turning | 2998 | view from behind, the camera turns by 130 degrees | weapon away: the hero stays. Weapon drawn: he turns with it | the drawn weapon | [NOT-TESTED] |
+| T8 robes | 836, [bug 292](../bugs/292_komp_robe_shows_trousers.md) | four people of the game and an Imperial with three greaves | the cloth of the robe is whole | the plain robe of the tour | [NOT-TESTED] |
+| T9 faces from the front | 445, 1284, 108, 673, 3904 | five people, one still each | young skin, clear eyes, nothing white | the profiles of run tour_1227 | [NOT-TESTED] |
+| T10 Shadowmere | 698 | the horse of the Dark Brotherhood from two sides | black saddle, brown bridle | — | [NOT-TESTED] |
+| T11 a lasting shield | 5851 | an Imperial with an enchanted shield | no blue line around him | — | [NOT-TESTED] |
+| T12 torch | 2821 | midnight, a torch in the hand, the light is read | the radius of the mod, twice that of the game | the number in the game's own file | [NOT-TESTED] |
+| T13 waiting | 1659 | the page of waiting, first its functions | an hour takes a quarter of a second instead of one | — | [NOT-TESTED] |
+
+**Left out on purpose:** the ear, the hand on a real key, three days of waiting for ore and nirnroots, a real level-up by sleep.
+**Neighbours:** the four modules of ours that touch the same numbers, KrinikOblivionCombat with the damage, KrinikOblivionStealth, the uncapped skills, are installed in every case.
