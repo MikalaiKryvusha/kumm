@@ -1,5 +1,6 @@
 """The middle mouse button locks the camera on an enemy, Enemy Threat 5805 1.1.4, no text of the pack said so before 0.4.6.
-[NOT-TESTED in this form, run l0934 had taken a spare wolf for the placed one]
+[TESTED in part: 2026-12-24 09:42, C0, C1 and C5 · C2 to C4 NOT-TESTED: in run l0934 a spare wolf was taken for the placed one, in run l0940 the wolf had walked into
+the lake, 19 m away behind stones, and fought nobody]
 
   komp_camera_lock.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start on the hidden
                                           desktop, a wolf comes at the hero, the button is pressed twice. Nothing of the game is changed. About four minutes
@@ -63,7 +64,7 @@ def post(pid, *messages):
 
 def inside(name):
     """On the hidden desktop."""
-    from cases import NEW, Combat
+    from cases import HOLD, NEW, Combat
     folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
     bad = []
 
@@ -92,13 +93,16 @@ def inside(name):
 
         game.console("tgm")                               # setav health leaves a hero of this save with 52 points, run r3
         there = set(game.ask(NEW).split())
-        game.console(f"player.placeatme {WOLF} 1 900 0")
-        time.sleep(5)
+        game.console(f"player.placeatme {WOLF} 1 400 0")
+        time.sleep(3)
         wolves = set(game.ask(NEW).split()) - there
         assert len(wolves) == 1, f"placed one wolf, new are {wolves}"
         wolf = wolves.pop()
-        said = game.ask(OFF, wolf)
-        check("the wolf stands apart from the hero", said != "nobody" and float(said.split("far=")[1]) > .5, wolf, said)
+        game.console(f'"{wolf}".startcombat player')
+        time.sleep(1)
+        game.ask(HOLD, wolf)
+        said, enemies = game.ask(OFF, wolf), game.ask("return tostring(#controller().HostileAIs)")
+        check("the wolf stands near the hero and fights him", said != "nobody" and .5 < float(said.split("far=")[1]) < 12 and enemies != "0", wolf, said, "enemies", enemies)
         middle, seen = away()
         check("C1 without a lock the look stays where it was turned", middle > 30, seen)
         game.ask(OFF, f"{wolf} 4")                                 # the enemy nearest the crosshair is taken
