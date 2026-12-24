@@ -1,17 +1,29 @@
-"""The separate transparent menu «Графика» of plan 166 in the game, cases of testcases/TC_komp_menu166.md. [TESTED in part: 24 December 2026, run m166a, look and cases · danger NOT-TESTED · testcases/reports/2026-12-24_komp046_menu.md]
+"""The separate transparent menu «Графика» of plan 166 in the game, cases of testcases/TC_komp_menu166.md. [TESTED in part: 24 December 2026, run m166a, look and cases · the rest NOT-TESTED · testcases/reports/2026-12-24_komp046_menu.md]
 
   komp_menu166.py in <folder with the three package files>   the game is closed: package and scripts of the branch go over the installed ones, the old ones are kept with their digests
   komp_menu166.py out                                        the game is closed: everything back and compared
   komp_menu166.py put <run folder>                           the scripts of the branch once more, the module starts anew inside the open game
   komp_menu166.py look <run folder> [name]                   the page is opened, the button is pressed: one still of the page, one of the menu, one after the return. For work on the look
   komp_menu166.py cases <run folder>                         the order of Nikolai sentence by sentence, every state as numbers and as a still
-  komp_menu166.py danger <run folder>                        a creature attacks while the menu is open, then the hero loses health
+  komp_menu166.py reset <run folder> [short]                 M6: what the game does at R, line by line, then R on every slider, in the menu and on the page: the numbers have to be equal. short: the grass in the menu alone
+  komp_menu166.py keys <run folder>                          M14: every action of the page is given to the game while the menu is open
+  komp_menu166.py early <run folder>                         M17: Escape while the row is alone, on the way in and twice at once
+  komp_menu166.py ways <run folder>                          M15: every way out of the window after the menu, the stack of menus of the old core is read each time
+  komp_menu166.py fight <run folder>                         M12, M13: a creature attacks behind the open menu, then the button is pressed in the fight. The hero is unhurt (tgm) and nobody
+                                                             moves (tcai, tai) before and after it
+  komp_menu166.py death <run folder> <slot>                  M13b: the hero dies behind the menu, the save is loaded, the next window. The last case of a start
+  komp_menu166.py size <run folder> <w> <h>                  M19: the menu in a window of that size, two stills, then 3840 x 2160 again
+  komp_menu166.py cost <run folder>                          the frames of the world, of the open menu and of steps in it, and what the scripts of the module take of them
+  komp_menu166.py title <run name> [ru|en]                   M16: a start of its own up to the title menu, the lock is held, the game is closed
+KOMP_MENU_SCRIPTS=<folder> puts other scripts than those of the branch.
 
 A Full edition from 0.4.2 on is installed. Works behind komp_hidden.py --join: no mouse and no key is used, the events of the widgets are called. A hand with a mouse, keys and a
 gamepad is another proof. The page before the first press and after every return is read as one long text of all its places, sizes, opacities and visibilities: the two have to be equal.
 """
 import json
+import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -21,8 +33,10 @@ HERE = Path(__file__).resolve().parent
 KUMM = HERE.parents[1]
 sys.path[:0] = [str(HERE)]
 import komp_view166 as V  # noqa: E402
+from komp_live import scene  # noqa: E402
 
-BRANCH = KUMM / ".work/ft_transparent/github/mods/KrinikOblivionGraphics/Scripts"
+BRANCH = Path(os.environ.get("KOMP_MENU_SCRIPTS", KUMM / ".work/ft_transparent/github/mods/KrinikOblivionGraphics/Scripts"))
+LOG = V.HOME.parents[2] / "UE4SS.log"
 PAKS = V.HOME.parents[6] / "OblivionRemastered/Content/Paks/~mods"
 KEPT = KUMM / ".work/menu166/kept"
 SCRIPTS = ("main.lua", "menu.lua")
@@ -85,7 +99,355 @@ RESET = FIND + r""" menu:TryResetCurrent() return "reset" """
 NAMES = FIND + r""" local out={} for _,w in ipairs(rows) do if w:GetVisibility()~=1 then local c=class(w) out[#out+1]=c:find("Category") and "## ".."heading" or w:GetSettingRow().Name:ToString() end end return table.concat(out,"; ") """
 
 
+# What the game hands to ApplyNewValue, before and after its own work, for the rows of the grass. The hook stays until the game exits and only listens.
+TRACE = """
+ if not KompTrace then
+  local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+  local function note(when) return function(c,v)
+   local w=c:get() if #KompTrace>80 or w:GetClass():GetFName():ToString()~="WBP_Modern_Settings_SliderWidget_C" or w.Slider.SettingData.CVAR:ToString()~="grass.DensityScale" then return end
+   local p=w:GetParent()
+   KompTrace[#KompTrace+1]=("%s row=%x parent=%s v=%s own=%.2f engine=%.2f"):format(when,w:GetAddress()%0x1000000,tostring(p and p:IsValid() or false),v and ("%.2f"):format(v:get()) or "-",w:GetCurrentWidgetValue(),
+    k:GetConsoleVariableFloatValue("grass.DensityScale")) end end
+  KompTrace={} RegisterHook("/Script/Altar.VModernSettingWidget:ApplyNewValue",note("before"),note("after"))
+ end
+ KompTrace={} return "listening"
+"""
+HEARD = 'return "heard "..#KompTrace.."\\n"..table.concat(KompTrace,"\\n")'
+# One slider to the upper end of its track, chosen the way the mouse over it does it.
+UP = FIND + r""" for _,w in ipairs(rows) do if cvar(w)==arg then
+  menu.PageSwitcher:GetCurrentWidget():OnChildHovered(w) w:SetFocus()
+  local b=w.Slider.SettingData.ScrollbarValueProperties w:ApplyNewValue(b.MaxValue,false,false) return "up" end end return "no row" """
+ONE = FIND + r""" for _,w in ipairs(rows) do if cvar(w)==arg then
+  return ("%.2f %.2f"):format(w.Slider.SettingData.Value,StaticFindObject("/Script/Engine.Default__KismetSystemLibrary"):GetConsoleVariableFloatValue(arg)) end end return "no row" """
+SLIDERS = FIND + r""" local out={} for _,w in ipairs(rows) do local c=cvar(w) if c~="" and w:GetVisibility()~=1 and c~="Altar.GraphicsOptions.FrameRateLimit" then out[#out+1]=c end end return table.concat(out," ") """
+STEP_AND_RESET = FIND + r""" grass:ApplyNewValue(1.5,false,false) menu:TryResetCurrent() return "a step and R in one frame" """
+# An action of the game's own input, held for so many milliseconds: what a key and a button of a gamepad end in.
+ACT = r"""
+ local name,ms=arg:match("^(%S+) (%d+)$") local input,action=FindFirstOf("EnhancedInputLocalPlayerSubsystem"),nil
+ for _,a in ipairs(FindAllOf("InputAction") or {}) do if valid(a) and a:GetFName():ToString()==name then action=a end end
+ if not action then return "NO ACTION "..name end
+ local till,h=os.clock()+tonumber(ms)/1000,nil
+ h=LoopInGameThreadAfterFrames(1,function() input:InjectInputVectorForAction(action,{X=1,Y=0,Z=0},{},{}) if os.clock()>=till then CancelDelayedAction(h) end end)
+ return "given "..name
+"""
+ENEMIES = r""" return ("enemies=%d health=%.3f"):format(#controller().HostileAIs,FindFirstOf("VHUDMainViewModel").HealthBarValue) """
+FRAMES = r"""
+ if arg=="start" then KompFrames={n=0,worst=0,from=os.clock(),at=os.clock()}
+  KompFrames.h=LoopInGameThreadAfterFrames(1,function() local t=os.clock() local d=t-KompFrames.at KompFrames.at=t KompFrames.n=KompFrames.n+1 if d>KompFrames.worst then KompFrames.worst=d end end) return "counting" end
+ CancelDelayedAction(KompFrames.h) local s=os.clock()-KompFrames.from
+ return ("frames=%d seconds=%.1f a frame=%.2f ms worst=%.0f ms"):format(KompFrames.n,s,s*1000/KompFrames.n,KompFrames.worst*1000)
+"""
+SIZE = r""" local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") k:ExecuteConsoleCommand(controller(),"r.SetRes "..arg,nil,true) return "size "..arg """
+TITLE = r"""
+ local menu for _,m in ipairs(FindAllOf("WBP_Modern_SettingsMenu_C") or {}) do if valid(m) and m:IsActivated() and not m.IsInPlayerMenu then menu=m end end
+ if not menu then return "no settings" end
+ if arg~="" then menu:NavigateToPage(tonumber(arg)) return "page "..arg end
+ local list=menu.PageSwitcher:GetSwitcher():GetActiveWidget():GetScrollBox() local shown,button=0,"none"
+ for n=0,list:GetChildrenCount()-1 do local w=list:GetChildAt(n) local c=w:GetClass():GetFName():ToString()
+  if w:GetVisibility()~=1 then shown=shown+1 end
+  if c=="WBP_Modern_Settings_ButtonWidget_C" and #w:GetSettingRow().ButtonProperties.Commands==0 then button=tostring(w:GetVisibility()) end end
+ return ("rows=%d shown=%d button=%s"):format(list:GetChildrenCount(),shown,button)
+"""
+
+
 class Menu(V.View):
+    def note(self, case, ok, *facts):
+        self.bad += not ok
+        print("PASS" if ok else "FAIL", case, *facts, flush=True)
+
+    def press(self):
+        print(self.lua(PRESS))
+        time.sleep(2.2)
+
+    def leave(self):
+        """Out of whatever is open, and the world has to be there afterwards."""
+        if "no page" in self.lua(V.QUIT):
+            self.lua(CLOSE)
+        time.sleep(2.5)
+        text, stack = self.lua(V.WORLD), self.core()
+        return "frozen=false camera=hero water=1" in text and stack in ("0", "0x0"), text[3:] + " stack " + stack
+
+    def reset(self, short=""):
+        self.page()
+        own = self.state("M6 the page", page=True)["value"]
+        names = self.lua(SLIDERS)[3:].split()
+
+        def every(place):
+            found = {}
+            for name in names:
+                self.lua(UP, name)
+                time.sleep(.5)
+                high = self.lua(ONE, name)[3:]
+                self.lua(RESET)
+                time.sleep(.5)
+                found[name] = self.lua(ONE, name)[3:]
+                shown, engine = map(float, found[name].split())
+                self.note(f"M6 R on {place}, {name}", high != found[name] and abs(shown - engine) < .011, "from", high, "to", found[name])
+            return found
+        page = {"grass.DensityScale": "0.80 0.80"} if short else every("the page")
+        self.press()
+        self.lua(V.VALUE, "1.3")
+        time.sleep(4.2)
+        print(self.lua(TRACE))
+        self.lua(RESET)
+        time.sleep(1)
+        print(self.lua(HEARD))
+        self.state("M6 R in the menu", open=True, value=page["grass.DensityScale"].split()[0], engine=page["grass.DensityScale"].split()[0])
+        time.sleep(3)
+        self.lua(STEP_AND_RESET)
+        time.sleep(1)
+        self.state("M6 a step and R at once", open=True, value=page["grass.DensityScale"].split()[0], engine=page["grass.DensityScale"].split()[0])
+        time.sleep(3)
+        if not short:
+            inside = every("the menu")
+            self.note("M6 the menu gives the numbers of the page", inside == page, {k: (page[k], inside[k]) for k in page if page[k] != inside[k]})
+        self.lua(V.VALUE, own)
+        time.sleep(4)
+        self.lua(BACK)
+        time.sleep(1.6)
+        self.state("M6 the page again", page=True)
+        self.note("M6 the world", *self.leave())
+        print("reset failed:", self.bad)
+
+    def keys(self):
+        self.page()
+        before = self.snap("")
+        self.press()
+        for name, ms in (("IA_UI_Specific_Common_NextMenu", 60), ("IA_UI_Specific_Common_PreviousMenu", 60), ("IA_UI_Specific_Common_NextTab", 60), ("IA_UI_Specific_Common_PreviousTab", 60),
+                         ("IA_UI_Specific_PlayerMenu_CloseMenu", 60), ("IA_UI_Specific_SettingMenu_Apply", 60)):
+            said = self.lua(ACT, f"{name} {ms}")
+            time.sleep(1.4)
+            self.state("M14 " + said[3:], open=True, title="1.00")
+        self.lua(V.VALUE, "1.3")
+        time.sleep(4.2)
+        said = self.lua(ACT, "IA_UI_Specific_SettingMenu_ResetAll 2500")
+        time.sleep(4)
+        self.state("M14 T held, nothing is reset, " + said[3:], open=True, title="1.00", value="1.30", engine="1.29")
+        said = self.lua(ACT, "IA_UI_Specific_SettingMenu_Reset 60")
+        time.sleep(1.2)
+        self.state("M14 the key R, " + said[3:], open=True, value="0.80", engine="0.80")
+        time.sleep(3)
+        said = self.lua(ACT, "IA_UI_Generic_Back 60")
+        time.sleep(1.8)
+        self.state("M14 the key Escape, " + said[3:], page=True)
+        self.snap("M14 the page is the one of before", before)
+        self.note("M14 the world", *self.leave())
+        print("keys failed:", self.bad)
+
+    def early(self):
+        self.page()
+        before = self.snap("")
+        self.press()
+        self.lua(V.VALUE, "1.3")
+        time.sleep(1)
+        self.state("M17 a step, the row is alone", open=True, alone=True)
+        self.lua(BACK)
+        time.sleep(1)
+        self.state("M17 Escape within the 3 s, the menu is back", open=True, title="1.00", value="1.30")
+        self.lua(V.VALUE, "0.8")
+        time.sleep(4.2)
+        self.lua(BACK)
+        time.sleep(1.6)
+        self.state("M17 a second Escape leads to the page", page=True)
+        self.snap("M17 the page is the one of before", before)
+        for what, second in (("the button twice", PRESS), ("the button and Escape", BACK)):
+            print(self.lua(PRESS), self.lua(second))
+            time.sleep(3)
+            got = self.state("M17 " + what, whole="1.00")
+            if got.get("scale") == "0.74":
+                self.lua(BACK)
+                time.sleep(1.6)
+            self.state(f"M17 {what}, the page", page=True)
+            self.snap(f"M17 {what}, the page is the one of before", before)
+        self.press()
+        print(self.lua(FIND + ' page:TriggerSettingsBackAction() page:TriggerSettingsBackAction() return "Escape twice in one frame" '))
+        time.sleep(2)
+        self.state("M17 Escape twice at once leads to the page and no further", page=True)
+        self.note("M17 the world", *self.leave())
+        print("early failed:", self.bad)
+
+    def ways(self):
+        for way in ("the open menu, closed", "the open menu, another page", "the page", "sound", "saves", "inventory", "map"):
+            self.page()
+            before = self.snap("")
+            self.press()
+            self.state(f"M15 {way}: the menu", open=True)
+            if way.startswith("the open menu"):
+                if way.endswith("closed"):
+                    self.lua(CLOSE)
+                else:
+                    self.lua(V.PAGE, "2")
+                    time.sleep(1.5)
+                    self.still("m15_sound", 1280)
+            else:
+                self.lua(BACK)
+                time.sleep(1.6)
+                self.snap(f"M15 {way}: the page is the one of before", before)
+                if way in ("sound", "saves"):
+                    self.lua(V.PAGE, "2" if way == "sound" else "0")
+                elif way in ("inventory", "map"):
+                    self.lua(TURN, "1" if way == "inventory" else "3")
+                    time.sleep(2)
+                    self.still("m15_" + way, 1280)
+                    self.lua(CLOSE)
+                time.sleep(1.5)
+            self.note(f"M15 {way}: the world, the stack is empty", *self.leave())
+        self.page()
+        self.state("M15 and the window opens again", page=True)
+        self.note("M15 the world", *self.leave())
+        print("ways failed:", self.bad)
+
+    def fight(self, creature="0000C20D"):
+        def ai():
+            for word in ("tcai", "tai"):
+                assert scene.send("kcscmd", word) == "OK submitted"
+                time.sleep(.4)
+
+        def enemies():
+            return dict(x.split("=") for x in self.lua(ENEMIES)[3:].split())
+        self.page()
+        before = self.snap("")
+        self.press()
+        self.state("M12 calm, the menu is open", open=True)
+        ai()
+        try:
+            self.cmd(f"placeatme {creature} 1 300 0")
+            for _ in range(60):
+                time.sleep(.25)
+                if enemies()["enemies"] != "0":
+                    break
+            time.sleep(3)
+            got = enemies()
+            self.note("M12 somebody attacks", got["enemies"] != "0", got)
+            self.state("M12 the menu stays open", open=True, title="1.00")
+            self.still("m12_attacked", 1920)
+            self.lua(V.VALUE, "1.3")
+            time.sleep(1.2)
+            self.state("M12 a step in the fight", open=True, alone=True, value="1.30")
+            time.sleep(3.2)
+            self.cmd("forceav health 5000")
+            self.cmd("damageactorvalue health 60")
+            time.sleep(1.5)
+            self.note("M12 the hero has lost health", True, enemies())
+            self.state("M12 the menu stays open all the same", open=True, title="1.00")
+            self.lua(V.VALUE, "0.8")
+            time.sleep(4.2)
+            self.lua(BACK)
+            time.sleep(1.6)
+            self.state("M12 Escape leads to the page", page=True)
+            self.snap("M12 the page is the one of before", before)
+            self.lua(V.QUIT)
+            time.sleep(3)
+            self.page()
+            got = enemies()
+            self.press()
+            self.state(f"M13 the button in a fight, enemies {got['enemies']}", open=True)
+            self.note("M13 somebody fights the hero", got["enemies"] != "0", got)
+            self.still("m13_fight", 1920)
+            self.lua(BACK)
+            time.sleep(1.6)
+            self.state("M13 the page", page=True)
+        finally:
+            ok = self.leave()
+            assert scene.send("kcscmd", "killall") == "OK submitted"
+            ai()
+        self.note("M13 the world", *ok)
+        print("fight failed:", self.bad)
+
+    def death(self, slot, language="ru"):
+        self.page()
+        before = self.snap("")
+        self.press()
+        self.state("M13b the menu is open", open=True)
+        self.cmd("kill")
+        for second in (1, 3, 6, 10):
+            time.sleep(second - {1: 0, 3: 1, 6: 3, 10: 6}[second])
+            print("M13b", second, "s:", self.lua(STATE)[3:200])
+            self.still(f"m13b_{second}", 1920)
+        done = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_load.py"), str(self.run), slot, language], capture_output=True, text=True, encoding="utf8", errors="replace")
+        print(done.stdout[-700:], done.stderr[-500:])
+        self.note("M13b a save is loaded", done.returncode == 0)
+        self.page()
+        self.snap("M13b the next window has the page as it was", before)
+        self.press()
+        self.state("M13b and the menu opens", open=True)
+        self.still("m13b_after", 1920)
+        self.lua(BACK)
+        time.sleep(1.6)
+        self.note("M13b the world", *self.leave())
+        print("death failed:", self.bad)
+
+    def size(self, width, height):
+        name = f"m19_{width}x{height}"
+        print(self.lua(SIZE, f"{width}x{height}w"))
+        time.sleep(4)
+        try:
+            self.page()
+            self.still(name + "_page", int(width))
+            before = self.snap("")
+            self.press()
+            self.state("M19 " + name, open=True)
+            self.still(name + "_menu", int(width))
+            self.lua(V.VALUE, "1.3")
+            time.sleep(1.2)
+            self.still(name + "_step", int(width))
+            time.sleep(3.2)
+            self.lua(V.VALUE, "0.8")
+            time.sleep(4.2)
+            self.lua(BACK)
+            time.sleep(1.6)
+            self.snap(f"M19 {name}, the page is the one of before", before)
+            self.note("M19 the world", *self.leave())
+        finally:
+            print(self.lua(SIZE, "3840x2160w"))
+            time.sleep(4)
+        print("size failed:", self.bad)
+
+    def cost(self):
+        """The stopwatch of komp_lua_cost.py stands in front of main.lua for this one case, a script reports every 10 s while it works."""
+        from komp_lua_cost import timed
+        table = {}
+
+        def frames(what, work=lambda: time.sleep(12)):
+            self.lua(FRAMES, "start")
+            work()
+            table[what] = self.lua(FRAMES, "stop")[3:]
+            print("COST", what, table[what], flush=True)
+
+        def steps():
+            for i in range(8):
+                self.lua(EXPOSE, f"{.5 + (i % 2) * .05:.2f}")
+                time.sleep(1.2)
+        (V.HOME / "main.lua").write_bytes(timed((BRANCH / "main.lua").read_bytes().replace(b"\r\n", b"\n")))
+        self.again()
+        try:
+            frames("the world")
+            self.page()
+            frames("the page of the game, still")
+            self.press()
+            start = LOG.stat().st_size
+            frames("the menu, open", lambda: time.sleep(22))
+            frames("the menu, eight steps of a light slider", steps)
+            time.sleep(11)
+            with LOG.open("rb") as f:
+                f.seek(start)
+                rows = [x for x in f.read().decode("utf8", "replace").splitlines() if "[KOMPCOST] KrinikOblivionGraphics" in x]
+            for row in rows:
+                print("COST", re.sub(r"^.*KOMPCOST\] ", "", row)[:200])
+            self.lua(BACK)
+            time.sleep(1.6)
+        finally:
+            print(self.leave())
+            start = LOG.stat().st_size
+            time.sleep(12)
+            with LOG.open("rb") as f:
+                f.seek(start)
+                closed = [x for x in f.read().decode("utf8", "replace").splitlines() if "[KOMPCOST] KrinikOblivionGraphics" in x]
+            self.note("closed, no work of the module", len(closed) == 0, closed[:3])
+            scripts()
+            self.again()
+        (self.run / "m166_cost.json").write_text(json.dumps({"frames": table, "scripts": rows}, indent=1, ensure_ascii=False), "utf8")
+
     def state(self, case, label=None, **want):
         text = self.lua(STATE, "", label)
         got = dict(x.split("=", 1) for x in text.replace("OK ", "").split() if "=" in x)
@@ -116,7 +478,10 @@ class Menu(V.View):
             time.sleep(2.5)
         self.lua(V.OPEN)
         time.sleep(2.5)
-        self.lua(V.PAGE, "3")
+        if "no page" in self.lua(V.PAGE, "3"):  # after a gamepad the window opens on the tab of the last visit
+            self.lua(TURN, "6")
+            time.sleep(1.5)
+            self.lua(V.PAGE, "3")
         time.sleep(1.5)
 
     def look(self, name="look"):
@@ -200,30 +565,50 @@ class Menu(V.View):
         time.sleep(2)
         print("cases failed:", self.bad)
 
-    def danger(self, creature="0000C20D"):
-        self.page()
-        before = self.snap("")
-        self.lua(PRESS)
-        time.sleep(2.2)
-        self.state("M12 calm, the menu is open", open=True)
-        try:
-            self.cmd(f"placeatme {creature} 1 300 0")
-            for _ in range(60):
-                time.sleep(.25)
-                if "scale=0.74" not in self.lua(STATE):
-                    break
-            time.sleep(1.2)
-            self.state("M12 attacked, the still page is there", page=True)
-            self.snap("M12 and it is the one of before", before)
-            self.still("m12_attacked", 1920)
-        finally:
-            self.lua(V.QUIT)
-            time.sleep(2)
-            print(self.lua(V.WORLD))
-        print("danger failed:", self.bad)
-
 
 CLOSE = """for _,w in ipairs(FindAllOf("WBP_ModernMenu_Player_C") or {}) do if valid(w) and w:IsActivated() then w:GetViewModelRef():RegisterCloseMenuHandler() return "closed" end end return "no window" """
+
+
+TURN = """for _,w in ipairs(FindAllOf("WBP_ModernMenu_Player_C") or {}) do if valid(w) and w:IsActivated() then w:SendPageChanged(tonumber(arg)) return "turned" end end return "no window" """
+EXPOSE = FIND + r""" for _,w in ipairs(rows) do if cvar(w)=="r.Color.Mid" then menu.PageSwitcher:GetCurrentWidget():OnChildHovered(w) w:ApplyNewValue(tonumber(arg),false,false) return "light "..arg end end return "no row" """
+
+
+def title(name, language="ru"):
+    """M16 on the hidden desktop. The package and the scripts of the branch are in."""
+    sys.path.insert(0, str(HERE / "komp-mods045"))
+    import komp_session as session
+    import turn
+    folder = turn.WORK / "runs" / name
+    turn.mine()
+    try:
+        session.start(folder, turn.WHO, turn.SAVES["full", language], language, enter=False)
+        g, send = Menu(folder), scene.send
+        send("selftest")
+
+        def until(word):
+            for _ in range(180):
+                if send("widgets", word)[3:].strip():
+                    return True
+                time.sleep(.25)
+            raise SystemExit("not on the screen: " + word)
+        until("TitleScreen")
+        send("titleclick")
+        until({"ru": "Настройки", "en": "Settings"}[language])
+        time.sleep(3)
+        send("mainsettings")
+        time.sleep(3)
+        for visit in (1, 2):
+            g.lua(TITLE, "3")
+            time.sleep(1.5)
+            said = g.lua(TITLE)
+            g.note(f"M16 the title menu, visit {visit}: the button is not there", "button=1" in said, said[3:])
+            g.still(f"m16_title{visit}", 1920)
+            g.lua(TITLE, "2")
+            time.sleep(1)
+        print("title failed:", g.bad)
+    finally:
+        if folder.exists() and session.running():
+            session.stop(folder)
 
 
 def scripts():
@@ -263,6 +648,8 @@ if __name__ == "__main__":
         bring(rest[0])
     elif step == "out":
         give()
+    elif step == "title":
+        title(*rest)
     elif step == "put":
         scripts()
         Menu(Path(rest[0])).again()

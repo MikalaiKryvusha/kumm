@@ -12,7 +12,7 @@
 
 | Case | His words | Situation and action | Expected | Status |
 |---|---|---|---|---|
-| smoke M1 | «Родную страницу не нужно трогать» | the page of graphics is opened, nothing pressed | the page of 0.4.5 with one row more at its top, its world stands and is blurred, its rows and sizes are the same | pass, m166a |
+| smoke M1 | «Родную страницу не нужно трогать» | the page of graphics is opened, nothing pressed | the page of 0.4.5 with one row more at its top, «Настроить в игре», [OWNER] 24 December 13:03, its world stands and is blurred, its rows and sizes are the same | pass, m166a |
 | smoke M2 | «отдельное меню с настройками, которое модно по кнопке специальной вызвать» · «игра снимается с паузы» · «почти такой же список настроек, но компактнее, левее, прозрачный воздушный» | the button is pressed | the list stands at the left edge, narrower, without plates, the world behind it is sharp and moves, the camera is the one of the hero | pass twice, m166a |
 | smoke M3 | «когда хватаешь мышкой и держишь ползунок - все остальное кроме этого ползунка фейдом скрывается» | the slider of the grass is taken and held for more than 3 s | its row alone stays, the grass follows | pass, m166a |
 | M4 | «Когд отпускаешь - меню вновь фейдом появляется» | let go | the menu is whole after 0.6 s | pass, m166a |

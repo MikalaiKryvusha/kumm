@@ -1,7 +1,7 @@
 -- Replay the actual native pre-hook's numeric conversion away from the game.
 local before, after, layout, init, apply
 function RegisterHook(path, pre, post)
-    if path:find("HandleOnValueChanged",1,true) then before,after=pre,post end
+    if path:find("Slider:HandleOnValueChanged",1,true) then before,after=pre,post end
     if path:find(":SetSliderProperties",1,true) then layout=pre end
     if path:find(":InitializeSlider",1,true) then init=pre end
     if path:find(":ApplyNewValue",1,true) then apply=pre end

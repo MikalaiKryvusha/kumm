@@ -86,7 +86,7 @@ local function run(code)
         return w
     end
     local function build()
-        button = row("ButtonWidget_C", "Прозрачное меню")
+        button = row("ButtonWidget_C", "Настроить в игре")
         grass, steps, pale = row("SliderWidget_C", "Плотность травы", "grass.DensityScale"), row("StepsWidget_C", "Качество теней"), row("SliderWidget_C", "Тени", "r.Shadow.DistanceScale")
         pale.op = 0.5
         local hidden = row("StepsWidget_C", "V-Sync")

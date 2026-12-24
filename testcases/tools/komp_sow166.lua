@@ -16,7 +16,7 @@ local function run(code)
     local function object(address) return {IsValid = yes, GetAddress = function() return address end} end
     local env = setmetatable({
         require = function() return setmetatable({active = function() return not view.closed end}, {__index = function(_, k) return function() view[#view + 1] = k end end}) end,
-        RegisterHook = function(p, pre, post) hooks[p:match("[^:]+$")], posts[p:match("[^:]+$")] = pre, post end,
+        RegisterHook = function(p, pre, post) local n = (p:find("EditableText:", 1, true) and "field " or "") .. p:match("[^:]+$") hooks[n], posts[n] = pre, post end,
         StaticFindObject = function(name)
             local o = object(name)
             function o:GetConsoleVariableFloatValue(n) return engine[n] end
@@ -52,9 +52,10 @@ local function run(code)
         s.GetClass = named("WBP_Modern_Settings_Slider_C")
         s.SettingData = {Value = engine[name], CVAR = {ToString = function() return name end}, ScrollbarValueProperties = {MinValue = lo, MaxValue = hi, StepSize = step}}
         s.EditableText = {IsValid = yes, UpdateTextNumber = function(_, n) s.text = math.floor(n * 100 + 0.01) / 100 end,
-            GetEditableText = function() return {IsValid = function() return false end} end}
+            GetEditableText = function() return {IsValid = function() return false end} end, StopEditText = function() s.stopped = true end}
         function s:SetValue(x) self.at = x self.SettingData.Value = x end
         local w = object(address)
+        s.GetOuter = function() return {GetOuter = function() return w end} end
         w.Slider, w.GetClass, w.holds, w.here = s, named("WBP_Modern_Settings_SliderWidget_C"), engine[name], true
         function w:GetParent() return {IsValid = function() return w.here end} end
         function w:GetCurrentWidgetValue() return self.holds end
@@ -76,6 +77,12 @@ local function run(code)
             s:SetValue(x)
             s.EditableText:UpdateTextNumber(x)
             self:ApplyNewValue(x, false, false)
+        end
+        function w:type(x) -- the field: the number goes into the record, the handle moves only when its whole part changes, WBP_Modern_Settings_Slider, SyncSlider
+            local old = s.at or s.SettingData.Value
+            s.SettingData.Value, s.stopped = x, false
+            if math.floor(old + 0.5) ~= math.floor(x) then self:hand(math.floor(x)) end
+            for name, f in pairs(hooks) do if name:find("OnNumberChanged", 1, true) then f({get = function() return s end}, param({x = x})) end end
         end
         rows[#rows + 1] = w
         return w
@@ -109,19 +116,41 @@ local function run(code)
     grass:hand(1.0) colour:hand(0.5) assert(near(engine["r.Color.Mid"], 0.5)) pass(500) is("the other row does not lose the grass", 1.0, 1.0, 5)
     grass:hand(1.2) event("ProcessBackAction") is("Escape takes the number the hand has chosen", 1.2, 1.2, 6)
     assert(view[#view] == "escape", "the menu was not told of Escape")
-    -- The game puts the row and the engine back first, then the event of the key is over.
-    local function back(x) if not near(grass.holds, x) then grass.holds, engine["grass.DensityScale"] = x, x sowings = sowings + 1 end grass.Slider:SetValue(x) grass.Slider.EditableText:UpdateTextNumber(x) event("TryResetCurrent") end
-    grass:hand(1.3) event("TryResetCurrent") is("a reset right after a step shows the number of the row", 1.2, 1.2, 6) pass(500) is("and it stays", 1.2, 1.2, 6)
-    grass:hand(1.3) pass(500) is("a step that has reached the world", 1.3, 1.3, 7) back(1.2) pass(50) is("a reset takes the world back as well", 1.2, 1.2, 8)
-    back(1.2) pass(500) is("a reset without a change sows nothing", 1.2, 1.2, 8)
-    grass:hand(1.3) pass(500) is("a step before R", 1.3, 1.3, 9)
-    -- What the game does at R, run m166a: the engine has the default, a row of an earlier visit answers with the zero of its lost record, then the row itself.
-    engine["grass.DensityScale"] = 1.2 grass.here = false grass:ApplyNewValue(0.2, false, false) grass.here = true
-    assert(near(engine["grass.DensityScale"], 1.2), "R leaves the zero of an earlier visit, M6")
-    grass.holds = 1.2 grass.Slider:SetValue(1.2) grass.Slider.EditableText:UpdateTextNumber(1.2) event("TryResetCurrent") sowings = 10
-    is("R in the menu", 1.2, 1.2, 10)
-    grass.here = false grass:ApplyNewValue(0.2, false, false) grass.here = true assert(near(engine["grass.DensityScale"], 1.2) and sowings == 10, "a row of an earlier visit has sown its zero")
+    -- What the game does at R, read line by line in run g1: the record and the engine are empty, the slider hands on the lower end of its track, then the default comes.
+    -- As long as the record is empty the slider goes on handing on the lower end. All of it is one frame, the engine sows once.
+    local function reset(x)
+        call("RevertSettingToDefault", grass)
+        local before = sowings
+        grass.holds, engine["grass.DensityScale"] = 0, 0
+        for _, n in ipairs({0.2, 0.2, x, x}) do grass:ApplyNewValue(n, false, false) end
+        if grass.holds < 0.2 then grass:ApplyNewValue(0.2, false, false) end
+        grass.Slider.EditableText:UpdateTextNumber(grass.Slider.at) -- the game draws the number itself
+        sowings = before + 1
+        after("RevertSettingToDefault", grass)
+    end
+    grass:hand(1.3) reset(1.2) is("R right after a step, the step has not reached the world", 1.2, 1.2, 7) pass(500) is("and it stays", 1.2, 1.2, 7)
+    grass:hand(1.3) pass(500) is("a step that has reached the world", 1.3, 1.3, 8) reset(1.2) is("R takes the world back as well", 1.2, 1.2, 9) pass(500) is("M6 and it stays", 1.2, 1.2, 9)
+    grass:hand(1.3) is("after R the hand is waited for again", 1.2, 1.3, 9) pass(500) is("and has its number", 1.3, 1.3, 10)
     grass:hand(1.4) event("NavigateToPage") is("another page", 1.4, 1.4, 11)
+    -- Bug 295, a typed number. The same whole part, another one, beside the steps, beyond the track.
+    for i, t in ipairs({{1.3, 1.3}, {0.45, 0.45}, {1.02, 1}, {9, 2}, {0, 0.2}, {1.4, 1.4}}) do
+        local before = sowings
+        grass:type(t[1]) assert(grass.Slider.stopped, "the field keeps the keys") pass(500) is("295 typed " .. t[1], t[2], t[2], before + 1)
+        grass:type(t[1]) pass(500) is("295 and again, when the field loses the focus", t[2], t[2], before + 1)
+    end
+    -- The field of the game takes 1.4 and throws 1,4 away: then the event brings the number the row had.
+    local function letters(said, owner)
+        local field = {GetOuter = function() return {GetOuter = function() return owner end} end, GetEditableText = function() return {GetText = function() return {ToString = function() return said end} end} end}
+        hooks["field HandleOnValueChanged"]({get = function() return field end}, {get = function() error("the text of an event is never read") end})
+    end
+    for _, t in ipairs({{"1,3", 1.3}, {",5", 0.5}, {" 0,85 ", 0.85}, {"1,4,5", 1}, {"1,", 1}, {"abc", 1}, {"", 1}}) do
+        grass:hand(1) pass(500) letters(t[1], grass.Slider) grass:type(1) pass(500) assert(near(engine["grass.DensityScale"], t[2]) and near(grass.Slider.text, t[2]), "295 typed «" .. t[1] .. "»: " .. engine["grass.DensityScale"])
+        grass:hand(1.6) pass(500) grass:type(1.6) pass(500) assert(near(engine["grass.DensityScale"], 1.6), "295 the comma of an earlier number comes back")
+    end
+    letters("1,3", grass.Slider) letters("", {IsValid = yes, GetClass = named("another widget")}) grass:type(1.6) pass(500) assert(near(engine["grass.DensityScale"], 1.6), "295 the field of another menu")
+    grass:hand(1.4) pass(500)
+    colour:type(0.55) assert(near(engine["r.Color.Mid"], 0.55), "295 a typed number of a row beside it") colour:hand(0.5)
+    sowings = 11
     grass:hand(1.5) grass.here = false pass(500) assert(sowings == 11, "a row of an earlier visit was touched") grass.here = true
     grass:hand(1.6) event("BP_OnDeactivated") pass(500) assert(sowings == 11, "the page is gone, nothing may come later")
     grass.bNeedReset = true event("ResetAll_K2Node") assert(grass.bNeedReset == false, "T held in the menu resets what it does not show")
@@ -149,13 +178,16 @@ for _, m in ipairs({
     {"the handle jumps back", "end),guarded(show))", "end))"},
     {"the same number waits anew", "    if waiting and math.abs(waiting.value-n)<0.001 then v:set(now) return end\n", ""},
     {"our own call waits too", "    if passing then return end\n    if opens", "    if opens"},
-    {"a reset is undone", "    [page..\":TryResetCurrent\"]=reset,\n", "    [page..\":TryResetCurrent\"]=function() end,\n"},
-    {"a reset leaves the row at the number of the hand", "        w.slider:SetValue(x)\n        label(w.slider,x,w.name)\n", ""},
+    {"the reset is kept back, M6", "    if resetting or not menu.active()", "    if not menu.active()"},
+    {"a number of the hand outlives the reset", "guarded(function() resetting,waiting=true,nil end)", "guarded(function() resetting=true end)"},
+    {"after a reset nothing waits any more", ",guarded(function() resetting=false end))", ")"},
     {"Escape loses the step", "=function() sow() menu.escape() end", "=function() menu.escape() end"},
     {"T resets the hidden rows", "=keepOthers,", "=function() end,"},
     {"T is dead on the page itself", "(m) if menu.active() then m.bNeedReset=false end end", "(m) m.bNeedReset=false end"},
-    {"the page itself waits too", "    if not menu.active() or w:GetClass()", "    if w:GetClass()"},
-    {"the zero of an earlier visit", "        if name~=limit then v:set(", "        if false then v:set("},
+    {"the page itself waits too", "    if resetting or not menu.active() or w:GetClass()", "    if resetting or w:GetClass()"},
+    {"a comma is thrown away, 295", "    local x=withComma or n:get()", "    local x=n:get()"},
+    {"an earlier comma comes back, 295", "    withComma=nil\n    snap(", "    snap("},
+    {"a typed number stays in the field, 295", "OnNumberChanged__DelegateSignature\"]=typed,", "OnNumberChanged__DelegateSignature\"]=function() end,"},
     {"a page that is gone", "=function() waiting=nil menu.drop() end", "=function() menu.drop() end"},
     {"a row of an earlier visit", "    if parent and parent:IsValid() then hand(", "    if parent then hand("},
 }) do
