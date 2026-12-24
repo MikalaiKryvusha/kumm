@@ -25,6 +25,8 @@
 | T11 a lasting shield | 5851 | an Imperial with an enchanted shield | no blue line around him | — | [NOT-TESTED] |
 | T12 torch | 2821 | midnight, a torch in the hand, the light is read | the radius of the mod, twice that of the game | the number in the game's own file | [NOT-TESTED] |
 | T13 waiting | 1659 | the page of waiting, first its functions | an hour takes a quarter of a second instead of one | — | [NOT-TESTED] |
+| T14 eyes | 108, [bug 294](../bugs/294_komp_orc_and_daedroth_eyes.md) | two orcs and a daedroth from near, one start with the released archive, one with the new | the iris of the author: a pale ring with fine dots around the pupil | the released archive shows the iris of the game | [NOT-TESTED] |
+| T15 icons | oblivion-ui, [bug 293](../bugs/293_komp_oblivionui_armour_icons.md) | the page of the inventory with nothing but eleven pieces of armour, twice, the same two starts | every row has the picture of OblivionUI, none is empty or white | the released archive shows the drawn pictures of the game | [NOT-TESTED] |
 
 **Left out on purpose:** the ear, the hand on a real key, three days of waiting for ore and nirnroots, a real level-up by sleep.
 **Neighbours:** the four modules of ours that touch the same numbers, KrinikOblivionCombat with the damage, KrinikOblivionStealth, the uncapped skills, are installed in every case.

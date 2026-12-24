@@ -24,15 +24,15 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 - The plan of 0.1.0 had asked for the look: «Значки OblivionUI в открытом инвентаре игры никто не видел», `plans/78_EPIC_komp_010_recovery.md`, and it stayed open.
 - Four single ones besides: `champion/T_shield` of the armour, `T_dsanguinesrose`, `T_elvenquiver` and one more of the weapons have no asset in the game under any folder. Harmless.
 
-**TWINS:** `komp_never_asked.py` over all 81 archives of the installed 0.4.5 — seven more carry assets the game does not have, none of them with the same end of a path in the game, so they are new things of their mods. To look at once: HUE-Vanilla_Replacer, 4 of 7. The eyes of orc and daedroth lie in its own folder `Materials`, the game has them in `Art/Character/orc` and `Art/Creatures/Daedroth`. If none of its three other assets leads there, orcs keep the eyes of the game.
+**TWINS:** `komp_never_asked.py` over all 81 archives of the installed 0.4.5 — one twin, the eyes of orcs and daedroth in HUE-Vanilla_Replacer, [bug 294](294_komp_orc_and_daedroth_eyes.md). The first question of the sweep was too narrow and has been widened, the other archives were read again: new things of their mods, and one copy in VanillaGauntletSleeveFix its own archive asks for.
 
 ## Fix plan
 
 1. [x] A step of the composer, `tools/pack050/oblivion_ui.py` in `feature/lua-one-thread`, Full in every variant. In: the three released files and the archives of the game. `retoc-5.8 to-legacy` for both, the released one needs `global.utoc` and `global.ucas` beside it, `--no-shaders --no-script-objects --no-parallel`.
 2. [x] For each of the 272: the shell is the asset of the game at `menus/Icons/armor`, all are DXT5. Size and number of mips stand before and behind the text `PF_DXT5` in the `.uexp`, `build.py` shows how they are walked: number, pixels, width, height, depth. The first mip comes from the mod byte for byte where the size is the same, 256 or 512. The smaller ones are made by Pillow, `.work/verdicts/icon.py` reads such a file.
 3. [x] The weapons go over unchanged. `retoc to-zen --version UE5_3 --no-parallel`, `retoc verify`, the same three names, so an update replaces them.
-4. [ ] Guard: `komp_never_asked.py` says no LOOK line for the new archive, seen on 24 December 2026 12:47, and one for the old. The step itself refuses an archive with a picture outside of `menus`. Left: the same check into `test_build.py` for the whole pack.
-5. [ ] By eye: iron, leather, ebony and robes in the inventory, both languages have the same file. The new archive weighs 16.4 MB, the old one 37.2 MB, so an update loads 16.4 MB more, to be said to the coordinator.
+4. [ ] Guard: `komp_never_asked.py` says no LOOK line for the new archive, seen on 24 December 2026 12:47, and one for the old. The step itself refuses an archive with a picture outside of `menus`. For the whole pack it is run over the installed candidate, step 5 of [plan 181](../../OblivionRemastered/plans/181_komp046.md).
+5. [ ] By eye, case T15 of [the trials](../testcases/TC_komp_trials180.md): iron, leather, ebony and five other sets in the inventory, robes have no picture in OblivionUI, both languages have the same file. The new archive weighs 16.4 MB, the old one 37.2 MB, so an update loads 16.4 MB more, to be said to the coordinator.
 6. [ ] Nikolai sees the armour change its look, so he gets one picture before and after.
 
 **Hygiene:** two builds are equal, the new archive was taken apart again: 272 of armour and 176 others, eight of them looked at. **Functional run:** NONE of the repair.

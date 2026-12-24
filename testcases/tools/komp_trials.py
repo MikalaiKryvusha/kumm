@@ -244,6 +244,15 @@ class Trials(tour.Tour):
         self.con("player.unequipitem 0002CF9F", "set gamehour to 12")
         self.view(0)
 
+    def eyes(self):
+        """Bug 294: the eyes of two orcs and a daedroth, from near."""
+        for label, base, away in (("orc_lady", "0000BE80", 32), ("orc_lord", "0000BE7F", 32), ("daedroth", "0002B19A", 110)):
+            ref = self.person(base)
+            time.sleep(8)
+            self.portrait(f"eyes_{label}", ref, away, (0, 25), False)
+            self.gone(ref)
+            self.say("SEE", f"eyes of {label}, bug 294")
+
     def icons(self):
         """Bug 293: the page of the inventory with nothing but armour. The hero gives away everything, so it is the last trial of a game."""
         for label, forms in ARMOUR.items():
@@ -269,7 +278,7 @@ class Trials(tour.Tour):
         self.g.still("rest_0", 1920)
 
 
-TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "icons")
+TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "eyes", "icons")
 
 
 def begin(name):

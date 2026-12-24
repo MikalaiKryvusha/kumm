@@ -107,6 +107,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0831 · 2026-12-24 · ❌→✅ · #oblivion #mods #archive #audit #twins
+class: verified-on-the-easy-case
+mechanized: testcases/tools/komp_never_asked.py
+**A sweep for twins that asks with the marks of the first case finds only the first case again.** The armour icons lay one folder short, so the sweep asked for the same two folders at the end of
+the path. The orc eyes of H.U.E., four of seven assets under a wrong path, answered no and stood in the bug as «new things of their mods».
+**Lesson:** the question of a sweep is the harm, here «does the game ever ask for it», and what comes back is read one by one before it is called harmless. A line that is harmless goes into
+the tool by name with its reason, so the next red line is a find.   → link: bugs/294 · bugs/293
+
 ### EXP-0830 · 2026-12-24 · ❌→✅ · #oblivion #mods #archive #audit #claims
 **An archive that installs, mounts and wins can still be asked by nobody.** OblivionUI had been in Full since 0.1.0, every check of files was green, and 273 of its 452 pictures lay
 one folder beside the one the game reads. The plan of 11 December had said that nobody had seen them in the inventory, and that line was never closed.

@@ -3,7 +3,7 @@
   komp_never_asked.py <folder with .utoc files or an installed ~mods> [<archive name part>]
 
 One line for each archive with such assets: how many of how many, and whether a neighbour with the same file name stands in the game, that is the sign of a wrong
-folder. With a part of a name all of its assets are listed. The number of an asset is a hash of its path, so nothing has to be opened. Reads only, half a minute.
+folder. LOOK says that a folder of the game was meant, bug 293, or that the game has exactly one asset of this name and it lies elsewhere, bug 294. With a part of a name all of its assets are listed. The number of an asset is a hash of its path, so nothing has to be opened. Reads only, half a minute.
 """
 from collections import defaultdict
 from pathlib import Path
@@ -11,6 +11,8 @@ import subprocess
 import sys
 
 RETOC = "D:/work/ai_sandbox/_tools/retoc-5.8/retoc.exe"
+# Looked at by hand: an asset of a folder of its own that the archive itself asks for.
+KNOWN = {"vanillagauntletsleevefix/mankar/bp_bdp_magearch_robe.uasset": "the four robes of Mankar in the same archive name it, 24 December 2026"}
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Content/Paks/OblivionRemastered-Windows.utoc")
 
 
@@ -43,8 +45,9 @@ def main(folder, only=""):
         share = len(twins) / len(new)
         # a folder that shares the end of its path with one of the game, two steps at least, was meant to be that one
         meant = [p for p, t in twins.items() if any(x.lower().split("/")[-3:] == p.lower().split("/")[-3:] for x in t)]
+        meant += [p for p, t in twins.items() if len(t) == 1 and p not in meant and p.lower() not in KNOWN]
         wrong += bool(meant)
-        print(f"{'LOOK' if meant else 'new '} {utoc.stem}: {len(new)} of {len(mine)} are not in the game, {len(twins)} have a namesake there, {len(meant)} with the same last two folders"
+        print(f"{'LOOK' if meant else 'new '} {utoc.stem}: {len(new)} of {len(mine)} are not in the game, {len(twins)} have a namesake there, {len(meant)} are meant to be one of the game"
               + (f", for example {meant[0]}  <->  {twins[meant[0]][0]}" if meant else f", for example {next(iter(new.values())) or 'without a path'}"))
         if only:
             for p in sorted(new.values()):

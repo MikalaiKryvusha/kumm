@@ -11,4 +11,6 @@
 
 **Integration and remaining work.** Keep the installed Bright - Whiter Sclera 1.0.4 file, 15265. Verify on faces during playtest.
 
+**Orcs and daedroth, 24 December 2026.** Four of the seven textures lie in the wrong folder in every file of the author, the game never showed them. Our copy carries them under the names of the game since the step `orc_eyes`, [bug 294](../../bugs/294_komp_orc_and_daedroth_eyes.md). 1.0.4 is still the newest.
+
 **Defects and verification.** Startup mounted the container. Visual review remains. [Evidence](../../testcases/reports/2026-12-10_komp_batch7.md)
