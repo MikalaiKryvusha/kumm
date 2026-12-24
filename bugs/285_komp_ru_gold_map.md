@@ -6,6 +6,8 @@
 **Goal:** Achieve. The Russian player sees the map Nikolai has chosen, and the texts name that one.
 **Fixing:** pack 0.4.6. The files of 0.4.5 are public since 03:50 and stay, the line in the README is corrected by the seat docs056b.
 
+**Decided:** [OWNER] 24 December 2026 05:04 Minsk · «Хочется золотую карту». The golden map wins, pack 0.4.6. The texts that name the map of the translation, README row 26 and `mods.json` 1843, change back with it.
+
 ## Symptom
 
 - **Promised,** README row 26 and the guide of 0.4.5: «Золотистая карта мира в высоком разрешении подписана по-русски, как в переводе 1С».
