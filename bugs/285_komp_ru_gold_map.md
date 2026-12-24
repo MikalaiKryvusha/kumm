@@ -1,6 +1,6 @@
 # Bug 285 — the golden Russian map lies in Full and is never shown
 
-**Status:** 🟡 proven, waits for the choice of Nikolai, which the coordinator asks in the morning
+**Status:** 🔧 the golden map is chosen, the step and the guard are written in `feature/lua-one-thread`, the look in the game is left
 **Severity:** S2: a mod of the pack does nothing and the README and the guide promise its map
 **Version/build:** Full in Russian, seen in the logs from 22 December 2026 on (the runs of 0.4.2) up to candidate c6 of 0.4.5, the mod is Russian Map Textures 1C 1.1.0 by madis, [Nexus 1843](https://www.nexusmods.com/oblivionremastered/mods/1843), variant Gold 4K · **When/context:** 2026-12-24 03:59 +03:00 Minsk, the audit of mods, seat lua046
 **Goal:** Achieve. The Russian player sees the map Nikolai has chosen, and the texts name that one.
@@ -40,13 +40,13 @@ Of two IoStore containers in `~mods` with one asset the FIRST name in the alphab
 
 The colours are those of the files, the game lays its own light and shade over them.
 
-## Fix plan, one of two by his choice
+## The fix, pack 0.4.6
 
-- [ ] ❓ **Nikolai chooses,** picture above.
-- **The golden one:** the three files of the archive get a name that stands before `SFRus…`, for instance `0000_ru_gold_4kmap_bymadis_P`. The composer row removes three and adds three, 12 MB for a player who updates. Full in Russian only, a new mod for Fixed Vanilla is his word.
-- **The present one:** the three files leave Full, 12 MB less, with row 1843 of `mods.json`, the README and the guide.
-- [ ] After either: one start in Russian, the page of the map in Cyrodiil and in the Shivering Isles by eye, MSPR.log without the line «does nothing».
-- [ ] **The guard for the class:** the composer refuses an archive all of whose assets stand in archives with an earlier name. The tables of contents are enough for it, `komp_who_replaces.py` reads them the same way. It has to go red on this pair first.
+- [x] **Nikolai has chosen the golden one.** The other way, the three files leave Full, is off.
+- [x] **The step** `gold_map` of the composer, `tools/pack050/gold_map.py`: the three files are called `0000_ru_gold_4kmap_bymadis_P` now. The bytes are the same objects of the pack, so a player who updates loads nothing for it. In front of the translation it takes these two pictures alone, the other 254 stay as they are. Full in Russian only, a new mod for Fixed Vanilla is his word.
+- [x] **The guard for the class,** `tools/archive_order.py`: `build.py` refuses a release with an archive all of whose assets stand in archives that win. It was red on the published 0.4.4 and on a composition without the step, and it names no other archive in eight variants. Its order was read in the game file, [game map](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md).
+- [ ] **One look in the game,** [cases](../testcases/TC_komp_gold_map285.md) G1 to G6, `komp_gold_map.py guest <lock name>`.
+- [ ] **The texts,** after the look: README row 26 in both languages, `docs/guide/mods.json` 1843. ⚠️ The branch 0.4.6 still has the words of the golden map, `main` has said since 24 December that another map opens. A merge of `main` brings that sentence in without a conflict, so the texts are looked at after it.
 
 **TWINS:** searched «does nothing» in MSPR.log of run r5b, Full RU — found 1, this one. Beside it the loader names `DisplayDateTimeLocation`, whose name ends without `_P`, so the game's own files win over it, [bug 181](181_komp_clock_widget.md). GreenerGrass, [bug 282](282_komp_greener_grass_header.md), is another way to the same end.
 
