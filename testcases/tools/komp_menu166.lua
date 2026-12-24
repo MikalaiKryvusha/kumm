@@ -150,10 +150,14 @@ local function run(code)
     layer.Blur = widget("blur", nil, widget("canvas", nil, layer.top))
     function layer.Blur:SetBlurStrength(v) world.blur = v end
     local ui, freeze, hands = widget("ui"), widget("freeze"), widget("hands")
-    function ui:GetPrimaryGameLayout() return layer end
+    function ui:GetPrimaryGameLayout() if world.away then world.away = nil error("the common layer refuses") end return layer end
     freeze.FreezeStack = {ForEach = function(_, f) for i, n in ipairs(world.stack) do f(i, {get = function() return {Name = named(n)} end}) end end}
     function freeze:UnFreeze(n, core) assert(core == false, "bug 289, the old core") for i = #world.stack, 1, -1 do if world.stack[i] == n then table.remove(world.stack, i) return end end error("no layer " .. n) end
-    function freeze:Freeze(n, core) assert(core == false, "bug 289, the old core") world.stack[#world.stack + 1] = n end
+    function freeze:Freeze(n, core)
+        assert(core == false, "bug 289, the old core")
+        if (world.refuse or 0) > 0 then world.refuse = world.refuse - 1 error("the engine refuses") end
+        world.stack[#world.stack + 1] = n
+    end
     setmetatable(hands, {__index = function(_, k) if k == "PlayerCameraManager" then return {ViewTarget = {Target = world.inside and box or layer}} end error("the menu asks the player for " .. tostring(k)) end}) -- no question about enemies or health, his word of 24 December 12:19
     local text = widget("text")
     function text:TextFromStringTable(_, key) return named(key:match("[^_]+$")) end
@@ -195,7 +199,7 @@ local function run(code)
     local looks, others = timersOf() check("M2 at rest ten looks a second and nothing else", looks == 1 and others == 0)
     touched = 0 pass(20) check("M2 at rest no widget is touched", touched == 0)
     Menu.grab(grass.Slider) pass(0.3) check("M3 half way", steps.op > 0.4 and steps.op < 0.6) pass(0.4) check("M3 its row is alone", alone(grass) and steps.see == 2) pass(9) check("M3 held for long", alone(grass))
-    light(steps) pass(0.5) check("M3 the light elsewhere changes nothing while it is held", alone(grass)) Menu.escape() pass(0.5) check("M3 Escape neither", alone(grass))
+    light(steps) pass(0.5) check("M3 the light elsewhere changes nothing while it is held", alone(grass)) 
     Menu.release() pass(0.7) check("M4 let go", whole())
     step(grass) pass(0.7) check("M5 a step", alone(grass) and steps.see == 3) pass(3.3) step(grass) pass(4.9) check("M5 the second step starts the time anew", alone(grass)) pass(0.8) check("M5 and back", whole())
     step(grass) pass(1) step(pale) pass(0.7) check("M5 a step on another row", alone(pale)) pass(6) check("M5 the pale row is pale again", whole())
@@ -203,6 +207,27 @@ local function run(code)
     step(grass) pass(1) Menu.escape() pass(0.7) check("M17 Escape while the row is alone", whole() and Menu.active()) pass(6) check("M17 and nothing comes later", whole())
     Menu.escape() pass(1) check("M7 Escape leads to the page", not Menu.active() and stands()) check("M8 the page is the one of before", snap() == before)
     looks, others = timersOf() check("closed, nothing works", looks == 0 and others == 0)
+
+    -- The end of a pull is never reported, finding 7 of the review of 0.4.6. Escape is the way out: the menu first, then the page. A late report changes nothing.
+    Menu.open(button) pass(1) Menu.grab(grass.Slider) pass(20) check("M25 no word of the end", alone(grass))
+    Menu.escape() pass(0.7) check("M25 Escape brings the menu back", whole() and Menu.active() and lives())
+    Menu.grab(grass.Slider) pass(0.7) check("M25 the next pull hides the rest again", alone(grass)) Menu.release() pass(0.7) check("M25 and gives it back", whole())
+    Menu.grab(grass.Slider) pass(0.7) Menu.escape() pass(0.7) Menu.release() pass(0.7) check("M25 a late end changes nothing", whole() and Menu.active())
+    Menu.escape() pass(1) check("M25 the page", not Menu.active() and snap() == before and stands())
+    -- A call of the engine refuses while the menu goes, finding 6. The settings may not stay locked, the page is whole, what refuses is told, and the next time all is as ever.
+    for _, way in ipairs({"escape", "drop"}) do
+        for name, refuse in pairs({["one layer"] = function() world.refuse = 1 end, ["both layers"] = function() world.refuse = 2 end, ["the common layer"] = function() world.away = true end}) do
+            local what = "M26 " .. way .. ", " .. name .. ": "
+            Menu.open(button) pass(1) said = {} refuse()
+            local ok, err = pcall(Menu[way]) check(what .. "no error goes out, " .. tostring(err), ok)
+            pass(1.2) check(what .. "the settings are free", not Menu.active() and not menu.bIsSettingsLocked)
+            check(what .. "told " .. #said .. " times", #said == (name == "both layers" and 2 or 1))
+            check(what .. "the camera is in its box again", world.inside and world.blur == 10)
+            world.stack, world.refuse, world.away, layer.top.op, said = {LAYER, LAYER}, nil, nil, 1, {}
+            check(what .. "the page", snap() == before)
+            Menu.open(button) pass(1) check("M26 the next time", whole() and lives()) Menu.escape() pass(1) check("M26 the next page", snap() == before and stands())
+        end
+    end
 
     -- Escape at every moment, twice in one frame, the button once more at every moment.
     for t = 0, 90 do
@@ -258,9 +283,12 @@ for _, m in ipairs({
     {"the button takes the lock of the menu for the one of the page", "            ExecuteInGameThreadAfterFrames(3, function()\n                if session ~= s then return end\n                session = nil\n",
         "            session = nil\n            ExecuteInGameThreadAfterFrames(3, function()\n"},
     {"the world is not stopped again", "    stopHolding()\n    stand(s)\n", "    stopHolding()\n"},
-    {"the old core takes part", "s.freeze:Freeze(FName(name), false)", "s.freeze:Freeze(FName(name), true)"},
+    {"the old core takes part", "s.freeze.Freeze, s.freeze, FName(name), false", "s.freeze.Freeze, s.freeze, FName(name), true"},
     {"the 3 s do not start anew", "    RetriggerableExecuteInGameThreadWithDelay(holding, Menu.hold, back)", "    if not s.once then s.once = true RetriggerableExecuteInGameThreadWithDelay(holding, Menu.hold, back) end"},
     {"Escape closes at once", "    if s.row then back() else Menu.close() end", "    Menu.close()"},
+    {"Escape is deaf while the handle is held", "    if not s then return end\n    if s.row then back()", "    if not s or s.held then return end\n    if s.row then back()"},
+    {"a layer that refuses locks the settings", "try(s.freeze.Freeze, s.freeze, FName(name), false)", "s.freeze:Freeze(FName(name), false)"},
+    {"the common layer locks the settings", "try(band, s)", "band(s)"},
     {"a question about enemies", "            live(s)\n", "            if #s.hands.HostileAIs > 0 then return Menu.close() end\n            live(s)\n"},
     {"the picture of the dark edge stays", "function() if valid(picture) then picture:RemoveFromParent() end end", "function() end"},
     {"the loop of the fade never ends", "        CancelDelayedAction(s.loop)\n        s.loop = nil\n        -- As long", "        -- As long"},
