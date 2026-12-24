@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-[Bug 283](../../bugs/283_komp_launcher_settings_lock.md) and [bug 284](../../bugs/284_komp_launcher_old_folders.md), the four points of the coordinator in `.work/team045c/launcher056.txt`. [OWNER] 24 December 2026 02:40 Minsk · «На релиз нового лаунчена 0.5.6 есть добро». Case set: the head of [komp056_settings.py](../tools/komp056_settings.py) (S1 to S13, F1 to F9), U20 to U24 in [komp_updates_install.py](../tools/komp_updates_install.py), N1 to N3 in [komp056_window.py](../tools/komp056_window.py), and the stands of 0.5.5.
+[Bug 283](../../bugs/283_DONE_komp_launcher_settings_lock.md) and [bug 284](../../bugs/284_DONE_komp_launcher_old_folders.md), the four points of the coordinator in `.work/team045c/launcher056.txt`. [OWNER] 24 December 2026 02:40 Minsk · «На релиз нового лаунчена 0.5.6 есть добро». Case set: the head of [komp056_settings.py](../tools/komp056_settings.py) (S1 to S13, F1 to F9), U20 to U24 in [komp_updates_install.py](../tools/komp_updates_install.py), N1 to N3 in [komp056_window.py](../tools/komp056_window.py), and the stands of 0.5.5.
 
 Covered: a setting that is the same, new or gone in the next version, equal to the new one, read-only, missing, with an older file of the player behind it, with receipts of older launchers · removal, change of edition, language and voice, repair, two updates in a row · a power cut after every change and between two renames, a stop behind the copy, a broken connection, a retry · what is refused, when and with which words · folders that share files, with foreign files, open files, damaged catalogues, links, a launcher inside, a refusal, an interrupted deletion. Not covered: exFAT and network drives, a full disk while the copy is written.
 
@@ -51,7 +51,7 @@ Functional run: runs 4 to 8 · the installer and the window of the built EXE · 
 
 ## 5. Found
 
-- None left in the launcher. The number 13.6 GB for his old folders was wrong, deleting them frees 0.36 GB, [bug 284](../../bugs/284_komp_launcher_old_folders.md).
+- None left in the launcher. The number 13.6 GB for his old folders was wrong, deleting them frees 0.36 GB, [bug 284](../../bugs/284_DONE_komp_launcher_old_folders.md).
 - Known and left: a copy in `repair-backups` that the player has changed himself is never written over, so the same edit of the same file is refused until that copy is moved away, S13. The refusal names the file and not the way out.
 - Known and left: a refusal of «Проверить» itself, a folder in the place of a file or a lost original, still speaks without the name of the file.
 

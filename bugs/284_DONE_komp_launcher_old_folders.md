@@ -4,7 +4,7 @@
 **Severity:** S2, up to 14 GB of a player's disk after a removal, and he is not told
 **Version/build:** launcher 0.5.5 · **When/context:** 24 December 2026 02:36, review of the architecture, seat arch045
 **Goal:** Achieve. After an update and after a removal the player knows which folder is of no use any more and can let the launcher delete it.
-**Fixing:** with [bug 283](283_komp_launcher_settings_lock.md)
+**Fixing:** with [bug 283](283_DONE_komp_launcher_settings_lock.md)
 
 ## Symptom
 
@@ -33,4 +33,4 @@
 
 ## Links
 
-[Bug 283](283_komp_launcher_settings_lock.md) · [the review](../testcases/reports/2026-12-24_komp045_architecture.md)
+[Bug 283](283_DONE_komp_launcher_settings_lock.md) · [the review](../testcases/reports/2026-12-24_komp045_architecture.md)

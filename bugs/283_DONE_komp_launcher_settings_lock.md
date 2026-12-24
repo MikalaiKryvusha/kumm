@@ -40,4 +40,4 @@ The player changes one of the 18 `.ini` and `.toml` files the pack has placed. T
 
 ## Links
 
-[Bug 284](284_komp_launcher_old_folders.md) · [the review](../testcases/reports/2026-12-24_komp045_architecture.md)
+[Bug 284](284_DONE_komp_launcher_old_folders.md) · [the review](../testcases/reports/2026-12-24_komp045_architecture.md)
