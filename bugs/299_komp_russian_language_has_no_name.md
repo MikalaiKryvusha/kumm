@@ -1,6 +1,6 @@
 # Bug 299 — The settings of the title menu say MISSING STRING TABLE ENTRY in place of «Русский»
 
-**Status:** 🔧 the cause is proven in the files, the step `language_name.py` and its test are written, `feature/lua-one-thread`, 3 tests pass. The look in the game is left
+**Status:** 🔧 repaired and seen in the title menu of Full RU, 24 December 2026 16:52, «Русский (v1.0.1)», [report](../testcases/reports/2026-12-24_komp046_trials.md). Fixed Vanilla has the same step, its title menu is looked at with the candidate
 **Severity:** S3 for the play, but every Russian player who opens the interface settings in the title menu reads it
 **Version/build:** Full and Fixed Vanilla in Russian, 0.4.4 and 0.4.5, read in their files, seen in Full RU 0.4.5 · **When/context:** 24 December 2026, still `.work/mods045/runs/g7/m16_title1.webp`, seat main045g. Cause 2026-12-24 16:25 +03:00, seat main045h
 **Goal:** Achieve. The row «Язык текста» names the language the player reads.

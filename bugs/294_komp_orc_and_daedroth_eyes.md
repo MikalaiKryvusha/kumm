@@ -1,6 +1,6 @@
 # Bug 294 — The new eyes of H.U.E. never reach orcs and daedroth
 
-**Status:** 🔴 OPEN, the cause is proven, the repair is built and compared, the look in the game is left
+**Status:** 🔧 seen in the game for both orcs, before and after, 24 December 2026 16:56, [report](../testcases/reports/2026-12-24_komp046_trials.md). The stills of the daedroth lie in `.work/trials/runs/old2` and `new1` and were not laid side by side yet. Step `orc_eyes.py`, `feature/lua-one-thread`
 **Severity:** S3 for the player, a promise of the guide is not kept: «У всех рас новые текстуры глаз», orcs have the old ones
 **Version/build:** HUE-Vanilla_Replacer-Windows_P, [Nexus 108](https://www.nexusmods.com/oblivionremastered/mods/108), Bright - Whiter Sclera 1.0.4, file 15265, Full of both languages · **When/context:** 2026-12-24 13:02 +03:00 Minsk, the twins of [bug 293](293_komp_oblivionui_armour_icons.md), seat lua046h
 **Goal:** Achieve. An orc and a daedroth look out of the eyes the author has drawn for them.

@@ -1,6 +1,52 @@
 # KUMM — Project History (the chronicle)
 
 
+## 24 December 2026 · The top block of STATUS.md, seats main045f to main045h, moved at the closing of session 6112ba81
+
+Moved verbatim.
+
+<!-- main045f -->
+### 24 December 2026, 14:15 · the menu «Графика» is in 0.4.6, his water by rays joins it next · read this first
+
+🔴 **No new helpers, no reader either, until he says so.** [OWNER] 24 December 2026 12:58 Minsk · «пока не поднимай новых помощников». The strict review of 12:39, «включай режим строгого ревью», 12:40 «суди крупно, не каждый отдельный кусок», is one reader for the whole batch of 0.4.6 and waits for his word. **One seat:** `main045h`, he opens the chat himself, [OWNER] 24 December 2026 14:08 Minsk · «закрывай чат, дай промт для начала нового, я сам создам новый чат». The order lies in `.work/team045c/coordinator_h.txt`.
+
+
+🔴 **In his game stands the released Full RU 0.4.5 since 24 December 16:15, for the runs of the five repairs, seat main045h, lock kumm-mods045, seen at 16:18.** He is told not to start it. When this seat is gone: `turn.py back` to PASS, then `turn.py give`, and his own Full RU 0.4.4 with the water by rays, aed5d8c2eebe, and the three compass files are there again. For a run: `turn.py take`, `turn.py install full ru`, at the end `turn.py back`, `turn.py give`, all in `testcases/tools/komp-mods045`. His module of graphics is 1.1.0 build 13. What he had tried in the settings at 14:00 is not to be kept, his word of 14:08 · «то что я там понастраивал - не нужно запоминать», and nothing of it was.
+
+🔴 **On his screen only a build with his water by rays.** [OWNER] 24 December 2026 13:58 Minsk, when the plain 0.4.5 with the menu stood before him · «мы за настраивали мне графику лучами!» · «ты чинил мне дальние лучи! долго тестировал это!». The rays want their settings before the world is loaded, so they cannot be switched on in an open game. ✅ **Joined on 24 December 16:10,** `feature/water-rays` of both repositories, module 1.1.0 build 30, private a7a146b, public 58d15d7, hidden on his own build: 32 of 32 for the water, 50 of 50 for the menu, [report](testcases/reports/2026-12-24_komp_menu_with_water.md), [bug 298](bugs/298_komp_settings_window_brings_ssr_back.md). **No show is needed:** [OWNER] 24 December 2026 16:19 Minsk, to the offer to open the menu on his screen · «Не обязательно, я тебе верю» · «Дальше по сборке работаем». His own eye has not seen build 28 or 30, say so where it matters. **Next, when the runs are over: put it into his game** instead of the plain 0.4.4, a pack of his own: `build.py <0.4.4> <game> <new folder> --only transparent_menu --keep-release` out of `.work/ft_water_rays`, then `komp_switch.ps1`.
+
+**Public:** pack [0.4.5](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5) and launcher [0.5.6](testcases/reports/2026-12-24_launcher056_release.md), both of 24 December. The README names all 156 mods and their authors since 10:23, public main 4ffee4c, bug 291.
+
+**Where to continue, in this order:**
+
+- [ ] 1. 🪟 **The transparent menu «Графика»,** [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), [cases](testcases/TC_komp_menu166.md), [report](testcases/reports/2026-12-24_komp046_menu.md), branch `feature/transparent-settings` of both repositories, folder `.work/ft_transparent`. His choice from the mockup: «Просто Графика», «без плашек медленно». It opened at the first press at 10:32, the world lives behind it, the row in use stays alone, Escape leads back, and the page is equal in 177 widgets before and after, twice.
+  - ✅ **Every case is seen in the game,** [report](testcases/reports/2026-12-24_komp046_menu_hand.md). Merged into `0.4.6`, private 98379ff, public 1b62933, `test_build.py` 28 of 28. Build 28 holds his two wishes of 14:04, the words about the row at the bottom and five seconds, and [bug 297](bugs/297_komp_button_moves_under_the_pointer.md). Found on the way: R, a held T, the lock of the page, [bug 295](bugs/295_komp_typed_fraction.md).
+  - The stand: `bash .work/m166/run2.sh <run> ru|en`, then `bash .work/m166/m.sh <run> <case>`, the cases stand at the top of `testcases/tools/komp_menu166.py`; the hand in front: `front.sh`, `TOOL=hand f.sh`. 🔴 New scripts want a new start of the game, a restart of the module inside it ends the game, EXP-0829. At the end `komp_menu166.py out` before `turn.py back`.
+  - ✅ The menu goes into 0.4.6 on his word of 16:19, the texts about it stand in the notes, the README and the guide, public 66de3c7.
+  - 🔴 The button opens the menu at any moment, an attack does not close it. [OWNER] 24 December 2026 12:19 Minsk · «кнопка должна открывать меню в любой момент. Это ответственность игрока стоять в безопасном месте на время работы с меню настроек графики». The rule of danger goes out of `menu.lua`.
+  - Then: English with the words at the bottom, the ways out once more on the last build, `m.sh <run> ways`.
+  - 0.4.6 waits for it. [OWNER] 24 December 2026 12:19 Minsk · «делаем меню». 13:00: no word about enemies in its texts. 13:03: the row on the page is «Настроить в игре». All verbatim in plan 166.
+- [x] 2. 🧩 **The composer:** the step `transparent_menu` stands in `0.4.6`, the eight sliders of the next pack may start from there.
+- [ ] 3. 🎮 **The rest of the runs,** block game045d below: towns and inns, wear and faces, the last arrow, `komp_lua_cost`, `komp_mspr_frames`. Then the candidate by `build.py` for all editions and languages, base `.work/ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4` · one independent reader of the whole batch, house rule 31 · both editions looked at · the publication on his word, [plan 181](../OblivionRemastered/plans/181_komp046.md). Proven for 0.4.6: bugs 281, 285, 286, 287, 288, 290, 291, the bar of the summoned.
+- [ ] 4. ✍️ **The texts of 0.4.6,** `.work/ft_046/github`: the words about the menu are in since 24 December 16:20. `texts.py list` names what waits: `icons`, `eyes`, `fog`, `wheel`, `shirts`, `camera_lock`. Left for the release: the English pictures of the clock and of the lesson from the English candidate, a film of the menu, weights, builds, the printed guide, a second reader.
+- [ ] 5. ⚖️ **[Epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3:** [verdicts](ideas/oblivion/VERDICTS.md), 57 keep, 13 repair, 2 take out, 84 open, `komp_verdicts.py` checks it. tour_1002 has no still, the game fell before the first one.
+- [ ] 6. 🎬 **The page of 0.4.5:** the Russian map with the cursor, blocks docs056 and game045d. Four promises wait for a run: `sounds`, `unvoiced`, `guard`, `noise`.
+- [ ] 7. 🚀 **The next launcher,** branch `feature/launcher-dead-ends`, e37a064, folder `.work/launcher057`, [backlog](plans/launcher057_backlog.md). Repaired and checked on the built EXE, the window was not opened, number and release want his word.
+- [ ] 8. **Disk,** 74 GB free at 10:09. To go: `.work/launcher055`, `launcher056` by `git worktree remove`, `.work/upd043` · worktrees of branches that stand in 0.4.5 · after their reading `.work/lua281`, `reshud`, `walks`, `summon`, `luacost`, `bow`, `frames`, `cameralock`, `teacher`, `threat`, `undo`, `verdicts`, `tour`, `gold`, `merge046`, `ft_lua_thread`. Stay: `cand5`, `komp041/_work/full05`, `OblivionRemastered/_work`, `.work/m166/fonts`, the mockup reads them.
+
+🔴 **0.4.6 is open again and there is no hurry.** [OWNER] 24 December 2026 15:44 Minsk · «Все делаем, работаем. С релизом не торопимся, чем больше в него возьмем, тем лучше». So all five repairs, armour icons, eyes, long shirts, wheel, fog, and the eight further sliders. 🔴 **No repair of the reflections:** 15:57 · «Наш фикс SSR пока не реализован, его в сборку не берем». The water by rays stays in his own build alone, branch `feature/water-rays`, [plan 181](../OblivionRemastered/plans/181_komp046.md).
+
+❓ **For Nikolai, no hurry:** the repair of the dungeons, [bug 290](bugs/290_komp_threat_level_of_dungeons.md), is in 0.4.6, he may take it out · may TesSyncMapInjector leave, [card](ideas/oblivion/nexus-1272.md), may AAA_EOBHookPad, may DisplayDateTimeLocation, [bug 181](bugs/181_komp_clock_widget.md), the advice is yes three times · the middle mouse button locks the camera on an enemy, on by default · «Исправленная ваниль» gets one thing in 0.4.6, the button «Отзыв» off the second thread · the number of the next launcher · the ear: 5720, 5728, 5689, 4957, 5874 · horses in the generator, the advice is to leave them out · the weather in the launcher, [idea 38](ideas/oblivion/38_launcher_snow.md) · whether the skills go into 0.5.0 · Russian names for spells and potions, [bug 173](bugs/173_komp_altar_name.md).
+
+**After it, agreed with him, nothing begun:** 🎨 [the quality of things](ideas/oblivion/37_item_level_and_quality.md), it needs an epic plan · 🧠 [KrinikOblivionHeroLeveling](../OblivionRemastered/plans/176_EPIC_skills_without_end.md), first step the audit, `.work/team050/skills.txt`.
+
+**Voice:** short, at least every five minutes, he asked at 02:52 to turn the machine down. HOUSE_RULES.md and MASTER_PLAN.md hold an older uncommitted rewrite, their newest lines stand in the working copy only.
+
+⚠️ Owed: the judge pass over the works of the night of 24 December, force-closed at 05:06, over `main045f` and `main045g`. The claims about the menu were read again at the closing: what ran on which build stands in the report.
+
+KNOWLEDGE of session 1a4bb154: what an open window costs, the two halves of the world behind it, the number field, a reset line by line, the row of a button, `RestartMod`, all in the game map · EXP-0828, EXP-0829 · house rule 48b · the memory `owner-screen-only-his-own-build`.
+<!-- /main045f -->
+
 ## 24 December 2026 · Creature generation and closed points of 0.4.5, moved by the seat game045c
 
 Moved verbatim at the closing of session a6b98224, 2026-12-24, STATUS.md was over its budget. The headings of the two sections stand one level lower.

@@ -1,6 +1,6 @@
 # Bug 296 — A hero who dies with the shortcut wheel open recovers ten times slower until the game is started anew
 
-**Status:** 🔧 seen in the game on 24 December 2026 16:41, run old1 with the released script: he dies with the wheel open, and after the load six numbers of regeneration stay at a tenth, 0.016 for 0.16, 0.75 for 7.5, 1.2 for 12. The repair is in the game now, run new1
+**Status:** 🔧 repaired and seen in the game, 24 December 2026 16:58, [report](../testcases/reports/2026-12-24_komp046_trials.md). The released script kept six numbers at a tenth after a death. The first repair kept the whole world at a tenth when the save was one of the same world, `ClientRestart` stays silent then. The second hears the end of every load too, all seven numbers are back. Step `wheel.py`, `feature/lua-one-thread`, closed with the release of 0.4.6
 **Severity:** S2 when it holds in the game: health, magicka and fatigue come back ten times slower, after a second such death a hundred times, nothing on the screen says why
 **Version/build:** Slow Motion Shortcut Wheel 0.1.3 of Xorberax, [Nexus 1201](https://www.nexusmods.com/oblivionremastered/mods/1201), the newest one, Full of both languages · **When/context:** 2026-12-24 13:15 +03:00 Minsk, the row 1201 of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), seat lua046h
 **Goal:** Avoid. No number of the game stays changed after the wheel is gone.

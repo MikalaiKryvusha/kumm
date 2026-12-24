@@ -1,6 +1,6 @@
 # Bug 293 — The armour icons of OblivionUI lie in the wrong folder, the game never shows them
 
-**Status:** 🔧 the repair is written and connected, `tools/pack050/oblivion_ui.py`, private ee09b64 of `feature/lua-one-thread`, 28 tests of the composer pass. Nobody has seen it in the game yet, seat lua046h does that
+**Status:** 🔧 the pictures are seen in the game, 24 December 2026 16:49, [report](../testcases/reports/2026-12-24_komp046_trials.md): iron helmet, iron shield and all of leather have changed, the iron cuirass and the iron gauntlets have NOT. Open: why these two, and the word of Nikolai about the look, picture `.work/НА ОТСМОТР НИКОЛАЕМ/046 значки доспехов/znachki_bylo_stalo.webp`. The step `oblivion_ui.py` is connected
 **Severity:** S2: 273 of the 452 pictures Nikolai gave on 11 December have never been seen by a player, in every Full since 0.1.0
 **Version/build:** OblivionUI_P, our own build of 11 December 2026 17:01, `OblivionRemastered/_unpacked/OblivionUI`, in Full of both languages up to 0.4.5 · **When/context:** 2026-12-24 12:42 +03:00 Minsk, the row `oblivion-ui` of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), seat lua046c
 **Goal:** Achieve. Every picture of OblivionUI stands in the inventory at its thing.

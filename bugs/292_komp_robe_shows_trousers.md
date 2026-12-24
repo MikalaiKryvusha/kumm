@@ -1,6 +1,6 @@
 # Bug 292 — Trousers show through the belt of a robe since Robe Unlocker
 
-**Status:** 🔴 OPEN, seen once, the people it touches are counted, not one of them has been looked at yet
+**Status:** 🔧 repaired and seen in the game, before and after, Lady Rogbut and Arriana Valga, 24 December 2026 16:47, [report](../testcases/reports/2026-12-24_komp046_trials.md). Step `long_shirts.py`, `feature/lua-one-thread`, closed with the release of 0.4.6
 **Severity:** S3 for the look, but it stands in front of the player at named people: Umbacano, Lucien Lachance, Corvus Umbranox
 **Version/build:** Full in both languages, every one with RobesUnlocker.esp, [Nexus 836](https://www.nexusmods.com/oblivionremastered/mods/836), 1.0, seen on 0.4.5 c7 · **When/context:** 2026-12-24 12:32 +03:00 Minsk, the tour of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), run tour_1227, seat lua046c
 **Goal:** Achieve. The hero may wear greaves, gloves and boots under a robe, and nobody in the world looks worse for it.

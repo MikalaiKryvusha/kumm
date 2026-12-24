@@ -107,6 +107,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0834 · 2026-12-24 · ❌→✅ · #oblivion #lua #testing #model #claims
+class: model-knows-only-its-own-paths
+mechanized: `test_wheel.lua` of the pack has the walk «loads in the same world», red on the released script and on the first repair
+**A repair was green in 13 walks of a model and red in its first death in the game.** The shortcut wheel waited for `ClientRestart` after a load. The game calls it only when the load brings a new
+controller, a save of the world the hero died in brings none, and the whole world stayed at a tenth, worse than before the repair. The model had one kind of load, written by the one who wrote the repair.
+**Lesson:** a model proves the paths that stand in it. Before a repair of a state goes further, name every way the state can end in the game, a load in the same world, in another world, a door, a title
+screen, and ask the log which event comes on each. The end of every load is `VLevelChangeData:OnFadeToGameBeginEventReceived`.
+**Repro:** `komp_trials.py step <lock> <run> wheel` without a door before it, KUMM bug 296, run new1.
+
 ### EXP-0833 · 2026-12-24 · ❌→✅ · #tools #dry #git
 class: act-without-checking-target
 none-cheap: the row in the table of tools is the cheap part, the look before the name is a habit
