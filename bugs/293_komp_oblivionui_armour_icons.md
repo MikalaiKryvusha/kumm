@@ -36,7 +36,9 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 
 [OWNER] 24 December 2026 17:08 Minsk · «поэтому просто новую одну и ту же показываем и все». [AI] The new icons go into 0.4.6. [/AI]
 
-[OWNER] 24 December 2026 17:09 Minsk · «сам сможешь снять недостоющие иконки? силами движка игры?». [AI] The four missing drawings are to be taken from the models of the game by its own camera, the thing alone, without a background, 256 x 256 with transparency. First one piece, the cuirass of `imperialwatch`, beside the new icons for his eye, then boots, gauntlets and greaves. Not tried yet. [/AI]
+[OWNER] 24 December 2026 17:09 Minsk · «сам сможешь снять недостоющие иконки? силами движка игры?». [AI] The four missing drawings are to be taken from the models of the game by its own camera, the thing alone, without a background, 256 x 256 with transparency. First one piece, the cuirass of `imperialwatch`, beside the new icons for his eye, then boots, gauntlets and greaves. [/AI]
+
+**The cuirass is taken,** `game046i`, 24 December 2026 17:28, `testcases/tools/komp_icon_shot.py`: a scene capture with `CaptureSource` 0 gives the picture and the inverse opacity in the alpha channel, the background is clean. [OWNER] 24 December 2026 17:29 Minsk, over the picture · «красиво получилось». [AI] It goes in as it is, with the sleeves, `.work/icons293/own/imperialwatch_m_cuirass.png`, the large one beside it. The other three are taken the same way in the same start of the game. [/AI]
 
 ## Fix plan
 
