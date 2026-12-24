@@ -12,7 +12,7 @@
 
 🎉 **Pack 0.4.5 is public since 24 December 2026 03:50,** [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5), «Latest», 22 files, 390 MB, [report](testcases/reports/2026-12-24_komp045_release.md). Private 64fdb5e and public 138db5f stand on `main` and under the tag v0.4.5. **Launcher 0.5.6 is public since 03:27,** [report](testcases/reports/2026-12-24_launcher056_release.md). The day before it stands in the [history](PROJECT_HISTORY.md#24-december-2026--the-top-of-statusmd-at-the-closing-of-main045c).
 
-**Seats:** `main045d` coordinates after `main045c`, session dc29b3be. `game045` has the game and the lock kumm-mods045, `docs056` the texts and the mockup, `lua046` the scripts and the audit. RemoteLLM was restarted at 03:48 on his word, all chats were woken again by `%LOCALAPPDATA%/RemoteLLM/restart-kumm-1224.cjs`, the project to-the-river stands in its list.
+**Seats:** `main045d` coordinates after `main045c`, session dc29b3be. `game045` has the game and the lock kumm-mods045, `docs056b` after `docs056` the texts and the mockup, `lua046` the scripts and the audit. RemoteLLM was restarted at 03:48 on his word, all chats were woken again by `%LOCALAPPDATA%/RemoteLLM/restart-kumm-1224.cjs`, the project to-the-river stands in its list.
 
 **In the game folder** lies candidate c7, Full RU, `game045` films on it. At the end `turn.py back` with PASS: his 0.4.4, aed5d8c2eebe, and the three compass files. He says when he wants 0.4.5 in his game.
 
