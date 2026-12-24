@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 07:01 +03:00 Minsk · seat lua046c
 > **Parent:** [bug 285](../bugs/285_komp_ru_gold_map.md) · pack 0.4.6
-> **Status:** the offline cases have passed, the game waits for the seat that holds it
+> **Status:** all cases have passed on 24 December 2026, [report](reports/2026-12-24_komp046_gold_map_game.md)
 > **Outbound:** composer step `tools/pack050/gold_map.py`, guard `tools/archive_order.py`, runner `testcases/tools/komp_gold_map.py`, the report goes to `testcases/reports/`
 
 **Goal:** Achieve. The Russian player of Full sees the golden map Nikolai chose, in the province and in the Shivering Isles, and the other pictures of the translation stay.
@@ -33,10 +33,10 @@ python -B -X utf8 testcases/tools/komp_gold_map.py guest <lock name>
 
 | Case | Steps | Before | After | Status |
 |---|---|---|---|---|
-| G1 | the engine is asked for the size of the picture of the Shivering Isles | 2048, the translation | 4096, the golden mod | [NOT-TESTED] |
-| G2 smoke, by eye | the map of the province, near and whole | the names in a handwritten letter, greyer | the names in a printed Russian letter, golden | [NOT-TESTED] |
-| G3, by eye | the map of the Shivering Isles, near and whole | not opened | golden, Russian names, the markers on their places | [NOT-TESTED] |
-| G4 neighbour, by eye | the map of Leyawiin | not opened | the map of the town as before | [NOT-TESTED] |
-| G6 | MSPR.log | «zzz_ru_gold_4kmap_bymadis_P does nothing» | no such line about it | [NOT-TESTED] |
+| G1 | the engine is asked for the size of the picture of the Shivering Isles | 2048, the translation | 4096, the golden mod | **pass**, 24 December 08:01, [report](reports/2026-12-24_komp046_gold_map_game.md) |
+| G2 smoke, by eye | the map of the province, near and whole | the names in a handwritten letter, greyer | the names in a printed Russian letter, golden | **pass**, 24 December 08:01, [report](reports/2026-12-24_komp046_gold_map_game.md) |
+| G3, by eye | the map of the Shivering Isles, near and whole | not opened | golden, Russian names, the markers on their places | **pass**, 24 December 08:25, [report](reports/2026-12-24_komp046_gold_map_game.md) |
+| G4 neighbour, by eye | the map of Leyawiin | not opened | the map of the town as before | **pass**, 24 December 08:01, [report](reports/2026-12-24_komp046_gold_map_game.md) |
+| G6 | MSPR.log | «zzz_ru_gold_4kmap_bymadis_P does nothing» | no such line about it | **pass**, 24 December 08:01, [report](reports/2026-12-24_komp046_gold_map_game.md) |
 
 **Control:** the start `before` has to show the map of the translation, else the run proves nothing.
