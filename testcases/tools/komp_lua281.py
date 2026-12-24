@@ -1,8 +1,11 @@
-"""KrinikOblivionManager and KrinikOblivionCharacterSaver without a second thread, KUMM bug 281, cases of testcases/TC_komp_lua281.md. [NOT-TESTED in the game]
+"""KrinikOblivionManager and KrinikOblivionCharacterSaver without a second thread, KUMM bug 281, cases of testcases/TC_komp_lua281.md.
+[TESTED: 24 December 2026, testcases/reports/2026-12-24_komp046_lua281.md. `editor`, S5 while the library writes, S8 and S9 are NOT-TESTED]
 
   komp_lua281.py turn <pack he plays>     everything: lock, trial pack Full RU with the menu and the editor, Full EN with the menu, his pack back, lock free
   komp_lua281.py guest <lock name>        only the two runs, inside the turn of another seat that holds the lock of that name and has kept his build. The trial
                                           pack stays installed, the seat brings his build back with its own tool
+  komp_lua281.py editor <lock name>       the character editor alone in the Full RU that is installed, the two mods of the branch swapped in and taken out again,
+                                          komp_swap.py. One start, about three minutes
   komp_lua281.py take <pack he plays> · install <ru|en> · cases <ru|en> <run name> · back <pack he plays> · give      the same steps one by one
   komp_lua281.py stop <run name>          the end by hand after a run that broke
 
@@ -18,6 +21,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import struct
 import subprocess
 import sys
@@ -25,9 +29,10 @@ import time
 
 HERE = Path(__file__).resolve().parent
 KUMM = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
+sys.path[:0] = [str(HERE), str(HERE / "komp-mods045"), str(HERE / "komp-voices"), str(HERE / "komp-combat")]
 import komp_session as session  # noqa: E402
 import turn  # noqa: E402
+from komp_swap import swapped  # noqa: E402
 
 WORK, WHO = KUMM / ".work/lua281", os.environ.get("KOMP_LUA281_WHO", "kumm-lua281")  # a guest hands the name on to the process on the hidden desktop
 PACK = Path(os.environ.get("KOMP_LUA281_PACK", KUMM / ".work/gold/t3"))
@@ -252,11 +257,12 @@ class Run:
         """Export to the end, as the hand does it. (file, new lines, state before, state after, seconds until the view was back)"""
         file = PRESETS / (name + ".json")
         assert name.startswith("L281_") and not file.exists(), name
-        before = self.ask(STATE)
         for step in ("page 2", "dialog 1"):
             self.ask(PRESS, step)
             time.sleep(.5)
+            session.say("INFO", name, step, self.ask(STATE).split("yaw")[1])
         assert self.ask(NAME, name) == name
+        before = self.ask(STATE)        # behind the window for the name: in run ru_0835 the hero was held since that window had opened
         self.fresh()
         lines, began = [], time.monotonic()
         self.ask(SAVE, f"{held} {cancel}")
@@ -294,6 +300,45 @@ class Run:
             session.say("SEE", case, "«Глаза закрыты» in the window")
             self.ask(PRESS, "dialog 2")
             time.sleep(.5)
+        time.sleep(2.5)
+        left = sorted(p.name for p in PRESETS.glob("capture*"))
+        self.check(case + " no picture is left behind", not left, left)
+
+    def holds(self):
+        """S8. Who holds the hero in the editor: the window for the name is opened and closed again, no portrait is taken."""
+        rows = [("the page", self.ask(STATE))]
+        for step in ("page 2", "dialog 1", "dialog 2"):
+            self.ask(PRESS, step)
+            time.sleep(.7)
+            rows.append((step, self.ask(STATE)))
+        for label, state in rows:
+            session.say("INFO", "S8", label, state.split("yaw")[1])
+        self.check("S8 the window for the name leaves the hero as he was", rows[0][1] == rows[-1][1], rows[0][1], "|", rows[-1][1])
+
+    def leave(self):
+        """S9. The editor is finished and the hero walks in his cell."""
+        from king import DONE, NAME as HERO
+        from cases import PRESS as MOVE       # through the input of the game, a real key would go to the screen of the player
+        self.ask(HERO, "Проба")
+        self.ask(DONE)
+        time.sleep(2.5)
+        asks = 'local vm=FindFirstOf("VMessageMenuViewModel") return valid(vm) and vm:GetMessage():ToString() or ""'
+        question = self.ask(asks)
+        session.say("INFO", "S9 the game asks:", question[:120])
+        if "Вы уверены, что хотите выбрать" in question:
+            self.scene.send("message", "Вы уверены, что хотите выбрать")
+        self.until(lambda: self.ask(HERO, "Проба") == "no editor", 30, 1)
+        time.sleep(6)
+        flags = 'local pc=controller() return "look="..tostring(pc:IsLookInputIgnored()).." move="..tostring(pc:IsMoveInputIgnored())'
+        place = 'local p=controller():K2_GetPawn():K2_GetActorLocation() return ("%.0f %.0f"):format(p.X,p.Y)'
+        held, start = self.ask(flags), [float(x) for x in self.ask(place).split()]
+        self.ask(MOVE, "Movement/IA_Game_Movement_MovementForward 50")
+        time.sleep(2)
+        end = [float(x) for x in self.ask(place).split()]
+        way = ((end[0] - start[0]) ** 2 + (end[1] - start[1]) ** 2) ** .5
+        self.g.still("cell", 1920)
+        self.check("S9 the hero walks after the editor", held == "look=false move=false" and way > 5, held, "way %.0f" % way)
+        session.say("SEE", "S9 the cell", self.folder / "cell.webp")
 
     def failure(self):
         before = self.ask(STATE)
@@ -345,10 +390,11 @@ def inside(language, name):
                 run.shut(last[0])
             run.case("S1", run.editor)
             run.case("S2", lambda: run.portrait("S2", "L281_open", 0))
-            run.case("S3", lambda: run.portrait("S3", "L281_blink", 700))
+            run.case("S3", lambda: run.portrait("S3", "L281_blink", 450))
             run.case("S4", lambda: run.refused("S4", "L281_closed", held=4000))
             run.case("S5", lambda: run.refused("S5 the same frame", "L281_cancel", cancel=0))
             run.case("S5", lambda: run.refused("S5 while the camera moves", "L281_later", cancel=150))
+            run.case("S5", lambda: run.refused("S5 while the library writes", "L281_writes", cancel=380))   # asked for after 230 ms, there after 520, run ru_0835
             run.case("S6", run.failure)
             run.case("S7", run.neighbours)
         # In English the window of the feedback stays open while the game quits: a pipe that waits would hold the game here.
@@ -364,6 +410,50 @@ def inside(language, name):
         after = sorted(p.name for p in PRESETS.iterdir()) if PRESETS.exists() else []
         session.say("PASS" if after == presets else "FAIL", "his own presets are as before", len(after))
     session.say("RESULT", language, "all passed" if not run.bad else "FAILED: " + ", ".join(run.bad))
+
+
+def alone(name):
+    """On the hidden desktop: the editor without the main menu cases."""
+    folder = WORK / "runs" / name
+    run, presets = None, sorted(p.name for p in PRESETS.iterdir())
+    try:
+        session.start(folder, WHO, turn.SAVES["full", "ru"], "ru", enter=False)
+        run = Run(folder, "ru")
+        run.scene.send("selftest")
+        assert run.until(lambda: run.widget("TitleScreen"), 45), "no title screen"
+        run.scene.send("titleclick")
+        assert run.until(lambda: run.widget(WORDS["ru"][1]), 45), "no main menu"
+        time.sleep(3)
+        run.case("S1", run.editor)
+        run.case("S8", run.holds)
+        run.case("S2", lambda: run.portrait("S2", "L281_open", 0))
+        run.case("S3", lambda: run.portrait("S3", "L281_blink", 450))
+        run.case("S5", lambda: run.refused("S5 while the library writes", "L281_writes", cancel=380))
+        run.case("S9", run.leave)
+    finally:
+        if folder.exists() and session.running():
+            session.stop(folder)
+        clean()
+        after = sorted(p.name for p in PRESETS.iterdir())
+        session.say("PASS" if after == presets else "FAIL", "his own presets are as before", len(after))
+    session.say("RESULT", "editor", "all passed" if not run.bad else "FAILED: " + ", ".join(run.bad))
+
+
+def editor(who):
+    os.environ["KOMP_LUA281_WHO"] = turn.WHO = who
+    turn.mine()
+    assert not session.running(), "a game is open"
+    receipt = json.loads(turn.RECEIPT.read_text("utf-8-sig"))
+    assert (receipt["profile"], receipt["language"]) == ("full", "ru"), "Full RU has to be installed"
+    step = runpy.run_path(str(Path(os.environ.get("KOMP_LUA281_BRANCH", KUMM / ".work/ft_lua_thread")) / "tools/pack050/one_thread.py"))
+    files = {GAME / path: body for path, body in step["build"]()["ru"].items()}
+    files = {path: body for path, body in files.items() if path.read_bytes() != body}
+    (WORK / "runs").mkdir(parents=True, exist_ok=True)
+    name = "editor_" + time.strftime("%H%M")
+    with swapped(files, WORK / "kept"):
+        output = WORK / f"{name}.out"
+        code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "alone", name]).returncode
+        print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|INFO|RESULT) |Error|gone", x)), "\nexit", code)
 
 
 def fits(pack):
@@ -432,7 +522,7 @@ def whole(pack):
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    steps = {"turn": whole, "guest": guest, "take": take, "install": install, "cases": cases, "inside": inside, "back": back, "give": turn.give, "stop": lambda name: session.stop(WORK / "runs" / name)}
+    steps = {"turn": whole, "guest": guest, "take": take, "install": install, "cases": cases, "inside": inside, "editor": editor, "alone": alone, "back": back, "give": turn.give, "stop": lambda name: session.stop(WORK / "runs" / name)}
     if step not in steps:
         raise SystemExit(__doc__)
     steps[step](*rest)

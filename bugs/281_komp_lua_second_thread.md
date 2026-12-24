@@ -1,6 +1,6 @@
 # Bug 281 — our own Lua runs on a second thread and can crash the game inside UE4SS
 
-**Status:** 🔧 repair written 2026-12-23 23:17 +03:00, not in the game yet
+**Status:** 🔧 the counter is out since 0.4.5, the manager and the character saver pass in the game, [report](../testcases/reports/2026-12-24_komp046_lua281.md), closed with the release of 0.4.6
 **Severity:** S1, a crash to the desktop, the code is in every Full from 0.4.1 to 0.4.4
 **Version/build:** UE4SS 4.0.0 30afe5ff, KrinikOblivionTweaks builds 1 to 10 · **When/context:** 23 December 2026 23:13 +03:00, the control run m1 of [the amulet](../testcases/TC_komp_amulet.md)
 **Goal:** Avoid. No Lua of ours runs outside the game thread while the player plays.
@@ -32,7 +32,8 @@ We had paid for it in Conan: EXP-0062, [bug 85](85_DONE_conan_crash_keybind_lua_
 - [ ] KrinikOblivionManager, for 0.4.6, branch `feature/lua-one-thread` of both repositories. ✅ Written on 24 December 2026: the pipe of the button «Отзыв» is kept for the session and never closed, so nobody waits for it, the retry for UE4SS 3.0.1 is gone. All eight variants of c6 bring the same UE4SS.dll, 3843d81a8280, with both timers of the game thread. Open: the row in the composer, the game.
 - [ ] KrinikOblivionCharacterSaver: `portrait.lua` and `shutter.lua`, only while a hero is saved, for 0.4.6, the same branch. ✅ Written: `ExecuteInGameThreadWithDelay`. The replay `testcases/tools/komp_shutter107.lua` passes, the old file fails it. Open: the row in the composer, a run in the editor.
 - [x] **The row in the composer,** 24 December 2026, 03:46, seat lua046: `tools/pack050/one_thread.py`, row `one_thread`, build 2 of both mods. Fed with the sources of before it makes the released files again, both languages, but for the line ends. The guard names KrinikOblivionHideUI alone and is green, 21 tests pass. The step refuses another base and a changed script without a row in its list. The trial pack cf6813a56d57, `.work/lua281/t1`, differs from candidate c6 in two files of Fixed Vanilla and six of Full, all of them of these two mods.
-- [ ] **The run in the game,** one command, `testcases/tools/komp_lua281.py turn <folder of the installed pack>`, [cases](../testcases/TC_komp_lua281.md), after the release of 0.4.5.
+- [x] **The run in the game,** 24 December 2026 08:35 to 08:41, [report](../testcases/reports/2026-12-24_komp046_lua281.md): the menu in both languages, the button, the portrait, a cancelled one, a failed one. One command, `testcases/tools/komp_lua281.py turn <folder of the installed pack>`, [cases](../testcases/TC_komp_lua281.md), after the release of 0.4.5.
+- [x] **Found by that run, old, build 1 has it too:** a cancelled export left its picture of 0.5 MB in the folder of the presets, the library writes on a thread of its own and was later than the removal. KrinikOblivionCharacterSaver build 3 goes on looking for two seconds, private 7751b0f, public 6ce064a, `test_portrait.py`. [NOT-TESTED in the game]
 - [x] A guard in the composer, `test_no_lua_of_ours_loops_on_a_second_thread`: it sees the fault of 0.4.4 and names the three files above and KrinikOblivionHideUI, one key and no hook.
 - [ ] 🔴 **The rewritten AutoLocalMap opened the world map in a town,** run r1 of 24 December 2026: `GetWorld()` of the view models is empty in the game. It asks the window of the game now, branch `0.4.5` ead8369, tests pass, not in the game yet. [Report](../testcases/reports/2026-12-24_komp045_r1.md).
 - [x] AutoLocalMap polled five times a second from the foreign thread, the map closed or not. No loop any more, the mod answers the native calls of the menu, seat mods045, `feature/mods045` aa54be8. MToCloseMap closed the menu from the thread of the keys, repaired by the same step. Not in the game yet.
@@ -42,7 +43,7 @@ We had paid for it in Conan: EXP-0062, [bug 85](85_DONE_conan_crash_keybind_lua_
 
 **The foreign ones,** read whole on 24 December 2026: DynamicMagicCrafting calls the second thread only where the new functions are missing, never in our pack, [card](../ideas/oblivion/nexus-3484.md). TesSyncMapInjector writes the list of models from the second thread at every start, and the loader MSPR has written the same before it: take it out, [card](../ideas/oblivion/nexus-1272.md), Nikolai decides. Without it no Lua of Full works on a second thread any more, but for single keys: KrinikOblivionHideUI, MToCloseMap, which hands its work to the game thread, and BPModLoaderMod of UE4SS.
 
-**Hygiene:** 21 tests of the composer, the replay of the shutter, `luac` over all Lua of both mods. **Functional run:** NONE yet.
+**Hygiene:** 21 tests of the composer, the replay of the shutter, `luac` over all Lua of both mods. **Functional run:** two starts of the trial pack of 0.4.6, Full RU and Full EN, [report](../testcases/reports/2026-12-24_komp046_lua281.md). Left for the short run `editor`: a blink of 0.45 s, a cancel while the library writes, whether the hero walks after the editor.
 
 ## Links
 
