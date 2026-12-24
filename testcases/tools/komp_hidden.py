@@ -41,6 +41,26 @@ def standing(who):
     each = ct.WINFUNCTYPE(wt.BOOL, wt.LPWSTR, wt.LPARAM)(lambda name, _: names.append(name) or True)
     user.EnumDesktopsW(user.GetProcessWindowStation(), each, 0)
     ours = [n for n in names if n.startswith("Komp") and len(n) == 16]
+    if len(ours) > 1:       # a start that fell leaves a process on its desktop, KUMM bug 304. The game stands where its window is
+        user.OpenDesktopW.restype, user.OpenDesktopW.argtypes = wt.HANDLE, [wt.LPCWSTR, wt.DWORD, wt.BOOL, wt.DWORD]
+        user.EnumDesktopWindows.argtypes, user.CloseDesktop.argtypes = [wt.HANDLE, ct.c_void_p, wt.LPARAM], [wt.HANDLE]
+        user.GetWindowThreadProcessId.argtypes = [wt.HWND, ct.POINTER(wt.DWORD)]
+        table = subprocess.run(["tasklist", "/NH", "/FO", "CSV", "/FI", "IMAGENAME eq OblivionRemastered-Win64-Shipping.exe"], capture_output=True).stdout
+        games = {int(x.split(b'","')[1]) for x in table.splitlines() if x.startswith(b'"Oblivion')}
+
+        def holds(name):
+            found, desk = set(), user.OpenDesktopW(name, 0, False, 0x41)
+
+            def visit(window, _):
+                pid = wt.DWORD()
+                user.GetWindowThreadProcessId(window, ct.byref(pid))
+                found.add(pid.value)
+                return True
+            call = ct.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)(visit)
+            user.EnumDesktopWindows(desk, call, 0)
+            user.CloseDesktop(desk)
+            return bool(found & games)
+        ours = [n for n in ours if holds(n)]
     if len(ours) != 1:
         raise SystemExit(f"{len(ours)} hidden desktops: {ours}")
     return ours[0]

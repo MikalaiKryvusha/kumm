@@ -143,17 +143,17 @@ The chat «Графика 0.4.7 — шкалы и меню», 22:34 to 22:53, cl
 <!-- /graphics047b -->
 
 <!-- game046l -->
-## The game of 0.4.6 and the runs of 0.4.7, seat game046l, session 9a96850e, since 24 December 2026 21:53
+## The game of 0.4.6, seat game046l, session 9a96850e, 21:53 to 23:09 on 24 December 2026, closed, `main045l` has it all
 
-The game, its folder and the lock kumm-mods045 are this seat's since 22:03. The coordinator is `main045l`. Neighbours ask for a run with one command, what is expected and how many minutes, the queue: `.work/team045c/QUEUE_game.md`. The gates of 0.4.6 go first. Who is who: `.work/team045c/ROSTER.md`. Aloud speaks the coordinator alone, his word of 22:02.
-
-- [x] 📋 **The runs of c2 are written down,** [report](testcases/reports/2026-12-24_komp046_c2_game.md): four editions pass, L3 of bug 301 passes, L2 is red. The two red lines of the icons were a fault of the stand, `komp_trials.py` is mended.
-- [x] 🔧 **Build 32 over the installed c2 is green,** all fifteen sliders on Ultra 88 of 88 over three starts, N4, N5, N6, N11 28 of 28, [report](testcases/reports/2026-12-24_komp046_c3_game.md). The script of c2 is back, compared.
-- [ ] 🚚 **The closed game is with `build046l`** since 22:26 for the updates of c3, until he writes «обновления кончились».
-- [ ] 🎮 **c3, the gate of the release:** `bash .work/game046l/c3.sh D:/work/ai_sandbox/KUMM/.work/komp046/c3/Krinik_Oblivion_Mod_Pack_0_4_6 c3`, recipe 1f3b4955aff8, parts 1 and 2 are the gate, one line to `main045l`. The parts from 3 on go on behind the publication, a third argument names the first part.
-- [ ] 👥 **The neighbours:** `bash .work/game046l/guests.sh g1` for `icons047` and `quality047`, then the camera for `alchemy047`.
-- [ ] 🌊 **His own build** goes in last, recipe and folder come from `build046l`.
-- [ ] 🎚️ **0.4.7, the runs alone:** cases F1 to F9 of [the four sliders](testcases/TC_komp_sliders8.md) for `graphics047`.
+[OWNER] 24 December 2026 23:08 Minsk, to this seat · «закрывай твой чат».
+- [ ] 🚦 **The last look before 0.4.6, four minutes:** `bash .work/game046l/half2.sh c3rl2e over_c3rl2b`, under the lock kumm-mods045, c3 stands in the game, recipe 1f3b4955aff8. Wanted: «PASS the lamps after a new start, wanted 4». It is the second half of L2, [bug 301](bugs/301_komp_reset_slider_forgets.md), the first half passes on c3, [report](testcases/reports/2026-12-24_komp046_c3_game.md).
+- [x] **Build 32 on the same script over c2:** fifteen sliders 88 of 88, neighbours 28 of 28. The runs of c2: [report](testcases/reports/2026-12-24_komp046_c2_game.md).
+- [ ] 🌊 **His own build,** recipe 392dc2dc78ee, `test_build.py` 30 of 30 at 22:51. His game holds c3, Full RU. Take the lock kumm-mods045, then `python -B -X utf8 .work/g46k/inst.py D:/work/ai_sandbox/KUMM/.work/own046c/Krinik_Oblivion_Mod_Pack_0_4_6 full ru`, `python -B -X utf8 .work/game046l/verify.py .work/own046c/Krinik_Oblivion_Mod_Pack_0_4_6`, `bash .work/game046l/own_his.sh own4`. Two starts, about twelve minutes: his own save and his own numbers in every slider, then water, menu, ends. `own_open.py`, the step `saved` of `komp_own_numbers.py` and the faster hashing of `komp_switch.ps1` run there for the first time.
+- [ ] 🚀 **The next launcher starts the loader with `-notimeout`,** [bug 304](bugs/304_komp_ue4ss_fault_at_start.md): a slow start ends without a game after one minute.
+- [ ] 🎮 **What c3 has not run:** `bash .work/game046l/c3.sh <c3> c3 3`, ten parts, it changes the edition, so his build goes in once more behind it.
+- [ ] 👥 **The queue of 0.4.7** with every command: `.work/team045c/QUEUE_game.md`. Ready and never run: `guests.sh g1`, `scaling.py` for F4, `sheets.sh` for the look of `graphics047`.
+- **To clean when 0.4.6 is out:** `.work/game046l`, `.work/g46k`, the runs `b32*`, `c3*`, `c2*`, `l2*`, `l3*` of `.work/mods045/runs`. `.work/bug304` stays until the bug is closed.
+- KNOWLEDGE: how the modules come into the game and their minute, game map · things the bag never lists, game map · EXP-0848 · `komp_enter.py` waits 300 s for a start.
 <!-- /game046l -->
 
 <!-- game047 -->

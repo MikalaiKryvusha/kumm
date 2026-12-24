@@ -38,6 +38,22 @@ function Call($owner,[string]$name,[object[]]$values){
     for($i=0;$i -lt $values.Count;$i++){if($null -ne $values[$i]){$plain[$i]=$values[$i].psobject.BaseObject}}
     $type.GetMethod($name,$flags).Invoke($target,$plain)
 }
+# One file after the other Get-FileHash took more than a minute for an edition, and five on 24 December 2026 beside a busy disk. Eight at a time take 12 s. A file that is not there
+# has the hash 'missing', so the caller names it.
+Add-Type -ReferencedAssemblies System.Core -TypeDefinition @'
+using System; using System.IO; using System.Security.Cryptography; using System.Threading.Tasks;
+public static class KompHash {
+    public static string[] All(string[] paths) {
+        var all = new string[paths.Length];
+        Parallel.For(0, paths.Length, new ParallelOptions { MaxDegreeOfParallelism = 8 }, i => {
+            if (!File.Exists(paths[i])) { all[i] = "missing"; return; }
+            using (var hash = new SHA256Cng()) using (var file = new FileStream(paths[i], FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20))
+                all[i] = BitConverter.ToString(hash.ComputeHash(file)).Replace("-", "").ToLowerInvariant();
+        });
+        return all;
+    }
+}
+'@
 $planner=Call $asm.GetType('KompPlanner') 'Load' @($folder)
 $state=Call $planner 'Inspect' @($game,$false,$false)
 "before: $($state.Status) $($state.Installed.Version) $($state.Installed.Profile) $($state.Installed.Language) $($state.Installed.Voice) files $($state.Installed.Files.Count)"
@@ -58,8 +74,9 @@ foreach($p in $replace){
     $to="$Backup/files/$p"
     New-Item -ItemType Directory -Force -Path (Split-Path $to) | Out-Null
     Copy-Item -LiteralPath "$game/$p" -Destination $to
-    if((Get-FileHash -LiteralPath $to).Hash -ne $have[$p]){throw "The installed file differs from the receipt: $p"}
 }
+$copied=[KompHash]::All([string[]]@($replace | ForEach-Object {"$Backup/files/$_"}))
+for($i=0;$i -lt $replace.Count;$i++){if($copied[$i] -ne $have[$replace[$i]]){throw "The installed file differs from the receipt: $($replace[$i])"}}
 "backed up $($replace.Count) files"
 $installer=$asm.GetType('KompInstall').GetConstructors($flags)[0].Invoke([object[]]@($planner.psobject.BaseObject))
 $done=Call $installer 'InstallChoice' @($state,$Edition,$Lang,$Voice,$null,$null)
@@ -68,9 +85,11 @@ $after=Get-Content -Raw -Encoding utf8 -LiteralPath $receipt | ConvertFrom-Json
 $recipe=(Get-FileHash "$folder/catalog.json").Hash.ToLower()
 if($after.recipeId -ne $recipe){throw "Receipt names $($after.recipeId)"}
 if($after.files.Count -ne $want.Count){throw "Receipt has $($after.files.Count) files"}
-foreach($f in $after.files){
+$stands=[KompHash]::All([string[]]@($after.files | ForEach-Object {"$game/$($_.path)"}))
+for($i=0;$i -lt $after.files.Count;$i++){
+    $f=$after.files[$i]
     if($want[$f.path] -ne $f.sha256){throw "Unexpected receipt entry $($f.path)"}
-    if((Get-FileHash -LiteralPath "$game/$($f.path)").Hash -ne $f.sha256){throw "Wrong installed file $($f.path)"}
+    if($stands[$i] -ne $f.sha256){throw "Wrong installed file $($f.path)"}
 }
 # A replaced file of the game itself comes back with its own hash. Every other file must be gone.
 $stock=@{}; foreach($f in $state0.files){if($f.original){$stock[$f.path]=$f.original}}
