@@ -1,6 +1,28 @@
 # KUMM — Project History (the chronicle)
 
 
+## 24 December 2026 · the order of the runs of lua046h, moved out of STATUS.md by build046i
+
+Overtaken by the runs of 16:15 to 16:58, verbatim.
+
+- [ ] 🎮 **The turn in the game, in this order,** each with `guest kumm-mods045`, the trials with the lock name behind the step:
+  1. `komp_fog_pace.py`.
+  2. `komp_trials.py open`, then `turning`, `robed`, `eyes`, `icons`, `cancel`, `worlds`, `wheel`, beside it `komp_records_live.py live -`, `close`. This is how it was.
+  3. `komp_swap.py put .work/verdicts/kept <~mods>` with the files of `oui_new`, `eyes_a`, `shirts_new`, a second `put` for `wheel_new`, `open`, all other trials and `robed`, `eyes`, `icons`, `wheel` again, `close`, `komp_swap.py back .work/verdicts/kept`.
+  4. `komp_tour.py` with `cheydinhal_night,bruma_night,skingrad_night` · `west_weald_inn,wawnet_inn,quests` · `arena_night,talos_night,wawnet_road_night,little_camp`.
+
+## 24 December 2026 · the block of the seat docs056, moved out of STATUS.md by build046i
+
+Moved verbatim, 2026-12-24 18:01 +03:00.
+
+### The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b, session a31f0619, closed on 24 December 2026 04:36 Minsk, the coordinator takes the rest
+
+- [ ] **The Russian map with the pointer and the click,** `game045b` films it when Nikolai has left the computer. Then, from KUMM: `python -B -X utf8 testcases/tools/komp_release_clip.py <film> 40,165,2290,1710 1 7.6 1200 .work/ft_045/github/docs/releases/media/0.4.5/map_ru.webp --fps 30 --quality 90`, commit the picture and push it to `main`, `python -B -X utf8 .work/docs045/notes.py <that commit> apply`, commit, push, the page. In `notes.py` the words of `MAP_RU` get «, щелчок выбирает задание». Till then the still stands there.
+- [ ] **Resource HUD,** [bug 286](bugs/286_komp_two_clocks_resource_hud.md). The draft is `.work/docs045/resource_hud.py`. After the stills of lua046, and when the row is really called «Часы над компасом» on the screen: `resource_hud.py apply` writes README row 11, `docs/guide/mods.json`, the known issues in `docs/guide/chapters.json` and one line below the compass in both halves of the notes, then `notes.py <commit of the pictures> apply`. Folder `.work/ft_045/github`, branch `0.4.5`, equal to `main`.
+- [ ] **Promises left out,** nobody has seen or heard them: `sounds`, `unvoiced`, `guard`, `noise` in `.work/docs045/ready.json`.
+- [ ] The lower part of the README and the older chapters of the guide have been read by nobody but their author. The notes and the new pages of the guide have.
+- KNOWLEDGE: EXP-0813 · `komp_page_moves.cjs` in the house rules reference · what stands behind an open page of settings, in the game map · every part of the page and its fate, in plan 166.
+
 ## 24 December 2026 · The top block of STATUS.md, seats main045f to main045h, moved at the closing of session 6112ba81
 
 Moved verbatim.

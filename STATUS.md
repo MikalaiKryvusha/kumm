@@ -35,15 +35,19 @@ KNOWLEDGE of session 6112ba81: what the page of the settings writes when it is m
 <!-- /main045i -->
 
 <!-- build046i -->
-## The assembly of 0.4.6, seat build046i, session fca2580e, from 17:01 on 24 December
+## The assembly of 0.4.6, seat build046i, session fca2580e, 24 December from 17:01, closed at 80 % of its window, build046j goes on
 
-- [x] **In `0.4.6`:** the fog, long shirts, the wheel, the eyes of orcs and daedroth, the name of the Russian language, the icons of armour, private f8c2692, public ef9f1e7, `test_build.py` 30 of 30 at 17:23. Every row with its report: [plan 181](../OblivionRemastered/plans/181_komp046.md).
-- [ ] 🖼️ **The last icons,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md): a picture of ours is a file in `tools/pack050/own_icons`, the way below it is the place in the game, no line of code. Nine of twelve lie there, `test_oblivion_ui.py` 6 of 6. Merged in the working copy of `.work/ft_046`, not committed. Then: the hoe, the rake and the raiment of the Dawn by `.work/b046i/take_own.py <name>` · a quiet pause of `game046i`, UAssetGUI is one for all · `test_build.py`, seven minutes · commit, push, both hashes to the coordinator.
-- [ ] 🔬 **[Bug 300](bugs/300_komp_attack_cancelling.md),** a block breaks no blow off, row 85 of the README promises it. Read without the game: the author himself forbids it for 0.3 s after the commit. The trial `cancel` is rewritten, `game046i` runs it.
-- [x] **Numbers of our mods in README and guide:** `tools/pack050/readme_builds.py`, `write` puts the right ones in after every new build, `test_readme_builds.py` is red otherwise.
-- [ ] ✍️ **Texts,** notes, README and guide were read whole in both languages. Open: `icons` with its number of pictures, `language` for Fixed Vanilla, `camera_lock`, the eight sliders, the English pictures of the clock and of the lesson, asked of `game046i`.
-- [ ] **At the candidate:** `python -B -X utf8 .work/docs046/release_numbers.py <MB of Full> <MB of Fixed> write` turns every 0.4.5 of README and guide into 0.4.6, `docs/guide/render.cjs`, `komp_perffix_latest.py`, `komp_never_asked.py`.
-- [ ] **Disk,** 56 GB free at 17:43, a backup of 12 GB and the merge folder are gone, each of its files was found elsewhere first. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate, two stands name them.
+The order of the next seat: `.work/team045c/helper_build046j.txt`, the coordinator opens it. Every row of 0.4.6 with its report: [plan 181](../OblivionRemastered/plans/181_komp046.md).
+
+- [ ] ⏳ **Merged and NOT committed in `.work/ft_046`:** the last icons, bug 293, and a composer that no longer falls when Windows holds a fresh library, d90bd82 of `feature/lua-one-thread`. `test_build.py` runs on it since 17:59, the answer: `.work/b046i/test_build4.out`. With 30 of 30: the result in place of `@@BUILD@@` in `.work/b046i/m15.txt`, `git -C .work/ft_046 commit -F` that file, `git -C .work/ft_046 push origin 0.4.6`, «тихо» to `game046i`. Published on the branch so far: private f8c2692, `test_build.py` 30 of 30 at 17:23, public a997e08
+- [ ] 🖼️ **The icons,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md): all twelve pictures of our own lie in `tools/pack050/own_icons`, `test_oblivion_ui.py` 6 of 6. Left: the look in the game with the whole archive, then `texts.py seen icons`.
+- [ ] 🔬 **[Bug 300](bugs/300_komp_attack_cancelling.md),** a block breaks no blow off, row 85 of the README promises it. The trial `cancel` waits for its first run, seat `game046i`.
+- [ ] 👘 **Twelve fields, `patch_fields`,** nobody has seen them: the robe of deflection, 005519, 005527, 00552C, before on 0.4.5, after with the two plugins of `.work/b046i/esp` or on the candidate.
+- [ ] ✍️ **Texts,** read whole in both languages. Open: the eight sliders, the texts say eleven, `language` for Fixed Vanilla, `camera_lock`, the English pictures of the clock and of the lesson, asked of `game046i`.
+- [ ] **At the candidate:** `release_numbers.py` in `.work/docs046`, `render.cjs`, `komp_perffix_latest.py`, `komp_never_asked.py`, the update from 0.4.5 and from 0.4.4.
+- [ ] ⚖️ **The brief for the independent reader** is written, `.work/review046/brief.md`. The coordinator raises him, after a yes of Nikolai alone.
+- [ ] **Disk,** 56 GB free at 17:43. `.work/own044` stays until the first `turn.py back` with the new folder has passed. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate. `.work/b046i` goes when 0.4.6 is out.
+- KNOWLEDGE: a blow, its commit and the block, the one small shell of 685 icons, in the game map · EXP-0836.
 <!-- /build046i -->
 
 <!-- game046i -->
@@ -71,11 +75,6 @@ KNOWLEDGE of session 6112ba81: what the page of the settings writes when it is m
 - The rule «nothing else joins 0.4.6» of 13:17 is over since his word of 15:44, see the top.
 - [ ] 🎚️ **Eight further sliders of graphics, for the pack after 0.4.6.** [OWNER] 24 December 2026 13:30 Minsk · «все 8 добавляем». List and steps at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md). Step 1 needs no game.
 - [ ] ✍️ **Texts of 0.4.6,** public 53cebc7: the bow is seen, the paragraph about a fight is gone, icons, eyes and fog stand under a mark `wait` until their runs, `python -B -X utf8 .work/docs046/texts.py list`. The items `view_*` are written when he has taken the menu. The row is called «Настроить в игре», Adjust in game, the button «Открыть», no word about enemies in the texts of the menu, his words of 13:00 and 13:03 by `main045g`.
-- [ ] 🎮 **The turn in the game, in this order,** each with `guest kumm-mods045`, the trials with the lock name behind the step:
-  1. `komp_fog_pace.py`.
-  2. `komp_trials.py open`, then `turning`, `robed`, `eyes`, `icons`, `cancel`, `worlds`, `wheel`, beside it `komp_records_live.py live -`, `close`. This is how it was.
-  3. `komp_swap.py put .work/verdicts/kept <~mods>` with the files of `oui_new`, `eyes_a`, `shirts_new`, a second `put` for `wheel_new`, `open`, all other trials and `robed`, `eyes`, `icons`, `wheel` again, `close`, `komp_swap.py back .work/verdicts/kept`.
-  4. `komp_tour.py` with `cheydinhal_night,bruma_night,skingrad_night` · `west_weald_inn,wawnet_inn,quests` · `arena_night,talos_night,wawnet_road_night,little_camp`.
 - KNOWLEDGE: an asset is asked for by the name inside of it, map of the game · EXP-0831 · `komp_never_asked.py` asks wider now, no line LOOK over the candidate, plan 181 step 5 · `komp_swap.py put`, `test_komp_swap.py`.
 - **Cleaning when the runs are accepted:** `.work/verdicts`, `luacost`, `frames`, `fog`, `trials`, `tour`, `bow`, `walks`, beside those named below.
 <!-- /lua046h -->
@@ -97,15 +96,7 @@ KNOWLEDGE of session 6112ba81: what the page of the settings writes when it is m
 - KNOWLEDGE: EXP-0823, EXP-0826 · `komp_cells.py`, a name is looked up before `coc` · keys of the loader and the memory of a tour, `REMOTE.md`.
 <!-- /game045d -->
 
-<!-- docs056 -->
-## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b, session a31f0619, closed on 24 December 2026 04:36 Minsk, the coordinator takes the rest
-
-- [ ] **The Russian map with the pointer and the click,** `game045b` films it when Nikolai has left the computer. Then, from KUMM: `python -B -X utf8 testcases/tools/komp_release_clip.py <film> 40,165,2290,1710 1 7.6 1200 .work/ft_045/github/docs/releases/media/0.4.5/map_ru.webp --fps 30 --quality 90`, commit the picture and push it to `main`, `python -B -X utf8 .work/docs045/notes.py <that commit> apply`, commit, push, the page. In `notes.py` the words of `MAP_RU` get «, щелчок выбирает задание». Till then the still stands there.
-- [ ] **Resource HUD,** [bug 286](bugs/286_komp_two_clocks_resource_hud.md). The draft is `.work/docs045/resource_hud.py`. After the stills of lua046, and when the row is really called «Часы над компасом» on the screen: `resource_hud.py apply` writes README row 11, `docs/guide/mods.json`, the known issues in `docs/guide/chapters.json` and one line below the compass in both halves of the notes, then `notes.py <commit of the pictures> apply`. Folder `.work/ft_045/github`, branch `0.4.5`, equal to `main`.
-- [ ] **Promises left out,** nobody has seen or heard them: `sounds`, `unvoiced`, `guard`, `noise` in `.work/docs045/ready.json`.
-- [ ] The lower part of the README and the older chapters of the guide have been read by nobody but their author. The notes and the new pages of the guide have.
-- KNOWLEDGE: EXP-0813 · `komp_page_moves.cjs` in the house rules reference · what stands behind an open page of settings, in the game map · every part of the page and its fate, in plan 166.
-<!-- /docs056 -->
+- [Texts of 0.4.5, seat docs056](PROJECT_HISTORY.md#24-december-2026--the-block-of-the-seat-docs056-moved-out-of-statusmd-by-build046i): open there the film of the Russian map and four promises nobody has seen.
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
 
