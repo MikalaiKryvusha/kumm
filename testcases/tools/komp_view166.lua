@@ -34,7 +34,7 @@ local function widget(name, opacity)
     function w:SetRenderOpacity(o) assert(self.alive, "a dead widget was touched: " .. name) self.opacity = o calls = calls + 1 end
     return w
 end
-local rows, menu, player, world
+local rows, menu, player, world, layout
 local function page()
     rows = {}
     for i = 1, 4 do
@@ -85,8 +85,12 @@ local freeze = widget("freeze")
 freeze.FreezeStack = {ForEach = function(_, f) for i, n in ipairs(world.stack) do f(i, {get = function() return {Name = {ToString = function() return n end}} end}) end end}
 function freeze:UnFreeze(n) for i = #world.stack, 1, -1 do if world.stack[i] == n then table.remove(world.stack, i) return end end error("no such layer " .. n) end
 function freeze:Freeze(n) world.stack[#world.stack + 1] = n end
-local layout, ui = widget("layout"), widget("ui")
+layout = widget("layout")
+local ui = widget("ui")
 layout.Blur = widget("blur")
+layout.WBP_BackgroundWidget = widget("background")
+local dark = 0
+layout.WBP_BackgroundWidget.WidgetTree = {RootWidget = {IsValid = function() return true end, SetColorAndOpacity = function(_, c) assert(c.R == 0) dark = c.A end}}
 function layout.Blur:SetBlurStrength(v) world.blur = v end
 function ui:GetPrimaryGameLayout() return layout end
 local function stands() return #world.stack == 2 and world.box end
@@ -111,6 +115,7 @@ local function hidden(row)
     end
     if not menu.bIsSettingsLocked or rows.list.ScrollBarVisibility ~= 2 then return false end
     for i, r in ipairs(rows) do if r.see ~= (i == row and 4 or 3) then return false end end
+    if layout.Blur.opacity ~= 0 or layout.WBP_BackgroundWidget.opacity ~= 0 then return false end
     return rows[row].opacity == (row == 4 and 0.5 or 1) and player.modern_header.opacity == 0 and player.modern_footer.opacity == 0 and menu.DetailsSwitcher.opacity == 0
 end
 local function shown()
@@ -130,6 +135,7 @@ world.stack, world.box = {LAYER, LAYER}, true View.page(menu, 3) check("then the
 View.page(menu, 0) check("and stands again", stands()) menu.switch.index = 0
 View.page(menu, 1) check("the page of the game opens none", not View.active() and stands())
 View.page(menu, 3) check("the page of graphics opens it", View.active() and idle() and shown() and lives())
+check("the world is a little darker behind the menu", dark == 0.3)
 check("the plates are thinner over the world", rows[1].plate.opacity == 0.72 and rows[4].plate.opacity == 0.72)
 
 View.grab(rows[2].Slider) pass(0.15)
@@ -175,7 +181,8 @@ View.step(rows[2]) pass(0.1)
 for _, w in ipairs(rows) do w.alive = false end menu.alive = false
 pass(1) check("V12 the window is gone in the middle of a fade", idle() and not View.active())
 
-page() View.page(menu, 3) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("the plates are the ones of the game again", rows[1].plate.opacity == 1 and rows[4].plate.opacity == 1)
+page() View.page(menu, 3) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("the shade is gone with the view", dark == 0 and layout.Blur.opacity == 1 and layout.WBP_BackgroundWidget.opacity == 1)
+check("the plates are the ones of the game again", rows[1].plate.opacity == 1 and rows[4].plate.opacity == 1)
 check("V6 another page of the settings", shown() and idle() and not View.active() and stands())
 View.page(menu, 3) check("and back to graphics", lives())
 player.IsPlayerMenuClosing = true View.close() check("the window closes, nothing is frozen", #world.stack == 0 and not world.box and world.blur == 0)
