@@ -33,7 +33,7 @@ Read from Oblivion.esm and every plugin of candidate c2 of 0.4.6 in the load ord
 - For both sexes 87 pictures, for a man alone 55, for a woman alone 55. **Here his and hers do differ,** a coat and a dress, trousers and a skirt, so his word «там нет разницы между мужскими и женскими», said over the armour, is not carried over.
 - 88 bodies, 32 legs, 35 pairs of shoes, 14 hoods, 14 amulets, 13 rings, one pair of shackles. 196 shots serve them.
 - **No picture is useless.** 13 things carry «not playable», the robes of the dremora among them, 16 more are named by no chest, person, list, place or script. Every one of them shares its picture with a thing the hero can have.
-- **225 rings share two pictures,** `t_ring` and `t_ringnovice`, though the game has 23 models for them, 22 under each: gold with a diamond, copper with a topaz. The amulets share five in the same way. A picture for each would need the records changed too. ❓ His question, not begun.
+- **225 rings share two pictures,** `t_ring` and `t_ringnovice`, though the game has 23 models for them, 22 under each: gold with a diamond, copper with a topaz. The amulets share five in the same way. A picture for each would need the records changed too. ❓ His question, what it takes stands [below](#a-picture-for-every-kind-of-ring-what-it-would-take).
 
 ## How a thing finds its model
 
@@ -44,6 +44,37 @@ The part a successor needs, the maps carry the short form of it.
 3. The form is a child of `BP_BDP_<thing>`. That blueprint names `SK_…_m` and `SK_…_f`, or a coat and a dress, trousers and a skirt, and the cloth of it, `CCA_…`. The robes share one model, `SK_StandardRobe_Robe_m`, and `OverrideMaterials` makes the colour: a count and that many numbers of imports in the `.uexp`. A hood names its cloth alone, its model stands in `BP_Generic_BDP_SKH_Hood`.
 4. What lies on the ground is another model, `SM_…_gnd`, folded. The black robe of 0.4.6 was taken from it and looks like a waistcoat, so robes are taken worn.
 5. The biped flags of a ring name no place. The name of the model says that it is a ring.
+
+## A picture for every kind of ring, what it would take
+
+Read by icons047b, 24 December 2026 22:49 Minsk, from candidate c3 of 0.4.6 in both languages and from the exe 1.512.105.0. Nothing of it is built, Q3 of the interview decides. Programs: `.work/icons047b/rings.py`, `shells.py`, `mod_icons.py`.
+
+| | Rings | Amulets of the five metals |
+|---|---|---|
+| things under the shared pictures | 225 | 77 |
+| pictures today | 2 | 5 |
+| models | 23 | 12 |
+| new pictures | 21 | 7 |
+| records whose `ICON` changes | 200 | 49 |
+| who holds them last | UnlimitedRingsRedux.esp 199, AltarESPMain.esp 1 | AltarESPMain.esp 44, the unofficial patch 4, LittleLocations 1 |
+
+- One of the 225, `TestErikGauntlets` 0C89CA, has no Unreal form and keeps its picture. `t_ring` stays the plain gold ring and `t_ringnovice` the ring of the novice, the 24 records with these two models are not touched.
+- **The change of a record is one field,** `ICON`. The game puts the folder of its settings before it, `UserInterfaceIconsTexturesRootPath=/Game/Art/UI/Icons/Dynamic_Icons/menus/` in `DefaultAltar.ini`, section `VAltarUserInterfaceSettings`.
+- **The way of the pack: a plugin of our own at the end of the load order,** made by a step of the composer out of the last version of every record, as `staves.py` makes KrinikOblivionStaves.esp. It holds changed records alone and no new form. A repair inside UnlimitedRingsRedux.esp would reach the rings and no amulet, and Redux is to leave with the native four rings, [plan 82](../../plans/82_EPIC_native_four_rings.md). A plugin made anew at every build follows by itself.
+- The numbers inside the records, script and enchantment, count the masters of their own plugin and have to be turned to those of ours. Masters: Oblivion.esm, DLCFrostcrag.esp, DLCMehrunesRazor.esp, LittleLocations.esp, UnlimitedRingsRedux.esp.
+- All 200 rings have the same last holder in both languages, one plugin serves both. One amulet, LittleLocations 000906, has another holder in the Russian edition, LittleLocationsRU.esp: it stays out, 48 are left.
+- **A new asset is a picture of the game under another name,** so its shell has to have a path and a short name of the same two lengths. There are 1093 shells of 256 x 256. For the 21 rings and one amulet `T_ring_gold_diamond` and its like fit, six amulets need a shorter name than `T_amulet_bronze_jeweled`. `under_her_name()` changes the path alone, his and her cuirass have one short name. Here the short name inside of the file has to be changed too, that is not written.
+
+**What it may do to other mods**
+
+1. A mod of the player that stands before our plugin and changes one of these things loses its change. For 199 rings this is so today already, Redux holds the whole record. New are one ring and 48 amulets.
+2. A mod that stands behind ours wins, its ring shows the plain picture. Harmless.
+3. Whoever takes Redux or LittleLocations out by hand leaves our plugin without a master. What the game does then has not been tried.
+4. A mod that redraws `t_ring` and `t_ringnovice` would reach 24 rings and no longer 224. None is known on Nexus.
+
+🔴 **Open, and it comes first: does the game show a picture it was not shipped with?** There is no precedent in the pack. All 463 pictures of OblivionUI and the 2 of the gold map stand in for pictures of the game, and no record of armour, clothes, weapons, books, potions or other things names one the game has not. Three archives, torches, grass and leaves in the wind, could not be listed. The code that reads the setting was not found. The trial: one new picture and a plugin with one ring, one look into the bag. If the game refuses, the way left is to take over pictures of the game no record asks for [guess, not counted].
+
+Twelve more pictures of clothes stand for two to five models, mostly two colours of one cut from the Shivering Isles, and `clothes/monk/t_shirt` for five robes. The same plugin could serve them.
 
 ## Choices where one picture has several models
 

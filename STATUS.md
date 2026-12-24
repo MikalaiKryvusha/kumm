@@ -61,16 +61,22 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 - [ ] 6. ⚖️ The judge pass over 24 December, care047b, `testcases/reports/2026-12-24_judge_outside_046.md`.
 <!-- /coord047 -->
 
-<!-- icons047 -->
-## Pictures of clothes, rings and amulets for 0.4.7, seat icons047, session 212e5d56, handed over to icons047b on 24 December 2026
+<!-- icons047b -->
+## Pictures of clothes, rings and amulets for 0.4.7, seat icons047b after icons047, 24 December 2026, state of 22:49
 
 [The work, its steps and what the files say](researches/oblivion/KOMP_CLOTHES_ICONS.md) · [all 197 pictures](researches/oblivion/KOMP_CLOTHES_ICONS_LIST.md) · every command in its order: `.work/team045c/helper_icons047.txt`
-- [x] The list, 194 old pictures of 197, `komp_icon_list.py`. No ready set on Nexus. Shooting, cutting and sheets are written, `komp_icon_shot.py`, `komp_icon_sheet.py`, the cut is the same to the pixel as in 0.4.6. The shooting by plan has not been in the game.
-- [x] The step in `feature/clothes-icons`, private d5b8ff0, no change in the public half. Its test is red on the 194 and green with stand-ins for all of them: 657 pictures, 20.4 MB.
-- [ ] 📷 **The trial of 21 things,** asked of game046l: `komp_icon_shot.py plan <lock> <run> .work/icons047/probe.json`, then `sex <lock> <run>`, his picture or hers. The hero of the test save is a woman.
-- [ ] 🖼️ **Two sheets for Nikolai through `coord047`:** `komp_icon_sheet.py views`, then `.work/icons047/finish.py <run>`. ❓ Take them for all clothes · robes whole or larger with the hem cut · 225 rings of 23 models share two pictures, one for each kind?
-- [ ] After his yes: 196 shots by `.work/icons047/shots.json`, half an hour, `cut` into `own_icons`, the test, `bags` in the game with stills for `docs/releases/media/0.4.7`.
-<!-- /icons047 -->
+
+- [x] The list, 194 old pictures of 197, `komp_icon_list.py`. No ready set on Nexus. Shooting, cutting and sheets are written, `komp_icon_shot.py`, `komp_icon_sheet.py`. 🔴 The shooting by plan has not been in the game.
+- [x] The step of the build and its test, branch `feature/clothes-icons`, private d5b8ff0, pushed, no change in the public half. Green with stand-ins for all 197.
+- 🔴 **Merge it into 0.4.7 together with the pictures and not before.** Without them the step makes the pictures of 0.4.6, by the diff only a size of 512 is allowed besides, but `test_every_thing_the_records_ask_for_has_a_new_picture` is red on 194.
+- [ ] 1. 📷 **The trial of 21 things,** row 4 of the queue, for `game047`: `komp_icon_shot.py plan <lock> <run> .work/icons047/probe.json`, expected «model done 21 of 21», then `sex <lock> <run>`, his picture or hers. The hero of the test save is a woman.
+- [ ] 2. 🖼️ `komp_icon_sheet.py views`, a look at every view, `picked.json`, then `.work/icons047/finish.py <run>` makes both sheets in `.work/НА ОТСМОТР НИКОЛАЕМ/047 значки одежды/`.
+- [ ] 3. ❓ **Interview 062 in the browser with a picture at every answer,** [OWNER] 24 December 2026 22:45 Minsk, to icons047 · «интервью в браузере с картинками». Three questions: these pictures for all clothes · robes whole or larger with the hem cut · a picture for each kind of ring. The number is taken, the document waits for the shots, the coordinator agrees to the showing.
+- [ ] 4. After his yes: 196 shots by `.work/icons047/shots.json`, half an hour, `cut` into `own_icons`, the test, the merge, `bags` in the game with stills for `docs/releases/media/0.4.7`.
+- [ ] 5. **Rings, if he wants a picture for each kind,** [read, nothing built](researches/oblivion/KOMP_CLOTHES_ICONS.md#a-picture-for-every-kind-of-ring-what-it-would-take): 21 new pictures, 200 records in a plugin of ours. First the trial whether the game shows a picture it was not shipped with, one ring, one look.
+- To clean when the pictures are in: `.work/icons047`, `.work/icons047b`, the worktree `.work/ft_clothes_icons`.
+- ⚠️ Owed: the judge pass over the works of both seats. KNOWLEDGE: the folder of the pictures is a setting, game map · 199 of 225 rings are held whole by UnlimitedRingsRedux, research.
+<!-- /icons047b -->
 
 <!-- alchemy047 -->
 ## Alchemy without an end and the camera on the wheel, seat alchemy047
@@ -87,20 +93,24 @@ Session 611b1a5f, 24 December 2026, cut at 22:48. Coordinator `coord047`. Beside
 - ⚠️ Owed: the judge pass over the works of this seat.
 <!-- /alchemy047 -->
 
-<!-- quality047 -->
-## The quality of things, seat quality047, session eef1a5a1, 24 December 2026, 21:53 to 22:35, closed, for pack 0.4.7
+<!-- quality047b -->
+## The quality of things, seat quality047b, session 640c1a9e, 24 December 2026, 22:35 to 22:55, for the next chat of this seat
 
-[OWNER] 24 December 2026 22:33 Minsk · «закрывай твой чат». The coordinator of 0.4.7, seat coord047, opens a new chat for this seat.
+Nothing of it enters 0.4.7 and nothing has run in the game. The seat before it was quality047, session eef1a5a1, closed at 22:34.
 
-- [x] 🔎 **Research** [203](../OblivionRemastered/researches/203_item_instances.md), **epic** [183](../OblivionRemastered/plans/183_EPIC_item_quality.md), **phase 1** [184](../OblivionRemastered/plans/184_epic183_phase1_number.md), [cases](testcases/TC_komp_items.md). Nothing has run in the game.
-- [x] ⚖️ **Where a thing keeps its own data is chosen by six seats, it waits for the measurement:** own fields in the thing, the record of kind and quality in memory only, the save knows ordinary swords. His words of 22:07 to 22:19 stand in epic 183.
-- [ ] 🎯 **The measurement,** probe [KompItems](testcases/tools/komp-items/README.md), built and checked on a copy of the game file, `.work/quality047/probe/KompItems.dll`. Run by `game046l` after the gates of 0.4.6, 15 minutes, its README has the orders and what to expect. The page with 1000 rows is asked for by `icons047`, numbers go to `.work/quality047/rows1000`.
-- [ ] 📖 **To be read before any code of phase 2:** folding a bag around its writer 66482C0, the size that is counted apart 6617A97, a thing on the ground, the quick keys, the table of Unreal behind 48C8380 with its VEnchantSaveData, who clears the numbers of references at a load (research 203, 2c). `.work/quality047/x.py <rva>` disassembles, `choosers.py` lists the 17 places.
-- [ ] 🧪 **First work of the next chat, by coord047, 22:33:** the first measurement, one sword through a run without the module, needs the folding of a bag and the script in a plugin. Both are written into the probe KompItems, not into the module.
+- [x] 🔎 **Research** [203](../OblivionRemastered/researches/203_item_instances.md), **epic** [183](../OblivionRemastered/plans/183_EPIC_item_quality.md), **phase 1** [184](../OblivionRemastered/plans/184_epic183_phase1_number.md), [cases](testcases/TC_komp_items.md), [report for Nikolai](reports/komp_item_storage_2026_12_24_ru.md).
+- [x] ⚖️ **Where a thing keeps its own data is chosen by six seats and waits for the measurement:** own fields in the thing, the record of kind and quality in memory only. His words of 22:07 to 22:19 stand in epic 183.
+- [x] 🧩 **The table of Unreal behind 48C8380 does not change the choice,** read, research 203, 2c, points 1 and 2. It does go into the save, one small row for each of our records, and the game empties it itself at every load. The module removes its own records at the entrance of 670C250.
+- [ ] 📖 **1. The rest of 2c, without the game:** folding a bag around its writer 66482C0 (called at 658A12C, the reader 6642AB0) · the size that is counted apart, 6617A97 · a thing on the ground · the quick keys · who clears the numbers of references at a load. `python -B -X utf8 testcases/tools/komp_exe_scan.py <game exe> <rva>` disassembles, `in <lo> <hi> <regex>` searches a range, `.work/quality047/choosers.py` lists the 17 places that choose by the kind of the data.
+- [ ] 🧪 **2. The first measurement, one sword through a run without the module,** order of coord047, 22:33: the folding of a bag and the script in a small plugin are written into the probe [KompItems](testcases/tools/komp-items/README.md), not into a module, and checked on a copy of the game file. Not a line of it is written. The probe is thrown away after the measurement.
+- [ ] 🤝 **3. With `game047`:** `probe.cpp` is of this seat, the stand `testcases/tools/komp-items/run.py` is his. He waits for the names of the new orders, their lines in the log and the plugin. Agreed: failed is a sword lost or doubled, level or quality not the same after the module is back, a save that does not load. An ordinary sword without the module is right. Steps 1 to 3 and 7 of the README can run with the probe as it is, `.work/quality047/probe/KompItems.dll`.
+- [ ] ⚠️ **4. Before M4 runs: the probe measures another way than the chosen one.** `records` calls 6703220 and puts each record on the list of the save, the chosen way does not. An order without that call is needed beside it, else the time of a load is that of the way turned down.
+- [ ] 📊 **5. The numbers of M1 to M4** against the limit of 0.1 ms a frame, a report, and a straight word when one speaks against the way. The page with 1000 rows is asked for by `icons047b`, numbers go to `.work/quality047/rows1000`.
 - [ ] 🧱 **The module,** no line of it before the measurement. The script comes in by a step of the composer, last record of the load order plus the script alone, 2080 of 2931 kinds, `komp_named_gear.py`.
 - [ ] ❓ **His,** asked by the coordinator: which events besides creatures and chests · one throw or two for a chest · what the level of a thing does · old things normal or thrown once. In epic 183 with what he would see.
-- ⚠️ Advice for 0.4.7: the module goes in only after the run without the module has passed, the player sees nothing of it yet. ⚠️ Owed: the judge pass over the works of this seat, nobody else has read the probe. KNOWLEDGE: research 203, the game map «A single thing», the engine notebook, EXP «one run without the module».
-<!-- /quality047 -->
+- ⚠️ Owed: the judge pass over the probe and research 203, `care047b` reads both since 22:46. I have read the probe through once and checked the register at 6616AF5, not more.
+- KNOWLEDGE: research 203, 2c · the game map, «A single thing» · tool `komp_exe_scan.py` · `.work/quality047b` can go, `.work/quality047` stays until the measurement.
+<!-- /quality047b -->
 
 <!-- graphics047 -->
 ## Sliders and the menu of 0.4.7, seat graphics047, closed on 24 December 2026 22:47, `graphics047b` goes on
