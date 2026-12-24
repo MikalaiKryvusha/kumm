@@ -39,6 +39,10 @@ TWINS: searched `AddOrUpdateSettingsToSave` in all modules — two other names o
 - [ ] L3, a new player: no `levels.txt`, own level Low: the numbers of Low, once.
 - [x] L4, the launcher: update, repair and removal with that file present. Candidate c2, 24 December 2026 20:38 to 20:46, launcher 0.5.6, from 0.4.5 and 0.4.4, `.work/komp046/c2/upd45.txt`, `upd44.txt`, `upd45f.txt`: update and repair leave it as it is, the removal too. It stays behind as a file of one byte, like the presets of «Облики», and a later installation finds the numbers of the player as he left them.
 
+- [ ] L5, for 0.4.7, found by build046k in the files, not looked at in the game: a player removes the pack, plays without it and installs it once more. The game has thrown the numbers of our sliders away meanwhile and the mark says they were set, so he gets the numbers of High on every level, until he changes the level once. It is rare, and before the repair it happened at every start, so 0.4.6 goes without it. Where to begin: the mark holds the level it was written for, or the launcher takes the file along at the removal.
+
 ## Decisions made without the owner
+
+Case L5 waits for 0.4.7, main045k, 24 December 2026 20:49.
 
 The place of the mark, a file beside the script in place of the settings of the game.
