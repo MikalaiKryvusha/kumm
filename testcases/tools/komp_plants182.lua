@@ -98,7 +98,7 @@ local function run(code)
     local strange = holder(FOLIAGE, {5000}).groups[1] strange.foreign = true
 
     -- On 1 nothing works, not at the start, not in a new world, not when plants come.
-    Plants.set(1) Plants.enter() Plants.arrive(world[DRESSING][1])
+    Plants.set(1) Plants.enter() Plants.coming() Plants.arrive(world[DRESSING][1])
     idle("on 1") assert(calls == 0 and looks == 0, "on 1 the engine was asked")
 
     -- A pull over the whole track: one pass, after the hand has rested, and no frame does more than its share.
@@ -124,6 +124,12 @@ local function run(code)
     clean("a journey") idle("a journey") right(2, "a journey")
     assert(busiest <= Plants.world + 1, "a journey made " .. busiest .. " calls in one frame")
 
+    -- Shrubs alone, no holder of the game beside them: they are told of when they are made, twelve of them within half a second, and looked through once.
+    looks, busiest = 0, 0
+    for _ = 1, 12 do Plants.coming() holder(FOLIAGE, {20000, 15000, 7500}) wait(40) end
+    wait(3000) clean("shrubs alone") idle("shrubs alone") right(2, "shrubs alone")
+    assert(looks == 1 and busiest <= Plants.world + 1, "shrubs alone: " .. looks .. " looks, " .. busiest .. " calls in a frame")
+
     -- Plants that go away in the middle of a pass are left alone, the pass goes on.
     Plants.set(.4) wait(210)
     for n = 1, #all, 3 do all[n].alive = false end
@@ -146,7 +152,7 @@ local function run(code)
 
     -- Back on 1 everything is as the game made it, to the number, and nothing works any more.
     Plants.set(1) wait(1500) clean("back") idle("back") right(1, "back")
-    calls, looks = 0, 0 Plants.enter() Plants.arrive(world[DRESSING][1]) wait(1500) idle("after 1") assert(calls == 0 and looks == 0, "after 1 the engine was asked")
+    calls, looks = 0, 0 Plants.enter() Plants.coming() Plants.arrive(world[DRESSING][1]) wait(1500) idle("after 1") assert(calls == 0 and looks == 0, "after 1 the engine was asked")
 end
 
 run(source)
@@ -160,7 +166,9 @@ if broken then
         ["the shrubs are forgotten"] = cut("    look(FOLIAGE)\n    run(Plants.hand)", "    run(Plants.hand)"),
         ["the ferns are forgotten"] = cut("    look(DRESSING)\n", ""),
         ["a silent holder is missed"] = cut("        look(FOLIAGE)\n        run(Plants.world)", "        run(Plants.world)"),
-        ["a journey at the pace of the hand"] = cut("    run(Plants.world)\n    silent", "    run(Plants.hand)\n    silent"),
+        ["a journey at the pace of the hand"] = cut("    run(Plants.world)\n    Plants.coming()", "    run(Plants.hand)\n    Plants.coming()"),
+        ["the second look of a cell is left out"] = cut("    run(Plants.world)\n    Plants.coming()\n", "    run(Plants.world)\n"),
+        ["shrubs work on 1"] = cut("function Plants.coming()\n    if factor == 1 then return end\n", "function Plants.coming()\n"),
         ["dead groups are touched"] = cut("if valid(group) then", "if group then"),
         ["dead holders are opened"] = cut("if valid(holder) then", "if holder then"),
         ["every refusal has a line"] = cut("if ok or told then return end", "if ok then return end"),

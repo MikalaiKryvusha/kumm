@@ -108,7 +108,7 @@ Session 611b1a5f, 24 December 2026 22:03 to 22:34, closed at Nikolai's word of 2
 - [x] `feature/transparent-settings` holds 0.4.6 with build 32 in both halves, all models green. The levers of all four are read in the engine and the files, [engine notebook](../OblivionRemastered/researches/132_instances.md): particles by `fx.Niagara.QualityLevel`, textures by a hand of ours because FSR3 writes the same number, shrubs by `plants.lua`, written and green in its model, not wired.
 - [ ] 🎮 **The look at the levers** waits in the queue of `coord047`: `bash .work/graphics047/look.sh <run>`, [cases](testcases/TC_komp_sliders8.md) F1, F3, F6 to F8.
 - [ ] ✍️ **Next, in this order:** the wiring of the shrubs, textures, particles, then findings 6 and 7 of the menu and case L5, not begun. Every step with its names stands at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md).
-- KNOWLEDGE: `komp_cooked_read.py` reads a cooked asset without UAssetGUI · this game loads on a second thread, no `NotifyOnNewObject` on what streams · EXP-0844, a commit in a shared folder names its paths.
+- KNOWLEDGE: `komp_cooked_read.py` reads a cooked asset without UAssetGUI · this game loads on a second thread, `NotifyOnNewObject` of our UE4SS is safe all the same, engine notebook · EXP-0844, a commit in a shared folder names its paths.
 - To clean when the four are done: `.work/graphics047`.
 <!-- /graphics047 -->
 
