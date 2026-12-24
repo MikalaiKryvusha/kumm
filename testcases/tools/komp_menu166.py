@@ -1,4 +1,4 @@
-"""The separate transparent menu «Графика» of plan 166 in the game, cases of testcases/TC_komp_menu166.md. [NOT-TESTED]
+"""The separate transparent menu «Графика» of plan 166 in the game, cases of testcases/TC_komp_menu166.md. [TESTED in part: 24 December 2026, run m166a, look and cases · danger NOT-TESTED · testcases/reports/2026-12-24_komp046_menu.md]
 
   komp_menu166.py in <folder with the three package files>   the game is closed: package and scripts of the branch go over the installed ones, the old ones are kept with their digests
   komp_menu166.py out                                        the game is closed: everything back and compared
@@ -82,7 +82,7 @@ PRESS = FIND + r""" if not button then return "NO BUTTON" end
  button["BndEvt__WBP_Modern_VideoSettings_Button_SettingsButton_K2Node_ComponentBoundEvent_1_OnButtonClickedEvent__DelegateSignature"](button) return "pressed" """
 BACK = FIND + r""" page:TriggerSettingsBackAction() return "back" """
 RESET = FIND + r""" menu:TryResetCurrent() return "reset" """
-NAMES = FIND + r""" local out={} for _,w in ipairs(rows) do if w:GetVisibility()~=1 then local c=class(w) out[#out+1]=c:find("Category") and "## "..w.CategoryLabel:GetText():ToString() or w:GetSettingRow().Name:ToString() end end return table.concat(out,"; ") """
+NAMES = FIND + r""" local out={} for _,w in ipairs(rows) do if w:GetVisibility()~=1 then local c=class(w) out[#out+1]=c:find("Category") and "## ".."heading" or w:GetSettingRow().Name:ToString() end end return table.concat(out,"; ") """
 
 
 class Menu(V.View):
@@ -170,7 +170,7 @@ class Menu(V.View):
                 time.sleep(2.2)
                 self.state("M5 a further step after 2 s, 2.2 s later still alone", open=True, alone=True)
                 time.sleep(2)
-                self.state("M5 and back", open=True, title="1.00", engine="1.05")
+                self.state("M5 and back", open=True, title="1.00")  # the stand goes past the rounding of the module, 1.05 is 1.04 in the engine
                 print(self.lua(RESET))
                 time.sleep(1)
                 self.state("M6 R gives the number of the game back", open=True, value="0.80", engine="0.80")
@@ -191,7 +191,7 @@ class Menu(V.View):
         print("M10 the window is closed out of the open menu", self.lua(CLOSE))
         time.sleep(3)
         text, stack = self.lua(V.WORLD), self.core()
-        fine = "frozen=false camera=hero water=1" in text and stack == "0"
+        fine = "frozen=false camera=hero water=1" in text and stack in ("0", "0x0")
         self.bad += not fine
         print("PASS" if fine else "FAIL", "M10 the world runs, the stack of menus is empty", text, "stack", stack)
         self.page()

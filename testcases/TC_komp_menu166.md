@@ -3,7 +3,7 @@
 > **Created:** 2026-12-24 10:20 +03:00 Minsk · by the coordinator, seat main045f
 > **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
 > **Basis:** his order of 21 December 19:43 to 19:47, 22 December 17:42, 24 December 09:54 to 09:59, 10:05 and 10:11, all verbatim in plan 166 · the mockup he has chosen from, `tools/pack050/design/menu.html`
-> **Status:** written before the first run. The [cases of the withdrawn page](TC_komp_transparent166.md) keep what is known about the world behind the menu
+> **Status:** first start on 24 December 2026, 10:32, [report](reports/2026-12-24_komp046_menu.md): M1 to M5 and M7 to M11 pass, M6 is red, the rest has not run. The [cases of the withdrawn page](TC_komp_transparent166.md) keep what is known about the world behind the menu
 > **Outbound:** `testcases/tools/komp_menu166.py`, the reports of the runs
 
 **Dimensions:** how it is opened (mouse, Enter, gamepad) · input in the menu (mouse, keys, gamepad, typed number) · kind of row (slider, steps, preset) · state (whole, held, after a step, on the way in and out) · what interrupts (Escape, tab keys, danger, load, death, the window closes) · place (world, inside, title menu) · language · size of the screen · edition
@@ -12,23 +12,23 @@
 
 | Case | His words | Situation and action | Expected | Status |
 |---|---|---|---|---|
-| smoke M1 | «Родную страницу не нужно трогать» | the page of graphics is opened, nothing pressed | the page of 0.4.5 with one row more at its top, its world stands and is blurred, its rows and sizes are the same | |
-| smoke M2 | «отдельное меню с настройками, которое модно по кнопке специальной вызвать» · «игра снимается с паузы» · «почти такой же список настроек, но компактнее, левее, прозрачный воздушный» | the button is pressed | the list stands at the left edge, narrower, without plates, the world behind it is sharp and moves, the camera is the one of the hero | |
-| smoke M3 | «когда хватаешь мышкой и держишь ползунок - все остальное кроме этого ползунка фейдом скрывается» | the slider of the grass is taken and held for more than 3 s | its row alone stays, the grass follows | |
-| M4 | «Когд отпускаешь - меню вновь фейдом появляется» | let go | the menu is whole after 0.6 s | |
-| M5 | «если кнопками кликаешь вправо влево, то меню исчезает фейдом, его нет 3 секунды и оно появляется. Если новое изменение приходит в этом окне до 3 секунд, то таймер сбрасывается» | a step, a second one 2 s later | back 3 s after the second one | |
-| M7 | «Да,переход обратно в Графика» | Escape, twice in a row the whole way | the page of graphics, its world stands | |
-| M8 | «Родную страницу не нужно трогать» | every place, size, opacity and visibility of the page before the press and after the return, read as one text | equal, both times | |
-| look | «Просто Графика» · «без плашек медленно» | a still beside the mockup at the same size | the title, no plates, the row in use on a light one, the dark left edge | |
+| smoke M1 | «Родную страницу не нужно трогать» | the page of graphics is opened, nothing pressed | the page of 0.4.5 with one row more at its top, its world stands and is blurred, its rows and sizes are the same | pass, m166a |
+| smoke M2 | «отдельное меню с настройками, которое модно по кнопке специальной вызвать» · «игра снимается с паузы» · «почти такой же список настроек, но компактнее, левее, прозрачный воздушный» | the button is pressed | the list stands at the left edge, narrower, without plates, the world behind it is sharp and moves, the camera is the one of the hero | pass twice, m166a |
+| smoke M3 | «когда хватаешь мышкой и держишь ползунок - все остальное кроме этого ползунка фейдом скрывается» | the slider of the grass is taken and held for more than 3 s | its row alone stays, the grass follows | pass, m166a |
+| M4 | «Когд отпускаешь - меню вновь фейдом появляется» | let go | the menu is whole after 0.6 s | pass, m166a |
+| M5 | «если кнопками кликаешь вправо влево, то меню исчезает фейдом, его нет 3 секунды и оно появляется. Если новое изменение приходит в этом окне до 3 секунд, то таймер сбрасывается» | a step, a second one 2 s later | back 3 s after the second one | pass, m166a |
+| M7 | «Да,переход обратно в Графика» | Escape, twice in a row the whole way | the page of graphics, its world stands | pass twice, m166a |
+| M8 | «Родную страницу не нужно трогать» | every place, size, opacity and visibility of the page before the press and after the return, read as one text | equal, both times | pass twice, 177 widgets, m166a |
+| look | «Просто Графика» · «без плашек медленно» | a still beside the mockup at the same size | the title, no plates, the row in use on a light one, the dark left edge | the agent has seen it beside the mockup, his eye is open |
 
 ## Its own cases
 
 | Case | Situation and action | Expected | Status |
 |---|---|---|---|
-| M6 | R in the menu | the row in use has the number of the game again, in the row, the text and the engine | |
-| M9 | After the return with a changed number | the page knows of it: «Применить изменения» keeps it, leaving without it asks | |
-| M10 | The window closes out of the open menu | the world runs, no layer of the freeze is left, the stack of menus is empty, the next window opens | |
-| M11 | The next window | the page as in M1 | |
+| M6 | R in the menu | the row in use has the number of the game again, in the row, the text and the engine | **fail**, 0.20 instead of 0.80, m166a |
+| M9 | After the return with a changed number | the page knows of it: «Применить изменения» keeps it, leaving without it asks | pass, m166a |
+| M10 | The window closes out of the open menu | the world runs, no layer of the freeze is left, the stack of menus is empty, the next window opens | pass, stack 0, m166a |
+| M11 | The next window | the page as in M1 | pass, m166a |
 | M12 | An enemy takes the hero for his target · the hero loses health | the still page is there at once, nothing of the menu is left | |
 | M13 | The button while an enemy fights the hero | to be decided by Nikolai, the page stays as it is until then | |
 | M14 | Q, E, A, D, F, T in the menu | the menu stays, no page changes | |
