@@ -1,13 +1,12 @@
 # KUMM — Current Status
 
 <!-- main045f -->
-## 24 December 2026, 14:03 · the menu «Графика» is in 0.4.6, his water by rays joins it next · read this first
+## 24 December 2026, 14:15 · the menu «Графика» is in 0.4.6, his water by rays joins it next · read this first
 
-🔴 **No new helpers, no reader either, until he says so.** [OWNER] 24 December 2026 12:58 Minsk · «пока не поднимай новых помощников». The strict review he switched on at 12:39, «включай режим строгого ревью», 12:40 «суди крупно, не каждый отдельный кусок», is one reader for the whole batch of 0.4.6, and waits for his word. Seats now: `main045g` and `lua046h`, which took the place of `lua046c`.
+🔴 **No new helpers, no reader either, until he says so.** [OWNER] 24 December 2026 12:58 Minsk · «пока не поднимай новых помощников». The strict review of 12:39, «включай режим строгого ревью», 12:40 «суди крупно, не каждый отдельный кусок», is one reader for the whole batch of 0.4.6 and waits for his word. **One seat:** `main045h`, he opens the chat himself, [OWNER] 24 December 2026 14:08 Minsk · «закрывай чат, дай промт для начала нового, я сам создам новый чат». The order lies in `.work/team045c/coordinator_h.txt`.
 
-**Seats:** `main045g`, session 1a4bb154, closes after the show, the order for the next one lies in `.work/team045c/coordinator_h.txt`. The window of `lua046h` was gone at 13:51, its block below is whole and in order.
 
-**In his game** stands the plain Full RU 0.4.5 c7 with the menu until the show is over. His own is Full RU 0.4.4 with the water by rays, aed5d8c2eebe, and three compass files, kept in `.work/mods045/his`. Back: `komp_menu166.py out`, `turn.py back` to PASS, `turn.py give`, all with the game closed. His module of graphics is 1.1.0 build 13.
+**In his game** stands his own Full RU 0.4.4 with the water by rays, aed5d8c2eebe, and the three compass files, back since 14:11 with PASS, the lock is free. For a run: `turn.py take`, `turn.py install full ru`, at the end `turn.py back`, `turn.py give`, all in `testcases/tools/komp-mods045`. His module of graphics is 1.1.0 build 13. What he had tried in the settings at 14:00 is not to be kept, his word of 14:08 · «то что я там понастраивал - не нужно запоминать», and nothing of it was.
 
 🔴 **On his screen only a build with his water by rays.** [OWNER] 24 December 2026 13:58 Minsk, when the plain 0.4.5 with the menu stood before him · «мы за настраивали мне графику лучами!» · «ты чинил мне дальние лучи! долго тестировал это!». The rays want their settings before the world is loaded, so they cannot be switched on in an open game. **Next for the menu:** join it with his module of graphics, 1.1.0 build 13 of `feature/water-rays`: `main.lua`, the settings package with both rows, `WaterRays.lua`, laid over his own 0.4.4, and show him that.
 
@@ -16,11 +15,11 @@
 **Where to continue, in this order:**
 
 - [ ] 1. 🪟 **The transparent menu «Графика»,** [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), [cases](testcases/TC_komp_menu166.md), [report](testcases/reports/2026-12-24_komp046_menu.md), branch `feature/transparent-settings` of both repositories, folder `.work/ft_transparent`. His choice from the mockup: «Просто Графика», «без плашек медленно». It opened at the first press at 10:32, the world lives behind it, the row in use stays alone, Escape leads back, and the page is equal in 177 widgets before and after, twice.
-  - ✅ **Every case is seen in the game,** [report](testcases/reports/2026-12-24_komp046_menu_hand.md), build 27, `test_build.py` 28 of 28. Merged into `0.4.6`: private 26a2adb, public ca02134. Found and repaired on the way: R, a held T, the lock of the page, [bug 295](bugs/295_komp_typed_fraction.md).
+  - ✅ **Every case is seen in the game,** [report](testcases/reports/2026-12-24_komp046_menu_hand.md). Merged into `0.4.6`, private 98379ff, public 1b62933, `test_build.py` 28 of 28. Build 28 holds his two wishes of 14:04, the words about the row at the bottom and five seconds, and [bug 297](bugs/297_komp_button_moves_under_the_pointer.md). Found on the way: R, a held T, the lock of the page, [bug 295](bugs/295_komp_typed_fraction.md).
   - The stand: `bash .work/m166/run2.sh <run> ru|en`, then `bash .work/m166/m.sh <run> <case>`, the cases stand at the top of `testcases/tools/komp_menu166.py`; the hand in front: `front.sh`, `TOOL=hand f.sh`. 🔴 New scripts want a new start of the game, a restart of the module inside it ends the game, EXP-0829. At the end `komp_menu166.py out` before `turn.py back`.
-  - 🔴 **First: join it with his water by rays and show him both,** the plan lies in `.work/m166/join_plan.txt`, four small places. In the same build [bug 297](bugs/297_komp_button_moves_under_the_pointer.md): the button «Открыть» moves under the pointer, he saw it at 14:00.
+  - 🔴 **First: join it with his water by rays and show him both on his own build,** the plan lies in `.work/m166/join_plan.txt`, four small places.
   - 🔴 The button opens the menu at any moment, an attack does not close it. [OWNER] 24 December 2026 12:19 Minsk · «кнопка должна открывать меню в любой момент. Это ответственность игрока стоять в безопасном месте на время работы с меню настроек графики». The rule of danger goes out of `menu.lua`.
-  - He has turned the menu himself since 13:58 on the plain 0.4.5. What he says stands in bug 297 and at the end of plan 166.
+  - Then: English with the words at the bottom, the ways out once more on the last build, `m.sh <run> ways`.
   - 0.4.6 waits for it. [OWNER] 24 December 2026 12:19 Minsk · «делаем меню». 13:00: no word about enemies in its texts. 13:03: the row on the page is «Настроить в игре». All verbatim in plan 166.
 - [x] 2. 🧩 **The composer:** the step `transparent_menu` stands in `0.4.6`, the eight sliders of the next pack may start from there.
 - [ ] 3. 🎮 **The rest of the runs,** block game045d below: towns and inns, wear and faces, the last arrow, `komp_lua_cost`, `komp_mspr_frames`. Then the candidate by `build.py` for all editions and languages, base `.work/ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4` · one independent reader of the whole batch, house rule 31 · both editions looked at · the publication on his word, [plan 181](../OblivionRemastered/plans/181_komp046.md). Proven for 0.4.6: bugs 281, 285, 286, 287, 288, 290, 291, the bar of the summoned.
@@ -36,9 +35,9 @@
 
 **Voice:** short, at least every five minutes, he asked at 02:52 to turn the machine down. HOUSE_RULES.md and MASTER_PLAN.md hold an older uncommitted rewrite, their newest lines stand in the working copy only.
 
-⚠️ Owed: the judge pass over the works of the night of 24 December, force-closed at 05:06, and over this seat.
+⚠️ Owed: the judge pass over the works of the night of 24 December, force-closed at 05:06, over `main045f` and `main045g`. The claims about the menu were read again at the closing: what ran on which build stands in the report.
 
-KNOWLEDGE of session 801130c4: the parts of the page of settings and how they are reached, the row of the type `Button`, the lock that does not stop F, R and T, game map · EXP-0827 · `komp_menu166.py`, `graphics_menu.py`, `menu_check.cjs` · the three chats that stopped at the limit at 05:06 have lost nothing, every phrase of his in them stands in the documents.
+KNOWLEDGE of session 1a4bb154: what an open window costs, the two halves of the world behind it, the number field, a reset line by line, the row of a button, `RestartMod`, all in the game map · EXP-0828, EXP-0829 · house rule 48b · the memory `owner-screen-only-his-own-build`.
 <!-- /main045f -->
 
 <!-- lua046h -->

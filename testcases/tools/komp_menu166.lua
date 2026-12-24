@@ -102,6 +102,7 @@ local function run(code)
         menu = widget("menu", "WBP_Modern_SettingsMenu_C")
         for _, n in ipairs({"Header", "DetailsSwitcher", "version", "SSDWarning", "PageIcon", "PageTitle", "Footer"}) do menu[n] = widget(n) end
         menu.Footer.see = CLOSED
+        menu.right = widget("Right", nil, widget("box of the panel", nil, menu.DetailsSwitcher))
         local width = widget("box", nil, widget("overlay", nil, widget("line", nil, menu.PageTitle)))
         width.WidthOverride = 935
         function width:SetWidthOverride(v) self.WidthOverride = v end
@@ -176,11 +177,11 @@ local function run(code)
     local function check(case, ok) assert(ok, case .. (said[1] and " · said: " .. said[1] or "")) passed = passed + 1 end
     local function alone(w)
         for _, r in ipairs(rows) do if r ~= w and r.see ~= CLOSED and r.op ~= 0 then return false end end
-        return menu.PageTitle.op == 0 and menu.Footer.op == 0 and list.ScrollBarVisibility == 2 and w.op == (w == pale and 0.5 or 1)
+        return menu.right.op == 0 and menu.PageTitle.op == 0 and menu.Footer.op == 0 and list.ScrollBarVisibility == 2 and w.op == (w == pale and 0.5 or 1)
     end
     local function whole()
         for _, r in ipairs(rows) do if r.see ~= CLOSED and r.op ~= (r == pale and 0.5 or 1) then return false end end
-        return menu.op == 1 and menu.PageTitle.op == 1 and menu.Footer.op == 1 and list.ScrollBarVisibility == 0 and menu.width.WidthOverride == 850
+        return menu.op == 1 and menu.right.op == 1 and menu.right.see == SEEN and menu.DetailsSwitcher.see == SEEN and menu.PageTitle.op == 1 and menu.Footer.op == 1 and list.ScrollBarVisibility == 0 and menu.width.WidthOverride == 850
     end
     local function light(w) menu.PageSwitcher.GetCurrentWidget():OnChildHovered(w) Menu.focus(w) end
     local function step(w) light(w) Menu.step(w) end
@@ -196,10 +197,10 @@ local function run(code)
     Menu.grab(grass.Slider) pass(0.3) check("M3 half way", steps.op > 0.4 and steps.op < 0.6) pass(0.4) check("M3 its row is alone", alone(grass) and steps.see == 2) pass(9) check("M3 held for long", alone(grass))
     light(steps) pass(0.5) check("M3 the light elsewhere changes nothing while it is held", alone(grass)) Menu.escape() pass(0.5) check("M3 Escape neither", alone(grass))
     Menu.release() pass(0.7) check("M4 let go", whole())
-    step(grass) pass(0.7) check("M5 a step", alone(grass) and steps.see == 3) pass(1.3) step(grass) pass(2.9) check("M5 the second step starts the time anew", alone(grass)) pass(0.8) check("M5 and back", whole())
-    step(grass) pass(1) step(pale) pass(0.7) check("M5 a step on another row", alone(pale)) pass(4) check("M5 the pale row is pale again", whole())
+    step(grass) pass(0.7) check("M5 a step", alone(grass) and steps.see == 3) pass(3.3) step(grass) pass(4.9) check("M5 the second step starts the time anew", alone(grass)) pass(0.8) check("M5 and back", whole())
+    step(grass) pass(1) step(pale) pass(0.7) check("M5 a step on another row", alone(pale)) pass(6) check("M5 the pale row is pale again", whole())
     step(grass) pass(1) light(steps) pass(0.7) check("another row gets the light", whole())
-    step(grass) pass(1) Menu.escape() pass(0.7) check("M17 Escape while the row is alone", whole() and Menu.active()) pass(4) check("M17 and nothing comes later", whole())
+    step(grass) pass(1) Menu.escape() pass(0.7) check("M17 Escape while the row is alone", whole() and Menu.active()) pass(6) check("M17 and nothing comes later", whole())
     Menu.escape() pass(1) check("M7 Escape leads to the page", not Menu.active() and stands()) check("M8 the page is the one of before", snap() == before)
     looks, others = timersOf() check("closed, nothing works", looks == 0 and others == 0)
 
@@ -215,7 +216,7 @@ local function run(code)
     -- Another page of the settings at every moment: the page is whole in the same frame, the world stands.
     for t = 0, 90 do
         Menu.open(button) pass(t * frame) Menu.drop() check("M15 another page after " .. t .. " frames", snap() == before and #world.stack == 2 and not Menu.active()) pass(0.5) check("M15 the world stands", stands())
-        Menu.open(button) pass(1) step(grass) pass(t * frame) Menu.drop() check("M15 another page " .. t .. " frames after a step", snap() == before) pass(5) check("M15 and nothing comes later", snap() == before and stands())
+        Menu.open(button) pass(1) step(grass) pass(t * frame) Menu.drop() check("M15 another page " .. t .. " frames after a step", snap() == before) pass(7) check("M15 and nothing comes later", snap() == before and stands())
         Menu.open(button) pass(1) Menu.escape() pass(t * frame) Menu.drop() pass(0.5) check("M15 another page " .. t .. " frames after Escape", snap() == before and stands())
     end
     -- The window closes, by the player or by the death of the hero: the game has taken its layers and its camera away itself.
@@ -231,7 +232,7 @@ local function run(code)
     for _, t in ipairs({0, 5, 20, 40, 70, 100}) do
         Menu.open(button) pass(1) step(grass) pass(t * frame)
         for _, w in ipairs(all) do if w ~= layer and w ~= layer.top and w ~= layer.Blur and w ~= ui and w ~= freeze and w ~= hands and w ~= text and w.name ~= "canvas" then w.alive = false end end
-        pass(5) check("M13b the window is gone " .. t .. " frames after a step", not Menu.active() and select(2, timersOf()) == 0)
+        pass(7) check("M13b the window is gone " .. t .. " frames after a step", not Menu.active() and select(2, timersOf()) == 0)
         all = {layer, layer.top, layer.Blur} said = {}
         layer.top.op = 1
         build() before = snap()

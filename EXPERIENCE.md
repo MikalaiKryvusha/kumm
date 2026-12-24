@@ -146,6 +146,7 @@ are the first proof of one.   → link: testcases/reports/2026-12-24_komp180_cos
 
 ### EXP-0829 · 2026-12-24 · ❌→✅ · #oblivion #ue4ss #crash #stand #attribution
 class: red-attributed-to-the-subject
+mechanized: `komp_menu166.py` has no step that changes a script in the open game, and `.work/m166/run2.sh` and `front.sh` stop when a script has died at the start
 **Context:** the game fell inside UE4SS at the first typed number, 12:51:10, ten seconds after a new hook had read the text of an event.
 **Tried / did:** the hook was blamed at once, «never read the text of an event» went into the code, the game map and the bug. The second crash at 13:07:57 came with that hook gone, two seconds after a restart of the module.
 **Result:** ✅ the two stacks of calls differ by 23 bytes in the same function of UE4SS, and the log of every restart names nine hooks on native functions and none of the fourteen on blueprints. The restart leaves them behind, they call into a closed script. The claim was withdrawn in three files.

@@ -1,9 +1,9 @@
 # Bug 297 — The button «Открыть» of the row «Настроить в игре» moves when the pointer comes over it
 
-**Status:** 🔴 OPEN, the cause is measured, the repair is one line and not written yet
+**Status:** 🔧 repaired in KrinikOblivionGraphics build 28, `ourButton` in `main.lua`. Run g12, 14:10: the place of the hint is 40 with the light and 40 without it. His eye and the release are open
 **Severity:** S3, he has seen it at once · **Version/build:** KrinikOblivionGraphics build 27, branch `0.4.6`, not released · **When/context:** 24 December 2026 14:00 +03:00 Minsk, [OWNER] · «Кнопка "Открыть" пляшет при ховере курсора», the game on his screen
 **Goal:** Achieve. The button and its word stand still when the light comes and goes.
-**Fixing:** the next chat, together with the join of the menu and his water by rays
+**Fixing:** done on 24 December 2026 14:10
 
 ## Root cause, read in the open game, run g11
 

@@ -24,6 +24,7 @@ REAL WORLD: accumulated — one save of the stand, not his save; data and machin
 | g4 | 13:25 to 13:42 | Full EN, `run2.sh g4 en` with `scripts timed`, `m.sh g4 look, cost, fight, death` | English, the cost, the death |
 | g5 to g9 | 13:42 to 13:51 | `komp_menu166.py title <run> en, ru` | the title menu, two corrections of the stand and one of the module on the way |
 | g10 | 13:52 | `run2.sh g10 ru`, `m.sh g10 cases, ways` on build 27, the last one | see the last row of the checks |
+| g10 to g12 | 13:52 to 14:10 | `m.sh g10 cases`, 17 of 17 · g11 on his screen, he turned the menu himself from 13:58 to 14:03 · `m.sh g12 look, cases`, 17 of 17, build 28 with his two wishes | the ways out ran on build 25, a second pass on build 27 was broken off after 6 of 21 for his look |
 
 ## 4. Checks
 
