@@ -12,9 +12,9 @@
 
 🎉 **Pack 0.4.5 is public since 24 December 2026 03:50,** [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5), «Latest», 22 files, 390 MB, [report](testcases/reports/2026-12-24_komp045_release.md). Private 64fdb5e and public 138db5f stand on `main` and under the tag v0.4.5. **Launcher 0.5.6 is public since 03:27,** [report](testcases/reports/2026-12-24_launcher056_release.md). The day before it stands in the [history](PROJECT_HISTORY.md#24-december-2026--the-top-of-statusmd-at-the-closing-of-main045c).
 
-**Seats:** `main045d` coordinates after `main045c`, session dc29b3be. `game045`, session 45b7159d, is closed since 24 December 04:16, [OWNER] 24 December 2026 04:14 Minsk · «закрывай свой чат». The game and the lock kumm-mods045 go to `game045b`, order `.work/team045c/game045b.txt`. `docs056b` after `docs056` the texts and the mockup, `lua046` the scripts and the audit. RemoteLLM was restarted at 03:48 on his word, all chats were woken again by `%LOCALAPPDATA%/RemoteLLM/restart-kumm-1224.cjs`, the project to-the-river stands in its list.
+**Seats, 24 December 05:06: all are closed on his word,** [OWNER] 24 December 2026 05:05 Minsk · «Закрывай скорее себя и коллег». `main045d`, session 481c23ed, `game045b` and `lua046b` have gone, nobody has opened a successor. The scheduler of Windows opens `main045e`, see point 2 above, and that one opens the two helpers: `game045c` with `.work/team045c/game045c.txt` and `lua046c` with `.work/team045c/lua046c.txt`.
 
-**In the game folder** lies candidate c7, Full RU, the game is closed. At the end `turn.py back` with PASS: his 0.4.4, aed5d8c2eebe, and the three compass files. He says when he wants 0.4.5 in his game. **From the seat game045:** all four editions of 0.4.5 are done, [report](testcases/reports/2026-12-24_komp045_c5_c6.md), clips and stills in `.work/mods045/runs`, `e1`, `r7a`, `f1b`, `f2`. Open, every command in `game045b.txt`: the grass, the probe of the settings, bug 281, the two clocks, then the cabin, the Nirnroot, the display case, the hourglass, Leyawiin with its pairs on 0.4.4, D4 on 0.4.4 with `.work/game045/save5`, a spell and a potion with Russian names over a restart, [bug 173](bugs/173_komp_altar_name.md). Seen by nobody: a line without a voice of 5767, 2195, 4433. KNOWLEDGE: REMOTE.md, «Learned with candidates c5 and c6» · EXP-0810 · `run.py open` and `step`, `film.py` with held frames, house rules reference.
+**In the game folder** his own 0.4.4 has to stand again, aed5d8c2eebe, and the three compass files: `game045b` does `turn.py back` as its last step and says PASS or not in its own words below. Look before the first run: the receipt, the lock, and that `Mods/KrinikOblivionGraphics/Scripts` holds no `view.lua`. He says when he wants 0.4.5 in his game.
 
 **Where to continue, in this order:**
 
@@ -27,6 +27,12 @@
 - [ ] 7. Findings 4 to 18 of [the architecture review](testcases/reports/2026-12-24_komp045_architecture.md) want one plan, first the two dead ends D1 and D2, [the next launcher](plans/launcher057_backlog.md).
 
 ❓ **For Nikolai, no hurry:** may TesSyncMapInjector leave the pack, the advice is yes, a player sees no difference, [card](ideas/oblivion/nexus-1272.md) · may AAA_EOBHookPad leave too, the advice is yes: it stood in for a repair that our UE4SS has by now, [epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), queue 5 · the ear: the sounds of 5720, 5728, 5689, 4957 and 5874 · horses in the generator, the advice is to leave them out · four states of the weather in the launcher, [idea 38](ideas/oblivion/38_launcher_snow.md) · whether the skills go into 0.5.0 · Russian names for spells and potions, [bug 173](bugs/173_komp_altar_name.md).
+
+**FIRST for `main045e`:** the two helpers, then `cases` of the transparent settings twice in one start of the game on the meadow, code public 777e52d. That is the one repair nobody has seen working.
+
+KNOWLEDGE of session 481c23ed: what stands behind the open window of the player and the order in which it opens, the memory of the grass, all in the game map · EXP-0816, a merge that would have been a fast-forward · `komp_view166.lua`, `komp_view166.py`, `komp_widget_tree.py`.
+
+Standing falsehood: none known. ⚠️ Force-closed on 24 December 2026 05:06: ceremonies skipped (judge pass, bonsai trim, README, showcase linters), the first /end-chat-soft pays this debt.
 
 KNOWLEDGE of session dc29b3be: the frame is measured with the game in front, `komp-foliage/series.py`, and three new tools, all in the house rules reference · what runs code in the pack, `komp_mod_audit.py`, [epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · the public 0.4.5 had grown from 0.5.0, plan 178, step 2 · the base for `build.py` is cand5 and not own044, below · RemoteLLM reads its projects at the start only.
 
@@ -43,14 +49,18 @@ KNOWLEDGE of session dc29b3be: the frame is measured with the game in front, `ko
 Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5: 2954, 5672, 5505, 234.
 
 <!-- lua046 -->
-## Bugs 281, 286, 287 and the audit of mods, seat lua046b after lua046, session 1cc3cf9f, state of 24 December 2026 05:01
+## Bugs 281, 286, 287 and the audit of mods, seat lua046c after lua046b, session 1cc3cf9f, closed on his word on 24 December 2026 05:05
+
+The next one takes over with `.work/team045c/lua046c.txt`.
 
 - [ ] 🔴 **Three stops of the game in every second, [bug 287](bugs/287_komp_mspr_walks.md):** the closed Mods page and Enemy Threat walk through every object of the game, 2 to 13 ms each time, every player of Full has it. Measured by game045b, calm and in a fight. Both repairs are written, the green bar of summoned creatures stays: `mspr_bytes.py` and KrinikOblivionHUD build 3, `actors.hpp`. Nothing of it has been in the game.
 - [ ] 🎮 **Six runs lie with game045b,** one line each, the lock name behind `guest`: `komp_mspr_walks.py`, before and after bug 287, [cases](testcases/TC_komp_mspr_walks287.md) · `komp_lua281.py`, [cases](testcases/TC_komp_lua281.md) · `komp_resource_hud.py`, [bug 286](bugs/286_komp_two_clocks_resource_hud.md) · `komp_lua_cost.py`, what each script of UE4SS costs · `komp_bow_undraw.py`, [cases](testcases/TC_komp_bow_undraw5801.md). · `komp_summon_bar.py`, the green bar of a summoned creature, W9 of bug 287. None of the six has ever run in the game. A run that broke off keeps the files of the game in `kept` of its folder.
 - [ ] 🔴 **0.4.5 for players on Steam:** a second clock above the compass, bug 286. The texts wait for the stills.
 - [x] **In the composer for 0.4.6,** `feature/lua-one-thread`, private 5427b33, public 3dc1bfa, 23 tests: bug 281, both libraries of MSPR, the HUD, the three files of [Bow Undraw](ideas/oblivion/nexus-5801.md). The trial packs t1 and t2 in `.work/lua281` are older, without bug 287.
-- [ ] ❓ **For Nikolai, the coordinator asks:** may TesSyncMapInjector leave, [card](ideas/oblivion/nexus-1272.md) · which Russian map, [bug 285](bugs/285_komp_ru_gold_map.md) · the middle mouse button locks the camera on an enemy, Enemy Threat, on by default, and no text of the pack says so. After his word the map, TesSyncMapInjector and a guard for an archive that is covered whole.
-- [ ] **Epic 180:** queues 1 to 3 and 5 are judged. Queues 4, 6 and 7 are read, four rows stay open there until `komp_lua_cost.py` has run: PlayerCamera, DynamicFogControl, SlowMotionShortcutWheel, BPML_GenericFunctions. AAA_EOBHookPad may leave, our UE4SS has the repair it stands in for, that is a word for Nikolai.
+- [ ] ❓ **For Nikolai, the coordinator asks:** may TesSyncMapInjector leave, [card](ideas/oblivion/nexus-1272.md) · may AAA_EOBHookPad leave, our UE4SS has the repair it stands in for · the middle mouse button locks the camera on an enemy, Enemy Threat, on by default, and no text of the pack says so.
+- [ ] 🎯 **The golden Russian map goes into 0.4.6,** [bug 285](bugs/285_komp_ru_gold_map.md). [OWNER] 24 December 2026 05:04 Minsk, to the coordinator · «Хочется золотую карту». The step of the composer, a guard for an archive that is covered whole, a still in the game, README and `mods.json` 1843, all four in the order of lua046c. Nothing is begun.
+- [ ] **Epic 180:** queues 1 to 3 and 5 are judged. Queues 4, 6 and 7 are read, four rows stay open there until `komp_lua_cost.py` has run: PlayerCamera, DynamicFogControl, SlowMotionShortcutWheel, BPML_GenericFunctions.
+- KNOWLEDGE: EXP-0815, a verdict about cost comes from the clock · what a search costs in play and who hooks the two damage functions, game map · four new tools, house rules reference · bug 287.
 <!-- /lua046 -->
 
 <!-- docs056 -->
