@@ -142,6 +142,15 @@ Learned with the creature generator on 23 December, 21:05 to 21:26, [report](../
 - **A background wait for the lock takes it the moment it is free,** also when the queue has changed since. Ask for the queue before arming one.
 - **The things and the record of any form in the open game:** `komp_forms.py <pid> show|holds|created`, read from outside, the game is not asked.
 
+Learned with candidates c5 and c6 of 0.4.5 on 24 December 2026, 02:23 to 03:37, [report](../../reports/2026-12-24_komp045_c5_c6.md), `komp-mods045/run.py open` and `step`:
+
+- **A chest and a shop share one model,** `VContainerMenuViewModel`. `ContainerItems[i].Name` and `.Count` are the goods of the other side, `GetInventory()` the hero's. The element comes without `:get()` by index and with it by `ForEach`.
+- **A shop by hand:** the round button with two arrows in a talk, 340 1784 on the 4K screen, opens the trade. A chest shows its things first, F opens both sides, a click on a row moves it.
+- **Vendor chests hold nothing for `Forms.holds` before the trade is open,** ask the menu.
+- **A quest label on the map needs the real pointer.** `OnCursorHoverIcon` shows the name alone and leaves labels standing, a player sees one label with name and goal.
+- **`altarselect gem` lays the window of repair over the altar.** Click the tab of the gems at 944 352.
+- **Look who sits at the computer before every start in front.** On 24 December 03:26 Nikolai had come back, `GetLastInputInfo` said 3 ms. Then the hidden desktop.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.
