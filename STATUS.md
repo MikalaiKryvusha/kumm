@@ -103,6 +103,15 @@ KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md
 - The budget door is red: STATUS.md has over 200 lines. The seat trimmed its own block only, the rest is being edited by the coordinator.
 <!-- /arch045 -->
 
+<!-- lua046 -->
+## Bug 281 and the audit of mods, seat lua046, session afefb4c4, state of 2026-12-24 03:47 +03:00
+
+- [x] **Both of our mods without a second thread are in the composer of 0.4.6,** `feature/lua-one-thread`, private b24af67, public 1b2008b, 21 tests pass. Trial pack `.work/lua281/t1`, catalogue cf6813a56d57. [Bug 281](bugs/281_komp_lua_second_thread.md).
+- [ ] **The run in the game,** after the release of 0.4.5, on the word of the coordinator: `python -B -X utf8 testcases/tools/komp_lua281.py turn <folder of the pack he plays>`, [cases](testcases/TC_komp_lua281.md). Nothing of it has been in the game yet.
+- [ ] ❓ **For Nikolai:** may TesSyncMapInjector leave? The advice is yes, [card](ideas/oblivion/nexus-1272.md). The coordinator asks him.
+- [ ] 🎯 **Next: PassiveWeaponEnchantmentRecharging 4452,** queue 1 of [epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md): what does its thread do and how often. Known so far: 1.1.2 in `OBSE/Plugins`, it looks for a place «update» at 68D29AF of the game, the settings recharge once in 1000 ms, 400 points in a day. The library lies unpacked in `.work/tmp/lua046_foreign`, nothing is disassembled yet, a card has to be made.
+<!-- /lua046 -->
+
 <!-- docs056 -->
 ## The texts of launcher 0.5.6 and pack 0.4.5, the mockup of plan 166, seat docs056, session 81108fa5, state of 24 December 2026 03:38
 
