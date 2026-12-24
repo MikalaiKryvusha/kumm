@@ -1,4 +1,5 @@
-"""The middle mouse button locks the camera on an enemy, Enemy Threat 5805 1.1.4, no text of the pack said so before 0.4.6. [NOT-TESTED in the game]
+"""The middle mouse button locks the camera on an enemy, Enemy Threat 5805 1.1.4, no text of the pack said so before 0.4.6.
+[NOT-TESTED in this form, run l0934 had taken a spare wolf for the placed one]
 
   komp_camera_lock.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start on the hidden
                                           desktop, a wolf comes at the hero, the button is pressed twice. Nothing of the game is changed. About four minutes
@@ -30,20 +31,20 @@ import turn  # noqa: E402
 WORK, WHO = KUMM / ".work/cameralock", os.environ.get("KOMP_LOCK_WHO", "kumm-lock")
 turn.WHO = WHO
 WOLF = "0006E912"
-# How far the camera looks past the nearest living wolf, in degrees, and how far away he is in metres. A number as argument turns the look that far off him first.
+# How far the camera looks past the wolf with this number, in degrees, and how far away he is in metres. A second argument turns the look that far off him first.
+# He is asked for by his number: the game keeps spare creatures without a place of their own, they stand where the hero came into the world. In run l0934 one of
+# them was the nearest wolf, 0.0 m away, and every angle was 0.
 OFF = """
- local pc=controller() local h=pc:K2_GetPawn() local l=h:K2_GetActorLocation() local best,near
- for _,a in ipairs(FindAllOf("BP_Wolf_C") or {}) do
-  if valid(a) and not a:IsDead() then
-   local b=a:K2_GetActorLocation() local d=(b.X-l.X)^2+(b.Y-l.Y)^2
-   if not near or d<near then best,near=a,d end
-  end
+ local ref,turn=arg:match("^(%S+) ?(%S*)$") local pc=controller() local l=pc:K2_GetPawn():K2_GetActorLocation() local best
+ for _,a in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(a) and valid(a.ActorValuesPairingComponent) then local o=a.ActorValuesPairingComponent.ObjectRefComponent
+   if valid(o) and ("%08x"):format(o.FormIDInstance)==ref then best=a end end
  end
- if not best then return "nobody" end
+ if not best or best:IsDead() then return "nobody" end
  local b,c=best:K2_GetActorLocation(),pc.PlayerCameraManager:GetCameraLocation()
  local want=math.deg(math.atan(b.Y-c.Y,b.X-c.X))
- if arg~="" then pc:SetControlRotation({Pitch=-5,Yaw=want+tonumber(arg),Roll=0}) end
- return ("off=%.1f far=%.1f"):format((pc.PlayerCameraManager:GetCameraRotation().Yaw-want+180)%360-180,math.sqrt(near)/100)
+ if turn~="" then pc:SetControlRotation({Pitch=-5,Yaw=want+tonumber(turn),Roll=0}) end
+ return ("off=%.1f far=%.1f"):format((pc.PlayerCameraManager:GetCameraRotation().Yaw-want+180)%360-180,math.sqrt((b.X-l.X)^2+(b.Y-l.Y)^2)/100)
 """
 MENU = 'for _,m in ipairs(FindAllOf("WBP_ModernMenu_Player_C") or {}) do if valid(m) and m:IsActivated() then return "open" end end return "closed"'
 DOWN, UP, KEYDOWN, KEYUP, MIDDLE, ESCAPE = 0x207, 0x208, 0x100, 0x101, 0x10, 0x1B
@@ -62,7 +63,7 @@ def post(pid, *messages):
 
 def inside(name):
     """On the hidden desktop."""
-    from cases import Combat
+    from cases import NEW, Combat
     folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
     bad = []
 
@@ -79,22 +80,28 @@ def inside(name):
 
         def away(degrees=60):
             """The look is turned off the wolf, then the middle of six samples: where does it rest?"""
-            game.ask(OFF, str(degrees))
+            game.ask(OFF, f"{wolf} {degrees}")
             time.sleep(1.5)
             seen = []
             for _ in range(6):
-                said = game.ask(OFF)
+                said = game.ask(OFF, wolf)
                 assert said != "nobody", "the wolf is gone"
                 seen.append(abs(float(said.split()[0][4:])))
                 time.sleep(.2)
             return statistics.median(seen), [round(x) for x in seen]
 
         game.console("tgm")                               # setav health leaves a hero of this save with 52 points, run r3
+        there = set(game.ask(NEW).split())
         game.console(f"player.placeatme {WOLF} 1 900 0")
         time.sleep(5)
+        wolves = set(game.ask(NEW).split()) - there
+        assert len(wolves) == 1, f"placed one wolf, new are {wolves}"
+        wolf = wolves.pop()
+        said = game.ask(OFF, wolf)
+        check("the wolf stands apart from the hero", said != "nobody" and float(said.split("far=")[1]) > .5, wolf, said)
         middle, seen = away()
         check("C1 without a lock the look stays where it was turned", middle > 30, seen)
-        game.ask(OFF, "4")                                 # the enemy nearest the crosshair is taken
+        game.ask(OFF, f"{wolf} 4")                                 # the enemy nearest the crosshair is taken
         time.sleep(.3)
         post(game.pid, (DOWN, MIDDLE), (UP, 0))
         time.sleep(1)
