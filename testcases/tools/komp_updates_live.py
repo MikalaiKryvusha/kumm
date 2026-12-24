@@ -48,6 +48,8 @@ def launcher(version):
 
 
 packs = [r for t, r in live.items() if t.startswith("v")]
+# The newest public pack before the staged one, what a launcher falls back to. Its inventory lies in the work folder too, m<version>.json.
+before = max((p["tag_name"] for p in packs if p["tag_name"] != tag), key=lambda t: tuple(map(int, t[1:].split("."))))
 
 
 def ask(job):
@@ -76,7 +78,7 @@ for exe in launchers:
     v = number(exe)
     for order, turn in (("new first", list), ("old first", lambda rows: list(reversed(rows)))):
         if exe == newest:
-            for old in ("0.4.0", "0.4.2", "0.4.4"):
+            for old in sorted({"0.4.0", "0.4.2", "0.4.4", before[1:]}):
                 case(f"U9 {order}, {old} installed", exe, turn([launcher(v), released()] + packs), f"{tag} Pack", installed=old)
         else:
             # From 0.5.5 on a launcher reads a pack in pieces. The ones before it see the last pack they understand.
@@ -85,8 +87,10 @@ for exe in launchers:
             case(f"U9 {order}, no new launcher", exe, turn([launcher(v), released()] + packs), f"{tag} Pack" if able else "v0.4.4 None")
             case(f"U10 {order}, nothing installed", exe, turn([launcher(v), released()] + packs), f"{tag} Pack" if able else "v0.4.4 Unavailable", installed="0.0.1")
 mine = launcher(number(newest))
-case("U15 the releases of today, 0.4.4 installed", newest, [mine] + packs, "v0.4.4 None", data=(work / "m0.4.4.json").read_bytes())
-case("U12 the published 0.4.4", newest, [mine] + packs, "v0.4.4 Pack", data=(work / "m0.4.4.json").read_bytes(), installed="0.4.3")
+older, today = [p for p in packs if p["tag_name"] <= "v0.4.4"], (work / f"m{before[1:]}.json").read_bytes()
+case(f"U15 the releases of today, {before[1:]} installed", newest, [mine] + packs, f"{before} None", data=today, installed=before[1:])
+case(f"U12 the published {before[1:]}", newest, [mine] + packs, f"{before} Pack", data=today)
+case("U12 the published 0.4.4", newest, [mine] + older, "v0.4.4 Pack", data=(work / "m0.4.4.json").read_bytes(), installed="0.4.3")
 case("U12 the published 0.4.1", newest, [mine] + [p for p in packs if p["tag_name"] in ("v0.4.0", "v0.4.1")], "v0.4.1 Pack",
      data=(work / "m0.4.1.json").read_bytes(), installed="0.4.0")
 sources = json.loads(raw)["sources"]
@@ -135,7 +139,7 @@ both["assets"].append(next(a for a in live[last]["assets"] if a["name"] == piece
 case("U11 the release holds a piece it takes elsewhere", newest, [mine, both] + packs, "refused")
 for name, text in {"mark 3 with a pin": notes.replace(" -->", " base:" + "a" * 64 + " -->", 1), "mark 4": notes.replace("series: 3", "series: 4"),
                    "two marks": notes + notes.splitlines()[0]}.items():
-    case(f"U11 {name}", newest, [mine, released(text=text)] + packs, "v0.4.4 None")
+    case(f"U11 {name}", newest, [mine, released(text=text)] + packs, f"{before} None", data=today, installed=before[1:])
 case("U11 mark 2 on a list of format 3", newest, [mine, released(text=notes.replace("series: 3", "series: 2").replace(
     " -->", " base:" + hashlib.sha256((work / "m0.4.0.json").read_bytes()).hexdigest() + " -->", 1))] + packs, "refused")
 
