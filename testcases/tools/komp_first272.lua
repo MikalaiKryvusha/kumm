@@ -38,7 +38,10 @@ if WRITES~="1" then
     assert(#LATER>0)
 end
 
+local TABLE=DEFAULT
 local function run(code)
+    -- A table of its own for every copy: a copy that fails while a row is taken out would leave it out, and all copies after it were red for that and not for their own fault.
+    local DEFAULT={} for k,v in pairs(TABLE) do DEFAULT[k]=v end
     local function start(saved,ready,files)
         files=files or {}
         for k in pairs(saved) do if not DEFAULT[k] and not k:find("^Altar%.") then saved[k]=nil end end      -- the load of the game
@@ -187,7 +190,8 @@ if broken then
     local copies={
         ["no step"]=cut("adopt() bind()","bind()"),
         ["forgets the mark"]=cut('f:write("'..WRITES..'")',""),
-        ["the mark lies among the saved settings"]=cut("marked()>=",'(tonumber(read(saved,"'..MARK..'")) or 0)>='),
+        ["the mark lies among the saved settings"]=has("marked()>=") and cut("marked()>=",'(tonumber(read(saved,"'..MARK..'")) or 0)>=')
+            or cut("local done=marked()",'local done=tonumber(read(saved,"'..MARK..'")) or 0'),
         ["overwrites own numbers"]=cut("and now==read(default,name)",""),
         ["does not apply"]=cut("if #changes>0 then s:ApplyAltarCVARSettings(false) end",""),
         ["wrong level column"]=cut("(tonumber(level) or 9)+2","(tonumber(level) or 9)+1"),
