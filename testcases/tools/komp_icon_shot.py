@@ -217,7 +217,10 @@ def sexes(folder):
     run.con(*(f"player.additem {x} 1" for x in TWO))
     time.sleep(2)
     for when in ("as he is", "after a change", "changed back"):
-        rows = [x for x in run.g.ask(SHOWN).splitlines() if "/clothes/" in x.lower()]
+        run.open("Inventory")       # the page counts the bag and loads the pictures when it opens
+        time.sleep(1)
+        rows = [x for x in run.g.ask(SHOWN).splitlines() if "clothes/" in x.lower() or "no picture" in x]
+        run.close()
         say("view", when, "·", " · ".join(sorted(rows)))
         if when != "changed back":
             run.con("player.sexchange")
