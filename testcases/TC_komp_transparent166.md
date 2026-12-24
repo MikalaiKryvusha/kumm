@@ -9,16 +9,16 @@
 
 ## The probe, before any code
 
-Run: `.work/t166/probe.py <run> all`.
+Runs of 24 December 2026, r8a, Full RU 0.4.5 on the hidden desktop, 04:30 to 04:34: `.work/t166/probe.py <run> all`, then `.work/t166/world.py <run> all`.
 
 | Case | Situation and action | Expected | Status |
 |---|---|---|---|
-| P1 | The page of graphics is open, read only | the names of the layers of the freeze, the blur that is on, the camera of the world, no inventory camera | |
-| P2 | Every layer is taken off, the page stays | the clock of the world goes on, creatures and leaves move, two stills 8 s apart differ | |
-| P3 | As P2 | the hero stands on the same spot, his health does not fall, the page is still the active window | |
-| P4 | The layers are put back | the world stands again | |
-| P5 | The page is closed | the world runs, the stack is empty | |
-| P6 | P1, P4 and P5 once more | the same | |
+| P1 | The page of graphics is open, read only | the names of the layers of the freeze, the blur that is on, the camera of the world, no inventory camera | fail, and that was the finding: two layers of one name, the camera is in the box of the inventory, what lies behind the menu is a blurred picture |
+| P2 | Every layer is taken off, the page stays | the clock of the world goes on, creatures and leaves move, two stills 8 s apart differ | with the layers alone: fail, the picture stands. With `EnableInventoryCamera(false)` and blur 0: pass, 3.11 of 255 in 6 s against 0.70 of an unchanged page |
+| P3 | As P2 | the hero stands on the same spot, his health does not fall, the page is still the active window | pass, health 73 before and after |
+| P4 | The layers are put back | the world stands again | pass, camera and blurred picture too |
+| P5 | The page is closed | the world runs, the stack is empty | pass, also when the page closes while the world runs |
+| P6 | P1, P4 and P5 once more | the same | pass, the next window stands still, two layers |
 
 ## The view
 

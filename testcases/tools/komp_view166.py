@@ -49,7 +49,10 @@ TAKE = FIND + r""" row.Slider["BndEvt__WBP_Modern_Settings_Slider_Slider_K2Node_
 LET = FIND + r""" row.Slider["BndEvt__WBP_Modern_HorizontalSlider_Slider_K2Node_ComponentBoundEvent_1_OnMouseCaptureEndEvent__DelegateSignature"](row.Slider) return "let go" """
 VALUE = FIND + r""" row:ApplyNewValue(tonumber(arg),false,false) row.Slider:SetValue(tonumber(arg)) return "value "..arg"""
 ESCAPE = FIND + r""" local p=FindFirstOf("WBP_ModernMenu_Player_C") local v={} p:TriggerSettingsBackAction() return "back action" """
-QUIT = FIND + r""" if menu then menu:TryQuit() return "quit" end return "no page" """
+# The numbers of the player come back before the page is left, so the game asks nothing. A question that is open already gets the answer «Сбросить».
+QUIT = FIND + r""" if not menu then return "no page" end
+ if valid(menu.CurrentSettingsValidationPopup) then menu:CloseSettingsValidationPopup(1,true,false,0) return "question answered, quit" end
+ menu:RevertAllSettings() menu:TryQuit() return "quit" """
 
 
 def sha(path):
@@ -90,6 +93,8 @@ class View(Options):
         print("FAIL" if wrong else "PASS", case, wrong or text[3:], flush=True)
 
     def cases(self):
+        if "no page" not in self.lua(QUIT):  # left open by a run before
+            time.sleep(2.5)
         self.lua(OPEN)
         time.sleep(2.5)
         print(self.lua(PAGE, "3"))
@@ -143,7 +148,10 @@ class View(Options):
             print(self.lua(QUIT))
             time.sleep(2)
             text = self.lua('return "frozen="..tostring(FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing())')
-            print("PASS" if "false" in text else "SEE", "after the page", text)
+            gone = self.lua(STATE)
+            fine = "false" in text and "no page" in gone
+            self.bad += not fine
+            print("PASS" if fine else "FAIL", "the page is closed and the world runs", text, gone[:60])
             self.still("v9_world", 1920)
         print("cases failed:", self.bad)
 

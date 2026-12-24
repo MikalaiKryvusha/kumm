@@ -55,8 +55,12 @@ local function page()
     function panel:GetScrollBox() return list end
     local switch = widget("switch")
     function switch:GetActiveWidget() return panel end
+    switch.index = 0
+    function switch:GetActiveWidgetIndex() return self.index end
     menu = widget("menu")
     menu.IsInPlayerMenu = true
+    menu.on, menu.switch = true, switch
+    function menu:IsActivated() return self.on end
     menu.bIsSettingsLocked = false
     menu.PageSwitcher = {GetSwitcher = function() return switch end}
     for _, n in ipairs({"Header", "PageIcon", "PageTitle", "DetailsSwitcher", "Footer", "Version"}) do menu[n] = widget(n) end
@@ -116,6 +120,10 @@ page()
 View.grab(rows[1].Slider) check("nothing happens before the page is open", idle() and shown())
 View.page(menu, 0) check("another page opens no view", not View.active())
 check("the world stands before", stands())
+View.look(menu) check("the page of the last visit is not on the screen, no view", not View.active() and stands())
+menu.switch.index, world.stack = 3, {} View.look(menu) check("the window comes up with graphics, the world is not frozen yet", View.active())
+world.stack, world.box = {LAYER, LAYER}, true View.page(menu, 3) check("then the page is chosen, the world lives", lives())
+View.page(menu, 0) check("and stands again", stands()) menu.switch.index = 0
 View.page(menu, 1) check("the page of the game opens none", not View.active() and stands())
 View.page(menu, 3) check("the page of graphics opens it", View.active() and idle() and shown() and lives())
 
