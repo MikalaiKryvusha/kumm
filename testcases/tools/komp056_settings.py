@@ -266,23 +266,26 @@ def s8(root):
 
 
 def s9(root):
-    """The file that stays changes once more in the middle of the installation: it is compared, so everything goes back."""
+    """The file that stays changes once more in the middle of the installation: it is compared, so everything goes back. The second time its size stays
+    the same: what the launcher has read before must not answer for it."""
     s = Stand(root, 's9')
     a = s.pack('0.5.0')
     s.run(a, 'install')
     mine = s.edit(MARK)
-    b = s.pack('0.5.1', {SMALL})
-    kept = s.everything()
-    s.env['KOMP_TOUCH'] = MARK
-    s.refused(b, 'install')
-    del s.env['KOMP_TOUCH']
-    now = s.everything()
-    assert (s.game / MARK).read_bytes() == mine + b'touched'
-    assert {k: v for k, v in now.items() if k != MARK} == {k: v for k, v in kept.items() if k != MARK}
-    s.run(b, 'install')
-    assert installed(s, b) == {MARK} and (s.game / MARK).read_bytes() == mine + b'touched'
-    s.tidy()
-    return 'back to the old pack with the newest bytes of the player, the retry keeps them'
+    for version, same in (('0.5.1', False), ('0.5.2', True)):
+        b = s.pack(version, {SMALL})
+        kept = s.everything()
+        s.env.update({'KOMP_TOUCH': MARK, 'KOMP_TOUCH_SAME': str(int(same))})
+        s.refused(b, 'install')
+        del s.env['KOMP_TOUCH']
+        now = s.everything()
+        mine = mine[:-1] + bytes([mine[-1] ^ 0xff]) if same else mine + b'touched'
+        assert (s.game / MARK).read_bytes() == mine
+        assert {k: v for k, v in now.items() if k != MARK} == {k: v for k, v in kept.items() if k != MARK}
+        s.run(b, 'install')
+        assert installed(s, b) == {MARK} and (s.game / MARK).read_bytes() == mine
+        s.tidy()
+    return 'back to the old pack with the newest bytes of the player, longer or as long as before, the retry keeps them'
 
 
 def s10(root):

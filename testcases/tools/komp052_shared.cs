@@ -1,6 +1,6 @@
 // Drives the installer of the built launcher in a disposable game folder, one process per step.
 // Cases L1 to L8 of plans/launcher052_disk_space.md, called by komp052_shared.py. komp056_settings.py uses it too: KOMP_EDITION names the variant,
-// KOMP_TOUCH a file that changes in the middle of the installation, foresee, offer, no and clean are the look before a download and the old folders.
+// KOMP_TOUCH a file that changes in the middle of the installation, KOMP_TOUCH_SAME=1 keeps its size, foresee, offer, no and clean are the look before a download and the old folders.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -141,7 +141,16 @@ static class SharedStand
             {
                 if (touch != null && File.Exists(Path.Combine(game, ".komp/transaction/undo.json")))
                 {
-                    File.AppendAllText(Path.Combine(game, touch), "touched");
+                    string file = Path.Combine(game, touch);
+                    if (Environment.GetEnvironmentVariable("KOMP_TOUCH_SAME") != "1") File.AppendAllText(file, "touched");
+                    else
+                        using (var f = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                        {
+                            f.Seek(-1, SeekOrigin.End);
+                            int last = f.ReadByte();
+                            f.Seek(-1, SeekOrigin.End);
+                            f.WriteByte((byte)~last);
+                        }
                     touch = null;
                 }
                 if (stop == null || stopped || !File.Exists(Path.Combine(game, ".komp/transaction/undo.json"))) return;
