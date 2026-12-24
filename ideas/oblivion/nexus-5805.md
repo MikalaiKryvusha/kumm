@@ -6,7 +6,7 @@
 
 ## Исходники и возможность доработки
 
-[OWNER] 15 декабря 2026 года, 21:25:22 Минск. «Мы форконем его моды и перепишем как нам нужно». Искать исходники для локальной доработки. Исходные архивы сохранять, моды не публиковать. В [описании Enemy Threat](https://www.nexusmods.com/oblivionremastered/mods/5805?tab=description) автор указывает [MIT](https://opensource.org/license/mit) для своего кода. Для игровых изображений и ресурсов действуют отдельные условия. При заимствовании кода сохранить уведомления об авторстве и текст лицензии.
+[OWNER] 15 декабря 2026 года, 21:25:22 Минск. «Мы форконем его моды и перепишем как нам нужно». Искать исходники для локальной доработки. Исходные архивы сохранять, моды не публиковать. В [описании Enemy Threat](https://www.nexusmods.com/oblivionremastered/mods/5805?tab=description) автор указывает [MIT](https://opensource.org/license/mit) для своего кода.
 
 15 декабря, 21:29 Минск. [Профиль FreeDiePie](https://github.com/FreeDiePie?tab=repositories) связан с загрузчиком через LICENSE.txt в SDK и в папке MSPR. Все 11 описаний Galreonis team от doordom (Nexus member 4710099) используют изображения с этого аккаунта. [Host/mspr](https://github.com/FreeDiePie/desktop-tutorial/tree/010cda772962feca42252c4effdf37a9df620685/Host/mspr) содержит обложки. В истории трёх открытых репозиториев (desktop-tutorial 43 коммита, Skills 1, RimZone 21) исходные файлы Enemy Threat не обнаружены. Закрытость или наличие других репозиториев не установлены.
 
@@ -25,3 +25,14 @@
 В инструкции установленного MSPR/mods/MSPREnemyThreat/README.txt разделы WHAT IT DOES и SETTINGS описывают два повода для показа. По умолчанию достаточно навести прицел на врага. Для мирных жителей есть настройка Everyone. Попадание выводит плашку и без удержания прицела. Полный размер сохраняется до 7 м, с 28 м остаётся половина. Промежуточный закон масштабирования в описании не указан. Настройки задержки до появления в перечне нет. Файл MSPR/config/mspr.enemythreat.ini на момент проверки отсутствовал. Подтвердить поведение в самой сборке.
 
 Для [проверки генератора](../../../OblivionRemastered/plans/132_EPIC_actor_levels.md) пройти от дальней дистанции до ближней без атаки. Зафиксировать момент, когда уровень читается, сверить с Actor::GetLevel. Проверить возможность отступить. Сохранить зависимость размера от расстояния. Если идея пойдёт в работу, отдельно проверить пять секунд на неподвижной и движущейся цели, перевод прицела, потерю цели, попадание до конца ожидания и разговор. Перед изменением согласовать, для кого именно нужна задержка и в каких секундах считать удержание.
+
+## Verdict of the audit, epic 180, 24 December 2026: keep, the price in our game is still to be read
+
+Version 1.1.4, sha256 82bc353fbde7, read without a source by `komp_dll_read.py`, seat lua046b.
+
+- **In every frame,** before the interface is drawn, 123D0: it asks the loader for the fighters near the hero and moves the bars, 16 of them made once. No search of the scene. It takes the time of this work itself.
+- **11 times a second** the numbers and labels, 16AB0. **Once in two seconds** it looks whether its classes are still there, 11420.
+- **On the thread of the old core, in every tick, several hundred a second,** 241C0: the values of each fighter on its list. The author gives about 3 us for one fighter, and this part is NOT in its own clock.
+- It changes two functions of the game through the loader, `Actor::DamageActorValueFloat` 65ADE90 and `Actor::DamageActorValueInt` 65ADD50. None of our modules names either address. It gives the loader no leave to sit on the jump of a stranger, so a library that patches these two without the loader has to come after it, or the numbers of the damage are gone.
+- By the author in a fight with three bandits: 87 to 95 us a frame, the worst 310 us. **Ours:** `komp_mspr_cost.py <pid>`, a minute in a fight. [NOT-TESTED in the game]
+- 🔎 The middle mouse button locks the camera on the nearest enemy, and that is on by default. Neither the README nor the guide of the pack says so. A line for the guide of 0.4.6, or the key unbound, is a question of taste.
