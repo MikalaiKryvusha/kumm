@@ -47,6 +47,10 @@ Version 0.6.0 with these corrections has SHA-256 prefix 62ededf29bc9. The interr
 
 KUMM .work/main047/ contains phase2-before.txt, phase2-after.txt, phase2-arch-final.txt, phase2-wait.txt, full-io.txt, full-matrix.txt, recovery-before.txt, recovery-after.txt, phase2-arch-recovery.txt, live.txt, phase2-transfer.txt, phase2-window.txt and window060. The development build logs are in .work/komp047/c1.
 
+## Follow-up with the corrected EXE
+
+The isolated Play check in .work/main047/play-test.py installed a local argument recorder using the real install methods. It clicked the actual Russian and English buttons in a hidden desktop, checked that the launcher exited and read both switches from the child. Both cases passed on 62ededf29bc9. See .work/main047/phase2-play.txt. No new launcher was installed into the player’s game. All 22 settings and old-folder cases passed again on this binary, .work/main047/settings-recovery.txt.
+
 ## Verdict
 
 Integration evidence only. A 70-second real launch to the menu, all gameplay features and release approval remain open.

@@ -15,6 +15,7 @@ local function world(text, file)
         return setmetatable({raw = o}, {__index = function(_, k)
             if k == "IsValid" then return function() return o.alive end end
             assert(o.alive, "dead object " .. name)
+            if k == "GetAddress" then return function() return o end end
             if k == "GetFName" then return function() return {ToString = function() return name end} end end
             if methods and methods[k] then return methods[k] end
             assert(o.props[k] ~= nil, "unknown " .. k .. " of " .. name)
@@ -45,10 +46,12 @@ local function world(text, file)
         end
         w.machine = map[1]
         local component = object("machine", {StateMachineInstance = w.machine, StateInstances = {ForEach = function(_, f)
+            w.walks = (w.walks or 0) + 1
             for i, s in ipairs(map) do f(i, {get = function() return s end}) end end}})
         w.manager = object("manager", {StateMachineComponent = component}, {
             OverrideTransitionDuration = function(_, t) w.override = t end,
             SetCurrentCameraSetting = function(_, s)
+                if w.refused then error("refused") end
                 w.sent[#w.sent + 1] = {far = s.ThirdPersonCameraSettingDataFar.DesiredArmLength, time = w.override}
                 w.override = nil
             end})
@@ -61,6 +64,13 @@ local function world(text, file)
             to[side].raw.props.DesiredArmLength = from[side].DesiredArmLength
         end
         w.machine.raw.props.CurrentState = w.states[name]
+        local notify = w.hooks["/Script/Altar.VAltarPlayerCameraManager:SetCurrentCameraSetting"]
+        if notify then
+            local sent = settings(to.ThirdPersonCameraSettingDataClose.DesiredArmLength, to.ThirdPersonCameraSettingDataFar.DesiredArmLength)
+            notify[1]({get = function() return w.manager end}, {get = function() return sent end})
+            assert(sent.ThirdPersonCameraSettingDataClose.DesiredArmLength == to.ThirdPersonCameraSettingDataClose.DesiredArmLength)
+            assert(sent.ThirdPersonCameraSettingDataFar.DesiredArmLength == to.ThirdPersonCameraSettingDataFar.DesiredArmLength)
+        end
         return to.ThirdPersonCameraSettingDataClose.DesiredArmLength, to.ThirdPersonCameraSettingDataFar.DesiredArmLength
     end
     w.camera()
@@ -96,7 +106,7 @@ local function world(text, file)
     local env = setmetatable({
         print = function(s) w.log[#w.log + 1] = s end,
         StaticFindObject = function() return object("library", {}, {Conv_InputActionValueToAxis1D = function(_, v) return v end}) end,
-        FindFirstOf = function() return w.controller end,
+        FindFirstOf = function() w.lookups = (w.lookups or 0) + 1 return w.controller end,
         RegisterHook = function(n, a, b) w.hooks[n] = {a, b} end,
         ExecuteInGameThreadAfterFrames = function(_, f) w.frames[#w.frames + 1] = f end,
         -- One timer for a handle, a new call sets it back. ExecuteWithDelay is not here on purpose, KUMM bug 281.
@@ -156,21 +166,32 @@ local cases = {
         w.wheel(1)
         assert(w.controller.POV == 0)
         w.wheel(-1)
-        assert(w.controller.POV == 2)
+        assert(w.controller.POV == 1, "the native return must choose Close")
         near(w.sent[#w.sent].far, 100)
+    end},
+    {"native transitions at the near end are not duplicated by the mod", function(t)
+        local w = world(t, "100")
+        w.controller.raw.props.POV = 0
+        w.wheel(-1)
+        assert(w.controller.POV == 1 and #w.views == 0)
+        w.wheel(1)
+        assert(w.controller.POV == 0 and #w.views == 0)
+        w.wheel(-1)
+        w.wheel(-1)
+        near(w.sent[#w.sent].far, 115)
     end},
     {"every press of the button changes what the player sees", function(t)
         local w = world(t)
         w.wheel(-1)
         for i = 1, 4 do
             w.button()
-            assert(w.controller.POV == (i % 2 == 1 and 0 or 2), "press " .. i .. " shows view " .. w.controller.POV)
+            assert(w.controller.POV == (i % 2 == 1 and 0 or 1), "press " .. i .. " shows view " .. w.controller.POV)
             assert(w.controller.bIsPOVChangeLocked == false, "the view stays locked")
         end
         near(w.sent[#w.sent].far, 356.5)
         w.controller.raw.props.bIsPOVChangeLocked = true
         w.button()
-        assert(w.controller.POV == 2 and w.controller.bIsPOVChangeLocked == true, "touched a locked view")
+        assert(w.controller.POV == 1 and w.controller.bIsPOVChangeLocked == true, "touched a locked view")
         w.controller.raw.props.bIsPOVChangeLocked, w.controller.raw.props.POV = false, 3
         local n = #w.views
         w.button()
@@ -257,12 +278,66 @@ local cases = {
         w.hooks["/Script/Engine.PlayerController:ClientRestart"][1]() w.run()
         assert(w.writes == n, "wrote " .. w.writes - n .. " equal lengths")
     end},
+    {"a burst uses no state scan and a replacement camera is found", function(t)
+        local w = world(t)
+        for i = 1, 3 do w.wheel(-1) end
+        assert(not w.walks, "walked the map")
+        assert(w.lookups == 1, "searched again for the local controller")
+        w.camera() w.enter("AST_Standing") w.wheel(1)
+        assert(not w.walks)
+        near(w.enter("AST_Sneaking"), 310 * 1.15 ^ 2)
+    end},
+    {"a refused setting does not block the next native transition", function(t)
+        local w = world(t)
+        w.refused = true
+        w.wheel(-1)
+        w.refused = false
+        near(w.enter("AST_Sneaking"), 310)
+        w.wheel(-1)
+        near(w.enter("AST_Standing"), 356.5)
+    end},
+    {"a rejected request can be retried at either end", function(t)
+        for _, row in ipairs({{"940", -1, 1000}, {"105", 1, 100}}) do
+            local w = world(t, row[1])
+            w.refused = true
+            w.wheel(row[2]) w.rest()
+            near(w.enter("AST_Sneaking"), tonumber(row[1]))
+            assert(w.disk == row[1])
+            w.refused = false
+            w.wheel(row[2]) w.rest()
+            near(w.sent[#w.sent].far, row[3])
+            assert(w.disk == tostring(row[3]) and w.saves == 1 and w.controller.POV ~= 0)
+        end
+    end},
+    {"the first state after restart already has the selected distance", function(t)
+        local w = world(t, "620")
+        w.camera()
+        w.hooks["/Script/Engine.PlayerController:ClientRestart"][1]({get = function() return w.controller end})
+        local a, b = w.enter("AST_Sneaking")
+        near(a, 620) near(b, 620)
+        w.run()
+        near(w.sent[#w.sent].far, 620)
+    end},
+    {"a late camera is retried and a permanent absence is bounded", function(t)
+        local w = world(t, "620")
+        local restart = w.hooks["/Script/Engine.PlayerController:ClientRestart"][1]
+        w.manager.raw.alive = false
+        restart() w.run()
+        assert(#w.frames == 1)
+        w.camera() w.enter("AST_Standing") w.run()
+        near(w.sent[#w.sent].far, 620)
+        assert(#w.frames == 0)
+        w.manager.raw.alive = false
+        restart() w.run() w.run() w.run()
+        assert(#w.frames == 0)
+    end},
     {"an error of one notch frees the view and is logged", function(t)
         local w = world(t)
-        w.manager.raw.props.StateMachineComponent.raw.props.StateInstances = {ForEach = function() error("broken map") end}
+        w.camera() w.enter("AST_Standing")
+        w.manager.raw.props.StateMachineComponent.raw.props.StateMachineInstance = {IsValid = function() error("broken state") end}
         w.wheel(-1)
         assert(w.controller.bIsPOVChangeLocked == false)
-        assert(w.log[#w.log]:find("broken map", 1, true), "silent error")
+        assert(w.log[#w.log]:find("broken state", 1, true), "silent error")
     end}}
 
 local function run(text, loud)
@@ -279,8 +354,10 @@ local failed = run(source, true)
 -- While the module itself fails, a failing variant proves nothing.
 if arg[2] == "mutants" and failed == 0 then
     local broken = {
-        {"only the state in use changes", "    writeAll(machine)\n", "    write(currentState(machine).CameraSettings, distance)\n"},
-        {"the far view alone changes", '{"ThirdPersonCameraSettingDataClose", "ThirdPersonCameraSettingDataFar"}', '{"ThirdPersonCameraSettingDataFar"}'},
+        {"only the state in use changes", '    if not sending then timed("settings", incoming, context, row) end', ""},
+        {"a failed send locks future transitions", "    sending = false", ""},
+        {"the copy is missed", "    setLength(row:get(), length)", ""},
+        {"the far view alone changes", "    write(settings.ThirdPersonCameraSettingDataClose, length)", ""},
         {"no time for the move", "    if seconds then manager:OverrideTransitionDuration(seconds) end\n", ""},
         {"the game reacts as well", "        controller.bIsPOVChangeLocked = true\n", ""},
         {"the view stays locked", "        controller.bIsPOVChangeLocked = false\n", ""},
@@ -292,10 +369,10 @@ if arg[2] == "mutants" and failed == 0 then
         {"first person on a horse by the button", "controller.POV > FAR or controller:IsHorseRiding() then", "controller.POV > FAR then"},
         {"dead notches on a horse", "local now = math.max(distance, nearest)", "local now = distance"},
         {"a rider comes closer than the game shows him", "controller:IsHorseRiding() and RIDING_MIN or MIN", "MIN"},
-        {"no way back from first person", "if notches < 0 then controller:SwitchPOV(FAR, true) end", ""},
+        {"no way back from first person", "if controller.POV == FIRST or", "if false or"},
         {"the button keeps the game's three steps", 'take("TogglePOVInput_Released", "button", toggle)', 'take("TogglePOVInput_Released", "button", function(c) c:SwitchPOV((c.POV + 1) % 3, true) end)'},
         {"the button leaves the character editor", "controller.POV > FAR or controller:IsHorseRiding()", "controller:IsHorseRiding()"},
-        {"riders too close", "math.max(distance, RIDING_MIN)", "distance"},
+        {"riders too close", "math.max(value, RIDING_MIN)", "distance"},
         {"the dialogue gets a length", "if now > 0 and now ~= length", "if now ~= length"},
         {"a new camera is forgotten", 'RegisterHook("/Script/Engine.PlayerController:ClientRestart", adopt)', 'RegisterHook("/Script/Engine.PlayerController:ClientRestart", function() end)'},
         {"stored at every notch", "resting = resting or MakeActionHandle()", "resting = MakeActionHandle()"},

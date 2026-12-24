@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+25 December 2026 · [Camera arm versus viewpoint](../../../OblivionRemastered/researches/132_instances.md#camera-arm-versus-viewpoint) · state transitions, the native setting callback and measuring actual separation at obstacles.
+
 22 December 2026 · [Player mesh coverage and late shield evidence](../../../OblivionRemastered/researches/132_instances.md#видимые-модели-и-хамелеон) under Tweaks without StatusEffectFix.
 
 22 December 2026 · [Lit first-person pass](../../../OblivionRemastered/researches/132_instances.md#почему-лук-меняет-отражение-острова) in the developer stand.

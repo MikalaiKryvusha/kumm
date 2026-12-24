@@ -78,7 +78,7 @@ def note(file):
 
 class Queue:
     def __init__(self, prefix):
-        self.prefix, self.out, self.red = prefix, OUT / prefix, []
+        self.prefix, self.out, self.red, self.partial = prefix, OUT / prefix, [], []
         self.out.mkdir(parents=True, exist_ok=True)
 
     def say(self, *words):
@@ -150,7 +150,11 @@ class Queue:
         before = set(runs.glob("*/")) if runs.exists() else set()
         code, text = self.do(row, *command)
         fresh = sorted(set(runs.glob("*/")) - before) if runs.exists() else []
-        self.verdict(row, code == 0 and "RESULT ALL PASS" in text, text, r" (PASS|FAIL|RESULT|INFO|BLOCKED|SEE) |Error|Traceback|GONE")
+        if code == 0 and "RESULT PARTIAL:" in text and "RESULT FAILED" not in text:
+            self.partial.append(row)
+            self.say("PARTIAL", row, text.split("RESULT PARTIAL:")[-1].strip()[:500])
+        else:
+            self.verdict(row, code == 0 and "RESULT ALL PASS" in text, text, r" (PASS|FAIL|RESULT|INFO|BLOCKED|SEE) |Error|Traceback|GONE")
         if fresh:
             self.ended(fresh[-1], "behind " + row)
         else:
@@ -236,8 +240,9 @@ class Queue:
             self.say("not run:", ", ".join(r for r in rows if r not in done), "· open now:", self.ours() or "nothing", "· the lock stays with", WHO)
             return 2
         subprocess.run([*LOCK, "release", "--who", WHO], capture_output=True)
-        self.say("RESULT", "red: " + ", ".join(self.red) if self.red else "all green", "· the game is closed, the lock is given back")
-        return 1 if self.red else 0
+        groups = [f"{label}: {', '.join(names)}" for label, names in (("red", self.red), ("partial", self.partial)) if names]
+        self.say("RESULT", " · ".join(groups) or "all green", "· the game is closed, the lock is given back")
+        return 1 if self.red else 3 if self.partial else 0
 
 
 def beat(folder):

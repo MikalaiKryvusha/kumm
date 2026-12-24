@@ -10,11 +10,14 @@ class Fake(run.Camera):
         self.failed, self.by_hand, self.bug = [], False, bug
         self.message, self.hand, self.pov, self.arm, self.state, self.menu = message, hand, 0 if first else 2, 310.0, "Standing", False
         self.out=[]
+        self.blocked=[]
+        self.events = 0
     def say(self,*a): self.out.append(" ".join(map(str,a)))
     def ready(self): pass
     def no_idle_camera(self): pass
     def log(self): return ["[KrinikCameraDistance] build 2, distance 310","x worst 0 ms"]
     def still(self,*a): pass
+    def geometry(self, name): return [self.arm, self.arm, 0, 0, 0, 0, 0]
     def turn(self,d):
         if d<0:
             if self.pov==0: self.pov=2
@@ -30,15 +33,28 @@ class Fake(run.Camera):
             if self.bug=="pull": self.arm=310 if self.state=="Other" else 471.47
         if m==run.WHEEL and self.message and (not self.menu or self.bug=="menu"):
             d=(w>>16)&0xFFFF; self.turn(d-0x10000 if d>0x7FFF else d)
-        if m==run.MIDDLE_UP and self.message: self.pov=(0 if self.pov else 2) if self.bug!="dead" else 2
+        if m == run.MIDDLE_UP and self.message and self.bug != "no_message":
+            self.toggle()
+
+    def toggle(self):
+        self.events += 1
+        if self.bug != "dead":
+            self.pov = 0 if self.pov else 1
+
     def action(self,n,v):
-        if self.hand: self.turn(v) if "Wheel" in n else setattr(self,"pov",0 if self.pov else 2)
+        if self.hand:
+            if "Wheel" in n:
+                self.turn(v)
+            else:
+                self.toggle()
     def lua(self,b,arg="",label=None):
         if b==run.INVENTORY: self.menu=True; return "OK"
         return "true" if self.menu else "false"
+    def button_events(self):
+        return (self.events, self.events)
     def quick(self, held): self.menu = held and self.bug != "quick"
     def see(self): return self.pov,self.arm,self.state
-    def states(self): return {f"AST_{i}":(self.arm,self.arm) for i in range(20)}
+    def states(self): return {"Standing":(self.arm,self.arm), "Other":(self.arm,self.arm), "Unused":(0,0)}
 run.time.sleep=lambda s:None
 class S:
     @staticmethod
@@ -48,3 +64,13 @@ class S:
 run.STORED=S
 for m,h,f,b in ((1,1,0,""),(1,1,1,""),(0,1,0,""),(0,1,1,""),(0,0,0,""),(1,1,0,"pull"),(1,1,0,"menu"),(1,1,0,"dead"),(1,1,0,"quick")):
     c=Fake(m,h,f,b); c.cases(); print("message",m,"by hand",h,"first person",f,b or "sound","-> failed",c.failed)
+# A missing window message is distinct from a broken handler. Only the
+# former permits probing the mapped game action instead.
+missed = Fake(1, 1, 0, "no_message")
+missed.cases()
+assert not missed.failed and missed.events == 4 and any("BLOCKED K5" in line for line in missed.out)
+assert not missed.by_hand
+dead = Fake(1, 1, 0, "dead")
+dead.cases()
+assert dead.failed and not any("BLOCKED K5" in line for line in dead.out)
+assert missed.result().startswith("PARTIAL: K5") and dead.result().startswith("FAILED:")

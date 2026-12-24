@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 22:49 +03:00 Minsk · seat `game047` · **For:** the chat that drives the game after us, it needs nothing but this page
 > **Parent:** the queue `.work/coord047/runs_047.md`, [plan 182](../../../OblivionRemastered/plans/182_komp047.md)
-> **Status:** 🔧 written and checked against pretended stands. [NOT-TESTED in the game], none of its rows has seen the game
+> **Status:** the camera row has run on a hidden desktop. Other rows have independent results. See [the camera evidence](../reports/2026-12-25_camera_wheel.md).
 > **Outbound:** [the remote](komp-scene/REMOTE.md) · [the program](komp_queue047.py) · [its test](test_komp_queue047.py)
 
 From the folder KUMM:
@@ -23,12 +23,14 @@ A prefix is used once. Start `go` in the background and read `.work/game047/<pre
 | `icons` | the pictures of `.work/icons047/probe.json` | «model done N of N» | `.work/mods045/runs/<prefix>g/icons` | icons |
 | `sex` | his picture or hers | three lines `view` | `.work/game047/<prefix>/sex.txt` | icons |
 | `rows` | a thousand rows in the bag | «ROWS … done» | `.work/quality047/rows1000` | quality |
-| `camera` | the camera on the wheel, K0 to K9 | RESULT ALL PASS | `.work/camera_recon/runs` | alchemy047 |
+| `camera` | the camera on the wheel, K0 to K13 | RESULT PARTIAL names blocked checks. ALL PASS requires none | `.work/camera_recon/runs` | alchemy047 |
 | `look` | four levers by eye, F1, F3, F6 to F8 | 12 steps of 12, 80 stills, then the sheets | `.work/sliders8/runs/<prefix>s`, `.work/game046l/<prefix>s` | graphics |
 
 **The pictures,** word of `icons047b`: the plan has never run in the game, so read the first line `model` in `.work/game047/<prefix>/icons.txt`. An error there goes into the report with its text. The path of the run goes to `coord047`.
 
 Green is what the stand says. The stills of `icons`, `camera` and `look` are looked at by eye afterwards, then the row in `runs_047.md` gets time, run and one line, and the numbers go to the one who asked.
+
+A partial result releases the lock and returns 3. A failed check returns 1 and takes precedence over a partial result. A stopped queue returns 2 and keeps the lock. Look at the individual cases even when the script completed normally.
 
 ## Behind a STOP
 

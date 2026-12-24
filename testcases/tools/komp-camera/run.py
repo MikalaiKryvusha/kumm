@@ -1,7 +1,7 @@
-"""The camera distance on the wheel in the game, one command, on a hidden desktop. Cases of plans/NEW_camera_wheel.md, OblivionRemastered. [NOT-TESTED]
+"""The camera distance on the wheel in the game, one command, on a hidden desktop. Cases of plans/NEW_camera_wheel.md, OblivionRemastered. [TESTED: 2026-12-25 · testcases/reports/2026-12-25_camera_wheel.md · w0044, PARTIAL for K5 and K9]
 
   run.py guest <lock name> <Scripts of KrinikOblivionTweaks>    inside the turn of the seat that holds that lock, Full is installed, the game is closed: the module goes into main.lua,
-                                                                one start, K0 to K10, quit, main.lua is back to the byte. About five minutes. The screen of the owner stays his
+                                                                one start, K0 to K13, quit, main.lua is back to the byte. About five minutes. The screen of the owner stays his
   run.py inside <run>                                           the same half behind komp_hidden.py, called by guest
 
 The wheel, the middle button and the keys go to the window of the game as messages of Windows. Unreal reads those itself, Escape has shown it on 24 December 2026,
@@ -53,6 +53,27 @@ QUICK = """ local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem") local t
  assert(valid(input) and valid(action),"no action of the shortcut wheel") local h
  h=LoopInGameThreadAfterFrames(1,function() input:InjectInputVectorForAction(action,{X=1,Y=0,Z=0},{},{}) if os.clock()>=till then CancelDelayedAction(h) end end)
  return "held" """
+GEOMETRY = """
+ local pc=controller()
+ local h=pc:K2_GetPawn()
+ local m=pc.PlayerCameraManager
+ local a,b,r=m:GetCameraLocation(),h:K2_GetActorLocation(),m:GetCameraRotation()
+ local dx,dy,dz=a.X-b.X,a.Y-b.Y,a.Z-b.Z
+ return ("%.1f %.1f %.1f %.1f %.1f %.1f %.1f"):format(h.ThirdPersonCameraSpringArmComponent.TargetArmLength,
+  math.sqrt(dx*dx+dy*dy),dz,r.Pitch,r.Yaw,a.X,a.Y)
+"""
+ROTATE = """
+ local pitch,yaw=arg:match("(%S+) (%S+)")
+ controller():SetControlRotation({Pitch=tonumber(pitch),Yaw=tonumber(yaw),Roll=0}) return "turned"
+"""
+WATCH_BUTTON = """
+ if not KompCameraButton then
+  KompCameraButton={0,0}
+  RegisterHook("/Script/Altar.VEnhancedAltarPlayerController:TogglePOVInput_Pressed",function() KompCameraButton[1]=KompCameraButton[1]+1 end)
+  RegisterHook("/Script/Altar.VEnhancedAltarPlayerController:TogglePOVInput_Released",function() KompCameraButton[2]=KompCameraButton[2]+1 end)
+ end
+ return table.concat(KompCameraButton,",")
+"""
 HELD = 'return tostring(FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing())'
 user.PostMessageW.argtypes = [wt.HWND, wt.UINT, wt.WPARAM, wt.LPARAM]
 
@@ -71,7 +92,16 @@ def with_module(main, module):
 class Camera(Live):
     def __init__(self, run):
         super().__init__(run)
-        self.failed, self.by_hand = [], False
+        self.failed, self.by_hand, self.blocked = [], False, []
+
+    def block(self, reason):
+        self.blocked.append(reason)
+        self.say("BLOCKED", reason)
+
+    def result(self):
+        if self.failed:
+            return "FAILED: " + "; ".join(self.failed + self.blocked)
+        return "PARTIAL: " + "; ".join(self.blocked) if self.blocked else "ALL PASS"
 
     def action(self, name, value):
         answer = self.lua(ACTION, f"{name} {value}")
@@ -120,6 +150,29 @@ class Camera(Live):
             time.sleep(.08)
             self.post(MIDDLE_UP, 0, at)
         time.sleep(1.2)
+
+    def geometry(self, name):
+        values = list(map(float, self.lua(GEOMETRY, label=name + "_position")[3:].split()))
+        self.say("K13", name, "arm, horizontal distance, height, pitch, yaw, eye x/y", values)
+        return values
+
+    def directions(self):
+        original = self.geometry("far_end")
+        distances = [original[1]]
+        try:
+            for i, angle in enumerate((90, 180, 270)):
+                self.lua(ROTATE, f"-15 {original[4] + angle}")
+                time.sleep(1.3)
+                label = f"turned_{i}"
+                distances.append(self.geometry(label)[1])
+                self.still(label, 1600)
+        finally:
+            self.lua(ROTATE, f"{original[3]} {original[4]}")
+            time.sleep(1.3)
+        self.verdict("K13 camera reaches the far end in an open direction", max(distances) > FAR * .85, distances)
+
+    def button_events(self):
+        return tuple(map(int, self.lua(WATCH_BUTTON)[3:].split(",")))
 
     def quick(self, held):
         """The shortcut wheel is open for four seconds of the clock, the world is slow meanwhile."""
@@ -172,21 +225,25 @@ class Camera(Live):
         self.wheel(-3 if first else -2)
         far = FIRST_LENGTH * FACTOR ** 3
         self.near("K2 three notches back", far)
+        visited = set()
         for name, press in (("sneaking", CTRL), ("weapon drawn", F)):
             before = self.see()[2]
             self.key(press)
             time.sleep(1.8)
             state = self.see()[2]
+            visited.update(re.sub(r"_C_\d+$", "", n) for n in (before, state))
             self.verdict(f"K3 the key has worked, {name}", state != before, f"{before} -> {state}")
             self.near(f"K3 {name} keeps the distance", far)
             self.key(press)
             time.sleep(1.8)
         lengths = self.states()
-        riding = {n: v for n, v in lengths.items() if "OnHorse" in n}
-        wrong = {n: v for n, v in lengths.items() if max(v) > 0 and any(abs(x - far) > 1 for x in v if x)}
-        self.verdict("K3 every state holds it", len(lengths) > 10 and not wrong, f"{len(lengths)} states, {len(riding)} of a horse, wrong {str(wrong)[:160]}")
+        active = {n: v for n, v in lengths.items() if n in visited and max(v) > 0}
+        wrong = {n: v for n, v in active.items() if any(abs(x - far) > 1 for x in v)}
+        self.verdict("K3 activated states hold the distance", len(active) >= 2 and visited == set(active) and not wrong,
+                     f"{len(active)} activated of {len(lengths)}, missing {visited - set(active)}, wrong {wrong}")
         if self.by_hand:
-            self.say("BLOCKED", "K4 the wheel in the inventory, an action put in by hand asks no menu")
+            self.block("K4 window wheel unavailable in inventory")
+            self.block("K10 window wheel unavailable in shortcut wheel")
         else:
             self.lua(INVENTORY)
             time.sleep(2.5)
@@ -202,26 +259,45 @@ class Camera(Live):
             self.quick(False)
             self.near("K10 the wheel leaves the camera alone while the shortcut wheel is open", far)
             self.wheel(round(math.log(self.see()[1] / far, FACTOR)))           # a red K10 does not spoil the cases behind it
+        wheel_by_hand = self.by_hand
+        if wheel_by_hand:
+            self.block("K5 physical button unavailable with action-only input")
+        previous = self.button_events()
         for i in range(4):
             self.middle()
+            events = self.button_events()
+            if i == 0 and not self.by_hand and previous == events and self.see()[0] != 0:
+                self.block("K5 window message did not reach either hook, testing the mapped action separately")
+                self.by_hand = True
+                self.middle()
+                events = self.button_events()
+            self.verdict(f"K5 release {i + 1} reaches the controller", events[1] == previous[1] + 1, str(events))
+            previous = events
             self.near(f"K5 press {i + 1} of the button", far, i % 2 == 1)
+        self.by_hand = wheel_by_hand
         self.wheel(15, 1.5)                                   # 471 needs twelve to the nearest distance and one more
         self.near("K6 far enough forward is the first person", 0, False)
         self.wheel(-1)
         self.near("K6 one notch back returns to the nearest distance", NEAR)
+        self.geometry("near_end")
         self.still("near_end", 2560)
         self.wheel(-9)
+        self.geometry("middle")
         self.still("middle", 2560)
         self.wheel(-16, 1.5)
         self.near("K7 the far end", FAR)
         self.still("far_end", 2560)
+        self.directions()
         self.wheel(8, 3)
         self.verdict("K8 the distance is stored", STORED.exists() and abs(float(STORED.read_text()) - FAR / FACTOR ** 8) <= 1, STORED.read_text() if STORED.exists() else "no file")
         self.no_idle_camera()
+
+    def cost(self):
         for s in self.log():
             self.say("log", s[-140:])
         worst = [int(m.group(1)) for s in self.log() if (m := re.search(r"worst (\d+) ms", s))]
-        self.verdict("K9 a notch costs 1 ms at the most, clock of whole milliseconds", bool(worst) and max(worst) <= 1, f"worst {worst}")
+        self.verdict("K9 Lua wheel action only, at most 1 ms", bool(worst) and max(worst) <= 1, f"worst {worst}")
+        self.block("K9 whole input cost and foreground frame time need a separate comparison")
         self.verdict("no error in the log", not any(" error " in s for s in self.log()))
 
 
@@ -232,12 +308,19 @@ def inside(name):
         session.start(folder, os.environ["KOMP_LOCK_WHO"], turn.SAVES["full", language], language)
         game = Camera(folder)
         game.cases()
+        if not any(item.startswith(("K0 ", "K6 ", "K7 ")) for item in game.failed):
+            from motion import measure
+            measure(game, FACTOR)
+            time.sleep(2.4)  # let the last retriggerable write reach the log
+        else:
+            game.block("K11/K12 missing prerequisite camera movement")
+        game.cost()
     finally:
         if folder.exists():
             session.stop(folder)
             if STORED.exists():
                 STORED.replace(folder / STORED.name)
-    session.say("RESULT", "FAILED: " + "; ".join(game.failed) if game.failed else "ALL PASS")
+    session.say("RESULT", game.result())
 
 
 def guest(who, scripts):

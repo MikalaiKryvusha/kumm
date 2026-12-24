@@ -56,6 +56,8 @@ class World(q.Queue):
             self.start(folder)
             if what != "stays":
                 self.end(folder, 3 if what == "falls" else 0)
+            if what == "partial":
+                return 0, "12:00:00 RESULT PARTIAL: K5 not delivered"
             return (1, "12:00:00 FAIL A3 strength\n12:00:01 RESULT FAILED: A3") if what in ("red", "falls") else (0, "12:00:01 RESULT ALL PASS")
         if name in ("open_g", "open_s"):
             if what != "no world":
@@ -100,6 +102,7 @@ def main():
 
     for name, fault, code, ran, red in (
             ("everything sound", ("", ""), 0, whole, []),
+            ("a blocked camera is partial", ("camera", "partial"), 3, whole, []),
             ("a red case goes on", ("brew", "red"), 1, whole, ["brew"]),
             ("a red plan goes on", ("icons", "red"), 1, whole, ["icons"]),
             ("a stand that refuses goes on", ("camera", "refused"), 1, whole, ["camera"]),
