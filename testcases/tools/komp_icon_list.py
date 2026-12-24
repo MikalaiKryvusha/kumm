@@ -2,6 +2,7 @@
 
   komp_icon_list.py unpack <game folder> <folder>          forms, drawings and models of clothes out of the archives of the game, 30 s. Textures are left out
   komp_icon_list.py list <pack> <game folder> <folder>     <folder>/list.json, list.md and shots.json. <pack> is a composed pack: catalog.json and payload
+  komp_icon_list.py bags <folder> <file>                   bags of eleven things for the look in the game, one thing for every picture, as many as a page shows without scrolling
   komp_icon_list.py some <folder> <file> <label> ...       the shots of shots.json with these labels alone, for a trial
 
 shots.json is the plan of komp_icon_shot.py: one shot for every model with its materials, however many pictures want it.
@@ -356,6 +357,27 @@ def page(out, file):
     print("SEE", file)
 
 
+def bags(folder, target):
+    """A thing of the game itself for every picture. A thing with two pictures serves both."""
+    rows, left, things = json.loads((Path(folder) / "list.json").read_text("utf8")), set(), {}
+    for sex in ("hers", "his"):
+        for x in rows:
+            for t in x["things"]:
+                if sex in x["sexes"]:
+                    things.setdefault(t["form"], {"kind": x["kind"], "plugin": t["plugin"], "ok": t["playable"] and t["plugin"] == "oblivion.esm"})[sex] = x["picture"]
+    chosen, served = {}, set()
+    for form, t in sorted(things.items(), key=lambda p: (-len({p[1].get("his"), p[1].get("hers")} - {None}), p[0])):
+        two = {t.setdefault("his", t.get("hers")), t.setdefault("hers", t.get("his"))}
+        if t["ok"] and two - served:
+            chosen[form] = t
+            served |= two
+    left = {x["picture"] for x in rows} - served
+    order = sorted(chosen, key=lambda f: (t := chosen[f])["kind"] + t["his"])
+    out = [{"label": f"{i // 11 + 1:02d}_{chosen[order[i]]['kind']}", "things": {"00" + f: {s: chosen[f][s] for s in ("his", "hers")} for f in order[i:i + 11]}} for i in range(0, len(order), 11)]
+    Path(target).write_text(json.dumps(out, indent=1), "utf8")
+    print("SEE", target, len(out), "bags,", len(order), "things,", len(served), "pictures, no thing of Oblivion.esm for", sorted(x[len(ICONS):-7] for x in left))
+
+
 def some(folder, target, *words):
     rows = json.loads((Path(folder) / "shots.json").read_text("utf8"))
     chosen = [x for x in rows if x["label"] in words]
@@ -367,6 +389,6 @@ def some(folder, target, *words):
 
 if __name__ == "__main__":
     word, *rest = sys.argv[1:] or [""]
-    if word not in ("unpack", "list", "some"):
+    if word not in ("unpack", "list", "some", "bags"):
         raise SystemExit(__doc__)
-    {"unpack": unpack, "list": make, "some": some}[word](*rest)
+    {"unpack": unpack, "list": make, "some": some, "bags": bags}[word](*rest)

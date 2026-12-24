@@ -4,6 +4,8 @@
   komp_icon_shot.py plan <lock name> <run folder> <shots.json> [label,label,...]   every shot of a plan of komp_icon_list.py, in the open hidden game. One line a thing, about eight
                                                        seconds each. What is taken already is left out, so the same command goes on after a break. <run folder>/icons holds the pictures
   komp_icon_shot.py sex <lock name> <run folder>       which picture the inventory shows, the man's or the woman's: a coat and a dress of one record, before and after the hero changes sex
+  komp_icon_shot.py bags <lock name> <run folder> <bags.json>      with the new archive installed: bag after bag of komp_icon_list.py bags, every row has to show the picture its record
+                                                       names, his or hers, and a still of each page. The hero gives everything away, so nothing is saved afterwards
   komp_icon_shot.py step <lock name> <run folder> <label> <model> [yaw,yaw,... [pitch [hour]]]   in the open hidden game of a seat that holds that lock, komp_sliders8.py open makes one.
                                                        <model> is a path below /Game, for instance Art/armor/ImperialPalace/SK_ImperialPalace_Cuirass_m
   komp_icon_shot.py list <lock name> <run folder> <file>       the same for many things in one go, a line of the file is: label model yaw,yaw,... pitch. About ten seconds a thing
@@ -228,6 +230,32 @@ def sexes(folder):
     run.con(*(f"player.removeitem {x} 1" for x in TWO))
 
 
+def bagged(folder, file):
+    """On the hidden desktop: which picture does every row of the page show?"""
+    import json
+    from komp_session import say
+    from komp_trials import NEXT_TAB
+    from run import Run
+    run, red = Run(Path(folder)), 0
+    for n, bag in enumerate(json.loads(Path(file).read_text("utf8"))):
+        run.con("player.removeallitems")
+        time.sleep(1)
+        run.con(*(f"player.additem {form} 1" for form in bag["things"]))
+        time.sleep(1)
+        run.open("Inventory")
+        if n == 0:                  # the page opens with the weapons, clothes are one tab further, and it keeps the tab of the last visit
+            run.g.ask(NEXT_TAB)
+        time.sleep(2)
+        shown = {x.rsplit("|", 1)[1].lower().split("dynamic_icons/")[-1] for x in run.g.ask(SHOWN).splitlines() if "|" in x}
+        run.g.still(f"bag_{bag['label']}", 3840)
+        run.close()
+        want = {sex: {x[sex].replace(".uasset", "") for x in bag["things"].values()} for sex in ("his", "hers")}
+        sex = next((s for s in want if want[s] <= shown), None)
+        red += not sex
+        say("view", bag["label"], len(bag["things"]), "things,", f"all as named, {sex}" if sex else f"NOT SHOWN {sorted(min((want[s] - shown for s in want), key=len))}, shown {sorted(shown)[:14]}")
+    say("model bags done,", "all right" if not red else f"{red} RED")
+
+
 def contact(folder, label):
     """All views of a thing in one sheet: exposures, mask, base colour."""
     from PIL import Image, ImageDraw
@@ -334,6 +362,10 @@ def plan_of(who, folder, plan, only=""):
     joined(who, folder, Path(plan).stem, "planned", folder, str(Path(plan).resolve()), only)
 
 
+def bags_of(who, folder, file):
+    joined(who, folder, "bags", "bagged", folder, str(Path(file).resolve()))
+
+
 def sex_of(who, folder):
     joined(who, folder, "sex", "sexes", folder)
 
@@ -351,7 +383,7 @@ def step(who, folder, label, *rest):
 
 if __name__ == "__main__":
     word, *rest = sys.argv[1:] or [""]
-    steps = {"step": step, "list": list_of, "many": many, "plan": plan_of, "planned": planned, "sex": sex_of, "sexes": sexes, "inside": inside, "contact": contact, "cut": cut, "beside": beside}
+    steps = {"step": step, "list": list_of, "many": many, "plan": plan_of, "planned": planned, "sex": sex_of, "sexes": sexes, "bags": bags_of, "bagged": bagged, "inside": inside, "contact": contact, "cut": cut, "beside": beside}
     if word not in steps:
         raise SystemExit(__doc__)
     steps[word](*rest)
