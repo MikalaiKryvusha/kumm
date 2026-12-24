@@ -97,6 +97,20 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. The 
 
 - [The blocks of the seats game046k and build046k](PROJECT_HISTORY.md#24-december-2026--the-blocks-of-the-seats-game046k-and-build046k-moved-out-of-statusmd-by-main045k): what they left open is in the orders of game046l and build046l, the folders to clean are named there.
 
+<!-- care047 -->
+## The order of the backlog, seat care047, 24 December 2026, 21:53 to 22:31
+
+- [x] 📚 **The backlog of Oblivion against the releases.** Closed with release and report: 46 bugs, 8 ideas, 43 plans, 8 bugs of the pack repository. 16 documents stay open with one line that says what is left. KUMM 3cf791a8, 6f9bfa2e, 09b55d2d, 3eb13306.
+- [x] 📋 **What he asked for and has not got,** [the list](reports/komp_wishes_2026_12_24_ru.md). Whether a player has a mod says [the table](ideas/oblivion/README.md#does-a-player-have-it), written by `testcases/tools/komp_cards.py`.
+- [x] ⚖️ **Judge pass** over the seats main045f to main045i and build 32: [verified with caveats](testcases/reports/2026-12-24_judge_outside_046.md). Not read: `feature/launcher-dead-ends`, main045j after 20:03, main045l.
+- [ ] 🚀 **After the line «0.4.6 вышла» of main045l:** plan 181 and the bugs 171, 181, 281, 285 to 297, 299, 301 get their DONE. One pass: write a list like `.work/care047/bugs1.json`, then `python -B -I -X utf8 .work/care047/close_docs.py <list> check`, then `go <message.txt>`. 298 lives in his own build, 181 and 291 need a look whether anything is left. Then `komp_cards.py <public repository> write`.
+- [ ] ✏️ **A name to change** when HOUSE_RULES.md and MASTER_PLAN.md are committed by their owner: bug 279, plans 175 and 178 are closed inside and keep their old names, those two files link to them.
+- [ ] ⚖️ **Verdicts of epic 180:** 56 open, none can be closed by reading any more. [The runs they need](testcases/TC_komp_verdict_runs.md), for game046l after the release.
+- [ ] 💽 **Disk,** [measured](reports/komp_disk_2026_12_24.md), nothing deleted: 46.9 GB wait for Nikolai's word in three folders, the rest gives back little, most folders are links.
+- [ ] The dossiers of 28 mods have no decision written down, the table names them.
+- KNOWLEDGE: two files of one name in two folders, the closing tool took the links of both, dead links are counted by `.work/care047/dead.py <repository>` · `.work/inv/view` is the installed game under another name.
+<!-- /care047 -->
+
 <!-- lua046h -->
 ## Epic 180 and the runs, seat lua046h, session cd1f1f7b, from 12:53 on 24 December, it took over from lua046c
 
