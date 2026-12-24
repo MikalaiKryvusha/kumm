@@ -12,3 +12,10 @@
 **Integration and remaining work.** Verify the exact version, dependencies and applicable localization. Record any overlap before installing.
 
 **Defects and verification.** Record reproducible defects from the candidate check or later gameplay. Consult the current catalog evidence. [Evidence](../../games/OblivionRemastered/PACK_CANDIDATES.md)
+
+## Verdict of the audit, epic 180, 24 December 2026: repair the clock, later write the numbers anew
+
+- **What works for us: nothing.** On our stand the library compares the checksum of the game file, finds another one and switches itself off at every start, 0 ms. The other two numbers it compares are equal.
+- **What works for others,** by the code: everything, on the game file its author built for. Numbers under the bars, a row of experience, a clock above the compass, on by default. With 0.4.5 that is the second clock there, [bug 286](../../bugs/286_komp_two_clocks_resource_hud.md).
+- **README and guide** say the panel never appears. That is true on our stand alone.
+- 0.4.6: the default of its clock goes to 0 in the composer. Then, by the order of Nikolai of 10 December in plans 84 and 85, numbers that do not depend on the game file: best in KrinikOblivionHUD, which owns the compass and the clock already. After that this library leaves.

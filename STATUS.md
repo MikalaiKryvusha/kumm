@@ -43,13 +43,16 @@ KNOWLEDGE of session dc29b3be: the frame is measured with the game in front, `ko
 Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5: 2954, 5672, 5505, 234.
 
 <!-- lua046 -->
-## Bug 281 and the audit of mods, seat lua046, session afefb4c4, state of 2026-12-24 03:47 +03:00
+## Bug 281 and the audit of mods, seat lua046, session afefb4c4, state of 24 December 2026 04:08
 
-- [x] **Both of our mods without a second thread are in the composer of 0.4.6,** `feature/lua-one-thread`, private b24af67, public 1b2008b, 21 tests pass. Trial pack `.work/lua281/t1`, catalogue cf6813a56d57. [Bug 281](bugs/281_komp_lua_second_thread.md).
-- [ ] **The run in the game,** after the release of 0.4.5, on the word of the coordinator: `python -B -X utf8 testcases/tools/komp_lua281.py turn <folder of the pack he plays>`, [cases](testcases/TC_komp_lua281.md). Nothing of it has been in the game yet.
-- [ ] ❓ **For Nikolai:** may TesSyncMapInjector leave? The advice is yes, [card](ideas/oblivion/nexus-1272.md). The coordinator asks him.
-- [x] **PassiveWeaponEnchantmentRecharging 4452,** queue 1 of [epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md): keep, it has no thread, [card](ideas/oblivion/nexus-4452.md).
-- [ ] 🎯 **Next: queue 3 of epic 180,** the libraries for MSPR without source: MSPREnemyThreat, MSPRResourceHUD, MSPRQuickbar, MSPRModMenu, MSPRBowUndraw. Reader: `testcases/tools/komp_dll_read.py`.
+The next one takes over with `.work/team045c/lua046b.txt`.
+
+- [x] **Both of our mods without a second thread are in the composer,** `feature/lua-one-thread`, 21 tests. Trial pack `.work/lua281/t1`, cf6813a56d57. [Bug 281](bugs/281_komp_lua_second_thread.md).
+- [ ] 🎮 **Two runs lie with game045,** one line each, inside his turn: `komp_lua281.py guest kumm-mods045`, [cases](testcases/TC_komp_lua281.md), then `komp_resource_hud.py guest kumm-mods045`, [bug 286](bugs/286_komp_two_clocks_resource_hud.md). Neither has ever run in the game.
+- [ ] 🔴 **0.4.5 for players on Steam:** Resource HUD works there and brings a second clock above the compass. The texts wait for the stills, the repair of 0.4.6 is two bytes in the composer.
+- [ ] ❓ **For Nikolai, the coordinator asks:** may TesSyncMapInjector leave, [card](ideas/oblivion/nexus-1272.md) · which Russian map, [bug 285](bugs/285_komp_ru_gold_map.md).
+- [ ] **For 0.4.6 in the composer:** the clock of Resource HUD, the three files of [Bow Undraw](ideas/oblivion/nexus-5801.md), after his word the map and TesSyncMapInjector.
+- [ ] **Epic 180:** queue 1 and 2 are judged. Of queue 3 Enemy Threat, Quickbar and the Mods page are left. The hook of the Mods page takes messages of the game's own window alone and only while the page is open. The author measured 0.09 ms a frame for Enemy Threat, worst 0.31, in our game nothing is measured.
 <!-- /lua046 -->
 
 <!-- docs056 -->

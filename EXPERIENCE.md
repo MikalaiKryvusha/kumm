@@ -98,6 +98,17 @@
 
 ## Entries
 
+### EXP-0814 · 2026-12-24 · ❌→✅ · #oblivion #mods #testing #stand #claims
+class: the-stand-is-not-the-players-game
+mechanized: `testcases/tools/komp_resource_hud.py` opens the check of the library in a test copy, so the stand shows what a player sees
+**Context:** Resource HUD had switched itself off at every start since the first release. Card, README and guide said «the panel stays off with this version of the game», and our own clock was put into the place of its clock.
+**Tried / did:** the check was read by disassembly for the audit. It compares three numbers of the game file, two are equal on our stand.
+**Result:** ❌ The sentence was true for our stand alone. Where the third number fits, the mod works and two clocks stand above the compass. ✅ A test copy without this comparison shows it here.
+**Lesson:** «it stays off» in a log is a fact about this machine. Before it becomes a sentence for players, ask what the mod compares and for whom the answer is another one. A neighbour that sleeps on the stand still counts as a neighbour.   → link: bugs/286_komp_two_clocks_resource_hud.md
+**Repro:** `python -B -X utf8 testcases/tools/komp_dll_read.py <dll> refs "stays off"`, then the listing of the function in front of the message.
+**Trigger:** a mod that says it is off, a new part of ours at a place where a foreign mod draws, a sentence «does not work in this version».
+**Not for:** a mod that is switched off by a setting of the pack, that is the same for everybody.
+
 ### EXP-0813 · 2026-12-24 · ❌→✅ · #oblivion #mockup #design #testing #green
 class: verified-on-the-easy-case
 **Context:** the live mockup of the transparent settings. The slider blends five stills of the grass, the stills were not taken yet, one stand-in lay in their place.
