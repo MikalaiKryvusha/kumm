@@ -1,4 +1,4 @@
-"""What a level of each skill costs the hero of the running game, and is it what the code says? [NOT-TESTED] in the game, cases A1 to A6 of testcases/TC_komp_alchemy.md
+"""What a level of each skill costs the hero of the running game, and is it what the code says? [TESTED: 2026-12-24 · 21 prices of a hero in Full RU, the code fits all, testcases/reports/2026-12-24_komp_further166.md] Cases: testcases/TC_komp_alchemy.md
 
   komp_skill_points.py [<pid>] [<skill> ...]     English names, without one all 21. Exit 1 when a price differs from the formula
 
@@ -34,7 +34,7 @@ def look(game):
     record = get("Q", hero + 0x50)
     job = get("Q", record + 0x1D0)
     plain = get("I", job + 0x10) == get("I", game.base + CHARGEN)       # the class of the prison counts for nothing
-    special, major = get("I", job + 0x78), get("7I", job + 0x7C)
+    special, major = get("I", job + 0x78), get("I", job + 0x7C, 7)
     factor, exponent, spec, much, little = (get("f", game.base + x) for x in (FACTOR, EXPONENT, SPEC, MAJOR, MINOR))
     rows = {}
     for i, name in enumerate(SKILLS):

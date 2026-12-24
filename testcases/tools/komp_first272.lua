@@ -24,7 +24,7 @@ local LATER={}
 if source:find("later=true",1,true) then
     if source:find('{"TextureQuality"',1,true) then GROUPS[#GROUPS+1]="TextureQuality" end
     DEFAULT[FOG]="1.00"
-    DEFAULT["r.MotionBlur.Scale"]="0.00"
+    DEFAULT["r.MotionBlur.Scale"]="1.00"
     for _,row in ipairs(FURTHER) do
         if source:find('["'..row[1]..'"]={',1,true) then
             LATER[#LATER+1]=row[1] ORDER[#ORDER+1]=row[1] DEFAULT[row[1]]=row[2]
@@ -122,9 +122,10 @@ local function run(code)
         for _,n in ipairs(LATER) do assert(g.saved[n]==DEFAULT[n] and g.applies()==0,"the next start touched "..n) end
         -- The distance of the fog goes to the script of the fog, at the start or as soon as it is known.
         assert(start(player(2,{[FOG]="2.35"})).shared[FOG]==2.35,"the fog has not heard the number")
-        -- The quality of the blur is 0 in the game. A strength above 0 switches it on at the start, none leaves it alone.
-        assert(start(player(2,{["r.MotionBlur.Scale"]="0.35"})).shared["r.MotionBlurQuality"]==4,"the blur of the last game is off")
-        assert(start(player(2)).shared["r.MotionBlurQuality"]==nil,"the blur was touched without a wish")
+        -- The switch of the blur is a row of the game, no start of ours writes it.
+        for _,x in ipairs({"0.00","0.35","1.00"}) do
+            assert(start(player(2,{["r.MotionBlur.Scale"]=x})).shared["r.MotionBlurQuality"]==nil,"we have touched the game's switch of the blur")
+        end
         local unknown=player(2) unknown[FOG]=nil
         g=start(unknown) clean(g,"no fog yet")
         assert(g.shared[FOG]==nil)
@@ -153,7 +154,7 @@ if broken then
         ["the earlier mark is enough"]=#LATER>0 and cut("if done>=2 then","if done>=1 then") or nil,
         ["an earlier pack gets all once more"]=#LATER>0 and cut("if done==0 or row.later then","if true then") or nil,
         ["the fog is not told"]=#LATER>0 and cut("adoptLevels() startOwn()","adoptLevels()") or nil,
-        ["the blur stays off"]=#LATER>0 and cut("    blurOn(tonumber(s.SavedSettings","    _=(tonumber(s.SavedSettings") or nil,
+
         ["a number swapped"]=cut('"0.60","0.70","0.85","1.00"','"0.60","0.70","1.00","1.00"'),
     }
     for name,code in pairs(copies) do

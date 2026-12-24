@@ -9,7 +9,7 @@ K = Path("D:/work/ai_sandbox/KUMM")
 sys.path.insert(0, str(K / "testcases/tools"))
 from komp_exe_live import Game  # noqa: E402
 
-pid = int((K / ".work/mods045/runs" / name / "game.txt").read_text())
+pid = int(max((f for d in ("mods045", "sliders8") for f in (K / ".work" / d / "runs" / name).glob("game.txt")), key=lambda f: f.stat().st_mtime).read_text())
 g = Game(pid)
 base = next(b for b, _, p in g.modules if p.name.lower().endswith("shipping.exe"))
 

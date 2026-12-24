@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 18:30 +03:00 Minsk · seat build046j
 > **Parent:** [epic 176](../../OblivionRemastered/plans/176_EPIC_skills_without_end.md), chapter Alchemy · [research 201](../../OblivionRemastered/researches/201_skills_beyond_100.md)
-> **Status:** written, nothing has been run. For the seat that holds the game, in an open game of Full
+> **Status:** A1 and A5 pass, A4 and A6 in part, 24 December 2026 18:59 and 19:26, [report](reports/2026-12-24_komp_further166.md). Open: A2, the brew A3, no point at 100 in A4, brew and save of A6
 > **Outbound:** reader `testcases/tools/komp_skill_points.py`, it reads from outside and writes nothing. The report goes to `testcases/reports/`
 
 **Goal:** Achieve. Nikolai decides about the experience of brewing with numbers the running game has confirmed.

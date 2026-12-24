@@ -36,6 +36,10 @@ A number that fails S2 goes to Nikolai with its stills, he decides about it agai
 | N9 | 1280x720, 1920x1080, 2560x1440, 3840x2160 | every word is read | open |
 | N10 | English | the same, no Russian word | open |
 
+| N11 | the row of the game «Размытие в движении» on and off, our «Сила размытия» at 0, 0.3 and 1, the levels of the last group, «Применить изменения», a restart | neither moves the other, the blur is that of the switch and as strong as the slider says | pass, 24 December 2026, build 30 |
+
+**Run on 24 December 2026 18:56 to 19:26,** [report](reports/2026-12-24_komp_further166.md): N1 to N6 and N11 pass in Russian. Open in the game: N7, N8, N9, N10.
+
 **Neighbours, house rule 39:** the eleven older sliders, their numbers after the update · the switch of the water in his own build, its row stands further below · the frame limit · the storm of a gate in the fog script.
 
 **Left out on purpose:** the Cine level of the engine, no row of the game leads there.

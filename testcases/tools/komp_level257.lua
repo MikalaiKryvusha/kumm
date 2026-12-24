@@ -118,7 +118,7 @@ local function run(code)
     for name,x in pairs({["foliage.DensityScale"]=.8,["r.Nanite.MaxPixelsPerEdge"]=1.5,["r.Shadow.DistanceScale"]=1,
         ["r.LightMaxDrawDistanceScale"]=3,["r.Shadow.Virtual.SMRT.RayCountDirectional"]=16,["r.Color.Mid"]=.5,
         ["Altar.GraphicsOptions.FrameRateLimit"]=245}) do own(name,x) end
-    if further then for name,row in pairs(FURTHER) do own(name,row[2][3]) end own(FOG,1) own("r.MotionBlur.Scale",0) engine["r.MotionBlurQuality"]=0 end
+    if further then for name,row in pairs(FURTHER) do own(name,row[2][3]) end own(FOG,1) own("r.MotionBlur.Scale",1) engine["r.MotionBlurQuality"]=2 end
     engine["Altar.GraphicsOptions.FrameRateLimit"]=0
 
     -- The repro of the bug: own grass 1.15, then Medium, High, Ultra, High.
@@ -181,19 +181,18 @@ local function run(code)
         equal(FOG,2.35); equal("r.Shadow.Virtual.SMRT.RayCountLocal",4)
         step(STEPS,{ShadowQuality=3}); frames()
         equal("r.Shadow.Virtual.SMRT.RayCountLocal",8)
-        -- The first number above 0 switches the blur on, 0 switches it off, and a level leaves it alone.
+        -- The strength of the blur is ours, its switch is the game's: no number and no level of ours moves the switch, on or off.
         local strength=byName["r.MotionBlur.Scale"]
-        local function blur(x,wanted)
-            native(strength,x,function(v) engine["r.MotionBlur.Scale"],saved["r.MotionBlur.Scale"]=v,v strength.Slider:SetValue(v) end)
-            assert(engine["r.MotionBlurQuality"]==wanted,"blur "..x..": quality "..engine["r.MotionBlurQuality"])
+        for _,switch in ipairs({2,0}) do
+            engine["r.MotionBlurQuality"]=switch
+            for _,x in ipairs({.35,0,.8}) do
+                native(strength,x,function(v) engine["r.MotionBlur.Scale"],saved["r.MotionBlur.Scale"]=v,v strength.Slider:SetValue(v) end)
+                assert(engine["r.MotionBlurQuality"]==switch,"blur "..x.." has moved the switch of the game")
+            end
+            step(PRESETS,{ShadowQuality=1}); frames()
+            equal("r.MotionBlur.Scale",.8)
+            assert(engine["r.MotionBlurQuality"]==switch,"a level has moved the switch of the game")
         end
-        blur(.35,4) blur(.8,4)
-        step(PRESETS,{ShadowQuality=1}); frames()
-        equal("r.MotionBlur.Scale",.8)
-        blur(0,0) blur(.05,4)
-        saved["r.MotionBlur.Scale"]=0 back({get=function() return strength end})
-        assert(engine["r.MotionBlurQuality"]==0,"taken back, and the blur is still on")
-        saved["r.MotionBlur.Scale"]=engine["r.MotionBlur.Scale"]
         saved[FOG]=float(.5) fog.Slider:SetValue(.5) back({get=function() return fog end}) -- the game moves the slider itself
         assert(near(engine[FOG],.5),"the fog has not heard that the number was taken back")
         local lamps="r.Shadow.Virtual.SMRT.RayCountLocal"
@@ -240,9 +239,9 @@ local MUTANTS={
     {"only the first time","        pending=nil\n",""},
 }
 if further then
-    for _,m in ipairs({{"the blur has no switch","    if name==blur then blurOn(n) end\n",""},{"the blur is never off","n>0.001 and 4 or 0","4"},{"the fog is asked in the engine","    if name==fog then return ModRef:GetSharedVariable(fog) or 1 end\n",""},
+    for _,m in ipairs({{"the blur moves the switch of the game","    if name==fog then ModRef:SetSharedVariable(fog,n) end\n","    if name==fog then ModRef:SetSharedVariable(fog,n) end if name=='r.MotionBlur.Scale' then StaticFindObject('/Script/Engine.Default__KismetSystemLibrary'):ExecuteConsoleCommand(FindFirstOf('Engine'),'r.MotionBlurQuality 4',nil,true) end\n"},{"the fog is asked in the engine","    if name==fog then return ModRef:GetSharedVariable(fog) or 1 end\n",""},
         {"the fog does not hear the row","    own(w,v:get())\n",""},{"every row speaks to the fog","    if name==fog then ModRef:SetSharedVariable","    if name then ModRef:SetSharedVariable"},
-        {"the fog does not hear the way back","guarded(function(w) own(w,w:GetCurrentWidgetValue()) end)","guarded(function() end)"}}) do MUTANTS[#MUTANTS+1]=m end
+        {"the fog does not hear the way back","own(w,w:GetCurrentWidgetValue())","local _=w"}}) do MUTANTS[#MUTANTS+1]=m end
 end
 for _,m in ipairs(MUTANTS) do
     local ok,err=pcall(run,without(m[2],m[3]))

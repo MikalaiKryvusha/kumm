@@ -744,6 +744,9 @@ def scripts(what=""):
     """what = timed: the stopwatch of komp_lua_cost.py stands in front of main.lua, for the case cost."""
     from komp_lua_cost import timed
     for name in SCRIPTS:
+        if name == "WaterRays.lua" and not (BRANCH / name).exists():    # the water by rays lives in his own build alone, `bring` has kept an installed one
+            (V.HOME / name).unlink(missing_ok=True)
+            continue
         body = (BRANCH / name).read_bytes().replace(b"\r\n", b"\n")
         (V.HOME / name).write_bytes(timed(body) if what and name == "main.lua" else body)
     print("the scripts of the branch are in", what)

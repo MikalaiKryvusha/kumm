@@ -317,7 +317,8 @@ class Trials(tour.Tour):
 
     def icons(self):
         """Bug 293: the page of the inventory with nothing but armour. The hero gives away everything, so it is the last trial of a game."""
-        for n, (label, forms) in enumerate(ARMOUR.items()):
+        wanted = os.environ.get("KOMP_ICONS", " ".join(ARMOUR)).split()     # some of the bags alone
+        for n, (label, forms) in enumerate((k, v) for k, v in ARMOUR.items() if k in wanted):
             self.g.console("player.removeallitems")
             time.sleep(1)
             left = len(self.bag())

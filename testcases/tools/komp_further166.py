@@ -1,9 +1,12 @@
-"""The further sliders of pack 0.4.6 on the page of graphics and in the menu «Графика», cases N1 to N6 of testcases/TC_komp_sliders8.md. [NOT-TESTED in the game]
+"""The further sliders of pack 0.4.6 on the page of graphics and in the menu «Графика», cases N1 to N6 of testcases/TC_komp_sliders8.md. [TESTED: 2026-12-24 · runs j1 to j3 in Russian, testcases/reports/2026-12-24_komp_further166.md]
 
   komp_further166.py rows <run folder>     N1: every row of the page with its place, name, number and track, and stills of the page around the new ones
   komp_further166.py ends <run folder>     N2, N3: in the menu each new slider to its low end, its high end, by R back. Row, text and engine have to be equal, a still of each end
   komp_further166.py level <run folder>    N6: own numbers, then the levels of shadows, textures and distance. The fog and the blur stay
   komp_further166.py back <run folder>     N5: a change of each, then out without «Применить изменения». The numbers from before stand in the engine and in the fog
+  komp_further166.py blur <run folder>     N11: the row «Размытие в движении» is the switch, «Сила размытия» below it the strength. Neither moves the other, no level of the last group does
+  komp_further166.py keep <run folder>     N4, first half: a number of its own for each and the blur on, «Применить изменения», out. OWN below
+  komp_further166.py kept <run folder>     N4, second half, after a new start of the game: the same numbers in the rows, in the engine and in the fog
 
 Works behind komp_hidden.py --join in the open game, after komp_menu166.py in <package> with the scripts of the branch and the fog script of tools/pack050/fog_distance.py.
 """
@@ -15,8 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from komp_menu166 import BACK, FIND, RESET, Menu  # noqa: E402
 
 FOG = "KrinikOblivionGraphics.FogDistance"
-OLD = {"grass.DensityScale", "foliage.DensityScale", "grass.CullDistanceScale", "r.ViewDistanceScale", "r.LightMaxDrawDistanceScale", "r.Nanite.MaxPixelsPerEdge", "r.Shadow.DistanceScale",
-       "r.Shadow.Virtual.SMRT.RayCountDirectional", "r.SkylightIntensityMultiplier", "r.Color.Mid", "r.EyeAdaptation.LensAttenuation", "Altar.GraphicsOptions.FrameRateLimit"}
+NEW = {"r.Shadow.Virtual.SMRT.RayCountLocal", "r.VolumetricCloud.ViewRaySampleMaxCount", "r.MotionBlur.Scale", FOG}      # the page has sliders of the game as well
 ROWS = FIND + r""" local out={} for i,w in ipairs(rows) do local c=cvar(w) local name=class(w):find("Category") and "" or w:GetSettingRow().Name:ToString()
   if c~="" then local b=w.Slider.SettingData.ScrollbarValueProperties out[#out+1]=("%d|%s|%s|%.4g|%.4g|%.4g|%.4g"):format(i,c,name,w.Slider.SettingData.Value,b.MinValue,b.MaxValue,b.StepSize)
   else out[#out+1]=("%d|-|%s"):format(i,name) end end return table.concat(out,"\n") """
@@ -24,12 +26,19 @@ ROWS = FIND + r""" local out={} for i,w in ipairs(rows) do local c=cvar(w) local
 SET = FIND + r"""
  local name,x=arg:match("^(%S+) (%S+)$")
  for _,w in ipairs(rows) do if cvar(w)==name then
-  if x~="-" then menu.PageSwitcher:GetCurrentWidget():OnChildHovered(w) w:SetFocus() list:ScrollWidgetIntoView(w,false,2,0) w:ApplyNewValue(tonumber(x),false,false) end
+  if x~="-" then menu.PageSwitcher:GetCurrentWidget():OnChildHovered(w) w:SetFocus() list:ScrollWidgetIntoView(w,false,2,0)
+   w.Slider.Slider:SetValue(tonumber(x)) w.Slider:HandleOnValueChanged(tonumber(x)) end    -- the way of a drag: the handle first, then the event that hands the number on
   local engine
   if name:find("FogDistance",1,true) then for _,f in ipairs(FindAllOf("ExponentialHeightFogComponent") or {}) do if valid(f) then engine=f.StartDistance break end end
   else engine=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary"):GetConsoleVariableFloatValue(name) end
-  return ("%.4g|%s|%.6g"):format(w.Slider.SettingData.Value,w.Slider.EditableText:GetEditableText():GetText():ToString(),engine or -1)
+  return ("%.4g|%s|%.6g"):format(w:GetCurrentWidgetValue(),w.Slider.EditableText:GetEditableText():GetText():ToString(),engine or -1)
  end end return "no row" """
+
+
+BLUR, QUALITY = "r.MotionBlur.Scale", "r.MotionBlurQuality"
+OWN = {"r.Shadow.Virtual.SMRT.RayCountLocal": 9, "r.VolumetricCloud.ViewRaySampleMaxCount": 256, BLUR: .3, FOG: 2}
+ASK = r""" return ("%.6g"):format(StaticFindObject("/Script/Engine.Default__KismetSystemLibrary"):GetConsoleVariableFloatValue(arg)) """
+SAVE = FIND + r""" menu:TrySaveAll() return "saved" """
 
 
 def number(text):
@@ -39,7 +48,7 @@ def number(text):
 class Further(Menu):
     def rows_of(self):
         lines = [x.split("|") for x in self.lua(ROWS)[3:].splitlines()]
-        return lines, [x for x in lines if x[1] != "-" and x[1] not in OLD]
+        return lines, [x for x in lines if x[1] in NEW]
 
     def set(self, name, x="-", wait=.6):
         said = self.lua(SET, f"{name} {x}")
@@ -61,7 +70,7 @@ class Further(Menu):
         lines, new = self.rows_of()
         for x in lines:
             print("ROW", " | ".join(x))
-        self.note("N1 the new rows", len(new) > 0, len(new), [x[2] for x in new])
+        self.note("N1 the new rows", len(new) == len(NEW), len(new), [x[2] for x in new])
         for name in dict.fromkeys((new[0][1], new[-1][1])):
             shown = self.set(name)[0]
             self.set(name, shown, 1.5)
@@ -117,6 +126,46 @@ class Further(Menu):
         after = {x[1]: self.set(x[1]) for x in new}
         for name in before:
             self.note("N5 as before", all(abs(a - b) < .011 * max(1, abs(b)) for a, b in zip(after[name], before[name])), name, before[name], after[name])
+        self.leave()
+
+
+    def asked(self, name):
+        return float(self.lua(ASK, name)[3:])
+
+    def blur(self):
+        self.page()
+        print("SEE at the start: switch", self.asked(QUALITY), "strength", self.set(BLUR))
+        for turn, wanted in ((1, 2), (0, 0), (1, 2)):
+            self.choose(QUALITY, turn, 1.5)
+            for x in (.3, 1, 0):
+                got = self.set(BLUR, x, .8)
+                self.note("N11 the switch is the game's, the strength ours", self.asked(QUALITY) == wanted and abs(got[2] - x) < .011 and abs(got[1] - x) < .011, "switch", turn, self.asked(QUALITY), "strength", x, got)
+        self.set(BLUR, .3, .8)
+        for level in "0 1 2 3".split():
+            self.choose("GraphicsOptions.PostProcessQuality", level)
+            self.note("N11 a level of the last group moves neither", self.asked(QUALITY) == 2 and abs(self.set(BLUR)[2] - .3) < .011, level, self.asked(QUALITY), self.set(BLUR))
+        self.still("n11_page", 3840)
+        self.note("N11 the world, nothing is kept", *self.leave())
+        print("SEE after leaving: switch", self.asked(QUALITY), "strength", self.asked(BLUR))
+
+    def keep(self):
+        self.page()
+        self.choose(QUALITY, 1, 1.5)
+        for name, x in OWN.items():
+            self.set(name, x)
+        print("SEE", self.lua(SAVE))
+        time.sleep(3)
+        self.note("N4 kept, the world", *self.leave())
+        print("SEE kept: switch", self.asked(QUALITY), {n: self.asked(n) for n in OWN if n != FOG})
+
+    def kept(self):
+        print("SEE before the page: switch", self.asked(QUALITY), {n: self.asked(n) for n in OWN if n != FOG})
+        self.page()
+        for name, x in OWN.items():
+            got = self.set(name)
+            fits = abs(got[2] - (200000 * x + max(0, x - 1) * 20000)) < 5000 if name == FOG else abs(got[2] - x) < .011
+            self.note("N4 after a new start", fits and abs(got[0] - x) < .011 and abs(got[1] - x) < .011, name, "wanted", x, got)
+        self.note("N4 the switch of the blur after a new start", self.asked(QUALITY) == 2, self.asked(QUALITY))
         self.leave()
 
 
