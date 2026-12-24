@@ -14,3 +14,7 @@
 **Integration and remaining work.** Verify the exact version, dependencies and applicable localization. Record any overlap before installing.
 
 **Defects and verification.** Record reproducible defects from the candidate check or later gameplay. Consult the current catalog evidence. [Evidence](../../games/OblivionRemastered/PACK_CANDIDATES.md)
+
+## Verdict of the audit, epic 180, 24 December 2026: keep
+
+It empties the text `[NL]` at 7D7B56C once at the start. Read in the open game, Full RU 0.4.5 c7, `komp_exe_live.py`: the change stands, no other library changes a place nearer than 64 bytes. No thread, no timer, nothing to do in a frame.

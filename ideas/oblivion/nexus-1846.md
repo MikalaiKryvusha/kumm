@@ -12,3 +12,7 @@
 **Integration and remaining work.** Keep the installed OBSE 1.3.1 file 8078 and measure weapon damage and fixed-spell cost at effective skills 100 and 110.
 
 **Defects and verification.** OBSE confirms the DLL loaded. Formula behavior above 100 still needs a game check. [Evidence](../../testcases/reports/2026-12-10_komp_batch8.md)
+
+## Verdict of the audit, epic 180, 24 December 2026: keep
+
+One hook at 68A9BD0, the price of a spell by the skill, without the limit of 100. Read in the open game, Full RU 0.4.5 c7, `komp_exe_live.py`: the change stands, no other library changes a place nearer than 64 bytes. No thread, no timer, nothing to do in a frame.

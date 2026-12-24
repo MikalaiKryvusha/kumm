@@ -43,7 +43,7 @@ KNOWLEDGE of session dc29b3be: the frame is measured with the game in front, `ko
 Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5: 2954, 5672, 5505, 234.
 
 <!-- lua046 -->
-## Bugs 281, 286, 287 and the audit of mods, seat lua046b after lua046, session 1cc3cf9f, state of 24 December 2026 04:54
+## Bugs 281, 286, 287 and the audit of mods, seat lua046b after lua046, session 1cc3cf9f, state of 24 December 2026 04:56
 
 - [ ] 🔴 **Three stops of the game in every second, [bug 287](bugs/287_komp_mspr_walks.md):** the closed Mods page and Enemy Threat walk through every object of the game, 2 to 13 ms each time, every player of Full has it. Measured by game045b, calm and in a fight. Both repairs are written, the green bar of summoned creatures stays: `mspr_bytes.py` and KrinikOblivionHUD build 3, `actors.hpp`. Nothing of it has been in the game.
 - [ ] 🎮 **Five runs lie with game045b,** one line each, the lock name behind `guest`: `komp_mspr_walks.py`, before and after bug 287, [cases](testcases/TC_komp_mspr_walks287.md) · `komp_lua281.py`, [cases](testcases/TC_komp_lua281.md) · `komp_resource_hud.py`, [bug 286](bugs/286_komp_two_clocks_resource_hud.md) · `komp_lua_cost.py`, what each script of UE4SS costs · `komp_bow_undraw.py`, [cases](testcases/TC_komp_bow_undraw5801.md). None of the five has ever run in the game. A run that broke off keeps the files of the game in `kept` of its folder.
