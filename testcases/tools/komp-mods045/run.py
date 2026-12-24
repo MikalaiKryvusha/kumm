@@ -725,6 +725,30 @@ class Run:
             time.sleep(1)
         self.g.still(label, 3840)
 
+    def type(self, x, y, text):
+        """A click into a field and the letters of the keyboard, Russian ones too, as a player gives a name. The old text goes first."""
+        import ctypes as ct
+        import ctypes.wintypes as wt
+        user = ct.windll.user32
+
+        class Key(ct.Structure):
+            _fields_ = [("vk", wt.WORD), ("scan", wt.WORD), ("flags", wt.DWORD), ("time", wt.DWORD), ("extra", ct.c_size_t)]
+
+        class Input(ct.Structure):
+            _fields_ = [("type", wt.DWORD), ("ki", Key), ("pad", ct.c_ubyte * 8)]
+        self.g.click(int(x), int(y))
+        self.g.key(0x23)
+        for _ in range(30):
+            user.keybd_event(8, 14, 0, 0)
+            user.keybd_event(8, 14, 2, 0)
+            time.sleep(.03)
+        for c in text:
+            for up in (0, 2):
+                e = Input(1, Key(0, ord(c), 4 | up, 0, 0))
+                assert user.SendInput(1, ct.byref(e), ct.sizeof(e)) == 1
+                time.sleep(.04)
+        time.sleep(.8)
+
     def map(self, label="map"):
         """The world map with the quests of more_quests, the whole province on the screen."""
         self.open("Map")

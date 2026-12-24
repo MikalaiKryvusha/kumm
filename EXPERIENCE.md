@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0810 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #claims #green
+class: green-by-nothing-changed
+mechanized: `wear()` of `testcases/tools/komp-mods045/run.py` asks that a bite takes less health under the shield before it compares the armour
+**Context:** does the armour wear out faster under a Shield effect, mod 5759 on candidate c5.
+**Tried / did:** the first round without the effect, the second after `player.modav defendbonus 60`, then «the wear is not larger».
+**Result:** ❌ PASS, and the printed row said shield 0 in both rounds: the command does nothing in this game, two equal rounds were compared. The same family had killed two runs before, after `setav health 9000` the hero had 52 points. ✅ A real shield spell, 80 points: a bite takes 1.4 of health instead of 7.2, only then the wear was compared.
+**Lesson:** a comparison «with» and «without» needs its own proof that «with» is there, by an effect the check does not judge. «Not worse» is always green when nothing has changed. Read back every value a console line was to set.
+**Trigger:** a case of the form «X no longer happens under Y», any `setav`, `modav` or setting sent through a console that answers OK to everything.
+
 ### EXP-0809 · 2026-12-24 · ❌→✅ · #oblivion #guide #pdf #images #weight
 class: shared-archive-amplifies-update
 **Context:** the guide of pack 0.4.5 got five stills of the game, WebP files of 0.7 MB together.
