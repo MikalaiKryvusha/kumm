@@ -59,16 +59,18 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 <!-- /icons047 -->
 
 <!-- alchemy047 -->
-## Alchemy without an end and the camera on the wheel, seat alchemy047, session 611b1a5f, from 22:03 on 24 December 2026
+## Alchemy without an end, the camera on the wheel, the slowing of the shortcut wheel, seat alchemy047
 
-Coordinator `coord047`. 🔴 No code of Alchemy before Nikolai's answers.
+Session 611b1a5f, 24 December 2026 22:03 to 22:34, closed at Nikolai's word of 22:32 through `coord047`. The next chat of this seat begins with `.work/team045c/helper_alchemy047.txt`. 🔴 No code of Alchemy before Nikolai's answers.
 
 - [x] ⚗️ **The reading of Alchemy is done,** [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), [report](testcases/reports/2026-12-24_komp_alchemy_reading.md): 22 numbers seen in the running game, the formula proven on the code, 9870 numbers. How it is built, old saves, risks: [plan 185](../OblivionRemastered/plans/185_epic176_alchemy.md). The limit of 100 goes by four bytes of a plugin.
 - [ ] ❓ **Four questions lie with Nikolai,** [the page](researches/oblivion/alchemy_questions_ru.md), `main045l` carries it: his chain gives a master fewer bottles than today, 1.72 and not 2 · 10, 20, 40 points or half · does the duration grow · does a raised skill count.
-- [ ] 🎮 **Two runs wait in the queue of game046l,** `.work/team045c/QUEUE_game.md`, neither stand has seen the game yet: the first bottle, `komp_brew201.py guest <lock>`, cases A3, A4, B5, B6 · the camera, `komp-camera/run.py guest <lock> .work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts`, K0 to K9.
-- [ ] 🖱️ **The camera** stands on `feature/camera-wheel-047`, both halves, grown from `0.4.6`, not pushed. After a green run: the film for the notes, sprint, horse, bow, walls, then Nikolai turns the wheel himself and picks minimum, maximum, step and speed.
+- [ ] 🎮 **Two runs wait in the queue of game046l,** fifth and sixth, five minutes each, `.work/team045c/QUEUE_game.md`. Neither stand has seen the game yet, both pass their check without it. The camera, K0 to K9: `python -B -X utf8 testcases/tools/komp-camera/run.py guest kumm-mods045 .work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts` · the first bottle, A3, A4, B3, B5, B6: `python -B -X utf8 testcases/tools/komp_brew201.py guest kumm-mods045`.
+- [ ] 🖱️ **The camera** stands on `feature/camera-wheel-047`, both halves, grown from `0.4.6`. After a green run: the film for the notes, sprint, horse, bow, walls, then Nikolai turns the wheel himself and picks minimum, maximum, step and speed.
+- [ ] 🐢 **The slowing of the shortcut wheel by our own module,** [card 1201](ideas/oblivion/nexus-1201.md), nothing begun.
 - [ ] Open for epic 180: `fMagicDurMagBaseCostMult` of Better Enchanting makes potions without a strength last ten times longer, a paralysis of 25 s. Case B5 shows whether it is so.
 - To clean when both runs are read: `.work/alchemy047`, `.work/brew201`, `.work/camera_recon/runs`.
+- ⚠️ Owed: the judge pass over the works of this seat, nobody else has read them.
 <!-- /alchemy047 -->
 
 <!-- quality047 -->
@@ -85,6 +87,16 @@ Coordinator `coord047`. 🔴 No code of Alchemy before Nikolai's answers.
 - [ ] ❓ **His,** asked by the coordinator: which events besides creatures and chests · one throw or two for a chest · what the level of a thing does · old things normal or thrown once. In epic 183 with what he would see.
 - ⚠️ Advice for 0.4.7: the module goes in only after the run without the module has passed, the player sees nothing of it yet. ⚠️ Owed: the judge pass over the works of this seat, nobody else has read the probe. KNOWLEDGE: research 203, the game map «A single thing», the engine notebook, EXP «one run without the module».
 <!-- /quality047 -->
+
+<!-- graphics047 -->
+## The four sliders of 0.4.7, seat graphics047, 22:03 to 22:34 on 24 December 2026, handed over at the word of `coord047`
+
+- [x] `feature/transparent-settings` holds 0.4.6 with build 32 in both halves, all models green. The levers of all four are read in the engine and the files, [engine notebook](../OblivionRemastered/researches/132_instances.md): particles by `fx.Niagara.QualityLevel`, textures by a hand of ours because FSR3 writes the same number, shrubs by `plants.lua`, written and green in its model, not wired.
+- [ ] 🎮 **The look at the levers** waits in the queue of `coord047`: `bash .work/graphics047/look.sh <run>`, [cases](testcases/TC_komp_sliders8.md) F1, F3, F6 to F8.
+- [ ] ✍️ **Next, in this order:** the wiring of the shrubs, textures, particles, then findings 6 and 7 of the menu and case L5, not begun. Every step with its names stands at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md).
+- KNOWLEDGE: `komp_cooked_read.py` reads a cooked asset without UAssetGUI · this game loads on a second thread, no `NotifyOnNewObject` on what streams · EXP-0844, a commit in a shared folder names its paths.
+- To clean when the four are done: `.work/graphics047`.
+<!-- /graphics047 -->
 
 <!-- game046l -->
 ## The game of 0.4.6 and the runs of 0.4.7, seat game046l, session 9a96850e, since 24 December 2026 21:53

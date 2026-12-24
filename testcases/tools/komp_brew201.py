@@ -1,4 +1,4 @@
-"""The first bottle brewed in the game: what a brew gives today, before the code of plan 185. Cases A3, A4, B5 and B6 of testcases/TC_komp_alchemy.md. [NOT-TESTED]
+"""The first bottle brewed in the game: what a brew gives today, before the code of plan 185. Cases A3, A4, B3, B5 and B6 of testcases/TC_komp_alchemy.md. [NOT-TESTED]
 
   komp_brew201.py guest <lock name>     inside the turn of the seat that holds that lock, Full is installed, the game is closed: one start on the hidden desktop, about five minutes.
                                         Nothing of the installation is changed. The hero of the test save is changed and never saved
@@ -30,6 +30,9 @@ MORTAR, QUALITY = "0006EE57", 50
 TOOLS = "000C7968 0006EE6A 0006EE68 0006EE66 0006EE64 0006EE62 0006EE60 0006EE5E 0006EE5C 0006EE59 0006EE57 0006EE55 0006EE52 0006E313 0006E312 0006E311 0006E310 00010604 0001057D 00000C4F 000105E3".split()
 PAIRS = {"REHE": ("0007D048", "00044E5C"), "INVI": ("000A793E", "0008446F")}     # each shares this one effect among the first three
 COUNTS = (37, 41)
+# Two things that raise Alchemy in two ways, .work/alchemy047/rings.py. The ring of the game has a script that gives an ability of the unofficial patch, the robe carries a plain
+# enchantment, the kind a thing of the altar has. Both are asked for by plugin and number, the place of a plugin in the order changes with the pack.
+RAISERS = {"the ring of the game, by an ability": ("oblivion.esm", 0x092ABB, 10), "a robe with a plain enchantment": ("robesunlocker.esp", 0x005FDD, 5)}
 MENU = 'local m=FindFirstOf("VAlchemyMenuViewModel") if not valid(m) then return "no window" end '
 READ = MENU + """local out={}
  for _,e in ipairs(m:GetCurrentItemEffects()) do local x=e:get() out[#out+1]="effect|"..x.Text:ToString().."|"..tostring(x.bIsUnknow) end
@@ -48,6 +51,11 @@ OPEN_BAG = """ local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
 BAG = """local m=FindFirstOf("VInventoryMenuViewModel") if not valid(m) then return "no bag" end local n=0
  for _,e in ipairs(m:GetInventory()) do local x=e:get() if x.Name:ToString()==arg then n=n+x.Count end end return tostring(n)"""
 HELD = 'return tostring(FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing())'
+
+
+def number(plugin, local):
+    order = [x.strip().lower() for x in (records.data / "Plugins.txt").read_text("utf8", "replace").splitlines() if x.strip()]
+    return f"{order.index(plugin) << 24 | local:08X}"
 
 
 def expected(effect, skill):
@@ -130,6 +138,37 @@ class Brew:
         for herb, n in zip(pair, COUNTS):
             self.g.console(f"player.additem {herb} {n}" if there else f"player.removeitem {herb} 999")
 
+    def seconds(self):
+        """How long the invisibility of the window lasts. Its number moves most with the skill, 2.6 s for a point."""
+        if not self.open():
+            return None
+        self.fill(PAIRS["INVI"])
+        found = [int(x) for row in self.window()["effect"] for x in re.findall(r"\d+", row[0])]
+        self.leave()
+        return found[-1] if found else None
+
+    def raised(self, skill=50):
+        """B3: does the potion of today see a raised skill? Nothing is brewed. The answer is written down, only the plain enchantment has an expected one, research 201."""
+        self.hero(skill)
+        self.give(PAIRS["INVI"])
+        plain = self.seconds()
+        self.check("B3 without anything worn", plain == expected("INVI", skill)[1], plain)
+        for name, (plugin, local, plus) in RAISERS.items():
+            thing = number(plugin, local)
+            self.g.console(f"player.additem {thing} 1")
+            self.g.console(f"player.equipitem {thing}")
+            time.sleep(4)                         # the script of a ring wants its beat
+            row = skills.look(skills.Game(self.g.pid))[1]["Alchemy"]
+            now, counted = self.seconds(), expected("INVI", skill + plus)[1]
+            session.say("SEE", f"B3 {name}, +{plus}: own {row['own']}, magic {row['magic']:g}, script {row['script']:g}, third {row['damage']:g} ·", now, "s, would be", counted, "if it counts, is",
+                        "COUNTED" if now == counted else "not counted" if now == plain else "SOMETHING ELSE")
+            if "plain" in name:
+                self.check("B3 a plain enchantment is worn and does not count", row["magic"] == plus and now == plain, row["magic"], now)
+            self.g.console(f"player.unequipitem {thing}")
+            self.g.console(f"player.removeitem {thing} 1")
+            time.sleep(1)
+        self.give(PAIRS["INVI"], False)
+
     def brew(self, case, effect, skill, times, bottles, points):
         """One pair of herbs, brewed so many times in one window. bottles: the range a day of dice may give, points: what one brew brings."""
         pair, name = PAIRS[effect], f"Probe{effect}{skill}"
@@ -172,6 +211,7 @@ def inside(name):
         b.stock()
         b.brew("A3", "REHE", 50, 1, (1, 2), 5)
         b.brew("B5", "INVI", 50, 1, (1, 2), 5)
+        b.raised()
         b.brew("B6", "REHE", 100, 5, (10, 10), 0)      # A4 as well: from 100 on the game gives no point
     finally:
         if folder.exists():
@@ -188,7 +228,7 @@ def guest(who):
     name = "b" + time.strftime("%H%M")
     output = WORK / f"{name}.out"
     code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name]).returncode
-    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|RESULT|INFO|still) |Error|GONE", x)), "\nexit", code, "·", output)
+    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|RESULT|INFO|SEE|still) |Error|GONE", x)), "\nexit", code, "·", output)
 
 
 if __name__ == "__main__":
