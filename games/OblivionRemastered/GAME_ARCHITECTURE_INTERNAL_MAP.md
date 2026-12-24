@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+25 December 2026 · [Map input and camera persistence](../../../OblivionRemastered/researches/132_instances.md#map-input-and-camera-persistence) · world map zoom, two launches and Wendelbek.
+
 25 December 2026 · [Camera arm versus viewpoint](../../../OblivionRemastered/researches/132_instances.md#camera-arm-versus-viewpoint) · state transitions, the native setting callback and measuring actual separation at obstacles.
 
 22 December 2026 · [Player mesh coverage and late shield evidence](../../../OblivionRemastered/researches/132_instances.md#видимые-модели-и-хамелеон) under Tweaks without StatusEffectFix.

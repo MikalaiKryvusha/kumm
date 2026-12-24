@@ -18,3 +18,14 @@ Open follow-ups in the parent plan include walls, map, books, gamepad, mounts, r
 [Run log and limits](../testcases/reports/2026-12-25_camera_wheel.md). The pre-hook and native view transitions are timed differently. Keep the 1 ms criterion open for the entire input path.
 
 The post-review control w0044 exited normally. Its status is PARTIAL. K5 physical input and K9 whole input time still require an interactive foreground run. The camera code stays in feature/camera-wheel-047 pending that work.
+
+## 25 December · map, persistence and travel
+
+[Camera plan](../../OblivionRemastered/plans/182_komp047.md) · acceptance 4 and 5 in feature/camera-wheel-047 plans/NEW_camera_wheel.md. Use the existing hidden desktop, disk lock, save overlay and game remote. The clock starts only after the load. Keep the primary installation on personal 0.4.6 with rays.
+
+- [x] K14. From third person, turn four steps away and wait for storage. Open the world map with the game's own action. From minimum zoom send window wheel input at the map, observe the actual zoom value and window, then close. The requested arm and saved value must be unchanged. If no map input is observed, report a partial result. Verify the next world step still works.
+- [x] K15. Leave the actual distance file in place between two separate guarded launches. Check the log, requested arm after returning to third person without an extra zoom step and the stored number. Verify the local file belongs to this test before removing it. Abort if an existing player preset is present.
+- [x] K16. Travel into Wendelbek and wait at least the 45 s remote interval and 30 s after loading. Require evidence of a location change and the retained distance. Test one step after arrival. Verify two save restorations, two normal exits, the original script and installed receipt.
+- [x] Correct any observed failure, repeat the affected path and record the coverage, including map focus on a hidden desktop. Use the same maps and presets for a negative control and a retry. Independent review covers this new batch.
+
+[Map, restart and travel evidence](../testcases/reports/2026-12-25_camera_continuity.md) · testcases/tools/komp-camera/continuity.py.
