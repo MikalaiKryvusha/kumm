@@ -58,7 +58,9 @@ BIG = {n: blob(n, s) for n, s in {"world": 1_200_000, "voice-en": 1_100_000, "vo
 def contents(version, edition, language, voice):
     """What a player of this variant has in the game folder, written down apart from the publisher."""
     n = tuple(map(int, version.split(".")))
-    files = {"world": BIG["world"], "small-common": blob("common", 5000), "text": blob(f"text {language} {'new' if n >= (0, 4, 4) else 'old'}", 5000),
+    files = {"marks.ini": blob("settings that never change", 700), "hook.dll": blob("a library", 900),
+             "tuning.ini": blob("settings " + ("new" if n >= (0, 4, 5) else "old"), 800),
+             "world": BIG["world"], "small-common": blob("common", 5000), "text": blob(f"text {language} {'new' if n >= (0, 4, 4) else 'old'}", 5000),
              "returns": blob("changed" if n == (0, 4, 3) else "as in the first", 5000),
              "voice": BIG["voice-en"] if voice == "original" else BIG["voice-ru-new" if n >= (0, 4, 3) else "voice-ru-old"]}
     if edition == "full":
@@ -76,6 +78,10 @@ def contents(version, edition, language, voice):
     if n >= (0, 5, 1):
         files["news-051"] = blob("new in 0.5.1", 5000)
     return files
+
+
+def place(name):
+    return name if "." in name else name + ".txt"
 
 
 root = url = driver = None
@@ -97,7 +103,7 @@ def publish(version):
             sha = digest(value)
             (pack / "payload" / sha).write_bytes(value)
             keys.append(f"{name}-{sha}")
-            artifacts[keys[-1]] = dict(path=DATA + name + ".txt", size=len(value), sha256=sha, source="payload/" + sha)
+            artifacts[keys[-1]] = dict(path=DATA + place(name), size=len(value), sha256=sha, source="payload/" + sha)
         rows.append(dict(id=e, language=l, voice=v, launch="OblivionRemastered.exe", artifacts=keys))
     paired = [p for p in rows if (p["language"] == "ru") == (p["voice"] == VOICES[1])]
     (pack / "catalog.json").write_text(json.dumps(dict(release=version, gameVersion="1.512.105.0", executableSha256=fp, artifacts=artifacts,
@@ -173,7 +179,7 @@ class Player:
         (self.game / "personal.sav").write_bytes(b"keep")
         (self.here / "fixture-only").touch()
 
-    def go(self, version, profile, mode, before="0.0.0", versions=None, change=None, exe=None):
+    def go(self, version, profile, mode, before="0.0.0", versions=None, change=None, exe=None, kept=False):
         """Returns (exit code, what it printed, the requests as {release/file: [offsets]})."""
         feed = feed_of(self.run, versions or VERSIONS[:VERSIONS.index(version) + 1])
         if change:
@@ -182,9 +188,9 @@ class Player:
         logs[self.run] = []
         e, l, v = profile
         args = [driver, exe or app, root, e, l, before, version, "Krinik_Oblivion_Mod_Pack_" + version.replace(".", "_")]
-        args += [mode] if mode in ("upgrade", "interrupted", "remove") else ["profile", mode, v]
+        args += [mode] if mode in ("upgrade", "interrupted", "remove", "refuse-file") else ["profile", mode, v]
         done = sp.run(args, cwd=self.here, capture_output=True, timeout=90, text=True, encoding="utf8", errors="replace",
-                      env=dict(os.environ, KRINIK_LAUNCHER_DRY="1", KRINIK_LAUNCHER_STATE_DIR=str(self.here / "state"), KRINIK_LAUNCHER_FEED=url,
+                      env=dict(os.environ, **({"KOMP_KEPT": "1"} if kept else {}), KRINIK_LAUNCHER_DRY="1", KRINIK_LAUNCHER_STATE_DIR=str(self.here / "state"), KRINIK_LAUNCHER_FEED=url,
                                TMP=str(self.here), TEMP=str(self.here)))
         asked = {}
         for key, start in logs[self.run]:
@@ -197,17 +203,25 @@ class Player:
         return json.loads(file.read_text("utf-8-sig")) if file.exists() else None
 
     def files(self):
-        return {p.stem: p.read_bytes() for p in (self.game / DATA).glob("*.txt")}
+        return {p.name.removesuffix(".txt"): p.read_bytes() for p in (self.game / DATA).iterdir()}
+
+    def edit(self, name, body=b"; my own value"):
+        (self.game / DATA / place(name)).write_bytes(body)
+        return body
+
+    def copies(self):
+        top = self.game / ".komp/repair-backups"
+        return sorted((p.name, p.read_bytes()) for p in top.rglob("*") if p.is_file())
 
     def tree(self):
         """Everything the player would notice: the game folder without the launcher's own store of downloads and its list of hashes."""
         return {str(p.relative_to(self.game)): digest(p.read_bytes()) for p in self.game.rglob("*")
                 if p.is_file() and "downloads" not in p.parts and p.name != ".krinik_hashes.tsv" and ".staging" not in str(p)}
 
-    def is_on(self, version, profile):
+    def is_on(self, version, profile, **own):
         s = self.state()
         assert s and (s["version"], s["profile"], s["language"], s["voice"]) == (version, *profile), s
-        got, want = self.files(), contents(version, *profile)
+        got, want = self.files(), {**contents(version, *profile), **{k.replace("_", "."): v for k, v in own.items()}}
         assert got == want, (sorted(got), sorted(want), [n for n in want if got.get(n) != want[n]])
 
 
@@ -394,6 +408,95 @@ def switch(player, first=PROFILES[0]):
     assert code == 0 and not asked, (said[-500:], asked)
     player.is_on("0.4.5", first)
     return "files fetched per change " + ", ".join(said_all) + ", back without the network"
+
+
+# Bug 283. The player has changed settings, or another program a library.
+FULL = PROFILES[7]
+
+
+@case("U20 a setting the new version has unchanged stays")
+def stays(player):
+    good(player.go("0.4.4", FULL, "cold"), player, "0.4.4", FULL)
+    mine = player.edit("marks.ini")
+    code, said, asked = player.go("0.4.5", FULL, "upgrade", "0.4.4", kept=True)
+    assert code == 0 and "puts aside" not in said, said[-900:]
+    player.is_on("0.4.5", FULL, marks_ini=mine)
+    assert set(asked) == expected("0.4.5", FULL, held("0.4.4", FULL)) and not player.copies(), sorted(asked)
+    code, said, _ = player.go("0.5.0", FULL, "upgrade", "0.4.5", kept=True)
+    assert code == 0, said[-900:]
+    player.is_on("0.5.0", FULL, marks_ini=mine)
+    code, said, _ = player.go("0.5.0", FULL, "verify")
+    assert code == 0 and player.copies() == [("marks.ini", mine)], said[-600:]
+    player.is_on("0.5.0", FULL)
+    return "two updates keep it, the download is the same, «Проверить» puts the file of the pack back"
+
+
+@case("U21 a setting the new version changes is put aside")
+def aside(player):
+    good(player.go("0.4.4", FULL, "cold"), player, "0.4.4", FULL)
+    mine = player.edit("tuning.ini")
+    code, said, _ = player.go("0.4.5", FULL, "upgrade", "0.4.4")
+    assert code == 0 and "puts aside " + DATA + "tuning.ini" in said, said[-900:]
+    assert said.index("proposal") < said.index("puts aside"), said          # known to the question
+    player.is_on("0.4.5", FULL)
+    assert player.copies() == [("tuning.ini", mine)]
+    return "named before the download, the copy is there, the new file is in the game"
+
+
+def bookkeeping(version):
+    """What the launcher has to fetch before it can know the files: the list and the piece with the catalogue."""
+    m = lists[version]
+    source = {n: t[1:] for t, names in pieces.sources_of(m).items() for n in names}
+    entry = next(f for f in m["files"] if f["path"] == "catalog.json")
+    name = entry.get("asset") or entry["group"]
+    return {inventory(version), f"{source.get(name, version)}/{name}"}
+
+
+@case("U22 a changed library refuses before the download")
+def early(player):
+    good(player.go("0.4.4", FULL, "cold"), player, "0.4.4", FULL)
+    mine = player.edit("hook.dll", b"patched")
+    before = player.tree()
+    code, said, asked = player.go("0.4.5", FULL, "refuse-file", "0.4.4")
+    assert code == 0 and "hook.dll" in said and ("«Проверить»" in said or "«Verify»" in said), said[-900:]
+    assert "proposal" not in said and set(asked) <= bookkeeping("0.4.5"), (sorted(asked), said[-300:])
+    assert player.tree() == before
+    code, said, asked = player.go("0.4.4", ("fixed", "ru", "SynthVoiceRu"), "reject", versions=VERSIONS[:5])
+    assert code == 0 and "hook.dll" in said and "proposal" not in said and not asked, (said[-600:], asked)
+    assert player.tree() == before
+    code, said, _ = player.go("0.4.4", FULL, "verify", versions=VERSIONS[:5])
+    assert code == 0 and player.copies() == [("hook.dll", mine)], said[-600:]
+    code, said, _ = player.go("0.4.5", FULL, "upgrade", "0.4.4")
+    assert code == 0, said[-900:]
+    player.is_on("0.4.5", FULL)
+    return "no question and no piece asked for, update and change of edition alike, after «Проверить» it goes through"
+
+
+@case("U23 changed settings, the connection breaks, retry")
+def broken(player):
+    good(player.go("0.4.0", FULL, "cold"), player, "0.4.0", FULL)
+    marks, tuning = player.edit("marks.ini"), player.edit("tuning.ini", b"other")
+    voice = piece_of("0.4.5", BIG["voice-ru-new"])
+    faults[player.run, voice] = ["cut", 1]
+    code, said, _ = player.go("0.4.5", FULL, "interrupted", "0.4.0", kept=True)
+    assert code == 0 and "old install on dropped connection" in said, said[-900:]
+    player.is_on("0.4.5", FULL, marks_ini=marks)
+    assert player.copies() == [("tuning.ini", tuning)]
+    return "one stays, one is put aside, once"
+
+
+@case("U24 changed settings, then language, voice and edition")
+def variants(player):
+    good(player.go("0.4.5", FULL, "cold"), player, "0.4.5", FULL)
+    marks, tuning = player.edit("marks.ini"), player.edit("tuning.ini", b"other")
+    for profile in (("full", "en", "original"), ("fixed", "en", "original"), FULL):
+        code, said, _ = player.go("0.4.5", profile, "switch")
+        assert code == 0 and "puts aside" not in said, said[-900:]
+        player.is_on("0.4.5", profile, marks_ini=marks, tuning_ini=tuning)
+    code, said, _ = player.go("0.4.5", FULL, "remove")
+    assert code == 0 and player.state() is None and not player.files(), said[-500:]
+    assert player.copies() == [("marks.ini", marks), ("tuning.ini", tuning)]
+    return "three changes keep both, the removal saves both"
 
 
 @case("U13 a published old launcher over the new pack")

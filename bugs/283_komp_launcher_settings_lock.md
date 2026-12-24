@@ -1,6 +1,6 @@
 # Bug 283 — one changed settings file locks the update and the removal of the pack
 
-**Status:** 🔧 repair in work, launcher 0.5.6
+**Status:** 🔧 repaired in launcher 0.5.6, branch `release/launcher-0.5.6` 2364901, every stand green, [report](../testcases/reports/2026-12-24_launcher056_settings.md). Closed when it is public
 **Severity:** S2, a player cannot update or remove the pack until he finds «Проверить» by himself. The game goes on and nothing is lost
 **Version/build:** launcher 0.5.5 and every one before it with the same `Compare()` · **When/context:** 24 December 2026 02:36, review of the architecture, seat arch045
 **Goal:** Achieve. A player may change a settings file of a mod and still update and remove the pack, and his file is kept.
@@ -24,16 +24,19 @@ The player changes one of the 18 `.ini` and `.toml` files the pack has placed. T
 
 ## Fix plan
 
-- [ ] The same file in both versions: the file of the player stays.
-- [ ] Another file in the new version: a copy into `.komp/repair-backups`, the new file is placed, the launcher says so in one sentence.
-- [ ] Removal: a copy, then the pack goes.
-- [ ] A refusal that is needed comes before the download, names the file and the way out.
-- [ ] Cases: unchanged, changed, removal, a stop in the middle and a retry.
+- [x] The same file in both versions: the file of the player stays.
+- [x] Another file in the new version: a copy into `.komp/repair-backups`, the new file is placed, the launcher says so in one sentence.
+- [x] Removal: a copy, then the pack goes.
+- [x] A refusal that is needed comes before the download, names the file and the way out. The way is walked by the buttons, N3.
+- [x] Cases: unchanged, changed, removal, a stop in the middle and a retry, `komp056_settings.py` S1 to S13, `komp_updates_install.py` U20 to U24.
 - [ ] The notes and the README of 0.4.5 have a sentence about «Проверить», `.work/docs045/patch_settings.py`. It leaves when 0.5.6 is public.
 
 ## Decisions made without the owner
 
 - The file of the player is never merged with the new one, it is kept beside it.
+- The window says «После установки изменились файлы настроек» and not «Вы меняли»: a mod can write its own settings.
+
+**TWINS:** every file type of the pack was looked through, 0.4.4 and c6. No Lua mod writes a file the pack has placed. Libraries, plugins, `.json`, `.lua` and `.txt` are still refused by the order of the coordinator, `mods.txt` of UE4SS and `preset.json` of DynamicFogControl are the ones a player might change.
 
 ## Links
 

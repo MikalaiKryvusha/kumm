@@ -1,6 +1,6 @@
 # Bug 284 — the folders of older packs stay on the disk for good
 
-**Status:** 🔧 repair in work, launcher 0.5.6, when it needs no new window
+**Status:** 🔧 repaired in launcher 0.5.6, branch `release/launcher-0.5.6` 2364901, every stand green, [report](../testcases/reports/2026-12-24_launcher056_settings.md). No new window was needed. Closed when it is public
 **Severity:** S2, up to 14 GB of a player's disk after a removal, and he is not told
 **Version/build:** launcher 0.5.5 · **When/context:** 24 December 2026 02:36, review of the architecture, seat arch045
 **Goal:** Achieve. After an update and after a removal the player knows which folder is of no use any more and can let the launcher delete it.
@@ -20,14 +20,16 @@
 
 ## Fix plan
 
-- [ ] One question with the size in gigabytes after a finished update and after a removal, nothing is deleted without a yes.
-- [ ] Only folders of our own name, only files their catalogue names. A file of somebody else keeps its folder.
-- [ ] Never the folder of the installed pack while it is installed, the repair and the change of voices read it.
+- [x] One question with the size in gigabytes after a finished update and after a removal, nothing is deleted without a yes.
+- [x] Only folders of our own name, only files their catalogue names. A file of somebody else keeps its folder.
+- [x] Never the folder of the installed pack while it is installed, the repair and the change of voices read it.
 - [ ] The README of 0.4.5 says that the folder may be deleted after the removal.
 
 ## Decisions made without the owner
 
-none. His own three old folders are not touched, he is asked about them.
+- His own three old folders are not touched, he is asked about them.
+- A folder of a newer version that was fetched and is not installed yet is not offered, it spares the next attempt the download.
+- The question appears once a folder. A window that is closed over it counts as «Нет».
 
 ## Links
 

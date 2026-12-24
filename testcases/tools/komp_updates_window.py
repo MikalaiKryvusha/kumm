@@ -26,6 +26,7 @@ import komp_updates_install as stand
 
 out = Path(sys.argv[1]).resolve()
 older = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
+DPI = "96"
 PLAY = {"ru": "Играть", "en": "Play"}
 UPDATE = {"ru": "обновить сборку", "en": "update mod pack"}
 SAID = {"ru": "В выпуске 0.4.4 не хватает файлов для сборки 0.4.5. Попробуйте позже.",
@@ -108,7 +109,7 @@ def walk(name, launcher, lang, feed, act):
     if not win.desktop:
         raise c.WinError(c.get_last_error())
     win.env = dict(os.environ, KRINIK_LAUNCHER_STATE_DIR=str(state), KRINIK_LAUNCHER_FEED=f"{stand.url}/{player.run}/releases", TMP=str(player.here),
-                   TEMP=str(player.here), KRINIK_LAUNCHER_FRAMES=str(frames) + ";96", KRINIK_LAUNCHER_SEARCH_ROOTS=str(player.game), KRINIK_LAUNCHER_STEAM=str(state))
+                   TEMP=str(player.here), KRINIK_LAUNCHER_FRAMES=str(frames) + ";" + DPI, KRINIK_LAUNCHER_SEARCH_ROOTS=str(player.game), KRINIK_LAUNCHER_STEAM=str(state))
     win.env.pop("KRINIK_LAUNCHER_DRY", None)
     pid, main, end = win.start(app), None, time.monotonic() + 60
     try:

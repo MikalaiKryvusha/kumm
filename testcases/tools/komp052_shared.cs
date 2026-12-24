@@ -1,5 +1,6 @@
 // Drives the installer of the built launcher in a disposable game folder, one process per step.
-// Cases L1 to L8 of plans/launcher052_disk_space.md, called by komp052_shared.py.
+// Cases L1 to L8 of plans/launcher052_disk_space.md, called by komp052_shared.py. komp056_settings.py uses it too: KOMP_EDITION names the variant,
+// KOMP_TOUCH a file that changes in the middle of the installation, foresee, offer, no and clean are the look before a download and the old folders.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,6 +22,8 @@ static class SharedStand
     // args: launcher, scratch root, pack folder, mode, optional path the interruption waits for
     static int Main(string[] args)
     {
+        // The texts of the launcher, whatever the code page of the console is.
+        Console.SetOut(new StreamWriter(Console.OpenStandardOutput(), new System.Text.UTF8Encoding(false)) { AutoFlush = true });
         string root = Directory.GetCurrentDirectory();
         Check(File.Exists("fixture-only") && root.StartsWith(args[1] + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) &&
               Environment.GetEnvironmentVariable("KRINIK_LAUNCHER_DRY") == "1", "stand only");
@@ -32,8 +35,20 @@ static class SharedStand
         var planner = Call(T("KompPlanner"), "Load", bundle);
         var installer = Activator.CreateInstance(T("KompInstall"), Flags, null, new object[] { planner }, null);
         var state = Call(planner, "Inspect", game, false, false);
-        var receipt = Call(T("KompPlanner"), "ReadJournal", game);
-        var payload = Call(planner, "Payload", "full", "ru", "original");
+        object receipt = null;
+        try { receipt = Call(T("KompPlanner"), "ReadJournal", game); }
+        catch (TargetInvocationException) when (mode == "offer") { }   // a damaged receipt is one of its cases
+        string edition = Environment.GetEnvironmentVariable("KOMP_EDITION") ?? "full", touch = Environment.GetEnvironmentVariable("KOMP_TOUCH");
+        var payload = Call(planner, "Payload", edition, "ru", "original");
+        // The operations that meet a file of the player, and the reasons of a refusal.
+        void Show(object plan)
+        {
+            foreach (var op in plan as IEnumerable ?? (IEnumerable)Member(plan, "Operations"))
+            {
+                string kind = (string)Member(op, "Kind"), seen = (string)Member(op, "Seen");
+                if (kind == "conflict" || seen != null) Console.WriteLine("op " + kind + " " + Member(op, "Path") + " " + (Member(op, "Reason") ?? seen));
+            }
+        }
         var verify = new HashSet<string>(StringComparer.Ordinal);
 
         if (mode == "space")
@@ -52,14 +67,41 @@ static class SharedStand
                 File.WriteAllText("checkpoint", "");
                 System.Threading.Thread.Sleep(60000);
             };
-            Call(installer, "InstallChoice", state, "full", "ru", "original", step, null);
+            Call(installer, "InstallChoice", state, edition, "ru", "original", step, null);
             throw new Exception("not killed");
         }
         else if (mode == "remove")
         {
             var plan = Call(planner, "Plan", state, "remove", "clean", "ru");
+            Show(plan);
             Check((bool)Member(plan, "Applicable"), "removal refused");
             Call(installer, "Apply", state, "remove", plan, null);
+        }
+        else if (mode == "foresee")
+        {
+            int read = 0;
+            Func<string, string> hash = file => { read++; return (string)Call(T("Komp"), "Hash", file); };
+            Show(Call(planner, "Foresee", game, receipt, edition, "ru", "original", hash));
+            Console.WriteLine("read " + read);
+        }
+        else if (mode == "offer" || mode == "no" || mode == "clean")
+        {
+            // args[4] is the folder of the launcher, args[5] the number of deleted files after which the process waits to be killed.
+            var found = Call(T("OldPacks"), "Find", game, args[4]);
+            Console.WriteLine("offer " + (found == null ? "nothing" : Member(found, "Bytes") + " " + string.Join(" ", ((IEnumerable)Member(found, "Names")).Cast<string>())));
+            if (found == null || mode == "offer") return 0;
+            Call(found, "Remember");
+            if (mode == "no") return 0;
+            Call(found, "Forget");
+            Action<int, int> gone = (done, total) =>
+            {
+                if (args.Length < 6 || done != int.Parse(args[5])) return;
+                File.WriteAllText("checkpoint", "");
+                System.Threading.Thread.Sleep(60000);
+            };
+            var left = (string[])Call(T("OldPacks"), "Delete", game, args[4], Member(found, "Folders"), gone);
+            Console.WriteLine("left " + left.Length + " " + string.Join(" ", left));
+            return 0;
         }
         else if (mode == "rebuild")
         {
@@ -87,7 +129,7 @@ static class SharedStand
                 Console.WriteLine("untrusted " + ((ICollection)Member(plan, "Fetch")).Count);
             }
             if (mode == "repair")
-                Check((bool)Member(Call(installer, "InstallChoice", state, "full", "ru", "original", null, audit), "Applicable"), "repair refused");
+                Check((bool)Member(Call(installer, "InstallChoice", state, edition, "ru", "original", null, audit), "Applicable"), "repair refused");
         }
         else
         {
@@ -97,6 +139,11 @@ static class SharedStand
             bool stopped = false;
             Action<int, int> step = (done, total) =>
             {
+                if (touch != null && File.Exists(Path.Combine(game, ".komp/transaction/undo.json")))
+                {
+                    File.AppendAllText(Path.Combine(game, touch), "touched");
+                    touch = null;
+                }
                 if (stop == null || stopped || !File.Exists(Path.Combine(game, ".komp/transaction/undo.json"))) return;
                 if (!File.Exists(stop) || new FileInfo(stop).Length == size) return;
                 stopped = true;
@@ -104,7 +151,8 @@ static class SharedStand
             };
             try
             {
-                var plan = Call(installer, "InstallChoice", state, "full", "ru", "original", step, null);
+                var plan = Call(installer, "InstallChoice", state, edition, "ru", "original", step, null);
+                Show(plan);
                 Check(stop == null && (bool)Member(plan, "Applicable"), "installation: missed stop or refusal");
             }
             catch (TargetInvocationException ex) when (stopped && ex.InnerException.Message == "stand stop")

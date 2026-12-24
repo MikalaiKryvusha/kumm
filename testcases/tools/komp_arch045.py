@@ -2,14 +2,16 @@
 
     python -B -X utf8 testcases/tools/komp_arch045.py [launcher folder] [case ...]
 
-A made-up game and small packs, the installer of the real EXE. Nothing of the installed game is read or written. The cases describe what the
-launcher does TODAY, so a repaired launcher turns them red on purpose.
+A made-up game and small packs, the installer of the real EXE. Nothing of the installed game is read or written. D1 and D2 describe what the
+launcher does TODAY, so a repaired launcher turns them red on purpose. D3 and D4 were repaired in 0.5.6, they describe the repair and are red on
+0.5.5. All about the repair stands in komp056_settings.py.
 
 D1  a power cut in the middle of an update, then one placed file is changed: is there a way back
 D2  the receipt is damaged: is there a way on
-D3  two updates and a removal: what stays on the disk
-D4  the player has changed one settings file of the pack: update, removal, check
-[TESTED: 2026-12-24 · launcher 0.5.5, KUMM testcases/reports/2026-12-24_komp045_architecture.md]
+D3  two updates and a removal: the older folders are offered with their size and go, bug 284
+D4  the player has changed one settings file of the pack: update and removal go through, his file is kept, bug 283
+[TESTED: 2026-12-24 · launcher 0.5.5 as it was, KUMM testcases/reports/2026-12-24_komp045_architecture.md, and 0.5.6,
+testcases/reports/2026-12-24_launcher056_settings.md]
 """
 import json
 import os
@@ -23,12 +25,14 @@ from pathlib import Path
 
 K = Path(__file__).resolve().parents[2]
 ARGS = sys.argv[1:]
-TREE = ARGS.pop(0) if ARGS and Path(ARGS[0]).is_dir() else str(K / '.work/launcher055/KrinikOblivionLauncher')
+TREE = ARGS.pop(0) if ARGS and Path(ARGS[0]).is_dir() else str(K / '.work/launcher056/KrinikOblivionLauncher')
 sys.argv = [str(K / 'testcases/tools/komp052_shared.py'), TREE]
 S = runpy.run_path(sys.argv[0])
 Stand, MODS, DATA, MB = S['Stand'], S['MODS'], S['DATA'], S['MB']
 HOST = Path(sys.argv[0]).with_suffix('.cs')
 SMALL = DATA + 'Small.esp'
+INI = 'OblivionRemastered/Binaries/Win64/OBSE/Plugins/Markers.ini'
+S['FILES'][INI] = (900, False)
 
 
 def refused(stand, bundle, mode, *more):
@@ -93,15 +97,20 @@ def d3(root):
         s.run(last, 'install')
     old = [p for p in s.game.glob('Krinik_*') if p != last]
     assert len(old) == 2
-    held = s.bodies()
-    for folder in old:                  # nobody needs them: the check is clean without them and the removal works
-        shutil.rmtree(folder)
-    held -= s.bodies()
-    assert 'clean True' in s.run(last, 'verify')
-    s.run(last, 'remove')
-    assert s.state() == s.first
-    assert last.is_dir()
-    return f'two older pack folders held {held // MB} MB for nothing, after the removal the last one still holds {(s.bodies() - start) // MB} MB'
+    freed = []
+    for step in (old, [last]):
+        said = s.run(last, 'offer', s.home).split()
+        assert said[0] == 'offer' and said[2:] == [p.name for p in step], said
+        held = s.bodies()
+        assert 'left 0' in s.run(last, 'clean', s.home) and not any(p.exists() for p in step)
+        assert held - s.bodies() == int(said[1]), (held - s.bodies(), said)
+        freed.append(int(said[1]) // MB)
+        if step is old:
+            assert 'clean True' in s.run(last, 'verify')
+            s.run(last, 'remove')
+        assert s.state() == s.first
+    assert s.bodies() - start < MB
+    return f'after two updates {freed[0]} MB are offered and come free, after the removal {freed[1]} MB, nothing is left'
 
 
 def d4(root):
@@ -109,16 +118,15 @@ def d4(root):
     old = s.pack('0.5.0')
     s.run(old, 'install')
     new = s.pack('0.5.1', {MODS + 'Large_P.pak'})       # the changed file is not even part of the update
-    edit(s.game / SMALL)
-    update, removal = refused(s, new, 'install'), refused(s, old, 'remove')
-    assert (s.game / SMALL).read_bytes()[-1:] == b'x', 'the change of the player is gone'
-    s.run(old, 'repair')                                # «Настройки сборки», «Проверить»
-    backup = [p for p in (s.game / '.komp/repair-backups').rglob('Small.esp')]
-    assert len(backup) == 1 and backup[0].read_bytes()[-1:] == b'x'
-    assert 'status installed' in s.run(new, 'install')
+    edit(s.game / INI)
+    s.run(new, 'install')
+    assert (s.game / INI).read_bytes()[-1:] == b'x', 'the change of the player is gone'
+    assert not (s.game / '.komp/repair-backups').exists()
     s.run(new, 'remove')
     assert s.state() == s.first
-    return f'update: {update} · removal: {removal} · after the check both go through, the change lies in repair-backups'
+    backup = [p for p in (s.game / '.komp/repair-backups').rglob('*') if p.is_file()]
+    assert len(backup) == 1 and backup[0].read_bytes()[-1:] == b'x'
+    return 'the update leaves the changed file where it is, the removal goes through and keeps it in repair-backups'
 
 
 CASES = {'D1': d1, 'D2': d2, 'D3': d3, 'D4': d4}

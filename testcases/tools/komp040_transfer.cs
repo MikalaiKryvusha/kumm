@@ -24,10 +24,14 @@ class LocalTransfer {
     }
     static string Apply(object update) {
         var answer=(string)Call(update,"Run",Job(),new Func<bool>(()=>false),new Action<bool>(x=>{}),"Install",new Func<long,int,bool,bool>(Confirm));
+        if(answer!=null)Console.WriteLine("answer "+answer);
+        var aside=update.GetType().GetProperty("PutAside",Flags)?.GetValue(update) as string[];
+        if(aside!=null && aside.Length>0)Console.WriteLine("puts aside "+string.Join(" ",aside));
         Console.WriteLine("asked for "+update.GetType().GetProperty("RequiredSpace",Flags)?.GetValue(update)+" bytes of free space");
         return answer;
     }
     static int Main(string[] args) {
+        Console.SetOut(new StreamWriter(Console.OpenStandardOutput(),new System.Text.UTF8Encoding(false)){AutoFlush=true});
         lib=Assembly.LoadFile(args[0]);
         string root=Directory.GetCurrentDirectory(), game=Path.Combine(root,"game"),old=Path.Combine(root,"old");
         if(!File.Exists(Path.Combine(root,"fixture-only")) || !root.StartsWith(args[1]+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))return 2;
@@ -116,6 +120,11 @@ class LocalTransfer {
             Check((string)Member(Run("KompPlanner","ReadJournal",game),"Version")==args[4],"the old installation is still the installed one");
             return 0;
         }
+        if(mode=="refuse-file") {
+            string error=Apply(prepare());
+            Check(error!=null && (string)Member(Run("KompPlanner","ReadJournal",game),"Version")==args[4],"refused, the old installation is still the installed one");
+            return 0;
+        }
         if(mode=="refuse-extra") {
             approvals=1;
             string error=Apply(prepare());
@@ -134,7 +143,8 @@ class LocalTransfer {
         string map=Path.Combine(game,args[6]);
         var p=Run("KompPlanner","Load",map);
         var state=Call(p,"Inspect",game,false,false);
-        Check((string)Member(state,"Status")=="installed","full inspection");
+        // KOMP_KEPT: a settings file of the player stays, so the full inspection does not find the pack as it was delivered.
+        Check((string)Member(state,"Status")==(Environment.GetEnvironmentVariable("KOMP_KEPT")==null?"installed":"incomplete"),"full inspection");
         Check((string)Run(mapOwner,"InstalledMap",game,old)==map,"matching manifest detected");
         return 0;
     }

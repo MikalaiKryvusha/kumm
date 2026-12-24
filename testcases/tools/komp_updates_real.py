@@ -1,8 +1,10 @@
 """The real packs in a made-up game folder: komp_updates_real.py <work folder> <pack 0.4.4> <staged new pack> <new pack folder>
 
 R0  the releases of today, without the staged pack: a clean Fixed Vanilla 0.4.4 in English, about 205 MB, all from GitHub.
-R1  Full in Russian: 0.4.4 is installed from its folder, then updated by the launcher to the staged pack. Only its own files are fetched.
-R2  one file of the pack is lost that lies in v0.4.4 and one that lies in v0.4.0: «Проверить» fetches both from the real releases on GitHub.
+R1  Full in Russian: 0.4.4 is installed from its folder, one setting is changed by hand, then the launcher updates to the staged pack. Only its own
+    files are fetched, the changed setting stays, and the log says what the look before the download has cost.
+R2  one file of the pack is lost that lies in v0.4.4 and one that lies in v0.4.0: «Проверить» fetches both from the real releases on GitHub
+    and puts the setting of the pack back, with a copy of the changed one.
 R3  Fixed Vanilla in English on a clean game, about 210 MB, everything old comes from the real releases.
 After each step every file of the game folder is compared with the catalogue by SHA-256. The work folder holds feed.json, the live list of releases.
 The new release is served on 127.0.0.1. The original files of the game are copied from the installed game, nothing is written there. The payload of the
@@ -48,6 +50,10 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
 def catalog(folder):
     return json.loads((folder / "catalog.json").read_bytes())
 
@@ -68,18 +74,21 @@ def fixture(name, cat, profile):
     for path, item in items(cat, profile).items():
         if item["original"]:
             (game / path).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(live / ".komp/originals" / path, game / path)
+            # Which edition stands in his game decides where the original lies: behind the file of the pack or still in its place.
+            saved = live / ".komp/originals" / path
+            shutil.copyfile(saved if saved.exists() else live / path, game / path)
+            assert sha(game / path) == item["original"], ("no original in his game", path)
     (game / "personal.sav").write_bytes(b"keep")
     (here / "fixture-only").touch()
     (here / "release.json").write_text(json.dumps(feed), "utf8")
     return here
 
 
-def go(here, *args, limit="499999999"):
+def go(here, *args, limit="499999999", kept=False):
     asked.clear()
     started = time.time()
     done = sp.run([driver, app, root, *args], cwd=here, capture_output=True, timeout=600, text=True, encoding="utf8", errors="replace",
-                  env=dict(os.environ, KRINIK_LAUNCHER_DRY="1", KRINIK_LAUNCHER_STATE_DIR=str(here / "state"), KRINIK_LAUNCHER_FEED="http://127.0.0.1:1/",
+                  env=dict(os.environ, **({"KOMP_KEPT": "1"} if kept else {}), KRINIK_LAUNCHER_DRY="1", KRINIK_LAUNCHER_STATE_DIR=str(here / "state"), KRINIK_LAUNCHER_FEED="http://127.0.0.1:1/",
                            KOMP_TRANSFER_LIMIT=limit, TMP=str(here), TEMP=str(here)))
     assert done.returncode == 0, (done.stdout + done.stderr)[-1500:]
     assert (here / "game/personal.sav").read_bytes() == b"keep"
@@ -87,13 +96,13 @@ def go(here, *args, limit="499999999"):
     return offers, time.time() - started
 
 
-def equal(here, cat, profile, gone=()):
+def equal(here, cat, profile, gone=(), own=None):
     game, want = here / "game", items(cat, profile)
     state = json.loads((game / ".komp/installation.json").read_text("utf-8-sig"))
     assert (state["version"], state["profile"], state["language"], state["voice"]) == (cat["release"], *profile), state["version"]
     with ThreadPoolExecutor(6) as pool:
         got = dict(zip(want, pool.map(lambda p: sha(game / p), want)))
-    wrong = [p for p, item in want.items() if got[p] != item["sha256"]]
+    wrong = [p for p, item in want.items() if got[p] != (sha256(own[p]) if own and p in own else item["sha256"])]
     left = [p for p in gone if p not in want and (game / p).exists()]
     assert not wrong and not left, (wrong[:5], left[:5])
     return len(want)
@@ -139,8 +148,13 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     shutil.copyfile(old_pack / "catalog.json", here / "old/catalog.json")
     _, took = go(here, "full", "ru", old["release"], old["release"], old_pack.name, "old")
     print(f"     {old['release']} stands, {equal(here, old, FULL)} files, {took:.0f} s", flush=True)
-    offers, took = go(here, "full", "ru", old["release"], new["release"], folder, "upgrade")
-    count = equal(here, new, FULL, gone=items(old, FULL))
+    setting = "OblivionRemastered/Binaries/Win64/OblivionPerfFix.ini"
+    own = {setting: (here / "game" / setting).read_bytes() + b"\r\n; changed by the player\r\n"}
+    (here / "game" / setting).write_bytes(own[setting])
+    offers, took = go(here, "full", "ru", old["release"], new["release"], folder, "upgrade", kept=True)
+    count = equal(here, new, FULL, gone=items(old, FULL), own=own)
+    looks = [line for log in root.rglob("KrinikOblivionLauncher.log") for line in log.read_text("utf-8-sig", errors="replace").splitlines() if "look before" in line]
+    print("     " + (max(looks) if looks else "no look before the download in the log"), flush=True)
     assert set(asked) <= {p.name for p in staged.iterdir()}
     print(f"PASS R1 {old['release']} to {new['release']}, Full in Russian · {offers[-1]} bytes offered, {len(set(asked))} files of the new release, "
           f"{count} files equal the catalogue, {took:.0f} s", flush=True)
@@ -148,6 +162,7 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     lost = lose(here, "v0.4.4", 1_100_000) + lose(here, "v0.4.0", 1_100_000)
     offers, took = go(here, "full", "ru", old["release"], new["release"], folder, "profile", "verify", FULL[2])
     assert offers[-1] == lost and not [a for a in asked if not a.endswith(".json")], (offers, lost, asked)
+    assert [p.read_bytes() for p in (here / "game/.komp/repair-backups").rglob("*") if p.is_file()] == list(own.values())
     print(f"PASS R2 repair from GitHub · {lost} bytes from v0.4.4 and v0.4.0, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
 
     here = fixture("plain", new, PLAIN)

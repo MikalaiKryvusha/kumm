@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0811 · 2026-12-24 · ❌→✅ · #oblivion #launcher #disk #measuring #claims
+class: the-second-name-nobody-counted
+**Context:** the launcher offers old pack folders for removal and says what comes free. The review had measured 13.6 GB in the game of Nikolai.
+**Tried / did:** the finished code was asked about his real folders before the release, reading only. It said 0.36 GB.
+**Result:** ✅ the code, ❌ the number of the review. The review had counted who shares a file inside the game folder. `fsutil hardlink list` showed up to twelve more names of the same files in our working folders.
+**Lesson:** bytes come free with the last name of a file, wherever it lies. Ask the file for the count of its names (`nNumberOfLinks`) and never conclude from the folders you happen to look at. And run a new measurement on the real data once, a stand made for it agrees with itself.   → link: bugs/284_komp_launcher_old_folders.md
+**Trigger:** any promise of freed space, cleaning of working folders with hard links.
+**Mechanization:** `OldPacks.Freed` in the launcher, cases F1 and D3.
+
 ### EXP-0810 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #claims #green
 class: green-by-nothing-changed
 mechanized: `wear()` of `testcases/tools/komp-mods045/run.py` asks that a bite takes less health under the shield before it compares the armour

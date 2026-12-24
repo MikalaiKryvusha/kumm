@@ -79,9 +79,11 @@ for exe in launchers:
             for old in ("0.4.0", "0.4.2", "0.4.4"):
                 case(f"U9 {order}, {old} installed", exe, turn([launcher(v), released()] + packs), f"{tag} Pack", installed=old)
         else:
-            case(f"U9 {order}, a new launcher is out", exe, turn([launcher(number(newest)), released()] + packs), "v0.4.4 Launcher")
-            case(f"U9 {order}, no new launcher", exe, turn([launcher(v), released()] + packs), "v0.4.4 None")
-            case(f"U10 {order}, nothing installed", exe, turn([launcher(v), released()] + packs), "v0.4.4 Unavailable", installed="0.0.1")
+            # From 0.5.5 on a launcher reads a pack in pieces. The ones before it see the last pack they understand.
+            able = tuple(map(int, v.split("."))) >= (0, 5, 5)
+            case(f"U9 {order}, a new launcher is out", exe, turn([launcher(number(newest)), released()] + packs), f"{tag if able else 'v0.4.4'} Launcher")
+            case(f"U9 {order}, no new launcher", exe, turn([launcher(v), released()] + packs), f"{tag} Pack" if able else "v0.4.4 None")
+            case(f"U10 {order}, nothing installed", exe, turn([launcher(v), released()] + packs), f"{tag} Pack" if able else "v0.4.4 Unavailable", installed="0.0.1")
 mine = launcher(number(newest))
 case("U15 the releases of today, 0.4.4 installed", newest, [mine] + packs, "v0.4.4 None", data=(work / "m0.4.4.json").read_bytes())
 case("U12 the published 0.4.4", newest, [mine] + packs, "v0.4.4 Pack", data=(work / "m0.4.4.json").read_bytes(), installed="0.4.3")
