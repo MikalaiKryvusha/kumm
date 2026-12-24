@@ -22,6 +22,7 @@ static class SharedStand
     // args: launcher, scratch root, pack folder, mode, optional path the interruption waits for
     static int Main(string[] args)
     {
+        Console.SetError(new StreamWriter(Console.OpenStandardError(), new System.Text.UTF8Encoding(false)) { AutoFlush = true });
         try { return Run(args); }
         catch (TargetInvocationException e) when (e.InnerException is InvalidDataException)
         {
@@ -60,14 +61,18 @@ static class SharedStand
             Console.WriteLine("blocked");
             return 0;
         }
-        if (mode == "switches")
+        if (mode == "switches" || mode == "slow-options")
         {
             Func<System.Diagnostics.ProcessStartInfo, bool> record = start =>
             {
                 Check(!start.UseShellExecute && start.CreateNoWindow && start.WorkingDirectory == Path.GetDirectoryName(start.FileName), "unsafe start");
                 Check(start.FileName == Path.Combine(game, "OblivionRemastered", "Binaries", "Win64", "argument_probe.exe"), "unexpected target");
                 using (var child = System.Diagnostics.Process.Start(start))
-                    return child.WaitForExit(5000) && child.ExitCode == 0;
+                {
+                    if (child.WaitForExit(mode == "slow-options" ? 95000 : 5000)) return child.ExitCode == 0;
+                    child.Kill();
+                    return false;
+                }
             };
             Check((bool)Call(T("KompInstall"), "Launch", game, record), "play refused");
             return 0;
@@ -75,11 +80,20 @@ static class SharedStand
         var planner = Call(T("KompPlanner"), "Load", bundle);
         var installer = Activator.CreateInstance(T("KompInstall"), Flags, null, new object[] { planner }, null);
         var state = Call(planner, "Inspect", game, false, false);
+        if (mode == "recognize")
+        {
+            var copy = Call(T("Games"), "Describe", game, null);
+            Console.WriteLine("view " + Member(copy, "Kind") + " planner " + Member(state, "Status")
+                              + " play " + (Call(T("Games"), "PlayStart", game) != null));
+            return 0;
+        }
         object receipt = null;
         try { receipt = Call(T("KompPlanner"), "ReadJournal", game); }
         catch (TargetInvocationException) when (mode == "offer") { }   // a damaged receipt is one of its cases
         string edition = Environment.GetEnvironmentVariable("KOMP_EDITION") ?? "full", touch = Environment.GetEnvironmentVariable("KOMP_TOUCH");
-        var payload = Call(planner, "Payload", edition, "ru", "original");
+        string language = Environment.GetEnvironmentVariable("KOMP_TEST_LANGUAGE") ?? "ru";
+        string voice = Environment.GetEnvironmentVariable("KOMP_TEST_VOICE") ?? "original";
+        var payload = Call(planner, "Payload", edition, language, voice);
         // The operations that meet a file of the player, and the reasons of a refusal.
         void Show(object plan)
         {
@@ -97,7 +111,7 @@ static class SharedStand
             Console.WriteLine("need " + Member(Call(T("BuildUpdate"), "PrepareLocalVoice", game, bundle, "full", "ru", "original"), "Need"));
         else if (mode == "recover")
             Call(installer, "Recover", state);
-        else if (mode == "hang")
+        else if (mode == "hang" || mode == "hang-remove")
         {
             // Stops after so many changes of the game and waits to be killed by the stand.
             int wanted = int.Parse(args[4]), changes = 0;
@@ -107,12 +121,18 @@ static class SharedStand
                 File.WriteAllText("checkpoint", "");
                 System.Threading.Thread.Sleep(60000);
             };
-            Call(installer, "InstallChoice", state, edition, "ru", "original", step, null);
+            if (mode == "hang-remove")
+            {
+                var removal = Call(planner, "Plan", state, "remove", "clean", language);
+                Check((bool)Member(removal, "Applicable"), "removal refused");
+                Call(installer, "Apply", state, "remove", removal, step);
+            }
+            else Call(installer, "InstallChoice", state, edition, language, voice, step, null);
             throw new Exception("not killed");
         }
         else if (mode == "remove")
         {
-            var plan = Call(planner, "Plan", state, "remove", "clean", "ru");
+            var plan = Call(planner, "Plan", state, "remove", "clean", language);
             Show(plan);
             Check((bool)Member(plan, "Applicable"), "removal refused");
             Call(installer, "Apply", state, "remove", plan, null);
@@ -121,7 +141,7 @@ static class SharedStand
         {
             int read = 0;
             Func<string, string> hash = file => { read++; return (string)Call(T("Komp"), "Hash", file); };
-            Show(Call(planner, "Foresee", game, receipt, edition, "ru", "original", hash));
+            Show(Call(planner, "Foresee", game, receipt, edition, language, voice, hash));
             Console.WriteLine("read " + read);
         }
         else if (mode == "offer" || mode == "no" || mode == "clean")
@@ -169,7 +189,7 @@ static class SharedStand
                 Console.WriteLine("untrusted " + ((ICollection)Member(plan, "Fetch")).Count);
             }
             if (mode == "repair")
-                Check((bool)Member(Call(installer, "InstallChoice", state, edition, "ru", "original", null, audit), "Applicable"), "repair refused");
+                Check((bool)Member(Call(installer, "InstallChoice", state, edition, language, voice, null, audit), "Applicable"), "repair refused");
         }
         else
         {
@@ -200,7 +220,7 @@ static class SharedStand
             };
             try
             {
-                var plan = Call(installer, "InstallChoice", state, edition, "ru", "original", step, null);
+                var plan = Call(installer, "InstallChoice", state, edition, language, voice, step, null);
                 Show(plan);
                 Check(stop == null && (bool)Member(plan, "Applicable"), "installation: missed stop or refusal");
             }

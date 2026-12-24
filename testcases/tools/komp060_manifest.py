@@ -105,7 +105,21 @@ def exercise(root):
     print("PASS ambiguous existing file refused")
     assert "rolled back" in s.run(target, "install", FIRST)
     assert first.read_bytes() == original and not other.exists() and receipt.read_bytes() == before
+    backup = receipt.with_name("installation.copy.json")
+    assert backup.read_bytes() == before
+    for checkpoint in (1, 2, 3):
+        s.kill(target, checkpoint)
+        assert first.read_bytes() == original.replace(b"12", b"2.5"), checkpoint
+        assert other.exists() == (checkpoint >= 2), checkpoint
+        assert (receipt.read_bytes() != before) == (checkpoint == 3), checkpoint
+        assert "blocked" in s.run(target, "blocked")
+        s.run(target, "recover")
+        assert first.read_bytes() == original and not other.exists()
+        assert receipt.read_bytes() == backup.read_bytes() == before
+        play(["-old"])
+        print("PASS killed installer, recovery and Play at checkpoint", checkpoint, flush=True)
     assert "status installed" in s.run(target, "install")
+    assert receipt.read_bytes() == backup.read_bytes()
     assert first.read_bytes() == original.replace(b"12", b"2.5") and other.read_bytes() == b"[Options]\r\nNew=on\r\n"
     assert json.loads(receipt.read_bytes())["launch"]["launchArguments"] == ["-notimeout"]
     play(["-notimeout"])
@@ -156,6 +170,36 @@ def exercise(root):
     play([])
     s.run(c, "remove")
     assert not receipt.exists() and first.read_bytes() == personal and other.exists()
+    # A legacy uninstall leaves the copy behind. A lost primary with the
+    # installed files still present must instead retain the repair path.
+    s.run(c, "install")
+    sp.run([root / "host.exe", old, root, c, "remove"], cwd=s.home, env=s.env, check=True, timeout=30)
+    assert not receipt.exists() and backup.exists()
+    view = s.run(c, "recognize")
+    assert "view Clean planner ready play False" in view, view
+    s.put(PROBE, b"x" * (root / "probe.exe").stat().st_size)
+    orphan = s.run(c, "recognize")
+    print("foreign entry", orphan.strip(), flush=True)
+    (s.game / PROBE).unlink()
+    assert "status installed" in s.run(c, "install")
+    receipt.unlink()
+    view = s.run(c, "recognize")
+    assert "view Krinik planner installed play True" in view, view
+    assert "clean True" in s.run(c, "verify")
+    copy_before = backup.read_bytes()
+    for stop in (1, 2):
+        s.kill(c, stop, remove=True)
+        assert not (s.game / PROBE).exists() and backup.exists() == (stop == 1)
+        assert "blocked" in s.run(c, "blocked")
+        s.run(c, "recover")
+        assert backup.read_bytes() == copy_before and not receipt.exists()
+        assert "clean True" in s.run(c, "verify")
+        play([])
+        print("PASS removal interrupted with only the backup at step", stop)
+    assert "view Clean planner ready play False" in orphan, orphan
+    s.run(c, "remove")
+    assert not backup.exists() and not receipt.exists()
+    print("PASS 0.5.6 removal, reinstall, lost primary and removal by 0.6.0")
     assert S["digest"](EXE) == app_hash
     print("PASS removal of flags, uninstall preserves settings, same EXE", app_hash[:12])
 

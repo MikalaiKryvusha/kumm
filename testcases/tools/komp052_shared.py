@@ -100,11 +100,11 @@ class Stand:
         assert r.returncode == 0, (self.home.name, mode, r.stdout, r.stderr[-2500:])
         return r.stdout.replace(chr(13), '')
 
-    def kill(self, bundle, changes):
+    def kill(self, bundle, changes, remove=False):
         """Install until so many files have changed, then end the process as a power cut does."""
         flag = self.home / 'checkpoint'
         flag.unlink(missing_ok=True)
-        with sp.Popen([self.root / 'host.exe', APP, self.root, bundle, 'hang', str(changes)], cwd=self.home, env=self.env,
+        with sp.Popen([self.root / 'host.exe', APP, self.root, bundle, 'hang-remove' if remove else 'hang', str(changes)], cwd=self.home, env=self.env,
                       stdout=sp.PIPE, stderr=sp.STDOUT) as p:
             deadline = time.monotonic() + 60
             while not flag.exists() and p.poll() is None and time.monotonic() < deadline:

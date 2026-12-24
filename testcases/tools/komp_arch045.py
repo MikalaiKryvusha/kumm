@@ -41,8 +41,12 @@ S['FILES'][INI] = (900, False)
 def refused(stand, bundle, mode, *more):
     """The step has to fail. Returns the reason the launcher gives."""
     r = sp.run([stand.root / 'host.exe', S['APP'], stand.root, bundle, mode, *more], cwd=stand.home, env=stand.env, timeout=100,
-               capture_output=True, text=True, encoding='cp866', errors='replace')   # the console of the host
+               capture_output=True, text=True, encoding='utf8', errors='replace')
     assert r.returncode, (mode, 'went through', r.stdout)
+    # Exit 42 carries only the localized message. The colon separates the path
+    # from the reason, so it must survive for D5.
+    if r.returncode == 42:
+        return r.stderr.strip()
     line = next((x for x in r.stderr.splitlines() if ': ' in x), r.stderr)
     return line.split('--->')[-1].split(': ', 1)[-1].strip()[:170]
 
@@ -174,10 +178,17 @@ class Io(ct.Structure):
     _fields_ = [(n, ct.c_uint64) for n in ('ops_read', 'ops_write', 'ops_other', 'read', 'written', 'other')]
 
 
-def counted(stand, bundle, mode):
+def counted(stand, bundle, mode, app=None, timeout=170):
     """The bytes one process has read and written, asked from its handle after it has ended."""
-    p = sp.Popen([stand.root / 'host.exe', S['APP'], stand.root, bundle, mode], cwd=stand.home, env=stand.env, stdout=sp.DEVNULL, stderr=sp.DEVNULL)
-    assert p.wait(170) == 0, mode
+    with (stand.home / 'io.log').open('wb') as log:
+        p = sp.Popen([stand.root / 'host.exe', app or S['APP'], stand.root, bundle, mode], cwd=stand.home, env=stand.env, stdout=log, stderr=sp.STDOUT)
+        try:
+            code = p.wait(timeout)
+        except sp.TimeoutExpired:
+            p.kill()
+            p.wait()
+            raise
+    assert code == 0, (mode, (stand.home / 'io.log').read_text('utf8', errors='replace')[-950:])
     io = Io()
     assert ct.windll.kernel32.GetProcessIoCounters(ct.c_void_p(int(p._handle)), ct.byref(io))
     return io.read / MB, io.written / MB
