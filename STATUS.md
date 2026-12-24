@@ -3,8 +3,6 @@
 <!-- main043 -->
 ## 24 December 2026, 01:55 · a new coordinator and two helpers · read this first
 
-⚠️ **Nobody coordinates since about 03:15.** The window of `main045c`, session dc29b3be, is gone, its last turn ended at 03:14 and the seat was not handed over. The three helpers work on. The order for the next coordinator is ready, `.work/team045c/coordinator_d.txt`, seat `main045d`. Nikolai was called by voice at 03:18 and decides whether it is opened. Who takes the seat removes this line.
-
 🌙 **The rule for the night of 24 December, for this coordinator and every one after it.** [OWNER] 24 December 2026 02:38 Minsk · «Тебе как координатору и твоим последователям правило на ночь 24 декабря: автоматически открывать новых координаторов когда твой чат подходит к концу, и продолжать работать над сборкой. Криник рядом, но может невзначай уснуть».
 
 1. At 80 % of the window bring the work to a cut, at 85 % `/end-chat-soft`: this section, commits, pushes, the game back if it is yours.
