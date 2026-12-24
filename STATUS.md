@@ -12,7 +12,7 @@
 
 🎉 **Pack 0.4.5 is public since 24 December 2026 03:50,** [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5), «Latest», 22 files, 390 MB, [report](testcases/reports/2026-12-24_komp045_release.md). Private 64fdb5e and public 138db5f stand on `main` and under the tag v0.4.5. **Launcher 0.5.6 is public since 03:27,** [report](testcases/reports/2026-12-24_launcher056_release.md). The day before it stands in the [history](PROJECT_HISTORY.md#24-december-2026--the-top-of-statusmd-at-the-closing-of-main045c).
 
-**Seats since 24 December 06:54:** coordinator `main045e`, session 297ce438, opened by the scheduler, its task is removed, **closed at 08:42 without a handover, nobody coordinates, see the block lua046** · `game045c`, session fc3fbb, holds the game and the lock kumm-mods045 · `lua046e`, opened at 08:26 after `lua046d`, the texts of 0.4.6, the green bar of the summoned, bug 288 and the reports of the runs. The night before closed at 05:06, [OWNER] 24 December 2026 05:05 Minsk · «Закрывай скорее себя и коллег».
+**Seats since 24 December 06:54:** coordinator `main045e`, session 297ce438, opened by the scheduler, its task is removed, closed at 08:42 without a handover · **`main045f`, opened at 09:56, [OWNER] 24 December 2026 09:56 Minsk · «Открой координатора»**, session 3a961860, order `.work/team045c/coordinator_f2.txt` · `game045d`, session 38f1917e, after `game045c`, holds the game and the lock kumm-mods045 · `lua046e`, opened at 08:26 after `lua046d`, the texts of 0.4.6, the green bar of the summoned, bug 288 and the reports of the runs. The night before closed at 05:06, [OWNER] 24 December 2026 05:05 Minsk · «Закрывай скорее себя и коллег».
 
 **In the game folder** his own 0.4.4 has to stand again, aed5d8c2eebe, and the three compass files: `game045b` did `turn.py back`, PASS at 05:06:12. Since 06:56 the seats `game045c` and `game045d` have the candidate in again, the last of them brings his build back. Look before the first run: the receipt, the lock, and that `Mods/KrinikOblivionGraphics/Scripts` holds no `view.lua`. He says when he wants 0.4.5 in his game.
 
@@ -52,7 +52,7 @@ Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5:
 <!-- lua046 -->
 ## The runs, the texts and the audit for 0.4.6, seat lua046f, session 677b150b, 2026-12-24 09:29 +03:00
 
-🔴 **There is no coordinator,** since `main045e` was closed at 08:42:33 without a handover. The order for `main045f` lies ready in `.work/team045c/coordinator_f.txt`. Nikolai was asked three times by lua046e and once more by voice at 09:29, no answer yet. The first thing that waits for that seat is the patch of bug 289.
+**The coordinator is `main045f` since 09:56,** opened by the word of Nikolai, see the seats at the top. The first thing that waits for that seat is the separate transparent menu, then the patch of bug 289.
 
 - [x] 🔴 **[Bug 287](bugs/287_komp_mspr_walks.md), the short stops, all cases pass,** the green bar over a summoned creature too, [report](testcases/reports/2026-12-24_komp046_walks.md).
 - [x] 🎓 **[Bug 288](bugs/288_komp_teachers_above_100.md), the master, passes with its control:** without the repair the window refuses a hero with Marksman 110, with it 110 becomes 111, [report](testcases/reports/2026-12-24_komp046_teachers.md). The item of the notes is open, public 5b3a3aa.
