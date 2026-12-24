@@ -37,6 +37,10 @@ local function page()
     for i = 1, 4 do
         rows[i] = widget("row" .. i, i == 4 and 0.5 or 1) -- the fourth is locked, the game shows it paler
         rows[i].Slider = widget("slider" .. i)
+        rows[i].FocusBackground = widget("light" .. i)
+        rows[i].lit = false
+        local row = rows[i]
+        function row.FocusBackground:GetVisibility() return row.lit and 4 or 1 end
     end
     local list = widget("list")
     function list:GetChildrenCount() return #rows end
@@ -56,6 +60,10 @@ function FindFirstOf(c) assert(c == "WBP_ModernMenu_Player_C", c) return player 
 
 local View = assert(loadfile(assert(arg[1])))()
 View.log = function(s) error(s) end
+-- The light goes to the row the player works in, as in the game: first OnFocus, then the change.
+local step = View.step
+local function light(row) for _, r in ipairs(rows) do r.lit = r == row end View.focus(row) end
+View.step = function(row) light(row) step(row) end
 local passed = 0
 local function check(case, ok) assert(ok, case) passed = passed + 1 end
 local function hidden(row)
@@ -89,6 +97,12 @@ pass(0.6) check("V4 back", shown() and idle())
 
 View.step(rows[1]) pass(1) View.step(rows[4]) pass(0.35) check("V9 a step on another row changes the row that stays", hidden(4))
 pass(4) check("V9 back, the pale row is pale again", shown() and idle())
+
+View.step(rows[1]) pass(0.5) step(rows[2]) step(rows[3]) pass(0.1) check("V9 a preset changes other rows, they are not in use", hidden(1))
+pass(4) step(rows[2]) pass(0.5) check("a change nobody made by hand", shown() and idle())
+View.step(rows[1]) pass(0.5) light(rows[2]) pass(0.35) check("V6 another row gets the light", shown() and idle())
+View.grab(rows[1].Slider) pass(0.5) light(rows[2]) pass(0.35) check("V1 the light elsewhere while held changes nothing", hidden(1))
+View.release() pass(0.5)
 
 View.step(rows[1]) pass(1) View.back() pass(0.35) check("V6 back at once", shown() and idle())
 pass(4) check("V6 and nothing comes later", shown() and idle())
