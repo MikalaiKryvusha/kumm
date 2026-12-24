@@ -1,0 +1,8 @@
+[
+ {"name": "case", "go": "coc ICMarketDistrictRindirsStaffs", "parts": [
+  {"console": ["set gamehour to 12", "fw 00038EEE"], "stills": ["pair_case_stones,492,343,-74,0,-22", "pair_case_scrolls,560,-399,-39,90,-22"]}]},
+ {"name": "hourglass", "go": "coc ICWaterfrontMarieElenaCaptainsCabin", "parts": [
+  {"console": ["set gamehour to 12", "fw 00038EEE"], "stills": ["pair_hourglass,-574,62,-72,120,-18", "pair_cabin,-150,-29,3,0,-13"]}]},
+ {"name": "street", "go": "coc LeyawiinExterior14", "parts": [
+  {"console": ["set gamehour to 12", "fw 00038EEE"], "wait": 6, "stills": ["pair_street_a,123505,210488,859,0,-6", "pair_street_b,123505,210488,859,180,-6"]}]}
+]
