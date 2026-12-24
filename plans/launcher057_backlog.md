@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 03:30 +03:00 Minsk · seat launcher056
 > **Parent:** [review of the architecture](../testcases/reports/2026-12-24_komp045_architecture.md), findings 4 to 18 · [report of 0.5.6](../testcases/reports/2026-12-24_launcher056_settings.md), section 5
-> **Status:** 🔧 24 December 2026 07:20: the first three are repaired and checked on the built EXE, branch `feature/launcher-dead-ends` of the public repository, folder `.work/launcher057`. The window was not opened, the number of the version is open
+> **Status:** 🔧 24 December 2026 07:33: the four points a player can meet and finding 11 are repaired and checked on the built EXE, branch `feature/launcher-dead-ends` of the public repository, folder `.work/launcher057`. The window was not opened, the number of the version is open
 > **Outbound:** stands `testcases/tools/komp_arch045.py` D1 and D2, `komp056_settings.py` S13
 
 **Goal.** Avoid: no state of the game folder from which the launcher shows no way on. **Done when** D1, D2 and S13 describe a way out instead of a dead end, on the built EXE.
@@ -16,6 +16,6 @@
 
 ## Then, for us
 
-- [ ] 🎯 **Finding 11, measured on 24 December 2026 07:25, `komp_arch045.py` D6, a made-up pack of 346 MB, the host of the stand calls the installer as the window does.** An installation reads 6.8 times the pack, an update of one file of 4 KB 3.4 times, a removal 9 times. The largest edition has 14.3 GB, so one small update reads about 48 GB. The writing is right, 0 MB for the 4 KB. Idea, not begun: every digest is asked through `Komp.Hash`, so one memory there, by the number of the file on the volume with its size and time of writing, gives each file one reading per job. «Проверить» forgets it first, it has to read. The look before the download costs 0.4 s for 823 files and reads none.
+- [x] ✅ **Finding 11, repaired on 24 December 2026 07:33: an installation reads 2.2 times the pack, an update of 4 KB 1.2 times, a removal 1.6 times,** `KrinikOblivionDigests.cs`. The state before, measured at 07:25, `komp_arch045.py` D6, a made-up pack of 346 MB, the host of the stand calls the installer as the window does.** An installation reads 6.8 times the pack, an update of one file of 4 KB 3.4 times, a removal 9 times. The largest edition has 14.3 GB, so one small update reads about 48 GB. The writing is right, 0 MB for the 4 KB. The way: every digest is asked through `Komp.Hash`, so one memory there, by the number of the file on the volume with its size and time of writing, gives each file one reading per job. «Проверить» forgets it first, it has to read. The look before the download costs 0.4 s for 823 files and reads none.
 - [ ] Findings 6 to 10 and 12 to 14: the Conan window, the road of a single archive, guards nobody arms, names, leavings in `.komp/downloads`, comments and texts nobody uses.
 - [ ] Findings 15 to 18 belong to the pack and its composer, not to the launcher.

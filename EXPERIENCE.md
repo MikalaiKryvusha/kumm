@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0820 · 2026-12-24 · ❌→✅ · #oblivion #launcher #testing #mutation #performance
+class: green-by-nothing
+mechanized: `komp056_settings.py` S9 changes a file in the middle of an installation and keeps its size · the stands print the digest of the EXE they run
+**Context:** the launcher got a memory of what it has read, all 40 cases green. The memory was broken on purpose, it no longer looked at the time of writing, to see the stands go red.
+**Tried / did:** the first broken copy was green everywhere. Its digest was the one of the whole build: the copy had not compiled, the old EXE had been copied along. The second one was really broken and green as well.
+**Result:** ❌ first a proof of nothing, then a hole in the tests: every case that writes a file also changed its size. ✅ One byte flipped in place goes red on the broken build and passes on the whole one.
+**Lesson:** a green mutant is a finding about the tests, not a reason to stop looking. Before believing it, compare the digest of what has run. A speed-up that skips a check needs a case for exactly the change that check was there to see.
+**Trigger:** a cache, a memory, a «known already» in front of a guard · a build into a copied folder where the old output lies beside it.
+**Not for:** a cache of values nobody else can write.
+
 ### EXP-0819 · 2026-12-24 · ❌→✅ · #oblivion #mods #archives #conflicts #claims #guard
 class: claim-before-evidence
 mechanized: `tools/archive_order.py` of the pack repository, `build.py` refuses a release with an archive that loses all of its assets
