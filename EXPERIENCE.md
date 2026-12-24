@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0822 · 2026-12-24 · ❌→✅ · #oblivion #mods #plugins #conflicts #audit #claims
+class: field-dropped-in-rebuild
+mechanized: `tools/pack050/restore.py` of the pack repository and its test, `still_lost` asks a finished pack for every dungeon without its level
+**Context:** the audit of the 68 plugins of Full asked which change of a mod another plugin takes back, 155 answers, all read. The list had seven rows of a field nobody could name, `XTLI`, written down as «the value of the game is back, right for six of them».
+**Tried / did:** the unknown field was looked up in the definitions of xEdit instead of being called small: the threat level of a dungeon, new in the remaster. Then the question was turned round: which field of the game is not there any more at the end of the load order.
+**Result:** ✅ 152 of 505 dungeons had lost their level in the published 0.4.4, and no log, no test and no player had said a word. The function in the game file that reads the field gave its meaning, three levels up or down, and the levelled lists told in advance who has to stand in which ruin, so the first start proved it: seven trolls out of seven.
+**Lesson:** a conflict of two values is one half of the question, a value that is gone is the other. Old tools drop what they do not know, and a missing field looks like nothing at all. A field without a name is not judged before it has one.
+**Trigger:** a comparison of records that lists changes alone, an unknown tag in a finding, a mod made for the game of 2006 inside a pack for the remaster.
+**Not for:** what the unofficial patch takes out on purpose, scripts, conditions, packages.
+
 ### EXP-0821 · 2026-12-24 · ❌→✅ · #oblivion #performance #lua #threads #claims
 class: price-by-guess
 mechanized: no, the note stands in the game map at `HostileAIs`
