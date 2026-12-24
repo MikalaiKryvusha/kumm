@@ -1,7 +1,10 @@
-"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <pack 0.4.4> <staged new pack> <new pack folder>
+"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <old pack> <staged new pack> <new pack folder> [--gone v0.4.3]
 
-R0  the releases of today, without the staged pack: a clean Fixed Vanilla 0.4.4 in English, about 205 MB, all from GitHub.
-R1  Full in Russian: 0.4.4 is installed from its folder, one setting is changed by hand, then the launcher updates to the staged pack. Only its own
+The old pack may be any published one, 0.4.4 or 0.4.3, its folder needs the files of Full in Russian only. `--gone` leaves releases out of the
+feed: do players still update and repair after a release has been deleted? Without the old release itself R0 is skipped.
+
+R0  the releases up to the old one: its clean Fixed Vanilla in English, about 205 MB, all from GitHub.
+R1  Full in Russian: the old pack is installed from its folder, one setting is changed by hand, then the launcher updates to the staged pack. Only its own
     files are fetched, the changed setting stays, and the log says what the look before the download has cost.
 R2  one file of the pack is lost that lies in v0.4.4 and one that lies in v0.4.0: «Проверить» fetches both from the real releases on GitHub
     and puts the setting of the pack back, with a copy of the changed one.
@@ -29,6 +32,9 @@ from komp247 import live, original, shipping
 import komp_updates_install as stand
 
 work, old_pack, staged, new_pack = (Path(a).resolve() for a in sys.argv[1:5])
+if sys.argv[5:] and (sys.argv[5] != "--gone" or not sys.argv[6:]):
+    raise SystemExit(__doc__)
+absent = set(sys.argv[6:])
 app = stand.app
 asked = []
 
@@ -48,6 +54,10 @@ class Own(SimpleHTTPRequestHandler):
 def sha(path):
     with open(path, "rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def number(tag):
+    return tuple(map(int, tag.lstrip("v").split(".")))
 
 
 def sha256(data):
@@ -131,15 +141,23 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     url = f"http://127.0.0.1:{site.server_port}"
     rows = [dict(name=p.name, size=p.stat().st_size, digest="sha256:" + sha(p), state="uploaded", browser_download_url=f"{url}/{p.name}") for p in staged.iterdir()]
     feed = [dict(tag_name="v" + new["release"], body=staged.with_name(staged.name + ".notes.md").read_text("utf8"), assets=rows)]
-    feed += [r for r in json.loads((work / "feed.json").read_text("utf8")) if r["tag_name"].startswith("v")]
+    # The live list may hold the new release already, the stand serves its own copy of it.
+    public = [r for r in json.loads((work / "feed.json").read_text("utf8")) if r["tag_name"].startswith("v")]
+    if missing := absent - {r["tag_name"] for r in public}:
+        raise SystemExit(f"--gone names what the live list does not hold: {sorted(missing)}")
+    feed += [r for r in public if r["tag_name"] not in absent | {feed[0]["tag_name"]}]
+    print("The feed: " + " ".join(r["tag_name"] for r in feed), flush=True)
     driver = root / "trial.exe"
     sp.run([stand.build["find_csc"](), "-nologo", "-langversion:latest", "-out:" + str(driver), Path(__file__).with_name("komp040_transfer.cs")], check=True)
 
-    here = fixture("today", old, PLAIN)
-    (here / "release.json").write_text(json.dumps(feed[1:]), "utf8")
-    offers, took = go(here, *PLAIN[:2], "0.0.0", old["release"], old_pack.name, "profile", "cold", PLAIN[2])
-    assert not asked
-    print(f"PASS R0 the releases of today, clean {old['release']}, Fixed Vanilla in English · {offers[-1]} bytes, {equal(here, old, PLAIN)} files equal the catalogue, {took:.0f} s", flush=True)
+    if "v" + old["release"] in absent:
+        print(f"SKIPPED R0, the release of {old['release']} is gone from the feed", flush=True)
+    else:
+        here = fixture("today", old, PLAIN)
+        (here / "release.json").write_text(json.dumps([r for r in feed if number(r["tag_name"]) <= number(old["release"])]), "utf8")
+        offers, took = go(here, *PLAIN[:2], "0.0.0", old["release"], old_pack.name, "profile", "cold", PLAIN[2])
+        assert not asked
+        print(f"PASS R0 the releases of today, clean {old['release']}, Fixed Vanilla in English · {offers[-1]} bytes, {equal(here, old, PLAIN)} files equal the catalogue, {took:.0f} s", flush=True)
 
     here = fixture("full", old, FULL)
     (here / "old/payload").mkdir(parents=True)
