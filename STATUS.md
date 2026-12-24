@@ -71,16 +71,6 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. Neig
 - [ ] 🎚️ **0.4.7, the runs alone:** cases F1 to F9 of [the four sliders](testcases/TC_komp_sliders8.md) for `graphics047`, the camera on the wheel for `alchemy047`.
 <!-- /game046l -->
 
-<!-- game046k -->
-## The game of 0.4.6, seat game046k, session 761ccda4, 19:46 to 20:41 on 24 December, closed, the coordinator goes on
-
-[OWNER] 24 December 2026 20:37 Minsk · «закрывай свой чат, передай дела координатору». Every open step with its command: `.work/team045c/helper_game046l.txt`.
-- [x] His 0.4.6 was installed and looked at, the call of 242 ms has its name, [report](testcases/reports/2026-12-24_komp_own046_installed.md) · bug 301 seen on c1, 4 before the exit and 8 after the start, [report](testcases/reports/2026-12-24_komp046_candidate_c1.md).
-- [ ] Of a candidate only the main menu of Full EN, its button and `komp_never_asked.py` have been seen. The stands `title.py`, `words.py`, `l3.sh` of `.work/g46k` have not run to their end once, `komp_resource_hud.py` and `komp_teacher.py` not in the game since their last repair. `levels.txt` of the module goes away before his build is installed.
-- [ ] To clean after the release: `.work/g46k`, `.work/own046` (14 GB), the runs own2, c1en, c1en2, l1a, l1b, `.work/lua281/runs/e1`, `.work/sliders8/runs/k1`.
-- KNOWLEDGE: a saved setting without a row does not live over a restart, game map · who reads the distance of the shrubs, engine notebook · the English main menu and the digest of the remote, `REMOTE.md` · EXP-0841.
-<!-- /game046k -->
-
 <!-- build046l -->
 ## The assembly and the publication of 0.4.6, seat build046l, session f304e1e8, from 21:53 on 24 December 2026
 
@@ -92,21 +82,7 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. Neig
 - [x] The pictures of the notes were fetched without a login and looked at on 24 December 2026 22:00, 17 of 17 show what their items say.
 <!-- /build046l -->
 
-<!-- build046k -->
-## The candidate of 0.4.6, seat build046k, session 45e6e1ff, closed on 24 December 2026 at his word of 20:37, `main045k` has it all
-
-- [x] 📦 **The last candidate is c2,** recipe b4863e85d8e1, `.work/komp046/c2/Krinik_Oblivion_Mod_Pack_0_4_6`, out of private a677227 and public ffaec3c, both clean and pushed. `test_build.py` 30 of 30. Updates from 0.4.5 and 0.4.4 by launcher 0.5.6, Fixed Vanilla over an older one, repair, removal and 86 readings of the list pass, [report](testcases/reports/2026-12-24_komp046_c2.md). From c1 it differs in six files: the guide, four of KrinikOblivionGraphics, `RobesUnlocker.esp`. No process of this seat runs, UAssetGUI is free.
-- [ ] 🎮 **c2 in the game,** both editions and languages: `.work/team045c/helper_game046l.txt`.
-- [ ] 🖼️ **The English pictures** of the lesson and of the clock. The lesson before: `.work/teacher/runs/before_2023/before_2023_above.webp`. The still after it was empty, once more on c2. `python .work/docs046/pictures_en.py lesson|clock <before> <after>`, commit them, then `notes_pictures.py <commit>`: its ITEMS want the two English lines, the order of a successor names them.
-- [ ] ✍️ **The mark `language`** in the notes: `python .work/docs046/texts.py seen language "<report>"` when the row «Язык текста» of the title menu of Fixed Vanilla has been seen. `camera_lock` is not promised.
-- [ ] 🚀 **The release on his word alone,** steps in `.work/team045c/helper_build046l.txt`, points 4 and 5. The draft is `docs/releases/0.4.6.md`, nothing was made on GitHub. The notes do not lie in the pack, the guide does: a change of the guide wants `bash .work/b046k/c2.sh c3`. The cover for him: `.work/НА ОТСМОТР НИКОЛАЕМ/046 обложка руководства`.
-- [ ] ❓ **For `main045k`:** `levels.txt` stays after the removal of the pack, bug 301, L4. Whoever installs it again may get the numbers of High on every level [hypothesis].
-- [ ] 🔭 **0.4.7:** rows of shrubs, particles, fog detail and textures in `feature/transparent-settings`, private 4489225, public 06149e6, off the page by `WAITING`. Its `main.lua` has to take over bug 301 first. The levers: `132_instances.md`. The marks in `actors.hpp`, `main.lua` of the manager and `portrait.lua` too.
-- [ ] **Left by build046j:** M5 and the call of 242 ms, `.work/b046j/timed.py` · the brew of [Alchemy](testcases/TC_komp_alchemy.md).
-- ⚠️ Owed: the judge pass over the work of this seat, the reader of the batch saw c1 and not c2 · `kaif-experience-lint` is red for the class `verified-on-the-easy-case`, EXP-0816 and EXP-0832, not of this seat · the budget door of STATUS.md was not run.
-- **To clean when 0.4.6 is out:** `.work/komp046`, `updates046`, `b046i`, `b046j`, `b046k`, `sliders8`, `gold/t3`, `lua281/t2`. `ft_soul_wear` holds probes of an open work. `komp_research` 18 GB, `voice_lipsync` 16 GB and `komp043` 13 GB are his question.
-- KNOWLEDGE: who reads a number of the engine, `komp_exe_cvar.py`, and the levers for 0.4.7, the engine notebook · a setting without a row is dropped at the next load, the game map · EXP-0839 · the stand of updates knows Fixed Vanilla and the removal, `komp_updates_real.py`.
-<!-- /build046k -->
+- [The blocks of the seats game046k and build046k](PROJECT_HISTORY.md#24-december-2026--the-blocks-of-the-seats-game046k-and-build046k-moved-out-of-statusmd-by-main045k): what they left open is in the orders of game046l and build046l, the folders to clean are named there.
 
 <!-- lua046h -->
 ## Epic 180 and the runs, seat lua046h, session cd1f1f7b, from 12:53 on 24 December, it took over from lua046c
@@ -142,8 +118,6 @@ His game holds Full RU 0.4.4 with the far water, recipe aed5d8c2eebe, `.work/own
 
 - [ ] **Leftovers of mine:** `.work/compass/out/A` and `B`, two trial archives of 100 KB, the safety check stopped their removal, Nikolai knows. `.work/launcher054` holds the single commits of 0.5.4, local on purpose, the public history has one commit so that the surprise is kept.
 - **Voice:** the project is named «Кей Ю Эм Эм», never «Кумм», [OWNER] 18:55 Minsk · «ты опять неправильно себя называешь. Кумм». The guard refuses the word now.
-
-
 
 [Parts moved on 23 December, 23:56](PROJECT_HISTORY.md#23-december-2026--closed-parts-of-statusmd-moved-by-the-seat-mods045-at-its-closing): the release of 0.4.2, the team of 22 December, helper5, mods31, the KNOWLEDGE of five sessions. Open there: the gallery of the README, bug 264, the difficulty slider before its first game, the button that deletes a spell, four unanswered questions to Nikolai.
 [The day of session 6533ebc5](PROJECT_HISTORY.md#23-december-2026--the-day-of-session-6533ebc5-and-the-blocks-of-its-helpers-moved-at-its-closing) and [the handovers of the sessions eb1c91 and cf1bf3 of 23 December](PROJECT_HISTORY.md#23-december-2026--the-handovers-of-the-sessions-eb1c91-and-cf1bf3-moved-at-the-close-of-session-ef0443) stand in the history.

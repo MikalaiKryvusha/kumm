@@ -124,6 +124,14 @@ none-cheap: one grep over a new script, the line is below
 **Repro:** `bash -c 'set -e; ! echo wait | grep wait; echo reached'` prints `reached`. Look for the others: `grep -nE '^ *! ' <script>`.
 **Not for:** `!` inside of `if`, `while`, `&&` and `||`, there it answers as it should.
 
+### EXP-0843 · 2026-12-24 · ❌→✅ · #oblivion #testing #release #stand #team
+class: red-explained-away
+mechanized: `komp_level257.lua` builds a page as the game does; the rows of stands `.work/g46k/k/ru2.sh` and `.work/game046l/c3.sh` end at the first open game or refused installation
+**Context:** candidate c2 of 0.4.6, four editions green, one case of a repaired bug red: 4 in the row and in the file, 8 in the engine. The word for the publication had been given 40 minutes before.
+**Tried / did:** the same evening three reds had been faults of the stand, so this one looked like the fourth. The state was opened once more and every slider read before, on and behind the page.
+**Result:** ✅ a second hole in the game's own way, for every slider on its default, found and mended in 40 minutes. ❌ An hour before a row of stands had run on behind a game that had not closed, its results were worth nothing.
+**Lesson:** a red in the case that proves a repair stops the release, whatever the last three reds were. Read the numbers at three moments before the word «stand» is said. A row of runs asks after each part whether the world is still the one the next part expects.
+
 ### EXP-0842 · 2026-12-24 · ❌→✅ · #oblivion #release #documentation #media
 class: rule-held-by-memory
 mechanized: `testcases/tools/komp_notes_media.py`, asked by `komp043_publish.py check` and `publish`
