@@ -75,7 +75,7 @@ Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5:
 <!-- /lua046 -->
 
 <!-- game045d -->
-## The game on 24 December, seats game045c and game045d, closed at 10:10 by his word of 10:05, main045f goes on
+## The game on 24 December, seats game045c and game045d, closed at 10:08 by his word of 10:05, main045f goes on
 
 - [x] **His own 0.4.4 is back,** `turn.py back` PASS at 10:06, aed5d8c2eebe, the three compass files too, 64 saves verified, no game open, the remote clean, the lock kumm-mods045 released. 27 GB of old backups are gone, 74 GB free.
 - [x] Every run has its row in the [report](testcases/reports/2026-12-24_komp046_r9.md). From the tour of the mods interface, numbers and marks are accepted by lua046f, the stills of the prison, Vilverin and Fort Sutch wait for a reader, `.work/tour/runs/tour_0948`, sheets 07, 09 and 10.
