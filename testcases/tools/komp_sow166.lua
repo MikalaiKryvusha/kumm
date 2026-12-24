@@ -9,7 +9,7 @@ local function near(a, b) return math.abs(a - b) < 0.001 end
 local function yes() return true end
 
 local function run(code)
-    local now, timers, hooks, posts, errors, view = 0, {}, {}, {}, {}, {}
+    local now, timers, hooks, posts, errors, view, frames = 0, {}, {}, {}, {}, {}, {}
     local engine, sowings = {["grass.DensityScale"] = 0.8, ["r.Color.Mid"] = 0.5}, 0
     local rows, count = {}, 0
     local function named(name) return function() return {GetFName = function() return {ToString = function() return name end} end} end end
@@ -20,11 +20,16 @@ local function run(code)
         StaticFindObject = function(name)
             local o = object(name)
             function o:GetConsoleVariableFloatValue(n) return engine[n] end
+            function o:ExecuteConsoleCommand(_, line)
+                local n, x = line:match("^(%S+) (%S+)$")
+                engine[n] = tonumber(x)
+                if n == "grass.DensityScale" then sowings = sowings + 1 end
+            end
             return o
         end,
         FindFirstOf = function() end, FText = function(s) return s end, NotifyOnNewObject = function() end,
         FindAllOf = function(c) return c == "WBP_Modern_Settings_SliderWidget_C" and rows or {} end,
-        ExecuteInGameThread = function(f) f() end, ExecuteInGameThreadAfterFrames = function() end,
+        ExecuteInGameThread = function(f) f() end, ExecuteInGameThreadAfterFrames = function(_, f) frames[#frames + 1] = f end,
         MakeActionHandle = function() count = count + 1 return count end,
         RetriggerableExecuteInGameThreadWithDelay = function(h, ms, f) timers[h] = {at = now + ms, f = f} end,
         print = function(s) errors[#errors + 1] = s end,
@@ -32,6 +37,9 @@ local function run(code)
     assert(load(code, "main.lua", "t", env))()
     local function pass(ms)
         now = now + ms
+        local list = frames
+        frames = {}
+        for _, f in ipairs(list) do f() end
         for h, t in pairs(timers) do if now >= t.at then timers[h] = nil t.f() end end
     end
     local function param(v) return {get = function() return v.x end, set = function(_, n) v.x = n end} end
@@ -100,10 +108,14 @@ local function run(code)
     colour:hand(0.55) assert(near(engine["r.Color.Mid"], 0.55), "a row beside it gets its number at once")
     grass:hand(1.0) colour:hand(0.5) assert(near(engine["r.Color.Mid"], 0.5)) pass(500) is("the other row does not lose the grass", 1.0, 1.0, 5)
     grass:hand(1.2) event("SettingMenu_Apply") is("F takes the number the hand has chosen", 1.2, 1.2, 6)
-    grass:hand(1.3) event("SettingMenu_Reset_") pass(500) assert(near(engine["grass.DensityScale"], 1.2) and sowings == 6, "a reset does not bring the number back")
-    grass:hand(1.4) event("NavigateToPage") is("another page", 1.4, 1.4, 7)
-    grass:hand(1.5) grass.here = false pass(500) assert(sowings == 7, "a row of an earlier visit was touched") grass.here = true
-    grass:hand(1.6) event("BP_OnDeactivated") pass(500) assert(sowings == 7, "the page is gone, nothing may come later")
+    -- The game puts the row back first, the row and not the engine, then the event of the key is over.
+    local function back(x) grass.holds = x grass.Slider:SetValue(x) grass.Slider.EditableText:UpdateTextNumber(x) event("SettingMenu_Reset_") end
+    grass:hand(1.3) event("SettingMenu_Reset_") is("a reset right after a step shows the number of the row", 1.2, 1.2, 6) pass(500) is("and it stays", 1.2, 1.2, 6)
+    grass:hand(1.3) pass(500) is("a step that has reached the world", 1.3, 1.3, 7) back(1.2) pass(50) is("a reset takes the world back as well", 1.2, 1.2, 8)
+    back(1.2) pass(500) is("a reset without a change sows nothing", 1.2, 1.2, 8)
+    grass:hand(1.4) event("NavigateToPage") is("another page", 1.4, 1.4, 9)
+    grass:hand(1.5) grass.here = false pass(500) assert(sowings == 9, "a row of an earlier visit was touched") grass.here = true
+    grass:hand(1.6) event("BP_OnDeactivated") pass(500) assert(sowings == 9, "the page is gone, nothing may come later")
     assert(#errors == 0, errors[1])
 end
 
@@ -124,7 +136,9 @@ for _, m in ipairs({
     {"the handle jumps back", "end),guarded(show))", "end))"},
     {"the same number waits anew", "    if waiting and math.abs(waiting.value-n)<0.001 then v:set(now) return end\n", ""},
     {"our own call waits too", "    if passing then return end\n    applyCap", "    applyCap"},
-    {"a reset is undone", '=function() waiting=nil view.key() end', '=function() view.key() end'},
+    {"a reset is undone", "=function() reset() view.key() end", "=function() view.key() end"},
+    {"a reset leaves the row at the number of the hand", "        w.slider:SetValue(x)\n        label(w.slider,x,w.name)\n", ""},
+    {"a reset leaves the world behind", "    followSoon(false)\n", ""},
     {"a page that is gone", "=function() waiting=nil view.close() end", "=function() view.close() end"},
     {"a row of an earlier visit", "    if parent and parent:IsValid() then hand(", "    if parent then hand("},
 }) do

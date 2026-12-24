@@ -170,7 +170,7 @@ local function without(a,b)
     return source:sub(1,i-1)..b..source:sub(j+1)
 end
 local MUTANTS={
-    {"no follow at all","    levelChanged(w,v)\n",""},
+    {"no follow at all","\n    levelChanged(w,v)\n","\n"},
     {"the same level counts as a choice","math.abs(w:GetCurrentWidgetValue()-v:get())>=0.5","true"},
     {"a choice during a waiting pass is lost","pending=pending or other return end","return end"},
     {"the engine is not forced","                force(k,s,name,x)\n",""},
