@@ -48,9 +48,12 @@ class Further(Menu):
         return float(shown), number(text), float(engine)
 
     def equal(self, case, name, got, want, fog):
-        """fog: where it begins at 1, so the engine has to show the multiple."""
+        """fog: where it begins at 1. The engine shows the multiple, above 1 with 20000 more for each whole number, fog_distance.py of the pack."""
         shown, text, engine = got
-        engine = engine / fog if name == FOG and fog else engine
+        if name == FOG:
+            place = fog * want + max(0, want - 1) * 20000
+            print("FOG begins at", engine, "expected", round(place))
+            engine = want if abs(engine - place) <= max(50, .01 * place) else -1
         self.note(case, all(abs(v - want) < .011 for v in (shown, text, engine)), name, "wanted", want, "row, text, engine", (shown, text, round(engine, 3)))
 
     def rows(self):

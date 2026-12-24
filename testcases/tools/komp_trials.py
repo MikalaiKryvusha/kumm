@@ -43,7 +43,11 @@ NEXT_TAB = """
 ARMOUR = {"one": "0001C6D1 0001C6CE 000352C1 0001C6D2 0002319A 0002319C 0002319B 00023199 0002AD85 00036351 00036356",
           "two": "00036343 0003633F 00036344 0002C0FE 0002C104 0003635B 00036357 0002299C 000229A1 00036349 0003634F",
           # iron, chainmail with its cuirass, greaves and helmet, the yellow heavy one of the arena, the Legion, and two of the palace guard
-          "late": "0001C6D1 0001C6CE 0001C6D2 0001C6D3 0001C6D5 0001C6D7 000236EF 00028ADF 00028AE1 0018AE4C 0018AE4E"}
+          "late": "0001C6D1 0001C6CE 0001C6D2 0001C6D3 0001C6D5 0001C6D7 000236EF 00028ADF 00028AE1 0018AE4C 0018AE4E",
+          # pictures of our own: the palace guard, its old cuirass, armour and helmet of the Mythic Dawn, Rythe's apron, the black robe, the emperor's robe
+          "own": "0018AE4B 0018AE4C 0018AE4D 0018AE4E 00064F75 00033525 00051B47 000C5B4A 00066A33 0000C4D5",
+          # three robes of deflection of the row patch_fields: a monk's shirt before, a mantle of its own after
+          "robes": "00005519 00005527 0000552C"}
 BAG = """
  local out={} for _,e in ipairs(inventory():GetInventory()) do local r=e:get() out[#out+1]=("%s|%.3f|%.3f|%s"):format(r.Name:ToString(),r.WeaponDamage,r.Weight,tostring(r.bIsEquiped)) end
  return table.concat(out,";")
@@ -327,7 +331,7 @@ class Trials(tour.Tour):
             time.sleep(2)           # the pictures are loaded when the page opens
             self.g.still(f"icons_{label}", 3840)
             self.close()
-            self.check(f"icons {label}: the page has the eleven things", len(rows) == left + 11, len(rows), "rows,", left, "could not be given away")
+            self.check(f"icons {label}: the page has all its things", len(rows) == left + len(forms.split()), len(rows), "rows,", left, "could not be given away", [r.split("|")[0] for r in rows])
             self.say("SEE", f"icons {label}, bug 293")
 
     def cancel(self):
