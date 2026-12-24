@@ -1,0 +1,167 @@
+"""A tour through what the archives and the lights of Full show, for the open rows of ideas/oblivion/VERDICTS.md. [NOT-TESTED in the game]
+
+  komp_tour.py guest <lock name> [wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
+                                                        on the hidden desktop, about fifteen minutes for all three parts, nothing of the game is changed
+  komp_tour.py sheets <run folder>                      the stills four by four once more, without the game
+
+Every case is one for the eye: does the thing look whole, are its surfaces those of the mod, is nothing white, pink, stretched or missing. A sheet is named by
+its part. A person is placed and held, since the free camera shows no hero.
+"""
+import json
+import math
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+KUMM = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
+import komp_session as session  # noqa: E402
+import turn  # noqa: E402
+from run import Run  # noqa: E402
+
+WORK, WHO = KUMM / ".work/tour", os.environ.get("KOMP_TOUR_WHO", "kumm-tour")
+turn.WHO = WHO
+IMPERIAL = "00023F2A"       # Baurus, a Redguard with a common body, he takes every armour
+# label: (the rows of the table it answers, the things)
+WEAR = {
+    "iron": ("3233", "0001C6D1 0001C6D0 0001C6CF 0001C6D2 000352C1"), "leather": ("4567", "0002319A 00023198 0002319B 00023199 00025058"),
+    "ebony": ("3395", "0002AD85 00036354 00036353 00036352 00036356"), "blackwood": ("609", "00038510 00038512 00038514 00038511 0003647D"),
+    "robe_gloves": ("836 5862", "000748AB 00023199"),
+}
+FACES = {"khajiit": ("3904 108", "00030148"), "dunmer_lady": ("673 108", "0003571D"), "bosmer": ("445 108", "0003C15F"), "breton": ("445 1284 108", "00023999"), "imperial_man": ("445 1614", IMPERIAL)}
+# label: (rows, the travel, the hour, the views as yaw:pitch)
+PLACES = {
+    "prison_chains": ("5850", "coc ImperialDungeon01", 12, "0:0 90:0 180:0 270:0"), "vilverin": ("white-ayleid-ruins-8k-variant enhanced-tree-bark", "coc VilverinExterior", 12, "0:-4 90:-4 180:-4 270:-4"),
+    "sutch": ("855", "coc FortSutchExterior", 12, "0:-4 90:-4 180:-4 270:-4"), "cheydinhal_night": ("4197 2821", "coc Cheydinhal", 22, "0:2 90:2 180:2 270:2"),
+    "bruma_night": ("4460 2821", "coc BrumaExterior", 22, "0:2 90:2 180:2 270:2"), "skingrad_night": ("rabbit-s-real-lights-skingrad", "coc SkingradExterior", 22, "0:2 90:2 180:2 270:2"),
+    "west_weald_inn": ("rabbit-s-real-lights-west-weald-inn", "coc SkingradWestWealdInn", 20, "0:0 90:0 180:0 270:0"), "wawnet_inn": ("rabbit-s-real-lights-wawnet-inn", "coc WawnetInnTavern", 20, "0:0 90:0 180:0 270:0"),
+}
+# The head and the middle of a placed person, and where his face looks.
+POINTS = """
+ for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(p) and valid(p.ActorValuesPairingComponent) then local o=p.ActorValuesPairingComponent.ObjectRefComponent
+   if valid(o) and ("%08x"):format(o.FormIDInstance)==arg then
+    local name=p.Mesh:DoesSocketExist(FName("head")) and "head" or "Head_M" local h=p.Mesh:GetSocketLocation(FName(name)) local l=p:K2_GetActorLocation() local f=p:GetActorForwardVector()
+    return ("%f %f %f %f %f %f %f %f"):format(h.X,h.Y,h.Z,l.X,l.Y,l.Z,f.X,f.Y)
+   end
+  end
+ end
+ return "gone"
+"""
+
+
+class Tour(Run):
+    def person(self, base):
+        """Placed before the hero and held. His number."""
+        from cases import HOLD, NEW
+        before = set(self.g.ask(NEW).split())
+        self.g.console(f"player.placeatme {base} 1 300 0")
+        end, fresh = time.monotonic() + 8, set()
+        while not fresh and time.monotonic() < end:
+            time.sleep(.5)
+            fresh = set(self.g.ask(NEW).split()) - before
+        assert len(fresh) == 1, fresh
+        ref = fresh.pop()
+        self.g.ask(HOLD, ref)
+        time.sleep(1.5)
+        return ref
+
+    def gone(self, ref):
+        from cases import AWAY
+        self.g.console(f'"{ref}".disable')
+        self.g.ask(AWAY, ref)
+
+    def portrait(self, label, ref, away, turns, whole):
+        """Stills of a person: the head, or the whole body."""
+        hx, hy, hz, x, y, z, fx, fy = (float(v) for v in self.g.ask(POINTS, ref).split())
+        face = math.degrees(math.atan2(fy, fx))
+        cx, cy, cz = (x, y, z) if whole else (hx, hy, hz + 4)
+        for angle in turns:
+            a = math.radians(face + angle)
+            self.look_from(f"{label}_{angle}", cx + math.cos(a) * away, cy + math.sin(a) * away, cz + (20 if whole else 0), face + angle + 180, -5 if whole else 0, 3)
+        self.scene.send("wcam", "stop")
+
+    def wear(self):
+        for label, (rows, things) in WEAR.items():
+            ref = self.person(IMPERIAL)
+            for form in things.split():
+                self.con(f'"{ref}".additem {form} 1', f'"{ref}".equipitem {form}')
+            time.sleep(3)
+            self.portrait(label, ref, 210, (25, 200), True)
+            self.gone(ref)
+            self.say("SEE", label, "rows", rows)
+
+    def faces(self):
+        for label, (rows, base) in FACES.items():
+            ref = self.person(base)
+            self.portrait(label, ref, 62, (15, -60), False)
+            self.gone(ref)
+            self.say("SEE", label, "rows", rows)
+
+    def places(self):
+        for label, (rows, line, hour, views) in PLACES.items():
+            self.con(f"set gamehour to {hour}")
+            self.travel(line, seconds=47)
+            self.calm(True)
+            x, y, z = (float(v) for v in self.g.ask("local p=controller():K2_GetPawn():K2_GetActorLocation() return ('%f %f %f'):format(p.X,p.Y,p.Z)").split())
+            for view in views.split():
+                yaw, pitch = map(float, view.split(":"))
+                self.look_from(f"{label}_{yaw:.0f}", x, y, z + 80, yaw, pitch, 3)
+            self.scene.send("wcam", "stop")
+            self.calm(False)
+            self.say("SEE", label, "rows", rows)
+
+
+def sheets(folder):
+    """Four stills in one picture of 2560, the names are printed beside its own."""
+    from PIL import Image
+    folder = Path(folder)
+    stills = sorted(p for p in folder.glob("*.webp") if re.search(r"_-?\d+$", p.stem))
+    for n in range(0, len(stills), 4):
+        page = Image.new("RGB", (2560, 1440))
+        for i, p in enumerate(stills[n:n + 4]):
+            page.paste(Image.open(p).convert("RGB").resize((1280, 720), Image.LANCZOS), (1280 * (i % 2), 720 * (i // 2)))
+        name = folder / f"sheet_{n // 4 + 1:02}.webp"
+        page.save(name, quality=88)
+        print("SEE", name, " ".join(p.stem for p in stills[n:n + 4]), flush=True)
+
+
+def inside(name, parts):
+    folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
+    try:
+        session.start(folder, WHO, turn.SAVES["full", language], language)
+        tour = Tour(folder)
+        tour.g.ready()
+        tour.god(True)
+        tour.con("set timescale to 0", "set gamehour to 12")
+        for part in parts.split(","):
+            tour.case(part, getattr(tour, part))
+        session.say("RESULT", name, "FAILED: " + "; ".join(tour.bad) if tour.bad else "nothing failed")
+    finally:
+        if folder.exists():
+            session.stop(folder)
+
+
+def guest(who, parts="wear,faces,places"):
+    os.environ["KOMP_TOUR_WHO"] = turn.WHO = who
+    turn.mine()
+    assert not session.running(), "a game is open"
+    assert json.loads(turn.RECEIPT.read_text("utf-8-sig"))["profile"] == "full", "a Full edition has to be installed"
+    (WORK / "runs").mkdir(parents=True, exist_ok=True)
+    name = "tour_" + time.strftime("%H%M")
+    output = WORK / f"{name}.out"
+    code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name, parts]).returncode
+    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Error|GONE", x)), "\nexit", code, flush=True)
+    sheets(WORK / "runs" / name)
+
+
+if __name__ == "__main__":
+    step, *rest = sys.argv[1:] or [""]
+    steps = {"guest": guest, "inside": inside, "sheets": sheets}
+    if step not in steps:
+        raise SystemExit(__doc__)
+    steps[step](*rest)

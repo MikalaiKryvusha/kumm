@@ -38,7 +38,7 @@ What r9a and r10b have in common: the loss of health behind the living page, a c
 - Without effect: `tcai` and `tai` off again, `wcam stop` once more, the module of the branch anew, the released module anew.
 - A new start of the game was the way out, 64 saves equal before and after.
 
-## What stands between the key and the window, read in the game file 1.512.105.0, 24 December 2026 08:55 to 09:02, seat lua046e
+## What stands between the key and the window, read in the game file 1.512.105.0, 24 December 2026 08:55 to 08:59, seat lua046e
 
 Addresses from the start of the exe. [NOT-TESTED in the game, the numbers of a stuck game are still to be read]
 
