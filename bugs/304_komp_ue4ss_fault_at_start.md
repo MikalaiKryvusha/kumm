@@ -1,11 +1,11 @@
-# Bug 304 — Now and then the script loader hits a memory fault eight seconds into the start, the game goes on
+# Bug 304 — A start that takes the script loaders longer than a minute ends in two message boxes, no game comes
 
-**Status:** 🔬 seen twice, no harm seen, not repaired. 2026-12-24 22:58 +03:00 Minsk, seat main045l
-**Severity:** S3 as long as the game goes on. S2 when a player's start is shown to end on it
+**Status:** 🔬 the cause of the start that ended is read in the source of OBSE64 and fits the dump, 2026-12-24 23:05 +03:00 Minsk, seat game046l. Not repaired. The two starts that only left a trace have their own reading, hypothesis 1
+**Severity:** S2: seen on 24 December 2026 at 22:56, installed c3, run `c3rl2b`: the game does not start and leaves a loader behind that keeps the next one from starting. One of 219 kept starts of 22 to 24 December, counted by main045l. A player with a slow disk or a busy machine is nearer to it than we are
 **Version/build:** UE4SS of the pack, Oblivion Remastered 1.512.105.0. Seen on 23 December 2026 11:21, before pack 0.4.4 came out, and on 24 December 2026 22:17 on c2 with the script of KrinikOblivionGraphics build 32. So 0.4.6 did not bring it
 **When/context:** the look at the crash folder before the publication of 0.4.6
 **Goal:** Avoid. No start of the game ends in the script loader.
-**Fixing:** not in 0.4.6. A look at the source of UE4SS first, then a report to its authors when the reading below holds
+**Fixing:** not in 0.4.6, every loader in it is byte for byte the one of 0.4.5. In the next launcher: it starts `obse64_loader.exe -notimeout`
 
 ## Symptom
 
@@ -24,23 +24,44 @@
 
 The log of UE4SS of that start: `Phase 2: Verifying FName constructor` at 22:17:46.32, `FName constructor verified` at 22:17:48.88, 2.6 s. The next clean start needs 0.7 s for the same step. Both start 17 Lua mods. The scripts of the pack are not loaded yet at that second, `Event loop start` comes 33 s later.
 
+## The start that ended, run `c3rl2b`, 24 December 2026
+
+The machine carried sixteen chats, 0.8 GB of 50 GB of memory were free some minutes before, the processor stood at 100 %. Dump `.work/bug304/hang_c3rl2b.dmp`, stacks of all 48 threads `hang_stacks.txt`, both logs beside it.
+
+| Moment | What | From |
+|---|---|---|
+| 22:55:26 | `obse64_loader.exe`, 47376, starts | process list |
+| 22:55:39 | the game, 58576, is made in suspension, its main thread is 19320 | process list, MSPR.log |
+| 22:55:40 | the loader puts a thread of its own into it, 47444, that loads `HID.DLL`, `VERSION.dll`, `dwmapi.dll` and OBSE64 | `Inject.cpp` line 110, MSPR.log: «a launcher thread runs process start-up» |
+| 22:56:40 | the minute of the loader is over: `WaitForSingleObject(thread, noTimeout ? INFINITE : 1000 * 60)`. It frees the memory the thread came from, `VirtualFreeEx`, and says «Couldn't inject DLL.» in a message box | `Inject.cpp` lines 115 to 139, `main.cpp` lines 349 to 357, `LoaderError.cpp` |
+| 22:56:46 | the thread is done after 66 s, returns to 0x27f24cc0810 and finds no code there: access violation, execute. UE4SS shows its own message box for it | dump, thread 1 |
+| 22:56:47 | UE4SS asks the game for a name. The main thread has never run, so the lock behind it is not made: access violation, write to 0x24, a second box. This is the stack of the two traces above | dump, thread 31 |
+
+The main thread stands at `RtlUserThreadStart`, suspended. The game would be ended only when the box of the loader is answered, `TerminateProcess` comes behind it. On a hidden desktop nobody answers, so it looked like a hang: no processor, 207 MB.
+Until then our launcher takes the living `obse64_loader` for a running game, `GameProcesses` in `KrinikOblivionInstall.cs`, line 142. The next start, `c3rl2c`, never came to a game. [hypothesis] its launcher had a box open about that, nobody looked at it.
+
 ## Hypotheses
+
 
 1. UE4SS calls the constructor of names of the game to check its address before the game has made the lock that function takes. A write to 0x24 inside of the entry of a critical section without its debug record fits it. UE4SS catches the fault and tries again. [hypothesis, the source of UE4SS was not read]
 2. A slow start makes it likelier: at 22:17 the machine was under the load of nine chats. [hypothesis]
 
 ## What to do
 
+- [ ] 🚀 **The launcher starts the loader with `-notimeout`,** `Options.cpp` line 154 of OBSE64 0.2.2, in `KrinikOblivionLauncher` and `Planning.cs`. Case: a start whose modules are held for 70 s by a stand comes to the main menu. Control: without the switch it ends as above.
+- [ ] The launcher tells a loader that has a box open from a running game, and offers to close it.
+- [ ] Does the button «Играть» of the shortcut of Steam pass the same way, [hypothesis] yes.
+- [ ] A line in the guide for a player who sees «Couldn't inject DLL»: close the box and start again, the second start reads from the memory of Windows and is faster.
+- [x] The count, main045l: 219 kept starts, 218 pass the step, as a rule in 0.79 s, the three slowest in 1.71, 2.04 and 2.55 s, one start ended.
 - [ ] Read the step «Verifying FName constructor» in the source of the UE4SS build we ship: is the call guarded, what happens after the last try.
-- [ ] Count: how many of the kept runs under `.work/mods045/runs/*/logs/UE4SS.log` need more than 2 s for that step.
 - [ ] When 1 holds, a report to UE4SS with the two stacks.
 
 **Hygiene:** none, nothing was changed.
-**Functional run:** the two starts above, both went on.
+**Functional run:** the two starts that went on, and `c3rl2b`, that did not. The repair has not been built.
 
 ## Decisions made without the owner
 
-The fault does not hold 0.4.6: it is older than 0.4.4 and both games went on. He is told in one line.
+The fault does not hold 0.4.6, main045l, 24 December 2026 23:00: the loaders are those of 0.4.5, and one start of 219 ended, on a machine without memory. He is told in one line.
 
 ## Links
 

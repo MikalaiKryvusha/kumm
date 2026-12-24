@@ -21,8 +21,22 @@ def say(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+def send(action, line=""):
+    """The window of a loading game answers no message for seconds, on a busy machine for longer. The guard of the channel refuses then BEFORE anything is sent, so the same command may be
+    tried again. Run c3l2a of 24 December 2026, 22:45, gave up over one such frame."""
+    until = time.monotonic() + 60
+    while True:
+        try:
+            return scene.send(action, line)
+        except scene._guard["NotReady"] as why:
+            if "no command sent" not in str(why) or time.monotonic() > until:
+                raise
+            say("the window is busy, once more")
+            time.sleep(1)
+
+
 def call(action, line=""):
-    answer = scene.send(action, line)
+    answer = send(action, line)
     say(action, line, "->", answer[:200].replace("\n", " | "))
     return answer
 
@@ -35,7 +49,7 @@ def alive(pid):
 
 def wait(text, tries=60):
     for _ in range(tries):
-        if scene.send("widgets", text)[3:].strip():
+        if send("widgets", text)[3:].strip():
             return
         time.sleep(0.7)
     raise RuntimeError("no widget: " + text)
@@ -59,7 +73,7 @@ def boot(log):
 
 
 def main(folder, lang="ru", at="title"):
-    pid = scene.channel.wait(95)[0]
+    pid = scene.channel.wait(300)[0]     # 60 to 80 s as a rule, 98 on 24 December 2026 beside sixteen chats, the processor at 100 %
     assert pid == int((Path(folder) / "game.txt").read_text()), "another game process"
     call("selftest")
     # "menu": an entry that broke off because another window was in front goes on from the main menu, the title screen lies behind it already.
