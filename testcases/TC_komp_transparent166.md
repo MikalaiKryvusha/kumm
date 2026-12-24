@@ -22,6 +22,8 @@ Runs of 24 December 2026, r8a, Full RU 0.4.5 on the hidden desktop, 04:30 to 04:
 
 ## The view
 
+Runs without a hand: r8a, 24 December 04:41, public c7af974, the first visit of a start · r9a, 07:00 and 07:01, public 777e52d, `cases` twice in one start, 0 failures both times. 🔴 The stills of the second pass of r9a show the world from below the ground: the numbers of the stand did not ask where the camera is, so its PASS was no proof. The stand asks since 07:04, and V17 stands for it.
+
 | Case | Situation and action | Expected | Status |
 |---|---|---|---|
 | smoke V1 | By day in a meadow, the view is open, «Плотность травы» is taken with the mouse and moved | everything but this row fades, the grass changes behind it while the button is down | |
@@ -34,12 +36,13 @@ Runs of 24 December 2026, r8a, Full RU 0.4.5 on the hidden desktop, 04:30 to 04:
 | V8 | The page is closed in the middle of a fade | the game goes on, no row stays on the screen, the blur is gone | |
 | V9 | A row with fixed choices, the preset, the frame limit | the same rule, the row in use stays | |
 | V10 | A setting that wants a restart or a confirmation | the page of the game as before | |
-| V11 | An enemy attacks while the view is open | by the decision of Nikolai, open | |
+| V11 | An enemy takes the hero for his target while the view is open, `komp_view166.py danger` · the hero loses health without an enemy, poison, fire, no air | the menu is whole at once and the world stands as in the game of today, until the next visit. A page that is opened in a fight stays the page of today. [AI] The rule is a proposal, Nikolai decides on the page of the film [/AI] | without the game: pass, 105 checks. In the game: open |
 | V12 | A quick save, a load and a death with the view open | no freeze is left behind, the menu is not left behind | |
 | V13 | The mod is switched off | the page of the game of today, still and blurred: the control case | |
 | V14 | «Применить», «Сбросить», leaving with a change | as in 0.4.5, the number is saved or put back | |
 | V15 | F, R or T while the menu is hidden | the menu is back at once, the key does what the game does with it | |
 | V16 | The wheel over the hidden list, the mouse leaves the row while the button is down | the row stays in its place and lit | |
+| V17 | The window is opened and closed eight times in one start, every second time the page of the sound is visited in between, `komp_view166.py visits` | every time the camera is the one of the hero, the water is there, the world runs, and after closing too | r9a: fail at the second visit of 07:00 to 07:01, right at two more. The cause: the box says «camera inside» at once and takes it in some frames later. Repaired after 777e52d, in the game: open |
 | cost | The view closed, then open and still, then a slider held | no work of ours per frame while nothing changes, house rule 7 | |
 
 **Neighbours, house rule 39:** the other pages of the settings · the map and the inventory after the view, their blur and pause · the sliders of 0.4.2 with their numbers · KrinikOblivionHideUI · the menu of the title screen, where the same page opens without a world behind it.
