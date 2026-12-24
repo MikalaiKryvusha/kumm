@@ -74,7 +74,7 @@ ROWS = {
     "fog_rain": ([(FOG, 0.25, 3)], None, 12, "rain", (0, 0), 120, 0),
     "angle": ([("r.MaxAnisotropy", 0, 16)], "coc ICTalosPlazaDistrict03", 12, "clear", (0, -8), 60, 0),
     "angle_virtual": ([("r.VT.MaxAnisotropy", 1, 16)], "coc ICTalosPlazaDistrict03", 12, "clear", (0, -8), 60, 0),
-    # The game holds r.MotionBlurQuality at 0, so r.MotionBlur.Scale has nothing to multiply, run s1.
+    # With the blur of the game switched off, r.MotionBlurQuality 0, r.MotionBlur.Scale has nothing to multiply, run s1.
     "blur": ([("r.MotionBlur.Scale", 0, 1)], None, 12, "clear", (0, -4), 120, 90),
     "blur_quality": ([("r.MotionBlurQuality", 0, 4)], None, 12, "clear", (0, -4), 120, 90),
     "clouds": ([(CLOUD + "ViewRaySampleMaxCount", 16, 1024)], "coc ICTalosPlazaDistrict03", 17, "cloudy", (0, 25), 200, 0),

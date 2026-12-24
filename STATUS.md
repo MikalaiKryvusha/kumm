@@ -48,7 +48,7 @@ Order: `.work/team045c/helper_build046j.txt`, confirmed by `main045j` at 18:14 a
 - [x] ⚗️ **One brew and the price of a level are read,** [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), chapter Alchemy, no code written. 🔴 Two things he does not know yet: the tables of brews he chose by at 18:05 and 18:09 were 2.5 times too high, the right ones and half of his numbers stand beside them in [epic 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md) · Alchemy and Armorer stop at 100 in Full. `main045j` shows him the table after the run.
 - [ ] ⚗️ **The run that proves the formula,** [TC_komp_alchemy](testcases/TC_komp_alchemy.md), for `game046j`. A1 needs no key and no brew: `python -B -X utf8 testcases/tools/komp_skill_points.py` beside an open game of Full.
 - [x] ✍️ **The promise «skills above 100»** is mended in the README and the guide of 0.4.6, both languages. It stands as before in the README of every release from 0.4.0 to 0.4.5 and in their printed guides.
-- [x] **Row 85 of the README is true,** a block breaks a blow off in the windup. [Bug 300](bugs/300_komp_attack_cancelling.md) is closed by `game046i`, 9026926f.
+- [x] **Row 85 of the README is true,** a block breaks a blow off in the windup. [Bug 300](bugs/300_DONE_komp_attack_cancelling.md) is closed by `game046i`, 9026926f.
 - [ ] 🎚️ **Four further sliders are ready for the game:** `feature/transparent-settings`, private 31f727a, public 312877e, build 29, `test_build.py` 30 of 30 at 18:43. Pages for `komp_menu166.py in` in `.work/sliders8/pack/ru` and `en`, 15 sliders of ours, read back from the files by `.work/b046j/read_page.py`. NOT to be merged before the page has been in the game. After it: merge into `0.4.6`, `python -B -X utf8 .work/docs046/texts.py seen four_sliders "<report>"`, it writes README, guide and notes from eleven to fifteen, tried on a copy, then `tools/pack050/readme_builds.py write`.
 - [ ] 🖼️ **Asked of `game046j`, it stands in its order:** all icons in the game, T15, then `python -B -X utf8 .work/docs046/texts.py seen icons "<report>"` · the robe of deflection, 005519, 005527, 00552C, before on 0.4.5, after with the two plugins of `.work/b046i/esp` · the English pictures of the clock and of the lesson.
 - [ ] ✍️ **Texts that wait besides:** `language` for Fixed Vanilla, `camera_lock`.
@@ -59,15 +59,12 @@ Order: `.work/team045c/helper_build046j.txt`, confirmed by `main045j` at 18:14 a
 <!-- /build046j -->
 
 <!-- game046i -->
-## The eight further sliders, seat game046i, session 634a66e4, 17:01 to 18:25 on 24 December, handed over at 80 % of its window
+## The eight further sliders, seat game046i, session 634a66e4, closed on 24 December 2026 at his word of 19:45
 
-- [x] **Step 2 has run,** [report](testcases/reports/2026-12-24_komp_sliders8.md). Four work and can be seen: the distance of the fog, motion blur, shadows of lamps, clouds. Shrubs and particles show nothing, textures at an angle show nothing while the game runs, the detail of the fog was not seen in the city.
-- [x] **The four stand in `feature/transparent-settings`,** folder `.work/ft_transparent`, private 284cee5, public df407e0, pushed by nobody yet. Models green with their broken copies. `fog_distance.py` is not connected in `build.py`, it runs behind `fog_pace.py`.
-- [x] **Twelve icons** taken from the models of the game, `testcases/tools/komp_icon_shot.py`, in 0.4.6 since 18:07 · [bug 300](bugs/300_DONE_komp_attack_cancelling.md) closed, the mod works.
-- [ ] **Next seat `game046j`,** its order `.work/team045c/helper_game046j.txt`: build the page, step 5, N1 to N10 of [the cases](testcases/TC_komp_sliders8.md), a second view for three of the silent four, M5 and the long call of the menu, T15 with the robes, Full EN. The rows of the silent four lie in `.work/sliders8/patch_sliders.py` and `patch_main.py`.
-- [ ] **The price of a frame** ⏳ ждёт владельца, case S3 of the sliders: it wants the game in front, on his screen, the coordinator main045j asks him for the time. On the hidden desktop it cannot be read.
-- **To clean when the report is read and the sliders are decided:** `.work/sliders8`, `.work/icons293`.
-- KNOWLEDGE: EXP-0837 · which numbers of graphics do nothing in this game, in the engine notebook, chapter on the weathers.
+- [x] **Step 2 has run,** [report](testcases/reports/2026-12-24_komp_sliders8.md). Seen: the distance of the fog, the strength of the blur, shadows of lamps, clouds. `build046j` has taken over the branch and the order `.work/team045c/helper_game046j.txt`, his block leads. Twelve icons from the models of the game, `testcases/tools/komp_icon_shot.py` · [bug 300](bugs/300_DONE_komp_attack_cancelling.md) closed.
+- [ ] ⏳ ждёт владельца, case S3: the price of a frame wants the game in front, on his screen, the coordinator main045j asks him for the time.
+- **To clean when the sliders are decided:** `.work/sliders8`, `.work/icons293`.
+- KNOWLEDGE of session 634a66e4: EXP-0837 · the switch of the blur is the game's own, corrected in the report, the cases, the engine notebook and the map of the game.
 <!-- /game046i -->
 
 <!-- lua046h -->

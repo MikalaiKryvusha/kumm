@@ -123,7 +123,7 @@ mechanized: in part, `komp_sliders8.py` takes every end twice, and the two still
 **A setting that takes the number has not yet done anything.** Of eight numbers of the engine all eight answered with the new value at once, and four changed no picture. The other way round the picture as a whole
 said «no difference» for the shadows of lamps, and a piece in full size showed a hard edge turn soft.
 **Lesson:** ask three things apart: is the number taken, does the eye see it where the name promises it, and what does it cost. The eye looks at a piece in full size at the place where the thing works. A
-multiple says nothing where the start is 0, look for the zero before the slider is drawn. And before a price is measured, one setting is measured against itself: here the same number gave 12.17 and 17.03 ms.
+multiple says nothing where the start is 0, look for the zero before the slider is drawn. A number that stands at 0 has an owner: the blur was off by a switch of the game on another page, and the first form of the slider would have switched it over the head of the player. Search the tables of the settings for the name before writing «the game holds it». And before a price is measured, one setting is measured against itself: here the same number gave 12.17 and 17.03 ms.
 **Repro:** `.work/sliders8/runs/s1`, report 2026-12-24_komp_sliders8.md.
 
 ### EXP-0836 · 2026-12-24 · ❌→✅ · #oblivion #pictures #measurement #testing #tools

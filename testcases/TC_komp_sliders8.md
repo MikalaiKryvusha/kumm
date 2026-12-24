@@ -27,12 +27,12 @@ A number that fails S2 goes to Nikolai with its stills, he decides about it agai
 |---|---|---|---|
 | smoke N1 | the page of graphics is opened | eight rows more, each below its group, name, number and words in the language of the pack, nothing is cut | open |
 | smoke N2 | the menu «Графика», every new slider to both ends | the world changes as in step 2, the number in the row and in the engine are equal | open |
-| N3 | an arrow, a pull, a typed number, R | as with the eleven. The blur at 0, 0.3, 0.6 and 1 in one turn grows each time, r.MotionBlurQuality is 0 at 0 and 4 above | open |
+| N3 | an arrow, a pull, a typed number, R | as with the eleven. With the game's own blur switched on, the strength at 0, 0.3, 0.6 and 1 in one turn grows each time, and the module never writes r.MotionBlurQuality | open |
 | N4 | «Применить изменения», leave, a new start | the eight numbers stand in the rows, in the engine and in the fog | open |
 | N5 | a change, then out without «Применить изменения» | the number from before, in the fog too | open |
 | N6 | a level of the group after an own number | the slider takes the number of the level. The distance of the fog and the blur have no group and stay | open |
 | N7 | a player with the mark 1 of 0.4.5 and shadows on Ultra comes to 0.4.6 | the new sliders of the shadows take the numbers of Ultra, his eleven old ones stay | model: pass, `komp_first272.lua` · game: open |
-| N8 | the fog outdoors, in a house, in rain, over the hours | the distance is multiplied outdoors. A house keeps its fog. In rain the fog begins at the feet at every number | model: pass, 12 walks · game: open |
+| N8 | the fog outdoors, in a house, in rain, over the hours | the distance is multiplied outdoors. A house keeps its fog. In rain and at dawn it begins at the feet up to 1, above 1 the script adds 200 m for each whole number | model: pass, 13 walks · game: open |
 | N9 | 1280x720, 1920x1080, 2560x1440, 3840x2160 | every word is read | open |
 | N10 | English | the same, no Russian word | open |
 
