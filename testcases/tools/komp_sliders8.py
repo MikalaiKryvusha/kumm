@@ -44,14 +44,19 @@ TURN = """
 CLOUD = "r.VolumetricCloud."
 # row: (the numbers with their low and high end, travel or None for the lake of the start, hour, weather, yaw and pitch of the camera, lift over the hero, the camera turns)
 ROWS = {
+    # One number a row, also where plan 166 names a pair: when one of the two does the work, no new kind of row is needed.
     "shrubs": ([("Foliage.CullDistanceScale", 0.4, 2)], None, 12, "clear", (0, -4), 120, 0),
     "particles": ([("r.EmitterSpawnRateScale", 0.125, 1)], "coc ICTalosPlazaDistrict03", 22, "clear", (0, 0), 120, 0),
-    "niagara": ([("fx.Niagara.QualityLevel", 0, 4)], None, 22, "clear", (0, 0), 120, 0),
-    "lamps": ([("r.Shadow.Virtual.SMRT.RayCountLocal", 0, 16), ("r.Shadow.Virtual.SMRT.SamplesPerRayLocal", 1, 8)], "coc WawnetInnTavern", 20, "clear", (0, -10), 120, 0),
-    "fog": ([("r.VolumetricFog.GridPixelSize", 16, 4), ("r.VolumetricFog.GridSizeZ", 64, 256)], None, 6, "fog", (0, 0), 120, 0),
-    "angle": ([("r.MaxAnisotropy", 0, 16), ("r.VT.MaxAnisotropy", 1, 16)], "coc ICTalosPlazaDistrict03", 12, "clear", (0, -8), 60, 0),
+    "niagara": ([("fx.Niagara.QualityLevel", 0, 4)], "coc ICTalosPlazaDistrict03", 22, "clear", (0, 0), 120, 0),
+    "lamp_rays": ([("r.Shadow.Virtual.SMRT.RayCountLocal", 0, 16)], "coc WawnetInnTavern", 20, "clear", (0, -10), 120, 0),
+    "lamp_samples": ([("r.Shadow.Virtual.SMRT.SamplesPerRayLocal", 1, 8)], "coc WawnetInnTavern", 20, "clear", (0, -10), 120, 0),
+    "fog_pixels": ([("r.VolumetricFog.GridPixelSize", 16, 4)], None, 6, "fog", (0, 0), 120, 0),
+    "fog_depth": ([("r.VolumetricFog.GridSizeZ", 64, 256)], None, 6, "fog", (0, 0), 120, 0),
+    "angle": ([("r.MaxAnisotropy", 0, 16)], "coc ICTalosPlazaDistrict03", 12, "clear", (0, -8), 60, 0),
+    "angle_virtual": ([("r.VT.MaxAnisotropy", 1, 16)], "coc ICTalosPlazaDistrict03", 12, "clear", (0, -8), 60, 0),
     "blur": ([("r.MotionBlur.Scale", 0, 1)], None, 12, "clear", (0, -4), 120, 90),
-    "clouds": ([(CLOUD + "ViewRaySampleMaxCount", 128, 1024), (CLOUD + "Shadow.ViewRaySampleMaxCount", 20, 160)], None, 17, "cloudy", (0, 25), 200, 0),
+    "clouds": ([(CLOUD + "ViewRaySampleMaxCount", 128, 1024)], None, 17, "cloudy", (0, 25), 200, 0),
+    "cloud_shadows": ([(CLOUD + "Shadow.ViewRaySampleMaxCount", 20, 160)], None, 17, "cloudy", (0, 25), 200, 0),
 }
 WEATHER = {"clear": "00038EEE", "cloudy": "00038EF0", "fog": "00038EEF"}      # the names of the records in Oblivion.esm
 
