@@ -36,6 +36,12 @@ Functional run: the game as a player has it, opened by its own actions, the stil
 
 Looked at and left open: No Vignettes, no still of a hero who sneaks. In a fight the right edge is full of blood, that is the side the blow came from and no vignette · Better HUD, one bar of three was on these stills, all three stand on the picture of [the clock](2026-12-24_komp046_clock.md) · No Hit Marker, a hit by a staff shows no mark, a blow was not caught · Better Map Menu, there is no still of the page without the mod.
 
+**OBSE64 and the Address Library, rows 282 and 4475,** from the start of 09:29 on this day, Full RU 0.4.5 c7, game 1.512.105.0:
+
+- 282: `obse64.txt` says «loaded correctly» for all 18 plugins, 17 of the pack and our remote of the stand. The page of graphics shows «[OBSE64 0.2.2]» behind the version of the game, still h1_hurt of run r9a. The work of its plugins is seen in reports of their own: the wear of armour, the icons, the marks of the quests. pass
+- 4475: asked with a search through every library of `Win64` for «versionlib»: the loader MSPR (`hid.dll`), Active Effects HUD Icons Fix, Container and Inventory Menu Fix, Passive Weapon Enchantment Recharging and Show All Active Quest Markers use it, so it cannot leave. The log of the marks of the quests names its hooks as installed. pass
+- Two of the three files of 4475, `versionlib-0-411-140-0.bin` and `versionlib-1-511-102-0.bin`, 13.5 MB, belong to other versions of the game. The pack goes with 1.512.105.0 alone, so nobody reads them. Harmless, a point for the composer.
+
 ## Found
 
 - None in the pack.
@@ -47,4 +53,4 @@ Looked at and left open: No Vignettes, no still of a hero who sneaks. In a fight
 
 ## Verdict
 
-pass for the five rows. The other open rows of the interface are cases of `komp_tour.py`, parts `screen` and `markers`.
+pass for the five rows and for the two of OBSE64. The other open rows of the interface are cases of `komp_tour.py`, parts `screen` and `markers`.

@@ -156,8 +156,8 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | krinikoblivionrussianlocalisation | KrinikOblivionRussianLocalisation | keep | our own cases | [report](../../testcases/reports/2026-12-12_komp040_evening.md) | — |
 | 477 | Unofficial Oblivion Remastered Patch | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | 5709 | OblivionPerfFix | open | — | [report](../../testcases/reports/2026-12-24_komp045_r1.md) | still to be read and seen |
-| 282 | OBSE64 | open | — | [report](../../testcases/reports/2026-12-24_komp045_review.md) | still to be read and seen |
-| 4475 | Address Library for OBSE Plugins | open | — | — | data without code, still to be asked |
+| 282 | OBSE64 | keep | its log, its code is not ours to judge | [report](../../testcases/reports/2026-12-24_komp180_interface.md) | 18 plugins of 18 are loaded, 17 mods of the pack stand on it |
+| 4475 | Address Library for OBSE Plugins | keep | who reads it, asked of every library | [report](../../testcases/reports/2026-12-24_komp180_interface.md) | the loader MSPR and four mods need it, two of its three files are for other versions of the game |
 | 32 | UE4SS | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/komp040_kiss78.md) | BPML_GenericFunctions: nobody was found calling it, the stopwatch decides |
 | 5799 | Mainspring Loader MSPR | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_walks.md) | done, the page of the mods, bug 287. The loader hid.dll itself waits for `komp_mspr_frames.py` |
 | 1966 | MagicLoader | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. No report has seen its effect |
