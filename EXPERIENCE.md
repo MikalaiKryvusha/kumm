@@ -12,7 +12,14 @@
 > an ISO date, an outcome marker (`✅` / `❌` / `❌→✅`), and inline `#tags`:
 >
 > ```
-> ### EXP-0816 · 2026-12-24 · ❌→✅ · #git #merge #release #oblivion #plan
+> ### EXP-0840 · 2026-12-24 · ❌→✅ · #oblivion #settings #model #testing #review
+class: seen-on-the-way-out-never-on-the-way-back
+mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a row at each start, the released script is red in it
+**A mark that was seen in the file was gone at every next start, for three releases.** Bug 272 checked that `KrinikOblivionGraphics.Levels` reaches `Save_Settings.sav`. The game writes it and throws it away at the load, a name without a row of its own. Nobody asked the running game whether the mark was there again, and the model kept the maps from one start to the next by itself, so it was green over the fault. The line «GAP: that the game keeps the mark is proven in the game only» stood in its header all the time.
+**Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
+**Repro:** [bug 301](bugs/301_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
+
+### EXP-0816 · 2026-12-24 · ❌→✅ · #git #merge #release #oblivion #plan
 class: verified-on-the-easy-case
 none-cheap: one command asked before a merge, it stands in plan 178 and in this entry
 **Context:** the public version branch 0.5.0 had to take the released `main`. The plan named the command, `git merge --no-commit main`, and then four folders to be restored, because `main` had deleted them.

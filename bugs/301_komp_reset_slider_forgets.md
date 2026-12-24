@@ -1,0 +1,44 @@
+# Bug 301 — A slider put back to its default takes another number at the next start of the game
+
+**Status:** 🔧 repaired in `0.4.6`, KrinikOblivionGraphics build 31, green in the model. The run in the game is open, seat game046k
+**Severity:** S2: every player of Full since 0.4.2 on Ultra, Low or Medium who presses R or sets that number himself
+**Version/build:** public 0.4.2 to 0.4.5, candidate c1 of 0.4.6 · **When/context:** found by the independent reader of 0.4.6, 24 December 2026, [finding 1](../testcases/reports/2026-12-24_komp046_review.md), checked by main045j at 20:23
+**Goal:** Achieve. A number the player has set stands there after every start.
+**Fixing:** this session, before candidate c2.
+
+## Symptom
+
+- **Steps:** shadows on Ultra · «Тени от фонарей», R or 4 by hand · «Применить изменения» · leave the game, start it.
+- **Expected:** 4.
+- **Actual, by the model and the logs:** 8, the number of the Ultra level. Eight sliders are touched, seven of them since 0.4.2. The loss itself has not been watched in the game yet.
+
+## Cause
+
+The module gives the sliders the numbers of the quality levels once and leaves a mark, `KrinikOblivionGraphics.Levels`, among the saved settings. The game writes the mark to the disk and throws it away at the next load: it keeps only names that have a row on a page of this platform. So every start was the first one.
+
+- `Save_Settings.sav` of his own game held `KrinikOblivionGraphics.WaterRays` before run j1, a pack without that row, and no longer after it. `FogDistance` has a row and lived.
+- The line «sliders set from the quality levels» stands in the logs of own2, j1, j2 and j3. Run j3 began with a file that held the mark 2.
+- A hidden row is no way out: the stock rows for other platforms, `c.Triggers.HapticsPS5`, `c.Performance.Mode`, `r.Lumen.Reflections.ScreenTraces`, are not kept in the file either.
+
+Bug 272 had checked that the mark reaches the file, never that it comes back.
+
+## Fix
+
+The mark lies in a file beside the script, `ue4ss/Mods/KrinikOblivionGraphics/levels.txt`, the way the presets of the page «Облики» lie beside theirs. A player of an earlier pack is set once more, for the last time.
+
+- Guard: `testcases/tools/komp_first272.lua` drops rowless names at every start, as the game does. The script of c1 is red in it, «the second start touched his choice», the new one passes, ten broken copies are caught.
+- A mark that cannot be written leaves the behaviour of before and a line in the log.
+- GAP: a player who loses his settings file and keeps the pack gets the numbers of High on every level, until he changes the level once.
+
+TWINS: searched `AddOrUpdateSettingsToSave` in all modules — two other names of ours, `FogDistance` and `WaterRays`, both have a row and are kept.
+
+## To be seen in the game
+
+- [ ] L1, the fault on c1: shadows Ultra, lamps by R, apply, restart: 8.
+- [ ] L2, the same on build 31: 4, after two restarts too, `levels.txt` holds 2.
+- [ ] L3, a new player: no `levels.txt`, own level Low: the numbers of Low, once.
+- [ ] L4, the launcher: update, repair and removal with that file present.
+
+## Decisions made without the owner
+
+The place of the mark, a file beside the script in place of the settings of the game.
