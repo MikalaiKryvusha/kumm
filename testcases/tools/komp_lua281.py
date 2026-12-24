@@ -1,6 +1,8 @@
 """KrinikOblivionManager and KrinikOblivionCharacterSaver without a second thread, KUMM bug 281, cases of testcases/TC_komp_lua281.md. [NOT-TESTED in the game]
 
   komp_lua281.py turn <pack he plays>     everything: lock, trial pack Full RU with the menu and the editor, Full EN with the menu, his pack back, lock free
+  komp_lua281.py guest <lock name>        only the two runs, inside the turn of another seat that holds the lock of that name and has kept his build. The trial
+                                          pack stays installed, the seat brings his build back with its own tool
   komp_lua281.py take <pack he plays> · install <ru|en> · cases <ru|en> <run name> · back <pack he plays> · give      the same steps one by one
   komp_lua281.py stop <run name>          the end by hand after a run that broke
 
@@ -13,6 +15,7 @@ import base64
 import ctypes as ct
 import ctypes.wintypes as wt
 import json
+import os
 from pathlib import Path
 import re
 import struct
@@ -26,7 +29,7 @@ sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
 import komp_session as session  # noqa: E402
 import turn  # noqa: E402
 
-WORK, WHO = KUMM / ".work/lua281", "kumm-lua281"
+WORK, WHO = KUMM / ".work/lua281", os.environ.get("KOMP_LUA281_WHO", "kumm-lua281")  # a guest hands the name on to the process on the hidden desktop
 PACK = WORK / "t1"
 turn.WHO, turn.WORK, turn.KEEP, turn.COMPASS = WHO, WORK, WORK / "his", []  # since 0.4.5 the compass belongs to the pack
 GAME, WIN = turn.GAME, turn.GAME / "OblivionRemastered/Binaries/Win64"
@@ -401,13 +404,27 @@ def back(pack):
     turn.back()
 
 
-def whole(pack):
+def runs():
     stamp = time.strftime("%H%M")
+    for language in ("ru", "en"):
+        install(language)
+        cases(language, f"{language}_{stamp}")
+
+
+def guest(who):
+    os.environ["KOMP_LUA281_WHO"] = turn.WHO = who
+    turn.mine()
+    assert (PACK / "catalog.json").exists(), "the trial pack is not built"
+    assert not session.running(), "a game is open"
+    print("before", turn.recipe()[:12])
+    runs()
+    print("after", turn.recipe()[:12], "the trial pack stays installed, bring his build back with your own tool")
+
+
+def whole(pack):
     take(pack)
     try:
-        for language in ("ru", "en"):
-            install(language)
-            cases(language, f"{language}_{stamp}")
+        runs()
     finally:
         back(pack)
         turn.give()
@@ -415,7 +432,7 @@ def whole(pack):
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    steps = {"turn": whole, "take": take, "install": install, "cases": cases, "inside": inside, "back": back, "give": turn.give, "stop": lambda name: session.stop(WORK / "runs" / name)}
+    steps = {"turn": whole, "guest": guest, "take": take, "install": install, "cases": cases, "inside": inside, "back": back, "give": turn.give, "stop": lambda name: session.stop(WORK / "runs" / name)}
     if step not in steps:
         raise SystemExit(__doc__)
     steps[step](*rest)

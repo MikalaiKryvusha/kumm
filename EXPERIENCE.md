@@ -100,6 +100,7 @@
 
 ### EXP-0812 · 2026-12-24 · ✅ · #oblivion #mods #audit #occam #ue4ss
 class: two-owners-for-one-thing
+mechanized: `testcases/tools/komp_syncmap_log.py` prints for every start how many entries the mod changed, a mod that changes none is named by the zero
 **Context:** the audit of a foreign script that worked on a second thread, bug 281. The obvious next step was to move it to the game thread.
 **Tried / did:** before the repair its own log was read, 585 lines «was A, is now A», then every binary of the pack was searched for the name of the folder it reads.
 **Result:** ✅ The loader of other mods had done the same work a second earlier, inside the game's own step and with a check. The repair would have been good code for nothing.
@@ -110,12 +111,12 @@ class: two-owners-for-one-thing
 
 ### EXP-0811 · 2026-12-24 · ❌→✅ · #oblivion #launcher #disk #measuring #claims
 class: the-second-name-nobody-counted
+mechanized: `testcases/tools/komp_arch045.py`, case D3, holds the freed bytes the launcher names (`OldPacks.Freed`) to the count of names of every file
 **Context:** the launcher offers old pack folders for removal and says what comes free. The review had measured 13.6 GB in the game of Nikolai.
 **Tried / did:** the finished code was asked about his real folders before the release, reading only. It said 0.36 GB.
 **Result:** ✅ the code, ❌ the number of the review. The review had counted who shares a file inside the game folder. `fsutil hardlink list` showed up to twelve more names of the same files in our working folders.
 **Lesson:** bytes come free with the last name of a file, wherever it lies. Ask the file for the count of its names (`nNumberOfLinks`) and never conclude from the folders you happen to look at. And run a new measurement on the real data once, a stand made for it agrees with itself.   → link: bugs/284_DONE_komp_launcher_old_folders.md
 **Trigger:** any promise of freed space, cleaning of working folders with hard links.
-**Mechanization:** `OldPacks.Freed` in the launcher, cases F1 and D3.
 
 ### EXP-0810 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #claims #green
 class: green-by-nothing-changed
