@@ -4,7 +4,8 @@
   komp_teacher.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
                                       desktop, `before` with the installed Bashed Patch, `after` with the six bytes of tools/pack050/teachers.py, then the
                                       installed file again, komp_swap.py. A pack that has the repair already gets the start `after` alone. About seven minutes
-  komp_teacher.py open <run folder> <before|after>   the same lessons in a game that stands open already, by komp_hidden.py --join. Half a minute. The word says
+  komp_teacher.py open <run folder> <before|after>   the same lessons in a game that stands open already, by komp_hidden.py --join. Half a minute. Afterwards no
+                                      menu opens in that game any more, the old core keeps the talk in its stack, 0x3f1, run r10d: the last step before the end. The word says
                                       which Bashed Patch is installed
 
 Each start: the hero gets Marksman 110 and gold, the task of the master is set as done, Alawen is put before him, he asks for a lesson. The window of the lesson is read

@@ -10,7 +10,7 @@
 
 ## Contour
 
-Full RU 0.4.5, candidate c7 and its forerunners, game 1.512.105.0, hidden desktop, stills of the game itself at 1600 to 3840 pixels. Run komp043/t1: Full RU, trial pack ca4293952ad1 of 0.4.3, 23 December. The twelve files of the three archives 1064, 164 and 222 are byte for byte the same in the installed 0.4.5 and in the catalogue of 0.4.4, compared at 09:24. With 0.4.3 nobody has compared them.
+Full RU 0.4.5, candidate c7 and its forerunners, game 1.512.105.0, hidden desktop, stills of the game itself at 1600 to 3840 pixels. Run komp043/t1: Full RU, trial pack ca4293952ad1 of 0.4.3, 23 December. The twelve files of the three archives 1064, 164 and 222 are byte for byte the same in the installed 0.4.5 and in the catalogue of 0.4.4, compared at 09:23. With 0.4.3 nobody has compared them.
 
 ## Runs
 
@@ -24,7 +24,7 @@ Full RU 0.4.5, candidate c7 and its forerunners, game 1.512.105.0, hidden deskto
 ## Checks
 
 Hygiene: NONE.
-Functional run: the game as a player has it, opened by its own actions, the stills looked at one by one in full size.
+Functional run: the game as a player has it, opened by its own actions, the stills looked at on sheets of half their size, the four of the traces and the crosshair larger.
 
 | Row | Promise | Seen | Status |
 |---|---|---|---|
