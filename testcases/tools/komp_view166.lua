@@ -34,7 +34,7 @@ local function widget(name, opacity)
     function w:SetRenderOpacity(o) assert(self.alive, "a dead widget was touched: " .. name) self.opacity = o calls = calls + 1 end
     return w
 end
-local rows, menu, player
+local rows, menu, player, world
 local function page()
     rows = {}
     for i = 1, 4 do
@@ -61,9 +61,33 @@ local function page()
     menu.PageSwitcher = {GetSwitcher = function() return switch end}
     for _, n in ipairs({"Header", "PageIcon", "PageTitle", "DetailsSwitcher", "Footer", "Version"}) do menu[n] = widget(n) end
     player = widget("player")
+    player.IsPlayerMenuClosing, player.active = false, true
+    function player:IsActivated() return self.active end
+    player.player_render = widget("render")
+    player.player_render.BoxBP = widget("box")
+    function player.player_render.BoxBP:EnableInventoryCamera(on) if on ~= world.box then world.box = on world.blur = on and 0 or 10 end end
     player.modern_header, player.modern_footer = widget("top"), widget("bottom")
 end
-function FindFirstOf(c) assert(c == "WBP_ModernMenu_Player_C", c) return player end
+-- The world: two layers of one name, a camera in the box, a blur. As the probe has read them in the game.
+local LAYER = "MenuStateHandler::UpdateMenuState"
+world = {stack = {LAYER, LAYER}, box = true, blur = 0}
+function FName(s) return s end
+function ExecuteInGameThreadWithDelay(ms, f) timers[MakeActionHandle()] = {f = f, at = now + ms / 1000} end
+local freeze = widget("freeze")
+freeze.FreezeStack = {ForEach = function(_, f) for i, n in ipairs(world.stack) do f(i, {get = function() return {Name = {ToString = function() return n end}} end}) end end}
+function freeze:UnFreeze(n) for i = #world.stack, 1, -1 do if world.stack[i] == n then table.remove(world.stack, i) return end end error("no such layer " .. n) end
+function freeze:Freeze(n) world.stack[#world.stack + 1] = n end
+local layout, ui = widget("layout"), widget("ui")
+layout.Blur = widget("blur")
+function layout.Blur:SetBlurStrength(v) world.blur = v end
+function ui:GetPrimaryGameLayout() return layout end
+local function stands() return #world.stack == 2 and world.box end
+local function lives() return #world.stack == 0 and not world.box and world.blur == 0 end
+function FindFirstOf(c)
+    if c == "VFreezeInMenuSubsystem" then return freeze elseif c == "VAltarUISubsystem" then return ui end
+    assert(c == "WBP_ModernMenu_Player_C", c)
+    return player
+end
 
 local View = assert(loadfile(assert(arg[1])))()
 View.log = function(s) error(s) end
@@ -91,7 +115,9 @@ end
 page()
 View.grab(rows[1].Slider) check("nothing happens before the page is open", idle() and shown())
 View.page(menu, 0) check("another page opens no view", not View.active())
-View.page(menu, 1) check("the page of graphics opens it", View.active() and idle() and shown())
+check("the world stands before", stands())
+View.page(menu, 1) check("the page of the game opens none", not View.active() and stands())
+View.page(menu, 3) check("the page of graphics opens it", View.active() and idle() and shown() and lives())
 
 View.grab(rows[2].Slider) pass(0.15)
 check("V1 half way", rows[1].opacity > 0.4 and rows[1].opacity < 0.6 and rows[2].opacity == 1)
@@ -122,7 +148,7 @@ View.grab(rows[3].Slider) pass(0.1) View.step(rows[3]) pass(5) check("V1 a new n
 View.key() check("V6 Escape while the button is down changes nothing", hidden(3))
 View.release() pass(0.1) View.close() check("V8 closed in the middle of a fade", shown() and idle() and not View.active())
 
-View.page(menu, 1) View.key() check("a key at rest does nothing", shown() and idle())
+View.page(menu, 3) View.key() check("a key at rest does nothing", shown() and idle())
 menu.Header.see = 1 View.step(rows[2]) pass(0.5) check("a collapsed part stays collapsed", menu.Header.see == 1) pass(4) check("and is still collapsed", menu.Header.see == 1)
 menu.Header.see = 4 rows[3].opacity = 0.5 View.step(rows[2]) pass(4) check("a row the game has made pale since stays pale", rows[3].opacity == 0.5)
 rows[3].opacity = 1
@@ -136,8 +162,12 @@ View.step(rows[2]) pass(0.1)
 for _, w in ipairs(rows) do w.alive = false end menu.alive = false
 pass(1) check("V12 the window is gone in the middle of a fade", idle() and not View.active())
 
-page() View.page(menu, 1) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("V6 another page of the settings", shown() and idle() and not View.active())
-menu.IsInPlayerMenu = false View.page(menu, 1) check("the title screen has no view", not View.active())
-menu.IsInPlayerMenu = true View.page(menu, 1) calls = 0 pass(60) check("cost at rest", calls == 0 and idle())
+page() View.page(menu, 3) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("V6 another page of the settings", shown() and idle() and not View.active() and stands())
+View.page(menu, 3) check("and back to graphics", lives())
+player.IsPlayerMenuClosing = true View.close() check("the window closes, nothing is frozen", #world.stack == 0 and not world.box and world.blur == 0)
+pass(1.1) check("afterwards the blur is the one of the game", world.blur == 10 and idle())
+world.stack, world.box, world.blur, player.IsPlayerMenuClosing = {LAYER, LAYER}, true, 0, false -- the game opens the window anew
+menu.IsInPlayerMenu = false View.page(menu, 3) check("the title screen has no view", not View.active() and stands())
+menu.IsInPlayerMenu = true View.page(menu, 3) calls = 0 pass(60) check("cost at rest", calls == 0 and idle())
 View.step(rows[1]) pass(4) print("opacity calls of one step, away and back: " .. calls)
 print("ok " .. passed)

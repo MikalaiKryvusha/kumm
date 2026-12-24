@@ -82,9 +82,9 @@ class View(Options):
         text = self.lua(STATE, "", label)
         got = dict(x.split("=", 1) for x in text.replace("OK ", "").split() if "=" in x)
         if want.pop("rest", False):  # everything but the row
-            want.update(seen=got.get("others"), gone="0", header="1.00", footer="1.00", right="1.00", locked="false")
+            want.update(gone="0", header="1.00", footer="1.00", right="1.00", locked="false", frozen="false")
         if want.pop("away", False):
-            want.update(gone=got.get("others"), seen="0", row="1.00", header="0.00", footer="0.00", right="0.00", bar="2", locked="true")
+            want.update(gone=got.get("others"), seen="0", row="1.00", header="0.00", footer="0.00", right="0.00", bar="2", locked="true", frozen="false")
         wrong = {k: (got.get(k), v) for k, v in want.items() if got.get(k) != v}
         self.bad += bool(wrong)
         print("FAIL" if wrong else "PASS", case, wrong or text[3:], flush=True)
@@ -92,7 +92,7 @@ class View(Options):
     def cases(self):
         self.lua(OPEN)
         time.sleep(2.5)
-        print(self.lua(PAGE, "1"))
+        print(self.lua(PAGE, "3"))
         time.sleep(1.5)
         print(self.lua(LIGHT))
         time.sleep(.6)
@@ -129,11 +129,13 @@ class View(Options):
             self.look("V6 and whole", "v6b", rest=True)
             self.lua(VALUE, "0.9")
             time.sleep(.15)
-            print(self.lua(PAGE, "0"))
-            time.sleep(.5)
-            print(self.lua(PAGE, "1"))
+            print(self.lua(PAGE, "2"))
+            time.sleep(1.5)
+            self.look("V8 the page of the sound in the middle of a fade, the world stands", "v8a", frozen="true", locked="false")
+            self.still("v8_sound", 1920)
+            print(self.lua(PAGE, "3"))
             time.sleep(1)
-            self.look("V8 another page in the middle of a fade and back", "v8", rest=True)
+            self.look("V8 and back to graphics", "v8", rest=True)
         finally:
             self.lua(LIGHT)
             self.lua(VALUE, str(own))
