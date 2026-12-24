@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 18:30 +03:00 Minsk · seat build046j
 > **Parent:** [epic 176](../../OblivionRemastered/plans/176_EPIC_skills_without_end.md), chapter Alchemy · [research 201](../../OblivionRemastered/researches/201_skills_beyond_100.md)
-> **Status:** A1 and A5 pass, A4 and A6 in part, 24 December 2026 18:59 and 19:26, [report](reports/2026-12-24_komp_further166.md) · B1, B2 and B4 pass, 22:14, [report](reports/2026-12-24_komp_alchemy_reading.md). Open: A2, the brew A3, no point at 100 in A4, the load of A6, B3, B5. The cases C wait for the module
+> **Status:** the wrappers of plan 185 pass beside the code of the game, no game needed, 22:47 · A1 and A5 pass, A4 and A6 in part, 24 December 2026 18:59 and 19:26, [report](reports/2026-12-24_komp_further166.md) · B1, B2 and B4 pass, 22:14, [report](reports/2026-12-24_komp_alchemy_reading.md). Open: A2, the brew A3, no point at 100 in A4, the load of A6, B3, B5. The cases C wait for the module
 > **Outbound:** reader `testcases/tools/komp_skill_points.py`, it reads from outside and writes nothing. The report goes to `testcases/reports/`
 
 **Goal:** Achieve. Nikolai decides about the experience of brewing with numbers the running game has confirmed.
@@ -65,6 +65,25 @@ The stand passes a window of numbers and finds a wrong strength, double points, 
 | B4 | `komp_alchemy_model.py check`, then `check broken` | exit 0, then exit 1 | pass, no game needed |
 | B5 | Alchemy 50, Luck 50, a journeyman's mortar alone, one brew each of Restore Health and of Invisibility, the still of the window | 12 points for 26 s · 164 s, price 28 for both | |
 | B6 | Alchemy 100 without the limit lifted, five brews of Restore Health in one window | ten bottles, 16 for 34 s, price 50, no point | |
+
+## The wrappers before the module, no game needed
+
+```
+PYTHONPATH=.work/poison255/python python -B -X utf8 testcases/tools/komp_alchemy_wrappers.py check         # then: check broken, quick
+```
+
+The code of the game runs in Unicorn with the wrappers of plan 185 in their places. Left out: the menu on the screen, the speed, a real hero.
+
+| Case | Steps | Expected | Status, 24 December 2026 22:47, [report](reports/2026-12-24_komp_alchemy_wrappers.md) |
+|---|---|---|---|
+| P1 smoke | Restore Health at 25, 50, 100, 200, 400 and Invisibility at 25, 100, 400, both answers about the duration | the numbers of the page that lies with Nikolai | pass |
+| P2, P3 | every effect of a herb at six heroes with other Luck and mortars | the potion of 100 times the law, at 100 with Luck 50 the potion of today | pass |
+| P4 | the same | the price in gold goes on above 100 in a straight line | pass |
+| E1, E2 | one to four herbs at 20, 30, 60, 100, 400 | his points for every bottle, as many bottles paid as given, one bottle without the perk | pass |
+| E3 | 6000 throws at 25, 100, 200, 400 | the mean of the chain | pass |
+| N1, N2 | own skill and the part above 99 in seven pairs | the need goes on above 99, the 20 other skills keep theirs | pass |
+| W1, W2 | brews from 25 to 100 and on to 130 | 404 and 202 brews of the page within 12 %, then the formula within 25 %, dice are dice | pass, 205 brews of four herbs, 155 beyond, the formula says 168 |
+| Q1 | 300 brews above 100, five, three, two and one in a second | no brew without points | **fail** at five and three in a second, 36 and 13 lost, plan 185, risks |
 
 ## The module, plan 185, when his answers are here
 
