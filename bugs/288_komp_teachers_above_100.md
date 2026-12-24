@@ -56,7 +56,7 @@ A plugin carries whole records. Traveling NPCs Carry Torches wants a torch for t
 | filler of two factions, SNAM, and the lowest level of one man, ACBS, 1 in place of 0 | 3 | harmless |
 | linked regions of the cell 023777, XXXX and XLRL, lost by Little Locations to UORP | 2 | open, small |
 | pictures of five robes, ICON | 5 | open, small: does the remaster draw a thing by this field at all |
-| script of the dark minion of Vile Lair, SCVR, SCRO | 2 | open, small: No Annoying Messages has the script of the game, UORP has a quest beside its own version of the script. Whether both together count a deed twice was not read |
+| script of the dark minion of Vile Lair, SCVR, SCRO | 2 | harmless: No Annoying Messages has the script of the game, UORP has a quest beside its own version, UOMPMinionFix, every 71 s. Both ask one flag, `KillCheck`, and the first takes it down, so a deed counts once. The quest reaches the variables of the script by number, the numbers are the same in both versions |
 | spells of two pirates and of two forms of Atrabhi, SPLO, two skeletons, MODL, one text of a quest | 7 | open, small |
 
 ## Decisions made without the owner
