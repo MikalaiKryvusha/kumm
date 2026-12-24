@@ -1,6 +1,9 @@
 """A picture of one thing from its model in the running game: the thing alone, transparent around it, for an icon of the inventory. Question of Nikolai, 24 December 2026 17:09, bug 293.
-[NOT-TESTED in the game]
+[TESTED: 2026-12-24 · twelve things of armour in the bag · testcases/reports/2026-12-24_komp_further166.md, T15 · the word plan, several parts of a thing, materials and the scale NOT-TESTED in the game]
 
+  komp_icon_shot.py plan <lock name> <run folder> <shots.json> [label,label,...]   every shot of a plan of komp_icon_list.py, in the open hidden game. One line a thing, about eight
+                                                       seconds each. What is taken already is left out, so the same command goes on after a break. <run folder>/icons holds the pictures
+  komp_icon_shot.py sex <lock name> <run folder>       which picture the inventory shows, the man's or the woman's: a coat and a dress of one record, before and after the hero changes sex
   komp_icon_shot.py step <lock name> <run folder> <label> <model> [yaw,yaw,... [pitch [hour]]]   in the open hidden game of a seat that holds that lock, komp_sliders8.py open makes one.
                                                        <model> is a path below /Game, for instance Art/armor/ImperialPalace/SK_ImperialPalace_Cuirass_m
   komp_icon_shot.py list <lock name> <run folder> <file>       the same for many things in one go, a line of the file is: label model yaw,yaw,... pitch. About ten seconds a thing
@@ -24,34 +27,59 @@ sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
 SIDE, EXPOSURES = 2048, tuple(int(x) for x in os.environ.get("KOMP_ICON_EXPOSURES", "-8 -6 -4").split())
 # The model comes into the world and asks for its fine textures. They need some seconds, so the pictures are a call of their own.
 PLACE = """
+ -- arg: model[|material,...][;model...], paths below /Game, - keeps the material of the model itself. All parts of a thing share the skeleton, so they stand at one place.
  local pc=controller() local h=pc:K2_GetPawn():K2_GetActorLocation() local gs=StaticFindObject("/Script/Engine.Default__GameplayStatics")
- local path="/Game/"..arg.."."..arg:match("[^/]+$")
- local mesh=StaticFindObject(path) if not valid(mesh) then LoadAsset(path) mesh=StaticFindObject(path) end
- if not valid(mesh) then return "no model "..path end
- if KompIcon and valid(KompIcon.actor) then KompIcon.actor:K2_DestroyActor() end
- local bones=mesh:GetClass():GetFName():ToString()=="SkeletalMesh"
- local xf={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=h.X,Y=h.Y,Z=h.Z+6000},Scale3D={X=1,Y=1,Z=1}}
- local a=gs:BeginDeferredActorSpawnFromClass(pc,StaticFindObject(bones and "/Script/Engine.SkeletalMeshActor" or "/Script/Engine.StaticMeshActor"),xf,1,nil,1)
- local c=bones and a.SkeletalMeshComponent or a.StaticMeshComponent
- c:SetMobility(2)
- KompIcon={actor=a}
- if bones then c:SetSkinnedAssetAndUpdate(mesh,true) else c:SetStaticMesh(mesh) end
- a=gs:FinishSpawningActor(a,xf,1)
- a:SetActorEnableCollision(false)
- c=bones and a.SkeletalMeshComponent or a.StaticMeshComponent
- c:PrestreamTextures(60,true,0)
- local b=mesh:GetBounds() local o,e=b.Origin,b.BoxExtent
- KompIcon={actor=a,part=c,x=h.X+o.X,y=h.Y+o.Y,z=h.Z+6000+o.Z,r=math.sqrt(e.X^2+e.Y^2+e.Z^2)}
- return ("%s, half sizes %.1f %.1f %.1f, %d materials"):format(bones and "worn" or "lying",e.X,e.Y,e.Z,c:GetNumMaterials())
+ local function asset(short)
+  local path="/Game/"..short.."."..short:match("[^/]+$") local o=StaticFindObject(path)
+  if not valid(o) then LoadAsset(path) o=StaticFindObject(path) end
+  return valid(o) and o or nil
+ end
+ if KompIcon then for _,a in ipairs(KompIcon.actors) do if valid(a) then a:K2_DestroyActor() end end end
+ KompIcon={actors={},parts={}}
+ local pieces,low,high={},{X=1e9,Y=1e9,Z=1e9},{X=-1e9,Y=-1e9,Z=-1e9}
+ for piece in arg:gmatch("[^;]+") do
+  local short,list=piece:match("^([^|]+)|?(.*)$") local mesh=asset(short)
+  if not mesh then return "no model "..short end
+  local cloth={} for m in list:gmatch("[^,]+") do
+   local over=m~="-" and asset(m) or false
+   if m~="-" and not over then return "no material "..m end
+   cloth[#cloth+1]=over
+  end
+  local b=mesh:GetBounds() local o,e=b.Origin,b.BoxExtent
+  for _,n in ipairs({"X","Y","Z"}) do low[n]=math.min(low[n],o[n]-e[n]) high[n]=math.max(high[n],o[n]+e[n]) end
+  pieces[#pieces+1]={mesh=mesh,cloth=cloth}
+ end
+ local e={X=(high.X-low.X)/2,Y=(high.Y-low.Y)/2,Z=(high.Z-low.Z)/2} local r=math.sqrt(e.X^2+e.Y^2+e.Z^2)
+ local s=math.max(1,40/r)         -- a ring is smaller than the nearest thing a camera sees
+ local xf={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=h.X,Y=h.Y,Z=h.Z+6000},Scale3D={X=s,Y=s,Z=s}}
+ local bones,count
+ for _,p in ipairs(pieces) do
+  bones=p.mesh:GetClass():GetFName():ToString()=="SkeletalMesh"
+  local a=gs:BeginDeferredActorSpawnFromClass(pc,StaticFindObject(bones and "/Script/Engine.SkeletalMeshActor" or "/Script/Engine.StaticMeshActor"),xf,1,nil,1)
+  KompIcon.actors[#KompIcon.actors+1]=a
+  local c=bones and a.SkeletalMeshComponent or a.StaticMeshComponent
+  c:SetMobility(2)
+  if bones then c:SetSkinnedAssetAndUpdate(p.mesh,true) else c:SetStaticMesh(p.mesh) end
+  a=gs:FinishSpawningActor(a,xf,1) KompIcon.actors[#KompIcon.actors]=a
+  a:SetActorEnableCollision(false)
+  c=bones and a.SkeletalMeshComponent or a.StaticMeshComponent
+  for i,over in ipairs(p.cloth) do if over and i<=c:GetNumMaterials() then c:SetMaterial(i-1,over) end end
+  c:PrestreamTextures(60,true,0)
+  KompIcon.parts[#KompIcon.parts+1]=c
+  count=(count and count.."+" or "")..c:GetNumMaterials()
+ end
+ local k=KompIcon
+ k.x,k.y,k.z,k.r,k.hz=h.X+(low.X+high.X)/2*s,h.Y+(low.Y+high.Y)/2*s,h.Z+6000+(low.Z+high.Z)/2*s,r*s,e.Z*s
+ return ("%s, half sizes %.1f %.1f %.1f, scale %.1f, %s materials"):format(bones and "worn" or "lying",e.X,e.Y,e.Z,s,count)
 """
-# arg: folder, label, side, yaw, pitch, then the exposures. The camera stands at the angle yaw around the thing and looks at its middle.
+# arg: folder, label, side, yaw, pitch, zoom, then the exposures. The camera stands at the angle yaw around the thing and looks at its middle, with a zoom above 1 at its lower end.
 SHOOT = """
  local w={} for x in arg:gmatch("%S+") do w[#w+1]=x end
- local folder,label,side,yaw,pitch=w[1],w[2],tonumber(w[3]),math.rad(w[4]),math.rad(w[5])
- local k=KompIcon if not k or not valid(k.actor) then return "nothing stands there" end
+ local folder,label,side,yaw,pitch=w[1],w[2],tonumber(w[3]),math.rad(w[4]),math.rad(w[5]) local zoom=tonumber(w[6])
+ local k=KompIcon if not k or not valid(k.parts[1]) then return "nothing stands there" end
  local pc=controller() local gs=StaticFindObject("/Script/Engine.Default__GameplayStatics") local lib=StaticFindObject("/Script/Engine.Default__KismetRenderingLibrary")
  local dx,dy=math.cos(yaw),math.sin(yaw) local rx,ry=dy,-dx     -- towards the camera, and to its right
- local fov=20 local far=k.r/math.sin(math.rad(fov/2))*1.02
+ local fov=20 local r=k.r/zoom local z=zoom>1 and k.z-k.hz+r*0.9 or k.z local far=r/math.sin(math.rad(fov/2))*1.02
  local made,targets={},{}
  local function spawn(class,x,y,z,prepare)
   local xf={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=x,Y=y,Z=z},Scale3D={X=1,Y=1,Z=1}}
@@ -62,16 +90,16 @@ SHOOT = """
  local ok,answer=pcall(function()
   -- towards the camera, to the right, up, how bright. In half sizes of the thing.
   for _,l in ipairs({{2.4,-2.0,2.2,1},{2.8,2.2,1.0,0.45},{3.2,0,-0.6,0.25},{-1.8,-1.8,2.4,0.8},{-1.8,1.8,2.4,0.8}}) do
-   local d=k.r*3
-   spawn("/Script/Engine.PointLight",k.x+(dx*l[1]+rx*l[2])*k.r,k.y+(dy*l[1]+ry*l[2])*k.r,k.z+l[3]*k.r,function(a)
-    local c=a.LightComponent c:SetMobility(2) c:SetIntensityUnits(1) c:SetIntensity(8*l[4]*(d/100)^2) c:SetAttenuationRadius(k.r*20) c:SetSourceRadius(k.r*0.7) c:SetCastShadows(l[4]==1)
+   local d=r*3
+   spawn("/Script/Engine.PointLight",k.x+(dx*l[1]+rx*l[2])*r,k.y+(dy*l[1]+ry*l[2])*r,z+l[3]*r,function(a)
+    local c=a.LightComponent c:SetMobility(2) c:SetIntensityUnits(1) c:SetIntensity(8*l[4]*(d/100)^2) c:SetAttenuationRadius(r*20) c:SetSourceRadius(r*0.7) c:SetCastShadows(l[4]==1)
    end)
   end
-  local eye={X=k.x+dx*math.cos(pitch)*far,Y=k.y+dy*math.cos(pitch)*far,Z=k.z+math.sin(pitch)*far}
+  local eye={X=k.x+dx*math.cos(pitch)*far,Y=k.y+dy*math.cos(pitch)*far,Z=z+math.sin(pitch)*far}
   local camera=spawn("/Script/Engine.SceneCapture2D",eye.X,eye.Y,eye.Z,function(a) a.CaptureComponent2D.bCaptureEveryFrame=false a.CaptureComponent2D.bCaptureOnMovement=false end)
   camera:K2_TeleportTo(eye,{Pitch=-math.deg(pitch),Yaw=math.deg(yaw)+180,Roll=0})
   local pass=camera.CaptureComponent2D
-  pass.FOVAngle=fov pass.PrimitiveRenderMode=2 pass:ShowOnlyComponent(k.part) pass.bAlwaysPersistRenderingState=true
+  pass.FOVAngle=fov pass.PrimitiveRenderMode=2 for _,c in ipairs(k.parts) do pass:ShowOnlyComponent(c) end pass.bAlwaysPersistRenderingState=true
   local s=pass.PostProcessSettings
   s.bOverride_AutoExposureMethod=true s.AutoExposureMethod=2 s.bOverride_AutoExposureApplyPhysicalCameraExposure=true s.AutoExposureApplyPhysicalCameraExposure=false
   s.bOverride_AutoExposureBias=true s.bOverride_BloomIntensity=true s.BloomIntensity=0 s.bOverride_VignetteIntensity=true s.VignetteIntensity=0
@@ -83,7 +111,7 @@ SHOOT = """
    for _=1,3 do pass:CaptureScene() end      -- the history of the smoothing has to be this view
    lib:ExportRenderTarget(pc,rt,folder,name)
   end
-  for i=6,#w do s.AutoExposureBias=tonumber(w[i]) take(2,3,label.."_"..w[4].."_e"..w[i]..".png") end
+  for i=7,#w do s.AutoExposureBias=tonumber(w[i]) take(2,3,label.."_"..w[4].."_e"..w[i]..".png") end
   take(0,2,label.."_"..w[4].."_mask.png")
   take(7,2,label.."_"..w[4].."_base.png")
   return "taken from "..math.floor(far).." units"
@@ -92,7 +120,14 @@ SHOOT = """
  for _,t in ipairs(targets) do if valid(t) then lib:ReleaseRenderTarget2D(t) end end
  return ok and answer or "failed: "..tostring(answer)
 """
-CLEAR = "if KompIcon and valid(KompIcon.actor) then KompIcon.actor:K2_DestroyActor() end KompIcon=nil return 'cleared'"
+CLEAR = "if KompIcon then for _,a in ipairs(KompIcon.actors) do if valid(a) then a:K2_DestroyActor() end end end KompIcon=nil return 'cleared'"
+# The pictures the inventory shows, one line a thing.
+SHOWN = """
+ local out={} for _,e in ipairs(inventory():GetInventory()) do local r=e:get() out[#out+1]=r.Name:ToString().."|"..(valid(r.Icon) and r.Icon:GetFullName():match("Icons/(.-)%.") or "no picture") end
+ return table.concat(out,"\\n")
+"""
+# One record, two clothes: a coat for him and a dress for her, trousers and a skirt, two pairs of shoes. 229B1 and 1C888 have two pictures each, 71019 one.
+TWO = ("229B0", "229B1", "1C888", "71019")
 
 
 def inside(folder, label, model, yaws="0,90,180,270", pitch="0", hour=""):
@@ -108,7 +143,7 @@ def inside(folder, label, model, yaws="0,90,180,270", pitch="0", hour=""):
         say("model", label, run.g.ask(PLACE, model))
         time.sleep(6)
         for yaw in yaws.split(","):
-            say("view", yaw, run.g.ask(SHOOT, f"{out.as_posix()}/ {label} {SIDE} {yaw} {pitch} " + " ".join(map(str, EXPOSURES))))
+            say("view", yaw, run.g.ask(SHOOT, f"{out.as_posix()}/ {label} {SIDE} {yaw} {pitch} 1 " + " ".join(map(str, EXPOSURES))))
             time.sleep(1)
     finally:
         say(run.g.ask(CLEAR))
@@ -133,9 +168,61 @@ def many(folder, rows):
                 continue
             time.sleep(5)
             for yaw in yaws.split(","):
-                say("view", label, yaw, run.g.ask(SHOOT, f"{out.as_posix()}/ {label} {SIDE} {yaw} {pitch} " + " ".join(map(str, EXPOSURES))))
+                say("view", label, yaw, run.g.ask(SHOOT, f"{out.as_posix()}/ {label} {SIDE} {yaw} {pitch} 1 " + " ".join(map(str, EXPOSURES))))
     finally:
         say(run.g.ask(CLEAR))
+
+
+def planned(folder, plan, only=""):
+    """On the hidden desktop: the shots of a plan."""
+    import json
+    from komp_session import say
+    from run import Run
+    out = Path(folder) / "icons"
+    out.mkdir(exist_ok=True)
+    rows = json.loads(Path(plan).read_text("utf8"))
+    rows = [x for x in rows if not only or x["label"] in only.split(",")]
+    whole = lambda x, yaw: all((out / f"{x['label']}_{yaw}_{end}.png").exists() for end in [f"e{e}" for e in EXPOSURES] + ["mask"])
+    left = [x for x in rows if not all(whole(x, yaw) for yaw, _ in x["views"])]
+    say("shots", len(rows), "left", len(left))
+    if not left:
+        return
+    run, bad, started = Run(Path(folder)), [], time.time()
+    run.con("set gamehour to 12", "fw 00038EF0")      # clouds: a clear sky paints every metal blue
+    time.sleep(12)
+    try:
+        for n, x in enumerate(left, 1):
+            short = lambda path: path[len("/Game/"):] if path else "-"
+            answer = run.g.ask(PLACE, ";".join(short(model) + "|" + ",".join(short(m) for m in over) for model, over in x["parts"]))
+            say("model", f"{n}/{len(left)}", x["label"], answer)
+            if not answer.startswith(("worn", "lying")):
+                bad.append(x["label"])
+                continue
+            time.sleep(4)               # its fine textures come
+            for yaw, pitch in x["views"]:
+                seen = run.g.ask(SHOOT, f"{out.as_posix()}/ {x['label']} {SIDE} {yaw} {pitch} {x['zoom']} " + " ".join(map(str, EXPOSURES)))
+                if not seen.startswith("taken") or not whole(x, yaw):
+                    say("view", x["label"], yaw, seen, "NOT TAKEN")
+                    bad.append(x["label"])
+    finally:
+        say(run.g.ask(CLEAR))
+        say("model done", len(left) - len(set(bad)), "of", len(left), f"in {time.time() - started:.0f} s, not taken:", sorted(set(bad)) or "none")
+
+
+def sexes(folder):
+    """On the hidden desktop: his picture or hers. The hero gets four clothes and changes sex twice, at the end he is as he was."""
+    from komp_session import say
+    from run import Run
+    run = Run(Path(folder))
+    run.con(*(f"player.additem {x} 1" for x in TWO))
+    time.sleep(2)
+    for when in ("as he is", "after a change", "changed back"):
+        rows = [x for x in run.g.ask(SHOWN).splitlines() if "/clothes/" in x.lower()]
+        say("view", when, "·", " · ".join(sorted(rows)))
+        if when != "changed back":
+            run.con("player.sexchange")
+            time.sleep(4)
+    run.con(*(f"player.removeitem {x} 1" for x in TWO))
 
 
 def contact(folder, label):
@@ -215,14 +302,26 @@ def beside(folder, labels, out):
     print("SEE", out)
 
 
-def list_of(who, folder, rows):
+def joined(who, folder, name, *words):
+    """Runs a word of this program on the hidden desktop of the open game and prints its lines."""
     import turn
     turn.WHO = who
     turn.mine()
-    output = Path(folder) / f"icons_{Path(rows).stem}.out"
-    code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), "--join", who, str(output), sys.executable, "-B", "-X", "utf8", __file__, "many",
-                           folder, rows]).returncode
-    print("\n".join(x[:200] for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (model|view|cleared) ?|Traceback|Error", x)), "\nexit", code, flush=True)
+    output = Path(folder) / f"icons_{name}.out"
+    code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), "--join", who, str(output), sys.executable, "-B", "-X", "utf8", __file__, *words]).returncode
+    print("\n".join(x[:300] for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (shots|model|view|cleared) ?|Traceback|Error", x)), "\nexit", code, flush=True)
+
+
+def list_of(who, folder, rows):
+    joined(who, folder, Path(rows).stem, "many", folder, rows)
+
+
+def plan_of(who, folder, plan, only=""):
+    joined(who, folder, Path(plan).stem, "planned", folder, str(Path(plan).resolve()), only)
+
+
+def sex_of(who, folder):
+    joined(who, folder, "sex", "sexes", folder)
 
 
 def step(who, folder, label, *rest):
@@ -238,7 +337,7 @@ def step(who, folder, label, *rest):
 
 if __name__ == "__main__":
     word, *rest = sys.argv[1:] or [""]
-    steps = {"step": step, "list": list_of, "many": many, "inside": inside, "contact": contact, "cut": cut, "beside": beside}
+    steps = {"step": step, "list": list_of, "many": many, "plan": plan_of, "planned": planned, "sex": sex_of, "sexes": sexes, "inside": inside, "contact": contact, "cut": cut, "beside": beside}
     if word not in steps:
         raise SystemExit(__doc__)
     steps[word](*rest)

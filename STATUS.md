@@ -46,6 +46,16 @@
 KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of graphics, `komp_hidden.py` · what seven numbers of the engine do, the game map · his game holds the newest build, rule 47 in HOUSE_RULES_REFERENCE.md · a saved setting without a row dies at the load, the game map and EXP-0840.
 <!-- /main045k -->
 
+<!-- icons047 -->
+## Pictures of clothes, rings and amulets for 0.4.7, seat icons047, session 212e5d56, since 21:53 on 24 December 2026
+
+[The work, its steps and what the files say](researches/oblivion/KOMP_CLOTHES_ICONS.md) · [all 197 pictures](researches/oblivion/KOMP_CLOTHES_ICONS_LIST.md)
+- [x] The list is made by a program out of the files of the game, `testcases/tools/komp_icon_list.py`: 194 old pictures of 197, each with record, model, material and sex. No ready set on Nexus.
+- [ ] 📷 **The trial of thirteen things in the game,** asked of game046l for this night: `komp_icon_shot.py plan <lock> <run> .work/icons047/probe.json`, then `sex <lock> <run>`: does the bag show his picture or hers.
+- [ ] 🖼️ The sheet «old and new» for Nikolai, through `main045k`. After his yes all 196 shots, `.work/icons047/shots.json`, then the step and its test in `feature/clothes-icons`.
+- ❓ For Nikolai, no hurry: 225 rings of 22 models share two pictures, one picture for each kind would need the records changed too.
+<!-- /icons047 -->
+
 <!-- game046l -->
 ## The game of 0.4.6 and the runs of 0.4.7, seat game046l, session 9a96850e, since 24 December 2026 21:53
 
