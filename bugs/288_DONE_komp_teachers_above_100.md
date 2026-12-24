@@ -1,5 +1,7 @@
 # Bug 288 — six masters teach only up to 100 though the pack has lifted the limit
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 the repair stands in `0.4.6` and passes in the game with its control, 24 December 2026 09:19, [report](../testcases/reports/2026-12-24_komp046_teachers.md). DONE comes with the release
 **Severity:** S2: every player of Full whose skill has passed 100, six of 21 skills
 **Version/build:** Full in all four variants, published 0.4.4 and the trial pack of 0.4.6 · **When/context:** 2026-12-24 07:37 +03:00 Minsk, phase 3 of the audit of mods, seat lua046c
@@ -56,7 +58,7 @@ A plugin carries whole records. Traveling NPCs Carry Torches wants a torch for t
 | names of four ruins, FULL | 4 | wanted, the key of the text table is back, so the name is Russian again |
 | the potion against vampirism, SCIT | 1 | harmless, three bytes of filler |
 | filler of two factions, SNAM, and the lowest level of one man, ACBS, 1 in place of 0 | 3 | harmless |
-| threat levels of the squares under the open sky, cell 023777, XXXX and XLRL | 2 | wanted: Little Locations and two guild mods drop the field of the remaster, UORP brings it back, [bug 290](290_komp_threat_level_of_dungeons.md) |
+| threat levels of the squares under the open sky, cell 023777, XXXX and XLRL | 2 | wanted: Little Locations and two guild mods drop the field of the remaster, UORP brings it back, [bug 290](290_DONE_komp_threat_level_of_dungeons.md) |
 | pictures of five robes, ICON | 5 | ✖ **not repaired, on purpose,** 24 December 2026: the picture of 0.4.5 is a robe, the one of the patch a waistcoat, [review](../testcases/reports/2026-12-24_komp046_review.md), finding 2. Before that it was read as lost, small: Robes Unlocker takes the repair of UORP back, so the Robe of Deflection and its four sisters show a shirt in the inventory. The game keeps a picture for each path of this field, `Dynamic_Icons/menus/Icons/Clothes/robelc01/T_robelc01`. Repaired by the row `patch_fields` |
 | script of the dark minion of Vile Lair, SCVR, SCRO | 2 | harmless: No Annoying Messages has the script of the game, UORP has a quest beside its own version, UOMPMinionFix, every 71 s. Both ask one flag, `KillCheck`, and the first takes it down, so a deed counts once. The quest reaches the variables of the script by number, the numbers are the same in both versions |
 | spells of two Argonian tribesmen of Veyond and of both forms of Atrabhi, SPLO | 4 | **lost,** small: All Original Voices takes the lists of spells back, and the Bashed Patch has not merged them. Repaired by `patch_fields` |
@@ -71,3 +73,10 @@ The repair stands in the Bashed Patch and not in the plugin of the torches: the 
 ## Links
 
 [Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3 · [epic 176](../../OblivionRemastered/plans/176_EPIC_skills_without_end.md), skills without an end · [bug 273](273_DONE_komp_ru_alt_voice.md)
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: Six masters teach beyond 100 again, seven fields of the unofficial patch are back.
+- Where: pack 0.4.6.
+- How verified: One of the six masters with its control, [report](../testcases/reports/2026-12-24_komp046_teachers.md), the other five and the seven fields by the records of the composed pack.
+- Not covered: the seven fields of the patch have not been seen in the game.

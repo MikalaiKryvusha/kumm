@@ -1,5 +1,7 @@
 # Bug 291 — five mods of Full stand in no list, their authors are not named
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 the rows and the guard are written in `0.4.6` and `feature/lua-one-thread`, the public README of 0.4.5 has them since 24 December 10:23
 **Severity:** S2: the README says «Все моды и их авторы перечислены в составе сборки», for four authors this was not true
 **Version/build:** Full in all variants, seen in 0.4.1 by the bugs 251 and 254 and in 0.4.4, 0.4.5 and the trial pack of 0.4.6 by their catalogues, older packs were not asked · **When/context:** 2026-12-24 08:47 +03:00 Minsk, phase 1 of the audit of mods, the table of files and rows, seat lua046e
@@ -45,3 +47,10 @@ The five rows say what the mods do, whether a mod stays in the pack is Nikolai's
 ## Links
 
 [Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · [bug 251](251_komp_delete_spells_ru.md) · [bug 254](254_komp_skill_descriptions.md)
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: Five mods and their authors stand in the README, the guide and the notes, the composer refuses a file without a row.
+- Where: pack 0.4.6.
+- How verified: `test_build.py` of the candidate, 30 of 30, red on the list of 0.4.5.
+- Not covered: the time of the world while the shortcut wheel is open, it goes on in testcases/TC_komp_wheel_slow.md.

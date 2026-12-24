@@ -1,7 +1,7 @@
 # New pictures of clothes, rings and amulets, pack 0.4.7
 
 > **Created:** 2026-12-24 22:12 +03:00 Minsk · seat icons047, session 212e5d56
-> **Parent:** [plan 182](../../../OblivionRemastered/plans/182_komp047.md), row «Icons of clothes, rings and amulets» · the armour before it: [bug 293](../../bugs/293_komp_oblivionui_armour_icons.md)
+> **Parent:** [plan 182](../../../OblivionRemastered/plans/182_komp047.md), row «Icons of clothes, rings and amulets» · the armour before it: [bug 293](../../bugs/293_DONE_komp_oblivionui_armour_icons.md)
 > **Status:** 🔧 the list, the tools and the step of the build are made, the shooting waits for its first game. Nothing is shown to Nikolai yet. Seat icons047b goes on, commands in `.work/team045c/helper_icons047.txt`
 > **Outbound:** [the whole list](KOMP_CLOTHES_ICONS_LIST.md), written by `testcases/tools/komp_icon_list.py` · shooting `testcases/tools/komp_icon_shot.py` · the step of the build `tools/pack050/oblivion_ui.py`, branch `feature/clothes-icons`
 

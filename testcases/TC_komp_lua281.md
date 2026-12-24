@@ -1,7 +1,7 @@
 # TC · The manager and the character saver without a second thread
 
 > **Created:** 2026-12-24 03:42 +03:00 Minsk · seat lua046
-> **Parent:** [bug 281](../bugs/281_komp_lua_second_thread.md) · queue 2 of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · pack 0.4.6
+> **Parent:** [bug 281](../bugs/281_DONE_komp_lua_second_thread.md) · queue 2 of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · pack 0.4.6
 > **Status:** M1 to M5, S1, S2 and S4 to S7 have passed on 24 December 2026, [report](reports/2026-12-24_komp046_lua281.md), S3, S5 while the library writes, S8 and S9 at 09:07 with the repaired module
 > **Outbound:** runner `testcases/tools/komp_lua281.py`, the report goes to `testcases/reports/`
 

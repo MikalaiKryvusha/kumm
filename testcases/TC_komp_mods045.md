@@ -1,7 +1,7 @@
 # TC · The small mods and the map of pack 0.4.5
 
 > **Created:** 2026-12-23 23:42 +03:00 Minsk · seat mods045, session 48192f64
-> **Parent:** [plan 178](../../OblivionRemastered/plans/178_komp045.md) · cards `ideas/oblivion/nexus-<number>.md` · [bug 281](../bugs/281_komp_lua_second_thread.md)
+> **Parent:** [plan 178](../../OblivionRemastered/plans/178_komp045.md) · cards `ideas/oblivion/nexus-<number>.md` · [bug 281](../bugs/281_DONE_komp_lua_second_thread.md)
 > **Status:** r1 on c3, [report](reports/2026-12-24_komp045_r1.md), r2 and r3 on c4, [report](reports/2026-12-24_komp045_r2_r3.md), c5 and c6 with all four editions, [report](reports/2026-12-24_komp045_c5_c6.md). A status below names its build when it is not of r1
 > **Outbound:** runner `testcases/tools/komp-mods045/run.py`, the report goes to `testcases/reports/`
 

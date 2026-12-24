@@ -1,5 +1,7 @@
 # Bug 286 — Resource HUD works for some players, then two clocks stand above the compass
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 the repair passes in the game, 24 December 2026 09:12, [report](../testcases/reports/2026-12-24_komp046_clock.md), it stands in `0.4.6` and is closed with its release
 **Severity:** S2: seen by every player it touches, and the README and the guide say the panel never appears
 **Version/build:** Full 0.4.5 in both languages, public since 24 December 2026 03:50. Resource HUD MSPR 1.0.1, [Nexus 5804](https://www.nexusmods.com/oblivionremastered/mods/5804), stands in Full since the first releases, our clock came with 0.4.5 · **When/context:** 2026-12-24 04:03 +03:00 Minsk, the audit of mods, seat lua046
@@ -58,3 +60,10 @@ None yet, way 3 waits for the stills.
 ## Links
 
 [Our clock, bug 181](181_komp_clock_widget.md) · [card 5804](../ideas/oblivion/nexus-5804.md) · [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md)
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: The clock of Resource HUD is off by default, the choice of the player stays.
+- Where: pack 0.4.6.
+- How verified: [Report](../testcases/reports/2026-12-24_komp046_clock.md).
+- Not covered: numbers of health, magicka and fatigue that do not depend on the version of the game, plans 84 and 85, are a wish and no part of this bug.

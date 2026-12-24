@@ -31,7 +31,7 @@
 Version 1.1.4, sha256 82bc353fbde7, read without a source by `komp_dll_read.py`, seat lua046b.
 
 - **In every frame,** before the interface is drawn, 123D0: it asks the loader for the fighters near the hero and moves the bars, 16 of them made once. 47 us a frame in our game, 68 in a fight.
-- 🔴 **Once a second it walks through every object of the game,** 15950, 7 to 13 ms at a stroke. It looks for creatures with `IsSummon`, they get a green bar. The first version of this verdict said that it searches nothing, the measurement showed the opposite. [Bug 287](../../bugs/287_komp_mspr_walks.md).
+- 🔴 **Once a second it walks through every object of the game,** 15950, 7 to 13 ms at a stroke. It looks for creatures with `IsSummon`, they get a green bar. The first version of this verdict said that it searches nothing, the measurement showed the opposite. [Bug 287](../../bugs/287_DONE_komp_mspr_walks.md).
 - An ally of the hero has his bar only while somebody fights the hero himself: the library asks the loader for `hostiles`, the set `HostileAIs` of the player's controller. An enemy that goes for the summoned creature alone brings no bar, seen on 24 December 2026, [report](../../testcases/reports/2026-12-24_komp046_walks.md).
 - **11 times a second** the numbers and labels, 16AB0, 0.17 ms each. **Once in two seconds** it looks whether its classes are still there, 11420.
 - **On the thread of the old core, in every tick, several hundred a second,** 241C0: the values of each fighter on its list. The author gives about 3 us for one fighter, and this part is NOT in its own clock.

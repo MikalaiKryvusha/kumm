@@ -1,7 +1,7 @@
 # Run report · the golden Russian map in the game
 
 > **Created:** 2026-12-24 08:05 +03:00 Minsk · seat lua046d read it, seat game045c held the game
-> **Parent:** [cases](../TC_komp_gold_map285.md) · [bug 285](../../bugs/285_komp_ru_gold_map.md) · [the half without the game](2026-12-24_komp046_gold_map.md)
+> **Parent:** [cases](../TC_komp_gold_map285.md) · [bug 285](../../bugs/285_DONE_komp_ru_gold_map.md) · [the half without the game](2026-12-24_komp046_gold_map.md)
 > **Status:** all cases have passed, the Shivering Isles in a second start
 
 ## Work

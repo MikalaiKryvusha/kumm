@@ -23,7 +23,7 @@ Read ten SyncMap inputs on the Full RU stand. Recheck plugin IDs whenever the or
 | Price | about 45 ms with the check, 30 of them while the loader starts | 67 to 171 ms on the second thread, 1 243 to 1 279 lines in UE4SS.log, for each line a job of its own that opens, writes and closes `TesSyncMapInjector Log.txt` |
 
 - **What the player loses without it:** nothing that these logs show. The pairs of our staves and of all quest mods come from MSPR.
-- **What he gains:** one writer less on a second thread at the start, [bug 281](../../bugs/281_komp_lua_second_thread.md), and a log one can read.
+- **What he gains:** one writer less on a second thread at the start, [bug 281](../../bugs/281_DONE_komp_lua_second_thread.md), and a log one can read.
 - **Not worth a repair:** moved to the game thread it would still write what stands there already.
 - **When he says yes:** a row in the composer that removes the folder and its line in `mods.txt`, then one start: MSPR.log says «read back 585, failed 0», a staff of ours in the hand, a creature of Arena Infinitum and a person of Little Locations are seen. [NOT-TESTED]
 - **Beside the matter:** MSPR warns that form 000EDA of ThievesGuildInfinitum has the model of the Varla stone, so the inventory may show that thing with the text and the button of the stone. Not looked at.

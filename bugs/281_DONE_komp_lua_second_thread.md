@@ -1,5 +1,7 @@
 # Bug 281 — our own Lua runs on a second thread and can crash the game inside UE4SS
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 the counter is out since 0.4.5, the manager and the character saver pass in the game, [report](../testcases/reports/2026-12-24_komp046_lua281.md), closed with the release of 0.4.6
 **Severity:** S1, a crash to the desktop, the code is in every Full from 0.4.1 to 0.4.4
 **Version/build:** UE4SS 4.0.0 30afe5ff, KrinikOblivionTweaks builds 1 to 10 · **When/context:** 23 December 2026 23:13 +03:00, the control run m1 of [the amulet](../testcases/TC_komp_amulet.md)
@@ -47,4 +49,14 @@ We had paid for it in Conan: EXP-0062, [bug 85](85_DONE_conan_crash_keybind_lua_
 
 ## Links
 
-[the amulet](../ideas/oblivion/nexus-5865.md) · [plan 178](../../OblivionRemastered/plans/178_komp045.md) · [bug 171](171_komp_manager_worker.md), an earlier crash of the manager on a worker
+[the amulet](../ideas/oblivion/nexus-5865.md) · [plan 178](../../OblivionRemastered/plans/178_komp045.md) · [bug 171](171_DONE_komp_manager_worker.md), an earlier crash of the manager on a worker
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: The manager and the character saver work in the game thread alone, the counter had left with 0.4.5.
+- Where: pack 0.4.6.
+- How verified: Cases M1 to M5 and S1 to S9 in the game, [report](../testcases/reports/2026-12-24_komp046_lua281.md).

@@ -69,4 +69,4 @@ That is the first row of the table above, hypothesis 1. The old trial pressed at
 
 ## Links
 
-[Card 1228](../ideas/oblivion/nexus-1228.md) · [verdicts, row 1228](../ideas/oblivion/VERDICTS.md) · [cases T19 and T20](../testcases/TC_komp_trials180.md) · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
+[Card 1228](../ideas/oblivion/nexus-1228.md) · [verdicts, row 1228](../ideas/oblivion/VERDICTS.md) · [cases T19 and T20](../testcases/TC_komp_trials180.md) · [plan 181](../../OblivionRemastered/plans/181_DONE_komp046.md)

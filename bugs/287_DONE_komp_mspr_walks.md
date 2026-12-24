@@ -1,5 +1,7 @@
 # Bug 287 — two modules of the loader MSPR stop the game for 2 to 13 ms, three times a second
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 both repairs pass in the game with all neighbours, they stand in `0.4.6` since 24 December 2026 08:04, closed with its release
 **Severity:** S2: every player of Full, from the first release with these modules on, all the time he plays
 **Version/build:** Full 0.4.5, MSPRModMenu 1.1.2 of Mainspring Loader 0.6.0, [Nexus 5799](https://www.nexusmods.com/oblivionremastered/mods/5799), and MSPREnemyThreat 1.1.4, [Nexus 5805](https://www.nexusmods.com/oblivionremastered/mods/5805) · **When/context:** 2026-12-24 04:42 +03:00 Minsk, queue 3 of the audit of mods, seat lua046b
@@ -52,4 +54,11 @@ The repair of Enemy Threat sits in KrinikOblivionHUD and not in a module of its 
 
 ## Links
 
-[Card 5799](../ideas/oblivion/nexus-5799.md) · [card 5805](../ideas/oblivion/nexus-5805.md) · [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
+[Card 5799](../ideas/oblivion/nexus-5799.md) · [card 5805](../ideas/oblivion/nexus-5805.md) · [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · [plan 181](../../OblivionRemastered/plans/181_DONE_komp046.md)
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: The closed Mods page and the lists of actors no longer walk through every object of the game.
+- Where: pack 0.4.6.
+- How verified: [Report](../testcases/reports/2026-12-24_komp046_walks.md), before and after on one stand.
+- Not covered: a word to the author on the page of the mod is Nikolai's to give.

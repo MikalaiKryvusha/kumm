@@ -1,8 +1,10 @@
 # Bug 294 — The new eyes of H.U.E. never reach orcs and daedroth
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 seen in the game for both orcs and the daedroth, before and after, 24 December 2026, [report](../testcases/reports/2026-12-24_komp046_trials.md), [the daedroth](../testcases/reports/2026-12-24_komp294_daedroth.webp). Closed with the release of 0.4.6. Step `orc_eyes.py`, `feature/lua-one-thread`
 **Severity:** S3 for the player, a promise of the guide is not kept: «У всех рас новые текстуры глаз», orcs have the old ones
-**Version/build:** HUE-Vanilla_Replacer-Windows_P, [Nexus 108](https://www.nexusmods.com/oblivionremastered/mods/108), Bright - Whiter Sclera 1.0.4, file 15265, Full of both languages · **When/context:** 2026-12-24 13:02 +03:00 Minsk, the twins of [bug 293](293_komp_oblivionui_armour_icons.md), seat lua046h
+**Version/build:** HUE-Vanilla_Replacer-Windows_P, [Nexus 108](https://www.nexusmods.com/oblivionremastered/mods/108), Bright - Whiter Sclera 1.0.4, file 15265, Full of both languages · **When/context:** 2026-12-24 13:02 +03:00 Minsk, the twins of [bug 293](293_DONE_komp_oblivionui_armour_icons.md), seat lua046h
 **Goal:** Achieve. An orc and a daedroth look out of the eyes the author has drawn for them.
 **Fixing:** this session. `main045g` decides whether it goes into 0.4.6.
 
@@ -39,3 +41,9 @@ The repair itself, by his standing rule that faults of an author are repaired in
 ## Links
 
 [Card 108](../ideas/oblivion/nexus-108.md) · [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md)
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: The eyes of H.U.E. reach the orcs and the daedroth.
+- Where: pack 0.4.6.
+- How verified: Both orcs and the daedroth, before and after, [report](../testcases/reports/2026-12-24_komp046_trials.md).

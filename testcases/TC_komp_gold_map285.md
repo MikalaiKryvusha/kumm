@@ -1,7 +1,7 @@
 # TC · The golden Russian map opens in Full
 
 > **Created:** 2026-12-24 07:01 +03:00 Minsk · seat lua046c
-> **Parent:** [bug 285](../bugs/285_komp_ru_gold_map.md) · pack 0.4.6
+> **Parent:** [bug 285](../bugs/285_DONE_komp_ru_gold_map.md) · pack 0.4.6
 > **Status:** all cases have passed on 24 December 2026, [report](reports/2026-12-24_komp046_gold_map_game.md)
 > **Outbound:** composer step `tools/pack050/gold_map.py`, guard `tools/archive_order.py`, runner `testcases/tools/komp_gold_map.py`, the report goes to `testcases/reports/`
 

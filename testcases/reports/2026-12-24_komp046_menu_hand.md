@@ -55,7 +55,7 @@ Functional run: below, on the installed game, read as numbers of the widgets, th
 ## 5. Found
 
 - **R left 0.20.** Not the rows of earlier visits, as the first report guessed. The game empties the record of the row and hands on 0.20, 0.20, 0.80 through the door the hand uses, and the module kept the last number back. Repaired at `RevertSettingToDefault`.
-- **[Bug 295](../../bugs/295_komp_typed_fraction.md):** a typed number with a fraction changed nothing, on the page too, since 0.4.2.
+- **[Bug 295](../../bugs/295_DONE_komp_typed_fraction.md):** a typed number with a fraction changed nothing, on the page too, since 0.4.2.
 - **A held T** would have reset settings the menu does not show, the resolution among them. The menu takes the key out.
 - **The page stayed locked** when the button was pressed within three frames after the return, found by the model, never seen in the game.
 - **Two crashes of the stand,** 12:51:10 and 13:07:57: `RestartMod` leaves the hooks on blueprints behind, EXP-0829. No file of the pack is concerned, every case since then runs in a game whose scripts were there at the start.

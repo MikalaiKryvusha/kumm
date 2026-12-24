@@ -1,7 +1,7 @@
 # Run report · a master teaches above 100, before and after the repair
 
 > **Created:** 2026-12-24 08:36 +03:00 +03:00 Minsk · seat lua046e read it, seat game045c held the game
-> **Parent:** [bug 288](../../bugs/288_komp_teachers_above_100.md) · pack 0.4.6
+> **Parent:** [bug 288](../../bugs/288_DONE_komp_teachers_above_100.md) · pack 0.4.6
 > **Status:** passes, 24 December 2026 09:18: without the repair the lesson at 110 is refused, with it she teaches, below 100 both starts are the same
 
 ## Work

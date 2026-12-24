@@ -1,5 +1,7 @@
 # Bug 295 — A number typed into the field of our sliders stands in the row and changes nothing
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 repaired in `feature/transparent-settings`, KrinikOblivionGraphics build 25, seen in the game with a real keyboard, waits for the release of 0.4.6
 **Severity:** S2, the row shows one number and the world has another
 **Version/build:** every pack with the numeric sliders, 0.4.2 to 0.4.5, both languages · **When/context:** 24 December 2026 12:47 +03:00 Minsk, seat main045g, run g1, the hand test of the menu «Графика», case M18
@@ -34,3 +36,9 @@ The game fell at the first typed number of an earlier try, 12:51:10. That was th
 ## Decisions made without the owner
 
 The repair goes into the page as well, not only into the menu: it is the same row. Nothing changes in its look.
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: A number typed with a fraction reaches the world as it was typed.
+- Where: pack 0.4.6.
+- How verified: A real keyboard in the game, [report](../testcases/reports/2026-12-24_komp046_menu_hand.md).

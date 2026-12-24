@@ -20,6 +20,6 @@ Version 1.0.1, sha256 9f6fb85ff38b, read without a source by `komp_dll_read.py`,
 
 - **In a frame** a few comparisons, FC70. The row itself is gone through when the wheel or the HUD asks for it, and besides **once in 150 ms, changed or not,** 11EF0. Once in two seconds it looks for its classes, EA30.
 - **On the thread of the old core** it adds up the time and reads the eight keys once in 150 ms, their full names once a second, 2CC0.
-- By the author one pass takes 130 to 250 us, the worst 1.94 ms right after a load. That is one frame in ten at 60 frames a second, not every frame. **Ours,** run r8a of 24 December, 40 s calm and 40 s of a fight: 25 us a frame on average, one pass 190 us, the worst 1.1 ms, [bug 287](../../bugs/287_komp_mspr_walks.md).
+- By the author one pass takes 130 to 250 us, the worst 1.94 ms right after a load. That is one frame in ten at 60 frames a second, not every frame. **Ours,** run r8a of 24 December, 40 s calm and 40 s of a fight: 25 us a frame on average, one pass 190 us, the worst 1.1 ms, [bug 287](../../bugs/287_DONE_komp_mspr_walks.md).
 - If the price is seen in the worst frame, the way to repair it is the interval: the row may wait for a change, the events are there already.
 - It changes no code of the game, only calls of the HUD and of the wheel through the loader.

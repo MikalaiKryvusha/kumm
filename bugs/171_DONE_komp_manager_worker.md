@@ -1,5 +1,7 @@
 # Abort on the Lua worker during gameplay after a successful return
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 ## 22:39 Minsk. Regression check with the updated manager
 
 The [new run](../testcases/reports/2026-12-14_komp040_remote124.md) used the same benchmark UE4SS 30afe5ff and the manager from 3b1cd421. The storm fully faded. The game answered all 151 samples over 255.5 seconds and stayed in Tamriel beyond the previous abort time. No gameplay failure observed. The site and destination differed. There is still no direct evidence tying the original worker abort to a specific callback. The separate shutdown timeout is recorded in the report.
@@ -27,3 +29,14 @@ The first lifetime correction is in private catalogue 57226d78. At 20:39 it show
 ## 14 December at 21:09 Minsk
 
 The Full-only manager in commit 6e651af uses the menu Tick and fresh widget lookups. The [capture comparison](../testcases/reports/2026-12-14_komp040_fades122.md) verifies matching title and row fades. Three asynchronous polling loops are gone. The adjacent thread creation intervals of both neighboring mods matched on two later launches. The matching stack pattern excludes the extra shared worker. Independent review agreed that the manager is the probable worker owner, not a proven callback-level diagnosis. The modified build completed short launch, main menu and world checks. The gate transition and the subsequent weather sequence were not re-tested with that new menu build. Long-session stability remains open.
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: The manager keeps the pipe of the button «Отзыв» for the session and asks nothing on a second thread of Lua, together with bug 281.
+- Where: pack 0.4.6.
+- How verified: Runs ru_0835 and en_0835, [report](../testcases/reports/2026-12-24_komp046_lua281.md).
+- Not covered: the abort of 14 December itself was never made to happen again, its cause is inferred from the stacks.

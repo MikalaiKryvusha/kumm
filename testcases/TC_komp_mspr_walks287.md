@@ -1,7 +1,7 @@
 # TC · The walks of the loader MSPR, before and after
 
 > **Created:** 2026-12-24 04:43 +03:00 Minsk · seat lua046b
-> **Parent:** [bug 287](../bugs/287_komp_mspr_walks.md) · queue 3 of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · pack 0.4.6
+> **Parent:** [bug 287](../bugs/287_DONE_komp_mspr_walks.md) · queue 3 of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · pack 0.4.6
 > **Status:** W1 to W9 have passed on 24 December 2026, [report](reports/2026-12-24_komp046_walks.md)
 > **Outbound:** runner `testcases/tools/komp_mspr_walks.py`, reader `testcases/tools/komp_mspr_cost.py`, the report goes to `testcases/reports/`
 

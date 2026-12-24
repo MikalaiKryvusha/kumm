@@ -1,7 +1,7 @@
 # Cases · the separate transparent menu «Графика», pack 0.4.6
 
 > **Created:** 2026-12-24 10:20 +03:00 Minsk · by the coordinator, seat main045f
-> **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
+> **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · [plan 181](../../OblivionRemastered/plans/181_DONE_komp046.md)
 > **Basis:** his order of 21 December 19:43 to 19:47, 22 December 17:42, 24 December 09:54 to 09:59, 10:05 and 10:11, all verbatim in plan 166 · the mockup he has chosen from, `tools/pack050/design/menu.html`
 > **Status:** every case is seen in the game on 24 December 2026, [first start](reports/2026-12-24_komp046_menu.md), [the hand and the rest](reports/2026-12-24_komp046_menu_hand.md), build 27. Open: his own eye. The [cases of the withdrawn page](TC_komp_transparent166.md) keep what is known about the world behind the menu
 > **Outbound:** `testcases/tools/komp_menu166.py`, the reports of the runs

@@ -5,7 +5,7 @@
 
 ## 1. Work
 
-The first candidate of 0.4.6 in its four editions, [plan 181](../../../OblivionRemastered/plans/181_komp046.md), and case L1 of [bug 301](../../bugs/301_komp_reset_slider_forgets.md). Broken off at 20:37: Nikolai told this seat to close. Only Full EN was installed. c2, b4863e85d8e1, had followed by then.
+The first candidate of 0.4.6 in its four editions, [plan 181](../../../OblivionRemastered/plans/181_DONE_komp046.md), and case L1 of [bug 301](../../bugs/301_DONE_komp_reset_slider_forgets.md). Broken off at 20:37: Nikolai told this seat to close. Only Full EN was installed. c2, b4863e85d8e1, had followed by then.
 
 ## 2. Contour
 
@@ -44,7 +44,7 @@ Functional run: the main menu, the button Feedback, the page of graphics over tw
 
 ## 5. Found
 
-- [bugs/301](../../bugs/301_komp_reset_slider_forgets.md), L1 confirmed, its cause was read rightly.
+- [bugs/301](../../bugs/301_DONE_komp_reset_slider_forgets.md), L1 confirmed, its cause was read rightly.
 - Faults of the stands, repaired: the English main menu says «Options», [the page of the remote](../tools/komp-scene/REMOTE.md) · `komp_teacher.py` left the hero mortal, the repair has not run yet · `komp_resource_hud.py` refused a pack with the repaired library, it takes the kept one now, only its step `make` has run since.
 
 ## 6. Traces

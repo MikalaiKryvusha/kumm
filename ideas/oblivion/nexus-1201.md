@@ -21,5 +21,5 @@ Read in both sources on 24 December 2026, 22:30 Minsk, not seen in the game:
 
 - KrinikOblivionSlowMotion slows at a kill and a knockout for 0.7 s, with any weapon. There is no slowing for a drawn bow in the pack.
 - **They undo each other.** Both write 0.1. Ours gives the speed back when it still reads 0.1 after 0.7 s, so a wheel opened in that time runs at full speed. A wheel that is let go ends the slowing of a kill.
-- The wheel also writes six numbers of regeneration into the default object of a class, [bug 296](../../bugs/296_komp_wheel_keeps_a_tenth.md).
+- The wheel also writes six numbers of regeneration into the default object of a class, [bug 296](../../bugs/296_DONE_komp_wheel_keeps_a_tenth.md).
 - One owner of the speed with two causes, kill and wheel, ends all three. To be read before code: how the regeneration follows the time of the world, and whether Mainspring hears `QuickMenuInput_Pressed` and `QuickMenuInput_Released`.

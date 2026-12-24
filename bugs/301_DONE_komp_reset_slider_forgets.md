@@ -1,5 +1,7 @@
 # Bug 301 — A slider put back to its default takes another number at the next start of the game
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 repaired in `0.4.6`, KrinikOblivionGraphics build 31, green in the model. The run in the game is open, seat game046k
 **Severity:** S2: every player of Full since 0.4.2 on Ultra, Low or Medium who presses R or sets that number himself
 **Version/build:** public 0.4.2 to 0.4.5, candidate c1 of 0.4.6 · **When/context:** found by the independent reader of 0.4.6, 24 December 2026, [finding 1](../testcases/reports/2026-12-24_komp046_review.md), checked by main045j at 20:23
@@ -60,3 +62,10 @@ Building the page of graphics the game applies the saved settings once more, the
 Case L5 waits for 0.4.7, main045k, 24 December 2026 20:49.
 
 The place of the mark, a file beside the script in place of the settings of the game.
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: The mark of the first start lies in a file beside the script, and an opened page gives the engine the numbers of its rows, builds 31 and 32.
+- Where: pack 0.4.6.
+- How verified: Fifteen sliders over three starts, 88 of 88, [report](../testcases/reports/2026-12-24_komp046_c3_game.md).
+- Not covered: case L5 went into [bug 303](303_komp_first_start_mark_before_numbers.md), the states Medium with own numbers and Low by R of case L6 have not been run.

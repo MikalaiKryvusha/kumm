@@ -1,7 +1,7 @@
 # Cases · the transparent settings of graphics, pack 0.4.6
 
 > **Created:** 2026-12-24 04:13 +03:00 Minsk · by the coordinator, seat main045d
-> **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), the four sentences of acceptance · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
+> **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), the four sentences of acceptance · [plan 181](../../OblivionRemastered/plans/181_DONE_komp046.md)
 > **Basis:** his words of 22 December 17:42 and 24 December 02:29, verbatim in plan 166 · the live mockup `tools/pack050/design/live.html`
 > **Status:** written before the code. The answers of the probe P1 to P6 decide the shape of the code
 

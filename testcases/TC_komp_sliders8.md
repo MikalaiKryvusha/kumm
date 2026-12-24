@@ -1,7 +1,7 @@
 # Cases · eight further sliders of graphics, pack 0.4.6
 
 > **Created:** 2026-12-24 17:15 +03:00 Minsk · by the seat game046i
-> **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), last chapter · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
+> **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), last chapter · [plan 181](../../OblivionRemastered/plans/181_DONE_komp046.md)
 > **Basis:** [OWNER] 24 December 2026 13:30 Minsk · «все 8 добавляем», verbatim in plan 166 · his words of 21 December 20:37 about heavy sliders, there too
 > **Status:** 🔧 step 2 has run on 24 December 2026, [report](reports/2026-12-24_komp_sliders8.md), four of eight work. The page with their rows has not been in the game
 > **Outbound:** `testcases/tools/komp_sliders8.py` (step 2), `komp_menu166.py` (step 5), `komp_first272.lua`, `komp_level257.lua`, `komp_numeric258.lua`, `tools/pack050/test_fog_distance.py` of the pack

@@ -4,7 +4,7 @@
 
 ## Work
 
-Step 2 of the eight sliders: does the running game take the number, does one see it. Beside it the question of Nikolai of 17:09, whether missing icons can be taken with the engine of the game, [bug 293](../../bugs/293_komp_oblivionui_armour_icons.md), and [bug 300](../../bugs/300_DONE_komp_attack_cancelling.md).
+Step 2 of the eight sliders: does the running game take the number, does one see it. Beside it the question of Nikolai of 17:09, whether missing icons can be taken with the engine of the game, [bug 293](../../bugs/293_DONE_komp_oblivionui_armour_icons.md), and [bug 300](../../bugs/300_DONE_komp_attack_cancelling.md).
 
 ## Contour
 

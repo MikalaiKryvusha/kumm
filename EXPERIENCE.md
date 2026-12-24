@@ -17,7 +17,7 @@ class: seen-on-the-way-out-never-on-the-way-back
 mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a row at each start, the released script is red in it
 **A mark that was seen in the file was gone at every next start, for three releases.** Bug 272 checked that `KrinikOblivionGraphics.Levels` reaches `Save_Settings.sav`. The game writes it and throws it away at the load, a name without a row of its own. Nobody asked the running game whether the mark was there again, and the model kept the maps from one start to the next by itself, so it was green over the fault. The line «GAP: that the game keeps the mark is proven in the game only» stood in its header all the time.
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
-**Repro:** [bug 301](bugs/301_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
+**Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
 ### EXP-0816 · 2026-12-24 · ❌→✅ · #git #merge #release #oblivion #plan
 class: verified-on-the-easy-case
@@ -329,7 +329,7 @@ the tool by name with its reason, so the next red line is a find.   → link: bu
 **An archive that installs, mounts and wins can still be asked by nobody.** OblivionUI had been in Full since 0.1.0, every check of files was green, and 273 of its 452 pictures lay
 one folder beside the one the game reads. The plan of 11 December had said that nobody had seen them in the inventory, and that line was never closed.
 **Lesson:** compare the numbers of the assets with those of the game, `testcases/tools/komp_never_asked.py`, nine seconds for a whole pack. And a line «nobody has seen it»
-in an old plan is an open case, not a remark.   → link: bugs/293_komp_oblivionui_armour_icons.md
+in an old plan is an open case, not a remark.   → link: bugs/293_DONE_komp_oblivionui_armour_icons.md
 
 ### EXP-0829 · 2026-12-24 · ❌→✅ · #oblivion #performance #lua #instrument
 **A clock that ticks once in a millisecond finds «heavy» calls that are none.** The stopwatch of the scripts counted 185 calls of a millisecond and more for a script of 0.1 ms: each
@@ -475,7 +475,7 @@ mechanized: `testcases/tools/komp_resource_hud.py` opens the check of the librar
 **Context:** Resource HUD had switched itself off at every start since the first release. Card, README and guide said «the panel stays off with this version of the game», and our own clock was put into the place of its clock.
 **Tried / did:** the check was read by disassembly for the audit. It compares three numbers of the game file, two are equal on our stand.
 **Result:** ❌ The sentence was true for our stand alone. Where the third number fits, the mod works and two clocks stand above the compass. ✅ A test copy without this comparison shows it here.
-**Lesson:** «it stays off» in a log is a fact about this machine. Before it becomes a sentence for players, ask what the mod compares and for whom the answer is another one. A neighbour that sleeps on the stand still counts as a neighbour.   → link: bugs/286_komp_two_clocks_resource_hud.md
+**Lesson:** «it stays off» in a log is a fact about this machine. Before it becomes a sentence for players, ask what the mod compares and for whom the answer is another one. A neighbour that sleeps on the stand still counts as a neighbour.   → link: bugs/286_DONE_komp_two_clocks_resource_hud.md
 **Repro:** `python -B -X utf8 testcases/tools/komp_dll_read.py <dll> refs "stays off"`, then the listing of the function in front of the message.
 **Trigger:** a mod that says it is off, a new part of ours at a place where a foreign mod draws, a sentence «does not work in this version».
 **Not for:** a mod that is switched off by a setting of the pack, that is the same for everybody.
@@ -575,7 +575,7 @@ class: lesson-of-one-game-not-carried-to-the-next
 mechanized: `test_no_lua_of_ours_loops_on_a_second_thread` in `tools/pack050/test_build.py` of OblivionRemastered, branch `0.4.5`
 **Context:** the control run of the amulet fell inside UE4SS half a second after a travel, no module of ours on the stack.
 **Tried / did:** the stack, then the list of everything that calls Lua outside the game thread, then EXP-0062 and bug 85 of Conan.
-**Result:** ✅ Our FPS counter had used `LoopAsync` since 0.4.1, AutoLocalMap polled the game five times a second from the same foreign thread, MToCloseMap closed a menu from the thread of the keys. All three belong to a class we had paid for in Conan and guarded there only. [Bug 281](bugs/281_komp_lua_second_thread.md).
+**Result:** ✅ Our FPS counter had used `LoopAsync` since 0.4.1, AutoLocalMap polled the game five times a second from the same foreign thread, MToCloseMap closed a menu from the thread of the keys. All three belong to a class we had paid for in Conan and guarded there only. [Bug 281](bugs/281_DONE_komp_lua_second_thread.md).
 **Lesson:** a guard born in one game goes to every other pack on the same loader in the same week. When a crash has only the loader on its stack, search the lessons of the other games first.
 **Trigger:** a crash with frames of UE4SS alone, a new pack on UE4SS, `LoopAsync`, `ExecuteAsync`, `ExecuteWithDelay` or `RegisterKeyBind` in any Lua of a pack.
 

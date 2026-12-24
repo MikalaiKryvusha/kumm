@@ -1,5 +1,7 @@
 # Bug 293 — The armour icons of OblivionUI lie in the wrong folder, the game never shows them
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 the pictures are seen in the game, 24 December 2026 16:49, [report](../testcases/reports/2026-12-24_komp046_trials.md): iron helmet, iron shield and all of leather have changed. The iron cuirass and the iron gauntlets had not, the cause is found and repaired on 24 December 2026 17:13, ece21cf, the new archive waits for its look in the game. Nikolai has taken the icons, 17:08. The step `oblivion_ui.py` is connected
 **Severity:** S2: 273 of the 452 pictures Nikolai gave on 11 December have never been seen by a player, in every Full since 0.1.0
 **Version/build:** OblivionUI_P, our own build of 11 December 2026 17:01, `OblivionRemastered/_unpacked/OblivionUI`, in Full of both languages up to 0.4.5 · **When/context:** 2026-12-24 12:42 +03:00 Minsk, the row `oblivion-ui` of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), seat lua046c
@@ -24,7 +26,7 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 - The plan of 0.1.0 had asked for the look: «Значки OblivionUI в открытом инвентаре игры никто не видел», `plans/78_DONE_EPIC_komp_010_recovery.md`, and it stayed open.
 - Four single ones besides: `champion/T_shield` of the armour, `T_dsanguinesrose`, `T_elvenquiver` and one more of the weapons have no asset in the game under any folder. Harmless.
 
-**TWINS:** `komp_never_asked.py` over all 81 archives of the installed 0.4.5 — one twin, the eyes of orcs and daedroth in HUE-Vanilla_Replacer, [bug 294](294_komp_orc_and_daedroth_eyes.md). The first question of the sweep was too narrow and has been widened, the other archives were read again: new things of their mods, and one copy in VanillaGauntletSleeveFix its own archive asks for.
+**TWINS:** `komp_never_asked.py` over all 81 archives of the installed 0.4.5 — one twin, the eyes of orcs and daedroth in HUE-Vanilla_Replacer, [bug 294](294_DONE_komp_orc_and_daedroth_eyes.md). The first question of the sweep was too narrow and has been widened, the other archives were read again: new things of their mods, and one copy in VanillaGauntletSleeveFix its own archive asks for.
 
 ## Why the iron cuirass and the iron gauntlets stayed old, found on 2026-12-24 17:08 +03:00
 
@@ -60,7 +62,7 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 1. [x] A step of the composer, `tools/pack050/oblivion_ui.py` in `feature/lua-one-thread`, Full in every variant. In: the three released files and the archives of the game. `retoc-5.8 to-legacy` for both, the released one needs `global.utoc` and `global.ucas` beside it, `--no-shaders --no-script-objects --no-parallel`.
 2. [x] For each of the 272: the shell is the asset of the game at `menus/Icons/armor`, all are DXT5. Size and number of mips stand before and behind the text `PF_DXT5` in the `.uexp`, `build.py` shows how they are walked: number, pixels, width, height, depth. The first mip comes from the mod byte for byte where the size is the same, 256 or 512. The smaller ones are made by Pillow, `.work/verdicts/icon.py` reads such a file.
 3. [x] The weapons go over unchanged. `retoc to-zen --version UE5_3 --no-parallel`, `retoc verify`, the same three names, so an update replaces them.
-4. [ ] Guard: `komp_never_asked.py` says no LOOK line for the new archive, seen on 24 December 2026 12:47, and one for the old. The step itself refuses an archive with a picture outside of `menus`. For the whole pack it is run over the installed candidate, step 5 of [plan 181](../../OblivionRemastered/plans/181_komp046.md).
+4. [ ] Guard: `komp_never_asked.py` says no LOOK line for the new archive, seen on 24 December 2026 12:47, and one for the old. The step itself refuses an archive with a picture outside of `menus`. For the whole pack it is run over the installed candidate, step 5 of [plan 181](../../OblivionRemastered/plans/181_DONE_komp046.md).
 4a. [x] **One picture for the man and the woman,** 24 December 2026 17:13, `lent()` in `oblivion_ui.py`. A picture that differs from the drawing of the game by less than 6 counts as the old one, from 15 on as a new one, between the two the step stops and wants an eye, nothing lies there today: 4.1 and 18.4. 26 things get his picture, 24 keep the drawing of the game. [All 26: the game, before, now](../testcases/reports/2026-12-24_komp293_both.webp).
 4b. [x] The test `test_oblivion_ui.py`, 3 of 3, asks the finished archive: no thing shows the drawing of the game while his picture of it is new. Red on the step as it was, with these 26, and nothing beside them has moved.
 4c. [ ] The cuirass of the legion for a woman has room for 64 x 64 pixels in the game, 256 x 256 for a man. The new picture stands there and is blurred. [OWNER] 24 December 2026 17:16 Minsk, over that picture · «тут какое-то низкое качество получилось». To do for 0.4.6: his shell under her name, 256 x 256, the way `orc_eyes.py` renames an asset, and the test of the step asks for the size.
@@ -74,3 +76,9 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 ## Decisions made without the owner
 
 None. The pictures and the wish to have them are his, [the claims of 11 December](<../../OblivionRemastered/Претензии владельца к состоянию проекта 0.1.0 на 18-00 11.12.2026.md>), section 5.
+
+## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
+
+- What was done: The new pictures of armour stand where the game asks for them, for men and women alike, some of them are our own.
+- Where: pack 0.4.6.
+- How verified: Before and after in the bag, [report](../testcases/reports/2026-12-24_komp046_trials.md), and again on candidate c2, [report](../testcases/reports/2026-12-24_komp046_c2_game.md).

@@ -1,7 +1,7 @@
 # TC · The threat level of the dungeons in Full
 
 > **Created:** 2026-12-24 08:03 +03:00 Minsk · seat lua046d
-> **Parent:** [bug 290](../bugs/290_komp_threat_level_of_dungeons.md) · pack 0.4.6
+> **Parent:** [bug 290](../bugs/290_DONE_komp_threat_level_of_dungeons.md) · pack 0.4.6
 > **Status:** all cases have passed on 24 December 2026, [report](reports/2026-12-24_komp046_threat.md)
 > **Outbound:** composer row `threat_levels`, `tools/pack050/restore.py`, runner `testcases/tools/komp_threat.py`, the report goes to `testcases/reports/`
 

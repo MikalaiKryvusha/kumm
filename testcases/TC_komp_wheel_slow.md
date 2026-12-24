@@ -1,7 +1,7 @@
 # Cases — the shortcut wheel and a kill slow the world together, one module of ours
 
 > **Created:** 2026-12-24 22:55 +03:00 Minsk · seat main045l, session 1e179739
-> **Parent:** [plan 182, pack 0.4.7](../../OblivionRemastered/plans/182_komp047.md) · [card 1201](../ideas/oblivion/nexus-1201.md) · [bug 296](../bugs/296_komp_wheel_keeps_a_tenth.md)
+> **Parent:** [plan 182, pack 0.4.7](../../OblivionRemastered/plans/182_komp047.md) · [card 1201](../ideas/oblivion/nexus-1201.md) · [bug 296](../bugs/296_DONE_komp_wheel_keeps_a_tenth.md)
 > **Status:** the owner of the speed walks right without the game, 13 walks, four broken owners are seen. [NOT-TESTED in the game]: no case below has run
 > **Outbound:** source `feature/wheel-slowmotion` of the public half, `mods/KrinikOblivionSlowMotion` 1.1.0 · walks without the game `test_speed_owner.py` beside it · stand [komp_wheel_slow.py](tools/komp_wheel_slow.py)
 
