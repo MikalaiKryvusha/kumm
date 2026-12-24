@@ -25,12 +25,12 @@ from run import Run  # noqa: E402
 
 WORK, WHO = KUMM / ".work/tour", os.environ.get("KOMP_TOUR_WHO", "kumm-tour")
 turn.WHO = WHO
-IMPERIAL = "00023F2A"       # Baurus, a Redguard with a common body, he takes every armour
+IMPERIAL = "0003628D"       # Velwyn Benirus. Baurus stood here first, he is a Redguard, and row 1614 is about Imperials
 # label: (the rows of the table it answers, the things)
 WEAR = {
     "iron": ("3233", "0001C6D1 0001C6D0 0001C6CF 0001C6D2 000352C1"), "leather": ("4567", "0002319A 00023198 0002319B 00023199 00025058"),
     "ebony": ("3395", "0002AD85 00036354 00036353 00036352 00036356"), "blackwood": ("609", "00038510 00038512 00038514 00038511 0003647D"),
-    "robe_gloves": ("836 5862", "000748AB 00023199"),
+    "robe_gloves": ("836 5862", "000748AB 00023199"), "plain": ("1433 1614", ""),     # nothing on him but the cloth the game leaves
 }
 FACES = {"khajiit": ("3904 108", "00030148"), "dunmer_lady": ("673 108", "0003571D"), "bosmer": ("445 108", "0003C15F"), "breton": ("445 1284 108", "00023999"), "imperial_man": ("445 1614", IMPERIAL)}
 # label: (rows, the travel, the hour, the views as yaw:pitch)
@@ -210,6 +210,8 @@ class Tour(Run):
     def wear(self):
         for label, (rows, things) in WEAR.items():
             ref = self.person(IMPERIAL)
+            if not things:
+                self.con(f'"{ref}".removeallitems')
             for form in things.split():
                 self.con(f'"{ref}".additem {form} 1', f'"{ref}".equipitem {form}')
             time.sleep(3)
