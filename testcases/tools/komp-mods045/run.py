@@ -1,9 +1,12 @@
-"""The small mods and the map of 0.4.5 in the game: run.py go <run name> [held [all|again|photos]], cases of testcases/TC_komp_mods045.md. Start it through komp_hidden.py. [TESTED in part: 2026-12-24 · all() up to the dungeon · testcases/reports/2026-12-24_komp045_r1.md · button, gas, wear, again and photos NOT-TESTED]
+"""The small mods and the map of 0.4.5 in the game: run.py go <run name> [held [all|again|third|short|photos]], cases of testcases/TC_komp_mods045.md. Start it through komp_hidden.py. [TESTED in part: 2026-12-24 · all() up to the dungeon · testcases/reports/2026-12-24_komp045_r1.md · button, gas, wear, again and photos NOT-TESTED]
 
 The candidate has to be installed already. One start of the game, about ten travels. Every case prints PASS, FAIL or SEE, the last one means a still for the eye.
 A case that breaks does not stop the others. run.py stop <run name> finishes a run by hand. run.py logs <run name> reads the logs of the libraries again.
+run.py open <run name> [full|fixed] [ru|en] [folder with saves] leaves the game open, run.py step <run name> <method> [arguments] does one thing in it, with the game
+in front or behind komp_hidden.py --join.
 """
 from contextlib import nullcontext
+import json
 from pathlib import Path
 import math
 import re
@@ -91,6 +94,25 @@ ICONS = MENU + """
  end
  return n.." quest icons: "..table.concat(out,"; ")
 """
+# Before the person of this name, 110 units away, looking at him. Without a name the nearest one. Answers who it is and how far.
+BEFORE = """
+ local pc=controller() local h=pc:K2_GetPawn() local l=h:K2_GetActorLocation() local best,near
+ for _,a in ipairs(FindAllOf("VPairedPawn") or {}) do
+  if valid(a) and a~=h and not a:IsDead() and (arg=="" or a:GetFullName():find(arg)) then
+   local b=a:K2_GetActorLocation() local d=(b.X-l.X)^2+(b.Y-l.Y)^2+(b.Z-l.Z)^2
+   if not near or d<near then best,near=a,d end
+  end
+ end
+ if not best then return "nobody" end
+ local b,way=best:K2_GetActorLocation(),math.rad(best:K2_GetActorRotation().Yaw) local ok
+ for _,turn in ipairs({0,30,-30,60,-60}) do
+  local a=way+math.rad(turn)
+  ok=h:K2_TeleportTo({X=b.X+math.cos(a)*110,Y=b.Y+math.sin(a)*110,Z=b.Z+20},h:K2_GetActorRotation()) if ok then break end
+ end
+ l=h:K2_GetActorLocation() local c=pc.PlayerCameraManager:GetCameraLocation()
+ pc:SetControlRotation({Pitch=math.deg(math.atan(b.Z+60-c.Z,110)),Yaw=math.deg(math.atan(b.Y-l.Y,b.X-l.X)),Roll=0})
+ return best:GetFullName():match("[^.]+$").." "..tostring(ok)
+"""
 WHERE = 'local h=controller():K2_GetPawn() local p=h:K2_GetActorLocation() return ("%.0f %.0f %.0f %d"):format(p.X,p.Y,p.Z,h.ActorValuesPairingComponent:GetIntModifiedActorValue(8))'
 MOVE = """
  local x,y,z,yaw=arg:match("^(%S+) (%S+) (%S+) (%S+)$") local pc=controller()
@@ -152,6 +174,7 @@ class Run:
             a = math.radians(turn)
             cx, cy, cz = x + math.cos(a) * distance, y + math.sin(a) * distance, z + height
             pitch = math.degrees(math.atan2(z + height * .25 - cz, distance))
+            session.say("point", f"{case}_{turn},{cx:.0f},{cy:.0f},{cz:.0f},{(turn + 180) % 360:.0f},{pitch:.0f}")
             self.look_from(f"{case}_{turn}", cx, cy, cz, turn + 180, pitch)
         self.scene.send("wcam", "stop")
         self.say("SEE", case, len(turns), "stills")
@@ -263,26 +286,66 @@ class Run:
         self.check("M5886 quest icons on the world map", count > 0, count)
         self.close()
 
-    def gas(self):
-        traps = [(x * UNREAL, -y * UNREAL, z * UNREAL) for x, y, z in self.where("GasEmitterRANDOM01", "^Wendelbek$")]
-        self.g.console("tcai")
-        self.g.console("player.setav health 400")
-        x, y, z, before = map(float, self.g.ask(WHERE).split())
-        near = min(math.dist((x, y, z), t) for t in traps) / UNREAL
-        time.sleep(40)
-        after = float(self.g.ask(WHERE).split()[3])
-        self.check("M5891 far from the gas", near > 640 and after >= before, f"{near:.0f} units away, health {before:.0f} then {after:.0f}")
-        t = min(traps, key=lambda t: math.dist((x, y, z), t))
-        self.g.ask(MOVE, f"{t[0] + 60:.0f} {t[1]:.0f} {t[2] + 120:.0f} 180")
-        lowest = after
-        for _ in range(15):
-            time.sleep(3)
-            lowest = min(lowest, float(self.g.ask(WHERE).split()[3]))
-            if lowest < after:
+    def god(self, on):
+        """`tgm` is a toggle, a second script would make the hero mortal again (REMOTE.md)."""
+        if bool(self.g.state.get("god")) != on:
+            self.g.console("tgm")
+            self.g.keep(god=on)
+
+    def calm(self, on):
+        """Nobody fights and nobody walks. Two toggles, the names of the state are those of komp-souls."""
+        if bool(self.g.state.get("calm")) != on:
+            self.g.console("tcai")
+            self.g.console("tai")
+            self.g.keep(calm=on, still=on)
+
+    def value(self, number):
+        return int(self.g.ask("return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(tonumber(arg)))", str(number)))
+
+    def strong(self):
+        """`setav health 9000` left 52 points in run r3 and three wolves killed the hero. Tried in r4a: setav and modav change nothing, forceav 5000 gives 329."""
+        for _ in range(3):
+            if self.value(8) >= 300:
                 break
+            self.g.console("player.forceav health 5000")
+            time.sleep(1)
+        assert self.value(8) >= 300, self.value(8)
+
+    def watch(self, seconds, until=0):
+        """How often and how much health the hero loses, read as fast as the remote answers. until: stop after so many losses."""
+        last, times, lost, ends = self.value(8), 0, 0, time.time() + seconds
+        while time.time() < ends and not (until and times >= until) and last > 90:
+            time.sleep(.1)
+            now = self.value(8)
+            if now < last:
+                times, lost = times + 1, lost + last - now
+            last = now
+        return times, lost
+
+    def gas(self):
+        """The trap 0004C0B3 stands apart from the others. Far, beside, far again: without the repair the gas goes on hurting in the whole dungeon
+        once it has touched the hero, the page of the mod says."""
+        traps = [(x * UNREAL, -y * UNREAL, z * UNREAL) for x, y, z in self.where("GasEmitterRANDOM01", "^Wendelbek$")]
+        self.strong()
+        self.calm(True)
+        self.god(False)
+        home = self.g.ask(WHERE).split()
+
+        def distance():
+            return min(math.dist(tuple(map(float, self.g.ask(WHERE).split()[:3])), t) for t in traps) / UNREAL
+        away, seen = distance(), self.watch(15)
+        self.check("M5891 far from the gas", away > 640 and seen[0] == 0, f"{away:.0f} units away, losses {seen}")
+        t = min(traps, key=lambda t: math.dist(t, (1467 * UNREAL, 2051 * UNREAL, 64 * UNREAL)))
+        session.say("moved", self.g.ask(MOVE, f"{t[0] + 60:.0f} {t[1]:.0f} {t[2] + 120:.0f} 180"))
+        time.sleep(1)
+        near, seen = distance(), self.watch(75, 3)
         self.g.still("M5891_near", 1920)
-        self.check("M5891 beside the gas", lowest < after, f"health {after:.0f} then {lowest:.0f}")
-        self.g.console("tcai")
+        self.check("M5891 beside the gas", near < 200 and seen[0] > 0, f"{near:.0f} units away, losses {seen}")
+        session.say("moved", self.g.ask(MOVE, f"{home[0]} {home[1]} {float(home[2]) + 60:.0f} 0"))
+        time.sleep(3)
+        away, seen = distance(), self.watch(25)     # a trap blows every 11 s
+        self.check("M5891 far again after it was touched", away > 640 and seen[0] == 0, f"{away:.0f} units away, losses {seen}")
+        self.calm(False)
 
     def icons(self):
         for spell in ("000A97A7", "000A97A8"):     # Protect, Defend
@@ -354,32 +417,358 @@ class Run:
         self.g.ask("controller():SetIgnoreLookInput(false) return 'look input on'")
 
     def wear(self):
-        """5759: the same wolves, first without a Shield effect, then with 60 points of it. The game takes far more from the armour the second time, ours the same."""
+        """5759: the same wolves, first without a Shield effect, then under GuardShield04, 80 points for 60 s. The game takes far more from the armour the second time, ours the same.
+        `modav defendbonus` gave nothing in r4a and the case was green by nothing, so a bite has to take less health the second time. The stills show the rating of the armour."""
+        def worn():
+            at = self.open("Inventory")
+            assert at["tab"] != "-", f"the inventory does not open, health {self.value(8)}"
+            rows = dict(x.rsplit("=", 1) for x in self.g.ask(WORN).split(";"))
+            stills.append(f"M5759_{time.strftime('%H%M%S')}")
+            self.g.still(stills[-1], 1920)
+            self.close()
+            return rows
+        stills = []
+
         def round_of(seconds):
-            self.open("Inventory")
-            before = dict(x.rsplit("=", 1) for x in self.g.ask(WORN).split(";"))
-            self.close()
-            time.sleep(seconds)
-            self.open("Inventory")
-            after = dict(x.rsplit("=", 1) for x in self.g.ask(WORN).split(";"))
-            self.close()
-            return sum(float(before[k]) - float(after[k]) for k in before if k in after), self.g.ask(WHERE).split()[3]
-        self.g.console("player.setav health 9000")
-        for _ in range(3):
+            self.g.console("player.forceav health 5000")
+            before = worn()
+            bites, lost = self.watch(seconds)
+            after = worn()
+            taken = sum(float(before[k]) - float(after[k]) for k in before if k in after)
+            session.say("M5759", stills[-1], "bites", bites, "health lost", lost, "wear", round(taken, 3), "a bite", round(taken / max(bites, 1), 4))
+            return taken, bites, lost
+        self.strong()
+        self.god(False)
+        self.calm(False)
+        for _ in range(2):
             self.g.console("player.placeatme 0006E912 1 200 0")
         time.sleep(4)
-        health = self.g.ask(WHERE).split()[3]
-        plain, first = round_of(40)
-        self.g.console("player.modav defendbonus 60")
-        shield, second = round_of(40)
-        self.g.console("player.modav defendbonus -60")
-        lost = int(health) - int(first), int(first) - int(second)
-        session.say("M5759 wear without and with the shield", f"{plain:.3f} {shield:.3f}", "health lost", *lost)
-        self.check("M5759 the shield wears nothing out", plain > 0 and lost[1] > 0 and shield <= 2 * plain, f"{plain:.3f} then {shield:.3f}")
+        plain = round_of(30)
+        self.g.console("player.addspell 00014F0C")
+        self.g.console("player.cast 00014F0C player")
+        time.sleep(1.5)
+        shield = round_of(30)
+        self.g.console("killall")
+        self.god(True)
+        each, pain = ([row[n] / max(row[1], 1) for row in (plain, shield)] for n in (0, 2))
+        self.check("M5759 the shield wears nothing out", min(plain[1], shield[1]) >= 5 and plain[0] > 0 and pain[1] < .7 * pain[0] and each[1] <= 1.5 * each[0],
+                   f"wear for a bite {each[0]:.3f} without, {each[1]:.3f} with the shield, health for a bite {pain[0]:.1f} and {pain[1]:.1f}")
+
+    def cost(self):
+        """5886 beside the compass, its own counting of every whole minute. The quests of more_quests stand in the journal since the start of the set."""
+        rows = [x for p in LOGS for f in p.glob("*QuestMarkers*.log") for x in f.read_text("utf8", "replace").splitlines() if re.search("cost:|QuestNames|compass", x)]
+        self.say("SEE", "M5886 cost", *rows[-6:])
+
+    def markers_log(self):
+        """New lines of the log of 5886 since the last call."""
+        text = next(f for p in LOGS for f in p.glob("*QuestMarkers*.log")).read_text("utf8", "replace").splitlines()
+        new = text[self.g.state.get("markers", 0):]
+        self.g.keep(markers=len(text))
+        return [x.split("[I] ", 1)[-1] for x in new]
+
+    def keys(self):
+        """5886: the real keys ] and [ in the world, then in the open inventory. The game has to be in front."""
+        self.markers_log()
+        tracked = []
+        for n, code in enumerate((0xDD, 0xDD, 0xDD, 0xDB)):
+            self.g.key(code)
+            time.sleep(1)
+            self.g.still(f"M5886_key{n}", 3840)
+            rows = self.markers_log()
+            session.say("key", hex(code), rows)
+            tracked += [x.split("active quest is now ")[1].split(",")[0] for x in rows if "active quest is now" in x]
+        self.check("M5886 every press tracks another quest", len(tracked) == 4 and tracked[3] == tracked[1] and len(set(tracked[:3])) == 3, tracked)
+        self.open("Inventory")
+        for code in (0xDD, 0xDB):
+            self.g.key(code)
+        time.sleep(1)
+        rows = self.markers_log()
+        self.check("M5886 nothing in the inventory", not any("active quest" in x for x in rows), rows)
+        self.close()
+
+    def short(self):
+        """Run r4 on c5: what r1 to r3 left open."""
+        self.god(True)
+        self.g.console("set timescale to 0")
+        self.case("M5886", self.more_quests)
+        self.travel("coc Wendelbek")
+        self.case("M5891", self.gas)
+        self.case("M5759", self.wear)
+        self.case("M5886 cost", self.cost)
+        self.case("logs", self.libraries)
+        session.say("RESULT", "nothing failed" if not self.bad else "FAILED: " + "; ".join(self.bad), "· for the eye:", "; ".join(self.see))
+
+    def hero(self):
+        """The sheet and the inventory of the hero, looked at. Fixed with a hero named in Russian: the measuring of the letters runs in both (bug 280)."""
+        for name in ("Stats", "Inventory"):
+            at = self.open(name)
+            self.g.still("hero_" + name, 3840)
+            self.check("the menu opens: " + name, at["tab"] != "-", at, [x for x in self.g.screen("hero_text_" + name) if "Криник" in x or "Krinik" in x][:4])
+            self.close()
+
+    def staves(self, language):
+        """The names of the 13 blank staves in the language of the edition, read from the rows of the inventory."""
+        from komp_staves_look import NUMBER, STAVES
+        for number in NUMBER.values():
+            self.g.console(f"player.additem {self.form(('KrinikOblivionStaves.esp', number))} 1")
+        self.open("Inventory")
+        rows = self.g.ask(self.rows).splitlines()
+        self.g.still("staves_" + language, 3840)
+        self.close()
+        wanted = {names[0 if language == "en" else 1] for names in STAVES.values()}
+        self.check(f"the 13 names, {language}", wanted <= set(rows), "not there:", sorted(wanted - set(rows)), "without a text:", [r for r in rows if "MISSING" in r])
+
+    def rindir(self):
+        """C4 of TC_komp_staves: what the chest behind the shop holds, read beside the open game."""
+        from komp_forms import Forms
+        self.travel("coc ICMarketDistrictRindirsStaffs")
+        forms = Forms(self.g.pid)
+        ours = int(self.form(("KrinikOblivionStaves.esp", 0)), 16)
+        for chest in (0xCA17E, 0x37CD8):
+            held = dict(forms.holds(forms.form(chest)))
+            session.say(f"chest {chest:06X}", {f"{k:08x}": v for k, v in held.items()})
+            found = {k & 0xffffff: v for k, v in held.items() if k & 0xff000000 == ours}
+            if found:
+                self.check("C4 blank staves in the shop", len(found) == 13, len(found), "kinds beside", len(held) - len(found), "other things")
+        self.g.still("rindir", 3840)
+
+    def talk(self, who="", *answers):
+        """Opens a talk by the player's own Activate, then gives the answers whose text holds these words, one after the other. Prints every line and how long it stood."""
+        sys.path.insert(0, str(HERE.parent / "komp-voices"))
+        from king import ANSWER, TALK
+        self.g.ask("controller():SetIgnoreLookInput(false) return 'look input on'")
+        session.say("before", self.g.ask(BEFORE, who))
+        time.sleep(1)
+        self.g.ask(BEFORE, who)
+        time.sleep(.6)
+        self.g.press("Actions/IA_Game_Actions_Activate", 3)
+        rows = self.heard(TALK, 8)
+        for words in answers:
+            options = dict(x.split("=", 1) for x in rows[-1].split("\t")[4].split(" / ") if "=" in x)
+            hit = next((k for k, v in options.items() if words.lower() in v.lower()), None)
+            assert hit is not None, f"no answer with «{words}»: {options}"
+            self.g.ask(ANSWER, hit)
+            rows = self.heard(TALK, 25)
+        return rows
+
+    def heard(self, reader, longest):
+        """The lines of an open talk until it has been silent for two seconds."""
+        rows, since, quiet, ends = [], time.time(), 0, time.time() + longest
+        while time.time() < ends and quiet < 8:
+            time.sleep(.25)
+            now = self.g.ask(reader)
+            part = now.split("\t")
+            shown = len(part) > 3 and part[2] == "true" and part[3]
+            quiet = 0 if shown else quiet + 1
+            if not rows or now != rows[-1]:
+                if rows and len(rows[-1].split("\t")) > 3 and rows[-1].split("\t")[2] == "true":
+                    line = rows[-1].split("\t")[3]
+                    session.say(f"LINE stood {time.time() - since:.1f} s, {len(line)} letters:", line)
+                rows.append(now)
+                since = time.time()
+        session.say("ANSWERS", rows[-1].split("\t")[-1] if rows else "nothing")
+        return rows
+
+    # what has to outlive a restart, B9 and B10 of the altars and staves, D4 of the soul gems. The run names end in a and b, their facts lie beside them
+    def altars(self):
+        """The stand of komp-souls in this open game, with the installed modules and the plugin of the pack."""
+        sys.path.insert(0, str(HERE.parent / "komp-souls"))
+        import staves_run as S
+        from komp_staves_look import STAVES
+        self.god(True)
+        self.calm(True)
+        S.A.RUNS = WORK / "runs"
+        S.STAFF = tuple(n.lower() for n in STAVES["UnenchantedStaff01"][:2])
+        return S, S.Staves(self.g.run.name)
+
+    def keepsakes(self):
+        """A bought spell, an enchanted sword, a staff that was used, a worn gem, a started gem and a blank staff, then a save."""
+        S, a = self.altars()
+        from souls import GEMS, GRAND, RAT, Souls
+        a.dress(100)
+        a.guard("B3", a.b3)
+        a.guard("B5", a.b5)
+        staff, *_ = a.make(S.A.FIRES, "Komp fire staff", 50)
+        a.facts["staff"] = staff
+        a.note("staff made", bool(staff), staff)
+        a.place()
+        a.console("player.equipitem " + staff)
+        a.drawn()
+        shots = [a.shoot(staff, 600) for _ in range(3)]
+        a.note("S-B2 on the pack", max(shots) > 0, "taken", shots)
+        a.sweep()
+        rats = Souls(str(self.g.run))
+        for number in GEMS:
+            rats.console(f"player.removeitem {number} 999")
+        rats.console(f"player.additem {GRAND} 1")
+        for _ in range(2):
+            rats.trap(RAT)
+        self.g.state = json.loads(self.g.state_file.read_text())
+
+    def recharge(self, gem="Великий камень душ"):
+        """B10: the window of the gem, R as the hand presses it, what the module wrote. The game has to be in front."""
+        from texts import Texts
+        sys.path.insert(0, str(HERE.parent / "komp-souls"))
+        from wear import CLICK, FIELDS
+        g = Texts(self.g.run)
+        log = WIN / "OBSE/Plugins/KrinikOblivionSmartSoulGems.log"
+        before = len(log.read_text("ascii", "replace").splitlines())
+        self.open("Inventory")
+        session.say(g.ask(FIELDS), g.ask(CLICK, gem))
+        time.sleep(1.5)
+        session.say("window", [r for r in g.screen("B10_window") if re.search("/|осох|taff|аряд", r)][:12])
+        g.key(0x52)
+        time.sleep(1.5)
+        session.say("after", [r for r in g.screen("B10_after") if re.search("/|осох|taff|аряд", r)][:12])
+        rows = log.read_text("ascii", "replace").splitlines()[before:]
+        self.check("B10 the staff is charged by a gem", any("worn" in r for r in rows), rows)
+        g.key(0x1B)
+        time.sleep(1)
+        if g.ask('return FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing()') == "true":
+            self.close()
+
+    def save(self):
+        from souls import Souls
+        Souls.save(self.g)
+
+    def after_restart(self):
+        """B9 in the second game: the sword and the staff are his, the spell still burns with 200."""
+        S, a = self.altars()
+        S.Staves.second(a)
+
+    # pictures of menus for the notes, asked for by the seat docs045: no counter of frames, no messages at the left
+    def quiet_screen(self):
+        self.g.console("Altar.GraphicsOptions.ShowFPS 0")
+        self.scene.send("stow")
+        time.sleep(7)
+
+    def altar(self, language, again=""):
+        """The altar of enchanting: blank staves by their names, a grand gem, the page of fire damage with its range and a strength of 50."""
+        sys.path.insert(0, str(HERE.parent / "komp-souls"))
+        import staves_run as S
+        from komp_staves_look import NUMBER, STAVES
+        self.god(True)
+        self.calm(True)
+        S.A.RUNS = WORK / "runs"
+        S.STAFF = tuple(n.lower() for n in STAVES["UnenchantedStaff01"][:2])
+        a = S.Staves(self.g.run.name)
+        a.dress(100)
+        for key in () if again else ("UnenchantedStaff01", "UnenchantedBonesStaff", "UnenchantedCrystalStaff", "UnenchantedIceStaff"):
+            a.console(f"player.additem {self.form(('KrinikOblivionStaves.esp', NUMBER[key]))} 1")
+        if not again:
+            a.console(f"player.additem {S.A.GEMS[1600]} 1")
+            a.purse(1000)
+        self.quiet_screen()
+        a.lay(S.STAFF, 1600)
+        a.choose(S.A.FIRES)
+        for _ in range(3):
+            if re.search("цел|target|расст", a.range()[1].lower()):
+                break
+            a.ask('FindFirstOf("VEffectSettingsMenuViewModel"):RegisterSendClickedRange() return "range"')
+            time.sleep(.6)
+        # the slider under the real pointer, a call of the model changes the number and leaves the slider where it was
+        self.g.click(2800, 996)
+        self.g.hover(2300, 1700)
+        time.sleep(.8)
+        self.g.still("altar_page_" + language + again, 3840)
+        self.say("SEE", "altar page", a.range(), a.ask(S.A.PAGE))
+        a.okay()
+        self.g.still("altar_done_" + language + again, 3840)
+        a.leave()
+        self.g.state = json.loads(self.g.state_file.read_text())
+
+    def gem(self, language):
+        """A grand gem with the souls of three rats, 450 of 1600, in the list of the altar and in the window of the recharge."""
+        sys.path.insert(0, str(HERE.parent / "komp-souls"))
+        import staves_run as S
+        from souls import GEMS, GRAND, RAT, Souls
+        self.god(True)
+        self.calm(True)
+        S.A.RUNS = WORK / "runs"
+        rats = Souls(str(self.g.run))
+        rats.dress()
+        for number in GEMS:
+            rats.console(f"player.removeitem {number} 999")
+        rats.console(f"player.additem {GRAND} 1")
+        for _ in range(3):
+            rats.trap(RAT)
+        self.quiet_screen()
+        a = S.Staves(self.g.run.name)
+        a.keep(still=True)
+        a.console(f"player.additem {S.A.SWORD} 1")
+        time.sleep(6)
+        a.use_altar(S.A.ENCHANTING, "VEnchantmentMenuViewModel")
+        rows = a.items()
+        a.click(next(r for r in rows if r["list"] == "ItemsList" and any(w in r["name"].lower() for w in S.A.SWORDS)))
+        self.scene.send("altarselect", "gem")
+        time.sleep(1.5)
+        self.g.still("gem_" + language, 3840)
+        self.check("a gem of 450", any("450/1600" in r["soul"] for r in a.items()), [r["soul"] for r in a.items() if r["soul"]])
+        a.leave()
+        self.g.state = json.loads(self.g.state_file.read_text())
+
+    def compass(self, language):
+        """The compass with the hour at the lake, the weapon away. A fresh start of the test save, before any travel."""
+        self.quiet_screen()
+        self.g.still("compass_" + language, 3840)
+
+    # single steps of an open game, run.py step
+    def mouse(self, label, x, y, click=""):
+        """The real pointer on a point of the 3840 x 2160 screen, a click when asked, a still. The game has to be in front."""
+        self.g.focus()
+        self.g.hover(int(x) - 40, int(y) - 40)
+        time.sleep(.2)
+        self.g.hover(int(x), int(y))
+        time.sleep(1)
+        if click:
+            self.g.click(int(x), int(y))
+            time.sleep(1)
+        self.g.still(label, 3840)
+
+    def map(self, label="map"):
+        """The world map with the quests of more_quests, the whole province on the screen."""
+        self.open("Map")
+        self.g.ask(WHOLE)
+        time.sleep(1.5)
+        self.g.still(label, 3840)
+
+    def con(self, *lines):
+        for line in lines:
+            self.g.console(line)
+
+    def lua(self, file, arg=""):
+        print(self.g.ask(Path(file).read_text("utf8"), arg))
+
+    def ring(self, label, x, y, z, distance, height, *turns):
+        """Tries for a point of shots.json: stills all around a thing, its place in game units."""
+        self.around(label, (float(x), float(y), float(z)), float(distance), float(height), [int(t) for t in turns])
+
+    def look(self, *rows):
+        """Stills of the free camera: label,x,y,z,yaw,pitch in Unreal units."""
+        for row in rows:
+            label, *numbers = row.split(",")
+            self.look_from(label, *map(float, numbers))
+        self.scene.send("wcam", "stop")
+
+    def shots(self, only=""):
+        """The pairs for the notes: every row of shots.json on the candidate and on the build before it, one point, one hour, one weather. only: names of places."""
+        self.god(True)
+        self.strong()               # a wounded hero has blood at the edges of the picture
+        self.g.console("set timescale to 0")
+        for place in json.loads((HERE / "shots.json").read_text("utf8")):
+            if only and place["name"] not in only.split(","):
+                continue
+            self.travel(place["go"])
+            for part in place["parts"]:
+                self.con(*part.get("console", ()))
+                time.sleep(part.get("wait", 4))
+                self.case(place["name"], lambda part=part: self.look(*part["stills"]))
+            self.say("SEE", place["name"])
+        self.g.console("set gamehour to 12")
 
     def third(self):
         """What was red in r2, on the repaired map script: the tab in a town, the change to the world in a dungeon, the wear under a shield."""
-        self.g.console("tgm")
+        self.god(True)
         self.travel("coc LeyawiinExterior14")
         self.map_cases("a town", 0)
         self.travel("coc Wendelbek")
@@ -398,7 +787,6 @@ class Run:
             self.check("K4 back to the local map", self.state()["page"] == "0", self.state())
             self.close()
         self.case("K4", change)
-        self.g.console("tgm")       # an immortal hero is not wounded, the armour has to wear
         self.case("M5759", self.wear)
         self.libraries()
         session.say("RESULT", "FAILED: " + "; ".join(self.bad) if self.bad else "nothing failed")
@@ -414,8 +802,8 @@ class Run:
 
     def all(self):
         g = self.g
-        for line in ("tgm", "set timescale to 0"):
-            g.console(line)
+        self.god(True)
+        g.console("set timescale to 0")
         self.case("P", self.pack)
         self.map_cases("the open world", 1)
         self.case("M5886", self.quests)
@@ -438,7 +826,6 @@ class Run:
         self.travel("coc Wendelbek")
         self.map_cases("a dungeon", 0)
         self.case("K4 K5 K6", self.button)
-        g.console("tgm")            # mortal for the gas
         self.case("M5891", self.gas)
         self.case("logs", self.libraries)
         session.say("RESULT", "nothing failed" if not self.bad else "FAILED: " + "; ".join(self.bad), "· for the eye:", "; ".join(self.see))
@@ -446,8 +833,8 @@ class Run:
     def photos(self):
         """For the notes of the release: one point, one hour, one weather, no interface. Run it on the candidate and on the build before it, the names of the stills are the same."""
         g = self.g
-        for line in ("tgm", "set timescale to 0"):
-            g.console(line)
+        self.god(True)
+        g.console("set timescale to 0")
         self.case("map", self.more_quests)
         self.case("map", self.quests)
         self.travel("player.positionworld -51250 25450 6650 0 Tamriel", (-73223, -36362))
@@ -469,8 +856,8 @@ class Run:
 
     def again(self):
         """Run r2: what r1 could not show or what was repaired after it."""
-        for line in ("tgm", "set timescale to 0"):
-            self.g.console(line)
+        self.god(True)
+        self.g.console("set timescale to 0")
         self.case("clock", lambda: self.g.still("P_clock", 3840))
         self.case("M5886", self.more_quests)
         self.case("M5886", self.quests)
@@ -482,7 +869,6 @@ class Run:
         self.travel("coc Wendelbek")
         self.map_cases("a dungeon", 0)
         self.case("K4 K5 K6", self.button)
-        self.g.console("tgm")
         self.case("M5759", self.wear)
         self.case("logs", self.libraries)
         session.say("RESULT", "nothing failed" if not self.bad else "FAILED: " + "; ".join(self.bad), "· for the eye:", "; ".join(self.see))
@@ -511,9 +897,24 @@ def go(name, held="", what="all"):
                 session.stop(folder)
 
 
+def begin(name, edition="full", language="ru", saves=None):
+    """The game of an installed edition stays open, its cases are single steps. turn.py has the lock."""
+    from turn import SAVES as EACH, mine
+    mine()
+    session.start(WORK / "runs" / name, WHO, saves or EACH[edition, language], language)
+
+
+def step(name, what, *rest):
+    case = Run(WORK / "runs" / name)
+    case.case(what, lambda: getattr(case, what)(*rest))
+    raise SystemExit(1 if case.bad else 0)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "go":
         go(*sys.argv[2:5])
+    elif sys.argv[1] in ("open", "step"):
+        {"open": begin, "step": step}[sys.argv[1]](*sys.argv[2:])
     elif sys.argv[1] == "logs":
         libraries(WORK / "runs" / sys.argv[2])
     else:

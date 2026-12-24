@@ -28,11 +28,11 @@
 | M5262 | a street of Leyawiin | the street stands, no grass from under the feet while he runs | pass by eye |
 | M5229 | a Nirnroot at midnight | it glows | pass by eye, the small one in r1, the one outdoors on 5 of 5 stills of r2, `.work/mods045/runs/r2/M5229_*.webp`, looked at by docs045 on 24 December 01:58. The pulse beside the hum was not looked at |
 | M5213 | braziers of Fort Ash | wood burns in them, the frame is no slower | pass by eye, [cost](reports/2026-12-24_komp045_leaves_cost.md) pass |
-| M5891 | Wendelbek, 40 s further than 640 units from every trap, then beside one | health stays, then falls | not run |
-| M5886 | the world map with the quests of the save | a marker for every quest, name and a Russian goal under the pointer | partial: one quest |
-| M5886 cost and keys, c6 | two minutes in the world with several quests, read «cost:» in its log. Then `]` three times, `[` once, real keys, the game in front, then both keys in the open inventory | below 0.02 ms each and no peak above 1 ms, the search of the game itself apart. Every press tracks the next quest that has a marker, the log names how many were asked and the time. In the inventory nothing | not run |
+| M5891 | Wendelbek, 40 s further than 640 units from every trap, then beside one | health stays, then falls, and stays again after he has left | pass on c5 |
+| M5886 | the world map with the quests of the save | a marker for every quest, name and a Russian goal under the pointer | pass on c5 with the real pointer, a click tracks the quest |
+| M5886 cost and keys, c6 | two minutes in the world with several quests, read «cost:» in its log. Then `]` three times, `[` once, real keys, the game in front, then both keys in the open inventory | below 0.02 ms each and no peak above 1 ms, the search of the game itself apart. Every press tracks the next quest that has a marker, the log names how many were asked and the time. In the inventory nothing | keys pass on c6, the cost too except for the peak: 0.6 to 3.4 ms in five minutes without a key |
 | M4994 | Protect, then Defend before it ends | the icon stays | pass |
-| M5759, M4978, M5767, M5884 | their logs | the lines below | 5759 fail, repaired, the others pass |
+| M5759, M4978, M5767, M5884 | their logs | the lines below | pass on c5 and c6. The wear of 5759 and three gems of 4978 in one chest were seen too, [report](reports/2026-12-24_komp045_c5_c6.md). A line without a voice was not |
 
 **Lines of the libraries:** ShieldArmorWearFix «OK - armor wear now ignores Shield» · ActiveEffectsFix and InventoryMenuFix without an error · ConfigurableUnvoicedDialogue «lines without a voice: duration now read» and «line timer (exe+67618A0) now waits» · RemasteredCrashFixes, one line for each guard · ShowAllActiveQuestMarkersOnMap «map hooks installed», «hover titles installed», «local map hover titles installed», «compass quest names installed», «cost: …».
 

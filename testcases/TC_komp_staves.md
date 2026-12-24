@@ -34,7 +34,7 @@
 | B7 | A sigil stone on a staff | the effect flies to the target, it survives the restart | not run |
 | B8 neighbour | A sword and a bow at the altar | no button, «on strike», the damage as before | pass for the sword, t1 and t2 |
 | B9 neighbour | A ring | constant effect, no button | pass, t1 and t2 |
-| B10 | Recharge the staff with a soul gem | the charge comes back | not run |
+| B10 | Recharge the staff with a soul gem | the charge comes back | pass on c6, 136 from a gem of 300, [report](reports/2026-12-24_komp045_c5_c6.md) |
 
 ## C · The loot
 
@@ -43,6 +43,6 @@
 | C1 | 10 000 draws of each changed list, before and after | the share of blank staves as written, everything else keeps its proportions | not run |
 | C2 smoke | 120 containers of the changed records in the game | blank staves turn up among them | pass, [t2](reports/2026-12-23_komp045_t2.md): 5 of 60 with 10 of 100, 3 of 60 with 3 of 100 |
 | C3 | 20 hostile mages and 10 shamans | each fights with a working staff or by hand, nobody alive carries a blank one, some leave one when dead | fail, [t2](reports/2026-12-23_komp045_t2.md): two mages took it into the hand. Death item since 7dd2fbb, pass, [t3](reports/2026-12-24_komp045_t3.md) |
-| C4 neighbour | Rindir | his 13 staves and his old goods | not run |
+| C4 neighbour | Rindir | his 13 staves and his old goods | pass on c6, 13 of 13 and 11 others |
 
 **Refuted if** a staff loses its magic at a load, a sword gets a button of the range, or a mage stands with a blank staff in his hand.

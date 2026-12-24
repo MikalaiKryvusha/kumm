@@ -37,7 +37,7 @@ Set the Intelligence through the remote, house rule 48c. The log `OBSE/Plugins/K
 | B6 | A gem of 800 in place of it | 400 | pass, [t2](reports/2026-12-23_komp045_t2.md) |
 | B7 neighbour | The shop of a mage, the price of one spell before and after the module | The same price | pass by memory: the three places of the shop are the bytes of the game file, the shop was not opened |
 | B8 | A potion of Intelligence, then the altar | The limits of the higher value | pass, 120 gives 234 |
-| B9 | Save, quit, load | The spell and the sword as they were made | waits for the repeat |
+| B9 | Save, quit, load | The spell and the sword as they were made | pass on c6, [report](reports/2026-12-24_komp045_c5_c6.md) |
 | B10 | A ring with Fortify Attribute and a grand gem at 50 and at 100, 0.3.0 | 6100 gold at 50 as in the game, 10 at 100 | pass, [t2](reports/2026-12-23_komp045_t2.md), before 0.3.0 it was 6100 at 100 too |
 
 **Refuted if** the page, the check and the purse show different sums, a slider jumps back to 100, or the shop is cheaper than before.
