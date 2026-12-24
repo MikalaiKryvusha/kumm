@@ -1,4 +1,4 @@
-"""The separate transparent menu «Графика» of plan 166 in the game, cases of testcases/TC_komp_menu166.md. [TESTED in part: 24 December 2026, run m166a, look and cases · the rest NOT-TESTED · testcases/reports/2026-12-24_komp046_menu.md]
+"""The separate transparent menu «Графика» of plan 166 in the game, cases of testcases/TC_komp_menu166.md. [TESTED: 24 December 2026, runs g3 to g10, every case but a fight that is under way · testcases/reports/2026-12-24_komp046_menu_hand.md]
 
   komp_menu166.py in <folder with the three package files>   the game is closed: package and scripts of the branch go over the installed ones, the old ones are kept with their digests
   komp_menu166.py out                                        the game is closed: everything back and compared
@@ -587,8 +587,15 @@ def title(name, language="ru"):
     folder = turn.WORK / "runs" / name
     turn.mine()
     try:
-        session.start(folder, turn.WHO, turn.SAVES["full", language], language, enter=False)
-        g, send = Menu(folder), scene.send
+        if not folder.exists():  # else the game of that run waits at its title screen
+            session.start(folder, turn.WHO, turn.SAVES["full", language], language, enter=False)
+        for _ in range(60):  # the process is there before its window
+            try:
+                g = Menu(folder)
+                break
+            except (AssertionError, SystemExit):
+                time.sleep(2)
+        send = scene.send
         send("selftest")
 
         def until(word):
@@ -604,12 +611,12 @@ def title(name, language="ru"):
         send("mainsettings")
         time.sleep(3)
         for visit in (1, 2):
-            g.lua(TITLE, "3")
+            g.lua(TITLE, "2")  # no page of saves in the title menu, graphics is one number lower there
             time.sleep(1.5)
             said = g.lua(TITLE)
             g.note(f"M16 the title menu, visit {visit}: the button is not there", "button=1" in said, said[3:])
             g.still(f"m16_title{visit}", 1920)
-            g.lua(TITLE, "2")
+            g.lua(TITLE, "1")
             time.sleep(1)
         print("title failed:", g.bad)
     finally:

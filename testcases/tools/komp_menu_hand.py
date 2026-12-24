@@ -1,4 +1,4 @@
-"""The separate menu «Графика» by a real hand, case M18 of TC_komp_menu166.md: mouse, wheel, keys, a virtual gamepad. [NOT-TESTED]
+"""The separate menu «Графика» by a real hand, case M18 of TC_komp_menu166.md: mouse, wheel, keys, a virtual gamepad. [TESTED: 24 December 2026 · testcases/reports/2026-12-24_komp046_menu_hand.md]
 
   komp_menu_hand.py <run folder> [case ...]    mouse arrows keys typed reset wheel focus_ escape, all of them without a name. The game stands in front, 3840 x 2160,
                                                nobody sits at the computer: the pointer and the keys are taken for about two minutes

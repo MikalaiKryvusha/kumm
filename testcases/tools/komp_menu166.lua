@@ -153,8 +153,7 @@ local function run(code)
     freeze.FreezeStack = {ForEach = function(_, f) for i, n in ipairs(world.stack) do f(i, {get = function() return {Name = named(n)} end}) end end}
     function freeze:UnFreeze(n, core) assert(core == false, "bug 289, the old core") for i = #world.stack, 1, -1 do if world.stack[i] == n then table.remove(world.stack, i) return end end error("no layer " .. n) end
     function freeze:Freeze(n, core) assert(core == false, "bug 289, the old core") world.stack[#world.stack + 1] = n end
-    function hands:GetViewTarget() return world.inside and box or layer end
-    setmetatable(hands, {__index = function(_, k) error("the menu asks the player for " .. tostring(k)) end}) -- no question about enemies or health, his word of 24 December 12:19
+    setmetatable(hands, {__index = function(_, k) if k == "PlayerCameraManager" then return {ViewTarget = {Target = world.inside and box or layer}} end error("the menu asks the player for " .. tostring(k)) end}) -- no question about enemies or health, his word of 24 December 12:19
     local text = widget("text")
     function text:TextFromStringTable(_, key) return named(key:match("[^_]+$")) end
 

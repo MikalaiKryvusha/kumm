@@ -55,6 +55,7 @@ local function run(code)
             GetEditableText = function() return {IsValid = function() return false end} end, StopEditText = function() s.stopped = true end}
         function s:SetValue(x) self.at = x self.SettingData.Value = x end
         local w = object(address)
+        w.IsInPlayerMenu = true -- the events of the page are called with a row here
         s.GetOuter = function() return {GetOuter = function() return w end} end
         w.Slider, w.GetClass, w.holds, w.here = s, named("WBP_Modern_Settings_SliderWidget_C"), engine[name], true
         function w:GetParent() return {IsValid = function() return w.here end} end

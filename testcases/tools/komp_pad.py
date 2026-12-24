@@ -1,4 +1,4 @@
-"""A virtual Xbox 360 gamepad for the game, over the driver ViGEmBus that this machine has. Nikolai asked for it on 22 December 2026, plan 166. [NOT-TESTED]
+"""A virtual Xbox 360 gamepad for the game, over the driver ViGEmBus that this machine has. Nikolai asked for it on 22 December 2026, plan 166. [TESTED: 24 December 2026 · testcases/reports/2026-12-24_komp046_menu_hand.md]
 
   with Pad() as pad: pad.tap("A"); pad.tap("RIGHT", 3); pad.hold("B", .5)
 
