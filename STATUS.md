@@ -60,7 +60,7 @@ The next one takes over with `.work/team045c/lua046c.txt`.
 - [ ] ❓ **For Nikolai, the coordinator asks:** may TesSyncMapInjector leave, [card](ideas/oblivion/nexus-1272.md) · may AAA_EOBHookPad leave, our UE4SS has the repair it stands in for · the middle mouse button locks the camera on an enemy, Enemy Threat, on by default, and no text of the pack says so.
 - [ ] 🎯 **The golden Russian map goes into 0.4.6,** [bug 285](bugs/285_komp_ru_gold_map.md). [OWNER] 24 December 2026 05:04 Minsk, to the coordinator · «Хочется золотую карту». The step of the composer, a guard for an archive that is covered whole, a still in the game, README and `mods.json` 1843, all four in the order of lua046c. Nothing is begun.
 - [ ] **Epic 180:** queues 1 to 3 and 5 are judged. Queues 4, 6 and 7 are read, four rows stay open there until `komp_lua_cost.py` has run: PlayerCamera, DynamicFogControl, SlowMotionShortcutWheel, BPML_GenericFunctions.
-- KNOWLEDGE: EXP-0815, a verdict about cost comes from the clock · what a search costs in play and who hooks the two damage functions, game map · four new tools, house rules reference · bug 287.
+- KNOWLEDGE: EXP-0815, a verdict about cost comes from the clock · what a search costs in play and who hooks the two damage functions, game map · six new tools, house rules reference · bug 287.
 <!-- /lua046 -->
 
 <!-- docs056 -->
