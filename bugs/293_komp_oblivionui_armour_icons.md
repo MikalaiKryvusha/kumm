@@ -51,7 +51,7 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 | clothes, rings, amulets | 198 | 197, the set has none |
 | ingredients, books, keys, potions, the rest | 402 | 398, the set has none |
 
-**Taken on 24 December 2026 by 17:38,** `game046i`: all four of the watch, the old cuirass, armour and helmet of the Mythic Dawn, apron, black robe, robe of the emperor, hoe, rake, `.work/icons293/own`, 12 things, 256 and 1024 each. The sheet for him: `.work/НА ОТСМОТР НИКОЛАЕМ/046 значки доспехов/vse_novye_snimki.webp`, opened on his screen at 17:41. Again: the rake, its teeth look away, and the hoe, its blade is small, the Mythic Dawn cut to the body.
+**Taken on 24 December 2026 by 17:38,** `game046i`: all four of the watch, the old cuirass, armour and helmet of the Mythic Dawn, apron, black robe, robe of the emperor, hoe, rake, `.work/icons293/own`, 12 things, 256 and 1024 each. The sheet for him: `.work/НА ОТСМОТР НИКОЛАЕМ/046 значки доспехов/vse_novye_snimki.webp`, opened on his screen at 17:40. Again: the rake, its teeth look away, and the hoe, its blade is small, the Mythic Dawn cut to the body.
 
 [AI] Order: the sliders go before the clothes. The clothes can be taken from one list, about 8 s a thing, when the model and the colour are read from the record: robes share one model and the material makes the colour, a worn thing is taken from its front, 90 degrees, the sky has to be overcast, a clear one paints metal blue. My advice to him: the clothes in the version after 0.4.6. The small things only with his word. [/AI]
 
