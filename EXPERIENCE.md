@@ -114,6 +114,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0843 · 2026-12-24 · ❌→✅ · #release #shell #git #oblivion #review
+class: shell-lied
+none-cheap: one grep over a new script, the line is below
+**Context:** the publication script of 0.4.6, `release.sh stage | merge | draft | publish`, was read line by line before its first run.
+**Tried / did:** its line `! grep "wait: " notes` was to stop the row while a promise of the notes had not been seen. Its step `merge` went through the two repositories in one loop, fetch, question, push.
+**Result:** ❌ `set -e` passes over a command turned round by `!`, a mark left in the notes would have gone out. And the public `main` had a commit of its own: the loop would have made the private half public under its tag and stopped at the second one. ✅ `if grep …; then exit 1; fi`, and every question to every repository before the first push.
+**Lesson:** a script that sends something out in two places asks everything of both places first, then sends. A guard written as `! command` guards nothing under `set -e`.
+**Repro:** `bash -c 'set -e; ! echo wait | grep wait; echo reached'` prints `reached`. Look for the others: `grep -nE '^ *! ' <script>`.
+**Not for:** `!` inside of `if`, `while`, `&&` and `||`, there it answers as it should.
+
 ### EXP-0842 · 2026-12-24 · ❌→✅ · #oblivion #release #documentation #media
 class: rule-held-by-memory
 mechanized: `testcases/tools/komp_notes_media.py`, asked by `komp043_publish.py check` and `publish`

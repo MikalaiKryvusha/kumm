@@ -67,6 +67,16 @@ Order: `.work/team045c/five_game046l.txt`, commands and knowledge of the seat be
 - KNOWLEDGE: a saved setting without a row does not live over a restart, game map · who reads the distance of the shrubs, engine notebook · the English main menu and the digest of the remote, `REMOTE.md` · EXP-0841.
 <!-- /game046k -->
 
+<!-- build046l -->
+## The assembly and the publication of 0.4.6, seat build046l, session f304e1e8, from 21:53 on 24 December 2026
+
+- [x] The mark `language` has left the notes, public d1c4b10. `main` of the public half had a commit of its own, 4ffee4c, it is merged into `0.4.6` without a change of any file, 695c6dc. Without that the step `merge` would have stopped halfway, the private half already public.
+- [x] `.work/g46k/k/release.sh <c3> stage | merge | draft | publish` takes the candidate by its name now and asks both halves before the first push. Before, its line `! grep wait` stopped nothing, `set -e` passes over an inverted command.
+- [ ] ⚠️ **The step `merge` has never run.** The automatic check of permissions refused a run of it, on the real repositories and on toy ones. Read it by eye before the word «публикуй».
+- [ ] 📦 **Candidate c3** is composed out of private dfee0ff and public 265d3fb, KrinikOblivionGraphics build 32, bug 301, case L2: `.work/komp046/c3`, `.work/build046l/c3.txt`. Then the update from 0.4.5 by the launcher, the game has to be closed for it, and `python -B -X utf8 .work/b046k/diff12.py c2 c3`.
+- [x] The pictures of the notes were fetched without a login and looked at on 24 December 2026 22:00, 17 of 17 show what their items say.
+<!-- /build046l -->
+
 <!-- build046k -->
 ## The candidate of 0.4.6, seat build046k, session 45e6e1ff, closed on 24 December 2026 at his word of 20:37, `main045k` has it all
 
