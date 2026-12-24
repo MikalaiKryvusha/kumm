@@ -2,16 +2,16 @@
 
 > **Created:** 2026-12-24 03:30 +03:00 Minsk · seat launcher056
 > **Parent:** [review of the architecture](../testcases/reports/2026-12-24_komp045_architecture.md), findings 4 to 18 · [report of 0.5.6](../testcases/reports/2026-12-24_launcher056_settings.md), section 5
-> **Status:** 📋 collected, nothing begun, the number of the version is open
+> **Status:** 🔧 24 December 2026 07:20: the first three are repaired and checked on the built EXE, branch `feature/launcher-dead-ends` of the public repository, folder `.work/launcher057`. The window was not opened, the number of the version is open
 > **Outbound:** stands `testcases/tools/komp_arch045.py` D1 and D2, `komp056_settings.py` S13
 
 **Goal.** Avoid: no state of the game folder from which the launcher shows no way on. **Done when** D1, D2 and S13 describe a way out instead of a dead end, on the built EXE.
 
 ## First, a player can meet them
 
-- [ ] **A file changes after a power cut (finding 4, D1).** The way back refuses for good. The changed file goes into `.komp/repair-backups`, the rest goes back. The method is there since 0.5.6: `KompInstall.KeepCopy`.
-- [ ] **A damaged receipt (finding 5, D2).** Write it anew from the catalogue in the folder of the pack when every file has its digest.
-- [ ] **A copy in `repair-backups` that the player has changed himself (S13).** The same edit of the same file is refused, «Файл … не совпал с образцом сборки», without a way out. A second copy under the next free name would do. `komp159_recovery.py` demands the refusal for the repair today, so its expectation changes with it.
+- [x] **A file changes after a power cut (finding 4, D1).** The way back refuses for good. The changed file goes into `.komp/repair-backups`, the rest goes back. The method is there since 0.5.6: `KompInstall.KeepCopy`.
+- [x] **A damaged receipt (finding 5, D2).** Not from the catalogue: reading 14 GB and guessing the edition would be the heavy way. The receipt has a copy beside it, `.komp/installation.copy.json`, written after every installation. An installation made by 0.5.6 or older gets it with its next update.
+- [x] **A copy in `repair-backups` that the player has changed himself (S13).** The next copy gets a number. The same edit of the same file is refused, «Файл … не совпал с образцом сборки», without a way out. A second copy under the next free name would do. `komp159_recovery.py` demands the refusal for the repair today, so its expectation changes with it.
 - [ ] **«Проверить» refuses without the name of the file:** a folder in the place of a file, a lost original. `KompPlanner.Verify` throws the bare reason, `u.conflict` has the sentence with the name.
 
 ## Then, for us

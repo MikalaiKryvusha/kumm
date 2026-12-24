@@ -103,11 +103,8 @@ def exercise(profile,stop,conflict=False,pressure=None):
             digest=sha(current.read_bytes()) if current.is_file() else None
             assert digest==row['after' if index<stop else 'before'],(index,row,digest)
     if conflict:
-        latest=snapshot()
+        # Another program changes a file that was placed before the stop. The way back stays open, the change goes into repair-backups.
         put(data+'A.esp',b'external change')
-        blocked=snapshot()
-        assert 'conflict refused' in run(folder,'conflict') and pending.is_file() and snapshot()==blocked
-        put(data+'A.esp',latest[data+'A.esp'])
     if pressure is None:
         run(folder,'recover')
     else:
@@ -116,13 +113,13 @@ def exercise(profile,stop,conflict=False,pressure=None):
     assert not pending.exists() and snapshot()==before
     run(folder,'recover')
     assert snapshot()==before
+    expected=[first,b'my second edit']
     if conflict:
-        saved,=list((game/backup).rglob('A.esp'))
-        original=saved.read_bytes()
-        saved.write_bytes(b'changed backup')
-        assert 'backup conflict refused' in run(folder,'backup-conflict')
-        assert saved.read_bytes()==b'changed backup' and snapshot()==before and not pending.exists()
-        saved.write_bytes(original)
+        copies={p.read_bytes():p for p in (game/backup).rglob('A.esp')}
+        assert set(copies)=={first,b'external change'},copies
+        # A copy the player goes on with is his. The repair puts the next one beside it.
+        copies[first].write_bytes(b'changed backup')
+        expected+=[b'external change',b'changed backup']
     assert 'backup budget 0\n' in run(folder,'repair').replace('\r','')
     assert all((game/path).read_bytes()==value for path,value in files.items())
     assert (game/'save.sav').read_bytes()==b'keep' and (game/data/'personal.txt').read_bytes()==b'unrelated'
@@ -133,7 +130,7 @@ def exercise(profile,stop,conflict=False,pressure=None):
     assert snapshot()==restored
     backups=sorted(p.read_bytes() for p in (game/backup).rglob('*') if p.is_file())
     print('recovered',profile,'step',stop,'conflict',conflict,'backup files',len(backups),'bytes',sum(map(len,backups)),flush=True)
-    assert backups==sorted([first,b'my second edit']),list(map(len,backups))
+    assert backups==sorted(expected),list(map(len,backups))
     if pressure is None and profile=='full' and stop==1:
         put(data+'A.esp',b'new first version')
         put(data+'B.esp',b'my second edit')
@@ -161,4 +158,4 @@ if __name__=='__main__':
         for profile,stop,conflict in [('full',1,False),('fixed',2,True),('full',0,False),('full',3,False),
                                       ('full',4,False),('full',5,False),('fixed',4,False)]:
             exercise(profile,stop,conflict)
-        print('PASS process interruption, rollback, conflict protection, retry and exact backup inventory')
+        print('PASS process interruption, rollback, changes of others kept, retry and exact backup inventory')

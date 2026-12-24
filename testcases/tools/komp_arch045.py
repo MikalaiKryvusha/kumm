@@ -2,12 +2,12 @@
 
     python -B -X utf8 testcases/tools/komp_arch045.py [launcher folder] [case ...]
 
-A made-up game and small packs, the installer of the real EXE. Nothing of the installed game is read or written. D1 and D2 describe what the
-launcher does TODAY, so a repaired launcher turns them red on purpose. D3 and D4 were repaired in 0.5.6, they describe the repair and are red on
-0.5.5. All about the repair stands in komp056_settings.py.
+A made-up game and small packs, the installer of the real EXE. Nothing of the installed game is read or written. Every case describes the repair, so
+an older launcher is red: D3 and D4 were repaired in 0.5.6, D1 and D2 after it, branch feature/launcher-dead-ends. All about the repair of 0.5.6
+stands in komp056_settings.py.
 
-D1  a power cut in the middle of an update, then one placed file is changed: is there a way back
-D2  the receipt is damaged: is there a way on
+D1  a power cut in the middle of an update, then one placed file is changed: the way back is open, the changed file is kept in repair-backups
+D2  the receipt is damaged or gone: its copy is read, installation, verification and removal go through, and the game is clean again
 D3  two updates and a removal: the older folders are offered with their size and go, bug 284
 D4  the player has changed one settings file of the pack: update and removal go through, his file is kept, bug 283
 [TESTED: 2026-12-24 · launcher 0.5.5 as it was, KUMM testcases/reports/2026-12-24_komp045_architecture.md, and 0.5.6,
@@ -63,10 +63,18 @@ def d1(root):
     placed = [r['path'] for i, r in enumerate(rows) if (pending.parent / f'{i}.previous').exists()]
     assert placed, 'nothing was placed before the stop'
     edit(s.game / placed[0])
-    back = [refused(s, new, 'recover') for _ in range(2)]
-    after = refused(s, new, 'install'), refused(s, new, 'remove')
-    assert pending.exists() and back[0] == back[1]
-    return f'changed {placed[0]} · the way back, twice: {back[0]} · install: {after[0]} · removal: {after[1]}'
+    theirs = (s.game / placed[0]).read_bytes()
+    (pending.parent / 'repair.tmp').write_bytes(b'half a copy of an attempt that was stopped')
+    s.run(new, 'recover')
+    assert not pending.exists()
+    kept = [p for p in (s.game / '.komp/repair-backups').rglob('*') if p.is_file()]
+    assert len(kept) == 1 and kept[0].read_bytes() == theirs, kept
+    assert 'clean True' in s.run(old, 'verify')     # the pack from before the update is whole
+    s.run(new, 'install')
+    assert 'clean True' in s.run(new, 'verify')
+    s.run(new, 'remove')
+    assert s.state() == s.first
+    return f'changed {placed[0]} · the way back is open, the file is kept, then the update and a removal go through'
 
 
 def d2(root):
@@ -74,19 +82,29 @@ def d2(root):
     pack = s.pack('0.5.0')
     s.run(pack, 'install')
     receipt = s.game / '.komp/installation.json'
+    copy = s.game / '.komp/installation.copy.json'
     whole = receipt.read_bytes()
-    receipt.write_bytes(whole[:len(whole) // 2])
-    said = refused(s, pack, 'install')
-    receipt.rename(receipt.with_suffix('.damaged'))
-    beside = refused(s, pack, 'install')
-    # What is left to a player: the whole folder .komp goes, and the originals of the game with it.
-    shutil.rmtree(s.game / '.komp')
-    assert 'status installed' in s.run(pack, 'install')
+    assert copy.read_bytes() == whole
+    for step, damage in enumerate(('half', 'gone', 'empty'), 1):
+        receipt.unlink()
+        if damage != 'gone':
+            receipt.write_bytes(whole[:len(whole) // 2] if damage == 'half' else b'')
+        assert 'clean True' in s.run(pack, 'verify'), damage
+        assert 'status installed' in s.run(pack, 'install'), damage
+        if damage != 'empty':
+            new = s.pack(f'0.5.{step}', {MODS + 'Edge_P.pak'})
+            s.run(new, 'install')                   # an update over a damaged receipt writes both anew
+            assert receipt.read_bytes() == copy.read_bytes() != whole
+            pack, whole = new, receipt.read_bytes()
     s.run(pack, 'remove')
-    now = s.state()
-    kept = [k for k in now if now[k] != s.first.get(k)]
-    assert kept, 'the game is clean again'
-    return f'install: {said} · without the receipt: {beside} · without .komp it installs, after a removal {kept} is still the file of the pack'
+    assert s.state() == s.first and not copy.exists() and not receipt.exists()
+    both = Stand(root, 'receipt_both')
+    pack = both.pack('0.5.0')
+    both.run(pack, 'install')
+    for name in ('installation.json', 'installation.copy.json'):
+        (both.game / '.komp' / name).write_bytes(b'{')
+    said = refused(both, pack, 'install')           # both damaged: nothing is guessed
+    return f'half, gone or empty: verification, installation, update and removal go through. Both damaged: {said}'
 
 
 def d3(root):

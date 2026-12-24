@@ -350,7 +350,7 @@ def s12(root):
 
 
 def s13(root):
-    """A changed copy in repair-backups is never written over."""
+    """A changed copy in repair-backups is never written over and never in the way, the next one stands beside it."""
     s = Stand(root, 's13')
     a = s.pack('0.5.0')
     s.run(a, 'install')
@@ -360,13 +360,10 @@ def s13(root):
     copy, = (s.game / KEPT).rglob('Markers.ini')
     copy.write_bytes(b'the player went on in the copy')
     s.edit(MARK, mine)
-    kept = s.everything()
-    s.refused(b, 'remove')
-    assert s.everything() == kept and copy.read_bytes() == b'the player went on in the copy'
-    copy.unlink()
     s.run(b, 'remove')
-    assert s.state() == s.first and s.copies() == [(MARK, mine)]
-    return 'refused and nothing lost, without that copy the removal goes through'
+    beside = copy.with_name(copy.name + '.2')
+    assert s.state() == s.first and copy.read_bytes() == b'the player went on in the copy' and beside.read_bytes() == mine
+    return 'the changed copy is untouched, the new one stands beside it as Markers.ini.2'
 
 
 # --- the folders of older packs. Every folder that is asked about gets its answer from a planner of the newest pack.
@@ -500,7 +497,7 @@ def f5(root):
 
 
 def f6(root):
-    """Nobody can say what the game needs: the installed folder is gone, an installation is open, the receipt is damaged."""
+    """Nobody can say what the game needs: the installed folder is gone, an installation is open, the receipt and its copy are damaged."""
     s, packs = series(root, 'f6', 3)
     assert len(offer(s, packs[2])[1]) == 2
     aside = packs[2].with_name('aside')
@@ -510,8 +507,12 @@ def f6(root):
     receipt = s.game / '.komp/installation.json'
     whole = receipt.read_bytes()
     receipt.write_bytes(whole[:90])
+    copy = receipt.with_name('installation.copy.json')
+    assert len(offer(s, packs[2])[1]) == 2         # the copy of the receipt answers
+    copy.write_bytes(whole[:90])
     assert offer(s, packs[2]) == (0, [])
     receipt.write_bytes(whole)
+    copy.write_bytes(whole)
     d = s.pack('0.5.3', {SMALL})
     s.kill(d, 1)
     assert offer(s, d) == (0, [])

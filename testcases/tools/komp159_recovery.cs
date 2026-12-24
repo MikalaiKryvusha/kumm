@@ -34,19 +34,12 @@ static class RecoveryStand
                 Check(status=="ready","initial "+status);
                 var plan=Call(planner,"Plan",state,"install",File.ReadAllText("profile"),"ru");
                 Call(installer,"Apply",state,"install",plan,null);
-            } else if(mode=="recover" || mode=="conflict") {
+            } else if(mode=="recover") {
                 if(status=="interrupted")
                     Check(Call(T("Games"),"PlayEntry",game)==null,"Play available while pending");
-                try {
-                    var empty=T("KompPlanner").GetProperty("Empty",Flags).GetValue(null);
-                    var recovery=Activator.CreateInstance(T("KompInstall"),Flags,null,new object[]{empty},null);
-                    Call(recovery,"Recover",state);
-                } catch(TargetInvocationException ex) when(mode=="conflict" && ex.InnerException is InvalidDataException) {
-                    Check(File.Exists("game/.komp/transaction/undo.json"),"lost undo after refusal");
-                    Console.WriteLine("conflict refused");
-                    return 0;
-                }
-                Check(mode!="conflict","conflict accepted");
+                var empty=T("KompPlanner").GetProperty("Empty",Flags).GetValue(null);
+                var recovery=Activator.CreateInstance(T("KompInstall"),Flags,null,new object[]{empty},null);
+                Call(recovery,"Recover",state);
             } else {
                 var job=Activator.CreateInstance(T("Job"),true);
                 var receipt=Call(T("KompPlanner"),"ReadJournal",game);
@@ -75,10 +68,6 @@ static class RecoveryStand
             Console.WriteLine(mode+" "+Member(Call(planner,"Inspect",game,false,false),"Status"));
             return 0;
         } catch(Exception e) {
-            if(args[2]=="backup-conflict" && e.GetBaseException() is InvalidDataException) {
-                Console.WriteLine("backup conflict refused");
-                return 0;
-            }
             Console.Error.WriteLine(e.GetBaseException());
             return 2;
         }
