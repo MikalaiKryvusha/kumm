@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0839 · 2026-12-24 · ❌→✅ · #oblivion #graphics #engine #research #testing
+class: turned-the-knob-before-asking-who-reads-it
+mechanized: `testcases/tools/komp_exe_cvar.py <exe> <name> ...` names the registration and every reader of a console variable, half a minute for sixteen names
+**Four sliders «changed nothing» for a whole evening, and three of the four had no chance to.** `foliage.CullDistanceScale` is read once, while a piece of the world loads, held between 0 and 1 and only for types of
+plants with a flag. `r.EmitterSpawnRateScale` belongs to the old Cascade particles, the game has Niagara. The fog was looked at outdoors, where our own script begins it at 50 000 units. The game had been started,
+turned and photographed for each of them before anybody asked the code.
+**Lesson:** before a number of the engine becomes a case in the game, ask the executable three things: who reads it, when (every frame, at the birth of an object, at the start), and what it is clamped to. The
+answer names the place where the change is visible, or says that this is the wrong number. «Nothing seen» is a result only for a number whose reader is known.
+**Repro:** `132_instances.md` of OblivionRemastered, two points of 24 December 2026.
+
 ### EXP-0838 · 2026-12-24 · ❌→✅ · #oblivion #model #claims #owner #formulas
 class: doubt-written-beside-the-number
 mechanized: `testcases/tools/komp_skill_points.py` lays the price of the running game beside the formula and beside the wrong one, 21 skills in one reading
