@@ -21,7 +21,7 @@ local FOG="KrinikOblivionGraphics.FogDistance"
 local FURTHER={["foliage.CullDistanceScale"]={"ViewDistanceQuality",{.8,.8,1,1},{.4,2,.05}},["r.Shadow.Virtual.SMRT.RayCountLocal"]={"ShadowQuality",{4,4,4,8},{0,16,1}},
     ["r.VolumetricFog.GridPixelSize"]={"ShadowQuality",{8,8,16,8},{4,16,1}},["r.MaxAnisotropy"]={"TextureQuality",{0,2,4,8},{0,16,1}},
     ["r.EmitterSpawnRateScale"]={"EffectsQuality",{.1,.25,.5,1},{.1,1,.05}}}
-local further=source:find("later=true",1,true)~=nil or source:find("since=2",1,true)~=nil
+local further=source:find("KrinikOblivionGraphics.FogDistance",1,true)~=nil      -- since 0.4.6, known by the slider itself and no more by a word of the table
 if further then
     RANGES[FOG]={.25,3,.05} RANGES["r.MotionBlur.Scale"]={0,1,.05}
     local known=0
