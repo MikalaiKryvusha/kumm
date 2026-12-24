@@ -55,6 +55,7 @@ The part a successor needs, the maps carry the short form of it.
 - [x] 2. A search for a ready set, none.
 - [ ] 3. The trial of thirteen things and six rings for the question below, 21 shots, `.work/icons047/probe.json`, asked of game046l for this night. With it the question whether the bag shows his picture or hers, bug 293 left it open.
 - [ ] 4. Two sheets «old and new» for Nikolai through `coord047`, `.work/icons047/finish.py <run>`: clothes, with a robe whole and one cut at the hem, and rings. Two bags side by side in the true size of 4K, every pair large beside them.
+  - 🔴 **The three questions go to him as an interview in the browser, with pictures.** [OWNER] 24 December 2026 22:45 Minsk, to icons047 · «интервью в браузере с картинками». So the sheets are no end in themselves: one document in `interviews/` with Q1 the pictures for all clothes, Q2 robes whole or larger with the hem cut, Q3 a picture for each kind of ring, every answer with its own picture beside it, shown by the contour, house rule 36.
 - [ ] 5. After his yes the other shots, about half an hour of a hidden game, `shots.json`.
 - [ ] 6. The pictures into `own_icons` of `feature/clothes-icons`, grown from 0.4.6. ✅ The step and its test are there since 24 December 2026: red on the 194, green with stand-ins for all, `.work/icons047/with_stubs.py`, 657 pictures and 20.4 MB in the archive, 16.0 in 0.4.6. The public half has no change.
 - [ ] 7. The look in the inventory, stills into `docs/releases/media/0.4.7` in the same run.
