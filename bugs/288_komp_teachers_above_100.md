@@ -1,0 +1,68 @@
+# Bug 288 — six masters teach only up to 100 though the pack has lifted the limit
+
+**Status:** 🔧 the repair is in the composer, `feature/lua-one-thread`, not in the game yet
+**Severity:** S2: every player of Full whose skill has passed 100, six of 21 skills
+**Version/build:** Full in all four variants, published 0.4.4 and the trial pack of 0.4.6 · **When/context:** 2026-12-24 07:37 +03:00 Minsk, phase 3 of the audit of mods, seat lua046c
+**Goal:** Achieve. Every master of the pack teaches a hero above 100, as [Simple Uncapped Skills](https://www.nexusmods.com/oblivionremastered/mods/2445) has set it.
+**Fixing:** this session, pack 0.4.6.
+
+## Symptom
+
+- **Expected:** a hero with a skill above 100 and gold takes a lesson from the master of that skill. The mod gives all 21 masters the limit 255.
+- **Actual, by the files:** Marana Rian (Sneak), Alawen (Marksman), Tooth-in-the-Sea (Alteration), Bralsa Andaren (Destruction), Torbern (Acrobatics) and Irene Metrick (Blunt) have 100 at the end of the load order. The other fifteen have 255.
+
+## Repro
+
+`BASE=<0.4.4> python -B -X utf8 tools/pack050/test_teachers.py` of the pack repository, `test_six_of_them_did_not`. In the game: skill above 100, the lesson of one of the six. [NOT-TESTED in the game]
+
+## Forensics
+
+The field AIDT of the six records, byte 9 is the level up to which somebody teaches, through the load order, the same in all four variants:
+
+| Plugin | Limit |
+|---|---|
+| Oblivion.esm, AltarESPMain.esp, the unofficial patch | 100 |
+| SimpleUncappedSkills.esp, for three of them its patch for UORP too | 255 |
+| **Traveling Npcs Carry Torches.esp** | **100** |
+| Bashed Patch, 0.esp | 100 |
+
+## Root cause
+
+A plugin carries whole records. Traveling NPCs Carry Torches wants a torch for these travellers, brings the rest of the record as the game has it and stands behind the skills. The Bashed Patch has merged the things and taken the number of the last plugin.
+
+**INTENT:** code gives 100; the mod of the skills sets 255 for its 21 masters; README row 97 says «Навыки можно развивать выше 100».
+
+## Fix
+
+- [x] The step `teachers` of the composer, `tools/pack050/teachers.py`: one byte in six records of every Bashed Patch of Full, the last word of the load order. The torches stay.
+- [x] The guard, `test_teachers.py`: 21 masters at 255 at the end of the load order of every Full variant, red on 0.4.4 with these six.
+- [ ] The game: the hero has Marksman 110, Alawen gives a lesson. The masters ask for a small task first, the stand has to pass it. Control: the same hero and 0.4.5.
+- [ ] A line in the notes of 0.4.6 after it was seen.
+
+**TWINS:** `testcases/tools/komp_plugin_undo.py` asked the whole load order for changes that a later plugin takes back to the value of the game: 155 fields. Every value was read on 24 December 2026:
+
+| Group | Fields | Verdict |
+|---|---|---|
+| teachers, AIDT | 6 | **this bug** |
+| things of guards and knights, CNTO | 18 | harmless: UORP takes one spare shirt and one pair of trousers out of the pocket of 11 guards, one archer gets his arrows once and no new ones, six knights of the Nine differ in the order alone |
+| hair length, LNAM | 22 | harmless, the same number to the fifth digit |
+| climate, water and frame of towns, WRLD | 45 | harmless, three defaults an editor writes into 15 towns, the same in each: climate 15F, water 18, an empty frame. The game has none there |
+| light of ten rooms, XCLL | 10 | harmless, the same four bytes in each: fog from 0.0001 in place of 0. [AI] As far as known a cure for black rooms in the renderer of 2006 [/AI] |
+| regions of cells, XCLR | 12 | harmless, the same regions in the other order, all twelve |
+| XTLI of dungeons | 7 | the value of the game is back, right for six of them |
+| scripts of horses, SCRO and SCDA | 11 | wanted, the Deluxe part of UORP adds the armour of the add-on |
+| names of four ruins, FULL | 4 | wanted, the key of the text table is back, so the name is Russian again |
+| the potion against vampirism, SCIT | 1 | harmless, three bytes of filler |
+| filler of two factions, SNAM, and the lowest level of one man, ACBS, 1 in place of 0 | 3 | harmless |
+| linked regions of the cell 023777, XXXX and XLRL, lost by Little Locations to UORP | 2 | open, small |
+| pictures of five robes, ICON | 5 | open, small: does the remaster draw a thing by this field at all |
+| script of the dark minion of Vile Lair, SCVR, SCRO | 2 | open, small: No Annoying Messages has the script of the game, UORP has a quest beside its own version of the script. Whether both together count a deed twice was not read |
+| spells of two pirates and of two forms of Atrabhi, SPLO, two skeletons, MODL, one text of a quest | 7 | open, small |
+
+## Decisions made without the owner
+
+The repair stands in the Bashed Patch and not in the plugin of the torches: the file of the author stays as it came.
+
+## Links
+
+[Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3 · [epic 176](../../OblivionRemastered/plans/176_EPIC_skills_without_end.md), skills without an end · [bug 273](273_komp_ru_alt_voice.md)

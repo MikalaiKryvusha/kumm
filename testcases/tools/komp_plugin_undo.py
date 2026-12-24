@@ -1,6 +1,7 @@
 """Which change of a mod another plugin takes back to the value of the game itself. The finished load order, the Bashed Patch included. Epic 180, phase 3.
 
   komp_plugin_undo.py <composed pack> <en|ru> <report.json> [<tag of record> ...]      Full, original voices
+  komp_plugin_undo.py show <report.json> <tag of record> <field> [<how many>]           the values of a group, the game and the mod that lost
 
 A record a plugin brings holds all of its fields, also those the author never touched. When it stands behind a mod that has changed such a field, the change is
 gone though nobody wanted that. A finding is: a plugin has set a field of a record of the game to another value than the game, a later plugin has the
@@ -102,7 +103,19 @@ def main(pack, language, report, *only):
         print(f"{by} < {lost} · {record} {field} · {len(records)}: {', '.join(sorted(records)[:5])}")
 
 
+def show(report, record, field, most=8):
+    rows = [f for f in json.loads(Path(report).read_text("utf8")) if (f["record"], f["field"]) == (record, field)]
+    print(len(rows), "in the report")
+    for f in rows[:int(most)]:
+        print(f"{f['name']} {f['form']} · {f['by']} takes it back from {f['lost']}", *(["and", *f["also"]] if f["also"] else []))
+        for word, value in (("game", f["game"]), ("mod ", f["was"])):
+            print("   ", word, " | ".join(value)[:260] or "no such field")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
+    if sys.argv[1] == "show":
+        show(*sys.argv[2:])
+        raise SystemExit
     main(*sys.argv[1:])
