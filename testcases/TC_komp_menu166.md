@@ -3,7 +3,7 @@
 > **Created:** 2026-12-24 10:20 +03:00 Minsk · by the coordinator, seat main045f
 > **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
 > **Basis:** his order of 21 December 19:43 to 19:47, 22 December 17:42, 24 December 09:54 to 09:59, 10:05 and 10:11, all verbatim in plan 166 · the mockup he has chosen from, `tools/pack050/design/menu.html`
-> **Status:** first start on 24 December 2026, 10:32, [report](reports/2026-12-24_komp046_menu.md): M1 to M5 and M7 to M11 pass, M6 is red, the rest has not run. The [cases of the withdrawn page](TC_komp_transparent166.md) keep what is known about the world behind the menu
+> **Status:** every case is seen in the game on 24 December 2026, [first start](reports/2026-12-24_komp046_menu.md), [the hand and the rest](reports/2026-12-24_komp046_menu_hand.md), build 27. Open: his own eye. The [cases of the withdrawn page](TC_komp_transparent166.md) keep what is known about the world behind the menu
 > **Outbound:** `testcases/tools/komp_menu166.py`, the reports of the runs
 
 **Dimensions:** how it is opened (mouse, Enter, gamepad) · input in the menu (mouse, keys, gamepad, typed number) · kind of row (slider, steps, preset) · state (whole, held, after a step, on the way in and out) · what interrupts (Escape, tab keys, danger, load, death, the window closes) · place (world, inside, title menu) · language · size of the screen · edition
@@ -25,22 +25,22 @@
 
 | Case | Situation and action | Expected | Status |
 |---|---|---|---|
-| M6 | R in the menu, on every slider, after a rest and in the same frame as a step | the row in use has the number R gives on the page, in the row, the text and the engine | **fail**, 0.20 instead of 0.80, m166a |
+| M6 | R in the menu, on every slider, after a rest and in the same frame as a step | the row in use has the number R gives on the page, in the row, the text and the engine | pass, g2, g3, 17 sliders |
 | M9 | After the return with a changed number | the page knows of it: «Применить изменения» keeps it, leaving without it asks | pass, m166a |
 | M10 | The window closes out of the open menu | the world runs, no layer of the freeze is left, the stack of menus is empty, the next window opens | pass, stack 0, m166a |
 | M11 | The next window | the page as in M1 | pass, m166a |
 | M12 | «кнопка должна открывать меню в любой момент», 24 December 12:19 · an enemy stands beside the hero while the menu is open | the menu stays, the sliders work. Creatures and people stand still behind the menu, his «Да, так даже лучше», 13:21, so nobody can hurt the hero there | pass, g3: a troll beside the hero, a creature that did not move for 9 s |
-| M13 | the same words · the button while an enemy fights the hero | the menu opens as in M2 | |
-| M13b | the hero dies behind the menu | as after any death: nothing of the menu is left, a save loads, the next window opens and its page is whole | |
+| M13 | the same words · the button while an enemy fights the hero | the menu opens as in M2 | partly: the menu opens beside a troll, a fight under way was not met. The module asks nothing about enemies |
+| M13b | the hero dies behind the menu | as after any death: nothing of the menu is left, a save loads, the next window opens and its page is whole | pass, g4. The order to die waits until the menu is closed |
 | M12b | The menu closes, people and creatures go on | the creature walks on, the world runs | pass, g3 |
-| M14 | Q, E, A, D, F, T in the menu, given as the actions of the game | the menu stays, no page changes. T held resets nothing: on the page it resets every setting, in the menu that would be the window and the resolution too, which it does not show | |
-| M15 | Every way out of the window after the menu, `komp_view_ways.py` | the menus open again, bug 289 | |
-| M16 | The title menu | no such button, the page of 0.4.5 | |
-| M17 | A step, then Escape within the 3 s | the menu comes back first, a second Escape leads to the page | |
-| M18 | Mouse, keys and a gamepad of a hand, the game in front | as M2 to M7 | |
-| M19 | 720p, 1080p, 1440p, 4K, ultrawide | every word is read, nothing is cut | |
-| M20 | English | the same, no Russian word | |
-| cost | The menu closed, open and still, a slider held | closed: no work of ours. Open: ten looks a second. Frames beside those of the game without a menu | |
+| M14 | Q, E, A, D, F, T in the menu, given as the actions of the game | the menu stays, no page changes. T held resets nothing: on the page it resets every setting, in the menu that would be the window and the resolution too, which it does not show | pass, g3 |
+| M15 | Every way out of the window after the menu, `komp_menu166.py ways` | the menus open again, bug 289 | pass, g3, seven ways, 21 of 21 |
+| M16 | The title menu | no such button, the page of 0.4.5 | pass, g9 |
+| M17 | A step, then Escape within the 3 s | the menu comes back first, a second Escape leads to the page | pass, g3, 12 of 12 |
+| M18 | Mouse, keys and a gamepad of a hand, the game in front | as M2 to M7 | pass, g1, g2, mouse, wheel, keys, typed numbers, a lost focus, a gamepad |
+| M19 | 720p, 1080p, 1440p, 4K, ultrawide | every word is read, nothing is cut | pass, g3, 1280x720 and 3440x1440, 3840x2160 all others |
+| M20 | English | the same, no Russian word | pass, g4 |
+| cost | The menu closed, open and still, a slider held | closed: no work of ours. Open: ten looks a second. Frames beside those of the game without a menu | read, g4: closed nothing, open 0.03 ms a look. The window of the game itself costs 10 ms a frame, on its own page too |
 
 **Neighbours, house rule 39:** the other pages of the settings · the map and the inventory afterwards, their blur and pause · the sliders on the page itself, with «Применить», «Сбросить», «Сбросить всё» as in 0.4.5 · a preset on the page · the footer of the page after the return.
 
