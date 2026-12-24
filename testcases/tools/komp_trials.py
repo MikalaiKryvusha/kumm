@@ -9,6 +9,7 @@ Cases of testcases/TC_komp_trials180.md. [NOT-TESTED in the game]
 Nothing is saved. A trial gives the hero what it needs and reads the answer in the memory of the game or in the models of its menus, `komp_forms.py` and the remote.
 """
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -35,6 +36,9 @@ ROBE, SHIELDED = "000748AB", "00049663"                                      # t
 GREAVES = {"iron": "0001C6D0", "leather": "00023198", "ebony": "00036354"}
 ROBED = {"umbacano": "0002AB4E", "lady_rogbut": "0000BE80", "lucien": "000224ED", "arriana": "000234AA"}
 SWORD, BOW = "00000C0C", "00025231"
+NEXT_TAB = """
+ for _,w in ipairs(FindAllOf("WBP_OriginalMenu_Inventory_C") or {}) do if valid(w) and w:IsVisible() then w:ChangeTab(true) return "next tab" end end return "no page"
+"""
 # Eleven rows fit on the page without scrolling. Iron, leather and ebony, then the other sets.
 ARMOUR = {"one": "0001C6D1 0001C6CE 000352C1 0001C6D2 0002319A 0002319C 0002319B 00023199 0002AD85 00036351 00036356",
           "two": "00036343 0003633F 00036344 0002C0FE 0002C104 0003635B 00036357 0002299C 000229A1 00036349 0003634F"}
@@ -282,10 +286,19 @@ class Trials(tour.Tour):
 
     def eyes(self):
         """Bug 294: the eyes of two orcs and a daedroth, from near."""
-        for label, base, away in (("orc_lady", "0000BE80", 32), ("orc_lord", "0000BE7F", 32), ("daedroth", "0002B19A", 110)):
+        for label, base, away, lens, lift in (("orc_lady", "0000BE80", 170, 9, 8), ("orc_lord", "0000BE7F", 170, 9, 8), ("daedroth", "0002B19A", 330, 14, 8)):
             ref = self.person(base)
             time.sleep(8)
-            self.portrait(f"eyes_{label}", ref, away, (0, 25), False)
+            # From 32 units the game makes the person see-through, run old1. So the camera stands back and looks through a long lens.
+            hx, hy, hz, _, _, _, fx, fy = (float(v) for v in self.g.ask(tour.POINTS, ref).split())
+            face = math.degrees(math.atan2(fy, fx))
+            for angle in (0, 25):
+                a = math.radians(face + angle)
+                self.scene.send("wcam", f"{hx + math.cos(a) * away:.0f} {hy + math.sin(a) * away:.0f} {hz + lift:.0f} {face + angle + 180:.0f} 0")
+                self.g.ask("KompPhotoCam.CameraComponent.FieldOfView=tonumber(arg) return arg", str(lens))
+                time.sleep(3)
+                self.g.still(f"eyes_{label}_{angle}", 3840)
+            self.scene.send("wcam", "stop")
             self.gone(ref)
             self.say("SEE", f"eyes of {label}, bug 294")
 
@@ -298,6 +311,9 @@ class Trials(tour.Tour):
             self.con(*(f"player.additem {f} 1" for f in forms.split()))
             time.sleep(1)
             self.open("Inventory")
+            time.sleep(1)
+            if label != "weapons":          # the page opens with the weapons, armour is one tab further
+                self.g.ask(NEXT_TAB)
             rows = [r for r in self.g.ask(self.rows).splitlines() if r]
             time.sleep(2)           # the pictures are loaded when the page opens
             self.g.still(f"icons_{label}", 3840)
