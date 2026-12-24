@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-Phase 1 of epic 169 against acceptance 1 of the [epic](../../../OblivionRemastered/plans/169_EPIC_komp042.md) and the checks of [plan 170](../../../OblivionRemastered/plans/170_epic169_1_candidate.md): the candidate holds the five chosen changes and nothing else, a repeated build gives the same bytes, damaged input is refused.
+Phase 1 of epic 169 against acceptance 1 of the [epic](../../../OblivionRemastered/plans/169_DONE_EPIC_komp042.md) and the checks of [plan 170](../../../OblivionRemastered/plans/170_DONE_epic169_1_candidate.md): the candidate holds the five chosen changes and nothing else, a repeated build gives the same bytes, damaged input is refused.
 
 ## 2. Contour
 

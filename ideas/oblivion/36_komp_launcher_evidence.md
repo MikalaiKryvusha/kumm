@@ -1,7 +1,7 @@
 # Idea 36 · Bind every verification run to the executable and test inputs
 
 > **Created:** 2026-12-21 · [AI] second launcher review
-> **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+> **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md)
 > **Status:** Partial evidence in the local report. Automatic per-run capture remains open.
 > **Outbound:** Local verification only. Publication deferred.
 

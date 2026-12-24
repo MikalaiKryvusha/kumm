@@ -1,6 +1,6 @@
 # Selective delivery on the isolated 0.4.1 stand
 
-Basis: [plan 147, step 3](../../OblivionRemastered/plans/147_EPIC_launcher110.md). Use full05 and the actual launcher assembly against loopback. Keep the owner's game read-only. Count the manifest and catalogue separately. Derive expected bodies independently from catalogue sources, the prior objects and actual transfer group sizes.
+Basis: [plan 147, step 3](../../OblivionRemastered/plans/147_DONE_EPIC_launcher110.md). Use full05 and the actual launcher assembly against loopback. Keep the owner's game read-only. Count the manifest and catalogue separately. Derive expected bodies independently from catalogue sources, the prior objects and actual transfer group sizes.
 
 - [x] Equivalence partitions. Update from each 0.4.0 profile. Fixed has no missing payload with the complete 0.4.0 cache. Full RU needs 5,208,300 bytes and Full EN needs 5,207,952. Preserve original language, check settings, removed paths, unrelated files, receipt and every selected hash. Unselected paths must stay absent in a new bundle.
 - [x] Failure and retry. Interrupt a Full object halfway. Keep the old receipt. Retry with exact Range offset and the corresponding smaller confirmation. Decline a download before writing, retry, and compare request logs.

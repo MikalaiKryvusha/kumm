@@ -2,7 +2,7 @@
 
 ## 1. Scope and baseline
 
-[Plan 160](../../../OblivionRemastered/plans/160_epic159_1_reliability.md) · [Technical references](../../../OblivionRemastered/researches/159_launcher_quality.md). Start from 9959fdd. The tested candidate is 60fad99 on the existing local branch, SHA-256 DFA7E1D8D5D51E3306F9C2D32C1D2ACCE3667A0DD4BB5471FE8C85FA1986DCBE. No deployment, release or change to the installed game. The public 0.4.1 documentation update is independent.
+[Plan 160](../../../OblivionRemastered/plans/160_DONE_epic159_1_reliability.md) · [Technical references](../../../OblivionRemastered/researches/159_launcher_quality.md). Start from 9959fdd. The tested candidate is 60fad99 on the existing local branch, SHA-256 DFA7E1D8D5D51E3306F9C2D32C1D2ACCE3667A0DD4BB5471FE8C85FA1986DCBE. No deployment, release or change to the installed game. The public 0.4.1 documentation update is independent.
 
 ## 2. Environment
 

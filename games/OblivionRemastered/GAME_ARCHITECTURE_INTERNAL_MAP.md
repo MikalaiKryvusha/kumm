@@ -297,7 +297,7 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 - The command CreateFullActorCopy also copies everything its source holds, 6A0934F. The things a reference holds beside its record are extra data of kind 1A.
 - All addresses and limits: `researches/132_birth_paths.md` of the private Oblivion repository, first paragraphs.
 
-### Text language, class page and autosaves (22 December 2026, Steam 1.512.105.0, runs e1 and e2 of [plan 171](../../../OblivionRemastered/plans/171_epic169_2_game.md))
+### Text language, class page and autosaves (22 December 2026, Steam 1.512.105.0, runs e1 and e2 of [plan 171](../../../OblivionRemastered/plans/171_DONE_epic169_2_game.md))
 
 - The text language is stored in `SaveGames/Save_Settings.sav` as the pair `culture=` → `ru` or `en`, not in the ini files. Replacing the two letters in a copy starts the game in the other language. The graphics choices live in the same file and are written when Apply Changes is pressed.
 - **The name of the speaker in a conversation** (assets of 1.512.105.0, read 23 December 2026 16:03) stands in its own widget `UI/Modern/GameMenuLayer/dialog/WBP_ModernMenu_Dialog_Subtitle`, the window `WBP_ModernMenu_Dialog` only holds it as `dialog_speaker`. Behind the text `dialog_name` lie two layers: `Border_0` with `T_Dialog_NameFrame`, whose `BrushColor` is not stored and is opaque white, and the image `Shadow` with `T_UI_shadow_Name` at opacity 0.3, 80 units wider on every side. The letters have an outline of 2 of their own, the subtitle `dialog_subtitle` has 1. Our `KrinikOblivionDialogueNames_P` sets both opacities to zero, `tools/pack043/dialogue_names.py`.

@@ -1,6 +1,6 @@
 # KOMP 0.4.1 and Launcher 1.1.0 · local release preparation
 
-20 December 2026, Minsk. [Owner scope](../../../OblivionRemastered/plans/144_EPIC_komp041.md) · [checklist](../TC_komp041_materials.md) · [delivery tests](2026-12-20_komp110_delivery.md).
+20 December 2026, Minsk. [Owner scope](../../../OblivionRemastered/plans/144_DONE_EPIC_komp041.md) · [checklist](../TC_komp041_materials.md) · [delivery tests](2026-12-20_komp110_delivery.md).
 
 ## Installation and startup
 

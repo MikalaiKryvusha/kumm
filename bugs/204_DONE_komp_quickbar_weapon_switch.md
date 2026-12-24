@@ -15,7 +15,7 @@ With the HUD visible, assign a bow to 1 and a sword to 2. Draw the bow. Switch t
 
 ## 20 December · implementation and verification
 
-[Plan 150](../../OblivionRemastered/plans/150_epic147_4_config.md) · [Report](../testcases/reports/2026-12-20_komp041_release_progress.md). 29a0c8f implements the one-time rule under the installer transaction. The rule comes from pack/update-rules.json through the verified catalog. In 25 synthetic checks it preserved unrelated values, handled absent data and manual reversal, and rolled back the settings and receipt together after interruption. Real launcher on the full03 isolated Full RU update also passed. Keep the report open for the final candidate, both gameplay directions and the prior-launcher upgrade path.
+[Plan 150](../../OblivionRemastered/plans/150_DONE_epic147_4_config.md) · [Report](../testcases/reports/2026-12-20_komp041_release_progress.md). 29a0c8f implements the one-time rule under the installer transaction. The rule comes from pack/update-rules.json through the verified catalog. In 25 synthetic checks it preserved unrelated values, handled absent data and manual reversal, and rolled back the settings and receipt together after interruption. Real launcher on the full03 isolated Full RU update also passed. Keep the report open for the final candidate, both gameplay directions and the prior-launcher upgrade path.
 
 ## Verification plan
 

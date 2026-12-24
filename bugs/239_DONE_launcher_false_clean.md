@@ -40,4 +40,4 @@ Functional run: All four negative controls passed. Normal verify, repair and unc
 
 ## Links
 
-[Operational plans](../../OblivionRemastered/plans/159_EPIC_launcher_quality.md) · [Launcher backlog](../plans/launcher050_backlog.md)
+[Operational plans](../../OblivionRemastered/plans/159_DONE_EPIC_launcher_quality.md) · [Launcher backlog](../plans/launcher050_backlog.md)

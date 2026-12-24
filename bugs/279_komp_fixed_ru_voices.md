@@ -1,5 +1,7 @@
 # Bug 279 · Fixed Vanilla stayed behind Full: old Russian voices, Performance Fix, UE4SS and menu module
 
+> ✅ **DONE, public since pack 0.4.4.** The section at the end says how it was verified, the status lines below are history.
+
 > **Created:** 2026-12-23 18:00 +03:00 Minsk · **Updated:** 2026-12-23 18:15 +03:00 +03:00 · **Severity:** S1, the owner's trust and every player of Fixed Vanilla
 > **Parent:** [epic 175, pack 0.4.3](../../OblivionRemastered/plans/175_EPIC_komp043.md)
 > **Status:** ✅ released in pack 0.4.4 on 23 December 2026, 20:30. Both languages of Fixed ran in the game, four updates by the public launcher pass, [runs](../testcases/reports/2026-12-23_komp044_fixed.md). `tools/editions.py` refuses an edition that is behind
@@ -47,3 +49,9 @@ TWINS: searched every shared path of all four Fixed variants against Full — fo
 ## Decisions made without the owner
 
 [AI] The names in conversations without a dark plate (KrinikOblivionDialogueNames) stay in Full, a mod of its own. The Russian name of the hero stayed out of candidates 1 to 4 too, until he decided at 19:03. A hero named in Russian in Full ends the game when his named save is loaded in Fixed, [bug 205](205_DONE_komp_load_1509.md). To be told to him.
+
+## ✅ STATUS: DONE (2026-12-24 22:13 +03:00)
+
+- What was done: Fixed Vanilla has the Russian voices, the newest OblivionPerfFix, UE4SS and menu module, and `tools/editions.py` refuses an edition that stays behind.
+- Where: public since pack 0.4.4.
+- How verified: both languages in the game and four updates by the public launcher, [run](../testcases/reports/2026-12-23_komp044_fixed.md).

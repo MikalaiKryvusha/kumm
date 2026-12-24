@@ -2,7 +2,7 @@
 
 [Results, exclusions and pending publication work](reports/2026-12-20_komp041_acceptance.md). The local acceptance scope below was completed. External delivery is separate.
 
-[Plan 144](../../OblivionRemastered/plans/144_EPIC_komp041.md), scope of 20 December at 19:58–19:59. Preserve the player's installation and settings during preparation. No publication.
+[Plan 144](../../OblivionRemastered/plans/144_DONE_EPIC_komp041.md), scope of 20 December at 19:58–19:59. Preserve the player's installation and settings during preparation. No publication.
 
 - [x] Compare the four Full labels to version.png and check the Fixed logo separately. Match catalogue, manifest, README, release links, guide filename, BuildInfo and the PDF embedded in the EXE. The feedback helper keeps its own independent assembly version.
 - [x] RU and EN release notes and storefront. Check every local target and heading, both launcher buttons, the exact future tags, the same three approved GIFs in each language, credits and removal of outdated prompts. Verify local rendering first. Remote delivery is a post-publication check.

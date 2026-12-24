@@ -40,4 +40,4 @@ Functional run: Final Full 21,428,933,493 B and Fixed 17,205,822,957 B. Commands
 
 ## Links
 
-[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md)

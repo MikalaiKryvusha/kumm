@@ -3,7 +3,7 @@
 > ✅ **DONE, public since launcher 0.5.0.** The section at the end says how it was verified, the status lines below are history.
 
 > **Created:** 2026-12-21 · [AI] second launcher review
-> **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+> **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md)
 > **Status:** Visible retry implemented locally. Unsupported operations and unavailable files have distinct messages.
 > **Outbound:** Local verification only. Publication deferred.
 

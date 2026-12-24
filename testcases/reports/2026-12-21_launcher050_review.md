@@ -1,6 +1,6 @@
 # Launcher 0.5.0 · local review and retest, 21 December 2026
 
-[Plan and decisions](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md) · [independent review](2026-12-21_launcher050_independent.md) · [sources](../../../OblivionRemastered/researches/154_launcher_compatibility.md) · [previous rehearsal](2026-12-21_komp042_local.md).
+[Plan and decisions](../../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md) · [independent review](2026-12-21_launcher050_independent.md) · [sources](../../../OblivionRemastered/researches/154_launcher_compatibility.md) · [previous rehearsal](2026-12-21_komp042_local.md).
 
 The reviewer examined all 14 active launcher source files, including unchanged modules, and traced the feedback and publishing integrations. The initial candidate was REFUTED. The primary agent performed corrections and local retests. No second independent verdict. No deployment, publication, upload, tag or desktop shortcut change.
 

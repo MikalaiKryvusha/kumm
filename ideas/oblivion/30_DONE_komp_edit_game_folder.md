@@ -3,7 +3,7 @@
 > ✅ **DONE, public since launcher 0.5.0.** The section at the end says how it was verified, the status lines below are history.
 
 > **Created:** 20 December 2026 20:57 Minsk, owner request during 1.1.0 release preparation
-> **Parent:** [KOMP launcher](../../../OblivionRemastered/plans/147_EPIC_launcher110.md)
+> **Parent:** [KOMP launcher](../../../OblivionRemastered/plans/147_DONE_EPIC_launcher110.md)
 > **Status:** Native editing implemented locally. Long clipboard paths and physical DPI checks remain open.
 > **Outbound:** Local verification only. Publication deferred.
 

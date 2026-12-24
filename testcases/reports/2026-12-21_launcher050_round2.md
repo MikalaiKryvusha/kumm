@@ -1,6 +1,6 @@
 # Launcher 0.5.0 · second review and primary verification
 
-[Independent verdict on e14bdcc](2026-12-21_launcher050_judge2.md) · [Requirements](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md) · [Technical sources](../../../OblivionRemastered/researches/154_launcher_compatibility.md).
+[Independent verdict on e14bdcc](2026-12-21_launcher050_judge2.md) · [Requirements](../../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md) · [Technical sources](../../../OblivionRemastered/researches/154_launcher_compatibility.md).
 
 [OWNER] 21 December 2026 13:34 Minsk · «Еще раунд судью на весь лаунчер. С критикой, словно он ненавидит твой код.»
 [OWNER] 13:52 Minsk · «Помнить твой список "что ты забыл сделать в лаунчере"? Как ты сейчас это оцениваешь?»

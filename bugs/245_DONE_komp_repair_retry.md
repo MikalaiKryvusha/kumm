@@ -35,7 +35,7 @@ A random directory per audit gave identical input distinct destinations. Check p
 
 ## Links
 
-[Plan 161](../../OblivionRemastered/plans/161_epic159_2_repair.md)
+[Plan 161](../../OblivionRemastered/plans/161_DONE_epic159_2_repair.md)
 
 ## ✅ STATUS: DONE (21 December 2026 15:01 Minsk)
 

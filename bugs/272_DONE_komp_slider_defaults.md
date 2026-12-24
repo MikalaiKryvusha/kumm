@@ -1,7 +1,7 @@
 # 272 · The first start with sliders overrides the player's quality levels
 
 **Status:** ✅ DONE · Severity S2 · found 2026-12-22 21:15 Minsk by the independent review of pack 0.4.2, before any release
-**Parent:** [epic 169](../../OblivionRemastered/plans/169_EPIC_komp042.md) · **Neighbour:** [bug 257](257_DONE_komp_slider_after_preset.md)
+**Parent:** [epic 169](../../OblivionRemastered/plans/169_DONE_EPIC_komp042.md) · **Neighbour:** [bug 257](257_DONE_komp_slider_after_preset.md)
 **Fixed in:** KrinikOblivionGraphics build 11, public 49ded4c
 
 [OWNER] 21:26 «Релиз делаем». The repair goes in first, because players on Low would lose frames right after the update.

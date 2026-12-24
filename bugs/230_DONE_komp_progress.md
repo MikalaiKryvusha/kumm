@@ -40,4 +40,4 @@ Functional run: Halfway and reset checks passed with 100,000 concurrent transiti
 
 ## Links
 
-[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md)

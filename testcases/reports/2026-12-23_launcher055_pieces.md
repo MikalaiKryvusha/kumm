@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-[OWNER] 23 December 2026 22:49 Minsk · «когда обновление собирается по кусочкам по всем прошлым версиям». The cases U1 to U13, P1 to P5 and the neighbours of `plans/179_piecewise_updates.md`, branch `feature/updates` of OblivionRemastered. The question behind them: does a release that holds only its news install the same pack, and what happens to a player with an old launcher.
+[OWNER] 23 December 2026 22:49 Minsk · «когда обновление собирается по кусочкам по всем прошлым версиям». The cases U1 to U13, P1 to P5 and the neighbours of `plans/179_DONE_piecewise_updates.md`, branch `feature/updates` of OblivionRemastered. The question behind them: does a release that holds only its news install the same pack, and what happens to a player with an old launcher.
 
 ## 2. Contour
 

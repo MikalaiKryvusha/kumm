@@ -40,4 +40,4 @@ Functional run: The decision test and normal ZIP-only installation passed. [Dire
 
 ## Links
 
-[Operational plans](../../OblivionRemastered/plans/159_EPIC_launcher_quality.md) · [Launcher backlog](../plans/launcher050_backlog.md)
+[Operational plans](../../OblivionRemastered/plans/159_DONE_EPIC_launcher_quality.md) · [Launcher backlog](../plans/launcher050_backlog.md)

@@ -1,6 +1,6 @@
 # KOMP 0.4.2 · delivery, player materials and frame limit
 
-**Created:** 22 December 2026 20:37 Minsk · **Parent:** [delivery cases](../../../OblivionRemastered/plans/172_epic169_3_delivery.md) · [options](../TC_komp042_options.md) · [open issue](../../bugs/263_DONE_komp_hideui_delete.md)
+**Created:** 22 December 2026 20:37 Minsk · **Parent:** [delivery cases](../../../OblivionRemastered/plans/172_DONE_epic169_3_delivery.md) · [options](../TC_komp042_options.md) · [open issue](../../bugs/263_DONE_komp_hideui_delete.md)
 
 ## 1. Work
 

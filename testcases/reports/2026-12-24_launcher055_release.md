@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-The release of the launcher that assembles a pack from the files of several releases, cases of `plans/179_piecewise_updates.md`, branch `feature/updates` of OblivionRemastered. The mechanism itself: [report of 23 December](2026-12-23_launcher055_pieces.md). [OWNER] 23 December 2026 23:59 Minsk · «выпускай 0.5.5 лаунчер по твоей готовности».
+The release of the launcher that assembles a pack from the files of several releases, cases of `plans/179_DONE_piecewise_updates.md`, branch `feature/updates` of OblivionRemastered. The mechanism itself: [report of 23 December](2026-12-23_launcher055_pieces.md). [OWNER] 23 December 2026 23:59 Minsk · «выпускай 0.5.5 лаунчер по твоей готовности».
 
 ## 2. Contour
 

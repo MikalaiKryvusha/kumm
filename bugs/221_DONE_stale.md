@@ -42,7 +42,7 @@ Functional run: The prepared-request case passed with equal receipt hashes after
 
 ## Links
 
-[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md)
 
 ## ✅ STATUS: DONE (2026-12-24 22:04 +03:00)
 

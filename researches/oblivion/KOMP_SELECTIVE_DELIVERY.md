@@ -1,6 +1,6 @@
 # Launcher 1.1.0 delivery by profile
 
-[Plan 147](../../../OblivionRemastered/plans/147_EPIC_launcher110.md) · [cases](../../testcases/TC_komp110_delivery.md) · [baseline](../../testcases/reports/2026-12-20_komp041_release_progress.md)
+[Plan 147](../../../OblivionRemastered/plans/147_DONE_EPIC_launcher110.md) · [cases](../../testcases/TC_komp110_delivery.md) · [baseline](../../testcases/reports/2026-12-20_komp041_release_progress.md)
 
 20 December 2026. full05 has one catalogue-only ZIP (505,427 bytes), 676 payload objects and a 168,861-byte manifest. The existing group_small splits by consumers and reuse. BuildUpdate.RunByManifest passed the entire manifest into Delta.MakePlan before reading the journal. ApplySettings went straight to KompInstall. A directory marker previously meant every profile was present. A partial set must never advertise this to an old reader.
 

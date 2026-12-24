@@ -70,7 +70,7 @@
 **Сборка:** Full RU 0.4.0 a14692e4617e, Oblivion Remastered 1.512.105.0
 **Окружение:** Windows 11, отдельный герой KOMP Test, загруженный через «Играть» и «Продолжить»
 **Улики:** [проверка шкалы](../testcases/reports/2026-12-14_komp040_inventory116.md) и [два измерения урона](../testcases/reports/2026-12-15_komp040_difficulty191.md)
-**Fix scheduled:** до беты по [плану](../../OblivionRemastered/plans/86_EPIC_komp040.md)
+**Fix scheduled:** до беты по [плану](../../OblivionRemastered/plans/86_DONE_EPIC_komp040.md)
 
 ## Описание
 

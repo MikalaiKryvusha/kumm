@@ -3,7 +3,7 @@
 > ✅ **DONE, public since launcher 0.4.1 and pack 0.4.1.** The section at the end says how it was verified, the status lines below are history.
 
 > **Created:** 2026-12-20 · Николай, 16:38–16:40 Минск
-> **Parent:** [Выпуск 0.4.1](../../../OblivionRemastered/plans/144_EPIC_komp041.md)
+> **Parent:** [Выпуск 0.4.1](../../../OblivionRemastered/plans/144_DONE_EPIC_komp041.md)
 > **Status:** Запрос получен. Проверка технических ограничений.
 > **Outbound:** Новая сборка лаунчера с проверкой на стенде до выпуска.
 

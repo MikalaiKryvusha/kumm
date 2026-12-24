@@ -1,6 +1,6 @@
 # Launcher state and file selection · 2026-12-13
 
-**Mechanism.** A second code path made its own decision without consulting the game receipt, selected folder, release identity or actual operation phase. See [the audit](2026-12-13_SUMMARY.md) and [the incident inventory](../../../OblivionRemastered/bugs/08_launcher_state_and_recovery.md). Quotes refer to the unmodified github tree at 31e99df.
+**Mechanism.** A second code path made its own decision without consulting the game receipt, selected folder, release identity or actual operation phase. See [the audit](2026-12-13_SUMMARY.md) and [the incident inventory](../../../OblivionRemastered/bugs/08_DONE_launcher_state_and_recovery.md). Quotes refer to the unmodified github tree at 31e99df.
 
 | ID and impact | Baseline source and exact fragment | Failure and acceptance check |
 |---|---|---|
@@ -20,4 +20,4 @@
 
 ## Post-audit regression found during integration
 
-**A10 · high.** Before 1bd65ac the two calls `Delta.DeleteDir(BundleDir)` and `Directory.GetDirectories(gameDir, "Krinik_*" + STAGING)` in Updates and Delta discarded unrelated files. Reproduced on disposable copies first. TWINS: both ZIP and manifest promotion now share CommitBundle. The independent recheck confirmed all three sentinels. An additional pending-swap record closes the previous two-move gap on retry. The full test and limitations are in [bug 08](../../../OblivionRemastered/bugs/08_launcher_state_and_recovery.md).
+**A10 · high.** Before 1bd65ac the two calls `Delta.DeleteDir(BundleDir)` and `Directory.GetDirectories(gameDir, "Krinik_*" + STAGING)` in Updates and Delta discarded unrelated files. Reproduced on disposable copies first. TWINS: both ZIP and manifest promotion now share CommitBundle. The independent recheck confirmed all three sentinels. An additional pending-swap record closes the previous two-move gap on retry. The full test and limitations are in [bug 08](../../../OblivionRemastered/bugs/08_DONE_launcher_state_and_recovery.md).

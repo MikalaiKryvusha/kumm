@@ -14,7 +14,7 @@ Open «О сборке» in the launcher. Close the modal and watch the buttons 
 
 No cause established. Record the whole window including the close transition at 60 fps or higher. Compare frames before opening, during dismissal and after repaint. Identify affected controls and record scale, resolution, language and close method. Check mouse close and Escape where supported, repeated opens, keyboard focus and the language menu. Keep the intended focus indicator. Accept when no transient dark frame appears and the controls keep working.
 
-Hygiene: none. Functional run: owner report only, no independent reproduction yet. No fix attempted. [Launcher plan](../../OblivionRemastered/plans/147_EPIC_launcher110.md).
+Hygiene: none. Functional run: owner report only, no independent reproduction yet. No fix attempted. [Launcher plan](../../OblivionRemastered/plans/147_DONE_EPIC_launcher110.md).
 
 ## 21 December 2026 · local fix
 

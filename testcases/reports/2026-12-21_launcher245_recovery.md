@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-[Repair plan](../../../OblivionRemastered/plans/161_epic159_2_repair.md) · [review and backlog](../../plans/launcher050_backlog.md). Verify real process loss during repair, prevent duplicate backup data and reproduce the remaining two open findings. The twelve partial cases remain tracked separately.
+[Repair plan](../../../OblivionRemastered/plans/161_DONE_epic159_2_repair.md) · [review and backlog](../../plans/launcher050_backlog.md). Verify real process loss during repair, prevent duplicate backup data and reproduce the remaining two open findings. The twelve partial cases remain tracked separately.
 
 ## 2. Artifact
 

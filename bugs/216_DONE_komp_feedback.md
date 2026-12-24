@@ -40,4 +40,4 @@ Functional run: Both local drafts identified launcher 0.5.0 and tool 0.4.0. The 
 
 ## Links
 
-[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+[Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md)

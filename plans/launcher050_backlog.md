@@ -1,13 +1,13 @@
 # Launcher 0.5.0 · local defect and improvement index
 
 > **Created:** 2026-12-21 · local review
-> **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
+> **Parent:** [Compatibility and delivery](../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md)
 > **Status:** Launcher 0.5.0 published at af790c8, main documentation updated at 348dad6. [Independent review and final checks](../testcases/reports/2026-12-21_launcher050_release.md). [Published release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.5.0).
 > **Outbound:** Local tickets only. Release 0.5.0 is live.
 
 [OWNER] 21 December 2026 13:56 Minsk · «Ты оформляешь это локально в тикеты багов и импрувментов, как велит КАИФ? Нужно бы»
 
-## [Six operational plans](../../OblivionRemastered/plans/159_EPIC_launcher_quality.md)
+## [Six operational plans](../../OblivionRemastered/plans/159_DONE_EPIC_launcher_quality.md)
 
 [OWNER] 21 December 2026 14:07 Minsk · «Все нравится, по всему пишем операционные планы работ и работаем.» · «Две копии запущенного лаунчера не нужно поддерживать. Я так полагаю, что если одна запущена - этого достаточно.» One interactive launcher per Windows session. Multiple game directories remain supported.
 
@@ -19,7 +19,7 @@
 
 1. **Current launcher quality.** Prioritize interrupted replacement, stale actions, integrity checks, performance and a single maintainable implementation. See [replacement](../bugs/222_DONE_replace.md), [stale choices](../bugs/221_DONE_stale.md) and [receipt integrity](../bugs/228_komp_prior_inventory.md).
 2. **Required upgrade path.** [Existing launcher to current launcher](../ideas/oblivion/33_DONE_komp_launcher_legacy_matrix.md). Preserve Play and settings on failure and verify restart after retry.
-3. **Low priority.** Historical exports, manual old-client combinations and special handling of superseded formats. Keep compatibility decisions outside the main install and recovery flow. See the [scope decision](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md#priority-and-compatibility-boundary).
+3. **Low priority.** Historical exports, manual old-client combinations and special handling of superseded formats. Keep compatibility decisions outside the main install and recovery flow. See the [scope decision](../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md#priority-and-compatibility-boundary).
 
 ## Review evidence
 

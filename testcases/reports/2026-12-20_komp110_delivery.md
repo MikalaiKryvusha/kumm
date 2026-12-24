@@ -1,6 +1,6 @@
 # Selective delivery in Launcher 1.1.0
 
-[Cases](../TC_komp110_delivery.md) · [design and evidence](../../researches/oblivion/KOMP_SELECTIVE_DELIVERY.md) · [plan 147](../../../OblivionRemastered/plans/147_EPIC_launcher110.md). Local only. No game installation, save, tag or remote changed outside the test folders.
+[Cases](../TC_komp110_delivery.md) · [design and evidence](../../researches/oblivion/KOMP_SELECTIVE_DELIVERY.md) · [plan 147](../../../OblivionRemastered/plans/147_DONE_EPIC_launcher110.md). Local only. No game installation, save, tag or remote changed outside the test folders.
 
 ## Functional run
 
@@ -41,7 +41,7 @@ The local test server offered exactly one synthetic target at a time. From the s
 
 Removing the entire payload folder also passed. The installer recovered the required object from the game as an independent copy. A direct check of the executable's space method with two drive roots assigned 1,000 bytes to the game and 617 bytes to the other volume for a direct copy. Simulated 1 TiB requirements correctly refused each volume independently without filling either disk. Physical cross-volume installation remains unmeasured.
 
-[Replanning after review](../../../OblivionRemastered/plans/152_epic147_3_delivery.md) separated locks on unrelated payloads from a lock on the selected game destination. The first pair did not prevent the switch. The second stopped the operation with the old receipt and English text intact. Retrying after unlock installed the Russian text without network access.
+[Replanning after review](../../../OblivionRemastered/plans/152_DONE_epic147_3_delivery.md) separated locks on unrelated payloads from a lock on the selected game destination. The first pair did not prevent the switch. The second stopped the operation with the old receipt and English text intact. Retrying after unlock installed the Russian text without network access.
 
 ## Final check
 

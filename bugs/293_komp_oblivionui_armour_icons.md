@@ -21,7 +21,7 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 
 - The mod has `Art/UI/Icons/Dynamic_Icons/Icons/armor/…`, the game asks for `Art/UI/Icons/Dynamic_Icons/menus/Icons/armor/…`. The game has no asset at all outside of `Dynamic_Icons/menus`. The number of an asset is a hash of its path, so nothing of the 273 is ever found.
 - `build.py` takes its shells from `templates/Armor`, and there `menus/` was missing already. The weapons were right, `menus/Icons/Weapons`.
-- The plan of 0.1.0 had asked for the look: «Значки OblivionUI в открытом инвентаре игры никто не видел», `plans/78_EPIC_komp_010_recovery.md`, and it stayed open.
+- The plan of 0.1.0 had asked for the look: «Значки OblivionUI в открытом инвентаре игры никто не видел», `plans/78_DONE_EPIC_komp_010_recovery.md`, and it stayed open.
 - Four single ones besides: `champion/T_shield` of the armour, `T_dsanguinesrose`, `T_elvenquiver` and one more of the weapons have no asset in the game under any folder. Harmless.
 
 **TWINS:** `komp_never_asked.py` over all 81 archives of the installed 0.4.5 — one twin, the eyes of orcs and daedroth in HUE-Vanilla_Replacer, [bug 294](294_komp_orc_and_daedroth_eyes.md). The first question of the sweep was too narrow and has been widened, the other archives were read again: new things of their mods, and one copy in VanillaGauntletSleeveFix its own archive asks for.

@@ -2,7 +2,7 @@
 
 **Status:** ✅ DONE · Severity S2 · 22 December 2026 20:34 Minsk · released in [0.4.2](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.2), issue 6 closed
 **Functional run:** [the mod](../testcases/reports/2026-12-22_komp_hideui263.md) and [the shipped candidate](../testcases/reports/2026-12-22_komp042_final.md). **Hygiene:** luac, build tests.
-**Parent:** [epic 169](../../OblivionRemastered/plans/169_EPIC_komp042.md) · [run](../testcases/reports/2026-12-22_komp042_delivery_cap.md)
+**Parent:** [epic 169](../../OblivionRemastered/plans/169_DONE_EPIC_komp042.md) · [run](../testcases/reports/2026-12-22_komp042_delivery_cap.md)
 
 [OWNER] 20:35 «Для сокрытия интерфейса у нас есть отдельная кнопка.» · 20:36 «Ошибка в моде? Баг??» · 20:37 «Нужно чинить в 0.4.2» · «В новом чате».
 

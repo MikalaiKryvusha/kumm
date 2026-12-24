@@ -12,7 +12,7 @@
 
 ## Krinik Oblivion Launcher 1.1.0
 
-[Лист Stronghold](../.work/komp041/github/design/flow-map-stronghold.html#updates) · [Интерактивная проверка на 0.4.0](../.work/komp041/github/design/round-two.html?screen=stronghold&state=installed-updates&example=published&ui=ru) · [Манифест](../.work/komp041/github/design/flow-map/stronghold.json) · [Эпик 147](../../OblivionRemastered/plans/147_EPIC_launcher110.md)
+[Лист Stronghold](../.work/komp041/github/design/flow-map-stronghold.html#updates) · [Интерактивная проверка на 0.4.0](../.work/komp041/github/design/round-two.html?screen=stronghold&state=installed-updates&example=published&ui=ru) · [Манифест](../.work/komp041/github/design/flow-map/stronghold.json) · [Эпик 147](../../OblivionRemastered/plans/147_DONE_EPIC_launcher110.md)
 
 | Что согласовать | Действие игрока и состояния | Проверка 20 декабря | Решение Николая |
 |---|---|---|---|

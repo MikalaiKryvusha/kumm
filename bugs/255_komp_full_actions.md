@@ -4,7 +4,7 @@
 
 ## Poison
 
-[OWNER] 22 December 2026 17:50 Minsk · «Яд и ползунки готовы, и я просил их брать в 0.4.2» · «напиши агенту, который 0.4.2 готовит». The poison mod and the graphics sliders move from 0.5.0 to pack 0.4.2. Passed to the 0.4.2 session at 17:51 together with the open cases below, that session owns the scope in [epic 169](../../OblivionRemastered/plans/169_EPIC_komp042.md).
+[OWNER] 22 December 2026 17:50 Minsk · «Яд и ползунки готовы, и я просил их брать в 0.4.2» · «напиши агенту, который 0.4.2 готовит». The poison mod and the graphics sliders move from 0.5.0 to pack 0.4.2. Passed to the 0.4.2 session at 17:51 together with the open cases below, that session owns the scope in [epic 169](../../OblivionRemastered/plans/169_DONE_EPIC_komp042.md).
 
 [OWNER] 18:22 «не хватает мода на быстрое нанесение яда на оружие без диалога подтверждения» · 18:25 «мод быстрого нанесения ядов, получается, несовершенен? переписываем свой? или этот чиним?»
 
@@ -33,4 +33,4 @@ Use the native poison call site on the pinned build. Never parse prompts, send i
 - [x] **The headshots are our own code.** [OWNER] 22 December 2026 22:46–22:48 Minsk · «Может мы сами свой мод напишем урона в голову?» · «Да, делаем, чтобы стрела в голове торчала» · «Полностью свой мод пишем, отказываемся от наследия старого мода» · «KrinikOblivionCombat». His own head shots showed that the loader's mark for heads never came. Build 2 finds the bone itself and lets the arrow stay. Cause and addresses in the [game map](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «An arrow that hits somebody».
 - [ ] Reconcile the approved list against both 0.5.0 Full catalogs, toggles, runtime and actual behavior. Test bow head versus torso, detected versus hidden, spells and normal attacks, unintended double damage, skill levels above 100, Ambush quest and frame cost. Keep Fixed intact.
 
-[OWNER] 18:26 «MoreQuickKeys мы убрали, его не будет». [Plan 144](../../OblivionRemastered/plans/144_EPIC_komp041.md) removed this mod. Its absence is intentional.
+[OWNER] 18:26 «MoreQuickKeys мы убрали, его не будет». [Plan 144](../../OblivionRemastered/plans/144_DONE_EPIC_komp041.md) removed this mod. Its absence is intentional.

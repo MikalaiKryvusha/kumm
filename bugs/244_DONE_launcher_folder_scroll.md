@@ -40,4 +40,4 @@ Functional run: Russian and English settings captures showed the full fixture pa
 
 ## Links
 
-[Operational plans](../../OblivionRemastered/plans/159_EPIC_launcher_quality.md) · [Launcher backlog](../plans/launcher050_backlog.md)
+[Operational plans](../../OblivionRemastered/plans/159_DONE_EPIC_launcher_quality.md) · [Launcher backlog](../plans/launcher050_backlog.md)
