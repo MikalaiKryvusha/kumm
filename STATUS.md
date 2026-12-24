@@ -77,7 +77,7 @@ Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5:
 - [x] Eleven stands and the transparent settings up to build 19, every run with its row in the [report](testcases/reports/2026-12-24_komp046_r9.md).
 - [ ] 🔴 **[Bug 289](bugs/289_komp_menus_stop_opening.md) stands before the release of 0.4.6:** build 19 is red from the sound, the saves and the inventory. **The repair is proven,** six ways out of six in a fresh game, r10f, 09:27. Two lines, `bugs/289_fix.patch`, the coordinator applies them, then `visits`, `cases` and `danger` once more.
 - [ ] **The next seat is `game045d`,** order `.work/team045c/game045d.txt`: the rest of the queue in `.work/game045/queue_next.txt`, the three pairs of `komp-mods045/shots.json`, two films, the Russian names, case D4, `turn.py back`.
-- [ ] **In the game folder** stands c7 Full RU 0.4.5, 10c362959677. His own 0.4.4 and the three compass files wait in `.work/mods045/his` for `turn.py back`. The lock kumm-mods045 is taken until 10:21.
+- [ ] **In the game folder** stands c7 Full RU 0.4.5, 10c362959677. His own 0.4.4 and the three compass files wait in `.work/mods045/his` for `turn.py back`. The lock kumm-mods045 is taken until 11:29.
 - [ ] The frames of the living page: 22.9 ms on average and 20 of 155 above 40, without a menu 14.9 and none. The health of the old core and the hidden rows were not the main cause, the second source is open.
 - KNOWLEDGE: EXP-0823 · the price of sowing the grass, the layers of the freeze, the stack of menus and the health without a wait, game map · the way back from a trial pack and a talk that keeps menus shut, `REMOTE.md`.
 <!-- /game045c -->
