@@ -2,6 +2,9 @@
 [TESTED in part: 2026-12-24 09:42, C0, C1 and C5 · C2 to C4 NOT-TESTED: in run l0934 a spare wolf was taken for the placed one, in run l0940 the wolf had walked into
 the lake, 19 m away behind stones, and fought nobody]
 
+🔴 On the hidden desktop C2 to C4 cannot pass: the loader asks GetAsyncKeyState and GetForegroundWindow for the key, so it wants the real mouse and the game in front.
+`post` below reaches Unreal alone. For the run in front the press has to be a real one, testcases/reports/2026-12-24_komp046_camera_lock.md
+
   komp_camera_lock.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start on the hidden
                                           desktop, a wolf comes at the hero, the button is pressed twice. Nothing of the game is changed. About four minutes
 
