@@ -1,6 +1,19 @@
 # KUMM — Project History (the chronicle)
 
 
+## 24 December 2026 · repairs of 0.4.6, moved out of the block lua046h by main045i
+
+All of them stand in branch `0.4.6` since 18:07, private 4b12d7d. The lines as they stood in STATUS.md:
+
+- [ ] 🖼️ **[Bug 293](bugs/293_komp_oblivionui_armour_icons.md):** 272 armour pictures of Nikolai in OblivionUI were never shown since 0.1.0. The step `oblivion_ui.py` is connected, built again and equal, the archive for the look lies in `.work/verdicts/oui_new`. Left: the look, one picture before and after for him, `main045g` tells him.
+- [ ] 👁️ **[Bug 294](bugs/294_komp_orc_and_daedroth_eyes.md), new, the twin of 293:** the eyes of orcs and daedroth in H.U.E. were never shown either. The step `orc_eyes.py` is connected, private a02b308, 29 tests of the composer pass, `.work/verdicts/eyes_a`. In 0.4.6 when the still is good, `main045g` 13:06.
+- [ ] 👘 **[Bug 292](bugs/292_komp_robe_shows_trousers.md):** trousers show through long shirts since Robe Unlocker, 23 people. `long_shirts.py`, four bytes. In 0.4.6 when the stills before and after are good.
+- [ ] ⚙️ **[Bug 296](bugs/296_komp_wheel_keeps_a_tenth.md), new:** a hero who dies with the shortcut wheel open recovers ten times slower until the game is started anew. `wheel.py`, a model of 13 walks. In 0.4.6 when the trial is red with the released script and green with the new one.
+- [ ] 🌫️ **Dynamic Fog Control,** 0.1 ms in every frame outdoors in vain, `fog_pace.py`, [cases](testcases/TC_komp_fog_pace.md).
+- [ ] 🔌 These three are connected in the working copy of `.work/ft_lua_thread` alone, by `.work/verdicts/connect_three.py`. Each is committed after its run, a red one is taken out of `build.py` again.
+- [x] 🔤 The name of the Russian language in the title menu, [bug 299](bugs/299_komp_russian_language_has_no_name.md), repaired and seen, for 0.4.6.
+- The rule «nothing else joins 0.4.6» of 13:17 is over since his word of 15:44, see the top.
+
 ## 24 December 2026 · the order of the runs of lua046h, moved out of STATUS.md by build046i
 
 Overtaken by the runs of 16:15 to 16:58, verbatim.
