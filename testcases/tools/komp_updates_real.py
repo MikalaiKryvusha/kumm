@@ -1,7 +1,8 @@
-"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <old pack> <staged new pack> <new pack folder> [--fixed] [--gone v0.4.3]
+"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <old pack> <staged new pack> <new pack folder> [--fixed] [--short] [--gone v0.4.3]
 
 The old pack may be any published one, 0.4.4 or 0.4.3, its folder needs the files of Full in Russian only. `--gone` leaves releases out of the
-feed: do players still update and repair after a release has been deleted? Without the old release itself R0 is skipped.
+feed: do players still update and repair after a release has been deleted? Without the old release itself R0 is skipped. `--short` runs R1 and R2 alone, for a
+candidate that differs from a seen one in files the other cases do not ask.
 
 R0  the releases up to the old one: its clean Fixed Vanilla in English, about 205 MB, all from GitHub.
 R1  Full in Russian: the old pack is installed from its folder, one setting is changed by hand, then the launcher updates to the staged pack. Only its own
@@ -16,6 +17,7 @@ After each step every file of the game folder is compared with the catalogue by 
 The new release is served on 127.0.0.1. The original files of the game are copied from the installed game, nothing is written there. The payload of the
 old pack is linked, and every one of its files is hashed again at the end. The game must be closed. Work: two to three minutes, 15 GB of names, 2 GB of bytes.
 """
+import contextlib
 import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -35,13 +37,18 @@ from komp247 import live, original, shipping
 import komp_updates_install as stand
 
 plain = "--fixed" in sys.argv       # R1 and R2 for Fixed Vanilla in Russian in place of Full
-sys.argv = [a for a in sys.argv if a != "--fixed"]
+short = "--short" in sys.argv       # R1 and R2 alone
+sys.argv = [a for a in sys.argv if a not in ("--fixed", "--short")]
 work, old_pack, staged, new_pack = (Path(a).resolve() for a in sys.argv[1:5])
 if sys.argv[5:] and (sys.argv[5] != "--gone" or not sys.argv[6:]):
     raise SystemExit(__doc__)
 absent = set(sys.argv[6:])
 app = stand.app
 asked = []
+
+
+class Enough(Exception):
+    """The short round ends here, the folders are cleaned and the old pack is looked at as after a long one."""
 
 
 class Own(SimpleHTTPRequestHandler):
@@ -142,7 +149,7 @@ FULL, PLAIN = ("fixed" if plain else "full", "ru", "SynthVoiceRu"), ("fixed", "e
 EDITION = "Fixed Vanilla in Russian" if plain else "Full in Russian"
 MARK = "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionGraphics/levels.txt"
 folder = new_pack.name
-with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, ThreadingHTTPServer(("127.0.0.1", 0), Own) as site:
+with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, ThreadingHTTPServer(("127.0.0.1", 0), Own) as site:
     root = Path(tmp)
     threading.Thread(target=site.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{site.server_port}"
@@ -157,7 +164,9 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     driver = root / "trial.exe"
     sp.run([stand.build["find_csc"](), "-nologo", "-langversion:latest", "-out:" + str(driver), Path(__file__).with_name("komp040_transfer.cs")], check=True)
 
-    if "v" + old["release"] in absent:
+    if short:
+        print("SKIPPED R0, R3 and R4, the short round", flush=True)
+    elif "v" + old["release"] in absent:
         print(f"SKIPPED R0, the release of {old['release']} is gone from the feed", flush=True)
     else:
         here = fixture("today", old, PLAIN)
@@ -194,6 +203,9 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     assert [p.read_bytes() for p in (here / "game/.komp/repair-backups").rglob("*") if p.is_file()] == list(own.values())
     print(f"PASS R2 repair from GitHub · {lost} bytes from v0.4.4 and v0.4.0, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
     assert mark.read_bytes() == b"2", "the repair has touched the mark"
+    if short:
+        site.shutdown()
+        raise Enough
 
     _, took = go(here, *FULL[:2], old["release"], new["release"], folder, "remove")
     want = items(new, FULL)
