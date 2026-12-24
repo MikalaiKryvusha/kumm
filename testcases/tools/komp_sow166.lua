@@ -141,7 +141,7 @@ local function run(code)
     -- The field of the game takes 1.4 and throws 1,4 away: then the event brings the number the row had.
     local function letters(said, owner)
         local field = {GetOuter = function() return {GetOuter = function() return owner end} end, GetEditableText = function() return {GetText = function() return {ToString = function() return said end} end} end}
-        hooks["field HandleOnValueChanged"]({get = function() return field end}, {get = function() error("the text of an event is never read") end})
+        hooks["field HandleOnValueChanged"]({get = function() return field end}, {get = function() error("the text is read from the field itself") end})
     end
     for _, t in ipairs({{"1,3", 1.3}, {",5", 0.5}, {" 0,85 ", 0.85}, {"1,4,5", 1}, {"1,", 1}, {"abc", 1}, {"", 1}}) do
         grass:hand(1) pass(500) letters(t[1], grass.Slider) grass:type(1) pass(500) assert(near(engine["grass.DensityScale"], t[2]) and near(grass.Slider.text, t[2]), "295 typed «" .. t[1] .. "»: " .. engine["grass.DensityScale"])

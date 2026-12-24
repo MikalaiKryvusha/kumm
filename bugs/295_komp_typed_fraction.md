@@ -23,7 +23,7 @@ Read from the blueprints of 1.512.105.0, the names stand in the [game map](../ga
 
 `main.lua`: at `OnNumberChanged` the module brings the number to the steps of the track and gives it to the row by the game's own `ApplyNewValue`, then `StopEditText()`. A number with a comma is read from the field itself while the player types. The frame limit has whole numbers and stays with the game.
 
-🔴 The first try read the text the event brings, `text:get():ToString()`, and the game ended inside UE4SS at 12:51:10.
+The game fell at the first typed number of an earlier try, 12:51:10. That was the restart of the module inside the running game and not this repair, see the game map, `RestartMod`.
 
 ## Tests
 

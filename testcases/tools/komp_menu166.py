@@ -2,7 +2,8 @@
 
   komp_menu166.py in <folder with the three package files>   the game is closed: package and scripts of the branch go over the installed ones, the old ones are kept with their digests
   komp_menu166.py out                                        the game is closed: everything back and compared
-  komp_menu166.py put <run folder>                           the scripts of the branch once more, the module starts anew inside the open game
+  komp_menu166.py scripts [timed]                            the game is closed: the scripts of the branch once more over the installed ones. There is no way to change them in the open
+                                                             game: a restart of the module leaves its hooks on blueprints behind and the game falls, two of eight, 24 December
   komp_menu166.py look <run folder> [name]                   the page is opened, the button is pressed: one still of the page, one of the menu, one after the return. For work on the look
   komp_menu166.py cases <run folder>                         the order of Nikolai sentence by sentence, every state as numbers and as a still
   komp_menu166.py reset <run folder> [short]                 M6: what the game does at R, line by line, then R on every slider, in the menu and on the page: the numbers have to be equal. short: the grass in the menu alone
@@ -222,14 +223,14 @@ class Menu(V.View):
         time.sleep(4.2)
         said = self.lua(ACT, "IA_UI_Specific_SettingMenu_ResetAll 2500")
         time.sleep(4)
-        self.state("M14 T held, nothing is reset, " + said[3:], open=True, title="1.00", value="1.30", engine="1.29")
+        self.state("M14 T held, nothing is reset, " + said[3:], open=True, title="1.00", value="1.30", engine="1.30")
         said = self.lua(ACT, "IA_UI_Specific_SettingMenu_Reset 60")
         time.sleep(1.2)
         self.state("M14 the key R, " + said[3:], open=True, value="0.80", engine="0.80")
         time.sleep(3)
-        said = self.lua(ACT, "IA_UI_Generic_Back 60")
+        self.lua(BACK)  # an action «Back» given by a script does not reach the menus of the game, run g3. Escape and B are pressed in komp_menu_hand.py
         time.sleep(1.8)
-        self.state("M14 the key Escape, " + said[3:], page=True)
+        self.state("M14 the page", page=True)
         self.snap("M14 the page is the one of before", before)
         self.note("M14 the world", *self.leave())
         print("keys failed:", self.bad)
@@ -404,8 +405,7 @@ class Menu(V.View):
         print("size failed:", self.bad)
 
     def cost(self):
-        """The stopwatch of komp_lua_cost.py stands in front of main.lua for this one case, a script reports every 10 s while it works."""
-        from komp_lua_cost import timed
+        """After `scripts timed` and a new start: the stopwatch of komp_lua_cost.py reports every 10 s while a script works."""
         table = {}
 
         def frames(what, work=lambda: time.sleep(12)):
@@ -418,8 +418,6 @@ class Menu(V.View):
             for i in range(8):
                 self.lua(EXPOSE, f"{.5 + (i % 2) * .05:.2f}")
                 time.sleep(1.2)
-        (V.HOME / "main.lua").write_bytes(timed((BRANCH / "main.lua").read_bytes().replace(b"\r\n", b"\n")))
-        self.again()
         try:
             frames("the world")
             self.page()
@@ -444,8 +442,6 @@ class Menu(V.View):
                 f.seek(start)
                 closed = [x for x in f.read().decode("utf8", "replace").splitlines() if "[KOMPCOST] KrinikOblivionGraphics" in x]
             self.note("closed, no work of the module", len(closed) == 0, closed[:3])
-            scripts()
-            self.again()
         (self.run / "m166_cost.json").write_text(json.dumps({"frames": table, "scripts": rows}, indent=1, ensure_ascii=False), "utf8")
 
     def state(self, case, label=None, **want):
@@ -611,9 +607,13 @@ def title(name, language="ru"):
             session.stop(folder)
 
 
-def scripts():
+def scripts(what=""):
+    """what = timed: the stopwatch of komp_lua_cost.py stands in front of main.lua, for the case cost."""
+    from komp_lua_cost import timed
     for name in SCRIPTS:
-        (V.HOME / name).write_bytes((BRANCH / name).read_bytes().replace(b"\r\n", b"\n"))
+        body = (BRANCH / name).read_bytes().replace(b"\r\n", b"\n")
+        (V.HOME / name).write_bytes(timed(body) if what and name == "main.lua" else body)
+    print("the scripts of the branch are in", what)
 
 
 def bring(folder):
@@ -650,8 +650,7 @@ if __name__ == "__main__":
         give()
     elif step == "title":
         title(*rest)
-    elif step == "put":
-        scripts()
-        Menu(Path(rest[0])).again()
+    elif step == "scripts":
+        scripts(*rest)
     else:
         getattr(Menu(Path(rest[0])), step)(*rest[1:])
