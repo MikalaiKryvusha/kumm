@@ -1,10 +1,10 @@
-# Bug 289 — No menu of the game opens any more, seen twice on the stand after a fight
+# Bug 289 — No menu of the game opens any more after the hero has lost health behind the page of graphics
 
-**Status:** 🔴 OPEN, not looked into by the word of the coordinator, 24 December 2026 07:34 Minsk
-**Severity:** S2 as long as only the stand has seen it, both times after console commands a player does not use
+**Status:** 🔴 OPEN, seen a second time in the same order on 24 December 2026 08:49 Minsk, so it is looked into. It may be a fault of the transparent settings of 0.4.6 and stands before their release
+**Severity:** S1 for 0.4.6 if a player can come into it: he could neither save nor quit by the menu. Not shown yet, both times console commands stood beside it
 **Version/build:** Full RU 0.4.5, candidate c7, game 1.512.105.0. The same with the released module of graphics and with the one of 0.4.6 · **When/context:** 2026-12-24 07:41 +03:00 Minsk, seat game045c, runs r8c and r9a
 **Goal:** Achieve. It is known whether a player can come into this state, and what it is.
-**Fixing:** when it comes a third time, or a player reports it.
+**Fixing:** this session, run r10c, one thing at a time by `arms.py`.
 
 ## Symptom
 
@@ -19,8 +19,17 @@ Not reproduced on purpose. What had been done before it:
 |---|---|
 | r8c, 24 December 04:54 to 05:03 | the hero died soon after the load, ten openings in a row did nothing. It was laid to the dead hero |
 | r9a, 24 December 06:57 to 07:19 | about 25 openings were fine. Then two fights with three creatures while `tgm` was on, `killall` three times, `player.forceav health 60` and `5000`, `tcai` and `tai` off and on, a second `positionworld` to the same place, a free camera, seven dead creatures hidden. Every opening after that did nothing |
+| r10b, 24 December 08:49, build 19, public dc5f15b | a fresh game, no fight, no `killall`, no second travel. The page of graphics open and living, `player.forceav health 60`, the world stood 58 ms after the bar had fallen, then `player.forceav health 5000`, quit, `tgm`. From then on nothing opened, eight visits in a row |
 
 Run r9b: the same place, the same steps without a fight, about 30 openings, all fine.
+
+What r9a and r10b have in common: the loss of health behind the living page, a console command behind the page that had come to stand, `tgm` in the moment of closing. The fights, `killall`, the hidden creatures and the travel of r9a are out.
+
+## Forensics, run r10b, 08:50 to 08:52
+
+- `IsPlayerMenuClosing` of `WBP_ModernMenu_Player` is true. That is no trace of the fault: the blueprint sets it in `UpdatePlayerMenuState` at every closing and clears it in `InitPlayerMenu` at the next opening. Set to false by hand, nothing opened either.
+- `InitPlayerMenu` is not reached any more, so the refusal comes before the window, `VPlayerMenuViewModel.bIsVisible` stays false.
+- The model of the bar is one, its value whole again, `bIsMenuMode` false.
 
 ## Forensics, run r9a, 07:20 to 07:22
 
