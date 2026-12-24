@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0838 · 2026-12-24 · ❌→✅ · #oblivion #model #claims #owner #formulas
+class: doubt-written-beside-the-number
+mechanized: `testcases/tools/komp_skill_points.py` lays the price of the running game beside the formula and beside the wrong one, 21 skills in one reading
+**Nikolai chose the experience of brewing by a table that was 2.5 times too high.** The price of a level was taken for `factor × skill ^ exponent`, by hearsay from the game of 2006. The paper said beside it
+«not read in the remaster», and the table went to him all the same. The code has `(factor × skill) ^ exponent` and two multipliers, ten instructions, found in minutes. In the same hour the plugin showed that
+the skill of the table, 200 and 400, cannot be reached at all: its maximum is 100 in a global of a foreign mod.
+**Lesson:** a mark «not read» beside a formula is an order to read it before the table is shown, never a licence to show it. Before numbers for a value go to him, two questions: does the code count so, and can a
+player get to that value today. A power hides the mistake: a factor inside or outside of it looks alike on paper and differs by 0.33 ^ −0.7.
+**Repro:** `.work/b046j/alch/need.py`, 68A2CF0, epic 176, research 201.
+
 ### EXP-0837 · 2026-12-24 · ❌→✅ · #oblivion #graphics #testing #measure #claims
 class: reads-the-number-not-the-picture
 mechanized: in part, `komp_sliders8.py` takes every end twice, and the two stills of one setting are the measure for the ends

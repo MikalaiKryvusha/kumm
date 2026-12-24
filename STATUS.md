@@ -43,17 +43,19 @@ KNOWLEDGE of session f12abe6a, `main045i`: the picture of a thing has a man's an
 <!-- build046j -->
 ## The assembly of 0.4.6, seat build046j, session 7de2bd9d, from 18:13 on 24 December, it took over from build046i
 
-Order: `.work/team045c/helper_build046j.txt`, confirmed by `main045j` at 18:14. The game belongs to `game046i`, this seat does not start it. Every row of 0.4.6 with its report: [plan 181](../OblivionRemastered/plans/181_komp046.md).
+Order: `.work/team045c/helper_build046j.txt`, confirmed by `main045j` at 18:14 and 18:26. The game belongs to the seats game046, this one does not start it. Every row of 0.4.6 with its report: [plan 181](../OblivionRemastered/plans/181_komp046.md).
 
-- [x] **The last icons stand in `0.4.6`,** private 4b12d7d, public a997e08, `test_build.py` 30 of 30 at 18:06.
-- [x] **Row 85 of the README is true** in both languages, a block breaks a blow off in the windup, `.work/sliders8/runs/s1_cancel.out`. [Bug 300](bugs/300_DONE_komp_attack_cancelling.md) is written to its end by `game046i`, word of the coordinator 18:14.
-- [ ] ⚗️ **Alchemy, reading alone, no code:** who gives the experience of a brew, what the perk of two potions gives, who reads the four `Alchemy…DoubleCraftChance`, one herb for a master, Alchemy raised by an effect. Into [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), chapter Alchemy.
-- [ ] 🖼️ **The icons,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md): the look in the game with the whole archive, asked of `game046i`, then `python -B -X utf8 .work/docs046/texts.py seen icons "<report>"`.
-- [ ] 👘 **Twelve fields, `patch_fields`,** nobody has seen them: the robe of deflection, 005519, 005527, 00552C, before on 0.4.5, after with the two plugins of `.work/b046i/esp` or on the candidate.
-- [ ] ✍️ **Texts.** Open: the eight sliders, the texts say eleven, README line 39 and the table of versions, notes, guide · `language` for Fixed Vanilla · `camera_lock` · the English pictures of the clock and of the lesson, asked of `game046i`.
+- [x] ⚗️ **One brew and the price of a level are read,** [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), chapter Alchemy, no code written. 🔴 Two things he does not know yet: the tables of brews he chose by at 18:05 and 18:09 were 2.5 times too high, the right ones and half of his numbers stand beside them in [epic 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md) · Alchemy and Armorer stop at 100 in Full. `main045j` shows him the table after the run.
+- [ ] ⚗️ **The run that proves the formula,** [TC_komp_alchemy](testcases/TC_komp_alchemy.md), for `game046j`. A1 needs no key and no brew: `python -B -X utf8 testcases/tools/komp_skill_points.py` beside an open game of Full.
+- [x] ✍️ **The promise «skills above 100»** is mended in the README and the guide of 0.4.6, both languages. It stands as before in the README of every release from 0.4.0 to 0.4.5 and in their printed guides.
+- [x] **Row 85 of the README is true,** a block breaks a blow off in the windup. [Bug 300](bugs/300_komp_attack_cancelling.md) is closed by `game046i`, 9026926f.
+- [ ] 🎚️ **The sliders:** `feature/transparent-settings`, private 284cee5, public df407e0, four of the eight. NOT to be merged before the page with these rows has been in the game. `fog_distance.py` is not connected in `build.py`, its place is right behind `fog_pace.py`. Then README line 39 and the table of versions, notes and guide, they say eleven, and `tools/pack050/readme_builds.py write`.
+- [ ] 🖼️ **Asked of `game046j`, it stands in its order:** all icons in the game, T15, then `python -B -X utf8 .work/docs046/texts.py seen icons "<report>"` · the robe of deflection, 005519, 005527, 00552C, before on 0.4.5, after with the two plugins of `.work/b046i/esp` · the English pictures of the clock and of the lesson.
+- [ ] ✍️ **Texts that wait besides:** `language` for Fixed Vanilla, `camera_lock`.
 - [ ] **The candidate waits for the word of the coordinator:** first the table of the sliders and Nikolai's decision about a slider that changes nothing. Then `komp_perffix_latest.py`, `release_numbers.py` in `.work/docs046`, `render.cjs`, `build.py`, `pieces.py stage`, the update from 0.4.5 and from 0.4.4, `komp_never_asked.py`.
 - [ ] ⚖️ **The brief for the independent reader** is written, `.work/review046/brief.md`. To add: the sliders, the folder of the candidate. The coordinator raises him, after a yes of Nikolai alone.
-- [ ] **Disk,** 70 GB free at 18:14. `.work/own044` stays until the first `turn.py back` with the new folder has passed. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate. `.work/b046i` and `.work/b046j` go when 0.4.6 is out.
+- [ ] **Disk:** `.work/own044` is removed by `main045j`. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate. `.work/b046i` and `.work/b046j` go when 0.4.6 is out.
+- KNOWLEDGE: one brew and the experience of every skill, in the game map · EXP-0838.
 <!-- /build046j -->
 
 <!-- game046i -->

@@ -1,0 +1,52 @@
+# TC · What a brew and a level of Alchemy cost today, before the first skill of 0.4.7
+
+> **Created:** 2026-12-24 18:30 +03:00 Minsk · seat build046j
+> **Parent:** [epic 176](../../OblivionRemastered/plans/176_EPIC_skills_without_end.md), chapter Alchemy · [research 201](../../OblivionRemastered/researches/201_skills_beyond_100.md)
+> **Status:** written, nothing has been run. For the seat that holds the game, in an open game of Full
+> **Outbound:** reader `testcases/tools/komp_skill_points.py`, it reads from outside and writes nothing. The report goes to `testcases/reports/`
+
+**Goal:** Achieve. Nikolai decides about the experience of brewing with numbers the running game has confirmed.
+**Basis:** the code of the game, 1.512.105.0: price of a level 68A2CF0, experience 660D4C0, one brew 67A0A40, the script of SimpleUncappedSkills.esp.
+**Dimensions covered:** all 21 prices of one hero, major and minor, inside and outside of the specialization · one brew of two herbs at Alchemy 50 · the way over 100 for Alchemy and for Blade.
+**Left out on purpose:** three and four herbs, the game makes no difference by the code · the perk of two bottles, it throws a die, step 3 of the code has one reader · Fixed Vanilla, it has other settings.
+
+## The five numbers of the price
+
+| Setting | Address in the code | Game file | Full | From |
+|---|---|---|---|---|
+| `fSkillUseFactor` | 8FB5928 | 1.0 | 0.33 | Skill Leveling Curvature Increased.esp |
+| `fSkillUseExp` | 8FB5918 | 1.0 | 1.7 | the same |
+| `fSkillUseSpecMult`, skill of the specialization of the class | 8FB4EB8 | 0.75 | 0.75 | the game file, no plugin |
+| `fSkillUseMajorMult`, major skill | 8FB4EC8 | 0.75 | 0.75 | the game file, no plugin |
+| `fSkillUseMinorMult`, any other skill | 8FB4ED8 | 1.25 | 0.875 | AltarESPMain.esp |
+
+## Expected at Alchemy 50, one brew of two herbs, 5 points
+
+| The hero | By the code: price · share of a brew | By the old reading: price · share |
+|---|---|---|
+| minor, outside of the specialization, x 0.875 | 102.7 · **4.9 %** | 223.2 · 2.2 % |
+| minor, a mage, x 0.6563 | 77.1 · **6.5 %** | 167.4 · 3.0 % |
+| major, no mage, x 0.75 | 88.1 · **5.7 %** | 191.3 · 2.6 % |
+| major, a mage, x 0.5625 | 66.0 · **7.6 %** | 143.5 · 3.5 % |
+
+The table shown to Nikolai had no multiplier at all: 255.1, 2.0 %.
+
+## In the game
+
+```
+python -B -X utf8 testcases/tools/komp_skill_points.py                    # all 21
+python -B -X utf8 testcases/tools/komp_skill_points.py <pid> Alchemy      # one
+```
+
+| Case | Steps | Expected | Status |
+|---|---|---|---|
+| A1 smoke | any save of Full, the reader without a name | 21 prices are those of the column `code`, none that of `other`, exit 0. The own skills are those of the page of the hero | |
+| A2 | `player.setav alchemy 50`, the reader | price as in the table above for this hero | |
+| A3 | mortar and two herbs with a common effect, one brew by the button of the menu, the reader before and after | the points grow by 5.00, whether one bottle comes or two | |
+| A4 | `player.setav alchemy 100`, wait a second, one brew | the own skill stays 100, +594 stays 0, the points do NOT grow | |
+| A5 control | `player.setav blade 100`, wait a second out of a menu | the own skill 99, +594 is 1, the page of the hero says 100 | |
+| A6 | `set SkillMaxAlchemy to 32767` in the console, a second, one brew, then save, load, `show SkillMaxAlchemy` | the own skill 99, +594 is 1, the points grow by 5.00. If the number is still 32767 after the load, a save KEEPS the global, and a new value in the plugin does not reach a hero who is on his way | |
+
+A1 alone settles the formula, it needs no brew and no press of a key. A6 changes the save it is made in, a named test save is wanted.
+
+**Control:** the column `other` has to differ from the price of the game in every row of A1, else the run proves nothing about the formula.
