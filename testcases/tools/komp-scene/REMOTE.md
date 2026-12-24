@@ -153,6 +153,7 @@ Learned with candidates c5 and c6 of 0.4.5 on 24 December 2026, 02:23 to 03:37, 
 - **`altarselect gem` lays the window of repair over the altar.** Click the tab of the gems at 944 352.
 - **Look who sits at the computer before every start in front.** On 24 December 03:26 Nikolai had come back, `GetLastInputInfo` said 3 ms. Then the hidden desktop.
 - **Look at the pace of the game before the first case, a full video card makes every number worthless.** On 24 December 04:23 the game drew 32 frames in 43 s: the project to-the-river recognised speech on the card with four processes and without the machine lock, 15.7 of 16.3 GB of its memory were taken, 0.7 GB of 32 GB RAM were free. `nvidia-smi`, then `komp_mspr_cost.py <pid> 8`: its first line says the frames a second, 61 when the card was free. That session stopped its runs after one message and takes the lock from now on.
+- 🔴 **`message <text>` wants a piece of the question, not the name of a button, and always presses button 0.** `message Сбросить` before «Вы хотите сохранить текущие изменения?» was refused inside the action, 24 December 04:37, and the channel stayed shut until the game was ended by its number. Another button: `VMessageMenuViewModel:RegisterSendClickedButton(n)` through `lua` with a `pcall` around it. The question comes when the settings page is left with a changed number, also after the old number was put back.
 
 ### Cost of the effect repair
 
