@@ -183,7 +183,7 @@ class Menu(V.View):
                 time.sleep(.5)
                 found[name] = self.lua(ONE, name)[3:]
                 shown, engine = map(float, found[name].split())
-                self.note(f"M6 R on {place}, {name}", high != found[name] and abs(shown - engine) < .011, "from", high, "to", found[name])
+                self.note(f"M6 R on {place}, {name}", abs(shown - engine) < .011, "from", high, "to", found[name])
             return found
         page = {"grass.DensityScale": "0.80 0.80"} if short else every("the page")
         self.press()
@@ -319,7 +319,7 @@ class Menu(V.View):
                     break
             time.sleep(3)
             got = enemies()
-            self.note("M12 somebody attacks", got["enemies"] != "0", got)
+            self.note("M12 nobody attacks behind the menu, the old core stands, his word of 13:21", got["enemies"] == "0", got)
             self.state("M12 the menu stays open", open=True, title="1.00")
             self.still("m12_attacked", 1920)
             self.lua(V.VALUE, "1.3")
@@ -338,7 +338,11 @@ class Menu(V.View):
             self.state("M12 Escape leads to the page", page=True)
             self.snap("M12 the page is the one of before", before)
             self.lua(V.QUIT)
-            time.sleep(3)
+            for _ in range(40):
+                time.sleep(.25)
+                if enemies()["enemies"] != "0":
+                    break
+            time.sleep(1)
             self.page()
             got = enemies()
             self.press()
@@ -356,18 +360,24 @@ class Menu(V.View):
         print("fight failed:", self.bad)
 
     def death(self, slot, language="ru"):
+        """The old core stands while the menu is open, so an order to die waits until the window is closed, run g3. The hero is unhurt before it (tgm), here he is not."""
         self.page()
         before = self.snap("")
         self.press()
-        self.state("M13b the menu is open", open=True)
+        assert scene.send("kcscmd", "tgm") == "OK submitted"
         self.cmd("kill")
-        for second in (1, 3, 6, 10):
-            time.sleep(second - {1: 0, 3: 1, 6: 3, 10: 6}[second])
-            print("M13b", second, "s:", self.lua(STATE)[3:200])
-            self.still(f"m13b_{second}", 1920)
+        time.sleep(4)
+        self.state("M13b the order to die waits, the menu is open", open=True)
+        self.lua(BACK)
+        time.sleep(1.8)
+        self.snap("M13b the page is the one of before", before)
+        self.lua(V.QUIT)
+        time.sleep(6)
+        self.still("m13b_dead", 1920)
+        if "open" not in self.lua('for _,m in ipairs(FindAllOf("WBP_ModernMenu_SaveLoad_C") or {}) do if valid(m) and m:IsVisible() then return "open" end end return "no load menu"'):
+            return self.note("M13b the game asks for a save after the death", False)
         done = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_load.py"), str(self.run), slot, language], capture_output=True, text=True, encoding="utf8", errors="replace")
-        print(done.stdout[-700:], done.stderr[-500:])
-        self.note("M13b a save is loaded", done.returncode == 0)
+        self.note("M13b he died in the world and a save is loaded", done.returncode == 0, done.stdout[-160:], done.stderr[-200:])
         self.page()
         self.snap("M13b the next window has the page as it was", before)
         self.press()

@@ -29,9 +29,10 @@
 | M9 | After the return with a changed number | the page knows of it: «Применить изменения» keeps it, leaving without it asks | pass, m166a |
 | M10 | The window closes out of the open menu | the world runs, no layer of the freeze is left, the stack of menus is empty, the next window opens | pass, stack 0, m166a |
 | M11 | The next window | the page as in M1 | pass, m166a |
-| M12 | «кнопка должна открывать меню в любой момент», 24 December 12:19 · an enemy attacks while the menu is open, the hero loses health | the menu stays, the world runs, the sliders work | |
+| M12 | «кнопка должна открывать меню в любой момент», 24 December 12:19 · an enemy stands beside the hero while the menu is open | the menu stays, the sliders work. Creatures and people stand still behind the menu, his «Да, так даже лучше», 13:21, so nobody can hurt the hero there | pass, g3: a troll beside the hero, a creature that did not move for 9 s |
 | M13 | the same words · the button while an enemy fights the hero | the menu opens as in M2 | |
 | M13b | the hero dies behind the menu | as after any death: nothing of the menu is left, a save loads, the next window opens and its page is whole | |
+| M12b | The menu closes, people and creatures go on | the creature walks on, the world runs | pass, g3 |
 | M14 | Q, E, A, D, F, T in the menu, given as the actions of the game | the menu stays, no page changes. T held resets nothing: on the page it resets every setting, in the menu that would be the window and the resolution too, which it does not show | |
 | M15 | Every way out of the window after the menu, `komp_view_ways.py` | the menus open again, bug 289 | |
 | M16 | The title menu | no such button, the page of 0.4.5 | |
