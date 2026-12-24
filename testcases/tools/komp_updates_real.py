@@ -8,7 +8,8 @@ R1  Full in Russian: the old pack is installed from its folder, one setting is c
     files are fetched, the changed setting stays, and the log says what the look before the download has cost.
 R2  one file of the pack is lost that lies in v0.4.4 and one that lies in v0.4.0: «Проверить» fetches both from the real releases on GitHub
     and puts the setting of the pack back, with a copy of the changed one.
-R3  Fixed Vanilla in English on a clean game, about 210 MB, everything old comes from the real releases.
+R3  Fixed Vanilla in English on a clean game, about 210 MB, everything old comes from the real releases. Skipped when the list takes nothing from the
+    releases that are gone, the answer would be the one of the run before.
 After each step every file of the game folder is compared with the catalogue by SHA-256. The work folder holds feed.json, the live list of releases.
 The new release is served on 127.0.0.1. The original files of the game are copied from the installed game, nothing is written there. The payload of the
 old pack is linked, and every one of its files is hashed again at the end. The game must be closed. Work: two to three minutes, 15 GB of names, 2 GB of bytes.
@@ -183,10 +184,14 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     assert [p.read_bytes() for p in (here / "game/.komp/repair-backups").rglob("*") if p.is_file()] == list(own.values())
     print(f"PASS R2 repair from GitHub · {lost} bytes from v0.4.4 and v0.4.0, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
 
-    here = fixture("plain", new, PLAIN)
-    offers, took = go(here, *PLAIN[:2], "0.0.0", new["release"], folder, "profile", "cold", PLAIN[2])
-    print(f"PASS R3 clean, Fixed Vanilla in English · {offers[-1]} bytes, of them {sum((staged / a).stat().st_size for a in set(asked))} from the new release, "
-          f"{equal(here, new, PLAIN)} files equal the catalogue, {took:.0f} s", flush=True)
+    sources = json.loads((staged / "cumulative.json").read_bytes())["sources"]
+    if absent and not absent & set(sources):
+        print(f"SKIPPED R3, the new list takes no file from {', '.join(sorted(absent))}, only from {', '.join(sorted(sources))}. The run without --gone has it", flush=True)
+    else:
+        here = fixture("plain", new, PLAIN)
+        offers, took = go(here, *PLAIN[:2], "0.0.0", new["release"], folder, "profile", "cold", PLAIN[2])
+        print(f"PASS R3 clean, Fixed Vanilla in English · {offers[-1]} bytes, of them {sum((staged / a).stat().st_size for a in set(asked))} from the new release, "
+              f"{equal(here, new, PLAIN)} files equal the catalogue, {took:.0f} s", flush=True)
     site.shutdown()
 with ThreadPoolExecutor(6) as pool:
     payload = list((old_pack / "payload").iterdir())
