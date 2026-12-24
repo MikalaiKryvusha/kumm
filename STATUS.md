@@ -93,6 +93,16 @@ KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md
 - The budget door is red: STATUS.md has over 200 lines. The seat trimmed its own block only, the rest is being edited by the coordinator.
 <!-- /arch045 -->
 
+<!-- docs056 -->
+## The texts of launcher 0.5.6 and pack 0.4.5, seat docs056, session 81108fa5, state of 24 December 2026 03:20
+
+- [x] **Launcher 0.5.6:** notes and README in both languages, public branch `docs/launcher-0.5.6`, 4e42150. The checksum is a marked place, `SHA256_OF_0_5_6`, twice in each file. launcher056 has confirmed the four points.
+- [ ] **Pack 0.4.5 on c6:** README, notes and guide in the public branch `0.4.5`, fdaf2d3. The English half has all its pictures, map and compass move. How it is printed the last time: `.work/docs045/STATE056.md`, page for Nikolai `.work/docs045/show/index.html`.
+- [ ] Missing: the Russian films and stills of the next run full ru · the promises `unvoiced`, `guard`, `noise`, `fixed_letters` of `ready.json` · the checksum and public `main` with launcher 0.5.6, then `base.txt` says `main` · the word that the runs are over, then the print for c7. The PDF in the working copy of `.work/ft_045/github` is a trial, not committed.
+- Not checked: nobody independent has read the texts, this seat may not raise a helper.
+- KNOWLEDGE: EXP-0809, photographs in a PDF · `komp_guide_sheet.py` and `komp_release_clip.py` in the house rules reference.
+<!-- /docs056 -->
+
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
 
 **Seat main044, session 2674faba.** [Pack 0.4.4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.4) is public since 20:30, «Latest», 71 files and the text compared without a login, every address answers. Candidate 5, catalogue 9f5bba768501, tag v0.4.4 on `main` of both repositories, private cfc32e2, public 4cf38fa. What came in: [bug 279](bugs/279_komp_fixed_ru_voices.md) and [bug 205](bugs/205_komp_load_1509.md), runs: [names](testcases/reports/2026-12-23_komp044_names.md) and [Fixed](testcases/reports/2026-12-23_komp044_fixed.md). `0.5.0` has taken it, private 3283c89, public 293715a, its composer takes 0.4.4 as the base, 15 tests pass. Nikolai works with one coordinator and no helpers, [OWNER] 23 December 2026 19:42 Minsk · «закрывай чат свой, коардинатор будет работать один».
