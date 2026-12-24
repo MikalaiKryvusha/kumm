@@ -40,6 +40,19 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 
 **The cuirass is taken,** `game046i`, 24 December 2026 17:28, `testcases/tools/komp_icon_shot.py`: a scene capture with `CaptureSource` 0 gives the picture and the inverse opacity in the alpha channel, the background is clean. [OWNER] 24 December 2026 17:29 Minsk, over the picture · «красиво получилось». [AI] It goes in as it is, with the sleeves, `.work/icons293/own/imperialwatch_m_cuirass.png`, the large one beside it. The other three are taken the same way in the same start of the game. [/AI]
 
+[OWNER] 24 December 2026 17:29 Minsk · «можешь вырезать так всё, чего тебе не хватает».
+
+**What the records of the installed game ask for and no new picture answers,** `.work/icons293/lacking.py`, 17:31, every plugin, a copy of the game's drawing counts as lacking:
+
+| Kind | Pictures asked for | Without a new one |
+|---|---|---|
+| armour | 254 | 16: four of the watch · five of fur for a woman, the man's are in the set and stand in for them · old cuirass of the palace guard 064F75 · armour 033525 (two places) and helmet 051B47 of the Mythic Dawn · apron of Rythe 0C5B4A · black robe of the dremora 066A33 · robe of the emperor 00C4D5 |
+| weapons and arrows | 170 | 3: hoe and rake of Mehrunes' Razor, Dwarven arrow 022BE2 |
+| clothes, rings, amulets | 198 | 197, the set has none |
+| ingredients, books, keys, potions, the rest | 402 | 398, the set has none |
+
+[AI] Order: armour and weapons first, 12 pictures to take beside the cuirass, `game046i`. Then the sliders, they go before. Then clothes, when the first list has shown how much of it runs without a hand. The small things only with his word. [/AI]
+
 ## Fix plan
 
 1. [x] A step of the composer, `tools/pack050/oblivion_ui.py` in `feature/lua-one-thread`, Full in every variant. In: the three released files and the archives of the game. `retoc-5.8 to-legacy` for both, the released one needs `global.utoc` and `global.ucas` beside it, `--no-shaders --no-script-objects --no-parallel`.
