@@ -37,21 +37,25 @@
 KNOWLEDGE of session 801130c4: the parts of the page of settings and how they are reached, the row of the type `Button`, the lock that does not stop F, R and T, game map · EXP-0827 · `komp_menu166.py`, `graphics_menu.py`, `menu_check.cjs` · the three chats that stopped at the limit at 05:06 have lost nothing, every phrase of his in them stands in the documents.
 <!-- /main045f -->
 
-<!-- lua046c -->
-## Epic 180 and the runs, seat lua046c, session 33136988, 12:05 to 12:48 on 24 December, its window is full, `lua046h` goes on
+<!-- lua046h -->
+## Epic 180 and the runs, seat lua046h, session cd1f1f7b, from 12:53 on 24 December, it took over from lua046c
 
-Order of the next one: `.work/team045c/lua046h.txt`. The game is with `main045g` until about 13:30, the lock kumm-mods045 is shared, his own 0.4.4 is brought back by the last of the two.
+The game is with `main045g` until about 13:40, the lock kumm-mods045 is shared, his own 0.4.4 is brought back by the last of the two: `turn.py back` to PASS, then `turn.py give`. Nobody opens a helper or a successor without his word, said to `main045g` at 12:58.
 
-- [ ] ⚖️ **[The table of verdicts](ideas/oblivion/VERDICTS.md):** 84 open rows at noon, 60 now. Every number, flag, list, effect and script of the plugins stands in the running game, 4510 of 4510, [report](testcases/reports/2026-12-24_komp180_records.md). Scripts and loader are measured, [report](testcases/reports/2026-12-24_komp180_cost.md). Armour and profiles of faces pass, [report](testcases/reports/2026-12-24_komp180_tour.md).
-- [ ] 🖼️ **[Bug 293](bugs/293_komp_oblivionui_armour_icons.md), new:** 273 armour pictures of Nikolai in OblivionUI were never shown, wrong folder, since 0.1.0. The step `oblivion_ui.py` is written and connected in `feature/lua-one-thread`, the new archive holds 448 pictures at paths of the game, `.work/verdicts/oui_new`. Left: the look in the game, one picture before and after for him, `main045g` tells him.
-- [ ] 👘 **[Bug 292](bugs/292_komp_robe_shows_trousers.md), new:** trousers show through a robe since Robe Unlocker, 25 named people own both. First a still of four of them, then `main045g` decides whether it goes into 0.4.6.
-- [ ] 🌫️ **Dynamic Fog Control,** 0.1 ms in every frame outdoors in vain. `fog_pace.py` is written, not connected, [cases](testcases/TC_komp_fog_pace.md), `komp_fog_pace.py`.
-- [ ] 🎮 **What waits for the game:** the fog · the icons · thirteen trials, [cases](testcases/TC_komp_trials180.md), `komp_trials.py`, never run · towns by night, taverns and the first stage of ten quests, `komp_tour.py`, `.work/verdicts/queue_rest.txt`.
-- [x] 📣 **A number for the notes of 0.4.6, bug 287:** the hero stands for 40 s, 150 frames in which the loader took more than a millisecond, up to 6.7 ms. With the repair one frame, 1.08 ms. In a town 63 in 20 s, now none.
-- [x] 🏹 Bow Undraw passes whole, the last arrow and the number on the screen too, [report](testcases/reports/2026-12-24_komp046_bow.md).
-- KNOWLEDGE: where a record keeps its fields, game map · `komp_records_live.py`, `komp_never_asked.py`, `komp_trials.py`, `komp_fog_pace.py`, house rules reference · a placed person is whole ten seconds after his coming · two lessons on top of EXPERIENCE.md.
-- **Cleaning when the runs are accepted:** `.work/verdicts`, `luacost`, `frames`, `fog`, `trials`, beside those named below.
-<!-- /lua046c -->
+- [ ] ⚖️ **[The table of verdicts](ideas/oblivion/VERDICTS.md):** 58 rows open, 79 keep, 17 repair, 2 take out. Every value of the plugins stands in the running game, 4510 of 4510, [report](testcases/reports/2026-12-24_komp180_records.md). Scripts and loader are measured, [report](testcases/reports/2026-12-24_komp180_cost.md). Armour and profiles of faces pass, [report](testcases/reports/2026-12-24_komp180_tour.md).
+- [ ] 🖼️ **[Bug 293](bugs/293_komp_oblivionui_armour_icons.md):** 272 armour pictures of Nikolai in OblivionUI were never shown since 0.1.0. The step `oblivion_ui.py` is connected, built again and equal, the archive for the look lies in `.work/verdicts/oui_new`. Left: the look, one picture before and after for him, `main045g` tells him.
+- [ ] 👁️ **[Bug 294](bugs/294_komp_orc_and_daedroth_eyes.md), new, the twin of 293:** the eyes of orcs and daedroth in H.U.E. were never shown either. The step `orc_eyes.py` is connected, private a02b308, 29 tests of the composer pass, `.work/verdicts/eyes_a`. In 0.4.6 when the still is good, `main045g` 13:06.
+- [ ] 👘 **[Bug 292](bugs/292_komp_robe_shows_trousers.md):** trousers show through a robe since Robe Unlocker, 25 named people own both. First a still of four of them, then `main045g` decides whether it goes into 0.4.6.
+- [ ] 🌫️ **Dynamic Fog Control,** 0.1 ms in every frame outdoors in vain. `fog_pace.py` is written, not connected, [cases](testcases/TC_komp_fog_pace.md).
+- [ ] ✍️ **Texts of 0.4.6,** public 53cebc7: the bow is seen, the paragraph about a fight is gone, icons, eyes and fog stand under a mark `wait` until their runs, `python -B -X utf8 .work/docs046/texts.py list`. The items `view_*` are written when he has taken the menu. The row is called «Настроить в игре», Adjust in game, the button «Открыть», no word about enemies in the texts of the menu, his words of 13:00 and 13:03 by `main045g`.
+- [ ] 🎮 **The turn in the game, in this order,** each with `guest kumm-mods045`, the trials with the lock name behind the step:
+  1. `komp_fog_pace.py`.
+  2. `komp_trials.py open`, then `turning`, `robed`, `eyes,icons`, beside it `komp_records_live.py live -`, `close`. These are the stills before.
+  3. `komp_swap.py put .work/verdicts/kept <~mods>` with the three files of `oui_new` and of `eyes_a`, `open`, all other trials and `eyes,icons` again, `close`, `komp_swap.py back .work/verdicts/kept`.
+  4. `komp_tour.py` with `cheydinhal_night,bruma_night,skingrad_night` · `west_weald_inn,wawnet_inn,quests` · `arena_night,talos_night,wawnet_road_night,little_camp`.
+- KNOWLEDGE: an asset is asked for by the name inside of it, map of the game · EXP-0831 · `komp_never_asked.py` asks wider now, no line LOOK over the candidate, plan 181 step 5 · `komp_swap.py put`, `test_komp_swap.py`.
+- **Cleaning when the runs are accepted:** `.work/verdicts`, `luacost`, `frames`, `fog`, `trials`, `tour`, `bow`, `walks`, beside those named below.
+<!-- /lua046h -->
 
 <!-- game045d -->
 ## The game on 24 December, seats game045c and game045d, closed at 10:08 by his word of 10:05, main045f goes on
