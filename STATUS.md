@@ -3,7 +3,7 @@
 <!-- main045j -->
 ## 24 December 2026, 18:12 · pack 0.4.6 is open, a new coordinator and a new helper · read this first
 
-**Entered** by `main045j` on 24 December 2026 18:15, both helpers answer. `game046i` has closed at 18:25, the order of the next seat is written. Its chat is opened on the word of Nikolai alone, asked at 18:21, no answer yet: `node tools/open_chat.mjs .work/team045c/helper_game046j.txt "<title>"`.
+**Entered** by `main045j` on 24 December 2026 18:15, both helpers answer. `game046i` has closed at 18:25, the order of the next seat is written. Since 18:45 `build046j` runs that order himself, `.work/team045c/helper_game046j.txt`: he was free and the game too, so no new chat is wanted for it. A second helper only on the word of Nikolai, asked at 18:21, no answer yet.
 
 **Seats.** [OWNER] 24 December 2026 18:11 Minsk · «поднимай нового координатора и нового помощника» · «закрывай этот чат». Coordinator `main045j`, order `.work/team045c/coordinator_j.txt` · helper `build046j` works without the game, order `.work/team045c/helper_build046j.txt` · `game046i` goes on, it holds the game and measures the eight sliders. Two helpers, no third, his word of 16:53. One independent reader for the whole batch of 0.4.6 still waits for his word, asked at 17:39 and 17:45, house rule 31.
 
