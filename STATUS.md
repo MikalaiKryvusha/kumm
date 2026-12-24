@@ -5,6 +5,8 @@
 
 **Seats.** Coordinator `main045k`, alone, order `.work/team045c/coordinator_k.txt`. [OWNER] 24 December 2026 20:38 Minsk · «в новом чате будем доводить выпуск». Both helpers were closed by him at 20:37, «закрывай свой чат, передай дела координатору», what they left: `helper_build046l.txt` for the assembly and the publication, `helper_game046l.txt` for the game. No new chat without his word.
 
+✅ **His word for the publication of 0.4.6 is given.** [OWNER] 24 December 2026 21:13 Minsk · «Добро на релиз есть». Candidate c2 goes out when the rest of its runs pass, `.work/g46k/k/ru2.sh` writes one line a part, then `bash .work/g46k/k/release.sh stage`, `merge`, `draft`, `publish`, no further question. The notes have their pictures and three films since 21:12, he had to ask for them, [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md), the count is made by `komp_notes_media.py`.
+
 🚀 **The release of 0.4.6 comes first.** [OWNER] 24 December 2026 20:00 Minsk · «я не играть собираюсь. Мы релиз готовим», typed in the other layout of the keyboard. Four of the eight new sliders are in, fifteen in all, 20:00 «остальные войдут в слудующую версию». The code is closed, private a677227, public ffaec3c. ⚖️ The independent reader has read the whole batch, 20:02 «да, это твоя обязанность судить код», [report](testcases/reports/2026-12-24_komp046_review.md): nothing blocks, five findings mended, two go to 0.4.7. One reader for every large batch is a duty of the coordinator and is not asked for.
 
 **Candidate c2,** `.work/komp046/c2/Krinik_Oblivion_Mod_Pack_0_4_6`, catalogue b4863e85d8e1, composed at 20:27. Its checks lie beside it: `test_build.txt`, `upd45.txt`, `upd44.txt`, `upd45f.txt`, `test_build.py` Ran 30, OK. The updates still ran at 20:40, Fixed Vanilla over 0.4.5 had passed, read the last lines of the three files first. C1 passed the update from 0.4.5 and 0.4.4, [report](testcases/reports/2026-12-24_komp046_c1.md).
@@ -12,8 +14,8 @@
 **Where to continue:**
 
 - [ ] 1. 🎮 **C2 in the hidden game:** Full EN with the pictures of the clock and of the lesson · Full RU with M5, the icons, L2 and L3 of [bug 301](bugs/301_komp_reset_slider_forgets.md), `komp_never_asked.py` · Fixed RU and Fixed EN with the row «Язык текста» and the button «Отзыв». Main menu of Full EN and L1 have passed on c1.
-- [ ] 2. 🖼️ **The English pictures** into the notes, `pictures_en.py`, the mark `wait: language` leaves after the look at Fixed Vanilla.
-- [ ] 3. 🌊 **His own newest build,** `python -B -X utf8 .work/own046b/compose.py`, `feature/water-rays` 1e41d34 and 3fef899 with the repair of bug 301, then an `install.py` and `look.sh` after the pattern of `.work/own046`.
+- [x] 2. 🖼️ **The pictures and films** stand in the notes, public f0fab92. The mark `wait: language` leaves after the look at Fixed Vanilla.
+- [ ] 3. 🌊 **His own newest build** is composed, `.work/own046b`, recipe 17c2a3330159, `test_build.py` 30 of 30 at 20:54. Behind the last run: `python -B -X utf8 .work/g46k/inst.py .work/own046b/Krinik_Oblivion_Mod_Pack_0_4_6 full ru`, then `bash .work/own046b/look.sh own3`.
 - [ ] 4. 📦 **The publication on his word alone:** the steps in `helper_build046l.txt`, point 4, and the [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md). The cover of the guide with «15 новых шкал графики» went to him at 20:18, no objection.
 - [ ] 5. **After it:** the disk, plan 181 and the bugs of 0.4.6 get their DONE, the backlog of Oblivion is compared with the releases, promised to him at 20:21, then [plan 182](../OblivionRemastered/plans/182_komp047.md).
 - [ ] 6. ⚖️ **[Epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3:** [verdicts](ideas/oblivion/VERDICTS.md), 57 keep, 13 repair, 2 take out, 84 open, `komp_verdicts.py` checks it. tour_1002 has no still, the game fell before the first one.
