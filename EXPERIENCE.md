@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0842 · 2026-12-24 · ❌→✅ · #oblivion #release #documentation #media
+class: rule-held-by-memory
+mechanized: `testcases/tools/komp_notes_media.py`, asked by `komp043_publish.py check` and `publish`
+**Context:** pack 0.4.6 stood an hour before its publication, Nikolai asked at 20:53 whether the media had been shot.
+**Tried / did:** six seats had written the notes, the checklist with «Кадры и гифки» of 22 December lay open to each of them, and every handover said «two English pictures are left».
+**Result:** ❌ three pictures for 18 items in Russian, none in English, nothing moving, the new menu of the release without a picture. ✅ the count is made by a program now, 33 gaps at the first run.
+**Lesson:** a handover carries the list of what is left and drops what nobody had put on it. Whoever takes over a release reads the checklist itself, not the summary of it. A rule he has said twice becomes a check in the path of the publication.
+
 ### EXP-0841 · 2026-12-24 · ✅ · #oblivion #performance #lua #testing #instrument
 class: the-answer-lay-in-the-log-already
 none-cheap: one grep over a log that every run keeps, a tool would only repeat it

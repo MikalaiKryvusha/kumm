@@ -4,6 +4,7 @@ sync     makes the draft when there is none and brings it to the state of <stage
          replaced, a file that is no longer in the patch leaves the draft, the text becomes patch.notes.md. A broken upload goes on where it
          stopped, run it again. A draft needs no tag and only the owners of the repository see it.
 check    compares names, sizes and SHA-256 of every file and the text with the stage. Exit 1 on any difference.
+         Asks komp_notes_media.py too: every item of the notes has its picture or a written reason, and something moves in each language.
 publish  only on the owner's word. Refuses unless check is clean and the tag v<version> is on GitHub, then makes it public and latest.
 A pack made of pieces (cumulative.json, format 3) takes files from earlier releases: check and publish also ask pack/pieces.py whether each of them
 lies there. The public tree is OblivionRemastered/github or KOMP_LAUNCHER_TREE.
@@ -67,6 +68,11 @@ def sources(stage):
     return sp.run([sys.executable, "-B", "-I", "-X", "utf8", tree / "pack/pieces.py", "check", stage / "patch"]).returncode == 0
 
 
+def pictured(stage):
+    """[OWNER] 24 December 2026 20:55 Minsk: he had to ask for pictures and films from release to release, so the publication asks for them by itself."""
+    return sp.run([sys.executable, "-B", "-X", "utf8", Path(__file__).with_name("komp_notes_media.py"), stage / "patch.notes.md"]).returncode == 0
+
+
 def main(version, action, stage):
     tag, stage = "v" + version, Path(stage)
     title = "Krinik Oblivion Mod Pack " + version
@@ -103,7 +109,7 @@ def main(version, action, stage):
     assert found, "no release of this tag"
     wrong = differences(stage, found, assets)
     print("draft" if found["draft"] else "public", found["id"], len(assets), "files", sum(a["size"] for a in assets.values()), "bytes", wrong or "equal to the stage")
-    if wrong or action != "sync" and not sources(stage):
+    if wrong or action != "sync" and not (pictured(stage) and sources(stage)):
         raise SystemExit(1)
     if action == "publish":
         assert found["draft"], "public already"
