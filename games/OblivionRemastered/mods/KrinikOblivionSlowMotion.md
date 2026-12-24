@@ -8,6 +8,16 @@ Installed 1.0.0 build 2, 20 December 2026 14:38 +03:00. [Observed results](../..
 
 The player's killing or incapacitating blow slows the game to 10% for 0.7 seconds. Single effect for overlapping events, no stacked multipliers. Keep the two Full languages identical and both Fixed profiles untouched.
 
+## 1.1.0, the shortcut wheel, branch `feature/wheel-slowmotion`
+
+Written on 24 December 2026 for pack 0.4.7, public de4fdec, private 7d1cdb0, not seen in the game. [Cases W1 to W8](../../../testcases/TC_komp_wheel_slow.md), [why](../../../ideas/oblivion/nexus-1201.md).
+
+- One owner of the speed with two causes, `speed_owner.hpp`: the world is slowed with the first cause and goes on when the last one is over. Without the game: thirteen walks, four broken owners are seen, `test_speed_owner.py`.
+- The wheel is heard by `QuickMenuInput_Pressed` and `_Released` of `VEnhancedAltarPlayerController`, `ue->hookCall`, once at the first world.
+- The regeneration is slowed by `MSPR_RULE_REGEN`, hooked while the wheel is open. No number of the game is written.
+- A load is heard by `MSPR_EVENT_SAVE`, phase LOADED: a save of the same world brings no new world.
+- It takes the place of Slow Motion Shortcut Wheel of Xorberax. Both at once would both slow the world: the branch of the private half, which takes the old mod out, is merged with this one or not at all.
+
 ## Design and verification
 
 [OWNER] 2026-12-20 14:35 +03:00 · «мне кажется, что мне это сильно проще». Nikolai drives the test fights and loads his own save. The agent observes the transition and verifies timing. [First run](../../../testcases/reports/2026-12-20_komp_kill_credit.md) and [state correction](../../../../OblivionRemastered/researches/139_spell_kill_attribution.md#native-death-event). In the supported build essential knockouts change state from 0 to 6.

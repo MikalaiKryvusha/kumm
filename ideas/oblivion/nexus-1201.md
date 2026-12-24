@@ -15,7 +15,7 @@
 
 ## Our own instead of it, asked by Nikolai
 
-[OWNER] 24 December 2026 22:29 Minsk, to coord047 · «Slow Motion Shortcut Wheel  - можем выкинуть и свой написать?» · «для стрельбы уже свой написали». Answered yes, as a second cause inside [KrinikOblivionSlowMotion](../../games/OblivionRemastered/mods/KrinikOblivionSlowMotion.md), proposed for 0.4.7. ❓ His yes to the version is open.
+[OWNER] 24 December 2026 22:29 Minsk, to coord047 · «Slow Motion Shortcut Wheel  - можем выкинуть и свой написать?» · «для стрельбы уже свой написали». Answered yes, as a second cause inside [KrinikOblivionSlowMotion](../../games/OblivionRemastered/mods/KrinikOblivionSlowMotion.md), proposed for 0.4.7. ❓ His yes to the version is open. **Written on 24 December 2026, 22:35 to 22:55,** by main045l on his «гоу, не стоим, программируем» of 22:33, branch `feature/wheel-slowmotion` of both halves, [the module](../../games/OblivionRemastered/mods/KrinikOblivionSlowMotion.md#110-the-shortcut-wheel-branch-featurewheel-slowmotion), [cases](../../testcases/TC_komp_wheel_slow.md). Not seen in the game.
 
 Read in both sources on 24 December 2026, 22:30 Minsk, not seen in the game:
 

@@ -114,6 +114,13 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0855 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #team #memory #crash
+**Context:** the last gate of pack 0.4.6, a restart of the installed game on the hidden desktop, sixteen chats open on the machine.
+**Tried / did:** two starts were given up by a limit of 95 s, a third one stood still without a second of the processor and was called hung.
+**Result:** ❌ 0.5 of 49.5 GB of commit memory were free: 18 `claude` and 56 `node` processes held 9 GB, the game 8. ✅ The still game had crashed in the start of UE4SS and showed two message boxes, which nobody sees on that desktop. A dump and its stacks told so in a minute, [bug 304](bugs/304_komp_ue4ss_fault_at_start.md). The word «rare» came from a count, 1 of 219 kept starts, not from a feeling.
+**Lesson:** 1. A chat costs about half a gigabyte. Before a gate ask Windows for the free commit memory, and the seats that have handed over close first. 2. On the hidden desktop a crash behind a message box looks like a hang: the processor stands and the last line of the log is old. Dump, then close. 3. A start limit is measured on a loaded machine, not on a free one.
+**Trigger:** the game stands still on the hidden desktop → processor of the process, last line of `UE4SS.log`, dump. More than eight chats are to run beside the game → free commit memory first.
+
 ### EXP-0854 · 2026-12-24 · ❌→✅ · #testing #measurement #random #claims #oblivion
 mechanized: `komp_alchemy_wrappers.py quick` runs every pace twelve times, each with other dice and another beat of the script, and prints the mean and the range
 **Context:** the model of a brew throws dice. How many fast brews lose their points was asked of it.
