@@ -1,5 +1,88 @@
 # KUMM — Project History (the chronicle)
 
+## 25 December 2026 · KOMP development handover archive
+
+Superseded status snapshots and completed work, kept verbatim. See [current handover](STATUS.md) for the installed build and current branches.
+
+[OWNER] 25 December 2026 00:10 Minsk «какой кандидат 0.4.7? только что выпустили 0.4.6». Pack 0.4.7 is in active development. The c1 folder is an internal integration build for launcher tests. It has no release-candidate status. 0.4.6 remains the published version. No release preparation or publication follows from these checks. [OWNER] 00:11 Minsk «да, рано готовить релиз. Работаем. Пишем планы, реализуем фичи, тестируем». Current feature work uses the [camera plan](plans/87_camera_wheel.md). [Camera findings and remaining checks](testcases/reports/2026-12-25_camera_wheel.md) are in feature/camera-wheel-047. The internal package predates the new camera. Seven guarded development runs, last w0044, all with normal exit. The camera row now reports PARTIAL for the physical button and end-to-end frame cost. Keep those open. [K14–K16](testcases/reports/2026-12-25_camera_continuity.md) passed for world-map zoom, a cold restart from the saved distance and Wendelbek. Next independent inputs include a book, a same-process reload, death, sprint, aiming, swimming and riding. These tests run a temporary module and keep the installed version unchanged.
+**Owner's game.** Personal 0.4.6 Full RU with ray-traced water is installed and verified on the owner's save. Keep this build in place after any release check. [Run and handover](testcases/reports/2026-12-24_komp_owner_rays.md). Recognition was stopped by request. The two Claude coordinators hit the five-hour limit after the release. Earlier instructions in `.work/team045c/handover_main.md` and `.work/team045c/handover_047.md` are superseded here.
+✅ **[Pack 0.4.6](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.6) is public since 23:15:27,** «Latest», [report](testcases/reports/2026-12-24_komp046_release.md). Private dfee0ff, public 6cf3f58, main and v0.4.6 of both halves name them. Plan 181 and 16 bugs are closed.
+- [x] 1. Personal build `.work/own046c` installed. Receipt `392dc2dc78ee`, 828 files. Water setting and hardware rays both 1 on load. The public build `1f3b4955aff8` lacks the module.
+- [ ] 2. Launcher **0.6.0**, [bug 304](bugs/304_komp_ue4ss_fault_at_start.md). [OWNER] 24 December 2026 Minsk, 23:21 «Манифест - наше ДНК». The pack supplies configs and flags. The launcher validates and applies them. The [first phase](testcases/reports/2026-12-24_launcher060_manifest.md) of [epic 84](plans/84_EPIC_launcher060.md) is verified. [Integration evidence](testcases/reports/2026-12-25_launcher060_integration.md) covers the test pack, the eight variants and interruption on update and removal. The real slow-loader main menu remains open. Keep the 35 MB update as is.
+- [ ] 3. 🗓️ **0.4.7,** [plan 182](../OblivionRemastered/plans/182_komp047.md), merged in both halves, private a227bbd, public f0dacd7, folder `.work/ft_047`. The mod list, 47-page guide and instructions passed their checks. Internal test package c1 includes the merged camera, graphics and shortcut wheel changes. Alchemy, clothing and jewellery icons, item research, gameplay, performance and release evidence remain open. See plan 182. The order: `.work/team045c/handover_047.md`, section 3. The runs: `komp_queue047.py`, and for the slow wheel [W1 to W8](testcases/TC_komp_wheel_slow.md).
+- [x] 5. [Disk D and merged branches](testcases/reports/2026-12-24_komp_owner_rays.md). 33 local branches retired, 37.64 GiB net gain. 261 unique saves archived in `.work/saves_kept_20261224`, 32 archives protected in the library. Both 0.5.0 branches now contain released main.
+- [ ] 8. 🚀 **The next launcher,** branch `feature/launcher-dead-ends`, 13be06e, folder `.work/launcher057`, [backlog](plans/launcher057_backlog.md). Checked on the built EXE in both languages on a hidden desktop. Version 0.6.0, development only.
+**Public:** pack [0.4.6](testcases/reports/2026-12-24_komp046_release.md) and launcher [0.5.6](testcases/reports/2026-12-24_launcher056_release.md), both of 24 December.
+**His words on 0.4.6,** verbatim in [plan 181](../OblivionRemastered/plans/181_DONE_komp046.md): 15:44 no hurry, the more goes in the better · 15:57 🔴 no repair of the reflections, the water by rays lives in his own build alone · 16:19 the menu «Графика» needs no show, «Не обязательно, я тебе верю». His own eye has not seen its last build.
+🗓️ **0.4.7 is agreed,** [plan 182](../OblivionRemastered/plans/182_komp047.md). [OWNER] 24 December 2026 20:21 Minsk · «берем»: Alchemy · the other four sliders, their levers in [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) and `researches/132_instances.md` · 197 icons of clothes, rings and amulets · the camera on the wheel · the first step of the quality of things, his words of 20:22, on one ground with the generator of things · small repairs. Four rings to be seen in 0.4.8.
+**Voice:** short, at least every five minutes, he asked at 02:52 to turn the machine down. HOUSE_RULES.md and MASTER_PLAN.md hold an older uncommitted rewrite, their newest lines stand in the working copy only. He listens from another device: `bash .work/own046/speak.sh voice/<file>.txt` speaks here and sends it to him.
+KNOWLEDGE of session 1e179739, `main045l`: the pack declares and the launcher executes, rule 49 of the reference · the minute of the loader, bug 304 · the regeneration by a rule of the SDK, game map · chats take the memory of the game, EXP-0855 · the look at a release page, `komp_page_look.cjs`, section 6 of the reference.
+KNOWLEDGE of session 42fe4885, `main045k`: the page of graphics applies the levels anew and passes over a slider on its default, game map and bug 301 · a hidden desktop is filmed in real time in a window of 1920 x 1080, `komp_menu_film.py` · the publication asks for the pictures itself, `komp_notes_media.py`, EXP-0842 · one film for both languages, the release checklist · only the coordinator speaks, helpers talk to each other, rule 13 of the reference · a row of stands ends at the first open game, EXP-0843.
+KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of graphics, `komp_hidden.py` · what seven numbers of the engine do, the game map · his game holds the newest build, rule 47 in HOUSE_RULES_REFERENCE.md · a saved setting without a row dies at the load, the game map and EXP-0840.
+<!-- /main047 -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- lua046h -->
+## Epic 180 and the runs, seat lua046h, session cd1f1f7b, from 12:53 on 24 December, it took over from lua046c
+
+🔴 **Overtaken on 24 December 17:00:** bugs 292 to 296 and the fog have run, their statuses and the [report](testcases/reports/2026-12-24_komp046_trials.md) lead, not the points below. The repairs that stand in 0.4.6 moved [to the history](PROJECT_HISTORY.md#24-december-2026--repairs-of-046-moved-out-of-the-block-lua046h-by-main045i). Open of this block: the table of verdicts, `komp_tour.py` with its three parts, two iron pieces of bug 293.
+
+- [ ] ⚖️ **[The table of verdicts](ideas/oblivion/VERDICTS.md):** 58 rows open, 79 keep, 17 repair, 2 take out. Every value of the plugins stands in the running game, 4510 of 4510, [report](testcases/reports/2026-12-24_komp180_records.md). Scripts and loader are measured, [report](testcases/reports/2026-12-24_komp180_cost.md). Armour and profiles of faces pass, [report](testcases/reports/2026-12-24_komp180_tour.md).
+- [ ] 🎚️ **Eight further sliders of graphics, for the pack after 0.4.6.** [OWNER] 24 December 2026 13:30 Minsk · «все 8 добавляем». List and steps at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md). Step 1 needs no game.
+- [ ] ✍️ **Texts of 0.4.6,** public 53cebc7: the bow is seen, the paragraph about a fight is gone, icons, eyes and fog stand under a mark `wait` until their runs, `python -B -X utf8 .work/docs046/texts.py list`. The items `view_*` are written when he has taken the menu. The row is called «Настроить в игре», Adjust in game, the button «Открыть», no word about enemies in the texts of the menu, his words of 13:00 and 13:03 by `main045g`.
+- KNOWLEDGE: an asset is asked for by the name inside of it, map of the game · EXP-0831 · `komp_never_asked.py` asks wider now, no line LOOK over the candidate, plan 181 step 5 · `komp_swap.py put`, `test_komp_swap.py`.
+- **Cleaning when the runs are accepted:** `.work/verdicts`, `luacost`, `frames`, `fog`, `trials`, `tour`, `bow`, `walks`, beside those named below.
+<!-- /lua046h -->
+
+- [Texts of 0.4.5, seat docs056](PROJECT_HISTORY.md#24-december-2026--the-block-of-the-seat-docs056-moved-out-of-statusmd-by-build046i): open there the film of the Russian map and four promises nobody has seen.
+
+## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
+
+**Seat main044, session 2674faba.** [Pack 0.4.4](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.4) is public since 20:30, «Latest», 71 files and the text compared without a login, every address answers. Candidate 5, catalogue 9f5bba768501, tag v0.4.4 on `main` of both repositories, private cfc32e2, public 4cf38fa. What came in: [bug 279](bugs/279_komp_fixed_ru_voices.md) and [bug 205](bugs/205_DONE_komp_load_1509.md), runs: [names](testcases/reports/2026-12-23_komp044_names.md) and [Fixed](testcases/reports/2026-12-23_komp044_fixed.md). `0.5.0` has taken it, private 3283c89, public 293715a, its composer takes 0.4.4 as the base, 15 tests pass. Nikolai works with one coordinator and no helpers, [OWNER] 23 December 2026 19:42 Minsk · «закрывай чат свой, коардинатор будет работать один».
+
+His game holds Full RU 0.4.4 with the far water, recipe aed5d8c2eebe, `.work/own044/Krinik_Oblivion_Mod_Pack_0_4_4`, launcher 0.5.4 with its shortcut, and by hand the three compass files `0000_KrinikOblivionHUD_P.*` in `~mods`, from `.work/compass/hud35d`. They are not in the receipt: out by name before the next `komp_switch.ps1`. The old shortcut «Oblivion Remastered» of 7 December left his desktop at 20:50 on his «гоу», it lies in `.work/old_shortcut`.
+
+**Order of the next chat.** [OWNER] 23 December 2026 20:51 Minsk · «закрывай чат, начинай новый, и двух помощников себе поднимешь».
+
+- [ ] ❓ **Horses and the generator,** asked at 21:29 and 21:47, no answer yet: a horse of level 41 got 1888 health instead of 200, my advice is to leave horses out.
+- [ ] 🎯 **3c. Epic: every skill grows by one law without an end.** [OWNER] 23 December 2026 21:50 Minsk · «и еще крупное задание: мы уже сделали скрытность по лагорифму растущую бесконечно. Нужно перепроверить ВСЕ скиллы в игре, как они сейчас работают, дают ли пользу выше 100, и по какому закону растут. Хочется: однотипность - логарифм и все скилы что-то бесконечно улучшают в их сфере» · «это план эпик». Written: [epic 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md), [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), [phase 1, the audit](../OblivionRemastered/plans/177_epic176_phase1_audit.md). Nothing else is begun. Next: one seat for the audit, it needs no game until its fifth step. Open for him: the version, 0.5.0 or later.
+- **He uses the monitor himself.** [OWNER] 19:38 Minsk · «работай на отдельном экране». Games run by `testcases/tools/komp_hidden.py`, 4K stills by `komp_hidden_still.py`, real keys only when he is away. No updates by the launcher beside a running game, EXP-0790.
+- [ ] ❓ Four states of the weather in the launcher, no answer yet, [idea 38](ideas/oblivion/38_launcher_snow.md).
+- [ ] 🎯 **Altars, soul gems and the generator, handed over by the seat altars,** session 43d2580a, closed on 23 December 22:15. [OWNER] 23 December 2026 19:26 Minsk · «может ты надгенератором NPC работай и над камнями душ и зачарованием» · 21:00 «мы делали-делали генератор NPC, и как-то остановились».
+  3. **Generator: groups the game makes itself have levels and things of their own,** [report](testcases/reports/2026-12-23_komp050_native273.md), 21 heads in one cell, the same after a cold start. Next, in this order, `plans/NEW_native_birth.md` of `feature/creature-generator` f4b9140 or later: the record that outlives its creature has to be deleted · horses stay out, their mark is the skeleton · the record of a person (branch 475CCD4), enemies first, then guards by name (ACHR) and their return after 72 hours, [interview 061](interviews/interview_061_komp_people_altars_quality.md) Q1 · the module in place of the probe · the cost of a birth. That branch is 76 commits behind 0.5.0.
+  4. Open for the gems: the row and the details of the inventory. [OWNER] 17:54 Minsk, to helper6 · «и для алтарей зачанование не доделали и создание заклинаний».
+- [ ] **Soul gems, a later pack.** [OWNER] 23 December 2026 16:07 Minsk, to helper3 · «Зачарование на алтаре переделываем. Она смотрит на заряд, который можем взять из каменя. 5 фиксированных размеров душ отменяем.» Limit = 400 × charge / 1600, [cases](testcases/TC_komp_souls101.md), section E. helper3 takes it after the release. The files that left `0.4.3-build` stand in its history before a015c67, `0.5.0` has its own.
+- [ ] **Disk:** the working copies of 0.4.3 and 0.4.4 are gone since 20:45. `.work/ft_fixed_ru/_work/cand5` stays, it is the base of 0.5.0, and `.work/own044` as his installation. `.work/names044/runs` and the worktrees `ft_build43` and `ft_fixed_ru` go when nobody needs them.
+
+- [ ] **Leftovers of mine:** `.work/compass/out/A` and `B`, two trial archives of 100 KB, the safety check stopped their removal, Nikolai knows. `.work/launcher054` holds the single commits of 0.5.4, local on purpose, the public history has one commit so that the surprise is kept.
+- **Voice:** the project is named «Кей Ю Эм Эм», never «Кумм», [OWNER] 18:55 Minsk · «ты опять неправильно себя называешь. Кумм». The guard refuses the word now.
+
+[Parts moved on 23 December, 23:56](PROJECT_HISTORY.md#23-december-2026--closed-parts-of-statusmd-moved-by-the-seat-mods045-at-its-closing): the release of 0.4.2, the team of 22 December, helper5, mods31, the KNOWLEDGE of five sessions. Open there: the gallery of the README, bug 264, the difficulty slider before its first game, the button that deletes a spell, four unanswered questions to Nikolai.
+[The day of session 6533ebc5](PROJECT_HISTORY.md#23-december-2026--the-day-of-session-6533ebc5-and-the-blocks-of-its-helpers-moved-at-its-closing) and [the handovers of the sessions eb1c91 and cf1bf3 of 23 December](PROJECT_HISTORY.md#23-december-2026--the-handovers-of-the-sessions-eb1c91-and-cf1bf3-moved-at-the-close-of-session-ef0443) stand in the history.
+
+## 23 December 2026 · the works and their state
+
+[OWNER] 22 December 23:41 Minsk to the coordinator · «0.4.3 будет посвящена русской локализации + то, что еще успеем сделать» · 23:34 «Приоритеты: русская озвучка, боевой мод и камни душ, отражения на воде». [Handover of session 2beffd and the table of the night](PROJECT_HISTORY.md#23-december-2026--the-handover-of-session-2beffd-and-of-the-seat-ssr_marks-moved-by-the-coordinator-1b5a33).
+
+- **Souls** are in `0.5.0`. Wear of gems, module 0.3.0, holds in the game, [run](testcases/reports/2026-12-23_komp_soul_wear.md) of 23 December 07:33: E1, E3, E4, E5, E7 pass, E9 too, the numbers survive a restart. Open: the sentence of the window («Заключена: 450/1600 душа», a line of the language tables), E6 at the altar, the row and the details of the inventory, then the merge.
+- **Water by rays,** first point at the top, [plan 143](../OblivionRemastered/plans/143_krinik_oblivion_ssr_fix.md).
+- **The marks on the hero and the camera on the wheel** wait for their first game. The smooth difficulty slider, the head shots and the new sneaking are public since 0.4.3. Marks: the two commands `komp-marks/run.py` in plan 143, `feature/ssr-marks` needs `KrinikHeroMarks.lua` in the build step. Camera: one command in `plans/NEW_camera_wheel.md` of `feature/camera-wheel`, Nikolai turns the wheel himself before the merge.
+- [ ] **Merges into 0.5.0** wait for reports. Every branch still open takes `0.5.0` once more, then a row in `tools/pack050/build.py`.
+- Keep for 0.4.3: `.work/ft_build43`, `.work/voice_lipsync/full/pack`, `full/archives`, `files` and `src`, `.work/komp043/v1`, `v1b` and `prison_0802` until Nikolai has listened.
+- [ ] The originals of the four saves of Криник that were repaired in [bug 276](bugs/276_DONE_komp_unconscious_creatures.md) lie in `.work/save276/original`. Delete them when he has played on.
+- Kept on disk for their works: `.work/ssr267/far2` (1.1 GB) until its pictures are judged, `.work/ssr_marks/lip`, `.work/voice_lipsync`, `.work/ft_*`.
+
+
+
 
 ## 24 December 2026 · the seats of the release of 0.4.6 and of the first evening of 0.4.7, moved out of STATUS.md by main045l
 

@@ -114,6 +114,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0858 · 2026-12-25 · ❌→✅ · #oblivion #camera #testing
+class: verified-on-the-easy-case
+mechanized: `testcases/tools/komp-camera/motion.py`, `continuity.py`, `test_continuity.py` and `testcases/tools/test_komp_queue047.py`
+**Context:** A successful final distance hid three instant steps. A correct zoom result could hide a map that had never taken the wheel. The queue also reported a full pass after a blocked input.
+**Tried / did:** Reject a trace without intermediate frames for each step. Read both the map scale and camera arm, then read the preference from a second process. Exercise an unavailable button and a failed handler separately.
+**Result:** The new controls reject all three false positives. A blocked input now remains partial through the queue. [Motion](testcases/reports/2026-12-25_camera_wheel.md) · [Restart](testcases/reports/2026-12-25_camera_continuity.md).
+**Lesson:** For shared input, observe the intended recipient changing and the neighbouring control staying unchanged. Test a false success against the final verdict too.
+**Trigger:** A test promises that one input has exactly one effect.
+**Not for:** Claims about physical buttons or GPU frame cost on a hidden desktop.
+
 ### EXP-0857 · 2026-12-24 · ❌→✅ · #oblivion #release #testing #claims
 class: reran-the-reds-alone
 none-cheap: the whole set is one command of 45 seconds, `light.sh`, the entry names the moment
