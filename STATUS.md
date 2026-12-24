@@ -7,13 +7,13 @@
 
 **His words on 0.4.6,** verbatim in [plan 181](../OblivionRemastered/plans/181_komp046.md): 15:44 no hurry, the more goes in the better · 15:57 🔴 no repair of the reflections, the water by rays lives in his own build alone · 16:19 the menu «Графика» needs no show, «Не обязательно, я тебе верю». His own eye has not seen its last build.
 
-**In his game** stands his own Full RU 0.4.4 with the water by rays, aed5d8c2eebe, and the three compass files, brought back at the closing. For a run: `turn.py take`, `turn.py install full ru`, at the end `turn.py back` to PASS, `turn.py give`, all in `testcases/tools/komp-mods045`. 🔴 On his screen only a build with his water by rays.
+**In his game** stands his own Full RU 0.4.4 with the menu «Графика» and the water by rays, c698f30c6f5d out of `.work/own044b`, and the three compass files. For a run: `turn.py take`, `turn.py install full ru`, at the end `turn.py back` to PASS, `turn.py give`, all in `testcases/tools/komp-mods045`. 🔴 On his screen only a build with his water by rays.
 
 **Public:** pack [0.4.5](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5) and launcher [0.5.6](testcases/reports/2026-12-24_launcher056_release.md), both of 24 December.
 
 **Where to continue:**
 
-- [ ] 1. 🌊 **Put the menu with his water by rays into his own game,** `main045i`. 🔧 2026-12-24 17:12 +03:00: the pack is composed, `.work/own044b/Krinik_Oblivion_Mod_Pack_0_4_4`, recipe c698f30c6f5d, against his own four files change and `menu.lua` is new. It is NOT installed yet, the machine is held by to-the-river. Under the lock `kumm-mods045`: `python -B -X utf8 .work/own044b/install.py`, it takes the compass files out and back, then `bash .work/own044b/look.sh own1`. `HIS` in `turn.py` names the new folder already, so no `turn.py take` before the installation. `.work/own044` goes when the new one stands. How it was made ready: `feature/water-rays` of both repositories, private a7a146b, public 58d15d7, module 1.1.0 build 30, 32 of 32 and 50 of 50 hidden on his build, [report](testcases/reports/2026-12-24_komp_menu_with_water.md). It repairs [bug 298](bugs/298_komp_settings_window_brings_ssr_back.md) too: until then every opening of the settings brings the trace of the screen back into his water. `build.py <0.4.4> <game> <new folder> --only transparent_menu --keep-release` out of `.work/ft_water_rays`, then `komp_switch.ps1`, the three compass files by hand stay.
+- [x] 1. 🌊 **The menu with his water by rays stands in his own game** since 24 December 2026 17:15, recipe c698f30c6f5d, 766 files verified, the three compass files by hand stay. Hidden look: water 32 of 32, menu 16 of 17, one fade a moment late beside a busy processor, [report](testcases/reports/2026-12-24_komp_own_menu_installed.md). Open: his eye and his hand · `game046i` repeats M5 and takes the cost of the menu apart, its longest call lasts 242 ms and nobody has named it · then `.work/own044` goes, `.work/own044b` is his installation now.
 - [ ] 2. 🔧 **The proven repairs into 0.4.6,** `build046i`, branch `feature/lua-one-thread`, folder `.work/ft_lua_thread`, `test_build.py` 29 of 29 at 16:35. [Report of the runs](testcases/reports/2026-12-24_komp046_trials.md): fog, long shirts, the name of the Russian language, see there for icons and eyes. The shortcut wheel passes too since 16:58, with its second repair, bug 296, written after that test, so `test_build.py` has to run once more. The icons of armour go in, his words of 24 December 17:08 in [bug 293](bugs/293_komp_oblivionui_armour_icons.md): the new picture stands in the place of the man and of the woman. The step wants that rule and its test, `build046i`. Four pieces of the watch have no new picture, `game046i` tries to take them with the camera of the engine, first the cuirass, Nikolai looks at it before the other three.
 - [ ] 3. 🎚️ **The eight sliders,** `game046i`, last chapter of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), stand `testcases/tools/komp_sliders8.py`, no run yet. Then the menu in English, M20 and M21.
 - [ ] 4. ✍️ **The texts of 0.4.6,** `build046i`, `.work/ft_046/github`, public 98d4b48: the menu, the fog, the shirts, the wheel and the typed number stand in them, `python -B -X utf8 .work/docs046/texts.py list` names what waits. Left for the release: the English pictures of the clock and of the lesson, a film of the menu, weights, builds, the printed guide, a second reader.
@@ -33,6 +33,17 @@
 
 KNOWLEDGE of session 6112ba81: what the page of the settings writes when it is made, whose table of words wins, the tabs of the inventory, a face from near, in the game map · the weathers by number, the setting that writes the trace of the screen, in the engine notebook · EXP-0834.
 <!-- /main045i -->
+
+<!-- build046i -->
+## The assembly of 0.4.6, seat build046i, session fca2580e, from 17:01 on 24 December
+
+- [x] **Five proven repairs stand in `0.4.6`,** private 16a5045, public ef9f1e7: the fog, long shirts, the wheel, the eyes of orcs and daedroth, the name of the Russian language. `test_build.py` on the merged tree 30 of 30 at 17:14.
+- [ ] 🖼️ **The icons of armour,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md), ece21cf: one new picture for a man and a woman, `test_oblivion_ui.py` 3 of 3. Merged in the working copy of `.work/ft_046`, committed and pushed when `test_build.py` is green, `.work/b046i/test_build2.out`. The look in the game: `game046i`, archive `.work/icons293/new`. Open: the cuirass of the legion for a woman is blurred, 64 pixels in the game, the coordinator was asked.
+- [x] **Numbers of our mods in README and guide,** four rows were stale, `tools/pack050/readme_builds.py`, `write` puts the right ones in. Run it again after every new build, `test_readme_builds.py` is red otherwise.
+- [ ] ✍️ **Texts,** notes, README and guide were read whole in both languages. Open promises: `icons`, `language` for Fixed Vanilla, `camera_lock`, `texts.py list`. README row 85 promises that a blow can be broken off for a block, trial T19 saw no such thing, the coordinator knows.
+- [ ] **English pictures** of the clock and of the lesson: asked of `game046i`, two commands with a Full EN installed.
+- [ ] **At the candidate:** every «0.4.5» of README and guide that means this pack, the weights of the update, the badge, the link to the PDF, `render.cjs`.
+<!-- /build046i -->
 
 <!-- game046i -->
 ## The eight further sliders, seat game046i, session 634a66e4, from 17:01 on 24 December
