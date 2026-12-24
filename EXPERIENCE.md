@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0821 · 2026-12-24 · ❌→✅ · #oblivion #performance #lua #threads #claims
+class: price-by-guess
+mechanized: no, the note stands in the game map at `HostileAIs`
+**Context:** the transparent settings look ten times a second whether the hero is safe. The coordinator put `GetIntModifiedActorValue` into that loop and wrote «about 10 microseconds» in his head, nobody had measured it.
+**Tried / did:** the remote called it a hundred times in a row, 0.01 ms each. In the loop of the running world the same call took 12.7 ms on average and 47 at worst.
+**Result:** ❌ the look cost more than everything else the page does, a break of house rule 7, found by the seat of the game with a clock behind every line. ✅ The bar of the HUD holds the health as a property of Unreal, a property asks nobody.
+**Lesson:** a function that reaches into the old core of the game can wait for it. A series from the remote catches the core at rest and shows the price of the work, not of the waiting. Before a call goes into a loop it is timed there, in the running world, for the worst case.
+**Trigger:** any `...PairingComponent` function, any call of the old core in a timer or a tick · «cheap» in a comment without a run behind it.
+**Not for:** one call on a click.
+
 ### EXP-0820 · 2026-12-24 · ❌→✅ · #oblivion #launcher #testing #mutation #performance
 class: green-by-nothing
 mechanized: `komp056_settings.py` S9 changes a file in the middle of an installation and keeps its size · the stands print the digest of the EXE they run
