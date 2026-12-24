@@ -1,9 +1,10 @@
 """A picture of one thing from its model in the running game: the thing alone, transparent around it, for an icon of the inventory. Question of Nikolai, 24 December 2026 17:09, bug 293.
 [NOT-TESTED in the game]
 
-  komp_icon_shot.py step <lock name> <run folder> <label> <model> [yaw,yaw,... [pitch]]   in the open hidden game of a seat that holds that lock, komp_sliders8.py open makes one.
+  komp_icon_shot.py step <lock name> <run folder> <label> <model> [yaw,yaw,... [pitch [hour]]]   in the open hidden game of a seat that holds that lock, komp_sliders8.py open makes one.
                                                        <model> is a path below /Game, for instance Art/armor/ImperialPalace/SK_ImperialPalace_Cuirass_m
-  komp_icon_shot.py cut <run folder> <label> <yaw> <exposure>       without the game: colour and mask become <label>.png of 1024 and <label>_256.png
+  komp_icon_shot.py list <lock name> <run folder> <file>       the same for many things in one go, a line of the file is: label model yaw,yaw,... pitch. About ten seconds a thing
+  komp_icon_shot.py cut <run folder> <label> <yaw> <exposure> [turn [lower]]   without the game: colour and mask become <label>.png of 1024 and <label>_256.png
   komp_icon_shot.py beside <run folder> <label>,... <out.webp>      without the game: the cut icons beside two new ones of OblivionUI in the size of the inventory
 
 The model stands sixty metres above the hero with five lamps of its own, a camera of the engine (SceneCapture2D) sees nothing but it. Each view is taken in three exposures, the
@@ -20,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 KUMM = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
 
-SIDE, EXPOSURES = 2048, (-2, 0, 2)
+SIDE, EXPOSURES = 2048, tuple(int(x) for x in os.environ.get("KOMP_ICON_EXPOSURES", "-8 -6 -4").split())
 # The model comes into the world and asks for its fine textures. They need some seconds, so the pictures are a call of their own.
 PLACE = """
  local pc=controller() local h=pc:K2_GetPawn():K2_GetActorLocation() local gs=StaticFindObject("/Script/Engine.Default__GameplayStatics")
@@ -33,7 +34,8 @@ PLACE = """
  local a=gs:BeginDeferredActorSpawnFromClass(pc,StaticFindObject(bones and "/Script/Engine.SkeletalMeshActor" or "/Script/Engine.StaticMeshActor"),xf,1,nil,1)
  local c=bones and a.SkeletalMeshComponent or a.StaticMeshComponent
  c:SetMobility(2)
- if bones then c:SetSkeletalMesh(mesh,true) else c:SetStaticMesh(mesh) end
+ KompIcon={actor=a}
+ if bones then c:SetSkinnedAssetAndUpdate(mesh,true) else c:SetStaticMesh(mesh) end
  a=gs:FinishSpawningActor(a,xf,1)
  a:SetActorEnableCollision(false)
  c=bones and a.SkeletalMeshComponent or a.StaticMeshComponent
@@ -93,7 +95,7 @@ SHOOT = """
 CLEAR = "if KompIcon and valid(KompIcon.actor) then KompIcon.actor:K2_DestroyActor() end KompIcon=nil return 'cleared'"
 
 
-def inside(folder, label, model, yaws="0,90,180,270", pitch="0"):
+def inside(folder, label, model, yaws="0,90,180,270", pitch="0", hour=""):
     """On the hidden desktop."""
     from komp_session import say
     from run import Run
@@ -101,6 +103,8 @@ def inside(folder, label, model, yaws="0,90,180,270", pitch="0"):
     out = Path(folder) / "icons"
     out.mkdir(exist_ok=True)
     try:
+        if hour:
+            run.con(f"set gamehour to {hour}")
         say("model", label, run.g.ask(PLACE, model))
         time.sleep(6)
         for yaw in yaws.split(","):
@@ -112,10 +116,33 @@ def inside(folder, label, model, yaws="0,90,180,270", pitch="0"):
         say("SEE", p.name, p.stat().st_size)
 
 
+def many(folder, rows):
+    """On the hidden desktop: one start of this program for a whole list, a line is label, model, yaws, pitch. A model that is missing does not stop the others."""
+    from komp_session import say
+    from run import Run
+    run = Run(Path(folder))
+    out = Path(folder) / "icons"
+    out.mkdir(exist_ok=True)
+    run.con("set gamehour to 12", "fw 00038EF0")      # clouds: a clear sky paints every metal blue
+    time.sleep(12)
+    try:
+        for label, model, yaws, pitch in (x.split() for x in Path(rows).read_text("utf8").splitlines() if x.strip()):
+            answer = run.g.ask(PLACE, model)
+            say("model", label, answer)
+            if not answer.startswith(("worn", "lying")):
+                continue
+            time.sleep(5)
+            for yaw in yaws.split(","):
+                say("view", label, yaw, run.g.ask(SHOOT, f"{out.as_posix()}/ {label} {SIDE} {yaw} {pitch} " + " ".join(map(str, EXPOSURES))))
+    finally:
+        say(run.g.ask(CLEAR))
+
+
 def contact(folder, label):
     """All views of a thing in one sheet: exposures, mask, base colour."""
     from PIL import Image, ImageDraw
     files = sorted((Path(folder) / "icons").glob(label + "_*_*.png"), key=lambda p: (int(p.stem.split("_")[-2]), p.stem))
+    assert files, "no picture was taken"
     yaws = sorted({p.stem.split("_")[-2] for p in files}, key=int)
     kinds = [f"e{e}" for e in EXPOSURES] + ["mask", "base"]
     page = Image.new("RGB", (400 * len(kinds), 400 * len(yaws)), (90, 90, 90))
@@ -131,16 +158,27 @@ def contact(folder, label):
     print("SEE", name)
 
 
-def cut(folder, label, yaw, exposure):
-    """The thing alone. The mask is hard at 2048 and becomes soft on the way down, the colour is weighted by it, so no black edge comes in."""
+def cut(folder, label, yaw, exposure, turn="0", lower="1"):
+    """The thing alone. The mask is hard at 2048 and becomes soft on the way down, the colour is weighted by it, so no black edge comes in.
+    turn: degrees against the clock, a weapon lies aslant in the inventory. lower: the part of its height that is shown, from the top."""
     import numpy as np
     from PIL import Image
     base = Path(folder) / "icons"
     colour = np.asarray(Image.open(base / f"{label}_{yaw}_e{exposure}.png").convert("RGB"), dtype=np.float32) / 255
-    seen = 1 - np.asarray(Image.open(base / f"{label}_{yaw}_mask.png").convert("RGBA").getchannel("A"), dtype=np.float32) / 255
-    assert 0.02 < float((seen > .5).mean()) < 0.98, "the mask shows nothing, or everything"
+    alpha = Image.open(base / f"{label}_{yaw}_mask.png").convert("RGBA").getchannel("A")
+    if float(turn):
+        aslant = lambda image, fill: image.rotate(float(turn), Image.Resampling.BICUBIC, expand=True, fillcolor=fill)
+        colour = np.asarray(aslant(Image.open(base / f"{label}_{yaw}_e{exposure}.png").convert("RGB"), (0, 0, 0)), dtype=np.float32) / 255
+        alpha = aslant(alpha, 255)
+    seen = 1 - np.asarray(alpha, dtype=np.float32) / 255
+    assert 0.002 < float((seen > .5).mean()) < 0.98, "the mask shows nothing, or everything"
     rows, cols = np.where((seen > .5).any(1))[0], np.where((seen > .5).any(0))[0]
     top, bottom, left, right = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
+    if float(lower) < 1:
+        bottom = top + int((bottom - top) * float(lower))
+        seen[bottom:] = 0
+        cols = np.where((seen > .5).any(0))[0]
+        left, right = cols[0], cols[-1] + 1
     side = int(max(bottom - top, right - left) * 1.08)
     y, x = (top + bottom - side) // 2, (left + right - side) // 2
 
@@ -177,6 +215,16 @@ def beside(folder, labels, out):
     print("SEE", out)
 
 
+def list_of(who, folder, rows):
+    import turn
+    turn.WHO = who
+    turn.mine()
+    output = Path(folder) / f"icons_{Path(rows).stem}.out"
+    code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), "--join", who, str(output), sys.executable, "-B", "-X", "utf8", __file__, "many",
+                           folder, rows]).returncode
+    print("\n".join(x[:200] for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (model|view|cleared) ?|Traceback|Error", x)), "\nexit", code, flush=True)
+
+
 def step(who, folder, label, *rest):
     import turn
     turn.WHO = who
@@ -190,7 +238,7 @@ def step(who, folder, label, *rest):
 
 if __name__ == "__main__":
     word, *rest = sys.argv[1:] or [""]
-    steps = {"step": step, "inside": inside, "contact": contact, "cut": cut, "beside": beside}
+    steps = {"step": step, "list": list_of, "many": many, "inside": inside, "contact": contact, "cut": cut, "beside": beside}
     if word not in steps:
         raise SystemExit(__doc__)
     steps[word](*rest)

@@ -1,10 +1,10 @@
 # Bug 300 — A block does not break a blow off, though the README and the guide promise it
 
-**Status:** 🔬 read without the game on 2026-12-24 17:22 +03:00, not decided: either the pack or the trial is at fault, the new trial tells. Case T19, `komp_trials.py step <lock> <run> cancel`
+**Status:** ✅ DONE, 2026-12-24 18:17 +03:00: the mod works, the first trial was at fault. Case T19, `komp_trials.py step <lock> <run> cancel`, 6 of 6 on 2026-12-24 17:29 +03:00
 **Severity:** S3: a promise of row 85 of the README, «Во время замаха можно прервать атаку и поставить блок», may not be kept
 **Version/build:** Xorberax's Attack-Cancelling, [Nexus 1228](https://www.nexusmods.com/oblivionremastered/mods/1228), file 6858, Full of both languages, released 0.4.5 · **When/context:** 24 December 2026 16:39 Minsk, trial T19, [report](../testcases/reports/2026-12-24_komp046_trials.md), seat main045h
 **Goal:** Achieve. The text of the pack says what the block does in a blow, and the game does it.
-**Fixing:** after the run of T19, seat build046i. The text of the README stays as it is until then, word of the coordinator main045i.
+**Fixing:** nothing to repair in the pack. Row 85 of the README is true and stays.
 
 ## Symptom
 
@@ -45,6 +45,25 @@ It listens to `BlockInput_Pressed` of the player's controller and calls `CancelA
 | cancelled after the commit alone, no room in the windup | the mod works, the text does not fit | the row says when it works |
 | `cancel` heard, the blow goes on | hypothesis 3 | read who fills AD0 |
 | `cancel` never heard | hypothesis 2 | a line of our own in the script, to see whether it is called |
+
+## ✅ STATUS: DONE, the run that decided, 24 December 2026 17:28 to 17:29 Minsk
+
+Full RU 0.4.5 on the hidden desktop, run s1 of the seat game046i, a sword in the hand, output `.work/sliders8/runs/s1_cancel.out`. Seconds from the press of the attack:
+
+| Block | Let go | Committed | Block pressed | `CancelAnimatedAction` | The blow is over |
+|---|---|---|---|---|---|
+| none | 0.27 | 0.56 | - | - | 2.31 |
+| in the windup | 0.27 | 0.53 | 0.53 | 0.53 | 0.53 |
+| 0.15 s after the commit | 0.27 | 0.56 | 0.73 | not called | 2.30 |
+| 0.4 s after | 0.28 | 0.56 | 0.96 | 0.96 | 0.96 |
+| 0.7 s after | 0.26 | 0.55 | 1.26 | 1.26 | 1.26 |
+| none again | 0.27 | 0.54 | - | - | 2.29 |
+
+That is the first row of the table above, hypothesis 1. The old trial pressed at 0.66 s, inside the 0.3 s in which the author refuses.
+
+- **Hygiene:** none needed, no code of the pack changed.
+- **Functional run:** six blows in the real game, the calls of the game itself read from its log. A real key was not used, the key ends in the same `BlockInput_Pressed`.
+- **Decisions made without the owner:** none.
 
 **Seen beside it:** the clock of the world goes on behind a door, trial T20, so a stagger from before a door does not block the mod for long.
 

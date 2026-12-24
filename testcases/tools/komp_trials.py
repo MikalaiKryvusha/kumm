@@ -447,7 +447,7 @@ def hidden(who, name, label, *words, join=False):
     os.environ["KOMP_TRIALS_WHO"] = turn.WHO = who
     turn.mine()
     (WORK / "runs").mkdir(parents=True, exist_ok=True)
-    output = WORK / f"{name}_{label}.out"
+    output = WORK / f"{Path(name).name}_{label}.out"      # a run of another stand comes as a path
     code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), *(("--join", who) if join else ()), str(output), sys.executable, "-B", "-X", "utf8", __file__, *words]).returncode
     print("\n".join(x[:600] for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Traceback|Error:|GONE", x)), "\nexit", code, flush=True)
 
