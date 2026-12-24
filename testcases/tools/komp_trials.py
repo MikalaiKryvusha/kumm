@@ -41,7 +41,9 @@ NEXT_TAB = """
 """
 # Eleven rows fit on the page without scrolling. Iron, leather and ebony, then the other sets.
 ARMOUR = {"one": "0001C6D1 0001C6CE 000352C1 0001C6D2 0002319A 0002319C 0002319B 00023199 0002AD85 00036351 00036356",
-          "two": "00036343 0003633F 00036344 0002C0FE 0002C104 0003635B 00036357 0002299C 000229A1 00036349 0003634F"}
+          "two": "00036343 0003633F 00036344 0002C0FE 0002C104 0003635B 00036357 0002299C 000229A1 00036349 0003634F",
+          # iron, chainmail with its cuirass, greaves and helmet, the yellow heavy one of the arena, the Legion, and two of the palace guard
+          "late": "0001C6D1 0001C6CE 0001C6D2 0001C6D3 0001C6D5 0001C6D7 000236EF 00028ADF 00028AE1 0018AE4C 0018AE4E"}
 BAG = """
  local out={} for _,e in ipairs(inventory():GetInventory()) do local r=e:get() out[#out+1]=("%s|%.3f|%.3f|%s"):format(r.Name:ToString(),r.WeaponDamage,r.Weight,tostring(r.bIsEquiped)) end
  return table.concat(out,";")
