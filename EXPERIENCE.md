@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0853 · 2026-12-24 · ❌→✅ · #oblivion #git #merge #lua #guard
+class: verified-on-the-easy-case
+mechanized: `tools/lua_requires.py` of the pack repository, `build.py` asks it for every composition, `test_lua_requires.py` proves it
+**Three branches of 0.4.7 joined without one conflict, and the pack would have lost a whole module.** `main.lua` of KrinikOblivionTweaks asked for a new script beside it, the step of the composer names its files one by one and did not know the new one. UE4SS stops a mod at the line of such a `require`, everything below it dies as well. The same script waited on the second thread of UE4SS, the fault of bug 281, which its own model without the game could not see.
+**Lesson:** «no conflict» says that no line was changed twice, nothing more. After a trial merge ask the finished thing, not git: does the pack hold every file its scripts ask for, does each build record belong to its code, do the texts name a mod that has left. What a branch adds to a module belongs into the step of the composer in the same branch.
+**Trigger:** a feature branch adds a file beside a file that is already shipped.
+**Repro:** `python -B -X utf8 tools/lua_requires.py <folder of a finished pack>`, a second for all eight variants, exit 1 names the script and what it asks for.
+
 ### EXP-0852 · 2026-12-24 · ❌→✅ · #oblivion #testing #tools #release
 class: environment-assumed-not-probed
 mechanized: `testcases/tools/komp_candidate.py updates` starts under the lock of the machine alone and keeps the logs of before
