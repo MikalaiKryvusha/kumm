@@ -54,7 +54,7 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 [The work, its steps and what the files say](researches/oblivion/KOMP_CLOTHES_ICONS.md) · [all 197 pictures](researches/oblivion/KOMP_CLOTHES_ICONS_LIST.md)
 - [x] The list is made by a program out of the files of the game, `testcases/tools/komp_icon_list.py`: 194 old pictures of 197, each with record, model, material and sex. No ready set on Nexus.
 - [ ] 📷 **The trial of thirteen things in the game,** asked of game046l for this night: `komp_icon_shot.py plan <lock> <run> .work/icons047/probe.json`, then `sex <lock> <run>`: does the bag show his picture or hers.
-- [ ] 🖼️ The sheet «old and new» for Nikolai, through `main045l`. After his yes all 196 shots, `.work/icons047/shots.json`, then the step and its test in `feature/clothes-icons`.
+- [ ] 🖼️ The sheet «old and new» for Nikolai, through `coord047`. After his yes all 196 shots, `.work/icons047/shots.json`, then the step and its test in `feature/clothes-icons`.
 - ❓ For Nikolai, no hurry: 225 rings of 22 models share two pictures, one picture for each kind would need the records changed too.
 <!-- /icons047 -->
 

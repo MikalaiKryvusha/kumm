@@ -54,7 +54,7 @@ The part a successor needs, the maps carry the short form of it.
 - [x] 1. The list by a program, 24 December 2026.
 - [x] 2. A search for a ready set, none.
 - [ ] 3. The trial of thirteen things, `.work/icons047/probe.json`, asked of game046l for this night. With it the question whether the bag shows his picture or hers, bug 293 left it open.
-- [ ] 4. The sheet «old and new» for Nikolai through `main045l`.
+- [ ] 4. The sheet «old and new» for Nikolai through `coord047`.
 - [ ] 5. After his yes the other shots, about half an hour of a hidden game, `shots.json`.
 - [ ] 6. The pictures into `own_icons`, the test of the step asks for clothes too, both halves in `feature/clothes-icons`, grown from 0.4.6.
 - [ ] 7. The look in the inventory, stills into `docs/releases/media/0.4.7` in the same run.
