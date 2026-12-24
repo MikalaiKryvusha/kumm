@@ -1,5 +1,10 @@
 # KUMM — Current Status
 
+<!-- main045f -->
+🔴 **One agent, no helpers.** [OWNER] 24 December 2026 10:05 Minsk · «Закрой остальных агентов, работай ты один». This ends point 4 below, «at least one helper» and «two helpers». The coordinator is `main045f`, session 801130c4, since 09:57. `game045d` gives his 0.4.4 back and closes, `lua046g` closes, the queue of both belongs to the coordinator.
+**The mockup of the separate transparent menu is on his screen since 10:05,** its name is «Графика», plan 166. The step `view` has left the composer of 0.4.6, so the page of graphics is the one of 0.4.5.
+<!-- /main045f -->
+
 <!-- main043 -->
 ## 24 December 2026, 03:55 · pack 0.4.5 and launcher 0.5.6 are public, the work goes on with 0.4.6 · read this first
 
@@ -69,16 +74,22 @@ Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5:
 - **Cleaning, when the runs are accepted:** `.work/lua281`, `reshud`, `walks`, `summon`, `luacost`, `bow`, `frames`, `cameralock`, `teacher`, `threat`, `undo`, `verdicts`, `tour`, `gold` with the trial pack t3, `.work/tmp/lua046_mspr`, `.work/tmp/lua046b`. `.work/merge046` and, after the last merge, `.work/ft_lua_thread` by `git worktree remove`.
 <!-- /lua046 -->
 
-<!-- game045c -->
-## The game in the night of 24 December, seat game045c, session a6b98224, closing after 09:30
+<!-- game045d -->
+## The game on 24 December, seats game045c and game045d, closed at 10:10 by his word of 10:05, main045f goes on
 
-- [x] Eleven stands and the transparent settings up to build 19, every run with its row in the [report](testcases/reports/2026-12-24_komp046_r9.md).
-- [ ] 🔴 **[Bug 289](bugs/289_komp_menus_stop_opening.md) stands before the release of 0.4.6:** build 19 is red from the sound, the saves and the inventory. **The repair is proven,** six ways out of six in a fresh game, r10f, 09:27. Two lines, `bugs/289_fix.patch`, the coordinator applies them, then `visits`, `cases` and `danger` once more.
-- [ ] **The next seat is `game045d`,** order `.work/team045c/game045d.txt`: the rest of the queue in `.work/game045/queue_next.txt`, the three pairs of `komp-mods045/shots.json`, two films, the Russian names, case D4, `turn.py back`.
-- [ ] **In the game folder** stands c7 Full RU 0.4.5, 10c362959677. His own 0.4.4 and the three compass files wait in `.work/mods045/his` for `turn.py back`. The lock kumm-mods045 is taken until 11:29.
-- [ ] The frames of the living page: 22.9 ms on average and 20 of 155 above 40, without a menu 14.9 and none. The health of the old core and the hidden rows were not the main cause, the second source is open.
-- KNOWLEDGE: EXP-0823 · the price of sowing the grass, the layers of the freeze, the stack of menus and the health without a wait, game map · the way back from a trial pack and a talk that keeps menus shut, `REMOTE.md`.
-<!-- /game045c -->
+- [x] **His own 0.4.4 is back,** `turn.py back` PASS at 10:06, aed5d8c2eebe, the three compass files too, 64 saves verified, no game open, the remote clean, the lock kumm-mods045 released. 27 GB of old backups are gone, 74 GB free.
+- [x] Every run has its row in the [report](testcases/reports/2026-12-24_komp046_r9.md). From the tour of the mods interface, numbers and marks are accepted by lua046f, the stills of the prison, Vilverin and Fort Sutch wait for a reader, `.work/tour/runs/tour_0948`, sheets 07, 09 and 10.
+- [ ] **Not taken,** the commands stand in `.work/game045/queue_left.txt`. First `python -B -X utf8 testcases/tools/komp-mods045/turn.py take`, then `turn.py install full ru`. After it, each with `testcases/tools/<name>.py guest kumm-mods045`:
+  - `komp_tour` with `wear,faces` · `cheydinhal_night,bruma_night,skingrad_night` · `west_weald_inn,wawnet_inn,quests`, one start for each, a start holds four journeys at the most.
+  - `komp_bow_undraw … with`, only the last arrow, B8, is open.
+  - `komp_lua_cost`, `komp_mspr_frames`, nothing heavy beside them. The whole line runs by `bash .work/game045/queue2.sh` out of `queue.txt`.
+- [ ] **Pictures of 0.4.5:** the three pairs, `bash .work/game045/r11a.sh <run>`, then `r11b.sh <run>` for the day in the cabin and the two points of the nirnroot, look at them before `film.py dolly`. The same `run.py step <run> shots` on 0.4.4 for the other half.
+- [ ] **Russian names after a restart,** [bug 173](bugs/173_komp_altar_name.md): `spell_named.py`, `potion.py`, rewritten and not run, save, `names_back.py`, all in `.work/game045`. Case D4: `run.py open <run> full ru .work/game045/save5` on 0.4.4.
+- [ ] **The free screen, the game in front, he is away:** `bash .work/game045/r11f.sh <run>`, the clip of the Russian map and `komp_camera_lock.py front`. Its last part, `komp_view_hand.py`, was made for the transparent page and can serve the separate menu, not run yet.
+- [ ] Five settings of Better Enchanting, `fEnchant…Limit`, are not known to the game, the tour says. The row 1414 of the verdicts.
+- [ ] **To clean when the journals are read:** `.work/game045`, `.work/mods045/runs`, `.work/tour`, `bow`, `cameralock`, `walks`, `summon`, `threat`, `teacher`, `reshud`, `.work/crash_0959`.
+- KNOWLEDGE: EXP-0823, EXP-0826 · `komp_cells.py`, a name is looked up before `coc` · keys of the loader and the memory of a tour, `REMOTE.md`.
+<!-- /game045d -->
 
 <!-- docs056 -->
 ## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b, session a31f0619, closed on 24 December 2026 04:36 Minsk, the coordinator takes the rest
