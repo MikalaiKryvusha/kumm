@@ -103,13 +103,13 @@ Session 611b1a5f, 24 December 2026 22:03 to 22:34, closed at Nikolai's word of 2
 <!-- /quality047 -->
 
 <!-- graphics047 -->
-## The four sliders of 0.4.7, seat graphics047, 22:03 to 22:34 on 24 December 2026, handed over at the word of `coord047`
+## Sliders and the menu of 0.4.7, seat graphics047, closed on 24 December 2026 22:47, `graphics047b` goes on
 
-- [x] `feature/transparent-settings` holds 0.4.6 with build 32 in both halves, all models green. The levers of all four are read in the engine and the files, [engine notebook](../OblivionRemastered/researches/132_instances.md): particles by `fx.Niagara.QualityLevel`, textures by a hand of ours because FSR3 writes the same number, shrubs by `plants.lua`, written and green in its model, not wired.
-- [ ] 🎮 **The look at the levers** waits in the queue of `coord047`: `bash .work/graphics047/look.sh <run>`, [cases](testcases/TC_komp_sliders8.md) F1, F3, F6 to F8.
-- [ ] ✍️ **Next, in this order:** the wiring of the shrubs, textures, particles, then findings 6 and 7 of the menu and case L5, not begun. Every step with its names stands at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md).
-- KNOWLEDGE: `komp_cooked_read.py` reads a cooked asset without UAssetGUI · this game loads on a second thread, `NotifyOnNewObject` of our UE4SS is safe all the same, engine notebook · EXP-0844, a commit in a shared folder names its paths.
-- To clean when the four are done: `.work/graphics047`.
+- [x] **To be merged into 0.4.7:** public `feature/graphics-menu-fixes`, 05bcb34, pushed, two files of KrinikOblivionGraphics: `menu.lua` (findings 6, 7 and 9 of the review of 0.4.6) and `plants.lua` (distance of the shrubs). It grows from `feature/transparent-settings`, private eb387d7, public 6ed25a5, where 0.4.6 with build 32 is in. The private half has nothing of its own in this branch.
+- 🔴 **Not to be merged alone:** nobody calls `plants.lua`, and `graphics_menu.py` of the composer does not ship it yet. As soon as main.lua says `require("plants")` the composer has to bring the file, or the module dies. Both are the work of `graphics047b`, the steps stand at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md).
+- [ ] 🎮 **Nothing of it has been in the game.** Ready to run, each in the open hidden game: the look at the levers `bash .work/graphics047/look.sh <run>`, cases F1, F3, F6 to F8, queue of `coord047` · M25 `komp_menu166.py lost <run folder>` · F2 `komp_plants182.py <run>`, after the wiring · F4 `.work/game046l/scaling.py`.
+- KNOWLEDGE, all in the [engine notebook](../OblivionRemastered/researches/132_instances.md): particles by `fx.Niagara.QualityLevel` · FSR3 writes the number of the textures itself · four distances of all plants, the last digit carries the own one · `NotifyOnNewObject` of our UE4SS is safe although this game loads on a second thread, and `DefaultExecuteInGameThreadMethod` stays on EngineTick. `komp_cooked_read.py` reads a cooked asset without UAssetGUI. EXP-0844.
+- To clean when the four sliders are done: the worktree `.work/graphics047/pub` by `git worktree remove`, then `.work/graphics047`. `look.sh` in it is wanted until its run.
 <!-- /graphics047 -->
 
 <!-- game046l -->

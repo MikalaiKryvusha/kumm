@@ -9,6 +9,7 @@
   komp_menu166.py reset <run folder> [short]                 M6: what the game does at R, line by line, then R on every slider, in the menu and on the page: the numbers have to be equal. short: the grass in the menu alone
   komp_menu166.py keys <run folder>                          M14: every action of the page is given to the game while the menu is open
   komp_menu166.py early <run folder>                         M17: Escape while the row is alone, on the way in and twice at once
+  komp_menu166.py lost <run folder>                          M25: the handle is held and nobody tells of its end. Escape, a further pull, a late end, Escape. Red on the menu of 0.4.6
   komp_menu166.py ways <run folder>                          M15: every way out of the window after the menu, the stack of menus of the old core is read each time
   komp_menu166.py fight <run folder>                         M12, M13: a creature attacks behind the open menu, then the button is pressed in the fight. The hero is unhurt (tgm) and nobody
                                                              moves (tcai, tai) before and after it
@@ -42,7 +43,7 @@ BRANCH = Path(os.environ.get("KOMP_MENU_SCRIPTS", KUMM / ".work/ft_transparent/g
 LOG = V.HOME.parents[2] / "UE4SS.log"
 PAKS = V.HOME.parents[6] / "OblivionRemastered/Content/Paks/~mods"
 KEPT = KUMM / ".work/menu166/kept"
-SCRIPTS = ("main.lua", "menu.lua", "WaterRays.lua")
+SCRIPTS = ("main.lua", "menu.lua", "WaterRays.lua", "plants.lua")
 # The modules the branch may lie over: the published one, and the one of the build Nikolai plays, 1.1.0 build 13 with the water by rays.
 BEFORE = {V.RELEASED: "build 11", "6dada9094828a7b4b446db723a33406408b1a712fc95877fe0b63dedbbc0cd09": "his own build 13"}
 
@@ -298,6 +299,34 @@ class Menu(V.View):
         self.state("M17 Escape twice at once leads to the page and no further", page=True)
         self.note("M17 the world", *self.leave())
         print("early failed:", self.bad)
+
+    def lost(self):
+        self.page()
+        own = self.state("M25 the page before", page=True)["value"]
+        before = self.snap("")
+        self.press()
+        print(self.lua(V.TAKE))
+        time.sleep(1.1)
+        self.state("M25 the handle is held, its row is alone", open=True, alone=True)
+        self.still("m25_held", 1920)
+        self.lua(BACK)
+        time.sleep(1.1)
+        self.state("M25 Escape brings the menu back though the handle is held", open=True, title="1.00", keys="1.00", value=own)
+        self.still("m25_back", 1920)
+        print(self.lua(V.TAKE))
+        time.sleep(1.1)
+        self.state("M25 a further pull hides the rest again", open=True, alone=True)
+        self.lua(BACK)
+        time.sleep(1.1)
+        print(self.lua(V.LET))
+        time.sleep(1.1)
+        self.state("M25 a late end changes nothing", open=True, title="1.00", keys="1.00", value=own)
+        self.lua(BACK)
+        time.sleep(1.6)
+        self.state("M25 the next Escape leads to the page", page=True, value=own)
+        self.snap("M25 the page is the one of before", before)
+        self.note("M25 the world", *self.leave())
+        print("lost failed:", self.bad)
 
     def ways(self):
         for way in ("the open menu, closed", "the open menu, another page", "the page", "sound", "saves", "inventory", "map"):
@@ -744,7 +773,7 @@ def scripts(what=""):
     """what = timed: the stopwatch of komp_lua_cost.py stands in front of main.lua, for the case cost."""
     from komp_lua_cost import timed
     for name in SCRIPTS:
-        if name == "WaterRays.lua" and not (BRANCH / name).exists():    # the water by rays lives in his own build alone, `bring` has kept an installed one
+        if name in ("WaterRays.lua", "plants.lua") and not (BRANCH / name).exists():    # the shrubs come with 0.4.7, the water by rays lives in his own build alone, `bring` has kept an installed one
             (V.HOME / name).unlink(missing_ok=True)
             continue
         body = (BRANCH / name).read_bytes().replace(b"\r\n", b"\n")
