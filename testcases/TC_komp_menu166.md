@@ -1,0 +1,45 @@
+# Cases · the separate transparent menu «Графика», pack 0.4.6
+
+> **Created:** 2026-12-24 10:20 +03:00 Minsk · by the coordinator, seat main045f
+> **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md) · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
+> **Basis:** his order of 21 December 19:43 to 19:47, 22 December 17:42, 24 December 09:54 to 09:59, 10:05 and 10:11, all verbatim in plan 166 · the mockup he has chosen from, `tools/pack050/design/menu.html`
+> **Status:** written before the first run. The [cases of the withdrawn page](TC_komp_transparent166.md) keep what is known about the world behind the menu
+> **Outbound:** `testcases/tools/komp_menu166.py`, the reports of the runs
+
+**Dimensions:** how it is opened (mouse, Enter, gamepad) · input in the menu (mouse, keys, gamepad, typed number) · kind of row (slider, steps, preset) · state (whole, held, after a step, on the way in and out) · what interrupts (Escape, tab keys, danger, load, death, the window closes) · place (world, inside, title menu) · language · size of the screen · edition
+
+## His order, sentence by sentence
+
+| Case | His words | Situation and action | Expected | Status |
+|---|---|---|---|---|
+| smoke M1 | «Родную страницу не нужно трогать» | the page of graphics is opened, nothing pressed | the page of 0.4.5 with one row more at its top, its world stands and is blurred, its rows and sizes are the same | |
+| smoke M2 | «отдельное меню с настройками, которое модно по кнопке специальной вызвать» · «игра снимается с паузы» · «почти такой же список настроек, но компактнее, левее, прозрачный воздушный» | the button is pressed | the list stands at the left edge, narrower, without plates, the world behind it is sharp and moves, the camera is the one of the hero | |
+| smoke M3 | «когда хватаешь мышкой и держишь ползунок - все остальное кроме этого ползунка фейдом скрывается» | the slider of the grass is taken and held for more than 3 s | its row alone stays, the grass follows | |
+| M4 | «Когд отпускаешь - меню вновь фейдом появляется» | let go | the menu is whole after 0.6 s | |
+| M5 | «если кнопками кликаешь вправо влево, то меню исчезает фейдом, его нет 3 секунды и оно появляется. Если новое изменение приходит в этом окне до 3 секунд, то таймер сбрасывается» | a step, a second one 2 s later | back 3 s after the second one | |
+| M7 | «Да,переход обратно в Графика» | Escape, twice in a row the whole way | the page of graphics, its world stands | |
+| M8 | «Родную страницу не нужно трогать» | every place, size, opacity and visibility of the page before the press and after the return, read as one text | equal, both times | |
+| look | «Просто Графика» · «без плашек медленно» | a still beside the mockup at the same size | the title, no plates, the row in use on a light one, the dark left edge | |
+
+## Its own cases
+
+| Case | Situation and action | Expected | Status |
+|---|---|---|---|
+| M6 | R in the menu | the row in use has the number of the game again, in the row, the text and the engine | |
+| M9 | After the return with a changed number | the page knows of it: «Применить изменения» keeps it, leaving without it asks | |
+| M10 | The window closes out of the open menu | the world runs, no layer of the freeze is left, the stack of menus is empty, the next window opens | |
+| M11 | The next window | the page as in M1 | |
+| M12 | An enemy takes the hero for his target · the hero loses health | the still page is there at once, nothing of the menu is left | |
+| M13 | The button while an enemy fights the hero | to be decided by Nikolai, the page stays as it is until then | |
+| M14 | Q, E, A, D, F, T in the menu | the menu stays, no page changes | |
+| M15 | Every way out of the window after the menu, `komp_view_ways.py` | the menus open again, bug 289 | |
+| M16 | The title menu | no such button, the page of 0.4.5 | |
+| M17 | A step, then Escape within the 3 s | the menu comes back first, a second Escape leads to the page | |
+| M18 | Mouse, keys and a gamepad of a hand, the game in front | as M2 to M7 | |
+| M19 | 720p, 1080p, 1440p, 4K, ultrawide | every word is read, nothing is cut | |
+| M20 | English | the same, no Russian word | |
+| cost | The menu closed, open and still, a slider held | closed: no work of ours. Open: ten looks a second. Frames beside those of the game without a menu | |
+
+**Neighbours, house rule 39:** the other pages of the settings · the map and the inventory afterwards, their blur and pause · the sliders on the page itself, with «Применить», «Сбросить», «Сбросить всё» as in 0.4.5 · a preset on the page · the footer of the page after the return.
+
+**Left out on purpose:** a player who has unplugged the mouse in the middle of a pull.
