@@ -8,7 +8,7 @@
 
 ## Symptom
 
-`Krinik_Oblivion_Mod_Pack_0_4_x` in the folder of the game stays after every update, the last one after the removal. No text of the launcher says so. In the game of Nikolai the folders 0.4.0, 0.4.1 and 0.4.2 hold 13.6 GB alone, a removed Full in Russian leaves about 14 GB.
+`Krinik_Oblivion_Mod_Pack_0_4_x` in the folder of the game stays after every update, the last one after the removal. No text of the launcher says so. A removed Full in Russian leaves about 14 GB. On the machine of Nikolai the folders 0.4.0, 0.4.1 and 0.4.2 hold 15.35 GB, but deleting them frees 0.36 GB only: nearly every large file has more names in our working folders, `OblivionRemastered/_work` and `KUMM/.work` (measured with `fsutil hardlink list`, 24 December 2026 03:13). The 13.6 GB named here before counted the names inside the game folder alone.
 
 ## Repro (deterministic)
 
