@@ -1,15 +1,17 @@
 """The frame log of the loader MSPR: what the loader itself costs in every frame, and where the rest of a frame goes. Epic 180, queue 3, hid.dll 0.6.0.
-[NOT-TESTED in the game]
+[TESTED: 2026-12-24 12:16 · testcases/reports/2026-12-24_komp180_cost.md · `repaired` NOT-TESTED]
 
-  komp_mspr_frames.py guest <lock name>    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: MSPR.ini switches the
+  komp_mspr_frames.py guest <lock name> [repaired]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: MSPR.ini switches the
                                            log on, one start on the hidden desktop, 40 s of a hero who stands, a journey into a town, 20 s there, the ini goes
-                                           away again. About four minutes
+                                           away again. About four minutes. `repaired`: with the libraries of bug 287, .work/walks/after, a pack before 0.4.6
+                                           has them not, and its two modules walk through all objects inside the time of the loader
   komp_mspr_frames.py read <frames.csv> [<from> <to>]    the table from a kept file, seconds of its column time_s
 
 The loader reads [FrameLog] Enabled, SlowMs, SummarySeconds and MaxFileMB. SlowMs=0 writes every frame, without it 25 ms and longer. The files are
 MSPR/logs/frames-<start>.csv and -sum.csv. Of its columns, in ms: t_frame the whole frame, sdk the time inside the loader, gc the garbage collector, t_tes the
 frame of the old core, t_slate and t_draw the interface and the drawing. The log hooks the frame while it is on, so no other cost is measured in this start.
 """
+from contextlib import nullcontext
 import csv
 from datetime import datetime
 import json
@@ -25,6 +27,7 @@ KUMM = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
 import komp_session as session  # noqa: E402
 import turn  # noqa: E402
+from komp_swap import swapped  # noqa: E402
 
 WORK, WHO = KUMM / ".work/frames", os.environ.get("KOMP_FRAMES_WHO", "kumm-frames")
 turn.WHO = WHO
@@ -85,7 +88,7 @@ def inside(name):
             session.say("PASS" if heavy == 0 else "FAIL", "the loader stays under a millisecond,", label, f"worst {worst:.3f} ms, {heavy} of {len(out['sdk'])} frames above")
 
 
-def guest(who):
+def guest(who, libraries=""):
     os.environ["KOMP_FRAMES_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
@@ -94,6 +97,13 @@ def guest(who):
     (WORK / "runs").mkdir(parents=True, exist_ok=True)
     name = "f" + time.strftime("%H%M")
     before = {p.name for p in (MSPR / "logs").glob("frames-*")}
+    other = {MSPR / "mods" / p.name: p.read_bytes() for p in (KUMM / ".work/walks/after").glob("*.dll")} if libraries else {}
+    assert bool(other) == bool(libraries), "no repaired libraries, first komp_mspr_walks.py make"
+    with swapped(other, WORK / "kept") if other else nullcontext():
+        start(name, before)
+
+
+def start(name, before):
     try:
         INI.write_bytes(TEXT.encode("ascii"))
         output = WORK / f"{name}.out"

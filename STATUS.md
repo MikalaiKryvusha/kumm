@@ -37,6 +37,16 @@
 KNOWLEDGE of session 801130c4: the parts of the page of settings and how they are reached, the row of the type `Button`, the lock that does not stop F, R and T, game map · EXP-0827 · `komp_menu166.py`, `graphics_menu.py`, `menu_check.cjs` · the three chats that stopped at the limit at 05:06 have lost nothing, every phrase of his in them stands in the documents.
 <!-- /main045f -->
 
+<!-- lua046c -->
+## Epic 180 and the runs, seat lua046c, session 33136988, at work since 12:05
+
+- [ ] ⚖️ **[The table of verdicts](ideas/oblivion/VERDICTS.md):** 84 open rows at noon, 67 at 12:31. Every number, flag, list and script of the plugins stands in the running game, 4510 of 4510, [report](testcases/reports/2026-12-24_komp180_records.md). The scripts and the loader are measured, [report](testcases/reports/2026-12-24_komp180_cost.md).
+- [x] 📣 **A number for the notes of 0.4.6, bug 287:** the hero stands for 40 s, 150 frames in which the loader took more than a millisecond, up to 6.7 ms. With the repair one frame, 1.08 ms. In a town 63 in 20 s, now none.
+- [x] 🏹 Bow Undraw passes whole, the last arrow and the number on the screen too, [report](testcases/reports/2026-12-24_komp046_bow.md).
+- [ ] 🌫️ **One repair more for 0.4.6:** Dynamic Fog Control asked for the weather in every frame outdoors, 0.1 ms each. `tools/pack050/fog_pace.py` in `feature/lua-one-thread`, not committed, not connected to the composer and not seen in the game, [cases](testcases/TC_komp_fog_pace.md).
+- [ ] 🎮 **The game has gone to main045g after the run tour_1227,** by his decision of 12:19 the menu goes first. What waits after it: `.work/verdicts/queue_rest.txt`, the fog, the towns at night, the taverns, the first stage of ten quests, then half an hour for the rows that want a trial.
+<!-- /lua046c -->
+
 <!-- game045d -->
 ## The game on 24 December, seats game045c and game045d, closed at 10:08 by his word of 10:05, main045f goes on
 

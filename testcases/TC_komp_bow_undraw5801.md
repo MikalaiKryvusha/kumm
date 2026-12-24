@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 04:49 +03:00 Minsk · seat lua046b
 > **Parent:** [card 5801](../ideas/oblivion/nexus-5801.md) · queue 3 of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · pack 0.4.6
-> **Status:** B0 to B7 have passed on 24 December 2026, [run](reports/2026-12-24_komp046_bow.md), B8 and the number on the screen wait for one start more
+> **Status:** ✅ B0 to B9 have passed on 24 December 2026, [run](reports/2026-12-24_komp046_bow.md)
 > **Outbound:** runner `testcases/tools/komp_bow_undraw.py`, the report goes to `testcases/reports/`
 
 **Goal:** Achieve. The key that puts the weapon away lets a drawn bow down, no arrow is lost, and the bow shoots as before.
@@ -26,7 +26,7 @@ python -B -X utf8 testcases/tools/komp_bow_undraw.py guest <lock name>
 | B5 neighbour | the inventory opens in the middle of a draw, is closed, then a shot | drawing, one arrow less | **pass**, 09:34, [run](reports/2026-12-24_komp046_bow.md) |
 | B6 | the log of the loader | without the files it misses `MSPR_BowUndraw_997_P`, with them it does not | **pass**, both logs, [run](reports/2026-12-24_komp046_bow.md) |
 | B7 neighbour | the log of the loader | no fault of a module | **pass**, both logs, [run](reports/2026-12-24_komp046_bow.md) |
-| B8 boundary | one arrow is left, a cancel, then a shot | drawing, no arrow left | [NOT-TESTED] |
-| B9 | the number of the arrows on the screen after a cancel, fewer than 100 | the number of the bag | [NOT-TESTED], by eye, `cancel_held` |
+| B8 boundary | one arrow is left, a cancel, then a shot | drawing, no arrow left | **pass**, 12:22, [run](reports/2026-12-24_komp046_bow.md) |
+| B9 | the number of the arrows on the screen after a cancel, fewer than 100 | the number of the bag | **pass** by eye, 12:22: 40, a shot 39, a cancel 39, a shot 38, [run](reports/2026-12-24_komp046_bow.md) |
 
 **By eye:** `cancel_drawn` and `cancel_held` of both starts in `.work/bow/runs/`: the string is drawn, then the bow hangs down.

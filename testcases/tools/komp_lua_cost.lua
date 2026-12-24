@@ -14,7 +14,7 @@ local function add(home, label, seconds)
     if not r then r = {0, 0, 0, 0} home[label] = r end
     r[1], r[2] = r[1] + 1, r[2] + seconds
     if seconds > r[3] then r[3] = seconds end
-    if seconds >= 0.001 then r[4] = r[4] + 1 end
+    if seconds >= 0.0015 then r[4] = r[4] + 1 end   -- two ticks. One tick is no proof: a call of 0.1 ms meets the edge of a tick once in ten
 end
 
 local function report(now)

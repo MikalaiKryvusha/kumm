@@ -1,11 +1,13 @@
-"""What every script of UE4SS costs in play, one run, one table. Epic 180, queues 4 to 7. [NOT-TESTED in the game]
+"""What every script of UE4SS costs in play, one run, one table. Epic 180, queues 4 to 7. [TESTED: 2026-12-24 12:10 · testcases/reports/2026-12-24_komp180_cost.md]
 
   komp_lua_cost.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: every main.lua gets
                                        komp_lua_cost.lua in front, one start on the hidden desktop, 45 s of a hero who stands in a wood, in a ruin and in a house,
                                        the scripts back and compared. About seven minutes
   komp_lua_cost.py table <UE4SS.log>   the table once more from a kept log
 
-A row: the mod, what set it going, calls in a second, us a frame, the worst call, calls of a millisecond and more. A script reports every 10 s while it works.
+A row: the mod, what set it going, calls in a second, us a frame, the worst call, calls of two ticks and more. A script reports every 10 s while it works.
+The clock of Lua ticks once in a millisecond: the average of thousands of calls is right, a single call of two ticks was surely longer than 1 ms, one tick says
+nothing. The first run counted single ticks and showed 185 «heavy» calls that were none.
 The first report of each place holds the way there and is left out, a script that is missing in the table has done nothing. The remote of the stand is measured
 too, it never ships. Rooms are measured since a script may search in every frame for a thing the room does not have, PlayerCamera and its north marker.
 """
@@ -63,7 +65,7 @@ def show(rows):
         print(f"{name}, {sum(r['us_a_frame'] for r in some):.0f} us a frame in all")
         for r in some:
             if r["us_a_frame"] >= 1 or r["heavy"]:
-                print(f"  {r['mod']:<30} {r['us_a_frame']:7.1f} us a frame · {r['a_second']:7.1f} a second · worst {r['worst_ms']:5.1f} ms · {r['heavy']:3} of 1 ms and more in {r['seconds']} s · {r['what'][:110]}")
+                print(f"  {r['mod']:<30} {r['us_a_frame']:7.1f} us a frame · {r['a_second']:7.1f} a second · worst {r['worst_ms']:5.1f} ms · {r['heavy']:3} surely above 1 ms in {r['seconds']} s · {r['what'][:110]}")
 
 
 def inside(name):
