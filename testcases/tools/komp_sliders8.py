@@ -1,5 +1,5 @@
 """Eight more numbers of the engine for the page of graphics, plan 166, last chapter, step 2: does the running game take the number, does one see it, what does a frame cost?
-[NOT-TESTED in the game]
+[NOT-TESTED in the game, walked against a pretended one on 24 December 2026]
 
   komp_sliders8.py open <lock name> <run>                      inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed
   komp_sliders8.py step <lock name> <run> <row>[,<row>...]     one or more rows of ROWS below, about a minute each
@@ -26,13 +26,27 @@ from komp_tour import Tour  # noqa: E402
 
 WORK, WHO = KUMM / ".work/sliders8", os.environ.get("KOMP_SLIDERS_WHO", "kumm-sliders")
 turn.WHO = WHO
+# FOG is no number of the engine: the script of Dynamic Fog Control sets the start of the fog once in a minute of the game. The clock stands still here, so what is written stays.
+FOG = "Fog.Distance"
 READ = """
  local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") local out={}
- for n in arg:gmatch("%S+") do out[#out+1]=n.."="..("%.6g"):format(k:GetConsoleVariableFloatValue(n)) end return table.concat(out," ")
+ for n in arg:gmatch("%S+") do out[#out+1]=n.."="..("%.6g"):format(n=="Fog.Distance" and (KompFog and KompFog.x or 1) or k:GetConsoleVariableFloatValue(n)) end
+ return table.concat(out," ")
 """
 WRITE = """
  local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
- for n,v in arg:gmatch("(%S+)=(%S+)") do k:ExecuteConsoleCommand(FindFirstOf("Engine"),n.." "..v,nil,true) end return "written"
+ local function fog(x)
+  if not KompFog then
+   KompFog={}
+   for _,f in ipairs(FindAllOf("ExponentialHeightFogComponent") or {}) do if valid(f) then KompFog[#KompFog+1]={f,f.StartDistance,f.VolumetricFogStartDistance} end end
+  end
+  for _,e in ipairs(KompFog) do if valid(e[1]) then e[1].VolumetricFogStartDistance=e[3]*x e[1]:SetStartDistance(e[2]*x) end end
+  KompFog.x=x if x==1 then KompFog=nil end
+ end
+ for n,v in arg:gmatch("(%S+)=(%S+)") do
+  if n=="Fog.Distance" then fog(tonumber(v)) else k:ExecuteConsoleCommand(FindFirstOf("Engine"),n.." "..v,nil,true) end
+ end
+ return "written"
 """
 # The eyes of the hero go round for four seconds, arg degrees a second. A still in between shows what the engine blurs.
 TURN = """
@@ -52,6 +66,8 @@ ROWS = {
     "lamp_samples": ([("r.Shadow.Virtual.SMRT.SamplesPerRayLocal", 1, 8)], "coc WawnetInnTavern", 20, "clear", (0, -10), 120, 0),
     "fog_pixels": ([("r.VolumetricFog.GridPixelSize", 16, 4)], None, 6, "fog", (0, 0), 120, 0),
     "fog_depth": ([("r.VolumetricFog.GridSizeZ", 64, 256)], None, 6, "fog", (0, 0), 120, 0),
+    "fog_noon": ([(FOG, 0.25, 3)], None, 12, "clear", (0, 0), 200, 0),
+    "fog_dawn": ([(FOG, 0.25, 3)], None, 6, "clear", (0, 0), 200, 0),
     "angle": ([("r.MaxAnisotropy", 0, 16)], "coc ICTalosPlazaDistrict03", 12, "clear", (0, -8), 60, 0),
     "angle_virtual": ([("r.VT.MaxAnisotropy", 1, 16)], "coc ICTalosPlazaDistrict03", 12, "clear", (0, -8), 60, 0),
     "blur": ([("r.MotionBlur.Scale", 0, 1)], None, 12, "clear", (0, -4), 120, 90),

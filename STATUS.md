@@ -34,6 +34,15 @@
 KNOWLEDGE of session 6112ba81: what the page of the settings writes when it is made, whose table of words wins, the tabs of the inventory, a face from near, in the game map · the weathers by number, the setting that writes the trace of the screen, in the engine notebook · EXP-0834.
 <!-- /main045i -->
 
+<!-- game046i -->
+## The eight further sliders, seat game046i, session 634a66e4, from 17:01 on 24 December
+
+- [ ] 🎚️ **[Plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), last chapter.** The game is not mine yet: main045i puts the menu into his own build first and says when.
+- **Stand:** `testcases/tools/komp_sliders8.py`, walked dry against a pretended game, `.work/sliders8/dry.py`, 14 rows. Two rows for the distance of the fog are new, they write the start of the fog straight into its component.
+- **Draft, not committed,** in `.work/ft_transparent`, written by `.work/sliders8/patch_main.py` and `patch_sliders.py` out of the committed files: eight rows, the range and the start of each wait for step 2 in the game.
+- KNOWLEDGE, both read in the code: the row for textures at an angle belongs below the group of textures, all others stand below the shadows · the mark `KrinikOblivionGraphics.Levels` stands with every player since 0.4.2, so new sliders need a mark of their own, else a player on Ultra gets the numbers of High.
+<!-- /game046i -->
+
 <!-- lua046h -->
 ## Epic 180 and the runs, seat lua046h, session cd1f1f7b, from 12:53 on 24 December, it took over from lua046c
 
