@@ -1,6 +1,6 @@
 # Bug 286 — Resource HUD works for some players, then two clocks stand above the compass
 
-**Status:** 🔬 read in the code, waits for the stills of the game
+**Status:** 🔧 the repair passes in the game, 24 December 2026 09:12, [report](../testcases/reports/2026-12-24_komp046_clock.md), it stands in `0.4.6` and is closed with its release
 **Severity:** S2: seen by every player it touches, and the README and the guide say the panel never appears
 **Version/build:** Full 0.4.5 in both languages, public since 24 December 2026 03:50. Resource HUD MSPR 1.0.1, [Nexus 5804](https://www.nexusmods.com/oblivionremastered/mods/5804), stands in Full since the first releases, our clock came with 0.4.5 · **When/context:** 2026-12-24 04:03 +03:00 Minsk, the audit of mods, seat lua046
 **Goal:** Achieve. One clock above the compass for every player, and texts that are true for everybody.
@@ -24,9 +24,9 @@ On a game file the mod accepts: Full 0.4.5, any save. On our stand: `python -B -
 
 | Start | What it shows | Expected | Status |
 |---|---|---|---|
-| `steam` | 0.4.5 as such a player has it | two clocks above the compass, numbers under the bars, a row of experience. Do they lie on our compass or on anything else? | [NOT-TESTED] |
-| `player` | the same with `bClock=0` in `mspr.resourcehud.ini`, the file the Mods page writes | one clock, ours | [NOT-TESTED] |
-| `quiet` | the repair below | one clock, ours, the numbers and the row stay | [NOT-TESTED] |
+| `steam` | 0.4.5 as such a player has it | two clocks above the compass, numbers under the bars, a row of experience. Do they lie on our compass or on anything else? | **seen,** the two clocks lie on each other, 24 December 09:12, [report](../testcases/reports/2026-12-24_komp046_clock.md) |
+| `player` | the same with `bClock=0` in `mspr.resourcehud.ini`, the file the Mods page writes | one clock, ours | **pass**, 24 December 09:12, [report](../testcases/reports/2026-12-24_komp046_clock.md) |
+| `quiet` | the repair below | one clock, ours, the numbers and the row stay | **pass**, 24 December 09:12, [report](../testcases/reports/2026-12-24_komp046_clock.md) |
 
 ## What a player can do now
 
@@ -42,7 +42,7 @@ Esc, System, Mods, Resource HUD, switch off «Clock above the compass». In Russ
 
 **Chosen: way 3.** The simplest one that locks nobody out. Way 1 becomes right when a launcher knows more than one settings file, [plan of the next launcher](../plans/launcher057_backlog.md). One player loses a clock he had: whoever never touched the setting and liked that of Resource HUD, he gets ours in its place.
 
-- [ ] The stills, three starts.
+- [x] The stills, three starts, 24 December 2026 09:07 to 09:12: with 0.4.5 a player on Steam has «11 Ч. 42 Мин.» lying over our 11:42, with the repair our clock stands alone and the numbers stay.
 - [x] The step in the composer, 24 December 2026 04:09: `tools/pack050/resource_hud.py`, row `resource_hud`, in `feature/lua-one-thread`. It refuses another library than 176106b16dde, a test compares the finished library with the author's: two bytes. Not in the game yet, the start `quiet` shows the same change.
 - [ ] README, guide and notes of 0.4.5 after the stills, seat docs056b. The guide of 0.4.6 as well.
 - [ ] ❓ Beyond the clock: on our stand the panel stays off. Nikolai asked on 10 December to have the numbers independent of the version of the game, plans 84 and 85, item 17е. Numbers in KrinikOblivionHUD would end both, then the library leaves.

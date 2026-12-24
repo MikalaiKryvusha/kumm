@@ -24,7 +24,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | krinikoblivionhideui | KrinikOblivionHideUI | keep | our own cases | [report](../../testcases/reports/2026-12-22_komp_hideui263.md) | — |
 | krinikobliviontweaks | KrinikOblivionTweaks | keep | our own cases | [report](../../testcases/reports/2026-12-24_komp045_leaves_cost.md) | — |
 | 5803 | Quickbar MSPR | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_walks.md) | 25 us a frame, [card](nexus-5803.md) |
-| 5804 | Resource HUD MSPR | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its clock is off by default in 0.4.6, [bug 286](../../bugs/286_komp_two_clocks_resource_hud.md) |
+| 5804 | Resource HUD MSPR | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_clock.md) | done, its clock is off by default, bug 286 |
 | 1206 | Press to Confirm – E variant | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | 1064 | Equipped Item Colors | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | oblivion-ui | OblivionUI | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
