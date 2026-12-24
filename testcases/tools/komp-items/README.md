@@ -25,4 +25,6 @@ Never a part of the pack. It works in memory and changes no plugin. 🔴 `record
 
 Steps 1 to 3 twice, the second time in the opposite order. When the log does not begin with «KompItems on», another module holds one of the six places, the log names it.
 
+⚠️ `records` puts each record on the list of the save, 6703220. The chosen way of research 203, 2b, does not do that, so step 7 gives the price of the way turned down. An order without that call has to be added before M4 is judged.
+
 **Not measured here:** a run without the module and the folding of a bag, both need the plugin of the pack and the code of phase 2.

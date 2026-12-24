@@ -136,6 +136,19 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. The 
 - [ ] 🎚️ **0.4.7, the runs alone:** cases F1 to F9 of [the four sliders](testcases/TC_komp_sliders8.md) for `graphics047`.
 <!-- /game046l -->
 
+<!-- game047 -->
+## The runs of 0.4.7 in the game, seat game047, session 9b64492e, 24 December 2026, since 22:35, a handover
+
+🔴 This seat has started no game and changed nothing in its folder: the game is `game046l`'s until his «сдал» in `.work/team045c/ROSTER.md`. He brings the gate of c3 and Nikolai's build `.work/own046c` to their end, then rows 4 to 8 of `.work/team045c/QUEUE_game.md` pass to the seat of the game.
+
+- [x] 🧰 **One command for the queue of 0.4.7,** [the page for whoever drives the game next](testcases/tools/komp_queue047.md): `python -B -X utf8 testcases/tools/komp_queue047.py go q1`. The first bottle, 21 pictures, his picture or hers, a thousand rows, the camera, four levers by eye. It stops at the first game that falls. Checked against pretended stands, 16 cases, four broken copies found. [NOT-TESTED in the game]
+- [ ] 🎮 **Next step:** behind «0.4.6 вышла» and «сдал» run `komp_queue047.py check`, then `go q1` in the background, look at the stills, mark the rows in `.work/coord047/runs_047.md`, a report into `testcases/reports`.
+- [ ] 🧪 **The stand of the probe of things,** `testcases/tools/komp-items/run.py`, not begun. What was agreed with `quality047b` stands on the same page.
+- [ ] ❓ **For main045l:** is the rest of c3 still wanted after the release, 50 minutes, other editions, Nikolai's build again behind it · the price of a frame wants the game in front and Nikolai's word.
+- 🔴 Before these runs nobody cleans `.work/g46k`, `.work/graphics047`, `.work/icons047`, `.work/game046l`, `.work/quality047`, `.work/ft_camera_wheel`, `.work/ft_clothes_icons`. To clean afterwards: `.work/game047`.
+- ⚠️ Owed: nobody else has read `komp_queue047.py`.
+<!-- /game047 -->
+
 <!-- build046l -->
 ## The assembly and the publication of 0.4.6, seat build046l, session f304e1e8, from 21:53 on 24 December 2026
 
