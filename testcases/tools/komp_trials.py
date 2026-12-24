@@ -71,6 +71,23 @@ WHEEL = """
   out[#out+1]=("%.6f"):format(s:GetPropertyValue(n)) end
  return table.concat(out," ").." "..("%.4f"):format(controller():GetWorld().PersistentLevel.WorldSettings.TimeDilation)
 """
+# The blow at 0.2 s, the block at the given second or never, the hero is asked in every frame whether he strikes. The clock is the one the mod goes by.
+BLOW = """
+ local block=tonumber(arg) local pc=controller() local h=pc:K2_GetPawn() local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
+ local name="IA_Game_Combat_Attack" local ia=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/"..name.."."..name) assert(valid(ia) and valid(input),"no input")
+ local began,was,done=os.clock(),h:IsAttacking(),false KompBlow={"0.00 "..tostring(was)} KompBlowEnds=false
+ local function frame()
+  local t=os.clock()-began
+  if not valid(h) or t>3 then KompBlowEnds=true return end
+  if t>=.2 and t<.26 then input:InjectInputVectorForAction(ia,{X=1,Y=0,Z=0},{},{}) end
+  if block>0 and t>=block and not done then done=true pc:BlockInput_Pressed() KompBlow[#KompBlow+1]=("%.2f block"):format(t) end
+  local now=h:IsAttacking() if now~=was then KompBlow[#KompBlow+1]=("%.2f %s"):format(t,tostring(now)) was=now end
+  ExecuteInGameThreadAfterFrames(1,frame)
+ end
+ frame() return "begun"
+"""
+BLOW_SAID = 'return tostring(KompBlowEnds).."|"..table.concat(KompBlow or {},"|")'
+CLOCK = 'local w=controller():GetWorld() return ("%.1f %s"):format(StaticFindObject("/Script/Engine.Default__GameplayStatics"):GetTimeSeconds(w),w:GetFullName():match("[^/.]+$"))'
 LOAD_OPEN = 'local m=FindFirstOf("WBP_ModernMenu_SaveLoad_C") return tostring(valid(m) and m:IsVisible())'
 SURE = {"ru": "Вы уверены, что хотите загрузить", "en": "Are you sure you want to load"}
 
@@ -288,6 +305,34 @@ class Trials(tour.Tour):
             self.check(f"icons {label}: the page has the eleven things", len(rows) == left + 11, len(rows), "rows,", left, "could not be given away")
             self.say("SEE", f"icons {label}, bug 293")
 
+    def cancel(self):
+        """1228: a blow of the sword ends early when the block is pressed in it."""
+        self.con(f"player.additem {SWORD} 1", f"player.equipitem {SWORD}")
+        for _ in range(4):
+            if self.g.ask(BODY).endswith("true"):
+                break
+            self.g.press("Combat/IA_Game_Combat_ReadyItem", 2)
+            time.sleep(2.5)
+        lasted = {}
+        for block in (0, .65, 0, .65):
+            self.g.ask(BLOW, str(block))
+            time.sleep(4)
+            ends, *seen = self.g.ask(BLOW_SAID).split("|")
+            moments = [(float(x.split()[0]), x.split()[1]) for x in seen]
+            start = next((t for t, w in moments if w == "true"), None)
+            stop = next((t for t, w in moments if w == "false" and start is not None and t > start), None)
+            lasted.setdefault(block, []).append(None if stop is None else round(stop - start, 2))
+            self.say("SEE", "a blow, block at", block or "never", seen, "over:", ends)
+        whole, broken = lasted[0], lasted[.65]
+        self.check("cancel: a block ends the blow early", None not in whole + broken and max(broken) < min(whole) - .1, "whole", whole, "broken off", broken, "rows 1228")
+
+    def worlds(self):
+        """Does the clock of the world, by which Attack-Cancelling remembers a stagger, begin anew behind a door? The hero goes into a house and stays there."""
+        before = self.g.ask(CLOCK)
+        self.travel("coc ImperialDungeon01", seconds=47)
+        after = self.g.ask(CLOCK)
+        self.check("the clock of the world goes on behind a door", float(after.split()[0]) > float(before.split()[0]), before, "then", after, "rows 1228")
+
     def wheel(self):
         """1201 and bug 296: the wheel slows the world and the regeneration to a tenth, and a hero who dies with it open gets the numbers of the game back. Ends in a loaded save."""
         def now():
@@ -334,7 +379,7 @@ class Trials(tour.Tour):
         self.g.still("rest_0", 1920)
 
 
-TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "traveller", "eyes", "icons", "wheel")
+TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "traveller", "cancel", "eyes", "icons", "worlds", "wheel")
 
 
 def begin(name):

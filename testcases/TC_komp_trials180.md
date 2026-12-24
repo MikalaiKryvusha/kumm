@@ -30,6 +30,8 @@
 | T16 a traveller | 3689 | Pinarus Inventius at midnight, twelve seconds | a burning torch in his hand | the same people by day, run tour_1227 | [NOT-TESTED] |
 | T17 lights and places | 2852, 3100, 2225 | `komp_tour.py` with `arena_night,talos_night,wawnet_road_night,little_camp` | lamps burn and light the street, nothing hangs in the air, the camp stands on the ground | the towns of the first row of night stills | [NOT-TESTED] |
 | T18 the wheel | 1201, [bug 296](../bugs/296_komp_wheel_keeps_a_tenth.md) | the wheel is opened, closed, opened once more, the hero dies, the save is loaded from the menu of the death. The last trial of a game | open: a tenth of the speed of the world and of six numbers of regeneration. After the load all seven are those of the game | the released script keeps a tenth of the six | [NOT-TESTED] |
+| T19 a blow broken off | 1228 | a sword in the hand, a blow, the block 0.45 s later, each twice | the blow with the block is over sooner | the blow without it | [NOT-TESTED] |
+| T20 the clock behind a door | 1228 | the clock of the world by the lake, then in the Imperial dungeon | it goes on. If it begins anew, a stagger from before keeps the block from breaking a blow until the new clock is past it | — | [NOT-TESTED] |
 
 **Left out on purpose:** the ear, the hand on a real key, three days of waiting for ore and nirnroots, a real level-up by sleep.
 **Neighbours:** the four modules of ours that touch the same numbers, KrinikOblivionCombat with the damage, KrinikOblivionStealth, the uncapped skills, are installed in every case.
