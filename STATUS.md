@@ -154,27 +154,31 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. The 
 <!-- /game046l -->
 
 <!-- game047 -->
-## The runs of 0.4.7 in the game, seat game047, session 9b64492e, 24 December 2026, since 22:35, a handover
+## The runs of 0.4.7 in the game, seat game047, session 9b64492e, 24 December 2026, 22:35 to 22:56, closed
 
-🔴 This seat has started no game and changed nothing in its folder: the game is `game046l`'s until his «сдал» in `.work/team045c/ROSTER.md`. He brings the gate of c3 and Nikolai's build `.work/own046c` to their end, then rows 4 to 8 of `.work/team045c/QUEUE_game.md` pass to the seat of the game.
+🔴 This seat has started no game and changed nothing in its folder, it never took the game over. `main045l` goes on alone, Nikolai's word of 22:52 as `main045l` passed it on. Handover: `.work/game047/handover.md`.
 
-- [x] 🧰 **One command for the queue of 0.4.7,** [the page for whoever drives the game next](testcases/tools/komp_queue047.md): `python -B -X utf8 testcases/tools/komp_queue047.py go q1`. The first bottle, 21 pictures, his picture or hers, a thousand rows, the camera, four levers by eye. It stops at the first game that falls. Checked against pretended stands, 16 cases, four broken copies found. [NOT-TESTED in the game]
-- [ ] 🎮 **Next step:** behind «0.4.6 вышла» and «сдал» run `komp_queue047.py check`, then `go q1` in the background, look at the stills, mark the rows in `.work/coord047/runs_047.md`, a report into `testcases/reports`.
-- [ ] 🧪 **The stand of the probe of things,** `testcases/tools/komp-items/run.py`, not begun. What was agreed with `quality047b` stands on the same page.
-- [ ] ❓ **For main045l:** is the rest of c3 still wanted after the release, 50 minutes, other editions, Nikolai's build again behind it · the price of a frame wants the game in front and Nikolai's word.
+- [x] 🧰 **One command for the queue of 0.4.7,** [the page for whoever drives the game next](testcases/tools/komp_queue047.md): the first bottle, 21 pictures, his picture or hers, a thousand rows, the camera, four levers by eye. It stops at the first game that falls. 16 cases against pretended stands, four broken copies found. [NOT-TESTED in the game]
+- [ ] 🎮 **Next step:** behind «0.4.6 вышла» and the word «сдал» in the row game046l of `.work/team045c/ROSTER.md`: `python -B -X utf8 testcases/tools/komp_queue047.py check`, then `go q1` in the background, look at the stills, mark the rows in `.work/coord047/runs_047.md`, a report into `testcases/reports`.
+- [ ] 🧪 **The stand of the probe of things,** `testcases/tools/komp-items/run.py`, not begun, what was agreed stands on the same page. Step 7 of the probe is not run for now, block quality047b.
+- [ ] ❓ Is the rest of c3 wanted after the release: `.work/game046l/c3.sh` from part 3, 50 minutes, Nikolai's build again behind it. The price of a frame wants the game in front and his word.
 - 🔴 Before these runs nobody cleans `.work/g46k`, `.work/graphics047`, `.work/icons047`, `.work/game046l`, `.work/quality047`, `.work/ft_camera_wheel`, `.work/ft_clothes_icons`. To clean afterwards: `.work/game047`.
-- ⚠️ Owed: nobody else has read `komp_queue047.py`.
+- ⚠️ Owed: nobody else has read `komp_queue047.py`. KNOWLEDGE: EXP-0849, a refusal is proved on a pretended input · REMOTE.md, `tasklist` is slow, silence is no hang.
 <!-- /game047 -->
 
 <!-- build046l -->
-## The assembly and the publication of 0.4.6, seat build046l, session f304e1e8, from 21:53 on 24 December 2026
+## The assembly of 0.4.6, seat build046l, session f304e1e8, 21:53 to 22:55 on 24 December 2026, closed, `main045l` has it all
 
-- [x] The mark `language` has left the notes, public d1c4b10. `main` of the public half had a commit of its own, 4ffee4c, it is merged into `0.4.6` without a change of any file, 695c6dc. Without that the step `merge` would have stopped halfway, the private half already public.
-- [x] `.work/g46k/k/release.sh <c3> stage | merge | draft | publish` takes the candidate by its name now and asks both halves before the first push. Before, its line `! grep wait` stopped nothing, `set -e` passes over an inverted command.
-- [ ] ⚠️ **The step `merge` has never run.** The automatic check of permissions refused a run of it, on the real repositories and on toy ones. Read it by eye before the word «публикуй».
-- [ ] 📦 **Candidate c3** is composed, recipe 1f3b4955aff8, `test_build.py` 30 of 30, `release.sh c3 stage` green, [report](testcases/reports/2026-12-24_komp046_c3.md). Open: `bash .work/build046l/upd_short.sh c3` when game046l says that the game is closed, and c3 in the game. After the stage no commit goes into `0.4.6`, or the stage is made anew.
-- [ ] 🌊 **His own build with the water by rays** is composed since 22:20 into `.work/own046c`, recipe in `recipe.txt` beside it. game046l installs it after the release.
-- [x] The pictures of the notes were fetched without a login and looked at on 24 December 2026 22:00, 17 of 17 show what their items say.
+[OWNER] 24 December 2026 22:52 Minsk, handed on by `main045l`: all chats close, one coordinator goes on.
+
+- [x] 📦 **Candidate c3 has passed everything of this seat,** recipe 1f3b4955aff8, private dfee0ff, public 265d3fb, the notes 6cf3f58, [report](testcases/reports/2026-12-24_komp046_c3.md): `test_build.py` 30 of 30, stage, update and repair from 0.4.5, 86 of 86 readings of the list.
+- [ ] 🚀 **The publication,** steps of `main045l`: `bash .work/g46k/k/release.sh c3 merge`, `draft`, `publish`. ⚠️ **The step `merge` has never run.** The automatic check of permissions refused it in this seat, and `.work/build046l/test_release.sh`, its trial on toy repositories, as well. That script is not tested. Read the branch `merge)` by eye first. After `draft` look at every picture and press both language buttons. No commit into `0.4.6` after the stage.
+- [ ] 🌊 **His own build with the water by rays,** recipe 392dc2dc78ee, `.work/own046c/Krinik_Oblivion_Mod_Pack_0_4_6`, `test_build.py` 30 of 30 at 22:51. From `own046b` it differs in the graphics module alone, 1.1.0 build 34. To be installed after the release.
+- [ ] 🔧 **UAssetGUI takes turns:** `python -B -X utf8 testcases/tools/komp_gui_turn.py install` when nobody runs it, five cases pass on a made-up program. Until then one composer at a time.
+- [ ] 🔧 **`komp_candidate.py`** makes a candidate of any version in place of `cand.sh`, `c2.sh`, `upd.sh`. `diff` and the refusals are seen, `make` and `updates … short` have not run to their end. First proof: `make 0.4.6 t1` has to give 1f3b4955aff8 again.
+- **To clean when 0.4.6 is out,** `rm-tree.mjs`: `.work/komp046/c1`, `c2` · `.work/own046b` · `.work/updates046` · `.work/b046k`, `.work/build046l`. **`.work/komp046/c3` stays,** `komp_candidate.py` measures 0.4.7 against it.
+- KNOWLEDGE: EXP-0843, a guard turned round by `!` · EXP-0852, a refusal tried on the real thing · the logs `upd44`, `upd45`, `upd45f` of c2 were written over by this seat, their numbers stand in its report.
+- ⚠️ Owed: the judge pass over the two new tools.
 <!-- /build046l -->
 
 - [The blocks of the seats game046k and build046k](PROJECT_HISTORY.md#24-december-2026--the-blocks-of-the-seats-game046k-and-build046k-moved-out-of-statusmd-by-main045k): what they left open is in the orders of game046l and build046l, the folders to clean are named there.
