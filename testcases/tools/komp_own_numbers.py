@@ -5,6 +5,7 @@
   komp_own_numbers.py <run folder> read <numbers.json>                           after a new start: the engine before the page of graphics, then row, text and engine with the page open, in the menu
                                                                                  «Графика», after leaving, and with the page open a second time
   komp_own_numbers.py <run folder> engine <numbers.json> <word>                  the engine alone, no page is opened
+  komp_own_numbers.py <run folder> saved <numbers.json>                          nothing is set: the numbers of the player's own settings file are written down, then read as above
 
 Bug 301 had two halves. The mark of the first start did not outlive a restart, and building the page the game applies the levels once more and leaves out every slider that stands on
 the default of its table. The second half is seen by `put 3 default` alone: a number of one's own is given to the engine again by the game itself. So both kinds are asked, and a low
@@ -27,6 +28,8 @@ LEVELS = {.1, .2, .4, .5, .6, .7, .8, .85, 1, 1.5, 4, 8, 16}
 OURS = ("grass.DensityScale", "foliage.DensityScale", "grass.CullDistanceScale", "r.ViewDistanceScale", "r.LightMaxDrawDistanceScale", "r.Nanite.MaxPixelsPerEdge", "r.Shadow.DistanceScale",
         "r.Shadow.Virtual.SMRT.RayCountDirectional", "r.Shadow.Virtual.SMRT.RayCountLocal", "r.SkylightIntensityMultiplier", "r.Color.Mid", "r.EyeAdaptation.LensAttenuation",
         "r.VolumetricCloud.ViewRaySampleMaxCount", "r.MotionBlur.Scale", FOG)
+KEPT = r""" local s=FindFirstOf("AltarGameUserSetting") local out={}
+ for name in arg:gmatch("%S+") do out[#out+1]=name.."="..(s.SavedSettings:Contains(name) and s.SavedSettings:Find(name):get():ToString() or "-") end return table.concat(out," ") """
 LIGHT = FIND + r""" for _,w in ipairs(rows) do if cvar(w)==arg then menu.PageSwitcher:GetCurrentWidget():OnChildHovered(w) w:SetFocus() return "light" end end return "no row" """
 
 
@@ -68,6 +71,13 @@ class Numbers(Further):
         self.engine(wanted, "kept")
         Path(target).write_text(json.dumps({"level": level, "kind": kind, "numbers": wanted}, indent=1), "utf8")
 
+    def saved(self, target):
+        got = dict(x.rsplit("=", 1) for x in self.lua(KEPT, " ".join(OURS))[3:].split())
+        wanted = {name: float(x) for name, x in got.items() if x != "-"}
+        self.note("the settings file knows every slider of ours", len(wanted) == len(OURS), sorted(set(OURS) - set(wanted)) or "", wanted)
+        Path(target).write_text(json.dumps({"kind": "saved", "numbers": wanted}, indent=1), "utf8")
+        self.read(wanted)
+
     def compare(self, word, wanted):
         for name, want in wanted.items():
             shown, text, engine = self.set(name)
@@ -102,6 +112,8 @@ if __name__ == "__main__":
     game, step, rest = Numbers(Path(sys.argv[1])), sys.argv[2], sys.argv[3:]
     if step == "put":
         game.put(*rest)
+    elif step == "saved":
+        game.saved(*rest)
     else:
         known = json.loads(Path(rest[0]).read_text("utf8"))["numbers"]
         game.read(known) if step == "read" else game.engine(known, rest[1])
