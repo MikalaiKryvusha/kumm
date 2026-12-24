@@ -1,5 +1,5 @@
 -- The grass that waits for the hand, without the game: komp_sow166.lua <KrinikOblivionGraphics/Scripts/main.lua> [broken]
--- Case V18 of TC_komp_transparent166.md. A row of grass and a row beside it, the chain of the game as its blueprints have it: the slider reports a
+-- Case V18 of TC_komp_transparent166.md, for the separate menu since build 23, M6 of TC_komp_menu166.md. A row of grass and a row beside it, the chain of the game as its blueprints have it: the slider reports a
 -- number, the row hands it to ApplyNewValue, the engine sows. Every change of the engine is counted, that is the price the player feels.
 -- With "broken" one part of the script is removed each time, every copy has to fail.
 -- GAP: that the native ApplyNewValue leaves the engine alone when it gets the number the row has, is modelled after the runs of 22 December. The game proves it.
@@ -15,7 +15,7 @@ local function run(code)
     local function named(name) return function() return {GetFName = function() return {ToString = function() return name end} end} end end
     local function object(address) return {IsValid = yes, GetAddress = function() return address end} end
     local env = setmetatable({
-        require = function() return setmetatable({away = function() return view.away end}, {__index = function(_, k) return function() view[#view + 1] = k end end}) end,
+        require = function() return setmetatable({active = function() return not view.closed end}, {__index = function(_, k) return function() view[#view + 1] = k end end}) end,
         RegisterHook = function(p, pre, post) hooks[p:match("[^:]+$")], posts[p:match("[^:]+$")] = pre, post end,
         StaticFindObject = function(name)
             local o = object(name)
@@ -107,24 +107,34 @@ local function run(code)
     grass:arrow(0.95) pass(500) is("and back", 0.95, 0.95, 4)
     colour:hand(0.55) assert(near(engine["r.Color.Mid"], 0.55), "a row beside it gets its number at once")
     grass:hand(1.0) colour:hand(0.5) assert(near(engine["r.Color.Mid"], 0.5)) pass(500) is("the other row does not lose the grass", 1.0, 1.0, 5)
-    grass:hand(1.2) event("SettingMenu_Apply") is("F takes the number the hand has chosen", 1.2, 1.2, 6)
+    grass:hand(1.2) event("ProcessBackAction") is("Escape takes the number the hand has chosen", 1.2, 1.2, 6)
+    assert(view[#view] == "escape", "the menu was not told of Escape")
     -- The game puts the row and the engine back first, then the event of the key is over.
-    local function back(x) if not near(grass.holds, x) then grass.holds, engine["grass.DensityScale"] = x, x sowings = sowings + 1 end grass.Slider:SetValue(x) grass.Slider.EditableText:UpdateTextNumber(x) event("SettingMenu_Reset_") end
-    grass:hand(1.3) event("SettingMenu_Reset_") is("a reset right after a step shows the number of the row", 1.2, 1.2, 6) pass(500) is("and it stays", 1.2, 1.2, 6)
+    local function back(x) if not near(grass.holds, x) then grass.holds, engine["grass.DensityScale"] = x, x sowings = sowings + 1 end grass.Slider:SetValue(x) grass.Slider.EditableText:UpdateTextNumber(x) event("TryResetCurrent") end
+    grass:hand(1.3) event("TryResetCurrent") is("a reset right after a step shows the number of the row", 1.2, 1.2, 6) pass(500) is("and it stays", 1.2, 1.2, 6)
     grass:hand(1.3) pass(500) is("a step that has reached the world", 1.3, 1.3, 7) back(1.2) pass(50) is("a reset takes the world back as well", 1.2, 1.2, 8)
     back(1.2) pass(500) is("a reset without a change sows nothing", 1.2, 1.2, 8)
-    view.away = true grass:hand(1.3) event("SettingMenu_Reset_") is("the menu is away and locked, R brings it back and the step stays", 1.3, 1.3, 9) view.away = false
-    grass:hand(1.2) pass(500) is("and by hand", 1.2, 1.2, 10)
+    grass:hand(1.3) pass(500) is("a step before R", 1.3, 1.3, 9)
+    -- What the game does at R, run m166a: the engine has the default, a row of an earlier visit answers with the zero of its lost record, then the row itself.
+    engine["grass.DensityScale"] = 1.2 grass.here = false grass:ApplyNewValue(0.2, false, false) grass.here = true
+    assert(near(engine["grass.DensityScale"], 1.2), "R leaves the zero of an earlier visit, M6")
+    grass.holds = 1.2 grass.Slider:SetValue(1.2) grass.Slider.EditableText:UpdateTextNumber(1.2) event("TryResetCurrent") sowings = 10
+    is("R in the menu", 1.2, 1.2, 10)
     grass.here = false grass:ApplyNewValue(0.2, false, false) grass.here = true assert(near(engine["grass.DensityScale"], 1.2) and sowings == 10, "a row of an earlier visit has sown its zero")
     grass:hand(1.4) event("NavigateToPage") is("another page", 1.4, 1.4, 11)
     grass:hand(1.5) grass.here = false pass(500) assert(sowings == 11, "a row of an earlier visit was touched") grass.here = true
     grass:hand(1.6) event("BP_OnDeactivated") pass(500) assert(sowings == 11, "the page is gone, nothing may come later")
+    grass.bNeedReset = true event("ResetAll_K2Node") assert(grass.bNeedReset == false, "T held in the menu resets what it does not show")
+    -- The page of graphics without the menu is the one of 0.4.5: every step reaches the world at once.
+    view.closed = true
+    for i = 1, 3 do grass:hand(1.6 - i * 0.05) is("the page itself, step " .. i, 1.6 - i * 0.05, 1.6 - i * 0.05, 11 + i) end
+    grass.bNeedReset = true event("ResetAll_K2Node") assert(grass.bNeedReset, "T held on the page itself does its work")
     assert(#errors == 0, errors[1])
 end
 
 if not broken then
     run(source)
-    print("PASS: a pull, a rest, a key held down, the row beside it, apply, reset, another page, a page that is gone")
+    print("PASS: a pull, a rest, a key held down, the row beside it, Escape, reset, another page, a page that is gone, the page without the menu")
     return
 end
 local function without(a, b)
@@ -135,15 +145,18 @@ end
 for _, m in ipairs({
     {"sown at every step", "    keep(w,v)\n", ""},
     {"nothing when the hand rests", "    RetriggerableExecuteInGameThreadWithDelay(resting,REST,rested)\n", ""},
-    {"nothing when it lets go", "=function() sow() view.release() end", "=function() view.release() end"},
+    {"nothing when it lets go", "=function() sow() menu.release() end", "=function() menu.release() end"},
     {"the handle jumps back", "end),guarded(show))", "end))"},
     {"the same number waits anew", "    if waiting and math.abs(waiting.value-n)<0.001 then v:set(now) return end\n", ""},
-    {"our own call waits too", "    if passing then return end\n    applyCap", "    applyCap"},
-    {"a reset is undone", "=function() reset() view.key() end", "=function() view.key() end"},
+    {"our own call waits too", "    if passing then return end\n    if opens", "    if opens"},
+    {"a reset is undone", "    [page..\":TryResetCurrent\"]=reset,\n", "    [page..\":TryResetCurrent\"]=function() end,\n"},
     {"a reset leaves the row at the number of the hand", "        w.slider:SetValue(x)\n        label(w.slider,x,w.name)\n", ""},
-    {"a locked page loses the step", "    if view.away() then return sow() end\n", ""},
+    {"Escape loses the step", "=function() sow() menu.escape() end", "=function() menu.escape() end"},
+    {"T resets the hidden rows", "=keepOthers,", "=function() end,"},
+    {"T is dead on the page itself", "(m) if menu.active() then m.bNeedReset=false end end", "(m) m.bNeedReset=false end"},
+    {"the page itself waits too", "    if not menu.active() or w:GetClass()", "    if w:GetClass()"},
     {"the zero of an earlier visit", "        if name~=limit then v:set(", "        if false then v:set("},
-    {"a page that is gone", "=function() waiting=nil view.close() end", "=function() view.close() end"},
+    {"a page that is gone", "=function() waiting=nil menu.drop() end", "=function() menu.drop() end"},
     {"a row of an earlier visit", "    if parent and parent:IsValid() then hand(", "    if parent then hand("},
 }) do
     local ok, err = pcall(run, without(m[2], m[3]))
