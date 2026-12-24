@@ -18,7 +18,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | 13 | Better HUD Default Size (16:9) | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | 141 | No Annoying Messages | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. No report has seen its effect |
 | 177 | No Vignettes | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
-| 222 | Better Infoboxes | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
+| 222 | Better Infoboxes | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp180_interface.md) | no background, outlined text |
 | 1814 | Centered Camera | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | 2998 | Player Camera – Stop Looking at My Back · Krinik Modified | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | the search for the north marker in a room, the stopwatch decides |
 | krinikoblivionhideui | KrinikOblivionHideUI | keep | our own cases | [report](../../testcases/reports/2026-12-22_komp_hideui263.md) | — |
@@ -26,7 +26,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | 5803 | Quickbar MSPR | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_walks.md) | 25 us a frame, [card](nexus-5803.md) |
 | 5804 | Resource HUD MSPR | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_clock.md) | done, its clock is off by default, bug 286 |
 | 1206 | Press to Confirm – E variant | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
-| 1064 | Equipped Item Colors | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
+| 1064 | Equipped Item Colors | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp180_interface.md) | weapon in the hand, arrows and armour are purple, their twins are not |
 | oblivion-ui | OblivionUI | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | 4370 | Display Date Time Location | take out | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-10_komp_release_discovery.md) | it does nothing, its files lose against the game, [bug 181](../../bugs/181_komp_clock_widget.md). The word is Nikolai's |
 | 473 | NL-Tag Remover | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-23_komp044_names.md) | changes the text once at the start |
@@ -47,7 +47,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | 1212 | M To Close Map · Krinik Modified | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-15_komp040_cellars193.md) | waits for the stopwatch |
 | 153 | Horse Whistle | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-23_komp043_game.md) | the whistle is cast and answers |
 | 698 | Shadowmere DB Saddle Fix | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
-| 3155 | Horse Whistle RU | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
+| 3155 | Horse Whistle RU | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-23_komp043_game.md) | done in 0.4.3, bug 275, its texts had not been in the pack |
 | 219 | Quest NPCs Run OBR | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | 258 | Adjusted Timescale | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | 1659 | Faster Sleep and Wait | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | nothing to repair in it, the faster clock was not watched |
@@ -86,7 +86,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | 5724 | County Bounties - Bounty Quests for Oblivion Remastered | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | 5519 | Simple Bounty System | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | 2225 | Little Locations | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. No report has seen its effect |
-| 4277 | Little Locations - Russian | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
+| 4277 | Little Locations - Russian | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-23_komp043_game.md) | done in 0.4.3, [bug 275](../../bugs/275_komp_lost_texts.md), the bag speaks Russian to its end |
 | 4400 | House Basements · Krinik Modified | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | 2471 | Frostcrag Spire as Mages Guild Questline Reward · Krinik Modified | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | krinikoblivionslowmotion | KrinikOblivionSlowMotion | keep | our own cases | [report](../../testcases/reports/2026-12-20_komp_slow_motion.md) | — |
@@ -94,7 +94,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | krinikoblivioncombat | KrinikOblivionCombat | keep | our own cases | [report](../../testcases/reports/2026-12-23_komp_trial2_bridge.md) | — |
 | krinikoblivionstealth | KrinikOblivionStealth | keep | our own cases | [report](../../testcases/reports/2026-12-23_komp_stealth_c9.md) | — |
 | krinikobliviondifficultysettings | KrinikOblivionDifficultySettings | keep | our own cases | [report](../../testcases/reports/2026-12-23_komp_difficulty_d1.md) | — |
-| 164 | Better Reticle | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. No report has seen its effect |
+| 164 | Better Reticle | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp180_interface.md) | a light diamond of ten pixels at 4K |
 | 18 | No Hit Marker | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. No report has seen its effect |
 | 5805 | Enemy Threat MSPR | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_walks.md) | done, [bug 287](../../bugs/287_komp_mspr_walks.md) |
 | 5801 | Bow Undraw MSPR | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | three files of the animation come in with 0.4.6, [card](nexus-5801.md) |
