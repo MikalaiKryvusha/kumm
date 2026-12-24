@@ -1,7 +1,7 @@
 """A tour through what the archives and the lights of Full show, for the open rows of ideas/oblivion/VERDICTS.md. [NOT-TESTED in the game]
 
-  komp_tour.py guest <lock name> [screen|numbers|markers|wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
-                                                        on the hidden desktop, about nineteen minutes for all six parts, nothing of the game is changed
+  komp_tour.py guest <lock name> [screen|numbers|markers|wear|faces|places|quests]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
+                                                        on the hidden desktop, about twenty minutes for all seven parts, nothing of the game is changed
   komp_tour.py sheets <run folder>                      the stills four by four once more, without the game
 
 Every case is one for the eye: does the thing look whole, are its surfaces those of the mod, is nothing white, pink, stretched or missing. A sheet is named by
@@ -54,6 +54,11 @@ POINTS = """
 """
 
 
+# row: (quest, a stage with an entry in the journal). Ten mods that bring quests, one of each
+QUESTS = {
+    "3371": ("InfiniteArenaMainQuest", 1), "3264": ("aaaFGRadiantQuest", 1), "3170": ("aaInfiniteContracts", 1), "3529": ("InfiniteItemStealingQuest", 1), "3734": ("InfiniteCreatureResearchQuest", 1),
+    "3858": ("aaRMMGRadiantNecroQuest", 1), "5470": ("aaaDivineRadiantQuest", 1), "5478": ("aaRMKotNRadiantRelicQuest", 1), "5724": ("CBWarrant1", 10), "2225": ("LLDigChestQuest", 2),
+}
 NAMES = turn.GAME / "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/AdditionalMapMarkers.json"
 MARKERS = """
  local out={} local vm=FindFirstOf("VMapMenuViewModel"):GetWorldMapMenuViewModel()
@@ -63,6 +68,24 @@ MARKERS = """
 
 
 class Tour(Run):
+    def quests(self):
+        """A quest of each mod is begun by the console. Its window has to come with a name and an entry in the language of the pack. Who gives it in the world
+        is not asked here. The last part of a tour: the windows hold the world, and the quests stay in this start of the game, nothing is saved."""
+        from run import POPUP
+        russian = json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"] == "ru"
+        for row, (quest, stage) in QUESTS.items():
+            self.con(f"startquest {quest}", f"setstage {quest} {stage}")
+            time.sleep(1.5)
+            shown = [r.split(" | ", 1)[1] for r in self.g.screen(f"quest_{row}") if r.count(" | ")]
+            words = [t for t in shown if len(t) > 25 or "LOC_" in t or "MISSING" in t]
+            bad = [t for t in words if "LOC_" in t or "MISSING" in t or russian and not re.search("[а-яё]{3}", t)]
+            window = self.g.ask(POPUP)
+            self.check(f"quest {quest}", window == "closed" and words and not bad, "rows", row, "|", " / ".join(words[:3])[:260], "odd:" if bad else "", bad[:2])
+            for _ in range(4):
+                time.sleep(1.2)
+                if self.g.ask(POPUP) == "no window":
+                    break
+
     def clock(self, seconds=60):
         """Adjusted Timescale: a minute of ours is ten of the game. Read from the clock over the compass, before the tour stops the time."""
         def now():
@@ -246,7 +269,7 @@ def inside(name, parts):
             session.stop(folder)
 
 
-def guest(who, parts="screen,numbers,markers,wear,faces,places"):
+def guest(who, parts="screen,numbers,markers,wear,faces,places,quests"):
     os.environ["KOMP_TOUR_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
