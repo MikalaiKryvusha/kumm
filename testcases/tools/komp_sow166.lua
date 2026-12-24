@@ -15,7 +15,7 @@ local function run(code)
     local function named(name) return function() return {GetFName = function() return {ToString = function() return name end} end} end end
     local function object(address) return {IsValid = yes, GetAddress = function() return address end} end
     local env = setmetatable({
-        require = function() return setmetatable({}, {__index = function(_, k) return function() view[#view + 1] = k end end}) end,
+        require = function() return setmetatable({away = function() return view.away end}, {__index = function(_, k) return function() view[#view + 1] = k end end}) end,
         RegisterHook = function(p, pre, post) hooks[p:match("[^:]+$")], posts[p:match("[^:]+$")] = pre, post end,
         StaticFindObject = function(name)
             local o = object(name)
@@ -113,9 +113,12 @@ local function run(code)
     grass:hand(1.3) event("SettingMenu_Reset_") is("a reset right after a step shows the number of the row", 1.2, 1.2, 6) pass(500) is("and it stays", 1.2, 1.2, 6)
     grass:hand(1.3) pass(500) is("a step that has reached the world", 1.3, 1.3, 7) back(1.2) pass(50) is("a reset takes the world back as well", 1.2, 1.2, 8)
     back(1.2) pass(500) is("a reset without a change sows nothing", 1.2, 1.2, 8)
-    grass:hand(1.4) event("NavigateToPage") is("another page", 1.4, 1.4, 9)
-    grass:hand(1.5) grass.here = false pass(500) assert(sowings == 9, "a row of an earlier visit was touched") grass.here = true
-    grass:hand(1.6) event("BP_OnDeactivated") pass(500) assert(sowings == 9, "the page is gone, nothing may come later")
+    view.away = true grass:hand(1.3) event("SettingMenu_Reset_") is("the menu is away and locked, R brings it back and the step stays", 1.3, 1.3, 9) view.away = false
+    grass:hand(1.2) pass(500) is("and by hand", 1.2, 1.2, 10)
+    grass.here = false grass:ApplyNewValue(0.2, false, false) grass.here = true assert(near(engine["grass.DensityScale"], 1.2) and sowings == 10, "a row of an earlier visit has sown its zero")
+    grass:hand(1.4) event("NavigateToPage") is("another page", 1.4, 1.4, 11)
+    grass:hand(1.5) grass.here = false pass(500) assert(sowings == 11, "a row of an earlier visit was touched") grass.here = true
+    grass:hand(1.6) event("BP_OnDeactivated") pass(500) assert(sowings == 11, "the page is gone, nothing may come later")
     assert(#errors == 0, errors[1])
 end
 
@@ -139,6 +142,8 @@ for _, m in ipairs({
     {"a reset is undone", "=function() reset() view.key() end", "=function() view.key() end"},
     {"a reset leaves the row at the number of the hand", "        w.slider:SetValue(x)\n        label(w.slider,x,w.name)\n", ""},
     {"a reset leaves the world behind", "    followSoon(false)\n", ""},
+    {"a locked page loses the step", "    if view.away() then return sow() end\n", ""},
+    {"the zero of an earlier visit", "        if name~=limit then v:set(", "        if false then v:set("},
     {"a page that is gone", "=function() waiting=nil view.close() end", "=function() view.close() end"},
     {"a row of an earlier visit", "    if parent and parent:IsValid() then hand(", "    if parent then hand("},
 }) do
