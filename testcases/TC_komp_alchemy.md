@@ -51,14 +51,20 @@ python -B -X utf8 testcases/tools/komp_skill_points.py <pid> Alchemy      # one
 
 ## Before the module: what a potion is today
 
+```
+python -B -X utf8 testcases/tools/komp_brew201.py guest <lock name>       # A3, A4, B5 and B6 in one start on the hidden desktop, five minutes
+```
+
+The stand passes a window of numbers and finds a wrong strength, double points, one bottle at 100 and a window that stays shut. Queue of game046l.
+
 | Case | Steps | Expected | Status |
 |---|---|---|---|
 | B1 smoke | a hero loaded, `komp_alchemy_numbers.py` | 22 numbers are those of the files, exit 0 | pass, 24 December 2026 22:14 |
 | B2 | the same, the four chances | 0.25, 0.25, 1, 1 | pass |
 | B3 | own Alchemy 35, a ring «Fortify Alchemy» of the game and one of the altar, the reader with each on the hand | the ring of the altar moves +474 alone and the potion in the menu stays as it is. For the ring of the game open: the unofficial patch gives it by an ability | |
 | B4 | `komp_alchemy_model.py check`, then `check broken` | exit 0, then exit 1 | pass, no game needed |
-| B5 | Alchemy 50, Luck 50, a journeyman's mortar alone, one brew each of Restore Health and of Invisibility, the still of the bottle | 12 points for 26 s · 164 s | |
-| B6 | Alchemy 100 without the limit lifted, ten brews of two herbs | twenty bottles | |
+| B5 | Alchemy 50, Luck 50, a journeyman's mortar alone, one brew each of Restore Health and of Invisibility, the still of the window | 12 points for 26 s · 164 s, price 28 for both | |
+| B6 | Alchemy 100 without the limit lifted, five brews of Restore Health in one window | ten bottles, 16 for 34 s, price 50, no point | |
 
 ## The module, plan 185, when his answers are here
 
