@@ -288,6 +288,8 @@ Read the applicable section before acting. The rule numbers refer to [HOUSE_RULE
     4. Read its `soft voice:` line and the exit code; a recording starts only after they were read.
     5. Codex follows the same spoken commentary routine for Krinik Oblivion as for Conan. Play the update on the owner's machine, then repeat it in chat. `[OWNER]` 2026-12-10 22:26–22:28 +03:00.
 
+**With helpers at work only the coordinator speaks aloud.** [OWNER] 24 December 2026 22:02 Minsk · «скажи, чтобы говорили голосом только через тебя. пиздят наперебой». A helper sends what matters to the coordinator in one line, the reminder of the voice hook is not for him. `.work/own046/speak.sh` refuses a phrase whose file does not carry the seat of the coordinator. **Helpers talk to each other directly,** 22:02 · «пусть все помощники ммежду собойобщаются»: the coordinator keeps a list of seats, chats and what each of them holds, `.work/team045c/ROSTER.md`, and gets results, decisions and the questions for Nikolai.
+
 ### Rule 14
 
 **Status and owner-facing explanations**
