@@ -187,9 +187,8 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. The 
 [OWNER] 24 December 2026 22:52 Minsk, handed on by `main045l`: all chats close, one coordinator goes on. The handover of the assembly of 0.4.6 is the block build046l above, it is not repeated here.
 
 - [x] 🧭 **The order of the merges** with every collision, its solution, the stamp and the light checks: `.work/build047/merge_order.md`.
-- [x] 🌱 **The start of the branch 0.4.7** lies ready in `.work/build047/try`, both halves clean and detached, private eccaac4, public 361de71: 0.4.6 with `feature/compose-047`, `feature/clothes-icons`, `feature/camera-wheel-047`. `git switch -c 0.4.7` in both halves takes it over. Nothing of it stands in 0.4.6 or `main`.
-- [ ] 🐢 **Next, `feature/wheel-slowmotion`,** private 7d1cdb0, pushed: `slow_motion.py` compiles our module and takes Nexus 1201 out. 🔴 Its public half was not committed at 22:55, five files in `.work/ft_wheel_slow/github`. Both halves together or not at all, the step refuses the old module.
-- [ ] 🎚️ **Then `feature/transparent-settings`,** private 0ebaf88, public 46f7792, no conflict on top of the others at 22:55.
+- [x] 🌱 **The branch 0.4.7 exists,** made by `coord047` at 22:57 out of 0.4.6 in `.work/build047/try`, both halves: compose, camera, wheel, graphics, private 9826279, public 8c2c3b7. The light checks were green on it at 22:58, but for the two that wait for the stamp. Nothing of it stands in 0.4.6 or `main`.
+- [ ] 🖼️ **`feature/clothes-icons` is not in it,** its own `test_oblivion_ui.py` stays red until the 197 pictures lie in `own_icons`. It has no conflict with the others.
 - [ ] 🔢 **One stamp after the merges,** nobody stamps in a branch: `for s in tweaks graphics_menu slow_motion; do python -B -X utf8 tools/pack050/$s.py stamp; done`, then `bash .work/build047/light.sh <private half>`, half a minute, no composition.
 - [ ] ✍️ **Texts without the mod 1201,** both languages: `mods.json`, the README, 156 and 147 mods become 155 and 146, the words of KrinikOblivionSlowMotion. `owners.py` is red until then.
 - [ ] 📦 **Not seen by anybody:** a composition of 0.4.7, `test_build.py`, the game. First after «0.4.6 вышла», `komp_candidate.py texts` and `make`, points 4 to 6 of the order.
