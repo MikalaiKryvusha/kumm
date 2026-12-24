@@ -1,6 +1,6 @@
 # Bug 285 — the golden Russian map lies in Full and is never shown
 
-**Status:** 🔧 the golden map is chosen, the step and the guard are written in `feature/lua-one-thread`, the look in the game is left
+**Status:** 🔧 the golden map is chosen, the step and the guard stand in `0.4.6`, seen in the game on 24 December 2026, 07:54 to 08:25: province, town and the Shivering Isles pass by eye, [report r9](../testcases/reports/2026-12-24_komp046_r9.md). It is closed with the release
 **Severity:** S2: a mod of the pack does nothing and the README and the guide promise its map
 **Version/build:** Full in Russian, seen in the logs from 22 December 2026 on (the runs of 0.4.2) up to candidate c6 of 0.4.5, the mod is Russian Map Textures 1C 1.1.0 by madis, [Nexus 1843](https://www.nexusmods.com/oblivionremastered/mods/1843), variant Gold 4K · **When/context:** 2026-12-24 03:59 +03:00 Minsk, the audit of mods, seat lua046
 **Goal:** Achieve. The Russian player sees the map Nikolai has chosen, and the texts name that one.
