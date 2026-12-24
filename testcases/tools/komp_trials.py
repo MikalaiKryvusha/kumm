@@ -81,12 +81,19 @@ WHEEL = """
 BLOW = """
  local block=tonumber(arg) local pc=controller() local h=pc:K2_GetPawn() local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
  local name="IA_Game_Combat_Attack" local ia=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/"..name.."."..name) assert(valid(ia) and valid(input),"no input")
- local began,was,done=os.clock(),h:IsAttacking(),false KompBlow={"0.00 "..tostring(was)} KompBlowEnds=false
+ local began,was,done,off=os.clock(),h:IsAttacking(),false,false KompBlow={"0.00 "..tostring(was)} KompBlowEnds=false KompBlowBegan=began
+ if not KompBlowHooks then KompBlowHooks=true
+  local function note(word) return function() if not KompBlowEnds then KompBlow[#KompBlow+1]=("%.2f %s"):format(os.clock()-KompBlowBegan,word) end end end
+  RegisterHook("/Script/Altar.VEnhancedAltarPlayerController:OnAttackRequestReleased",note("released"))
+  RegisterHook("/Script/Altar.VPairedPawn:ConsumeMeleeAttackFatigue",note("commit"))
+  RegisterHook("/Script/Altar.VPairedPawn:CancelAnimatedAction",note("cancel"))
+ end
  local function frame()
   local t=os.clock()-began
   if not valid(h) or t>3 then KompBlowEnds=true return end
   if t>=.2 and t<.26 then input:InjectInputVectorForAction(ia,{X=1,Y=0,Z=0},{},{}) end
   if block>0 and t>=block and not done then done=true pc:BlockInput_Pressed() KompBlow[#KompBlow+1]=("%.2f block"):format(t) end
+  if done and not off and t>=block+.4 then off=true pc:BlockInput_Released() end
   local now=h:IsAttacking() if now~=was then KompBlow[#KompBlow+1]=("%.2f %s"):format(t,tostring(now)) was=now end
   ExecuteInGameThreadAfterFrames(1,frame)
  end
@@ -324,25 +331,41 @@ class Trials(tour.Tour):
             self.say("SEE", f"icons {label}, bug 293")
 
     def cancel(self):
-        """1228: a blow of the sword ends early when the block is pressed in it."""
+        """1228, bug 300: a blow of the sword ends early when the block is pressed in it. The mod itself refuses for 0.2 s after the key of the blow is let go and for 0.3 s
+        after the blow is committed, so the first blow says when that is and the block is tried on both sides of it."""
         self.con(f"player.additem {SWORD} 1", f"player.equipitem {SWORD}")
         for _ in range(4):
             if self.g.ask(BODY).endswith("true"):
                 break
             self.g.press("Combat/IA_Game_Combat_ReadyItem", 2)
             time.sleep(2.5)
-        lasted = {}
-        for block in (0, .65, 0, .65):
-            self.g.ask(BLOW, str(block))
+        def blow(block, word):
+            self.g.ask(BLOW, f"{block:.2f}")
             time.sleep(4)
             ends, *seen = self.g.ask(BLOW_SAID).split("|")
             moments = [(float(x.split()[0]), x.split()[1]) for x in seen]
-            start = next((t for t, w in moments if w == "true"), None)
-            stop = next((t for t, w in moments if w == "false" and start is not None and t > start), None)
-            lasted.setdefault(block, []).append(None if stop is None else round(stop - start, 2))
-            self.say("SEE", "a blow, block at", block or "never", seen, "over:", ends)
-        whole, broken = lasted[0], lasted[.65]
-        self.check("cancel: a block ends the blow early", None not in whole + broken and max(broken) < min(whole) - .1, "whole", whole, "broken off", broken, "rows 1228")
+
+            def first(name, after=0.0):
+                return next((t for t, w in moments if w == name and t > after), None)
+            start = first("true")
+            told = {"released": first("released"), "commit": first("commit"), "block": first("block"), "cancel": first("cancel"), "stop": None if start is None else first("false", start)}
+            self.say("SEE", "a blow,", word, seen, "over:", ends)
+            return told
+        whole = blow(0, "no block")
+        self.check("cancel: the blow says when it is let go, committed and over", None not in (whole["released"], whole["commit"], whole["stop"]), whole, "rows 1228")
+        free, commit = whole["released"] + .2, whole["commit"]
+        tries = {"in the windup": (free + commit) / 2 if commit - free > .06 else None, "just committed": commit + .15, "0.4 s after": commit + .4, "0.7 s after": commit + .7}
+        for word, moment in tries.items():
+            if moment is None or moment > whole["stop"] - .15:
+                self.say("SEE", "no room for a block", word, f"free from {free:.2f}, committed at {commit:.2f}, over at {whole['stop']:.2f}")
+                continue
+            told = blow(moment, word)
+            early = told["stop"] is not None and told["stop"] < whole["stop"] - .1
+            if word == "just committed":
+                self.check("cancel: the mod refuses " + word, told["cancel"] is None and not early, told, "rows 1228")
+            else:
+                self.check("cancel: the block ends the blow " + word, told["cancel"] is not None and early, told, "rows 1228")
+        self.check("cancel: the last blow without a block is whole again", abs(blow(0, "no block")["stop"] - whole["stop"]) < .15, "rows 1228")
 
     def worlds(self):
         """Does the clock of the world, by which Attack-Cancelling remembers a stagger, begin anew behind a door? The hero goes into a house and stays there."""
