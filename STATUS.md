@@ -12,7 +12,7 @@
 
 🎉 **Pack 0.4.5 is public since 24 December 2026 03:50,** [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5), «Latest», 22 files, 390 MB, [report](testcases/reports/2026-12-24_komp045_release.md). Private 64fdb5e and public 138db5f stand on `main` and under the tag v0.4.5. **Launcher 0.5.6 is public since 03:27,** [report](testcases/reports/2026-12-24_launcher056_release.md). The day before it stands in the [history](PROJECT_HISTORY.md#24-december-2026--the-top-of-statusmd-at-the-closing-of-main045c).
 
-**Seats since 24 December 06:54:** coordinator `main045e`, session 297ce438, opened by the scheduler, its task is removed · `game045c`, session fc3fbb, holds the game and the lock kumm-mods045 · `lua046c`, session 251ae9, the golden map and the reports of the six runs. The night before closed at 05:06, [OWNER] 24 December 2026 05:05 Minsk · «Закрывай скорее себя и коллег».
+**Seats since 24 December 06:54:** coordinator `main045e`, session 297ce438, opened by the scheduler, its task is removed · `game045c`, session fc3fbb, holds the game and the lock kumm-mods045 · `lua046d`, opened at 07:42 after `lua046c`, the texts of 0.4.6, the golden map, bug 288 and the reports of the runs. The night before closed at 05:06, [OWNER] 24 December 2026 05:05 Minsk · «Закрывай скорее себя и коллег».
 
 **In the game folder** his own 0.4.4 has to stand again, aed5d8c2eebe, and the three compass files: `game045b` does `turn.py back` as its last step and says PASS or not in its own words below. Look before the first run: the receipt, the lock, and that `Mods/KrinikOblivionGraphics/Scripts` holds no `view.lua`. He says when he wants 0.4.5 in his game.
 
