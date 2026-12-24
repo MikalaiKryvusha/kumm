@@ -1,6 +1,44 @@
 # KUMM — Project History (the chronicle)
 
 
+## 24 December 2026 · Creature generation and closed points of 0.4.5, moved by the seat game045c
+
+Moved verbatim at the closing of session a6b98224, 2026-12-24, STATUS.md was over its budget. The headings of the two sections stand one level lower.
+
+- [x] 2. c7, Full RU, started, loaded and stood 32 s in the world at 03:52, PASS.
+- [x] 3. `0.5.0` has taken the new `main` at 04:02, private 71efb69, public 0eab228, `test_build.py` 19 of 19, the generator is there. The command of plan 178 lacked `--no-ff`, corrected in the plan.
+- [x] 4. **v0.4.3 is gone from GitHub since 24 December 05:00, 11.5 GB.** [OWNER] 24 December 2026 04:59 Minsk · «Можешь удалить старый выпуск». The tag v0.4.3 stands, all pictures of the notes 0.4.3 and 0.4.4 open, «Latest» is 0.4.5, `pieces.py needed` is clean. The update 0.4.3 to 0.4.5 passes without it, [report](testcases/reports/2026-12-24_komp045_update043.md). `.work/upd043` and `.work/updates/tmp*` may go.
+- [x] **Both release pages are up to date,** public main fd946fd: the Russian compass in motion, the staff on the altar in 4K and in a fight, the corrections of a second reader. The golden Russian map is no longer promised, 5f3d967, [bug 285](bugs/285_komp_ru_gold_map.md), the PDF of 0.4.5 still names it.
+
+### 21 December 2026 16:56 Minsk · resumed on 23 December · creature generation in Full 0.5.0
+
+[OWNER] 23 December 2026 02:35 Minsk to the session f91bfc · «Было бы хорошо продолжить делать генератор NPC». The seat `creatures` works on it since then, without the game until the coordinator gives the turn. 02:41 · «Делать нативными средствами игры там, где можно - это верно».
+
+- [ ] 🎯 **The generator, state of 23 December 21:28:** goblins and the encounter have passed in the game, [report](testcases/reports/2026-12-23_komp050_native273.md), `feature/creature-generator` 1db7416. Left before the pack: records of the dead have to go, a save grows without it · people and guards, persons are records of another kind and guards stand by name (ACHR), a way not read yet · the return after 72 game hours as a new life · the price of a birth. The throw is from the level of the hero for everybody, quests and story stay as they are. Commands: `actor272/run.py go <run> goblins` and `encounter`.
+
+- [ ] After the run: items given by our manager at 6627FBA, the point of entry for groups at 693E83D, both in the plan.
+
+KNOWLEDGE: the game's own personal records and its temporary forms in `researches/132_birth_paths.md` of the branch · EXP-0755 · personal records on the game map · names inside the game file: `komp_exe_refs.py … text`.
+
+[Owner direction](PROJECT_HISTORY.md#2026-12-21--return-to-mob-generation). Resume the private generator with its existing plan and a checklist. Keep prototype code out of public main.
+
+- [ ] Read [phase 140](../OblivionRemastered/plans/140_epic139_phase1_birth.md), [contract 134](../OblivionRemastered/plans/134_birth_contract.md), [design 135](../OblivionRemastered/plans/135_birth_design.md), [bug 188](bugs/188_komp_creature_stats.md), the instance and birth-path notebooks and REMOTE.md. Check existing work and the active catalogue before changing anything.
+- [ ] Reconcile the published 0.4.0 baseline from [268 and live 269](testcases/reports/2026-12-16_komp050_actor268.md) with the current 0.4.1 Full RU installation (28d6d47ad1a9, all 691 digests verified at handover). Use a disposable stand for offline cases. Follow house rule 47 on the real player path. Do not apply 0.4.0 pins or old save guards to the current game. Rebuild and replay the per-language catalog as described in 268 only after confirming its inputs.
+- [ ] Prove ownership and safe destruction on interrupted registration, then retry with no duplicate. Deliver the computed per-life stats, spells and actual equipment before first visibility. Prove natural creation, unchanged existing lives, independent rolls, save and cold reload, death, respawn, quest exclusions and cost. Observe via the developer remote with a 30-second hold before movement or sampling.
+- [ ] Track the outstanding Microsoft PDF request from [the 15:28 handover](PROJECT_HISTORY.md#21-december-2026-1528-minsk--first-steam-issue-1) separate, with submission ID and no email. Do not resubmit. At handover the inherited test ledger listed 91 entries. Run `node .kaif/hooks/test-after-code.mjs --status` for current scope. Reconcile with specific run reports before relying on them. No blanket waiver.
+
+KNOWLEDGE: [Local KAIF scope](KAIF_FRAMEWORK.md#plans-and-checklists-in-kumm), [launcher release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска), EXP-0719–0721. Upstream KAIF issue 244. Assistant work on the neighboring framework checkout was reverted and verified clean.
+
+### Creature generation checklist
+
+Use the parked creature checklist above. [Generation and inheritance](GOAL.md#generation-and-inheritance-in-krinik-oblivion) is the goal. The [runtime entry points](PROJECT_STRUCTURE_EXTERNAL_MAP.md#entry-points) link the notebook, creation paths, remote and tests.
+
+- [Observation 269](testcases/reports/2026-12-16_komp050_actor268.md#игровой-запуск-269) used 0.4.0, not the current installation. The manager prepared inputs for 24 of 24 natural requests before construction. The visible imps remained level 3. No live assignment was attempted. Use the results only as a control.
+- Prove single ownership in both engine registries after an interrupted add, repeated response and recycled RefID. Check lifetime identity through a cold reload. Do not ship late mutation, a hidden actor, or the observer. [Publication rehearsal](testcases/reports/2026-12-16_komp050_actor267.md).
+- Resolve eligibility, the lich, NPC and scripted roles, competing gear, direct ACRE/ACHR, summons, resets and production randomness. Keep quest and story NPCs untouched. Check skills, spells, loot, combat, death and respawn. Measure handler cost separately from total frame time. [Earlier cases and paths](PROJECT_HISTORY.md#earlier-task-routes-in-december-2026).
+- Preserve the owner's Q binding, saves and settings. Take a new backup for each guarded run. Scripts under .work/komp112 are spent snapshots. Require a fresh [ready signal](bugs/187_komp_benchmark_startup.md) and responsive window. Avoid [unbounded walks](bugs/180_komp_inventory_probe_hang.md), [direct quickload](bugs/186_komp_direct_quickload.md) and intentional crash reproduction. Use house rules 7, 11, 46–48 and 52. Recheck the installed receipt first. The comparison scripts for 0.4.0 cannot validate 0.4.1.
+- Development is on branch `0.5.0` of both Oblivion repositories. Keep private pack data outside this repository. Historical run instructions in [previous handovers](PROJECT_HISTORY.md#earlier-handovers-through-21-december-2026) confer no current loop order.
+
 ## 24 December 2026 · The top of STATUS.md at the closing of main045c
 
 Moved verbatim at the release of 0.4.5, with the blocks of the seats updates, mods045, docs045, launcher056 and arch045.
