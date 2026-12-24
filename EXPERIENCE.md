@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0818 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #ui #camera #claims
+class: green-by-nothing
+mechanized: `komp_view166.py` reads the distance from the camera to the hero, the water and the enemies in every state, `visits` opens the window eight times
+**Context:** the transparent settings, run r9a. `cases` passed twice in one start with 0 failures, and the still of the second pass showed the world from below the ground.
+**Tried / did:** the module trusted the flag of the box, «no inventory camera», and so did the stand. The box sets its flag at once and moves the camera some frames later, so both believed the same wrong word.
+**Result:** ❌ a green list over a broken picture, found by looking at one still. ✅ The blueprint of the box named the race within minutes. The camera itself is asked now, by the module and by the stand.
+**Lesson:** a stand that asks the same flag as the code repeats the mistake of the code. It has to ask the effect the player sees: where the camera stands, whether the water is there, whether the picture changes. And a thing that depends on the moment is opened many times, one good visit says nothing.
+**Trigger:** the check reads a variable the code has just written or waited for · a call of the game that returns at once and works on for some frames.
+**Not for:** a flag nobody but the game writes and that changes in the same frame as its effect.
+
 ### EXP-0817 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #background #claims
 class: green-by-nothing
 mechanized: `Live.ready()` refuses a dead hero or a standing world, `grass_mem.py` asserts that the page has opened before it counts an opening
