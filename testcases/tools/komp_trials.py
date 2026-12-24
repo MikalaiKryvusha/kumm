@@ -35,6 +35,9 @@ ROBE, SHIELDED = "000748AB", "00049663"                                      # t
 GREAVES = {"iron": "0001C6D0", "leather": "00023198", "ebony": "00036354"}
 ROBED = {"umbacano": "0002AB4E", "lady_rogbut": "0000BE80", "lucien": "000224ED", "arriana": "000234AA"}
 SWORD, BOW = "00000C0C", "00025231"
+# Eleven rows fit on the page without scrolling. Iron, leather and ebony, then the other sets.
+ARMOUR = {"one": "0001C6D1 0001C6CE 000352C1 0001C6D2 0002319A 0002319C 0002319B 00023199 0002AD85 00036351 00036356",
+          "two": "00036343 0003633F 00036344 0002C0FE 0002C104 0003635B 00036357 0002299C 000229A1 00036349 0003634F"}
 BAG = """
  local out={} for _,e in ipairs(inventory():GetInventory()) do local r=e:get() out[#out+1]=("%s|%.3f|%.3f|%s"):format(r.Name:ToString(),r.WeaponDamage,r.Weight,tostring(r.bIsEquiped)) end
  return table.concat(out,";")
@@ -241,6 +244,22 @@ class Trials(tour.Tour):
         self.con("player.unequipitem 0002CF9F", "set gamehour to 12")
         self.view(0)
 
+    def icons(self):
+        """Bug 293: the page of the inventory with nothing but armour. The hero gives away everything, so it is the last trial of a game."""
+        for label, forms in ARMOUR.items():
+            self.g.console("player.removeallitems")
+            time.sleep(1)
+            left = len(self.bag())
+            self.con(*(f"player.additem {f} 1" for f in forms.split()))
+            time.sleep(1)
+            self.open("Inventory")
+            rows = [r for r in self.g.ask(self.rows).splitlines() if r]
+            time.sleep(2)           # the pictures are loaded when the page opens
+            self.g.still(f"icons_{label}", 3840)
+            self.close()
+            self.check(f"icons {label}: the page has the eleven things", len(rows) == left + 11, len(rows), "rows,", left, "could not be given away")
+            self.say("SEE", f"icons {label}, bug 293")
+
     def rest(self):
         """1659, first the page and what it can do."""
         self.g.ask(self.open_action, "Rest")
@@ -250,7 +269,7 @@ class Trials(tour.Tour):
         self.g.still("rest_0", 1920)
 
 
-TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest")
+TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "icons")
 
 
 def begin(name):

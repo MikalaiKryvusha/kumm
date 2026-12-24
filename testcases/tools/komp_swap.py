@@ -1,4 +1,7 @@
-"""Other bytes in files of the installed game for one run, and the old ones back, each compared. Import it, or after a run that broke off: komp_swap.py back <folder>
+"""Other bytes in files of the installed game for one run, and the old ones back, each compared.
+
+  komp_swap.py put <folder> <game folder> <file> ...   for several commands in a row: each file goes to where one of the same name stands in the game folder already
+  komp_swap.py back <folder>                           afterwards, and after a run that broke off
 
   with swapped({path: bytes, ...}, folder):   the originals wait in the folder with a note of their digests, the note comes first. At the end every original
                                               is back and the folder is gone. A game that is still open keeps everything as it is, the folder says how to go on
@@ -43,8 +46,7 @@ def path_body(path, digest):
     return body
 
 
-@contextmanager
-def swapped(files, folder):
+def put(files, folder):
     folder = Path(folder)
     assert not session.running(), "a game is open"
     assert not folder.exists(), f"an earlier run has not been brought back: komp_swap.py back {folder}"
@@ -53,15 +55,33 @@ def swapped(files, folder):
     for n, body in enumerate(old.values()):
         (folder / str(n)).write_bytes(body)
     (folder / "note.json").write_text(json.dumps([{"path": str(p), "old": sha(b), "new": sha(files[f])} for (p, b), f in zip(old.items(), files)], indent=1), "utf8")
+    for path, body in files.items():
+        Path(path).write_bytes(body)
+
+
+@contextmanager
+def swapped(files, folder):
+    """A write that fails half way is brought back too, but never the leftovers of an earlier run."""
+    assert not Path(folder).exists(), f"an earlier run has not been brought back: komp_swap.py back {folder}"
     try:
-        for path, body in files.items():
-            Path(path).write_bytes(body)
+        put(files, folder)
         yield
     finally:
-        back(folder)
+        if (Path(folder) / "note.json").exists():
+            back(folder)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] != "back":
+    step, *rest = sys.argv[1:] or [""]
+    if step == "back" and len(rest) == 1:
+        back(rest[0])
+    elif step == "put" and len(rest) > 2:
+        new = {}
+        for file in map(Path, rest[2:]):
+            there = [p for p in Path(rest[1]).rglob(file.name) if p.is_file()]
+            assert len(there) == 1, f"{file.name} stands {len(there)} times in {rest[1]}"
+            new[there[0]] = file.read_bytes()
+        put(new, rest[0])
+        print("PASS", len(new), "files of the game are the new ones, afterwards: komp_swap.py back", rest[0])
+    else:
         raise SystemExit(__doc__)
-    back(sys.argv[2])
