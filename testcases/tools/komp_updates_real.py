@@ -1,4 +1,4 @@
-"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <old pack> <staged new pack> <new pack folder> [--gone v0.4.3]
+"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <old pack> <staged new pack> <new pack folder> [--fixed] [--gone v0.4.3]
 
 The old pack may be any published one, 0.4.4 or 0.4.3, its folder needs the files of Full in Russian only. `--gone` leaves releases out of the
 feed: do players still update and repair after a release has been deleted? Without the old release itself R0 is skipped.
@@ -32,6 +32,8 @@ from concurrent.futures import ThreadPoolExecutor
 from komp247 import live, original, shipping
 import komp_updates_install as stand
 
+plain = "--fixed" in sys.argv       # R1 and R2 for Fixed Vanilla in Russian in place of Full
+sys.argv = [a for a in sys.argv if a != "--fixed"]
 work, old_pack, staged, new_pack = (Path(a).resolve() for a in sys.argv[1:5])
 if sys.argv[5:] and (sys.argv[5] != "--gone" or not sys.argv[6:]):
     raise SystemExit(__doc__)
@@ -134,7 +136,8 @@ def lose(here, source, small):
 if stand.game_runs():
     raise SystemExit("The game runs, the launcher refuses to install beside it. Try again later.")
 old, new = catalog(old_pack), catalog(new_pack)
-FULL, PLAIN = ("full", "ru", "SynthVoiceRu"), ("fixed", "en", "original")
+FULL, PLAIN = ("fixed" if plain else "full", "ru", "SynthVoiceRu"), ("fixed", "en", "original")
+EDITION = "Fixed Vanilla in Russian" if plain else "Full in Russian"
 folder = new_pack.name
 with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, ThreadingHTTPServer(("127.0.0.1", 0), Own) as site:
     root = Path(tmp)
@@ -165,21 +168,21 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     for p in (old_pack / "payload").iterdir():
         os.link(p, here / "old/payload" / p.name)
     shutil.copyfile(old_pack / "catalog.json", here / "old/catalog.json")
-    _, took = go(here, "full", "ru", old["release"], old["release"], old_pack.name, "old")
+    _, took = go(here, *FULL[:2], old["release"], old["release"], old_pack.name, "old")
     print(f"     {old['release']} stands, {equal(here, old, FULL)} files, {took:.0f} s", flush=True)
     setting = "OblivionRemastered/Binaries/Win64/OblivionPerfFix.ini"
     own = {setting: (here / "game" / setting).read_bytes() + b"\r\n; changed by the player\r\n"}
     (here / "game" / setting).write_bytes(own[setting])
-    offers, took = go(here, "full", "ru", old["release"], new["release"], folder, "upgrade", kept=True)
+    offers, took = go(here, *FULL[:2], old["release"], new["release"], folder, "upgrade", kept=True)
     count = equal(here, new, FULL, gone=items(old, FULL), own=own)
     looks = [line for log in root.rglob("KrinikOblivionLauncher.log") for line in log.read_text("utf-8-sig", errors="replace").splitlines() if "look before" in line]
     print("     " + (max(looks) if looks else "no look before the download in the log"), flush=True)
     assert set(asked) <= {p.name for p in staged.iterdir()}
-    print(f"PASS R1 {old['release']} to {new['release']}, Full in Russian · {offers[-1]} bytes offered, {len(set(asked))} files of the new release, "
+    print(f"PASS R1 {old['release']} to {new['release']}, {EDITION} · {offers[-1]} bytes offered, {len(set(asked))} files of the new release, "
           f"{count} files equal the catalogue, {took:.0f} s", flush=True)
 
     lost = lose(here, "v0.4.4", 1_100_000) + lose(here, "v0.4.0", 1_100_000)
-    offers, took = go(here, "full", "ru", old["release"], new["release"], folder, "profile", "verify", FULL[2])
+    offers, took = go(here, *FULL[:2], old["release"], new["release"], folder, "profile", "verify", FULL[2])
     assert offers[-1] == lost and not [a for a in asked if not a.endswith(".json")], (offers, lost, asked)
     assert [p.read_bytes() for p in (here / "game/.komp/repair-backups").rglob("*") if p.is_file()] == list(own.values())
     print(f"PASS R2 repair from GitHub · {lost} bytes from v0.4.4 and v0.4.0, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
