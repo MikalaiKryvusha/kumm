@@ -48,6 +48,8 @@ ARMOUR = {"one": "0001C6D1 0001C6CE 000352C1 0001C6D2 0002319A 0002319C 0002319B
           "own": "0018AE4B 0018AE4C 0018AE4D 0018AE4E 00064F75 00033525 00051B47 000C5B4A 00066A33 0000C4D5",
           # three robes of deflection of the row patch_fields: a monk's shirt before, a mantle of its own after
           "robes": "00005519 00005527 0000552C"}
+# "Not playable" in Oblivion.esm: they go into the bag and the page never lists them, bug 293. The four of the palace guard, its old cuirass, the black robe, the emperor's robe
+UNLISTED = set("0018AE4B 0018AE4C 0018AE4D 0018AE4E 00064F75 00066A33 0000C4D5".split())
 BAG = """
  local out={} for _,e in ipairs(inventory():GetInventory()) do local r=e:get() out[#out+1]=("%s|%.3f|%.3f|%s"):format(r.Name:ToString(),r.WeaponDamage,r.Weight,tostring(r.bIsEquiped)) end
  return table.concat(out,";")
@@ -332,7 +334,7 @@ class Trials(tour.Tour):
             time.sleep(2)           # the pictures are loaded when the page opens
             self.g.still(f"icons_{label}", 3840)
             self.close()
-            self.check(f"icons {label}: the page has all its things", len(rows) == left + len(forms.split()), len(rows), "rows,", left, "could not be given away", [r.split("|")[0] for r in rows])
+            self.check(f"icons {label}: the page has all its things", len(rows) == left + len(set(forms.split()) - UNLISTED), len(rows), "rows,", left, "could not be given away", [r.split("|")[0] for r in rows])
             self.say("SEE", f"icons {label}, bug 293")
 
     def cancel(self):

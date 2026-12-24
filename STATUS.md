@@ -46,6 +46,17 @@
 KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of graphics, `komp_hidden.py` · what seven numbers of the engine do, the game map · his game holds the newest build, rule 47 in HOUSE_RULES_REFERENCE.md · a saved setting without a row dies at the load, the game map and EXP-0840.
 <!-- /main045k -->
 
+<!-- game046l -->
+## The game of 0.4.6 and the sliders of 0.4.7, seat game046l, session 9a96850e, since 24 December 2026 21:53
+
+Order: `.work/team045c/five_game046l.txt`, commands and knowledge of the seat before: `.work/team045c/helper_game046l.txt`. The game belongs to `main045k` until he writes «игра твоя».
+
+- [x] 📋 **The runs of c2 are written down,** [report](testcases/reports/2026-12-24_komp046_c2_game.md): four editions pass, L3 of bug 301 passes, L2 is red. The two red lines of the icons were a fault of the stand, `komp_trials.py` is mended.
+- [ ] 🎮 **c3,** when `main045k` gives the game: L1, L2, L3, the page and the menu of graphics, the main menu, both editions, both languages. Pattern `.work/g46k/k/ru2.sh`.
+- [ ] 🌊 **His own build** goes in last, `.work/own046b`, or its successor when the module of graphics changes.
+- [ ] 🎚️ **0.4.7:** shrubs, particles, textures at an angle, detail of the fog, stands `.work/g46k/plants.lua`, `four.py`, `niagara.lua`, `fog.lua`, none has run. Then the camera on the wheel.
+<!-- /game046l -->
+
 <!-- game046k -->
 ## The game of 0.4.6, seat game046k, session 761ccda4, 19:46 to 20:41 on 24 December, closed, the coordinator goes on
 

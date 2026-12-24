@@ -35,8 +35,8 @@ TWINS: searched `AddOrUpdateSettingsToSave` in all modules — two other names o
 ## To be seen in the game
 
 - [x] L1, the fault on c1: shadows Ultra, lamps by R, apply, restart: 8. Seen on 24 December 2026 20:33, Full EN of c1, runs l1a and l1b, seat game046k: 4 in the row, in the engine and in the file before the exit, 8 in all three before the page is opened after it, «sliders set from the quality levels: 1» in the log.
-- [ ] L2, the same on build 31: 4, after two restarts too, `levels.txt` holds 2.
-- [ ] L3, a new player: no `levels.txt`, own level Low: the numbers of Low, once.
+- [ ] L2, the same on build 31: 4, after two restarts too, `levels.txt` holds 2. 🔴 Red on candidate c2, 24 December 2026 21:20 and 21:22, runs l2b and l2c: the mark is 2, the file, the row and the engine hold 4 after the start, and the engine gets 8 when the page of graphics is opened, [report](../testcases/reports/2026-12-24_komp046_c2_game.md).
+- [x] L3, a new player: no `levels.txt`, own level Low: the numbers of Low, once. Seen on candidate c2, 24 December 2026 21:27 and 21:29, runs l3b and l3c: six sliders set in the first start, none in the second, eight numbers of Low in row, text and engine both times.
 - [x] L4, the launcher: update, repair and removal with that file present. Candidate c2, 24 December 2026 20:38 to 20:46, launcher 0.5.6, from 0.4.5 and 0.4.4, `.work/komp046/c2/upd45.txt`, `upd44.txt`, `upd45f.txt`: update and repair leave it as it is, the removal too. It stays behind as a file of one byte, like the presets of «Облики», and a later installation finds the numbers of the player as he left them.
 
 - [ ] L5, for 0.4.7, found by build046k in the files, not looked at in the game: a player removes the pack, plays without it and installs it once more. The game has thrown the numbers of our sliders away meanwhile and the mark says they were set, so he gets the numbers of High on every level, until he changes the level once. It is rare, and before the repair it happened at every start, so 0.4.6 goes without it. Where to begin: the mark holds the level it was written for, or the launcher takes the file along at the removal.
