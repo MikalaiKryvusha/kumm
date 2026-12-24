@@ -48,7 +48,8 @@ Until then our launcher takes the living `obse64_loader` for a running game, `Ga
 
 ## What to do
 
-- [ ] 🚀 **The launcher starts the loader with `-notimeout`,** `Options.cpp` line 154 of OBSE64 0.2.2, in `KrinikOblivionLauncher` and `Planning.cs`. Case: a start whose modules are held for 70 s by a stand comes to the main menu. Control: without the switch it ends as above.
+- [ ] 🧱 **The pack names the switch, the launcher hands it on.** [OWNER] 24 December 2026 Minsk · 23:10 «Загрузчик OBSE даёт модам минуту, а им понадобилось 66 - это нужно починить, чтобы загрузчик давал больше» · 23:11 «почему загрузчик должен этот флаг передавать, а не сборка в маничесте?» · 23:12 «а почему лаунчер это делает, а не поставка сборки ?» · 23:13 «я думал, что конфиги, поставляются в манифесте, а лаунчер лишь транскрибирует их и выполняет». So a variant of `catalog.json` that names `launch`, `obse64_loader.exe`, names `launchArguments` beside it, `["-notimeout"]`. The launcher checks the words, keeps them in the receipt and starts the program with them. The launchers of today read their catalogue by the names they know and pass over the new one, `KompJson` in `KrinikOblivionInstall.cs`, so a pack with it installs with them too and starts as before.
+- [ ] 🚀 **How the switch comes to the loader, by the point above and not by a name in the launcher.** The launcher starts the loader with `-notimeout`, `Options.cpp` line 154 of OBSE64 0.2.2, in `KrinikOblivionLauncher` and `Planning.cs`. Case: a start whose modules are held for 70 s by a stand comes to the main menu. Control: without the switch it ends as above.
 - [ ] The launcher tells a loader that has a box open from a running game, and offers to close it.
 - [ ] Does the button «Играть» of the shortcut of Steam pass the same way, [hypothesis] yes.
 - [ ] A line in the guide for a player who sees «Couldn't inject DLL»: close the box and start again, the second start reads from the memory of Windows and is faster.
