@@ -38,6 +38,8 @@ Run: `.work/t166/probe.py <run> all`.
 | V12 | A quick save, a load and a death with the view open | no freeze is left behind, the menu is not left behind | |
 | V13 | The mod is switched off | the page of the game of today, still and blurred: the control case | |
 | V14 | «Применить», «Сбросить», leaving with a change | as in 0.4.5, the number is saved or put back | |
+| V15 | F, R or T while the menu is hidden | the menu is back at once, the key does what the game does with it | |
+| V16 | The wheel over the hidden list, the mouse leaves the row while the button is down | the row stays in its place and lit | |
 | cost | The view closed, then open and still, then a slider held | no work of ours per frame while nothing changes, house rule 7 | |
 
 **Neighbours, house rule 39:** the other pages of the settings · the map and the inventory after the view, their blur and pause · the sliders of 0.4.2 with their numbers · KrinikOblivionHideUI · the menu of the title screen, where the same page opens without a world behind it.
