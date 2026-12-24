@@ -16,6 +16,16 @@ Achieve: two swords of one kind differ, by their level and by their quality, and
 - Result. Both show their level and their quality, every number of the second one is 10 % higher.
 - Check. Numbers read by the remote before and after a save and a cold start are the same.
 
+## When an item gets its quality
+
+[OWNER] 24 December 2026 02:59 Minsk, to the seat launcher056 · «По качеству: мы от генератора NPC мягко приходим к тому, что каждый предмет оружия и доспехов в игре будет уникальным, и генерируется в момент генерации моба, сундука или по другим событиям, и в этот момент генерации предмет получает качество. Таким образом игра наполняется уникальными разнообразными предметами»
+
+So quality is no pass over finished items. One place makes an item, throws its level and its quality at its birth and gives it a record of its own.
+
+- Events of birth: a creature or a person is generated, a chest or another container is filled, and further events. Which ones, for example the stock of a trader, a reward, a thing the game puts into the world by hand, is a list for the epic plan, he has not named them.
+- Order: the generator of creatures comes first, [phase 140](../../../OblivionRemastered/plans/140_epic139_phase1_birth.md). Its record of a single item is the foundation, containers and the other events use the same code.
+- To be proven before the plan: what a record for each item costs in a save and in memory, and that it goes when the item goes. The same question is open for creatures.
+
 ## The scale in his words
 
 Eleven steps: normal in the middle with 0 %, five above it with +10, +20, +40, +80 and +160 %, five below it with the same per cents as a reduction.
