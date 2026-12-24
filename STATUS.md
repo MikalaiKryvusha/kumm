@@ -106,7 +106,7 @@ The camera, the runs of the brew and of the camera belong to `alchemy047`, the s
 <!-- /alchemy047b -->
 
 <!-- quality047b -->
-## The quality of things, seat quality047b, session 640c1a9e, 24 December 2026, 22:35 to 22:55, for the next chat of this seat
+## The quality of things, seat quality047b, session 640c1a9e, 24 December 2026, 22:35 to 22:55, closed at the word of Nikolai of 22:52 through `main045l`, who goes on alone
 
 Nothing of it enters 0.4.7 and nothing has run in the game. The seat before it was quality047, session eef1a5a1, closed at 22:34.
 
@@ -121,7 +121,7 @@ Nothing of it enters 0.4.7 and nothing has run in the game. The seat before it w
 - [ ] 🧱 **The module,** no line of it before the measurement. The script comes in by a step of the composer, last record of the load order plus the script alone, 2080 of 2931 kinds, `komp_named_gear.py`.
 - [ ] ❓ **His,** asked by the coordinator: which events besides creatures and chests · one throw or two for a chest · what the level of a thing does · old things normal or thrown once. In epic 183 with what he would see.
 - ⚠️ Owed: the judge pass over the probe and research 203, `care047b` reads both since 22:46. I have read the probe through once and checked the register at 6616AF5, not more.
-- KNOWLEDGE: research 203, 2c · the game map, «A single thing» · tool `komp_exe_scan.py` · `.work/quality047b` can go, `.work/quality047` stays until the measurement.
+- KNOWLEDGE: research 203, 2c · the game map, «A single thing» · tool `komp_exe_scan.py` · the state of the probe, how it is run and what it lacks: `.work/quality047b/handover.md` · `.work/quality047` and `.work/quality047b` stay until the measurement.
 <!-- /quality047b -->
 
 <!-- graphics047b -->
