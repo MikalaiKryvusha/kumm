@@ -1,5 +1,7 @@
 # Вылет при служебном переносе из дома к наружной лестнице на набережной
 
+> ✅ **DONE, a crash of the stand, no player had it, the command is gone.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔴 OPEN · до следующего теста исключена аварийная команда
 **Severity:** S2 · прерван тест шестого подвала
 **Сборка:** Full RU 0.4.0 a14692e4617e, Oblivion Remastered 1.512.105.0, UE4SS 4.0.0 30afe5ff
@@ -35,3 +37,13 @@
 ## 15 December 11:48 Minsk · ordinary door passed
 
 With a new guard and fresh start on the same installed catalogue, entered the interior side and checked the ordinary route. The door refused entry without the house key. After receiving the key the hero used the door, reached the exterior, and returned by activating the exterior ladder. Exit 0. [Recorded walk](../testcases/reports/2026-12-15_komp040_cellars193.md). The fault on the developer transfer remains unexplained. Do not retry that direct exterior move.
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-24 22:19 +03:00)
+
+- What was done: the transfer straight to the outer ladder is out of the remote. Between two travels it waits 45 seconds since 15 December, this one came after eight.
+- Where: a crash of the stand, no player had it, the command is gone.
+- How verified: the way of a player passed on 15 December at 11:48 above: the key, the door, the ladder and back. No tool names the place any more, searched on 24 December.
