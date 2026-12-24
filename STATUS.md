@@ -3,6 +3,8 @@
 <!-- main045j -->
 ## 24 December 2026, 18:12 · pack 0.4.6 is open, a new coordinator and a new helper · read this first
 
+**Entered** by `main045j` on 24 December 2026 18:15, both helpers answer. `game046i` is at 75 % of its window and hands over: it closes the game, gives him his own pack back and writes `.work/team045c/helper_game046j.txt`. Its chat is opened on the word of Nikolai alone, asked at 18:19.
+
 **Seats.** [OWNER] 24 December 2026 18:11 Minsk · «поднимай нового координатора и нового помощника» · «закрывай этот чат». Coordinator `main045j`, order `.work/team045c/coordinator_j.txt` · helper `build046j` works without the game, order `.work/team045c/helper_build046j.txt` · `game046i` goes on, it holds the game and measures the eight sliders. Two helpers, no third, his word of 16:53. One independent reader for the whole batch of 0.4.6 still waits for his word, asked at 17:39 and 17:45, house rule 31.
 
 **His words on 0.4.6,** verbatim in [plan 181](../OblivionRemastered/plans/181_komp046.md): 15:44 no hurry, the more goes in the better · 15:57 🔴 no repair of the reflections, the water by rays lives in his own build alone · 16:19 the menu «Графика» needs no show, «Не обязательно, я тебе верю». His own eye has not seen its last build.
@@ -14,8 +16,8 @@
 **Where to continue:**
 
 - [x] 1. 🌊 **The menu with his water by rays stands in his own game** since 24 December 2026 17:15, recipe c698f30c6f5d, 766 files verified, the three compass files by hand stay. Hidden look: water 32 of 32, menu 16 of 17, one fade a moment late beside a busy processor, [report](testcases/reports/2026-12-24_komp_own_menu_installed.md). Open: his eye and his hand · `game046i` repeats M5 and takes the cost of the menu apart, its longest call lasts 242 ms and nobody has named it · then `.work/own044` goes, `.work/own044b` is his installation now.
-- [ ] 2. 🔧 **The proven repairs stand in 0.4.6** since 24 December 2026 18:07, private 4b12d7d, public a997e08, `test_build.py` 30 of 30 at 18:06, read by `main045i`: the fog, the long shirts, the second repair of the wheel, the eyes, the name of the Russian language and the icons of armour, one new picture for a man and a woman, his words of 17:08 in [bug 293](bugs/293_komp_oblivionui_armour_icons.md). No water by rays in it. Twelve pictures of our own, taken by the camera of the engine and liked by him, and the cuirass of the legion at 256 x 256 are in it. Open, `game046i`: all icons in the game, case T15. [Bug 300](bugs/300_komp_attack_cancelling.md): the mod works, six of six on 24 December 17:29, `.work/sliders8/runs/s1_cancel.out`, the first trial had pressed too early, the bug is not written to its end yet.
-- [ ] 3. 🎚️ **The eight sliders,** `game046i`, last chapter of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), stand `testcases/tools/komp_sliders8.py`, in the game since 17:39, run s1: the distance of the fog shows well, blur in motion goes by `r.MotionBlurQuality`, the shrubs are looked at again. Then the menu in English, M20 and M21.
+- [ ] 2. 🔧 **The proven repairs stand in 0.4.6** since 24 December 2026 18:07, private 4b12d7d, public a997e08, `test_build.py` 30 of 30 at 18:06, read by `main045i`: the fog, the long shirts, the second repair of the wheel, the eyes, the name of the Russian language and the icons of armour, one new picture for a man and a woman, his words of 17:08 in [bug 293](bugs/293_komp_oblivionui_armour_icons.md). No water by rays in it. Twelve pictures of our own, taken by the camera of the engine and liked by him, and the cuirass of the legion at 256 x 256 are in it. Open, `game046i`: all icons in the game, case T15. [Bug 300](bugs/300_DONE_komp_attack_cancelling.md): the mod works, six of six on 24 December 17:29, `.work/sliders8/runs/s1_cancel.out`, the first trial had pressed too early, the bug is not written to its end yet.
+- [ ] 3. 🎚️ **The eight sliders,** `game046i`, last chapter of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), stand `testcases/tools/komp_sliders8.py`, in the game since 17:39, run s1: the distance of the fog shows well, blur in motion goes by `r.MotionBlurQuality`, the shrubs are looked at again. Seen by two pairs of eyes at 18:17, stills in `.work/sliders8/runs/s1`: the distance of the fog, the shadows of lamps from near, the clouds from 16 to 128 and the blur change the picture, the shrubs and the particles change nothing, textures at an angle want a restart, the detail of the fog one more view. 🔴 The price of a frame is not known: a hidden desktop does not measure the video card, one start in front, on his word. Then the menu in English, M20 and M21.
 - [ ] 4. ✍️ **The texts of 0.4.6,** `build046i`, `.work/ft_046/github`, public 98d4b48: the menu, the fog, the shirts, the wheel and the typed number stand in them, `python -B -X utf8 .work/docs046/texts.py list` names what waits. Left for the release: the English pictures of the clock and of the lesson, a film of the menu, weights, builds, the printed guide, a second reader.
 - [ ] 5. **The candidate** for all editions and languages, both looked at in the game, `komp_never_asked.py`, the reader, the publication on his word, [plan 181](../OblivionRemastered/plans/181_komp046.md).
 - [ ] 6. ⚖️ **[Epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3:** [verdicts](ideas/oblivion/VERDICTS.md), 57 keep, 13 repair, 2 take out, 84 open, `komp_verdicts.py` checks it. tour_1002 has no still, the game fell before the first one.
@@ -38,21 +40,21 @@
 KNOWLEDGE of session f12abe6a, `main045i`: the picture of a thing has a man's and a woman's place, how strong a potion is and where Alchemy is held at 100, the address by which code asks for a setting, in the game map · a replacement is checked by its content, EXP-0835 · how one brew and one level are counted, epic 176. Of session 6112ba81: EXP-0834, the game map, the engine notebook.
 <!-- /main045j -->
 
-<!-- build046i -->
-## The assembly of 0.4.6, seat build046i, session fca2580e, 24 December from 17:01, closed at 80 % of its window, build046j goes on
+<!-- build046j -->
+## The assembly of 0.4.6, seat build046j, session 7de2bd9d, from 18:13 on 24 December, it took over from build046i
 
-The order of the next seat: `.work/team045c/helper_build046j.txt`. The coordinator opens it when the sliders are done and the candidate begins, till then there is no work for a second chat. Step 0 of that order, the test and the merge, `main045i` does himself. Every row of 0.4.6 with its report: [plan 181](../OblivionRemastered/plans/181_komp046.md).
+Order: `.work/team045c/helper_build046j.txt`, confirmed by `main045j` at 18:14. The game belongs to `game046i`, this seat does not start it. Every row of 0.4.6 with its report: [plan 181](../OblivionRemastered/plans/181_komp046.md).
 
-- [x] **The last icons stand in `0.4.6`,** private 4b12d7d, public a997e08, `test_build.py` 30 of 30 at 18:06, with a composer that no longer falls when Windows holds a fresh library, d90bd82.
-- [ ] 🖼️ **The icons,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md): all twelve pictures of our own lie in `tools/pack050/own_icons`, `test_oblivion_ui.py` 6 of 6. Left: the look in the game with the whole archive, then `texts.py seen icons`.
-- [ ] 🔬 **[Bug 300](bugs/300_komp_attack_cancelling.md),** a block breaks no blow off, row 85 of the README promises it. The trial `cancel` waits for its first run, seat `game046i`.
+- [x] **The last icons stand in `0.4.6`,** private 4b12d7d, public a997e08, `test_build.py` 30 of 30 at 18:06.
+- [x] **Row 85 of the README is true** in both languages, a block breaks a blow off in the windup, `.work/sliders8/runs/s1_cancel.out`. [Bug 300](bugs/300_DONE_komp_attack_cancelling.md) is written to its end by `game046i`, word of the coordinator 18:14.
+- [ ] ⚗️ **Alchemy, reading alone, no code:** who gives the experience of a brew, what the perk of two potions gives, who reads the four `Alchemy…DoubleCraftChance`, one herb for a master, Alchemy raised by an effect. Into [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), chapter Alchemy.
+- [ ] 🖼️ **The icons,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md): the look in the game with the whole archive, asked of `game046i`, then `python -B -X utf8 .work/docs046/texts.py seen icons "<report>"`.
 - [ ] 👘 **Twelve fields, `patch_fields`,** nobody has seen them: the robe of deflection, 005519, 005527, 00552C, before on 0.4.5, after with the two plugins of `.work/b046i/esp` or on the candidate.
-- [ ] ✍️ **Texts,** read whole in both languages. Open: the eight sliders, the texts say eleven, `language` for Fixed Vanilla, `camera_lock`, the English pictures of the clock and of the lesson, asked of `game046i`.
-- [ ] **At the candidate:** `release_numbers.py` in `.work/docs046`, `render.cjs`, `komp_perffix_latest.py`, `komp_never_asked.py`, the update from 0.4.5 and from 0.4.4.
-- [ ] ⚖️ **The brief for the independent reader** is written, `.work/review046/brief.md`. The coordinator raises him, after a yes of Nikolai alone.
-- [ ] **Disk,** 56 GB free at 17:43. `.work/own044` stays until the first `turn.py back` with the new folder has passed. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate. `.work/b046i` goes when 0.4.6 is out.
-- KNOWLEDGE: a blow, its commit and the block, the one small shell of 685 icons, in the game map · EXP-0836.
-<!-- /build046i -->
+- [ ] ✍️ **Texts.** Open: the eight sliders, the texts say eleven, README line 39 and the table of versions, notes, guide · `language` for Fixed Vanilla · `camera_lock` · the English pictures of the clock and of the lesson, asked of `game046i`.
+- [ ] **The candidate waits for the word of the coordinator:** first the table of the sliders and Nikolai's decision about a slider that changes nothing. Then `komp_perffix_latest.py`, `release_numbers.py` in `.work/docs046`, `render.cjs`, `build.py`, `pieces.py stage`, the update from 0.4.5 and from 0.4.4, `komp_never_asked.py`.
+- [ ] ⚖️ **The brief for the independent reader** is written, `.work/review046/brief.md`. To add: the sliders, the folder of the candidate. The coordinator raises him, after a yes of Nikolai alone.
+- [ ] **Disk,** 70 GB free at 18:14. `.work/own044` stays until the first `turn.py back` with the new folder has passed. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate. `.work/b046i` and `.work/b046j` go when 0.4.6 is out.
+<!-- /build046j -->
 
 <!-- game046i -->
 ## The eight further sliders, seat game046i, session 634a66e4, from 17:01 on 24 December

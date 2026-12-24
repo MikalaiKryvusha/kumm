@@ -8,6 +8,8 @@ komp_hidden.py --join <lock name> <output file> <program> [arguments]   on the h
 
 CreateDesktop makes a second Windows desktop in the same session. A process started there keeps all its windows there, its children too: the runner, the
 launcher, the game. Real keys and clicks do not reach it, so only cases of the remote fit. The desktop is gone when its last process has ended.
+No cost of the video card here: PresentMon gives MsGPUBusy 0 on this desktop, the frame follows the processor, and equal settings differed by 4.9 ms on
+24 December 2026, .work/sliders8, by 5.6 ms in komp-foliage/series.py. A price of graphics is taken with the game in front.
 Prints the exit code, everything the program writes goes to the output file. Stills: komp_hidden_still.py, from a process on the same desktop. HighResShot of the game wrote no file.
 """
 import ctypes as ct
