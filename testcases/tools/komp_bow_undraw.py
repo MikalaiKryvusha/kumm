@@ -1,5 +1,6 @@
 """Bow Undraw, Nexus 5801, without and with its three files of the animation. Cases of testcases/TC_komp_bow_undraw5801.md. [TESTED in part: 2026-12-24 09:34, B0, B1, B2, B4 ·
-testcases/reports/2026-12-24_komp046_bow.md · NOT-TESTED: the count over the next shot, the number on the screen, B8]
+testcases/reports/2026-12-24_komp046_bow.md · NOT-TESTED: the count over the next shot, the number on the screen, B8,
+run with_0943 is void, taking arrows away had taken off the quiver]
 
   komp_bow_undraw.py guest <lock name> [without,with]   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
                                          desktop, `without` as the pack stands today and `with` the three files beside it, then they are taken out again. About eight
@@ -117,18 +118,21 @@ def inside(name):
         assert done == "true", "the script in the game did not end"
         return rows
 
+    def quiver(count):
+        """So many arrows and no more, put on again: `removeitem` takes the quiver off. Seen by the game before anything is judged."""
+        for line in ("removeitem 00017829 99999", f"additem 00017829 {count}", "equipitem 00017829"):
+            game.console("player." + line)
+        time.sleep(2)
+        assert arrows(play("count", 9, 9, -1, .5))[0] == count, f"the quiver does not hold {count} arrows"
+
     try:
         session.start(folder, WHO, turn.SAVES["full", language], language)
         game = Combat(folder)
         game.ready_up()
         game.no_idle_camera()
         time.sleep(2)
+        quiver(40)                          # the screen says «99+» above 99
         rows = play("shot", .3, 2.8, -1, 5)
-        spare = arrows(rows)[1] - 40
-        if spare > 0:                       # the screen says «99+» above 99
-            game.console(f"player.removeitem 00017829 {spare}")
-            time.sleep(1)
-            rows = play("shot", .3, 2.8, -1, 5)
         first, last = arrows(rows)
         check("B1 an ordinary shot", drawn(rows, 2) and last == first - 1, f"arrows {first} to {last}")
         rows = play("cancel", .3, 9, 4, 11, ((2.2, "drawn"), (6.5, "held")))
@@ -158,8 +162,7 @@ def inside(name):
             rows = play("after_menu", .3, 2.8, -1, 5)
             first, last = arrows(rows)
             check("B5 a draw broken off by a menu leaves the bow sound", drawn(rows, 2) and last == whole - 1, f"arrows {whole}, after the menu {first}, after the shot {last}")
-            game.console(f"player.removeitem 00017829 {last - 1}")
-            time.sleep(1)
+            quiver(1)
             play("last", .3, 6, 3, 8, ((5, "held"),))
             rows = play("last_shot", .3, 2.8, -1, 5)
             check("B8 the last arrow: after the cancel it can still be shot", drawn(rows, 2) and arrows(rows)[1] <= 0, " · ".join(rows[-3:]))
