@@ -152,6 +152,7 @@ Learned with candidates c5 and c6 of 0.4.5 on 24 December 2026, 02:23 to 03:37, 
 - **A quest is tracked without a key or a pointer** by `VMapMenuViewModel:RegisterSendClickedQuest(n)` on the page of the quests, n is the place in `Quests` from 0.
 - **`altarselect gem` lays the window of repair over the altar.** Click the tab of the gems at 944 352.
 - **Look who sits at the computer before every start in front.** On 24 December 03:26 Nikolai had come back, `GetLastInputInfo` said 3 ms. Then the hidden desktop.
+- **Look at the pace of the game before the first case, a full video card makes every number worthless.** On 24 December 04:23 the game drew 32 frames in 43 s: the project to-the-river recognised speech on the card with four processes and without the machine lock, 15.7 of 16.3 GB of its memory were taken, 0.7 GB of 32 GB RAM were free. `nvidia-smi`, then `komp_mspr_cost.py <pid> 8`: its first line says the frames a second, 61 when the card was free. That session stopped its runs after one message and takes the lock from now on.
 
 ### Cost of the effect repair
 
