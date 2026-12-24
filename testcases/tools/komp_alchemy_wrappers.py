@@ -209,6 +209,9 @@ class Game:
         def experience():
             assert r(RCX) == MENU, "the wrapper has not got the menu"
             herbs = sum(self.get(MENU + 0x170 + 8 * n, 8) != bytes(8) for n in range(4))
+            # What the foreign script would do up to half a second later, by the same functions: slot 0x290 of the record sets the own skill, slot 0x5B0 of the hero, 6605BB0, adds to +594.
+            if bad != "the skill is not set back before a brew":
+                self.beat()
             self.bottles = self.throw()
             paid = self.throw() if bad == "the dice are thrown twice" else 1 if bad == "a brew is paid once" else self.bottles
             scale = POINTS[herbs] * paid / self.f(SKILLS + 7 * 0x100 + 0x64)
@@ -387,6 +390,12 @@ def cases(broken=""):
         if abs(n - brews) > .12 * brews:
             return f"W1 {n} brews of {herbs} herbs from 25 to 100, the page says {brews}"
         seen += 1
+    # Q1, a brew every 0.2 s above 100, the script beats twice a second: no brew without points, and own + 594 never loses a level on the way.
+    q = Game(broken)
+    lost, highest = quick_brews(q, 0.2)
+    if lost or highest != q.trained():
+        return f"Q1 {lost} of 300 fast brews gave no point"
+    seen += 300
     beyond, want = 0, model.way(100, 130, POINTS[4], model.chain, True)[0]
     while g.trained() < 130 and beyond < 2 * want:
         g.brew(4)
@@ -397,23 +406,36 @@ def cases(broken=""):
     print(f"{seen + 1} numbers hold · from 25 to 100 in {n} brews of four herbs, from 100 to 130 in {beyond}, the formula says {want}")
 
 
-SPOIL = ("the limit of 100 stays", "the skill goes into the formula as well", "the duration follows the wrong answer", "a brew is paid once", "the dice are thrown twice", "the need stays that of 99")
+SPOIL = ("the skill is not set back before a brew", "the limit of 100 stays", "the skill goes into the formula as well", "the duration follows the wrong answer", "a brew is paid once", "the dice are thrown twice", "the need stays that of 99")
+
+
+def quick_brews(g, pace, brews=300, shift=0.0):
+    """Brews at a steady pace, the script beats every half second. Without the wrapper setting it back the own skill stands at 100 from a raise to the next beat, and the game gives no point
+    at 100 and above. A brew gave none when neither the points nor the level have moved. Returns those brews and the highest skill seen."""
+    g.own, g.plus, g.points = 99, 1, 0.0
+    g.go(0x65F21D0, STUBS + 0xF000, rcx=HERO, rdx=ALCHEMY, rsp=g.home())
+    lost, highest = 0, 100
+    for n in range(brews):
+        for _ in range(int(((n + 1) * pace + shift) / .5) - int((n * pace + shift) / .5)):
+            g.beat()
+        before = g.trained(), g.points
+        g.brew(4)
+        lost += before == (g.trained(), g.points)
+        highest = max(highest, g.trained())
+    return lost, highest
 
 
 def quick():
-    """Brews at a steady pace, the script beats every half second. The own skill stands at 100 from a raise to the next beat, and the game gives no point at 100 and above."""
-    for pace in (0.2, 0.33, 0.5, 1.0):
-        g = Game()
-        g.own, g.plus, g.points = 99, 1, 0.0
-        g.go(0x65F21D0, STUBS + 0xF000, rcx=HERO, rdx=ALCHEMY, rsp=g.home())
-        clock = lost = 0.0
-        for n in range(300):
-            for _ in range(int((clock + pace) / .5) - int(clock / .5)):
-                g.beat()
-            clock += pace
-            lost += g.own >= 100
-            g.brew(4)
-        print(f"a brew every {pace} s: 300 brews, {lost:.0f} of them gave no point, Alchemy {g.trained()}")
+    # One run alone says little: 13 and 7 of 300 came out of the same pace on 24 December 2026. So twelve throws of the dice, each with another beat of the script.
+    for broken in ("the skill is not set back before a brew", ""):
+        print(broken or "the wrapper sets it back")
+        for pace in (0.2, 0.33, 0.5):
+            rows = []
+            for seed in range(12):
+                g = Game(broken)
+                g.dice.seed(seed)
+                rows.append(quick_brews(g, pace, shift=.5 * seed / 12)[0])
+            print(f"  a brew every {pace} s, 12 x 300 brews: {sum(rows) / 12:.0f} of 300 gave no point on the mean, from {min(rows)} to {max(rows)}")
 
 
 def main(command="check", *rest):

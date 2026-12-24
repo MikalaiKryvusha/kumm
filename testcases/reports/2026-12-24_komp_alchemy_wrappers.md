@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 22:50 +03:00 · seat alchemy047b, session 39f3694b
 > **Parent:** [plan 185](../../../OblivionRemastered/plans/185_epic176_alchemy.md), step 3 · [cases](../TC_komp_alchemy.md), «The wrappers before the module»
-> **Status:** all wrappers give the numbers they have to give, fast brewing above 100 loses points. No game was started, no line of the module exists
+> **Status:** all wrappers give the numbers they have to give, fast brewing above 100 lost points and does not any more. No game was started, no line of the module exists
 
 ## Work
 
@@ -19,10 +19,13 @@ The executable of the installed game, Steam 1.512.105.0, read from the disk, its
 | 1 | 2026-12-24 22:47 +03:00, again 22:49 | `PYTHONPATH=.work/poison255/python python -B -X utf8 testcases/tools/komp_alchemy_wrappers.py check` | exit 0, 1394 numbers, 5 s |
 | 2 | 2026-12-24 22:47 +03:00 | `… check broken` | exit 0, six of six spoilt wrappers found |
 | 3 | 2026-12-24 22:47 +03:00 | `… quick` | points are lost at three brews a second and faster |
+| 4 | 2026-12-24 22:57 +03:00, with the skill set back before a brew | `… check` | exit 0, 1694 numbers |
+| 5 | 2026-12-24 22:59 +03:00 | `… check broken` | exit 0, seven of seven spoilt wrappers found, the new one by Q1 |
+| 6 | 2026-12-24 22:59 +03:00 | `… quick`, twelve runs for each pace | the numbers of «Found» |
 
 ## Checks
 
-Hygiene: runs 1 to 3, the code of the game in an emulator. Six broken variants, each found by the case that names its fault.
+Hygiene: runs 1 to 6, the code of the game in an emulator. Seven broken variants, each found by the case that names its fault.
 Functional run: NONE, the game was not started. The cases C1 to C10 are the functional run, they want the module.
 
 | Case | Status | Seen |
@@ -32,13 +35,13 @@ Functional run: NONE, the game was not started. The cases C1 to C10 are the func
 | E1, E2, E3 | pass | 5, 10, 20, 40 for every bottle, the window counts the bottles the bag gets |
 | N1, N2 | pass | a level at 200 asks for the price of 200, the 20 other skills as before |
 | W1, W2 | pass | 205 brews of four herbs from 25 to 100, the page says 202 |
-| Q1 | fail | see below |
+| Q1 | fail in run 3, pass in run 4 | see below |
 
 ## Found
 
 - **The price of a level sits better one call earlier.** 68A2CF0 is told neither the skill nor the hero, 65AEF60 in front of it is told both. Plan 185, row 6, is corrected.
 - **The place of the experience does not know the menu.** The herbs are counted there, so 26 bytes are written anew instead of one call. Row 5 is corrected.
-- ⚠️ **Fast brewing above 100 loses points.** After a raise the own skill stands at 100 until the script of Simple Uncapped Skills sets it back, up to half a second, and the game gives nothing in that time. Of 300 brews 13 were lost at three a second, 36 at five a second, none at two. The way out stands in plan 185, risks, and is not tried yet.
+- ⚠️ **Fast brewing above 100 loses points.** After a raise the own skill stands at 100 until the script of Simple Uncapped Skills sets it back, up to half a second, and the game gives nothing in that time. Of 300 brews 18 are lost on the mean at three a second, from 12 to 25, and 34 at five a second, none at two. ✏️ The first writing said 13, one run with one throw of the dice, the same pace gave 7 the next time. Repaired on the stand: the wrapper sets the skill back itself before a brew, no brew is lost at any of the three paces.
 - Luck counts as plan 185 says: with Luck 100 a skill of 100 brews like one of 120, so such a hero gets a better potion than today at once.
 
 ## Traces

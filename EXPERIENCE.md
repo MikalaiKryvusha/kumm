@@ -114,6 +114,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0854 · 2026-12-24 · ❌→✅ · #testing #measurement #random #claims #oblivion
+mechanized: `komp_alchemy_wrappers.py quick` runs every pace twelve times, each with other dice and another beat of the script, and prints the mean and the range
+**Context:** the model of a brew throws dice. How many fast brews lose their points was asked of it.
+**Tried / did:** one run of 300 brews, its number, 13, went into a plan, a report, STATUS.md and two letters to the coordinators.
+**Result:** ❌ after a change that had nothing to do with it the same pace gave 7. ✅ Twelve runs: 18 on the mean, from 12 to 25.
+**Lesson:** 300 brews in one run are ONE sample of a process that remembers its past, not 300. A lost brew moves every raise after it. The number of a random process is written with its mean and its range over several seeds, or not at all.
+**Repro:** `PYTHONPATH=.work/poison255/python python -B -X utf8 testcases/tools/komp_alchemy_wrappers.py quick`.
+**Trigger:** a model or a stand with dice gives a number for a plan or for Nikolai.
+
 ### EXP-0853 · 2026-12-24 · ❌→✅ · #oblivion #git #merge #lua #guard
 class: verified-on-the-easy-case
 mechanized: `tools/lua_requires.py` of the pack repository, `build.py` asks it for every composition, `test_lua_requires.py` proves it

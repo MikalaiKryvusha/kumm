@@ -83,7 +83,7 @@ The code of the game runs in Unicorn with the wrappers of plan 185 in their plac
 | E3 | 6000 throws at 25, 100, 200, 400 | the mean of the chain | pass |
 | N1, N2 | own skill and the part above 99 in seven pairs | the need goes on above 99, the 20 other skills keep theirs | pass |
 | W1, W2 | brews from 25 to 100 and on to 130 | 404 and 202 brews of the page within 12 %, then the formula within 25 %, dice are dice | pass, 205 brews of four herbs, 155 beyond, the formula says 168 |
-| Q1 | 300 brews above 100, five, three, two and one in a second | no brew without points | **fail** at five and three in a second, 36 and 13 lost, plan 185, risks |
+| Q1 | 300 brews above 100, five in a second, `quick` for three and two, twelve runs each | no brew without points | pass at 22:59, the wrapper sets the skill back before a brew. Without that 34 of 300 are lost at five a second and 18, from 12 to 25, at three |
 
 ## The module, plan 185, when his answers are here
 
