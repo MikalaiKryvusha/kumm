@@ -1,5 +1,5 @@
 """KrinikOblivionManager and KrinikOblivionCharacterSaver without a second thread, KUMM bug 281, cases of testcases/TC_komp_lua281.md.
-[TESTED: 24 December 2026, testcases/reports/2026-12-24_komp046_lua281.md. `editor`, S5 while the library writes, S8 and S9 are NOT-TESTED]
+[TESTED: 24 December 2026, testcases/reports/2026-12-24_komp046_lua281.md. `editor` too. S2 prints one FAIL for the movement, it is held until the editor is left, S9 is the answer]
 
   komp_lua281.py turn <pack he plays>     everything: lock, trial pack Full RU with the menu and the editor, Full EN with the menu, his pack back, lock free
   komp_lua281.py guest <lock name>        only the two runs, inside the turn of another seat that holds the lock of that name and has kept his build. The trial

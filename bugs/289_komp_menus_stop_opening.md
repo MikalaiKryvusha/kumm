@@ -71,7 +71,7 @@ Closed from the living page everything is well, that is why `visits` and `cases`
 | one layer of our own name, taken off right before the quit | 0 | fine, the world stood |
 | their names with `true`, taken off right before the quit | 0 | fine, the world stood |
 
-**What the second argument means, read in the game file on 24 December 2026 at 09:08, seat lua046e.** Its name in the reflection is `bShouldFreezeOblivion`. With `true` the native Freeze, 4958780, first sends the old core a task, 6571D70, and that task lays the number 4 into its stack of menus. UnFreeze with `true`, 4975A70, sends the task that takes the 4 out again. The game itself opens and closes its window in `MenuStateHandler::UpdateMenuState` with `false` in both calls, 47786D3 and 477864A, its window has a 1 of its own in the stack. So our `true` lays a 4 there that nobody ever takes out. The numbers agree with the measured ones, 4 after the closing.
+**What the second argument means, read in the game file on 24 December 2026 at 09:06, seat lua046e.** Its name in the reflection is `bShouldFreezeOblivion`. With `true` the native Freeze, 4958780, first sends the old core a task, 6571D70, and that task lays the number 4 into its stack of menus. UnFreeze with `true`, 4975A70, sends the task that takes the 4 out again. The game itself opens and closes its window in `MenuStateHandler::UpdateMenuState` with `false` in both calls, 47786D3 and 477864A, its window has a 1 of its own in the stack. So our `true` lays a 4 there that nobody ever takes out. The numbers agree with the measured ones, 4 after the closing.
 
 ## Fix plan
 
