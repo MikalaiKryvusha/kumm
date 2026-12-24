@@ -107,6 +107,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0823 · 2026-12-24 · ❌→✅ · #oblivion #testing #ui #state #claims
+class: verified-on-the-easy-case
+mechanized: planned, `visits` of `komp_view166.py` closes from every page, bug 289
+**Context:** the transparent settings of 0.4.6 had passed eight visits, twelve cases and a film, 0 failures over five builds. Then no menu of the game opened any more, S1.
+**Tried / did:** the stuck game was laid to the fights, to console commands, to `tgm` and to the loss of health, one after the other, each time what had stood last before it. Then one thing at a time in a fresh game, and the very first trial, with nothing done at all, stuck.
+**Result:** ❌ every case opened the window, did something and closed it from the living page. Nobody had left it from another one, the first thing a player does. ✅ The state of the other side, the stack of menus in the old core read from outside, said 4 instead of 0, and seven trials by hand named one argument of one call.
+**Lesson:** a window has ways in, states and ways OUT. Cross them: every state with every way out, and ask after each whether the next opening comes. And a suspect that only stood nearby is no cause: try the empty case first, it costs one minute.
+**Trigger:** something of ours changes a state of the game while a window is open, or a fault comes «after» a long row of steps.
+
 ### EXP-0822 · 2026-12-24 · ❌→✅ · #oblivion #mods #plugins #conflicts #audit #claims
 class: field-dropped-in-rebuild
 mechanized: `tools/pack050/restore.py` of the pack repository and its test, `still_lost` asks a finished pack for every dungeon without its level
