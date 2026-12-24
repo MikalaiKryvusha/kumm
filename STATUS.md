@@ -43,14 +43,14 @@ KNOWLEDGE of session dc29b3be: the frame is measured with the game in front, `ko
 Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5: 2954, 5672, 5505, 234.
 
 <!-- lua046 -->
-## Bugs 281, 286, 287 and the audit of mods, seat lua046b after lua046, session 1cc3cf9f, state of 24 December 2026 04:56
+## Bugs 281, 286, 287 and the audit of mods, seat lua046b after lua046, session 1cc3cf9f, state of 24 December 2026 05:01
 
 - [ ] 🔴 **Three stops of the game in every second, [bug 287](bugs/287_komp_mspr_walks.md):** the closed Mods page and Enemy Threat walk through every object of the game, 2 to 13 ms each time, every player of Full has it. Measured by game045b, calm and in a fight. Both repairs are written, the green bar of summoned creatures stays: `mspr_bytes.py` and KrinikOblivionHUD build 3, `actors.hpp`. Nothing of it has been in the game.
-- [ ] 🎮 **Five runs lie with game045b,** one line each, the lock name behind `guest`: `komp_mspr_walks.py`, before and after bug 287, [cases](testcases/TC_komp_mspr_walks287.md) · `komp_lua281.py`, [cases](testcases/TC_komp_lua281.md) · `komp_resource_hud.py`, [bug 286](bugs/286_komp_two_clocks_resource_hud.md) · `komp_lua_cost.py`, what each script of UE4SS costs · `komp_bow_undraw.py`, [cases](testcases/TC_komp_bow_undraw5801.md). None of the five has ever run in the game. A run that broke off keeps the files of the game in `kept` of its folder.
+- [ ] 🎮 **Six runs lie with game045b,** one line each, the lock name behind `guest`: `komp_mspr_walks.py`, before and after bug 287, [cases](testcases/TC_komp_mspr_walks287.md) · `komp_lua281.py`, [cases](testcases/TC_komp_lua281.md) · `komp_resource_hud.py`, [bug 286](bugs/286_komp_two_clocks_resource_hud.md) · `komp_lua_cost.py`, what each script of UE4SS costs · `komp_bow_undraw.py`, [cases](testcases/TC_komp_bow_undraw5801.md). · `komp_summon_bar.py`, the green bar of a summoned creature, W9 of bug 287. None of the six has ever run in the game. A run that broke off keeps the files of the game in `kept` of its folder.
 - [ ] 🔴 **0.4.5 for players on Steam:** a second clock above the compass, bug 286. The texts wait for the stills.
 - [x] **In the composer for 0.4.6,** `feature/lua-one-thread`, private 5427b33, public 3dc1bfa, 23 tests: bug 281, both libraries of MSPR, the HUD, the three files of [Bow Undraw](ideas/oblivion/nexus-5801.md). The trial packs t1 and t2 in `.work/lua281` are older, without bug 287.
 - [ ] ❓ **For Nikolai, the coordinator asks:** may TesSyncMapInjector leave, [card](ideas/oblivion/nexus-1272.md) · which Russian map, [bug 285](bugs/285_komp_ru_gold_map.md) · the middle mouse button locks the camera on an enemy, Enemy Threat, on by default, and no text of the pack says so. After his word the map, TesSyncMapInjector and a guard for an archive that is covered whole.
-- [ ] **Epic 180:** queues 1 to 3 are judged. For queues 4 to 7 the run of `komp_lua_cost.py` comes first, then the scripts that cost something are read. DynamicFogControl is read: no search in a rhythm, but one in every frame while the map has no fog.
+- [ ] **Epic 180:** queues 1 to 3 and 5 are judged. Queues 4, 6 and 7 are read, four rows stay open there until `komp_lua_cost.py` has run: PlayerCamera, DynamicFogControl, SlowMotionShortcutWheel, BPML_GenericFunctions. AAA_EOBHookPad may leave, our UE4SS has the repair it stands in for, that is a word for Nikolai.
 <!-- /lua046 -->
 
 <!-- docs056 -->
