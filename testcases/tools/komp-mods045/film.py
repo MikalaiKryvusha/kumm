@@ -12,7 +12,7 @@ On a hidden desktop too, through komp_hidden.py --join, every frame held and cop
   film.py <run> try <label> <hour> x,y,z,yaw,pitch ...          small stills for the search of a point, nothing is filmed
 
 [OWNER] 24 December 2026 02:28 Minsk · «Картинок и гифок наделаете красивых?» · the list of the clips came from the coordinator, the points were found by eye.
-[TESTED: 2026-12-24 · map and compass in English, run e1 · testcases/reports/2026-12-24_komp045_c5_c6.md · turn, dolly, day and staff NOT-TESTED]
+[TESTED: 2026-12-24 · map and compass in English, run e1 · testcases/reports/2026-12-24_komp045_c5_c6.md · turn and staff on a hidden desktop, run r7a, 420 and 360 frames, none lost · dolly and day NOT-TESTED]
 """
 import importlib.util
 from pathlib import Path

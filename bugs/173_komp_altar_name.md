@@ -17,4 +17,7 @@ The remote now uses altarname and altarcreate, which pass an FText through the i
 Told to him: an enchanted item with a Russian name is proven, above. Letters that crash the menu are repaired in 0.4.5, [bug 280](280_komp_cyrillic_font_crash.md). Nobody has tried a spell or a potion with a Russian name and a restart. The game has functions of its own for the name of a potion, `SetPotionName`, `GetPotionName`, `Update_Potion_Name_Handler`, strings of the game file 1.512.105.0, so a potion can be named.
 
 - [ ] A spell with a Russian name: made, seen in the list, saved, seen after a restart. Asked of the seat game045 at 03:06.
+  - **24 December 2026, 03:54 to 03:57, run r7a, Full RU 0.4.5, candidate c7.** «Щит ёжика», given through the field of the window and made by the game's own Create input, stands in the list of magic as written. The staff «Огненная ветвь», made the same way at the altar of enchanting, too.
+  - The same altar with `RegisterSendClickedCreate(text)`, the name read from the field but the call sent past the button: every Russian letter became two signs in the list, U+FFD0 U+FF81 for «Ё», the bytes of UTF-8 widened with their sign. That is the damage of 14 December, made by the stand. A player cannot do it, the button of the window converts the name before it. That game was not saved.
+  - Left: save, restart, look again.
 - [ ] A potion with a Russian name, the same.

@@ -7,6 +7,7 @@ in front or behind komp_hidden.py --join.
 """
 from contextlib import nullcontext
 import json
+import os
 from pathlib import Path
 import math
 import re
@@ -667,9 +668,12 @@ class Run:
             a.ask('FindFirstOf("VEffectSettingsMenuViewModel"):RegisterSendClickedRange() return "range"')
             time.sleep(.6)
         # the slider under the real pointer, a call of the model changes the number and leaves the slider where it was
-        self.g.click(2800, 996)
-        self.g.hover(2300, 1700)
-        time.sleep(.8)
+        if os.environ.get("KOMP_HIDDEN"):
+            a.scroll(0, 27)         # no pointer there, the page of the settings shows 3, the altar behind it the right number
+        else:
+            self.g.click(2800, 996)
+            self.g.hover(2300, 1700)
+            time.sleep(.8)
         self.g.still("altar_page_" + language + again, 3840)
         self.say("SEE", "altar page", a.range(), a.ask(S.A.PAGE))
         a.okay()

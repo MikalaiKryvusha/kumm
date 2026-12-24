@@ -148,6 +148,8 @@ Learned with candidates c5 and c6 of 0.4.5 on 24 December 2026, 02:23 to 03:37, 
 - **A shop by hand:** the round button with two arrows in a talk, 340 1784 on the 4K screen, opens the trade. A chest shows its things first, F opens both sides, a click on a row moves it.
 - **Vendor chests hold nothing for `Forms.holds` before the trade is open,** ask the menu.
 - **A quest label on the map needs the real pointer.** `OnCursorHoverIcon` shows the name alone and leaves labels standing, a player sees one label with name and goal.
+- **A Russian name for a spell only by the input of the window.** `SetUserInputText` and the commit of the field `SpellMakingItem_NameBox`, then the input action `IA_Specific_SpellmakingMenu_Create`. `RegisterSendClickedCreate` breaks every letter, [bug 173](../../../bugs/173_komp_altar_name.md). `altars.py buy` still calls it, so its names stay Latin.
+- **A quest is tracked without a key or a pointer** by `VMapMenuViewModel:RegisterSendClickedQuest(n)` on the page of the quests, n is the place in `Quests` from 0.
 - **`altarselect gem` lays the window of repair over the altar.** Click the tab of the gems at 944 352.
 - **Look who sits at the computer before every start in front.** On 24 December 03:26 Nikolai had come back, `GetLastInputInfo` said 3 ms. Then the hidden desktop.
 
