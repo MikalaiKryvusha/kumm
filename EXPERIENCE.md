@@ -107,6 +107,13 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0827 · 2026-12-24 · ✅ · #oblivion #ui #ue4ss #mockup #stand
+**Context:** the separate transparent menu of plan 166, from his order at 09:59 to the first start at 10:32.
+**Tried / did:** a live mockup out of the letters, the track and a meadow of the game itself, his two answers, then the code. Before the first start the names of all widgets were asked in the JSON of the blueprints, `LoadedProperties`: five of them were no variables. The stand read every place, size and opacity of the page as one text before the press and after the return.
+**Result:** ✅ the menu stood in the game at the first press, the page was equal in 177 widgets. Two corrections of numbers went in by a restart of the module, without a new start of the game.
+**Lesson:** a widget seen in the designer tree is not yet a name in Lua: look into `LoadedProperties` first, one minute instead of one start. And «nothing else changes» is a claim that can be read as one text and compared, no still can prove it.
+**Repro:** `testcases/tools/komp_menu166.py`, `SNAP` · **Not for:** widgets the native code builds, their names stand in no JSON.
+
 ### EXP-0826 · 2026-12-24 · ❌ · #oblivion #ui #owner #plans #claims
 class: departure-not-named
 mechanized: no, a question to the owner carries the line «your order says …, this differs in …»
