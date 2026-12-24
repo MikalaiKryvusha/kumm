@@ -7,7 +7,7 @@
 
 🚀 **The release of 0.4.6 comes first.** [OWNER] 24 December 2026 20:00 Minsk · «я не играть собираюсь. Мы релиз готовим», typed in the other layout of the keyboard. Four of the eight new sliders are in, fifteen in all, 20:00 «остальные войдут в слудующую версию». The code is closed, private a677227, public ffaec3c. ⚖️ The independent reader has read the whole batch, 20:02 «да, это твоя обязанность судить код», [report](testcases/reports/2026-12-24_komp046_review.md): nothing blocks, five findings mended, two go to 0.4.7. One reader for every large batch is a duty of the coordinator and is not asked for.
 
-**Candidate c2,** `.work/komp046/c2/Krinik_Oblivion_Mod_Pack_0_4_6`, catalogue b4863e85d8e1, composed at 20:27. Its checks lie beside it: `test_build.txt`, `upd45.txt`, `upd44.txt`, `upd45f.txt`, read their last lines first, they still ran when this was written. C1 passed the update from 0.4.5 and 0.4.4, [report](testcases/reports/2026-12-24_komp046_c1.md).
+**Candidate c2,** `.work/komp046/c2/Krinik_Oblivion_Mod_Pack_0_4_6`, catalogue b4863e85d8e1, composed at 20:27. Its checks lie beside it: `test_build.txt`, `upd45.txt`, `upd44.txt`, `upd45f.txt`, `test_build.py` Ran 30, OK. The updates still ran at 20:40, Fixed Vanilla over 0.4.5 had passed, read the last lines of the three files first. C1 passed the update from 0.4.5 and 0.4.4, [report](testcases/reports/2026-12-24_komp046_c1.md).
 
 **Where to continue:**
 
