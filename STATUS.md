@@ -53,26 +53,24 @@ Order: `.work/team045c/helper_game046k.txt`, confirmed by `main045j` at 19:46. T
 - [ ] 6. **Alchemy,** A3 and A6 of [the cases](testcases/TC_komp_alchemy.md), last.
 <!-- /game046k -->
 
-<!-- build046j -->
-## The assembly of 0.4.6, seat build046j, session 7de2bd9d, 24 December from 18:13, closed at 80 % of its window, build046k goes on
+<!-- build046k -->
+## The candidate of 0.4.6, seat build046k, session 45e6e1ff, from 19:47 on 24 December, it took over from build046j
 
-The next seats are open since 19:46, his word of 19:45 «Да, запускай еще помощника себе, даже два»: `build046k` composes the candidate, `game046k` has the game and the points below that need it.
+Order: `.work/team045c/helper_build046k.txt`. The game belongs to `game046k`, this seat does not start it. **The release goes before everything,** Nikolai 20:00, relayed by `main045j`: fifteen sliders in 0.4.6, the other four in 0.4.7. The code of 0.4.6 is closed since 20:02, an independent reader has it, `.work/review046/brief.md`. Whoever finds a fault in the code tells `main045j` and repairs nothing by himself.
 
-🔴 **After a run the freshest build stays in his game.** [OWNER] 24 December 2026 19:41 Minsk, to the coordinator · «Зачем возвращать мою сборку, если мне нужна всегда самая последняя сборка» · «Со всеми наработками». `main045j` composes 0.4.6 with the water by rays for him. At 19:41 his 0.4.4, c698f30c6f5d, was brought back before that word came, PASS, the compass files too.
-
-- [x] 🎚️ **Four further sliders stand in `0.4.6`** since 24 December 2026 19:49, private 950b268, public 4ab8ea5, `test_build.py` 30 of 30. Seen in the game in Russian, N1 to N6 and N11, a restart too, [report](testcases/reports/2026-12-24_komp_further166.md). README, guide and notes say fifteen. The motion blur has a switch of the game's own, ours is the strength alone, right below it.
-- [ ] 🔴 **The other four sliders come too.** [OWNER] 24 December 2026 19:50 Minsk · «все 8 я сказал берем». Shrubs, particles, textures at an angle, detail of the fog: none is in `0.4.6`, none has shown anything in the game yet, [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md). Then the texts say nineteen.
-- [x] 🖼️ **The icons are seen,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md). Seven of our own are for things no hero can have, the notes no longer promise them.
-- [x] ⚗️ **The price of a level is proven in the game,** 21 of 21, [cases](testcases/TC_komp_alchemy.md). Alchemy and Armorer stop at 100. Nikolai has the right table since the evening, his answer about 10, 20, 40 is open. The reading of a brew: [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md).
-- [ ] 🇬🇧 **English in the game:** the page and the menu, N10, M20, M21, the pictures of the clock and of the lesson.
-- [ ] ⏱️ **M5 and the call of 242 ms:** a copy of the scripts that names its long calls, `.work/b046j/timed.py`, not run. The coordinator decides about a repair.
-- [ ] 👘 **Three robes of `patch_fields`:** each has its own picture now, it looks like a waistcoat. The coordinator decides by `.work/sliders8/runs/j2/sheet_robes.jpg`.
-- [ ] ✍️ **Texts that wait:** `language` for Fixed Vanilla, `camera_lock`. Row 104 of the README, the price of a skill point grows up to 100 only.
-- [ ] **The candidate waits for the word of the coordinator.** `komp_perffix_latest.py`, `release_numbers.py` in `.work/docs046`, `render.cjs`, `build.py`, `pieces.py stage`, the update from 0.4.5 and from 0.4.4, `komp_never_asked.py`, both editions and languages looked at.
-- [ ] ⚖️ **The brief for the independent reader,** `.work/review046/brief.md`, has the sliders. To add: the folder of the candidate and the commits. The coordinator raises him, after a yes of Nikolai alone.
-- [ ] **Disk,** 87 GB free at 18:43. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate. `.work/b046i`, `.work/b046j` and `.work/sliders8` go when 0.4.6 is out. `ft_soul_wear` holds probes of an open work. `komp_research` 18 GB (film 3), `voice_lipsync` 16 GB and `komp043` 13 GB (until Nikolai has listened) are his question.
-- KNOWLEDGE: one brew and the experience of every skill, in the game map · the game's own switch of the motion blur, plan 166 · EXP-0838.
-<!-- /build046j -->
+- [x] **0.4.6 is clean and pushed,** private 950b268, public 17f3d4a. `test_build.py` Ran 30, OK at 19:48. No water by rays and no SSR in code or texts, searched. Fifteen sliders everywhere, no palace guard, `texts.py rows` 0 wrong.
+- [x] ✍️ Row 104 of the README and the guide: up to 100 each point costs more, above 100 the price stays. The Russian and the English guide were read to the end. The names of our own icons are those of the game in both languages.
+- [x] 📖 **The printed guide,** 47 pages, `komp_guide_check.py` 12 of 12. It was red first: with the long card about the sliders the cover ran over to a second page. `release_numbers.py guide write` writes the version alone, before the weights are known.
+- [x] Performance Fix 2.0.2 is the newest and in all variants of the base. No open issue on GitHub, so 0.4.6 closes none.
+- [ ] 📦 **Candidate c1,** `bash .work/b046k/cand.sh c1` since 20:04, folder `.work/komp046/c1`: build, stage, weights, Performance Fix, five tests with `PACK`. Its answers lie there, one file each.
+- [ ] 🔄 **The updates** from 0.4.5 and 0.4.4 by launcher 0.5.6, `bash .work/b046k/upd.sh c1`, the game has to be closed, `game046k` holds the lock and waits for the word.
+- [ ] Then `release_numbers.py <Full> <Fixed> write` with the measured weights, folder and recipe to `game046k` and `main045j`.
+- [ ] 🖼️ The English pictures of the clock and of the lesson, when `game046k` sends the stills: `.work/docs046/pictures_ru.py` is the pattern, `notes_pictures.py` puts them in. The mark `language` in the notes waits for Fixed Vanilla in the game.
+- [ ] 🔭 **For 0.4.7:** the rows of shrubs, particles, fog detail and textures stand in `feature/transparent-settings`, private 4489225, public 06149e6, off the page by `WAITING`. Their numbers are not the right levers, what is: `132_instances.md`, two points of 24 December 2026.
+- [ ] **Left by build046j, in the order of `game046k`:** the page and the menu in English, N10, M20, M21 · M5 and the call of 242 ms, `.work/b046j/timed.py` · three robes of `patch_fields`, `.work/sliders8/runs/j2/sheet_robes.jpg` · the brew of [Alchemy](testcases/TC_komp_alchemy.md). Four sliders and the icons are seen, [report](testcases/reports/2026-12-24_komp_further166.md). In the texts `camera_lock` waits besides.
+- **To clean when 0.4.6 is out:** `.work/komp046`, `.work/updates046`, `.work/b046i`, `b046j`, `b046k`, `sliders8`. `.work/gold/t3` and `.work/lua281/t2` when the candidate stands. `ft_soul_wear` holds probes of an open work. `komp_research` 18 GB (film 3), `voice_lipsync` 16 GB and `komp043` 13 GB (until Nikolai has listened) are his question.
+- KNOWLEDGE: who reads a number of the engine, `komp_exe_cvar.py`, and the four levers for 0.4.7, both in the engine notebook.
+<!-- /build046k -->
 
 <!-- game046i -->
 ## The eight further sliders, seat game046i, session 634a66e4, closed on 24 December 2026 at his word of 19:45
