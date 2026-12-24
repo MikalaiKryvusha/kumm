@@ -107,6 +107,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0836 · 2026-12-24 · ❌→✅ · #oblivion #pictures #measurement #testing #tools
+class: verified-on-the-easy-case
+mechanized: `test_oblivion_ui.py` of the pack, `test_an_arrow_with_a_new_drawing_is_new`, and `released()` of `oblivion_ui.py` refuses any archive but the published one
+**A border that parted 272 pictures of armour cleanly called a new arrow an old one, and a picture was ordered for nothing.** The difference of two icons was a mean over the whole square. A thin arrow covers
+a small part of it, so its new drawing came to 5.9 under a border of 6. Over the ground the two things cover, the old ones end at 6.0 and the new ones begin at 34.3, armour and weapons alike.
+**The second one, an hour later:** a trial archive was built out of the installed game, and the first trial stood in the game already. The step went over its own work, changed nothing and said 448 pictures.
+Only the size, equal to the byte, gave it away.
+**Lesson:** a mean belongs over the thing, never over the empty ground around it, and a border has to be tried on the thinnest member of the family before it judges the family. A tool that takes a file «as released»
+checks the digest itself, on every way in, the trial command too. A result that is equal to the byte where a change was made is a red light.
+**Repro:** `.work/b046i/far2.py`, `weapon_far.py`, KUMM bug 293.
+
 ### EXP-0835 · 2026-12-24 · ❌→✅ · #oblivion #archive #pictures #audit #claims
 class: right-place-old-content
 mechanized: `test_oblivion_ui.py` of the pack, no thing shows the drawing of the game while the set has a new one for it

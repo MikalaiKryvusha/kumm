@@ -37,12 +37,13 @@ KNOWLEDGE of session 6112ba81: what the page of the settings writes when it is m
 <!-- build046i -->
 ## The assembly of 0.4.6, seat build046i, session fca2580e, from 17:01 on 24 December
 
-- [x] **Five proven repairs stand in `0.4.6`,** private 16a5045, public ef9f1e7: the fog, long shirts, the wheel, the eyes of orcs and daedroth, the name of the Russian language. `test_build.py` on the merged tree 30 of 30 at 17:14.
-- [ ] 🖼️ **The icons of armour,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md), ece21cf: one new picture for a man and a woman, `test_oblivion_ui.py` 3 of 3. Merged in the working copy of `.work/ft_046`, committed and pushed when `test_build.py` is green, `.work/b046i/test_build2.out`. The look in the game: `game046i`, archive `.work/icons293/new`. Open: the cuirass of the legion for a woman is blurred, 64 pixels in the game, the coordinator was asked.
-- [x] **Numbers of our mods in README and guide,** four rows were stale, `tools/pack050/readme_builds.py`, `write` puts the right ones in. Run it again after every new build, `test_readme_builds.py` is red otherwise.
-- [ ] ✍️ **Texts,** notes, README and guide were read whole in both languages. Open promises: `icons`, `language` for Fixed Vanilla, `camera_lock`, `texts.py list`. README row 85 promises that a blow can be broken off for a block, trial T19 saw no such thing, the coordinator knows.
-- [ ] **English pictures** of the clock and of the lesson: asked of `game046i`, two commands with a Full EN installed.
-- [ ] **At the candidate:** every «0.4.5» of README and guide that means this pack, the weights of the update, the badge, the link to the PDF, `render.cjs`.
+- [x] **In `0.4.6`:** the fog, long shirts, the wheel, the eyes of orcs and daedroth, the name of the Russian language, the icons of armour, private f8c2692, public ef9f1e7, `test_build.py` 30 of 30 at 17:23. Every row with its report: [plan 181](../OblivionRemastered/plans/181_komp046.md).
+- [ ] 🖼️ **The last icons,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md): a picture of ours is a file in `tools/pack050/own_icons`, the way below it is the place in the game, no line of code. Nine of twelve lie there, `test_oblivion_ui.py` 6 of 6. Merged in the working copy of `.work/ft_046`, not committed. Then: the hoe, the rake and the raiment of the Dawn by `.work/b046i/take_own.py <name>` · a quiet pause of `game046i`, UAssetGUI is one for all · `test_build.py`, seven minutes · commit, push, both hashes to the coordinator.
+- [ ] 🔬 **[Bug 300](bugs/300_komp_attack_cancelling.md),** a block breaks no blow off, row 85 of the README promises it. Read without the game: the author himself forbids it for 0.3 s after the commit. The trial `cancel` is rewritten, `game046i` runs it.
+- [x] **Numbers of our mods in README and guide:** `tools/pack050/readme_builds.py`, `write` puts the right ones in after every new build, `test_readme_builds.py` is red otherwise.
+- [ ] ✍️ **Texts,** notes, README and guide were read whole in both languages. Open: `icons` with its number of pictures, `language` for Fixed Vanilla, `camera_lock`, the eight sliders, the English pictures of the clock and of the lesson, asked of `game046i`.
+- [ ] **At the candidate:** `python -B -X utf8 .work/docs046/release_numbers.py <MB of Full> <MB of Fixed> write` turns every 0.4.5 of README and guide into 0.4.6, `docs/guide/render.cjs`, `komp_perffix_latest.py`, `komp_never_asked.py`.
+- [ ] **Disk,** 56 GB free at 17:43, a backup of 12 GB and the merge folder are gone, each of its files was found elsewhere first. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate, two stands name them.
 <!-- /build046i -->
 
 <!-- game046i -->
