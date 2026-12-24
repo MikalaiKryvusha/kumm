@@ -54,7 +54,7 @@ SKILL = 'return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:G
 
 def inside(name):
     """On the hidden desktop."""
-    from run import Run
+    from run import POPUP, Run
     folder, language, after = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"], name.startswith("after")
     topic = "Обучение" if language == "ru" else "Training"
     try:
@@ -70,7 +70,7 @@ def inside(name):
                 run.talk("Alawen", topic)
                 time.sleep(2)
                 said = run.g.ask(LESSON)
-            except AssertionError as e:            # she does not offer the topic at all
+            except (AssertionError, IndexError) as e:            # she does not offer the topic, or no talk has begun
                 said = "no topic: " + str(e)[:200]
             run.g.still(label, 1920)
             grown = 0        # the window of the talk stays behind the one of the lesson
@@ -83,8 +83,14 @@ def inside(name):
             time.sleep(3)
             return said, grown
 
-        for stage in (10, 20, 100):
-            run.g.console(f"setstage {TASK} {stage}")
+        # The window of a new quest holds the world until its button is pressed. In run before_0803 it stood there and nobody could be spoken to.
+        for line in (f"startquest {TASK}", *(f"setstage {TASK} {stage}" for stage in (10, 20, 100))):
+            run.g.console(line)
+            for _ in range(4):
+                time.sleep(1.2)
+                if run.g.ask(POPUP) == "no window":
+                    break
+        run.g.ready()
         run.g.console("player.additem 0000000F 60000")
         run.g.console(f"player.placeatme {ALAWEN} 1 130 0")
         time.sleep(4)

@@ -30,7 +30,7 @@ import komp_session as session  # noqa: E402
 import turn  # noqa: E402
 
 WORK, WHO = KUMM / ".work/lua281", os.environ.get("KOMP_LUA281_WHO", "kumm-lua281")  # a guest hands the name on to the process on the hidden desktop
-PACK = WORK / "t1"
+PACK = Path(os.environ.get("KOMP_LUA281_PACK", KUMM / ".work/gold/t3"))
 turn.WHO, turn.WORK, turn.KEEP, turn.COMPASS = WHO, WORK, WORK / "his", []  # since 0.4.5 the compass belongs to the pack
 GAME, WIN = turn.GAME, turn.GAME / "OblivionRemastered/Binaries/Win64"
 LOG, PRESETS = WIN / "ue4ss/UE4SS.log", WIN / "ue4ss/Mods/KrinikOblivionCharacterSaver/Presets"

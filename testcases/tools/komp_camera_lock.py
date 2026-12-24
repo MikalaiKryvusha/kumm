@@ -89,7 +89,7 @@ def inside(name):
                 time.sleep(.2)
             return statistics.median(seen), [round(x) for x in seen]
 
-        game.console("player.setav health 5000")
+        game.console("tgm")                               # setav health leaves a hero of this save with 52 points, run r3
         game.console(f"player.placeatme {WOLF} 1 900 0")
         time.sleep(5)
         middle, seen = away()

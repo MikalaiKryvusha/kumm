@@ -53,7 +53,7 @@ def inside(name):
         def count(place):
             return struct.unpack("<I", live.read(base + place, 4))[0]
 
-        for line in ("player.setav health 5000", "player.setav magicka 9000", "player.setav conjuration 100", "player.addspell " + ZOMBIE, "SelectPlayerSpell " + ZOMBIE):
+        for line in ("tgm", "player.setav magicka 9000", "player.setav conjuration 100", "player.addspell " + ZOMBIE, "SelectPlayerSpell " + ZOMBIE):
             game.console(line)
         before = count(ALLIES)
         game.press("Combat/IA_Game_Combat_Cast", 4)
