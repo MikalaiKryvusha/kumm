@@ -39,21 +39,23 @@ KNOWLEDGE of session f12abe6a, `main045i`: the picture of a thing has a man's an
 <!-- /main045j -->
 
 <!-- build046j -->
-## The assembly of 0.4.6, seat build046j, session 7de2bd9d, from 18:13 on 24 December, it took over from build046i
+## The assembly of 0.4.6, seat build046j, session 7de2bd9d, 24 December from 18:13, closed at 80 % of its window, build046k goes on
 
-Order: `.work/team045c/helper_build046j.txt`, confirmed by `main045j` at 18:14 and 18:26. The game belongs to the seats game046, this one does not start it. Every row of 0.4.6 with its report: [plan 181](../OblivionRemastered/plans/181_komp046.md).
+The next seats are open since 19:46, his word of 19:45 «Да, запускай еще помощника себе, даже два»: `build046k` composes the candidate, `game046k` has the game and the points below that need it.
 
-- [x] ⚗️ **One brew and the price of a level are read,** [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), chapter Alchemy, no code written. 🔴 Two things he does not know yet: the tables of brews he chose by at 18:05 and 18:09 were 2.5 times too high, the right ones and half of his numbers stand beside them in [epic 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md) · Alchemy and Armorer stop at 100 in Full. `main045j` shows him the table after the run.
-- [ ] ⚗️ **The run that proves the formula,** [TC_komp_alchemy](testcases/TC_komp_alchemy.md), for `game046j`. A1 needs no key and no brew: `python -B -X utf8 testcases/tools/komp_skill_points.py` beside an open game of Full.
-- [x] ✍️ **The promise «skills above 100»** is mended in the README and the guide of 0.4.6, both languages. It stands as before in the README of every release from 0.4.0 to 0.4.5 and in their printed guides.
-- [x] **Row 85 of the README is true,** a block breaks a blow off in the windup. [Bug 300](bugs/300_DONE_komp_attack_cancelling.md) is closed by `game046i`, 9026926f.
-- [ ] 🎚️ **Four further sliders are ready for the game:** `feature/transparent-settings`, private 31f727a, public 312877e, build 29, `test_build.py` 30 of 30 at 18:43. Pages for `komp_menu166.py in` in `.work/sliders8/pack/ru` and `en`, 15 sliders of ours, read back from the files by `.work/b046j/read_page.py`. NOT to be merged before the page has been in the game. After it: merge into `0.4.6`, `python -B -X utf8 .work/docs046/texts.py seen four_sliders "<report>"`, it writes README, guide and notes from eleven to fifteen, tried on a copy, then `tools/pack050/readme_builds.py write`.
-- [ ] 🖼️ **Asked of `game046j`, it stands in its order:** all icons in the game, T15, then `python -B -X utf8 .work/docs046/texts.py seen icons "<report>"` · the robe of deflection, 005519, 005527, 00552C, before on 0.4.5, after with the two plugins of `.work/b046i/esp` · the English pictures of the clock and of the lesson.
-- [ ] ✍️ **Texts that wait besides:** `language` for Fixed Vanilla, `camera_lock`.
-- [ ] **The candidate waits for the word of the coordinator:** first the table of the sliders and Nikolai's decision about a slider that changes nothing. Then `komp_perffix_latest.py`, `release_numbers.py` in `.work/docs046`, `render.cjs`, `build.py`, `pieces.py stage`, the update from 0.4.5 and from 0.4.4, `komp_never_asked.py`.
-- [ ] ⚖️ **The brief for the independent reader** is written, `.work/review046/brief.md`. To add: the sliders, the folder of the candidate. The coordinator raises him, after a yes of Nikolai alone.
-- [ ] **Disk,** 87 GB free at 18:43: four raw films of `.work/fixed044/runs` and the worktree `ft_magic_altars` are gone. `ft_soul_wear` stays, its `_work` holds probes of an open work. Not touched, their owners are asked: `komp_research` 18 GB (film 3), `voice_lipsync` 16 GB, `komp043` 13 GB (until Nikolai has listened). `.work/own044` is removed by `main045j`. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate. `.work/b046i` and `.work/b046j` go when 0.4.6 is out.
-- KNOWLEDGE: one brew and the experience of every skill, in the game map · EXP-0838.
+🔴 **After a run the freshest build stays in his game.** [OWNER] 24 December 2026 19:41 Minsk, to the coordinator · «Зачем возвращать мою сборку, если мне нужна всегда самая последняя сборка» · «Со всеми наработками». `main045j` composes 0.4.6 with the water by rays for him. At 19:41 his 0.4.4, c698f30c6f5d, was brought back before that word came, PASS, the compass files too.
+
+- [x] 🎚️ **Four further sliders stand in `0.4.6`** since 24 December 2026 19:49, private 950b268, public 4ab8ea5, `test_build.py` 30 of 30. Seen in the game in Russian, N1 to N6 and N11, a restart too, [report](testcases/reports/2026-12-24_komp_further166.md). README, guide and notes say fifteen. The motion blur has a switch of the game's own, ours is the strength alone, right below it.
+- [x] 🖼️ **The icons are seen,** [bug 293](bugs/293_komp_oblivionui_armour_icons.md). Seven of our own are for things no hero can have, the notes no longer promise them.
+- [x] ⚗️ **The price of a level is proven in the game,** 21 of 21, [cases](testcases/TC_komp_alchemy.md). Alchemy and Armorer stop at 100. Nikolai has the right table since the evening, his answer about 10, 20, 40 is open. The reading of a brew: [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md).
+- [ ] 🇬🇧 **English in the game:** the page and the menu, N10, M20, M21, the pictures of the clock and of the lesson.
+- [ ] ⏱️ **M5 and the call of 242 ms:** a copy of the scripts that names its long calls, `.work/b046j/timed.py`, not run. The coordinator decides about a repair.
+- [ ] 👘 **Three robes of `patch_fields`:** each has its own picture now, it looks like a waistcoat. The coordinator decides by `.work/sliders8/runs/j2/sheet_robes.jpg`.
+- [ ] ✍️ **Texts that wait:** `language` for Fixed Vanilla, `camera_lock`. Row 104 of the README, the price of a skill point grows up to 100 only.
+- [ ] **The candidate waits for the word of the coordinator.** `komp_perffix_latest.py`, `release_numbers.py` in `.work/docs046`, `render.cjs`, `build.py`, `pieces.py stage`, the update from 0.4.5 and from 0.4.4, `komp_never_asked.py`, both editions and languages looked at.
+- [ ] ⚖️ **The brief for the independent reader,** `.work/review046/brief.md`, has the sliders. To add: the folder of the candidate and the commits. The coordinator raises him, after a yes of Nikolai alone.
+- [ ] **Disk,** 87 GB free at 18:43. `.work/gold/t3` and `.work/lua281/t2` stay until the candidate. `.work/b046i`, `.work/b046j` and `.work/sliders8` go when 0.4.6 is out. `ft_soul_wear` holds probes of an open work. `komp_research` 18 GB (film 3), `voice_lipsync` 16 GB and `komp043` 13 GB (until Nikolai has listened) are his question.
+- KNOWLEDGE: one brew and the experience of every skill, in the game map · the game's own switch of the motion blur, plan 166 · EXP-0838.
 <!-- /build046j -->
 
 <!-- game046i -->
