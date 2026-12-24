@@ -722,7 +722,7 @@ def title(name, language="ru"):
             raise SystemExit("not on the screen: " + word)
         until("TitleScreen")
         send("titleclick")
-        until({"ru": "Настройки", "en": "Settings"}[language])
+        until({"ru": "Настройки", "en": "Options"}[language])
         time.sleep(3)
         send("mainsettings")
         time.sleep(3)

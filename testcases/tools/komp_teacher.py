@@ -3,7 +3,8 @@
 
   komp_teacher.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
                                       desktop, `before` with the installed Bashed Patch, `after` with the six bytes of tools/pack050/teachers.py, then the
-                                      installed file again, komp_swap.py. A pack that has the repair already gets the start `after` alone. About seven minutes
+                                      installed file again, komp_swap.py. A pack that has the repair already gets the start `after` alone, with the word `pair` behind the lock both, `before` with the six
+                                      bytes of 0.4.5. About seven minutes
   komp_teacher.py open <run folder> <before|after>   the same lessons in a game that stands open already, by komp_hidden.py --join. Half a minute. Afterwards no
                                       menu opens in that game any more, the old core keeps the talk in its stack, 0x3f1, run r10d: the last step before the end. The word says
                                       which Bashed Patch is installed
@@ -70,6 +71,7 @@ SKILL = 'return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:G
 def lessons(run, name):
     """T1 to T3 in a game that stands open, the hero wherever he is."""
     after = name.startswith("after")
+    run.god(True)       # run after_2023: he was killed in the prison before she could speak
 
     def lesson(skill, label):
         """What the window of the lesson says for this skill, and what one lesson gives. The things of the hero may add to the number, 11 in the save of Full RU."""
@@ -137,7 +139,20 @@ def opened(folder, name):
     lessons(run, name)
 
 
-def guest(who):
+def released(data):
+    """The Bashed Patch of a repaired pack with the six masters as 0.4.5 had them, for the start `before`. Repaired once more it has to be the same file."""
+    bodies = {}
+    for record in STEP["FILE"]["walk"](data, STEP["NAME"]):
+        if record.tag == b"NPC_" and record.form[0] == "oblivion.esm" and record.form[1] in STEP["MASTERS"]:
+            at, level = STEP["taught"](record.body)
+            assert level == STEP["OPEN"], (record.form, level)
+            bodies[record.start] = record.body[:at] + bytes([STEP["GAME"]]) + record.body[at + 1:]
+    old = STEP["FILE"]["rewrite"](data, bodies)
+    assert STEP["repaired"](old) == data, "something else than the six bytes has changed"
+    return old
+
+
+def guest(who, pair=""):
     os.environ["KOMP_TEACHER_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
@@ -154,6 +169,9 @@ def guest(who):
         body = STEP["repaired"](PATCH.read_bytes())
     except ValueError as e:
         assert "255" in str(e), e
+        if pair:
+            with swapped({PATCH: released(PATCH.read_bytes())}, WORK / "kept"):
+                one("before")
         one("after")
         return
     one("before")

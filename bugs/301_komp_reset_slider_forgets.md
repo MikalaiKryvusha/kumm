@@ -10,7 +10,7 @@
 
 - **Steps:** shadows on Ultra · «Тени от фонарей», R or 4 by hand · «Применить изменения» · leave the game, start it.
 - **Expected:** 4.
-- **Actual, by the model and the logs:** 8, the number of the Ultra level. Eight sliders are touched, seven of them since 0.4.2. The loss itself has not been watched in the game yet.
+- **Actual, by the model and the logs:** 8, the number of the Ultra level. Eight sliders are touched, seven of them since 0.4.2. The loss was watched in the game at 20:33 that day, case L1.
 
 ## Cause
 
@@ -34,7 +34,7 @@ TWINS: searched `AddOrUpdateSettingsToSave` in all modules — two other names o
 
 ## To be seen in the game
 
-- [ ] L1, the fault on c1: shadows Ultra, lamps by R, apply, restart: 8.
+- [x] L1, the fault on c1: shadows Ultra, lamps by R, apply, restart: 8. Seen on 24 December 2026 20:33, Full EN of c1, runs l1a and l1b, seat game046k: 4 in the row, in the engine and in the file before the exit, 8 in all three before the page is opened after it, «sliders set from the quality levels: 1» in the log.
 - [ ] L2, the same on build 31: 4, after two restarts too, `levels.txt` holds 2.
 - [ ] L3, a new player: no `levels.txt`, own level Low: the numbers of Low, once.
 - [ ] L4, the launcher: update, repair and removal with that file present.
