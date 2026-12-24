@@ -3,8 +3,9 @@ local root=... or "ue4ss/Mods/KrinikOblivionCharacterSaver/Scripts/"
 local function run(values,cancel)
     local queue,reads,saved,failed={},0,0,0
     local env=setmetatable({
-        ExecuteWithDelay=function(ms,fn) assert(ms==65);queue[#queue+1]=fn end,
-        ExecuteInGameThread=function(fn) fn() end,
+        -- Since bug 281 the wait belongs to the timer of the game thread. The old call has to fail here.
+        ExecuteInGameThreadWithDelay=function(ms,fn) assert(ms==65);queue[#queue+1]=fn end,
+        ExecuteWithDelay=function() error("Lua on a second thread") end,
         StaticFindObject=function() return true end,
         FName=function(n) return n end
     },{__index=_G})
