@@ -1,5 +1,7 @@
 # Idea 31 · Check required launcher operations before offering a pack
 
+> ✅ **DONE, public since launcher 0.5.0.** The section at the end says how it was verified, the status lines below are history.
+
 > **Created:** 2026-12-21 · [AI] second launcher review
 > **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
 > **Status:** Implemented and tested on staged complete and cumulative manifests.
@@ -20,3 +22,13 @@ Describe mandatory operations and supported schema in the release metadata. Comp
 [Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/226_DONE_komp_same_version_history.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
 
 [Operational plan and results](../../testcases/reports/2026-12-21_launcher159.md)
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-24 22:12 +03:00)
+
+- What was done: a release names the operations it needs, a launcher that does not know them offers nothing and keeps «Играть».
+- Where: public since launcher 0.5.0.
+- How verified: the published launchers 0.5.0 to 0.5.4 never see a pack of pieces and offer their own update first, cases U9 to U12 of [0.5.5](../../testcases/reports/2026-12-23_launcher055_pieces.md).

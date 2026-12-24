@@ -1,5 +1,7 @@
 # Idea 35 · Explain an unavailable update and offer a visible retry
 
+> ✅ **DONE, public since launcher 0.5.0.** The section at the end says how it was verified, the status lines below are history.
+
 > **Created:** 2026-12-21 · [AI] second launcher review
 > **Parent:** [Launcher compatibility plan](../../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md)
 > **Status:** Visible retry implemented locally. Unsupported operations and unavailable files have distinct messages.
@@ -20,3 +22,13 @@ Distinguish current, offline and incomplete states in the existing update area. 
 [Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/233_DONE_komp_changed_feed.md). Preserve independent pack and launcher versions, the offline game and the publication hold. The owner decides the visible presentation.
 
 [Operational plan and results](../../testcases/reports/2026-12-21_launcher159.md)
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-24 22:12 +03:00)
+
+- What was done: an update that cannot be loaded says why, with «Проверить ещё раз» beside «Играть».
+- Where: public since launcher 0.5.0.
+- How verified: by the buttons in both languages, cases W1 to W3 of [0.5.5](../../testcases/reports/2026-12-23_launcher055_pieces.md).

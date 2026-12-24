@@ -1,5 +1,7 @@
 # Petals in spring and leaves in autumn, in the window of the launcher
 
+> ✅ **DONE, public since launcher 0.5.4.** The section at the end says how it was verified, the status lines below are history.
+
 **Created:** 2026-12-23 17:52 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** public in launcher 0.5.4 since 23 December 2026 18:41, [run](../../testcases/reports/2026-12-23_launcher054_release.md)
 **Outbound:** [snow in the window of the launcher](38_launcher_snow.md), the same layer draws all three · [house rules 41 and 49](../../HOUSE_RULES.md)
 
@@ -23,3 +25,13 @@ Acceptance:
 **How it is built.** `KrinikOblivionSeasons.cs` names the days and draws the shapes once per size, `KrinikOblivionSnow.cs` moves all three kinds. A petal or a leaf rocks while it swings, turns slowly and tips over: every pixel of its oval asks the drawn shape, so the turn has no steps. Its back is darker. Quiet day about 74 petals or 36 leaves, a storm up to 160 and 78.
 
 [AI] The plan before the work: petals and leaves turn while they fall and sway more than a flake, so a sprite needs a few drawn phases of its turn. The layer of the snow takes the kind of the falling thing as data: sprites, count, speed of the fall, sway, turn. Wind and waves of density are shared. Both seasons fit one version of the launcher, the date to be there is 20 March 2027. I had put it off to a later version, he wanted to see it first. [/AI]
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-24 22:12 +03:00)
+
+- What was done: petals fall from 20 March to 20 May and leaves from 20 September to 20 November.
+- Where: public since launcher 0.5.4.
+- How verified: the borders of the dates, the cost and the pictures on the stand, [run](../../testcases/reports/2026-12-23_launcher054_snow.md). He saw a living window of each season on 23 December, 18:38 «да, нравится лаунчер».

@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-[Idea 39](../../ideas/oblivion/39_launcher_seasons.md) beside the snow of [idea 38](../../ideas/oblivion/38_launcher_snow.md), then the release. [OWNER] 23 December 2026 Minsk · 18:19 «ты ж мне не показал ни листья ни лепестки» · 18:38 «да, нравится лаунчер» · 18:39 «можем готовить 0.5.4 к релизу и релизить, много рекламировать нововведение не нужно, пусть будет сюрпризом».
+[Idea 39](../../ideas/oblivion/39_DONE_launcher_seasons.md) beside the snow of [idea 38](../../ideas/oblivion/38_launcher_snow.md), then the release. [OWNER] 23 December 2026 Minsk · 18:19 «ты ж мне не показал ни листья ни лепестки» · 18:38 «да, нравится лаунчер» · 18:39 «можем готовить 0.5.4 к релизу и релизить, много рекламировать нововведение не нужно, пусть будет сюрпризом».
 
 ## 2. Contour
 

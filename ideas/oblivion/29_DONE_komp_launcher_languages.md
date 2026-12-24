@@ -1,5 +1,7 @@
 # Идея 29 — раздельный выбор текста и озвучки в лаунчере KOMP
 
+> ✅ **DONE, public since launcher 0.4.1 and pack 0.4.1.** The section at the end says how it was verified, the status lines below are history.
+
 > **Created:** 2026-12-20 · Николай, 16:38–16:40 Минск
 > **Parent:** [Выпуск 0.4.1](../../../OblivionRemastered/plans/144_EPIC_komp041.md)
 > **Status:** Запрос получен. Проверка технических ограничений.
@@ -20,3 +22,13 @@
 ## Основание и риски
 
 [Исследование 63](../../researches/oblivion/63_oblivion_russian_base.md). В 0.4.0 русская речь меняет три BSA, добавляет OblivionRemastered-Windows_P.pak и AllOriginalVoices.esp. Требуется сверить плагины, входы MagicLoader и язык текста модов. Отдельно доказать совместимость EN с SynthVoiceRu, автор даёт порядок установки с переводом. Механизм лаунчера отвечает цели KUMM по автоматическому обновлению. В KrinikOblivionInstall.cs уникальность профиля проверяется по редакции и языку, KompInstalled не хранит Voice. В KrinikOblivionLauncher.cs обработчик настроек выходит при совпадении редакции и языка. Одних кнопок недостаточно. В ту же проверку включить [миграцию Quickbar](../../bugs/204_DONE_komp_quickbar_weapon_switch.md).
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-24 22:12 +03:00)
+
+- What was done: the player chooses the language of the text and the voices one by one, in both editions, and changes them later in «Настройки сборки».
+- Where: public since launcher 0.4.1 and pack 0.4.1.
+- How verified: language, voice and edition changed by the built launcher with 3, 1, 2 and 0 files fetched, case U8 of [0.5.5](../../testcases/reports/2026-12-23_launcher055_pieces.md).

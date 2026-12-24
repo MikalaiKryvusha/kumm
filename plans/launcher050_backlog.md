@@ -18,7 +18,7 @@
 [OWNER] 21 December 2026 14:02 Minsk · «У нас приоритет такой, чтобы люди могли обновиться со старых лаунчеров на новый, но главное — качество нового лаунчера. Поддержка легаси низким приоритетом, и она не должна код переусложнять и делать его спагетти.»
 
 1. **Current launcher quality.** Prioritize interrupted replacement, stale actions, integrity checks, performance and a single maintainable implementation. See [replacement](../bugs/222_DONE_replace.md), [stale choices](../bugs/221_DONE_stale.md) and [receipt integrity](../bugs/228_komp_prior_inventory.md).
-2. **Required upgrade path.** [Existing launcher to current launcher](../ideas/oblivion/33_komp_launcher_legacy_matrix.md). Preserve Play and settings on failure and verify restart after retry.
+2. **Required upgrade path.** [Existing launcher to current launcher](../ideas/oblivion/33_DONE_komp_launcher_legacy_matrix.md). Preserve Play and settings on failure and verify restart after retry.
 3. **Low priority.** Historical exports, manual old-client combinations and special handling of superseded formats. Keep compatibility decisions outside the main install and recovery flow. See the [scope decision](../../OblivionRemastered/plans/154_EPIC_launcher_compatibility.md#priority-and-compatibility-boundary).
 
 ## Review evidence
@@ -96,14 +96,14 @@ Related prior visual checks: [About dismissal](../bugs/208_DONE_komp_launcher_ab
 
 ## Improvements and test coverage
 
-- [31 · Check required launcher operations before offering a pack](../ideas/oblivion/31_komp_launcher_capabilities.md) Implemented and tested on staged complete and cumulative manifests.
-- [32 · Audit and repair incomplete same-version installations](../ideas/oblivion/32_komp_launcher_history_repair.md) Implemented locally. Confirmed backup and repeat verification passed. Mid-commit process interruption remains open.
-- [33 · Verify the transition from installed launchers to the current version](../ideas/oblivion/33_komp_launcher_legacy_matrix.md) Direct transition remains required. Tagged readers and surrogate activation passed. Historical binary rehearsal pending.
-- [34 · Measure and reduce repeated work when showing an installed game](../ideas/oblivion/34_komp_launcher_startup_cost.md) Initial discovery and changed folder fingerprinting moved to a worker. Physical end-to-end latency remains open.
-- [35 · Explain an unavailable update and offer a visible retry](../ideas/oblivion/35_komp_launcher_retry.md) Visible retry implemented locally. Unsupported operations and unavailable files have distinct messages.
+- [31 · Check required launcher operations before offering a pack](../ideas/oblivion/31_DONE_komp_launcher_capabilities.md) Implemented and tested on staged complete and cumulative manifests.
+- [32 · Audit and repair incomplete same-version installations](../ideas/oblivion/32_DONE_komp_launcher_history_repair.md) Implemented locally. Confirmed backup and repeat verification passed. Mid-commit process interruption remains open.
+- [33 · Verify the transition from installed launchers to the current version](../ideas/oblivion/33_DONE_komp_launcher_legacy_matrix.md) Direct transition remains required. Tagged readers and surrogate activation passed. Historical binary rehearsal pending.
+- [34 · Measure and reduce repeated work when showing an installed game](../ideas/oblivion/34_DONE_komp_launcher_startup_cost.md) Initial discovery and changed folder fingerprinting moved to a worker. Physical end-to-end latency remains open.
+- [35 · Explain an unavailable update and offer a visible retry](../ideas/oblivion/35_DONE_komp_launcher_retry.md) Visible retry implemented locally. Unsupported operations and unavailable files have distinct messages.
 - [36 · Bind every verification run to the executable and test inputs](../ideas/oblivion/36_komp_launcher_evidence.md) Partial evidence in the local report. Automatic per-run capture remains open.
 
-Related requests: [independent language selection](../ideas/oblivion/29_komp_launcher_languages.md) and [editable game folder](../ideas/oblivion/30_komp_edit_game_folder.md). No duplicate requests or external issues were created.
+Related requests: [independent language selection](../ideas/oblivion/29_DONE_komp_launcher_languages.md) and [editable game folder](../ideas/oblivion/30_DONE_komp_edit_game_folder.md). No duplicate requests or external issues were created.
 
 ## 21 December 2026 · Issue 1 and launcher 0.5.0
 
