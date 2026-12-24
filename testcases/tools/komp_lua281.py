@@ -3,7 +3,8 @@
 
   komp_lua281.py turn <pack he plays>     everything: lock, trial pack Full RU with the menu and the editor, Full EN with the menu, his pack back, lock free
   komp_lua281.py guest <lock name>        only the two runs, inside the turn of another seat that holds the lock of that name and has kept his build. The trial
-                                          pack stays installed, the seat brings his build back with its own tool
+                                          pack stays installed, the seat brings his build back with its own tool. The launcher does not put an older pack over a
+                                          newer one: the trial pack to Russian by komp_switch.ps1, then komp_restore.py, 24 December 2026
   komp_lua281.py editor <lock name>       the character editor alone in the Full RU that is installed, the two mods of the branch swapped in and taken out again,
                                           komp_swap.py. One start, about three minutes
   komp_lua281.py take <pack he plays> · install <ru|en> · cases <ru|en> <run name> · back <pack he plays> · give      the same steps one by one

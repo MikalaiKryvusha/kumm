@@ -42,7 +42,8 @@ OFF = "[msprsdk]", "Schema=1", "[values]", "bClock=0", ""       # the form of ms
 def make():
     WORK.mkdir(parents=True, exist_ok=True)
     assert turn.sha(LIBRARY) == RELEASED, "another library than the released one is installed"
-    body, pe = LIBRARY.read_bytes(), pefile.PE(str(LIBRARY), fast_load=True)
+    body = LIBRARY.read_bytes()
+    pe = pefile.PE(data=body, fast_load=True)       # by its path the file stays mapped, and nobody can replace it, WinError 1224
     for name, places in COPIES.items():
         copy = bytearray(body)
         for rva, old, new in places:
