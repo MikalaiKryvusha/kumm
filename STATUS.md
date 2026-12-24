@@ -49,16 +49,17 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 <!-- /main045k -->
 
 <!-- coord047 -->
-## Pack 0.4.7, seat coord047, session f9983ffc, second coordinator since 22:23 on 24 December 2026
+## Pack 0.4.7, seat coord047, session f9983ffc, 24 December 2026, 22:23 to 23:11, closed at his word «закрывай твой чат»
 
-[OWNER] 24 December 2026 Minsk, to this seat · 22:29 «Slow Motion Shortcut Wheel  - можем выкинуть и свой написать?» · 22:30 three mods of experience leave when our curves come · 22:32 «Закрывай старых помощников, у которых уже тяжелые чаты, открывай новых» · 22:33 «подними новых семерых помощников» · 22:35 «гоу, не стоим, программируем». Seven new chats since 22:34, who is who in `.work/team045c/ROSTER.md`, their orders `.work/coord047/seven_<seat>.txt`. game047 and build047 take over when the seats of 0.4.6 have handed over.
+`main047` goes on with 0.4.7, chat «Координатор Krinik Oblivion 0.4.7, место main047», his word of 22:54 «Поднимай нового координатора ещё одного». Handover: `.work/team045c/handover_047.md`.
 
-- [ ] 1. 🗓️ **[Plan 182](../OblivionRemastered/plans/182_komp047.md),** written in feature branches now, merged after «0.4.6 вышла»: sliders graphics047b · pictures icons047b · camera alchemy047b · the slow wheel main045l.
-- [ ] 2. 🎮 **One queue of runs,** `.work/coord047/runs_047.md`, eight rows, the brew first: the numbers before Nikolai stand on it.
-- [ ] 3. ❓ **Alchemy,** [the page with four questions](researches/oblivion/alchemy_questions_ru.md), its numbers recounted by this seat, main045l asks. No code before his answers.
-- [ ] 4. ⚖️ **Where a thing keeps its own data,** [the decision](reports/komp_item_storage_2026_12_24_ru.md), final after three measurements. quality047b reads first whether Unreal writes our record into the save.
-- [ ] 5. 📋 **42 approved mods by version,** draft of care047 in [idea 40](ideas/oblivion/40_approved_mods_by_version.md), the page for Nikolai is written by this seat.
-- [ ] 6. ⚖️ The judge pass over 24 December, care047b, `testcases/reports/2026-12-24_judge_outside_046.md`.
+- [x] 🌱 **0.4.7 is merged in both halves and pushed,** private d71fca6, public 13a6213, folder `.work/build047/try`: the composer, the camera on the wheel, the slow wheel, the four sliders with the repaired menu. No conflict. 🔴 Nobody has seen any of it in the game, nobody has composed it.
+- [ ] 1. 🧹 **The disk D, his order of 22:54, nothing is deleted yet:** «почистите мне диск D» · «разрешаю и обызяваю удалить старые черновики, мусор рабочий» · 23:00 «и может ветки нужно посливать да от них мусор поудалять?» · 23:10, to main047, «и чтобы мне диск D от мусора почистили, посливали и поудаляли старые отработанные ветки, смердили, мусор рабочий поудалиля чтоб». After «0.4.6 вышла», by `main047`: `.work/coord047/clean.md` has the list, about 34 GB, the reasons and what comes first. 🔴 Copies of his saves lie in the folders of the runs, one of each is put aside before anything goes.
+- [ ] 2. ❓ **For Nikolai, by `main045l`:** [Alchemy, four questions](researches/oblivion/alchemy_questions_ru.md) · [42 approved mods by version, two questions](reports/komp_approved_mods_versions_ru.md) · [where a thing keeps its own data, to be told](reports/komp_item_storage_2026_12_24_ru.md) · the materials of film 3 and of the voices, 32 GB, do they go, in `clean.md`.
+- [ ] 3. 🎮 The runs of 0.4.7 in one command, [the page](testcases/tools/komp_queue047.md), the brew first: the page of questions before him stands on its numbers.
+- [x] 4. 🪙 The amulet of 5865 wants no repair on our version of the game, three runs of 24 December, [card](ideas/oblivion/nexus-5865.md). In the page of the 42 mods it stands among the two we propose to drop.
+- ⚠️ Owed: the judge pass over this seat, its merges, its three pages for Nikolai and `tools/close_chat.mjs`, nobody else has read them. The bonsai trim of this file, 332 lines, was not done, the file belongs to `main045l`.
+- KNOWLEDGE: closing a chat without waking it, `tools/close_chat.mjs`, HOUSE_RULES_REFERENCE.md section 6 · the working folders show 883 GB and hold 102, hard links, `clean.md` · EXP-0856, EXP-0857 · a new chat takes the name of the chat its order names first, same row of the reference.
 <!-- /coord047 -->
 
 <!-- icons047b -->
@@ -172,7 +173,7 @@ The chat «Графика 0.4.7 — шкалы и меню», 22:34 to 22:53, cl
 <!-- build046l -->
 ## The assembly of 0.4.6, seat build046l, session f304e1e8, 21:53 to 22:55 on 24 December 2026, closed, `main045l` has it all
 
-[OWNER] 24 December 2026 22:52 Minsk, handed on by `main045l`: all chats close, one coordinator goes on.
+[OWNER] 24 December 2026 22:52 Minsk, to `main045l` · «Ты главный координатор. Сейчас все закрываются, а ты продолжишь работать».
 
 - [x] 📦 **Candidate c3 has passed everything of this seat,** recipe 1f3b4955aff8, private dfee0ff, public 265d3fb, the notes 6cf3f58, [report](testcases/reports/2026-12-24_komp046_c3.md): `test_build.py` 30 of 30, stage, update and repair from 0.4.5, 86 of 86 readings of the list.
 - [ ] 🚀 **The publication,** steps of `main045l`: `bash .work/g46k/k/release.sh c3 merge`, `draft`, `publish`. ⚠️ **The step `merge` has never run.** The automatic check of permissions refused it in this seat, and `.work/build046l/test_release.sh`, its trial on toy repositories, as well. That script is not tested. Read the branch `merge)` by eye first. After `draft` look at every picture and press both language buttons. No commit into `0.4.6` after the stage.
@@ -187,7 +188,7 @@ The chat «Графика 0.4.7 — шкалы и меню», 22:34 to 22:53, cl
 <!-- build047 -->
 ## The assembly of 0.4.7, seat build047, session 6b7f9e32, 22:35 to 22:56 on 24 December 2026, closed, `coord047` and `main045l` have it all
 
-[OWNER] 24 December 2026 22:52 Minsk, handed on by `main045l`: all chats close, one coordinator goes on. The handover of the assembly of 0.4.6 is the block build046l above, it is not repeated here.
+[OWNER] 24 December 2026 22:52 Minsk, to `main045l` · «Ты главный координатор. Сейчас все закрываются, а ты продолжишь работать». The handover of the assembly of 0.4.6 is the block build046l above, it is not repeated here.
 
 - [x] 🧭 **The order of the merges** with every collision, its solution, the stamp and the light checks: `.work/build047/merge_order.md`.
 - [x] 🌱 **The branch 0.4.7 exists,** made by `coord047` at 22:57 out of 0.4.6 in `.work/build047/try`, both halves: compose, camera, wheel, graphics, private 9826279, public 8c2c3b7. The light checks were green on it at 22:58, but for the two that wait for the stamp. Nothing of it stands in 0.4.6 or `main`.

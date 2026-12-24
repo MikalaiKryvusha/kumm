@@ -114,6 +114,24 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0857 · 2026-12-24 · ❌→✅ · #oblivion #release #testing #claims
+class: reran-the-reds-alone
+none-cheap: the whole set is one command of 45 seconds, `light.sh`, the entry names the moment
+**Context:** four branches merged into 0.4.7, the light checks green but for two that waited for the numbers of the builds.
+**Result:** ❌ after the stamp I ran the two red ones and the guard, told both coordinators «all green», and a check that had been green before was red now: the table of builds in the README. ✅ Found at the closing, one command, `readme_builds.py write`.
+**Lesson:** a repair of the reds is a change like any other, it can redden what was green. After it the WHOLE set runs once more, the word «green» waits for that.
+**Repro:** `bash .work/build047/light.sh <private half>` after every stamp.
+**Trigger:** the last red turned green → the whole set, then the report.
+
+### EXP-0856 · 2026-12-24 · ❌→✅ · #team #harness #hooks #order
+class: dependent-steps-in-one-block
+none-cheap: a rule for the one who writes the calls, the calls themselves are independent for the harness
+**Context:** seven helpers were to be opened with an order that had just got a newer word of Nikolai.
+**Result:** ❌ the change of the orders, and the opening behind it, went out in one block of calls. A guard refused the change, the opening ran all the same, and seven chats began with the old text, one of them with a work that somebody else had taken. ✅ The missing part went to each by a letter within a minute.
+**Lesson:** calls in one block do not wait for each other's success. What cannot be taken back, a chat, a push, a letter, goes into a block of its own, after the answer of the step it rests on has been read.
+**Repro:** `node .work/<seat>/open_….mjs --look` first, it prints what would be opened, then the opening alone.
+**Trigger:** the next call uses a file the same block writes → two blocks.
+
 ### EXP-0855 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #team #memory #crash
 **Context:** the last gate of pack 0.4.6, a restart of the installed game on the hidden desktop, sixteen chats open on the machine.
 **Tried / did:** two starts were given up by a limit of 95 s, a third one stood still without a second of the processor and was called hung.
