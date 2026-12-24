@@ -107,6 +107,18 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0830 · 2026-12-24 · ❌→✅ · #oblivion #mods #archive #audit #claims
+**An archive that installs, mounts and wins can still be asked by nobody.** OblivionUI had been in Full since 0.1.0, every check of files was green, and 273 of its 452 pictures lay
+one folder beside the one the game reads. The plan of 11 December had said that nobody had seen them in the inventory, and that line was never closed.
+**Lesson:** compare the numbers of the assets with those of the game, `testcases/tools/komp_never_asked.py`, nine seconds for a whole pack. And a line «nobody has seen it»
+in an old plan is an open case, not a remark.   → link: bugs/293_komp_oblivionui_armour_icons.md
+
+### EXP-0829 · 2026-12-24 · ❌→✅ · #oblivion #performance #lua #instrument
+**A clock that ticks once in a millisecond finds «heavy» calls that are none.** The stopwatch of the scripts counted 185 calls of a millisecond and more for a script of 0.1 ms: each
+call that met the edge of a tick was counted whole. The expected number of such edges, calls × length ÷ tick, was 245.
+**Lesson:** before a count of slow calls is believed, work out how many the step of the clock makes by itself. Averages over thousands of calls stay right, and two ticks
+are the first proof of one.   → link: testcases/reports/2026-12-24_komp180_cost.md
+
 ### EXP-0828 · 2026-12-24 · ✅ · #oblivion #ui #model #timing #testing
 **Context:** the separate menu «Графика», its way in and out takes 1.2 s of fades, delayed calls and three frames for a lock. The stand of the game had passed M7 and M8 twice.
 **Tried / did:** a model of the page in Lua, 240 lines, `komp_menu166.lua`: Escape, the button, another page and the end of the window at each of 91 frames, afterwards the page is compared as one text.

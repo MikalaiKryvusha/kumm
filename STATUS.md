@@ -38,13 +38,19 @@ KNOWLEDGE of session 801130c4: the parts of the page of settings and how they ar
 <!-- /main045f -->
 
 <!-- lua046c -->
-## Epic 180 and the runs, seat lua046c, session 33136988, at work since 12:05
+## Epic 180 and the runs, seat lua046c, session 33136988, 12:05 to 12:48 on 24 December, its window is full, `lua046h` goes on
 
-- [ ] ⚖️ **[The table of verdicts](ideas/oblivion/VERDICTS.md):** 84 open rows at noon, 67 at 12:31. Every number, flag, list and script of the plugins stands in the running game, 4510 of 4510, [report](testcases/reports/2026-12-24_komp180_records.md). The scripts and the loader are measured, [report](testcases/reports/2026-12-24_komp180_cost.md).
+Order of the next one: `.work/team045c/lua046h.txt`. The game is with `main045g` until about 13:30, the lock kumm-mods045 is shared, his own 0.4.4 is brought back by the last of the two.
+
+- [ ] ⚖️ **[The table of verdicts](ideas/oblivion/VERDICTS.md):** 84 open rows at noon, 60 now. Every number, flag, list, effect and script of the plugins stands in the running game, 4510 of 4510, [report](testcases/reports/2026-12-24_komp180_records.md). Scripts and loader are measured, [report](testcases/reports/2026-12-24_komp180_cost.md). Armour and profiles of faces pass, [report](testcases/reports/2026-12-24_komp180_tour.md).
+- [ ] 🖼️ **[Bug 293](bugs/293_komp_oblivionui_armour_icons.md), new:** 273 armour pictures of Nikolai in OblivionUI were never shown, wrong folder, since 0.1.0. The step `oblivion_ui.py` is written and connected in `feature/lua-one-thread`, the new archive holds 448 pictures at paths of the game, `.work/verdicts/oui_new`. Left: the look in the game, one picture before and after for him, `main045g` tells him.
+- [ ] 👘 **[Bug 292](bugs/292_komp_robe_shows_trousers.md), new:** trousers show through a robe since Robe Unlocker, 25 named people own both. First a still of four of them, then `main045g` decides whether it goes into 0.4.6.
+- [ ] 🌫️ **Dynamic Fog Control,** 0.1 ms in every frame outdoors in vain. `fog_pace.py` is written, not connected, [cases](testcases/TC_komp_fog_pace.md), `komp_fog_pace.py`.
+- [ ] 🎮 **What waits for the game:** the fog · the icons · thirteen trials, [cases](testcases/TC_komp_trials180.md), `komp_trials.py`, never run · towns by night, taverns and the first stage of ten quests, `komp_tour.py`, `.work/verdicts/queue_rest.txt`.
 - [x] 📣 **A number for the notes of 0.4.6, bug 287:** the hero stands for 40 s, 150 frames in which the loader took more than a millisecond, up to 6.7 ms. With the repair one frame, 1.08 ms. In a town 63 in 20 s, now none.
 - [x] 🏹 Bow Undraw passes whole, the last arrow and the number on the screen too, [report](testcases/reports/2026-12-24_komp046_bow.md).
-- [ ] 🌫️ **One repair more for 0.4.6:** Dynamic Fog Control asked for the weather in every frame outdoors, 0.1 ms each. `tools/pack050/fog_pace.py` in `feature/lua-one-thread`, not committed, not connected to the composer and not seen in the game, [cases](testcases/TC_komp_fog_pace.md).
-- [ ] 🎮 **The game has gone to main045g after the run tour_1227,** by his decision of 12:19 the menu goes first. What waits after it: `.work/verdicts/queue_rest.txt`, the fog, the towns at night, the taverns, the first stage of ten quests, then half an hour for the rows that want a trial.
+- KNOWLEDGE: where a record keeps its fields, game map · `komp_records_live.py`, `komp_never_asked.py`, `komp_trials.py`, `komp_fog_pace.py`, house rules reference · a placed person is whole ten seconds after his coming · two lessons on top of EXPERIENCE.md.
+- **Cleaning when the runs are accepted:** `.work/verdicts`, `luacost`, `frames`, `fog`, `trials`, beside those named below.
 <!-- /lua046c -->
 
 <!-- game045d -->
