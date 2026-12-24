@@ -57,7 +57,7 @@ The next one takes over with `.work/team045c/lua046b.txt`.
 <!-- /lua046 -->
 
 <!-- docs056 -->
-## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b after docs056, session a31f0619, state of 24 December 2026 04:21 Minsk
+## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b after docs056, session a31f0619, state of 24 December 2026 04:35 Minsk
 
 - [x] **Launcher 0.5.6 and pack 0.4.5 are public** with notes, README and guide, 03:27 and 03:50.
 - [x] **The Russian compass moves, the staff on the altar is in 4K:** on the page of the release since 04:05. **The staff in a fight,** one film for both halves, 6a890a6 and 25bc711 on `main`, the coordinator puts it on the page together with the map.
