@@ -1,5 +1,7 @@
 # Bug 206 · A quick key makes the equipped weapon disappear instead of sheathing it
 
+> 🔴 **Open, state of 24 December 2026, 22:20.** Nobody has begun. His word of 20 December stands.
+
 **Status:** OPEN · Severity: S2 · KOMP development Full RU · 2026-12-20 15:13 +03:00
 **Source:** [OWNER] «есть баг в уборе оружия через ккив кнопки 1.2.3 - оно просто исчезает из рук. Это плохо! Я ожидаю действие, аналогичное F - зачехлению оржия».
 **Fixing:** Reproduce alongside [Quickbar visibility](204_DONE_komp_quickbar_weapon_switch.md). Inclusion of an input change in the release is undecided.

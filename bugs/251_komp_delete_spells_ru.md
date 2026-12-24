@@ -1,0 +1,31 @@
+# Bug 251 · English Delete Spells confirmation in Full RU
+
+> 🔴 **Open, state of 24 December 2026, 22:20.** The question is in Russian since pack 0.4.3. Left is his wish of 21 December: a button of its own in the menu of magic, see the follow-up below.
+
+✅ Public since pack 0.4.3 of 23 December 2026, «Удалить это заклинание?», case T5, [report](../testcases/reports/2026-12-23_komp043_game.md) · found on 21 December 2026 · Full RU 0.4.1 · 1.512.105.0 · Windows
+
+## Reproduction and evidence
+
+Open Magic, hold left Shift and left-click an unprotected spell such as Water Breathing. The installed Delete Spells plugin opens “Are you sure you want to delete this spell?” with «Да» and «Нет». Reproduced in the running game and independently captured by the owner at 17:51 Minsk. [OWNER] «ОПА! непереведенный мод!» At 17:52 the owner asked «а как ты вызвал удаления заклинания? я не вижу кнопки». The footer did not show the shortcut.
+
+## Investigation and acceptance
+
+The installed OBSE/Plugins/DeleteSpells.conf has bUseTranslationFile and bProtectSpells enabled, left Shift (0xA0) and DefaultPlayerSpell (0x136) protected. The config describes a Magic Loader 2 translation and an English fallback. Check the actual string lookup and packaged translation. The [intake note](../ideas/oblivion/nexus-2440.md) describes an older withdrawal. The plugin is present in this installation.
+
+Expect «Удалить это заклинание?» in Full RU and English in Full EN. Verify cancel preserves the spell, confirm removes only the chosen test spell and the starting heal remains protected. Use a disposable character. Check keyboard shortcut documentation separately.
+
+## Follow-up for Full · visible action in Magic
+
+[OWNER] 21 December 2026 17:53 Minsk · «сможем потом свой вод на удаление заклинаний сдлеать? или найти номальный? у которого кнопка тут есть?» The screenshot places the action in the native bottom row next to R, G and Escape.
+
+- [ ] Compare existing options with a small native integration. Check actual support for this build, both languages, protected entries, gamepad and menu cost. No new dependency selected.
+- [ ] Show a clickable delete action for the selected spell and a matching shortcut. Confirm by localized spell name. Keep the existing footer actions. Handle selection changes after sorting and deletion. Check narrow screens and long Russian names.
+- [ ] Exercise two ordinary spells, a protected ability, a scroll, the last entry, cancellation, a changed selection and reopening after save/load. Confirm a single removal and unchanged neighbors. Check frame cost under rule 7.
+
+## Live cleanup evidence · 21 December 2026
+
+The 19 December pre-test quicksave in .work/komp-editor/backup58 and the 20 December quicksave in .work/old_save_20261221/before_20261221_173818 have five common player spell records. Resolve the 16-bit list count and 32-bit indices through each save's FormID array. A byte match anywhere in the file gives false positives. The pre-test list has 00047AE9 Beast Tongue, 0B010705 Clairvoyance, 00000136 DefaultPlayerSpell, 000A97DF Flare and 00047AE8 passive disease resistance. The later list and the 17:49 autosave have 42 records including 00098415 swamp fever. The difference contains 36 test spells from [the sampler](../testcases/tools/komp-editor/spell_sampler.py) excluding Flare plus four touch spells (000A97D3, 0004C91E, 000A97EF, 000A97FA). Neither passive effects nor scrolls are removal targets.
+
+The 17:55 All tab showed only the starting heal, a fire arrow scroll and Clairvoyance after manual deletions. The plugin did not protect Beast Tongue or Flare. [OWNER] 17:55 «верни, чего лишего удалил». Check the selected spell and protect innate abilities before any repeat. The two test mudcrabs FF000865/FF00086C and sheep FF000861/FF000862 were disabled earlier by instance ID after checking class, base and proximity. Four visible before, zero after. The installed actions.lua was restored byte-for-byte.
+
+At 17:56 the owner approved the two restoration commands. The game acknowledged adding 000A97DF and 00047AE9. After reopening Magic, All showed Flare, Beast Tongue, Heal Minor Wounds, the Fire Arrow scroll and Clairvoyance. No test spells remained visible. Live check only, no save written by the agent. The Russian keyboard layout was restored.

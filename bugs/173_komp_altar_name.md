@@ -1,5 +1,7 @@
 # Game exited during Continue with a malformed test enchantment name
 
+> 🔴 **Open, state of 24 December 2026, 22:20.** Left: save, restart and look again at a spell and a staff with a Russian name, then a potion. On the list of runs for the game.
+
 14 December 2026 23:56:11 Minsk, test main fc9e549f6e1b. The fresh KOMP Test hero reached the shore, saved and loaded on builds 10e9198a and 9f9ab17d. At the altar a test helper passed Cyrillic text directly into the creation handler's string parameter. The resulting inventory name was already visibly corrupted. A second item named through the editable field and the Create action read back correctly as «Кольцо света». Both items were in the later test save.
 
 The next desktop Play and Continue exited during loading. The crash report contains the malformed first name in the immediate context of the failing game thread. The ring reader changed between sessions. No attribution to a specific mod from timing alone. Do not retry the malformed save. It was quarantined outside the game, and the original data was restored. Evidence in .work/komp112/ring128crash and shield127. No player save was loaded.

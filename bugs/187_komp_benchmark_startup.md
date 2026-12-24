@@ -1,5 +1,7 @@
 # Launch blocked during the camera comparison
 
+> 🔴 **Kept as a bug of the pack.** 24 December 2026, 22:20: starts of the installed pack ended before the menu, one of them with an error of video memory. That is the window of [bug 202](202_komp_load_hang.md), the two are one work.
+
 15 December 18:36–18:38 Minsk. Separate pre-menu failure in actor221, PID 16452. The game displayed [an explicit rendering allocation error](../.work/komp112/actor221/error.txt) before remote readiness. No command was sent. Confirmed ownership of the dialog, read its text and dismissed that exact OK button. The process exited with code 0 despite startup failure. At observation time the GPU reported 12092 MiB free, which does not establish available memory at the moment of failure. Only temporary WindowsApplication.Accessibility lines differed in Engine.ini. Archived the difference, verified both hashes and restored all 58 protected and 772 installation paths. This message does not establish the cause of the earlier hangs.
 
 High test priority · 15 December, 03:43 and 03:49 Minsk. The initial PowerShell fixture lacked Get-FileHash, before any game changes. The next run looked up the process ID using an unset variable. Cleanup sent quit before the menu was ready. The window stayed black. The manual stop after inspection left a temporary WindowsApplication.Accessibility section. Recovered from the verified fresh start snapshot.

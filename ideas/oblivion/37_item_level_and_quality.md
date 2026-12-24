@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-23 03:07 +03:00 Minsk · the owner's words in the chat with the seat `creatures`
 > **Parent:** [GOAL.md, generation and inheritance](../../GOAL.md#generation-and-inheritance-in-krinik-oblivion)
-> **Status:** The owner's direction for the future. Not planned, not started. The scale is decided, interview 061.
+> **Status:** 🔧 planned on 24 December 2026, [epic 183](../../../OblivionRemastered/plans/183_EPIC_item_quality.md), read in the game file by [research 203](../../../OblivionRemastered/researches/203_item_instances.md). The scale is decided, interview 061.
 > **Outbound:** `plans/NEW_native_birth.md` of `feature/creature-generator`, the first stage · rules of Unliminium 3.6 and 6.1 to 6.4
 
 [OWNER] 23 December 2026 03:06 Minsk · «И хочется в будущем ввести уровень предметам в игре, и уровень их качества, например, как в Сварог Дрим это сделано.» · «Будут уровни кчества вверх и вниз от нормального. Нормальное дает 0% бонуса всем характеристикам. Более высокие качества: +10%, +20%, +40%, +80%, +160%. Низкие качества - те же проценты но снижение характеристик»
@@ -79,6 +79,8 @@ The row of the seat run045, he has accepted it:
 - **Rounding and the skill,** asked by him on 24 December 2026 00:43 Minsk · «а как округлять предлагаешь дробные?» · «Как будут две механики взаимодейтсовать?». [AI] Answered: quality changes the damage of the weapon itself, a whole number of two bytes in its record, the skill and the Strength multiply after it, so a mythic sword is 2.6 times as strong for everybody. Damage and price to the nearest whole number, at least 1, weight to a tenth. An iron dagger of 5 has 6 at I and at II, from 14 on all steps differ. The formula told to him is the one of 2006, × 0.5 × (0.75 + Strength × 0.005) × (0.2 + skill × 0.015): it gives the 4 the inventory shows for a claymore of 26, a measurement in the game comes before any code. Numbers of the game: `testcases/tools/komp_weapon_numbers.py`. [/AI]
 - ✅ **Both agreed.** [OWNER] 24 December 2026 00:46 Minsk · «"Округление предлагаю простое" нравится, согласовали.» · «и формуля нравится, согласовали. Опишем её в мануале и в релиз ноутсах, и графие построим».
 - [ ] With the version that brings the quality: the formula in the guide and in the notes, one sheet of charts for the whole mechanic (how often each step falls, damage by the skill for several qualities, weight and price), for the guide, the README and the notes, [OWNER] 24 December 2026 00:35 Minsk · «ну и график шикардый для маруала пользователя, ридми и релизноутсвов».
+
+- ✅ **Quality and enchantment on one thing.** [OWNER] 24 December 2026 22:08 Minsk, to the coordinator · «качество не должно конфликтовать с зачарованием. Тот же мечь можно зачаровать, и он будет нести и эффекты зачарования и качество». How: research 203, section 4a, the cases Q of [TC_komp_items](../../testcases/TC_komp_items.md).
 
 ## Where the player reads it
 

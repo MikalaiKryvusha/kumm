@@ -1,5 +1,7 @@
 # Game exited after activating the post-victory gate in a development scene
 
+> 🔴 **Kept as a bug of the pack.** 24 December 2026, 22:20: the remote no longer closes gates by force, but the game does it itself for older gates after a victory, and a player can walk into one. To be tried once on that way.
+
 ## 14 December, 22:24 Minsk. Safety of the developer remote
 
 [OWNER] «давай закрывать эти дыры по вылетам, если это мы - чинить наш пульт, чтобы не вылетала игра, когда ты им пользуешься».

@@ -1,5 +1,7 @@
 # KOMP · Импорт героя на вкладке «Облики» не загружает героя, одна попытка зависла
 
+> 🔴 **Open, state of 24 December 2026, 22:20.** Import, export and the native tab are public since pack 0.4.1. Left is one thing Nikolai saw on 20 December: the hint of the key F comes 1.9 s after the footer. The cause is read, [research 199](../../OblivionRemastered/researches/199_native_presets_tab.md), the first repair did not help.
+
 19 декабря 2026, 19:38 Минск · [OWNER] «и игра сегодня не загружала сохраненного героя, и напрочь зависла на одной из попыток» · «наш мод по импорту экспорту внешности. могло быть из-за того, что име не задал?» · «и кнопка E навигации не показана слева от вкладки образы». Мод [KrinikOblivionCharacterSaver](../../OblivionRemastered/github/mods/KrinikOblivionCharacterSaver/README.md), установка Николая Full RU 0.4.0-rc1. Изменение войдёт в 0.5.0 (план 139).
 
 ## Что известно

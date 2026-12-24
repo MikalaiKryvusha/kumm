@@ -1,5 +1,7 @@
 # Bug 215 · Repeated hashing scales with total installation size
 
+> 🔴 **Open, state of 24 December 2026, 22:20.** Repaired in the branch of the next launcher, finding 11 of [its backlog](../plans/launcher057_backlog.md). Closed when that launcher is public.
+
 **Status:** PARTIAL · follow-up required
 **Build:** Krinik Oblivion Launcher 0.4.2 → 0.5.0 (e14bdcc)
 **Environment:** Windows, isolated KUMM review, 21 December 2026

@@ -1,5 +1,7 @@
 # Full 0.5.0 · poison and stealth mechanics
 
+> 🔴 **Open, state of 24 December 2026, 22:20.** Public: poison without a question, 0.4.2, head shots and the new sneaking, 0.4.3. Left: the quest «Засада», a reflected spell, one module without the other, cases C8, C16 and C22 of [the list](../testcases/TC_komp_combat.md).
+
 21 December 2026 · Full RU 0.4.1 · open. [HUD time](181_komp_clock_widget.md) is tracked separately.
 
 ## Poison

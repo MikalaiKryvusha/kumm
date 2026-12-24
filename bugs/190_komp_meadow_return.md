@@ -1,5 +1,7 @@
 # При возвращении через пульт овцы оказываются ниже поверхности луга
 
+> 🔴 **Kept as a bug of the pack.** 24 December 2026, 22:20: the flock is in no public pack, but a fast travel is an ordinary way back to it. To be tried before the towns and meadows of 0.5.0 go out.
+
 **Status:** 🔴 OPEN · короткий подход пешком прошёл, причина после дальнего переноса открыта
 **Severity:** S2 · нельзя принять возвращение стада только по числу загруженных объектов
 **Сборка:** KOMP Full RU 0.4.0 a14692e4617e
