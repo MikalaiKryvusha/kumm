@@ -245,29 +245,31 @@ def contact(folder, label):
     print("SEE", name)
 
 
-def cut(folder, label, yaw, exposure, turn="0", lower="1"):
-    """The thing alone. The mask is hard at 2048 and becomes soft on the way down, the colour is weighted by it, so no black edge comes in.
-    turn: degrees against the clock, a weapon lies aslant in the inventory. lower: the part of its height that is shown, from the top."""
+def alone(folder, label, yaw, exposure, turn=0.0, lower=1.0, hang=False):
+    """The thing alone: (picture(size), what is wrong with it). The mask is hard at 2048 and becomes soft on the way down, the colour is weighted by it, so no black edge comes in.
+    turn: degrees against the clock, a weapon lies aslant in the inventory. lower: the part of its height that is shown, from the top. hang: it hangs from the upper edge, a chain."""
     import numpy as np
     from PIL import Image
     base = Path(folder) / "icons"
-    colour = np.asarray(Image.open(base / f"{label}_{yaw}_e{exposure}.png").convert("RGB"), dtype=np.float32) / 255
+    lit = Image.open(base / f"{label}_{yaw}_e{exposure}.png").convert("RGB")
     alpha = Image.open(base / f"{label}_{yaw}_mask.png").convert("RGBA").getchannel("A")
-    if float(turn):
-        aslant = lambda image, fill: image.rotate(float(turn), Image.Resampling.BICUBIC, expand=True, fillcolor=fill)
-        colour = np.asarray(aslant(Image.open(base / f"{label}_{yaw}_e{exposure}.png").convert("RGB"), (0, 0, 0)), dtype=np.float32) / 255
-        alpha = aslant(alpha, 255)
-    seen = 1 - np.asarray(alpha, dtype=np.float32) / 255
-    assert 0.002 < float((seen > .5).mean()) < 0.98, "the mask shows nothing, or everything"
-    rows, cols = np.where((seen > .5).any(1))[0], np.where((seen > .5).any(0))[0]
+    if turn:
+        aslant = lambda image, fill: image.rotate(turn, Image.Resampling.BICUBIC, expand=True, fillcolor=fill)
+        lit, alpha = aslant(lit, (0, 0, 0)), aslant(alpha, 255)
+    colour, seen = np.asarray(lit, dtype=np.float32) / 255, 1 - np.asarray(alpha, dtype=np.float32) / 255
+    solid = seen > .5
+    assert 0.002 < float(solid.mean()) < 0.98, f"{label}: the mask shows nothing, or everything"
+    wrong = [side for side, line in (("left", solid[:, 0]), ("right", solid[:, -1]), ("below", solid[-1]), ("above", solid[0])) if line.any() and not (hang and side == "above")]
+    wrong = ["cut off " + " ".join(wrong)] if wrong else []
+    rows, cols = np.where(solid.any(1))[0], np.where(solid.any(0))[0]
     top, bottom, left, right = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
-    if float(lower) < 1:
-        bottom = top + int((bottom - top) * float(lower))
+    if lower < 1:
+        bottom = top + int((bottom - top) * lower)
         seen[bottom:] = 0
         cols = np.where((seen > .5).any(0))[0]
         left, right = cols[0], cols[-1] + 1
-    side = int(max(bottom - top, right - left) * 1.08)
-    y, x = (top + bottom - side) // 2, (left + right - side) // 2
+    side = int(max(bottom - top, right - left) * (1.04 if hang else 1.08))
+    y, x = top if hang else (top + bottom - side) // 2, (left + right - side) // 2
 
     def window(plane):
         out = np.zeros((side, side), np.float32)
@@ -275,13 +277,22 @@ def cut(folder, label, yaw, exposure, turn="0", lower="1"):
         out[a - y:b - y, c - x:d - x] = plane[a:b, c:d]
         return out
     alpha = window(seen)
-    for size, name in ((1024, label + ".png"), (256, label + "_256.png")):
+    light = float((window(colour.mean(2)) * alpha).sum() / alpha.sum())
+
+    def picture(size):
         def small(plane):
             return np.asarray(Image.fromarray(plane).resize((size, size), Image.Resampling.BOX if side > size else Image.Resampling.BICUBIC), dtype=np.float32)
         a = small(alpha).clip(0, 1)
         planes = [(small(window(colour[..., n]) * alpha) / np.maximum(a, 1e-3)).clip(0, 1) for n in range(3)]
-        Image.fromarray((np.dstack([*planes, a]) * 255 + .5).astype(np.uint8), "RGBA").save(base / name)
-        print("SEE", base / name)
+        return Image.fromarray((np.dstack([*planes, a]) * 255 + .5).astype(np.uint8), "RGBA")
+    return picture, wrong, light
+
+
+def cut(folder, label, yaw, exposure, turn="0", lower="1"):
+    picture = alone(folder, label, yaw, exposure, float(turn), float(lower))[0]
+    for size, name in ((1024, label + ".png"), (256, label + "_256.png")):
+        picture(size).save(Path(folder) / "icons" / name)
+        print("SEE", Path(folder) / "icons" / name)
 
 
 def beside(folder, labels, out):
