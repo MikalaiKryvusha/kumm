@@ -186,6 +186,7 @@ end
 View.step(rows[2]) pass(0.1)
 for _, w in ipairs(rows) do w.alive = false end menu.alive = false
 pass(1.3) check("V12 the window is gone in the middle of a fade", idle() and not View.active())
+world.stack, world.box, world.blur = {LAYER, LAYER}, true, 0 -- the game opens the window anew
 
 page() View.page(menu, 3) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("the shade is gone with the view", dark == 0 and layout.Blur.opacity == 1 and layout.WBP_BackgroundWidget.opacity == 1)
 check("the plates are the ones of the game again", rows[1].plate.opacity == 1 and rows[4].plate.opacity == 1)
