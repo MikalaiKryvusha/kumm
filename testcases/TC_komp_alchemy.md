@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 18:30 +03:00 Minsk · seat build046j
 > **Parent:** [epic 176](../../OblivionRemastered/plans/176_EPIC_skills_without_end.md), chapter Alchemy · [research 201](../../OblivionRemastered/researches/201_skills_beyond_100.md)
-> **Status:** A1 and A5 pass, A4 and A6 in part, 24 December 2026 18:59 and 19:26, [report](reports/2026-12-24_komp_further166.md). Open: A2, the brew A3, no point at 100 in A4, brew and save of A6
+> **Status:** A1 and A5 pass, A4 and A6 in part, 24 December 2026 18:59 and 19:26, [report](reports/2026-12-24_komp_further166.md) · B1, B2 and B4 pass, 22:14, [report](reports/2026-12-24_komp_alchemy_reading.md). Open: A2, the brew A3, no point at 100 in A4, the load of A6, B3, B5. The cases C wait for the module
 > **Outbound:** reader `testcases/tools/komp_skill_points.py`, it reads from outside and writes nothing. The report goes to `testcases/reports/`
 
 **Goal:** Achieve. Nikolai decides about the experience of brewing with numbers the running game has confirmed.
@@ -46,6 +46,34 @@ python -B -X utf8 testcases/tools/komp_skill_points.py <pid> Alchemy      # one
 | A4 | `player.setav alchemy 100`, wait a second, one brew | the own skill stays 100, +594 stays 0, the points do NOT grow | |
 | A5 control | `player.setav blade 100`, wait a second out of a menu | the own skill 99, +594 is 1, the page of the hero says 100 | |
 | A6 | `set SkillMaxAlchemy to 32767` in the console, a second, one brew, then save, load, `show SkillMaxAlchemy` | the own skill 99, +594 is 1, the points grow by 5.00. If the number is still 32767 after the load, a save KEEPS the global, and a new value in the plugin does not reach a hero who is on his way | |
+
+**A6, what is known without the game:** a save keeps the number, `komp_save_globals.py <save> SkillMax`. Open is only that the load puts it back, the hour of the game stands in the same list and does come back.
+
+## Before the module: what a potion is today
+
+| Case | Steps | Expected | Status |
+|---|---|---|---|
+| B1 smoke | a hero loaded, `komp_alchemy_numbers.py` | 22 numbers are those of the files, exit 0 | pass, 24 December 2026 22:14 |
+| B2 | the same, the four chances | 0.25, 0.25, 1, 1 | pass |
+| B3 | own Alchemy 35, a ring «Fortify Alchemy» of the game and one of the altar, the reader with each on the hand | the ring of the altar moves +474 alone and the potion in the menu stays as it is. For the ring of the game open: the unofficial patch gives it by an ability | |
+| B4 | `komp_alchemy_model.py check`, then `check broken` | exit 0, then exit 1 | pass, no game needed |
+| B5 | Alchemy 50, Luck 50, a journeyman's mortar alone, one brew each of Restore Health and of Invisibility, the still of the bottle | 12 points for 26 s · 164 s | |
+| B6 | Alchemy 100 without the limit lifted, ten brews of two herbs | twenty bottles | |
+
+## The module, plan 185, when his answers are here
+
+| Case | Steps | Expected | Status |
+|---|---|---|---|
+| C1 smoke | Alchemy 100, one brew of B5 | the bottle of today, 16 for 34 s: the law is 1 at 100 | |
+| C2 | the same at 5, 25, 50, 200, 400 | the column of plan 185 for his answer, to the whole number | |
+| C3 the way over 100 | a hero with own 99 and the points one brew short, two brews | +594 is 1, then grows, the page of the hero says 100 and more, the price is that of 100 and no more that of 99 | |
+| C4 an old save | a save made before the module, own Alchemy 100 | after the load 99 + 1, the next brew brings points | |
+| C5 the chain | the dice of the game set, 200 brews at 24, 25, 100 and 200 | 200 bottles at 24, and the means of plan 185 within three deviations | |
+| C6 experience | brews of one, two, three and four herbs, the bottles counted | 5, and his numbers × bottles, once for a brew | |
+| C7 a raised skill | B3 again | as he answered | |
+| C8 control | the module taken out | B5 again to the whole number | |
+| C9 neighbours | an eaten herb, a spell, a repair by the hammer, a blow, the blades above 100, the price of the 20 other skills | as before the module | |
+| C10 back to 0.4.6 | the save of C3 in the pack before | the hero loads, 99 and +594 stand, the bottles of C2 keep their numbers | |
 
 A1 alone settles the formula, it needs no brew and no press of a key. A6 changes the save it is made in, a named test save is wanted.
 
