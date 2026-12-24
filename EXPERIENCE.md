@@ -127,6 +127,15 @@ call that met the edge of a tick was counted whole. The expected number of such 
 **Lesson:** before a count of slow calls is believed, work out how many the step of the clock makes by itself. Averages over thousands of calls stay right, and two ticks
 are the first proof of one.   → link: testcases/reports/2026-12-24_komp180_cost.md
 
+### EXP-0829 · 2026-12-24 · ❌→✅ · #oblivion #ue4ss #crash #stand #attribution
+class: red-attributed-to-the-subject
+**Context:** the game fell inside UE4SS at the first typed number, 12:51:10, ten seconds after a new hook had read the text of an event.
+**Tried / did:** the hook was blamed at once, «never read the text of an event» went into the code, the game map and the bug. The second crash at 13:07:57 came with that hook gone, two seconds after a restart of the module.
+**Result:** ✅ the two stacks of calls differ by 23 bytes in the same function of UE4SS, and the log of every restart names nine hooks on native functions and none of the fourteen on blueprints. The restart leaves them behind, they call into a closed script. The claim was withdrawn in three files.
+**Lesson:** the last change is the first suspect and no more than that. Before a crash is written down as a law, the stack is compared with the next one and the stand is asked what it had done in the minute before. And `RestartMod` is for modules without hooks on blueprints.
+**Trigger:** «X must never be read or called» after one crash.
+**Repro:** `UE4SS.log`, lines `Unregistering hook by id` after `Reinstalling mod`.
+
 ### EXP-0828 · 2026-12-24 · ✅ · #oblivion #ui #model #timing #testing
 **Context:** the separate menu «Графика», its way in and out takes 1.2 s of fades, delayed calls and three frames for a lock. The stand of the game had passed M7 and M8 twice.
 **Tried / did:** a model of the page in Lua, 240 lines, `komp_menu166.lua`: Escape, the button, another page and the end of the window at each of 91 frames, afterwards the page is compared as one text.
