@@ -25,6 +25,7 @@ local function run(code)
     local function named(name) return function() return {GetFName=function() return {ToString=function() return name end} end} end end
     local function yes() return true end
     local env=setmetatable({
+        require=function() return setmetatable({},{__index=function() return function() end end}) end, -- view.lua has its own model, komp_view166.lua
         RegisterHook=function(p,pre) if p:find(":ApplyNewValue",1,true) then hook=pre end end,
         NotifyOnNewObject=function() end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
         ExecuteInGameThreadAfterFrames=function(_,f) later[#later+1]=f end,
@@ -48,7 +49,10 @@ local function run(code)
         s.EditableText={IsValid=yes,UpdateTextNumber=function(_,n) s.text=math.floor(n*100)/100 end,
             GetEditableText=function() return {IsValid=function() return false end,SetText=function() end} end}
         function s:SetValue(x) self.SettingData.Value=float(x) end
+        function s:GetAddress() return self end
         local w={IsValid=yes,Slider=s,GetClass=named("WBP_Modern_Settings_SliderWidget_C"),GetParent=function() return {IsValid=yes} end}
+        function w:GetAddress() return self end
+        function w:GetCurrentWidgetValue() return saved[name] end
         function w:ApplyNewValue(x,popup,other)
             assert(popup==false and other==false)
             applied=applied+1
@@ -166,19 +170,20 @@ local function without(a,b)
     return source:sub(1,i-1)..b..source:sub(j+1)
 end
 local MUTANTS={
-    {"no follow at all"," levelChanged(w,v) end"," end"},
+    {"no follow at all","    levelChanged(w,v)\n",""},
     {"the same level counts as a choice","math.abs(w:GetCurrentWidgetValue()-v:get())>=0.5","true"},
     {"a choice during a waiting pass is lost","pending=pending or other return end","return end"},
     {"the engine is not forced","                force(k,s,name,x)\n",""},
     {"no clamp","math.max(bounds.MinValue,math.min(n,bounds.MaxValue))","n"},
     {"lights follow the level","name~=lights and ",""},
-    {"nothing saved","row:ApplyNewValue(x,false,false)",""},
-    {"slider not moved","                s:SetValue(x)\n",""},
-    {"label not drawn","                label(s,x,name)\n",""},
+    {"nothing saved","pcall(row.ApplyNewValue,row,x,false,false)","true"},
+    {"slider not moved","    if not ok then error(err) end\n    s:SetValue(x)\n","    if not ok then error(err) end\n"},
+    {"label not drawn","    s:SetValue(x)\n    label(s,x,name)\n","    s:SetValue(x)\n"},
+    {"the grass of a level is kept back","    if passing then return end\n",""},
     {"no presets",' and class~="WBP_Modern_Settings_PresetsWidget_C"'," "},
     {"one pass per group","    if pending~=nil then pending=pending or other return end\n",""},
     {"frame limit included","if bounds and name~=limit then","if bounds then"},
-    {"pages of earlier visits","if parent and parent:IsValid() then","if true then"},
+    {"pages of earlier visits","if parent and parent:IsValid() then list","if true then list"},
     {"only the first time","        pending=nil\n",""},
 }
 for _,m in ipairs(MUTANTS) do

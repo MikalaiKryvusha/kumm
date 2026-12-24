@@ -42,7 +42,6 @@ KNOWLEDGE of session dc29b3be: the frame is measured with the game in front, `ko
 - ⚖️ **Every mod of the pack is judged once more,** [epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), his order of 24 December 02:26.
 - 🎨 **The quality of things,** [idea 37](ideas/oblivion/37_item_level_and_quality.md): colours, numerals, names, the curve, damage, weight, price, rounding and the card are all agreed with him. It needs an epic plan.
 - 🧠 **KrinikOblivionHeroLeveling,** [epic 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md): one mod for all skills, KrinikCast and KrinikOblivionStealth move in. First step the audit, `.work/team050/skills.txt`, its text names an old coordinator.
-- [Bug 282](bugs/282_komp_greener_grass_header.md), Greener Grass, wants two stills to compare.
 
 **Voice:** at least every five minutes, short, he asked at 02:52 to turn the machine down. «Буду нужен - зовите голосом». HOUSE_RULES.md and MASTER_PLAN.md hold an older uncommitted rewrite, their newest lines stand in the working copy only. The base for a candidate is `.work/ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4`, `own044` is his own with the far water.
 

@@ -24,7 +24,9 @@ local function run(code)
         local object={IsValid=function() return ready~=false end,SavedSettings=map(saved),DefaultSavedSettings=map(DEFAULT),
             AddOrUpdateSettingsToSave=function(_,c) local k,v=c.ConsoleCommand:match("^(%S+) (%S+)$"); saved[k]=v end,
             ApplyAltarCVARSettings=function(_,force) assert(force==false); applies=applies+1 end}
-        local env=setmetatable({FindFirstOf=function(c) return c=="AltarGameUserSetting" and object or nil end,
+        local env=setmetatable({
+        require=function() return setmetatable({},{__index=function() return function() end end}) end, -- view.lua has its own model, komp_view166.lua
+            FindFirstOf=function(c) return c=="AltarGameUserSetting" and object or nil end,
             RegisterHook=function(p,f) hooks[p:match("[^:]+$")]=f end,NotifyOnNewObject=function() end,
             ExecuteInGameThread=function(f) f() end,ExecuteInGameThreadAfterFrames=function() end,
             StaticFindObject=function() return {IsValid=function() return false end} end,print=function(s) log[#log+1]=s end},{__index=_G})
