@@ -1,6 +1,6 @@
 # Bug 294 — The new eyes of H.U.E. never reach orcs and daedroth
 
-**Status:** 🔧 seen in the game for both orcs, before and after, 24 December 2026 16:56, [report](../testcases/reports/2026-12-24_komp046_trials.md). The stills of the daedroth lie in `.work/trials/runs/old2` and `new1` and were not laid side by side yet. Step `orc_eyes.py`, `feature/lua-one-thread`
+**Status:** 🔧 seen in the game for both orcs and the daedroth, before and after, 24 December 2026, [report](../testcases/reports/2026-12-24_komp046_trials.md), [the daedroth](../testcases/reports/2026-12-24_komp294_daedroth.webp). Closed with the release of 0.4.6. Step `orc_eyes.py`, `feature/lua-one-thread`
 **Severity:** S3 for the player, a promise of the guide is not kept: «У всех рас новые текстуры глаз», orcs have the old ones
 **Version/build:** HUE-Vanilla_Replacer-Windows_P, [Nexus 108](https://www.nexusmods.com/oblivionremastered/mods/108), Bright - Whiter Sclera 1.0.4, file 15265, Full of both languages · **When/context:** 2026-12-24 13:02 +03:00 Minsk, the twins of [bug 293](293_komp_oblivionui_armour_icons.md), seat lua046h
 **Goal:** Achieve. An orc and a daedroth look out of the eyes the author has drawn for them.
@@ -30,7 +30,7 @@ Without the game: `python -B -X utf8 testcases/tools/komp_never_asked.py <~mods>
 `tools/pack050/orc_eyes.py` in `feature/lua-one-thread`, connected as `orc_eyes`. UAssetGUI writes the name anew in the four headers, the pictures go over as they are. The step ends only when the game knows the number of every asset under the same path.
 
 **Hygiene:** two builds equal · taken apart again, seven assets, six irises byte for byte those of the author · `komp_never_asked.py` silent on the new archive, four assets on the old one · another archive is refused.
-**Functional run:** NONE yet. An orc and a daedroth from near, before and after, case T14 of [the trials](../testcases/TC_komp_trials180.md).
+**Functional run:** two orcs and a daedroth from near, before and after, case T14 of [the trials](../testcases/TC_komp_trials180.md), pass.
 
 ## Decisions made without the owner
 

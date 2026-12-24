@@ -26,12 +26,28 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 
 **TWINS:** `komp_never_asked.py` over all 81 archives of the installed 0.4.5 — one twin, the eyes of orcs and daedroth in HUE-Vanilla_Replacer, [bug 294](294_komp_orc_and_daedroth_eyes.md). The first question of the sweep was too narrow and has been widened, the other archives were read again: new things of their mods, and one copy in VanillaGauntletSleeveFix its own archive asks for.
 
+## Why the iron cuirass and the iron gauntlets stayed old, found on 2026-12-24 17:08 +03:00
+
+- An armour has two pictures in its record, `ICON` for a man and `ICO2` for a woman: `Armor\Iron\M\Cuirass.dds` and `Armor\Iron\F\Cuirass.dds`. Helmet and shield have one. The trial showed the picture of the woman.
+- 50 of the 272 pictures of the set repeat the drawing of the game, mean difference 0.4 to 4.1, the other 222 differ by 18 and more. So the archive and its paths are right, the set itself holds the old drawing there. `.work/icons293/same_icons.py`.
+- For 21 of the 50 the game draws the man's and the woman's piece the same, difference 0.0, and the man's one is new. `.work/icons293/twin_icons.py`.
+
+[OWNER] 24 December 2026 17:08 Minsk, over the picture of the old and the new icons · «там нет разницы между мужскими и женскими». [AI] The rule: where the woman's picture repeats the drawing of the game and the same piece of the man has a new one, the new one stands in both places. It holds for chainmail, the cuirass of the legion and `darkseducer/m/T_cuirass_f` too, whose drawings in the game differ a little. No new picture is left for 24 places with six drawings: boots and gauntlets of the arena and of the champion, four pieces of `imperialwatch`. They keep the drawing of the game. Checked by `game046i` and `main045i` on 24 December 2026 17:13: of 4156 records of armour and clothes in every plugin of the installed game none asks for the boots and the gauntlets of the arena and of the champion, `.work/icons293/asked_all.py`. So nobody can see them, and FOUR drawings are missing, all of the watch, forms 18AE4B to 18AE4E. [/AI]
+
+[OWNER] 24 December 2026 17:08 Minsk · «поэтому просто новую одну и ту же показываем и все». [AI] The new icons go into 0.4.6. [/AI]
+
+[OWNER] 24 December 2026 17:09 Minsk · «сам сможешь снять недостоющие иконки? силами движка игры?». [AI] The four missing drawings are to be taken from the models of the game by its own camera, the thing alone, without a background, 256 x 256 with transparency. First one piece, the cuirass of `imperialwatch`, beside the new icons for his eye, then boots, gauntlets and greaves. Not tried yet. [/AI]
+
 ## Fix plan
 
 1. [x] A step of the composer, `tools/pack050/oblivion_ui.py` in `feature/lua-one-thread`, Full in every variant. In: the three released files and the archives of the game. `retoc-5.8 to-legacy` for both, the released one needs `global.utoc` and `global.ucas` beside it, `--no-shaders --no-script-objects --no-parallel`.
 2. [x] For each of the 272: the shell is the asset of the game at `menus/Icons/armor`, all are DXT5. Size and number of mips stand before and behind the text `PF_DXT5` in the `.uexp`, `build.py` shows how they are walked: number, pixels, width, height, depth. The first mip comes from the mod byte for byte where the size is the same, 256 or 512. The smaller ones are made by Pillow, `.work/verdicts/icon.py` reads such a file.
 3. [x] The weapons go over unchanged. `retoc to-zen --version UE5_3 --no-parallel`, `retoc verify`, the same three names, so an update replaces them.
 4. [ ] Guard: `komp_never_asked.py` says no LOOK line for the new archive, seen on 24 December 2026 12:47, and one for the old. The step itself refuses an archive with a picture outside of `menus`. For the whole pack it is run over the installed candidate, step 5 of [plan 181](../../OblivionRemastered/plans/181_komp046.md).
+4a. [x] **One picture for the man and the woman,** 24 December 2026 17:13, `lent()` in `oblivion_ui.py`. A picture that differs from the drawing of the game by less than 6 counts as the old one, from 15 on as a new one, between the two the step stops and wants an eye, nothing lies there today: 4.1 and 18.4. 26 things get his picture, 24 keep the drawing of the game. [All 26: the game, before, now](../testcases/reports/2026-12-24_komp293_both.webp).
+4b. [x] The test `test_oblivion_ui.py`, 3 of 3, asks the finished archive: no thing shows the drawing of the game while his picture of it is new. Red on the step as it was, with these 26, and nothing beside them has moved.
+4c. [ ] The cuirass of the legion for a woman has room for 64 x 64 pixels in the game, 256 x 256 for a man. The new picture stands there and is blurred. A cure would be his shell under her name, the way `orc_eyes.py` renames an asset.
+4d. [ ] The archive for the look in the game: `.work/icons293/new`, seat game046i. Iron cuirass and gauntlets, chainmail, the yellow raiment of the arena.
 5. [ ] By eye, case T15 of [the trials](../testcases/TC_komp_trials180.md): iron, leather, ebony and five other sets in the inventory, robes have no picture in OblivionUI, both languages have the same file. The new archive weighs 16.4 MB, the old one 37.2 MB, so an update loads 16.4 MB more, to be said to the coordinator.
 6. [ ] Nikolai sees the armour change its look, so he gets one picture before and after.
 
