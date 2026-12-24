@@ -107,6 +107,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0826 · 2026-12-24 · ❌ · #oblivion #ui #owner #plans #claims
+class: departure-not-named
+mechanized: no, a question to the owner carries the line «your order says …, this differs in …»
+**Context:** the transparent settings of 0.4.6. The plan held his words of 21 December: a button on the page of graphics calls a special menu over the running world, closing it returns to graphics. The code of 24 December made the page itself transparent, so that the number, the mouse and the keys stay the game's own work.
+**Tried / did:** eight builds, 12 to 19, a film and a page with three questions. The second question proposed to go without a button of its own and did not say that he had ordered one. The cases asked whether the page fades well, no case asked whether the menu is the one he had ordered.
+**Result:** ❌ he saw it at the first look: a separate one was ordered, the native page is not to be touched. The parts can be used again, the form cannot.
+**Lesson:** the first case of a feature is his order, sentence by sentence, before any case about quality. A simpler form than the ordered one is a proposal, it is shown before the code, with his own words beside it and the difference named.
+**Trigger:** a design note that says «nothing is built beside it» or «no button needed» where the order names one, a question to him that hides what he has already decided.
+
 ### EXP-0825 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #claims
 class: red-from-the-step-before
 mechanized: in part, `komp_view_ways.py` prints «the window does not open at all» apart from a wrong stack, and each of its rounds gets a start of its own
