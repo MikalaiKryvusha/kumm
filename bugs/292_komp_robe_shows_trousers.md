@@ -35,7 +35,8 @@ And the hero himself, when he wears greaves under a robe. He has chosen it, stil
 
 1. [ ] Look at Umbacano, Lady Rogbut, Lucien Lachance and Arriana Valga, placed and held, from four sides. Does it show with their clothes, and how much.
 2. [ ] Look at the hero in a robe with iron, leather and ebony greaves. What the page of the author says about it.
-3. [ ] If it shows: a step of the composer takes the trousers out of the 25 records, as `teachers.py` writes six bytes of the Bashed Patch. They look as in the game without the mod then. Nobody loses more than a pair of trousers.
+3. [ ] If it shows: `tools/pack050/long_shirts.py`, written on 2026-12-24 13:11 and not connected. **23 of the 25 wear no robe at all:** the author counts four long shirts of rich people as robes, UpperShirt02, 03, 05 and the enchanted EnchClothingShirtGlibTongues with the model of 02. The step gives these four the place of the legs back, one byte each, as in the game. The robes keep what the mod promises, and no person is touched. Robe Unlocker has the last word over the four. Tried on the installed plugin: four bytes differ, no other piece of clothing changes.
+   - Two are left, Jalbert with a necromancer's robe and Lucien Lachance with the robe of the Black Hand. They wear real robes, to be judged by their stills.
 4. [ ] For the hero the guide says what to expect, or the robe hides the legs. How the remaster hides a body under clothes is to be read first.
 
 **Neighbours for the case:** the loot of these people, their quests give no order about trousers, to be checked by the scripts · Robe Clipping Fixes 5862, which looks after gloves and amulets · the five cloaks of the mod.
