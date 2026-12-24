@@ -36,8 +36,8 @@ A plugin carries whole records. Traveling NPCs Carry Torches wants a torch for t
 
 - [x] The step `teachers` of the composer, `tools/pack050/teachers.py`: one byte in six records of every Bashed Patch of Full, the last word of the load order. The torches stay.
 - [x] The guard, `test_teachers.py`: 21 masters at 255 at the end of the load order of every Full variant, red on 0.4.4 with these six.
-- [ ] The game: the hero has Marksman 110, Alawen gives a lesson. The masters ask for a small task first, the stand has to pass it. Control: the same hero and 0.4.5.
-- [ ] A line in the notes of 0.4.6 after it was seen.
+- [ ] **The game,** one command, a Full edition is installed, the game is closed: `python -B -X utf8 testcases/tools/komp_teacher.py guest <lock name>`. The hero gets Marksman 110 and gold, the task of the master is set as done. T1 the lesson opens with an open button · T2 the skill grows by one · T3 with Marksman 60 she teaches in both starts. Control: the start `before`, the installed Bashed Patch, gives no lesson at 110.
+- [ ] The line in the notes of 0.4.6 stands under `wait: teachers`, after the run `texts.py seen teachers "<report>"`.
 
 **TWINS:** `testcases/tools/komp_plugin_undo.py` asked the whole load order for changes that a later plugin takes back to the value of the game: 155 fields. Every value was read on 24 December 2026:
 
