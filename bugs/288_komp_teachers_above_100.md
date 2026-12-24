@@ -1,6 +1,6 @@
 # Bug 288 — six masters teach only up to 100 though the pack has lifted the limit
 
-**Status:** 🔧 the repair is in the composer, `feature/lua-one-thread`, not in the game yet
+**Status:** 🔧 the repair stands in `0.4.6` and passes in the game, 24 December 2026 08:35, [report](../testcases/reports/2026-12-24_komp046_teachers.md). The control without it is left
 **Severity:** S2: every player of Full whose skill has passed 100, six of 21 skills
 **Version/build:** Full in all four variants, published 0.4.4 and the trial pack of 0.4.6 · **When/context:** 2026-12-24 07:37 +03:00 Minsk, phase 3 of the audit of mods, seat lua046c
 **Goal:** Achieve. Every master of the pack teaches a hero above 100, as [Simple Uncapped Skills](https://www.nexusmods.com/oblivionremastered/mods/2445) has set it.
@@ -36,7 +36,9 @@ A plugin carries whole records. Traveling NPCs Carry Torches wants a torch for t
 
 - [x] The step `teachers` of the composer, `tools/pack050/teachers.py`: one byte in six records of every Bashed Patch of Full, the last word of the load order. The torches stay.
 - [x] The guard, `test_teachers.py`: 21 masters at 255 at the end of the load order of every Full variant, red on 0.4.4 with these six.
-- [ ] **The game,** one command, a Full edition is installed, the game is closed: `python -B -X utf8 testcases/tools/komp_teacher.py guest <lock name>`. The hero gets Marksman 110 and gold, the task of the master is set as done. T1 the lesson opens with an open button · T2 the skill grows by one · T3 with Marksman 60 she teaches in both starts. Control: the start `before`, the installed Bashed Patch, gives no lesson at 110.
+- [x] **With the repair** Alawen teaches at Marksman 110: 110 to 111 for 1100 gold, and below 100 as before, both starts.
+- [ ] **Without it** the lesson at 110 is still to be refused before our eyes: `komp_teacher.py open <run folder> before` in a game that stands open.
+- **The whole run,** one command, a Full edition is installed, the game is closed: `python -B -X utf8 testcases/tools/komp_teacher.py guest <lock name>`. The hero gets Marksman 110 and gold, the task of the master is set as done. T1 the lesson opens with an open button · T2 the skill grows by one · T3 with Marksman 60 she teaches in both starts. Control: the start `before`, the installed Bashed Patch, gives no lesson at 110.
 - [ ] The line in the notes of 0.4.6 stands under `wait: teachers`, after the run `texts.py seen teachers "<report>"`.
 
 **TWINS:** `testcases/tools/komp_plugin_undo.py` asked the whole load order for changes that a later plugin takes back to the value of the game: 155 fields. Every value was read on 24 December 2026:
