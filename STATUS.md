@@ -47,14 +47,16 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 <!-- /main045k -->
 
 <!-- game046l -->
-## The game of 0.4.6 and the sliders of 0.4.7, seat game046l, session 9a96850e, since 24 December 2026 21:53
+## The game of 0.4.6 and the runs of 0.4.7, seat game046l, session 9a96850e, since 24 December 2026 21:53
 
-Order: `.work/team045c/five_game046l.txt`, commands and knowledge of the seat before: `.work/team045c/helper_game046l.txt`. The game belongs to `main045k` until he writes «игра твоя».
+The game, its folder and the lock kumm-mods045 are this seat's since 22:03. Neighbours ask for a run here with one command, what is expected and how many minutes. The gates of 0.4.6 go first. Order `.work/team045c/five_game046l.txt`, who is who `.work/team045c/ROSTER.md`. Aloud speaks `main045k` alone, his word of 22:02.
 
 - [x] 📋 **The runs of c2 are written down,** [report](testcases/reports/2026-12-24_komp046_c2_game.md): four editions pass, L3 of bug 301 passes, L2 is red. The two red lines of the icons were a fault of the stand, `komp_trials.py` is mended.
-- [ ] 🎮 **c3,** when `main045k` gives the game: L1, L2, L3, the page and the menu of graphics, the main menu, both editions, both languages. Pattern `.work/g46k/k/ru2.sh`.
-- [ ] 🌊 **His own build** goes in last, `.work/own046b`, or its successor when the module of graphics changes.
-- [ ] 🎚️ **0.4.7:** shrubs, particles, textures at an angle, detail of the fog, stands `.work/g46k/plants.lua`, `four.py`, `niagara.lua`, `fog.lua`, none has run. Then the camera on the wheel.
+- [ ] 🔧 **Build 32 over the installed c2,** `bash .work/game046l/b32.sh`, log `b32.log` beside it: all fifteen sliders on Ultra, case L6 of [bug 301](bugs/301_komp_reset_slider_forgets.md), then N4, N5, N6, N11. The script of c2 comes back at the end. When the row breaks off with the game closed: `python -B -X utf8 testcases/tools/komp_swap.py back D:/work/ai_sandbox/KUMM/.work/game046l/kept_b32`.
+- [ ] 🚚 **Then the closed game goes to `build046l`** for the updates of c3, about eight minutes, until he writes «обновления кончились».
+- [ ] 🎮 **c3, the gate of the release:** Full RU, L2 with a restart, the page. One line to `main045k`. The rest after the publication: `bash .work/game046l/c3.sh <c3> c3`, twelve parts.
+- [ ] 🌊 **His own build** goes in last, `.work/own046b` or its successor, ask `main045k`.
+- [ ] 🎚️ **0.4.7, the runs alone:** cases F1 to F9 of [the four sliders](testcases/TC_komp_sliders8.md) for `graphics047`, the camera on the wheel for `alchemy047`.
 <!-- /game046l -->
 
 <!-- game046k -->
