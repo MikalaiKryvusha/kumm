@@ -1,4 +1,5 @@
-"""The numbers of the old core in the running game: what a mod has written into its game settings, is it what the game counts with? [NOT-TESTED in the game]
+"""The numbers of the old core in the running game: what a mod has written into its game settings, is it what the game counts with? [TESTED: 2026-12-24 09:52, 31 settings of 31 ·
+testcases/reports/2026-12-24_komp180_tour.md]
 
   komp_settings_live.py file <name> ...          without the game: where the setting stands in the game file and the value the file gives it
   komp_settings_live.py live <pid> <name> ...    the value in the running game, read from outside, nothing is written and nothing is asked of the game
@@ -73,6 +74,15 @@ def in_file(names, wanted):
     return places, found
 
 
+def limits(game):
+    """The five limits of enchanting are built at the start on the heap, the table of six pointers at 9481C80 leads to them, research 200."""
+    for at in struct.unpack("<6Q", game.read(game.base + 0x9481C80, 48)):
+        raw = game.read(at, 16) if at else b""
+        if len(raw) == 16:
+            name = game.read(struct.unpack_from("<Q", raw, 8)[0], 64).split(b"\0")[0].decode("ascii", "replace")
+            yield name, (at - game.base, number(name or "f", raw[:8]))
+
+
 def in_game(game, names, wanted):
     places = {n: names.find(n) for n in wanted}
     back, found = {game.base + r: n for n, rs in places.items() for r in rs}, {}
@@ -84,6 +94,9 @@ def in_game(game, names, wanted):
             block = game.read(game.base + va + start, min(1 << 24, size - start))
             for at, value in pointers(block, va + start, back):
                 found.setdefault(back[value], []).append((at, number(back[value], game.read(game.base + at - 8, 8))))
+    for name, row in limits(game):
+        if name in wanted and name not in found:
+            found[name] = [row]
     return places, found
 
 

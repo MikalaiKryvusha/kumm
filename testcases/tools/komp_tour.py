@@ -4,6 +4,9 @@
                                                         on the hidden desktop, about twenty minutes for all seven parts, nothing of the game is changed
   komp_tour.py sheets <run folder>                      the stills four by four once more, without the game
 
+Nobody fights and nobody walks from the first second to the last: in run tour_0948 a mage came to the lake two minutes after the load, the people fought him and
+left the picture, eleven of twelve stills of armour and nine of ten faces were lost.
+
 Every case is one for the eye: does the thing look whole, are its surfaces those of the mod, is nothing white, pink, stretched or missing. A sheet is named by
 its part. A person is placed and held, since the free camera shows no hero.
 """
@@ -118,6 +121,7 @@ class Tour(Run):
         (self.g.run / "markers.txt").write_text("\n".join("|".join(r) for r in rows), "utf-8")
         self.g.still("markers_0", 3840)
         self.close()
+        rows = [r for r in rows if r[1] not in ("14", "15")]     # one of each without a name, the hero and his own mark, as in the list of 23 December
         seen = [r[0].strip() for r in rows]
         wanted = json.loads(NAMES.read_text("utf-8-sig"))["NewStrings"]
         groups = {}
@@ -134,8 +138,10 @@ class Tour(Run):
         self.say("SEE", "markers", "rows 479 3404 3915 2159")
 
     def person(self, base):
-        """Placed before the hero and held. His number."""
+        """Placed before the hero, in the direction he looked at the start, and held. His number."""
         from cases import HOLD, NEW
+        self.g.ask("controller():SetControlRotation({Pitch=0,Yaw=tonumber(arg),Roll=0}) return arg", str(self.ahead))
+        time.sleep(.5)
         before = set(self.g.ask(NEW).split())
         self.g.console(f"player.placeatme {base} 1 300 0")
         end, fresh = time.monotonic() + 8, set()
@@ -145,7 +151,7 @@ class Tour(Run):
         assert len(fresh) == 1, fresh
         ref = fresh.pop()
         self.g.ask(HOLD, ref)
-        time.sleep(1.5)
+        time.sleep(4)               # he fades in, the first still of tour_0948 showed the door through him
         return ref
 
     def gone(self, ref):
@@ -205,7 +211,6 @@ class Tour(Run):
             self.g.still(f"behind_{want}", 3840)
         self.view(0)
         self.say("SEE", "behind", "rows 1814 2998")
-        self.calm(False)
 
     def wear(self):
         for label, (rows, things) in WEAR.items():
@@ -236,7 +241,6 @@ class Tour(Run):
                 yaw, pitch = map(float, view.split(":"))
                 self.look_from(f"{label}_{yaw:.0f}", x, y, z + 80, yaw, pitch, 3)
             self.scene.send("wcam", "stop")
-            self.calm(False)
             self.say("SEE", label, "rows", rows)
 
 
@@ -261,6 +265,8 @@ def inside(name, parts):
         tour = Tour(folder)
         tour.g.ready()
         tour.god(True)
+        tour.calm(True)
+        tour.ahead = float(tour.g.ask("return tostring(controller():GetControlRotation().Yaw)"))
         tour.case("clock", tour.clock)
         tour.con("set timescale to 0", "set gamehour to 12")
         for part in parts.split(","):
