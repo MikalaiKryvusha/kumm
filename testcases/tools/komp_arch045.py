@@ -8,11 +8,14 @@ stands in komp056_settings.py.
 
 D1  a power cut in the middle of an update, then one placed file is changed: the way back is open, the changed file is kept in repair-backups
 D2  the receipt is damaged or gone: its copy is read, installation, verification and removal go through, and the game is clean again
+D5  a folder stands in the place of a file, the saved original of the game is gone: «Проверить» names the file
+D6  no verdict, a measurement: the bytes the installer reads and writes for an installation, an update of 4 KB, a look and a removal, finding 11
 D3  two updates and a removal: the older folders are offered with their size and go, bug 284
 D4  the player has changed one settings file of the pack: update and removal go through, his file is kept, bug 283
 [TESTED: 2026-12-24 · launcher 0.5.5 as it was, KUMM testcases/reports/2026-12-24_komp045_architecture.md, and 0.5.6,
 testcases/reports/2026-12-24_launcher056_settings.md]
 """
+import ctypes as ct
 import json
 import os
 import runpy
@@ -147,7 +150,52 @@ def d4(root):
     return 'the update leaves the changed file where it is, the removal goes through and keeps it in repair-backups'
 
 
-CASES = {'D1': d1, 'D2': d2, 'D3': d3, 'D4': d4}
+def d5(root):
+    s = Stand(root, 'names')
+    pack = s.pack('0.5.0')
+    s.run(pack, 'install')
+    small = s.game / SMALL
+    body = small.read_bytes()
+    small.unlink()
+    small.mkdir()
+    folder = refused(s, pack, 'verify')
+    small.rmdir()
+    small.write_bytes(body)
+    saved = s.game / '.komp/originals' / (DATA + 'Stock.bsa')
+    saved.rename(saved.with_suffix('.away'))
+    original = refused(s, pack, 'verify')
+    saved.with_suffix('.away').rename(saved)
+    assert SMALL in folder and DATA + 'Stock.bsa' in original, (folder, original)
+    assert 'clean True' in s.run(pack, 'verify')
+    return f'{folder} · {original}'
+
+
+class Io(ct.Structure):
+    _fields_ = [(n, ct.c_uint64) for n in ('ops_read', 'ops_write', 'ops_other', 'read', 'written', 'other')]
+
+
+def counted(stand, bundle, mode):
+    """The bytes one process has read and written, asked from its handle after it has ended."""
+    p = sp.Popen([stand.root / 'host.exe', S['APP'], stand.root, bundle, mode], cwd=stand.home, env=stand.env, stdout=sp.DEVNULL, stderr=sp.DEVNULL)
+    assert p.wait(170) == 0, mode
+    io = Io()
+    assert ct.windll.kernel32.GetProcessIoCounters(ct.c_void_p(int(p._handle)), ct.byref(io))
+    return io.read / MB, io.written / MB
+
+
+def d6(root):
+    s = Stand(root, 'bytes')
+    total = sum(size for size, _ in S['FILES'].values()) / MB
+    old = s.pack('0.5.0')
+    new = s.pack('0.5.1', {SMALL})
+    text = []
+    for bundle, mode, name in ((old, 'install', 'installation'), (new, 'install', 'update of 4 KB'), (new, 'verify', 'look at every file'), (new, 'remove', 'removal')):
+        read, written = counted(s, bundle, mode)
+        text.append(f'{name}: read {read:.0f} MB, {read / total:.1f} times the pack, written {written:.0f} MB')
+    return f'pack of {total:.0f} MB · ' + ' · '.join(text)
+
+
+CASES = {'D1': d1, 'D2': d2, 'D3': d3, 'D4': d4, 'D5': d5, 'D6': d6}
 
 
 def main():
