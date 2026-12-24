@@ -2,6 +2,8 @@
 
   komp_tour.py guest <lock name> [screen|numbers|markers|wear|faces|places|quests]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
                                                         on the hidden desktop, about twenty minutes for all seven parts, nothing of the game is changed
+                                                        A place may stand there by its own name, `cheydinhal_night,bruma_night,quests`. No more than four journeys in one start:
+                                                        after four the game held 21.5 GB and left 3 GB to the machine, run tour_0948
   komp_tour.py sheets <run folder>                      the stills four by four once more, without the game
 
 Nobody fights and nobody walks from the first second to the last: in run tour_0948 a mage came to the lake two minutes after the load, the people fought him and
@@ -39,7 +41,7 @@ FACES = {"khajiit": ("3904 108", "00030148"), "dunmer_lady": ("673 108", "000357
 # label: (rows, the travel, the hour, the views as yaw:pitch)
 PLACES = {
     "prison_chains": ("5850", "coc ImperialDungeon01", 12, "0:0 90:0 180:0 270:0"), "vilverin": ("white-ayleid-ruins-8k-variant enhanced-tree-bark", "coc VilverinExterior", 12, "0:-4 90:-4 180:-4 270:-4"),
-    "sutch": ("855", "coc FortSutchExterior", 12, "0:-4 90:-4 180:-4 270:-4"), "cheydinhal_night": ("4197 2821", "coc Cheydinhal", 22, "0:2 90:2 180:2 270:2"),
+    "sutch": ("855", "coc FortSutchExterior", 12, "0:-4 90:-4 180:-4 270:-4"), "cheydinhal_night": ("4197 2821", "coc CheydinhalExterior01", 22, "0:2 90:2 180:2 270:2"),
     "bruma_night": ("4460 2821", "coc BrumaExterior", 22, "0:2 90:2 180:2 270:2"), "skingrad_night": ("rabbit-s-real-lights-skingrad", "coc SkingradExterior", 22, "0:2 90:2 180:2 270:2"),
     "west_weald_inn": ("rabbit-s-real-lights-west-weald-inn", "coc SkingradWestWealdInn", 20, "0:0 90:0 180:0 270:0"), "wawnet_inn": ("rabbit-s-real-lights-wawnet-inn", "coc WawnetInnTavern", 20, "0:0 90:0 180:0 270:0"),
 }
@@ -231,8 +233,10 @@ class Tour(Run):
             self.gone(ref)
             self.say("SEE", label, "rows", rows)
 
-    def places(self):
+    def places(self, only=None):
         for label, (rows, line, hour, views) in PLACES.items():
+            if only and label != only:
+                continue
             self.con(f"set gamehour to {hour}")
             self.travel(line, seconds=47)
             self.calm(True)
@@ -270,7 +274,7 @@ def inside(name, parts):
         tour.case("clock", tour.clock)
         tour.con("set timescale to 0", "set gamehour to 12")
         for part in parts.split(","):
-            tour.case(part, getattr(tour, part))
+            tour.case(part, (lambda place=part: tour.places(place)) if part in PLACES else getattr(tour, part))
         session.say("RESULT", name, "FAILED: " + "; ".join(tour.bad) if tour.bad else "nothing failed")
     finally:
         if folder.exists():
