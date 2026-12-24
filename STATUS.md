@@ -48,6 +48,19 @@ KNOWLEDGE of session 42fe4885, `main045k`: the page of graphics applies the leve
 KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of graphics, `komp_hidden.py` · what seven numbers of the engine do, the game map · his game holds the newest build, rule 47 in HOUSE_RULES_REFERENCE.md · a saved setting without a row dies at the load, the game map and EXP-0840.
 <!-- /main045k -->
 
+<!-- coord047 -->
+## Pack 0.4.7, seat coord047, session f9983ffc, second coordinator since 22:23 on 24 December 2026
+
+[OWNER] 24 December 2026 Minsk, to this seat · 22:29 «Slow Motion Shortcut Wheel  - можем выкинуть и свой написать?» · 22:30 three mods of experience leave when our curves come · 22:32 «Закрывай старых помощников, у которых уже тяжелые чаты, открывай новых» · 22:33 «подними новых семерых помощников» · 22:35 «гоу, не стоим, программируем». Seven new chats since 22:34, who is who in `.work/team045c/ROSTER.md`, their orders `.work/coord047/seven_<seat>.txt`. game047 and build047 take over when the seats of 0.4.6 have handed over.
+
+- [ ] 1. 🗓️ **[Plan 182](../OblivionRemastered/plans/182_komp047.md),** written in feature branches now, merged after «0.4.6 вышла»: sliders graphics047b · pictures icons047b · camera alchemy047b · the slow wheel main045l.
+- [ ] 2. 🎮 **One queue of runs,** `.work/coord047/runs_047.md`, eight rows, the brew first: the numbers before Nikolai stand on it.
+- [ ] 3. ❓ **Alchemy,** [the page with four questions](researches/oblivion/alchemy_questions_ru.md), its numbers recounted by this seat, main045l asks. No code before his answers.
+- [ ] 4. ⚖️ **Where a thing keeps its own data,** [the decision](reports/komp_item_storage_2026_12_24_ru.md), final after three measurements. quality047b reads first whether Unreal writes our record into the save.
+- [ ] 5. 📋 **42 approved mods by version,** draft of care047 in [idea 40](ideas/oblivion/40_approved_mods_by_version.md), the page for Nikolai is written by this seat.
+- [ ] 6. ⚖️ The judge pass over 24 December, care047b, `testcases/reports/2026-12-24_judge_outside_046.md`.
+<!-- /coord047 -->
+
 <!-- icons047 -->
 ## Pictures of clothes, rings and amulets for 0.4.7, seat icons047, session 212e5d56, since 21:53 on 24 December 2026
 
@@ -126,17 +139,19 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. The 
 - [The blocks of the seats game046k and build046k](PROJECT_HISTORY.md#24-december-2026--the-blocks-of-the-seats-game046k-and-build046k-moved-out-of-statusmd-by-main045k): what they left open is in the orders of game046l and build046l, the folders to clean are named there.
 
 <!-- care047 -->
-## The order of the backlog, seat care047, 24 December 2026, 21:53 to 22:31
+## The order of the backlog, seat care047, 24 December 2026, 21:53 to 22:36, closed at his word of 22:34 «закрывай твой чат»
 
 - [x] 📚 **The backlog of Oblivion against the releases.** Closed with release and report: 46 bugs, 8 ideas, 43 plans, 8 bugs of the pack repository. 16 documents stay open with one line that says what is left. KUMM 3cf791a8, 6f9bfa2e, 09b55d2d, 3eb13306.
 - [x] 📋 **What he asked for and has not got,** [the list](reports/komp_wishes_2026_12_24_ru.md). Whether a player has a mod says [the table](ideas/oblivion/README.md#does-a-player-have-it), written by `testcases/tools/komp_cards.py`.
 - [x] ⚖️ **Judge pass** over the seats main045f to main045i and build 32: [verified with caveats](testcases/reports/2026-12-24_judge_outside_046.md). Not read: `feature/launcher-dead-ends`, main045j after 20:03, main045l.
-- [ ] 🚀 **After the line «0.4.6 вышла» of main045l:** plan 181 and the bugs 171, 181, 281, 285 to 297, 299, 301 get their DONE. One pass: write a list like `.work/care047/bugs1.json`, then `python -B -I -X utf8 .work/care047/close_docs.py <list> check`, then `go <message.txt>`. 298 lives in his own build, 181 and 291 need a look whether anything is left. Then `komp_cards.py <public repository> write`.
+- [ ] 🚀 **After the line «0.4.6 вышла» of main045l:** plan 181 and the bugs 171, 181, 281, 285 to 297, 299, 301 get their DONE. One pass: write the list its header describes, then `python -B -I -X utf8 tools/backlog_close.py <list.json> check`, then `go <message.txt>`. 298 lives in his own build, 181 and 291 need a look whether anything is left. Then `komp_cards.py <public repository> write`.
 - [ ] ✏️ **A name to change** when HOUSE_RULES.md and MASTER_PLAN.md are committed by their owner: bug 279, plans 175 and 178 are closed inside and keep their old names, those two files link to them.
 - [ ] ⚖️ **Verdicts of epic 180:** 56 open, none can be closed by reading any more. [The runs they need](testcases/TC_komp_verdict_runs.md), for game046l after the release.
-- [ ] 💽 **Disk,** [measured](reports/komp_disk_2026_12_24.md), nothing deleted: 46.9 GB wait for Nikolai's word in three folders, the rest gives back little, most folders are links.
+- [ ] 💽 **Disk,** [measured](reports/komp_disk_2026_12_24.md), nothing deleted: 46.9 GB wait for Nikolai's word in three folders, the rest gives back little, most folders are links. What a folder gives back: `python -I tools/tree_gives_back.py <folder>`. Before one goes its seat is asked, by the list in `ROSTER.md`.
 - [ ] The dossiers of 28 mods have no decision written down, the table names them.
-- KNOWLEDGE: two files of one name in two folders, the closing tool took the links of both, dead links are counted by `.work/care047/dead.py <repository>` · `.work/inv/view` is the installed game under another name.
+- [x] 🧰 [Bug 302](bugs/302_DONE_ru_reply_check_neighbour_letters.md): the guard of the Russian replies knows letters of neighbours and version numbers. Its first letter in the open is still to be seen, and `farewell-capture.mjs` and `owner-presence.mjs` ask for the same mark, not read.
+- [ ] 🧱 For quality047: the answer to the brainstorm lies in `.work/team045c/brainstorm/care047.md`. `testcases/tools/komp_named_gear.py` counts the kinds scripts ask for: 671 of 2931 in Full, 71 % are free for a quality.
+- KNOWLEDGE: two files of one name in two folders, the closing tool took the links of both, dead links are counted by `python -I tools/dead_links.py <repository>` · `.work/inv/view` is the installed game under another name.
 <!-- /care047 -->
 
 <!-- lua046h -->

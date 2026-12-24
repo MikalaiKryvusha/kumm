@@ -21,7 +21,11 @@ const LOG = join(ROOT, '.work', 'ru-reply-log.jsonl');
 
 function isRealPrompt(rec) {
   // isMeta: a skill body, a Stop hook's feedback — the harness's records, not the owner's prompt (seen in this chat's transcript 2026-11-18).
-  if (rec.type !== 'user' || !rec.message || rec.isMeta) return false;
+  if (rec.type !== 'user' || !rec.message) return false;
+  // A letter of a neighbour chat carries isMeta too, but it opens a turn of its own: it is recorded this way only when the chat was idle, so the text before
+  // it has been through a Stop already. One that comes in the middle of a turn is an attachment and opens nothing. Bug 302.
+  if (rec.origin && (rec.origin.kind === 'peer' || rec.origin.kind === 'task-notification')) return true;
+  if (rec.isMeta) return false;
   const c = rec.message.content;
   if (typeof c === 'string') return c.trim().length > 0;
   return Array.isArray(c) && c.some((p) => p && p.type === 'text') && !c.some((p) => p && p.type === 'tool_result');
@@ -73,6 +77,23 @@ async function selftest() {
   const got = turnText(tr);
   t.push(['the turn starts at the last real prompt, tool results do not reset it', got === 'первый блок\nвторой блок']);
   t.push(['the core has rules', bad.rules >= 30]);
+  // Bug 302, seen 2026-12-24 22:29 in transcript 1e179739: a letter of a neighbour chat is a user record with isMeta and origin.kind peer.
+  const peer = (kind, meta) => [
+    JSON.stringify({ type: 'user', message: { content: 'вопрос' } }),
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'text', text: 'проверенный ответ' }] } }),
+    JSON.stringify({ type: 'user', isMeta: true, message: { content: 'Stop hook feedback: ru-reply-check' } }),
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'text', text: 'исправление' }] } }),
+    JSON.stringify({ type: 'user', ...(meta ? { isMeta: true } : {}), origin: { kind }, message: { content: 'Another Claude session sent a message' } }),
+    JSON.stringify({ type: 'attachment', attachment: { type: 'queued_command', prompt: '<cross-session-message>' } }),
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'text', text: 'новый ответ' }] } }),
+  ].join('\n');
+  t.push(['a letter of a neighbour chat starts a turn, one that comes in the middle does not', turnText(peer('peer', true)) === 'новый ответ']);
+  t.push(['a notice of a background task starts a turn', turnText(peer('task-notification', false)) === 'новый ответ']);
+  t.push(['the feedback of the hook itself starts none', turnText(peer('peer', true).split('\n').slice(0, 4).join('\n')) === 'проверенный ответ\nисправление']);
+  const version = await check('Собрал 0.4.6 с водой.\nСтавлю 0.4.6 с утра.');
+  t.push(['a version before the word «с» is no fraction of seconds', version.hits.length === 0]);
+  const seconds = await check('Кадр занял 1.5 с, файл весит 2.7 ГБ.');
+  t.push(['a fraction with a point before a unit is still caught', seconds.hits.length === 2]);
   const fails = t.filter(([, ok]) => !ok);
   for (const [name, ok] of t) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}`);
   console.log(fails.length ? `ru-reply-check self-test: ${fails.length} of ${t.length} failed` : `ru-reply-check self-test: ${t.length}/${t.length}`);

@@ -32,7 +32,7 @@
 
 1. **An expectation changed after the run.** fea8efec, main045h: case F1 of the fog had asked for a fifth of the time, the run gave a quarter, and the case asks for a quarter now. The commit says so. The text for the players promises «в восемь раз реже» for the checks and no number for the time, so nobody is told more than was seen.
 2. **`docs/guide/mods.json` on the public `main` still has 151 mods,** the README beside it names 156. The release of 0.4.6 brings the longer list. Until then a tool that reads the tag 0.4.5 does not know five mods.
-3. **The tests of the composer for `feature/water-rays`** were started at 22:27 and had not ended when this was written, the last known result is 30 of 30 at 20:54, before the join of build 32.
+3. The tests of the composer for `feature/water-rays` with build 32 in it, a28924b: `test_build.py` Ran 30 in 465 s, OK, read at 22:36.
 
 ## 5. Checks of the judge
 
