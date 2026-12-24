@@ -1,6 +1,6 @@
 # Better Infoboxes
 
-**Created:** 2026-12-10 ? **Parent:** [KOMP mod intake](README.md) ? **Status:** Better Infoboxes, Transparent Background 1.1.1 (present). batch 3, `000_LessBlack_P.*`, distinct from historical Outlined variant
+**Created:** 2026-12-10 ? **Parent:** [KOMP mod intake](README.md) ? **Status:** the pack has Better Infoboxes (Outlined w Prompt Vanilla Font), `000_InfoboxOutliner_P.*` and `0000_InfoboxIcons_P.*`, corrected on 24 December 2026 after `tools/pack050/owners.json` and the installed folder. The Transparent Background 1.1.1 of the first install, `000_LessBlack_P.*`, is not in it
 **Outbound:** Effect, compatibility and integration evidence for this mod.
 
 **Source:** [Nexus Mods 222](https://www.nexusmods.com/oblivionremastered/mods/222) ? [owner brief](28_oblivion_krinik_additional_mod_candidates.md)
