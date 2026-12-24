@@ -41,11 +41,11 @@ The loss of health, the console commands and `tgm`, first taken for the cause, a
 
 ## What stands between the key and the window, read in the game file 1.512.105.0, 24 December 2026 08:55 to 08:59, seat lua046e
 
-Addresses from the start of the exe. [NOT-TESTED in the game, the numbers of a stuck game are still to be read]
+Addresses from the start of the exe. [TESTED in part: 24 December 2026 09:00, run r10c, the stack is the cause, 1, 0, 0 written by hand opens the menus again]
 
 1. `VEnhancedAltarPlayerController:OpenOptionsMenuInput_Pressed`, 488EA10, asks the bridge of the input for a permission and writes the state «pressed» into it. The bridge P is the pointer at 92CE6D0. State of an action: the word P + 4 × number, 2 pressed, 4 released. Permission: the byte P + B9 + number, written once when the bridge is made, 459615A, so it cannot get stuck. Numbers: settings 1D, inventory 21, map 23.
 2. The old core reads these states in its own frame, 65D74D0, and asks four things before the settings open, 65D91E7 to 65D9248: the key, no menu 414 and no menu 3EF on the screen by 65DE180, the byte +848 of the hero is 0, and his virtual function +360 with 0 says no. The hero of the core is the pointer at 941F708.
-3. The manager of the menus of the core is the pointer at 941F808. Its stack of open menus is ten words at +178, 1 alone means the world. The one who opens the window writes into it.
+3. The manager of the menus of the core is the pointer at 941F808. Its stack of open menus is ten words at +178, empty in the world, 1 while the window is open. The one who opens the window writes into it.
 
 **To compare in a fresh and in a stuck game:** the ten words at +178 and the byte +10 of the manager, the byte +848 of the hero, the words P + 74, P + 84, P + 8C right after a press, the byte P + B8. The first that differs is the cause. Our page closes while the core has gone on in the living world, so the stack is the first suspect.
 
@@ -71,11 +71,11 @@ Closed from the living page everything is well, that is why `visits` and `cases`
 | one layer of our own name, taken off right before the quit | 0 | fine, the world stood |
 | their names with `true`, taken off right before the quit | 0 | fine, the world stood |
 
-What the second argument means was not read. [AI] It seems to hold the old core too, which then never hears of the closing. [/AI]
+**What the second argument means, read in the game file on 24 December 2026 at 09:08, seat lua046e.** Its name in the reflection is `bShouldFreezeOblivion`. With `true` the native Freeze, 4958780, first sends the old core a task, 6571D70, and that task lays the number 4 into its stack of menus. UnFreeze with `true`, 4975A70, sends the task that takes the 4 out again. The game itself opens and closes its window in `MenuStateHandler::UpdateMenuState` with `false` in both calls, 47786D3 and 477864A, its window has a 1 of its own in the stack. So our `true` lays a 4 there that nobody ever takes out. The numbers agree with the measured ones, 4 after the closing.
 
 ## Fix plan
 
-- [ ] `false` in `still()`, the smallest change. Look that the world stands behind the sound, the inventory and the map, and in V11.
+- [ ] `false` in `still()`, the smallest change, and it is the game's own way. The old core goes on holding its menu by the 1 of the window. The `true` of `UnFreeze` in the same module asks for a 4 that is not there, `false` is the pair to it, measured has been only `true`. Look that the world stands behind the sound, the inventory and the map, and in V11.
 - [ ] `visits` closes from every page, not from graphics alone, and reads the stack or opens the inventory afterwards. It has to be red on build 19 first.
 - [ ] `arms.py` once more: open, still, loss, heal.
 - [ ] r8c, 04:54, had no such module when its menus stayed shut. That one is not explained by this.
