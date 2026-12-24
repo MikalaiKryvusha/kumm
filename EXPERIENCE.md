@@ -107,6 +107,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0833 · 2026-12-24 · ❌→✅ · #tools #dry #git
+class: act-without-checking-target
+none-cheap: the row in the table of tools is the cheap part, the look before the name is a habit
+**A new tool got the name of one the project had since the day before, and wrote over it.** `komp_cvar_help.py` did the same work already, it had no row in the table of tools, and nobody had looked.
+The answer of the editor said «updated» and not «created», that was the only sign. It came back from git, equal to the last commit.
+**Lesson:** before a tool gets its name: `ls testcases/tools | grep <word>` and `git ls-files | grep <word>`. A tool without a row in HOUSE_RULES_REFERENCE.md is built a second time.
+**Repro:** `git status --short -- <file>` right after writing a file meant to be new: ` M` in place of `??` says it was there.
+
 ### EXP-0832 · 2026-12-24 · ❌→✅ · #oblivion #lua #ue4ss #mods #testing
 class: verified-on-the-easy-case
 none-cheap: whether a number is an original one is a question for a reader, the grep below only lists the places
