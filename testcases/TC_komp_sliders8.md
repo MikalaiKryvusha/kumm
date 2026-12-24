@@ -3,7 +3,7 @@
 > **Created:** 2026-12-24 17:15 +03:00 Minsk · by the seat game046i
 > **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), last chapter · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
 > **Basis:** [OWNER] 24 December 2026 13:30 Minsk · «все 8 добавляем», verbatim in plan 166 · his words of 21 December 20:37 about heavy sliders, there too
-> **Status:** 🔧 the models of the script are green, nothing of it has been in the game
+> **Status:** 🔧 step 2 has run on 24 December 2026, [report](reports/2026-12-24_komp_sliders8.md), four of eight work. The page with their rows has not been in the game
 > **Outbound:** `testcases/tools/komp_sliders8.py` (step 2), `komp_menu166.py` (step 5), `komp_first272.lua`, `komp_level257.lua`, `komp_numeric258.lua`, `tools/pack050/test_fog_distance.py` of the pack
 
 **Dimensions:** the number (eight) · its value (own, both ends, between) · how it comes (mouse, arrow, typed, level of the group, saved from the last game, reset, taken back) · who the player is (new, from 0.4.2 to 0.4.5, from a pack before the sliders) · place of the slider (page, menu «Графика») · language · size of the screen.
@@ -14,10 +14,10 @@ For every row: own, low, high, own, low, high from one camera while the clock st
 
 | Case | Expected | Status |
 |---|---|---|
-| S1 taken | the engine answers with the number at once, without a load | open |
-| S2 seen | low and high differ by more than the two stills of `own`, and the eye sees what the name of the row promises | open |
-| S3 cost | the frame of the video card at both ends, written into the description when it is heavy | open |
-| S4 back | the number of the game stands again at the end | open |
+| S1 taken | the engine answers with the number at once, without a load | pass, all |
+| S2 seen | low and high differ by more than the two stills of `own`, and the eye sees what the name of the row promises | pass: fog distance, blur, lamps, clouds · fail: shrubs, particles · open: textures after a restart, detail of the fog in another place |
+| S3 cost | the frame of the video card at both ends, written into the description when it is heavy | blocked, it wants the game in front |
+| S4 back | the number of the game stands again at the end | pass, all |
 
 A number that fails S2 goes to Nikolai with its stills, he decides about it again.
 
@@ -27,7 +27,7 @@ A number that fails S2 goes to Nikolai with its stills, he decides about it agai
 |---|---|---|---|
 | smoke N1 | the page of graphics is opened | eight rows more, each below its group, name, number and words in the language of the pack, nothing is cut | open |
 | smoke N2 | the menu «Графика», every new slider to both ends | the world changes as in step 2, the number in the row and in the engine are equal | open |
-| N3 | an arrow, a pull, a typed number, R | as with the eleven. The detail of the fog runs from 16 on the left to 4 on the right | open |
+| N3 | an arrow, a pull, a typed number, R | as with the eleven. The blur at 0, 0.3, 0.6 and 1 in one turn grows each time, r.MotionBlurQuality is 0 at 0 and 4 above | open |
 | N4 | «Применить изменения», leave, a new start | the eight numbers stand in the rows, in the engine and in the fog | open |
 | N5 | a change, then out without «Применить изменения» | the number from before, in the fog too | open |
 | N6 | a level of the group after an own number | the slider takes the number of the level. The distance of the fog and the blur have no group and stay | open |

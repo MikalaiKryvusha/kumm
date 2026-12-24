@@ -107,6 +107,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0837 · 2026-12-24 · ❌→✅ · #oblivion #graphics #testing #measure #claims
+class: reads-the-number-not-the-picture
+mechanized: in part, `komp_sliders8.py` takes every end twice, and the two stills of one setting are the measure for the ends
+**A setting that takes the number has not yet done anything.** Of eight numbers of the engine all eight answered with the new value at once, and four changed no picture. The other way round the picture as a whole
+said «no difference» for the shadows of lamps, and a piece in full size showed a hard edge turn soft.
+**Lesson:** ask three things apart: is the number taken, does the eye see it where the name promises it, and what does it cost. The eye looks at a piece in full size at the place where the thing works. A
+multiple says nothing where the start is 0, look for the zero before the slider is drawn. And before a price is measured, one setting is measured against itself: here the same number gave 12.17 and 17.03 ms.
+**Repro:** `.work/sliders8/runs/s1`, report 2026-12-24_komp_sliders8.md.
+
 ### EXP-0836 · 2026-12-24 · ❌→✅ · #oblivion #pictures #measurement #testing #tools
 class: verified-on-the-easy-case
 mechanized: `test_oblivion_ui.py` of the pack, `test_an_arrow_with_a_new_drawing_is_new`, and `released()` of `oblivion_ui.py` refuses any archive but the published one

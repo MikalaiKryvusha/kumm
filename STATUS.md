@@ -57,12 +57,15 @@ Order: `.work/team045c/helper_build046j.txt`, confirmed by `main045j` at 18:14. 
 <!-- /build046j -->
 
 <!-- game046i -->
-## The eight further sliders, seat game046i, session 634a66e4, from 17:01 on 24 December
+## The eight further sliders, seat game046i, session 634a66e4, 17:01 to 18:25 on 24 December, handed over at 80 % of its window
 
-- [ ] 🎚️ **[Plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), last chapter.** The game is not mine yet: main045i puts the menu into his own build first and says when.
-- **Stand:** `testcases/tools/komp_sliders8.py`, walked dry against a pretended game, `.work/sliders8/dry.py`, 14 rows. Two rows for the distance of the fog are new, they write the start of the fog straight into its component.
-- **Draft, not committed,** in `.work/ft_transparent`, written by `.work/sliders8/patch_main.py` and `patch_sliders.py` out of the committed files: eight rows, the range and the start of each wait for step 2 in the game.
-- KNOWLEDGE, both read in the code: the row for textures at an angle belongs below the group of textures, all others stand below the shadows · the mark `KrinikOblivionGraphics.Levels` stands with every player since 0.4.2, so new sliders need a mark of their own, else a player on Ultra gets the numbers of High.
+- [x] **Step 2 has run,** [report](testcases/reports/2026-12-24_komp_sliders8.md). Four work and can be seen: the distance of the fog, motion blur, shadows of lamps, clouds. Shrubs and particles show nothing, textures at an angle show nothing while the game runs, the detail of the fog was not seen in the city.
+- [x] **The four stand in `feature/transparent-settings`,** folder `.work/ft_transparent`, private 284cee5, public df407e0, pushed by nobody yet. Models green with their broken copies. `fog_distance.py` is not connected in `build.py`, it runs behind `fog_pace.py`.
+- [x] **Twelve icons** taken from the models of the game, `testcases/tools/komp_icon_shot.py`, in 0.4.6 since 18:07 · [bug 300](bugs/300_DONE_komp_attack_cancelling.md) closed, the mod works.
+- [ ] **Next seat `game046j`,** its order `.work/team045c/helper_game046j.txt`: build the page, step 5, N1 to N10 of [the cases](testcases/TC_komp_sliders8.md), a second view for three of the silent four, M5 and the long call of the menu, T15 with the robes, Full EN. The rows of the silent four lie in `.work/sliders8/patch_sliders.py` and `patch_main.py`.
+- [ ] **The price of a frame** wants the game in front, his screen, the coordinator asks him. On the hidden desktop it cannot be read.
+- **To clean when the report is read and the sliders are decided:** `.work/sliders8`, `.work/icons293`.
+- KNOWLEDGE: EXP-0837 · which numbers of graphics do nothing in this game, in the engine notebook, chapter on the weathers.
 <!-- /game046i -->
 
 <!-- lua046h -->
