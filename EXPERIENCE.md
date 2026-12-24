@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0819 · 2026-12-24 · ❌→✅ · #oblivion #mods #archives #conflicts #claims #guard
+class: claim-before-evidence
+mechanized: `tools/archive_order.py` of the pack repository, `build.py` refuses a release with an archive that loses all of its assets
+**Context:** the golden Russian map stood in the pack, in the README and in the guide from 0.1.0 to 0.4.5. No player has ever seen it, the archive of the translation covers both of its pictures.
+**Tried / did:** its files had got the prefix `zzz_`, so that it wins. The loader MSPR wrote «does nothing: all 2 of its files are replaced» into its log at every start.
+**Result:** ❌ `zzz_` wins among old `.pak` files, among `.utoc` archives the first name wins. The line of the log was read by nobody for weeks. ✅ The question «which archive is never asked» for all eight variants takes ten seconds from the tables of contents, and it named this one archive and no other.
+**Lesson:** a mod in the pack is a claim until the player's screen has shown it. Whether it can show at all is a question to the files, asked for every mod at once and by the composer. The logs of a loader hold such answers already: read its list of advice once for every release.
+**Trigger:** a sentence «the mod gives you …» without a still of it, a prefix that shall make a mod win, a line «does nothing» in a log.
+**Not for:** files inside a `.pak`, and plugins: who takes back whose record is `testcases/tools/komp_plugin_undo.py`.
+
 ### EXP-0818 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #ui #camera #claims
 class: green-by-nothing
 mechanized: `komp_view166.py` reads the distance from the camera to the hero, the water and the enemies in every state, `visits` opens the window eight times
