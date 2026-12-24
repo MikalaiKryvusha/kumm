@@ -29,8 +29,9 @@
 | M9 | After the return with a changed number | the page knows of it: «Применить изменения» keeps it, leaving without it asks | pass, m166a |
 | M10 | The window closes out of the open menu | the world runs, no layer of the freeze is left, the stack of menus is empty, the next window opens | pass, stack 0, m166a |
 | M11 | The next window | the page as in M1 | pass, m166a |
-| M12 | An enemy takes the hero for his target · the hero loses health | the still page is there at once, nothing of the menu is left | |
-| M13 | The button while an enemy fights the hero | to be decided by Nikolai, the page stays as it is until then | |
+| M12 | «кнопка должна открывать меню в любой момент», 24 December 12:19 · an enemy attacks while the menu is open, the hero loses health | the menu stays, the world runs, the sliders work | |
+| M13 | the same words · the button while an enemy fights the hero | the menu opens as in M2 | |
+| M13b | the hero dies behind the menu | as after any death: nothing of the menu is left, a save loads, the next window opens and its page is whole | |
 | M14 | Q, E, A, D, F, T in the menu | the menu stays, no page changes | |
 | M15 | Every way out of the window after the menu, `komp_view_ways.py` | the menus open again, bug 289 | |
 | M16 | The title menu | no such button, the page of 0.4.5 | |
