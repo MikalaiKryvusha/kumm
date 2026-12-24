@@ -17,7 +17,7 @@ Not reproduced on purpose. What had been done before it:
 
 | Run | Before it |
 |---|---|
-| r8c, 24 December 04:54 to 05:03 | the hero died soon after the load, ten openings in a row did nothing. It was laid to the dead hero |
+| r8c, 24 December 04:54 to 05:03 | ten openings in a row did nothing. The hero was dead at 05:01:54, health -2, the game's own screen «Загрузить игру» stood, `r8c/now.webp`. Another case than this bug |
 | r9a, 24 December 06:57 to 07:19 | about 25 openings were fine. Then two fights with three creatures while `tgm` was on, `killall` three times, `player.forceav health 60` and `5000`, `tcai` and `tai` off and on, a second `positionworld` to the same place, a free camera, seven dead creatures hidden. Every opening after that did nothing |
 | r10b, 24 December 08:49, build 19, public dc5f15b | a fresh game, no fight, no `killall`, no second travel. The page of graphics open and living, `player.forceav health 60`, the world stood 58 ms after the bar had fallen, then `player.forceav health 5000`, quit, `tgm`. From then on nothing opened, eight visits in a row |
 | r10c, 24 December 08:59, build 19 | nothing at all but page of graphics, quit, page of the saves, quit |
@@ -92,7 +92,7 @@ Closed from the living page everything is well, that is why `visits` and `cases`
 - [ ] Applied in the branch by the coordinator, then a new build number and `visits`, `cases`, `danger` on it. Proven on a copy, r10f: `false` in `still()`, the smallest change, and it is the game's own way. The old core goes on holding its menu by the 1 of the window. The `true` of `UnFreeze` in the same module asks for a 4 that is not there, `false` is the pair to it, measured has been only `true`. Look that the world stands behind the sound, the inventory and the map, and in V11.
 - [ ] `visits` closes from every page, as `testcases/tools/komp_view_ways.py` does. That one was red on build 19, r10e, and green on the copy, r10f.
 - [ ] `arms.py` once more: open, still, loss, heal.
-- [ ] r8c, 04:54, had no such module when its menus stayed shut. That one is not explained by this.
+- [x] r8c, 04:54, had no such module when its menus stayed shut. Explained by its still of 05:01:54, looked at on 24 December 2026, 09:55, seat game045b: the hero was dead and the screen for loading a game stood, and the old core opens nothing over a menu. The hour of the death is not known, so for the first openings, 04:58, it is the likely reason and not a seen one.
 
 ## Links
 
