@@ -112,7 +112,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | 4433 | Stop combat guard fix | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | not run, a guard who stops the fight |
 | 5759 | Shield Spell Durability Bug Fix · Krinik Modified | keep | the card, read before it came in | [report](../../testcases/reports/2026-12-24_komp045_c5_c6.md) | the armour wears under a shield, measured |
 | 2195 | Dungeon Detection Fix · Krinik Modified | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | not run, the distance of a crime |
-| 2445 | Simple Uncapped Skills | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
+| 2445 | Simple Uncapped Skills | repair | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_teachers.md) | done, 110 became 111. Six of its masters had lost their limit, [bug 288](../../bugs/288_komp_teachers_above_100.md) |
 | 2323 | Simple Uncapped Attributes | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | 1846 | Skill and Magicka Cost Scaling Uncapper | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | read, the damage above 100 was not measured with it alone |
 | 2068 | Attributes Damage Scaling Uncapper | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | the same |

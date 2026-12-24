@@ -1,7 +1,7 @@
 """A tour through what the archives and the lights of Full show, for the open rows of ideas/oblivion/VERDICTS.md. [NOT-TESTED in the game]
 
   komp_tour.py guest <lock name> [screen|numbers|markers|wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
-                                                        on the hidden desktop, about eighteen minutes for all six parts, nothing of the game is changed
+                                                        on the hidden desktop, about nineteen minutes for all six parts, nothing of the game is changed
   komp_tour.py sheets <run folder>                      the stills four by four once more, without the game
 
 Every case is one for the eye: does the thing look whole, are its surfaces those of the mod, is nothing white, pink, stretched or missing. A sheet is named by
@@ -63,6 +63,19 @@ MARKERS = """
 
 
 class Tour(Run):
+    def clock(self, seconds=60):
+        """Adjusted Timescale: a minute of ours is ten of the game. Read from the clock over the compass, before the tour stops the time."""
+        def now():
+            text = " ".join(self.g.screen("clock"))
+            found = re.search("([0-9]{1,2}):([0-9]{2})", text)
+            assert found, "no clock on the screen: " + text[:200]
+            return int(found[1]) * 60 + int(found[2]), time.monotonic()
+        first, a = now()
+        time.sleep(seconds)
+        last, b = now()
+        speed = (last - first) % 1440 / ((b - a) / 60)
+        self.check("the speed of the day", 8.5 < speed < 11.5, f"{first // 60}:{first % 60:02} to {last // 60}:{last % 60:02} in {b - a:.0f} s, {speed:.1f} times, rows 258")
+
     def numbers(self):
         """The game settings of the plugins, is each what the game counts with. Read from outside, the hero is not needed."""
         import komp_settings_live as live
@@ -223,6 +236,7 @@ def inside(name, parts):
         tour = Tour(folder)
         tour.g.ready()
         tour.god(True)
+        tour.case("clock", tour.clock)
         tour.con("set timescale to 0", "set gamehour to 12")
         for part in parts.split(","):
             tour.case(part, getattr(tour, part))

@@ -107,6 +107,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0825 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #claims
+class: red-from-the-step-before
+mechanized: in part, `komp_view_ways.py` prints «the window does not open at all» apart from a wrong stack, and each of its rounds gets a start of its own
+**Context:** bug 289. The stand of the six ways out was run twice in a game that had been locked before it began: once by a lesson at a master, whose talk stayed in the stack of the old core, once by the round before it, whose damage could not be repaired by hand.
+**Tried / did:** the printing said FAIL for build 19 and for the repaired copy alike. The very first way of the round had failed at a step that comes before the thing under test, so the red was not its own. A fresh start for each round: build 19 red on three ways, the copy green on six.
+**Result:** ✅ two starts of the game lost, no wrong verdict written. Had only build 19 been run after the lesson, its red would have looked like the proof we were waiting for.
+**Lesson:** a red counts only when the first step before the thing under test has passed in the same start. Read the first FAIL and ask whether the subject had been touched by then. One start for one round when the round may leave the game locked.
+**Trigger:** a stand that shares its start with another one, every row red from the first line, a red one has hoped for.
+**Not for:** cases that leave the world as they found it, those may share a start.
+
 ### EXP-0824 · 2026-12-24 · ✅ · #oblivion #reverse #ui #menus #ue4ss
 class: meaning-by-name
 mechanized: no, the note stands in the game map at `VFreezeInMenuSubsystem`
