@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0812 · 2026-12-24 · ✅ · #oblivion #mods #audit #occam #ue4ss
+class: two-owners-for-one-thing
+**Context:** the audit of a foreign script that worked on a second thread, bug 281. The obvious next step was to move it to the game thread.
+**Tried / did:** before the repair its own log was read, 585 lines «was A, is now A», then every binary of the pack was searched for the name of the folder it reads.
+**Result:** ✅ The loader of other mods had done the same work a second earlier, inside the game's own step and with a check. The repair would have been good code for nothing.
+**Lesson:** before repairing a mod ask what it changes. Compare the state before and after its work, a log often has both. Then ask who else in the pack knows the same file or setting.   → link: ideas/oblivion/nexus-1272.md
+**Repro:** `python -B -X utf8 testcases/tools/komp_syncmap_log.py .work/mods045/runs`, and a search for the name of the folder in the exe and all libraries, ASCII and UTF-16.
+**Trigger:** a verdict about any mod that writes into a list of the game, epic 180.
+**Not for:** two mods with one file and different values, there the order decides and one of them loses.
+
 ### EXP-0811 · 2026-12-24 · ❌→✅ · #oblivion #launcher #disk #measuring #claims
 class: the-second-name-nobody-counted
 **Context:** the launcher offers old pack folders for removal and says what comes free. The review had measured 13.6 GB in the game of Nikolai.

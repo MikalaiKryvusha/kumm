@@ -1,7 +1,7 @@
 """One guarded game session for a case runner: lock, start through Play, the world, quit, saves verified. Import it.
 
   with_lock(who, what, minutes)   context: takes the machine lock or stops, releases it only when no game is left running
-  start(folder, who, saves=None, lang='ru')  komp_run.ps1 in the background and komp_enter.py, returns with the hero in the world
+  start(folder, who, saves=None, lang='ru', enter=True)  komp_run.ps1 in the background and komp_enter.py, returns with the hero in the world
   stop(folder)                    quit, wait until komp_run.ps1 has put every save back
   running()                       is any game process alive
 
@@ -44,7 +44,8 @@ def with_lock(who, what, minutes):
             subprocess.run([*LOCK, "release", "--who", who], check=True)
 
 
-def start(folder, who, saves=None, lang="ru"):
+def start(folder, who, saves=None, lang="ru", enter=True):
+    """enter=False comes back as soon as the process is there, for cases of the title and the main menu."""
     folder = Path(folder)
     if running() or folder.exists():
         raise SystemExit("the game runs or the run name is taken")
@@ -63,7 +64,8 @@ def start(folder, who, saves=None, lang="ru"):
         if guard.poll() is not None:
             raise SystemExit("no start: " + output.read_text("utf8", "replace"))
         time.sleep(1)
-    subprocess.run([sys.executable, "-X", "utf8", str(TOOLS / "komp_enter.py"), str(folder), lang], check=True)
+    if enter:
+        subprocess.run([sys.executable, "-X", "utf8", str(TOOLS / "komp_enter.py"), str(folder), lang], check=True)
 
 
 def crash_window(folder):

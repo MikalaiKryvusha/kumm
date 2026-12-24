@@ -207,6 +207,13 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 - **Who comes back after death:** 341 of the 390 places of guards carry the respawn flag (ACBS 8), the game puts the same person there again when the cell is reset. That is after 72 game hours: `iHoursToRespawnCell` is built into the exe (`exe+0x8FABDA0`), no plugin of Full 0.4.4 changes it, at the timescale of 10 it is 7 h 12 min of play. The 49 places without the flag are mostly people of quests, `MQ10BrumaGuard` for one. No bandit, marauder, necromancer or vampire placed by name comes back, their lists fill the place anew.
 - The shop of finished spells reads the same fee setting as the altar of spells, `exe+0x8FB5B08`, so a changed setting changes the shop too. Slot 0x578 of an actor's vtable is `int GetActorValue(int)`, PlayerCharacter has its own, 65F7DA0. Both altars: `researches/NEW_magic_altars.md` of `feature/magic-altars`.
 
+### Which model belongs to a form, and who writes that list (24 December 2026, 1.512.105.0, read from the logs of 38 starts)
+
+- `TESSync.AllForms` (`/Script/Altar.TESSync`, a map from the number of a form to an Unreal asset) holds 143 945 pairs of the game. The step `Initialize_Runtime_SyncMap` of the main loop fills it once in a start, 0.4 s before the main menu is ready. Files `Data/SyncMap/<plugin>.ini` are no part of the game.
+- **The loader MSPR 0.6.0 adds the pairs of the plugins inside that step,** with the load order of the game, and reads each one back: 585 in Full 0.4.5. `TESForm::SetFormID` is hooked too, because a form that shares its model with one of the game would else take the wrong number.
+- TesSyncMapInjector (Nexus 1272) writes the same pairs a second time from a second thread, 0.7 s behind the ready menu. It changed nothing in 38 starts, [card](../../ideas/oblivion/nexus-1272.md), `testcases/tools/komp_syncmap_log.py`.
+- MSPR warns: form 000EDA of ThievesGuildInfinitum has the model of the Varla stone 00000194, the inventory tells that thing by its number, so the text and the button of the stone may appear on it. Not looked at.
+
 ### The hour of the game on the side of Unreal (23 December 2026, 1.512.105.0, read in the exe with `komp_exe_native.py`)
 
 - `ATMSubsystem` (`/Script/AtmosphericToolRuntime`) keeps the hour of the day as a float from 0 to 24 at +0x2C, `GetTime` only returns it. `SetTime` (exec 0x45889E0) and `SetDeltaTime` (exec 0x4588840, step at +0x30) hand a new hour to one function, `exe+0x4568570` (subsystem, hour), which has two more callers inside the subsystem, 0x45847B6 and 0x45849EF.
