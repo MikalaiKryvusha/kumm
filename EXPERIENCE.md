@@ -114,6 +114,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0844 · 2026-12-24 · ❌→✅ · #git #team #shared-folder
+**Context:** seven chats work in one folder of KUMM and one of OblivionRemastered, one index each.
+**Tried / did:** `git add <my file>` and `git commit -F <message>`, then `git pull --rebase --autostash` with its output thrown away, because a push had been refused.
+**Result:** ❌ the commit 022b774 took four staged files of the seat alchemy047 along, under a message about something else. The autostash laid the unfinished work of all seats aside and back, 50 files. Nothing was lost: every file equals the stash a8184621, compared by content. ✅ since then with the paths named.
+**Lesson:** the index of a shared folder belongs to everybody. `git add` by name does not protect the others, `git commit` takes the whole index. A command that touches every changed file, `--autostash`, `stash`, `reset`, `checkout .`, is not run there, and no output of such a command is thrown away.
+**Repro:** `git diff --cached --stat` right before the commit shows the foreign files. I had printed it in the same command and read it afterwards.
+**Trigger:** a commit in a folder where another chat works → `git add <paths>` for new files, then `git commit -F <message> -- <paths>`. A refused push → `git fetch`, look, wait for the other one, push again.
+**Not for:** a worktree of one's own.
+
 ### EXP-0843 · 2026-12-24 · ❌→✅ · #release #shell #git #oblivion #review
 class: shell-lied
 none-cheap: one grep over a new script, the line is below
