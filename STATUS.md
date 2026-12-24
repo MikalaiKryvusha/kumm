@@ -84,6 +84,16 @@ KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md
 - KNOWLEDGE: a setting that hides a thing does not stop its work, EXP-0807 · how the release texts are made, `.work/docs045/HANDOVER.md` · the sheet of the altars, `testcases/tools/komp-souls/magic_sheet.cjs` · two launchers lie in the public tree, the architecture report.
 <!-- /docs045 -->
 
+<!-- launcher056 -->
+## Launcher 0.5.6, seat launcher056, session 111717ae, finished on 24 December 2026 03:35
+
+- **Done:** launcher 0.5.6, bugs 283 and 284, [stands](testcases/reports/2026-12-24_launcher056_settings.md), [release](testcases/reports/2026-12-24_launcher056_release.md). What waits: [the next version](plans/launcher057_backlog.md).
+- [ ] **Bug 281 for 0.4.6** is with the seat `lua046`, order `.work/team045c/lua046.txt`, branch `feature/lua-one-thread` of both repositories. Written and replayed without the game, the row in the composer and the game are open.
+- [ ] **His question of 03:05,** Russian names for spells and potions, waits for a case in the game, [bug 173](bugs/173_komp_altar_name.md), asked of `game045`.
+- [ ] `.work/launcher056` goes when 0.4.5 is out, the coordinator uses it for c7.
+- KNOWLEDGE: EXP-0811, bytes come free with the last name of a file · his words of 02:59, every weapon and armour is one of a kind, in [GOAL.md](GOAL.md#generation-and-inheritance-in-krinik-oblivion) and [idea 37](ideas/oblivion/37_item_level_and_quality.md) · one window stand of the launcher at a time, in the house rules reference.
+<!-- /launcher056 -->
+
 <!-- arch045 -->
 ## The review of the architecture, seat arch045, session f00ca80e, closed on 24 December 2026 by his word of 02:50
 

@@ -57,7 +57,7 @@ Functional run: runs 4 to 8 · the installer and the window of the built EXE · 
 
 ## 6. Traces
 
-`.work/l056`: `r1`, `r2`, `r3`, `r3b`, `r4` the outputs, `win` the pictures of the window, `closed.sh` the commands, `look.cs`, `freed.cs` and `names.py` the measurements. Branch `release/launcher-0.5.6` of the public repository.
+Branch `release/launcher-0.5.6` of the public repository, in public `main` since the release. The outputs, the pictures of the window and the three small measurements lay in `.work/l056`, deleted on 24 December at 03:35 after the update of 0.5.0 to 0.5.5 from the public address had passed, [report](2026-12-24_launcher056_release.md). The commands of section 3 make them again. The stands that press buttons run one after the other, the others side by side: `komp_updates_install.py` · `komp056_window.py`, `komp_updates_window.py`, `komp050_review.py` · `komp110_settings.py` with `KOMP_TEST_TREE` naming a folder of `.work` that holds the tree as `github`, `komp110_extension.py` with `KOMP_EXTENSION_EXE`.
 
 ## 7. Verdict
 
