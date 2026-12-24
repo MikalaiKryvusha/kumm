@@ -47,11 +47,13 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 | Kind | Pictures asked for | Without a new one |
 |---|---|---|
 | armour | 254 | 16: four of the watch · five of fur for a woman, the man's are in the set and stand in for them · old cuirass of the palace guard 064F75 · armour 033525 (two places) and helmet 051B47 of the Mythic Dawn · apron of Rythe 0C5B4A · black robe of the dremora 066A33 · robe of the emperor 00C4D5 |
-| weapons and arrows | 170 | 3: hoe and rake of Mehrunes' Razor, Dwarven arrow 022BE2 |
+| weapons and arrows | 170 | 2: hoe and rake of Mehrunes' Razor. The Dwarven arrow 022BE2 was counted here first and is new in the set, seen by eye: a thin thing fills so little of its picture that the distance, 5.9, stays under the border of 6 |
 | clothes, rings, amulets | 198 | 197, the set has none |
 | ingredients, books, keys, potions, the rest | 402 | 398, the set has none |
 
-[AI] Order: armour and weapons first, 12 pictures to take beside the cuirass, `game046i`. Then the sliders, they go before. Then clothes, when the first list has shown how much of it runs without a hand. The small things only with his word. [/AI]
+**Taken on 24 December 2026 by 17:38,** `game046i`: all four of the watch, the old cuirass, armour and helmet of the Mythic Dawn, apron, black robe, robe of the emperor, hoe, rake, `.work/icons293/own`, 12 things, 256 and 1024 each. The sheet for him: `.work/НА ОТСМОТР НИКОЛАЕМ/046 значки доспехов/vse_novye_snimki.webp`, opened on his screen at 17:41. Again: the rake, its teeth look away, and the hoe, its blade is small, the Mythic Dawn cut to the body.
+
+[AI] Order: the sliders go before the clothes. The clothes can be taken from one list, about 8 s a thing, when the model and the colour are read from the record: robes share one model and the material makes the colour, a worn thing is taken from its front, 90 degrees, the sky has to be overcast, a clear one paints metal blue. My advice to him: the clothes in the version after 0.4.6. The small things only with his word. [/AI]
 
 ## Fix plan
 
