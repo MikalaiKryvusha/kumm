@@ -108,8 +108,8 @@ local function run(code)
     colour:hand(0.55) assert(near(engine["r.Color.Mid"], 0.55), "a row beside it gets its number at once")
     grass:hand(1.0) colour:hand(0.5) assert(near(engine["r.Color.Mid"], 0.5)) pass(500) is("the other row does not lose the grass", 1.0, 1.0, 5)
     grass:hand(1.2) event("SettingMenu_Apply") is("F takes the number the hand has chosen", 1.2, 1.2, 6)
-    -- The game puts the row back first, the row and not the engine, then the event of the key is over.
-    local function back(x) grass.holds = x grass.Slider:SetValue(x) grass.Slider.EditableText:UpdateTextNumber(x) event("SettingMenu_Reset_") end
+    -- The game puts the row and the engine back first, then the event of the key is over.
+    local function back(x) if not near(grass.holds, x) then grass.holds, engine["grass.DensityScale"] = x, x sowings = sowings + 1 end grass.Slider:SetValue(x) grass.Slider.EditableText:UpdateTextNumber(x) event("SettingMenu_Reset_") end
     grass:hand(1.3) event("SettingMenu_Reset_") is("a reset right after a step shows the number of the row", 1.2, 1.2, 6) pass(500) is("and it stays", 1.2, 1.2, 6)
     grass:hand(1.3) pass(500) is("a step that has reached the world", 1.3, 1.3, 7) back(1.2) pass(50) is("a reset takes the world back as well", 1.2, 1.2, 8)
     back(1.2) pass(500) is("a reset without a change sows nothing", 1.2, 1.2, 8)
@@ -141,7 +141,6 @@ for _, m in ipairs({
     {"our own call waits too", "    if passing then return end\n    applyCap", "    applyCap"},
     {"a reset is undone", "=function() reset() view.key() end", "=function() view.key() end"},
     {"a reset leaves the row at the number of the hand", "        w.slider:SetValue(x)\n        label(w.slider,x,w.name)\n", ""},
-    {"a reset leaves the world behind", "    followSoon(false)\n", ""},
     {"a locked page loses the step", "    if view.away() then return sow() end\n", ""},
     {"the zero of an earlier visit", "        if name~=limit then v:set(", "        if false then v:set("},
     {"a page that is gone", "=function() waiting=nil view.close() end", "=function() view.close() end"},

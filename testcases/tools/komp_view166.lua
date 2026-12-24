@@ -126,11 +126,9 @@ local function lives() return #world.stack == 0 and not world.box and world.blur
 local hands, health, enemies, asked = widget("hands"), 100, {}, 0
 hands.HostileAIs = setmetatable({}, {__len = function() asked = asked + 1 return #enemies end})
 function hands:GetViewTarget() return world.box and player.player_render.BoxBP or layout end -- the box or another camera
-hands.Pawn = widget("pawn")
-hands.Pawn.ActorValuesPairingComponent = widget("values")
-function hands.Pawn.ActorValuesPairingComponent:GetIntModifiedActorValue(n) assert(n == 8) return health end
+local hud = setmetatable({}, {__index = function(_, k) if k == "IsValid" then return function() return true end end assert(k == "HealthBarValue", k) return health / 200 end})
 function FindFirstOf(c)
-    if c == "VFreezeInMenuSubsystem" then return freeze elseif c == "VAltarUISubsystem" then return ui elseif c == "VAltarPlayerController" then return hands end
+    if c == "VFreezeInMenuSubsystem" then return freeze elseif c == "VAltarUISubsystem" then return ui elseif c == "VAltarPlayerController" then return hands elseif c == "VHUDMainViewModel" then return hud end
     error(c)
 end
 function FindAllOf(c)
@@ -143,7 +141,9 @@ end
 View = assert(loadfile(assert(arg[1])))()
 View.log = function(s) error(s) end
 -- The light goes to the row the player works in, as in the game: first OnFocus, then the change.
-local step = View.step
+local step, grab, release = View.step, View.grab, View.release
+View.grab = function(slider) rows.held = true grab(slider) end
+View.release = function() rows.held = nil release() end
 local function light(row) for _, r in ipairs(rows) do r.lit = r == row end View.focus(row) end
 View.step = function(row) light(row) step(row) end
 local passed = 0
@@ -153,7 +153,7 @@ local function hidden(row)
         if i ~= row and r.opacity ~= 0 then return false end
     end
     if not menu.bIsSettingsLocked or rows.list.ScrollBarVisibility ~= 2 then return false end
-    for i, r in ipairs(rows) do if r.see ~= (i == row and 4 or 3) then return false end end
+    for i, r in ipairs(rows) do if r.see ~= (i == row and 4 or not rows.held and 3 or 2) then return false end end -- 2: not drawn, 3: no mouse
     if layout.Blur.opacity ~= 0 or layout.WBP_BackgroundWidget.opacity ~= 0 then return false end
     return rows[row].opacity == (row == 4 and 0.5 or 1) and player.modern_header.opacity == 0 and player.modern_footer.opacity == 0 and menu.DetailsSwitcher.opacity == 0
 end
@@ -258,10 +258,10 @@ View.release() pass(1) check("V11 letting go afterwards does nothing", shown() a
 View.page(menu, 3) pass(2) health = 99 pass(0.3) check("V11 health falls without an enemy: poison, fire, no air", not View.active() and stands())
 View.page(menu, 3) pass(2) health = 120 pass(2) check("V11 health that rises is no danger", View.active() and lives()) health = 120
 hands.alive = false pass(1) check("no hands of the player, as during a load: nothing breaks", View.active()) hands.alive = true
-do local ok = hands.Pawn.ActorValuesPairingComponent.GetIntModifiedActorValue local said
+do local whole = health local said
     View.log = function(s) said = s end
-    hands.Pawn.ActorValuesPairingComponent.GetIntModifiedActorValue = function() error("no such value") end pass(0.3)
+    health = {} pass(0.3)
     check("a look that fails gives the page back to the game and says so", said and not View.active() and stands() and idle())
-    hands.Pawn.ActorValuesPairingComponent.GetIntModifiedActorValue = ok View.log = function(s) error(s) end
+    health = whole View.log = function(s) error(s) end
 end
 print("ok " .. passed)
