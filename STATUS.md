@@ -12,9 +12,9 @@
 
 🎉 **Pack 0.4.5 is public since 24 December 2026 03:50,** [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5), «Latest», 22 files, 390 MB, [report](testcases/reports/2026-12-24_komp045_release.md). Private 64fdb5e and public 138db5f stand on `main` and under the tag v0.4.5. **Launcher 0.5.6 is public since 03:27,** [report](testcases/reports/2026-12-24_launcher056_release.md). The day before it stands in the [history](PROJECT_HISTORY.md#24-december-2026--the-top-of-statusmd-at-the-closing-of-main045c).
 
-**Seats:** `main045d` coordinates after `main045c`, session dc29b3be. `game045` has the game and the lock kumm-mods045, `docs056b` after `docs056` the texts and the mockup, `lua046` the scripts and the audit. RemoteLLM was restarted at 03:48 on his word, all chats were woken again by `%LOCALAPPDATA%/RemoteLLM/restart-kumm-1224.cjs`, the project to-the-river stands in its list.
+**Seats:** `main045d` coordinates after `main045c`, session dc29b3be. `game045`, session 45b7159d, is closed since 24 December 04:16, [OWNER] 24 December 2026 04:14 Minsk · «закрывай свой чат». The game and the lock kumm-mods045 go to `game045b`, order `.work/team045c/game045b.txt`. `docs056b` after `docs056` the texts and the mockup, `lua046` the scripts and the audit. RemoteLLM was restarted at 03:48 on his word, all chats were woken again by `%LOCALAPPDATA%/RemoteLLM/restart-kumm-1224.cjs`, the project to-the-river stands in its list.
 
-**In the game folder** lies candidate c7, Full RU, `game045` films on it. At the end `turn.py back` with PASS: his 0.4.4, aed5d8c2eebe, and the three compass files. He says when he wants 0.4.5 in his game.
+**In the game folder** lies candidate c7, Full RU, the game is closed. At the end `turn.py back` with PASS: his 0.4.4, aed5d8c2eebe, and the three compass files. He says when he wants 0.4.5 in his game. **From the seat game045:** all four editions of 0.4.5 are done, [report](testcases/reports/2026-12-24_komp045_c5_c6.md), clips and stills in `.work/mods045/runs`, `e1`, `r7a`, `f1b`, `f2`. Open, every command in `game045b.txt`: the grass, the probe of the settings, bug 281, the two clocks, then the cabin, the Nirnroot, the display case, the hourglass, Leyawiin with its pairs on 0.4.4, D4 on 0.4.4 with `.work/game045/save5`, a spell and a potion with Russian names over a restart, [bug 173](bugs/173_komp_altar_name.md). Seen by nobody: a line without a voice of 5767, 2195, 4433. KNOWLEDGE: REMOTE.md, «Learned with candidates c5 and c6» · EXP-0810 · `run.py open` and `step`, `film.py` with held frames, house rules reference.
 
 **Where to continue, in this order:**
 
@@ -57,14 +57,15 @@ The next one takes over with `.work/team045c/lua046b.txt`.
 <!-- /lua046 -->
 
 <!-- docs056 -->
-## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b after docs056, session a31f0619, state of 24 December 2026 04:05 Minsk
+## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b after docs056, session a31f0619, state of 24 December 2026 04:14 Minsk
 
 - [x] **Launcher 0.5.6 and pack 0.4.5 are public** with notes, README and guide, 03:27 and 03:50.
-- [x] **The Russian compass moves, the staff on the altar is in 4K:** pictures 9933008, notes 886e8c5 on `main` of the public repository. Seen on GitHub without a login, 53 addresses answer. The coordinator puts the file on the page of the release.
+- [x] **The Russian compass moves, the staff on the altar is in 4K:** on the page of the release since 04:05. **The staff in a fight,** one film for both halves, 6a890a6 and 25bc711 on `main`, the coordinator puts it on the page together with the map.
 - [ ] **The Russian map with the pointer and the click:** the film needs the real mouse, so `game045` waits until Nikolai leaves the screen. Then `komp_release_clip.py <film> 40,165,2290,1710 1 7.6 1200 map_ru.webp --fps 30 --quality 90`, commit, `.work/docs045/notes.py <commit> apply`, commit. Till then the still of the map stands there.
 - [x] **The golden Russian map is no longer promised,** README and `docs/guide/mods.json`, 5f3d967, [bug 285](bugs/285_komp_ru_gold_map.md). The PDF of 0.4.5 still names it.
 - [ ] **Promises left out,** nobody has seen or heard them: `sounds`, `unvoiced`, `guard`, `noise` in `.work/docs045/ready.json`.
-- [ ] **Transparent settings, 0.4.6:** live mockup, `feature/transparent-settings` 397ddcb, folder `.work/ft_transparent`, `tools/pack050/design/live.html`. The stills of the grass lay one below the other and would never have changed, repaired and proven on five grey stills. Next: five real stills by `.work/m166/grass_series.py`, `game045` takes them after bug 281, then Nikolai chooses the fade and the plates by eye.
+- [ ] **Transparent settings, 0.4.6:** live mockup, `feature/transparent-settings` e333412, folder `.work/ft_transparent`, `tools/pack050/design/live.html`. The stills of the grass lay one below the other and would never have changed, repaired and proven on five grey stills. The page fits one window, the answer takes two words. Next: `game045` runs `.work/m166/grass_series.py` on the hidden desktop, before bug 281. Then `worlds.py D:/work/ai_sandbox/KUMM/.work/m166/frames/yaw60` or `yaw120`, `live_check.cjs`, `sheet.py`, KUIPS, a commit, and the coordinator calls Nikolai to the page.
+- [ ] **Resource HUD,** [bug 286](bugs/286_komp_two_clocks_resource_hud.md): the words for README, guide source and notes lie ready in `.work/docs045/resource_hud.py`, nothing is written before the stills of lua046.
 - Nobody independent has read the texts of the two releases. The order with the pitfalls: `.work/team045c/docs056b.txt`, the commands: `.work/docs045/STATE056.md`.
 - KNOWLEDGE: EXP-0813, a stand-in hides what only many can show · `komp_page_moves.cjs` in the house rules reference.
 <!-- /docs056 -->
