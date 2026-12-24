@@ -159,7 +159,7 @@ Read with [komp_exe_read.py](../../testcases/tools/komp_exe_read.py), names reso
 - `VPairedPawn:CancelAnimatedAction`, 484F390, works on the animated action of the pawn, field AD0: it takes the tag of the action from the pawn, 4863480, and marks the action, byte 38. Without an action, or with a marked one, it does nothing and says nothing.
 - `IsAttacking`, 4859F40, asks for that tag in the two lists of the pawn, BA0 and BB0. After a cancel it is false at once.
 - `ConsumeMeleeAttackFatigue`, 484FF00, is called by blueprints alone. Attack-Cancelling, Nexus 1228, takes it for the moment a blow is committed and refuses a block for 0.3 s from there.
-- Not known: when in a blow the commit comes. The trial `cancel` of `komp_trials.py` asks, [bug 300](../../bugs/300_komp_attack_cancelling.md).
+- Not known: when in a blow the commit comes. The trial `cancel` of `komp_trials.py` asks, [bug 300](../../bugs/300_DONE_komp_attack_cancelling.md).
 
 ## Spell light (run 49, 2026-12-20 01:4x, the owner's save)
 
