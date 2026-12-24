@@ -19,8 +19,9 @@ local RANGES={["foliage.DensityScale"]={.1,1,.05},["grass.DensityScale"]={.2,2,.
 -- Pack 0.4.6: further sliders, their groups and tracks. A script from before them is checked as before.
 local FOG="KrinikOblivionGraphics.FogDistance"
 local FURTHER={["foliage.CullDistanceScale"]={"ViewDistanceQuality",{.8,.8,1,1},{.4,2,.05}},["r.Shadow.Virtual.SMRT.RayCountLocal"]={"ShadowQuality",{4,4,4,8},{0,16,1}},
-    ["r.VolumetricFog.GridPixelSize"]={"ShadowQuality",{8,8,16,8},{4,16,1}},["r.MaxAnisotropy"]={"TextureQuality",{0,2,4,8},{0,16,1}}}
-local further=source:find("later=true",1,true)~=nil
+    ["r.VolumetricFog.GridPixelSize"]={"ShadowQuality",{8,8,16,8},{4,16,1}},["r.MaxAnisotropy"]={"TextureQuality",{0,2,4,8},{0,16,1}},
+    ["r.EmitterSpawnRateScale"]={"EffectsQuality",{.1,.25,.5,1},{.1,1,.05}}}
+local further=source:find("later=true",1,true)~=nil or source:find("since=2",1,true)~=nil
 if further then
     RANGES[FOG]={.25,3,.05} RANGES["r.MotionBlur.Scale"]={0,1,.05}
     local known=0
@@ -181,6 +182,15 @@ local function run(code)
         equal(FOG,2.35); equal("r.Shadow.Virtual.SMRT.RayCountLocal",4)
         step(STEPS,{ShadowQuality=3}); frames()
         equal("r.Shadow.Virtual.SMRT.RayCountLocal",8)
+        -- Every further slider follows each level of its group, and the fog, which no engine knows, stays.
+        for name,row in pairs(FURTHER) do
+            local before=level[row[1]]
+            for i=0,3 do
+                step(STEPS,{[row[1]]=i}) frames()
+                equal(name,row[2][i+1]) equal(FOG,2.35)
+            end
+            step(STEPS,{[row[1]]=before}) frames()
+        end
         -- The strength of the blur is ours, its switch is the game's: no number and no level of ours moves the switch, on or off.
         local strength=byName["r.MotionBlur.Scale"]
         for _,switch in ipairs({2,0}) do
@@ -239,8 +249,13 @@ local MUTANTS={
     {"only the first time","        pending=nil\n",""},
 }
 if further then
-    for _,m in ipairs({{"the blur moves the switch of the game","    if name==fog then ModRef:SetSharedVariable(fog,n) end\n","    if name==fog then ModRef:SetSharedVariable(fog,n) end if name=='r.MotionBlur.Scale' then StaticFindObject('/Script/Engine.Default__KismetSystemLibrary'):ExecuteConsoleCommand(FindFirstOf('Engine'),'r.MotionBlurQuality 4',nil,true) end\n"},{"the fog is asked in the engine","    if name==fog then return ModRef:GetSharedVariable(fog) or 1 end\n",""},
-        {"the fog does not hear the row","    own(w,v:get())\n",""},{"every row speaks to the fog","    if name==fog then ModRef:SetSharedVariable","    if name then ModRef:SetSharedVariable"},
+    -- 0.4.6 speaks to the fog by its name, the module after it through the table of numbers no engine knows.
+    local table_of=source:find("local hands = {",1,true)~=nil
+    local tell=table_of and "    if name and hands[name] then act(name,n) end\n" or "    if name==fog then ModRef:SetSharedVariable(fog,n) end\n"
+    local ask=table_of and "    if hands[name] then return held[name] or 1 end\n" or "    if name==fog then return ModRef:GetSharedVariable(fog) or 1 end\n"
+    local all=table_of and "    if name then act(fog,n) end\n" or "    if name then ModRef:SetSharedVariable(fog,n) end\n"
+    for _,m in ipairs({{"the blur moves the switch of the game",tell,tell:sub(1,-2).." if name=='r.MotionBlur.Scale' then StaticFindObject('/Script/Engine.Default__KismetSystemLibrary'):ExecuteConsoleCommand(FindFirstOf('Engine'),'r.MotionBlurQuality 4',nil,true) end\n"},{"the fog is asked in the engine",ask,""},
+        {"the fog does not hear the row","    own(w,v:get())\n",""},{"every row speaks to the fog",tell,all},
         {"the fog does not hear the way back","own(w,w:GetCurrentWidgetValue())","local _=w"}}) do MUTANTS[#MUTANTS+1]=m end
 end
 for _,m in ipairs(MUTANTS) do

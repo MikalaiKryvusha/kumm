@@ -21,13 +21,16 @@ local FURTHER={{"foliage.CullDistanceScale","1.00",{.8,.8,1,1}},{"r.Shadow.Virtu
     {"r.MaxAnisotropy","4",{0,2,4,8}},{"r.EmitterSpawnRateScale","0.50",{.1,.25,.5,1}}}
 local FOG,MARK="KrinikOblivionGraphics.FogDistance","KrinikOblivionGraphics.Levels"
 local LATER={}
-if source:find("later=true",1,true) then
+local WRITES=source:match('mark%.%." (%d)"')      -- the mark this script leaves: 1 before 0.4.6, 2 in 0.4.6, 3 after it
+local SINCE={}                                    -- the mark with which a further slider came
+if WRITES~="1" then
     if source:find('{"TextureQuality"',1,true) then GROUPS[#GROUPS+1]="TextureQuality" end
     DEFAULT[FOG]="1.00"
     DEFAULT["r.MotionBlur.Scale"]="1.00"
     for _,row in ipairs(FURTHER) do
         if source:find('["'..row[1]..'"]={',1,true) then
             LATER[#LATER+1]=row[1] ORDER[#ORDER+1]=row[1] DEFAULT[row[1]]=row[2]
+            SINCE[row[1]]=tonumber(source:match('%["'..row[1]:gsub("%.","%%.")..'"%]={[^}]-since=(%d)')) or 2
             for i=1,4 do GAME[i][#ORDER]=row[3][i] end
         end
     end
@@ -113,7 +116,7 @@ local function run(code)
                 local want=new and GAME[level+1][i] or tonumber(DEFAULT[name])
                 assert(math.abs(tonumber(g.saved[name])-want)<.001,("earlier pack, level %d: %s is %s, not %s"):format(level,name,g.saved[name],want))
             end
-            assert(g.saved[MARK]=="2","the mark is "..tostring(g.saved[MARK]))
+            assert(g.saved[MARK]==WRITES,"the mark is "..tostring(g.saved[MARK]))
         end
         -- Afterwards his own choice stays.
         later=g.saved
@@ -132,6 +135,33 @@ local function run(code)
         g.world({[FOG]="0.50"})
         assert(g.shared[FOG]==.5,"the first world did not tell the fog")
     end
+    if #LATER>1 then
+        -- A row that is not on the page, WAITING in graphics_sliders.py: nobody waits for its number, the others are set and the mark is written.
+        local kept
+        for _,gone in ipairs(LATER) do
+            kept,DEFAULT[gone]=DEFAULT[gone],nil
+            local before=player(3,{[MARK]="1"}) before[gone]=nil
+            g=start(before)
+            clean(g,"without "..gone)
+            assert(g.saved[gone]==nil and g.saved[MARK]==WRITES,"a row that is not there holds the others up: "..gone)
+            for i,name in ipairs(ORDER) do
+                local new=false
+                for _,n in ipairs(LATER) do new=new or n==name end
+                if new and name~=gone then assert(math.abs(tonumber(g.saved[name])-GAME[4][i])<.001,"without "..gone.." "..name.." is "..g.saved[name]) end
+            end
+            DEFAULT[gone]=kept
+        end
+        -- A player of 0.4.6, mark 2, on every level: he gets what came after it, and what he has chosen for the lamps stays, the default too.
+        for level=0,3 do
+            g=start(player(level,{[MARK]="2"}))
+            clean(g,"0.4.6, level "..level)
+            for i,name in ipairs(ORDER) do
+                local want=(SINCE[name] or 1)>2 and GAME[level+1][i] or tonumber(DEFAULT[name])
+                assert(math.abs(tonumber(g.saved[name])-want)<.001,("0.4.6, level %d: %s is %s, not %s"):format(level,name,g.saved[name],want))
+            end
+            assert(g.saved[MARK]==WRITES)
+        end
+    end
     -- An unknown level and a missing object change nothing and raise nothing.
     g=start(player(7)) clean(g,"level 7")
     assert(g.saved["r.ViewDistanceScale"]=="0.80","level 7")
@@ -144,15 +174,18 @@ if broken then
     local function has(text) return source:find(text,1,true)~=nil end
     local copies={
         ["no step"]=cut("adopt() bind()","bind()"),
-        ["forgets the mark"]=cut('s:AddOrUpdateSettingsToSave({ConsoleCommand=mark.." '..(#LATER>0 and 2 or 1)..'"})',""),
+        ["forgets the mark"]=cut('s:AddOrUpdateSettingsToSave({ConsoleCommand=mark.." '..WRITES..'"})',""),
         ["overwrites own numbers"]=cut("and now==read(default,name)",""),
         ["does not apply"]=cut("if #changes>0 then s:ApplyAltarCVARSettings(false) end",""),
         ["wrong level column"]=cut("(tonumber(level) or 9)+2","(tonumber(level) or 9)+1"),
         ["no second chance"]=has("OnFadeToGameBeginEventReceived\",adopt)") and cut("OnFadeToGameBeginEventReceived\",adopt)","OnFadeToGameBeginEventReceived\",function() end)")
             or cut("OnFadeToGameBeginEventReceived\",function()\n    adopt()\n","OnFadeToGameBeginEventReceived\",function()\n"),
         ["decides without levels"]=cut("if not level or not now then return end","if not now then return end"),
-        ["the earlier mark is enough"]=#LATER>0 and cut("if done>=2 then","if done>=1 then") or nil,
-        ["an earlier pack gets all once more"]=#LATER>0 and cut("if done==0 or row.later then","if true then") or nil,
+        ["the earlier mark is enough"]=#LATER>0 and cut("if done>="..WRITES.." then","if done>=1 then") or nil,
+        ["the mark of 0.4.6 is enough"]=WRITES=="3" and cut("if done>=3 then","if done>=2 then") or nil,
+        ["an earlier pack gets all once more"]=#LATER>0 and (WRITES=="2" and cut("if done==0 or row.later then","if true then") or cut("if done<(row.since or 1) and","if true and")) or nil,
+        ["the lamps of 0.4.6 are set again"]=WRITES=="3" and cut('"8",since=2}','"8",since=3}') or nil,
+        ["a row that is not there is waited for"]=WRITES=="3" and cut(' and (default:Contains(name) or not default:Contains("grass.DensityScale"))',"") or nil,
         ["the fog is not told"]=#LATER>0 and cut("adoptLevels() startOwn()","adoptLevels()") or nil,
 
         ["a number swapped"]=cut('"0.60","0.70","0.85","1.00"','"0.60","0.70","1.00","1.00"'),
