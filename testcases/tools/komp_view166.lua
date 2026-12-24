@@ -6,6 +6,7 @@ local timers, last = {}, 0
 function MakeActionHandle() last = last + 1 return last end
 function CancelDelayedAction(h) local had = timers[h] ~= nil timers[h] = nil return had end
 function LoopInGameThreadAfterFrames(_, f) local h = MakeActionHandle() timers[h] = {f = f, loop = true} return h end
+function LoopInGameThreadWithDelay(ms, f) local h = MakeActionHandle() timers[h] = {f = f, at = now + ms / 1000, every = ms / 1000} return h end
 function RetriggerableExecuteInGameThreadWithDelay(h, ms, f) timers[h] = {f = f, at = now + ms / 1000} return h end
 local function pass(seconds)
     for _ = 1, math.floor(seconds / frame + 0.5) do
@@ -15,7 +16,10 @@ local function pass(seconds)
         table.sort(due)
         for _, h in ipairs(due) do
             local t = timers[h]
-            if t then if not t.loop then timers[h] = nil end t.f() end
+            if t then
+                if t.every then t.at = now + t.every elseif not t.loop then timers[h] = nil end
+                t.f()
+            end
         end
     end
 end
@@ -73,8 +77,8 @@ local function page()
     player.IsPlayerMenuClosing, player.active = false, true
     function player:IsActivated() return self.active end
     player.player_render = widget("render")
-    player.player_render.BoxBP = widget("box")
-    function player.player_render.BoxBP:EnableInventoryCamera(on) if on ~= world.box then world.box = on world.blur = on and 0 or 10 end end
+    player.player_render.BoxBP = widget("box") player.player_render.BoxBP.bIsInventoryCameraActive = true
+    function player.player_render.BoxBP:EnableInventoryCamera(on) self.bIsInventoryCameraActive = on if on ~= world.box then world.box = on world.blur = on and 0 or 10 end end
     player.modern_header, player.modern_footer = widget("top"), widget("bottom")
 end
 -- The world: two layers of one name, a camera in the box, a blur. As the probe has read them in the game.
@@ -137,10 +141,14 @@ View.page(menu, 0) check("another page opens no view", not View.active())
 check("the world stands before", stands())
 View.look(menu) check("the page of the last visit is not on the screen, no view", not View.active() and stands())
 menu.switch.index, world.stack = 3, {} View.look(menu) check("the window comes up with graphics, the world is not frozen yet", View.active())
-world.stack, world.box = {LAYER, LAYER}, true View.page(menu, 3) check("then the page is chosen, the world lives", lives())
+pass(0.2) world.stack, world.box = {LAYER}, true player.player_render.BoxBP.bIsInventoryCameraActive = true pass(0.15)
+check("the first layer and the camera come later, the world lives", lives())
+world.stack = {LAYER} pass(0.15) check("the second layer comes by itself, the world lives", lives())
+pass(1.5) check("the window has settled, nothing runs", idle() and lives())
 View.page(menu, 0) check("and stands again", stands()) menu.switch.index = 0
 View.page(menu, 1) check("the page of the game opens none", not View.active() and stands())
-View.page(menu, 3) check("the page of graphics opens it", View.active() and idle() and shown() and lives())
+View.page(menu, 3) check("the page of graphics opens it", View.active() and shown() and lives())
+pass(1.7) check("and settles", idle() and lives())
 check("the world is a little darker behind the menu", dark == 0.3)
 check("the plates are thinner over the world", rows[1].plate.opacity == 0.72 and rows[4].plate.opacity == 0.72)
 
@@ -173,7 +181,7 @@ View.grab(rows[3].Slider) pass(0.1) View.step(rows[3]) pass(5) check("V1 a new n
 View.key() check("V6 Escape while the button is down changes nothing", hidden(3))
 View.release() pass(0.1) View.close() check("V8 closed in the middle of a fade", shown() and idle() and not View.active())
 
-View.page(menu, 3) View.key() check("a key at rest does nothing", shown() and idle())
+View.page(menu, 3) pass(1.7) View.key() check("a key at rest does nothing", shown() and idle())
 menu.Header.see = 1 View.step(rows[2]) pass(0.5) check("a collapsed part stays collapsed", menu.Header.see == 1) pass(4) check("and is still collapsed", menu.Header.see == 1)
 menu.Header.see = 4 rows[3].opacity = 0.5 View.step(rows[2]) pass(4) check("a row the game has made pale since stays pale", rows[3].opacity == 0.5)
 rows[3].opacity = 1
