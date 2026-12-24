@@ -3,7 +3,10 @@
 the lake, 19 m away behind stones, and fought nobody]
 
 🔴 On the hidden desktop C2 to C4 cannot pass: the loader asks GetAsyncKeyState and GetForegroundWindow for the key, so it wants the real mouse and the game in front.
-`post` below reaches Unreal alone. For the run in front the press has to be a real one, testcases/reports/2026-12-24_komp046_camera_lock.md
+`post` below reaches Unreal alone, testcases/reports/2026-12-24_komp046_camera_lock.md
+
+  komp_camera_lock.py front <run folder>  the way that counts: a game that stands open in front, outside by day, nobody near, the screen is free. The button is the
+                                          real one of the mouse. Half a minute, the wolf is taken away again, the game stays open [NOT-TESTED]
 
   komp_camera_lock.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start on the hidden
                                           desktop, a wolf comes at the hero, the button is pressed twice. Nothing of the game is changed. About four minutes
@@ -65,10 +68,19 @@ def post(pid, *messages):
         time.sleep(.08)
 
 
-def inside(name):
-    """On the hidden desktop."""
-    from cases import HOLD, NEW, Combat
-    folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
+def real(pid):
+    """The middle button itself. The loader listens only while the game is in front."""
+    from komp_hidden_still import user, window
+    assert user.GetForegroundWindow() == window(pid), "the game is not in front"
+    user.mouse_event(0x20, 0, 0, 0, 0)
+    time.sleep(.12)
+    user.mouse_event(0x40, 0, 0, 0, 0)
+
+
+def inside(name, front=""):
+    """On the hidden desktop, or with `front` in the open game of that run folder."""
+    from cases import AWAY, HOLD, NEW, Combat
+    folder, language, wolf = Path(front).resolve() if front else WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"], ""
     bad = []
 
     def check(case, ok, *facts):
@@ -77,7 +89,8 @@ def inside(name):
             bad.append(case)
 
     try:
-        session.start(folder, WHO, turn.SAVES["full", language], language)
+        if not front:
+            session.start(folder, WHO, turn.SAVES["full", language], language)
         game = Combat(folder)
         game.ready()
         game.no_idle_camera()
@@ -94,23 +107,25 @@ def inside(name):
                 time.sleep(.2)
             return statistics.median(seen), [round(x) for x in seen]
 
-        game.console("tgm")                               # setav health leaves a hero of this save with 52 points, run r3
+        if not game.state.get("god"):
+            game.console("tgm")
+            game.keep(god=True)                           # setav health leaves a hero of this save with 52 points, run r3
         there = set(game.ask(NEW).split())
         game.console(f"player.placeatme {WOLF} 1 400 0")
         time.sleep(3)
         wolves = set(game.ask(NEW).split()) - there
         assert len(wolves) == 1, f"placed one wolf, new are {wolves}"
         wolf = wolves.pop()
+        game.ask(HOLD, wolf)                              # held first: in run l0946 he was at the hero's feet, below the picture
         game.console(f'"{wolf}".startcombat player')
-        time.sleep(1)
-        game.ask(HOLD, wolf)
+        time.sleep(1.5)
         said, enemies = game.ask(OFF, wolf), game.ask("return tostring(#controller().HostileAIs)")
         check("the wolf stands near the hero and fights him", said != "nobody" and .5 < float(said.split("far=")[1]) < 12 and enemies != "0", wolf, said, "enemies", enemies)
         middle, seen = away()
         check("C1 without a lock the look stays where it was turned", middle > 30, seen)
         game.ask(OFF, f"{wolf} 4")                                 # the enemy nearest the crosshair is taken
         time.sleep(.3)
-        post(game.pid, (DOWN, MIDDLE), (UP, 0))
+        real(game.pid) if front else post(game.pid, (DOWN, MIDDLE), (UP, 0))
         time.sleep(1)
         game.still("locked", 2560)
         middle, seen = away()
@@ -118,18 +133,22 @@ def inside(name):
         check("C2 the first press locks the camera, it comes back to the wolf", held, seen)
         session.say("SEE", "C3 a golden diamond over the wolf:", folder / "locked.webp")
         if held:
-            post(game.pid, (DOWN, MIDDLE), (UP, 0))
+            real(game.pid) if front else post(game.pid, (DOWN, MIDDLE), (UP, 0))
             time.sleep(1)
             middle, seen = away()
             check("C4 the second press lets go", middle > 30, seen)
-        else:
+        elif not front:
             post(game.pid, (KEYDOWN, ESCAPE), (KEYUP, ESCAPE))
             time.sleep(3)
             session.say("INFO", "C5 a key sent the same way has opened a menu:", game.ask(MENU))
             game.still("escape", 1280)
     finally:
-        if folder.exists():
+        if front:
+            game.ask(AWAY, wolf)
+        elif folder.exists():
             session.stop(folder)
+    if front:
+        return session.say("RESULT", "FAILED: " + "; ".join(bad) if bad else "nothing failed")
     log = (folder / "logs/MSPR.log").read_text("utf8", "replace")
     check("C0 the library watches the key", "the target lock key is watched (ok)" in log)
     faults = [x[:200] for x in log.splitlines() if re.search(r"faulted|switched off|ERROR", x)]
@@ -151,7 +170,7 @@ def guest(who):
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    steps = {"guest": guest, "inside": inside}
+    steps = {"guest": guest, "inside": inside, "front": lambda folder: inside("front", folder)}
     if step not in steps:
         raise SystemExit(__doc__)
     steps[step](*rest)
