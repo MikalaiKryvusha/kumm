@@ -1,7 +1,7 @@
 # KUMM — Current Status
 
 <!-- main043 -->
-## 24 December 2026, 01:55 · a new coordinator and two helpers · read this first
+## 24 December 2026, 03:55 · pack 0.4.5 and launcher 0.5.6 are public, the work goes on with 0.4.6 · read this first
 
 🌙 **The rule for the night of 24 December, for this coordinator and every one after it.** [OWNER] 24 December 2026 02:38 Minsk · «Тебе как координатору и твоим последователям правило на ночь 24 декабря: автоматически открывать новых координаторов когда твой чат подходит к концу, и продолжать работать над сборкой. Криник рядом, но может невзначай уснуть».
 
@@ -14,12 +14,12 @@
 
 **Seats:** `main045d` coordinates after `main045c`, session dc29b3be. `game045` has the game and the lock kumm-mods045, `docs056` the texts and the mockup, `lua046` the scripts and the audit. RemoteLLM was restarted at 03:48 on his word, all chats were woken again by `%LOCALAPPDATA%/RemoteLLM/restart-kumm-1224.cjs`, the project to-the-river stands in its list.
 
-**In the game folder** lies candidate c6, Full RU, `game045` films on it. At the end `turn.py back` with PASS: his 0.4.4, aed5d8c2eebe, and the three compass files. He says when he wants 0.4.5 in his game.
+**In the game folder** lies candidate c7, Full RU, `game045` films on it. At the end `turn.py back` with PASS: his 0.4.4, aed5d8c2eebe, and the three compass files. He says when he wants 0.4.5 in his game.
 
 **Where to continue, in this order:**
 
 - [ ] 1. 🎬 The Russian films and the still of the staff from `game045` go to `docs056`, then the notes of the public release are edited: `docs/releases/0.4.5.md` on `main`, `.work/komp045/stage7/patch.notes.md` keeps its first line, the mark krinik-series, `gh release edit v0.4.5 --notes-file`. The files of the release are never touched. Four promises wait for a run: `sounds`, `unvoiced`, `guard`, `noise`.
-- [ ] 2. One start of c7, Full RU, 32 s in the world, by `game045`. Only the guide differs from c6.
+- [ ] 2. One start of c7, Full RU, 32 s in the world, `game045` does it since 03:52, then films on c7. Only the guide differs from c6.
 - [ ] 3. **0.5.0 takes the new `main`** in both repositories, in a folder of its own. 🔴 The public one by plan 178, step 7: `git merge --no-commit main`, then the four prototype folders come back, else git deletes the generator.
 - [ ] 4. The update 0.4.3 to 0.4.5 has not been run, plan 178 asks for it, `komp_updates_real.py` knows 0.4.4 only. Run it **before** v0.4.3 is deleted. Then `pieces.py needed`, `gh release delete v0.4.3` and never `--cleanup-tag`, [plan 179](../OblivionRemastered/plans/179_piecewise_updates.md) on `main` of the private pack. His word stands there.
 - [ ] 5. **0.4.6.** The [transparent settings](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), a live mockup stands in `.work/ft_transparent/tools/pack050/design/live.html`, he has its address since 03:36. [Bug 281](bugs/281_komp_lua_second_thread.md), the run of `komp_lua281.py` after the films, seat lua046.
