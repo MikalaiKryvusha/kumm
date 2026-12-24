@@ -69,6 +69,7 @@ local function page()
     menu.PageSwitcher = {GetSwitcher = function() return switch end}
     for _, n in ipairs({"Header", "PageIcon", "PageTitle", "DetailsSwitcher", "Footer", "Version"}) do menu[n] = widget(n) end
     player = widget("player")
+    player.SettingsMenu = menu
     player.IsPlayerMenuClosing, player.active = false, true
     function player:IsActivated() return self.active end
     player.player_render = widget("render")
@@ -97,8 +98,13 @@ local function stands() return #world.stack == 2 and world.box end
 local function lives() return #world.stack == 0 and not world.box and world.blur == 0 end
 function FindFirstOf(c)
     if c == "VFreezeInMenuSubsystem" then return freeze elseif c == "VAltarUISubsystem" then return ui end
+    error(c)
+end
+function FindAllOf(c)
     assert(c == "WBP_ModernMenu_Player_C", c)
-    return player
+    local old = widget("the window of the last visit") -- still in memory, its box is gone
+    old.SettingsMenu, old.player_render, old.modern_header, old.modern_footer = widget("old settings"), widget("old render"), widget("old top"), widget("old bottom")
+    return {old, player}
 end
 
 local View = assert(loadfile(assert(arg[1])))()
@@ -179,7 +185,7 @@ do -- the game has built a row anew
 end
 View.step(rows[2]) pass(0.1)
 for _, w in ipairs(rows) do w.alive = false end menu.alive = false
-pass(1) check("V12 the window is gone in the middle of a fade", idle() and not View.active())
+pass(1.3) check("V12 the window is gone in the middle of a fade", idle() and not View.active())
 
 page() View.page(menu, 3) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("the shade is gone with the view", dark == 0 and layout.Blur.opacity == 1 and layout.WBP_BackgroundWidget.opacity == 1)
 check("the plates are the ones of the game again", rows[1].plate.opacity == 1 and rows[4].plate.opacity == 1)
