@@ -65,10 +65,10 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | rabbit-s-real-lights-west-weald-inn | Rabbit's Real Lights West Weald Inn | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
 | 3100 | Lumière – Lights of Cyrodiil | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. No report has seen its effect |
 | 3689 | Traveling NPCs Carry Torches | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. No report has seen its effect |
-| white-ayleid-ruins-8k-variant | White Ayleid Ruins – 8k variant | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
+| white-ayleid-ruins-8k-variant | White Ayleid Ruins – 8k variant | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp180_tour.md) | Vilverin stands in white stone |
 | enhanced-tree-bark | Enhanced Tree Bark | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | greener-grass | Greener grass | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp046_r9.md) | two of its pictures are drawn, the third was not loaded, bug 282 |
-| 855 | Ruins of Sutch | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its records are the last word or merged, phase 3. The effect in the game is still to be seen |
+| 855 | Ruins of Sutch | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp180_tour.md) | the ruins stand in the field |
 | 5532 | Display Case Glare Fix | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp045_r1.md) | the stone behind the glass is seen |
 | 5577 | Clutter Glare Fix | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp045_r1.md) | the alembic is glass and not white |
 | 5262 | Leyawiin Grass Ground Fix | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp045_r1.md) | no grass in the street |
@@ -137,7 +137,7 @@ A verdict of the plan stands in a card only for the mods that run code. One tabl
 | 445 | Young Textures Revamped | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | 1284 | Realistic High Quality Skin | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. No report has seen its effect |
 | 1433 | High Quality Underwear and Color Options | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp180_tour.md) | the cloth is whole, front and back |
-| 5850 | Prison Chains Redux | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
+| 5850 | Prison Chains Redux | keep | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | [report](../../testcases/reports/2026-12-24_komp180_tour.md) | the chains in the cell are whole and rusty |
 | 108 | H.U.E. – Handmade Unique Eyes | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | 673 | Younger Dunmer Lady Head Mesh | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
 | 2570 | Reduced Procedural Slope Leaning | open | [plan 180](../../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) | — | its files win, phase 3. What they show is still to be seen |
