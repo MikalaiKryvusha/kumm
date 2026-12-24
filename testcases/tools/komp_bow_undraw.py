@@ -1,6 +1,6 @@
 """Bow Undraw, Nexus 5801, without and with its three files of the animation. Cases of testcases/TC_komp_bow_undraw5801.md. [TESTED in part: 2026-12-24 09:34, B0, B1, B2, B4 ·
-testcases/reports/2026-12-24_komp046_bow.md · NOT-TESTED: the count over the next shot, the number on the screen, B8,
-run with_0943 is void, taking arrows away had taken off the quiver]
+testcases/reports/2026-12-24_komp046_bow.md · NOT-TESTED: the number on the screen, B8,
+runs with_0943 and with_1000 are void: taking arrows away had taken off the quiver, and `equipitem` puts on one arrow of forty]
 
   komp_bow_undraw.py guest <lock name> [without,with]   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
                                          desktop, `without` as the pack stands today and `with` the three files beside it, then they are taken out again. About eight
@@ -119,11 +119,16 @@ def inside(name):
         return rows
 
     def quiver(count):
-        """So many arrows and no more, put on again: `removeitem` takes the quiver off. Seen by the game before anything is judged."""
-        for line in ("removeitem 00017829 99999", f"additem 00017829 {count}", "equipitem 00017829"):
+        """So many arrows and no more. `removeitem` takes the quiver off, `equipitem` puts one arrow on, and what is added then joins the worn ones,
+        as the 200 of `ready_up` joined the 167 of the save. Seen by the game before anything is judged."""
+        for line in ("removeitem 00017829 99999", "additem 00017829 1", "equipitem 00017829"):
             game.console("player." + line)
         time.sleep(2)
-        assert arrows(play("count", 9, 9, -1, .5))[0] == count, f"the quiver does not hold {count} arrows"
+        if count > 1:
+            game.console(f"player.additem 00017829 {count - 1}")
+            time.sleep(1)
+        seen = arrows(play("count", 9, 9, -1, .5))[0]
+        assert seen == count, f"the quiver holds {seen} arrows, not {count}"
 
     try:
         session.start(folder, WHO, turn.SAVES["full", language], language)
@@ -131,11 +136,20 @@ def inside(name):
         game.ready_up()
         game.no_idle_camera()
         time.sleep(2)
+        if files:                           # first: one arrow is what `equipitem` is known to give
+            quiver(1)
+            once = play("last", .3, 6, 3, 8, ((2.2, "drawn"), (5, "held")))
+            rows = play("last_shot", .3, 2.8, -1, 5)
+            check("B8 the last arrow: after the cancel it can still be shot", drawn(once, 2.8) and not drawn(once, 4.2) and drawn(rows, 2) and arrows(rows)[1] <= 0,
+                  f"before the key {drawn(once, 2.8)}, after it {drawn(once, 4.2)} ·", " · ".join(rows[-3:]))
+            session.say("SEE", name, "the last arrow:", folder / "last_drawn.webp", folder / "last_held.webp")
         quiver(40)                          # the screen says «99+» above 99
+        game.still("count_40", 1920)
         rows = play("shot", .3, 2.8, -1, 5)
         first, last = arrows(rows)
         check("B1 an ordinary shot", drawn(rows, 2) and last == first - 1, f"arrows {first} to {last}")
-        rows = play("cancel", .3, 9, 4, 11, ((2.2, "drawn"), (6.5, "held")))
+        game.still("count_39", 1920)
+        rows = play("cancel", .3, 9, 4, 12, ((2.2, "drawn"), (6.5, "held"), (10.5, "let_go")))
         whole, last = arrows(rows)
         lowered = drawn(rows, 3.8) and not drawn(rows, 5) and not drawn(rows, 8.5)
         if files:
@@ -148,6 +162,8 @@ def inside(name):
             first, last = arrows(rows)
             check("B2 B3 the next draw shoots, one arrow is gone since before the cancel", drawn(rows, 2) and last == whole - 1, f"arrows {whole}, after the cancel {first}, after the shot {last}")
             whole = last
+            game.still("count_38", 1920)
+            session.say("SEE", name, "B9, the number on the screen: count_40, count_39, cancel_let_go, count_38 in", folder)
             rows = play("stow", 20, 20, .5, 3)
             check("B4 the key without a drawn bow puts the weapon away", rows[-1].endswith("weapon false"), rows[-1])
             rows = play("ready", 20, 20, .5, 3)
@@ -162,10 +178,6 @@ def inside(name):
             rows = play("after_menu", .3, 2.8, -1, 5)
             first, last = arrows(rows)
             check("B5 a draw broken off by a menu leaves the bow sound", drawn(rows, 2) and last == whole - 1, f"arrows {whole}, after the menu {first}, after the shot {last}")
-            quiver(1)
-            play("last", .3, 6, 3, 8, ((5, "held"),))
-            rows = play("last_shot", .3, 2.8, -1, 5)
-            check("B8 the last arrow: after the cancel it can still be shot", drawn(rows, 2) and arrows(rows)[1] <= 0, " · ".join(rows[-3:]))
     finally:
         if folder.exists():
             session.stop(folder)
