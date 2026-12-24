@@ -107,6 +107,13 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0828 · 2026-12-24 · ✅ · #oblivion #ui #model #timing #testing
+**Context:** the separate menu «Графика», its way in and out takes 1.2 s of fades, delayed calls and three frames for a lock. The stand of the game had passed M7 and M8 twice.
+**Tried / did:** a model of the page in Lua, 240 lines, `komp_menu166.lua`: Escape, the button, another page and the end of the window at each of 91 frames, afterwards the page is compared as one text.
+**Result:** ✅ in its first minute it found what no run by hand would have met: the button pressed within three frames of the return left the page locked for good, Escape dead.
+**Lesson:** what happens over time is walked at every frame in a model, the game proves the few moments a hand can reach. The remote needs half a second for a call, so it cannot even ask about a gap of 50 ms.
+**Repro:** `lua testcases/tools/komp_menu166.lua <menu.lua> [broken]` · **Not for:** what the widgets of the game do of themselves, that is modelled and has to be seen.
+
 ### EXP-0827 · 2026-12-24 · ✅ · #oblivion #ui #ue4ss #mockup #stand
 **Context:** the separate transparent menu of plan 166, from his order at 09:59 to the first start at 10:32.
 **Tried / did:** a live mockup out of the letters, the track and a meadow of the game itself, his two answers, then the code. Before the first start the names of all widgets were asked in the JSON of the blueprints, `LoadedProperties`: five of them were no variables. The stand read every place, size and opacity of the page as one text before the press and after the return.
