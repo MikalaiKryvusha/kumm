@@ -38,6 +38,16 @@ What r9a and r10b have in common: the loss of health behind the living page, a c
 - Without effect: `tcai` and `tai` off again, `wcam stop` once more, the module of the branch anew, the released module anew.
 - A new start of the game was the way out, 64 saves equal before and after.
 
+## What stands between the key and the window, read in the game file 1.512.105.0, 24 December 2026 08:55 to 09:02, seat lua046e
+
+Addresses from the start of the exe. [NOT-TESTED in the game, the numbers of a stuck game are still to be read]
+
+1. `VEnhancedAltarPlayerController:OpenOptionsMenuInput_Pressed`, 488EA10, asks the bridge of the input for a permission and writes the state «pressed» into it. The bridge P is the pointer at 92CE6D0. State of an action: the word P + 4 × number, 2 pressed, 4 released. Permission: the byte P + B9 + number, written once when the bridge is made, 459615A, so it cannot get stuck. Numbers: settings 1D, inventory 21, map 23.
+2. The old core reads these states in its own frame, 65D74D0, and asks four things before the settings open, 65D91E7 to 65D9248: the key, no menu 414 and no menu 3EF on the screen by 65DE180, the byte +848 of the hero is 0, and his virtual function +360 with 0 says no. The hero of the core is the pointer at 941F708.
+3. The manager of the menus of the core is the pointer at 941F808. Its stack of open menus is ten words at +178, 1 alone means the world. The one who opens the window writes into it.
+
+**To compare in a fresh and in a stuck game:** the ten words at +178 and the byte +10 of the manager, the byte +848 of the hero, the words P + 74, P + 84, P + 8C right after a press, the byte P + B8. The first that differs is the cause. Our page closes while the core has gone on in the living world, so the stack is the first suspect.
+
 ## Hypotheses, none checked
 
 1. The old core refuses the menu, for it still counts the hero as fallen or dead, a state `tgm` and `forceav` have confused.
