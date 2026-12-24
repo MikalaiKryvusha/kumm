@@ -1,12 +1,13 @@
 """What every script of UE4SS costs in play, one run, one table. Epic 180, queues 4 to 7. [NOT-TESTED in the game]
 
   komp_lua_cost.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: every main.lua gets
-                                       komp_lua_cost.lua in front, one start on the hidden desktop, 70 s of a hero who stands, the scripts back and compared.
-                                       About four minutes
+                                       komp_lua_cost.lua in front, one start on the hidden desktop, 45 s of a hero who stands in a wood, in a ruin and in a house,
+                                       the scripts back and compared. About seven minutes
   komp_lua_cost.py table <UE4SS.log>   the table once more from a kept log
 
-A row: the mod, what set it going, calls in a second, us a frame, the worst call, calls of a millisecond and more. The first report of each script holds the load
-and is left out, a script without a second report has done nothing in 20 seconds. The remote of the stand is measured too, it never ships.
+A row: the mod, what set it going, calls in a second, us a frame, the worst call, calls of a millisecond and more. A script reports every 10 s while it works.
+The first report of each place holds the way there and is left out, a script that is missing in the table has done nothing. The remote of the stand is measured
+too, it never ships. Rooms are measured since a script may search in every frame for a thing the room does not have, PlayerCamera and its north marker.
 """
 import json
 import os
@@ -27,6 +28,8 @@ WORK, WHO = KUMM / ".work/luacost", os.environ.get("KOMP_LUACOST_WHO", "kumm-lua
 turn.WHO = WHO
 SCRIPTS = turn.GAME / "OblivionRemastered/Binaries/Win64/ue4ss/Mods"
 BOM = b"\xef\xbb\xbf"
+LOG = turn.GAME / "OblivionRemastered/Binaries/Win64/ue4ss/UE4SS.log"
+PLACES = (("wood", ""), ("ruin", "coc Wendelbek"), ("house", "coc ChorrolMagesGuild"))
 
 
 def timed(body):
@@ -41,7 +44,9 @@ def table(log, frames_a_second=60.0):
         reports.setdefault(mod, {}).setdefault(int(number), []).append((float(seconds), kind, label, int(calls), float(total), float(worst), int(heavy)))
     out = []
     for mod, numbers in reports.items():
-        groups = [numbers[n] for n in sorted(numbers) if n > 1]         # the first one holds the load
+        groups = [numbers[n] for n in sorted(numbers)[1:]]              # the first one holds the way to this place
+        if not groups:
+            continue
         time_, sums = sum(g[0][0] for g in groups), {}
         for group in groups:
             for _, kind, label, calls, total, worst, heavy in group:
@@ -63,7 +68,7 @@ def show(rows):
 
 def inside(name):
     """On the hidden desktop."""
-    from komp_live import Live
+    from komp_live import Live, scene
     from komp_mspr_cost import attach
     folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
     try:
@@ -71,14 +76,23 @@ def inside(name):
         game = Live(folder)
         game.ready()
         game.no_idle_camera()
-        game.still("world", 1920)
         page = attach(game.pid)["MSPRModMenu.dll"]
-        first = page()
-        time.sleep(70)
-        last = page()
-        rate = (last["costFrames"] - first["costFrames"]) / (last[".sumFrames"] - first[".sumFrames"])
-        (folder / "rate.txt").write_text(f"{rate:.2f}", "ascii")
-        session.say("PASS" if rate >= 20 else "FAIL", name, f"{rate:.0f} frames a second")
+        for place, way in PLACES:
+            if way:
+                scene.channel.wait(20)
+                assert scene.send("kcscmd", way) == "OK submitted", way
+                time.sleep(50)                      # REMOTE.md: no command within 45 s of a travel
+                game.ready()
+            game.still(place, 1920)
+            first, start = page(), LOG.stat().st_size
+            time.sleep(45)
+            last = page()
+            with LOG.open("rb") as f:
+                f.seek(start)
+                (folder / f"{place}.log").write_bytes(f.read())
+            rate = (last["costFrames"] - first["costFrames"]) / (last[".sumFrames"] - first[".sumFrames"])
+            (folder / f"{place}.rate").write_text(f"{rate:.2f}", "ascii")
+            session.say("PASS" if rate >= 20 else "FAIL", name, place, f"{rate:.0f} frames a second")
     finally:
         if folder.exists():
             session.stop(folder)
@@ -96,9 +110,13 @@ def guest(who):
     with swapped(files, WORK / "kept"):
         code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name]).returncode
         print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL) |Error|GONE", x)), "\nexit", code)
-    rows = table((WORK / "runs" / name / "logs/UE4SS.log").read_text("utf8", "replace"), float((WORK / "runs" / name / "rate.txt").read_text()))
-    (WORK / f"{name}.json").write_text(json.dumps(rows, indent=1), "utf8")
-    show(rows)
+    for place, _ in PLACES:
+        log = WORK / "runs" / name / f"{place}.log"
+        if log.exists():
+            rows = table(log.read_text("utf8", "replace"), float(log.with_suffix(".rate").read_text()))
+            (WORK / f"{name}_{place}.json").write_text(json.dumps(rows, indent=1), "utf8")
+            print("==", place)
+            show(rows)
 
 
 if __name__ == "__main__":

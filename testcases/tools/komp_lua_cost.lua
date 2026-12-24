@@ -36,7 +36,7 @@ local function timed(label, work)
         depth = depth - 1
         if depth == 0 then
             add(rows, label, now - began)
-            if now - last >= 20 then report(now) end
+            if now - last >= 10 then report(now) end
         end
         if not answer[1] then error(answer[2], 0) end
         return table.unpack(answer, 2, answer.n)
