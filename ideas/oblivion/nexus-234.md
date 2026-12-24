@@ -18,3 +18,5 @@
 - **Quality.** Two of its numbers do harm: a greeting may repeat every 2 seconds, a player counted twenty in a row from one man in his way, and talks begin from 140 metres, so subtitles come from people nobody sees.
 
 **Open.** Our own: only the distance of the greeting, `fAIMinGreetingDistance`, the rest as in the game.
+
+**Read on 24 December 2026 23:04 by the seat alchemy047b, not seen in the game.** The number of today is 150 units of the game, 2.1 m, it stands in the executable, 1.512.105.0, and none of the 81 plugins in force changes it. `fAIGreetingTimer` is 20, `fAISocialRadiusToTriggerConversation` 1800 by Oblivion.esm. So people already greet from two metres, and the change can only be from there down. Two things are missing before a number is chosen: the number of the author, file 343, not loaded, and who reads the setting, whether the Unreal side has a distance of its own. Then he hears it: the case is a walk past one man at 1, 1.5, 2 and 3 m.
