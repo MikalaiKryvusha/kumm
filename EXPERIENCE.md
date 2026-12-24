@@ -12,7 +12,16 @@
 > an ISO date, an outcome marker (`✅` / `❌` / `❌→✅`), and inline `#tags`:
 >
 > ```
-> ### EXP-0001 · 2026-01-01 · ✅ · #tag #area
+> ### EXP-0816 · 2026-12-24 · ❌→✅ · #git #merge #release #oblivion #plan
+class: verified-on-the-easy-case
+none-cheap: one command asked before a merge, it stands in plan 178 and in this entry
+**Context:** the public version branch 0.5.0 had to take the released `main`. The plan named the command, `git merge --no-commit main`, and then four folders to be restored, because `main` had deleted them.
+**Tried / did:** before the merge the branches were counted, `git rev-list --left-right --count 0.5.0...main` said 0 on the left: 0.5.0 lay wholly inside `main`.
+**Result:** ❌ the command of the plan would have been a fast-forward, `--no-commit` stops only a real merge: the branch would have moved at once and the generator would have been gone without a word. ✅ `--no-ff --no-commit`, the four folders from HEAD, then the commit.
+**Lesson:** a command of git in a plan holds for the shape of the branches it was thought for. Ask for the shape first: `git merge-base --is-ancestor <branch> main` says yes, then every deletion of `main` comes along without a stop.
+**Trigger:** a branch takes a released `main` that has dropped something the branch still needs.
+
+### EXP-0001 · 2026-01-01 · ✅ · #tag #area
 > class: <slug from the class list below — the UNIT OF RECURRENCE>
 > **Context:** one line — what was being done.
 > **Tried / did:** the approach, briefly.
