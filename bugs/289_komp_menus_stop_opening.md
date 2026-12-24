@@ -1,10 +1,10 @@
-# Bug 289 — No menu of the game opens any more after the hero has lost health behind the page of graphics
+# Bug 289 — From graphics to another page, the menu closed there, and no menu of the game opens any more
 
-**Status:** 🔴 OPEN, seen a second time in the same order on 24 December 2026 08:49 Minsk, so it is looked into. It may be a fault of the transparent settings of 0.4.6 and stands before their release
-**Severity:** S1 for 0.4.6 if a player can come into it: he could neither save nor quit by the menu. Not shown yet, both times console commands stood beside it
+**Status:** 🔧 the cause is proven in the open game, three repairs tried there, none is in the branch yet, 24 December 2026 09:05 Minsk
+**Severity:** S1 for 0.4.6: an ordinary way of a player, and afterwards he can neither save nor quit by the menu. The released 0.4.5 does not have this code, `iso.py plain` is fine there
 **Version/build:** Full RU 0.4.5, candidate c7, game 1.512.105.0. The same with the released module of graphics and with the one of 0.4.6 · **When/context:** 2026-12-24 07:41 +03:00 Minsk, seat game045c, runs r8c and r9a
-**Goal:** Achieve. It is known whether a player can come into this state, and what it is.
-**Fixing:** this session, run r10c, one thing at a time by `arms.py`.
+**Goal:** Avoid. However the player leaves the page of graphics and wherever he closes the window, the next menu opens.
+**Fixing:** before the transparent settings reach a candidate. The code belongs to the coordinator, `still()` in `view.lua`, branch `feature/transparent-settings`.
 
 ## Symptom
 
@@ -20,10 +20,11 @@ Not reproduced on purpose. What had been done before it:
 | r8c, 24 December 04:54 to 05:03 | the hero died soon after the load, ten openings in a row did nothing. It was laid to the dead hero |
 | r9a, 24 December 06:57 to 07:19 | about 25 openings were fine. Then two fights with three creatures while `tgm` was on, `killall` three times, `player.forceav health 60` and `5000`, `tcai` and `tai` off and on, a second `positionworld` to the same place, a free camera, seven dead creatures hidden. Every opening after that did nothing |
 | r10b, 24 December 08:49, build 19, public dc5f15b | a fresh game, no fight, no `killall`, no second travel. The page of graphics open and living, `player.forceav health 60`, the world stood 58 ms after the bar had fallen, then `player.forceav health 5000`, quit, `tgm`. From then on nothing opened, eight visits in a row |
+| r10c, 24 December 08:59, build 19 | nothing at all but page of graphics, quit, page of the saves, quit |
 
 Run r9b: the same place, the same steps without a fight, about 30 openings, all fine.
 
-What r9a and r10b have in common: the loss of health behind the living page, a console command behind the page that had come to stand, `tgm` in the moment of closing. The fights, `killall`, the hidden creatures and the travel of r9a are out.
+The loss of health, the console commands and `tgm`, first taken for the cause, are out.
 
 ## Forensics, run r10b, 08:50 to 08:52
 
@@ -48,12 +49,36 @@ Addresses from the start of the exe. [NOT-TESTED in the game, the numbers of a s
 
 **To compare in a fresh and in a stuck game:** the ten words at +178 and the byte +10 of the manager, the byte +848 of the hero, the words P + 74, P + 84, P + 8C right after a press, the byte P + B8. The first that differs is the cause. Our page closes while the core has gone on in the living world, so the stack is the first suspect.
 
-## Hypotheses, none checked
+## Repro, three steps, run r10c, 09:00
 
-1. The old core refuses the menu, for it still counts the hero as fallen or dead, a state `tgm` and `forceav` have confused.
-2. A window of the old core waits unseen, a message or a lesson, and every other one stands behind it.
+1. Open the settings, page of graphics: the world lives behind it.
+2. Turn to the sound, or any other page: the module stops the world again.
+3. Close the window there. The old core keeps the menu in its stack and refuses every other one.
 
-First step when it comes back: ask the old core for its open menu and for the state of the hero before anything else, then a still.
+Closed from the living page everything is well, that is why `visits` and `cases` had no failure: they always went back to graphics first. The loss of health behind the page is the same way, `danger` stops the world by `still()` too.
+
+## Root cause
+
+`view.lua`, `still()`: `s.freeze:Freeze(FName(name), true)` with the names the game had used itself. The first word of the stack of menus in the old core, `[game + 941F808] + 178`, found by lua046e in the executable, is 0 without a menu, 1 while it is open, and stays 4 after such a closing. Written back to 1, 0, 0 by hand the menus open again. Each step alone, `iso.py`, the released module, the window really open:
+
+| By hand | Stack after the quit | |
+|---|---|---|
+| nothing | 0 | fine |
+| camera of the box out and in | 0 | fine |
+| layers off, not on again, camera out | 0 | fine |
+| layers off and on again with their names and `true` | 4 | stuck, three times of three |
+| the same with `false` | 0 | fine, the world stood |
+| one layer of our own name, taken off right before the quit | 0 | fine, the world stood |
+| their names with `true`, taken off right before the quit | 0 | fine, the world stood |
+
+What the second argument means was not read. [AI] It seems to hold the old core too, which then never hears of the closing. [/AI]
+
+## Fix plan
+
+- [ ] `false` in `still()`, the smallest change. Look that the world stands behind the sound, the inventory and the map, and in V11.
+- [ ] `visits` closes from every page, not from graphics alone, and reads the stack or opens the inventory afterwards. It has to be red on build 19 first.
+- [ ] `arms.py` once more: open, still, loss, heal.
+- [ ] r8c, 04:54, had no such module when its menus stayed shut. That one is not explained by this.
 
 ## Links
 
