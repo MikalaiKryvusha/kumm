@@ -181,6 +181,22 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. The 
 - ⚠️ Owed: the judge pass over the two new tools.
 <!-- /build046l -->
 
+<!-- build047 -->
+## The assembly of 0.4.7, seat build047, session 6b7f9e32, 22:35 to 22:56 on 24 December 2026, closed, `coord047` and `main045l` have it all
+
+[OWNER] 24 December 2026 22:52 Minsk, handed on by `main045l`: all chats close, one coordinator goes on. The handover of the assembly of 0.4.6 is the block build046l above, it is not repeated here.
+
+- [x] 🧭 **The order of the merges** with every collision, its solution, the stamp and the light checks: `.work/build047/merge_order.md`.
+- [x] 🌱 **The start of the branch 0.4.7** lies ready in `.work/build047/try`, both halves clean and detached, private eccaac4, public 361de71: 0.4.6 with `feature/compose-047`, `feature/clothes-icons`, `feature/camera-wheel-047`. `git switch -c 0.4.7` in both halves takes it over. Nothing of it stands in 0.4.6 or `main`.
+- [ ] 🐢 **Next, `feature/wheel-slowmotion`,** private 7d1cdb0, pushed: `slow_motion.py` compiles our module and takes Nexus 1201 out. 🔴 Its public half was not committed at 22:55, five files in `.work/ft_wheel_slow/github`. Both halves together or not at all, the step refuses the old module.
+- [ ] 🎚️ **Then `feature/transparent-settings`,** private 0ebaf88, public 46f7792, no conflict on top of the others at 22:55.
+- [ ] 🔢 **One stamp after the merges,** nobody stamps in a branch: `for s in tweaks graphics_menu slow_motion; do python -B -X utf8 tools/pack050/$s.py stamp; done`, then `bash .work/build047/light.sh <private half>`, half a minute, no composition.
+- [ ] ✍️ **Texts without the mod 1201,** both languages: `mods.json`, the README, 156 and 147 mods become 155 and 146, the words of KrinikOblivionSlowMotion. `owners.py` is red until then.
+- [ ] 📦 **Not seen by anybody:** a composition of 0.4.7, `test_build.py`, the game. First after «0.4.6 вышла», `komp_candidate.py texts` and `make`, points 4 to 6 of the order.
+- KNOWLEDGE: EXP-0853, a merge without a conflict and a dead module, guard `tools/lua_requires.py` in `feature/compose-047`.
+- To clean when 0.4.7 has its own folder: `.work/build047`. ⚠️ Owed: the judge pass over `slow_motion.py`, `lua_requires.py` and the changes of `build.py`.
+<!-- /build047 -->
+
 - [The blocks of the seats game046k and build046k](PROJECT_HISTORY.md#24-december-2026--the-blocks-of-the-seats-game046k-and-build046k-moved-out-of-statusmd-by-main045k): what they left open is in the orders of game046l and build046l, the folders to clean are named there.
 
 <!-- care047b -->
