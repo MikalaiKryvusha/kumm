@@ -1,6 +1,6 @@
 # Bug 290 — a third of the dungeons have lost their threat level in Full
 
-**Status:** 🔧 the repair is a step of the composer, `feature/lua-one-thread`, not in the game yet
+**Status:** 🔧 repaired and seen in the game, the row `threat_levels` stands in branch `0.4.6`, closed with the release
 **Severity:** S2: every player of Full, 70 of 505 dungeon cells pick their creatures three levels too low or too high
 **Version/build:** Full in all four variants, read in the published 0.4.4, so in 0.4.5 too. Fixed Vanilla has none of the four plugins and has lost nothing · **When/context:** 2026-12-24 07:49 +03:00 Minsk, phase 3 of the audit of mods, seat lua046d
 **Goal:** Maintain. A dungeon of the pack is as dangerous as the game has made it.
@@ -13,7 +13,7 @@
 
 ## Repro
 
-`BASE=<0.4.4> GAME=<game> python -B -X utf8 tools/pack050/test_restore.py` of the pack repository, `test_a_third_of_them_had_none`. In the game: `komp_threat.py`. [NOT-TESTED in the game]
+`BASE=<0.4.4> GAME=<game> python -B -X utf8 tools/pack050/test_restore.py` of the pack repository, `test_a_third_of_them_had_none`. In the game: `komp_threat.py`.
 
 ## Forensics
 
@@ -40,10 +40,10 @@ A plugin carries whole records. These four want a stone, a quest or a door in th
 
 ## Fix
 
-- [x] The row `threat_levels` of the composer, `tools/pack050/restore.py`, 1b61226: the last level of the load order goes into the record that stands last. It can be taken out alone. The row `patch_fields` beside it gives back eleven small fields of [bug 288](288_komp_teachers_above_100.md) the same way.
+- [x] The row `threat_levels` of the composer, `tools/pack050/restore.py`, 1b61226: the last level of the load order goes into the record that stands last. It can be taken out alone. The row `patch_fields` beside it gives back twelve small fields of [bug 288](288_komp_teachers_above_100.md) the same way.
 - [x] The guard, `test_restore.py`: 505 levels at the end of the load order of every Full variant, red on 0.4.4 with 152. `still_lost` asks a finished pack.
-- [ ] **The game,** `testcases/tools/komp_threat.py guest <lock name>`, [cases](../testcases/TC_komp_threat290.md): one hero of one level in Veyond, Fort Facian and Vilverin, whom he meets before and after.
-- [ ] A line in the notes of 0.4.6.
+- [x] **The game,** 24 December 2026 08:07 to 08:16, `komp_threat.py`, [report](../testcases/reports/2026-12-24_komp046_threat.md), [cases](../testcases/TC_komp_threat290.md): one hero of one level. Veyond, seven trolls of the third kind became seven of the second. Fort Facian, two skeleton heroes and a faded wraith became two dread zombies and a skeleton champion. Vilverin, six guardians among nine skeletons became none among ten.
+- [x] A line in the notes of 0.4.6, public 2ea2c00.
 
 **TWINS:** every field of every record of the game that is not there any more at the end of the load order, 9588 records, 403 fields, placed things left out. The remaster's own fields: only this one. Of the other 251 the unofficial patch takes out 192, conditions, packages and scripts, that is its work, the Bashed Patch 56, and three by two mods of weather and ruins. They were counted and not read one by one.
 

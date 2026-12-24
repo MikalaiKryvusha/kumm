@@ -1,5 +1,5 @@
 """How dangerous a dungeon is, KUMM bug 290: whom the hero meets in an easy and in a hard one, before and after the repair. Cases of
-testcases/TC_komp_threat290.md. [NOT-TESTED in the game]
+testcases/TC_komp_threat290.md. [TESTED: 2026-12-24 · testcases/reports/2026-12-24_komp046_threat.md]
 
   komp_threat.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
                                      desktop, `before` with the installed plugins, `after` with the threat levels of tools/pack050/restore.py, then the installed
@@ -66,9 +66,9 @@ def installed():
             stock = name.lower() in STOCK or name.lower().startswith("dlc")
             order.append((name, name if stock else hashlib.sha256(path.read_bytes()).hexdigest(), path.read_bytes))
     bodies = {}
-    for name, record, tag, source in STEP["lost"](order, {}).values():
+    for name, record, tag, new in STEP["lost"](order, {}).values():
         if tag == STEP["THREAT"]:
-            bodies.setdefault(name, {})[record.start] = STEP["given"](record.body, tag, source.body)
+            bodies.setdefault(name, {})[record.start] = new
     return {DATA / name: STEP["FILE"]["rewrite"]((DATA / name).read_bytes(), records) for name, records in bodies.items()}
 
 

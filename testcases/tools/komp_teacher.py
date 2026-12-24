@@ -49,6 +49,8 @@ LEAVE = """
  end
  return table.concat(out," ")
 """
+# The lesson is an icon at the left of the talk and no answer of the list.
+ICON = 'local vm=FindFirstOf("VDialogueMenuViewModel") if not valid(vm) then return "no talk" end vm:RegisterSendClickedTrainingIcon() return "asked"'
 SKILL = 'return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(tonumber(arg)))'
 
 
@@ -56,7 +58,6 @@ def inside(name):
     """On the hidden desktop."""
     from run import POPUP, Run
     folder, language, after = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"], name.startswith("after")
-    topic = "Обучение" if language == "ru" else "Training"
     try:
         session.start(folder, WHO, turn.SAVES["full", language], language)
         run = Run(folder)
@@ -66,12 +67,13 @@ def inside(name):
             """What the window of the lesson says for this skill, and what one lesson gives."""
             run.g.console(f"player.setav marksman {skill}")
             time.sleep(.5)
-            try:
-                run.talk("Alawen", topic)
+            for _ in range(3):                          # in run before_0816 the first press went past her, the second one spoke
+                if run.talk("Alawen")[-1] != "none":
+                    break
+            said = run.g.ask(ICON)
+            if said == "asked":
                 time.sleep(2)
                 said = run.g.ask(LESSON)
-            except (AssertionError, IndexError) as e:            # she does not offer the topic, or no talk has begun
-                said = "no topic: " + str(e)[:200]
             run.g.still(label, 1920)
             grown = 0        # the window of the talk stays behind the one of the lesson
             if "open=true" in said:
@@ -96,7 +98,7 @@ def inside(name):
         time.sleep(4)
         said, grown = lesson(110, "above")
         works = "open=true" in said and grown == 1
-        run.check(f"{name} T1 T2 a lesson at Marksman 110", works if after else not works, said, f"the skill grew by {grown}")
+        run.check(f"{name} T1 T2 a lesson at Marksman 110", works if after else not works and said != "no talk", said, f"the skill grew by {grown}")
         said, grown = lesson(60, "below")
         run.check(f"{name} T3 a lesson at Marksman 60", "open=true" in said and grown == 1, said, f"the skill grew by {grown}")
         session.say("RESULT", name, "FAILED: " + "; ".join(run.bad) if run.bad else "nothing failed")

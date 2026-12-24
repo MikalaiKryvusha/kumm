@@ -59,6 +59,7 @@ A plugin carries whole records. Traveling NPCs Carry Torches wants a torch for t
 | script of the dark minion of Vile Lair, SCVR, SCRO | 2 | harmless: No Annoying Messages has the script of the game, UORP has a quest beside its own version, UOMPMinionFix, every 71 s. Both ask one flag, `KillCheck`, and the first takes it down, so a deed counts once. The quest reaches the variables of the script by number, the numbers are the same in both versions |
 | spells of two Argonian tribesmen of Veyond and of both forms of Atrabhi, SPLO | 4 | **lost,** small: All Original Voices takes the lists of spells back, and the Bashed Patch has not merged them. Repaired by `patch_fields` |
 | skeletons of Dulphumph gro-Urgash and Erver Devani, MODL | 2 | **lost,** small: an orc and a dark elf with the bones of a lizard, whether the remaster shows it is not known. Repaired by `patch_fields` |
+| packages of Ilav Dralgoner, PKID, found by another question, two mods want one field | 1 | **lost,** small: the Bashed Patch has dropped `DEAkIlavCastWait` of the Deluxe quest of the time wound. The quest goes on without it, but the priest may walk about while he casts his spell on the hero. Repaired by `patch_fields` |
 | last entry of the journal of «Mystery at Harlun's Watch», CNAM | 1 | wanted, the key of the text table is back, so the entry is Russian again |
 
 ## Decisions made without the owner
