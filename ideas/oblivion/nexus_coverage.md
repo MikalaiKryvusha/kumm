@@ -80,7 +80,7 @@ Read the linked Posts page including replies in context. Record the version, ret
 | Robe Clipping Fixes | [5862](https://www.nexusmods.com/oblivionremastered/mods/5862?tab=posts) | [Notes](nexus-5862.md) | Unconfirmed | Pending |
 | AutoConfirmPoison | [3444](https://www.nexusmods.com/oblivionremastered/mods/3444?tab=posts) | Missing | Unconfirmed | Pending |
 | Double Weapon and Staff Charges | [256](https://www.nexusmods.com/oblivionremastered/mods/256?tab=posts) | [Notes](nexus-256.md) | Unconfirmed | Pending |
-| Passive Weapon Enchantment Recharging | [4452](https://www.nexusmods.com/oblivionremastered/mods/4452?tab=posts) | Missing | Unconfirmed | Pending |
+| [Passive Weapon Enchantment Recharging](nexus-4452.md) | [4452](https://www.nexusmods.com/oblivionremastered/mods/4452?tab=posts) | Missing | Unconfirmed | Pending |
 | Auto Upgrade Leveled Items | [567](https://www.nexusmods.com/oblivionremastered/mods/567?tab=posts) | [Notes](nexus-567.md) | Unconfirmed | Pending |
 | Leveled Creature and Item Diversity | [221](https://www.nexusmods.com/oblivionremastered/mods/221?tab=posts) | [Notes](nexus-221.md) | Unconfirmed | Pending |
 | Unlimited Rings Redux · Krinik Modified | [2457](https://www.nexusmods.com/oblivionremastered/mods/2457?tab=posts) | [Notes](nexus-2457.md) | Present | Mention only, check notes |
