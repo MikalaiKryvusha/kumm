@@ -17,7 +17,21 @@ The probe, not a module. Each row twice, in the second pass in the opposite orde
 | M1 smoke | A sword with own fields lies in the row of a chest, the hero takes it for the first time | without the repair at 6616AF5 its fields are blank, with it they are its own | |
 | M2 | 1000 swords with own fields in the bag, standing still for 30 s | the walk 6647F90 takes less than 0.1 ms a frame with the bit taken away. **If not, the way is not taken** | |
 | M3 control | The same with the bit set | clearly dearer, else M2 measured nothing | |
-| M4 | 1000 and 10 000 made records of weapons, save, cold start | time of the load, memory, longest frame at the birth, weight of the save, objects of Unreal, beside the same save without them | |
+| M4 | 1000 and 10 000 made records of weapons | time of a load, memory, longest frame at the birth, pause of the garbage collection of Unreal, beside the same place without them | |
+
+Offline, 24 December 2026 22:24, [komp_item_walk.py](tools/komp_item_walk.py): the walk alone takes 22 100 steps for 1000 swords of one kind with the bit taken away and 7 079 100 with it. It says nothing about the time of a frame.
+
+## A game without the module
+
+His word of 22:19, «чтобы не стала для нас головной болью». One sword of quality out of a pile, four numbers after each step: rows in the bag, level, quality, damage. By `care047`, one command, it stays as a guard.
+
+| # | Case | Expected | Status |
+|---|---|---|---|
+| P1 smoke | Chest, bag, sale and back, ground and back, altar, save · a run **without the module**, load, save · a run with it, load | without the module an ordinary sword, nothing is missing. With it level and quality are back. **If not, stop: the way falls** | |
+| P2 | The same without the whole pack, its plugins gone too | an ordinary sword, the save loads. With the pack back it stays ordinary | |
+| P3 | The plugin of the pack stands above a foreign plugin that changes the same sword | the module enters the script at the start, the fields stay | |
+| P4 | A bag with three ordinary swords, one of quality I and two of quality II, save, load | three rows again with 3, 1 and 2, no thing more or less | |
+| P5 | A sword of quality on a quick key and one in the hand, save, cold start | both on their places | |
 
 ## Offline
 
@@ -62,6 +76,7 @@ His word of 24 December 2026 22:08, epic 183, acceptance 4. After each case all 
 | Q6 | The sword of Q1 is blunted, repaired by hand and by a smith | full health of its kind, the rest as before | |
 | Q7 | The sword of Q1 is sold, the game saved, closed and started, then it is bought back | the same thing | |
 | Q8 | The name in the field of the altar is left as it is, with its sign | the sign stands once | |
+| Q9 | The probe raises a sword from quality I to II | the record is another one, level and properties stay | |
 
 ## A thousand things
 
@@ -75,5 +90,5 @@ His word of 24 December 2026 22:08, epic 183, acceptance 4. After each case all 
 |---|---|---|---|
 | R1 smoke | The probe build: a chest gives a plain steel weapon of a step other than normal | damage, weight and price by the table of idea 37, the numeral behind the name, the model is drawn in the hand | |
 | R2 smoke | Save, close, start, load | the same thing with its numbers, name and model. **If not, stop: the design of phase 2 falls** | |
-| R3 control | The probe without the two jumps in the writer | after the cold start the thing is gone | |
+| R3 control | The probe without folding | after the cold start the thing is gone or doubled | |
 | R4 | Twenty chests | no pair of kind and step has two records | |
