@@ -81,7 +81,7 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 <!-- alchemy047 -->
 ## Alchemy without an end and the camera on the wheel, seat alchemy047
 
-Session 611b1a5f, 24 December 2026, cut at 22:48. Coordinator `coord047`. Beside it works `alchemy047b`, he holds the model of the wrappers of plan 185. 🔴 No code of Alchemy before Nikolai's answers, his «гоу, не стоим, программируем» of 22:33 is no answer to them.
+Session 611b1a5f, 24 December 2026, closed at Nikolai's word of 22:50, the order for the next chat of the seat is `.work/team045c/helper_alchemy047.txt`. Coordinator `coord047`. Beside it works `alchemy047b`, it holds the model of the wrappers of plan 185. 🔴 No code of Alchemy before Nikolai's answers, his «гоу, не стоим, программируем» of 22:33 is no answer to them.
 
 - [ ] 🖱️ **The camera, to be merged into 0.4.7 behind a green run.** `feature/camera-wheel-047`, grown from `0.4.6`, pushed: public 4a49890, private 0501fb0 and the notes behind it. It brings `Scripts/KrinikCameraDistance.lua`, one line of `main.lua` and the step of the composer. Without the game 16 cases pass, 23 broken variants are caught. NOBODY has seen it in the game. The old `feature/camera-wheel` is not merged, it grew from `0.5.0`.
 - [ ] 🎮 **Next step: read two runs,** both in the queue of game047, hidden desktop, five to six minutes each. The camera, K0 to K10: `python -B -X utf8 testcases/tools/komp-camera/run.py guest <lock> .work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts` · the first bottle, A3, A4, B3, B5, B6: `python -B -X utf8 testcases/tools/komp_brew201.py guest <lock>`. A red line is looked for in the stand first, both are new. Then a report, the statuses in [the cases](testcases/TC_komp_alchemy.md) and in `plans/NEW_camera_wheel.md` of the branch.
@@ -92,6 +92,18 @@ Session 611b1a5f, 24 December 2026, cut at 22:48. Coordinator `coord047`. Beside
 - To clean when both runs are read: `.work/alchemy047`, `.work/brew201`, `.work/camera_recon/runs`.
 - ⚠️ Owed: the judge pass over the works of this seat.
 <!-- /alchemy047 -->
+
+<!-- alchemy047b -->
+## The model of Alchemy and the small mods for 0.4.8, seat alchemy047b, session 39f3694b, 24 December 2026 22:35 to 22:52, a handover
+
+The camera, the runs of the brew and of the camera belong to `alchemy047`, the slowing of the shortcut wheel to `main045l`, word of `coord047` 22:40. 🔴 No code of Alchemy before Nikolai has answered [the four questions](researches/oblivion/alchemy_questions_ru.md), his «гоу» of 22:33 is no answer to them.
+
+- [x] ⚗️ **The wrappers of the module are tried beside the code of the game,** no game needed, [report](testcases/reports/2026-12-24_komp_alchemy_wrappers.md), step 3 of [plan 185](../OblivionRemastered/plans/185_epic176_alchemy.md): `PYTHONPATH=.work/poison255/python python -B -X utf8 testcases/tools/komp_alchemy_wrappers.py check`, then `check broken`, `quick`. It gives the numbers of the page he has, for both answers about the duration, the bottles by his chain. Rows 4 to 6 of the table in the plan are corrected by it.
+- [ ] 🔧 **Next of Alchemy, needs none of his answers:** brews at three a second and faster above 100 lose points, 13 of 300, until the foreign script sets the skill back. The way out stands in plan 185, risks: put it into `experience()` of the same stand, case Q1 has to turn green. Then, with his answers, steps 4 and 5 of the plan.
+- [ ] 🧩 **Small mods for 0.4.8, «пишем сами» of 23 December, nothing begun,** each in its own branch `feature/` from `0.4.6`, first the reading, then the cases, then the code, his words in the cards: the ring of the Nirnroot four times farther, [5797](ideas/oblivion/nexus-5797.md) · dead skeletons do not stretch, [5672](ideas/oblivion/nexus-5672.md) · people greet from near, [234](ideas/oblivion/nexus-234.md) · water in the wells, [5505](ideas/oblivion/nexus-5505.md). Nothing goes into a pack before his word on 0.4.8, `coord047` carries it.
+- [ ] 📿 **The amulet has nothing to repair:** three control runs of 24 December without the module show the fault does not exist on our version, [card 5865](ideas/oblivion/nexus-5865.md), [cases](testcases/TC_komp_amulet.md). `feature/amulet` is pushed, stands in `0.5.0` already and has grown from it, not from `0.4.6`. Advice: leave it out of 0.4.8 and tell him why.
+- To clean: `.work/alchemy047b`, a few small files. ⚠️ Owed: the judge pass, nobody else has read `komp_alchemy_wrappers.py`.
+<!-- /alchemy047b -->
 
 <!-- quality047b -->
 ## The quality of things, seat quality047b, session 640c1a9e, 24 December 2026, 22:35 to 22:55, for the next chat of this seat
@@ -162,21 +174,22 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. The 
 
 - [The blocks of the seats game046k and build046k](PROJECT_HISTORY.md#24-december-2026--the-blocks-of-the-seats-game046k-and-build046k-moved-out-of-statusmd-by-main045k): what they left open is in the orders of game046l and build046l, the folders to clean are named there.
 
-<!-- care047 -->
-## The order of the backlog, seat care047, 24 December 2026, 21:53 to 22:36, closed at his word of 22:34 «закрывай твой чат»
+<!-- care047b -->
+## The judge pass, the backlog and the disk, seat care047b, session 016f1817, 24 December 2026, 22:34 to 22:55, took over from care047
 
-- [x] 📚 **The backlog of Oblivion against the releases.** Closed with release and report: 46 bugs, 8 ideas, 43 plans, 8 bugs of the pack repository. 16 documents stay open with one line that says what is left. KUMM 3cf791a8, 6f9bfa2e, 09b55d2d, 3eb13306.
-- [x] 📋 **What he asked for and has not got,** [the list](reports/komp_wishes_2026_12_24_ru.md). Whether a player has a mod says [the table](ideas/oblivion/README.md#does-a-player-have-it), written by `testcases/tools/komp_cards.py`.
-- [x] ⚖️ **Judge pass** over the seats main045f to main045i and build 32: [verified with caveats](testcases/reports/2026-12-24_judge_outside_046.md). Not read: `feature/launcher-dead-ends`, main045j after 20:03, main045l.
-- [ ] 🚀 **After the line «0.4.6 вышла» of main045l:** plan 181 and the bugs 171, 181, 281, 285 to 297, 299, 301 get their DONE. One pass: write the list its header describes, then `python -B -I -X utf8 tools/backlog_close.py <list.json> check`, then `go <message.txt>`. 298 lives in his own build, 181 and 291 need a look whether anything is left. Then `komp_cards.py <public repository> write`.
+- [x] ⚖️ **The judge pass over 24 December** is done but for its last section: [verified with caveats](testcases/reports/2026-12-24_judge_outside_046.md). Findings: [bug 303](bugs/303_komp_first_start_mark_before_numbers.md) for graphics047b · the copy of the receipt in [the backlog of the launcher](plans/launcher057_backlog.md) · three remarks on the probe KompItems for quality047b, section 6.
+- [ ] 🚀 **After the line «0.4.6 вышла» of main045l,** one command, tried with `check` at 22:50, 16 bugs and plan 181, about 60 documents get the new names. Commit first what you have staged, the tool refuses a foreign index:
+  `cd /d/work/ai_sandbox/KUMM && python -B -I -X utf8 tools/backlog_close.py .work/care047b/close046.json check && python -B -I -X utf8 tools/backlog_close.py .work/care047b/close046.json go .work/care047b/close046_message.txt && git push && git -C ../OblivionRemastered push`
+  Then `python -B -X utf8 testcases/tools/komp_cards.py <public repository> write`. Bug 181 stays open, its question about DisplayDateTimeLocation is Nikolai's. 298 lives in his own build alone.
+- [ ] 🧰 **First work of the next chat:** `komp_never_asked.py` counts what it has read and refuses zero, finding 3 of the report, then a run over the installed `~mods`.
+- [ ] 🧰 **Letters of neighbours,** finding 6: the hooks «knowledge-hook» and «the owner spoke» take them for his word, `farewell-capture.mjs` and `owner-presence.mjs` ask for the same mark and were not read. The repair of [bug 302](bugs/302_DONE_ru_reply_check_neighbour_letters.md) shows the way.
+- [ ] ⚖️ **Verdicts of epic 180:** 56 open, none can be closed by reading any more. [The runs they need](testcases/TC_komp_verdict_runs.md), for the seat of the game after the release.
+- [ ] 💽 **Disk,** [measured](reports/komp_disk_2026_12_24.md), nothing deleted: 46.9 GB wait for Nikolai's word in three folders, the rest gives back little, most folders are links. What a folder gives back: `python -I tools/tree_gives_back.py <folder>`. Before one goes its seat is asked, by `ROSTER.md`. 🔴 `.work/pylib` and `.work/poison255/python` stay: `komp_item_walk.py` and the helpers of quality047 take Unicorn and Capstone from there.
 - [ ] ✏️ **A name to change** when HOUSE_RULES.md and MASTER_PLAN.md are committed by their owner: bug 279, plans 175 and 178 are closed inside and keep their old names, those two files link to them.
-- [ ] ⚖️ **Verdicts of epic 180:** 56 open, none can be closed by reading any more. [The runs they need](testcases/TC_komp_verdict_runs.md), for game046l after the release.
-- [ ] 💽 **Disk,** [measured](reports/komp_disk_2026_12_24.md), nothing deleted: 46.9 GB wait for Nikolai's word in three folders, the rest gives back little, most folders are links. What a folder gives back: `python -I tools/tree_gives_back.py <folder>`. Before one goes its seat is asked, by the list in `ROSTER.md`.
-- [ ] The dossiers of 28 mods have no decision written down, the table names them.
-- [x] 🧰 [Bug 302](bugs/302_DONE_ru_reply_check_neighbour_letters.md): the guard of the Russian replies knows letters of neighbours and version numbers. Its first letter in the open is still to be seen, and `farewell-capture.mjs` and `owner-presence.mjs` ask for the same mark, not read.
-- [ ] 🧱 For quality047: the answer to the brainstorm lies in `.work/team045c/brainstorm/care047.md`. `testcases/tools/komp_named_gear.py` counts the kinds scripts ask for: 671 of 2931 in Full, 71 % are free for a quality.
-- KNOWLEDGE: two files of one name in two folders, the closing tool took the links of both, dead links are counted by `python -I tools/dead_links.py <repository>` · `.work/inv/view` is the installed game under another name.
-<!-- /care047 -->
+- [ ] The dossiers of 28 mods have no decision written down, [the table](ideas/oblivion/README.md#does-a-player-have-it) names them, written by `testcases/tools/komp_cards.py`. [What he asked for and has not got](reports/komp_wishes_2026_12_24_ru.md).
+- KNOWLEDGE: the game writes `Save_Settings.sav` right before the first call of a script and not again until «Применить» or the exit, game map · dead links are counted by `python -I tools/dead_links.py <repository>` · `.work/inv/view` is the installed game under another name · load on the disk only under the lock of the machine, a judge too.
+- To clean when the command above has run: `.work/care047b`.
+<!-- /care047b -->
 
 <!-- lua046h -->
 ## Epic 180 and the runs, seat lua046h, session cd1f1f7b, from 12:53 on 24 December, it took over from lua046c
