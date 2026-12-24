@@ -53,15 +53,16 @@ Not read to the end among the small mods: 4676, 2369, 5873. Our own after 0.4.5:
 <!-- /lua046 -->
 
 <!-- docs056 -->
-## The texts of launcher 0.5.6 and pack 0.4.5, the mockup of plan 166, seat docs056, session 81108fa5, closed on 24 December 2026 03:52, the seat docs056b goes on
+## The texts of pack 0.4.5 and the mockup of plan 166, seat docs056b after docs056, session a31f0619, state of 24 December 2026 04:05 Minsk
 
-- [x] **Launcher 0.5.6 and pack 0.4.5 are public** with these notes, README and guide, 03:27 and 03:50, public main 138db5f. The page of the pack was opened without a login: 34 pictures load, 387 and 8 MB stand there.
-- [ ] **Russian films in the notes of 0.4.5:** map, compass and the staff in 4K from the next run full ru of game045. The English half moves already. Commands: `.work/docs045/STATE056.md`, point 3. The page of the release is edited by the coordinator.
+- [x] **Launcher 0.5.6 and pack 0.4.5 are public** with notes, README and guide, 03:27 and 03:50.
+- [x] **The Russian compass moves, the staff on the altar is in 4K:** pictures 9933008, notes 886e8c5 on `main` of the public repository. Seen on GitHub without a login, 53 addresses answer. The coordinator puts the file on the page of the release.
+- [ ] **The Russian map with the pointer and the click:** the film needs the real mouse, so `game045` waits until Nikolai leaves the screen. Then `komp_release_clip.py <film> 40,165,2290,1710 1 7.6 1200 map_ru.webp --fps 30 --quality 90`, commit, `.work/docs045/notes.py <commit> apply`, commit. Till then the still of the map stands there.
+- [x] **The golden Russian map is no longer promised,** README and `docs/guide/mods.json`, 5f3d967, [bug 285](bugs/285_komp_ru_gold_map.md). The PDF of 0.4.5 still names it.
 - [ ] **Promises left out,** nobody has seen or heard them: `sounds`, `unvoiced`, `guard`, `noise` in `.work/docs045/ready.json`.
-- [ ] **Transparent settings, 0.4.6:** a live mockup, branch `feature/transparent-settings` 509b914 of the private pack, folder `.work/ft_transparent`, `tools/pack050/design/live.html`, 12 of 12 points of plan 166. Next: five stills of the grass by `.work/m166/grass_series.py`, then Nikolai chooses the fade and the plates by eye.
-- Nobody independent has read the texts of the two releases. `.work/m166/raw`, 160 frames of a film, may go.
-- The order for docs056b with the pitfalls: `.work/team045c/docs056b.txt`.
-- KNOWLEDGE: EXP-0809, photographs in a PDF · `komp_guide_sheet.py` and `komp_release_clip.py` in the house rules reference · honest stills in the release checklist.
+- [ ] **Transparent settings, 0.4.6:** live mockup, `feature/transparent-settings` 397ddcb, folder `.work/ft_transparent`, `tools/pack050/design/live.html`. The stills of the grass lay one below the other and would never have changed, repaired and proven on five grey stills. Next: five real stills by `.work/m166/grass_series.py`, `game045` takes them after bug 281, then Nikolai chooses the fade and the plates by eye.
+- Nobody independent has read the texts of the two releases. The order with the pitfalls: `.work/team045c/docs056b.txt`, the commands: `.work/docs045/STATE056.md`.
+- KNOWLEDGE: EXP-0813, a stand-in hides what only many can show · `komp_page_moves.cjs` in the house rules reference.
 <!-- /docs056 -->
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first

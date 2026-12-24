@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0813 · 2026-12-24 · ❌→✅ · #oblivion #mockup #design #testing #green
+class: verified-on-the-easy-case
+**Context:** the live mockup of the transparent settings. The slider blends five stills of the grass, the stills were not taken yet, one stand-in lay in their place.
+**Tried / did:** the mockup had passed 12 of 12 points with the one stand-in. Before the real stills came, five flat greys of 0, 50, 100, 150 and 200 went in and the brightness on the screen was measured at nine values.
+**Result:** ❌ black at every value: the stills stood one below the other, only the first was on the stage. After the repair the upper still lay over the menu and took the mouse, the old check saw that at once. ✅ now nine of nine within 2 of 255 and 14 of 14 points.
+**Lesson:** a stand-in proves only what one piece can show. Where the result comes from several pieces together, make as many false ones as there will be, plain enough that a number tells right from wrong.
+mechanized: `live_check.cjs` asks that every still fills the stage and that two of them blend
+**Trigger:** a mockup, a table or a pack that waits for its real material and is tested with one sample.
+
 ### EXP-0812 · 2026-12-24 · ✅ · #oblivion #mods #audit #occam #ue4ss
 class: two-owners-for-one-thing
 mechanized: `testcases/tools/komp_syncmap_log.py` prints for every start how many entries the mod changed, a mod that changes none is named by the zero
