@@ -33,7 +33,7 @@ Read from Oblivion.esm and every plugin of candidate c2 of 0.4.6 in the load ord
 - For both sexes 87 pictures, for a man alone 55, for a woman alone 55. **Here his and hers do differ,** a coat and a dress, trousers and a skirt, so his word «там нет разницы между мужскими и женскими», said over the armour, is not carried over.
 - 88 bodies, 32 legs, 35 pairs of shoes, 14 hoods, 14 amulets, 13 rings, one pair of shackles. 196 shots serve them.
 - **No picture is useless.** 13 things carry «not playable», the robes of the dremora among them, 16 more are named by no chest, person, list, place or script. Every one of them shares its picture with a thing the hero can have.
-- **225 rings share two pictures,** `t_ring` and `t_ringnovice`, though the game has 22 models: gold with a diamond, copper with a topaz. The amulets share five in the same way. A picture for each would need the records changed too. ❓ His question, not begun.
+- **225 rings share two pictures,** `t_ring` and `t_ringnovice`, though the game has 23 models for them, 22 under each: gold with a diamond, copper with a topaz. The amulets share five in the same way. A picture for each would need the records changed too. ❓ His question, not begun.
 
 ## How a thing finds its model
 
