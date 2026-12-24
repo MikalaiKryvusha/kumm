@@ -139,7 +139,7 @@ class Camera(Live):
         self.ready()
         self.no_idle_camera()
         lines = self.log()
-        self.verdict("K1 the module starts", any(f"build 2, distance {FIRST_LENGTH}" in s for s in lines), lines[-1][-60:] if lines else "no line of the module")
+        self.verdict("K1 the module starts", any(re.search(rf"build \d+, distance {FIRST_LENGTH}", s) for s in lines), lines[-1][-60:] if lines else "no line of the module")
         # The save may stand in the first person, then the first notch only leads behind the hero. Two notches show it in both cases.
         first, before = self.see()[0] == 0, self.see()
         self.wheel(-1)

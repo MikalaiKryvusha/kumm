@@ -66,7 +66,13 @@ local function world(text, file)
     w.camera()
     w.controller = object("controller", {POV = 2, bIsPOVChangeLocked = false, PlayerCameraManager = w.manager}, {
         IsLocalPlayerController = function() return true end,
-        SwitchPOV = function(_, pov, default) assert(default ~= nil) w.controller.raw.props.POV = pov w.views[#w.views + 1] = pov end})
+        IsHorseRiding = function() return w.riding == true end,
+        SwitchPOV = function(_, pov, default)
+            assert(default ~= nil)
+            -- Read in the game file, 0x488a9c0 and 0x489b4e0: on a horse neither the wheel nor the button of the game asks for the first person.
+            if w.riding then assert(pov ~= 0, "first person on a horse") end
+            w.controller.raw.props.POV = pov w.views[#w.views + 1] = pov
+        end})
     function w.wheel(notches)
         local h = w.hooks["/Script/Altar.VEnhancedAltarPlayerController:MouseWheelUpInput"]
         local context = {get = function() return w.controller end}
@@ -175,6 +181,35 @@ local cases = {
         w.wheel(1)
         near(w.sent[#w.sent].far, 320)
     end},
+    {"on a horse the first notch back is seen at once, whatever the distance on foot was", function(t)
+        local w = world(t)
+        for _ = 1, 9 do w.wheel(1) end
+        near(w.sent[#w.sent].far, 100)
+        w.riding = true w.enter("AST_OnHorseIdle")
+        w.wheel(-1)
+        near(w.sent[#w.sent].far, 320 * 1.15)
+        w.wheel(1)
+        near(w.sent[#w.sent].far, 320)
+    end},
+    {"on a horse the nearest end holds, no first person by the wheel or the button", function(t)
+        local w = world(t)
+        w.riding = true w.enter("AST_OnHorseIdle")
+        local n = #w.sent
+        for _ = 1, 3 do w.wheel(1) end
+        w.button()
+        assert(w.controller.POV == 2 and w.controller.bIsPOVChangeLocked == false, "view " .. w.controller.POV)
+        assert(#w.sent == n, "sends at the nearest end")
+        near(w.enter("AST_OnHorseIdle"), 320)
+        assert(not table.concat(w.log):find("error", 1, true), w.log[#w.log])
+    end},
+    {"a ride without a turn of the wheel leaves the distance on foot alone", function(t)
+        local w = world(t)
+        for _ = 1, 4 do w.wheel(1) end
+        w.riding = true w.enter("AST_OnHorseIdle") w.wheel(1) w.button()
+        w.riding = false
+        local a = w.enter("AST_Standing")
+        near(a, 310 / 1.15 ^ 4)
+    end},
     {"a dialogue keeps no distance and a lock of the game is respected", function(t)
         local w = world(t)
         w.controller.raw.props.bIsPOVChangeLocked = true
@@ -248,12 +283,16 @@ if arg[2] == "mutants" and failed == 0 then
         {"the game reacts as well", "        controller.bIsPOVChangeLocked = true\n", ""},
         {"the view stays locked", "        controller.bIsPOVChangeLocked = false\n", ""},
         {"a lock of the game is ignored", " or controller.bIsPOVChangeLocked then return end", " then return end"},
-        {"the direction is turned round", "distance / FACTOR ^ notches", "distance * FACTOR ^ notches"},
-        {"no far end", "math.min(MAX, math.max(MIN, distance / FACTOR ^ notches))", "math.max(MIN, distance / FACTOR ^ notches)"},
-        {"no first person", "        controller:SwitchPOV(FIRST, true)\n", ""},
+        {"the direction is turned round", "now / FACTOR ^ notches", "now * FACTOR ^ notches"},
+        {"no far end", "math.min(MAX, math.max(nearest, now / FACTOR ^ notches))", "math.max(nearest, now / FACTOR ^ notches)"},
+        {"no first person", "        if nearest == MIN then controller:SwitchPOV(FIRST, true) end\n", ""},
+        {"first person on a horse by the wheel", "        if nearest == MIN then controller:SwitchPOV(FIRST, true) end\n", "        controller:SwitchPOV(FIRST, true)\n"},
+        {"first person on a horse by the button", "controller.POV > FAR or controller:IsHorseRiding() then", "controller.POV > FAR then"},
+        {"dead notches on a horse", "local now = math.max(distance, nearest)", "local now = distance"},
+        {"a rider comes closer than the game shows him", "controller:IsHorseRiding() and RIDING_MIN or MIN", "MIN"},
         {"no way back from first person", "if notches < 0 then controller:SwitchPOV(FAR, true) end", ""},
         {"the button keeps the game's three steps", 'take("TogglePOVInput_Released", "button", toggle)', 'take("TogglePOVInput_Released", "button", function(c) c:SwitchPOV((c.POV + 1) % 3, true) end)'},
-        {"the button leaves the character editor", "if controller.POV <= FAR then controller:SwitchPOV(controller.POV == FIRST", "if true then controller:SwitchPOV(controller.POV == FIRST"},
+        {"the button leaves the character editor", "controller.POV > FAR or controller:IsHorseRiding()", "controller:IsHorseRiding()"},
         {"riders too close", "math.max(distance, RIDING_MIN)", "distance"},
         {"the dialogue gets a length", "if now > 0 and now ~= length", "if now ~= length"},
         {"a new camera is forgotten", 'RegisterHook("/Script/Engine.PlayerController:ClientRestart", adopt)', 'RegisterHook("/Script/Engine.PlayerController:ClientRestart", function() end)'},
