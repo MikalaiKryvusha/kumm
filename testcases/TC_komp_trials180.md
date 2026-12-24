@@ -27,6 +27,8 @@
 | T13 waiting | 1659 | the page of waiting, first its functions | an hour takes a quarter of a second instead of one | — | [NOT-TESTED] |
 | T14 eyes | 108, [bug 294](../bugs/294_komp_orc_and_daedroth_eyes.md) | two orcs and a daedroth from near, one start with the released archive, one with the new | the iris of the author: a pale ring with fine dots around the pupil | the released archive shows the iris of the game | [NOT-TESTED] |
 | T15 icons | oblivion-ui, [bug 293](../bugs/293_komp_oblivionui_armour_icons.md) | the page of the inventory with nothing but eleven pieces of armour, twice, the same two starts | every row has the picture of OblivionUI, none is empty or white | the released archive shows the drawn pictures of the game | [NOT-TESTED] |
+| T16 a traveller | 3689 | Pinarus Inventius at midnight, twelve seconds | a burning torch in his hand | the same people by day, run tour_1227 | [NOT-TESTED] |
+| T17 lights and places | 2852, 3100, 2225 | `komp_tour.py` with `arena_night,talos_night,wawnet_road_night,little_camp` | lamps burn and light the street, nothing hangs in the air, the camp stands on the ground | the towns of the first row of night stills | [NOT-TESTED] |
 
 **Left out on purpose:** the ear, the hand on a real key, three days of waiting for ore and nirnroots, a real level-up by sleep.
 **Neighbours:** the four modules of ours that touch the same numbers, KrinikOblivionCombat with the damage, KrinikOblivionStealth, the uncapped skills, are installed in every case.

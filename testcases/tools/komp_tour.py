@@ -46,6 +46,12 @@ PLACES = {
     "bruma_night": ("4460 2821", "coc BrumaExterior", 22, "0:2 90:2 180:2 270:2"), "skingrad_night": ("rabbit-s-real-lights-skingrad", "coc SkingradExterior", 22, "0:2 90:2 180:2 270:2"),
     "west_weald_inn": ("rabbit-s-real-lights-west-weald-inn", "coc SkingradWestWealdInn", 20, "0:0 90:0 180:0 270:0"), "wawnet_inn": ("rabbit-s-real-lights-wawnet-inn", "coc WawnetInnTavern", 20, "0:0 90:0 180:0 270:0"),
 }
+PLACES |= {
+    "arena_night": ("2852", "coc ICArena06", 22, "0:2 90:2 180:2 270:2"), "talos_night": ("2852", "coc ICTalosPlazaDistrict03", 22, "0:2 90:2 180:2 270:2"),
+    "wawnet_road_night": ("3100", "coc WawnetInnExterior", 22, "0:0 90:0 180:0 270:0"),
+    # three people the mod has placed stand here, so the ground is one to walk on
+    "little_camp": ("2225", "player.positionworld -104500 36330 14300 0 Tamriel", 12, "0:-4 90:-4 180:-4 270:-4"),
+}
 # The head and the middle of a placed person, and where his face looks.
 POINTS = """
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do

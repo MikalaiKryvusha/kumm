@@ -244,6 +244,16 @@ class Trials(tour.Tour):
         self.con("player.unequipitem 0002CF9F", "set gamehour to 12")
         self.view(0)
 
+    def traveller(self):
+        """3689: a traveller at midnight. He has a torch among his things, the game puts it into his hand."""
+        self.con("set gamehour to 0")
+        ref = self.person("0000A29D")            # Pinarus Inventius, one of the 75
+        time.sleep(12)
+        self.portrait("traveller", ref, 210, (25, 200), True)
+        self.gone(ref)
+        self.con("set gamehour to 12")
+        self.say("SEE", "a traveller at midnight, a burning torch in his hand, rows 3689")
+
     def eyes(self):
         """Bug 294: the eyes of two orcs and a daedroth, from near."""
         for label, base, away in (("orc_lady", "0000BE80", 32), ("orc_lord", "0000BE7F", 32), ("daedroth", "0002B19A", 110)):
@@ -278,7 +288,7 @@ class Trials(tour.Tour):
         self.g.still("rest_0", 1920)
 
 
-TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "eyes", "icons")
+TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "traveller", "eyes", "icons")
 
 
 def begin(name):
