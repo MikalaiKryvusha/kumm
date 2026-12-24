@@ -98,6 +98,16 @@
 
 ## Entries
 
+### EXP-0815 · 2026-12-24 · ❌→✅ · #oblivion #mods #audit #performance #claims
+class: verified-on-the-easy-case
+mechanized: `testcases/tools/komp_mspr_cost.py <pid>` looks at every frame of the open game and counts the calls of a millisecond and more
+**Context:** the audit of three foreign libraries without a source. By the listing each did little in a frame, one had written «ours 0 ms» into its log, the author of another gave 0.09 ms.
+**Tried / did:** the verdict «keep» went into three cards. Then the same libraries were read from outside in the open game, first four times a second, then in every frame.
+**Result:** ❌ two of three verdicts were wrong. Three times a second they stopped the game for 2 to 13 ms. The average showed 0.14 ms and hid it, the median was 9 us. The call that costs looks like any other in a listing, it goes through a table into the loader, and there it walks through every object of the game. ✅ The rhythm of the heavy frames, 30 frames and 1000 ms, led straight to the two places in the code.
+**Lesson:** a verdict about cost comes from the clock, frame by frame, with the count of heavy calls beside the average. The listing answers why, after the clock has said where. Many libraries keep such numbers for their author, look for a function with «Status» or «Cost» in its name first.
+**Trigger:** «it does nothing in a frame», an average below a tenth of a millisecond, a number of the author, a call through a table of another module.
+**Not for:** work on another thread, these clocks do not see it.
+
 ### EXP-0814 · 2026-12-24 · ❌→✅ · #oblivion #mods #testing #stand #claims
 class: the-stand-is-not-the-players-game
 mechanized: `testcases/tools/komp_resource_hud.py` opens the check of the library in a test copy, so the stand shows what a player sees
