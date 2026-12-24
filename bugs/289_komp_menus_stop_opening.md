@@ -1,6 +1,6 @@
 # Bug 289 — From graphics to another page, the menu closed there, and no menu of the game opens any more
 
-**Status:** 🔧 the cause is proven in the open game, three repairs tried there, none is in the branch yet, 24 December 2026 09:05 Minsk
+**Status:** 🔧 the cause is proven in the open game, three repairs tried there, the smallest is proven for every way out in run r10f, 09:27, and waits for the coordinator to apply it, `289_fix.patch`
 **Severity:** S1 for 0.4.6: an ordinary way of a player, and afterwards he can neither save nor quit by the menu. The released 0.4.5 does not have this code, `iso.py plain` is fine there
 **Version/build:** Full RU 0.4.5, candidate c7, game 1.512.105.0. The same with the released module of graphics and with the one of 0.4.6 · **When/context:** 2026-12-24 07:41 +03:00 Minsk, seat game045c, runs r8c and r9a
 **Goal:** Avoid. However the player leaves the page of graphics and wherever he closes the window, the next menu opens.
@@ -73,10 +73,24 @@ Closed from the living page everything is well, that is why `visits` and `cases`
 
 **What the second argument means, read in the game file on 24 December 2026 at 09:06, seat lua046e.** Its name in the reflection is `bShouldFreezeOblivion`. With `true` the native Freeze, 4958780, first sends the old core a task, 6571D70, and that task lays the number 4 into its stack of menus. UnFreeze with `true`, 4975A70, sends the task that takes the 4 out again. The game itself opens and closes its window in `MenuStateHandler::UpdateMenuState` with `false` in both calls, 47786D3 and 477864A, its window has a 1 of its own in the stack. So our `true` lays a 4 there that nobody ever takes out. The numbers agree with the measured ones, 4 after the closing.
 
+## Every way out, build 19 is red, run r10e, 09:23
+
+`ways.py <run> build19`, a fresh game, nothing before it. The graphics page alive each time, `frozen=false`, the camera of the hero.
+
+| Closed from | Stack after it | |
+|---|---|---|
+| living graphics | 0 | pass |
+| sound | 4 | fail |
+| saves | 4 | fail |
+| the inventory, turned to by its tab | 4 | fail |
+| the map, health lost | not seen | after the inventory the repair of the stack by hand no longer opened the window, so these two and the round with the repaired copy behind them say nothing |
+
+**The repaired copy is green, run r10f, 09:27, a fresh game:** living graphics, sound, saves, inventory, map and health lost, 6 of 6, the stack is 0 after each, the world stands behind the other pages with the camera in the box and runs again after the closing. Inventory and map looked at by eye. The patch is [289_fix.patch](289_fix.patch), `false` in Freeze and UnFreeze, two lines of `mods/KrinikOblivionGraphics/Scripts/view.lua`, from build 19, dc5f15b: `git apply` in the public worktree of `feature/transparent-settings`.
+
 ## Fix plan
 
-- [ ] `false` in `still()`, the smallest change, and it is the game's own way. The old core goes on holding its menu by the 1 of the window. The `true` of `UnFreeze` in the same module asks for a 4 that is not there, `false` is the pair to it, measured has been only `true`. Look that the world stands behind the sound, the inventory and the map, and in V11.
-- [ ] `visits` closes from every page, not from graphics alone, and reads the stack or opens the inventory afterwards. It has to be red on build 19 first.
+- [ ] Applied in the branch by the coordinator, then a new build number and `visits`, `cases`, `danger` on it. Proven on a copy, r10f: `false` in `still()`, the smallest change, and it is the game's own way. The old core goes on holding its menu by the 1 of the window. The `true` of `UnFreeze` in the same module asks for a 4 that is not there, `false` is the pair to it, measured has been only `true`. Look that the world stands behind the sound, the inventory and the map, and in V11.
+- [ ] `visits` closes from every page, as `testcases/tools/komp_view_ways.py` does. That one was red on build 19, r10e, and green on the copy, r10f.
 - [ ] `arms.py` once more: open, still, loss, heal.
 - [ ] r8c, 04:54, had no such module when its menus stayed shut. That one is not explained by this.
 
