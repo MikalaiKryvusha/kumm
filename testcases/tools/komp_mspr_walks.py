@@ -73,6 +73,19 @@ def flag(pid):
     return struct.unpack("<B", game.read(base + OPEN_FLAG, 1))[0]
 
 
+def said_costs(log):
+    """What our own modules say once a minute about themselves: label -> (calls, average, worst) in us. The minute of the start is left out, it holds the load."""
+    rows = {}
+    for label, count, total, worst in re.findall(r"INFO  (Krinik\w+\.dll: .+?) count=(\d+) total_us=([\d.]+) max_us=([\d.]+)", log):
+        rows.setdefault(label.replace(".dll:", ""), []).append((int(count), float(total), float(worst)))
+    out = {}
+    for label, minutes in rows.items():
+        minutes = minutes[1:] or minutes
+        calls = sum(c for c, _, _ in minutes)
+        out[label] = (calls, round(sum(t for _, t, _ in minutes) / max(calls, 1), 2), max(w for _, _, w in minutes))
+    return out
+
+
 def inside(name):
     """On the hidden desktop."""
     import komp_mspr_cost as cost
@@ -126,8 +139,13 @@ def inside(name):
     log = (folder / "logs/MSPR.log").read_text("utf8", "replace")
     faults = [x[:200] for x in log.splitlines() if re.search(r"faulted|switched off|ERROR", x)]
     check("W8 no fault of a module", not faults, *faults[:3])
-    for line in [x.split("INFO  ")[-1] for x in log.splitlines() if "game's list" in x][:4]:
-        session.say(name, line)
+    ours = said_costs(log)
+    session.say("NUMBERS", name, "our modules, calls, average and worst in us:", json.dumps(ours))
+    calls, average, worst = ours.get("KrinikOblivionHUD clock, frames", (0, 0, 0))
+    check("W10 the clock above the compass", calls > 1000 and average < 10 and worst < 1000, f"{calls} frames, {average} us on average, worst {worst} us")
+    if after:
+        calls, average, worst = ours.get("KrinikOblivionHUD actors of a class by the game's list", (0, 0, 0))
+        check("W11 the short list", calls >= 30 and worst < 1000, f"{calls} questions, {average} us on average, worst {worst} us")
 
 
 def guest(who):

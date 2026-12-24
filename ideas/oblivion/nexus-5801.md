@@ -28,5 +28,5 @@ By the table of imports no timer and no thread of its own, one use of a clock. W
 ## To do, 0.4.6
 
 - [x] A row in the composer with the three files, for Full in both languages: `5801` in `tools/pack050/nexus_mods.py`, `feature/lua-one-thread`, 24 December 2026 04:09, 10 tests pass. Trial pack with it: `.work/lua281/t2`.
-- [ ] In the game: draw, the key, the bow is down and the arrow is still in the quiver. Hold attack after it, the bow stays down. Neighbours: a shot, a draw broken off by a menu, the camera of the bow, Attack-Cancelling, the headshots of KrinikOblivionCombat.
+- [ ] One command since 24 December 2026, `testcases/tools/komp_bow_undraw.py guest <lock name>`, [cases](../../testcases/TC_komp_bow_undraw5801.md). In the game: draw, the key, the bow is down and the arrow is still in the quiver. Hold attack after it, the bow stays down. Neighbours: a shot, a draw broken off by a menu, the camera of the bow, Attack-Cancelling, the headshots of KrinikOblivionCombat.
 - [ ] README and guide lose the sentence about the missing animation.
