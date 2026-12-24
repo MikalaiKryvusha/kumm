@@ -51,7 +51,8 @@ The next one takes over with `.work/team045c/lua046b.txt`.
 - [ ] 🎮 **Two runs lie with game045,** one line each, inside his turn: `komp_lua281.py guest kumm-mods045`, [cases](testcases/TC_komp_lua281.md), then `komp_resource_hud.py guest kumm-mods045`, [bug 286](bugs/286_komp_two_clocks_resource_hud.md). Neither has ever run in the game.
 - [ ] 🔴 **0.4.5 for players on Steam:** Resource HUD works there and brings a second clock above the compass. The texts wait for the stills, the repair of 0.4.6 is two bytes in the composer.
 - [ ] ❓ **For Nikolai, the coordinator asks:** may TesSyncMapInjector leave, [card](ideas/oblivion/nexus-1272.md) · which Russian map, [bug 285](bugs/285_komp_ru_gold_map.md).
-- [ ] **For 0.4.6 in the composer:** the clock of Resource HUD, the three files of [Bow Undraw](ideas/oblivion/nexus-5801.md), after his word the map and TesSyncMapInjector.
+- [x] **In the composer for 0.4.6 since 04:09,** the same branch, 32 tests: the clock of Resource HUD and the three files of [Bow Undraw](ideas/oblivion/nexus-5801.md). Neither has been in the game. Trial pack with everything: `.work/lua281/t2`.
+- [ ] After his word the map and TesSyncMapInjector.
 - [ ] **Epic 180:** queue 1 and 2 are judged. Of queue 3 Enemy Threat, Quickbar and the Mods page are left. The hook of the Mods page takes messages of the game's own window alone and only while the page is open. The author measured 0.09 ms a frame for Enemy Threat, worst 0.31, in our game nothing is measured.
 <!-- /lua046 -->
 

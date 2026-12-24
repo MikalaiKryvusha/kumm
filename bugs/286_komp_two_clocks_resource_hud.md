@@ -43,13 +43,13 @@ Esc, System, Mods, Resource HUD, switch off «Clock above the compass». In Russ
 **Chosen: way 3.** The simplest one that locks nobody out. Way 1 becomes right when a launcher knows more than one settings file, [plan of the next launcher](../plans/launcher057_backlog.md). One player loses a clock he had: whoever never touched the setting and liked that of Resource HUD, he gets ours in its place.
 
 - [ ] The stills, three starts.
-- [ ] The step in the composer: refuses another library than 176106b16dde, changes 359A8 alone, with a test on the finished pack.
+- [x] The step in the composer, 24 December 2026 04:09: `tools/pack050/resource_hud.py`, row `resource_hud`, in `feature/lua-one-thread`. It refuses another library than 176106b16dde, a test compares the finished library with the author's: two bytes. Not in the game yet, the start `quiet` shows the same change.
 - [ ] README, guide and notes of 0.4.5 after the stills, seat docs056b. The guide of 0.4.6 as well.
 - [ ] ❓ Beyond the clock: on our stand the panel stays off. Nikolai asked on 10 December to have the numbers independent of the version of the game, plans 84 and 85, item 17е. Numbers in KrinikOblivionHUD would end both, then the library leaves.
 
 **TWINS:** searched every library of Full, 36 of them, for the time stamp, the size and the checksum of the game file. Stamp and size are compared by several, they are equal on our stand. **The checksum stands in MSPRResourceHUD.dll alone.** In the logs of a run nobody else says that he stays off. Not covered: a library that writes no log and compares a digest of the whole file.
 
-**Hygiene:** the two test copies differ from the released library in 2 and 4 bytes, read back. **Functional run:** NONE.
+**Hygiene:** the two test copies differ from the released library in 2 and 4 bytes, read back. 22 tests of the composer pass. **Functional run:** NONE.
 
 ## Decisions made without the owner
 
