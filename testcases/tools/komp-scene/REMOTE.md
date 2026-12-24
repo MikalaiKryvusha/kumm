@@ -94,7 +94,7 @@ Learned with the soul gems on 22 December, [report](../../reports/2026-12-22_kom
 - **Time an input by `os.clock()`**, never by frames: at a low frame rate the arrow left seconds late.
 - **One long frame is no failure.** `channel.wait(20)` before a command, giving a bow cost 1.4 s.
 - **One process speaks to one start of the game.** A second game needs a new process.
-- **`tasklist` cuts the process name** in its table form. Use `/FO CSV`, or `running()` of `komp_session.py`, which also holds lock, start and stop for a runner.
+- **`tasklist` cuts the process name** in its table form. Use `/FO CSV`, or `running()` of `komp_session.py`, which also holds lock, start and stop for a runner. It is slow too, eleven seconds to over a minute on a loaded machine, seen by `game046l` on 24 December 2026: silence at the start of a part is no hang. `processes()` of `komp_queue047.py` reads the snapshot of Windows at once.
 
 Learned with the water on 23 December, [report](../../reports/2026-12-23_komp_water_rays.md):
 

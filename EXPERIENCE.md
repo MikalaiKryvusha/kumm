@@ -8771,6 +8771,16 @@ off-screen — the frames stand moves `#32770` boxes by a WH_CBT hook.
 **Lesson:** for anything that lives in a save, design from the run WITHOUT the module: what does the bare game read, drop and write back. The save then holds only what the game itself understands, ours is made anew after the load.
 **Trigger:** a plan writes something into a save, a config or a record of the game → first case of the test list is «one run without the module, a save there, then back».   → link: ../OblivionRemastered/researches/203_item_instances.md, 2b
 
+### EXP-0849 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #team #guard
+class: proved-a-refusal-with-the-live-command
+mechanized: `test_komp_queue047.py` gives `handed_over()` two pretended rosters, the live `go` is not needed
+**Context:** a program that starts the game was to refuse while the game belonged to another seat, in the last gate of a release.
+**Tried / did:** the proof of the refusal was to be the real order, `go q1`, on the real machine, in one line with the offline test.
+**Result:** ❌ the check of permissions stopped the line, rightly: had the guard been wrong, the proof itself would have opened a second game in that gate. ✅ The question became a function of its own and is asked with pretended files. And four broken copies of the program showed that the first test had missed one of its questions, a game open before the first row.
+**Lesson:** a refusal is proved on a pretended input. The live order is the thing the guard has to prevent, it is never its test.
+**Trigger:** «let us see that it refuses» → what happens if it does not? If that is what the guard is for, pretend the input.
+**Not for:** a refusal whose failure costs nothing.
+
 ### EXP-0848 · 2026-12-24 · ❌→✅ · #oblivion #stand #team #disk #claims
 **Context:** the gate of pack 0.4.6. My start of the row of runs wrote nothing for a minute and a half, so I took it for hung and stopped it.
 **Result:** ❌ `tasklist` alone had taken that long, two other seats held the disk with 200 MB/s. The stop hit the row in the second in which the installation had begun. `komp_switch.ps1` is a process of its own and went on, with nobody left to tell its result to. ✅ Nothing was broken: I waited for it and hashed every file of the receipt myself, 827 files in 12 s, `.work/game046l/verify.py`.
