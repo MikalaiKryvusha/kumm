@@ -92,14 +92,16 @@ local function world(text, file)
         h[2](context)
     end
     function w.run() local list = w.frames w.frames = {} for _, f in ipairs(list) do f() end end
-    function w.rest() local list = w.delayed w.delayed = {} for _, f in ipairs(list) do f() end end
+    function w.rest() local list = w.delayed w.delayed = {} for _, f in pairs(list) do f() end end
     local env = setmetatable({
         print = function(s) w.log[#w.log + 1] = s end,
         StaticFindObject = function() return object("library", {}, {Conv_InputActionValueToAxis1D = function(_, v) return v end}) end,
         FindFirstOf = function() return w.controller end,
         RegisterHook = function(n, a, b) w.hooks[n] = {a, b} end,
         ExecuteInGameThreadAfterFrames = function(_, f) w.frames[#w.frames + 1] = f end,
-        ExecuteWithDelay = function(_, f) w.delayed[#w.delayed + 1] = f end,
+        -- One timer for a handle, a new call sets it back. ExecuteWithDelay is not here on purpose, KUMM bug 281.
+        MakeActionHandle = function() w.handles = (w.handles or 0) + 1 return w.handles end,
+        RetriggerableExecuteInGameThreadWithDelay = function(handle, _, f) assert(handle, "no handle") w.delayed[handle] = f end,
         io = {open = function(_, mode)
             if mode == "rb" then
                 if not w.disk then return end
@@ -296,7 +298,9 @@ if arg[2] == "mutants" and failed == 0 then
         {"riders too close", "math.max(distance, RIDING_MIN)", "distance"},
         {"the dialogue gets a length", "if now > 0 and now ~= length", "if now ~= length"},
         {"a new camera is forgotten", 'RegisterHook("/Script/Engine.PlayerController:ClientRestart", adopt)', 'RegisterHook("/Script/Engine.PlayerController:ClientRestart", function() end)'},
-        {"stored at every notch", "        if mine ~= revision then return end\n", "        f_ = 1\n", true},
+        {"stored at every notch", "resting = resting or MakeActionHandle()", "resting = MakeActionHandle()"},
+        {"the second thread of UE4SS", "RetriggerableExecuteInGameThreadWithDelay(resting, REST_MS, store)", "ExecuteWithDelay(REST_MS, store)"},
+        {"stored at once", "RetriggerableExecuteInGameThreadWithDelay(resting, REST_MS, store)", "store()"},
         {"a wild number is taken from the file", "if n and n >= MIN and n <= MAX then", "if n then"}}
     for _, m in ipairs(broken) do
         local a, b = source:find(m[2], 1, true)

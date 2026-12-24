@@ -1,5 +1,5 @@
 """The cases of run.py against a camera of numbers, without the game: fake.py . Three sound ways pass, a camera that hears nothing, one that pulls, one that turns under a menu and
-a dead button are found. A check of the stand itself, no run in the game. On its first day it found a fault of the scenario itself, twelve notches where thirteen are needed."""
+a dead button, one that turns under the shortcut wheel are found. A check of the stand itself, no run in the game. On its first day it found a fault of the scenario itself, twelve notches where thirteen are needed."""
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,6 +36,7 @@ class Fake(run.Camera):
     def lua(self,b,arg="",label=None):
         if b==run.INVENTORY: self.menu=True; return "OK"
         return "true" if self.menu else "false"
+    def quick(self, held): self.menu = held and self.bug != "quick"
     def see(self): return self.pov,self.arm,self.state
     def states(self): return {f"AST_{i}":(self.arm,self.arm) for i in range(20)}
 run.time.sleep=lambda s:None
@@ -45,5 +46,5 @@ class S:
     @staticmethod
     def read_text(): return "%.0f"%(1000/1.15**8)
 run.STORED=S
-for m,h,f,b in ((1,1,0,""),(1,1,1,""),(0,1,0,""),(0,1,1,""),(0,0,0,""),(1,1,0,"pull"),(1,1,0,"menu"),(1,1,0,"dead")):
+for m,h,f,b in ((1,1,0,""),(1,1,1,""),(0,1,0,""),(0,1,1,""),(0,0,0,""),(1,1,0,"pull"),(1,1,0,"menu"),(1,1,0,"dead"),(1,1,0,"quick")):
     c=Fake(m,h,f,b); c.cases(); print("message",m,"by hand",h,"first person",f,b or "sound","-> failed",c.failed)

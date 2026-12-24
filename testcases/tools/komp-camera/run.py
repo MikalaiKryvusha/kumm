@@ -1,7 +1,7 @@
 """The camera distance on the wheel in the game, one command, on a hidden desktop. Cases of plans/NEW_camera_wheel.md, OblivionRemastered. [NOT-TESTED]
 
   run.py guest <lock name> <Scripts of KrinikOblivionTweaks>    inside the turn of the seat that holds that lock, Full is installed, the game is closed: the module goes into main.lua,
-                                                                one start, K0 to K9, quit, main.lua is back to the byte. About five minutes. The screen of the owner stays his
+                                                                one start, K0 to K10, quit, main.lua is back to the byte. About five minutes. The screen of the owner stays his
   run.py inside <run>                                           the same half behind komp_hidden.py, called by guest
 
 The wheel, the middle button and the keys go to the window of the game as messages of Windows. Unreal reads those itself, Escape has shown it on 24 December 2026,
@@ -13,6 +13,7 @@ main.lua of the installation keeps its own text. The module stands in front of i
 import ctypes as ct
 import ctypes.wintypes as wt
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -46,6 +47,12 @@ ACTION = """ local name,value=arg:match("^(%S+) (%S+)$") local input=FindFirstOf
   if valid(a) and a:GetFName():ToString()==name then input:InjectInputVectorForAction(a,{X=tonumber(value),Y=0,Z=0},{},{}) return "asked" end
  end
  return "no action "..name """
+# The key of the shortcut wheel held for so many seconds.
+QUICK = """ local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem") local till=os.clock()+tonumber(arg)
+ local action=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/QuickKeys/IA_Game_QuickKeys_OpenMenu.IA_Game_QuickKeys_OpenMenu")
+ assert(valid(input) and valid(action),"no action of the shortcut wheel") local h
+ h=LoopInGameThreadAfterFrames(1,function() input:InjectInputVectorForAction(action,{X=1,Y=0,Z=0},{},{}) if os.clock()>=till then CancelDelayedAction(h) end end)
+ return "held" """
 HELD = 'return tostring(FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing())'
 user.PostMessageW.argtypes = [wt.HWND, wt.UINT, wt.WPARAM, wt.LPARAM]
 
@@ -114,6 +121,14 @@ class Camera(Live):
             self.post(MIDDLE_UP, 0, at)
         time.sleep(1.2)
 
+    def quick(self, held):
+        """The shortcut wheel is open for four seconds of the clock, the world is slow meanwhile."""
+        if held:
+            self.lua(QUICK, "4")
+            time.sleep(1.5)
+        else:
+            time.sleep(4)
+
     def see(self):
         text = self.lua(VIEW + " return view()")[3:]
         got = dict(p.split("=", 1) for p in text.split())
@@ -181,6 +196,12 @@ class Camera(Live):
             time.sleep(2.5)
             self.verdict("K4 the inventory was open, and is closed again", opened and "false" in self.lua(HELD))
             self.near("K4 the wheel in the inventory leaves the camera alone", far)
+            self.quick(True)
+            self.still("shortcut_wheel", 1600)                # by eye: is the shortcut wheel open?
+            self.wheel(-2)
+            self.quick(False)
+            self.near("K10 the wheel leaves the camera alone while the shortcut wheel is open", far)
+            self.wheel(round(math.log(self.see()[1] / far, FACTOR)))           # a red K10 does not spoil the cases behind it
         for i in range(4):
             self.middle()
             self.near(f"K5 press {i + 1} of the button", far, i % 2 == 1)
