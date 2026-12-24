@@ -3,7 +3,7 @@
 <!-- main045k -->
 ## 24 December 2026, 22:21 · pack 0.4.6 goes out when its last three checks pass · read this first
 
-**Seats.** Coordinator `main045k`, chat «Выпуск Krinik Oblivion 0.4.6». Seven helpers in chats of their own by his word, [OWNER] 24 December 2026 Minsk · 21:51 «подними себе пять помощников» · 22:02 «подними ещё двух помощников». Who is who, what each of them holds, the taken numbers: `.work/team045c/ROSTER.md`, their orders `.work/team045c/five_<seat>.txt`. Only the coordinator speaks aloud, the helpers write to each other directly, rule 13 of HOUSE_RULES_REFERENCE.md. The app shows him my messages inside a turn as a summary without links: a link goes into the last message of a turn.
+**Seats.** Coordinator `main045l` since 22:21, chat «Выпуск 0.4.6 и смена координатора», order `.work/team045c/coordinator_l.txt`. The seat `main045k`, session 42fe4885, 20:40 to 22:24, is closed by his word, [OWNER] 24 December 2026 22:20 Minsk · «закрывай свой чат, поднимай нового координатора, на него всех коллег переводи». Seven helpers in chats of their own by his word, [OWNER] 24 December 2026 Minsk · 21:51 «подними себе пять помощников» · 22:02 «подними ещё двух помощников». Who is who, what each of them holds, the taken numbers: `.work/team045c/ROSTER.md`, their orders `.work/team045c/five_<seat>.txt`. Only the coordinator speaks aloud, the helpers write to each other directly, rule 13 of HOUSE_RULES_REFERENCE.md. The app shows him my messages inside a turn as a summary without links: a link goes into the last message of a turn.
 
 ✅ **His word for the publication of 0.4.6 is given,** [OWNER] 24 December 2026 21:13 Minsk · «Добро на релиз есть». It is not asked for a second time.
 
@@ -11,7 +11,7 @@
 
 **Where to continue:**
 
-- [ ] 1. 🚪 **The gate of the publication,** three lines from two helpers: `game046l` the neighbours N4, N5, N6, N11 on build 32, then one start of the installed c3 with L2 · `build046l` `test_build.py` on c3 and the update from 0.4.5 by the launcher, in the pause of the game.
+- [ ] 1. 🚪 **The gate of the publication,** three lines from two helpers: `game046l` the neighbours N4, N5, N6, N11 on build 32, then one start of the installed c3 with L2 · `build046l` the update from 0.4.5 by the launcher, in the pause of the game. ✅ `test_build.py` on c3 30 of 30 at 22:20.
 - [ ] 2. 📦 **The publication, by the coordinator himself:** read the step merge) of `.work/g46k/k/release.sh`, it has never run, then `bash .work/g46k/k/release.sh c3 merge`, `c3 draft`, a look at the draft with its pictures and both language buttons, `c3 publish`. A new commit in the branch 0.4.6 wants `stage` anew, its folder `.work/komp046/c3/release` goes first. In the chat of `build046l` the check of rights refused the step merge. If it does so here too, he is told and nothing goes round it.
 - [ ] 3. 📣 **Then at once:** the link to Nikolai as the last message of the turn, «0.4.6 вышла» to all seven. `care047` closes plan 181 and the bugs of 0.4.6.
 - [ ] 4. 🌊 **His own newest build,** `.work/own046c`, composed by `build046l` behind `test_build`, `feature/water-rays` 021622f and a28924b, graphics 1.1.0 build 34, installed by `game046l` as the last step of the day. 🔴 His game holds c2 until then.
@@ -43,6 +43,8 @@
 
 ⚠️ Owed: the judge pass over the works of 24 December outside of 0.4.6, the seats `main045f` to `main045i`. The works of `main045j` after 20:03, the repair of bug 301 and the joins of `feature/water-rays`, have been read by nobody else.
 
+⚠️ Owed by `main045k`: the judge pass over its own work after 21:50, the cause and build 32 of bug 301 and the merge into `feature/water-rays`, asked of `care047` · the case L5 of bug 301 · `.work/g46k/k` (films, sheets, `release.sh`), `.work/g46k/back_*`, `.work/own046`, `.work/own046b` go after the release, `own046b` was never in his game.
+KNOWLEDGE of session 42fe4885, `main045k`: the page of graphics applies the levels anew and passes over a slider on its default, game map and bug 301 · a hidden desktop is filmed in real time in a window of 1920 x 1080, `komp_menu_film.py` · the publication asks for the pictures itself, `komp_notes_media.py`, EXP-0842 · one film for both languages, the release checklist · only the coordinator speaks, helpers talk to each other, rule 13 of the reference · a row of stands ends at the first open game, EXP-0843.
 KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of graphics, `komp_hidden.py` · what seven numbers of the engine do, the game map · his game holds the newest build, rule 47 in HOUSE_RULES_REFERENCE.md · a saved setting without a row dies at the load, the game map and EXP-0840.
 <!-- /main045k -->
 
@@ -85,7 +87,8 @@ The game, its folder and the lock kumm-mods045 are this seat's since 22:03. Neig
 - [x] The mark `language` has left the notes, public d1c4b10. `main` of the public half had a commit of its own, 4ffee4c, it is merged into `0.4.6` without a change of any file, 695c6dc. Without that the step `merge` would have stopped halfway, the private half already public.
 - [x] `.work/g46k/k/release.sh <c3> stage | merge | draft | publish` takes the candidate by its name now and asks both halves before the first push. Before, its line `! grep wait` stopped nothing, `set -e` passes over an inverted command.
 - [ ] ⚠️ **The step `merge` has never run.** The automatic check of permissions refused a run of it, on the real repositories and on toy ones. Read it by eye before the word «публикуй».
-- [ ] 📦 **Candidate c3** is composed out of private dfee0ff and public 265d3fb, KrinikOblivionGraphics build 32, bug 301, case L2: `.work/komp046/c3`, `.work/build046l/c3.txt`. Then the update from 0.4.5 by the launcher, the game has to be closed for it, and `python -B -X utf8 .work/b046k/diff12.py c2 c3`.
+- [ ] 📦 **Candidate c3** is composed, recipe 1f3b4955aff8, `test_build.py` 30 of 30, `release.sh c3 stage` green, [report](testcases/reports/2026-12-24_komp046_c3.md). Open: `bash .work/build046l/upd_short.sh c3` when game046l says that the game is closed, and c3 in the game. After the stage no commit goes into `0.4.6`, or the stage is made anew.
+- [ ] 🌊 **His own build with the water by rays** is composed since 22:20 into `.work/own046c`, recipe in `recipe.txt` beside it. game046l installs it after the release.
 - [x] The pictures of the notes were fetched without a login and looked at on 24 December 2026 22:00, 17 of 17 show what their items say.
 <!-- /build046l -->
 
