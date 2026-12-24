@@ -53,10 +53,12 @@ Every case: one camera, the clock stands, value A, value B, A again, B again. Tw
 | F3 textures | `r.ViewTextureMipBias.Offset` 1, -0.3, -1, -1.6, with `r.ViewTextureMipBias.Min` -3. By DLSS, the picture of the owner, first. -0.3 is the picture of today | cobbles of the Talos plaza | a stone wall and a road outdoors | the far half of the ground is soft at 1 and sharp at -1.5 | open |
 | F4 textures by the kind of scaling | the ends of F3. 🔑 FSR3 writes -1 and -2.585 there itself when it is switched on and puts the old numbers back when it is switched off, read in the code: after every change of the kind give the number again, two frames later | the same | with DLSS, FSR, XeSS, TSR and without scaling | the lever is said to work only while the picture is scaled in time. Where it does nothing the row has to say so or be grey | open |
 | F5 shimmer | -1.5 in a slow turn, film | cobbles | leaves | no sparkling he would see as a fault, else the end moves nearer | open |
-| F6 detail of the fog | `r.VolumetricFog.GridPixelSize` 16, 8, 4 | a room or a dungeon with a beam of light | a lamp in haze | the edge of the beam loses its steps and its flicker | open |
+| F6 detail of the fog | `r.VolumetricFog.GridPixelSize` 16 and 4 | the chapel of Chorrol at noon, light through its windows, `coc ChorrolChapelOfStendarr`, four stills around the hero. Its first lines name the lights that shine into the fog | a lamp in haze, only when the chapel shows nothing | the edge of the beam loses its steps and its flicker | open |
 | F7 the depth of the grid | `GridSizeZ` 64, 128 at 4 pixels | the same | the same | seen beside F6 or left out | open |
 | F8 particles | `fx.Niagara.QualityLevel` 0, 2, 4. Read from the files by graphics047, no `niagara.lua` is needed: rain, spells, waterfalls and dust have 0.25, 0.75 and 2 times the particles, torches and camp fires 1, 1 and 2 | rain at noon, the lake, best seen | a waterfall or a fire spell. Then a torch, 2 against 4 | rain at 4 falls more than twice as dense as at 2, at 0 it is thin. A torch is alike at 0 and 2 and fuller at 4 | open |
 | F9 back | the first value again | all | all | the picture and the number of before | open |
+
+**One command for F1, F3, F6, F7 and F8,** in the open hidden game, Full: `bash .work/graphics047/look.sh <run>`, by graphics047, not run yet. F2 waits for the function of the module, F4 and F5 for the answer of F3.
 
 A lever that fails goes to Nikolai with its stills, no row is written for it. The price of a frame is NOT measured here: a hidden desktop says nothing about the video card, `komp_hidden.py`.
 
@@ -64,4 +66,4 @@ A lever that fails goes to Nikolai with its stills, no row is written for it. Th
 
 **Neighbours, house rule 39:** the eleven older sliders, their numbers after the update · the switch of the water in his own build, its row stands further below · the frame limit · the storm of a gate in the fog script.
 
-**Left out on purpose:** the Cine level of the engine, no row of the game leads there.
+**Left out on purpose:** the Cine level of the engine as a whole, no row of the game leads there. The effects alone get it in F8, level 4.
