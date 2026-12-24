@@ -1,0 +1,107 @@
+-- The transparent settings of graphics without the game: lua komp_view166.lua <mods/KrinikOblivionGraphics/Scripts/view.lua>
+-- A page of four rows with a stand-in for widgets, frames and timers. Cases V1 to V8 of TC_komp_transparent166.md. The game itself is another proof.
+local now, frame, calls = 0, 1 / 60, 0
+os.clock = function() return now end
+local timers, last = {}, 0
+function MakeActionHandle() last = last + 1 return last end
+function CancelDelayedAction(h) local had = timers[h] ~= nil timers[h] = nil return had end
+function LoopInGameThreadAfterFrames(_, f) local h = MakeActionHandle() timers[h] = {f = f, loop = true} return h end
+function RetriggerableExecuteInGameThreadWithDelay(h, ms, f) timers[h] = {f = f, at = now + ms / 1000} return h end
+local function pass(seconds)
+    for _ = 1, math.floor(seconds / frame + 0.5) do
+        now = now + frame
+        local due = {}
+        for h, t in pairs(timers) do if t.loop or now >= t.at - 1e-9 then due[#due + 1] = h end end
+        table.sort(due)
+        for _, h in ipairs(due) do
+            local t = timers[h]
+            if t then if not t.loop then timers[h] = nil end t.f() end
+        end
+    end
+end
+local function idle() return next(timers) == nil end
+
+local count = 0
+local function widget(name, opacity)
+    count = count + 1
+    local w = {name = name, opacity = opacity or 1, id = count, alive = true}
+    function w:IsValid() return self.alive end
+    function w:GetAddress() return self.id end
+    function w:GetRenderOpacity() return self.opacity end
+    function w:SetRenderOpacity(o) assert(self.alive, "a dead widget was touched: " .. name) self.opacity = o calls = calls + 1 end
+    return w
+end
+local rows, menu, player
+local function page()
+    rows = {}
+    for i = 1, 4 do
+        rows[i] = widget("row" .. i, i == 4 and 0.5 or 1) -- the fourth is locked, the game shows it paler
+        rows[i].Slider = widget("slider" .. i)
+    end
+    local list = widget("list")
+    function list:GetChildrenCount() return #rows end
+    function list:GetChildAt(i) return rows[i + 1] end
+    local panel = widget("panel")
+    function panel:GetScrollBox() return list end
+    local switch = widget("switch")
+    function switch:GetActiveWidget() return panel end
+    menu = widget("menu")
+    menu.IsInPlayerMenu = true
+    menu.PageSwitcher = {GetSwitcher = function() return switch end}
+    for _, n in ipairs({"Header", "PageIcon", "PageTitle", "DetailsSwitcher", "Footer", "Version"}) do menu[n] = widget(n) end
+    player = widget("player")
+    player.modern_header, player.modern_footer = widget("top"), widget("bottom")
+end
+function FindFirstOf(c) assert(c == "WBP_ModernMenu_Player_C", c) return player end
+
+local View = assert(loadfile(assert(arg[1])))()
+View.log = function(s) error(s) end
+local passed = 0
+local function check(case, ok) assert(ok, case) passed = passed + 1 end
+local function hidden(row)
+    for i, r in ipairs(rows) do
+        if i ~= row and r.opacity ~= 0 then return false end
+    end
+    return rows[row].opacity == (row == 4 and 0.5 or 1) and player.modern_header.opacity == 0 and player.modern_footer.opacity == 0 and menu.DetailsSwitcher.opacity == 0
+end
+local function shown()
+    for i, r in ipairs(rows) do if r.opacity ~= (i == 4 and 0.5 or 1) then return false end end
+    return player.modern_header.opacity == 1 and player.modern_footer.opacity == 1 and menu.DetailsSwitcher.opacity == 1 and menu.Header.opacity == 1
+end
+
+page()
+View.grab(rows[1].Slider) check("nothing happens before the page is open", idle() and shown())
+View.page(menu, 0) check("another page opens no view", not View.active())
+View.page(menu, 1) check("the page of graphics opens it", View.active() and idle() and shown())
+
+View.grab(rows[2].Slider) pass(0.15)
+check("V1 half way", rows[1].opacity > 0.4 and rows[1].opacity < 0.6 and rows[2].opacity == 1)
+pass(0.2) check("V1 only the row in use stays", hidden(2)) check("V1 at rest no loop", idle())
+pass(10) check("V1 held for long", hidden(2))
+View.release() pass(0.35) check("V2 back", shown() and idle())
+
+View.step(rows[1]) pass(0.35) check("V3 away after a step", hidden(1))
+pass(2.5) check("V3 still away before the three seconds", hidden(1))
+pass(0.6) check("V3 back after them", shown() and idle())
+
+View.step(rows[1]) pass(2) View.step(rows[1]) pass(2.9) check("V4 the second step starts the time anew", hidden(1))
+pass(0.6) check("V4 back", shown() and idle())
+
+View.step(rows[1]) pass(1) View.step(rows[4]) pass(0.35) check("V9 a step on another row changes the row that stays", hidden(4))
+pass(4) check("V9 back, the pale row is pale again", shown() and idle())
+
+View.step(rows[1]) pass(1) View.back() pass(0.35) check("V6 back at once", shown() and idle())
+pass(4) check("V6 and nothing comes later", shown() and idle())
+
+View.grab(rows[3].Slider) pass(0.1) View.step(rows[3]) pass(5) check("V1 a new number while held does not start the time", hidden(3) and idle())
+View.release() pass(0.1) View.close() check("V8 closed in the middle of a fade", shown() and idle() and not View.active())
+
+View.page(menu, 1) View.step(rows[2]) pass(0.1)
+for _, w in ipairs(rows) do w.alive = false end menu.alive = false
+pass(1) check("V12 the window is gone in the middle of a fade", idle() and not View.active())
+
+page() View.page(menu, 1) View.step(rows[2]) pass(0.5) View.page(menu, 0) check("V6 another page of the settings", shown() and idle() and not View.active())
+menu.IsInPlayerMenu = false View.page(menu, 1) check("the title screen has no view", not View.active())
+menu.IsInPlayerMenu = true View.page(menu, 1) calls = 0 pass(60) check("cost at rest", calls == 0 and idle())
+View.step(rows[1]) pass(4) print("opacity calls of one step, away and back: " .. calls)
+print("ok " .. passed)
