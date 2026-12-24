@@ -32,6 +32,14 @@ The mark lies in a file beside the script, `ue4ss/Mods/KrinikOblivionGraphics/le
 
 TWINS: searched `AddOrUpdateSettingsToSave` in all modules — two other names of ours, `FogDistance` and `WaterRays`, both have a row and are kept.
 
+### The second hole, case L2
+
+Building the page of graphics the game applies the saved settings once more, the quality levels among them, and leaves out a slider that stands on the default of its table. The engine then keeps the number of the level. Run p301, 24 December 2026 21:55, Full RU of c2, shadows on Ultra, lamps on their default 4: engine 4 before the page, 8 on it, 8 after it, row and file 4 the whole time, the thirteen other sliders equal. Until 0.4.5 a restart had taken the default away, so nobody met this state behind a restart.
+
+- Whom it meets: a slider put back to its default by R, or set to that number by hand, on a level that has another number, the sun on High as well, 16 and 4. The way out was a restart, until the page was opened again.
+- Build 32: two frames after the page is built, `follow(false)` gives the engine the numbers of the rows, the same call that serves a reset. Nothing of the player is changed or saved.
+- Guard: `testcases/tools/komp_level257.lua` builds a page as the game does. Build 31 is red in it, build 32 passes, 21 broken copies are caught.
+
 ## To be seen in the game
 
 - [x] L1, the fault on c1: shadows Ultra, lamps by R, apply, restart: 8. Seen on 24 December 2026 20:33, Full EN of c1, runs l1a and l1b, seat game046k: 4 in the row, in the engine and in the file before the exit, 8 in all three before the page is opened after it, «sliders set from the quality levels: 1» in the log.

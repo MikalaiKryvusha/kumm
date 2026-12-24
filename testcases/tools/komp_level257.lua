@@ -40,7 +40,8 @@ local function near(a,b) return math.abs(a-b)<.001 end
 
 local function run(code)
     local engine,saved,rows,level,later,applied,errors={},{},{},{},{},0,{}
-    local hook,back
+    local hook,back,built
+    local forced=0
     local function named(name) return function() return {GetFName=function() return {ToString=function() return name end} end} end end
     local function yes() return true end
     local env=setmetatable({
@@ -48,13 +49,13 @@ local function run(code)
         MakeActionHandle=yes, RetriggerableExecuteInGameThreadWithDelay=function() end, -- a number that is kept back never comes here
         RegisterHook=function(p,pre,post) if p:find(":ApplyNewValue",1,true) then hook=pre elseif p:find(":RevertSettingToLastChange",1,true) then back=post end end,
         ModRef={GetSharedVariable=function(_,k) return engine[k] end,SetSharedVariable=function(_,k,v) engine[k]=v end}, -- the script of the fog, it is no part of the engine
-        NotifyOnNewObject=function() end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
+        NotifyOnNewObject=function(_,f) built=f end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
         ExecuteInGameThreadAfterFrames=function(_,f) later[#later+1]=f end,
         print=function(s) errors[#errors+1]=s end,
         FindAllOf=function(c) if c=="WBP_Modern_Settings_SliderWidget_C" then return rows end end,
         StaticFindObject=function() return {IsValid=yes,GetAddress=function() return 1 end,
             GetConsoleVariableFloatValue=function(_,n) return n==FOG and 0 or engine[n] end,
-            ExecuteConsoleCommand=function(_,_,line) local n,x=line:match("^(%S+) (%S+)$"); engine[n]=float(tonumber(x)) end} end,
+            ExecuteConsoleCommand=function(_,_,line) local n,x=line:match("^(%S+) (%S+)$"); engine[n]=float(tonumber(x)) forced=forced+1 end} end,
     },{__index=_G})
     assert(load(code,"main.lua","t",env))()
     -- The native call: the hook sees the value first, then the engine and the saved setting take it.
@@ -69,7 +70,7 @@ local function run(code)
     for name,r in pairs(RANGES) do
         local s={IsValid=yes,GetClass=named("WBP_Modern_Settings_Slider_C"),SettingData={Value=0,
             CVAR={ToString=function() return name end},ScrollbarValueProperties={MinValue=float(r[1]),MaxValue=r[2],StepSize=float(r[3])}}}
-        s.EditableText={IsValid=yes,UpdateTextNumber=function(_,n) s.text=math.floor(n*100)/100 end,
+        s.EditableText={IsValid=yes,GetParent=function() end,UpdateTextNumber=function(_,n) s.text=math.floor(n*100)/100 end,
             GetEditableText=function() return {IsValid=function() return false end,SetText=function() end} end}
         function s:SetValue(x) self.SettingData.Value=float(x) end
         function s:GetAddress() return self end
@@ -174,6 +175,18 @@ local function run(code)
     equal("r.Color.Mid",.5)
     assert(engine["Altar.GraphicsOptions.FrameRateLimit"]==0 and byName["Altar.GraphicsOptions.FrameRateLimit"].Slider.SettingData.Value==245)
     if further then
+        -- The page is built anew: the game applies the quality levels once more, and after them no slider that stands on the default of its table, 16 rays of the sun on High.
+        -- Seen in the game on 24 December 2026, run p301: 4 in the row and in the file, 8 in the engine, also after the page was left. KUMM bug 301.
+        local sun="r.Shadow.Virtual.SMRT.RayCountDirectional"
+        step(STEPS,{ShadowQuality=2}); frames(); own(sun,16)
+        for name,l in pairs(GROUPS.ShadowQuality) do engine[name]=float(l[3]) end
+        local calls=applied
+        built() built()
+        assert(frames()==1,"one pass for a page, not one for each slider")
+        equal(sun,16); equal("r.LightMaxDrawDistanceScale",3); equal("r.Shadow.DistanceScale",.85)
+        assert(applied==calls,"a page that opens has changed a number of the player")
+        forced=0 built() frames()
+        assert(forced==0,"a page without a difference has written into the engine")
         -- The fog hears a number of the player at once, also when he takes it back, and no level changes it.
         local fog=byName[FOG]
         native(fog,2.35,function(v) saved[FOG]=v fog.Slider:SetValue(v) end)
@@ -254,6 +267,7 @@ if further then
     local tell=table_of and "    if name and hands[name] then act(name,n) end\n" or "    if name==fog then ModRef:SetSharedVariable(fog,n) end\n"
     local ask=table_of and "    if hands[name] then return held[name] or 1 end\n" or "    if name==fog then return ModRef:GetSharedVariable(fog) or 1 end\n"
     local all=table_of and "    if name then act(fog,n) end\n" or "    if name then ModRef:SetSharedVariable(fog,n) end\n"
+    MUTANTS[#MUTANTS+1]={"the opened page leaves the numbers of the levels in the engine","        ok,err=pcall(follow,false)\n",""}
     for _,m in ipairs({{"the blur moves the switch of the game",tell,tell:sub(1,-2).." if name=='r.MotionBlur.Scale' then StaticFindObject('/Script/Engine.Default__KismetSystemLibrary'):ExecuteConsoleCommand(FindFirstOf('Engine'),'r.MotionBlurQuality 4',nil,true) end\n"},{"the fog is asked in the engine",ask,""},
         {"the fog does not hear the row","    own(w,v:get())\n",""},{"every row speaks to the fog",tell,all},
         {"the fog does not hear the way back","own(w,w:GetCurrentWidgetValue())","local _=w"}}) do MUTANTS[#MUTANTS+1]=m end
