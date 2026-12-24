@@ -37,7 +37,7 @@ TWINS: searched `AddOrUpdateSettingsToSave` in all modules — two other names o
 - [x] L1, the fault on c1: shadows Ultra, lamps by R, apply, restart: 8. Seen on 24 December 2026 20:33, Full EN of c1, runs l1a and l1b, seat game046k: 4 in the row, in the engine and in the file before the exit, 8 in all three before the page is opened after it, «sliders set from the quality levels: 1» in the log.
 - [ ] L2, the same on build 31: 4, after two restarts too, `levels.txt` holds 2.
 - [ ] L3, a new player: no `levels.txt`, own level Low: the numbers of Low, once.
-- [ ] L4, the launcher: update, repair and removal with that file present.
+- [x] L4, the launcher: update, repair and removal with that file present. Candidate c2, 24 December 2026 20:38 to 20:46, launcher 0.5.6, from 0.4.5 and 0.4.4, `.work/komp046/c2/upd45.txt`, `upd44.txt`, `upd45f.txt`: update and repair leave it as it is, the removal too. It stays behind as a file of one byte, like the presets of «Облики», and a later installation finds the numbers of the player as he left them.
 
 ## Decisions made without the owner
 
