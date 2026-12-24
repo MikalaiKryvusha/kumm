@@ -8,6 +8,8 @@ R1  Full in Russian: the old pack is installed from its folder, one setting is c
     files are fetched, the changed setting stays, and the log says what the look before the download has cost.
 R2  one file of the pack is lost that lies in v0.4.4 and one that lies in v0.4.0: «Проверить» fetches both from the real releases on GitHub
     and puts the setting of the pack back, with a copy of the changed one.
+R4  The removal after R2. Every file of the pack goes, every stock file comes back, and the run says what is left in the folders of the pack. From the update
+    on a file lies among them that no catalogue knows, MARK, the module writes it in the game, KUMM bug 301, case L4. Update and repair have to leave it alone.
 R3  Fixed Vanilla in English on a clean game, about 210 MB, everything old comes from the real releases. Skipped when the list takes nothing from the
     releases that are gone, the answer would be the one of the run before.
 After each step every file of the game folder is compared with the catalogue by SHA-256. The work folder holds feed.json, the live list of releases.
@@ -138,6 +140,7 @@ if stand.game_runs():
 old, new = catalog(old_pack), catalog(new_pack)
 FULL, PLAIN = ("fixed" if plain else "full", "ru", "SynthVoiceRu"), ("fixed", "en", "original")
 EDITION = "Fixed Vanilla in Russian" if plain else "Full in Russian"
+MARK = "OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionGraphics/levels.txt"
 folder = new_pack.name
 with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, ThreadingHTTPServer(("127.0.0.1", 0), Own) as site:
     root = Path(tmp)
@@ -173,7 +176,11 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     setting = "OblivionRemastered/Binaries/Win64/OblivionPerfFix.ini"
     own = {setting: (here / "game" / setting).read_bytes() + b"\r\n; changed by the player\r\n"}
     (here / "game" / setting).write_bytes(own[setting])
+    mark = here / "game" / MARK
+    mark.parent.mkdir(parents=True, exist_ok=True)      # Fixed Vanilla has no such folder, a file of a player may lie there all the same
+    mark.write_bytes(b"2")
     offers, took = go(here, *FULL[:2], old["release"], new["release"], folder, "upgrade", kept=True)
+    assert mark.read_bytes() == b"2", "the update has touched the mark"
     count = equal(here, new, FULL, gone=items(old, FULL), own=own)
     looks = [line for log in root.rglob("KrinikOblivionLauncher.log") for line in log.read_text("utf-8-sig", errors="replace").splitlines() if "look before" in line]
     print("     " + (max(looks) if looks else "no look before the download in the log"), flush=True)
@@ -186,6 +193,17 @@ with tempfile.TemporaryDirectory(dir=work, ignore_cleanup_errors=True) as tmp, T
     assert offers[-1] == lost and not [a for a in asked if not a.endswith(".json")], (offers, lost, asked)
     assert [p.read_bytes() for p in (here / "game/.komp/repair-backups").rglob("*") if p.is_file()] == list(own.values())
     print(f"PASS R2 repair from GitHub · {lost} bytes from v0.4.4 and v0.4.0, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
+    assert mark.read_bytes() == b"2", "the repair has touched the mark"
+
+    _, took = go(here, *FULL[:2], old["release"], new["release"], folder, "remove")
+    want = items(new, FULL)
+    stay = [p for p, item in want.items() if not item["original"] and (here / "game" / p).exists()]
+    wrong = [p for p, item in want.items() if item["original"] and sha(here / "game" / p) != item["original"]]
+    assert not stay and not wrong, (stay[:5], wrong[:5])
+    parents = {(here / "game" / p).parent for p in want if "/ue4ss/" in p or "/MSPR/" in p}
+    left = sorted(p.relative_to(here / "game").as_posix() for d in parents if d.exists() for p in d.iterdir() if p.is_file())
+    print(f"PASS R4 removal · {len(want)} files are gone or the game's own again, the mark of the module {'STAYS' if mark.exists() else 'is gone'}, "
+          f"left beside it: {left or 'nothing'}, {took:.0f} s", flush=True)
 
     sources = json.loads((staged / "cumulative.json").read_bytes())["sources"]
     if absent and not absent & set(sources):
