@@ -94,7 +94,7 @@ KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md
 <!-- /arch045 -->
 
 <!-- docs056 -->
-## The texts of launcher 0.5.6 and pack 0.4.5, seat docs056, session 81108fa5, state of 24 December 2026 03:20
+## The texts of launcher 0.5.6 and pack 0.4.5, seat docs056, session 81108fa5, state of 24 December 2026 03:17
 
 - [x] **Launcher 0.5.6:** notes and README in both languages, public branch `docs/launcher-0.5.6`, 4e42150. The checksum is a marked place, `SHA256_OF_0_5_6`, twice in each file. launcher056 has confirmed the four points.
 - [ ] **Pack 0.4.5 on c6:** README, notes and guide in the public branch `0.4.5`, fdaf2d3. The English half has all its pictures, map and compass move. How it is printed the last time: `.work/docs045/STATE056.md`, page for Nikolai `.work/docs045/show/index.html`.
