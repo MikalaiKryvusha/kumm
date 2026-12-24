@@ -17,4 +17,4 @@
 
 ## Verdict of the audit, epic 180, 24 December 2026: keep
 
-It empties the text `[NL]` at 7D7B56C once at the start. Read in the open game, Full RU 0.4.5 c7, `komp_exe_live.py`: the change stands, no other library changes a place nearer than 64 bytes. No thread, no timer, nothing to do in a frame.
+It empties the text `[NL]` at 7D7B56C once at the start, its log of 24 December says so in every run. The place lies in the data of the game, `komp_exe_live.py` compares the code alone. No thread, no timer, nothing to do in a frame.

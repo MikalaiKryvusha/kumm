@@ -15,4 +15,4 @@
 
 ## Verdict of the audit, epic 180, 24 December 2026: keep
 
-One hook at 6794350, the step of the time while the hero sleeps or waits. Read in the open game, Full RU 0.4.5 c7, `komp_exe_live.py`: the change stands, no other library changes a place nearer than 64 bytes. No thread, no timer, nothing to do in a frame.
+One hook at 6794350, «Update Speed: 0.25» by its log. Read in the open game, Full RU 0.4.5 c7, `komp_exe_live.py`: the change stands, no other library changes a place nearer than 64 bytes. No thread, no timer, nothing to do in a frame.
