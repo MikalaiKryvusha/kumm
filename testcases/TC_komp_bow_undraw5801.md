@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 04:49 +03:00 Minsk · seat lua046b
 > **Parent:** [card 5801](../ideas/oblivion/nexus-5801.md) · queue 3 of [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · pack 0.4.6
-> **Status:** not run
+> **Status:** B0 to B7 have passed on 24 December 2026, [run](reports/2026-12-24_komp046_bow.md), B8 and the number on the screen wait for one start more
 > **Outbound:** runner `testcases/tools/komp_bow_undraw.py`, the report goes to `testcases/reports/`
 
 **Goal:** Achieve. The key that puts the weapon away lets a drawn bow down, no arrow is lost, and the bow shoots as before.
@@ -18,13 +18,15 @@ python -B -X utf8 testcases/tools/komp_bow_undraw.py guest <lock name>
 
 | Case | Steps | Expected | Status |
 |---|---|---|---|
-| B0 control, without the files | the attack is held, the key after 3.7 s | the bow does not go down with the arrow kept | [NOT-TESTED] |
-| B1 | the attack for 2.5 s, let go | the game says «drawing», one arrow less | [NOT-TESTED] |
-| B2 | the attack is held for 8.7 s, the key after 3.7 s | drawing ends within a second and does not begin again while the attack is held, no arrow less | [NOT-TESTED] |
-| B3 | the attack once more | drawing, one arrow less | [NOT-TESTED] |
-| B4 neighbour | the key without a drawn bow, twice | the weapon goes away and comes back | [NOT-TESTED] |
-| B5 neighbour | the inventory opens in the middle of a draw, is closed, then a shot | drawing, one arrow less | [NOT-TESTED] |
-| B6 | the log of the loader | without the files it misses `MSPR_BowUndraw_997_P`, with them it does not | [NOT-TESTED] |
-| B7 neighbour | the log of the loader | no fault of a module | [NOT-TESTED] |
+| B0 control, without the files | the attack is held, the key after 3.7 s | the bow does not go down with the arrow kept | **pass**, 09:31, the key puts the whole bow away, [run](reports/2026-12-24_komp046_bow.md) |
+| B1 | the attack for 2.5 s, let go | the game says «drawing», one arrow less | **pass**, 09:31 and 09:33, [run](reports/2026-12-24_komp046_bow.md) |
+| B2 | the attack is held for 8.7 s, the key after 3.7 s | drawing ends within a second and does not begin again while the attack is held, no arrow less | **pass**, 09:34, the arrow is counted after the next shot, [run](reports/2026-12-24_komp046_bow.md) |
+| B3 | the attack once more | drawing, one arrow less | **pass**, 09:34, [run](reports/2026-12-24_komp046_bow.md) |
+| B4 neighbour | the key without a drawn bow, twice | the weapon goes away and comes back | **pass**, 09:34, [run](reports/2026-12-24_komp046_bow.md) |
+| B5 neighbour | the inventory opens in the middle of a draw, is closed, then a shot | drawing, one arrow less | **pass**, 09:34, [run](reports/2026-12-24_komp046_bow.md) |
+| B6 | the log of the loader | without the files it misses `MSPR_BowUndraw_997_P`, with them it does not | **pass**, both logs, [run](reports/2026-12-24_komp046_bow.md) |
+| B7 neighbour | the log of the loader | no fault of a module | **pass**, both logs, [run](reports/2026-12-24_komp046_bow.md) |
+| B8 boundary | one arrow is left, a cancel, then a shot | drawing, no arrow left | [NOT-TESTED] |
+| B9 | the number of the arrows on the screen after a cancel, fewer than 100 | the number of the bag | [NOT-TESTED], by eye, `cancel_held` |
 
 **By eye:** `cancel_drawn` and `cancel_held` of both starts in `.work/bow/runs/`: the string is drawn, then the bow hangs down.

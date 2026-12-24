@@ -1,12 +1,15 @@
-"""Bow Undraw, Nexus 5801, without and with its three files of the animation. Cases of testcases/TC_komp_bow_undraw5801.md. [NOT-TESTED in the game]
+"""Bow Undraw, Nexus 5801, without and with its three files of the animation. Cases of testcases/TC_komp_bow_undraw5801.md. [TESTED in part: 2026-12-24 09:34, B0, B1, B2, B4 ·
+testcases/reports/2026-12-24_komp046_bow.md · NOT-TESTED: the count over the next shot, the number on the screen, B8]
 
-  komp_bow_undraw.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
+  komp_bow_undraw.py guest <lock name> [without,with]   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
                                          desktop, `without` as the pack stands today and `with` the three files beside it, then they are taken out again. About eight
                                          minutes. A pack that has the files already is run once, without a control
 
 The hero gets a bow and arrows. One script in the game holds the attack, presses the key for the ready weapon at a set moment and writes down in every frame
 whether the game says «Actor.Action.Combat.Bow.Drawing», and how many arrows are left. The input goes through the game's own actions, the keys of the player do
 not matter: whatever the key of ReadyItem starts is started, UndrawBow with it when both hang on the same key.
+The count of the game is the quiver as it is seen: two leave it while the bow is drawn, and only a shot sets it right by the bag. So a cancel is judged after
+the next shot: one arrow less than before the cancel. Run with_0929 had called 366 to 364 a loss, the shot after it said 365.
 """
 import hashlib
 import json
@@ -121,21 +124,26 @@ def inside(name):
         game.no_idle_camera()
         time.sleep(2)
         rows = play("shot", .3, 2.8, -1, 5)
+        spare = arrows(rows)[1] - 40
+        if spare > 0:                       # the screen says «99+» above 99
+            game.console(f"player.removeitem 00017829 {spare}")
+            time.sleep(1)
+            rows = play("shot", .3, 2.8, -1, 5)
         first, last = arrows(rows)
         check("B1 an ordinary shot", drawn(rows, 2) and last == first - 1, f"arrows {first} to {last}")
         rows = play("cancel", .3, 9, 4, 11, ((2.2, "drawn"), (6.5, "held")))
-        first, last = arrows(rows)
+        whole, last = arrows(rows)
         lowered = drawn(rows, 3.8) and not drawn(rows, 5) and not drawn(rows, 8.5)
         if files:
             check("B2 the key lets the bow down and it stays down while the attack is held", lowered, f"drawn before {drawn(rows, 3.8)}, a second later {drawn(rows, 5)}, before the release {drawn(rows, 8.5)}")
-            check("B2 the arrow stays in the quiver", last == first and first > 0, f"arrows {first} to {last}")
         else:
-            check("B0 control: without the files the key does not do it", not (lowered and last == first), f"lowered {lowered}, arrows {first} to {last}")
+            check("B0 control: without the files the key does not do it", rows[-1].endswith("weapon false"), f"lowered {lowered}, {rows[-1]}")
         session.say("SEE", name, "drawn and after the key:", folder / "cancel_drawn.webp", folder / "cancel_held.webp")
         if files:
             rows = play("again", .3, 2.8, -1, 5)
             first, last = arrows(rows)
-            check("B3 the next draw shoots", drawn(rows, 2) and last == first - 1, f"arrows {first} to {last}")
+            check("B2 B3 the next draw shoots, one arrow is gone since before the cancel", drawn(rows, 2) and last == whole - 1, f"arrows {whole}, after the cancel {first}, after the shot {last}")
+            whole = last
             rows = play("stow", 20, 20, .5, 3)
             check("B4 the key without a drawn bow puts the weapon away", rows[-1].endswith("weapon false"), rows[-1])
             rows = play("ready", 20, 20, .5, 3)
@@ -149,7 +157,12 @@ def inside(name):
             game.ready()
             rows = play("after_menu", .3, 2.8, -1, 5)
             first, last = arrows(rows)
-            check("B5 a draw broken off by a menu leaves the bow sound", drawn(rows, 2) and last == first - 1, f"arrows {first} to {last}")
+            check("B5 a draw broken off by a menu leaves the bow sound", drawn(rows, 2) and last == whole - 1, f"arrows {whole}, after the menu {first}, after the shot {last}")
+            game.console(f"player.removeitem 00017829 {last - 1}")
+            time.sleep(1)
+            play("last", .3, 6, 3, 8, ((5, "held"),))
+            rows = play("last_shot", .3, 2.8, -1, 5)
+            check("B8 the last arrow: after the cancel it can still be shot", drawn(rows, 2) and arrows(rows)[1] <= 0, " · ".join(rows[-3:]))
     finally:
         if folder.exists():
             session.stop(folder)
@@ -160,7 +173,7 @@ def inside(name):
     session.say("RESULT", name, "all passed" if not bad else "FAILED: " + ", ".join(bad))
 
 
-def guest(who):
+def guest(who, parts="without,with"):
     os.environ["KOMP_BOW_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
@@ -171,7 +184,7 @@ def guest(who):
     (WORK / "runs").mkdir(parents=True, exist_ok=True)
     stamp, put = time.strftime("%H%M"), []
     try:
-        for part in ("with",) if there else ("without", "with"):
+        for part in ("with",) if there else parts.split(","):
             if part == "with" and not there:
                 for name in NAMES:
                     body = (PACK / "payload" / row[name]).read_bytes()
