@@ -32,6 +32,8 @@ His word of 22:19, «чтобы не стала для нас головной �
 | P3 | The plugin of the pack stands above a foreign plugin that changes the same sword | the module enters the script at the start, the fields stay | |
 | P4 | A bag with three ordinary swords, one of quality I and two of quality II, save, load | three rows again with 3, 1 and 2, no thing more or less | |
 | P5 | A sword of quality on a quick key and one in the hand, save, cold start | both on their places | |
+| P6 | Ten records of quality are in the game, then another save is loaded without leaving it, one with a thing the hero has enchanted himself | that thing has its name, numbers and looks, the swords of quality of the loaded save have theirs, no two objects share a number | |
+| P7 | A sword of quality is laid into a chest, the hero goes far away and comes back, then save and cold start | the sword lies there with its level and quality, both times | |
 
 ## Offline
 
