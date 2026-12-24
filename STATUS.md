@@ -38,6 +38,19 @@
 KNOWLEDGE of session f12abe6a, `main045i`: the picture of a thing has a man's and a woman's place, how strong a potion is and where Alchemy is held at 100, the address by which code asks for a setting, in the game map · a replacement is checked by its content, EXP-0835 · how one brew and one level are counted, epic 176. Of session 6112ba81: EXP-0834, the game map, the engine notebook.
 <!-- /main045j -->
 
+<!-- game046k -->
+## The game of 0.4.6, seat game046k, session 761ccda4, from 19:46 on 24 December, it took over from build046j
+
+Order: `.work/team045c/helper_game046k.txt`, confirmed by `main045j` at 19:46. The game is this seat's, lock kumm-mods045, hidden desktop only. In the end his game holds the newest build out of `.work/own046`, not a trial and not a candidate.
+
+- [ ] 1. **His newest build,** `.work/own046/install.py`, then `look.sh own2`. Waits for the pack, `main045j` composes it.
+- [ ] 2. **The call of the menu that lasts 242 ms:** run k1 on his standing build c698f30c6f5d, one file swapped for a copy that names its calls, `.work/g46k/name_calls.sh`, `timed.py`. ⚠️ When it broke off: `python -B -X utf8 testcases/tools/komp_swap.py back .work/g46k/kept_main`. M5 is repeated on the newest build, on a quiet machine.
+- [ ] 3. **Full EN:** the menu, M20, M21, N10, the lesson and the clock.
+- [ ] 4. **The candidate** in both editions and languages.
+- [ ] 5. **The robe 005527** on the hero beside its icon, `.work/g46k/robe.py`, not run yet.
+- [ ] 6. **Alchemy,** A3 and A6 of [the cases](testcases/TC_komp_alchemy.md), last.
+<!-- /game046k -->
+
 <!-- build046j -->
 ## The assembly of 0.4.6, seat build046j, session 7de2bd9d, 24 December from 18:13, closed at 80 % of its window, build046k goes on
 
