@@ -25,7 +25,7 @@ local function run(code)
             AddOrUpdateSettingsToSave=function(_,c) local k,v=c.ConsoleCommand:match("^(%S+) (%S+)$"); saved[k]=v end,
             ApplyAltarCVARSettings=function(_,force) assert(force==false); applies=applies+1 end}
         local env=setmetatable({
-        require=function() return setmetatable({},{__index=function() return function() end end}) end, -- view.lua has its own model, komp_view166.lua
+        require=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays"},{__index=function() return function() end end}) end, -- menu.lua and WaterRays.lua have models of their own
             FindFirstOf=function(c) return c=="AltarGameUserSetting" and object or nil end,
             RegisterHook=function(p,f) hooks[p:match("[^:]+$")]=f end,NotifyOnNewObject=function() end,
             ExecuteInGameThread=function(f) f() end,ExecuteInGameThreadAfterFrames=function() end,
@@ -91,8 +91,7 @@ if broken then
         ["overwrites own numbers"]=cut("and now==read(default,name)",""),
         ["does not apply"]=cut("if #changes>0 then s:ApplyAltarCVARSettings(false) end",""),
         ["wrong level column"]=cut("(tonumber(level) or 9)+2","(tonumber(level) or 9)+1"),
-        ["no second chance"]=cut('RegisterHook("/Script/Altar.VLevelChangeData:OnFadeToGameBeginEventReceived",adopt)',
-            'RegisterHook("/Script/Altar.VLevelChangeData:OnFadeToGameBeginEventReceived",function() end)'),
+        ["no second chance"]=cut("OnFadeToGameBeginEventReceived\",function()\n    adopt()\n","OnFadeToGameBeginEventReceived\",function()\n"),
         ["decides without levels"]=cut("if not level or not now then return end","if not now then return end"),
         ["a number swapped"]=cut('"0.60","0.70","0.85","1.00"','"0.60","0.70","1.00","1.00"'),
     }

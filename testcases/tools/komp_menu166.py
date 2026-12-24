@@ -15,6 +15,8 @@
   komp_menu166.py death <run folder> <slot>                  M13b: the hero dies behind the menu, the save is loaded, the next window. The last case of a start
   komp_menu166.py size <run folder> <w> <h>                  M19: the menu in a window of that size, two stills, then 3840 x 2160 again
   komp_menu166.py cost <run folder>                          the frames of the world, of the open menu and of steps in it, and what the scripts of the module take of them
+  komp_menu166.py water <run folder>                         M24: the switch «Трассировка лучей в воде» in the menu over the living world, the levels of reflection quality and the
+                                                             light by rays beside it, R, and the way out without «Применить изменения». His own settings have the water on
   komp_menu166.py title <run name> [ru|en]                   M16: a start of its own up to the title menu, the lock is held, the game is closed
 KOMP_MENU_SCRIPTS=<folder> puts other scripts than those of the branch.
 
@@ -40,7 +42,9 @@ BRANCH = Path(os.environ.get("KOMP_MENU_SCRIPTS", KUMM / ".work/ft_transparent/g
 LOG = V.HOME.parents[2] / "UE4SS.log"
 PAKS = V.HOME.parents[6] / "OblivionRemastered/Content/Paks/~mods"
 KEPT = KUMM / ".work/menu166/kept"
-SCRIPTS = ("main.lua", "menu.lua")
+SCRIPTS = ("main.lua", "menu.lua", "WaterRays.lua")
+# The modules the branch may lie over: the published one, and the one of the build Nikolai plays, 1.1.0 build 13 with the water by rays.
+BEFORE = {V.RELEASED: "build 11", "6dada9094828a7b4b446db723a33406408b1a712fc95877fe0b63dedbbc0cd09": "his own build 13"}
 
 FIND = r"""
  local menu for _,m in ipairs(FindAllOf("WBP_Modern_SettingsMenu_C") or {}) do if valid(m) and m.IsInPlayerMenu and m:IsActivated() then menu=m end end
@@ -148,6 +152,34 @@ TITLE = r"""
   if w:GetVisibility()~=1 then shown=shown+1 end
   if c=="WBP_Modern_Settings_ButtonWidget_C" and #w:GetSettingRow().ButtonProperties.Commands==0 then button=tostring(w:GetVisibility()) end end
  return ("rows=%d shown=%d button=%s"):format(list:GetChildrenCount(),shown,button)
+"""
+
+
+# A row with fixed choices, known by the command of its first choice. arg: a part of that command, and the choice, or - to look only. The light goes to the row as
+# from the mouse, the choice goes through the box with the arrows.
+STEPS = FIND + r"""
+ local part,choice=arg:match("^(%S+) (%S+)$")
+ for _,w in ipairs(rows) do if class(w)=="WBP_Modern_Settings_StepsWidget_C" and w:GetVisibility()~=1 then
+  local ok,c=pcall(function() return w:GetSettingRow().StepProperties.Steps[1]:get().Command.ConsoleCommand:ToString() end)
+  if ok and c:find(part,1,true) then
+   if choice~="-" then menu.PageSwitcher:GetCurrentWidget():OnChildHovered(w) w:SetFocus() w.StepsBox:SelectSteps(tonumber(choice),false) end
+   list:ScrollWidgetIntoView(w,false,2,0)
+   local seen=0 for _,o in ipairs(rows) do if o:GetVisibility()~=1 and o:GetRenderOpacity()>0.99 then seen=seen+1 end end
+   return ("value=%.0f own=%.2f seen=%d title=%.2f name=%s"):format(w:GetCurrentWidgetValue(),w:GetRenderOpacity(),seen,menu.PageTitle:GetRenderOpacity(),w:GetSettingRow().Name:ToString())
+  end end end
+ return "NO ROW"
+"""
+SWITCH, LEVEL, LIGHT = "KrinikOblivionGraphics.WaterRays", "GraphicsOptions.ReflectionQuality", "GraphicsOptions.EnableHardwareRaytracing"
+REFLECTIONS = "r.Lumen.Reflections."
+WATER = [REFLECTIONS + n for n in ("Allow", "ScreenTraces", "DistantScreenTraces", "SampleSceneColorAtHit", "DownsampleFactor", "MaxRoughnessToTrace", "MaxRoughnessToTraceForFoliage", "AsyncCompute")] + [
+    "r.Lumen.HardwareRayTracing", "r.Lumen.HardwareRayTracing.LightingMode", "r.RayTracing.Culling.Radius", "r.Lumen.TraceDistanceScale", "r.RayTracing.AsyncBuild"]
+PARTS = [n + "HardwareRayTracing" for n in ("r.Lumen.ScreenProbeGather.", "r.LumenScene.DirectLighting.", "r.LumenScene.Radiosity.", "r.Lumen.RadianceCache.", "r.Lumen.TranslucencyVolume.")]
+VALUES = """
+ local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") local out={}
+ for n in arg:gmatch("%S+") do out[#out+1]=n.."="..("%.4g"):format(k:GetConsoleVariableFloatValue(n)) end
+ local s=FindFirstOf("AltarGameUserSetting").SavedSettings
+ out[#out+1]="saved="..(s:Contains("KrinikOblivionGraphics.WaterRays") and s:Find("KrinikOblivionGraphics.WaterRays"):get():ToString() or "none")
+ return table.concat(out," ")
 """
 
 
@@ -414,6 +446,90 @@ class Menu(V.View):
             time.sleep(4)
         print("size failed:", self.bad)
 
+    def values(self):
+        return dict(x.split("=") for x in self.lua(VALUES, " ".join(WATER + PARTS))[3:].split())
+
+    def choose(self, row, choice, wait=3.0):
+        """One choice of a row, then the numbers of the engine. The switch needs two pauses of 30 frames."""
+        said = self.lua(STEPS, f"{row} {choice}")
+        time.sleep(wait)
+        return said, self.values()
+
+    def water(self):
+        def same(case, now, want, keys=WATER):
+            self.note(case, all(now[k] == want[k] for k in keys), {k: (want[k], now[k]) for k in keys if now[k] != want[k]} or "")
+
+        def row(case, choice, alone=None):
+            got = dict(x.split("=", 1) for x in self.lua(STEPS, SWITCH + " -")[3:].split(" ", 4))
+            fine = got.get("value") == str(choice) and (alone is None or (got["seen"] == "1" and got["title"] == "0.00") == alone)
+            self.note(case, fine, got)
+
+        heard = [x[-150:] for x in LOG.read_text("utf8", "replace").splitlines() if "water by rays" in x]
+        self.page()
+        before, on = self.snap(""), self.values()
+        self.note("M24 his choice of the last game is on at the start", on["saved"] == "1" and on["r.Lumen.HardwareRayTracing"] == "1", heard[-2:])
+        row("M24 the row on the page", 1)
+        self.still("m24_page", 1920)
+        self.press()
+        self.state("M24 the menu over the world", open=True)
+        same("M24 the water behind the menu is by rays", self.values(), on, WATER + PARTS)
+        row("M24 the row stands in the menu", 1, alone=False)
+        self.still("m24_menu_on", 3840)
+        print(self.lua(STEPS, SWITCH + " 0"))
+        time.sleep(2.6)
+        row("M24 «Выкл.», the row is alone", 0, alone=True)
+        off = self.values()
+        self.note("M24 the screen trace is back", off["r.Lumen.HardwareRayTracing"] == "0" and off[REFLECTIONS + "ScreenTraces"] == "1", off)
+        self.still("m24_alone_off", 3840)
+        time.sleep(4)
+        row("M24 and the menu comes back", 0, alone=False)
+        self.lua(STEPS, SWITCH + " 1")
+        time.sleep(3)
+        same("M24 «Вкл.», the rays are back", self.values(), on, WATER + PARTS)
+        self.still("m24_alone_on", 3840)
+        for choice in (0, 1, 0, 1, 0, 1):
+            self.lua(STEPS, f"{SWITCH} {choice}")
+            time.sleep(.25)
+        time.sleep(6)
+        same("W5 six quick clicks, the last one counts", self.values(), on, WATER + PARTS)
+        level = self.lua(STEPS, LEVEL + " -")
+        own = level.split("value=")[1].split()[0]
+        print("the level of reflections is", own)
+        for n in ("0", "1", "2", "3", own):
+            same(f"W6 level {n} with the water on", self.choose(LEVEL, n, 1.5)[1], on)
+        self.choose(SWITCH, 0)
+        for n, want in (("0", {"Allow": "0"}), ("1", {"Allow": "0"}), ("2", {"Allow": "1", "DownsampleFactor": "2", "MaxRoughnessToTraceForFoliage": "0.2"}),
+                        ("3", {"Allow": "1", "DownsampleFactor": "1", "MaxRoughnessToTraceForFoliage": "0.4"})):
+            now = self.choose(LEVEL, n, 1.5)[1]
+            same(f"W6 level {n} with the water off", now, {REFLECTIONS + k: v for k, v in want.items()}, [REFLECTIONS + k for k in want])
+        same("W6 his level again, all as before the click", self.choose(LEVEL, own, 1.5)[1], off)
+        same("W6 on again", self.choose(SWITCH, 1)[1], on, WATER + PARTS)
+        lit = self.choose(LIGHT, 1, 4)[1]
+        same("W7 the light of the game by rays, the water stays", lit, on)
+        self.note("W7 its five parts are by rays", all(lit[k] == "1" for k in PARTS), {k: lit[k] for k in PARTS})
+        same("W7 and the light back", self.choose(LIGHT, 0, 4)[1], on, WATER + PARTS)
+        self.lua(STEPS, SWITCH + " 1")
+        time.sleep(1)
+        print(self.lua(RESET))
+        time.sleep(3)
+        row("W8 R on the row, it is off by default", 0)
+        same("W8 and so is the water", self.values(), off)
+        time.sleep(4)
+        self.lua(BACK)
+        time.sleep(1.6)
+        self.state("M24 the page again", page=True)
+        self.note("W3b the page is left without «Применить изменения»", *self.leave())
+        time.sleep(3)
+        now = self.values()
+        same("W3b the choice of before is back in the world", now, on, WATER + PARTS)
+        self.page()
+        row("W3b and on the page", 1)
+        self.snap("M24 a new window has the page as it was", before)
+        self.note("M24 the world", *self.leave())
+        for x in [x[-170:] for x in LOG.read_text("utf8", "replace").splitlines() if "KrinikOblivionGraphics]" in x][-30:]:
+            print("  log", x)
+        print("water failed:", self.bad)
+
     def cost(self):
         """After `scripts timed` and a new start: the stopwatch of komp_lua_cost.py reports every 10 s while a script works."""
         table = {}
@@ -637,12 +753,14 @@ def bring(folder):
     if (KEPT / "digests.json").exists():
         raise SystemExit("an earlier turn has not been brought back")
     KEPT.mkdir(parents=True, exist_ok=True)
-    files = [V.HOME / "main.lua", *(PAKS / p.name for p in sorted(Path(folder).glob("*_P.*")))]
-    assert len(files) == 4 and V.sha(files[0]) == V.RELEASED, "another module than build 11 is installed, or the package is not whole"
+    files = [V.HOME / "main.lua", *(PAKS / p.name for p in sorted(Path(folder).glob("*_P.*"))), *(p for p in [V.HOME / "WaterRays.lua"] if p.exists())]
+    assert V.sha(files[0]) in BEFORE and len(list(Path(folder).glob("*_P.*"))) == 3, "another module than those of BEFORE is installed, or the package is not whole"
+    assert all(f.stat().st_nlink == 1 for f in files), "a file of the game is a hard link, writing into it would change the pack"
+    print("over", BEFORE[V.sha(files[0])])
     for f in files:
         shutil.copy2(f, KEPT / f.name)
     (KEPT / "digests.json").write_text(json.dumps({str(f): V.sha(KEPT / f.name) for f in files}, indent=1))
-    for f in files[1:]:
+    for f in files[1:4]:
         f.write_bytes((Path(folder) / f.name).read_bytes())
     scripts()
     print("the package and the scripts of the branch are in", len(files))
@@ -653,7 +771,9 @@ def give():
     for path, digest in rows.items():
         shutil.copy2(KEPT / Path(path).name, path)
         assert V.sha(Path(path)) == digest, path
-    (V.HOME / "menu.lua").unlink(missing_ok=True)
+    for name in SCRIPTS:
+        if not any(Path(path).name == name for path in rows):
+            (V.HOME / name).unlink(missing_ok=True)
     for f in KEPT.iterdir():
         f.unlink()
     print("PASS", len(rows), "files are back and equal")

@@ -16,6 +16,7 @@ function ExecuteInGameThread(cb) cb() end
 function NotifyOnNewObject() end
 function FindFirstOf() end
 package.preload.menu=function() return setmetatable({},{__index=function() return function() end end}) end -- the transparent menu has its own stand
+package.preload.WaterRays=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays"},{__index=function() return function() end end}) end -- so has the water
 local class={GetFName=function()return {ToString=function()return "WBP_Modern_Settings_Slider_C" end}end}
 local w={GetClass=function()return class end,IsValid=function()return true end}
 local ref={get=function()return w end}

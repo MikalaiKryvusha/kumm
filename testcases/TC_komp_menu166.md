@@ -43,6 +43,7 @@
 | M21 | «внизу вот тут нужно показывать описание опции», 24 December 14:04 | the name and the words of the row with the light stand at the bottom beside the list, they go away with the rest | pass, g12, Russian. English with its longer words is open |
 | M22 | «с 3 с до 5 с» | a step, a second one, the menu comes back 5 s after the last | pass, g12 |
 | M23 | «Кнопка "Открыть" пляшет при ховере курсора», bug 297 | the button has the same width with the light and without it | pass by numbers, g12, 40 and 40 |
+| M24 | «мы за настраивали мне графику лучами!», 24 December 13:58 · his own build with the water by rays, `komp_menu166.py water` | the switch works in the menu as on the page, the world behind it has the rays | pass, w2, 32 of 32, [run](reports/2026-12-24_komp_menu_with_water.md). His eye is open. Not for 0.4.6 |
 | cost | The menu closed, open and still, a slider held | closed: no work of ours. Open: ten looks a second. Frames beside those of the game without a menu | read, g4: closed nothing, open 0.03 ms a look. The window of the game itself costs 10 ms a frame, on its own page too |
 
 **Neighbours, house rule 39:** the other pages of the settings · the map and the inventory afterwards, their blur and pause · the sliders on the page itself, with «Применить», «Сбросить», «Сбросить всё» as in 0.4.5 · a preset on the page · the footer of the page after the return.

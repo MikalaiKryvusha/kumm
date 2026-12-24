@@ -25,7 +25,8 @@ local function run(code)
     local function named(name) return function() return {GetFName=function() return {ToString=function() return name end} end} end end
     local function yes() return true end
     local env=setmetatable({
-        require=function() return setmetatable({},{__index=function() return function() end end}) end, -- view.lua has its own model, komp_view166.lua
+        require=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays",active=yes},{__index=function() return function() end end}) end, -- menu.lua and WaterRays.lua have models of their own, the menu is open
+        MakeActionHandle=yes, RetriggerableExecuteInGameThreadWithDelay=function() end, -- a number that is kept back never comes here
         RegisterHook=function(p,pre) if p:find(":ApplyNewValue",1,true) then hook=pre end end,
         NotifyOnNewObject=function() end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
         ExecuteInGameThreadAfterFrames=function(_,f) later[#later+1]=f end,
@@ -39,6 +40,8 @@ local function run(code)
     -- The native call: the hook sees the value first, then the engine and the saved setting take it.
     local function native(w,x,store)
         local v=float(x)
+        -- What a row with fixed choices is asked: is it the switch of the water? A group of the game is none.
+        w.GetSettingRow=w.GetSettingRow or function() return {StepProperties={Steps={{get=function() return {Command={ConsoleCommand={ToString=function() return "sg.FoliageQuality 0" end}}} end}}}} end
         hook({get=function() return w end},{get=function() return v end,set=function(_,n) v=n end})
         store(v)
     end
@@ -178,7 +181,7 @@ local MUTANTS={
     {"lights follow the level","name~=lights and ",""},
     {"nothing saved","pcall(row.ApplyNewValue,row,x,false,false)","true"},
     {"slider not moved","    if not ok then error(err) end\n    s:SetValue(x)\n","    if not ok then error(err) end\n"},
-    {"label not drawn","    s:SetValue(x)\n    label(s,x,name)\n","    s:SetValue(x)\n"},
+    {"label not drawn","    if not ok then error(err) end\n    s:SetValue(x)\n    label(s,x,name)\n","    if not ok then error(err) end\n    s:SetValue(x)\n"},
     {"the grass of a level is kept back","    if passing then return end\n",""},
     {"no presets",' and class~="WBP_Modern_Settings_PresetsWidget_C"'," "},
     {"one pass per group","    if pending~=nil then pending=pending or other return end\n",""},

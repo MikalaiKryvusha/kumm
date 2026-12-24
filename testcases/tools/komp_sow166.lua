@@ -15,8 +15,13 @@ local function run(code)
     local function named(name) return function() return {GetFName = function() return {ToString = function() return name end} end} end end
     local function object(address) return {IsValid = yes, GetAddress = function() return address end} end
     local env = setmetatable({
-        require = function() return setmetatable({active = function() return not view.closed end}, {__index = function(_, k) return function() view[#view + 1] = k end end}) end,
-        RegisterHook = function(p, pre, post) local n = (p:find("EditableText:", 1, true) and "field " or "") .. p:match("[^:]+$") hooks[n], posts[n] = pre, post end,
+        require = function() return setmetatable({key = "KrinikOblivionGraphics.WaterRays", active = function() return not view.closed end}, {__index = function(_, k) return function() view[#view + 1] = k end end}) end,
+        RegisterHook = function(p, pre, post) -- two hooks on one function both speak, the reset has the one of the grass and the one of the water
+            local n = (p:find("EditableText:", 1, true) and "field " or "") .. p:match("[^:]+$")
+            local first, last = hooks[n], posts[n]
+            hooks[n] = first and function(...) first(...) pre(...) end or pre
+            posts[n] = last and post and function(...) last(...) post(...) end or post or last
+        end,
         StaticFindObject = function(name)
             local o = object(name)
             function o:GetConsoleVariableFloatValue(n) return engine[n] end
