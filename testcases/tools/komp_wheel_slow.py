@@ -1,0 +1,194 @@
+"""The open shortcut wheel and a kill slow the world together, KrinikOblivionSlowMotion 1.1.0. Cases W1 to W8 of testcases/TC_komp_wheel_slow.md. [NOT-TESTED in the game]
+
+  komp_trials.py open <lock name> <run>         a Full edition with the module of feature/wheel-slowmotion and without SlowMotionShortcutWheel, the game opens and stays open
+  komp_wheel_slow.py step <lock name> <run>     the cases, about four minutes. It ends in a loaded save, so it is the last trial of a game
+  komp_trials.py close <lock name> <run>
+  komp_wheel_slow.py selftest                   no game: the checks of W1 to W5 over a model of our module and over a model of the two mods it replaces, which has to fail
+
+The keys are the functions the game itself calls for the wheel, the kill is a command of the console with the hero as the killer. The speed of the world is read in every frame.
+W2 is the control of the kill: when it does not slow the world, the command gives no credit, then W3, W4 and W5 say BLOCKED and a kill by his own hand is needed.
+"""
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+BIN = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64")
+LOG, OLD = BIN / "MSPR/logs/MSPR.log", BIN / "ue4ss/Mods/SlowMotionShortcutWheel"
+OURS = "KrinikOblivionSlowMotion.dll: "
+WOLF = "0006E912"           # CreatureWolf, the creature of actor224, komp_camera_lock and actor272
+PLAN = """
+ local victim,plan=arg:match("^(%w*);(.*)$") local steps={}
+ for what,at in plan:gmatch("(%a+)=([%d%.]+)") do steps[#steps+1]={what=what,at=tonumber(at)} end
+ local pc=controller() local settings=pc:GetWorld().PersistentLevel.WorldSettings
+ local system=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+ KompSlow={} KompSlowEnds=false
+ local began,was,i=os.clock(),nil,1
+ local function note(word) KompSlow[#KompSlow+1]=("%.3f %s"):format(os.clock()-began,word) end
+ local function frame()
+  local t=os.clock()-began
+  while steps[i] and t>=steps[i].at do
+   local what=steps[i].what i=i+1 note(what)
+   if what=="press" then pc:QuickMenuInput_Pressed() elseif what=="release" then pc:QuickMenuInput_Released()
+   elseif what=="kill" then system:ExecuteConsoleCommand(pc.Player,'"'..victim..'".kill player',pc,true)
+   elseif what=="stop" then KompSlowEnds=true return end
+  end
+  local now=settings.TimeDilation
+  if was==nil or math.abs(now-was)>1e-4 then note(("speed %.3f"):format(now)) was=now end
+  ExecuteInGameThreadAfterFrames(1,frame)
+ end
+ frame() return "begun"
+"""
+SAID = 'return tostring(KompSlowEnds).."|"..table.concat(KompSlow or {},"|")'
+# Name, plan, (second, speed of the world). The seconds of the plan, a kill reaches the module up to 0.15 s later.
+WALKS = {
+    "W1 the wheel, a tenth while it is open": ("press=0.2 release=5.2 stop=6", ((.1, 1), (.5, .1), (5.1, .1), (5.6, 1))),
+    "W2 a kill, 0.7 s and back": ("kill=0.2 stop=2", ((.1, 1), (.7, .1), (1.3, 1))),
+    "W3 the wheel opens inside a kill and stays": ("kill=0.2 press=0.5 release=2.2 stop=3", ((.7, .1), (1.6, .1), (2.6, 1))),
+    "W4 the wheel closes before the kill is over": ("kill=0.2 press=0.4 release=0.5 stop=2", ((.7, .1), (1.5, 1))),
+    "W5 a kill with the wheel open": ("press=0.2 kill=0.6 release=2.4 stop=3.2", ((.5, .1), (1.9, .1), (2.8, 1))),
+}
+
+
+def near(a, b):
+    return abs(a - b) < .005
+
+
+def judged(said, wants):
+    """Is the speed right at every named second? said: '<second> <word>' in order, a speed as 'speed 0.100'."""
+    speeds = [(float(t), float(w.split()[1])) for t, w in (x.split(" ", 1) for x in said) if w.startswith("speed")]
+    return all(near([v for at, v in speeds if at <= t][-1], want) for t, want in wants)
+
+
+def model(plan, pair):
+    """What the frames would say. pair: the two mods side by side as they stood in 0.4.6, else one owner with two causes."""
+    steps, said, speed, until, wheel = [(float(t), w) for w, t in re.findall(r"(\w+)=([\d.]+)", plan)], ["0.000 speed 1.000"], 1, None, False
+    for n in range(int(steps[-1][0] * 100) + 1):
+        now, was = n / 100, speed
+        for t, what in list(steps):
+            if t > now:
+                break
+            steps.remove((t, what))
+            said.append(f"{now:.3f} {what}")
+            wheel = what == "press" or wheel and what != "release"
+            if what == "press" or what == "kill" and near(speed, 1):
+                speed = .1
+            if what == "kill" and until is None and (not pair or near(was, 1)):
+                until = now + .7
+            if what == "release" and (pair or until is None):
+                speed = 1
+        if until is not None and now >= until:
+            until = None
+            if pair or not wheel:
+                speed = 1
+        if speed != was:
+            said.append(f"{now:.3f} speed {speed:.3f}")
+    return said
+
+
+def selftest():
+    wrong = [f"our module fails {name}" for name, (plan, wants) in WALKS.items() if not judged(model(plan, False), wants)]
+    seen = {name[:2] for name, (plan, wants) in WALKS.items() if not judged(model(plan, True), wants)}
+    if seen != {"W3", "W4"}:
+        wrong.append(f"of the two old mods W3 and W4 have to fail, {sorted(seen)} do")
+    print("; ".join(wrong) or "selftest: five walks right for our module, W3 and W4 red for the two mods of 0.4.6")
+    return bool(wrong)
+
+
+def game():
+    """The stand needs the machine of the game, the selftest does not."""
+    import komp_trials as trials
+
+    class Wheel(trials.Trials):
+        def walk(self, plan, victim=""):
+            self.g.ask(PLAN, f"{victim};{plan}")
+            deadline = time.time() + float(plan.rsplit("=", 1)[1]) + 15
+            while True:
+                time.sleep(.5)
+                ended, *said = self.g.ask(SAID).split("|")
+                if ended == "true":
+                    return said
+                assert time.time() < deadline, ("the plan did not end", said)
+
+        def six(self):
+            *six, speed = (float(x) for x in self.g.ask(trials.WHEEL).split())
+            return six, speed
+
+        def told(self, since=0):
+            return [x.split(OURS)[1] for x in LOG.read_text("utf8", "replace")[since:].splitlines() if OURS in x]
+
+        def own_wheel(self):
+            self.check("the mod of Xorberax is not installed beside ours", not OLD.exists(), OLD)
+            told = self.told()
+            self.check("the module is loaded and hears the wheel", any("SlowMotion 1.1.0 build" in x for x in told) and "the shortcut wheel is heard" in told, told[:4])
+            own, speed = self.six()
+            self.check("before, the world goes at its own speed", speed == 1, speed)
+            since, credit = len(LOG.read_text("utf8", "replace")), True
+            for name, (plan, wants) in WALKS.items():
+                if "kill" in plan and not credit:
+                    self.say("SEE", name, "BLOCKED: the command gives the hero no credit for the kill")
+                    continue
+                said = self.walk(plan, self.person(WOLF) if "kill" in plan else "")
+                if name.startswith("W2") and not any(" speed 0.1" in x for x in said):
+                    credit = False
+                    self.say("SEE", name, "BLOCKED: the command gives the hero no credit for the kill", said)
+                    continue
+                self.check(name, judged(said, wants), " | ".join(said))
+                if name.startswith("W1"):
+                    counted = re.search(r"wheel open ([\d.]+) s, health of the hero counted ([\d.]+) s", "\n".join(self.told(since)))
+                    self.check("W6 the game counts the regeneration by its own clock, the tenth is ours", bool(counted) and float(counted[2]) > .6 * float(counted[1]), self.told(since))
+
+            self.g.ask('controller():QuickMenuInput_Pressed() return "pressed"')
+            time.sleep(1.5)
+            held, slow = self.six()
+            self.g.still("wheel_open", 1920)
+            self.check("W7 no number of the game is written while the wheel is open", held == own and near(slow, .1), held, slow)
+            self.god(False)
+            self.g.console("player.kill")
+            for _ in range(120):            # the fall of the hero takes ten times as long, too
+                time.sleep(1)
+                if self.g.ask(trials.LOAD_OPEN) == "true":
+                    break
+            else:
+                raise RuntimeError("no menu of saves after the death")
+            time.sleep(2)
+            self.say("NOTE", "dead with the wheel open:", self.g.ask((HERE / "komp-scene/load_menu_row.lua").read_text("utf8"), "quicksave"))
+            time.sleep(2)
+            self.scene.send("message", trials.SURE[trials.json.loads(trials.turn.RECEIPT.read_text("utf-8-sig"))["language"]])
+            time.sleep(25)
+            self.g.ready()
+            time.sleep(5)
+            after, speed = self.six()
+            self.check("W7 he died with the wheel open, after the load the world goes at its own speed", after == own and speed == 1, after, speed)
+            said = self.walk("press=0.2 release=1.2 stop=2")
+            self.check("W7 the wheel works after that load", judged(said, ((.7, .1), (1.7, 1))), " | ".join(said))
+            self.say("SEE", "W8 what it costs:", " ; ".join(x for x in self.told(since) if "count=" in x) or "no minute has passed yet, read the log after the close")
+    return trials, Wheel
+
+
+def main(step="", *rest):
+    if step == "selftest":
+        return selftest()
+    trials, Wheel = game()
+    if step == "inside":
+        run = Wheel(trials.WORK / "runs" / rest[0])
+        run.case("own_wheel", run.own_wheel)
+        trials.session.say("RESULT", rest[0], "FAILED: " + "; ".join(run.bad) if run.bad else "nothing failed")
+    elif step == "step":
+        who, name = rest
+        trials.os.environ["KOMP_TRIALS_WHO"] = trials.turn.WHO = who
+        trials.turn.mine()
+        output = trials.WORK / f"{Path(name).name}_own_wheel.out"
+        code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), "--join", who, str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name]).returncode
+        print("\n".join(x[:600] for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Traceback|Error:|GONE", x)), "\nexit", code, flush=True)
+    else:
+        raise SystemExit(__doc__)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:]))
