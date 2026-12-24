@@ -114,6 +114,25 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0852 · 2026-12-24 · ❌→✅ · #oblivion #testing #tools #release
+class: environment-assumed-not-probed
+mechanized: `testcases/tools/komp_candidate.py updates` starts under the lock of the machine alone and keeps the logs of before
+**Context:** a new tool was to refuse the updates of a pack beside an open game. The refusal was tried with the real command on a real candidate.
+**Tried / did:** «the game is open, so it will refuse». The game had been closed a minute before, between two runs of its chat.
+**Result:** ❌ the real stand ran for two minutes in the time of another chat, and three logs of an earlier candidate were written over. The same hour a step of the publication was called in the belief that it would refuse, the check of permissions stopped it. ✅ the lock of the machine decides now, and it does not flicker.
+**Lesson:** a refusal is tried with an input that cannot do harm if it does NOT refuse: a name that does not exist, a holder nobody is. «It will refuse» is the very thing under test, never the safety net of the test.
+**Repro:** `python -B -X utf8 testcases/tools/komp_candidate.py updates 0.4.6 c3 short --join nobody` answers «nothing was started».
+
+### EXP-0851 · 2026-12-24 · ❌→✅ · #oblivion #tools #testing #judge #claims
+class: green-that-measured-nothing
+none-cheap: the repair of the one tool is written down in STATUS, block care047b, a general guard would need every tool to say what it has read
+**Context:** the judge pass over 24 December asked `komp_never_asked.py` about candidate c3 once more.
+**Tried / did:** the tool was pointed at the folder of the candidate, then at 82 archive tables laid out under their names.
+**Result:** ❌ twice «no line LOOK» and exit 0, and twice it had read nothing: the first folder has no `.utoc`, for the second retoc refused each file and nobody asked for its exit code. ✅ Only the missing lines «new», which a pack always has, gave it away.
+**Lesson:** a check that looks for faults prints how much it has read, and zero is a failure. Before a quiet green is believed, look for the lines that have to be there on a healthy subject.
+**Second half, my own fault:** a judge runs things too. The stands of the launcher wrote 200 MB a second beside the last gate of a release. Load on the disk goes under the lock of the machine, whoever starts it.
+**Trigger:** «nothing found», exit 0 and no count → ask how many were read.
+
 ### EXP-0850 · 2026-12-24 · ❌→✅ · #oblivion #saves #testing #guard #recovery
 **Context:** case L5 of bug 301, the numbers of our sliders come back when the game has lost them.
 **Tried / did:** I recognised the loss by «all of ours stand on their defaults at once», one more condition against a false alarm. A neighbour then read four logs of first games that had crashed: the mark was on the disk, the numbers were not.
