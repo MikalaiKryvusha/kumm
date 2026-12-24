@@ -98,6 +98,15 @@
 
 ## Entries
 
+### EXP-0809 · 2026-12-24 · ❌→✅ · #oblivion #guide #pdf #images #weight
+class: shared-archive-amplifies-update
+**Context:** the guide of pack 0.4.5 got five stills of the game, WebP files of 0.7 MB together.
+**Tried / did:** printed it by Chrome. The PDF grew from 7.6 to 12.9 MB. Chrome puts a WebP into a PDF unpacked (FlateDecode), a JPEG goes in as it is (DCTDecode).
+**Result:** ✅ with the same stills as JPEG of quality 86 the PDF weighs 6.8 MB. The guide lies inside the pack, so every player downloads it with every update, for Fixed Vanilla it is most of the 9 MB.
+**Lesson:** a photograph goes into a printed page as JPEG, charts and drawings stay WebP. Look at the weight of the PDF after every new picture.
+mechanized: `testcases/tools/komp_guide_sheet.py` prints the heaviest pictures of the PDF and how they are stored
+**Trigger:** a new picture in `docs/guide`, any page printed by Chrome that travels with a release.
+
 ### EXP-0808 · 2026-12-24 · ❌→✅ · #oblivion #launcher #settings #integrity #review
 class: guarded-files-the-user-is-invited-to-change
 **Context:** the review of launcher 0.5.5. The installer compares every file with its digest and refuses a changed one, for good reason.
