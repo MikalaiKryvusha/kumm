@@ -28,7 +28,7 @@ Any save of Full, the page of the inventory with armour. Without the game: `pyth
 
 ## Why the iron cuirass and the iron gauntlets stayed old, found on 2026-12-24 17:08 +03:00
 
-- An armour has two pictures in its record, `ICON` for a man and `ICO2` for a woman: `Armor\Iron\M\Cuirass.dds` and `Armor\Iron\F\Cuirass.dds`. Helmet and shield have one. The trial showed the picture of the woman.
+- An armour has two pictures in its record, `ICON` for a man and `ICO2` for a woman: `Armor\Iron\M\Cuirass.dds` and `Armor\Iron\F\Cuirass.dds`. Helmet and shield have one. The trial showed the picture of the woman. [AI] Added on 24 December 2026 by icons047: the hero of the test save is a woman, so this says nothing yet of a man. [/AI]
 - 50 of the 272 pictures of the set repeat the drawing of the game, mean difference 0.4 to 4.1, the other 222 differ by 18 and more. So the archive and its paths are right, the set itself holds the old drawing there. `.work/icons293/same_icons.py`.
 - For 21 of the 50 the game draws the man's and the woman's piece the same, difference 0.0, and the man's one is new. `.work/icons293/twin_icons.py`.
 

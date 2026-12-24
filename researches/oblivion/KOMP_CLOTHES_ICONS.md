@@ -61,6 +61,6 @@ The part a successor needs, the maps carry the short form of it.
 
 ## Risks
 
-- **High: the bag may show the woman's picture to every hero,** seen once on 24 December for armour. With one drawing for both nobody noticed, with a dress on a coat everybody will. Step 3 answers it before the sheet is shown.
+- **Medium: the bag may show the woman's picture to every hero.** It was seen once on 24 December for armour, but the hero of that save is a woman, `.work/sliders8/runs/j1/icons_one.webp`. If a man got it too, a coat would carry the picture of a dress. Step 3 answers it before the sheet is shown.
 - **Medium: a model without its cloth.** The skirt of a robe may live in the `CCA_` asset alone. The size of the files says no, 2.0 MB against 3.4, the trial shows it.
 - **Low: weight.** 194 pictures of 256 are 17 MB before packing in an archive of 16 MB, the player loads it once.
