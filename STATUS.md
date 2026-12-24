@@ -52,6 +52,7 @@ The game is with `main045g` until about 13:40, the lock kumm-mods045 is shared, 
 - [ ] 🌫️ **Dynamic Fog Control,** 0.1 ms in every frame outdoors in vain, `fog_pace.py`, [cases](testcases/TC_komp_fog_pace.md).
 - [ ] 🔌 These three are connected in the working copy of `.work/ft_lua_thread` alone, by `.work/verdicts/connect_three.py`. Each is committed after its run, a red one is taken out of `build.py` again.
 - 🔴 **Nothing else joins 0.4.6,** `main045g` 13:17. Later finds go into bugs and cards.
+- [ ] 🎚️ **Eight further sliders of graphics, for the pack after 0.4.6.** [OWNER] 24 December 2026 13:30 Minsk · «все 8 добавляем». List and steps at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md). Step 1 needs no game.
 - [ ] ✍️ **Texts of 0.4.6,** public 53cebc7: the bow is seen, the paragraph about a fight is gone, icons, eyes and fog stand under a mark `wait` until their runs, `python -B -X utf8 .work/docs046/texts.py list`. The items `view_*` are written when he has taken the menu. The row is called «Настроить в игре», Adjust in game, the button «Открыть», no word about enemies in the texts of the menu, his words of 13:00 and 13:03 by `main045g`.
 - [ ] 🎮 **The turn in the game, in this order,** each with `guest kumm-mods045`, the trials with the lock name behind the step:
   1. `komp_fog_pace.py`.
