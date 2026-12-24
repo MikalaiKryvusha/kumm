@@ -104,13 +104,14 @@ KNOWLEDGE of session 259c0fee: the contract of the pieces in `pack/CUMULATIVE.md
 <!-- /arch045 -->
 
 <!-- docs056 -->
-## The texts of launcher 0.5.6 and pack 0.4.5, seat docs056, session 81108fa5, state of 24 December 2026 03:17
+## The texts of launcher 0.5.6 and pack 0.4.5, the mockup of plan 166, seat docs056, session 81108fa5, state of 24 December 2026 03:38
 
-- [x] **Launcher 0.5.6:** notes and README in both languages, public branch `docs/launcher-0.5.6`, 4e42150. The checksum is a marked place, `SHA256_OF_0_5_6`, twice in each file. launcher056 has confirmed the four points.
-- [ ] **Pack 0.4.5 on c6:** README, notes and guide in the public branch `0.4.5`, fdaf2d3. The English half has all its pictures, map and compass move. How it is printed the last time: `.work/docs045/STATE056.md`, page for Nikolai `.work/docs045/show/index.html`.
-- [ ] Missing: the Russian films and stills of the next run full ru · the promises `unvoiced`, `guard`, `noise`, `fixed_letters` of `ready.json` · the checksum and public `main` with launcher 0.5.6, then `base.txt` says `main` · the word that the runs are over, then the print for c7. The PDF in the working copy of `.work/ft_045/github` is a trial, not committed.
-- Not checked: nobody independent has read the texts, this seat may not raise a helper.
-- KNOWLEDGE: EXP-0809, photographs in a PDF · `komp_guide_sheet.py` and `komp_release_clip.py` in the house rules reference.
+- [x] **Launcher 0.5.6** is public since 03:27 with these notes and README, be7b14b.
+- [x] **Pack 0.4.5:** guide and README printed for c7, public branch `0.4.5` 9fd6182, the notes 1a02993. The files of the guide stay as they are, they go into the pack. Scripts, order and pitfalls: `.work/docs045/STATE056.md`.
+- [ ] Left for the notes, by a commit of their own: the Russian films of map and compass and the still of the staff in 4K from the next run full ru · the promises `sounds`, `unvoiced`, `guard`, `noise` of `ready.json`, nobody has heard or seen them · the weight, if c7 measures another one than 388 and 9 MB.
+- [ ] **Transparent settings, 0.4.6:** a live mockup, branch `feature/transparent-settings` 509b914 of the private pack, folder `.work/ft_transparent`, `tools/pack050/design/live.html`, 12 of 12 points of plan 166. Next: five stills of the grass by `.work/m166/grass_series.py` in a run full ru, then `worlds.py .work/m166/frames`, `sheet.py`, the four commands of KUIPS, and Nikolai chooses fade and plates by eye.
+- [ ] Rubbish of this seat: `.work/m166/raw`, 160 frames of a film, may go.
+- KNOWLEDGE: EXP-0809, photographs in a PDF · `komp_guide_sheet.py` and `komp_release_clip.py` in the house rules reference · the point about honest stills in the release checklist.
 <!-- /docs056 -->
 
 ## 23 December 2026, 20:30 · pack 0.4.4 is released · read this first
