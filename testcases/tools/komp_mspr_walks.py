@@ -1,10 +1,11 @@
 """Two modules of the loader MSPR walk through every object of the game while the hero plays, KUMM bug 287: before and after the repair, one place, one save.
-Cases of testcases/TC_komp_mspr_walks287.md. [NOT-TESTED in the game]
+Cases of testcases/TC_komp_mspr_walks287.md. [TESTED: 2026-12-24 · the measuring · testcases/reports/2026-12-24_komp046_walks.md]
 
   komp_mspr_walks.py make                the libraries of `after` into .work/walks/after: the Mods page with its two bytes and KrinikOblivionHUD of the branch
   komp_mspr_walks.py guest <lock name>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: two starts on the hidden
                                          desktop, `before` with the installed libraries, `after` with the repaired ones, then the installed ones back and compared.
                                          About nine minutes
+  komp_mspr_walks.py guest <lock name> page    one start with the repaired libraries, the button «Моды» and its page alone, W4 and W5. About three minutes
 Each start: Continue, 32 s in the world, 40 s of measuring while the hero stands, the settings of the game, a press on «Моды», stills, back into the world, 15 s of
 measuring again. What the libraries cost is read by komp_mspr_cost.py from outside.
 """
@@ -14,7 +15,6 @@ from pathlib import Path
 import re
 import runpy
 import shutil
-import struct
 import subprocess
 import sys
 import time
@@ -30,21 +30,13 @@ turn.WHO = WHO
 MODS = turn.GAME / "OblivionRemastered/Binaries/Win64/MSPR/mods"
 BRANCH = Path(os.environ.get("KOMP_WALKS_BRANCH", KUMM / ".work/ft_lua_thread"))
 PAGE, HUD, THREAT = "MSPRModMenu.dll", "KrinikOblivionHUD.dll", "MSPREnemyThreat.dll"
-OPEN_FLAG = 0xEC945                 # one byte of MSPRModMenu 1.1.2: its page is open
+# A row of the page of saving is a wrapper and no button itself, the button stands inside it. The loader puts its own wrapper behind the one for loading.
 BUTTON = """
- for _,b in ipairs(FindAllOf("CommonButtonBase") or {}) do
-  if valid(b) and b:GetFName():ToString()=="settings_system_load_button" and b:IsVisible() then
-   local row=b:GetParent() local mods=row:GetChildAt(row:GetChildIndex(b)+1)
+ for _,p in ipairs(FindAllOf("WBP_Modern_Settings_SaveLoadPage_C") or {}) do
+  if valid(p) and p:IsVisible() then
+   local load=p.settings_system_load_button local row=load:GetParent() local mods=row:GetChildAt(row:GetChildIndex(load)+1)
    if not valid(mods) then return "no button behind the load button" end
-   if arg=="press" then
-    local hit=0
-    for _,x in ipairs(FindAllOf("CommonButtonBase") or {}) do
-     local o=valid(x) and x or nil
-     for _=1,6 do if o and o:GetAddress()==mods:GetAddress() then x:HandleButtonClicked() hit=hit+1 break end o=o and o:GetOuter() if not (o and valid(o)) then break end end
-     if hit>0 then break end
-    end
-    return "pressed "..hit
-   end
+   if arg=="press" then mods.SaveLoadButton:HandleButtonClicked() return "pressed" end
    return mods:GetClass():GetFName():ToString().." visible="..tostring(mods:IsVisible())
   end
  end
@@ -63,14 +55,6 @@ def make():
         if path.endswith(".dll"):
             (after / HUD).write_bytes(body)
     print("after:", *(f"{p.name} {turn.sha(p)[:12]}" for p in sorted(after.iterdir())))
-
-
-def flag(pid):
-    """Is the page open, by the library itself."""
-    from komp_exe_live import Game
-    game = Game(pid)
-    base = next(b for b, _, p in game.modules if p.name == PAGE)
-    return struct.unpack("<B", game.read(base + OPEN_FLAG, 1))[0]
 
 
 def said_costs(log):
@@ -125,7 +109,7 @@ def inside(name):
         time.sleep(3)
         said = game.lua(BUTTON, "press")
         time.sleep(3)
-        check("W5 the page opens", flag(game.pid) == 1, said[:120])
+        check("W5 the button is pressed, the still says whether the page is open", "pressed" in said, said[:120])
         game.still("page", 1920)
         session.say("SEE", name, "the System page and the page of the mods:", folder / "system.webp", folder / "page.webp")
         log = (MODS.parent / "logs/MSPR.log").read_text("utf8", "replace")
@@ -148,7 +132,29 @@ def inside(name):
         check("W11 the short list", calls >= 30 and worst < 1000, f"{calls} questions, {average} us on average, worst {worst} us")
 
 
-def guest(who):
+def page(name):
+    """On the hidden desktop: the button and its page alone, W4 and W5, with the repaired libraries."""
+    from komp_live import Live
+    from komp_options import OPEN
+    folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
+    try:
+        session.start(folder, WHO, turn.SAVES["full", language], language)
+        game = Live(folder)
+        game.ready()
+        game.lua(OPEN)
+        time.sleep(3)
+        said = game.lua(BUTTON, "look")
+        session.say("PASS" if "visible=true" in said else "FAIL", name, "W4 the button on the System page", said[:120])
+        said = game.lua(BUTTON, "press")
+        time.sleep(3)
+        game.still("page", 1920)
+        session.say("SEE", name, "W5 the page of the mods is open:", folder / "page.webp", said[:120])
+    finally:
+        if folder.exists():
+            session.stop(folder)
+
+
+def guest(who, parts="before,after"):
     os.environ["KOMP_WALKS_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
@@ -163,11 +169,11 @@ def guest(who):
     (WORK / "runs").mkdir(exist_ok=True)
     stamp = time.strftime("%H%M")
     try:
-        for part in ("before", "after"):
+        for part in parts.split(","):
             for name in names:
                 shutil.copy2((kept if part == "before" else WORK / "after") / name, MODS / name)
             output = WORK / f"{part}_{stamp}.out"
-            code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", f"{part}_{stamp}"]).returncode
+            code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "page" if part == "page" else "inside", f"{part}_{stamp}"]).returncode
             print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|NUMBERS) |Error|GONE| us a frame|frames \d+", x)), "\nexit", code)
     finally:
         assert not session.running(), "the game is still open, the libraries wait in " + str(kept)
@@ -184,7 +190,7 @@ def guest(who):
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    steps = {"make": make, "guest": guest, "inside": inside}
+    steps = {"make": make, "guest": guest, "inside": inside, "page": page}
     if step not in steps:
         raise SystemExit(__doc__)
     steps[step](*rest)

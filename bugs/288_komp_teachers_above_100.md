@@ -54,10 +54,12 @@ A plugin carries whole records. Traveling NPCs Carry Torches wants a torch for t
 | names of four ruins, FULL | 4 | wanted, the key of the text table is back, so the name is Russian again |
 | the potion against vampirism, SCIT | 1 | harmless, three bytes of filler |
 | filler of two factions, SNAM, and the lowest level of one man, ACBS, 1 in place of 0 | 3 | harmless |
-| linked regions of the cell 023777, XXXX and XLRL, lost by Little Locations to UORP | 2 | open, small |
-| pictures of five robes, ICON | 5 | open, small: does the remaster draw a thing by this field at all |
+| threat levels of the squares under the open sky, cell 023777, XXXX and XLRL | 2 | wanted: Little Locations and two guild mods drop the field of the remaster, UORP brings it back, [bug 290](290_komp_threat_level_of_dungeons.md) |
+| pictures of five robes, ICON | 5 | **lost,** small: Robes Unlocker takes the repair of UORP back, so the Robe of Deflection and its four sisters show a shirt in the inventory. The game keeps a picture for each path of this field, `Dynamic_Icons/menus/Icons/Clothes/robelc01/T_robelc01`. Repaired by the row `patch_fields` |
 | script of the dark minion of Vile Lair, SCVR, SCRO | 2 | harmless: No Annoying Messages has the script of the game, UORP has a quest beside its own version, UOMPMinionFix, every 71 s. Both ask one flag, `KillCheck`, and the first takes it down, so a deed counts once. The quest reaches the variables of the script by number, the numbers are the same in both versions |
-| spells of two pirates and of two forms of Atrabhi, SPLO, two skeletons, MODL, one text of a quest | 7 | open, small |
+| spells of two Argonian tribesmen of Veyond and of both forms of Atrabhi, SPLO | 4 | **lost,** small: All Original Voices takes the lists of spells back, and the Bashed Patch has not merged them. Repaired by `patch_fields` |
+| skeletons of Dulphumph gro-Urgash and Erver Devani, MODL | 2 | **lost,** small: an orc and a dark elf with the bones of a lizard, whether the remaster shows it is not known. Repaired by `patch_fields` |
+| last entry of the journal of «Mystery at Harlun's Watch», CNAM | 1 | wanted, the key of the text table is back, so the entry is Russian again |
 
 ## Decisions made without the owner
 

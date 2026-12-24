@@ -221,6 +221,13 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 - **Who comes back after death:** 341 of the 390 places of guards carry the respawn flag (ACBS 8), the game puts the same person there again when the cell is reset. That is after 72 game hours: `iHoursToRespawnCell` is built into the exe (`exe+0x8FABDA0`), no plugin of Full 0.4.4 changes it, at the timescale of 10 it is 7 h 12 min of play. The 49 places without the flag are mostly people of quests, `MQ10BrumaGuard` for one. No bandit, marauder, necromancer or vampire placed by name comes back, their lists fill the place anew.
 - The shop of finished spells reads the same fee setting as the altar of spells, `exe+0x8FB5B08`, so a changed setting changes the shop too. Slot 0x578 of an actor's vtable is `int GetActorValue(int)`, PlayerCharacter has its own, 65F7DA0. Both altars: `researches/NEW_magic_altars.md` of `feature/magic-altars`.
 
+### How dangerous a dungeon is, the threat level (24 December 2026, Steam 1.512.105.0, read in the executable and in the plugins, not seen in the game yet)
+
+- The remaster gives a cell a field of its own, `XTLI`: 1 easy, 2 medium, 3 hard. 505 cells of dungeons have it, 124, 251 and 130, all from `AltarESPMain.esp`. In the open game it is the entry 61 of the cell's list of extra data, `VExtraAltarThreatLevel`, the number at +18. Names from [xEdit](https://github.com/TES5Edit/TES5Edit/blob/dev-4.1.6/Core/wbDefinitionsTES4.pas).
+- 6616DD0 answers with `LowThreatLevelOffset`, `MediumThreatLevelOffset` or `HighThreatLevelOffset` of `VOblivionInitialSettings`, 88C, 890 and 894, in the code -3, 0 and 3, without an entry 0. 66564D0 adds it to the level of the hero at 6656A35, never below 1, and picks the creatures of a levelled list with the sum, 68B5ED0. So the settings change the difference between dungeons for all of them at once.
+- Under the open sky the same number comes from a grid of the whole land, field `XLRL` of the cell 023777, entry 62, read by the place of the point in 6616EB0. The columns are threat levels of squares.
+- A tool that does not know both fields drops them when it saves a cell. [Bug 290](../../bugs/290_komp_threat_level_of_dungeons.md), `tools/pack050/restore.py` of the pack.
+
 ### Which model belongs to a form, and who writes that list (24 December 2026, 1.512.105.0, read from the logs of 38 starts)
 
 - `TESSync.AllForms` (`/Script/Altar.TESSync`, a map from the number of a form to an Unreal asset) holds 143 945 pairs of the game. The step `Initialize_Runtime_SyncMap` of the main loop fills it once in a start, 0.4 s before the main menu is ready. Files `Data/SyncMap/<plugin>.ini` are no part of the game.

@@ -1,8 +1,9 @@
-"""The golden Russian map in the game, KUMM bug 285: before and after the new name of its archive. Cases of testcases/TC_komp_gold_map285.md. [NOT-TESTED in the game]
+"""The golden Russian map in the game, KUMM bug 285: before and after the new name of its archive. Cases of testcases/TC_komp_gold_map285.md. [TESTED: 2026-12-24 · the province and the town · testcases/reports/2026-12-24_komp046_gold_map_game.md]
 
   komp_gold_map.py guest <lock name>   inside the turn of a seat that holds that lock, Full in Russian is installed, the game is closed: two starts on the hidden
                                        desktop, `before` with the archive as it lies there, `after` with its new name, then the old name again. About nine
                                        minutes. A pack that has the new name already gets the start `after` alone and nothing is renamed
+  komp_gold_map.py guest <lock name> isles   the start `after` alone and in it the Shivering Isles alone, G1 and G3. About four minutes
   komp_gold_map.py back                the old name again after a run that broke off, the game is closed
 
 Which of the two archives won is asked of the engine: the map of the Shivering Isles is 2048 wide in the translation and 4096 in the golden mod, and the
@@ -81,7 +82,8 @@ def colour(file):
 def inside(name):
     """On the hidden desktop."""
     from run import SWITCH, WHOLE, Run
-    folder, after = WORK / "runs" / name, name.startswith("after")
+    folder, isles_only = WORK / "runs" / name, name.startswith("isles")
+    after = isles_only or name.startswith("after")
 
     def maps(run, label):
         """The page of the world, near as it opens and whole."""
@@ -101,7 +103,8 @@ def inside(name):
         session.start(folder, WHO, turn.SAVES["full", "ru"], "ru")
         run = Run(folder)
         run.g.ready()
-        run.case("the province", lambda: maps(run, "province"))
+        if not isles_only:
+            run.case("the province", lambda: maps(run, "province"))
         seen = run.g.ask(TEXTURES)
         size = dict(x.split("=") for x in seen.split())["T_tes4semap"].split(",")[:2]
         run.check(f"{name} G1 the engine took the pictures of the {'golden mod' if after else 'translation'}", size == (["4096"] * 2 if after else ["2048"] * 2), seen)
@@ -117,9 +120,11 @@ def inside(name):
                 run.close()
 
             def isles():
+                run.calm(True)  # in run after0 a beggar of Highcross spoke to the hero, and no map opens behind a talk
                 run.travel("coc SEHighcrossExterior01")
                 maps(run, "isles")
-            run.case("a town", town)
+            if not isles_only:
+                run.case("a town", town)
             run.case("the Shivering Isles", isles)
         session.say("RESULT", name, "FAILED: " + "; ".join(run.bad) if run.bad else "nothing failed")
     finally:
@@ -131,7 +136,7 @@ def inside(name):
     session.say("PASS" if gold != after else "FAIL", name, "G6 the loader calls the golden archive idle:", gold, *idle)
 
 
-def guest(who):
+def guest(who, part=""):
     os.environ["KOMP_GOLD_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
@@ -146,11 +151,12 @@ def guest(who):
         print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Error|GONE", x)), "\nexit", code, flush=True)
 
     if names() is NOW:
-        one("after")
+        one(part or "after")
         return
-    one("before")
+    if not part:
+        one("before")
     with renamed():
-        one("after")
+        one(part or "after")
 
 
 if __name__ == "__main__":
