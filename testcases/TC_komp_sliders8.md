@@ -40,6 +40,28 @@ A number that fails S2 goes to Nikolai with its stills, he decides about it agai
 
 **Run on 24 December 2026 18:56 to 19:26,** [report](reports/2026-12-24_komp_further166.md): N1 to N6 and N11 pass in Russian. Open in the game: N7, N8, N9, N10.
 
+## Step 6, the four of pack 0.4.7: does the new lever change the picture
+
+Basis: [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), point 6 of the last chapter, [plan 182](../../OblivionRemastered/plans/182_komp047.md) · written on 24 December 2026 22:02 +03:00 by the seat game046l, before the first run. The levers and who reads them: [the engine notebook](../../OblivionRemastered/researches/132_instances.md).
+
+Every case: one camera, the clock stands, value A, value B, A again, B again. Two stills of the same value give the wind and the grain. The lever is seen when A and B differ by more than that AND the eye finds in a piece of the picture in full size what the name of the row promises. Two places for each, so that a lever that works in one spot alone is found out.
+
+| Case | Lever, values | Place 1 | Place 2 | Expected | Status |
+|---|---|---|---|---|---|
+| F1 shrubs | `SetCullDistances` of the groups, x 1, 0.4, 2 | the slope of the pictures of shrub density, noon | the wood by the lake | at 0.4 the far slope is bare of ferns and shrubs, at 2 it carries more than today | open |
+| F2 the cost of F1 | the same, all at once and 200 a frame | the same | after a journey, new groups | the pass by parts holds no frame longer than 5 ms, new groups get their distance too | open |
+| F3 textures | `r.ViewTextureMipBias.Offset` 1, -0.3, -1.5 | cobbles of the Talos plaza | a stone wall and a road outdoors | the far half of the ground is soft at 1 and sharp at -1.5 | open |
+| F4 textures by the kind of scaling | the ends of F3 | the same | with DLSS, FSR, XeSS, TSR and without scaling | the lever is said to work only while the picture is scaled in time. Where it does nothing the row has to say so or be grey | open |
+| F5 shimmer | -1.5 in a slow turn, film | cobbles | leaves | no sparkling he would see as a fault, else the end moves nearer | open |
+| F6 detail of the fog | `r.VolumetricFog.GridPixelSize` 16, 8, 4 | a room or a dungeon with a beam of light | a lamp in haze | the edge of the beam loses its steps and its flicker | open |
+| F7 the depth of the grid | `GridSizeZ` 64, 128 at 4 pixels | the same | the same | seen beside F6 or left out | open |
+| F8 particles | `fx.Niagara.QualityLevel` 0, 2, 4 | a fire spell in flight and at its hit | rain | more sparks or drops at 4. Which effects have settings that differ by level is read first, `niagara.lua types`, `niagara.lua 1 1057` | open |
+| F9 back | the first value again | all | all | the picture and the number of before | open |
+
+A lever that fails goes to Nikolai with its stills, no row is written for it. The price of a frame is NOT measured here: a hidden desktop says nothing about the video card, `komp_hidden.py`.
+
+**Left out on purpose:** the old names that did nothing in run s1 · 1280 to 2560 wide screens, they belong to step 5, when the rows stand on the page.
+
 **Neighbours, house rule 39:** the eleven older sliders, their numbers after the update · the switch of the water in his own build, its row stands further below · the frame limit · the storm of a gate in the fog script.
 
 **Left out on purpose:** the Cine level of the engine, no row of the game leads there.
