@@ -1,7 +1,7 @@
 """A tour through what the archives and the lights of Full show, for the open rows of ideas/oblivion/VERDICTS.md. [NOT-TESTED in the game]
 
-  komp_tour.py guest <lock name> [wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
-                                                        on the hidden desktop, about fifteen minutes for all three parts, nothing of the game is changed
+  komp_tour.py guest <lock name> [screen|wear|faces|places]    inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed: one start
+                                                        on the hidden desktop, about seventeen minutes for all four parts, nothing of the game is changed
   komp_tour.py sheets <run folder>                      the stills four by four once more, without the game
 
 Every case is one for the eye: does the thing look whole, are its surfaces those of the mod, is nothing white, pink, stretched or missing. A sheet is named by
@@ -85,6 +85,50 @@ class Tour(Run):
             self.look_from(f"{label}_{angle}", cx + math.cos(a) * away, cy + math.sin(a) * away, cz + (20 if whole else 0), face + angle + 180, -5 if whole else 0, 3)
         self.scene.send("wcam", "stop")
 
+    def view(self, want):
+        """0 the eyes of the hero, 1 and 2 the near and the far view from behind, by the player's own key."""
+        from cases import VIEW
+        for _ in range(4):
+            now = self.g.ask(VIEW)
+            if int(re.findall(r"[0-9]+", now)[0]) == want:
+                return
+            self.g.press("Actions/IA_Game_Actions_TogglePOV", 1)
+            time.sleep(1.5)
+        raise AssertionError("the view did not change: " + now)
+
+    def crouch(self, want):
+        for _ in range(4):
+            if self.g.ask("return tostring(controller():K2_GetPawn().bIsCrouched)") == str(want).lower():
+                return
+            self.g.press("Movement/IA_Game_Movement_Crouch", 1)
+            time.sleep(1.2)
+        raise AssertionError("the posture did not change")
+
+    def screen(self):
+        """The interface as the player has it: a hero who sneaks, one who is hurt with all three bars, a thing under the crosshair, both views from behind."""
+        self.calm(True)
+        self.view(0)
+        self.crouch(True)
+        self.g.still("sneak_0", 3840)
+        self.crouch(False)
+        self.say("SEE", "sneak", "rows 177")
+        self.god(False)
+        self.con("player.forceav health 40", "player.forceav magicka 20", "player.forceav fatigue 20")
+        time.sleep(1.5)
+        self.g.still("hurt_0", 3840)
+        self.con("player.forceav health 5000", "player.forceav magicka 500", "player.forceav fatigue 500")
+        self.god(True)
+        self.say("SEE", "hurt", "rows 13 164 177")
+        self.g.put("0001C6D1")
+        self.g.still("prompt_0", 3840)
+        self.say("SEE", "prompt", "rows 222 1206")
+        for want in (1, 2):
+            self.view(want)
+            self.g.still(f"behind_{want}", 3840)
+        self.view(0)
+        self.say("SEE", "behind", "rows 1814 2998")
+        self.calm(False)
+
     def wear(self):
         for label, (rows, things) in WEAR.items():
             ref = self.person(IMPERIAL)
@@ -146,7 +190,7 @@ def inside(name, parts):
             session.stop(folder)
 
 
-def guest(who, parts="wear,faces,places"):
+def guest(who, parts="screen,wear,faces,places"):
     os.environ["KOMP_TOUR_WHO"] = turn.WHO = who
     turn.mine()
     assert not session.running(), "a game is open"
