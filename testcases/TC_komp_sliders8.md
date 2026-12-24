@@ -1,0 +1,41 @@
+# Cases · eight further sliders of graphics, pack 0.4.6
+
+> **Created:** 2026-12-24 17:15 +03:00 Minsk · by the seat game046i
+> **Parent:** [plan 166](../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md), last chapter · [plan 181](../../OblivionRemastered/plans/181_komp046.md)
+> **Basis:** [OWNER] 24 December 2026 13:30 Minsk · «все 8 добавляем», verbatim in plan 166 · his words of 21 December 20:37 about heavy sliders, there too
+> **Status:** 🔧 the models of the script are green, nothing of it has been in the game
+> **Outbound:** `testcases/tools/komp_sliders8.py` (step 2), `komp_menu166.py` (step 5), `komp_first272.lua`, `komp_level257.lua`, `komp_numeric258.lua`, `tools/pack050/test_fog_distance.py` of the pack
+
+**Dimensions:** the number (eight) · its value (own, both ends, between) · how it comes (mouse, arrow, typed, level of the group, saved from the last game, reset, taken back) · who the player is (new, from 0.4.2 to 0.4.5, from a pack before the sliders) · place of the slider (page, menu «Графика») · language · size of the screen.
+
+## Step 2, one number by itself, `komp_sliders8.py step`
+
+For every row: own, low, high, own, low, high from one camera while the clock stands. The two stills of `own` differ by the wind alone, that is the measure.
+
+| Case | Expected | Status |
+|---|---|---|
+| S1 taken | the engine answers with the number at once, without a load | open |
+| S2 seen | low and high differ by more than the two stills of `own`, and the eye sees what the name of the row promises | open |
+| S3 cost | the frame of the video card at both ends, written into the description when it is heavy | open |
+| S4 back | the number of the game stands again at the end | open |
+
+A number that fails S2 goes to Nikolai with its stills, he decides about it again.
+
+## Step 5, the eight on the page and in the menu
+
+| Case | Situation and action | Expected | Status |
+|---|---|---|---|
+| smoke N1 | the page of graphics is opened | eight rows more, each below its group, name, number and words in the language of the pack, nothing is cut | open |
+| smoke N2 | the menu «Графика», every new slider to both ends | the world changes as in step 2, the number in the row and in the engine are equal | open |
+| N3 | an arrow, a pull, a typed number, R | as with the eleven. The detail of the fog runs from 16 on the left to 4 on the right | open |
+| N4 | «Применить изменения», leave, a new start | the eight numbers stand in the rows, in the engine and in the fog | open |
+| N5 | a change, then out without «Применить изменения» | the number from before, in the fog too | open |
+| N6 | a level of the group after an own number | the slider takes the number of the level. The distance of the fog and the blur have no group and stay | open |
+| N7 | a player with the mark 1 of 0.4.5 and shadows on Ultra comes to 0.4.6 | the new sliders of the shadows take the numbers of Ultra, his eleven old ones stay | model: pass, `komp_first272.lua` · game: open |
+| N8 | the fog outdoors, in a house, in rain, over the hours | the distance is multiplied outdoors. A house keeps its fog. In rain the fog begins at the feet at every number | model: pass, 12 walks · game: open |
+| N9 | 1280x720, 1920x1080, 2560x1440, 3840x2160 | every word is read | open |
+| N10 | English | the same, no Russian word | open |
+
+**Neighbours, house rule 39:** the eleven older sliders, their numbers after the update · the switch of the water in his own build, its row stands further below · the frame limit · the storm of a gate in the fog script.
+
+**Left out on purpose:** the Cine level of the engine, no row of the game leads there.

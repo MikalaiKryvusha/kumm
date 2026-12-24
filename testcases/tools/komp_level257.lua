@@ -16,24 +16,39 @@ local RANGES={["foliage.DensityScale"]={.1,1,.05},["grass.DensityScale"]={.2,2,.
     ["r.Shadow.DistanceScale"]={.4,1.5,.05},["r.LightMaxDrawDistanceScale"]={.5,5,.1},
     ["r.Shadow.Virtual.SMRT.RayCountDirectional"]={0,16,1},["r.Color.Mid"]={.4,.6,.01},
     ["Altar.GraphicsOptions.FrameRateLimit"]={0,240,5}}
+-- Pack 0.4.6: further sliders, their groups and tracks. A script from before them is checked as before.
+local FOG="KrinikOblivionGraphics.FogDistance"
+local FURTHER={["foliage.CullDistanceScale"]={"ViewDistanceQuality",{.8,.8,1,1},{.4,2,.05}},["r.Shadow.Virtual.SMRT.RayCountLocal"]={"ShadowQuality",{4,4,4,8},{0,16,1}},
+    ["r.VolumetricFog.GridPixelSize"]={"ShadowQuality",{8,8,16,8},{4,16,1}},["r.MaxAnisotropy"]={"TextureQuality",{0,2,4,8},{0,16,1}}}
+local further=source:find("later=true",1,true)~=nil
+if further then
+    RANGES[FOG]={.25,3,.05}
+    for name,row in pairs(FURTHER) do
+        assert(source:find('["'..name..'"]={',1,true),"the script has no level of "..name)
+        GROUPS[row[1]]=GROUPS[row[1]] or {}
+        GROUPS[row[1]][name]=row[2]
+        RANGES[name]=row[3]
+    end
+end
 local function float(x) return (string.unpack("<f",string.pack("<f",x))) end
 local function near(a,b) return math.abs(a-b)<.001 end
 
 local function run(code)
     local engine,saved,rows,level,later,applied,errors={},{},{},{},{},0,{}
-    local hook
+    local hook,back
     local function named(name) return function() return {GetFName=function() return {ToString=function() return name end} end} end end
     local function yes() return true end
     local env=setmetatable({
         require=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays",active=yes},{__index=function() return function() end end}) end, -- menu.lua and WaterRays.lua have models of their own, the menu is open
         MakeActionHandle=yes, RetriggerableExecuteInGameThreadWithDelay=function() end, -- a number that is kept back never comes here
-        RegisterHook=function(p,pre) if p:find(":ApplyNewValue",1,true) then hook=pre end end,
+        RegisterHook=function(p,pre,post) if p:find(":ApplyNewValue",1,true) then hook=pre elseif p:find(":RevertSettingToLastChange",1,true) then back=post end end,
+        ModRef={GetSharedVariable=function(_,k) return engine[k] end,SetSharedVariable=function(_,k,v) engine[k]=v end}, -- the script of the fog, it is no part of the engine
         NotifyOnNewObject=function() end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
         ExecuteInGameThreadAfterFrames=function(_,f) later[#later+1]=f end,
         print=function(s) errors[#errors+1]=s end,
         FindAllOf=function(c) if c=="WBP_Modern_Settings_SliderWidget_C" then return rows end end,
         StaticFindObject=function() return {IsValid=yes,GetAddress=function() return 1 end,
-            GetConsoleVariableFloatValue=function(_,n) return engine[n] end,
+            GetConsoleVariableFloatValue=function(_,n) return n==FOG and 0 or engine[n] end,
             ExecuteConsoleCommand=function(_,_,line) local n,x=line:match("^(%S+) (%S+)$"); engine[n]=float(tonumber(x)) end} end,
     },{__index=_G})
     assert(load(code,"main.lua","t",env))()
@@ -57,7 +72,7 @@ local function run(code)
         function w:GetAddress() return self end
         function w:GetCurrentWidgetValue() return saved[name] end
         function w:ApplyNewValue(x,popup,other)
-            assert(popup==false and other==false)
+            assert(popup==false and other==false and name~=FOG,"a level has touched the fog")
             applied=applied+1
             -- Observed on 22 December: the row already holds the number, then the engine is left alone.
             native(self,x,function(v) if not near(saved[name],v) then engine[name],saved[name]=v,v end end)
@@ -99,6 +114,7 @@ local function run(code)
     for name,x in pairs({["foliage.DensityScale"]=.8,["r.Nanite.MaxPixelsPerEdge"]=1.5,["r.Shadow.DistanceScale"]=1,
         ["r.LightMaxDrawDistanceScale"]=3,["r.Shadow.Virtual.SMRT.RayCountDirectional"]=16,["r.Color.Mid"]=.5,
         ["Altar.GraphicsOptions.FrameRateLimit"]=245}) do own(name,x) end
+    if further then for name,row in pairs(FURTHER) do own(name,row[2][3]) end own(FOG,1) end
     engine["Altar.GraphicsOptions.FrameRateLimit"]=0
 
     -- The repro of the bug: own grass 1.15, then Medium, High, Ultra, High.
@@ -152,6 +168,22 @@ local function run(code)
     -- Neighbours: a variable outside the groups, the frame limit and its extra stop.
     equal("r.Color.Mid",.5)
     assert(engine["Altar.GraphicsOptions.FrameRateLimit"]==0 and byName["Altar.GraphicsOptions.FrameRateLimit"].Slider.SettingData.Value==245)
+    if further then
+        -- The fog hears a number of the player at once, also when he takes it back, and no level changes it.
+        local fog=byName[FOG]
+        native(fog,2.35,function(v) saved[FOG]=v fog.Slider:SetValue(v) end)
+        equal(FOG,2.35)
+        step(PRESETS,{ShadowQuality=1,TextureQuality=3,ViewDistanceQuality=0}); frames()
+        equal(FOG,2.35); equal("r.MaxAnisotropy",8); equal("foliage.CullDistanceScale",.8); equal("r.Shadow.Virtual.SMRT.RayCountLocal",4); equal("r.VolumetricFog.GridPixelSize",8)
+        step(STEPS,{ShadowQuality=2,TextureQuality=0}); frames()
+        equal("r.VolumetricFog.GridPixelSize",16); equal("r.MaxAnisotropy",0)
+        saved[FOG]=float(.5) fog.Slider:SetValue(.5) back({get=function() return fog end}) -- the game moves the slider itself
+        assert(near(engine[FOG],.5),"the fog has not heard that the number was taken back")
+        saved["r.MaxAnisotropy"]=float(3) local was=engine["r.MaxAnisotropy"]
+        back({get=function() return byName["r.MaxAnisotropy"] end})
+        assert(engine["r.MaxAnisotropy"]==was and near(engine[FOG],.5),"the way back of another row has touched something")
+        saved["r.MaxAnisotropy"]=was
+    end
     -- A second pass finds nothing to do, and a widget that is gone does not stop the others.
     before=applied
     step(STEPS,{EffectsQuality=2}); step(STEPS,{EffectsQuality=3}); frames()
@@ -189,6 +221,11 @@ local MUTANTS={
     {"pages of earlier visits","if parent and parent:IsValid() then list","if true then list"},
     {"only the first time","        pending=nil\n",""},
 }
+if further then
+    for _,m in ipairs({{"the fog is asked in the engine","    if name==fog then return ModRef:GetSharedVariable(fog) or 1 end\n",""},
+        {"the fog does not hear the row","    fogChanged(w,v:get())\n",""},{"every row speaks to the fog","    if name==fog then ModRef:SetSharedVariable","    if name then ModRef:SetSharedVariable"},
+        {"the fog does not hear the way back","guarded(function(w) fogChanged(w,w:GetCurrentWidgetValue()) end)","guarded(function() end)"}}) do MUTANTS[#MUTANTS+1]=m end
+end
 for _,m in ipairs(MUTANTS) do
     local ok,err=pcall(run,without(m[2],m[3]))
     assert(not ok,"not caught: "..m[1])

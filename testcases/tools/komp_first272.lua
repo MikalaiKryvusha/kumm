@@ -16,9 +16,26 @@ local ORDER={"grass.DensityScale","foliage.DensityScale","grass.CullDistanceScal
 local GAME={{.4,0,.8,.2,2,.6,4},{.4,.4,.8,.5,1.5,.7,4},{.8,.8,1,.8,1.5,.85,4},{1,1,1,1,1,1,16}}
 local TRACK={["foliage.DensityScale"]={.1,1},["r.Nanite.MaxPixelsPerEdge"]={.5,1.5}}
 
+-- Pack 0.4.6 brings further sliders. A player of 0.4.2 to 0.4.5 has the mark already, he gets these and nothing else. A script from before them is checked as before.
+local FURTHER={{"foliage.CullDistanceScale","1.00",{.8,.8,1,1}},{"r.Shadow.Virtual.SMRT.RayCountLocal","4",{4,4,4,8}},{"r.VolumetricFog.GridPixelSize","16",{8,8,16,8}},
+    {"r.MaxAnisotropy","4",{0,2,4,8}},{"r.EmitterSpawnRateScale","0.50",{.1,.25,.5,1}}}
+local FOG,MARK="KrinikOblivionGraphics.FogDistance","KrinikOblivionGraphics.Levels"
+local LATER={}
+if source:find("later=true",1,true) then
+    GROUPS[#GROUPS+1]="TextureQuality"
+    DEFAULT[FOG]="1.00"
+    for _,row in ipairs(FURTHER) do
+        if source:find('["'..row[1]..'"]={',1,true) then
+            LATER[#LATER+1]=row[1] ORDER[#ORDER+1]=row[1] DEFAULT[row[1]]=row[2]
+            for i=1,4 do GAME[i][#ORDER]=row[3][i] end
+        end
+    end
+    assert(#LATER>0)
+end
+
 local function run(code)
     local function start(saved,ready)
-        local log,hooks,applies={},{},0
+        local log,hooks,applies,shared={},{},0,{}
         local function map(t) return {Contains=function(_,k) return t[k]~=nil end,
             Find=function(_,k) return {get=function() return {ToString=function() return t[k] end} end} end} end
         local object={IsValid=function() return ready~=false end,SavedSettings=map(saved),DefaultSavedSettings=map(DEFAULT),
@@ -26,12 +43,13 @@ local function run(code)
             ApplyAltarCVARSettings=function(_,force) assert(force==false); applies=applies+1 end}
         local env=setmetatable({
         require=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays"},{__index=function() return function() end end}) end, -- menu.lua and WaterRays.lua have models of their own
+            ModRef={SetSharedVariable=function(_,k,v) shared[k]=v end,GetSharedVariable=function(_,k) return shared[k] end},
             FindFirstOf=function(c) return c=="AltarGameUserSetting" and object or nil end,
             RegisterHook=function(p,f) hooks[p:match("[^:]+$")]=f end,NotifyOnNewObject=function() end,
             ExecuteInGameThread=function(f) f() end,ExecuteInGameThreadAfterFrames=function() end,
             StaticFindObject=function() return {IsValid=function() return false end} end,print=function(s) log[#log+1]=s end},{__index=_G})
         assert(load(code,"main.lua","t",env))()
-        return {saved=saved,log=log,world=function(now) if now then for k,v in pairs(now) do saved[k]=v end end hooks.OnFadeToGameBeginEventReceived() end,
+        return {saved=saved,log=log,shared=shared,world=function(now) if now then for k,v in pairs(now) do saved[k]=v end end hooks.OnFadeToGameBeginEventReceived() end,
             applies=function() return applies end}
     end
     local function player(level,own)
@@ -56,8 +74,13 @@ local function run(code)
     -- His levels: high, high, high, ultra. They equal the defaults, so nothing is written but the mark.
     local owner=player(2,{["Altar.GraphicsOptions.ShadowQuality"]="3"})
     local g=start(owner)
-    for name,v in pairs(DEFAULT) do assert(g.saved[name]==v,"owner's levels: "..name) end
-    assert(g.applies()==0,"applied without a change")
+    local ultra={["r.Shadow.Virtual.SMRT.RayCountLocal"]="8",["r.VolumetricFog.GridPixelSize"]="8"} -- these two start with the High level of the game
+    local differ=0
+    for name,v in pairs(DEFAULT) do
+        if ultra[name] then differ=1 end
+        assert(g.saved[name]==(ultra[name] or v),"owner's levels: "..name)
+    end
+    assert(g.applies()==differ,"applied "..g.applies().." times")
     -- Own numbers stay, the others follow.
     g=start(player(0,{["grass.DensityScale"]="1.15"}))
     assert(g.saved["grass.DensityScale"]=="1.15" and g.saved["r.ViewDistanceScale"]=="0.20","own number")
@@ -73,9 +96,36 @@ local function run(code)
     g=start(fresh)
     assert(g.saved["r.ViewDistanceScale"]=="0.80" and g.saved["KrinikOblivionGraphics.Levels"]==nil,"decided without the levels")
     g.world({["Altar.GraphicsOptions.ViewDistanceQuality"]="0",["Altar.GraphicsOptions.EffectsQuality"]="0",
-        ["Altar.GraphicsOptions.FoliageQuality"]="0",["Altar.GraphicsOptions.ShadowQuality"]="0"})
+        ["Altar.GraphicsOptions.FoliageQuality"]="0",["Altar.GraphicsOptions.ShadowQuality"]="0",["Altar.GraphicsOptions.TextureQuality"]="0"})
     assert(g.saved["r.ViewDistanceScale"]=="0.20","the first world did not decide")
     clean(g,"first start")
+    if #LATER>0 then
+        -- A player of an earlier pack on every level. He has the mark, and he chose a default of the first seven by himself.
+        for level=0,3 do
+            local before=player(level,{[MARK]="1"})
+            g=start(before)
+            clean(g,"earlier pack, level "..level)
+            for i,name in ipairs(ORDER) do
+                local new=false
+                for _,n in ipairs(LATER) do new=new or n==name end
+                local want=new and GAME[level+1][i] or tonumber(DEFAULT[name])
+                assert(math.abs(tonumber(g.saved[name])-want)<.001,("earlier pack, level %d: %s is %s, not %s"):format(level,name,g.saved[name],want))
+            end
+            assert(g.saved[MARK]=="2","the mark is "..tostring(g.saved[MARK]))
+        end
+        -- Afterwards his own choice stays.
+        later=g.saved
+        for _,n in ipairs(LATER) do later[n]=DEFAULT[n] end
+        g=start(later) g.world()
+        for _,n in ipairs(LATER) do assert(g.saved[n]==DEFAULT[n] and g.applies()==0,"the next start touched "..n) end
+        -- The distance of the fog goes to the script of the fog, at the start or as soon as it is known.
+        assert(start(player(2,{[FOG]="2.35"})).shared[FOG]==2.35,"the fog has not heard the number")
+        local unknown=player(2) unknown[FOG]=nil
+        g=start(unknown) clean(g,"no fog yet")
+        assert(g.shared[FOG]==nil)
+        g.world({[FOG]="0.50"})
+        assert(g.shared[FOG]==.5,"the first world did not tell the fog")
+    end
     -- An unknown level and a missing object change nothing and raise nothing.
     g=start(player(7)) clean(g,"level 7")
     assert(g.saved["r.ViewDistanceScale"]=="0.80","level 7")
@@ -85,14 +135,19 @@ end
 run(source)
 if broken then
     local function cut(old,new) local a,b=source:find(old,1,true) assert(a,"not found: "..old) return source:sub(1,a-1)..new..source:sub(b+1) end
+    local function has(text) return source:find(text,1,true)~=nil end
     local copies={
         ["no step"]=cut("adopt() bind()","bind()"),
-        ["forgets the mark"]=cut('s:AddOrUpdateSettingsToSave({ConsoleCommand=mark.." 1"})',""),
+        ["forgets the mark"]=cut('s:AddOrUpdateSettingsToSave({ConsoleCommand=mark.." '..(#LATER>0 and 2 or 1)..'"})',""),
         ["overwrites own numbers"]=cut("and now==read(default,name)",""),
         ["does not apply"]=cut("if #changes>0 then s:ApplyAltarCVARSettings(false) end",""),
         ["wrong level column"]=cut("(tonumber(level) or 9)+2","(tonumber(level) or 9)+1"),
-        ["no second chance"]=cut("OnFadeToGameBeginEventReceived\",function()\n    adopt()\n","OnFadeToGameBeginEventReceived\",function()\n"),
+        ["no second chance"]=has("OnFadeToGameBeginEventReceived\",adopt)") and cut("OnFadeToGameBeginEventReceived\",adopt)","OnFadeToGameBeginEventReceived\",function() end)")
+            or cut("OnFadeToGameBeginEventReceived\",function()\n    adopt()\n","OnFadeToGameBeginEventReceived\",function()\n"),
         ["decides without levels"]=cut("if not level or not now then return end","if not now then return end"),
+        ["the earlier mark is enough"]=#LATER>0 and cut("if done>=2 then","if done>=1 then") or nil,
+        ["an earlier pack gets all once more"]=#LATER>0 and cut("if done==0 or row.later then","if true then") or nil,
+        ["the fog is not told"]=#LATER>0 and cut("adoptLevels() startFog()","adoptLevels()") or nil,
         ["a number swapped"]=cut('"0.60","0.70","0.85","1.00"','"0.60","0.70","1.00","1.00"'),
     }
     for name,code in pairs(copies) do

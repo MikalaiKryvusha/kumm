@@ -52,6 +52,24 @@ for _,range in ipairs({
         assert(n and math.floor(float(n)*100)==math.max(first,math.min(last,i)),name.." "..i)
     end
 end
+-- Pack 0.4.6: every stop of the further tracks, both ways past the ends. A script from before them does not know the names and leaves the number alone.
+local further=0
+for _,range in ipairs({
+    {"foliage.CullDistanceScale",40,200,5},{"r.Shadow.Virtual.SMRT.RayCountLocal",0,1600,100},{"r.VolumetricFog.GridPixelSize",400,1600,100},
+    {"r.MaxAnisotropy",0,1600,100},{"r.MotionBlur.Scale",0,100,5},{"KrinikOblivionGraphics.FogDistance",25,300,5},
+}) do
+    local name,first,last,step=table.unpack(range)
+    if number(name,float(first/100),float(last/100),float(step/100),float(first/100)) then
+        for i=first-step,last+step,step do
+            local want=math.max(first,math.min(last,i))
+            local n=number(name,float(first/100),float(last/100),float(step/100),float(i/100))
+            assert(n and math.floor(float(n)*100)==want,name.." "..i)
+            n=number(name,float(first/100),float(last/100),float(step/100),float((i+step*.4)/100))
+            assert(math.floor(float(n)*100)==want,name.." a pull near "..i)
+        end
+        further=further+1
+    end
+end
 local cap="Altar.GraphicsOptions.FrameRateLimit"
 local position,shown,scale=nil,nil,1
 local fontCalls=0
@@ -108,4 +126,4 @@ number("Altar.FirstPersonFOV",60,140,1,86)
 apply(parent,other)
 assert(other:get()==205)
 assert(number("r.Nanite.MaxPixelsPerEdge",.5,1.5,.05,2)==1.5)
-print("PASS: 37 grass steps, 17 shadow counts, 36 and 44 cap positions both ways, infinity, legacy, malformed bounds, native FOV")
+print("PASS: 37 grass steps, 17 shadow counts, 36 and 44 cap positions both ways, infinity, legacy, malformed bounds, native FOV, further tracks: "..further)
