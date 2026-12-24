@@ -16,6 +16,7 @@ function ExecuteInGameThread(cb) cb() end
 function NotifyOnNewObject() end
 function FindFirstOf() end
 package.preload.menu=function() return setmetatable({},{__index=function() return function() end end}) end -- the transparent menu has its own stand
+package.preload.plants=package.preload.menu -- and so have the shrubs
 package.preload.WaterRays=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays"},{__index=function() return function() end end}) end -- so has the water
 local class={GetFName=function()return {ToString=function()return "WBP_Modern_Settings_Slider_C" end}end}
 local w={GetClass=function()return class end,IsValid=function()return true end}
@@ -55,8 +56,8 @@ end
 -- Pack 0.4.6: every stop of the further tracks, both ways past the ends. A script from before them does not know the names and leaves the number alone.
 local further=0
 for _,range in ipairs({
-    {"foliage.CullDistanceScale",40,200,5},{"r.Shadow.Virtual.SMRT.RayCountLocal",0,1600,100},{"r.VolumetricFog.GridPixelSize",400,1600,100},
-    {"r.MaxAnisotropy",0,1600,100},{"r.MotionBlur.Scale",0,100,5},{"KrinikOblivionGraphics.FogDistance",25,300,5},
+    {"KrinikOblivionGraphics.ShrubDistance",40,200,5},{"KrinikOblivionGraphics.TextureSharpness",0,200,5},{"fx.Niagara.QualityLevel",0,400,100},{"r.Shadow.Virtual.SMRT.RayCountLocal",0,1600,100},{"r.VolumetricFog.GridPixelSize",400,1600,100},
+    {"r.MotionBlur.Scale",0,100,5},{"KrinikOblivionGraphics.FogDistance",25,300,5},
 }) do
     local name,first,last,step=table.unpack(range)
     if number(name,float(first/100),float(last/100),float(step/100),float(first/100)) then

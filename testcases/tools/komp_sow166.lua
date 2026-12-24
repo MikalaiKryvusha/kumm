@@ -179,7 +179,7 @@ local function without(a, b)
 end
 for _, m in ipairs({
     {"sown at every step", "    keep(w,v)\n", ""},
-    {"nothing when the hand rests", "    RetriggerableExecuteInGameThreadWithDelay(resting,REST,rested)\n", ""},
+    {"nothing when the hand rests", "    RetriggerableExecuteInGameThreadWithDelay(resting,REST," .. (source:find("REST,rested)", 1, true) and "rested" or "sow") .. ")\n", ""},
     {"nothing when it lets go", "=function() sow() menu.release() end", "=function() menu.release() end"},
     {"the handle jumps back", "end),guarded(show))", "end))"},
     {"the same number waits anew", "    if waiting and math.abs(waiting.value-n)<0.001 then v:set(now) return end\n", ""},
@@ -194,7 +194,8 @@ for _, m in ipairs({
     {"a comma is thrown away, 295", "    local x=withComma or n:get()", "    local x=n:get()"},
     {"an earlier comma comes back, 295", "    withComma=nil\n    snap(", "    snap("},
     {"a typed number stays in the field, 295", "OnNumberChanged__DelegateSignature\"]=typed,", "OnNumberChanged__DelegateSignature\"]=function() end,"},
-    {"a page that is gone", "=function() waiting=nil menu.drop() end", "=function() menu.drop() end"},
+    {"a page that is gone", source:find("=function() waiting=nil left()", 1, true) and "=function() waiting=nil left()" or "=function() waiting=nil menu.drop() end",
+        source:find("=function() waiting=nil left()", 1, true) and "=function() left()" or "=function() menu.drop() end"},
     {"a row of an earlier visit", "    if parent and parent:IsValid() then hand(", "    if parent then hand("},
 }) do
     local ok, err = pcall(run, without(m[2], m[3]))

@@ -3,6 +3,7 @@
 -- every slider. The first start has to give each slider the number of the player's own quality level, once.
 -- With "broken" copies of the script with one part changed are loaded, every copy has to fail.
 -- 🔴 Since bug 301 a start drops every saved name without a row, as the game does. A script that keeps its mark there is red, the released ones of 0.4.2 to 0.4.5 too.
+-- Since pack 0.4.7 the file holds the numbers too, case L5 of bug 301: the settings of the game are lost and the numbers come back.
 -- GAP: the maps, the two calls of AltarGameUserSetting and the file are modelled. That the game applies the numbers and the file outlives a start is proven in the game only.
 local path,broken=arg[1],arg[2]=="broken"
 local source=assert(io.open(path,"rb")):read("a"):gsub("\r\n","\n")
@@ -17,17 +18,18 @@ local GAME={{.4,0,.8,.2,2,.6,4},{.4,.4,.8,.5,1.5,.7,4},{.8,.8,1,.8,1.5,.85,4},{1
 local TRACK={["foliage.DensityScale"]={.1,1},["r.Nanite.MaxPixelsPerEdge"]={.5,1.5}}
 
 -- Pack 0.4.6 brings further sliders. A player of 0.4.2 to 0.4.5 has the mark already, he gets these and nothing else. A script from before them is checked as before.
-local FURTHER={{"foliage.CullDistanceScale","1.00",{.8,.8,1,1}},{"r.Shadow.Virtual.SMRT.RayCountLocal","4",{4,4,4,8}},{"r.VolumetricFog.GridPixelSize","16",{8,8,16,8}},
-    {"r.MaxAnisotropy","4",{0,2,4,8}},{"r.EmitterSpawnRateScale","0.50",{.1,.25,.5,1}}}
+local FURTHER={{"r.Shadow.Virtual.SMRT.RayCountLocal","4",{4,4,4,8}},{"r.VolumetricFog.GridPixelSize","16",{8,8,16,8}},{"fx.Niagara.QualityLevel","2",{0,1,2,3}}}
 local FOG,MARK="KrinikOblivionGraphics.FogDistance","KrinikOblivionGraphics.Levels"
+local SHRUBS,TEXTURES="KrinikOblivionGraphics.ShrubDistance","KrinikOblivionGraphics.TextureSharpness"      -- no group, a default like the fog
 local FILE=source:match('local mark = "([^"]+%.txt)"') or "none"
 local LATER={}
-local WRITES=source:match('f:write%("(%d)"%)') or source:match('mark%.%." (%d)"')      -- the mark this script leaves: 1 before 0.4.6, 2 in 0.4.6, 3 after it
+local WRITES=source:match('local MARK = (%d)') or source:match('f:write%("(%d)"%)') or source:match('mark%.%." (%d)"')      -- the mark this script leaves: 1 before 0.4.6, 2 in 0.4.6, 3 after it
 local SINCE={}                                    -- the mark with which a further slider came
 if WRITES~="1" then
     if source:find('{"TextureQuality"',1,true) then GROUPS[#GROUPS+1]="TextureQuality" end
     DEFAULT[FOG]="1.00"
     DEFAULT["r.MotionBlur.Scale"]="1.00"
+    if WRITES=="3" then DEFAULT[SHRUBS],DEFAULT[TEXTURES]="1.00","1.00" end
     for _,row in ipairs(FURTHER) do
         if source:find('["'..row[1]..'"]={',1,true) then
             LATER[#LATER+1]=row[1] ORDER[#ORDER+1]=row[1] DEFAULT[row[1]]=row[2]
@@ -39,13 +41,16 @@ if WRITES~="1" then
 end
 
 local TABLE=DEFAULT
+-- The mark in a file: its first four bytes, read as the script of 0.4.6 does.
+local function markOf(g) local text=g.files[FILE] return text and tostring(math.tointeger(tonumber(text:sub(1,4)) or -1)) end
+
 local function run(code)
     -- A table of its own for every copy: a copy that fails while a row is taken out would leave it out, and all copies after it were red for that and not for their own fault.
     local DEFAULT={} for k,v in pairs(TABLE) do DEFAULT[k]=v end
     local function start(saved,ready,files)
         files=files or {}
         for k in pairs(saved) do if not DEFAULT[k] and not k:find("^Altar%.") then saved[k]=nil end end      -- the load of the game
-        local log,hooks,applies,shared={},{},0,{}
+        local log,hooks,applies,shared,writes={},{},0,{},0
         local function map(t) return {Contains=function(_,k) return t[k]~=nil end,
             Find=function(_,k) return {get=function() return {ToString=function() return t[k] end} end} end} end
         local object={IsValid=function() return ready~=false end,SavedSettings=map(saved),DefaultSavedSettings=map(DEFAULT),
@@ -53,18 +58,19 @@ local function run(code)
             ApplyAltarCVARSettings=function(_,force) assert(force==false); applies=applies+1 end}
         local env=setmetatable({
         io={open=function(name,mode)
-            if mode=="wb" then files[name]="" return {write=function(_,s) files[name]=files[name]..s end,close=function() end} end
-            return files[name] and {read=function(_,n) return files[name]~="" and files[name]:sub(1,n) or nil end,close=function() end} or nil end},
+            if mode=="wb" then files[name]="" writes=writes+1 return {write=function(_,s) files[name]=files[name]..s end,close=function() end} end
+            return files[name] and {read=function(_,n) if n=="a" then return files[name] end return files[name]~="" and files[name]:sub(1,n) or nil end,close=function() end} or nil end},
         require=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays"},{__index=function() return function() end end}) end, -- menu.lua and WaterRays.lua have models of their own
             ModRef={SetSharedVariable=function(_,k,v) shared[k]=v end,GetSharedVariable=function(_,k) return shared[k] end},
             FindFirstOf=function(c) return c=="AltarGameUserSetting" and object or nil end,
             RegisterHook=function(p,f) hooks[p:match("[^:]+$")]=f end,NotifyOnNewObject=function() end,
             ExecuteInGameThread=function(f) f() end,ExecuteInGameThreadAfterFrames=function() end,
-            StaticFindObject=function() return {IsValid=function() return false end,GetConsoleVariableFloatValue=function(_,k) return shared[k] or 0 end,
+            StaticFindObject=function(p) return {IsValid=function() return p:find("WBP_Modern_SettingsMenu",1,true)~=nil end,GetAddress=function() return 1 end,GetConsoleVariableFloatValue=function(_,k) return shared[k] or 0 end,
                 ExecuteConsoleCommand=function(_,_,line) local k,v=line:match("^(%S+) (%S+)$") shared[k]=tonumber(v) end} end,print=function(s) log[#log+1]=s end},{__index=_G})
         assert(load(code,"main.lua","t",env))()
-        return {saved=saved,log=log,shared=shared,files=files,world=function(now) if now then for k,v in pairs(now) do saved[k]=v end end hooks.OnFadeToGameBeginEventReceived() end,
-            applies=function() return applies end}
+        return {saved=saved,log=log,shared=shared,files=files,world=function(now) if now then for k,v in pairs(now) do saved[k]=v end end hooks.OnFadeToGameBeginEventReceived({get=function() end}) end,
+            left=function(now) for k,v in pairs(now) do saved[k]=v end hooks.BP_OnDeactivated({get=function() end}) end,
+            applies=function() return applies end,writes=function() return writes end}
     end
     local function player(level,own)
         local t={}
@@ -100,7 +106,7 @@ local function run(code)
     assert(g.saved["grass.DensityScale"]=="1.15" and g.saved["r.ViewDistanceScale"]=="0.20","own number")
     -- Later starts: the player chose the default by himself on Low. It stays.
     local later=g.saved
-    later["r.ViewDistanceScale"]="0.80"
+    g.left({["r.ViewDistanceScale"]="0.80"})      -- on the page, there is no other place
     g=start(later,nil,g.files)
     g.world()
     assert(g.saved["r.ViewDistanceScale"]=="0.80" and g.applies()==0,"the second start touched his choice")
@@ -124,11 +130,11 @@ local function run(code)
                 if track then want=math.max(track[1],math.min(track[2],want)) end
                 assert(math.abs(tonumber(g.saved[name])-want)<.001,("earlier pack, level %d: %s is %s, not %s"):format(level,name,g.saved[name],want))
             end
-            assert(g.files[FILE]==WRITES,"the mark is "..tostring(g.files[FILE]))
+            assert(markOf(g)==WRITES,"the mark is "..tostring(g.files[FILE]))
         end
         -- Afterwards his own choice stays.
         later=g.saved
-        for _,n in ipairs(ORDER) do later[n]=DEFAULT[n] end                       -- R on every slider
+        local all={} for _,n in ipairs(ORDER) do all[n]=DEFAULT[n] end g.left(all)                       -- R on every slider
         for _=1,3 do
             g=start(later,nil,g.files) g.world()
             for _,n in ipairs(ORDER) do assert(g.saved[n]==DEFAULT[n] and g.applies()==0,"the next start touched "..n) end
@@ -136,7 +142,7 @@ local function run(code)
         -- An empty or foreign file is no mark and raises nothing.
         for _,text in ipairs({"","x"}) do
             g=start(player(0),nil,{[FILE]=text}) clean(g,"a file with "..text)
-            assert(g.files[FILE]==WRITES and g.saved["r.ViewDistanceScale"]=="0.20","a file with '"..text.."'")
+            assert(markOf(g)==WRITES and g.saved["r.ViewDistanceScale"]=="0.20","a file with '"..text.."'")
         end
         -- The distance of the fog goes to the script of the fog, at the start or as soon as it is known.
         assert(start(player(2,{[FOG]="2.35"})).shared[FOG]==2.35,"the fog has not heard the number")
@@ -158,7 +164,7 @@ local function run(code)
             local before=player(3,{[MARK]="1"}) before[gone]=nil
             g=start(before)
             clean(g,"without "..gone)
-            assert(g.saved[gone]==nil and g.files[FILE]==WRITES,"a row that is not there holds the others up: "..gone)
+            assert(g.saved[gone]==nil and markOf(g)==WRITES,"a row that is not there holds the others up: "..gone)
             for i,name in ipairs(ORDER) do
                 local new=false
                 for _,n in ipairs(LATER) do new=new or n==name end
@@ -174,8 +180,37 @@ local function run(code)
                 local want=(SINCE[name] or 1)>2 and GAME[level+1][i] or tonumber(DEFAULT[name])
                 assert(math.abs(tonumber(g.saved[name])-want)<.001,("0.4.6, level %d: %s is %s, not %s"):format(level,name,g.saved[name],want))
             end
-            assert(g.files[FILE]==WRITES)
+            assert(markOf(g)==WRITES)
         end
+    end
+    if WRITES=="3" then
+        -- Case L5 of bug 301. What the game has lost stands on its default at the next start, what the file knows comes back.
+        local function numbers(g,want,what) for name,v in pairs(want) do assert(math.abs(tonumber(g.saved[name])-tonumber(v))<.001,what..": "..name.." is "..g.saved[name]..", not "..v) end end
+        local function level(n) local t={} for i,name in ipairs(ORDER) do local want,track=GAME[n+1][i],TRACK[name] t[name]=track and math.max(track[1],math.min(track[2],want)) or want end return t end
+        -- The first game ends in a crash before the settings are written, a new player and one of 0.4.6 with numbers of his own.
+        for n=0,3 do
+            g=start(player(n))
+            g=start(player(n),nil,g.files) clean(g,"a first game that broke off") numbers(g,level(n),"a first game that broke off, level "..n)
+            g=start(player(n,{["grass.DensityScale"]="1.15"}),nil,{[FILE]="2"})
+            local new={} for name,v in pairs(level(n)) do if (SINCE[name] or 1)>2 then new[name]=v end end
+            g=start(player(n,{["grass.DensityScale"]="1.15"}),nil,g.files) numbers(g,new,"0.4.7 broke off, level "..n) numbers(g,{["grass.DensityScale"]=1.15},"0.4.7 broke off")
+        end
+        -- Own numbers, the page is left, the pack goes, the player plays without it and has it back.
+        local mine={["grass.DensityScale"]="1.15",["r.ViewDistanceScale"]="0.80",[FOG]="2.35",[SHRUBS]="1.50",[TEXTURES]="0.40",["r.Color.Mid"]="0.55"}
+        g=start(player(3)) g.left(mine) clean(g,"the page is left")
+        local files=g.files
+        local before=g.writes() g.left({}) assert(g.writes()==before,"the file is written though nothing has changed")
+        g=start(player(3),nil,files) clean(g,"the pack is back") numbers(g,mine,"the pack is back") numbers(g,{["r.Shadow.Distance".."Scale"]=1,["r.LightMaxDrawDistanceScale"]=3},"the pack is back")
+        assert(g.applies()==1 and g.shared[FOG]==2.35,"the numbers have not reached the engine")
+        g=start(g.saved,nil,g.files) assert(g.applies()==0 and g.writes()==0,"a start without a loss works")
+        -- With another level of the shadows meanwhile the sliders of that group take its numbers, the others are his.
+        g=start(player(3,{["Altar.GraphicsOptions.ShadowQuality"]="0"}),nil,files) numbers(g,mine,"another level") numbers(g,{["r.Shadow.Virtual.SMRT.RayCountLocal"]=4,["r.Shadow.DistanceScale"]=.6},"another level")
+        -- R on all of them, the page is left: the default is his choice and stays.
+        g=start(player(3)) local reset={} for name,v in pairs(DEFAULT) do reset[name]=v end g.left(reset)
+        for _=1,3 do g=start(g.saved,nil,g.files) g.world() assert(g.applies()==0,"R is taken back") numbers(g,DEFAULT,"R") end
+        -- The page is left before anything is known: nothing is written over the numbers of the file.
+        local early=player(3) for _,n in ipairs(GROUPS) do early["Altar.GraphicsOptions."..n]=nil end
+        g=start(early,nil,{[FILE]=files[FILE]}) local kept=g.files[FILE] g.left({}) assert(g.files[FILE]==kept,"an early page has written over the numbers")
     end
     -- An unknown level and a missing object change nothing and raise nothing.
     g=start(player(7)) clean(g,"level 7")
@@ -189,17 +224,26 @@ if broken then
     local function has(text) return source:find(text,1,true)~=nil end
     local copies={
         ["no step"]=cut("adopt() bind()","bind()"),
-        ["forgets the mark"]=cut('f:write("'..WRITES..'")',""),
+        ["forgets the mark"]=WRITES=="3" and cut("    f:write(text)\n","") or cut('f:write("'..WRITES..'")',""),
         ["the mark lies among the saved settings"]=has("marked()>=") and cut("marked()>=",'(tonumber(read(saved,"'..MARK..'")) or 0)>=')
+            or has("local done,kept=marked()") and cut("local done,kept=marked()",'local done,kept=tonumber(read(saved,"'..MARK..'") or "") or 0,{}')
             or cut("local done=marked()",'local done=tonumber(read(saved,"'..MARK..'")) or 0'),
-        ["overwrites own numbers"]=cut("and now==read(default,name)",""),
+        ["overwrites own numbers"]=has("and now==read(default,name)") and cut("and now==read(default,name)","") or cut(" and same(now,read(default,name))",""),
         ["does not apply"]=cut("if #changes>0 then s:ApplyAltarCVARSettings(false) end",""),
         ["wrong level column"]=cut("(tonumber(level) or 9)+2","(tonumber(level) or 9)+1"),
+        ["the page is left and nobody writes"]=WRITES=="3" and cut("pcall(remember)","true") or nil,
+        ["the numbers of the first start are not written"]=WRITES=="3" and cut("    adopted=true\n    remember()\n",'    adopted=true\n    local f=io.open(mark,"wb") f:write("3") f:close()\n') or nil,
+        ["the level is not looked at"]=WRITES=="3" and cut("(not row or was.level==level)","true") or nil,
+        ["a slider without a group is forgotten"]=WRITES=="3" and cut("(was or row and done","(row and was or row and done") or nil,
+        ["written at every visit"]=WRITES=="3" and cut("    if text==written then return end\n","") or nil,
+        ["an early page writes"]=WRITES=="3" and cut("    if not adopted then return end\n    local s,saved,default=saves()\n    if not s then return end\n    local names","    local s,saved,default=saves()\n    if not s then return end\n    local names") or nil,
+        ["the script of 0.4.6 cannot read the mark"]=WRITES=="3" and cut('("%-4d\\n")','("%d\\n")') or nil,
         ["no second chance"]=has("OnFadeToGameBeginEventReceived\",adopt)") and cut("OnFadeToGameBeginEventReceived\",adopt)","OnFadeToGameBeginEventReceived\",function() end)")
+            or has("OnFadeToGameBeginEventReceived\",guarded(") and cut("OnFadeToGameBeginEventReceived\",guarded(function()\n    adopt()\n","OnFadeToGameBeginEventReceived\",guarded(function()\n")
             or cut("OnFadeToGameBeginEventReceived\",function()\n    adopt()\n","OnFadeToGameBeginEventReceived\",function()\n"),
-        ["decides without levels"]=cut("if not level or not now then return end","if not now then return end"),
-        ["the mark of 0.4.6 is enough"]=WRITES=="3" and cut("if done>=3 then","if done>=2 then") or nil,
-        ["an earlier pack gets all once more"]=WRITES=="3" and cut("if done<(row.since or 1) and","if true and") or nil,
+        ["decides without levels"]=has("if not level or not now then return end") and cut("if not level or not now then return end","if not now then return end") or cut("if row and not level or not now then return end","if not now then return end"),
+        ["the mark of 0.4.6 is enough"]=WRITES=="3" and cut("and done<(row.since or 1))","and done<2)") or nil,
+        ["an earlier pack gets all once more"]=WRITES=="3" and cut("row and done<(row.since or 1)","row") or nil,
         ["the lamps of 0.4.6 are set again"]=WRITES=="3" and cut('"8",since=2}','"8",since=3}') or nil,
         ["a row that is not there is waited for"]=WRITES=="3" and cut(' and (default:Contains(name) or not default:Contains("grass.DensityScale"))',"") or nil,
         ["the fog is not told"]=#LATER>0 and cut("adoptLevels() startOwn()","adoptLevels()") or nil,

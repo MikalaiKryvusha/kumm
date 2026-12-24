@@ -18,9 +18,9 @@ local RANGES={["foliage.DensityScale"]={.1,1,.05},["grass.DensityScale"]={.2,2,.
     ["Altar.GraphicsOptions.FrameRateLimit"]={0,240,5}}
 -- Pack 0.4.6: further sliders, their groups and tracks. A script from before them is checked as before.
 local FOG="KrinikOblivionGraphics.FogDistance"
-local FURTHER={["foliage.CullDistanceScale"]={"ViewDistanceQuality",{.8,.8,1,1},{.4,2,.05}},["r.Shadow.Virtual.SMRT.RayCountLocal"]={"ShadowQuality",{4,4,4,8},{0,16,1}},
-    ["r.VolumetricFog.GridPixelSize"]={"ShadowQuality",{8,8,16,8},{4,16,1}},["r.MaxAnisotropy"]={"TextureQuality",{0,2,4,8},{0,16,1}},
-    ["r.EmitterSpawnRateScale"]={"EffectsQuality",{.1,.25,.5,1},{.1,1,.05}}}
+local FURTHER={["r.Shadow.Virtual.SMRT.RayCountLocal"]={"ShadowQuality",{4,4,4,8},{0,16,1}},
+    ["r.VolumetricFog.GridPixelSize"]={"ShadowQuality",{8,8,16,8},{4,16,1}},
+    ["fx.Niagara.QualityLevel"]={"EffectsQuality",{0,1,2,3},{0,4,1}}}
 local further=source:find("KrinikOblivionGraphics.FogDistance",1,true)~=nil      -- since 0.4.6, known by the slider itself and no more by a word of the table
 if further then
     RANGES[FOG]={.25,3,.05} RANGES["r.MotionBlur.Scale"]={0,1,.05}
@@ -49,7 +49,7 @@ local function run(code)
         MakeActionHandle=yes, RetriggerableExecuteInGameThreadWithDelay=function() end, -- a number that is kept back never comes here
         RegisterHook=function(p,pre,post) if p:find(":ApplyNewValue",1,true) then hook=pre elseif p:find(":RevertSettingToLastChange",1,true) then back=post end end,
         ModRef={GetSharedVariable=function(_,k) return engine[k] end,SetSharedVariable=function(_,k,v) engine[k]=v end}, -- the script of the fog, it is no part of the engine
-        NotifyOnNewObject=function(_,f) built=f end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
+        NotifyOnNewObject=function(p,f) if p:find("Settings_Slider",1,true) then built=f end end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
         ExecuteInGameThreadAfterFrames=function(_,f) later[#later+1]=f end,
         print=function(s) errors[#errors+1]=s end,
         FindAllOf=function(c) if c=="WBP_Modern_Settings_SliderWidget_C" then return rows end end,

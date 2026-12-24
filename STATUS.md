@@ -124,15 +124,20 @@ Nothing of it enters 0.4.7 and nothing has run in the game. The seat before it w
 - KNOWLEDGE: research 203, 2c · the game map, «A single thing» · tool `komp_exe_scan.py` · `.work/quality047b` can go, `.work/quality047` stays until the measurement.
 <!-- /quality047b -->
 
-<!-- graphics047 -->
-## Sliders and the menu of 0.4.7, seat graphics047, closed on 24 December 2026 22:47, `graphics047b` goes on
+<!-- graphics047b -->
+## The four sliders of 0.4.7, the menu and case L5, seat graphics047b, handed over on 24 December 2026 22:53
 
-- [x] **Nothing of this seat is merged by itself.** `menu.lua` (findings 6, 7 and 9 of the review of 0.4.6) and `plants.lua` (distance of the shrubs), public 05bcb34 of `feature/graphics-menu-fixes`, went into public `feature/transparent-settings` by 26e1177 on 24 December 2026 22:48, `graphics047b` brings that branch into 0.4.7. The branch `feature/graphics-menu-fixes` can go when 26e1177 is on GitHub.
-- 🔴 **Not before its composer:** main.lua asks for `plants.lua`, so `graphics_menu.py` of the private half has to ship it in the same merge, or the module dies at its `require`. Both halves are in work at `graphics047b`, the steps stand at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md).
-- [ ] 🎮 **Nothing of it has been in the game.** Ready to run, each in the open hidden game: the look at the levers `bash .work/graphics047/look.sh <run>`, cases F1, F3, F6 to F8, queue of `coord047` · M25 `komp_menu166.py lost <run folder>` · F2 `komp_plants182.py <run>`, after the wiring · F4 `.work/game046l/scaling.py`.
-- KNOWLEDGE, all in the [engine notebook](../OblivionRemastered/researches/132_instances.md): particles by `fx.Niagara.QualityLevel` · FSR3 writes the number of the textures itself · four distances of all plants, the last digit carries the own one · `NotifyOnNewObject` of our UE4SS is safe although this game loads on a second thread, and `DefaultExecuteInGameThreadMethod` stays on EngineTick. `komp_cooked_read.py` reads a cooked asset without UAssetGUI. EXP-0844.
-- To clean when the four sliders are done: `.work/graphics047`. `look.sh` in it is wanted until its run.
-<!-- /graphics047 -->
+The chat «Графика 0.4.7 — шкалы и меню», 22:34 to 22:53, closed at the word of `coord047`. The block of the seat graphics047 is taken in here.
+
+- [x] 🎚️ **All code of the four sliders is written:** shrubs, texture sharpness, particles, detail of the fog. With it the repaired menu, findings 6 and 7 of the [review](testcases/reports/2026-12-24_komp046_review.md), and [case L5 of bug 301](bugs/301_komp_reset_slider_forgets.md): the numbers of the sliders outlive a lost settings file and a first game that crashed.
+- [x] 📦 **To be merged into 0.4.7:** `feature/transparent-settings`, private 0ebaf88, public 46f7792, both pushed, both halves in ONE merge: main.lua asks for `plants.lua` and `graphics_menu.py` ships it. The build number is stamped by `build047`. `feature/graphics-menu-fixes` is in it and can go. `feature/water-rays` meets it in main.lua and graphics_menu.py.
+- 🔴 **Nothing of it has been in the game,** and `test_build.py` has not run since the change of the composer. The rows of the four stay hidden by `WAITING`, so a player of a merged build sees fifteen sliders as in 0.4.6.
+- [ ] 🎮 **Next:** the look at the levers in the open hidden game, `bash .work/graphics047/look.sh <run>`, cases F1, F3, F6, F7, F8 of [the cases](testcases/TC_komp_sliders8.md), then the stills in full size and for each slider «seen» or «not seen». The whole order, four steps with their commands, stands at the end of [plan 166](../OblivionRemastered/plans/166_krinik_oblivion_graphics.md).
+- [ ] ⚠️ Owed: the judge pass over the works of graphics047 and graphics047b, nobody else has read them.
+- Without the game: `bash testcases/tools/komp_graphics_models.sh D:/work/ai_sandbox/KUMM/.work/ft_transparent/github/mods/KrinikOblivionGraphics/Scripts`, seven models, half a minute.
+- KNOWLEDGE: the [engine notebook](../OblivionRemastered/researches/132_instances.md), when FSR3 writes the bias of the textures, who holds the plants, particles by `fx.Niagara.QualityLevel`, `NotifyOnNewObject` is safe · `komp_cooked_read.py` reads a cooked asset without UAssetGUI · EXP-0844, EXP-0850.
+- To clean when the four are done: `.work/graphics047`, its `look.sh` is wanted until the run.
+<!-- /graphics047b -->
 
 <!-- game046l -->
 ## The game of 0.4.6 and the runs of 0.4.7, seat game046l, session 9a96850e, since 24 December 2026 21:53

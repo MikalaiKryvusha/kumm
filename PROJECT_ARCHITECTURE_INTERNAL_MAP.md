@@ -112,6 +112,12 @@ Framework skill source lives in `.kaif/skills-canonical/`. Use `node .kaif/kaif-
    `install.ps1`) keeps every settings file the player changed since the install (dpkg conffiles rule: `_kumm_backupshipped.json` = what the build wrote;
    aside in `_kumm_player` across the restore of the old build; the build's new version beside as `.krinik-new`; `managed` files — the build wins, the player's beside as `.player-<time>`).
 
+## The graphics module of Krinik Oblivion, who does what
+
+- `tools/pack050/graphics_sliders.py` of the pack repository builds the settings page of the game with our rows, `WAITING` holds back a row nobody has seen work.
+- `tools/pack050/graphics_menu.py` puts main.lua, every script it asks for and that page into the catalogue, and `stamp` gives the module its build number.
+- `testcases/tools/komp_graphics_models.sh <Scripts>` runs the seven Lua models of the module, whole and with broken copies, no game.
+
 ## Key decisions embedded in the architecture
 
 - **Chrome over an HTTP client.** Nexus is behind Cloudflare and its `download_link` API is premium-only.

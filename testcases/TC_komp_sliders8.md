@@ -58,6 +58,8 @@ Every case: one camera, the clock stands, value A, value B, A again, B again. Tw
 | F8 particles | `fx.Niagara.QualityLevel` 0, 2, 4. Read from the files by graphics047, no `niagara.lua` is needed: rain, spells, waterfalls and dust have 0.25, 0.75 and 2 times the particles, torches and camp fires 1, 1 and 2 | rain at noon, the lake, best seen | a waterfall or a fire spell. Then a torch, 2 against 4 | rain at 4 falls more than twice as dense as at 2, at 0 it is thin. A torch is alike at 0 and 2 and fuller at 4 | open |
 | F9 back | the first value again | all | all | the picture and the number of before | open |
 
+**Without the game, 24 December 2026 22:50, seat graphics047b:** the wiring of the shrubs, the numbers of the textures with FSR3 on and off, F9 and the particles by their level pass in `komp_hands182.lua`, `komp_first272.lua` and `komp_level257.lua`, all models by `komp_graphics_models.sh`. The names of the rows are `KrinikOblivionGraphics.ShrubDistance` and `KrinikOblivionGraphics.TextureSharpness`, 1.6 of the slider is about the -1 of the table above.
+
 **One command for F1, F3, F6, F7 and F8,** in the open hidden game, Full: `bash .work/graphics047/look.sh <run>`, by graphics047, not run yet. F2 waits for the function of the module, F4 and F5 for the answer of F3.
 
 A lever that fails goes to Nikolai with its stills, no row is written for it. The price of a frame is NOT measured here: a hidden desktop says nothing about the video card, `komp_hidden.py`.

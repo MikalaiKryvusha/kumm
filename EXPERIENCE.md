@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0850 · 2026-12-24 · ❌→✅ · #oblivion #saves #testing #guard #recovery
+**Context:** case L5 of bug 301, the numbers of our sliders come back when the game has lost them.
+**Tried / did:** I recognised the loss by «all of ours stand on their defaults at once», one more condition against a false alarm. A neighbour then read four logs of first games that had crashed: the mark was on the disk, the numbers were not.
+**Result:** ❌ a player of the old version whose first game with the new one crashes has his old numbers and has lost the new ones alone, «all at once» says no. ✅ The comparison goes name by name, it is shorter and holds in both cases. The model has the broken-off first start as a case and is red on the released build.
+**Lesson:** a mark «done» and the thing it speaks of go to the disk at different moments, and a crash falls between them. Write the mark together with what it stands for, and walk the case «the process ends right behind the mark».
+**Trigger:** a file or flag that says «already set» → which other file has to be written for that to be true, and when is it?
+**Not for:** marks written behind the save they speak of.
+
 ### EXP-0847 · 2026-12-24 · ❌→✅ · #oblivion #icons #stand #verified-on-the-easy-case
 **Context:** bug 293, which picture the bag shows, the man's or the woman's. The note said «the hero of `overlay_clean` got the picture of the woman, whether the sex decides was not read».
 **Tried / did:** I took it for a danger to every hero and wrote it down as a high risk, a coat with the picture of a dress. Then I opened the still of that very run to measure the size of a row.
