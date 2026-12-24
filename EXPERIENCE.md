@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0846 · 2026-12-24 · ❌→✅ · #oblivion #numbers #owner #research #verified-on-the-easy-case
+**Context:** the talk with Nikolai about Alchemy, epic 176. He chose a mechanic with tables before him.
+**Tried / did:** the chance of the second bottle stood in the table as 10 to 40 %, from the page of a mod «approved in June», with the remark «from its card, not measured».
+**Result:** ❌ the mod is in no pack, the running game gives 25, 25, 100 and 100 %, so his chain takes bottles from a master. It is the second number of that evening he was shown from hearsay, the price of a level was the first. ✅ `komp_alchemy_numbers.py` reads the numbers out of the open game in two seconds, another seat ran it beside its own work.
+**Lesson:** a remark «not measured» does not travel with the number, the table does. A number he decides by is read in the running game or run on the code of the game before it is shown.
+**Trigger:** a table for a decision of his → every row «today» has its reading in the open game. «Approved» is not «in the pack»: look into the installed files.
+**Not for:** numbers of a design nobody has built.
+
 ### EXP-0844 · 2026-12-24 · ❌→✅ · #git #team #shared-folder
 **Context:** seven chats work in one folder of KUMM and one of OblivionRemastered, one index each.
 **Tried / did:** `git add <my file>` and `git commit -F <message>`, then `git pull --rebase --autostash` with its output thrown away, because a push had been refused.

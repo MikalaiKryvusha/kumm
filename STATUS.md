@@ -58,6 +58,19 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 - ❓ For Nikolai, no hurry: 225 rings of 23 models share two pictures, one picture for each kind would need the records changed too.
 <!-- /icons047 -->
 
+<!-- alchemy047 -->
+## Alchemy without an end and the camera on the wheel, seat alchemy047, session 611b1a5f, from 22:03 on 24 December 2026
+
+Coordinator `coord047`. 🔴 No code of Alchemy before Nikolai's answers.
+
+- [x] ⚗️ **The reading of Alchemy is done,** [research 201](../OblivionRemastered/researches/201_skills_beyond_100.md), [report](testcases/reports/2026-12-24_komp_alchemy_reading.md): 22 numbers seen in the running game, the formula proven on the code, 9870 numbers. How it is built, old saves, risks: [plan 185](../OblivionRemastered/plans/185_epic176_alchemy.md). The limit of 100 goes by four bytes of a plugin.
+- [ ] ❓ **Four questions lie with Nikolai,** [the page](researches/oblivion/alchemy_questions_ru.md), `main045l` carries it: his chain gives a master fewer bottles than today, 1.72 and not 2 · 10, 20, 40 points or half · does the duration grow · does a raised skill count.
+- [ ] 🎮 **Two runs wait in the queue of game046l,** `.work/team045c/QUEUE_game.md`, neither stand has seen the game yet: the first bottle, `komp_brew201.py guest <lock>`, cases A3, A4, B5, B6 · the camera, `komp-camera/run.py guest <lock> .work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts`, K0 to K9.
+- [ ] 🖱️ **The camera** stands on `feature/camera-wheel-047`, both halves, grown from `0.4.6`, not pushed. After a green run: the film for the notes, sprint, horse, bow, walls, then Nikolai turns the wheel himself and picks minimum, maximum, step and speed.
+- [ ] Open for epic 180: `fMagicDurMagBaseCostMult` of Better Enchanting makes potions without a strength last ten times longer, a paralysis of 25 s. Case B5 shows whether it is so.
+- To clean when both runs are read: `.work/alchemy047`, `.work/brew201`, `.work/camera_recon/runs`.
+<!-- /alchemy047 -->
+
 <!-- quality047 -->
 ## The quality of things, seat quality047, session eef1a5a1, 24 December 2026, since 21:53, for pack 0.4.7
 
