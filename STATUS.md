@@ -9,6 +9,8 @@
 
 **In his game** stands his own Full RU 0.4.4 with the water by rays, aed5d8c2eebe, and the three compass files, given back at 10:35 with PASS. The lock is free. He says when he wants 0.4.5 in his game. For a run: `turn.py take`, `turn.py install full ru`, at the end `turn.py back`, `turn.py give`, all in `testcases/tools/komp-mods045`. His own build has another module of graphics, 1.1.0 build 13, so nothing is ever laid over it.
 
+🔴 **On his screen only a build with his water by rays.** [OWNER] 24 December 2026 13:58 Minsk, when the plain 0.4.5 with the menu stood before him · «мы за настраивали мне графику лучами!» · «ты чинил мне дальние лучи! долго тестировал это!». The rays want their settings before the world is loaded, so they cannot be switched on in an open game. **Next for the menu:** join it with his module of graphics, 1.1.0 build 13 of `feature/water-rays`: `main.lua`, the settings package with both rows, `WaterRays.lua`, laid over his own 0.4.4, and show him that.
+
 **Public:** pack [0.4.5](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.4.5) and launcher [0.5.6](testcases/reports/2026-12-24_launcher056_release.md), both of 24 December. The README names all 156 mods and their authors since 10:23, public main 4ffee4c, bug 291.
 
 **Where to continue, in this order:**
