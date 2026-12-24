@@ -62,13 +62,14 @@ KNOWLEDGE of session 1475bc7b, `main045j`: a hidden desktop measures no price of
 <!-- /coord047 -->
 
 <!-- icons047 -->
-## Pictures of clothes, rings and amulets for 0.4.7, seat icons047, session 212e5d56, since 21:53 on 24 December 2026
+## Pictures of clothes, rings and amulets for 0.4.7, seat icons047, session 212e5d56, handed over to icons047b on 24 December 2026
 
-[The work, its steps and what the files say](researches/oblivion/KOMP_CLOTHES_ICONS.md) · [all 197 pictures](researches/oblivion/KOMP_CLOTHES_ICONS_LIST.md)
-- [x] The list is made by a program out of the files of the game, `testcases/tools/komp_icon_list.py`: 194 old pictures of 197, each with record, model, material and sex. No ready set on Nexus.
-- [ ] 📷 **The trial of thirteen things in the game,** asked of game046l for this night: `komp_icon_shot.py plan <lock> <run> .work/icons047/probe.json`, then `sex <lock> <run>`: does the bag show his picture or hers.
-- [ ] 🖼️ The sheet «old and new» for Nikolai, through `coord047`. After his yes all 196 shots, `.work/icons047/shots.json`, then the step and its test in `feature/clothes-icons`.
-- ❓ For Nikolai, no hurry: 225 rings of 23 models share two pictures, one picture for each kind would need the records changed too.
+[The work, its steps and what the files say](researches/oblivion/KOMP_CLOTHES_ICONS.md) · [all 197 pictures](researches/oblivion/KOMP_CLOTHES_ICONS_LIST.md) · every command in its order: `.work/team045c/helper_icons047.txt`
+- [x] The list, 194 old pictures of 197, `komp_icon_list.py`. No ready set on Nexus. Shooting, cutting and sheets are written, `komp_icon_shot.py`, `komp_icon_sheet.py`, the cut is the same to the pixel as in 0.4.6. The shooting by plan has not been in the game.
+- [x] The step in `feature/clothes-icons`, private d5b8ff0, no change in the public half. Its test is red on the 194 and green with stand-ins for all of them: 657 pictures, 20.4 MB.
+- [ ] 📷 **The trial of 21 things,** asked of game046l: `komp_icon_shot.py plan <lock> <run> .work/icons047/probe.json`, then `sex <lock> <run>`, his picture or hers. The hero of the test save is a woman.
+- [ ] 🖼️ **Two sheets for Nikolai through `coord047`:** `komp_icon_sheet.py views`, then `.work/icons047/finish.py <run>`. ❓ Take them for all clothes · robes whole or larger with the hem cut · 225 rings of 23 models share two pictures, one for each kind?
+- [ ] After his yes: 196 shots by `.work/icons047/shots.json`, half an hour, `cut` into `own_icons`, the test, `bags` in the game with stills for `docs/releases/media/0.4.7`.
 <!-- /icons047 -->
 
 <!-- alchemy047 -->

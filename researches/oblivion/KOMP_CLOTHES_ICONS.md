@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 22:12 +03:00 Minsk · seat icons047, session 212e5d56
 > **Parent:** [plan 182](../../../OblivionRemastered/plans/182_komp047.md), row «Icons of clothes, rings and amulets» · the armour before it: [bug 293](../../bugs/293_komp_oblivionui_armour_icons.md)
-> **Status:** 🔧 the list is made, the shooting waits for its first game. Nothing is shown to Nikolai yet
+> **Status:** 🔧 the list, the tools and the step of the build are made, the shooting waits for its first game. Nothing is shown to Nikolai yet. Seat icons047b goes on, commands in `.work/team045c/helper_icons047.txt`
 > **Outbound:** [the whole list](KOMP_CLOTHES_ICONS_LIST.md), written by `testcases/tools/komp_icon_list.py` · shooting `testcases/tools/komp_icon_shot.py` · the step of the build `tools/pack050/oblivion_ui.py`, branch `feature/clothes-icons`
 
 [OWNER] 24 December 2026 20:21 Minsk · «берем», to the list of plan 182, 197 icons of clothes, rings and amulets among it. His words on the way of the armour hold here too, bug 293: 17:29 «красиво получилось» and «можешь вырезать так всё, чего тебе не хватает».
@@ -53,10 +53,10 @@ The part a successor needs, the maps carry the short form of it.
 
 - [x] 1. The list by a program, 24 December 2026.
 - [x] 2. A search for a ready set, none.
-- [ ] 3. The trial of thirteen things, `.work/icons047/probe.json`, asked of game046l for this night. With it the question whether the bag shows his picture or hers, bug 293 left it open.
-- [ ] 4. The sheet «old and new» for Nikolai through `coord047`.
+- [ ] 3. The trial of thirteen things and six rings for the question below, 21 shots, `.work/icons047/probe.json`, asked of game046l for this night. With it the question whether the bag shows his picture or hers, bug 293 left it open.
+- [ ] 4. Two sheets «old and new» for Nikolai through `coord047`, `.work/icons047/finish.py <run>`: clothes, with a robe whole and one cut at the hem, and rings. Two bags side by side in the true size of 4K, every pair large beside them.
 - [ ] 5. After his yes the other shots, about half an hour of a hidden game, `shots.json`.
-- [ ] 6. The pictures into `own_icons`, the test of the step asks for clothes too, both halves in `feature/clothes-icons`, grown from 0.4.6.
+- [ ] 6. The pictures into `own_icons` of `feature/clothes-icons`, grown from 0.4.6. ✅ The step and its test are there since 24 December 2026: red on the 194, green with stand-ins for all, `.work/icons047/with_stubs.py`, 657 pictures and 20.4 MB in the archive, 16.0 in 0.4.6. The public half has no change.
 - [ ] 7. The look in the inventory, stills into `docs/releases/media/0.4.7` in the same run.
 
 ## Risks

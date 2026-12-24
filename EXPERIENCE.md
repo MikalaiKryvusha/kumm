@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0847 · 2026-12-24 · ❌→✅ · #oblivion #icons #stand #verified-on-the-easy-case
+**Context:** bug 293, which picture the bag shows, the man's or the woman's. The note said «the hero of `overlay_clean` got the picture of the woman, whether the sex decides was not read».
+**Tried / did:** I took it for a danger to every hero and wrote it down as a high risk, a coat with the picture of a dress. Then I opened the still of that very run to measure the size of a row.
+**Result:** ❌ the hero of that save is a woman, so the sight had said nothing of a man. ✅ The three documents are corrected, `komp_icon_shot.py sex` changes the sex of the hero and asks the bag again.
+**Lesson:** a sight on a stand carries the state of the stand with it: who the hero is, sex, level, language. Without it the next reader takes a plain case for a finding. The still of the run lies beside the note, open it before building on the words.
+**Trigger:** a note says «the hero got X» → who is the hero? One look at the still or one question to the game.
+**Not for:** facts read out of files, no hero takes part there.
+
 ### EXP-0846 · 2026-12-24 · ❌→✅ · #oblivion #numbers #owner #research #verified-on-the-easy-case
 **Context:** the talk with Nikolai about Alchemy, epic 176. He chose a mechanic with tables before him.
 **Tried / did:** the chance of the second bottle stood in the table as 10 to 40 %, from the page of a mod «approved in June», with the remark «from its card, not measured».
