@@ -31,10 +31,10 @@ GAME = Path("D:/Games/Oblivion/Oblivion_Remastered")
 P044 = WORK / "ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4"
 P045 = WORK / "komp045/c7/Krinik_Oblivion_Mod_Pack_0_4_5"
 P046 = WORK / "komp046/c3/Krinik_Oblivion_Mod_Pack_0_4_6"
-# version: (the private half, `github` in it is the public one, the base of the composer, the packs before)
+# version: (the private half, `github` in it is the public one, the base of the composer, the packs before, mod list check)
 VERSIONS = {
-    "0.4.6": (WORK / "ft_046", P044, [P045, P044]),
-    "0.4.7": (WORK / "ft_047", P044, [P046, P045]),
+    "0.4.6": (WORK / "ft_046", P044, [P045, P044], False),
+    "0.4.7": (WORK / "ft_047", P044, [P046, P045], True),
 }
 # The published launchers and the sources the stands are built with.
 LAUNCHERS, LAUNCHER_TREE = WORK / "updates/exe", WORK / "launcher056"
@@ -55,7 +55,7 @@ class Version:
         if number not in VERSIONS:
             raise SystemExit(f"{number} has no row in VERSIONS, there are {', '.join(VERSIONS)}")
         self.number = number
-        self.private, self.base, self.before = VERSIONS[number]
+        self.private, self.base, self.before, self.check_mods = VERSIONS[number]
         self.public = self.private / "github"
         self.folder = "Krinik_Oblivion_Mod_Pack_" + number.replace(".", "_")
         for need in (self.private, self.public, self.base / "catalog.json", *(p / "catalog.json" for p in self.before)):
@@ -103,9 +103,20 @@ def guide(v):
     return v.public / f"docs/guide/Krinik_Oblivion_Mod_Pack_{v.number}_guide.pdf"
 
 
+def mod_list(v, write=False):
+    # Older release trees have only readme_builds. A missing checker in a
+    # version that ships it must fail before the candidate directory is made.
+    tool = "tools/pack050/readme_mods.py"
+    if v.check_mods:
+        sp.run([*PY, tool, *(["write"] if write else [])], cwd=v.private, check=True, env=v.env)
+
+
 def texts(number):
     v = Version(number)
+    if json.loads((v.public / "docs/guide/chapters.json").read_bytes())["version"] != number:
+        raise SystemExit(f"Set the guide version to {number} before rendering it")
     sp.run([*PY, "tools/pack050/readme_builds.py", "write"], cwd=v.private, check=True, env=v.env)
+    mod_list(v, write=True)
     sp.run(["node", str(v.public / "docs/guide/render.cjs")], cwd=v.private, check=True, env=dict(v.env, KUIPS_ROOT=str(KUMM.parent / "KUIPS")), stdout=sp.DEVNULL)
     code = sp.run([*PY, TOOLS / "komp_guide_check.py", guide(v), v.public / "docs/guide"], env=v.env).returncode
     print("to be committed:\n" + ("\n".join(v.dirty()) or "nothing"))
@@ -119,6 +130,7 @@ def make(number, name):
     if v.out.exists():
         raise SystemExit(f"{v.out} is there already")
     # Before the long work: a guide with old numbers would lie inside of the finished pack.
+    mod_list(v)
     for command in ([*PY, "tools/pack050/readme_builds.py"], [*PY, TOOLS / "komp_guide_check.py", guide(v), v.public / "docs/guide"]):
         done = sp.run([*map(str, command)], cwd=v.private, env=v.env, capture_output=True, text=True, encoding="utf8", errors="replace")
         if done.returncode:

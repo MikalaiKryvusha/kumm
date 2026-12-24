@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 base = Path(__file__).resolve().parents[2]
-public = base / ".work" / os.environ.get("KOMP_TEST_TREE", "komp041") / "github"
+public = Path(os.environ["KOMP_LAUNCHER_TREE"]).resolve() if "KOMP_LAUNCHER_TREE" in os.environ else base / ".work" / os.environ.get("KOMP_TEST_TREE", "komp041") / "github"
 build = runpy.run_path(str(public / "KrinikOblivionLauncher/build.py"))
 with tempfile.TemporaryDirectory(dir=base / ".work/tmp") as tmp:
     root = Path(tmp)

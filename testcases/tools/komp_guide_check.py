@@ -1,8 +1,8 @@
 """Is the guide of a release whole? komp_guide_check.py <guide.pdf> <docs/guide folder> [--before <older.pdf>] [--pictures <folder>]
 
 Reads the finished PDF, not the sources: the cover is one page and no text of it runs over the edge, both language parts are there, every
-link inside leads to a page, every mod of mods.json stands in both parts, the version is the one of chapters.json, the counts on the cover
-and in the text are the counts of the list. --before names the pages whose text is new. --pictures writes those pages and the cover as WebP.
+link inside leads to a page, every mod of mods.json stands in both parts, every paragraph of the chapters is the one of chapters.json, the
+version too, the counts on the cover and in the text are the counts of the list. So a guide printed before the last change of its texts is red. --before names the pages whose text is new. --pictures writes those pages and the cover as WebP.
 Trigger: by hand after docs/guide/render.cjs. Exit 1 when something is missing.
 """
 import argparse
@@ -33,21 +33,35 @@ def check(pdf, sources):
     result["the second page opens the Russian part, the English one follows"] = starts[0] == 1 and bool(starts[1]) and starts[1] > 1
     if None in starts:
         return result, pages
-    parts = {"ru": flat("".join(pages[starts[0]:starts[1]])), "en": flat("".join(pages[starts[1]:]))}
+    # Exclude running headers and footers so a page break cannot hide a change mid-paragraph.
+    body = [p.get_text(clip=pymupdf.Rect(0, 35, p.rect.width, p.rect.height - 35)) for p in pdf]
+    parts = {"ru": flat("".join(body[starts[0]:starts[1]])), "en": flat("".join(body[starts[1]:]))}
     for lang, text in parts.items():
         missing = [m["name"] for m in mods if flat(m["name"]) not in text]
         result[f"{lang}: all {len(mods)} mods of the list"] = not missing or missing
-        gone = [m["name"] for m in mods if flat(re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", m[lang]))[:60] not in text]
+        gone = [m["name"] for m in mods if flat(re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", m[lang])) not in text]
         result[f"{lang}: their descriptions"] = not gone or gone
         absent = [c["title"] for c in doc[lang]["chapters"] if flat(c["title"]) not in text]
         result[f"{lang}: {len(doc[lang]['chapters'])} chapters"] = not absent or absent
+        fields = [doc[lang]["catalog"]["intro"]]
+        for chapter in doc[lang]["chapters"]:
+            fields.append(chapter.get("intro"))
+            for section in chapter["sections"]:
+                fields.extend(section.get(name) for name in ("title", "body", "after", "caption"))
+                fields.extend(section.get("steps") or [])
+                fields.extend(section.get("items") or [])
+                fields.extend(cell for row in section.get("rows", []) for cell in row)
+        words = [flat(re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", line)) for field in fields if field for line in field.splitlines() if line.strip()]
+        other = [w[:60] for w in words if w not in text]
+        result[f"{lang}: {len(words)} chapter and catalogue text fragments"] = bool(words) and (not other or other)
     bad = [(i + 1, link.get("uri") or link.get("page")) for i, p in enumerate(pdf) for link in p.get_links()
            if link["kind"] == pymupdf.LINK_GOTO and not 0 <= link["page"] < len(pdf) or link["kind"] == pymupdf.LINK_URI and not link["uri"].startswith(("https://", "mailto:", "http://"))]
     result["every link has a target"] = not bad or bad
     result["the version of chapters.json"] = doc["version"] in pages[0] and doc["version"] in pages[2]
     ours = sum(m["author"] == "Krinik" for m in mods)
-    said = {int(n) for n in re.findall(r"\b(1[012]\d)\b(?=\s*(?:мод|mods))", "\n".join(pages))}
-    result[f"the number of mods is {len(mods)} wherever it stands"] = said <= {len(mods)} or said
+    # Until 24 December 2026 this looked for 100 to 129 alone, found nothing in a guide of 156 mods and called that good. Nothing found is a failure.
+    said = {int(n) for n in re.findall(r"\b(\d+)\b(?=\s*(?:мод|mods))", "\n".join(pages))}
+    result[f"the number of mods is {len(mods)} wherever it stands"] = said == {len(mods)} or said or "it stands nowhere"
     print("mods", len(mods), "ours", ours, "with bundled", ours + len(doc["krinikComponents"]), "· cover", [(h["number"], h["ru"]) for h in doc["cover"]["highlights"]])
     return result, pages
 

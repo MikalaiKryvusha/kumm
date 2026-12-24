@@ -22,6 +22,16 @@ static class SharedStand
     // args: launcher, scratch root, pack folder, mode, optional path the interruption waits for
     static int Main(string[] args)
     {
+        try { return Run(args); }
+        catch (TargetInvocationException e) when (e.InnerException is InvalidDataException)
+        {
+            Console.Error.WriteLine(e.InnerException.Message);
+            return 42;
+        }
+    }
+
+    static int Run(string[] args)
+    {
         // The texts of the launcher, whatever the code page of the console is.
         Console.SetOut(new StreamWriter(Console.OpenStandardOutput(), new System.Text.UTF8Encoding(false)) { AutoFlush = true });
         string root = Directory.GetCurrentDirectory();
@@ -32,6 +42,36 @@ static class SharedStand
         Call(T("Ui"), "Init");
         Func<bool> never = () => false;
         object NewJob() => Activator.CreateInstance(T("Job"), true);
+        if (mode == "transport")
+        {
+            try
+            {
+                var manifest = Call(T("Delta"), "Parse", args[4]);
+                Call(manifest, "CheckRecipe", Call(T("KompPlanner"), "Load", bundle));
+                return 0;
+            }
+            catch (TargetInvocationException e) when (e.InnerException.GetType().Name == "UnsupportedOperations")
+            { return 43; }
+        }
+        // Launch a stand-owned argument recorder only, without the downloaded pack.
+        if (mode == "blocked")
+        {
+            Check(Call(T("Games"), "PlayStart", game) == null, "unexpected playable receipt");
+            Console.WriteLine("blocked");
+            return 0;
+        }
+        if (mode == "switches")
+        {
+            Func<System.Diagnostics.ProcessStartInfo, bool> record = start =>
+            {
+                Check(!start.UseShellExecute && start.CreateNoWindow && start.WorkingDirectory == Path.GetDirectoryName(start.FileName), "unsafe start");
+                Check(start.FileName == Path.Combine(game, "OblivionRemastered", "Binaries", "Win64", "argument_probe.exe"), "unexpected target");
+                using (var child = System.Diagnostics.Process.Start(start))
+                    return child.WaitForExit(5000) && child.ExitCode == 0;
+            };
+            Check((bool)Call(T("KompInstall"), "Launch", game, record), "play refused");
+            return 0;
+        }
         var planner = Call(T("KompPlanner"), "Load", bundle);
         var installer = Activator.CreateInstance(T("KompInstall"), Flags, null, new object[] { planner }, null);
         var state = Call(planner, "Inspect", game, false, false);

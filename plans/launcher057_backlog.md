@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 03:30 +03:00 Minsk · seat launcher056
 > **Parent:** [review of the architecture](../testcases/reports/2026-12-24_komp045_architecture.md), findings 4 to 18 · [report of 0.5.6](../testcases/reports/2026-12-24_launcher056_settings.md), section 5
-> **Status:** 🔧 24 December 2026 07:33: the four points a player can meet and finding 11 are repaired and checked on the built EXE, branch `feature/launcher-dead-ends` of the public repository, folder `.work/launcher057`. The window was not opened, the number of the version is open
+> **Status:** 🔧 24 December 2026 07:33: the four points a player can meet and finding 11 are repaired and checked on the built EXE, branch `feature/launcher-dead-ends` of the public repository, folder `.work/launcher057`. The window was not opened, the next launcher is [0.6.0](84_EPIC_launcher060.md)
 > **Outbound:** stands `testcases/tools/komp_arch045.py` D1 and D2, `komp056_settings.py` S13
 
 **Goal.** Avoid: no state of the game folder from which the launcher shows no way on. **Done when** D1, D2 and S13 describe a way out instead of a dead end, on the built EXE.
@@ -14,12 +14,8 @@
 - [x] **A copy in `repair-backups` that the player has changed himself (S13).** The next copy gets a number. The same edit of the same file is refused, «Файл … не совпал с образцом сборки», without a way out. A second copy under the next free name would do. `komp159_recovery.py` demands the refusal for the repair today, so its expectation changes with it.
 - [x] **«Проверить» refuses without the name of the file,** D5 of `komp_arch045.py`: a folder in the place of a file, a lost original. `KompPlanner.Verify` throws the bare reason, `u.conflict` has the sentence with the name.
 
-- [ ] 🧱 **The switches of the start come from the manifest of the pack,** [bug 304](../bugs/304_komp_ue4ss_fault_at_start.md), [OWNER] 24 December 2026 23:10 to 23:13 Minsk, his words stand there. No code yet.
-  1. `KompProfile` reads `launchArguments` beside `launch`, `KrinikOblivionInstall.cs` line 286. At most eight words of the form `-letters`, anything else refuses the pack with its reason.
-  2. `KompLaunch` keeps them in the receipt, lines 64, 307 and 344. A receipt without them starts as today.
-  3. `Games.PlayEntry` gives the program and its words, `KompInstall.Launch` line 1061 and `Play()` of `KrinikOblivionLauncher.cs` line 1167 hand them on.
-  4. The composer of 0.4.7 writes `["-notimeout"]` into every variant whose `launch` is `obse64_loader.exe`. Launchers up to 0.5.6 read by names and pass over the field: to be proven with `komp_updates_live.py` over all of them.
-  5. Cases: modules held for 70 s by a stand, with the switch the main menu comes, without it the start ends. The receipt after an update from 0.4.6. `GameProcesses`, line 142: a loader with an open box is told from a running game.
+- [x] **Pack-defined switches and INI operations.** [Plan 85](85_epic84_manifest.md), [results](../testcases/reports/2026-12-24_launcher060_manifest.md). The catalogue selects arguments, the launcher carries them into the receipt and Play. Launcher 0.5.6 skips optional flags. Verify in 0.6.0 restores them. Required INI operations are capability-gated.
+- [ ] **Integration** [Bug 304](../bugs/304_komp_ue4ss_fault_at_start.md). Prove the loader with a 70-second delay and compare the old path. Check launchers older than 0.5.6, the real Full and Fixed builds and how GameProcesses treats an open loader dialog.
 
 ## Then, for us
 

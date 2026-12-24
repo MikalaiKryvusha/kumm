@@ -1,6 +1,6 @@
 # Bug 304 — A start that takes the script loaders longer than a minute ends in two message boxes, no game comes
 
-**Status:** 🔬 the cause of the start that ended is read in the source of OBSE64 and fits the dump, 2026-12-24 23:05 +03:00 Minsk, seat game046l. Not repaired. The two starts that only left a trace have their own reading, hypothesis 1
+**Status:** 🔬 the cause of the start that ended is read in the source of OBSE64 and fits the dump, 2026-12-24 23:05 +03:00 Minsk, seat game046l. The 0.6.0 work branch passes the switch selected by 0.4.7. Live timeout acceptance remains open. The two starts that only left a trace have their own reading, hypothesis 1
 **Severity:** S2: seen on 24 December 2026 at 22:56, installed c3, run `c3rl2b`: the game does not start and leaves a loader behind that keeps the next one from starting. One of 219 kept starts of 22 to 24 December, counted by main045l. A player with a slow disk or a busy machine is nearer to it than we are
 **Version/build:** UE4SS of the pack, Oblivion Remastered 1.512.105.0. Seen on 23 December 2026 11:21, before pack 0.4.4 came out, and on 24 December 2026 22:17 on c2 with the script of KrinikOblivionGraphics build 32. So 0.4.6 did not bring it
 **When/context:** the look at the crash folder before the publication of 0.4.6
@@ -48,7 +48,7 @@ Until then our launcher takes the living `obse64_loader` for a running game, `Ga
 
 ## What to do
 
-- [ ] 🧱 **The pack names the switch, the launcher hands it on.** [OWNER] 24 December 2026 Minsk · 23:10 «Загрузчик OBSE даёт модам минуту, а им понадобилось 66 - это нужно починить, чтобы загрузчик давал больше» · 23:11 «почему загрузчик должен этот флаг передавать, а не сборка в маничесте?» · 23:12 «а почему лаунчер это делает, а не поставка сборки ?» · 23:13 «я думал, что конфиги, поставляются в манифесте, а лаунчер лишь транскрибирует их и выполняет». So a variant of `catalog.json` that names `launch`, `obse64_loader.exe`, names `launchArguments` beside it, `["-notimeout"]`. The launcher checks the words, keeps them in the receipt and starts the program with them. The launchers of today read their catalogue by the names they know and pass over the new one, `KompJson` in `KrinikOblivionInstall.cs`, so a pack with it installs with them too and starts as before.
+- [x] 🧱 [Phase 1 results](../testcases/reports/2026-12-24_launcher060_manifest.md). **The pack names the switch, the launcher hands it on.** [OWNER] 24 December 2026 Minsk · 23:10 «Загрузчик OBSE даёт модам минуту, а им понадобилось 66 - это нужно починить, чтобы загрузчик давал больше» · 23:11 «почему загрузчик должен этот флаг передавать, а не сборка в маничесте?» · 23:12 «а почему лаунчер это делает, а не поставка сборки ?» · 23:13 «я думал, что конфиги, поставляются в манифесте, а лаунчер лишь транскрибирует их и выполняет». So a variant of `catalog.json` that names `launch`, `obse64_loader.exe`, names `launchArguments` beside it, `["-notimeout"]`. The launcher checks the words, keeps them in the receipt and starts the program with them. The launchers of today read their catalogue by the names they know and pass over the new one, `KompJson` in `KrinikOblivionInstall.cs`, so a pack with it installs with them too and starts as before.
 - [ ] 🚀 **How the switch comes to the loader, by the point above and not by a name in the launcher.** The launcher starts the loader with `-notimeout`, `Options.cpp` line 154 of OBSE64 0.2.2, in `KrinikOblivionLauncher` and `Planning.cs`. Case: a start whose modules are held for 70 s by a stand comes to the main menu. Control: without the switch it ends as above.
 - [ ] The launcher tells a loader that has a box open from a running game, and offers to close it.
 - [ ] Does the button «Играть» of the shortcut of Steam pass the same way, [hypothesis] yes.
@@ -58,7 +58,7 @@ Until then our launcher takes the living `obse64_loader` for a running game, `Ga
 - [ ] When 1 holds, a report to UE4SS with the two stacks.
 
 **Hygiene:** none, nothing was changed.
-**Functional run:** the two starts that went on, and `c3rl2b`, that did not. The repair has not been built.
+**Functional run:** the two starts that went on, and `c3rl2b`, that did not. The manifest and process start are verified separately. A slow OBSE launch is still open.
 
 ## Decisions made without the owner
 
