@@ -5,6 +5,9 @@
   komp_icon_sheet.py views <run folder> <shots.json> <out.webp>               every view of every shot, cut, in the size of the bag: which one is the best?
   komp_icon_sheet.py sheet <folder> <drawings> <out.webp> [names.json] [part of a path] ...    the drawing of the game above, the new picture below, on the paper of the bag
 
+  komp_icon_sheet.py show <pairs.json> <drawings> <out.webp> [still]          for Nikolai: two bags side by side, today and with the new pictures, in the true size of 4K, and every
+                                                      pair large. The paper comes from a still of the bag, the letters are those of the game
+pairs.json: {"title": the question, "things": [{"name": Russian words, "old": path of the picture today, "new": file of the new one}]}
 picked.json: {label: {"yaw": 90, "exposure": -5, "turn": 0, "lower": 1}}, what is not named stays as it is: the first view of the shot, exposure -5.
 names.json: {path of the picture: words under it}. <drawings> is the folder komp_icon_list.py unpack has made.
 """
@@ -109,9 +112,61 @@ def sheet(folder, drawings, out, names=None, *parts):
     print("SEE", out, page.size, len(paths), "things")
 
 
+STILL = KUMM / ".work/sliders8/runs/j1/icons_one.webp"          # 3840 x 2160, the rows begin at 741 and are 108 high, between 905 and 1215 the paper is empty
+LETTERS = KUMM / ".work/m166/fonts/OblivionRemastered/Content/Art/Fonts/KingthingsPetrockPro/KingthingsPetrockPro.ufont"
+
+
+def show(pairs, drawings, out, still=STILL):
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
+    step = runpy.run_path(str(STEP))
+    order, old = json.loads(Path(pairs).read_text("utf8")), step["assets"](drawings)
+    things, row, icon, wide, large, gap = order["things"], 108, 96, 690, 236, 30
+    name, head, title = (ImageFont.truetype(str(LETTERS), size) for size in (47, 54, 64))
+    with Image.open(still) as opened:
+        paper = opened.convert("RGB")
+    strips = [paper.crop((905, 741 + row * k, 1215, 741 + row * (k + 1))) for k in range(8)]
+
+    def line(k):
+        whole, x, strip = Image.new("RGB", (wide, row)), 0, strips[k % 8]
+        while x < wide:
+            whole.paste(strip, (x, 0))
+            strip, x = ImageOps.mirror(strip), x + strip.width
+        return whole.convert("RGBA")
+
+    def today(thing):
+        return step["image"](*step["levels"](old[ICONS + thing["old"] + ".uasset"])[0][1:])
+
+    def fresh(thing):
+        with Image.open(thing["new"]) as opened:
+            return opened.convert("RGBA")
+    columns = 3
+    high = max(row * len(things), -(-len(things) // columns) * (large + 74)) + 260
+    page = Image.new("RGBA", (2 * (wide + gap) + gap + columns * (2 * large + 2 * gap) + gap, high), PAPER + (255,))
+    pen = ImageDraw.Draw(page)
+    pen.text((gap, 26), order["title"], INK, title)
+    for column, (words_, picture) in enumerate((("Сейчас в сумке", today), ("С новыми рисунками", fresh))):
+        x = gap + column * (wide + gap)
+        pen.text((x + 10, 130), words_, INK, head)
+        for k, thing in enumerate(things):
+            y = 220 + row * k
+            page.paste(line(k), (x, y))
+            page.alpha_composite(picture(thing).resize((icon, icon), Image.Resampling.LANCZOS), (x + 8, y + 6))
+            pen.text((x + 124, y + 28), thing["name"], (76, 50, 38), name)
+    left = 2 * (wide + gap) + 2 * gap
+    pen.text((left, 130), "Крупно: сейчас и станет", INK, head)
+    for k, thing in enumerate(things):
+        x, y = left + (k % columns) * (2 * large + 2 * gap), 220 + (k // columns) * (large + 74)
+        page.alpha_composite(today(thing).resize((large, large), Image.Resampling.LANCZOS), (x, y))
+        page.alpha_composite(fresh(thing).resize((large, large), Image.Resampling.LANCZOS), (x + large + 6, y))
+        pen.text((x + 10, y + large + 6), thing["name"], (76, 50, 38), name)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    page.convert("RGB").save(out, quality=93)
+    print("SEE", out, page.size, len(things), "things")
+
+
 if __name__ == "__main__":
     word, *rest = sys.argv[1:] or [""]
-    steps = {"cut": cut, "views": views, "sheet": sheet}
+    steps = {"cut": cut, "views": views, "sheet": sheet, "show": show}
     if word not in steps:
         raise SystemExit(__doc__)
     sys.path.insert(0, str(HERE))
