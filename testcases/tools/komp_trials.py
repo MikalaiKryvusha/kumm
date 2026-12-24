@@ -64,6 +64,15 @@ REST = """
    c:ForEachFunction(function(f) out[#out+1]=f:GetFName():ToString() end) c=c:GetSuperStruct() end end end return table.concat(out," ") end
  return ("visible=%s sleep=%s busy=%s hours=%s"):format(tostring(v.bVisible),tostring(v.bIsSleep),tostring(v.bIsWaitingInProgress),tostring(v.TimeToWait))
 """
+# Six numbers of regeneration the wheel divides, and the speed of the world.
+WHEEL = """
+ local s=StaticFindObject("/Script/UE5AltarPairing.Default__VOblivionInitialSettings") local out={}
+ for _,n in ipairs({"HealthRegenBase","HealthRegenOutsideCombatMult","FatigueRegenBase","FatigueRegenOutsideCombatMult","NewFormulaMagickaReturnLinearMult","MagickaRegenOutsideCombatMult"}) do
+  out[#out+1]=("%.6f"):format(s:GetPropertyValue(n)) end
+ return table.concat(out," ").." "..("%.4f"):format(controller():GetWorld().PersistentLevel.WorldSettings.TimeDilation)
+"""
+LOAD_OPEN = 'local m=FindFirstOf("WBP_ModernMenu_SaveLoad_C") return tostring(valid(m) and m:IsVisible())'
+SURE = {"ru": "Вы уверены, что хотите загрузить", "en": "Are you sure you want to load"}
 
 
 class Trials(tour.Tour):
@@ -279,6 +288,43 @@ class Trials(tour.Tour):
             self.check(f"icons {label}: the page has the eleven things", len(rows) == left + 11, len(rows), "rows,", left, "could not be given away")
             self.say("SEE", f"icons {label}, bug 293")
 
+    def wheel(self):
+        """1201 and bug 296: the wheel slows the world and the regeneration to a tenth, and a hero who dies with it open gets the numbers of the game back. Ends in a loaded save."""
+        def now():
+            return [float(x) for x in self.g.ask(WHEEL).split()]
+
+        def same(a, b, part=1):
+            return all(abs(x - y * part) <= abs(y) * 1e-3 for x, y in zip(a, b))
+        own = now()
+        self.check("wheel: closed, the world goes at its own speed", own[-1] == 1 and min(own) > 0, own)
+        self.g.ask('controller():QuickMenuInput_Pressed() return "pressed"')
+        time.sleep(1.5)
+        held = now()
+        self.g.still("wheel_open", 1920)
+        self.check("wheel: open, a tenth of the speed and of the regeneration", same(held, own, .1), held, "rows 1201")
+        self.g.ask('controller():QuickMenuInput_Released() return "let go"')
+        time.sleep(1.5)
+        self.check("wheel: closed again, all as before", same(now(), own), now())
+        self.god(False)
+        self.g.ask('controller():QuickMenuInput_Pressed() return "pressed"')
+        time.sleep(1)
+        self.g.console("player.kill")
+        for _ in range(120):            # the fall of the hero takes ten times as long, too
+            time.sleep(1)
+            if self.g.ask(LOAD_OPEN) == "true":
+                break
+        else:
+            raise RuntimeError("no menu of saves after the death")
+        time.sleep(2)
+        self.say("NOTE", "wheel, dead:", self.g.ask((HERE / "komp-scene/load_menu_row.lua").read_text("utf8"), "quicksave"))
+        time.sleep(2)
+        self.scene.send("message", SURE[json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]])
+        time.sleep(25)
+        self.g.ready()
+        time.sleep(5)
+        after = now()
+        self.check("wheel: he died with it open, the numbers of the game are back", same(after, own), after, "own", own, "bug 296, rows 1201")
+
     def rest(self):
         """1659, first the page and what it can do."""
         self.g.ask(self.open_action, "Rest")
@@ -288,7 +334,7 @@ class Trials(tour.Tour):
         self.g.still("rest_0", 1920)
 
 
-TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "traveller", "eyes", "icons")
+TRIALS = ("stones", "bounty", "upgrade", "attributes", "damage", "spell_price", "turning", "robed", "fronts", "horse", "shield", "torch", "rest", "traveller", "eyes", "icons", "wheel")
 
 
 def begin(name):

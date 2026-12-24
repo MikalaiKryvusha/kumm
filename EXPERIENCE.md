@@ -107,6 +107,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0832 · 2026-12-24 · ❌→✅ · #oblivion #lua #ue4ss #mods #testing
+class: verified-on-the-easy-case
+none-cheap: whether a number is an original one is a question for a reader, the grep below only lists the places
+**A mod that divides a number of the game and reads «the original» again at every load takes its own number for the original one.** Slow Motion Shortcut Wheel 0.1.3 reads six settings in
+ClientRestart. A default object of a class outlives a load, so a hero who dies with the wheel open keeps a tenth of them, and a hundredth after the second time.
+**Lesson:** for each changed value of the game ask what is still changed when the hero dies or loads right then. A model of thirteen walks in Lua answers it in a second, and its three broken
+repairs showed that one walk was missing.   → link: bugs/296
+**Repro:** `grep -rn "Default__" <ue4ss/Mods> --include=*.lua`, each hit that is written to: where does the old value come from, and when is it read a second time?
+
 ### EXP-0831 · 2026-12-24 · ❌→✅ · #oblivion #mods #archive #audit #twins
 class: verified-on-the-easy-case
 mechanized: testcases/tools/komp_never_asked.py

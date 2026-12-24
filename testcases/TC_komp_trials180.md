@@ -29,6 +29,7 @@
 | T15 icons | oblivion-ui, [bug 293](../bugs/293_komp_oblivionui_armour_icons.md) | the page of the inventory with nothing but eleven pieces of armour, twice, the same two starts | every row has the picture of OblivionUI, none is empty or white | the released archive shows the drawn pictures of the game | [NOT-TESTED] |
 | T16 a traveller | 3689 | Pinarus Inventius at midnight, twelve seconds | a burning torch in his hand | the same people by day, run tour_1227 | [NOT-TESTED] |
 | T17 lights and places | 2852, 3100, 2225 | `komp_tour.py` with `arena_night,talos_night,wawnet_road_night,little_camp` | lamps burn and light the street, nothing hangs in the air, the camp stands on the ground | the towns of the first row of night stills | [NOT-TESTED] |
+| T18 the wheel | 1201, [bug 296](../bugs/296_komp_wheel_keeps_a_tenth.md) | the wheel is opened, closed, opened once more, the hero dies, the save is loaded from the menu of the death. The last trial of a game | open: a tenth of the speed of the world and of six numbers of regeneration. After the load all seven are those of the game | the released script keeps a tenth of the six | [NOT-TESTED] |
 
 **Left out on purpose:** the ear, the hand on a real key, three days of waiting for ore and nirnroots, a real level-up by sleep.
 **Neighbours:** the four modules of ours that touch the same numbers, KrinikOblivionCombat with the damage, KrinikOblivionStealth, the uncapped skills, are installed in every case.
