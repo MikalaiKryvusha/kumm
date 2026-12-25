@@ -2,7 +2,7 @@
 
   komp_brew_module.py guest <lock name> <folder with KrinikOblivionHeroLeveling.dll>    inside the turn of the seat that holds the lock, Full is installed, the game is closed.
         One start on the hidden desktop, about ten minutes. For the run the module and the plugin with the limit of Alchemy taken off stand in the installation,
-        afterwards both are gone and every file is compared. The hero of the test save is changed and never saved
+        afterwards both are gone and every file is compared. The hero of the test save is changed and never saved. Exit: 0 green, 1 a red case, 2 no RESULT
   komp_brew_module.py inside <run>      the same half behind komp_hidden.py, called by guest
 
 The stand is that of komp_brew201.py, which says what the game does without the module. The numbers to come out: komp_alchemy_model.py at 100 times log2(1 + Alchemy / 100).
@@ -161,6 +161,7 @@ def inside(name):
         if folder.exists():
             session.stop(folder)
     session.say("RESULT", "FAILED: " + "; ".join(b.bad) if b and b.bad else "ALL PASS" if b else "NO RUN")
+    return 0 if b and not b.bad else 1
 
 
 def guest(who, built):
@@ -184,7 +185,10 @@ def guest(who, built):
         for path in (module, log):
             path.unlink(missing_ok=True)
         print("PASS the module is out again" if not module.exists() else "FAIL the module still stands there")
-    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|RESULT|INFO|SEE|still) |Error|GONE", x)), "\nexit", code, "·", output)
+    text = output.read_text("utf8", "replace")
+    code = code if " RESULT " in text else 2
+    print("\n".join(x for x in text.splitlines() if re.search(r" (PASS|FAIL|RESULT|INFO|SEE|still) |Error|GONE", x)), "\nexit", code, "·", output)
+    return code
 
 
 if __name__ == "__main__":
@@ -192,4 +196,4 @@ if __name__ == "__main__":
     steps = {"guest": guest, "inside": inside}
     if step not in steps:
         raise SystemExit(__doc__)
-    steps[step](*rest)
+    sys.exit(steps[step](*rest))

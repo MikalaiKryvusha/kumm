@@ -1,7 +1,7 @@
 """The open shortcut wheel and a kill slow the world together, KrinikOblivionSlowMotion 1.1.0. Cases W1 to W8 of testcases/TC_komp_wheel_slow.md. [NOT-TESTED in the game]
 
   komp_trials.py open <lock name> <run>         a Full edition with the module of feature/wheel-slowmotion and without SlowMotionShortcutWheel, the game opens and stays open
-  komp_wheel_slow.py step <lock name> <run>     the cases, about four minutes. It ends in a loaded save, so it is the last trial of a game
+  komp_wheel_slow.py step <lock name> <run>     the cases, about four minutes. It ends in a loaded save, so it is the last trial of a game. Exit: 0 green, 1 a red case, 2 no RESULT
   komp_trials.py close <lock name> <run>
   komp_wheel_slow.py selftest                   no game: the checks of W1 to W5 over a model of our module and over a model of the two mods it replaces, which has to fail
 
@@ -178,16 +178,19 @@ def main(step="", *rest):
         run = Wheel(trials.WORK / "runs" / rest[0])
         run.case("own_wheel", run.own_wheel)
         trials.session.say("RESULT", rest[0], "FAILED: " + "; ".join(run.bad) if run.bad else "nothing failed")
+        return 1 if run.bad else 0
     elif step == "step":
         who, name = rest
         trials.os.environ["KOMP_TRIALS_WHO"] = trials.turn.WHO = who
         trials.turn.mine()
         output = trials.WORK / f"{Path(name).name}_own_wheel.out"
         code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), "--join", who, str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name]).returncode
-        print("\n".join(x[:600] for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Traceback|Error:|GONE", x)), "\nexit", code, flush=True)
+        text = output.read_text("utf8", "replace")
+        code = code if " RESULT " in text else 2
+        print("\n".join(x[:600] for x in text.splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Traceback|Error:|GONE", x)), "\nexit", code, flush=True)
+        return code
     else:
         raise SystemExit(__doc__)
-    return 0
 
 
 if __name__ == "__main__":
