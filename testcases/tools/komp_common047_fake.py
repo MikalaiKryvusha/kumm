@@ -117,11 +117,15 @@ class Game:
         # the guild, the arrows, the world's pace
         self.sold, self.stage, self.quests, self.talking = 0, 0, set(), False
         self.lines_, self.offers, self.brief = [], False, []        # his lines as (words, from, to), the question whether the hero takes the work, lines in the corner as (words, from, to)
-        self.page = {}                                              # the journal: {quest: its last entry}
+        self.page, self.tab, self.looked = {}, "3", set()           # the journal: {quest: its last entry}, the page of the menu, the windows that were on the screen at a look
         self.arrows, self.loosed, self.pace, self.since, self.foe, self.fires_at = {}, 0, 1.0, clock[0], "", None
 
     # the windows of quests, one after the other with a second between, as in run old144017
     def window(self): return bool(self.entries) and clock[0] >= self.next and not self.talking
+
+    def up(self):
+        """With this fault a window comes up right behind the first look at the screen, run guild005848."""
+        return self.fault != "a window behind the look" or self.entries[0] in self.looked
 
     def still(self, *_): clock[0] += 3              # a picture in 4K takes as long as a line in the corner stands, run key201645
     def keep(self, **values): self.state.update(values)
@@ -130,7 +134,10 @@ class Game:
     def send(self, action, _=""):
         if action == "widgets":
             brief = [text for text, begins, ends in self.brief if begins <= clock[0] < ends]
-            return "OK " + "\n".join(f"w{i}\t{x}" for i, x in enumerate(self.shown + brief + self.entries[:1] * self.window()))
+            window = self.entries[:1] * self.window()
+            words = window * bool(window and self.up())
+            self.looked.update(window)
+            return "OK " + "\n".join(f"w{i}\t{x}" for i, x in enumerate(self.shown + brief + words))
         if action == "quicksave" and self.fault != "no save" and not self.entries:
             for name in ("quicksave.sav", "saves_meta.sav"):
                 (c.SAVED / name).write_text("x")
@@ -403,6 +410,11 @@ class Game:
             return self.alchemy(body, arg)
         if body == c.HELD:
             return "true" if self.window() and self.fault != "a window without a hold" or self.menu else "false"
+        if body == c.STANDS:
+            return "stands" if self.window() and self.up() else "no window"
+        if body == c.run.TURN:
+            self.tab = arg
+            return "turned"
         if body == c.run.POPUP:
             if not self.window():
                 return "no window"
@@ -427,7 +439,7 @@ class Game:
         if body == c.run.WHERE:
             return " ".join(f"{v:.0f}" for v in self.at) + " 200"
         if body == "open":
-            self.menu = arg
+            self.menu, self.tab = arg, "3"
         if body == c.run.STATE:
             return "tab=3 page=0 zoom=1 least=1" if self.menu else "tab=- page=1"
         if body == c.run.CLOSE:
@@ -489,7 +501,7 @@ class Game:
         if body == king.ANSWER:
             return self.answered(arg)
         if body == c.BOOK:
-            return "\n".join(f"{k}|{v}" for k, v in self.page.items()) if self.menu else "no journal"
+            return "\n".join(f"{k}|{v}" for k, v in self.page.items() if self.tab == "4") if self.menu else "no journal"      # behind another page the list is empty
         if body == c.ARMAND_AT:
             return "140.0" if self.fault == "Armand stands far" else "60.0"
         if body == c.CHIME:
@@ -616,6 +628,7 @@ EXPECTED = [
     ("guild", "0.4.7", "no words", ("its language",)),
     ("guild", "0.4.7", "silent fence", ("how much was sold",)),
     ("guild", "0.4.7", "a window without a hold", ()),
+    ("guild", "0.4.7", "a window behind the look", ()),
     ("guild", "0.4.7", "deaf", ("Armand says", "stage 20", "«not yet» at 249", "how much was sold", "stage 25", "no «not yet» at 250")),
     ("guild", "0.4.7", "Armand stands far", ("the stand: Armand", "Armand says", "stage 20", "«not yet» at 249", "how much was sold", "stage 25", "no «not yet» at 250")),
     ("fire", "0.4.6", "", ()),

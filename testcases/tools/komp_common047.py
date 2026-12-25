@@ -120,6 +120,11 @@ BOOK = """
  local vm=FindFirstOf("VMapMenuViewModel") if not valid(vm) then return "no journal" end local out={}
  vm.Quests:ForEach(function(_,e) local q=e:get() out[#out+1]=q.Name:ToString().."|"..q.Body:ToString():gsub("[\\r\\n]+"," ") end) return table.concat(out,"\\n")
 """
+# Does a window of a quest stand there? The question of POPUP in run.py, but nothing is pressed.
+STANDS = """
+ for _,p in ipairs(FindAllOf("WBP_ModernMenu_QuestAdded_C") or {}) do
+  if valid(p) and p:IsVisible() and valid(p.qadd_button_quit) then return "stands" end end return "no window"
+"""
 CLOSE_TALK = 'local m=FindFirstOf("VDialogueMenuViewModel") if not valid(m) then return "no talk" end m:RegisterSendClickedCloseIcon() return "closed"'
 # R6. The two large fires of RockmilkCave, ActivatorFlameNode8, the game's numbers
 FIRES = ((3904, 1565, 7170), (3904, 1525, 7170), (3864, 1565, 7170), (3944, 1565, 7170), (3904, 1605, 7170))
@@ -303,15 +308,17 @@ class Stand(run.Run):
 
     def windows(self, quiet=4, longest=90):
         """Every window that stops the world gets its first button, until none has come for `quiet` seconds. The end of the guild of mages brings a dozen of them one after
-        the other with a second between, run old144017. IsFreezing may stay true behind a closed window, so nothing left to press counts as quiet as well."""
+        the other with a second between, run old144017. IsFreezing may stay true behind a closed window, so nothing left to press counts as quiet as well.
+        Only a window that stood before its words were read is closed: in run guild005848 the entry of stage 25 came between the look and the press and was gone unread."""
         said, last, ends, first = [], time.time(), time.time() + longest, True
         while time.time() - last < quiet:
             if time.time() > ends:
                 raise RuntimeError(f"windows without an end: {said[-3:]}")
             answer, held = "nothing", self.g.ask(HELD) == "true"
             if held or first:           # the first look asks for a window in any case: one that came over a talk may stand without holding the world
-                words, first = [x for x in self.texts() if len(x) > 40], False
-                answer = self.g.ask(run.POPUP)
+                stood, first = self.g.ask(STANDS) == "stands", False
+                words = [x for x in self.texts() if len(x) > 40]
+                answer = self.g.ask(run.POPUP) if stood else "no window"
                 if held or answer == "closed":
                     self.notices += words
                 if not held and answer == "closed":
@@ -745,6 +752,7 @@ class Stand(run.Run):
         """The entries of the quests that run, as the page of the journal holds them. What an answer in a talk writes there comes without a window."""
         self.windows()
         self.open("Map")
+        self.turn(run.QUEST)            # the list is filled when its page is turned to: run guild005848 asked it behind the map and got nothing
         rows = self.g.ask(BOOK).splitlines()
         self.close()
         return [x for x in rows if "|" in x]
