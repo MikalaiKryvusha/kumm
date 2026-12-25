@@ -11,7 +11,7 @@
 
 - **Steps:** the game is started.
 - **Expected:** no fault on record.
-- **Actual:** a report `crash-<moment>.txt` of the Mainspring loader, access violation, write to 0x24, frame 0, eight and five seconds after the start. The player sees nothing: the menu, the page of graphics and the world came as always, every check of that run passed and the game closed with code 0. No window of a crash report.
+- **Actual:** a report `crash-<moment>.txt` of the Mainspring loader, access violation, write to 0x24, frame 0, eight and five seconds after the start. On the hidden desktop nobody saw the box of UE4SS, a player does see it, [bug 307](307_komp_perffix_names_before_the_game.md). The game went on behind it: the menu, the page of graphics and the world came as always, every check of that run passed and the game closed with code 0. No window of a crash report.
 
 ## Forensics
 
@@ -43,7 +43,7 @@ Until then our launcher takes the living `obse64_loader` for a running game, `Ga
 ## Hypotheses
 
 
-1. UE4SS calls the constructor of names of the game to check its address before the game has made the lock that function takes. A write to 0x24 inside of the entry of a critical section without its debug record fits it. UE4SS catches the fault and tries again. [hypothesis, the source of UE4SS was not read]
+1. **Refuted on 25 December 2026, the two traces and the second box have their own bug, [307](307_komp_perffix_names_before_the_game.md).** The call comes from a thread of OblivionPerfFix, `version.dll+0x44722`, not from UE4SS: it makes five names of clouds about 1.9 s after its set-up, before the main thread has run. The frames of UE4SS are its hook on that function. UE4SS does not catch the fault, it writes the dump and shows the box, and the thread stays there.
 2. A slow start makes it likelier: at 22:17 the machine was under the load of nine chats. [hypothesis]
 
 ## What to do
@@ -54,8 +54,8 @@ Until then our launcher takes the living `obse64_loader` for a running game, `Ga
 - [ ] Does the button «Играть» of the shortcut of Steam pass the same way, [hypothesis] yes.
 - [ ] A line in the guide for a player who sees «Couldn't inject DLL»: close the box and start again, the second start reads from the memory of Windows and is faster.
 - [x] The count, main045l: 219 kept starts, 218 pass the step, as a rule in 0.79 s, the three slowest in 1.71, 2.04 and 2.55 s, one start ended.
-- [ ] Read the step «Verifying FName constructor» in the source of the UE4SS build we ship: is the call guarded, what happens after the last try.
-- [ ] When 1 holds, a report to UE4SS with the two stacks.
+- [x] Hypothesis 1 is refuted, no report to UE4SS. The work goes on in [bug 307](307_komp_perffix_names_before_the_game.md).
+- [x] No report to UE4SS, see the line above.
 
 **Hygiene:** none, nothing was changed.
 **Functional run:** the two starts that went on, and `c3rl2b`, that did not. The manifest and process start are verified separately. A slow OBSE launch is still open.

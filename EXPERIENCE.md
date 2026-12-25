@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0859 · 2026-12-25 · ❌→✅ · #oblivion #crash #dump #ue4ss #perffix #logs
+class: blamed-the-hook-instead-of-the-caller
+**Context:** the archive of a player whose game falls at every start, and bug 304 with the same write to 0x24. Bug 304 had blamed UE4SS, because its frames stood right above the function of the game.
+**Tried / did:** read the stack down to the first frame of the thread, disassembled the call in `version.dll`, read the table of names it walks, then compared the delay after «fixes set up» in both cases.
+**Result:** ✅ the call comes from OblivionPerfFix, the frames of UE4SS are only its hook on that function. 1.87 s for the player, 1.86 s for us: a clock of its own. ❌ On the way I took the line `[crash]` of its log for the moment of the fault, it is written 3 s later. The name of the dump holds the moment.
+**Lesson:** a frame of a hook is not the caller. Follow the stack to the start of the thread before a module is named. Two logs that disagree by a constant are a delay of one of them, look for its rule before a second fault is invented.
+**Trigger:** a stack with UE4SS, MSPR or OBSE between the game and another module → who started this thread?   → link: bugs/307_komp_perffix_names_before_the_game.md
+
 ### EXP-0858 · 2026-12-25 · ❌→✅ · #oblivion #camera #testing
 class: verified-on-the-easy-case
 mechanized: `testcases/tools/komp-camera/motion.py`, `continuity.py`, `test_continuity.py` and `testcases/tools/test_komp_queue047.py`
