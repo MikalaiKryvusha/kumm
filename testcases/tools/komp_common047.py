@@ -12,6 +12,7 @@ Exit code 0 when every case passed, 1 when one failed, 2 when the start did not 
 """
 import csv
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -163,7 +164,11 @@ TO_ARROW = """
  end end return "gone"
 """
 # N1 to N4. The plant of the wood, komp-mods045 has seen it there, in Unreal units
-PLANT = (-51529 * run.UNREAL, -25566 * run.UNREAL, 6530 * run.UNREAL)
+# The root 06BCE7 by Battlehorn Castle, the next one is 283 m away. The one of the start before, -51529 25566, has two others 21 and 24 m beside it: no silence is possible there.
+PLANT = (-89504 * run.UNREAL, -92640 * run.UNREAL, 15977 * run.UNREAL)
+# metres: where the hero listens, units of Tamriel, level open land 60 units above the ground of Oblivion.esm. Run chime010637 put him 107 units under it, he fell and heard the wind
+LISTEN = {100: (-87110, 99217, 16953), 10: (-89626, 93329, 16147), 40: (-91649, 90840, 16399)}
+ROOT = {"ru": "Корень Нирна", "en": "Nirnroot"}
 CHIME = """
  local o={} for _,a in ipairs(FindAllOf("BP_NirnrootPlant_C") or {}) do local s=valid(a) and a.VAltarAkAudioComponent
   if s and valid(s) then local l=a:K2_GetActorLocation() o[#o+1]=("%s %.1f %.0f %.0f %.0f"):format(tostring(s.bOverrideAttenuationScalingFactor),s.AttenuationScalingFactor,l.X,l.Y,l.Z) end end return table.concat(o,"\\n")
@@ -1090,7 +1095,7 @@ class Stand(run.Run):
         plants = []
 
         def reach():
-            self.travel("player.positionworld -51250 25450 6650 0 Tamriel")
+            self.travel("player.positionworld {} {} {} 0 Tamriel".format(*LISTEN[10]))
             self.hush()
             plants.extend(self.factors("N1"))
         self.case("N1", reach)
@@ -1098,11 +1103,11 @@ class Stand(run.Run):
         def far():
             plant = min(plants, key=lambda a: sum((x - y) ** 2 for x, y in zip(a, PLANT))) if plants else PLANT
             files = {}
-            for metres in (100, 10, 40):
-                where = self.g.ask(FROM, " ".join(map(str, (*plant, metres))))
+            for metres, (x, y, z) in LISTEN.items():
+                self.move(x, y, z, round(math.degrees(math.atan2(plant[1] + y * run.UNREAL, plant[0] - x * run.UNREAL))))
                 time.sleep(4)
                 away = float(self.g.ask(AWAY_FROM, " ".join(map(str, plant))))
-                session.say("INFO", f"{metres} m: {where}, {away} m away")
+                self.check(f"N2 the stand: the hero stands {metres} m from the plant", abs(away - metres) <= 1 + metres * .05, away, metres)
                 files[metres] = self.listen(f"N2_{metres}m"), away
                 if metres == 10:
                     self.save("chime")
@@ -1116,14 +1121,18 @@ class Stand(run.Run):
         def pick():
             plant = min(plants, key=lambda a: sum((x - y) ** 2 for x, y in zip(a, PLANT)))
             before = self.held()
+
+            def gained():
+                return {f"{k:06X}": v - before.get(k, 0) for k, v in self.held().items() if v > before.get(k, 0)}
             for metres in ("1.2", "0.9", "1.6"):
                 self.g.ask(FROM, " ".join(map(str, (*plant, metres))))
-                time.sleep(.6)
-                self.g.ask(FACE_PLANT)
-                time.sleep(.6)
-                self.g.press("Actions/IA_Game_Actions_Activate", 3)
                 time.sleep(1.5)
-                new = {f"{k:06X}": v - before.get(k, 0) for k, v in self.held().items() if v > before.get(k, 0)}
+                self.g.ask(FACE_PLANT)
+                offered, _ = self.until(lambda: any(ROOT[self.language] in x for x in self.texts()), True, 5)       # the crosshair needs a moment, a press before it goes nowhere
+                self.g.press("Actions/IA_Game_Actions_Activate", 3)
+                self.until(lambda: bool(gained()), True, 6)
+                new = gained()
+                session.say("INFO", f"from {metres} m the name of the root stands on the screen: {offered}, new in the bag: {new or 'nothing'}")
                 if new:
                     break
             self.g.still("N3_plant", 1920)

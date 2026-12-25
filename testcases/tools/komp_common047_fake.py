@@ -136,6 +136,7 @@ class Game:
             brief = [text for text, begins, ends in self.brief if begins <= clock[0] < ends]
             window = self.entries[:1] * self.window()
             words = window * bool(window and self.up())
+            words = words + ["Корень Нирна"] * (self.world == "plant" and self.metres < 2 and not self.picked)
             self.looked.update(window)
             return "OK " + "\n".join(f"w{i}\t{x}" for i, x in enumerate(self.shown + brief + words))
         if action == "quicksave" and self.fault != "no save" and not self.entries:
@@ -379,7 +380,7 @@ class Game:
         blessing = next((s for s, a in c.ALTARS.items() if a == self.stands), None)
         if action.endswith("Activate") and blessing and self.pilgrim and not self.entries:
             self.cast(blessing)
-        if action.endswith("Activate") and self.world == "plant":
+        if action.endswith("Activate") and self.world == "plant" and self.fault != "it stays in the ground":
             self.picked = True
             self.give(0x04F7F)
         if action.endswith("Activate") and self.foe == "arrow":
@@ -444,6 +445,11 @@ class Game:
             return "tab=3 page=0 zoom=1 least=1" if self.menu else "tab=- page=1"
         if body == c.run.CLOSE:
             self.menu = None
+        if body == c.run.MOVE:
+            spot = next((m for m, p in c.LISTEN.items() if f"{p[0] * UNREAL:.0f}" == arg.split()[0]), None)
+            if spot:
+                self.metres = 88.0 if self.fault == "under the ground" and spot == 10 else float(spot)
+                return "true"
         if body == c.run.MOVE and self.world == "RockmilkCave":
             self.fires_at = clock[0] if not self.fires_at else None if self.fault != "burns on" else clock[0]
             return "true"
@@ -651,6 +657,8 @@ EXPECTED = [
     ("chime", "0.4.7", "no archive", ("N1",)),
     ("chime", "0.4.7", "short reach", ("N2 at 40 m",)),
     ("chime", "0.4.7", "ghost chime", ("N3",)),
+    ("chime", "0.4.7", "it stays in the ground", ("N3",)),
+    ("chime", "0.4.7", "under the ground", ("the hero stands 10 m", "hears the chime at 10 m", "N2 at 40 m")),
     ("chimekept", "0.4.7", "", ()),
     ("chimekept", "0.4.7", "two chimes", ("one chime and not two",)),
     ("chimekept", "0.4.7", "no archive", ("N4 the reach",)),
