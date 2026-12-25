@@ -29,14 +29,14 @@
 
 `python -B -I -X utf8 pack/pieces.py needed` says it, downloads are the sum over all files of a release and no number of players.
 
-- `pieces.py stage` has no way to make a whole release: `reuse()` always looks for older sources. It needs a word of its own, for instance `--whole`, that hands no older release to it. The contract of format 3 allows an empty list of sources, to be proven by `check` and by an installation.
+- ✏️ 25 December 2026 15:31, corrected by the next coordinator: **the whole release has its tool.** [OWNER] 23 December 2026 23:55 Minsk · «0.5.0 будет полноценной сборкой, а все до неё удалим потом», [plan 179](../../../OblivionRemastered/plans/179_DONE_piecewise_updates.md), was carried out the same night: `pieces.py stage` refuses X.Y.0 on purpose, «cumulative.py makes it, without a base», and takes files for X.Y.Z only from its own series, `pack/pieces.py:226` and 243. The public half of 0.5.0 holds this code. So 0.5.0 goes out by `pack/cumulative.py <export> <new folder> --notes <text>` with no `--base`, complete, with manifest.json of format 1, `pack/CUMULATIVE.md`. Case U14 of plan 179: with every release before 0.5.0 gone an installation and an update to 0.5.1 work.
 - 0.4.4 was the last whole one, 71 files.
 - The trial pack of 25 December holds 806 objects, 14.5 GB unpacked, for four editions in two languages with both voices.
 
 ## What follows for the epic
 
 1. **Whole means two things to prove:** a clean installation takes nothing from another release, and an update from 0.4.6 still fetches only what has changed.
-2. **Old launchers** 0.4 and 0.5.0 to 0.5.4 cannot read the list of format 3. When 0.4.1 and 0.4.4 go, they find nothing. Either 0.5.0 carries the older list too, or these launchers bring their player to the new launcher first. To be tried with each published launcher.
+2. **Old launchers:** a release of format 1 is read by every launcher, says the contract, and format 3 begins again with 0.5.1. So when 0.4.1 and 0.4.4 go, launchers 0.4 and 0.5.0 to 0.5.4 still find 0.5.0. Open and to be tried in phase 5 with each published launcher: whether they carry out the instructions of the new pack, its launch flags and policies of config, or offer their own update first.
 3. **Deleting is for ever:** every pack from 0.4.0 to 0.4.6 becomes impossible to install, a player cannot go back. So the way back for a player of 0.5.0 has to be something else than an old pack, a repaired 0.5.1 quickly.
 4. **Stable has to be a number, written before the release.** Proposal in the epic, his decision.
 
