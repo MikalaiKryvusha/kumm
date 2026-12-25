@@ -101,7 +101,7 @@ The code of the game runs in Unicorn with the wrappers of plan 185 in their plac
 | C7 a raised skill | B3 again | as he answered | pass: a ring +10, the hood of the druid with its enchantment and its ability, on and off, [report](reports/2026-12-25_komp_brew_rest.md) |
 | C8 control | the module taken out | B5 again to the whole number | pass, 14:14, [report](reports/2026-12-25_komp_brew_rest.md) |
 | C9 neighbours | an eaten herb, a spell, a repair by the hammer, a blow, the blades above 100, the price of the 20 other skills | as before the module | in part: the prices of the 20 other skills and the blades above 100, [report](reports/2026-12-25_komp_brew_rest.md) |
-| C10 back to 0.4.6 | the save of C3 in the pack before | the hero loads, 99 and +594 stand, the bottles of C2 keep their numbers | |
+| C10 back to 0.4.6 | the save of C3 in the pack before | the hero loads, 99 and +594 stand, the bottles of C2 keep their numbers | pass, 14:33: 99 and 6, 13 bottles, [report](reports/2026-12-25_komp_brew_rest.md) |
 
 A1 alone settles the formula, it needs no brew and no press of a key. A6 changes the save it is made in, a named test save is wanted.
 

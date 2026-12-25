@@ -6,7 +6,7 @@
 
 A start makes at most three journeys, after four the game held 21.5 GB, run tour_0948. A journey goes to a point of the ground, its spots lie within 9000 units of it, so their cells are there.
 The stills come from the free camera around the spot: x y z in units of Tamriel, the distance and the height of the camera in units of Unreal. Nothing is saved, nobody fights.
-Numbers beside the pictures: how far the hero stands from the point of the journey, and how many things of our own archives the wells show.
+Numbers beside the pictures: how far the hero stands from the point of the journey, and height and roughness of the discs in the wells. In 0.4.6 the case W1 has to be red, the disc is dull there.
 """
 import math
 import os
@@ -23,10 +23,11 @@ import json  # noqa: E402
 import komp_session as session  # noqa: E402
 import komp_tour as tour  # noqa: E402
 import turn  # noqa: E402
+from run import UNREAL  # noqa: E402
 
 WORK = tour.KUMM / ".work/look047"
 # kind: distance, height, the turns of the camera
-SIGN, LAMP, INN, SHRINE, WELL, NEAR = (520, 230, (0, 90, 180, 270)), (560, 260, (45, 225)), (2300, 850, (30, 150, 270)), (620, 260, (0, 120, 240)), (260, 330, (20, 200)), (330, 170, (0, 180))
+SIGN, LAMP, INN, SHRINE, WELL, NEAR, ROOFED = (520, 230, (0, 90, 180, 270)), (560, 260, (45, 225)), (2300, 850, (30, 150, 270)), (620, 260, (0, 120, 240)), (260, 330, (20, 200)), (330, 170, (0, 180)), (125, 180, (20, 110, 200))      # a castle well has a roof, the camera of WELL looked at its shingles
 # start: [(name of the journey, the point, [(spot, place, kind, hours)])]
 STARTS = {
     "bruma": [
@@ -62,19 +63,20 @@ STARTS = {
     ],
     "wells": [
         ("stone_well", (122300, 128300, 14850), [("W2_stone_well_north", (122456, 128591, 14734), WELL, (12, 22))]),
-        ("castle_well", (27400, 118600, 9950), [("W2_castle_well", (27220, 118827, 9836), WELL, (12, 22))]),
+        ("castle_well", (27400, 118600, 9950), [("W2_castle_well", (27220, 118827, 9836), ROOFED, (12, 22))]),
         ("bridge", (123300, -22500, 1180), [("L5_bridge", (123418, -22814, 1056), LAMP, (12, 22))]),
     ],
 }
 WELLS = """local o={} for _,k in ipairs({"BP_StoneWallWell01_C","BP_CastleWell01_C","BP_CheydinhalWell01_C","BP_ICHStonewallWell01_C","BP_KvatchStoneWell01_C"}) do
  for _,a in ipairs(FindAllOf(k) or {}) do local ok,said=pcall(function() local c=k:find("ICH") and a.Cylinder or k:find("StoneWallWell") and a.Cube or a.StaticMesh
-  return k.." "..("%.1f"):format(c.RelativeLocation.Z).." "..c:GetMaterial(0):GetFName():ToString() end) o[#o+1]=ok and said or k.." ?" end end return table.concat(o,"; ")"""
+  local m=c:GetMaterial(0) local rough="none" m.ScalarParameterValues:ForEach(function(_,e) local v=e:get() if v.ParameterInfo.Name:ToString()=="RoughnessMax" then rough=("%.2f"):format(v.ParameterValue) end end)
+  return k.." "..("%.1f"):format(c.RelativeLocation.Z).." "..m:GetFName():ToString().." rough "..rough end) o[#o+1]=ok and said or k.." ?" end end return table.concat(o,"; ")"""
 
 
 class Look(tour.Tour):
     def journey(self, name, point, spots):
         x, y, z = point
-        self.travel(f"player.positionworld {x} {y} {z} 0 Tamriel", (x, y), 47)
+        self.travel(f"player.positionworld {x} {y} {z} 0 Tamriel", (x * UNREAL, -y * UNREAL), 47)
         self.calm(True)
         for hour in (12, 22):
             here = [s for s in spots if hour in s[3]]
@@ -88,7 +90,7 @@ class Look(tour.Tour):
         if wells:
             session.say("wells", name, wells)
             if any(label.startswith("W2") for label, *_ in spots):
-                self.check(f"W1 {name}: the discs of the wells are wet", "MIC_WellWaterDepthPlane_01" in wells and " ?" not in wells, wells[:200])
+                self.check(f"W1 {name}: the discs of the wells are wet", wells.count("MIC_WellWaterDepthPlane_01 rough 0.05") == len(wells.split("; ")), wells[:300])
 
 
 def inside(name, start):

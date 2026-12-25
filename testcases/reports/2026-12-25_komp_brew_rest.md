@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-25 14:31 +03:00 · the coordinator of 25 December 2026, from 14:04
 > **Parent:** [plan 185](../../../OblivionRemastered/plans/185_epic176_alchemy.md) · [cases](../TC_komp_alchemy.md) C3 to C10 · [the run before](2026-12-25_komp_brew_module.md)
-> **Status:** C3 to C9 hold in the game with the repaired module. C10 is the last line of the table below
+> **Status:** C3 to C10 hold in the game with the repaired module
 
 ## Work
 
@@ -19,7 +19,7 @@ Full RU 0.4.6 with water by rays, both files put in for the starts `low` and `hi
 | 1 | 2026-12-25 14:11 to 14:14 +03:00 | `PYTHONPATH=.work/poison255/python python -B -X utf8 testcases/tools/komp_brew_rest.py old kumm-coord .work/alchemy047/dll2` | all pass, no module, the save of a hero of 0.4.6 with 100 in the record |
 | 2 | 2026-12-25 14:14 to 14:23 +03:00 | the same with `low` | two red cases, both of the stand, see Found |
 | 3 | 2026-12-25 14:23 to 14:31 +03:00 | the same with `high` | all pass |
-| 4 | 2026-12-25 14:31 +03:00 | the same with `back` | see C10 |
+| 4 | 2026-12-25 14:31 to 14:33 +03:00 | the same with `back` | all pass |
 
 ## Checks
 
@@ -35,6 +35,7 @@ Functional run: the window opened, herbs put in, «Создать» pressed, str
 | C7 | pass | the hood of the druid gives +5 by its enchantment and +5 by an ability, both count: 201 s of invisibility at 50, as at 60. A ring of the game +10: 201 s. On a master the hood brews with 110, 317 s, and taken off with 100, 296 s, nothing stays behind |
 | C8 | pass | without the module Invisibility at 50 lasts 164 s as in 0.4.6 |
 | C9 | pass | the 20 other skills keep the price of the game, the blades go to 99 and 11. A blow, a spell and the hammer were not tried: their code is not touched, case I3 of the stand |
+| C10 | pass | the save of run 3 loads without the module: 99 and 6 stand, the 13 bottles of four herbs are in the bag. Their strength on 0.4.6 was not read |
 
 ## Found
 
@@ -48,4 +49,4 @@ Functional run: the window opened, herbs put in, «Создать» pressed, str
 
 ## Verdict
 
-pass for C3 to C9. A film of one brew for the page of 0.4.7 is owed.
+pass for C3 to C10. A film of one brew for the page of 0.4.7 is owed.
