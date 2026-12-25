@@ -89,6 +89,7 @@ dialog textarea{min-height:76px}.close,.prev,.next{position:absolute;z-index:1;b
 .art.pair figcaption{font:600 12px/1.3 "Segoe UI",sans-serif;color:#645441}.art.pair .was img{width:calc(var(--art)*.62);height:calc(var(--art)*.62);opacity:.92}.art.pair .arm img{width:auto;height:calc(var(--art)*.78);border-radius:6px;object-fit:cover}
 dialog .art.pair{height:auto;padding:26px 14px 14px;flex-wrap:wrap}dialog .art.pair .main{width:min(56vh,440px);height:min(56vh,440px)}dialog .art.pair .was img{width:min(30vh,240px);height:min(30vh,240px)}dialog .art.pair .arm img{height:min(34vh,300px)}
 dialog.wide{width:min(96vw,1080px)}.did{font-size:13px;line-height:1.4;margin-top:5px}.said{font-size:13px;line-height:1.4;color:#7a4a2c;margin-top:3px;overflow-wrap:anywhere}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;padding:8px 10px 0}.picks button{border:2px solid transparent;border-radius:8px;background:#e8dcc8;padding:4px 2px 3px;display:grid;justify-items:center;gap:1px;font:600 12px/1.3 "Segoe UI",sans-serif;color:#645441}.picks button:hover{border-color:#c9b48f}.picks button[aria-pressed=true]{border-color:var(--yes);background:#dcebdf;color:var(--yes)}.picks img{width:min(100%,calc(var(--art)*.74));aspect-ratio:1;object-fit:contain}dialog .picks{gap:10px;padding:14px 18px 0}dialog .picks img{width:min(100%,300px)}
 #sets{display:flex;gap:7px;flex-wrap:wrap;padding-top:13px}#sets:empty{display:none}
 @media(min-width:1950px){.frame{padding-inline:48px}.grid{gap:20px}}
 @media(max-width:1300px){.layout{grid-template-columns:189px minmax(0,1fr);gap:19px}.frame{padding-inline:24px}.grid{gap:12px}.group{padding:9px 10px;gap:8px}.votes button{font-size:13px}.caption{font-size:10px}}
@@ -147,10 +148,10 @@ const svg=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"
 const groups={all:'Все значки',weapons:'Оружие',bows:'Луки и стрелы',armor:'Доспехи',shields:'Щиты',clothes:'Одежда',rings:'Кольца',jewels:'Амулеты',gems:'Камни',ingredients:'Ингредиенты',alchemy:'Алхимия',books:'Книги и свитки',keys:'Ключи',misc:'Разное'};
 const filters={all:'Все',todo:'Без решения',yes:'Принято',no:'Заменить',note:'С комментарием'};
 const compared=items.some(i=>i.why);
-const sets=compared?{all:'Вся съёмка',remark:'По замечаниям',rule:'По правилу для похожих',light:'Исправлен свет',same:'Прежний вид, полная модель'}:{};
-const empty={choice:'',comment:'',revision:0};
+const sets=compared?{all:'Вся съёмка',...(items.some(i=>i.picks)?{pick:'Выбор за вами'}:{}),remark:'По замечаниям',rule:'По правилу для похожих',light:'Исправлен свет',same:'Прежний вид, полная модель'}:{};
+const empty={choice:'',comment:'',pick:'',revision:0};
 const state={},pending=new Map(),conflicts=new Map(),active=new Map();
-let busy=false, fail=false, localOK=true, ready=false, timer, reminder, current, pageRows=[], matched=[], detailList=[];
+let outdated=false, busy=false, fail=false, localOK=true, ready=false, timer, reminder, current, pageRows=[], matched=[], detailList=[];
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(ns+key))??fallback}catch{return fallback}};
 function write(key,value){
  try{if(value===null)localStorage.removeItem(ns+key);else localStorage.setItem(ns+key,JSON.stringify(value))}
@@ -165,6 +166,7 @@ function saving(){
  if(!ready)text='Загружаю решения…';
  else if(!online)text=localOK?'Сохранено в браузере':'Скачайте решения';
  else if(conflicts.size)text='Есть расхождения';
+ else if(outdated)text='Страница устарела';
  else if(fail)text=localOK?'Ждём подключения':'Сохранение недоступно';
  else if(pending.size)text='Сохраняю…';
  $('saved').classList.toggle('warn',fail||!localOK||!!conflicts.size);
@@ -181,6 +183,7 @@ function saving(){
   action('Взять с диска',()=>{conflicts.delete(key);state[key]=other;pending.delete(key);write('edit/'+key,null);render();saving();flush()})
  }else if(!localOK)notice('Хранилище браузера недоступно. Скачайте решения перед закрытием.');
  else if(!online)notice('Открыта отдельная копия. Решения сохраняются в этом браузере. Скачайте их, чтобы передать в проект.');
+ else if(outdated){notice('Открыта новая версия этой страницы. Последние отметки остались только в этой вкладке. Скачайте их и обновите страницу.');action('Скачать решения',download)}
  else if(fail){notice('Связь с проектом прервалась. Изменения остались в браузере. Повторю сохранение автоматически.');action('Повторить',flush)}
 }
 function edit(i,values){
@@ -192,6 +195,7 @@ function edit(i,values){
 }
 async function request(path,options={}){
  const r=await fetch(path,{...options,cache:'no-store',signal:AbortSignal.timeout(6000)});
+ if(r.status===410){outdated=true;throw Error('outdated')}
  if(!r.ok&&r.status!==409)throw Error('HTTP '+r.status);
  return r.json()
 }
@@ -209,7 +213,7 @@ async function flush(){
    else write('edit/'+key,state[key])
   }
   fail=false
- }catch{fail=true;timer=setTimeout(flush,2500)}
+ }catch{fail=true;if(!outdated)timer=setTimeout(flush,2500)}
  finally{busy=false;saving()}
 }
 async function restore(){
@@ -266,7 +270,7 @@ function fits(i){
 function select(i,choice){
  const previous=get(i).choice;
  const next=previous===choice?'':choice;
- edit(i,{choice:next});
+ edit(i,next==='yes'?{choice:next}:{choice:next,pick:''});
  if(!fits(i)&&!$('detail').open){
   render();
   notify(number(i)+' · '+(filters[next]||'Отметка снята'),()=>{edit(i,{choice:previous});render()})
@@ -274,10 +278,17 @@ function select(i,choice){
   renderCounts();paint(active.get(i.key),i);if($('detail').open)paint($('detail'),i)
  }
 }
+function pick(i,k){
+ const again=get(i).pick===k;
+ edit(i,{pick:again?'':k,choice:again?'':'yes'});
+ renderCounts();paint(active.get(i.key),i);if($('detail').open)paint($('detail'),i)
+}
 function paint(el,i){
  if(!el)return;
  const a=get(i);el.dataset.state=a.choice;
  for(const b of el.querySelectorAll('[data-vote]'))b.setAttribute('aria-pressed',String(b.dataset.vote===a.choice));
+ for(const b of el.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',String(b.dataset.pick===a.pick));
+ if(i.picks){const chosen=i.picks.find(k=>k.k===a.pick);const src='data:image/webp;base64,'+(chosen?chosen.image:i.image);const m=el.querySelector('.main');if(m.src!==src)m.src=src}
  const t=el.querySelector('textarea');if(t!==document.activeElement&&t.value!==a.comment)t.value=a.comment
 }
 function fill(el,i,large=false){
@@ -288,7 +299,8 @@ function fill(el,i,large=false){
  const kind='art'+(i.old?' pair':'');
  const art=(large?'<div class="'+kind+'">':'<button class="'+kind+'" type="button">')+
   '<span class="index">'+number(i)+'</span>'+label+pictures+(large?'</div>':'</button>');
- el.innerHTML=art+'<div class="body"><div class="label"><h3></h3><div class="sub"></div>'+(i.did?'<div class="did"></div>':'')+(i.said?'<div class="said"></div>':'')+'</div>'+
+ const picks=i.picks?'<div class="picks" role="group" aria-label="Варианты">'+i.picks.map(k=>'<button type="button" data-pick="'+k.k+'" aria-pressed="false"><img alt=""><span>'+k.k+(k.say?' · '+k.say:'')+'</span></button>').join('')+'</div>':'';
+ el.innerHTML=art+picks+'<div class="body"><div class="label"><h3></h3><div class="sub"></div>'+(i.did?'<div class="did"></div>':'')+(i.said?'<div class="said"></div>':'')+'</div>'+
   '<div class="votes"><button data-vote="yes" class="yes">'+svg('yes')+'Принято</button><button data-vote="no" class="no">'+svg('no')+'Заменить</button></div>'+
   '<textarea rows="'+(large?3:1)+'" maxlength="4000" placeholder="Комментарий"></textarea></div>';
  el.dataset.n=i.n;
@@ -301,6 +313,10 @@ function fill(el,i,large=false){
  const img=el.querySelector('.main');img.alt=i.title;
  if(!large){img.loading='lazy';const b=el.querySelector('.art');b.title='Увеличить · '+name;b.setAttribute('aria-label',b.title);b.onclick=()=>openDetail(i)}
  img.src='data:image/webp;base64,'+i.image;
+ for(const b of el.querySelectorAll('[data-pick]')){
+  const k=i.picks.find(x=>x.k===b.dataset.pick),m=b.querySelector('img');m.src='data:image/webp;base64,'+k.image;if(!large)m.loading='lazy';
+  b.title='Взять вариант '+k.k+' · '+name;b.onclick=()=>pick(i,k.k)
+ }
  for(const b of el.querySelectorAll('[data-vote]')){
   b.title=b.textContent+' · '+name;b.onclick=()=>select(i,b.dataset.vote)
  }

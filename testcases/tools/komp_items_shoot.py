@@ -138,6 +138,8 @@ def main(folder, plan, first=0, end=None):
             return
         batch = left[at:at+7]
         pending.write_text("active", "utf8")
+        # The clock of the game goes on: after half an hour of shooting the sun was low and polished steel had lost its gleam, 25 December 2026, seen by Nikolai.
+        run.con("set gamehour to 12")
         # A channel error blocks even a cleanup RPC. Keep the witness so the
         # next healthy session can clear the scene before trusting any receipt.
         blocked = False

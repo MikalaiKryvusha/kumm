@@ -8,6 +8,8 @@ Achieve original inventory pictures made from the models of all item families in
 
 [OWNER] 17:22 Minsk · «и старайся делать красиво, включай дизайнерское и художественное чувство прекрасного» · «щиты я не понял, зачем ты наклонял правда»
 
+🔴 **How a picture is chosen, his own rule.** [OWNER] 25 December 2026 23:01 Minsk · «есть да, где пересвечено, я вижу, что я выбираю где предмет имеет глубину, фактуру, насыщенный темный, но не перетемненный». Depth, surface, a rich dark that is not too dark, nothing overexposed. Above every number and every rule of a family. A blade gleams.
+
 ## Plan and gates
 
 ### All shields against the arm of the hero, 25 December 2026, 20:21 Minsk
@@ -34,6 +36,18 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 
 [OWNER] 22:01 Minsk on the rings «кольца получились  ОХУЕЕННО!» · «есть идея, как стекло сделать более заметным? может в помещение поставить стеклянные объекты? или исскуственно добавить эффекта на стекло?» · 22:05 «Темный край и блики», row В of `.work/redo050/glass3.py`. The mask of a shot knows stiff things alone. The same view with a stiff stuff on every slot of the bulb gives its outline and its gleams, a dark edge is laid along the outline.
 
+[OWNER] 25 December 2026 22:32 Minsk · «а стрелы приблизишь? ты же видел мои комментарии». He had seen a working sheet with the raw shots of the long run. All 16 arrows stand close to the head since 22:33, `near.py` cuts them from the warm shots, each checked by name. Shovel and pitchfork follow the broom, his remark 612 «Ближе к концу метлы»: long thin tools are shown close to the working end.
+
+[OWNER] 25 December 2026 22:34 Minsk on the iron bow «тетивы пропали, плохо» · 22:35 on the bow of the Order «и тут не видно тетивы». The string is whole in the pictures, one or two dots wide and nearly black: on the parchment of the inventory it is thin, on the dark working sheet it was gone. `strings.py` draws it anew under every bow, a light core with a dark edge, along the line of its own string. Working sheets have the parchment of the inventory as their ground since then.
+
+🔴 [OWNER] 25 December 2026 22:43 Minsk on the steel dagger, short sword and axes, old beside new · «слева лучше, блеск клинка» · «слева сильно лучше» · 22:44 «я к чему это: одинаковый алгоритм не есть одинаково хорошо для всех вещей» · «нужно оценивать субъективно по получающейся красоте». A number finds what looks suspicious and never chooses. Every picture is chosen by eye among several shots and the old one, what is more beautiful stays, the old picture too. The cause at the steel: `brighter()` of `again.py` had taken the gleam for a burnt spot and lowered the exposure by one step, and the sky of the long run was darker than at 17:30. Metal needs its gleam.
+
+[OWNER] 25 December 2026 22:50 to 22:51 Minsk · «справа красивее» three times: greaves 144 at -4 and not -5, the brown book 607 at -5 and not -3.6, the raw diamond 476 at -6 and not -4.6. Of two lights he takes the one with the deeper shadow and the richer surface, and metal with a gleam. · 22:50 «можешь в html странице давать мне выбирать, если сомневаешься»: where the eye of the agent is in doubt, the page offers the shots themselves, first group «Выбор за вами».
+
+[OWNER] 25 December 2026 22:51 to 22:53 Minsk · «левое самое красивое» on the violet dress 454 at -3.9 of -3.9, -3.3, -5 · «левое красивое» on the robe of the King of Worms 408 at -3.1 of -3.1, -2.5, -4 · «темные правые варинаты красивые» on the axe of madness 864 and the mace 865 at -5 · «чувствуешь класс субъективной красоты?». [AI] What his choices have in common: a deep shadow beside a light, gold glows when it is dark around it · the surface is seen, too much light makes a thing flat · blackness without a surface is no shadow, cloth has to show its weave · steel lives by one white streak. [/AI]
+
+[OWNER] 25 December 2026 22:56 Minsk on eight weapons in six lights, `steel.py` · the battle axe «третий справа самый красивый», milk room at -5 · the dagger, the war axe and the glass hammer «второй справа», milk room at -5.6, the axe with the old picture as its equal. Each time the shot with the deepest shadow and a burning edge. The gleam had gone because noon is set once at the start of a shoot while the clock of the game goes on. `komp_items_shoot.py` sets noon before every batch now. All weapons are taken twice more in the milk room, `choose.py`. · 22:57 «чувствуешь, что я выбираю?». [AI] The thing has to look heavy, costly and real: dark warm wood, deep metal, one burning edge. [/AI]
+
 **The rules of his remarks, 16:47 to 20:50.** [AI] Gathered from his comments on the page, the words are in `interviews/decisions/komp050_icon_review.json`.
 
 | Family | Rule |
@@ -44,8 +58,8 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 | Whole outfits | close, like the dresses, the legs are cut off |
 | Swords, daggers, axes, arms of the gatekeeper, torches | the point or the head up to the left, the flat side seen, a curved blade with its belly down |
 | Staffs and arrows | close to the head, not the whole length |
-| Bows | the arc up to the left, the string below |
-| Tools, spoons, ladles, kitchen knives, oars | the working end up to the right, close to it |
+| Bows | the arc up to the left, the string below and seen on any ground, a light core with a dark edge |
+| Tools, spoons, ladles, kitchen knives, oars, broom, shovel, pitchfork | the working end up to the right, close to it. Pickaxe, hammer, scythe and sickle stand upright, he has accepted them |
 | Keys and what is shaped like one | the bit up to the right |
 | Rolls of cloth, yarn | aslant, going away from the viewer |
 | Stones of souls, welkynd and like stones | upright |
@@ -54,7 +68,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 | Plants | the root down |
 | Glass | is seen: a dark edge and gleams, `glass3.py keep В` |
 | Rings | portrait, the stone up, soft even light from all sides, no deep shadows |
-| Light | from above, no large shadow over the upper part of a thing |
+| Light | from above, no large shadow over the upper part of a thing. A blade gleams, white on steel is no fault |
 [/AI]
 
 20:46, first two shields on the arm in the running game, run sh1 of `testcases/tools/komp_shields.py`: socket `Shield_Socket`, the Z axis of the model points to the ground, -0.96, the front is +Y. Every shot had +Z on top, so he is right, they were taken upside down.
