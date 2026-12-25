@@ -41,6 +41,8 @@ class Game(fake.Game):
             super().press(action, frames)
 
     def ask(self, body, arg=""):
+        if body == F.CVARS:
+            return " ".join(f"{n}={self.rays.get(n, 1)}" for n in arg.split())
         if body == F.WALK:
             x, y = map(float, arg.split(";")[-1].split(","))
             self.place = x / F.UNREAL, -y / F.UNREAL
@@ -104,6 +106,31 @@ def main():
                 films = sorted(p.name for p in Path(folder).glob("*.mp4"))
                 assert not film.bad and (game.stills >= 3 if trial else films), (scene, trial, film.bad, said.getvalue()[-900:])
                 print("PASS", "trial" if trial else "film ", scene, f"{game.stills} stills" if trial else " ".join(films))
+
+
+    # house rule 4: one of the two is 0, nothing may be filmed, and a trial goes on. inside() itself is asked, with the game replaced
+    F.session.start = F.session.stop = lambda *_: None
+    F.travel.edition, F.turn.SAVES = lambda: "ru", {("full", "ru"): ""}
+    for mode, rays, films, code in (("film", {}, 1, 0), ("film", {F.RAYS[0]: 0}, 0, 1), ("film", {F.RAYS[1]: 0}, 0, 1), ("look", {F.RAYS[0]: 0}, 1, 0)):
+        taken = []
+
+        class Film(F.Film):
+            def __init__(self, _):
+                self.g, self.bad, self.see = Game(tempfile.gettempdir()), [], []
+                self.g.rays = rays
+
+            def begin(self): pass
+            def road(self, _): taken.append("road")
+        kept, F.Film = F.Film, Film
+        said = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(said):
+                F.inside(mode, "road", "none")
+        except SystemExit as end:
+            assert (len(taken), end.code) == (films, code), (mode, rays, taken, end.code, said.getvalue())
+        F.Film = kept
+        assert code == 0 or "house rule 4" in said.getvalue(), said.getvalue()
+        print("PASS", mode, rays or "both rays on", "->", "filmed" if taken else "refused", "exit", code)
 
 
 if __name__ == "__main__":

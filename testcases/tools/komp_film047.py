@@ -5,6 +5,9 @@
   komp_film047.py film <scene>[,<scene>...] <lock name>  films of eight to twenty seconds. The caller holds the lock, the trial pack of 0.4.7 is installed, the game is closed
   komp_film047.py check                                  no game: the Lua of this file is parsed, the scenes are counted
 
+`film` first asks the running game for r.Lumen.Reflections.Allow and r.Lumen.HardwareRayTracing. Both have to be 1, else it takes nothing and ends red: pictures for the notes come from his
+own build with the water by rays, house rule 4. `look` goes on any build, its stills are called trial_. Exit code: 0 taken, 1 a scene failed or no rays, 2 no result.
+
 Several scenes share one start while they need four journeys at most. Results: .work/film047/<run>/<scene>.mp4 and <scene>_sheet.webp, nine frames of it for the eye. A piece for the notes is
 cut by komp_release_clip.py, the line for it is printed behind each film, then the chosen ones go to github/docs/releases/media/0.4.7.
 
@@ -123,7 +126,13 @@ PICK = """
 """
 ARROWS = 'local n=0 for _,a in ipairs(FindAllOf("VAmmunition") or {}) do if valid(a) then n=n+1 end end return tostring(n)'
 FILTERS = 'local p=FindFirstOf("WBP_ModernMenu_AlchemyMenu_C") if not valid(p) then return "no page" end p:ToggleFilterWidget(arg=="open") return arg'
-LUA = {"WALK": WALK, "GAZE": GAZE, "SHOOT": SHOOT, "PICK": PICK, "ARROWS": ARROWS, "FILTERS": FILTERS}
+# House rule 4: a picture for the notes is taken with the water by rays, as his own build shows it, never with SSR.
+RAYS = ("r.Lumen.Reflections.Allow", "r.Lumen.HardwareRayTracing")
+CVARS = """
+ local k,out=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary"),{}
+ for n in arg:gmatch("%S+") do out[#out+1]=n.."="..tostring(k:GetConsoleVariableIntValue(n)) end return table.concat(out," ")
+"""
+LUA = {"CVARS": CVARS, "WALK": WALK, "GAZE": GAZE, "SHOOT": SHOOT, "PICK": PICK, "ARROWS": ARROWS, "FILTERS": FILTERS}
 
 
 def yaw_to(a, b):
@@ -141,6 +150,13 @@ class Film(tour.Tour, travel.Travel):
         self.g.keep(calm=True)                      # nobody fights, everybody lives
         self.god(True)
 
+    def rays(self):
+        """Asked in the running game before the first film. Without the rays nothing is filmed."""
+        said = self.g.ask(CVARS, " ".join(RAYS))
+        good = said.split() == [f"{n}=1" for n in RAYS]
+        self.check("the water is drawn by rays", good, said, "" if good else "· no film: pictures for the notes are taken with reflections by rays alone, house rule 4. `look` goes on any build")
+        return good
+
     def roll(self, label, seconds, act):
         """The film, or in a trial a small still every second and a half. `act` runs while it is taken."""
         began = time.monotonic()
@@ -155,12 +171,12 @@ class Film(tour.Tour, travel.Travel):
             thread = threading.Thread(target=doing, daemon=True)
             thread.start()                          # a still is a copy of the window, the remote belongs to `act` meanwhile
             while thread.is_alive() or time.monotonic() - began < seconds or n < 3:
-                self.g.still(f"{label}_{n}", 1280)
+                self.g.still(f"trial_{label}_{n}", 1280)
                 n += 1
                 time.sleep(1.2)
             if failed:
                 raise failed[0]
-            self.say("SEE", label, n, "stills of the way")
+            self.say("SEE", label, n, "trial stills of the way, for our eye, not for the notes")
             return
         self.g.ask(menu_film.RESIZE, menu_film.SIZE)
         time.sleep(4)
@@ -365,12 +381,13 @@ def inside(mode, scenes, name):
         film.trial = mode == "look"
         film.g.ready()
         film.begin()
-        for scene in scenes.split(","):
+        for scene in scenes.split(",") if film.trial or film.rays() else ():
             film.case(scene, lambda s=scene: getattr(film, s)(SCENES[s][1]))
     finally:
         if folder.exists():
             session.stop(folder)
     session.say("RESULT", scenes, "FAILED: " + "; ".join(film.bad) if film and film.bad else "taken, now the eye" if film else "NO RUN")
+    sys.exit(1 if not film or film.bad else 0)
 
 
 def go(mode, scenes, who):
@@ -387,7 +404,10 @@ def go(mode, scenes, who):
     name = f"{mode}_{wanted[0]}_{time.strftime('%H%M')}"
     output = WORK / f"{name}.out"
     code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", mode, scenes, name]).returncode
-    print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r"(^| )(PASS|FAIL|RESULT|INFO|SEE) |Error|GONE", x)), "\nexit", code, "·", output)
+    text = output.read_text("utf8", "replace")
+    code = code if " RESULT " in text else 2
+    print("\n".join(x for x in text.splitlines() if re.search(r"(^| )(PASS|FAIL|RESULT|INFO|SEE) |Error|GONE", x)), "\nexit", code, "·", output, flush=True)
+    sys.exit(code)
 
 
 def table():
