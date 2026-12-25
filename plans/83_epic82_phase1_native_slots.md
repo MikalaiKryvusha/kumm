@@ -14,7 +14,8 @@ Determine how the unmodified game handles two ring positions and where an extens
 - [ ] **What the run has to answer:** do four effects live after a load, 65A1AB0 · is the text behind `LOC_SC_KR_RingsLimitFour` shown, the key came with the pack of Redux and its table has to stay · does the figure of the bag show slots 11 and 12 · does a ring in the first person appear when it is put on from behind · are two rings of one record possible at all.
 - [ ] The control C0 without any module of rings, before or after, one start.
 - [ ] **The page for Nikolai:** which finger, middle or ring finger or little finger, one for both hands. Still missing for it is the view of his own eyes, `komp_rings.py step <run> eyes` and `eyes 00000C0D`. Until then the source says the middle finger, one line, `newFinger`.
-- [ ] The step of the composer, `tools/pack050/four_rings.py` with a test: the DLL in, Redux, the scripts of rings, worn.dll and KrinikFourRings.dll out, `ring_pictures.py` without Redux, the line for FEATURES.
+- [x] The step of the composer, `tools/pack050/four_rings.py` with `test_four_rings.py`, private 7f635ce of `feature/native-rings`, 25 December 18:10. The rows `four_rings` and `rings` were composed twice on the published 0.4.4 and verified. `ring_pictures.py` gives 200 pictures without Redux, one ring needed one name for both languages. Not merged into `0.4.7` yet: Codex has uncommitted work in `.work/ft_047`.
+- [ ] The words, written but not committed, in `.work/ft_rings/github`: README of the module, `mods.json`, `chapters.json`, the tables of the README. They promise what the game has not shown yet.
 - [ ] The save of 0.4.6 with four rings, a copy, C11.
 
 ## The build of the module, a proposal of 25 December 2026, 16:38, not shown to Nikolai yet
