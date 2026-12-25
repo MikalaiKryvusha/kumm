@@ -6,7 +6,7 @@
 
 Determine how the unmodified game handles two ring positions and where an extension can preserve that behavior. The result is a reproducible trace for each equip and unequip path, including a third-ring control, and a recorded comparison of possible extension points. This phase changes no released package.
 
-## State, 25 December 2026, 18:00
+## State, 25 December 2026, 17:55
 
 - [x] The module is written and compiles without a warning, `.work/ft_rings/github/mods/KrinikOblivionFourRings`, commit 7cbd902 of the public half, not pushed: a push of that branch would publish 3d98aa6 too.
 - [x] Without the game: `test_rules.cpp`, 16 states of the hands, the memory of the fingers, the text of the save. `komp_rings_places.py`, seven places against the game file, a spoilt byte was found.
