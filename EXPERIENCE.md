@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0873 · 2026-12-25 · ❌→✅ · #oblivion #art #rendering #nanite #review
+class: the-first-look-is-the-coarse-one
+mechanized: `testcases/tools/komp_items_shoot.py` takes every view twice, 0.4 s apart, and keeps the second one
+**Context:** about 590 pictures of things were taken by a camera made for one moment. Many had white slits, a pale rim and angular shapes. Three readers and the owner looked at them, the slits were taken for a fault of the mask.
+**Result:** ❌ colour and mask of one shot show two different shapes: the colour the coarse geometry of Nanite, the mask, taken some passes later, the fine one. ✅ The same view asked for once before brings the fine geometry in, the slits are gone and every ornament is there.
+**Lesson:** a camera that is born, shoots and dies in one moment sees what is loaded and not what is there. Lay the two pictures of one shot over each other: where they differ, the shot is wrong and not the cut.
+**Trigger:** white slits, a rim of sky, corners where the game shows a curve, SceneCapture2D, Nanite, streaming.   → link: researches/oblivion/KOMP_CLOTHES_ICONS.md
+
 ### EXP-0872 · 2026-12-25 · ❌→✅ · #oblivion #testing #lua #fault-injection
 class: one-broken-place-instead-of-every-place
 mechanized: `every_command` in tools/pack050/test_water_rays.lua of the pack, the engine refuses each command of the switch in turn, on and off, with and without the player's own light

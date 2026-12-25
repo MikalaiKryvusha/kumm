@@ -85,6 +85,11 @@ dialog textarea{min-height:76px}.close,.prev,.next{position:absolute;z-index:1;b
 .textbtn{border:1px solid var(--line);border-radius:8px;padding:9px 15px;background:white}
 #notice{background:#fff0d4;color:#633f12;padding:9px 14px;border:1px solid #d8be90;border-radius:8px;margin:10px 0;font-size:14px}
 #notice button{font-weight:bold;text-decoration:underline;margin-left:8px}
+.art.pair{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 8px 0}.art.pair figure{margin:0;display:grid;justify-items:center;gap:3px;min-width:0}
+.art.pair figcaption{font:600 12px/1.3 "Segoe UI",sans-serif;color:#645441}.art.pair .was img{width:calc(var(--art)*.62);height:calc(var(--art)*.62);opacity:.92}.art.pair .arm img{width:auto;height:calc(var(--art)*.78);border-radius:6px;object-fit:cover}
+dialog .art.pair{height:auto;padding:26px 14px 14px;flex-wrap:wrap}dialog .art.pair .main{width:min(56vh,440px);height:min(56vh,440px)}dialog .art.pair .was img{width:min(30vh,240px);height:min(30vh,240px)}dialog .art.pair .arm img{height:min(34vh,300px)}
+dialog.wide{width:min(96vw,1080px)}.did{font-size:13px;line-height:1.4;margin-top:5px}.said{font-size:13px;line-height:1.4;color:#7a4a2c;margin-top:3px;overflow-wrap:anywhere}
+#sets{display:flex;gap:7px;flex-wrap:wrap;padding-top:13px}#sets:empty{display:none}
 @media(min-width:1950px){.frame{padding-inline:48px}.grid{gap:20px}}
 @media(max-width:1300px){.layout{grid-template-columns:189px minmax(0,1fr);gap:19px}.frame{padding-inline:24px}.grid{gap:12px}.group{padding:9px 10px;gap:8px}.votes button{font-size:13px}.caption{font-size:10px}}
 @media(max-width:1090px){aside{display:none}.layout{display:block}#category{display:block}header .frame{gap:20px}.brand>svg{height:54px;width:44px}.brand{gap:10px}.frame{padding-inline:18px}.summary{max-width:290px}.filters{gap:5px}.filter{font-size:13px}.sizes button{padding-inline:9px}}
@@ -102,7 +107,7 @@ dialog textarea{min-height:76px}.close,.prev,.next{position:absolute;z-index:1;b
 <aside><div class="side"><div class="caption">Разделы инвентаря</div><div id="groups"></div><p class="leftnote">Нажмите на рисунок, чтобы рассмотреть его крупнее. Повторное нажатие на выбранную кнопку снимает отметку.</p></div></aside>
 <main><div class="controls"><div class="toolbar"><label class="search"><span id="lens"></span><input id="query" type="search" placeholder="Найти предмет или номер" aria-label="Поиск по названию или номеру"></label>
 <div class="row"><select id="category" aria-label="Раздел инвентаря"></select><div class="sizes" aria-label="Размер рисунка"><button data-size="88">88</button><button data-size="146">146</button><button data-size="224">224</button></div><select id="per" aria-label="Число значков на странице"><option value="48">По 48</option><option value="96">По 96</option><option value="all">Все сразу</option></select></div></div>
-<div class="filters" id="filters"></div><div id="notice" role="alert" hidden></div></div>
+<div id="sets"></div><div class="filters" id="filters"></div><div id="notice" role="alert" hidden></div></div>
 <div class="nav"><h2><span id="heading"></span><small id="range"></small></h2><div id="top" class="pager"></div></div>
 <div class="grid" id="cards"></div><div id="empty" hidden><h2>В этой выборке нет значков</h2><p>Попробуйте другое название или снимите фильтры.</p><button class="textbtn" id="reset">Показать все значки</button></div>
 <div id="bottom" class="pager bottom"></div>
@@ -141,6 +146,8 @@ const icons={
 const svg=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>';
 const groups={all:'Все значки',weapons:'Оружие',bows:'Луки и стрелы',armor:'Доспехи',shields:'Щиты',clothes:'Одежда',rings:'Кольца',jewels:'Амулеты',gems:'Камни',ingredients:'Ингредиенты',alchemy:'Алхимия',books:'Книги и свитки',keys:'Ключи',misc:'Разное'};
 const filters={all:'Все',todo:'Без решения',yes:'Принято',no:'Заменить',note:'С комментарием'};
+const compared=items.some(i=>i.why);
+const sets=compared?{all:'Вся съёмка',remark:'По замечаниям',rule:'По правилу для похожих',light:'Исправлен свет',same:'Прежний вид, полная модель'}:{};
 const empty={choice:'',comment:'',revision:0};
 const state={},pending=new Map(),conflicts=new Map(),active=new Map();
 let busy=false, fail=false, localOK=true, ready=false, timer, reminder, current, pageRows=[], matched=[], detailList=[];
@@ -149,9 +156,9 @@ function write(key,value){
  try{if(value===null)localStorage.removeItem(ns+key);else localStorage.setItem(ns+key,JSON.stringify(value))}
  catch{localOK=false}
 }
-const prefs=read('display',{});let group=Object.hasOwn(groups,prefs.group)?prefs.group:'all',filter=Object.hasOwn(filters,prefs.filter)?prefs.filter:'all';
+const prefs=read('display',{});let group=Object.hasOwn(groups,prefs.group)?prefs.group:'all',filter=Object.hasOwn(filters,prefs.filter)?prefs.filter:'all',set=Object.hasOwn(sets,prefs.set)?prefs.set:'all';
 let page=prefs.page||1, per=prefs.per||48, size=prefs.size||146;
-function remember(){write('display',{group,filter,page,per,size,find:$('query').value,y:scrollY})}
+function remember(){write('display',{group,filter,set,page,per,size,find:$('query').value,y:scrollY})}
 const get=i=>state[i.key]||empty;
 function saving(){
  let text='Сохранено на диске';
@@ -248,10 +255,12 @@ function renderCounts(){
  $('percent').textContent=(done===items.length?100:Math.floor(done*100/items.length))+' %';
  $('goodbar').style.width=100*totals.yes/items.length+'%';$('badbar').style.width=100*totals.no/items.length+'%';
  for(const b of $('filters').children){b.lastElementChild.textContent=fmt(totals[b.dataset.filter]);b.setAttribute('aria-pressed',String(filter===b.dataset.filter))}
+ for(const b of $('sets').children){b.lastElementChild.textContent=fmt(items.filter(i=>b.dataset.set==='all'||i.why===b.dataset.set).length);b.setAttribute('aria-pressed',String(set===b.dataset.set))}
  for(const b of $('groups').children){b.lastElementChild.textContent=fmt(perGroup[b.dataset.group]||0);b.setAttribute('aria-pressed',String(group===b.dataset.group))}
 }
 function fits(i){
  const a=get(i);
+ if(set!=='all'&&i.why!==set)return false;
  return filter==='all'||(filter==='todo'?!a.choice:filter==='note'?!!a.comment.trim():a.choice===filter)
 }
 function select(i,choice){
@@ -274,15 +283,22 @@ function paint(el,i){
 function fill(el,i,large=false){
  const name=number(i)+' · '+i.title;
  const label=large?'':'<span class="expand">'+svg('zoom')+'</span>';
- const art=(large?'<div class="art">':'<button class="art" type="button">')+
-  '<span class="index">'+number(i)+'</span>'+label+'<img width="'+i.size+'" height="'+i.size+'">'+(large?'</div>':'</button>');
- el.innerHTML=art+'<div class="body"><div class="label"><h3></h3><div class="sub"></div></div>'+
+ const picture='<img class="main" width="'+i.size+'" height="'+i.size+'">';
+ const pictures=i.old?'<figure class="was"><img class="old" alt=""><figcaption>было</figcaption></figure><figure>'+picture+'<figcaption>стало</figcaption></figure>'+(i.arm?'<figure class="arm"><img alt=""><figcaption>на руке</figcaption></figure>':''):picture;
+ const kind='art'+(i.old?' pair':'');
+ const art=(large?'<div class="'+kind+'">':'<button class="'+kind+'" type="button">')+
+  '<span class="index">'+number(i)+'</span>'+label+pictures+(large?'</div>':'</button>');
+ el.innerHTML=art+'<div class="body"><div class="label"><h3></h3><div class="sub"></div>'+(i.did?'<div class="did"></div>':'')+(i.said?'<div class="said"></div>':'')+'</div>'+
   '<div class="votes"><button data-vote="yes" class="yes">'+svg('yes')+'Принято</button><button data-vote="no" class="no">'+svg('no')+'Заменить</button></div>'+
   '<textarea rows="'+(large?3:1)+'" maxlength="4000" placeholder="Комментарий"></textarea></div>';
  el.dataset.n=i.n;
  el.querySelector('h3').textContent=i.title;
  el.querySelector('.sub').textContent=[groups[i.group],i.part].filter(Boolean).join(' · ');
- const img=el.querySelector('img');img.alt=i.title;
+ if(i.did)el.querySelector('.did').textContent=i.did;
+ if(i.said)el.querySelector('.said').textContent='Ваше замечание: '+i.said;
+ if(i.old){const was=el.querySelector('.old');was.src='data:image/webp;base64,'+i.old;if(!large)was.loading='lazy'}
+ if(i.arm){const arm=el.querySelector('.arm img');arm.src='data:image/webp;base64,'+i.arm;if(!large)arm.loading='lazy'}
+ const img=el.querySelector('.main');img.alt=i.title;
  if(!large){img.loading='lazy';const b=el.querySelector('.art');b.title='Увеличить · '+name;b.setAttribute('aria-label',b.title);b.onclick=()=>openDetail(i)}
  img.src='data:image/webp;base64,'+i.image;
  for(const b of el.querySelectorAll('[data-vote]')){
@@ -302,7 +318,7 @@ function fill(el,i,large=false){
 function openDetail(i){
  const d=$('detail');
  if(!d.open){detailList=matched.slice();d.showModal()}
- current=i;
+ current=i;d.classList.toggle('wide',!!i.old);
  const pos=detailList.indexOf(i);fill(d,i,true);
  const panel=d.querySelector('.art');
  for(const [key,title,delta] of [['close','Закрыть',0],['prev','Предыдущий',-1],['next','Следующий',1]]){
@@ -367,7 +383,7 @@ function render(){
  $('cards').replaceChildren(fragment);remember()
 }
 function scale(n){
- size=n;document.body.style.setProperty('--art',size+'px');document.body.style.setProperty('--column',(size===224?292:size===88?226:246)+'px');
+ size=n;document.body.style.setProperty('--art',size+'px');document.body.style.setProperty('--column',(compared?(size===224?500:size===88?300:372):size===224?292:size===88?226:246)+'px');
  for(const b of document.querySelectorAll('[data-size]'))b.setAttribute('aria-pressed',String(+b.dataset.size===n));
 }
 for(const i of items)i.search=norm([i.title,i.part,...i.names,...i.refs,i.key].join(' '));
@@ -379,11 +395,14 @@ for(const [id,title] of Object.entries(filters)){
  const b=document.createElement('button');b.dataset.filter=id;b.className='filter';b.innerHTML=(id==='all'?'':svg(id))+title+'<span></span>';b.onclick=()=>{filter=id;turn(1)};
  $('filters').append(b)
 }
+for(const [id,title] of Object.entries(sets)){
+ const b=document.createElement('button');b.dataset.set=id;b.className='filter';b.innerHTML=title+'<span></span>';b.onclick=()=>{set=id;turn(1)};$('sets').append(b)
+}
 $('query').value=prefs.find||'';$('lens').innerHTML=svg('lens');
 $('category').onchange=e=>{group=e.target.value;turn(1)};
 $('query').oninput=()=>{page=1;render();if(scrollY>document.querySelector('main').offsetTop)scrollTo(0,document.querySelector('main').offsetTop)};
 $('per').onchange=e=>{per=e.target.value==='all'?items.length:+e.target.value;turn(1)};
-$('reset').onclick=()=>{$('query').value='';group=filter='all';turn(1)};
+$('reset').onclick=()=>{$('query').value='';group=filter=set='all';turn(1)};
 for(const b of document.querySelectorAll('[data-size]')){
  b.title='Ширина значка '+b.dataset.size+' пикселей';b.onclick=()=>{scale(+b.dataset.size);remember()}
 }

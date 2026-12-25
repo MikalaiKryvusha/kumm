@@ -3,6 +3,7 @@ komp_hidden.py --join <lock> <out> python -B -X utf8 testcases/tools/komp_items_
 [TESTED: 2026-12-25, live capture and restart, testcases/reports/2026-12-25_komp050_icons.md]
 """
 import json
+import os
 import re
 from pathlib import Path
 import sys
@@ -56,7 +57,7 @@ def main(folder, plan, first=0, end=None):
         if not row["views"] or len({str(yaw) for yaw, _ in row["views"]}) != len(row["views"]):
             raise ValueError(f"Empty or duplicate views of {key}")
     rows = rows[int(first):int(end) if end else None]
-    out = Path(folder).resolve() / "icons"
+    out = Path(os.environ.get("KOMP_ICONS_OUT") or Path(folder) / "icons").resolve()       # one store of shots for several starts of the game
     out.mkdir(exist_ok=True)
     from PIL import Image
 
@@ -112,7 +113,12 @@ def main(folder, plan, first=0, end=None):
                 if not isinstance(lens, int) or not 10 <= lens <= 60:
                     raise ValueError(f"Bad field of view: {lens}")
                 light = "studio " if row.get("studio") else ""
-                answer = run.g.ask(TAKE, f"{i} {lens} {light}{stage.as_posix()}/ {row['label']} {icon.SIDE} {yaw} {pitch} {row.get('zoom', 1)} {row.get('exposure', -5)}")
+                # The colour is taken first, and a view nobody has asked for yet has only the coarse geometry of Nanite, the mask behind it the fine one: white slits, a rim of sky
+                # and angular shapes, seen on 25 December 2026. The same view taken before, some frames earlier, brings the fine geometry in.
+                for warm in (True, False) if row.get("warm", .4) else (False,):
+                    answer = run.g.ask(TAKE, f"{i} {lens} {light}{stage.as_posix()}/ {row['label']} {icon.SIDE} {yaw} {pitch} {row.get('zoom', 1)} {row.get('exposure', -5)}")
+                    if warm:
+                        time.sleep(row.get("warm", .4))
                 if not answer.startswith("taken"):
                     raise RuntimeError(f"{row['label']}: {answer}")
             if not valid(row, stage):
@@ -127,7 +133,7 @@ def main(folder, plan, first=0, end=None):
             say("TAKEN", count, "of", len(left), row["label"], round(time.monotonic()-start,1))
 
     for at in range(0, len(left), 7):
-        if (out.parent / "pause.txt").exists():
+        if (Path(folder) / "pause.txt").exists():
             say("PAUSED", count, "completed")
             return
         batch = left[at:at+7]

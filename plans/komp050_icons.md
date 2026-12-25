@@ -16,7 +16,48 @@ Achieve original inventory pictures made from the models of all item families in
 
 The truth is the arm and not the emblem. Every shield of Full is put on, raised to a block and photographed, and the axis of its model that points up is read from the component. Then the up of every picture is compared with it, the ones of t9 and the 25 repaired in 1a6ee6f. The spike of the Grummite shield points down by his earlier word, it is compared too and named to him if the arm says otherwise.
 
-- [ ] Table: shield, up of the model in the block, angle of the picture against it, verdict
+[OWNER] 20:47 Minsk · «надавал много ещё оценок и комментариев» · «работаем, чтобы обновить мне HTML». So the outcome of this batch is a renewed HTML page for him with every repaired picture beside the old one, all remarks given until then included.
+
+[OWNER] 20:48 Minsk · «По всем поножам: мне там одни понравилось, как ты боком снял, давай все так попробуем». Every pair of greaves is taken from the side like number 144, the Imperial Watch, 60 degrees.
+
+[OWNER] 20:50 Minsk · «что-то мог одобрить случайно, но ему нужно переснятие по комментариям, которые в других предметах давал». A remark of his is a rule for the whole family. Every one of the 1011 pictures is held against the rules below, an accepted one too, and what breaks a rule is retaken and shown to him in a group of its own.
+
+[OWNER] 21:02 Minsk · «можешь вообще все снимки проверить, может ещё где-то не успели прогреть». The pictures were taken from the coarse geometry, EXP-0873, he has been told at 21:01. All 1011 are taken anew with a warm camera, the accepted ones from their own view: `.work/redo050/again.py`, each new picture is held against the old silhouette.
+
+[OWNER] 21:03 Minsk · «http://127.0.0.1:50968/ этот документ считаем устаревшим, переверстаешь новый». The page on 50968 is history, its answers in `interviews/decisions/komp050_icon_review.json` stay as the task of this batch. A new page is laid out for all 1011 pictures.
+
+[OWNER] 21:04 Minsk · «и назвать его по моду KrinikOblivionIcons», the name of the new page · «тут свет неудачно, тень большая вверху» with the shield of Akatosh and the dwarven one as Codex had turned them after the shot. 21:06 on the new shield of Akatosh of run sh1 · «вот это, например, суппер красивый свет» · «старайся сразу исправлять такие неудачные кадры, где свет неполучился». So the five lamps of `komp_icon_shot.py` stay as they are, that shield is the example, and every picture is asked for its light: a dark upper part, black holes, white spots. The light falls from above in every picture: the thing is laid the right way up before the shot, never after it.
+
+[OWNER] 21:19 Minsk on the rings as portraits with the lamps of `studio` · «что-от нехорошо со светом у колец» · «слишком много теней» · «мне не нравятся такие тени» · «можно сделать больше рассеяного света равномерного?». 21:20 «и можно камеру чуть-чуть ниже, не так резко сверху на кольцо смотреть?» · on the signet of Indarys «да, это неправильно повернуто», its seal stands 85 degrees aside of the model. Four sets of lamps changed nothing: polished metal mirrors the sky, and its lower half is black, see below.
+
+[OWNER] 21:21 to 21:38 Minsk on the rings · «на примере одного кольца сделай варианты расположения камеры и света» · «может нужно в каком-то особом помещении снимать?» · «полностью белом, или молочном, или еще каком-то» · on В2, the camera at 26 degrees, «то ничего так» · «в молочной комнате пересвеченное получилось» of the strengths 300 to 15000. The way: [notes on product photography](../researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md). The rings stand upright in the world, `.work/redo050/rings3.sh <strength>`. Of the strengths 6, 15 and 30 he praised 30, 21:42 «Вот!!! Мягкие тени суппер!!!», and then took 15, 21:43 «можно даже средние тени, они чуть-чуть более выразительные».
+
+**The rules of his remarks, 16:47 to 20:50.** [AI] Gathered from his comments on the page, the words are in `interviews/decisions/komp050_icon_review.json`.
+
+| Family | Rule |
+|---|---|
+| Shields | the front to the camera, no turn, the top as on the arm of the hero |
+| Greaves | from the side like number 144 |
+| Helmets and hoods | the face to the right |
+| Whole outfits | close, like the dresses, the legs are cut off |
+| Swords, daggers, axes, arms of the gatekeeper, torches | the point or the head up to the left, the flat side seen, a curved blade with its belly down |
+| Staffs and arrows | close to the head, not the whole length |
+| Bows | the arc up to the left, the string below |
+| Tools, spoons, ladles, kitchen knives, oars | the working end up to the right, close to it |
+| Keys and what is shaped like one | the bit up to the right |
+| Rolls of cloth, yarn | aslant, going away from the viewer |
+| Stones of souls, welkynd and like stones | upright |
+| Flat things, tablets, stars, panels | parallel to the picture |
+| Amulets | the face to the camera, the chain up |
+| Plants | the root down |
+| Glass | is seen |
+| Rings | portrait, the stone up, soft even light from all sides, no deep shadows |
+| Light | from above, no large shadow over the upper part of a thing |
+[/AI]
+
+20:46, first two shields on the arm in the running game, run sh1 of `testcases/tools/komp_shields.py`: socket `Shield_Socket`, the Z axis of the model points to the ground, -0.96, the front is +Y. Every shot had +Z on top, so he is right, they were taken upside down.
+
+- [x] Table: shield, up of the model in the block, angle of the picture against it, verdict. 20:58, run sh1, 37 of 37 models have the same up, the Z axis of the model points to the ground. So all pictures of t9 stood on their heads. Codex had turned 24 of them rightly, 14 were left as they were: amber, Amelion, Blackwood, Blades, chain, Chorrol, fur, grummite, Imperial Watch, iron, leather, legion, mithril, orcish. Leyawiin showed another model. Numbers in `.work/rings050/runs/sh1/shields.json`, [the method](../researches/oblivion/KOMP_CLOTHES_ICONS.md)
 - [ ] Every wrong picture cut anew from its shot with the right turn, shown to him old beside new beside the arm
 
 ### Ring portraits, 25 December 2026, 20:13 Minsk

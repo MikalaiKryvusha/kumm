@@ -1,5 +1,21 @@
 # KUMM — Current Status
 
+## 25 December 2026, 21:50 Minsk · all pictures are taken anew, the fifth coordinator
+
+Session ea4a8682, since 20:40. No helpers. **The game is open on the hidden desktop**, run sh2 of `komp_rings.py`, lock `kumm-rings`, closed by `python -B -X utf8 testcases/tools/komp_rings.py close sh2`.
+
+- 🔴 **All pictures of stiff things were taken from the coarse geometry of Nanite,** the camera was cold, EXP-0873. `komp_items_shoot.py` takes each view twice now. [OWNER] 21:02 «можешь вообще все снимки проверить, может ещё где-то не успели прогреть». So all 1011 are taken anew, the accepted ones from their own view.
+- ✅ **The shields.** 37 models on the arm of the hero, run sh1, `testcases/tools/komp_shields.py`: he was right, every picture of t9 stood on its head. All are taken anew the right way up, five of them brighter, Leyawiin and the Thorn from the model the arm wears.
+- ✅ Greaves from the side, hoods and one helmet turned, curved blades with the belly down, staffs, arrows and outfits closer, 35 small things from chosen views.
+- ✅ **The light of the rings is his choice,** 21:43 «можно даже средние тени, они чуть-чуть более выразительные»: the ring upright, camera at 26 degrees, the lower half of the sky at 15. [Notes on product photography](researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md), his order of 21:31.
+- 🎯 **Being shot, one after another:** `.work/redo050/rings3.sh 15` (rings) → `room2.sh 15` (glass, amulets, dark polished things) → `again.json`, 818 things he likes. A break costs nothing, the same command goes on: `bash .work/redo050/shoot.sh again`.
+- **Then, in this order,** all in `.work/redo050`: `rings3.py cut` · `room2.py sheet glass`, choose the views by eye, cut them · `again.py match`, which finds the old frame in the new shot and prints what does not fit · `near.py` · `cutsure.py both` · `light.py new` · `page.py`. The plan with all his words of the evening: [plans/komp050_icons.md](plans/komp050_icons.md).
+- **The page.** [OWNER] 21:03 «этот документ считаем устаревшим, переверстаешь новый» · 21:04 «и назвать его по моду KrinikOblivionIcons». `page.py` writes `reports/KrinikOblivionIcons.html`, old beside new, never into git, it is large. Serve it on port 50970, the command stands in the head of `page.py`. What he had accepted and what looks the same stands accepted beforehand.
+- **Behind his yes:** the 512 pictures from `new/` and `again/` go to `tools/pack050/own_icons` of `.work/ft_047`, the labels into `item_icons.json`, `python -B tools/pack050/test_build.py`, commit in the private branch `0.4.7`.
+- A name of the game itself is wrong in Russian: number 1010 «ТестСотрудник03» is a staff, his remark. Not repaired, the thing cannot be had in the game.
+
+**Not begun of his order of 20:40:** 3. trial pack t10 · 4. `komp_queue050.py`, what is left stands below · 5. phase 2 of epic 186 · 6. the independent reader. They wait for the pictures.
+
 ## 25 December 2026, 20:18 Minsk · the rings are through their cases, the achievements are explained, Nikolai rates the pictures
 
 [OWNER] 25 December 2026 20:21 Minsk · «закрывай этот чат. начну новый» · 20:38 «и дай текстовый промпт для нового координатора, я его подниму в новом чате», it lies in `.work/team047/prompt_coordinator6.md`. The fourth coordinator since 19:22, his word «закрывай твой чат, подними нового координатора». Codex has closed at 20:05, its context was full, [its last notes](.work/team047/FROM_CODEX.md).
