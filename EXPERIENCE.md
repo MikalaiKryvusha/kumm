@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0868 · 2026-12-25 · ✅ · #oblivion #recon #native #design
+class: the-limit-is-looked-for-in-the-data-before-the-design
+none-cheap: read who writes and who reads the state of the thing, then count what the save can hold
+**Context:** four rings instead of two. The plan of 21 December asked for two slots of our own beside the game's, with a store and rules for save, effects and models.
+**Result:** ✅ two hours of reading the code showed that a worn ring is a mark on the thing itself and that any number of marks fits into the save. The number two stood in one question, «has this hand a ring», asked by two functions. The module answers that question and has no store of its own for what is worn.
+**Lesson:** a limit of the game is a decision in one place or a size of its data. Find out which before the design: a decision is answered, a size has to be extended.
+**Trigger:** «the game allows only N of these».   → link: researches/82_native_four_rings.md, plans/83_epic82_phase1_native_slots.md
+
 ### EXP-0867 · 2026-12-25 · ❌→✅ · #oblivion #release #plans #recon
 class: a-decision-asked-of-the-code-and-not-of-the-plans
 none-cheap: one search in plans/ and PROJECT_HISTORY.md for the word of the task before a gap is written down
