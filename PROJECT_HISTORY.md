@@ -1,5 +1,23 @@
 # KUMM — Project History (the chronicle)
 
+## 25 December 2026 · the block of Codex on KrinikOblivionIcons, moved out of STATUS.md by the fifth coordinator
+
+### 18:23 Minsk · Full 0.5.0 with KrinikOblivionIcons
+
+20:21 Minsk, [OWNER] «закрывай этот чат». Codex 01a2ad70 closes here. The owner review endpoints 50968 and 50969 returned 200. No game started. Preserve both decision files. The hook still lists 108 entries, including indirect runs. Use the existing browser report and rerun the relevant product checks before clearing any debt. Closing at 90 percent, no additional rebuild or push.
+
+20:15 Minsk, new owner request after closure. [Retake all 34 rings](plans/komp050_icons.md#ring-portraits-25-december-2026-2013-minsk) with the gem at the top. Three capture plans and a nine-shot pilot in .work/icon_review. Not launched. Read the coordinator file first. The review servers stay open. Hook test debt includes indirect browser runs despite successful Chrome checks. End-chat expedited at 90 percent. Recorded in FROM_CODEX.md. The new note is local, the interrupted shoot has no game test, cleanup or commit yet.
+
+Codex handover, 25 December 20:09 Minsk. [Gallery decisions, live pages, branches and next shots](plans/komp050_icons.md#full-gallery-review-25-december-2026). Owner feedback is still arriving on 50968. Check .work/team047/TO_CODEX.md and FROM_CODEX.md before game work. First the remaining item shots, then the open part of the second read. Keep both servers and the owner's answers. The coordinator owns the release and the machine lock schedule.
+
+KNOWLEDGE: A form can point to just the stand of a crystal ball or a single paintbrush. Read the placed blueprint with its component transforms. [Entry and evidence](plans/komp050_icons.md#full-gallery-review-25-december-2026). The new gallery browser checks passed separately from any inherited hook debt. Full EN gameplay and frame cost remain with the coordinator.
+
+[OWNER] 16:43 «Найди чат Клода Четыре Кольца, он там стал на паузу» · «Выполни resume и делай другие моды, которые на 0.5.0 запланировали». Session 72a8e069 stopped at 16:39, resumed separately and closed at 18:00. The native four-slot work stayed with that seat and its coordinator. The game lock was released after the icon tests, then taken by kumm-rings at 18:23.
+
+[OWNER] 17:20 «Снимаем для всех предметов. Выкидываем мод OblivionUI» · «Делаем наш мод KrinikOblivionIcons». [Plan and choices](plans/komp050_icons.md). Codex left Full RU SynthVoiceRu t9_chosen installed, 30a13062dfd5, all 857 files verified after exit. The coordinator should read the receipt again before switching. [Final trial](testcases/reports/2026-12-25_komp050_icons.md) · [t4, t5 and rules](testcases/reports/2026-12-25_komp050_t4.md) · .work/team047/HANDOVER_icons.md. No publication. No need to install t4. The t3 and t4 instructions below are historical.
+
+KNOWLEDGE: 1006 paths covered. Full replaced the obsolete icon triplet. The ring picture plugin remains independent of the four-slot module. In rules171958 the actual shrines gave all three blessings and the robe displaced only the cuirass. Other starts of plan 187 are with the coordinator. Full EN gameplay and foreground performance still need release evidence.
+
 ## 25 December 2026, 19:22 to 20:30 · closed points of the fourth coordinator
 
 Moved word for word out of STATUS.md at the close of session fecffc84. The rings, the achievements and the trial packs t3 and t4 are done, [report](testcases/reports/2026-12-25_komp050_t9.md).

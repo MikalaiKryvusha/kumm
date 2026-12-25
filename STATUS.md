@@ -1,18 +1,23 @@
 # KUMM — Current Status
 
-## 25 December 2026, 21:50 Minsk · all pictures are taken anew, the fifth coordinator
+## 25 December 2026, 22:15 Minsk · all pictures are taken anew, handover of the fifth coordinator
 
-Session ea4a8682, since 20:40. No helpers. **The game is open on the hidden desktop**, run sh2 of `komp_rings.py`, lock `kumm-rings`, closed by `python -B -X utf8 testcases/tools/komp_rings.py close sh2`.
+[OWNER] 25 December 2026 22:10 Minsk · «Может этот чат закроешь и перейдешь в новый подробнейшей инструкцией новому координатору?» The fifth coordinator, session ea4a8682, closes here. **The handover, step by step: `.work/team047/HANDOVER_COORDINATOR.md`,** the text for the next chat: `.work/team047/prompt_coordinator7.md`. 🔴 **The game is OPEN on the hidden desktop, run sh2, lock `kumm-rings`, the shoot goes on,** his word of 22:12 «да не обязательно игру останавливать, там же съемка идет».
 
 - 🔴 **All pictures of stiff things were taken from the coarse geometry of Nanite,** the camera was cold, EXP-0873. `komp_items_shoot.py` takes each view twice now. [OWNER] 21:02 «можешь вообще все снимки проверить, может ещё где-то не успели прогреть». So all 1011 are taken anew, the accepted ones from their own view.
 - ✅ **The shields.** 37 models on the arm of the hero, run sh1, `testcases/tools/komp_shields.py`: he was right, every picture of t9 stood on its head. All are taken anew the right way up, five of them brighter, Leyawiin and the Thorn from the model the arm wears.
 - ✅ Greaves from the side, hoods and one helmet turned, curved blades with the belly down, staffs, arrows and outfits closer, 35 small things from chosen views.
 - ✅ **The light of the rings is his choice,** 21:43 «можно даже средние тени, они чуть-чуть более выразительные»: the ring upright, camera at 26 degrees, the lower half of the sky at 15. [Notes on product photography](researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md), his order of 21:31.
-- 🎯 **Being shot, one after another:** `.work/redo050/rings3.sh 15` (rings) → `room2.sh 15` (glass, amulets, dark polished things) → `again.json`, 818 things he likes. A break costs nothing, the same command goes on: `bash .work/redo050/shoot.sh again`.
-- **Then, in this order,** all in `.work/redo050`: `rings3.py cut` · `room2.py sheet glass`, choose the views by eye, cut them · `again.py match`, which finds the old frame in the new shot and prints what does not fit · `near.py` · `cutsure.py both` · `light.py new` · `page.py`. The plan with all his words of the evening: [plans/komp050_icons.md](plans/komp050_icons.md).
+- ✅ Rings, 34, «кольца получились  ОХУЕЕННО!», 22:01. Glass is seen, dark edge and gleams, his choice of 22:05. Amulets in the soft light.
+- 🎯 **Being shot: the pictures he likes,** `.work/redo050/again.out`, 139 of the last 643 at 22:11, the end about 22:45. What is taken stays taken, `bash .work/redo050/shoot.sh again` goes on after a break. Then close the run: `python -B -X utf8 testcases/tools/komp_rings.py close sh2`.
+- **Then** `python -B -X utf8 .work/redo050/finish.py` does the rest in one go: waits for the long run, cuts amulets, dark things and glass, fits every accepted picture to its old frame, asks the light, lays out the page. A word behind it runs one step: polished, glass, near, match, light, page. The rings, the shields, greaves, hoods, blades and small things are cut already, in `.work/redo050/new`. The plan with all his words of the evening: [plans/komp050_icons.md](plans/komp050_icons.md).
 - **The page.** [OWNER] 21:03 «этот документ считаем устаревшим, переверстаешь новый» · 21:04 «и назвать его по моду KrinikOblivionIcons». `page.py` writes `reports/KrinikOblivionIcons.html`, old beside new, never into git, it is large. Serve it on port 50970, the command stands in the head of `page.py`. What he had accepted and what looks the same stands accepted beforehand.
 - **Behind his yes:** the 512 pictures from `new/` and `again/` go to `tools/pack050/own_icons` of `.work/ft_047`, the labels into `item_icons.json`, `python -B tools/pack050/test_build.py`, commit in the private branch `0.4.7`.
 - A name of the game itself is wrong in Russian: number 1010 «ТестСотрудник03» is a staff, his remark. Not repaired, the thing cannot be had in the game.
+
+KNOWLEDGE: why metal is black and what the first shot of a camera shows, in `researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md` and `KOMP_CLOTHES_ICONS.md`, EXP-0873 · which way up a shield hangs, there too · his rules for pictures, in `plans/komp050_icons.md`.
+
+⚠️ Owed: nobody else has read `komp_shields.py`, `komp_sky.py`, the new part of `komp_items_shoot.py` and `tools/icon_review.html`. The judge pass of this chat was made by the coordinator himself. The scripts in `.work/redo050` are not in git.
 
 **Not begun of his order of 20:40:** 3. trial pack t10 · 4. `komp_queue050.py`, what is left stands below · 5. phase 2 of epic 186 · 6. the independent reader. They wait for the pictures.
 
@@ -32,22 +37,6 @@ Session ea4a8682, since 20:40. No helpers. **The game is open on the hidden desk
 **Next, in this order:** 1. 🔴 **All shields against the arm of the hero,** [OWNER] 25 December 2026 20:21 Minsk · «Все щиты полностью перепроверить, как они сидят в руке героя. Подозреваю, что ты их вверх ногами наснимал». Not begun, a way stands in the handover, point 1 · 2. his other remarks and the 34 rings, handover, point 2 · 3. trial pack t10 out of the branch into his game, the water on and off seen with build 37 · 4. `komp_queue050.py` with arrows, chime, chimekept, fire, manyarrows, flowers, then travel seen, middle, north, west, south, guides, then look. `key` is through, `guild` in part · 5. phase 2 of [epic 186](../OblivionRemastered/plans/186_EPIC_komp050_release.md), sliders by eye, the slow wheel, 384 and 2727 for his eye. **The handover:** `.work/team047/HANDOVER_COORDINATOR.md`, read it first.
 
 KNOWLEDGE, 25 December 20:18: how the quick keys and the achievements work, in the game map · how to use the quick keys and the console on the hidden desktop, REMOTE.md · lessons EXP-0871, EXP-0872.
-
-## 25 December 2026, 18:23 Minsk · Full 0.5.0 with KrinikOblivionIcons
-
-20:21 Minsk, [OWNER] «закрывай этот чат». Codex 01a2ad70 closes here. The owner review endpoints 50968 and 50969 returned 200. No game started. Preserve both decision files. The hook still lists 108 entries, including indirect runs. Use the existing browser report and rerun the relevant product checks before clearing any debt. Closing at 90 percent, no additional rebuild or push.
-
-20:15 Minsk, new owner request after closure. [Retake all 34 rings](plans/komp050_icons.md#ring-portraits-25-december-2026-2013-minsk) with the gem at the top. Three capture plans and a nine-shot pilot in .work/icon_review. Not launched. Read the coordinator file first. The review servers stay open. Hook test debt includes indirect browser runs despite successful Chrome checks. End-chat expedited at 90 percent. Recorded in FROM_CODEX.md. The new note is local, the interrupted shoot has no game test, cleanup or commit yet.
-
-Codex handover, 25 December 20:09 Minsk. [Gallery decisions, live pages, branches and next shots](plans/komp050_icons.md#full-gallery-review-25-december-2026). Owner feedback is still arriving on 50968. Check .work/team047/TO_CODEX.md and FROM_CODEX.md before game work. First the remaining item shots, then the open part of the second read. Keep both servers and the owner's answers. The coordinator owns the release and the machine lock schedule.
-
-KNOWLEDGE: A form can point to just the stand of a crystal ball or a single paintbrush. Read the placed blueprint with its component transforms. [Entry and evidence](plans/komp050_icons.md#full-gallery-review-25-december-2026). The new gallery browser checks passed separately from any inherited hook debt. Full EN gameplay and frame cost remain with the coordinator.
-
-[OWNER] 16:43 «Найди чат Клода Четыре Кольца, он там стал на паузу» · «Выполни resume и делай другие моды, которые на 0.5.0 запланировали». Session 72a8e069 stopped at 16:39, resumed separately and closed at 18:00. The native four-slot work stayed with that seat and its coordinator. The game lock was released after the icon tests, then taken by kumm-rings at 18:23.
-
-[OWNER] 17:20 «Снимаем для всех предметов. Выкидываем мод OblivionUI» · «Делаем наш мод KrinikOblivionIcons». [Plan and choices](plans/komp050_icons.md). Codex left Full RU SynthVoiceRu t9_chosen installed, 30a13062dfd5, all 857 files verified after exit. The coordinator should read the receipt again before switching. [Final trial](testcases/reports/2026-12-25_komp050_icons.md) · [t4, t5 and rules](testcases/reports/2026-12-25_komp050_t4.md) · .work/team047/HANDOVER_icons.md. No publication. No need to install t4. The t3 and t4 instructions below are historical.
-
-KNOWLEDGE: 1006 paths covered. Full replaced the obsolete icon triplet. The ring picture plugin remains independent of the four-slot module. In rules171958 the actual shrines gave all three blessings and the robe displaced only the cuirass. Other starts of plan 187 are with the coordinator. Full EN gameplay and foreground performance still need release evidence.
 
 ## 25 December 2026, 16:27 · KOMP 0.5.0, handover of the second coordinator
 

@@ -32,6 +32,8 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 
 [OWNER] 21:21 to 21:38 Minsk on the rings · «на примере одного кольца сделай варианты расположения камеры и света» · «может нужно в каком-то особом помещении снимать?» · «полностью белом, или молочном, или еще каком-то» · on В2, the camera at 26 degrees, «то ничего так» · «в молочной комнате пересвеченное получилось» of the strengths 300 to 15000. The way: [notes on product photography](../researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md). The rings stand upright in the world, `.work/redo050/rings3.sh <strength>`. Of the strengths 6, 15 and 30 he praised 30, 21:42 «Вот!!! Мягкие тени суппер!!!», and then took 15, 21:43 «можно даже средние тени, они чуть-чуть более выразительные».
 
+[OWNER] 22:01 Minsk on the rings «кольца получились  ОХУЕЕННО!» · «есть идея, как стекло сделать более заметным? может в помещение поставить стеклянные объекты? или исскуственно добавить эффекта на стекло?» · 22:05 «Темный край и блики», row В of `.work/redo050/glass3.py`. The mask of a shot knows stiff things alone. The same view with a stiff stuff on every slot of the bulb gives its outline and its gleams, a dark edge is laid along the outline.
+
 **The rules of his remarks, 16:47 to 20:50.** [AI] Gathered from his comments on the page, the words are in `interviews/decisions/komp050_icon_review.json`.
 
 | Family | Rule |
@@ -50,7 +52,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 | Flat things, tablets, stars, panels | parallel to the picture |
 | Amulets | the face to the camera, the chain up |
 | Plants | the root down |
-| Glass | is seen |
+| Glass | is seen: a dark edge and gleams, `glass3.py keep В` |
 | Rings | portrait, the stone up, soft even light from all sides, no deep shadows |
 | Light | from above, no large shadow over the upper part of a thing |
 [/AI]
