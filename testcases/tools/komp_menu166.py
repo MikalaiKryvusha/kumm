@@ -170,6 +170,9 @@ STEPS = FIND + r"""
   end end end
  return "NO ROW"
 """
+# Two rows in one frame. arg: <row> <choice>|<row> <choice>
+BOTH = "local function step(arg)" + STEPS + """end
+ local a,b=arg:match("^(.-)|(.+)$") return step(a).." & "..step(b)"""
 SWITCH, LEVEL, LIGHT = "KrinikOblivionGraphics.WaterRays", "GraphicsOptions.ReflectionQuality", "GraphicsOptions.EnableHardwareRaytracing"
 REFLECTIONS = "r.Lumen.Reflections."
 WATER = [REFLECTIONS + n for n in ("Allow", "ScreenTraces", "DistantScreenTraces", "SampleSceneColorAtHit", "DownsampleFactor", "MaxRoughnessToTrace", "MaxRoughnessToTraceForFoliage", "AsyncCompute")] + [
@@ -537,6 +540,17 @@ class Menu(V.View):
         same("W7 the light of the game by rays, the water stays", lit, on)
         self.note("W7 its five parts are by rays", all(lit[k] == "1" for k in PARTS), {k: lit[k] for k in PARTS})
         same("W7 and the light back", self.choose(LIGHT, 0, 4)[1], on, WATER + PARTS)
+        # The module waits 30 frames without rays before it changes their world. A light that comes on within them has to be waited for as well, build 38
+        self.choose(SWITCH, 0)
+        slow = self.choose(LIGHT, 1, 4)[1]
+        self.choose(LIGHT, 0, 4)
+        self.choose(SWITCH, 1)
+        print(self.lua(BOTH, f"{SWITCH} 0|{LIGHT} 1"))
+        time.sleep(6)
+        same("W17 water off and light on in one frame, all as one after the other", self.values(), slow, WATER + PARTS)
+        print(self.lua(BOTH, f"{LIGHT} 0|{SWITCH} 1"))
+        time.sleep(6)
+        same("W17 and both back in one frame", self.values(), on, WATER + PARTS)
         self.lua(STEPS, SWITCH + " 1")
         time.sleep(1)
         print(self.lua(RESET))
