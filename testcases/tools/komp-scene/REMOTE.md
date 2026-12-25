@@ -174,6 +174,13 @@ Learned with the common run on 25 December 2026, 14:40 to 15:20, [report](../../
 - **How many of a thing the hero holds:** `Forms.holds(form(0x14))` of `komp_forms.py`, no menu. Give him one thing first and see it, then a 0 means something.
 - `forceav health 5000` left the hero of the test save at 73.
 
+Learned with the rings on 25 December 2026, 16:30 to 16:40, `komp_rings.py`:
+
+- 🔴 **`draw` with nothing in the hand shuts the channel.** The action has begun and then finds no weapon, the game has to be ended by its number. For fists press the player's own action, `press("Combat/IA_Game_Combat_ReadyItem", 1)`.
+- **A camera close to the hero shows him transparent.** `VCharacterFadeInOutComponent` gives his meshes a DitherScale of 3. Switch its tick off and set `SetDitherScale(0)` on `GetAllVisibleMeshComponents(true)`, `SOLID` in the stand. The list comes as a plain table here, without `ForEach`.
+- **A picture of a hand, a foot, a buckle:** a `CameraActor` as view target, placed by the bones of the hero, `CAMERA` in the stand. The hero stays in the picture, `wcam` hides him.
+- **`player.removeallitems`** makes a hero with bare hands in four seconds, nothing stays worn.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

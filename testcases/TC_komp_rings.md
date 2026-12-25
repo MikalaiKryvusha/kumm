@@ -1,0 +1,49 @@
+# Test cases — four rings, KrinikOblivionFourRings
+
+**Created:** 2026-12-25 · **Under test:** the module of [epic 82](../plans/82_EPIC_native_four_rings.md), pack 0.5.0 · **Stand:** `testcases/tools/komp_rings.py`, a hidden desktop
+**Test basis:** Nikolai's words of 21 and 25 December 2026 in epic 82 · the acceptance list of epic 82 · how the game does it with two, [research 82](../researches/82_native_four_rings.md)
+
+## 1. Goal vector
+
+Achieve: the hero wears two rings on each hand, sees all four on four fingers, and the game treats the third and the fourth exactly as it treats the first two.
+
+## 2. Requirements
+
+| # | Requirement | Fit criterion |
+|---|---|---|
+| R1 | WHILE fewer than two rings are worn, the module shall leave every decision to the game | hand, mark, finger and effects equal the control run without the module |
+| R2 | WHEN a third or fourth ring is put on, the hero shall wear it and lose none | marks in the bag: 3, then 4, no more than two on a hand |
+| R3 | IF four rings are worn, THEN a fifth shall be refused before anything of it happens | the same four marks, no effect of the fifth starts, one line of text on the screen |
+| R4 | The hero shall show every worn ring on a finger of its own, from behind, from his own eyes and as the figure of the bag | the mesh on each finger is the mesh of the form that is worn there |
+| R5 | WHEN a ring is taken off, its finger alone shall be empty | the three others keep form, finger and effect |
+| R6 | Every worn ring shall act exactly once | the value of the hero = base + the sum of the worn, after each step |
+| R7 | WHEN a save is loaded, also in a new start of the game, rings, fingers and effects shall be the same | the four rows of fingers before and after are equal |
+| R8 | WHEN a save of 0.4.x with four rings is loaded, the hero shall wear the same four, two on each hand | forms and count equal, marks 2 and 2 |
+| R9 | WHERE the module is absent, a save made with it shall load, and the game shall go on with its own two hands | the game stands, rings can be taken off and put on |
+| R10 | Nothing shall run in a frame without an event, no command of the old console shall be sent | no tick handler in the source, the mark of the achievements stays on |
+
+## 3. Dimensions
+
+Hand of the record: right 40, left 80, both C0 · number worn: 0, 1, 2, 3, 4, 5th asked · the thing: plain, enchanted by the game, enchanted by the player, of a quest, two of one record, of a plugin · the way: row of the bag, quick key, script · the view: behind, own eyes, figure · gloves on, off · the save: same start, new start, 0.4.x, without the module · other people keep two hands.
+Left out: the version for Game Pass, other heroes in one start more than once, rings of mods outside the pack.
+
+## 4. Cases
+
+| # | Kind | Steps | Expected | Status |
+|---|---|---|---|---|
+| C0 | control | without the module and without Redux: put on 1, 2, 3 plain rings, look, save, load | hands by the record, the third replaces one, after the load one ring at most is seen [guess from the code] | not run |
+| C1 | smoke | with the module: put on four rings from the bag | four marks, four models on four fingers, still of both hands | not run |
+| C2 | smoke | take them off one after the other | after each step the finger and the mark of that ring alone are gone | not run |
+| C3 | boundary | ask for a fifth from the bag, then by a quick key, five times in a row | refused each time, a sentence on the screen, the same four | not run |
+| C4 | boundary | take one of the four off, ask for the fifth again | worn, on the finger that is free | not run |
+| C5 | effects | four rings with known magnitudes, each step read by `player.getav` | base + sum at every step, base at the end | not run |
+| C6 | pair | two rings of one record, plain and enchanted | as in C0 with two, both counted | not run |
+| C7 | quest | a ring that a quest holds on: put on, take off while held | the game's own answer | not run |
+| C8 | look | four rings seen from behind, own eyes, figure of the bag, sword in hand, a spell | each on its finger, none in the air | not run |
+| C9 | gloves | gauntlets on and off | all four hidden and back as the game hides two | not run |
+| C10 | save | four rings, quicksave, load, then a new start | same forms, fingers, effects | not run |
+| C11 | old save | the save of 0.4.6 with four rings, a copy | R8, the bag has no leftover of Redux | not run |
+| C12 | absent | the save of C10 without the module | R9 | not run |
+| C13 | neighbours | shield, torch, amulet, a robe on and off, another person puts on rings | as before | not run |
+| C14 | achievements | C1 to C3 and a save without one console command | `ach2.py` says the mark is on | not run |
+| C15 | cost | the handlers of the module over C1 to C10 | count, sum and worst call in the log, nothing while nothing changes | not run |

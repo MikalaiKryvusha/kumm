@@ -1,0 +1,263 @@
+"""The stand of the four rings, epic 82, cases of testcases/TC_komp_rings.md. The game stands on a hidden desktop. [NOT-TESTED]
+
+  komp_rings.py open <run name> [folder with saves]        takes the machine lock as kumm-rings, starts the installed pack, enters the world and leaves the game open
+  komp_rings.py step <run name> <method> [arguments]       one thing in the open game, for example `step r1 fingers`
+  komp_rings.py close <run name>                           quits, waits until every save is back, gives the lock back
+
+Pictures and logs of a run lie in .work/rings050/runs/<run name>. Nothing here is part of the pack: the models of `fingers` are hung on the hero from outside, for the
+choice of the two new fingers alone.
+"""
+
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+KUMM = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
+import komp_session as session  # noqa: E402
+
+WORK, WHO = KUMM / ".work/rings050", "kumm-rings"
+SAVES = KUMM / ".work/save276/overlay_clean"
+
+# What every piece of Lua below needs: the hero, his two meshes, an asset by its short path.
+HEAD = """
+ local pc=controller() local hero=pc:K2_GetPawn()
+ local function asset(short)
+  local path="/Game/"..short.."."..short:match("[^/]+$") local o=StaticFindObject(path)
+  if not valid(o) then LoadAsset(path) o=StaticFindObject(path) end
+  return valid(o) and o or nil
+ end
+ local function numbers(text) local out={} for n in text:gmatch("[-%d.]+") do out[#out+1]=tonumber(n) end return out end
+ local function at(mesh,bone) local v=mesh:GetSocketLocation(FName(bone)) return {X=v.X,Y=v.Y,Z=v.Z} end
+"""
+# arg, one ring a line: mesh of the ring|bone or socket|x y z|roll pitch yaw|scale. Everything hung before goes first.
+HANG = HEAD + """
+ KompRings=KompRings or {}
+ for _,c in ipairs(KompRings) do if valid(c) then c:K2_DestroyComponent(c) end end
+ KompRings={}
+ local class,said=StaticFindObject("/Script/Engine.StaticMeshComponent"),{}
+ local bodies={hero.Mesh,hero.FirstPersonSkeletalMeshComponent}
+ for line in arg:gmatch("[^;]+") do
+  local ring,bone,place,turn,size=line:match("^([^|]+)|([^|]+)|([^|]*)|([^|]*)|([^|]*)$")
+  local mesh=asset("Art/Clothes/Ring/"..ring) if not mesh then return "no model "..ring end
+  local p,r,s=numbers(place),numbers(turn),tonumber(size)
+  for i=1,2 do
+   local body=bodies[i]
+   if valid(body) then
+    local one={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=0,Y=0,Z=0},Scale3D={X=1,Y=1,Z=1}}
+    local c=hero:AddComponentByClass(class,true,one,false)
+    c:SetMobility(2) c:SetStaticMesh(mesh) c:SetCollisionEnabled(0)
+    c:K2_AttachToComponent(body,FName(bone),0,0,0,false)
+    c:K2_SetRelativeLocationAndRotation({X=p[1],Y=p[2],Z=p[3]},{Roll=r[1],Pitch=r[2],Yaw=r[3]},false,{},true)
+    c:SetRelativeScale3D({X=s,Y=s,Z=s})
+    KompRings[#KompRings+1]=c
+   end
+  end
+  said[#said+1]=ring.." "..bone
+ end
+ return table.concat(said,", ")
+"""
+# The length of a finger's first bone and what the bones of the first person say about the same.
+BONES = HEAD + """
+ local out={}
+ for _,side in ipairs({"l","r"}) do for _,f in ipairs({"index","middle","ring","pinky","thumb"}) do
+  local a,b=at(hero.Mesh,f.."_01_"..side),at(hero.Mesh,f.."_02_"..side)
+  out[#out+1]=("%s_%s %.2f"):format(f,side,math.sqrt((a.X-b.X)^2+(a.Y-b.Y)^2+(a.Z-b.Z)^2))
+ end end
+ return table.concat(out," ")
+"""
+# A camera that looks at the back of a hand. arg: side distance angle height lens. The hero stands still meanwhile.
+CAMERA = HEAD + """
+ local side,far,turn,lift,lens=arg:match("^(%a) ([-%d.]+) ([-%d.]+) ([-%d.]+) ([-%d.]+)$")
+ far,turn,lift,lens=tonumber(far),math.rad(tonumber(turn)),tonumber(lift),tonumber(lens)
+ local m=hero.Mesh
+ local palm,index,pinky,tip=at(m,"hand_"..side),at(m,"index_01_"..side),at(m,"pinky_01_"..side),at(m,"middle_02_"..side)
+ local function sub(a,b) return {X=a.X-b.X,Y=a.Y-b.Y,Z=a.Z-b.Z} end
+ local function one(v) local n=math.sqrt(v.X^2+v.Y^2+v.Z^2) return {X=v.X/n,Y=v.Y/n,Z=v.Z/n} end
+ local function cross(a,b) return {X=a.Y*b.Z-a.Z*b.Y,Y=a.Z*b.X-a.X*b.Z,Z=a.X*b.Y-a.Y*b.X} end
+ local along,wide=one(sub(tip,palm)),one(sub(pinky,index))
+ local back=one(cross(along,wide)) if side=="l" then back={X=-back.X,Y=-back.Y,Z=-back.Z} end
+ local to={X=(index.X+pinky.X+tip.X*2)/4,Y=(index.Y+pinky.Y+tip.Y*2)/4,Z=(index.Z+pinky.Z+tip.Z*2)/4}
+ local from={} for _,n in ipairs({"X","Y","Z"}) do
+  from[n]=to[n]+far*(back[n]*math.cos(turn)+along[n]*math.sin(turn))+lift*wide[n]
+ end
+ local math_=StaticFindObject("/Script/Engine.Default__KismetMathLibrary") local gs=StaticFindObject("/Script/Engine.Default__GameplayStatics")
+ local look=math_:FindLookAtRotation(from,to)
+ if not (KompHandCamera and valid(KompHandCamera)) then
+  local place={Rotation={X=0,Y=0,Z=0,W=1},Translation=from,Scale3D={X=1,Y=1,Z=1}}
+  KompHandCamera=gs:BeginDeferredActorSpawnFromClass(pc,StaticFindObject("/Script/Engine.CameraActor"),place,1,nil,1)
+  gs:FinishSpawningActor(KompHandCamera,place,1)
+ end
+ KompHandCamera:K2_SetActorLocationAndRotation(from,look,false,{},true)
+ local c=KompHandCamera.CameraComponent c:SetFieldOfView(lens) c.bConstrainAspectRatio=false
+ c.PostProcessSettings.bOverride_DepthOfFieldFstop=true c.PostProcessSettings.DepthOfFieldFstop=32
+ pc:SetViewTargetWithBlend(KompHandCamera,0,0,0,false)
+ return ("camera %.0f %.0f %.0f"):format(from.X,from.Y,from.Z)
+"""
+OFF = HEAD + """
+ pc:SetViewTargetWithBlend(hero,0,0,0,false) return "back"
+"""
+STILL = HEAD + """
+ hero.Mesh.bPauseAnims=arg=="on" return tostring(hero.Mesh.bPauseAnims)
+"""
+
+# The game fades a hero who stands before the camera, seven of his meshes had a DitherScale of 3 on 25 December 2026.
+SOLID = """
+ local hero=controller():K2_GetPawn() local out={}
+ for _,c in ipairs(FindAllOf("VCharacterFadeInOutComponent") or {}) do
+  if valid(c) then c:SetComponentTickEnabled(false) out[#out+1]=c:GetFullName():match("[^.]+$") end
+ end
+ local n,was=0,{}
+ local function clear(mesh) if valid(mesh) then n=n+1 was[#was+1]=("%.2f"):format(mesh.DitherScale) mesh:SetDitherScale(0) end end
+ clear(hero.Mesh)
+ for _,e in pairs(hero:GetAllVisibleMeshComponents(true)) do clear(type(e)=="table" and e or e:get()) end
+ return n.." meshes solid, were "..table.concat(was," ").." fade off in "..#out
+"""
+
+STOCK = {"l": ("Jewelry_Ring_l_Socket", "0 0 0", "0 0 0", "1"), "r": ("Jewelry_Ring_r_Socket", "0 0 0", "0 0 0", "1")}
+SIZE = {"index": .94, "middle": .96, "ring": .92, "pinky": .82, "thumb": 1.1}
+TUNE = {}           # finger and side: x y z, roll, scale, for a try by hand: step <run> tune pinky_l 2.4 0 0 -20 .84
+
+
+def ring(model, finger, side):
+    """A line for HANG. The bone of a right hand points the other way, the socket of the game says the same by its numbers."""
+    if finger == "index":
+        return "|".join((model, *STOCK[side]))
+    if tried := TUNE.get(f"{finger}_{side}"):
+        x, y, z, roll, size = tried
+        return f"{model}|{finger}_01_{side}|{x} {y} {z}|{roll} 0 0|{size}"
+    way = 1 if side == "l" else -1
+    return f"{model}|{finger}_01_{side}|{2.6 * way} {-.04 * way} {.06 * way}|{0 if side == 'l' else 180} 0 0|{SIZE[finger]}"
+
+
+def stand(folder):
+    import run  # of komp-mods045
+
+    class Rings(run.Run):
+        def ask(self, body, arg=""):
+            answer = self.g.ask(body, arg)
+            session.say(answer[:300])
+            return answer
+
+        def bones(self):
+            self.ask(BONES)
+
+        def hang(self, *lines):
+            self.ask(HANG, ";".join(lines))
+
+        def hand(self, label, side="l", far="34", turn="0", lift="0", lens="26"):
+            self.ask(CAMERA, f"{side} {far} {turn} {lift} {lens}")
+            self.ask(SOLID)
+            time.sleep(1.5)
+            self.g.still(label, 3840)
+
+        def view(self, wanted="behind"):
+            """behind or eyes. The player's own key changes the view, SwitchPOV leaves the hero without head and arms, REMOTE.md."""
+            import cases  # of komp-combat
+            for _ in range(5):
+                now = self.g.ask(cases.VIEW)
+                session.say("view", now)
+                if (int(now.split()[1]) == 0) == (wanted == "eyes"):
+                    return
+                self.g.press("Actions/IA_Game_Actions_TogglePOV", 1)
+                time.sleep(1.5)
+            raise AssertionError("the view does not change")
+
+        def hold(self, on="on"):
+            """The hero stands like a statue and the interface is away, or both come back."""
+            self.ask(STILL, on)
+            self.ask(f'SetHud({"false" if on == "on" else "true"}) return "interface"')
+
+        def bare(self):
+            """Nothing on and nothing in the bag. The save of the stand comes back after the run."""
+            self.g.console("player.removeallitems")
+            time.sleep(4)
+
+        def fingers(self, *only):
+            """One still for every hand and every finger a new ring could take, the stock ring beside it."""
+            self.view()
+            self.hold()
+            for finger in only or ("middle", "ring", "pinky", "thumb"):
+                self.hang(*(ring(m, f, s) for s in "lr" for m, f in (("SM_gold_diamond_Ring", "index"), ("SM_silver_ruby_Ring", finger))))
+                for side in "lr":
+                    self.hand(f"{finger}_{side}", side)
+
+        def tune(self, place, *numbers):
+            """One hand with the ring of the game and a second one at a place given by hand."""
+            finger, side = place.split("_")
+            TUNE[place] = numbers
+            self.hang(ring("SM_gold_diamond_Ring", "index", side), ring("SM_silver_ruby_Ring", finger, side))
+            self.hand(f"tune_{place}", side)
+
+        def eyes(self, weapon="", *only):
+            """What the player sees of his own hands: raised, with fists or with a weapon, for every finger."""
+            if weapon:
+                self.g.console(f"player.additem {weapon} 1")
+                self.g.console(f"player.equipitem {weapon}")
+                time.sleep(2)
+            self.ask(OFF)
+            self.view("eyes")
+            self.hold("off")
+            # `draw` of the remote with nothing in the hand is an error behind «started», it shuts the channel until the game ends, run f1.
+            self.g.press("Combat/IA_Game_Combat_ReadyItem", 1)
+            time.sleep(2.5)
+            self.ask('SetHud(false) return "interface"')
+            for finger in only or ("middle", "ring", "pinky"):
+                self.hang(*(ring(m, f, s) for s in "lr" for m, f in (("SM_gold_diamond_Ring", "index"), ("SM_silver_ruby_Ring", finger))))
+                time.sleep(1)
+                self.g.still(f"eyes_{'fists' if not weapon else 'sword'}_{finger}", 3840)
+
+        def lua(self, file, arg=""):
+            self.ask(Path(file).read_text("utf8"), arg)
+
+        def shot(self, label):
+            self.g.still(label, 3840)
+
+        def off(self):
+            self.ask(OFF)
+
+    return Rings(folder)
+
+
+def inside(what, name, *rest):
+    folder = WORK / "runs" / name
+    if what == "open":
+        os.environ["KOMP_CALM"] = "1"
+        session.start(folder, WHO, rest[0] if rest else SAVES)
+        return 0
+    if what == "close":
+        session.stop(folder)
+        return 0
+    case = stand(folder)
+    case.case(rest[0], lambda: getattr(case, rest[0])(*rest[1:]))
+    return 1 if case.bad else 0
+
+
+def outside(what, name, *rest):
+    lock = session.LOCK
+    if what == "open":
+        taken = subprocess.run([*lock, "take", "--who", WHO, "--what", "four rings, " + name, "--minutes", "90"], capture_output=True, text=True, encoding="utf8")
+        print(taken.stdout.strip())
+        if taken.returncode:
+            return 3
+    output = WORK / "runs" / f"{name}_{what}_{time.strftime('%H%M%S')}.txt"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    join = [] if what == "open" else ["--join", WHO]
+    code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), *join, str(output), sys.executable, "-B", "-X", "utf8", __file__,
+                           "inside", what, name, *rest]).returncode
+    print(output.read_text("utf8", "replace")[-3500:])
+    if not session.running():
+        print(subprocess.run([*lock, "release", "--who", WHO], capture_output=True, text=True, encoding="utf8").stdout.strip())
+    return code
+
+
+if __name__ == "__main__":
+    command, *words = sys.argv[1:] or [""]
+    if command == "inside":
+        sys.exit(inside(*words))
+    if command not in ("open", "step", "close") or not words:
+        raise SystemExit(__doc__)
+    sys.exit(outside(command, *words))
