@@ -120,6 +120,13 @@ Framework skill source lives in `.kaif/skills-canonical/`. Use `node .kaif/kaif-
 - `tools/pack050/graphics_menu.py` puts main.lua, every script it asks for and that page into the catalogue, and `stamp` gives the module its build number.
 - `testcases/tools/komp_graphics_models.sh <Scripts>` runs the seven Lua models of the module, whole and with broken copies, no game.
 
+## Alchemy without an end, who does what
+
+- `github/mods/KrinikOblivionHeroLeveling/main.cpp` of the pack repository changes fifteen calls and 26 bytes of the game: the law of a potion, the chain of bottles, the points, the price of a level. `tools/pack050/leveling.py` builds it and lifts the limit in Simple Uncapped Skills.
+- `testcases/tools/komp_alchemy_dll.py <folder>` runs the built module beside the code of the game in Unicorn, no game needed. Its cases are those of `komp_alchemy_wrappers.py`, the numbers those of `komp_alchemy_model.py`.
+- `testcases/tools/komp_brew_module.py` and `komp_brew_rest.py` brew in the running game on the hidden desktop, both stand on `komp_brew201.py`.
+- `testcases/tools/komp_look047.py` makes the stills of the roads, inns, wayshrines and wells of 0.4.7, seven starts.
+
 ## Key decisions embedded in the architecture
 
 - **Chrome over an HTTP client.** Nexus is behind Cloudflare and its `download_link` API is premium-only.

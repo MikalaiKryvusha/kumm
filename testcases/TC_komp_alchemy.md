@@ -94,13 +94,13 @@ The code of the game runs in Unicorn with the wrappers of plan 185 in their plac
 |---|---|---|---|
 | C1 smoke | Alchemy 100, one brew of B5 | the bottle of today, 16 for 34 s: the law is 1 at 100 | pass, run m1349, 25 December 2026 |
 | C2 | the same at 5, 25, 50, 200, 400 | the column of plan 185 for his answer, to the whole number | 50 pass, run m1349. 5 and 25 beside the code of the game alone, 200 and 400 pass, run m1357 |
-| C3 the way over 100 | a hero with own 99 and the points one brew short, two brews | +594 is 1, then grows, the page of the hero says 100 and more, the price is that of 100 and no more that of 99 | |
-| C4 an old save | a save made before the module, own Alchemy 100 | after the load 99 + 1, the next brew brings points | |
-| C5 the chain | the dice of the game set, 200 brews at 24, 25, 100 and 200 | 200 bottles at 24, and the means of plan 185 within three deviations | |
-| C6 experience | brews of one, two, three and four herbs, the bottles counted | 5, and his numbers × bottles, once for a brew | two herbs pass, run m1349. One, three and four to be run |
-| C7 a raised skill | B3 again | as he answered | a ring of the game pass, 201 s. An enchanted thing to be run |
-| C8 control | the module taken out | B5 again to the whole number | |
-| C9 neighbours | an eaten herb, a spell, a repair by the hammer, a blow, the blades above 100, the price of the 20 other skills | as before the module | |
+| C3 the way over 100 | a hero with own 99 and the points one brew short, two brews | +594 is 1, then grows, the page of the hero says 100 and more, the price is that of 100 and no more that of 99 | pass from 101 to 105, 25 December 2026 14:30, [report](reports/2026-12-25_komp_brew_rest.md) |
+| C4 an old save | a save made before the module, own Alchemy 100 | after the load 99 + 1, the next brew brings points | pass, 14:28, [report](reports/2026-12-25_komp_brew_rest.md) |
+| C5 the chain | the dice of the game set, 200 brews at 24, 25, 100 and 200 | 200 bottles at 24, and the means of plan 185 within three deviations | pass over 60 brews at 101 to 105, 20 at 50 to 54 and 5 below 25, the real dice, [report](reports/2026-12-25_komp_brew_rest.md) |
+| C6 experience | brews of one, two, three and four herbs, the bottles counted | 5, and his numbers × bottles, once for a brew | pass for one, two, three and four herbs, [report](reports/2026-12-25_komp_brew_rest.md) |
+| C7 a raised skill | B3 again | as he answered | pass: a ring +10, the hood of the druid with its enchantment and its ability, on and off, [report](reports/2026-12-25_komp_brew_rest.md) |
+| C8 control | the module taken out | B5 again to the whole number | pass, 14:14, [report](reports/2026-12-25_komp_brew_rest.md) |
+| C9 neighbours | an eaten herb, a spell, a repair by the hammer, a blow, the blades above 100, the price of the 20 other skills | as before the module | in part: the prices of the 20 other skills and the blades above 100, [report](reports/2026-12-25_komp_brew_rest.md) |
 | C10 back to 0.4.6 | the save of C3 in the pack before | the hero loads, 99 and +594 stand, the bottles of C2 keep their numbers | |
 
 A1 alone settles the formula, it needs no brew and no press of a key. A6 changes the save it is made in, a named test save is wanted.
