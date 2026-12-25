@@ -304,17 +304,21 @@ class Stand(run.Run):
     def windows(self, quiet=4, longest=90):
         """Every window that stops the world gets its first button, until none has come for `quiet` seconds. The end of the guild of mages brings a dozen of them one after
         the other with a second between, run old144017. IsFreezing may stay true behind a closed window, so nothing left to press counts as quiet as well."""
-        said, last, ends = [], time.time(), time.time() + longest
+        said, last, ends, first = [], time.time(), time.time() + longest, True
         while time.time() - last < quiet:
             if time.time() > ends:
                 raise RuntimeError(f"windows without an end: {said[-3:]}")
-            answer = "nothing"
-            if self.g.ask(HELD) == "true":
-                self.notices += [x for x in self.texts() if len(x) > 40]
+            answer, held = "nothing", self.g.ask(HELD) == "true"
+            if held or first:           # the first look asks for a window in any case: one that came over a talk may stand without holding the world
+                words, first = [x for x in self.texts() if len(x) > 40], False
                 answer = self.g.ask(run.POPUP)
-                if answer == "no window":
+                if held or answer == "closed":
+                    self.notices += words
+                if not held and answer == "closed":
+                    session.say("INFO", "a window stood and the world went on:", words)
+                if held and answer == "no window":
                     answer = self.g.ask(MESSAGE)
-            if answer not in ("nothing", "no message"):
+            if answer not in ("nothing", "no message", "no window"):
                 said.append(answer)
                 last = time.time()
             time.sleep(.8)

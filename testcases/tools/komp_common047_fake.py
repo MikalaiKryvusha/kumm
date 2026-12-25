@@ -402,7 +402,7 @@ class Game:
         if "VAlchemyMenuViewModel" in body or body in (c.WISHES, c.LINES, c.STEP_TO, c.FILTERS):
             return self.alchemy(body, arg)
         if body == c.HELD:
-            return "true" if self.window() or self.menu else "false"
+            return "true" if self.window() and self.fault != "a window without a hold" or self.menu else "false"
         if body == c.run.POPUP:
             if not self.window():
                 return "no window"
@@ -615,6 +615,7 @@ EXPECTED = [
     ("guild", "0.4.7", "old words", ("stage 20", "stage 25", "stage 110", "stage 115")),
     ("guild", "0.4.7", "no words", ("its language",)),
     ("guild", "0.4.7", "silent fence", ("how much was sold",)),
+    ("guild", "0.4.7", "a window without a hold", ()),
     ("guild", "0.4.7", "deaf", ("Armand says", "stage 20", "«not yet» at 249", "how much was sold", "stage 25", "no «not yet» at 250")),
     ("guild", "0.4.7", "Armand stands far", ("the stand: Armand", "Armand says", "stage 20", "«not yet» at 249", "how much was sold", "stage 25", "no «not yet» at 250")),
     ("fire", "0.4.6", "", ()),
