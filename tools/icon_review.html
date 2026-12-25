@@ -269,6 +269,7 @@ function fits(i){
 }
 function select(i,choice){
  const previous=get(i).choice;
+ if(choice==='yes'&&previous==='yes'&&get(i).pick){notify(number(i)+' · вариант '+get(i).pick+' уже принят');return}       // the shot he has chosen stands, a second yes does not take it back
  const next=previous===choice?'':choice;
  edit(i,next==='yes'?{choice:next}:{choice:next,pick:''});
  if(!fits(i)&&!$('detail').open){
@@ -279,8 +280,8 @@ function select(i,choice){
  }
 }
 function pick(i,k){
- const again=get(i).pick===k;
- edit(i,{pick:again?'':k,choice:again?'':'yes'});
+ if(get(i).pick===k)return;           // a double click keeps it, «Заменить» takes it back
+ edit(i,{pick:k,choice:'yes'});
  renderCounts();paint(active.get(i.key),i);if($('detail').open)paint($('detail'),i)
 }
 function paint(el,i){
