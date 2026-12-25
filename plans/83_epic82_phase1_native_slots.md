@@ -21,7 +21,7 @@ Determine how the unmodified game handles two ring positions and where an extens
 
 [AI] From the code read in [research 82](../researches/82_native_four_rings.md), nothing of it is written or has run. A Mainspring module, KrinikOblivionFourRings, seven functions of the game are hooked at their start, no tick, no console, no change of a record.
 
-1. **Who decides stays the game.** 6649B80 `(bag, hand)` is asked by two functions alone, the one that puts a thing on and the wrapper that tells Unreal. For the bag of the hero our answer names the hand with fewer rings as free and the other as taken, so the game puts the third and the fourth on by its own code and takes nothing off. For everybody else the game answers.
+1. **Who decides stays the game.** 6649B80 `(bag, hand)` is asked by two functions alone, the one that puts a thing on and the wrapper that tells Unreal. For the bag of the hero our answer is the one of the game while a hand is bare. With a ring on both hands it calls a hand taken only when it wears two, `taken` in rules.hpp, so the game puts the third and the fourth on by its own code and takes nothing off. For everybody else the game answers.
 2. **The two new places** are a second ring of the right hand and a second of the left one. The mark in the bag is the game's own, 1B right, 1C left, so the save needs nothing new for them.
 3. **The fifth** is refused at the start of 65AA960, before a sound or an effect, with one sentence through 656C7F0. The four stay.
 4. **What is worn goes to Unreal** as the whole set, after every change (680CB50) and after the outfit is sent anew (680BBD0): four messages of our own in the queue of the game, 65999F0. That also ends the fault of the game that shows one ring at most after a load.
