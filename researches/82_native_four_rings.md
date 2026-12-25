@@ -40,6 +40,15 @@ Steam 1.512.105.0, static reading of the executable and of the reflection dump `
 - **680BBD0 sends the whole outfit to Unreal anew** (from slot A8, slot B8 and slot 20 of the hero, among them the load of a save). It walks the 16 places from the last to the first and calls 680CB50 with the hand always 0, and a thing covers every place its record names. A ring names 6 and 7. So the ring of the left hand is sent as the right one, and the ring of the right hand is left out. After a load the hero shows one ring at most, on the wrong hand. That is the complaint Nexus 5871 describes. Seen in the code, not in the game yet.
 - The message for a ring is chosen again in the wrapper, by the same rule as the mark but in a second copy, 6807CC3 to 6807D6A. Whoever changes the rule has to change both.
 
+### Seen in the game, 25 December 2026, 18:25 to 18:36, runs r1 and r2 of `komp_rings.py`
+
+Full RU, the pack t8 with Redux and its scripts out, a hero with nothing on, five rings that each raise another attribute.
+
+- **The marks are as read above.** Without any module: the first ring goes to the right hand, the second, a right one too by its record, to the left. The third takes the right one off, its effect ends.
+- **The picture then lies.** The third ring has the mark of the right hand and its model hangs on the LEFT socket, the emerald that is worn there has no model any more. When the emerald goes off, no ring is on a hand while the silver one is worn. So the second copy of the rule, 6807CC3, is a fault the player sees with two rings, no load is needed for it.
+- **A third fault of the game, in the first person.** 48403D0, a change of the view, calls 4830170 for the four slots with a model for the own eyes, 2, 4, 7 and 8, the set stands at 9304BF0. 4830170 makes the actor of the ring anew and does not hang its model on the arm, only 4833E30 does that behind its own call. So after a change of the view the rings of the game are gone from the hero's own hands, the model sits on the empty root of its actor. Seen in r2: `SM_jade_ruby_Ring` on `Root Skeletal Mesh` at `Jewelry_Ring_r_Socket`.
+- **Raised hands need four frames.** `IA_Game_Combat_ReadyItem` with one frame of input did nothing, with four the fists came up.
+
 ### The way of a message, and a way for ours
 
 65999F0 `(actor, name, handler, form number, flag)` puts a message with any handler into the queue of the game, 47386E0 is only one of them. The handler gets `(pairing entry, number, flag)` and D890E0 turns the entry into the actor. So a module can send its own message in the order of the game instead of keeping a queue of its own.

@@ -176,7 +176,7 @@ Learned with the common run on 25 December 2026, 14:40 to 15:20, [report](../../
 
 Learned with the rings on 25 December 2026, 16:30 to 16:40, `komp_rings.py`:
 
-- 🔴 **`draw` with nothing in the hand shuts the channel.** The action has begun and then finds no weapon, the game has to be ended by its number. For fists press the player's own action, `press("Combat/IA_Game_Combat_ReadyItem", 1)`.
+- 🔴 **`draw` with nothing in the hand shuts the channel.** The action has begun and then finds no weapon, the game has to be ended by its number. For fists press the player's own action for four frames, `press("Combat/IA_Game_Combat_ReadyItem", 4)`, with one the hands stay down, seen 25 December 2026 18:28. It is a toggle, ask `WeaponsPairingComponent:IsWeaponDrawn()` first.
 - **A camera close to the hero shows him transparent.** `VCharacterFadeInOutComponent` gives his meshes a DitherScale of 3. Switch its tick off and set `SetDitherScale(0)` on `GetAllVisibleMeshComponents(true)`, `SOLID` in the stand. The list comes as a plain table here, without `ForEach`.
 - **A picture of a hand, a foot, a buckle:** a `CameraActor` as view target, placed by the bones of the hero, `CAMERA` in the stand. The hero stays in the picture, `wcam` hides him.
 - **`player.removeallitems`** makes a hero with bare hands in four seconds, nothing stays worn.

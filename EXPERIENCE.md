@@ -118,6 +118,22 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 class: stale-render-at-a-reused-name
 mechanized: [capture receipt and isolated staging](testcases/tools/komp_items_shoot.py), [pitch-only retry and actor cleanup](testcases/reports/2026-12-25_komp050_icons.md). A complete PNG and mask at the expected resolution can still belong to an earlier view.
 
+### EXP-0870 · 2026-12-25 · ❌→✅ · #oblivion #stand #saves #tools
+class: the-stop-takes-the-guard-along
+none-cheap: the guard has to be a process nobody of this chat owns
+**Context:** a run went wrong, the background task was stopped and the programs of the stand ended by their numbers.
+**Result:** ❌ the guard that brings the saves of the player back was a child of that task and went with it. His settings stood replaced by the 568 bytes of a first start. ✅ `komp_saves_back.py <run folder>` did the same steps from the same copy, 64 of 64 compared.
+**Lesson:** a run with a guard is ended by its own `close`, never by stopping the task. When it was stopped all the same, look at `verified.txt` of the run first, before anything else.
+**Trigger:** TaskStop or Stop-Process near a game that komp_run.ps1 has started.   → link: testcases/reports/2026-12-25_komp050_four_rings.md
+
+### EXP-0869 · 2026-12-25 · ❌→✅ · #cpp #mspr #native #testing #claims
+class: evidence-of-something-else
+mechanized: `komp_rings.py` prints the first line of the module in every look, a module that refused is seen at once
+**Context:** a module of seven hooks, its bytes compared with the game file by a script, never started.
+**Result:** ❌ it refused to start: the bytes stood as lists inside of a call, `place("…", {0x48, …})`, and were gone when the loader read them. The script had compared the source and not the program. ❌ In the same hour a test of the composer was called passed to the owner because the shell line ended with code 0, the code of `grep` and `date` behind it. Two of its 30 cases were red. ✅ Both named and repaired within minutes.
+**Lesson:** a table that a library keeps by its address is `static`. And a run is green when its own last line says so, not when the line of the shell does: read «Ran N tests, OK» before the word «passed».
+**Trigger:** a pointer to a list in braces in C++ · `test | grep; date` in one line of the shell.   → link: plans/83_epic82_phase1_native_slots.md
+
 ### EXP-0868 · 2026-12-25 · ✅ · #oblivion #recon #native #design
 class: the-limit-is-looked-for-in-the-data-before-the-design
 none-cheap: read who writes and who reads the state of the thing, then count what the save can hold

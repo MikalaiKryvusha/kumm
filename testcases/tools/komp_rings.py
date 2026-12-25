@@ -4,6 +4,8 @@
   komp_rings.py pack bare                                  the same without any module of rings, for the control C0
   komp_rings.py pack off                                   every file of the game back as it was, each compared
   komp_rings.py open <run name> [folder with saves]        takes the machine lock as kumm-rings, starts the installed pack, enters the world and leaves the game open
+  komp_rings.py quiet <run name>                           for C14: no save of ours, no command of the console. The saves of the player whose mark of the achievements is off are taken
+                                                           away for the run, komp_run.ps1 brings all of them back, and the game goes on from the newest one that is left
   komp_rings.py step <run name> <method> [arguments]       one thing in the open game, for example `step r1 fingers`
   komp_rings.py close <run name>                           quits, waits until every save is back, gives the lock back
 
@@ -146,6 +148,7 @@ SEEN = HEAD + """
  end
  table.sort(out) return #out==0 and "no ring is on a hand" or table.concat(out,"; ")
 """
+DRAWN = 'local c=controller():K2_GetPawn().WeaponsPairingComponent return tostring(valid(c) and c:IsWeaponDrawn())'
 MANY = 'local p=controller():K2_GetPawn().ActorValuesPairingComponent local o={} for n in arg:gmatch("%d+") do o[#o+1]=p:GetIntModifiedActorValue(tonumber(n)) end return table.concat(o," ")'
 
 STOCK = {"l": ("Jewelry_Ring_l_Socket", "0 0 0", "0 0 0", "1"), "r": ("Jewelry_Ring_r_Socket", "0 0 0", "0 0 0", "1")}
@@ -173,7 +176,7 @@ def marks(forms):
     while node:
         row, node = forms.u64(node), forms.u64(node + 8)
         thing = row and forms.u64(row + 0x10)
-        if not thing or forms.kind(thing) != 0x16 or not int.from_bytes(forms.read(thing + 0xB8, 2), "little") & 0xC0:
+        if not thing or forms.kind(thing) != 0x16 or not (int.from_bytes(forms.read(thing + 0xB8, 2), "little") & 0xC0 or f"{forms.u32(thing + 0x10):08X}" in RINGS):     # with Redux a ring has no hand
             continue
         data = forms.u64(row)
         while data:
@@ -206,6 +209,25 @@ def pack(what, folder=None):
     print("PASS", len(files), "files of the game changed,", len(changed), "pictures of rings without Redux, back with: komp_rings.py pack off")
 
 
+def quiet(folder):
+    """session.start without an overlay and without KOMP_CALM, some saves left out. The names have blanks and Cyrillic letters, so they go through -Command."""
+    here = Path.home() / "Documents/My Games/Oblivion Remastered/Saved/SaveGames"
+    since = time.mktime((2026, 12, 23, 0, 0, 0, 0, 0, -1))          # read in saves_meta.sav on 25 December 2026: these three are off, every older one is on
+    out = [f.name for f in here.glob("*save*.sav") if f.name.startswith(("quicksave", "autosave")) and f.stat().st_mtime > since]
+    session.say("left out", len(out))
+    names = ",".join("'" + n.replace("'", "''") + "'" for n in out)
+    command = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", f"& '{HERE / 'komp_run.ps1'}' -Name {folder.name} -Who {WHO} -Out '{folder.parent.as_posix()}' -Without {names}"]
+    with folder.with_suffix(".out.txt").open("wb") as f:
+        guard = subprocess.Popen(command, stdout=f, stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
+    for _ in range(120):
+        if (folder / "game.txt").exists() and (folder / "game.txt").read_text().strip():
+            break
+        if guard.poll() is not None:
+            raise SystemExit("no start: " + folder.with_suffix(".out.txt").read_text("utf8", "replace"))
+        time.sleep(1)
+    subprocess.run([sys.executable, "-X", "utf8", str(HERE / "komp_enter.py"), str(folder), "ru"], check=True)
+
+
 def stand(folder):
     import run  # of komp-mods045
 
@@ -215,7 +237,7 @@ def stand(folder):
             session.say(answer[:300])
             return answer
 
-        def rows(self):
+        def bag_rows(self):
             """The bag as the player sees it, its rows alone. The menu has to be open."""
             import komp_common047
             return [x.split("|", 5) for x in self.g.ask(komp_common047.BAG).splitlines() if x.count("|") >= 5]
@@ -224,7 +246,10 @@ def stand(folder):
             for form in forms or RINGS:
                 self.g.console(f"player.additem {form} 1")
             self.open("Inventory")
-            for r in self.rows():
+            self.list()
+
+        def list(self):
+            for r in self.bag_rows():
                 session.say("row", r[0], "worn" if r[1] == "1" else "-", "x" + r[2], r[5])
 
         def look(self, label=""):
@@ -241,15 +266,58 @@ def stand(folder):
                 self.g.still(label, 3840)
 
         def wear(self, *words):
-            """A click on the row of the bag, as the mouse does it: on or off. The name as the bag shows it, a part is enough."""
+            """A click on the row of the bag, as the mouse does it: on or off. The name as the bag shows it, a part is enough. Of two rows with one name + takes the one in the bag, - the worn one."""
             import komp_common047
+            which = {"+": "0", "-": "1"}.get(words[-1])
+            words = words[:-1] if which else words
             name = " ".join(words).lower()
-            found = [r for r in self.rows() if name in r[5].lower()]
+            rows = self.bag_rows()
+            found = [r for r in rows if name == r[5].lower()] or [r for r in rows if name in r[5].lower()]
+            found = [r for r in found if which in (None, r[1])]
             assert len(found) == 1, f"{len(found)} rows for {name}"
             self.g.ask(komp_common047.CLICK, found[0][0])
             time.sleep(2)
             session.say("clicked", found[0][5], "was worn" if found[0][1] == "1" else "was not worn")
             self.look()
+
+        def refusal(self, *words):
+            """The click for one ring too many, and what the screen says in the seconds behind it: two stills and the visible texts."""
+            import komp_common047
+            name = " ".join(words).lower()
+            row = next(r for r in self.bag_rows() if r[5].lower() == name)
+            self.g.ask(komp_common047.CLICK, row[0])
+            for n in range(5):
+                said = [x for x in self.scene.send("widgets").splitlines() if "кольц" in x.lower() or "rings" in x.lower()]
+                session.say(n, [x.partition("\t")[2] for x in said])
+                if n in (0, 2):
+                    self.g.still(f"refusal_{n}", 1920)
+
+        def save(self):
+            """A quicksave, kept for a later start as .work/rings050/saves/<name of the run>."""
+            saved, began = Path.home() / "Documents/My Games/Oblivion Remastered/Saved/SaveGames", time.time()
+            self.scene.send("quicksave")
+            for _ in range(30):
+                time.sleep(1)
+                new = [p for p in saved.glob("quicksave*.sav") if p.stat().st_mtime > began - 1]
+                if new:
+                    break
+            assert new, "no new quicksave"
+            time.sleep(2)
+            keep = WORK / "saves" / Path(self.g.run).name
+            keep.mkdir(parents=True, exist_ok=True)
+            for file in (new[0], saved / "saves_meta.sav"):
+                (keep / ("quicksave.sav" if file == new[0] else file.name)).write_bytes(file.read_bytes())
+            session.say("saved", new[0].name, new[0].stat().st_size, "as", keep)
+
+        def load(self):
+            """The player's own key for the quick load, inside of this start."""
+            self.ask('local pc=controller() pc:QuickLoadInput_Pressed() pc:QuickLoadInput_Released() return "asked for the quick save"')
+            time.sleep(35)
+            self.look()
+
+        def turn_view(self, wanted):
+            self.view(wanted)
+            session.say("models", self.g.ask(SEEN))
 
         def menu(self):
             self.open("Inventory")
@@ -316,9 +384,12 @@ def stand(folder):
             self.ask(OFF)
             self.view("eyes")
             self.hold("off")
-            # `draw` of the remote with nothing in the hand is an error behind «started», it shuts the channel until the game ends, run f1.
-            self.g.press("Combat/IA_Game_Combat_ReadyItem", 1)
-            time.sleep(2.5)
+            # `draw` of the remote with nothing in the hand is an error behind «started», it shuts the channel until the game ends, run f1. The player's own action takes four
+            # frames, with one the hands stayed down, run r1. It is a toggle.
+            if self.ask(DRAWN) != "true":
+                self.g.press("Combat/IA_Game_Combat_ReadyItem", 4)
+                time.sleep(3)
+            assert self.ask(DRAWN) == "true", "the hands are down"
             self.ask('SetHud(false) return "interface"')
             for finger in only or ("middle", "ring", "pinky"):
                 self.hang(*(ring(m, f, s) for s in "lr" for m, f in (("SM_gold_diamond_Ring", "index"), ("SM_silver_ruby_Ring", finger))))
@@ -326,7 +397,7 @@ def stand(folder):
                 self.g.still(f"eyes_{'fists' if not weapon else 'sword'}_{finger}", 3840)
 
         def lua(self, file, arg=""):
-            self.ask(Path(file).read_text("utf8"), arg)
+            print(self.g.ask(Path(file).read_text("utf8"), arg))
 
         def shot(self, label):
             self.g.still(label, 3840)
@@ -343,6 +414,9 @@ def inside(what, name, *rest):
         os.environ["KOMP_CALM"] = "1"
         session.start(folder, WHO, rest[0] if rest else SAVES)
         return 0
+    if what == "quiet":
+        quiet(folder)
+        return 0
     if what == "close":
         session.stop(folder)
         return 0
@@ -357,14 +431,14 @@ def outside(what, name, *rest):
         with session.with_lock(WHO, "four rings, files of the pack", 5):
             pack(name, *rest)
         return 0
-    if what == "open":
+    if what in ("open", "quiet"):
         taken = subprocess.run([*lock, "take", "--who", WHO, "--what", "four rings, " + name, "--minutes", "90"], capture_output=True, text=True, encoding="utf8")
         print(taken.stdout.strip())
         if taken.returncode:
             return 3
     output = WORK / "runs" / f"{name}_{what}_{time.strftime('%H%M%S')}.txt"
     output.parent.mkdir(parents=True, exist_ok=True)
-    join = [] if what == "open" else ["--join", WHO]
+    join = [] if what in ("open", "quiet") else ["--join", WHO]
     code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), *join, str(output), sys.executable, "-B", "-X", "utf8", __file__,
                            "inside", what, name, *rest]).returncode
     print(output.read_text("utf8", "replace")[-3500:])
@@ -377,6 +451,6 @@ if __name__ == "__main__":
     command, *words = sys.argv[1:] or [""]
     if command == "inside":
         sys.exit(inside(*words))
-    if command not in ("pack", "open", "step", "close") or not words:
+    if command not in ("pack", "open", "quiet", "step", "close") or not words:
         raise SystemExit(__doc__)
     sys.exit(outside(command, *words))

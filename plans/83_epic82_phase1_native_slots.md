@@ -6,17 +6,23 @@
 
 Determine how the unmodified game handles two ring positions and where an extension can preserve that behavior. The result is a reproducible trace for each equip and unequip path, including a third-ring control, and a recorded comparison of possible extension points. This phase changes no released package.
 
-## State, 25 December 2026, 17:55
+## State, 25 December 2026, 18:50
+
+🎯 **The middle finger, one for both hands.** [OWNER] 25 December 2026 18:49 Minsk · the answer B on the page of [interview 067](../interviews/interview_067_komp_ring_finger.md), «Средний. Кольца стоят рядом и касаются друг друга. Рука выглядит богаче.» [AI] The words are those of the option he clicked. [/AI] The source has it already.
+
+**The module works in the game,** [report](../testcases/reports/2026-12-25_komp050_four_rings.md), builds 2 and 3, public half 73be901. The points below are those of 17:55, what the runs have answered stands behind each of them.
 
 - [x] The module is written and compiles without a warning, `.work/ft_rings/github/mods/KrinikOblivionFourRings`, commit 7cbd902 of the public half, not pushed: a push of that branch would publish 3d98aa6 too.
 - [x] Without the game: `test_rules.cpp`, 16 states of the hands, the memory of the fingers, the text of the save. `komp_rings_places.py`, seven places against the game file, a spoilt byte was found.
-- [ ] **Nothing of it has run in the game.** First run, one start: t4 or t5 with UnlimitedRingsRedux.esp out of Plugins.txt, the scripts of DynamicMagicCrafting off, KrinikFourRings.dll away, the new DLL in `MSPR/mods`. Then C1, C2, C3 of [the cases](../testcases/TC_komp_rings.md). The log line `KrinikOblivionFourRings 1.0.0 build …` in `MSPR/logs/MSPR.log` first, a refused place is named there.
-- [ ] **What the run has to answer:** do four effects live after a load, 65A1AB0 · is the text behind `LOC_SC_KR_RingsLimitFour` shown, the key came with the pack of Redux and its table has to stay · does the figure of the bag show slots 11 and 12 · does a ring in the first person appear when it is put on from behind · are two rings of one record possible at all.
-- [ ] The control C0 without any module of rings, before or after, one start.
-- [ ] **The page for Nikolai:** which finger, middle or ring finger or little finger, one for both hands. Still missing for it is the view of his own eyes, `komp_rings.py step <run> eyes` and `eyes 00000C0D`. Until then the source says the middle finger, one line, `newFinger`.
+- [x] Eight starts since 18:23, C0 to C6 and C9 to C12 pass, C8 in part. The plan of the first run was, one start: t4 or t5 with UnlimitedRingsRedux.esp out of Plugins.txt, the scripts of DynamicMagicCrafting off, KrinikFourRings.dll away, the new DLL in `MSPR/mods`. Then C1, C2, C3 of [the cases](../testcases/TC_komp_rings.md). The log line `KrinikOblivionFourRings 1.0.0 build …` in `MSPR/logs/MSPR.log` first, a refused place is named there.
+- [x] **What the run had to answer, all of it yes but the last:** four effects live after a new start and after a quick load · the text is shown · the figure shows slots 11 and 12 · a ring in the first person appears · two rings of one record are refused by the game itself, with the module and without. The questions were: do four effects live after a load, 65A1AB0 · is the text behind `LOC_SC_KR_RingsLimitFour` shown, the key came with the pack of Redux and its table has to stay · does the figure of the bag show slots 11 and 12 · does a ring in the first person appear when it is put on from behind · are two rings of one record possible at all.
+- [x] The control C0 without any module of rings: build 1 refused to start, so the first run was the control.
+- [x] **The page for Nikolai,** answered 18:49, the middle finger. From the hero's own eyes none of the three fingers shows a second ring, the fist hides it: which finger, middle or ring finger or little finger, one for both hands. Still missing for it is the view of his own eyes, `komp_rings.py step <run> eyes` and `eyes 00000C0D`. Until then the source says the middle finger, one line, `newFinger`.
 - [x] The step of the composer, `tools/pack050/four_rings.py` with `test_four_rings.py`, private 7f635ce of `feature/native-rings`, 25 December 18:10. The rows `four_rings` and `rings` were composed twice on the published 0.4.4 and verified. `ring_pictures.py` gives 200 pictures without Redux, one ring needed one name for both languages. Not merged into `0.4.7` yet: Codex has uncommitted work in `.work/ft_047`.
-- [ ] The words, written but not committed, in `.work/ft_rings/github`: README of the module, `mods.json`, `chapters.json`, the tables of the README. They promise what the game has not shown yet.
-- [ ] The save of 0.4.6 with four rings, a copy, C11.
+- [x] The words: README of the module, `mods.json`, `chapters.json`, the tables of the README, seen in the game before they went in. Merged with KrinikOblivionIcons into `0.4.7`, private 7df5490 pushed, public 5e3ba67 not pushed.
+- [ ] Trial pack t9 out of that, `.work/trial047/t9`, log `t9_build.txt`, then the first start of the composed pack.
+- [ ] C7 a ring of a quest, C13 the neighbours, C15 the cost with the bag open, the quick key of C3, a sword and a spell for C8, Full EN once.
+- [x] A save of the old mod with four rings, C11, 19:00. It was made on 0.5.0 t8 with Redux in it, the same mod as in 0.4.6.
 
 ## The build of the module, a proposal of 25 December 2026, 16:38, not shown to Nikolai yet
 
