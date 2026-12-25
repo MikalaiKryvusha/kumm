@@ -56,13 +56,14 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 
 - [x] Page 2, weapons, 135 things, port 50971, opened for him at 23:57. Walked before by `walk7.cjs`, all cases pass. Answers: `interviews/decisions/KrinikOblivionIcons_2.json`. **All 135 are answered at 00:14, all accepted,** [OWNER] 26 December 2026 00:15 Minsk · «вроде сделал». Which light he took for which material stands in the guide
 - [x] Page 3, port 50972, opened at 00:15: shields, rings, amulets, greaves, hoods, glass and what was turned, 201 things with one light each, beside 24 clothes he has accepted before. Walked before by `walk8.cjs`
-- [ ] Page 4, port 50973: all other stiff things, the red weapons of daedra and Mehrunes with the darker noon, 13 weapons shot anew, clothes in the old and in the newer light, 25 black things a step lighter
+- [x] Page 4, port 50973, opened at 00:58, 695 things, 440 open: first the 38 shields lighter and the eight things he sent back, then the red weapons and 13 weapons shot anew, then the rest, the clothes he has accepted before at the end. Helmets and metal have the soft light too, 25 black things one a step lighter. All cases of `walk7.cjs` pass. Answers: `interviews/decisions/KrinikOblivionIcons_4.json`
+- [x] The shoot is over, run sh4 closed at 00:56, verified 64. Every shot is cut, a new one needs a new start
 - [ ] **All 38 shields once more, lighter,** [OWNER] 26 December 2026 00:17 Minsk · «щиты темноваты», the same word stands on ten cards of page 3. Four lights each, two of noon at -4.3 and -3.6, two of the milk room at -5 and -4.4, `shields7.py`, they come on page 4
 - [ ] **The tear of Garridan, 706,** [OWNER] 26 December 2026 00:22 Minsk · «было по свету лучше, давай попробуем как было, но кончиком вперед, и вообще несколько вариантов нужно». Eight shots with the tail to the viewer, `tear7.py`. 00:40 on the first five, he sees the sheets: «капли пересвеченные, нужно больше тени». The camera had gone round to the lit side. So the thing is turned and the camera stays where the old light was, `last7.json`, page 4. The lockpick 676 is turned already, `fixes7.json`
-- [ ] **Page 3 is answered, 00:24 Minsk, 181 accepted, 21 sent back.** [OWNER] 26 December 2026, on the cards: 709 nirnroot «батвой вправо нужно» · 741 scythe «можно верх оставить как у лопаты, метлы» · 772 cheap wine «этикеткой к камере повернуть» · 775 pelt of the wolf «некрасиво, нужны несколько вариантов» · 15 shields «темновато». Shots in `more7.py`, all of it comes on page 4
+- [ ] **Page 3 is answered, 00:24 Minsk, 181 accepted, 21 sent back.** [OWNER] 26 December 2026, on the cards: 709 nirnroot «батвой вправо нужно» · 741 scythe «можно верх оставить как у лопаты, метлы» · 772 cheap wine «этикеткой к камере повернуть» · 775 pelt of the wolf «некрасиво, нужны несколько вариантов», 00:41 on the shot 20/40 with the long hair to the left «вот этот мех должен вниз смотреть» · 15 shields «темновато». Shots in `more7.py`, all of it comes on page 4
 - [ ] My own faults, found on a sheet of kin and not by him: hoe 665 and rake 728 had been cut from the wrong side by the fitting of `again.py`, score 0.42 and 0.25. Below 0.6 the score says look, not take
 - [ ] What he sends back with «Заменить» gets further lights and a page of its own
-- [ ] Behind his answers: `put.py` reads the answers of every page, then the branch
+- [ ] Behind his answers: `put7.py look`, then `go`. It reads all three pages, a later page wins over an earlier one, a letter means that very shot
 
 [OWNER] 25 December 2026, first page, answers saved until 23:49 · on 885, 967, 969 «может старый в более низком качестве, потому что не было прогрева, но свет на эфейсе луче» · 970 «в старом геометрия испорчена, но свет лучше. нужно переснимать» · 972 «не хватает света в новом, слишком темный» · 973 «новый слишком темный». So the red weapons lie between noon and the evening light, and the evening one is too dark for them.
 
@@ -85,7 +86,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 | Amulets | the face to the camera, the chain up |
 | Plants | the root down. The nirnroot with its leaves to the right |
 | Bottles | the label to the camera |
-| Pelts | several ways, he chooses |
+| Pelts | the long hair down, several ways, he chooses |
 | Glass | is seen: a dark edge and gleams, `glass3.py keep В` |
 | Rings | portrait, the stone up, soft even light from all sides, no deep shadows |
 | Light | from above, no large shadow over the upper part of a thing. A blade gleams, white on steel is no fault |
