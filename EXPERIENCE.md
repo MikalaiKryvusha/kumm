@@ -114,6 +114,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0863 · 2026-12-25 · ❌→✅ · #oblivion #testing #stand #owner
+class: stand-in-hides-the-order
+mechanized: `komp_alchemy_dll.py`, case N4, red on the old module. For the advice there is no guard
+**Context:** the need of a level above 100 was one level behind in the game, while 1316 numbers held beside the code of the game. The same afternoon he was shown a table of lines that would be marked in the alchemy menu.
+**Tried / did:** the stand let the foreign script do its two steps as one. The table counted «restore strength» and «restore agility» as one line, nobody had looked at the list of the game.
+**Result:** ❌ a fault the stand could not see, and a table corrected to him after his answer. ✅ The stand now does the two steps in their order and showed the fault at once.
+**Lesson:** a stand-in for foreign code keeps its ORDER of steps, not only its result, or it proves the wrong thing. A number for the owner is counted in the units he sees on the screen, and checked against one real screen before it goes to him
+**Trigger:** a stand replaces code of the game or of another mod · a table goes to him → what does the real thing do between the first step and the last, what does one line look like in the game.   → link: testcases/reports/2026-12-25_komp_brew_rest.md, interviews/interview_064_komp_flowers_arrows.md
+
 ### EXP-0862 · 2026-12-25 · ❌→✅ · #oblivion #plugins #quest #release
 class: two-halves-in-two-plugins
 mechanized: `tools/pack050/test_tower_key.py` of the pack for this case. The class has no guard: a lock whose key nobody gives is not looked for
