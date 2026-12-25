@@ -73,9 +73,8 @@ class Brew(today.Brew):
             return
         self.fill(pair)
         seen, want = self.window(), by_law(effect, skill)
-        numbers = [int(x) for row in seen["effect"] for x in re.findall(r"\d+", row[0])]
         self.g.still(f"{case}_{name}", 2560)
-        self.check(f"{case} {effect} at {skill}, strength and seconds by the law", numbers == [x for x in want[:2] if x is not None], seen["effect"], "wanted", want[:2])
+        self.check(f"{case} {effect} at {skill}, strength and seconds by the law", today.fits(seen, want), seen["effect"], "wanted", want[:2])
         self.check(f"{case} price in gold", abs(int(seen["price"]) - want[2]) <= 1, seen["price"], "wanted", want[2])
         levels, earned, row, already = 0, 0.0, before, len(said())
         for _ in range(times):

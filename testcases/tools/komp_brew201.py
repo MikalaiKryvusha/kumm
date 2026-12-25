@@ -35,7 +35,8 @@ COUNTS = (37, 41)
 RAISERS = {"the ring of the game, by an ability": ("oblivion.esm", 0x092ABB, 10), "a robe with a plain enchantment": ("robesunlocker.esp", 0x005FDD, 5)}
 MENU = 'local m=FindFirstOf("VAlchemyMenuViewModel") if not valid(m) then return "no window" end '
 READ = MENU + """local out={}
- for _,e in ipairs(m:GetCurrentItemEffects()) do local x=e:get() out[#out+1]="effect|"..x.Text:ToString().."|"..tostring(x.bIsUnknow) end
+ local p=FindFirstOf("WBP_ModernMenu_AlchemyMenu_C") local v=valid(p) and p.Alchemy_Effects_List.VAddedEffectsListViewModel
+ if v and valid(v) then for _,e in ipairs(v:GetModernAddedItemEffectsList()) do local x=e:get() out[#out+1]="effect|"..x.EffectName:ToString().."|"..x.Magnitude.."|"..x.Duration end end
  for _,e in ipairs(m:GetApparatusProperties()) do local x=e:get() out[#out+1]="tool|"..x.Name:ToString().."|"..tostring(x.QualityLevel) end
  for _,e in ipairs(m:GetIngredientItems()) do local x=e:get() out[#out+1]="place|"..x.NameText:ToString().."|"..tostring(x.Quantity).."|"..tostring(x.SlotIndex) end
  out[#out+1]="price|"..tostring(m:GetPotionPrice()) out[#out+1]="button|"..tostring(m:GetCreateButtonEnable())
@@ -45,6 +46,9 @@ PLACE = MENU + "m:RegisterSendClickedIngredient(tonumber(arg)) return 'asked'"
 TAKE = MENU + "m:RegisterSendClickedItem(tonumber(arg)) return 'asked'"
 CREATE = MENU + "m:RegisterSendClickedCreate(FText(arg)) return 'asked'"
 LEAVE = MENU + "m:RegisterSendClickedExit() return 'asked'"
+# The window of repair has stood over that of alchemy, run b1340. It is asked to go as well, whatever has opened it.
+REPAIR = """local said={} for _,name in ipairs({"VRepairMenuViewModel","VRepairItemMenuViewModel","VRepairServiceMenuViewModel"}) do local r=FindFirstOf(name)
+ if valid(r) then local ok=pcall(function() r:RegisterSendClickedExit() end) said[#said+1]=name.." "..tostring(ok) end end return table.concat(said,", ")"""
 OPEN_BAG = """ local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
  local action=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Default/IA_Game_Default_OpenInventoryMenu.IA_Game_Default_OpenInventoryMenu")
  input:InjectInputVectorForAction(action,{X=1,Y=0,Z=0},{},{}) return "asked" """
@@ -67,6 +71,17 @@ def expected(effect, skill):
         return None, whole(x / cost / 0.0095), gold
     strength = (x * 50 / cost) ** (1 / 2.28)
     return whole(strength), whole(strength / 50 / 0.0095), gold
+
+
+def numbers(seen):
+    """[(strength, seconds)] of the potion in the window."""
+    return [(int(row[1]), int(row[2])) for row in seen["effect"]]
+
+
+def fits(seen, want):
+    """One effect with these numbers. An effect without a strength shows a number the game does not use, it is not asked."""
+    got = numbers(seen)
+    return len(got) == 1 and got[0][1] == want[1] and want[0] in (None, got[0][0])
 
 
 class Brew:
@@ -114,6 +129,9 @@ class Brew:
         self.g.ask(LEAVE)
         time.sleep(2)
         if "true" in self.g.ask(HELD):
+            session.say("INFO", "a window of repair is asked to go:", self.g.ask(REPAIR) or "none")
+            time.sleep(2)
+        if "true" in self.g.ask(HELD):
             session.say("INFO", "the world still stands after the exit of the window")
 
     def bottles(self, name):
@@ -143,9 +161,9 @@ class Brew:
         if not self.open():
             return None
         self.fill(PAIRS["INVI"])
-        found = [int(x) for row in self.window()["effect"] for x in re.findall(r"\d+", row[0])]
+        found = numbers(self.window())
         self.leave()
-        return found[-1] if found else None
+        return found[0][1] if found else None
 
     def raised(self, skill=50):
         """B3: does the potion of today see a raised skill? Nothing is brewed. The answer is written down, only the plain enchantment has an expected one, research 201."""
@@ -181,10 +199,9 @@ class Brew:
         self.fill(pair)
         seen = self.window()
         want = expected(effect, skill)
-        numbers = [int(x) for row in seen["effect"] for x in re.findall(r"\d+", row[0])]
         self.g.still(f"{case}_{name}", 2560)
         self.check(f"{case} only our mortar works", [round(float(t[1])) for t in seen["tool"] if t[1] not in ("0.0", "nil")] in ([QUALITY], []), seen["tool"])
-        self.check(f"{case} {effect} at {skill}, strength and seconds as counted", numbers == [x for x in want[:2] if x is not None], seen["effect"], "wanted", want[:2])
+        self.check(f"{case} {effect} at {skill}, strength and seconds as counted", fits(seen, want), seen["effect"], "wanted", want[:2])
         self.check(f"{case} price in gold", abs(int(seen["price"]) - want[2]) <= 1, seen["price"], "wanted", want[2])
         self.check(f"{case} the button «Create» is on", seen["button"] == "true", seen["button"])
         for _ in range(times):
