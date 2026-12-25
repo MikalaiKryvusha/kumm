@@ -122,6 +122,14 @@ mechanized: `komp_film047_fake.py` stops the hero before the posts and asks for 
 **Lesson:** for a case «he gets past X» write the place of X into the check and let the double put a wall there. And read what the thing is before the way to it is planned, the name of the mod is no description.
 **Trigger:** «has walked», «has moved», a distance without the place of the obstacle, a walk past something.   → link: testcases/reports/2026-12-26_komp050_review4.md
 
+### EXP-0878 · 2026-12-26 · ✅ · #oblivion #art #owner #review #light
+class: show-the-choice-instead-of-guessing-the-taste
+mechanized: `picks_all.py` and `page7.py` of `.work/redo050` lay every thing in two to five lights on a card, `put7.py` puts the very shot of his letter into the branch and `look` names what is open
+**Context:** three seats had chosen the light of a thousand pictures for the owner, by numbers, by families and by eye, and he sent pictures back all evening. At 23:50 he asked for several lights of each to choose from.
+**Result:** ✅ 135 weapons were decided in fifteen minutes, none sent back. The advice of the agent, made by his own words about beauty, was his choice in 59 of 135. ✅ His first page of answers told at once which light the next shoot needed. ❌ Going round a thing with the camera to see its other side gave a flat white shot, the lamps stay where they are: the thing is turned and the camera stays.
+**Lesson:** where taste decides, the work is to lay good candidates side by side, cheap to answer, with one advised. A rule derived from his words predicts him in less than half of the cases. And a partial yes is a yes: what he has accepted goes on at once, the rest does not hold the pack.
+**Trigger:** «красиво», a second round of remarks on the same kind of thing, a wish to derive a rule of taste, a thousand small decisions.   → link: manuals/krinik_oblivion_icons/README.md
+
 ### EXP-0875 · 2026-12-25 · ❌→✅ · #oblivion #art #light #control #owner
 class: a-condition-set-once-and-believed-for-ever
 mechanized: `steady` in `testcases/tools/komp_items_shoot.py`, the sky behind every thing is held against the first shot of the same view and exposure, no receipt beyond 7 of 255. Since 26 December in the two upper corners alone, the whole strip caught tall things and refused three good shots, `guard7.py`: 514 of 514 pass. On the shots of that night it refuses 77 of 136
