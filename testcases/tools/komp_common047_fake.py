@@ -56,6 +56,12 @@ c.session.running = lambda: True
 c.run.math.dist = lambda *_: 0
 c.subprocess = type("Programs", (), dict(Popen=Quiet, run=staticmethod(program), CREATE_NO_WINDOW=0))
 UNREAL = 1.42875
+c.post_key = lambda *_: Game.now.escape()
+# the herbs of the flower cases as they are in Oblivion.esm, thirty made up beside them, and the words of the effects
+HERBS = {c.APPLE: ["REFA", "DGAT7", "FOAT2", "DGHE"], c.BEEF: ["REFA", "SHLD", "FOAT3", "DSPL"], c.GINKGO: ["REAT4", "FOSP", "DGAT7", "SHDG"], c.GARLIC: ["RSDI", "DGAT3", "FRSH", "FOAT0"]}
+HERBS.update({0x40000 + i: [f"X{(i * k + k) % 17}" for k in (1, 3, 5, 7)] for i in [*range(16), *range(17, 32)]})     # the seventeenth would carry one effect four times
+WORDS = {"REFA": "Восст. запаса сил", "REAT4": "Восст. скорости", "RSDI": "Сопрот. болезням", "DGAT7": "Повреждение удачи", "FOAT4": "Повышение скорости"}
+HARMFUL = ("DG", "SHDG", "X1")
 DOOR_AT = [92716.0, -206426.0, 56128.0]
 INSIDE = "Шпиль Фросткрег - Основные помещения"
 LONG = "Гильдия магов. Запись в журнале, длинная, как у настоящего задания."
@@ -104,6 +110,7 @@ class Game:
         self.values, self.works, self.wound, self.burns, self.god = {n: 50 for n in range(95)}, [], 0, [], False
         self.values.update({8: 73, 61: 0, 64: 0})
         self.worn, self.question, self.yaw = set(), False, 0
+        self.bench, self.view, self.effects_, self.harmful, self.top, self.at_line, self.every, self.picked_, self.pot = False, False, [], False, 0, -1, False, None, []
         Game.now, self.metres, self.picked = self, 10.0, False
         # the guild, the arrows, the world's pace
         self.sold, self.stage, self.quests, self.talking = 0, 0, set(), False
@@ -126,6 +133,71 @@ class Game:
         return "OK"
 
     def give(self, form, n=1): self.things[form] = self.things.get(form, 0) + n
+
+    # the page of alchemy
+    def list_of_effects(self):
+        known = 1 + sum(self.value(19) >= s for s in (25, 50, 75))
+        bag = [h for h in HERBS if self.things.get(h, 0) > 0]
+        rows, master = {}, self.value(19 if self.fault != "ring not asked" else 18) >= 99
+        for h in bag:
+            for i, e in enumerate(HERBS[h][:known]):
+                rows[e] = e in rows or (i == 0 and (master or self.fault == "a novice is a master"))
+        if not self.new or self.fault == "no archive":
+            rows = dict.fromkeys(rows, False)
+        return sorted((WORDS.get(e, "Эффект " + e), mark, e.startswith(HARMFUL)) for e, mark in rows.items())
+
+    def tab_lines(self): return [x for x in self.effects_ if x[2] == self.harmful]
+
+    def escape(self):
+        self.view = False
+        if self.fault == "Esc shuts the page":
+            self.bench = False
+
+    def alchemy(self, body, arg):
+        import komp_brew201 as brew
+        if body == brew.LEAVE:
+            self.bench = False
+        elif not self.bench:
+            return "no page"
+        elif body == c.FILTERS:
+            if arg == "open":
+                self.view, self.effects_, self.harmful, self.top, self.at_line = True, self.list_of_effects(), False, 0, -1
+            elif arg == "shut":
+                self.view = False
+            elif arg in ("good", "bad"):
+                self.harmful, self.top = arg == "bad", 0
+            elif arg == "all":
+                self.every = not self.every
+            elif arg == "clear":
+                self.picked_ = None
+            elif arg == "is all":
+                return str(self.every).lower()
+            elif arg == "is open":
+                return str(self.view).lower()
+            return arg
+        elif body == c.WISHES:
+            return chr(10).join(f"{int(m)}|{int(h)}|{t}" for t, m, h in self.effects_)
+        elif body == c.LINES:
+            out = []
+            for i, (t, m, _) in enumerate(self.tab_lines()[self.top:self.top + 6]):
+                if self.fault == "a flower stays behind" and self.top and i == 0:
+                    m = not m
+                f = 3 if m else 1
+                out.append(f"{f if self.new else '-'}|{0 if t == self.picked_ else 1}|{f if self.new else '-'}|{0 if self.top + i == self.at_line else 1}|{t}")
+            return chr(10).join(out)
+        elif body == c.STEP_TO:
+            self.at_line = int(arg)
+            self.top = max(0, min(self.at_line, len(self.tab_lines()) - 6))
+        elif body == c.WISH:
+            self.picked_ = arg
+        elif body == brew.LIST:
+            code = {v: k for k, v in WORDS.items()}.get(self.picked_, (self.picked_ or "").replace("Эффект ", ""))
+            bag = [h for h in HERBS if self.things.get(h, 0) > 0]
+            return ";".join(f"{i} {self.things[h]}" for i, h in enumerate(bag) if not self.picked_ or code in HERBS[h])
+        elif body == brew.TAKE:
+            self.pot.append([h for h in HERBS if self.things.get(h, 0) > 0][int(arg)])
+            self.things[self.pot[-1]] -= 1
+        return "asked"
 
     # the arrows: an age that grows with the world, or with the machine alone when they do not obey
     def pass_time(self):
@@ -219,6 +291,16 @@ class Game:
             self.cast(w[1])
         if w[0] == "player.dispelallspells":
             self.works = []
+        if w[:2] == ["player.setav", "alchemy"]:
+            self.values[19] = self.values[18] = int(w[2])
+        if w[0] == "player.equipitem" and w[1].upper().endswith("092ABB"):
+            self.values[19] += 10
+        if w[0] == "player.unequipitem":
+            self.values[19] -= 10
+        if w[0] == "player.equipitem" and w[1] == "0006EE57":
+            self.bench, self.pot, self.picked_ = True, [], None
+        if w[0] == "player.removeitem" and int(w[1], 16) != self.key:
+            self.things.pop(int(w[1], 16), None)
         if line == "setstage TG01BestThief 90":
             self.quests.add("tg02")
         if line == "stopquest TG02Taxes":
@@ -280,6 +362,8 @@ class Game:
         return "\n".join(rows)
 
     def ask(self, body, arg=""):
+        if "VAlchemyMenuViewModel" in body or body in (c.WISHES, c.LINES, c.STEP_TO, c.FILTERS):
+            return self.alchemy(body, arg)
         if body == c.HELD:
             return "true" if self.window() or self.menu else "false"
         if body == c.run.POPUP:
@@ -404,7 +488,7 @@ def play(start, version, fault="", language="ru"):
     stand.forms, stand.version, stand.language, stand.before, stand.notices, stand.priest = Memory(game), version, language, version == "0.4.6", [], ""
     numbers = dict(iNumberActorsInCombatPlayer=80, fArrowAgeMax=600 if version != "0.4.6" else 90, iArrowMaxRefCount=200 if version != "0.4.6" else 15)
     stand.setting = lambda name: [50 if fault == "setting" else numbers[name]]
-    stand.talk = game.talk
+    stand.talk, stand.herbs = game.talk, lambda: HERBS
     log = TEMP / "UE4SS.log"
     log.write_text("[1] [KrinikOblivionTweaks] Arrows lie: ground and walls 90 s, now 600 s · bodies 90 s, now 600 s\n" if version != "0.4.6" and fault != "no module" else "", "utf8")
     c.run.LOG = log
@@ -488,6 +572,13 @@ EXPECTED = [
     ("chimekept", "0.4.7", "", ()),
     ("chimekept", "0.4.7", "two chimes", ("one chime and not two",)),
     ("chimekept", "0.4.7", "no archive", ("N4 the reach",)),
+    ("flowers", "0.4.6", "", ()),
+    ("flowers", "0.4.7", "", ()),
+    ("flowers", "0.4.7", "no archive", ("M1", "M2", "M3", "M5", "M6")),
+    ("flowers", "0.4.7", "a novice is a master", ("M1", "M2 Alchemy 98", "M5", "M6", "M7")),
+    ("flowers", "0.4.7", "ring not asked", ("M3",)),
+    ("flowers", "0.4.7", "a flower stays behind", ("the lines show it",)),
+    ("flowers", "0.4.7", "Esc shuts the page", ("M9 Esc",)),
     ("bones", "0.4.7", "", ()),
     ("bones", "0.4.7", "no bones", ("D1", "D2")),
 ]
