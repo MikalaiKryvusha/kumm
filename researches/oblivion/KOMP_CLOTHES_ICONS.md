@@ -53,7 +53,7 @@ Run `ico2g`, 21 of 21 taken in 188 s, exposure -5: -6 is too dark for robes and 
 - **An amulet in the view «whole».** The closer one cuts the chain and the lower edge.
 - Clothes, hoods and shoes: the first view of the plan is right.
 
-The two sheets lie before Nikolai in [interview 065](../../interviews/interview_065_komp_050_pictures_version.md).
+**All 197 are taken,** interview 065, Q1: [OWNER] 25 December 2026 15:40 Minsk · «1 А», to the sheets [clothes](../../interviews/assets/065/clothes.webp) and [rings](../../interviews/assets/065/rings.webp). Q2, robes whole or larger, and Q3, a picture for every kind of ring, are open in [the same interview](../../interviews/interview_065_komp_050_pictures_version.md). Q2 changes the cut alone and not the shots. The plan of the shoot is `.work/icons047/shots050.json`: rings 45/35 first and 90/25 beside it, amulets with zoom 1.
 
 ## A picture for every kind of ring, what it would take
 
