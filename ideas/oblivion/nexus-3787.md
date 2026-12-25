@@ -2,7 +2,7 @@
 
 🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI] [Issue 16](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/16), closed when a pack holds it.
 
-✅ **Ready offline, not run in the game,** 25 December 2026, `tools/pack050/arrows.py` and `KrinikArrows.lua` on feature/mods-tail-047. Three numbers have to become 600: `ArrowDurationAfterCollideForEnv`, `ForPawns` and the setting `fArrowAgeMax`. Open for him: `iArrowMaxRefCount`, the sixteenth arrow removes the first. Cases A1 to A5.
+✅ **Ready offline, not run in the game,** 25 December 2026, `tools/pack050/arrows.py` and `KrinikArrows.lua` on feature/mods-tail-047. Three numbers have to become 600: `ArrowDurationAfterCollideForEnv`, `ForPawns` and the setting `fArrowAgeMax`. The sixteenth arrow removes the first, `iArrowMaxRefCount`. ✅ [OWNER] 25 December 2026 14:20 Minsk, [interview 064](../../interviews/interview_064_komp_flowers_arrows.md), Q2 · «200 стрел». [AI] So the setting becomes 200, the price of 200 arrows in view is measured in the common run, case A6. [/AI] Cases A1 to A6.
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:22. Ten real minutes (600 seconds), explicit exception to world time. Check actual timer semantics. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3787?tab=posts). Comment coverage is partial, no complete transcript.
 

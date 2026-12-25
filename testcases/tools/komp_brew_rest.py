@@ -5,8 +5,8 @@
   komp_brew_rest.py inside <step> <run>                          the half behind komp_hidden.py, called by the others
 
   old    without the module: a brew of today, C8, then own Alchemy 100 and a quicksave, the hero of a player of 0.4.6
-  low    with it, the test save: one bottle below 25, three and four herbs, C6 · a hundred brews from 50 on, C5 · things that raise Alchemy, put on in the bag, C7
-  high   with it, the save of `old`: C4 · the price of every level above 100, C3 · one herb alone, C6 · a hundred brews · the other skills, C9 · a quicksave
+  low    with it, the test save: one bottle below 25, three and four herbs, C6 · sixty brews from 50 on, C5 · things that raise Alchemy, put on in the bag, C7
+  high   with it, the save of `old`: C4 · the price of every level above 100, C3 · one herb alone, C6 · sixty brews · the other skills, C9 · a quicksave
   back   without it, the save of `high`: the hero loads, his skill and his bottles stand, C10
 
 The module and the plugin with the limit of Alchemy taken off stand in the installation for `low` and `high` alone. Every file is compared afterwards, komp_run.ps1 does it for the saves.
@@ -32,8 +32,8 @@ HERBS = ("00044E5C", "00040CAF", "0006251E", "000CD51C")        # Restore Health
 COUNTS = (260, 290, 320, 350)                                   # a herb is known in the window by its number
 SHARE = {1: 5, 2: 10, 3: 20, 4: 40}
 NEEDS_MODULE = {"low": True, "high": True, "old": False, "back": False}
-THINGS = {"a robe, +5 by a plain enchantment": ("robesunlocker.esp", 0x005FDD), "a ring of the game, +10": ("oblivion.esm", 0x092ABB), "a hood of the game, +5": ("oblivion.esm", 0x0CA121)}
-CREATES = today.MENU + "local n,name=arg:match('^(%d+) (.+)$') for _=1,tonumber(n) do m:RegisterSendClickedCreate(FText(name)) end return 'asked'"
+# The robe 005FDD of RobesUnlocker is no thing for this case: its enchantment AnAppGatherer is of the kind of a weapon and works on touch, so it does nothing, run low1414.
+THINGS = {"a ring of the game, +10": ("oblivion.esm", 0x092ABB), "a hood of the game, +5 by its enchantment and +5 by an ability": ("oblivion.esm", 0x0CA121)}
 ROWS = """local m=FindFirstOf("VInventoryMenuViewModel") if not valid(m) then return "no bag" end local r={}
  for _,e in ipairs(m:GetInventory()) do local x=e:get() r[#r+1]=x.InventoryIndex.."|"..(x.bIsEquiped and 1 or 0).."|"..x.Count.."|"..x.Name:ToString() end return table.concat(r,";")"""
 CLICK = """local m=FindFirstOf("VInventoryMenuViewModel") if not valid(m) then return "no bag" end m:RegisterSendClickOnItemHandler(tonumber(arg)) return "clicked" """
@@ -77,19 +77,18 @@ class Rest(module.Brew):
             time.sleep(1)
         return True
 
-    def brews(self, case, herbs, times, name, *, at_once=1):
+    def brews(self, case, herbs, times, name):
         """So many brews of one mixture. Every raise is asked for its price at once and again when the script has had its beat."""
         if not self.check(f"{case} the window takes {herbs} herbs", self.window_with(herbs)):
             return []
         self.g.still(f"{case}_{name}", 2560)
         known, was, earned, raised = len(module.brews()), self.row(), 0.0, 0
-        for _ in range(times // at_once):
-            self.g.ask(CREATES, f"{at_once} {name}")
-            time.sleep(.7 if at_once == 1 else 1.2)
+        for _ in range(times):
+            self.g.ask(today.CREATE, name)                  # one in a frame: five asked at once made one brew, run low1414
+            time.sleep(.7)
             now = self.row()
             up = now["own"] + round(now["script"]) - was["own"] - round(was["script"])
-            if at_once == 1:
-                earned += now["points"] - was["points"] + (was["price"] if up else 0)
+            earned += now["points"] - was["points"] + (was["price"] if up else 0)
             if up:
                 raised += up
                 self.need(f"C3 {case}, right after the brew,")
@@ -102,8 +101,7 @@ class Rest(module.Brew):
         bottles = sum(x[3] for x in seen)
         self.check(f"{case} the module has seen {times} brews of {herbs} herbs", len(seen) == times and all(x[2] == herbs for x in seen), len(seen))
         self.check(f"{case} every bottle brings {SHARE[herbs]} points", all(x[4] == SHARE[herbs] * x[3] for x in seen))
-        if at_once == 1:
-            self.check(f"C6 {case} the hero has got them", abs(earned - SHARE[herbs] * bottles) < .1, f"{earned:.2f} of {SHARE[herbs] * bottles}, {raised} levels")
+        self.check(f"C6 {case} the hero has got them", abs(earned - SHARE[herbs] * bottles) < .1, f"{earned:.2f} of {SHARE[herbs] * bottles}, {raised} levels")
         self.check(f"{case} the bag holds the bottles", self.bottles(name) == bottles, bottles)
         for herb in HERBS[:herbs]:
             self.g.console(f"player.removeitem {herb} 999")
@@ -151,6 +149,25 @@ class Rest(module.Brew):
             time.sleep(1)
         self.give(today.PAIRS["INVI"], False)
 
+    def at_the_top(self):
+        """The hood on a master. Its ability raises the own skill above 99 and the script of the uncapped skills carries that over, its enchantment stands apart. All ten count, and all ten go with it."""
+        self.give(today.PAIRS["INVI"])
+        for word, plus in (("on", 10), ("off", 0)):
+            for r in self.bag():
+                if r[3] == self.hood and (r[1] == "1") != (word == "on"):
+                    self.bag(click=r[0])
+            time.sleep(2)
+            r = self.row()
+            living, now = r["own"] + r["magic"] + r["script"] + r["damage"], self.seconds()
+            self.check(f"C7 a master with the hood {word} brews with {100 + plus}", living == 100 + plus and now == module.by_law("INVI", 100 + plus)[1], now, "s, wanted", module.by_law("INVI", 100 + plus)[1],
+                       f"own {r['own']}, magic {r['magic']:g}, script {r['script']:g}, third {r['damage']:g}")
+        self.give(today.PAIRS["INVI"], False)
+
+    def get_hood(self):
+        before = {r[3] for r in self.bag()}
+        self.g.console(f"player.additem {today.number('oblivion.esm', 0x0CA121)} 1")
+        self.hood, = [r[3] for r in self.bag() if r[3] not in before]
+
     def save(self):
         folder, began = Path.home() / "Documents/My Games/Oblivion Remastered/Saved/SaveGames", time.time()
         from komp_live import scene
@@ -182,17 +199,19 @@ class Rest(module.Brew):
         for herbs in (3, 4):
             self.brews(f"C6_{herbs}", herbs, 4, f"Mixture{herbs}")
         self.hero(50)
-        self.chain(self.brews("C5_50", 2, 100, "Chain50", at_once=5))
+        self.chain(self.brews("C5_50", 2, 60, "Chain50"))
         self.things()
 
     def high(self):
         time.sleep(1.5)
         r = self.row()
         self.check("C4 the hero of 0.4.6 stands at 99 and 1", (r["own"], round(r["script"])) == (99, 1), r["own"], r["script"], f"price {r['price']:.2f}")
+        self.get_hood()
+        self.at_the_top()
         self.need("C4")
         self.brews("C4", 4, 8, "OldHero")
         self.brews("C6_1", 1, 4, "OneHerb")
-        self.chain(self.brews("C5_100", 2, 100, "Chain100", at_once=5))
+        self.chain(self.brews("C5_100", 2, 60, "Chain100"))
         self.g.console("player.setav blade 110")
         time.sleep(2)
         rows = skills.look(skills.Game(self.g.pid))[1]
