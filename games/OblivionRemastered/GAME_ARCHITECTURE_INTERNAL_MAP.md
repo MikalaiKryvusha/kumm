@@ -377,6 +377,10 @@ Name field on «Обзор» (`PlayerNameEditableText`, `WBP_ModernPrefab_Editab
 
 `PA_Skeleton` has 40 bodies. 33 of its links may break when the ragdoll is Paralyzed, and the mesh is rigid at every one of them: a skeleton falls to pieces by design. Skin lies over two bodies in the spine and the neck alone, those links are locked. The dead ones that are placed have a pose of their own in `Art/Animation/RagdollData/Skeleton`. Why some stretch is open, [card 5672](../../ideas/oblivion/nexus-5672.md).
 
+### Glass of the small things (26 December 2026, Steam 1.512.105.0, read from the archives, not seen in the game)
+
+The bulbs of alembic and retort carry `MIC_apparatusnovice_glass`, the hourglass `MIC_hourglass01_glass`, the crystal ball `MIC_crystalball_ball01`, all below `/Game/Art/Environment/clutter/magesguild/`. All three are children of `/Game/Materials/Template/BaseMaterial/MIC_T_BaseMaterial_Translucent_UseRefraction` and set `Opacity ` (a blank ends the name), `Metallic`, `MetalicMax`, `RoughnessMin`, `Refraction_Index`, `RefractionDepthBias`, `Emissive Adjustment`. The models of the glass are parts of their own, `SM_apparatusalembicnovice_glass`, `SM_apparatusretortnovice_glass`, `SM_hourglass01_glass`, `SM_crystalball_ball01`. Read with `retoc to-legacy -f clutter/magesguild/`, 20 seconds. What he wants of it: [idea 41](../../ideas/oblivion/41_glass_like_on_the_pictures.md).
+
 ## Launcher 0.5.0 · 21 December 2026
 
 The Windows version resource is empty. Both tested EXEs contain a UTF-16 Release, date and runtime sequence in .rdata. The signed Bethesda original and the developer EXE have different SHA-256 values for 1.512.105.0. Launcher d308b50 warns on other runtimes, records the real file digest separately from the pack target, and checks Steam completion before writing. [Issue 1 tests](../../testcases/reports/2026-12-21_komp247.md).

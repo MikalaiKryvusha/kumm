@@ -1,0 +1,30 @@
+# The glass of the game looks as on our pictures
+
+**Created:** 2026-12-26 00:32 +03:00 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** 🔲 ordered by him, first facts read from the archives, nothing tried in the game
+**Outbound:** [the pictures and their glass](../../plans/komp050_icons.md) · [notes on product photography](../../researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md) · [game map](../../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «Glass of the small things»
+
+[OWNER] 26 December 2026 00:29 Minsk · «то, как у тебя получилось стекло алхимических приборов, хрустального шара, часов - так нужно чтобы их модели выглядели и в игре»
+
+**Goal vector.** Achieve: the player sees the bulb of an alembic, of a retort, of an hourglass and a crystal ball in the world and in his hands as on the pictures: a dark edge along the outline, white gleams, a clear middle. Maintain: the metal parts, the fill of the hourglass and the frame time stay as they are. Avoid: glass that glows at night or turns into a mirror under his water by rays.
+
+## Accepted when
+
+1. Situation. A mages guild at noon and at 22:00, his graphics settings. Action. The hero stands two steps from the apparatus. Result. The outline of the bulb is darker than what lies behind it, a gleam is seen, the thing behind is seen through the middle. Check. Stills in pairs without and with the change, the same place, his eye decides.
+2. Situation. The same place, the game in front. Action. 30 s still, A-B-A. Result. The median frame is no worse. Check. PresentMon, rule 7.
+3. The change is data of the game in the archive of our own, no Lua and no work per frame.
+
+## What is known, read on 26 December 2026 from OblivionRemastered-Windows.utoc, 1.512.105.0
+
+- Three materials carry all of it: `MIC_apparatusnovice_glass` on the bulbs of alembic and retort, `MIC_hourglass01_glass`, `MIC_crystalball_ball01`, all in `/Game/Art/Environment/clutter/magesguild/`.
+- All three are children of `/Game/Materials/Template/BaseMaterial/MIC_T_BaseMaterial_Translucent_UseRefraction`. What they set: `Opacity ` with a blank at the end, `Metallic`, `MetalicMax`, `RoughnessMin`, `Refraction_Index`, `RefractionDepthBias`, `Emissive Adjustment`, the pictures `BaseColor Map` and `NNRM Map`, the switch `UseRefraction`.
+- On our pictures the dark edge and the gleams are laid on afterwards, `glass3.py`, way В. The game shows none of it: a shot of the bulb as it is was nearly empty, that is why he asked for more glass on 25 December 22:01.
+- [AI] A dark edge needs the angle between the eye and the surface. Whether the root material has such a setting is open, that decides the way. [/AI]
+
+## Ways, in the order they are tried
+
+- [ ] 1. In the running game, by the remote, no file: a dynamic child of each material, `Opacity `, `RoughnessMin`, `Metallic` and the refraction turned one by one, a sheet of stills. All settings of the root are listed, any with fresnel, rim or edge in its name is tried. Refraction alone may give the dark edge, as real glass does.
+- [ ] 2. When settings are enough: the three materials changed in our own archive, the same tool chain as the pictures, a row of its own in the composer.
+- [ ] 3. When they are not: another translucent root of the game with a rim is looked for in `/Game/Materials`, water, ice, ghosts.
+- [ ] 4. His eye on a pair of stills, then the frame time, then the neighbours: bottles, lamps, display cases and windows have materials of their own and may follow by the same way.
+
+**Which release:** when way 2 is enough it can ride with 0.5.0, a new root material would be work for the version behind it. He is told what the trial has shown.
