@@ -2,6 +2,7 @@
 
   komp_brew_rest.py all <lock name> <folder with the plugin>     the four in a row, about 15 minutes. The caller holds the lock, Full is installed, the game is closed
   komp_brew_rest.py old|low|high|back <lock name> <folder>       one of them. high asks for the last old, back for the last high
+  komp_brew_rest.py low|high|all <lock name> pack                a pack from 0.5.0 on, which brings the module itself: nothing is put in and nothing taken out, all means low and high
   komp_brew_rest.py inside <step> <run>                          the half behind komp_hidden.py, called by the others
 
   old    without the module: a brew of today, C8, then own Alchemy 100 and a quicksave, the hero of a player of 0.4.6
@@ -256,6 +257,14 @@ def inside(step, name):
     sys.exit(2 if not b else 1 if b.bad else 0)
 
 
+def in_the_pack():
+    """The installed pack has the module: its receipt names the library. A library beside a receipt that does not know it was left by a broken run."""
+    plugin = module.PLUGINS / module.NAME
+    known = any(f["path"].lower().endswith("/" + module.NAME.lower()) for f in json.loads(turn.RECEIPT.read_text("utf-8-sig"))["files"])
+    assert plugin.exists() == known, f"{plugin}: {'the receipt names it and it is gone' if known else 'stands there already, no file of the pack'}"
+    return known
+
+
 def start(step, who, built):
     os.environ["KOMP_LOCK_WHO"], os.environ["KOMP_CALM"] = who, "1"
     turn.WHO = who
@@ -263,7 +272,9 @@ def start(step, who, built):
     assert not session.running(), "a game is open"
     assert json.loads(turn.RECEIPT.read_text("utf-8-sig"))["profile"] == "full", "a Full edition has to be installed"
     plugin, log = module.PLUGINS / module.NAME, (module.PLUGINS / module.NAME).with_suffix(".log")
-    assert not plugin.exists(), f"{plugin} stands there already"
+    own = in_the_pack()
+    assert own == (built == "pack"), "the installed pack has the module: ask with «pack»" if own else "the installed pack has no module: name the folder it was built into"
+    assert not own or NEEDS_MODULE[step], f"`{step}` wants a pack without the module, 0.4.6"
     (WORK / "runs").mkdir(parents=True, exist_ok=True)
     name = step + time.strftime("%H%M")
     output = WORK / f"{name}.out"
@@ -272,7 +283,10 @@ def start(step, who, built):
         return subprocess.run([sys.executable, "-B", "-X", "utf8", str(module.HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", step, name]).returncode
     code = -1
     try:
-        if NEEDS_MODULE[step]:
+        if own:
+            log.unlink(missing_ok=True)     # the line «on» has to be of this start
+            code = play()
+        elif NEEDS_MODULE[step]:
             limit = runpy.run_path(str(module.PACK / "leveling.py"))["repaired"](module.LIMIT.read_bytes())
             with swap.swapped({module.LIMIT: limit}, WORK / "kept"):
                 plugin.write_bytes((Path(built) / module.NAME).read_bytes())
@@ -281,14 +295,14 @@ def start(step, who, built):
             code = play()
     finally:
         assert not session.running(), f"the game is still open, afterwards take {plugin} and its log out by hand"
-        for path in (plugin, log):
+        for path in (log,) if own else (plugin, log):
             path.unlink(missing_ok=True)
     print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if any(w in x for w in (" PASS ", " FAIL ", " RESULT ", "Error", "GONE"))), "\nexit", code, "·", output, flush=True)
     return code
 
 
 def everything(who, built):
-    for step in ("old", "low", "high", "back"):
+    for step in ("low", "high") if built == "pack" else ("old", "low", "high", "back"):
         if start(step, who, built):
             raise SystemExit(f"{step} has a red case or did not come to its end")
 

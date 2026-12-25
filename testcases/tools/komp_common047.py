@@ -379,8 +379,10 @@ class Stand(run.Run):
         """Stage 100 of the last quest of the guild. Returns the keys he has then and after how many seconds."""
         before = self.held()
         self.g.console(GUILD_DONE)
-        key, after = self.until(lambda: self.count(KEY), 1, 1 if self.before else 5)
+        # The windows of the guild hold the world, and the script that gives the key waits with it: seven of them, 18 s, run key152232. So the seconds count from the last one.
+        time.sleep(1)
         self.windows()
+        key, after = self.until(lambda: self.count(KEY), 1, 1 if self.before else 5)
         time.sleep(1)
         new = {f"{k:08x}": v - before.get(k, 0) for k, v in self.held().items() if v > before.get(k, 0)}
         others = [k for k in new if int(k, 16) != int(number(KEY), 16)]
