@@ -1,7 +1,7 @@
 # Выпуск 0.5.0: рисунки одежды и колец, прежние выпуски, номер следующей версии
 
 > Created: 2026-12-25 15:13 +03:00
-> Status: 🟡 Q1 answered in the chat, 25 December 2026 15:40 +03:00. Q2 to Q5 await the owner's answers
+> Status: 🟡 Q1 and Q2 answered in the chat, 25 December 2026 15:40 and 15:41 +03:00. Q3 to Q5 await the owner's answers
 > Source: [OWNER] 25 December 2026 14:54 and 14:56 Minsk, verbatim in [epic 186](../../OblivionRemastered/plans/186_EPIC_komp050_release.md) · his «берем» to the pictures, 24 December 2026 20:21, [the work](../researches/oblivion/KOMP_CLOTHES_ICONS.md)
 
 Для выпуска 0.5.0 от вас нужны пять решений. Три из них о рисунках в инвентаре, два о выпусках.
@@ -41,7 +41,7 @@
 - **B)** Крупнее. Робы проще отличить друг от друга по вороту и поясу.
 - **C)** Предложу свой вариант.
 
-**Answer:**
+**Answer:** B) — [OWNER] «Робы берем, крупнее», 25 декабря 2026, 15:41 (+03:00), в чате <!-- owner-review: by Mikalai Kryvusha (KOT KRINIK) · 25 декабря 2026, 15:41 (+03:00) -->
 
 ### Q3. Дать ли каждому виду кольца свой рисунок
 
