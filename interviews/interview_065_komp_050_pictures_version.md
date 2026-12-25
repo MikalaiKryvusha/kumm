@@ -1,7 +1,7 @@
 # Выпуск 0.5.0: рисунки одежды и колец, прежние выпуски, номер следующей версии
 
 > Created: 2026-12-25 15:13 +03:00
-> Status: 🟡 Q1 and Q2 answered in the chat, 25 December 2026 15:40 and 15:41 +03:00. Q3 to Q5 await the owner's answers
+> Status: ✅ ANSWERS RECEIVED 2026-12-25 15:42 +03:00 · Q1 = A, Q2 = B, Q3 = B, Q4 = A, Q5 = A for the time being · carried into the research of the pictures, epics 186 and 139 and STATUS.md
 > Source: [OWNER] 25 December 2026 14:54 and 14:56 Minsk, verbatim in [epic 186](../../OblivionRemastered/plans/186_EPIC_komp050_release.md) · his «берем» to the pictures, 24 December 2026 20:21, [the work](../researches/oblivion/KOMP_CLOTHES_ICONS.md)
 
 Для выпуска 0.5.0 от вас нужны пять решений. Три из них о рисунках в инвентаре, два о выпусках.
@@ -62,7 +62,7 @@
 - **C)** Нет, двух новых рисунков достаточно.
 - **D)** Предложу свой вариант.
 
-**Answer:**
+**Answer:** B) — [OWNER] «3 Б, красивые кольца получаются у тебя», 25 декабря 2026, 15:41 (+03:00), в чате <!-- owner-review: by Mikalai Kryvusha (KOT KRINIK) · 25 декабря 2026, 15:41 (+03:00) -->
 
 ### Q4. Когда считать 0.5.0 стабильной и удалять прежние выпуски
 
@@ -79,7 +79,7 @@
 - **C)** Как только вы сами поиграете в 0.5.0 и скажете, что она стабильна.
 - **D)** Предложу свой вариант.
 
-**Answer:**
+**Answer:** A) — [OWNER] «4 А», 25 декабря 2026, 15:42 (+03:00), в чате <!-- owner-review: by Mikalai Kryvusha (KOT KRINIK) · 25 декабря 2026, 15:42 (+03:00) -->
 
 ### Q5. Какой номер получит версия с генератором существ и качеством предметов
 
@@ -96,7 +96,7 @@
 - **C)** Номер пока не называть. На странице планов напишем «в одной из следующих версий».
 - **D)** Предложу свой вариант.
 
-**Answer:**
+**Answer:** A), предварительно — [OWNER] «5 А предварительно», 25 декабря 2026, 15:42 (+03:00), в чате <!-- owner-review: by Mikalai Kryvusha (KOT KRINIK) · 25 декабря 2026, 15:42 (+03:00) -->
 
 ## Что будет после ответов
 
