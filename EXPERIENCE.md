@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0875 · 2026-12-25 · ❌→✅ · #oblivion #art #light #control #owner
+class: a-condition-set-once-and-believed-for-ever
+mechanized: `steady` in `testcases/tools/komp_items_shoot.py`, the sky behind every thing is held against the first shot of the same view and exposure, no receipt beyond 7 of 255. On the shots of that night it refuses 77 of 136
+**Context:** a shoot of 643 things set noon once and ran for half an hour. The clock of the game went on, the sun sank. A number then took the gleam of steel for a burnt spot, and another number chose the darker shots.
+**Result:** ❌ every polished thing lost its light, 515 are taken once more. The agent saw darker pairs early, looked for a drift with a measure over all materials, found a median of 0.86 to 0.98 and called it no drift. The owner saw it on one dagger. ✅ The sky in the corner of the raw shot told it at once: 206 before, 183 now.
+**Lesson:** what has to stay the same is measured in every shot, on something that does not depend on the subject. A mean over many things hides a fault that sits in one material. And beauty is chosen by the eye, among several shots, one thing at a time.
+**Trigger:** a long run in a living world, light, weather, clock, «no drift found», a pair that is a little darker.   → link: manuals/krinik_oblivion_icons/README.md
+
 ### EXP-0874 · 2026-12-25 · ❌→✅ · #oblivion #testing #stand #lua #control
 class: nothing-changed-because-nothing-was-asked
 mechanized: `komp_common047_fake.py` runs the real Lua of `ANSWER` over a menu of three answers and asks which place it sends, `Run.answer` in komp-mods045/run.py prints DEAF when an answer changes nothing

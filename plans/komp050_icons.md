@@ -50,6 +50,8 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 
 [OWNER] 25 December 2026 22:56 Minsk on eight weapons in six lights, `steel.py` · the battle axe «третий справа самый красивый», milk room at -5 · the dagger, the war axe and the glass hammer «второй справа», milk room at -5.6, the axe with the old picture as its equal. Each time the shot with the deepest shadow and a burning edge. The gleam had gone because noon is set once at the start of a shoot while the clock of the game goes on. `komp_items_shoot.py` sets noon before every batch now. All weapons are taken twice more in the milk room, `choose.py`. · 22:57 «чувствуешь, что я выбираю?». [AI] The thing has to look heavy, costly and real: dark warm wood, deep metal, one burning edge. [/AI]
 
+[OWNER] 25 December 2026 23:33 Minsk · «Мо многих старых свет лучше, они светлее, фактура эфейса видна, а многие новые лучше в том смысле что прогрузилась прогретам 3D модель, но ты свет испортил» · 23:36 «нужно было предусмотреть, чтобы был свет постоянный, а ты позволил движущемуся солнцу испортить съемки» · 23:44 on the grummite mace 859 «некоторые предметы в полдне смотрятся пересвеченными, тут вот явный пример справа». All stiff things are taken at a steady noon, and once more half a step darker, `noon.py`. Which of the two stands is chosen by eye.
+
 **The rules of his remarks, 16:47 to 20:50.** [AI] Gathered from his comments on the page, the words are in `interviews/decisions/komp050_icon_review.json`.
 
 | Family | Rule |

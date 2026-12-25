@@ -1,20 +1,22 @@
 # KUMM — Current Status
 
-## 25 December 2026, 23:35 Minsk · the pictures are taken, he chooses on the page
+## 25 December 2026, 23:50 Minsk · the warm model in the old light, handover of the sixth coordinator
 
-The sixth coordinator, session 02de1ad7, since 22:14. One helper by his word of 22:45 «подними одного агента работника тебе в помощь по сборке»: the chat «сборка t10», its order is `.work/team047/prompt_worker.md`, lock `kumm-build`.
+[OWNER] 25 December 2026 23:38 Minsk · «чтобы не потерялось и не забылось, потому что тебе через 5 минут передавать работу новому координатору». The sixth coordinator, session 02de1ad7, closes here. **The handover, step by step: `.work/team047/HANDOVER_COORDINATOR.md`,** the text for the next chat: `.work/team047/prompt_coordinator8.md`.
 
-- 🎯 **The page KrinikOblivionIcons is open for him,** port 50970, `reports/KrinikOblivionIcons.html`, answers in `interviews/decisions/KrinikOblivionIcons.json`. First group «Выбор за вами», 30 things in several shots, his word of 22:50. 🔴 Never lay the page out anew on this port while his tab is open. A second page goes to another port with its own file of answers.
-- ✅ **The shoot is through,** 643 of 643, run sh2 closed at 23:20, his saves given back, «verified 64». Behind it came the failed light, 30 empty masks and all weapons in the light he chose, the milk room at 15 and -5.6. All in one store, `.work/rings050/runs/sh1/icons`.
-- 🔴 **How a picture is chosen,** his own rule of 23:01: depth, surface, a rich dark that is not too dark. By eye among several shots, never by a number, the old picture stays when it is the more beautiful one. [The plan](plans/komp050_icons.md) has every word of his. `.work/redo050/choose.py` makes the sheets and takes a choice, `eye.json` names the old pictures that stay.
-- **Learned from his first choices on the page:** for silver, brass and pewter he takes the milk room, where the pattern is seen in the dark half. 21 pieces of ware have gone over to it behind his page, they and what else his choices teach come on a second, short page.
-- **Behind his yes:** `python -B -X utf8 .work/redo050/put.py look`, then `go`. It takes his choices, 990 pictures to `own_icons`, 21 rings to `ring_icons`. Then `test_build.py`, commit and push of the private branch, then the helper composes t10.
-- ✅ **The water by rays, build 38,** public c303e63, NOT pushed: the world of the rays changes only while the rays stand still. Finding 2 of [the third reader](testcases/reports/2026-12-25_komp050_review3.md), who is the helper. NOT-TESTED in the game.
-- ✅ The start `guild` was red by the stand and not by the game: the click of a topic gives the number of the row and not the id of the answer. Repaired by the helper, EXP-0874. The case «no refusal at 250» counts as not seen until its new run.
+🔴 **The game is OPEN on the hidden desktop, run sh4, lock `kumm-rings`, his saves are away until the run is closed.** 515 stiff things are being taken at a steady noon, `.work/redo050/noon.log`, the end about 00:10.
 
-KNOWLEDGE: noon before every batch, the gleam of steel, the light of weapons and ware, in `researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md` · the row number of a topic, in the game map.
+- 🎯 **What he wants:** [OWNER] 23:33 «Мо многих старых свет лучше, они светлее, фактура эфейса видна, а многие новые лучше в том смысле что прогрузилась прогретам 3D модель, но ты свет испортил». The sun of the game had gone down behind the long shoot. So all stiff things once more, warm model, noon before every batch, the exposure of the old pictures. The first shots have the sky of the old ones, 207 217 231. **But many come out lighter than the old picture,** [OWNER] 23:44 «некоторые предметы в полдне смотрятся пересвеченными, тут вот явный пример справа», the mace 859. So behind it runs a second pass half a step darker, `noon_b.sh`, started apart from this chat, the end about 00:40. The eye chooses between the two.
+- 📖 **[The guide of KrinikOblivionIcons](manuals/krinik_oblivion_icons/README.md),** his order of 23:37: light, model, view, how he chooses, the steps of a shoot. Read it before touching a picture.
+- **Then, all tried on stand-ins tonight:** `noon.py cut`, `noon.py sheet`, `assemble.py`, `strings.py final`, `picks2.py`, `page.py`, and the second page on port 50971. After his yes `put.py go`.
+- ✅ Done tonight: the long shoot, 30 empty masks, 21 forgotten rings, the strings of the bows seen on any ground, all 16 arrows close, shovel and pitchfork like the broom, the page with a choice among shots.
+- 🔴 The first page, port 50970, is history. Its answers were partly lost by a fault of mine, repaired in 950d6e98, what he had chosen is in `.work/redo050/answers_seen.json`.
+- ✅ **One helper** by his word of 22:45 «подними одного агента работника тебе в помощь по сборке»: chat «сборка t10», order `.work/team047/prompt_worker.md`, lock `kumm-build`. The stands are repaired, `key` is green whole, `guild` 11 green and 3 red by the stand. It waits for «игра свободна» for the common run, and for the pictures in the branch for t10.
+- ✅ **The water by rays, build 38,** public ddc401f and c303e63, NOT pushed, finding 2 of [the third reader](testcases/reports/2026-12-25_komp050_review3.md). NOT-TESTED in the game.
 
-⚠️ Owed: the scripts of `.work/redo050` are not in git · the findings 3, 5 and 6 of the third reader, small ones in `komp_items_shoot.py`, `komp_shields.py` and `komp_sky.py`.
+KNOWLEDGE: the guide of the icons is new and the first place for them · noon, gleam and the light of each material, in the guide and in `researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md` · the row number of a topic, in the game map, EXP-0874 · the light that moves, EXP-0875.
+
+⚠️ Owed: the judge pass over this chat was not made by anybody else · README of KUMM was not looked at · the scripts of `.work/redo050` are not in git · finding 3 of the third reader in `komp_items_shoot.py`, the helper has it.
 
 ## 25 December 2026, 22:15 Minsk · all pictures are taken anew, handover of the fifth coordinator
 
