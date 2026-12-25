@@ -106,8 +106,16 @@ THINGS = {"MiddleShirt04": ("Красная льняная рубашка", "Bur
           "Book4RareGloriesAndLaments": ("Слава и забвение", "Glories and Laments"), "SKLxAlteration4": ("Реальность и заблуждения", "Reality & Other Falsehoods")}
 # R8, R9. A copy of Armand at his place in the garden, his answers ask for his record and for that marker within 100 units
 ARMAND, GARDEN = "00034870", "000034A9"
+# the nearest Armand to that marker, in units of the game. His answer «not yet» 034877 wants him within 100, 0097B2 speaks beyond 256, between the two he is silent
+ARMAND_AT = """
+ local x,y,best=15025.21*1.42875,-45413.07*1.42875,99999
+ for _,a in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(a) and a:GetFullName():find("Armand") then
+  local l=a:K2_GetActorLocation() best=math.min(best,math.sqrt((l.X-x)^2+(l.Y-y)^2)/1.42875) end end
+ return ("%.1f"):format(best)
+"""
 JOBS = {"ru": "Особая работа", "en": "special jobs"}
 NOT_YET = {"ru": "набраться опыта", "en": "need more experience"}
+REFUSE = {"ru": "Не сейчас", "en": "Not right now"}
 CLOSE_TALK = 'local m=FindFirstOf("VDialogueMenuViewModel") if not valid(m) then return "no talk" end m:RegisterSendClickedCloseIcon() return "closed"'
 # R6. The two large fires of RockmilkCave, ActivatorFlameNode8, the game's numbers
 FIRES = ((3904, 1565, 7170), (3904, 1525, 7170), (3864, 1565, 7170), (3944, 1565, 7170), (3904, 1605, 7170))
@@ -330,8 +338,9 @@ class Stand(run.Run):
         rows = (x.partition("\t")[2].strip() for x in self.scene.send("widgets").splitlines())
         return list(dict.fromkeys(x for x in rows if x))
 
-    def said_after(self, action, seconds=5):
-        """What appears on the screen after an action."""
+    def said_after(self, action, seconds=5, until=None):
+        """What appears on the screen after an action. until: ends as soon as a new text holds these words. The screen is read at once and all the time: a line in the corner
+        stands for some three seconds, and a still in 4K takes as long. A still inside of the action missed the line of the door in run key201645, so the still comes afterwards."""
         known, new = set(self.texts()), []
         action()
         ends = time.time() + seconds
@@ -340,6 +349,8 @@ class Stand(run.Run):
                 if text not in known:
                     known.add(text)
                     new.append(text)
+            if until and any(re.search(until, x, re.I) for x in new):
+                break
             time.sleep(.2)
         return new
 
@@ -435,10 +446,11 @@ class Stand(run.Run):
         self.g.still(label + "_before", 1920)
         outside = self.g.ask(PLACE).split("|")[0]
         activate = lambda: self.g.press("Actions/IA_Game_Actions_Activate", 3)
-        for _ in range(3):              # a window of a quest may take the press, run old144017
-            said = self.said_after(lambda: (activate(), time.sleep(.7), self.g.still(label + "_answer", 3840)))
+        for _ in range(3):              # a window of a quest may take the press, run old144017. A shut door is asked again when nothing was read, it stays shut
+            said = self.said_after(activate, 5, "ключ|key")
+            self.g.still(label + "_answer", 3840)
             about = [x for x in said if re.search("ключ|key", x, re.I)]
-            if about or not self.windows():
+            if about or not self.windows() and opens:
                 break
         if not opens:
             there = self.g.ask(PLACE).split("|")[0]
@@ -729,12 +741,18 @@ class Stand(run.Run):
         self.check(f"{case}, its language", bool(rows) and "LOC_" not in text and "MISSING" not in text and bool(re.search("[а-яё]{3}", text, re.I)) == (self.language == "ru"), text[:200], self.language)
 
     def ask_armand(self):
-        """The talk about special jobs. Returns (is his answer «not yet», what he said, what stood on the screen afterwards)."""
+        """The talk about special jobs. Returns (is his answer «not yet», what he said to it, what came on the screen since before the talk). His greeting is no answer: it stays
+        in the model, and in run guild202439 «no not yet at 250» was green by the greeting alone. The line with the sum may come while he still speaks."""
+        known = set(self.texts())
         rows = self.talk("Armand", JOBS[self.language])
-        said = " ".join(x.split("\t")[3] for x in rows if len(x.split("\t")) > 3)
-        seen = self.said_after(lambda: self.g.ask(CLOSE_TALK), 4)
+        greeting = self.asked_at.split("\t")[3:4]
+        said = " ".join(dict.fromkeys(x.split("\t")[3] for x in rows if len(x.split("\t")) > 3 and x.split("\t")[3:4] != greeting)).strip()
+        if any(REFUSE[self.language] in x for x in self.options(rows).values()):
+            self.answer(rows, REFUSE[self.language])    # he has offered the work, and a talk with such a question does not end before it is answered
+        during = [x for x in self.texts() if x not in known]
+        seen = during + [x for x in self.said_after(lambda: self.g.ask(CLOSE_TALK), 4) if x not in during]
         self.windows()
-        return NOT_YET[self.language] in said, said[-200:], seen
+        return NOT_YET[self.language] in said, said[-300:], seen
 
     def guild(self):
         """R8 and R9: a hero who has just joined, then the last sum. The sums go up by the console, everything else is the game's own way."""
@@ -748,6 +766,8 @@ class Stand(run.Run):
             self.windows()
             self.g.console(f"player.placeatme {ARMAND} 1 60 0")
             time.sleep(3)
+            away = float(self.g.ask(ARMAND_AT))
+            self.check("R8 the stand: Armand is where his answers want him", away < 95, f"{away:.0f} units from the marker", "below 95, his record asks for less than 100")
             at = len(self.notices)
             late, said, seen = self.ask_armand()
             self.check("R8 Armand says «not yet» to a hero who has sold nothing", late, said, NOT_YET[self.language])

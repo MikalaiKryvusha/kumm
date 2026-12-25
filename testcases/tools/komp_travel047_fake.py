@@ -219,6 +219,7 @@ class Game:
         elif body == king.ANSWER:
             assert arg == "7"
             self.asked()
+            return "answered 7, line 0"
         elif body != T.LEAVE and "SetIgnoreLookInput" not in body and "FormIDInstance" not in body and "IsFreezing" not in body:
             raise AssertionError("the double does not know: " + body[:80])
         return "false"

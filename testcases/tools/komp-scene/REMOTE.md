@@ -189,6 +189,12 @@ Learned with the quick keys and the console on 25 December 2026, 19:30 to 20:04,
 - 🔴 **Text into the game's own console** switches the achievements of that start off, for every save it writes. On the hidden desktop the tilde does not arrive: put F10 into `ConsoleKeys[1]` of `/Script/Engine.Default__InputSettings`, then a letter needs its key and its character, WM_KEYDOWN, WM_CHAR, WM_KEYUP.
 - **`step` prints the last 3500 characters alone,** the log lines of the module fill them. The whole answer stands in the newest `<run>_step_*.txt`.
 
+Learned from the runs `key` and `guild` without the game, 25 December 2026, 22:58:
+
+- **An answer in a talk:** `Run.answer(rows, words)` of `komp-mods045/run.py`, or `ANSWER` of `komp-voices/king.py` with the ResponseID that `TALK` prints. It finds the place in the list by itself. `DEAF` in the output means that nothing has changed.
+- **A line in the corner stands for some three seconds, a still in 4K takes as long.** Read the texts first and take the still behind them, `said_after(action, seconds, until)`.
+- **A person who offers work asks a question.** Answer it before the talk is closed, else the talk stays open and no window of a quest comes.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

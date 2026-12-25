@@ -114,6 +114,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0874 · 2026-12-25 · ❌→✅ · #oblivion #testing #stand #lua #control
+class: nothing-changed-because-nothing-was-asked
+mechanized: `komp_common047_fake.py` runs the real Lua of `ANSWER` over a menu of three answers and asks which place it sends, `Run.answer` in komp-mods045/run.py prints DEAF when an answer changes nothing
+**Context:** Armand never said «not yet», the entry of stage 20 and the line with the sum were not seen, three red cases in run guild202439. A fourth case, «no not yet at 250», was green.
+**Result:** ❌ the stand sent the number of the answer, 106, where the game wants its place in the list. The game drops such a number and says nothing. The words read afterwards were his greeting, so the fourth case was green for the wrong reason. The double of the stand
+answered for the whole talk and could not hear it. ✅ one call in king.py, used by three stands: komp_common047.py, komp_travel047.py with its journeys middle, north, west, south and guides, and the film of the coach. It had been read as working since 23 December, the prison was answered with the key E.
+**Lesson:** the name of a parameter is a contract, `ResponseIndex` stood in the reflection dump all the time. A command that is dropped in silence has to be proven by a change of its own, and a double that replaces the call proves nothing about it: let the double answer one step lower.
+**Trigger:** several red cases behind one action, a green «it does not say …», `RegisterSend…` with a number.   → link: games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md
+
 ### EXP-0873 · 2026-12-25 · ❌→✅ · #oblivion #art #rendering #nanite #review
 class: the-first-look-is-the-coarse-one
 mechanized: `testcases/tools/komp_items_shoot.py` takes every view twice, 0.4 s apart, and keeps the second one

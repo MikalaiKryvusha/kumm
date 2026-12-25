@@ -11,6 +11,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import komp_common047 as c
+sys.path.insert(0, str(Path(__file__).resolve().parent / "komp-voices"))
+import king  # noqa: E402
 
 TEMP = c.WORK / f"fake{os.getpid()}"          # several plays may run side by side
 clock, said = [1000.0], []
@@ -114,18 +116,20 @@ class Game:
         Game.now, self.metres, self.picked = self, 10.0, False
         # the guild, the arrows, the world's pace
         self.sold, self.stage, self.quests, self.talking = 0, 0, set(), False
+        self.lines_, self.offers, self.brief = [], False, []        # his lines as (words, from, to), the question whether the hero takes the work, lines in the corner as (words, end)
         self.arrows, self.loosed, self.pace, self.since, self.foe, self.fires_at = {}, 0, 1.0, clock[0], "", None
 
     # the windows of quests, one after the other with a second between, as in run old144017
-    def window(self): return bool(self.entries) and clock[0] >= self.next
+    def window(self): return bool(self.entries) and clock[0] >= self.next and not self.talking
 
-    def still(self, *_): pass
+    def still(self, *_): clock[0] += 3              # a picture in 4K takes as long as a line in the corner stands, run key201645
     def keep(self, **values): self.state.update(values)
     def first_person(self): pass
 
     def send(self, action, _=""):
         if action == "widgets":
-            return "OK " + "\n".join(f"w{i}\t{x}" for i, x in enumerate(self.shown + self.entries[:1] * self.window()))
+            brief = [text for text, ends in self.brief if clock[0] < ends]
+            return "OK " + "\n".join(f"w{i}\t{x}" for i, x in enumerate(self.shown + brief + self.entries[:1] * self.window()))
         if action == "quicksave" and self.fault != "no save" and not self.entries:
             for name in ("quicksave.sav", "saves_meta.sav"):
                 (c.SAVED / name).write_text("x")
@@ -243,12 +247,34 @@ class Game:
         if "tg02" not in self.quests and self.stage == 110 and self.sold >= last:
             self.write(115)
 
-    def talk(self, _who, _what):
-        late = self.sold < self.sums()[0]
-        self.talking = True
-        if late:
+    # a talk as TALK of komp-voices/king.py reads it: the last line stays in the model behind its end, the numbers of the answers are no places in the list
+    def speaks(self, *lines):
+        at = clock[0]
+        self.lines_ = []
+        for words, seconds in lines:
+            self.lines_.append((words, at, at + seconds))
+            at += seconds + .3
+
+    def row(self):
+        words, begins, ends = next((x for x in self.lines_ if clock[0] < x[2]), self.lines_[-1])
+        answers = "101=Сколько там? / 102=Не сейчас. / 103=Конечно." if self.offers else "102=О Гильдии воров / 106=Особая работа в Гильдии воров / 101=Слухи"
+        return f"speaker\tАрманд Кристоф\t{str(begins <= clock[0] < ends).lower()}\t{words}\t{answers}"
+
+    def answered(self, which):
+        if self.fault == "deaf" or self.fault == "Armand stands far":
+            pass
+        elif self.offers and which == "102":
+            self.offers = False
+            self.speaks(("Жаль.", 2))
+        elif which == "106" and self.sold < self.sums()[0]:
+            self.speaks(("Тебе нужно набраться опыта, тогда я смогу поручать тебе особые дела.", 9), ("Пополняй сундуки Гильдии, продавая краденое Онгару.", 9))
             self.write(20)
-        return ["speaker\tАрманд\ttrue\t" + ("Тебе нужно набраться опыта." if late else "Есть работа как раз для тебя.") + "\t1=Особая работа"]
+            if self.fault != "silent fence":
+                self.brief.append((f"Продано краденых товаров: {self.sold},00 золотых", clock[0] + 26))
+        elif which == "106":
+            self.speaks(("Серый Лис попросил меня решить одну проблему.", 5))
+            self.offers = True
+        return f"answered {which}, line 0"
 
     # the hero
     def value(self, n):
@@ -334,6 +360,9 @@ class Game:
             self.stands = next((a for a in c.ALTARS.values() if float(w[1]) == a[0] + 112 and float(w[2]) == a[1]), "")
 
     def press(self, action, _=2):
+        if action.endswith("Activate") and self.foe == "Armand":
+            self.talking, self.foe = True, ""
+            self.speaks(("А, наш новичок, карманник.", 2.5))
         blessing = next((s for s, a in c.ALTARS.items() if a == self.stands), None)
         if action.endswith("Activate") and blessing and self.pilgrim and not self.entries:
             self.cast(blessing)
@@ -348,10 +377,10 @@ class Game:
                 self.give(int(c.ARROW, 16))
         if action.endswith("Activate") and self.door and not self.entries:
             if self.things.get(self.key) or self.fault == "open door":
-                self.shown.append("Дверь открыта. Использован: Ключ от Шпиля Фросткрег.")
+                self.brief.append(("Дверь открыта. Использован: Ключ от Шпиля Фросткрег.", clock[0] + 3))
                 self.world = "L_PersistentDungeon"
             else:
-                self.shown.append("Этот замок невозможно взломать. Вам нужен ключ.")
+                self.brief.append(("Этот замок невозможно взломать. Вам нужен ключ.", clock[0] + 3))
 
     def bag(self):
         rows = []
@@ -444,8 +473,17 @@ class Game:
             self.foe, self.wanted = "arrow", arg
             return "true"
         if body == c.CLOSE_TALK and self.talking:
-            self.talking = False
-            self.shown = ["компас"] + ([f"Продано краденых товаров: {self.sold},00 золотых"] if self.fault != "silent fence" and self.stage == 20 else [])
+            assert clock[0] >= self.lines_[-1][2], "closed in the middle of a line, bug 274"
+            self.talking = self.offers              # with a question open the talk does not end, and no window comes
+        if body == c.run.BEFORE:
+            self.foe = arg
+            return "BP_ArmandChristophe_C_1 true"
+        if body == king.TALK:
+            return self.row() if self.lines_ else "none"
+        if body == king.ANSWER:
+            return self.answered(arg)
+        if body == c.ARMAND_AT:
+            return "140.0" if self.fault == "Armand stands far" else "60.0"
         if body == c.CHIME:
             word = "true 4.0" if self.new and self.fault != "no archive" else "false 1.0"
             return "" if self.fault == "no plant" else "\n".join(f"{word} {x:.0f} {y:.0f} {z:.0f}" for x, y, z in (c.PLANT, (0, 0, 0)))
@@ -504,7 +542,7 @@ def play(start, version, fault="", language="ru"):
     stand.forms, stand.version, stand.language, stand.before, stand.notices, stand.pilgrim = Memory(game), version, language, version == "0.4.6", [], 0
     numbers = dict(iNumberActorsInCombatPlayer=80, fArrowAgeMax=600 if version != "0.4.6" else 90, iArrowMaxRefCount=200 if version != "0.4.6" else 15)
     stand.setting = lambda name: [50 if fault == "setting" else numbers[name]]
-    stand.talk, stand.herbs = game.talk, lambda: HERBS
+    stand.herbs = lambda: HERBS
     log = TEMP / "UE4SS.log"
     log.write_text("[1] [KrinikOblivionTweaks] Arrows lie: ground and walls 90 s, now 600 s · bodies 90 s, now 600 s\n" if version != "0.4.6" and fault != "no module" else "", "utf8")
     c.run.LOG = log
@@ -569,6 +607,8 @@ EXPECTED = [
     ("guild", "0.4.7", "old words", ("stage 20", "stage 25", "stage 110", "stage 115")),
     ("guild", "0.4.7", "no words", ("its language",)),
     ("guild", "0.4.7", "silent fence", ("how much was sold",)),
+    ("guild", "0.4.7", "deaf", ("Armand says", "stage 20", "«not yet» at 249", "how much was sold", "stage 25", "no «not yet» at 250")),
+    ("guild", "0.4.7", "Armand stands far", ("the stand: Armand", "Armand says", "stage 20", "«not yet» at 249", "how much was sold", "stage 25", "no «not yet» at 250")),
     ("fire", "0.4.6", "", ()),
     ("fire", "0.4.7", "", ()),
     ("fire", "0.4.7", "cold fire", ("R6 the fire",)),
@@ -618,6 +658,17 @@ def lua():
                 if f"valid({thing})" not in text:
                     bad += 1
                     print("WRONG Lua of", name, "asks", thing, "without valid()")
+    # an answer in a talk: the game wants its place in the list and not its number, run guild202439 asked nobody anything. The real Lua over a menu of three answers
+    menu = """
+     local rows={102,106,101} local sent local vm={Responses={ForEach=function(_,f) for i,n in ipairs(rows) do f(i,{get=function() return {ResponseID=n} end}) end end}}
+     function vm:RegisterSendClickedResponse(n) sent=n end
+     function FindFirstOf() return vm end function valid(x) return x~=nil end
+     local ask=function(arg) sent=nil %s end
+     for _,x in ipairs({{"102",0},{"106",1},{"101",2},{"7",nil}}) do ask(x[1]) assert(sent==x[2],x[1].." sends "..tostring(sent)) end""" % king.ANSWER
+    done = REAL.run(["lua", "-"], input=menu.encode(), capture_output=True)
+    if done.returncode:
+        bad += 1
+        print("WRONG answer in a talk:", done.stderr.decode("utf8", "replace").strip()[:300])
     twice = {n for n in vars(c.Stand) if n in dir(c.run.Run) and not n.startswith("__")} - {"check", "save"}
     if twice:                                   # a start or a helper that hides one of komp-mods045/run.py
         bad += 1

@@ -123,6 +123,8 @@ MOVE = """
 
 
 class Run:
+    asked_at = ""                   # the row of the talk before the last answer, see talk()
+
     def __init__(self, folder):
         from texts import MENU as OPEN, ROWS, Texts, form, scene
         self.g, self.open_action, self.scene, self.bad, self.see = Texts(folder), OPEN, scene, [], []
@@ -536,7 +538,7 @@ class Run:
     def talk(self, who="", *answers):
         """Opens a talk by the player's own Activate, then gives the answers whose text holds these words, one after the other. Prints every line and how long it stood."""
         sys.path.insert(0, str(HERE.parent / "komp-voices"))
-        from king import ANSWER, TALK
+        from king import TALK
         self.g.ask("controller():SetIgnoreLookInput(false) return 'look input on'")
         session.say("before", self.g.ask(BEFORE, who))
         time.sleep(1)
@@ -545,11 +547,25 @@ class Run:
         self.g.press("Actions/IA_Game_Actions_Activate", 3)
         rows = self.heard(TALK, 8)
         for words in answers:
-            options = dict(x.split("=", 1) for x in rows[-1].split("\t")[4].split(" / ") if "=" in x)
-            hit = next((k for k, v in options.items() if words.lower() in v.lower()), None)
-            assert hit is not None, f"no answer with «{words}»: {options}"
-            self.g.ask(ANSWER, hit)
-            rows = self.heard(TALK, 25)
+            rows = self.answer(rows, words)
+        return rows
+
+    def options(self, rows):
+        """{number: words} of the answers the menu offers in its last row."""
+        return dict(x.split("=", 1) for x in rows[-1].split("\t")[4].split(" / ") if "=" in x)
+
+    def answer(self, rows, words):
+        """The answer that holds these words. Returns what he says to it, up to two seconds of silence."""
+        from king import ANSWER, TALK
+        options = self.options(rows)
+        hit = next((k for k, v in options.items() if words.lower() in v.lower()), None)
+        assert hit is not None, f"no answer with «{words}»: {options}"
+        self.asked_at = rows[-1]                    # what stood there before the answer: the line of the greeting stays in the model until he speaks again
+        told = self.g.ask(ANSWER, hit)
+        assert told.startswith("answered"), told
+        rows = self.heard(TALK, 45)                 # two long lines take twenty seconds. Whoever is cut short here is closed in the middle of a line later, bug 274
+        if all(r == self.asked_at for r in rows):
+            session.say("DEAF", f"the answer «{options[hit]}» has changed nothing, he goes on with", rows[-1][:120])
         return rows
 
     def heard(self, reader, longest):

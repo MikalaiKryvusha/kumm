@@ -29,9 +29,14 @@ TALK = """
  vm.Responses:ForEach(function(_,e) local r=e:get() out[#out+1]=r.ResponseID.."="..r.ResponseText:ToString() end)
  return "speaker\\t"..vm.SpeakerName:ToString().."\\t"..tostring(vm.bSubtitleVisibility).."\\t"..vm.Subtitle:ToString():gsub("[\\r\\n\\t]+"," ").."\\t"..table.concat(out," / ")
 """
+# arg: the ResponseID as TALK prints it. The game wants the place of the answer in the list, counted from 0: SendClickTopic of WBP_ModernMenu_Dialog sends its TopicIndex.
+# An ID went in here until 25 December 2026, 106 of six answers. The game drops such a number and says nothing, so nobody was ever asked, run guild202439.
 ANSWER = """
  local vm=FindFirstOf("VDialogueMenuViewModel") if not valid(vm) then return "none" end
- vm:RegisterSendClickedResponse(tonumber(arg)) return "answered "..arg
+ local n,at=0,nil
+ vm.Responses:ForEach(function(_,e) if tostring(e:get().ResponseID)==arg then at=n end n=n+1 end)
+ if not at then return "no answer "..arg end
+ vm:RegisterSendClickedResponse(at) return "answered "..arg..", line "..at
 """
 NAME = """
  local m=FindFirstOf("WBP_Modern_CharacterCreationMenu_C") if not valid(m) or not m:IsVisible() then return "no editor" end
