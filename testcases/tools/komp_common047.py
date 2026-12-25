@@ -1,4 +1,4 @@
-"""The common run of 0.4.7 in the game, cases R, T, A, N and D of .work/team047/QUEUE.md, in short starts on the hidden desktop. [NOT-TESTED in the game, komp_common047_fake.py walks it without one]
+"""The common run of 0.4.7 in the game, cases R, T, A, N and D of .work/team047/QUEUE.md, in short starts on the hidden desktop. [TESTED: rules only, 2026-12-25, testcases/reports/2026-12-25_komp050_t4.md]
 
   komp_common047.py list                      the starts, their cases and what each of them needs
   komp_common047.py <start> <lock name>       one start. The caller holds the machine lock under that name, a Full edition is installed, the game is closed
@@ -80,17 +80,29 @@ FIGHTERS = {"a wolf": (0x06E912, 0x200, 0x064F45), "a goblin": (0x01FCB1, 0x200,
 BLADE = 0x03DB2B
 # The wayshrines of the three blessings. A shrine's spell costs 19112 magicka and flies at a target, so no command of the console speaks it: player.cast did nothing in run rules150618,
 # "<altar>".cast in rules151644, there it did nothing even with the well and the stones, which player.cast can do. The hero has to touch the altar.
-ALTARS = {"00177207": "00177222", "00177206": "00177224", "00177204": "00177225"}
+# Use the placed references 175E85, 175F14 and 175F0D in Tamriel. In cxt5 a spawned actor at the cave door left the door under the crosshair.
+# World position, words on the prompt, then approach offset and pitch. Arkay has a raised rim.
+ALTARS = {"00177207": (-102951, 2196, 7181, "Талос", "Talos", 64, 56, -57),
+          "00177206": (-172446, -29277, 4228, "Акатош", "Akatosh", 64, 56, -57),
+          "00177204": (-183348, 587, 6682, "Арке", "Arkay", 24, 98, -79)}
+SHRINE_TARGET = """
+ local vm=FindFirstOf("VHUDInfoViewModel") if not valid(vm) then return "" end
+ local n=vm:GetTargetedItemName():ToString()
+ if n=="" or actions.widgets(n)=="" or actions.widgets(arg)=="" then return "" end
+ return n
+"""
 STONE, SOUND = "00066CC2", KUMM / ".work/voice_lipsync/bin/game_sound.exe"
 CLICK = 'FindFirstOf("VInventoryMenuViewModel"):RegisterSendClickOnItemHandler(tonumber(arg)) return "clicked"'
 CLOSE_BOOK = 'local m=FindFirstOf("VBookMenuViewModel") if not valid(m) then return "no book" end m:RegisterSendCloseButtonClicked() return "closed"'
 # case, thing, its record, the price in the new pack and in 0.4.6. None: only for the neighbours
 GOODS = (("R4", "00000B86", "MiddleShirt04", 25, 2), ("R4", "00073909", "SEDementiaLowerPants01", 10, 10), ("R4", "00038026", "JewelryRing6Ebony6Diamond", 260, 260),
          ("R4", "00038013", "JewelryRing3Jade", None, None), ("R4", "0003801F", "JewelryRing4Silver", None, None), ("R4", "0001C6D1", "IronCuirass", None, None), ("R4", "0001E7FF", "LowerRobe01", None, None),
+         ("R4", "0001C6D0", "IronGreaves", None, None), ("R4", "0001C6D2", "IronGauntlets", None, None), ("R4", "0001C6CF", "IronBoots", None, None),
          ("R5", "0001F112", "Book2CommonThiefOfVirtue", 20, 10), ("R5", "0000A2B3", "Book4RareGloriesAndLaments", 55, 45), ("R5", "00073A69", "SKLxAlteration4", 25, 25))
 THINGS = {"MiddleShirt04": ("Красная льняная рубашка", "Burgundy Linen Shirt"), "SEDementiaLowerPants01": ("Рваные штаны", "Patchwork Pants"),
           "JewelryRing6Ebony6Diamond": ("Эбонитовое кольцо с алмазом", "Ebony Diamond Ring"), "JewelryRing3Jade": ("Нефритовое кольцо", "Jade Ring"), "JewelryRing4Silver": ("Серебряное кольцо", "Silver Ring"),
           "IronCuirass": ("Железная кираса", "Iron Cuirass"), "LowerRobe01": ("Роба монаха", "Monk Robe"), "Book2CommonThiefOfVirtue": ("Похититель целомудрия", "Thief of Virtue"),
+          "IronGreaves": ("Железные поножи", "Iron Greaves"), "IronGauntlets": ("Железные перчатки", "Iron Gauntlets"), "IronBoots": ("Железные сапоги", "Iron Boots"),
           "Book4RareGloriesAndLaments": ("Слава и забвение", "Glories and Laments"), "SKLxAlteration4": ("Реальность и заблуждения", "Reality & Other Falsehoods")}
 # R8, R9. A copy of Armand at his place in the garden, his answers ask for his record and for that marker within 100 units
 ARMAND, GARDEN = "00034870", "000034A9"
@@ -250,7 +262,7 @@ class Stand(run.Run):
         self.version, self.language = receipt["version"], receipt["language"]
         self.before = self.version == "0.4.6"
         self.forms = Forms(self.g.pid)
-        self.pilgrim = 0                            # how many wayshrines he has touched
+        self.pilgrim = False
         self.notices = []                           # the entries of the journal that came as a window
         self.g.keep(calm=True, still=True)          # komp_enter.py has sent both toggles, KOMP_CALM
         self.god(True)
@@ -542,19 +554,39 @@ class Stand(run.Run):
         self.g.console("player.dispelallspells")
         time.sleep(1.2)
 
-    def pray(self, altar):
-        """The hero touches a wayshrine, as a player does. The script of the altar speaks the spell, for a pilgrim of stage 10 alone."""
+    def visit_shrine(self, altar):
+        """Travel before sampling any baseline. The short final move puts the hero beside the disk, below the columns. [TESTED: 2026-12-25, rules171958, testcases/reports/2026-12-25_komp050_t4.md]"""
         if not self.pilgrim:
             self.g.console("setstage NDPilgrim 10")
             self.windows()
-        self.pilgrim += 1
-        self.g.ask(LOOK, f"0 {90 * self.pilgrim}")          # each altar gets a side of its own
-        time.sleep(.6)
-        self.g.put(altar)
+            self.pilgrim = True
+        x, y, z, _, name, dx, dz, pitch = altar
+        if not self.to_world(name, x + 112, y, z + 130) or not self.move(x + dx, y, z + dz, 180):
+            raise RuntimeError(f"Could not reach {name}")
+        time.sleep(2)
+        # A successful teleport can land above the floor on a column. Never trust a stale HUD label there.
+        px, py, pz = (float(v) / run.UNREAL for v in self.g.ask(run.WHERE).split()[:3])
+        if (px - x) ** 2 + (py + y) ** 2 > 100 ** 2 or not 0 < pz - z < 130:
+            raise RuntimeError(f"Off the shrine floor at {name}: {px:.0f} {-py:.0f} {pz:.0f}")
+        self.g.ask(LOOK, f"{pitch} 180")
+        time.sleep(1)
+        self.g.still("target_" + name, 1920)
+
+    def pray(self, altar):
+        """The target name can outlive the prompt. Never press Activate over an unrelated object."""
+        target = self.g.ask(SHRINE_TARGET, "Активировать" if self.language == "ru" else "Activate")
+        wanted = altar[3 if self.language == "ru" else 4]
+        if not self.check("R shrine target", wanted.lower() in target.lower(), target, wanted):
+            raise RuntimeError("The shrine is not under the crosshair")
         self.g.press("Actions/IA_Game_Actions_Activate", 3)
+        time.sleep(1.5)
+        self.say("SEE", "shrine reply", self.texts()[:24])
+        self.windows(quiet=2)
 
     def blessing(self, case, spell, gains, lasts):
         """A spell on the hero as the shrine casts it. gains: {name: (number of the value, new, old)}, lasts: (new, old) seconds."""
+        if spell in ALTARS:
+            self.visit_shrine(ALTARS[spell])
         self.free()
         now = 1 if self.before else 0
         was = {n: self.value(v[0]) for n, v in gains.items()}
@@ -593,9 +625,11 @@ class Stand(run.Run):
         self.blessing("R1 Tiber Septim, Strength", "00177207", {"Strength": (0, 25, 10)}, (1800, 600))
         self.free()
         full, left = self.wounded(max(20, self.value(8) - 20))
-        self.pray(ALTARS["00177207"])
-        healed, _ = self.until(lambda: self.value(8) - left, full - left, 8)
-        self.god(True)
+        try:
+            self.pray(ALTARS["00177207"])
+            healed, _ = self.until(lambda: self.value(8) - left, full - left, 8)
+        finally:
+            self.god(True)
         self.check("R1 the shrine heals at once", full - left >= 15 and healed >= min(full - left, 200) - 3, f"{healed} of {full - left} lost", "all that is lost, a hero of the test save has less than 200")
         power = next((r[1] for r in self.spell(0x177207) if r[0] == "REHE"), None)
         self.check("R1 how much the engine heals with it", power == (200 if self.before else 500), power, 200 if self.before else 500)
@@ -635,14 +669,21 @@ class Stand(run.Run):
             if want is not None:
                 self.check(f"{case} {record}", bool(row) and round(row["price"]) == want, row and row["price"], want, row["name"] if row else f"not in the bag among {len(rows)}")
 
-        def wear(*records):
+        def wear(case, records, expected):
             for record in records:
                 self.g.ask(CLICK, rows[record]["place"])
                 time.sleep(1.8)
             seen = {known[x[5]]: x[1] == "1" for x in (x.split("|", 5) for x in self.g.ask(BAG).splitlines()) if len(x) == 6 and x[5] in known}
-            return {r: seen.get(r) for r in records}
-        for case, records in (("R4 three rings at once", ("JewelryRing6Ebony6Diamond", "JewelryRing3Jade", "JewelryRing4Silver")), ("R4 a robe over armour", ("IronCuirass", "LowerRobe01"))):
-            self.case(case, lambda: (lambda worn: self.check(case, all(worn.values()), worn, "all worn"))(wear(*records)))
+            actual = {r: seen.get(r) for r in expected}
+            self.check(case, actual == expected, actual, expected)
+
+        # Robe Unlocker frees legs, hands and feet. Both torso items still use bit 04. [TESTED: 2026-12-25, rules171958, testcases/reports/2026-12-25_komp050_t4.md]
+        rings = ("JewelryRing6Ebony6Diamond", "JewelryRing3Jade", "JewelryRing4Silver")
+        armour = ("IronGreaves", "IronGauntlets", "IronBoots", "IronCuirass")
+        self.case("R4 rings", lambda: wear("R4 three rings at once", rings, dict.fromkeys(rings, True)))
+        self.case("R4 armour", lambda: wear("R4 before the robe", armour, dict.fromkeys(armour, True)))
+        self.case("R4 robe", lambda: wear("R4 only the cuirass comes off", ("LowerRobe01",),
+                                        {**dict.fromkeys(armour, True), "IronCuirass": False, "LowerRobe01": True}))
         was = self.value(20)
         self.g.ask(CLICK, rows["SKLxAlteration4"]["place"])
         time.sleep(2.5)

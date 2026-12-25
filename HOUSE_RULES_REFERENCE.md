@@ -57,6 +57,8 @@ step 2).
 
 ## 6. Tools of this project
 
+KOMP Full inventory. [komp_item_icons.py](testcases/tools/komp_item_icons.py) enumerates records and art. [komp_items_shoot.py](testcases/tools/komp_items_shoot.py) prestreams up to seven models on the hidden desktop. Use the existing game lock and the [capture and retry procedure](testcases/reports/2026-12-25_komp050_icons.md). A pause.txt in the run folder stops a series after its current batch.
+
 Every project automation tool gets a row the day it appears (`AGENT_GUIDE.md` → «Tools»).
 
 | Command | What it does | What it protects against |

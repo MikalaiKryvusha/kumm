@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+## Inventory and wayshrines on 1.512.105.0, 25 December 2026
+
+See the [engine notebook](../../../OblivionRemastered/researches/132_instances.md#full-050-inventory-and-wayshrines) and [t4 and t5 evidence](../../testcases/reports/2026-12-25_komp050_t4.md). The protected female save with the equipment tab open can show new ICON paths. Use the ring override when selecting inventory samples. At Memorial Cave a spawned altar can overlap the door. Confirm the visible interaction target before activating anything.
+
 25 December 2026 · [Map input and camera persistence](../../../OblivionRemastered/researches/132_instances.md#map-input-and-camera-persistence) · world map zoom, two launches and Wendelbek.
 
 25 December 2026 · [Camera arm versus viewpoint](../../../OblivionRemastered/researches/132_instances.md#camera-arm-versus-viewpoint) · state transitions, the native setting callback and measuring actual separation at obstacles.

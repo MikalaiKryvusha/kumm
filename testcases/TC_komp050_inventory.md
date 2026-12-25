@@ -1,0 +1,15 @@
+# KOMP 0.5.0 Full inventory and blessings
+
+Created 25 December 2026 Minsk. Parent [plan 187](../../OblivionRemastered/plans/187_epic186_phase1_trial_run.md), steps 5 and 10a. [Run](reports/2026-12-25_komp050_t4.md).
+
+Maintain the slots and prices of the last loaded record. Check pictures in the live inventory. Use the protected clean overlay on the hidden desktop through Play. Stand still for 32 s after load. The stand uses disposable inventory, with no save after removal. Keep the four-slot feature separate.
+
+- [x] I1. Use the bags of komp_icon_list.py and read the asset names after adding each group. Include the 21 additional base-game models, 00038011 through 00038026 excluding plain gold 00038015. Compare the path to the model, including the spelling of RiingBrassTopaz. Inspect the actual list with the robe and several new rings. A missing asset or common fallback fails. [Observed on t4 and t5](reports/2026-12-25_komp050_t4.md).
+- [x] I2. Replace the three OblivionUI files with KrinikOblivionIcons in each Full variant. All original game asset identifiers must match. Compare Fixed byte for byte and verify no old file in the installed game. Reject an incomplete triplet or missing source before changing any profile.
+- [x] I3. Capture two models with the same mesh and different materials. Check the shields and city colours, the coin face, dog, bust, tools and bows by eye. An interrupted shot must be retaken. A completed shot must survive a repeated call without file changes. Inspect the first visible frame of the inventory and the assets in the cooked package.
+- [x] R4. In the same inventory equip iron boots, greaves, gauntlets and cuirass. Confirm each worn flag. Equip LowerRobe01. Expect only the cuirass to come off, with all five rows still present. Check the prices and skill book in the same visit. Repeat from clean input. A missing row, a remaining cuirass or lost greaves fails. Passed in cxt5 and rules171958.
+- [x] R1 and R2. Capture the target and reply at activation, then verify the actual gain and the duration in the engine for Talos, Arkay and Akatosh. Separate a rejected prayer from a missing target. Keep the earlier negative runs. See the [t3 control](reports/2026-12-25_komp050_t3.md). Passed in rules171958.
+
+INTENT: the old R4 stand and its double expect the cuirass to stay on. [Bug 292](../bugs/292_DONE_komp_robe_shows_trousers.md), the [author](https://www.nexusmods.com/oblivionremastered/mods/836) and the t4 records agree on greaves, boots and gloves. On 25 December, plugin_file.walk found BMDT 0c000245 in Oblivion.esm for 0001E7FF and 04000245 in both RobesUnlocker and ValuableClothingAndJewelry. Iron torso, legs, hands and feet use bits 04, 08, 10 and 20. The stand needs correction. No change to the player plugin.
+
+[I2 and I3 evidence](reports/2026-12-25_komp050_icons.md). The test reads a fresh inventory snapshot at each equipment checkpoint, using the existing menu command. The target item list is fixed. Worn flags vary by action. No shipped hook or frame work is added. Bound the work by menu actions and check the number of reads in the run log.

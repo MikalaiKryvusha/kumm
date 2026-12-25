@@ -331,6 +331,7 @@ class Game:
                 self.entries.append(c.SPIRE_30["ru"] + " мне попался пыльный фолиант, стоит прочесть его.")
         if w[0] == "player.positionworld" and self.fault != "slope":
             self.at = [float(w[1]) * UNREAL, -float(w[2]) * UNREAL, float(w[3]) * UNREAL]
+            self.stands = next((a for a in c.ALTARS.values() if float(w[1]) == a[0] + 112 and float(w[2]) == a[1]), "")
 
     def press(self, action, _=2):
         blessing = next((s for s, a in c.ALTARS.items() if a == self.stands), None)
@@ -381,6 +382,8 @@ class Game:
             return "answered: Камень вздрагивает"
         if body == c.LOOK:
             self.yaw = int(arg.split()[1])
+        if body == c.SHRINE_TARGET:
+            return self.stands[3] if self.stands and self.fault != "wrong target" else "Деревянная дверь"
         if body == c.SEEN:
             self.door = self.fault != "no door" and self.at[0] == DOOR_AT[0] and self.yaw == 90
             return f"door|Дверь|{INSIDE}" if self.door else "nothing"
@@ -398,6 +401,11 @@ class Game:
             self.fires_at = clock[0] if not self.fires_at else None if self.fault != "burns on" else clock[0]
             return "true"
         if body == c.run.MOVE:
+            if self.stands in c.ALTARS.values():
+                self.at = [float(v) for v in arg.split()[:3]]
+                if self.fault == "above shrine":
+                    self.at[2] += 300
+                return "true"
             if arg.startswith("93566") and self.fault != "no quest":
                 self.entries.append(c.SPIRE_20["ru"] + ". Стоит пройти внутрь этой любопытной башни.")
             self.at = list(DOOR_AT)
@@ -409,10 +417,13 @@ class Game:
         if body == c.CLICK:
             record = c.GOODS[int(arg)][2]
             self.worn.add(record)
-            if record == "IronCuirass" and self.fault == "no robe over":
-                self.worn.add("no")
-            if record == "LowerRobe01" and "no" in self.worn:
-                self.worn.discard("IronCuirass")
+            if record == "LowerRobe01":
+                if self.fault != "two torsos":
+                    self.worn.discard("IronCuirass")
+                if self.fault == "no robe over":
+                    self.worn.discard("IronGreaves")
+                if self.fault == "missing torso":
+                    self.things.pop(0x1C6D1)
             if record.startswith("SKL") and self.fault != "dumb book":
                 self.values[20] += 1
         if body == c.PACE:
@@ -542,7 +553,11 @@ EXPECTED = [
     ("rules", "0.4.7", "no bow", ("both there",)),
     ("rules", "0.4.7", "dumb stone", ("R3 the standing stone",)),
     ("rules", "0.4.7", "old prices", ("R4 MiddleShirt04", "R5 Book2", "R5 Book4")),
-    ("rules", "0.4.7", "no robe over", ("a robe over armour",)),
+    ("rules", "0.4.7", "no robe over", ("only the cuirass comes off",)),
+    ("rules", "0.4.7", "wrong target", ("R shrine target", "R1", "R2 Akatosh", "R2 Arkay")),
+    ("rules", "0.4.7", "above shrine", ("R1", "R2 Akatosh", "R2 Arkay")),
+    ("rules", "0.4.7", "two torsos", ("only the cuirass comes off",)),
+    ("rules", "0.4.7", "missing torso", ("only the cuirass comes off",)),
     ("rules", "0.4.7", "dumb book", ("still teaches",)),
     ("rules", "0.4.7", "cold fire", ("R6",)),
     ("rules", "0.4.7", "old styles", ("R7 a wolf", "R7 a goblin", "R7 a skeleton", "R7 a bandit with a bow")),

@@ -114,6 +114,10 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0869 · 2026-12-25 · #oblivion #inventory #rendering #retry
+class: stale-render-at-a-reused-name
+mechanized: [capture receipt and isolated staging](testcases/tools/komp_items_shoot.py), [pitch-only retry and actor cleanup](testcases/reports/2026-12-25_komp050_icons.md). A complete PNG and mask at the expected resolution can still belong to an earlier view.
+
 ### EXP-0868 · 2026-12-25 · ✅ · #oblivion #recon #native #design
 class: the-limit-is-looked-for-in-the-data-before-the-design
 none-cheap: read who writes and who reads the state of the thing, then count what the save can hold

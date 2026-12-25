@@ -76,6 +76,8 @@ PLACE = """
 """
 # arg: folder, label, side, yaw, pitch, zoom, then the exposures. The camera stands at the angle yaw around the thing and looks at its middle, with a zoom above 1 at its lower end.
 SHOOT = """
+ local studio=arg:match("^studio ")~=nil
+ if studio then arg=arg:sub(8) end
  local w={} for x in arg:gmatch("%S+") do w[#w+1]=x end
  local folder,label,side,yaw,pitch=w[1],w[2],tonumber(w[3]),math.rad(w[4]),math.rad(w[5]) local zoom=tonumber(w[6])
  local k=KompIcon if not k or not valid(k.parts[1]) then return "nothing stands there" end
@@ -91,8 +93,16 @@ SHOOT = """
  end
  local ok,answer=pcall(function()
   -- towards the camera, to the right, up, how bright. In half sizes of the thing.
-  for _,l in ipairs({{2.4,-2.0,2.2,1},{2.8,2.2,1.0,0.45},{3.2,0,-0.6,0.25},{-1.8,-1.8,2.4,0.8},{-1.8,1.8,2.4,0.8}}) do
+  local lamps={{2.4,-2.0,2.2,1},{2.8,2.2,1.0,0.45},{3.2,0,-0.6,0.25},{-1.8,-1.8,2.4,0.8},{-1.8,1.8,2.4,0.8}}
+  -- The camera's elevation rotates the forward and up axes about screen right.
+  -- Keep the key and rim off axis to show a bevel without flooding the flat face.
+  if studio then lamps={{2.6,-2.4,2.8,1},{3.4,2.4,-0.5,0.33},{3.2,0,0,0.12},{-1.6,2.5,2.3,0.68},{-1.4,-2.5,-1.2,0.32}} end
+  for _,l in ipairs(lamps) do
    local d=r*3
+   if studio then
+    local cs,sn=math.cos(pitch),math.sin(pitch)
+    l[1],l[3]=l[1]*cs-l[3]*sn,l[1]*sn+l[3]*cs
+   end
    spawn("/Script/Engine.PointLight",k.x+(dx*l[1]+rx*l[2])*r,k.y+(dy*l[1]+ry*l[2])*r,z+l[3]*r,function(a)
     local c=a.LightComponent c:SetMobility(2) c:SetIntensityUnits(1) c:SetIntensity(8*l[4]*(d/100)^2) c:SetAttenuationRadius(r*20) c:SetSourceRadius(r*0.7) c:SetCastShadows(l[4]==1)
    end)
@@ -276,7 +286,7 @@ def contact(folder, label):
     print("SEE", name)
 
 
-def alone(folder, label, yaw, exposure, turn=0.0, lower=1.0, hang=False):
+def alone(folder, label, yaw, exposure, turn=0.0, lower=1.0, hang=False, pair=False):
     """The thing alone: (picture(size), what is wrong with it). The mask is hard at 2048 and becomes soft on the way down, the colour is weighted by it, so no black edge comes in.
     turn: degrees against the clock, a weapon lies aslant in the inventory. lower: the part of its height that is shown, from the top. hang: it hangs from the upper edge, a chain."""
     import numpy as np
@@ -294,6 +304,30 @@ def alone(folder, label, yaw, exposure, turn=0.0, lower=1.0, hang=False):
     wrong = ["cut off " + " ".join(wrong)] if wrong else []
     rows, cols = np.where(solid.any(1))[0], np.where(solid.any(0))[0]
     top, bottom, left, right = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
+    if pair:
+        # Worn gloves can stand a whole body's width apart. Remove only transparent
+        # columns between the hands, keeping a narrow gutter and both edge fringes.
+        used = np.flatnonzero((seen > 0).any(0))
+        if len(used) > 1:
+            i = np.diff(used).argmax()
+            gap = int(used[i + 1] - used[i] - 1)
+            middle = (used[i] + used[i + 1]) // 2
+            if gap > 4 and left + .18 * (right - left) < middle < right - .18 * (right - left):
+                # The cuffs are on different arms of a posed skeleton. Keep each
+                # orientation, but give both the same visual centre in the cell.
+                for span in (slice(0, middle), slice(middle, None)):
+                    band = np.flatnonzero(solid[:, span].any(1))
+                    if len(band):
+                        dy = (top + bottom - 1 - band[0] - band[-1]) // 2
+                        for plane in (seen, colour):
+                            plane[:, span] = np.roll(plane[:, span], dy, axis=0)
+                rows = np.flatnonzero((seen > .5).any(1))
+                top, bottom = rows[0], rows[-1] + 1
+                gutter = min(gap, max(4, round((bottom - top) * .09)))
+                skip = slice(used[i] + 1, used[i + 1] - gutter)
+                seen = np.delete(seen, skip, axis=1)
+                colour = np.delete(colour, skip, axis=1)
+                right -= gap - gutter
     if lower < 1:
         bottom = top + int((bottom - top) * lower)
         seen[bottom:] = 0

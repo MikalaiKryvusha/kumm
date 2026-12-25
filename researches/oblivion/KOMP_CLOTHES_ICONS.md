@@ -1,11 +1,28 @@
-# New pictures of clothes, rings and amulets, pack 0.4.7
+# New pictures of clothes, rings and amulets, pack 0.5.0
 
 > **Created:** 2026-12-24 22:12 +03:00 Minsk · seat icons047, session 212e5d56
 > **Parent:** [plan 182](../../../OblivionRemastered/plans/182_komp047.md), row «Icons of clothes, rings and amulets» · the armour before it: [bug 293](../../bugs/293_DONE_komp_oblivionui_armour_icons.md)
-> **Status:** 🔧 the list, the tools and the step of the build are made, the shooting waits for its first game. Nothing is shown to Nikolai yet. Seat icons047b goes on, commands in `.work/team045c/helper_icons047.txt`
+> **Status:** Trial t4 reached the inventory. See the [run and remaining checks](../../testcases/reports/2026-12-25_komp050_t4.md).
 > **Outbound:** [the whole list](KOMP_CLOTHES_ICONS_LIST.md), written by `testcases/tools/komp_icon_list.py` · shooting `testcases/tools/komp_icon_shot.py` · the step of the build `tools/pack050/oblivion_ui.py`, branch `feature/clothes-icons`
 
 [OWNER] 24 December 2026 20:21 Minsk · «берем», to the list of plan 182, 197 icons of clothes, rings and amulets among it. His words on the way of the armour hold here too, bug 293: 17:29 «красиво получилось» and «можешь вырезать так всё, чего тебе не хватает».
+
+## Dresses, 25 December 2026
+
+[OWNER] 16:55 Minsk · «Платья можно тоже крупно, как и робы»
+
+[OWNER] 17:10 Minsk · «Очень нравятся кольца и платья)» after the [t5 pictures](../../reports/komp050_dresses_ru.html). Keep this framing and the ring pictures in Full 0.5.0. This covers inventory art only.
+
+- [x] Apply the approved robe framing (lower 0.62, measured from the top of the opaque model) to the five long dresses MC 03, 05 and UC 02, 03, 05. Inspect the silhouettes and the actual inventory. Keep both sleeves and the neckline. The UC male suits, shirts, apron and separate skirts stay whole. SK_LC_09_Dress shows overalls with trousers, including ChildOveralls, so keep the legs visible.
+- [x] Compare the changed archive against t4 and check the same pictures in all Full variants. Fixed keeps its assets. In the test inventory check plain gold, the Gray ring with a gold and diamond model and three distinct new kinds. Case [I1](../../testcases/TC_komp050_inventory.md).
+
+## OblivionUI comparison, 25 December 2026
+
+The [owner's decision and plan](../../plans/komp050_icons.md) supersede the preview scope below. Verified on 25 December in 1.512.105.0. Records such as Gold001 point directly at a mesh. WeapIronLongsword points at BP_Iron_LongSword with both weapon and sheath. Armour points to BP_BDP with separate worn and ground forms. The [UE4SS LoadAsset instructions](https://docs.ue4ss.com/lua-api/global-functions/loadasset.html) require the game thread. Use the existing developer remote only during the shoot. [SceneCapture2D](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Components/USceneCaptureComponent2D) supplies the chosen model view in the existing stand. Keep all capture work outside the product.
+
+[OWNER] 17:11 Minsk · «Можем в этом стиле и другие вещи поснимать? Которые в OblivionUI есть? Мне интересно сравнить, может ли у нас получиться красивее, чем в OblivionUI»
+
+Compare the current Full assets, including armour under the corrected paths of bug 293, with fresh captures of the same models. Twelve varied inputs cover metal, glass, helmets, shields, cuirasses and weapons. Check the original path, both images at inventory scale and an enlarged view on equal grounds. The comparison is a preview only. Keep the approved inventory assets until Nikolai decides.
 
 ## Goal and acceptance
 
@@ -84,7 +101,7 @@ Read by icons047b, 24 December 2026 22:49 Minsk, from candidate c3 of 0.4.6 in b
 3. Whoever takes Redux or LittleLocations out by hand leaves our plugin without a master. What the game does then has not been tried.
 4. A mod that redraws `t_ring` and `t_ringnovice` would reach 24 rings and no longer 224. None is known on Nexus.
 
-🔴 **Open, and it comes first: does the game show a picture it was not shipped with?** There is no precedent in the pack. All 463 pictures of OblivionUI and the 2 of the gold map stand in for pictures of the game, and no record of armour, clothes, weapons, books, potions or other things names one the game has not. Three archives, torches, grass and leaves in the wind, could not be listed. The code that reads the setting was not found. The trial: one new picture and a plugin with one ring, one look into the bag. If the game refuses, the way left is to take over pictures of the game no record asks for [guess, not counted].
+**Resolved on 25 December.** Full RU loaded all 21 new paths. See the [run report](../../testcases/reports/2026-12-25_komp050_icons.md). The original uncertainty follows. There is no precedent in the pack. All 463 pictures of OblivionUI and the 2 of the gold map stand in for pictures of the game, and no record of armour, clothes, weapons, books, potions or other things names one the game has not. Three archives, torches, grass and leaves in the wind, could not be listed. The code that reads the setting was not found. The trial: one new picture and a plugin with one ring, one look into the bag. If the game refuses, the way left is to take over pictures of the game no record asks for [guess, not counted].
 
 Twelve more pictures of clothes stand for two to five models, mostly two colours of one cut from the Shivering Isles, and `clothes/monk/t_shirt` for five robes. The same plugin could serve them.
 

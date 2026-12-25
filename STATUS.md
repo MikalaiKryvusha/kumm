@@ -10,6 +10,14 @@ KNOWLEDGE, 25 December 18:00: how the game wears a ring, the two walks that take
 
 ⚠️ Owed by this seat: nobody else has read the module, it goes to the one reader of the batch. The judge pass was the seat's own second run of its checks, no independent one.
 
+## 25 December 2026, 18:23 Minsk · Full 0.5.0 with KrinikOblivionIcons
+
+[OWNER] 16:43 «Найди чат Клода Четыре Кольца, он там стал на паузу» · «Выполни resume и делай другие моды, которые на 0.5.0 запланировали». Session 72a8e069 stopped at 16:39, resumed separately and closed at 18:00. The native four-slot work stayed with that seat and its coordinator. The game lock was released after the icon tests, then taken by kumm-rings at 18:23.
+
+[OWNER] 17:20 «Снимаем для всех предметов. Выкидываем мод OblivionUI» · «Делаем наш мод KrinikOblivionIcons». [Plan and choices](plans/komp050_icons.md). Codex left Full RU SynthVoiceRu t9_chosen installed, 30a13062dfd5, all 857 files verified after exit. The coordinator should read the receipt again before switching. [Final trial](testcases/reports/2026-12-25_komp050_icons.md) · [t4, t5 and rules](testcases/reports/2026-12-25_komp050_t4.md) · .work/team047/HANDOVER_icons.md. No publication. No need to install t4. The t3 and t4 instructions below are historical.
+
+KNOWLEDGE: 1006 paths covered. Full replaced the obsolete icon triplet. The ring picture plugin remains independent of the four-slot module. In rules171958 the actual shrines gave all three blessings and the robe displaced only the cuirass. Other starts of plan 187 are with the coordinator. Full EN gameplay and foreground performance still need release evidence.
+
 ## 25 December 2026, 16:27 · KOMP 0.5.0, handover of the second coordinator
 
 [OWNER] 25 December 2026 16:25 Minsk · «Закрывай твой чат». No new coordinator was named, the prompt for one lies ready, `.work/team047/prompt_coordinator3.md`. [What this seat has closed](PROJECT_HISTORY.md#25-december-2026-1501-to-1640--closed-points-of-the-second-coordinator).

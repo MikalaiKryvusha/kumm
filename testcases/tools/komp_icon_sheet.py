@@ -28,7 +28,7 @@ def one(folder, shot, picked, yaw=None):
     from komp_icon_shot import alone
     own = picked.get(shot["label"], {})
     return alone(folder, shot["label"], yaw if yaw is not None else own.get("yaw", shot["views"][0][0]), own.get("exposure", EXPOSURE), float(own.get("turn", 0)), float(own.get("lower", 1)),
-                 shot["kind"] == "amulet")
+                 shot["kind"] == "amulet", pair=own.get("pair", False))
 
 
 def cut(folder, plan, target, picked=None):

@@ -1,0 +1,154 @@
+"""Capture the inventory in small prestreamed batches. Developer desktop only.
+komp_hidden.py --join <lock> <out> python -B -X utf8 testcases/tools/komp_items_shoot.py <run> <plan> [first [end]]
+[TESTED: 2026-12-25, live capture and restart, testcases/reports/2026-12-25_komp050_icons.md]
+"""
+import json
+import re
+from pathlib import Path
+import sys
+import tempfile
+import time
+
+import komp_icon_shot as icon
+from komp_session import say
+from run import Run
+
+# Each slot has a different position. The other meshes are excluded by the existing ShowOnly list.
+LOAD = """
+local index,spec=arg:match('^(%d+) (.+)$')
+InventoryBatch=InventoryBatch or {}
+local function place(arg)
+ local KompIcon=InventoryBatch[index]
+ local function ready()
+""" + icon.PLACE.replace("local function asset(short)", "h.X=h.X+tonumber(index)*3500 local function asset(short)") + """
+ end
+ local answer=ready()
+ InventoryBatch[index]=KompIcon
+ return answer
+end
+return place(spec)
+"""
+TAKE = """
+local index,lens,line=arg:match('^(%d+) (%d+) (.+)$')
+local function capture(arg)
+ local KompIcon=InventoryBatch[index]
+""" + icon.SHOOT.replace('take(7,2,label.."_"..w[4].."_base.png")', '').replace('local fov=20', 'local fov=tonumber(lens)') + """
+end
+return capture(line)
+"""
+CLEAN = """
+for _,k in pairs(InventoryBatch or {}) do
+ for _,a in ipairs(k.actors) do if valid(a) then a:K2_DestroyActor() end end
+end
+InventoryBatch=nil
+return 'cleared'
+"""
+
+
+def main(folder, plan, first=0, end=None):
+    rows = json.loads(Path(plan).read_text("utf8"))
+    labels = set()
+    for row in rows:
+        key = row["label"].casefold()
+        if not re.fullmatch("[a-z0-9_]+", key) or key in labels:
+            raise ValueError(f"Invalid or duplicate label: {key}")
+        labels.add(key)
+        if not row["views"] or len({str(yaw) for yaw, _ in row["views"]}) != len(row["views"]):
+            raise ValueError(f"Empty or duplicate views of {key}")
+    rows = rows[int(first):int(end) if end else None]
+    out = Path(folder).resolve() / "icons"
+    out.mkdir(exist_ok=True)
+    from PIL import Image
+
+    def receipt(row):
+        return out / (row["label"] + ".json")
+
+    def recipe(row):
+        return json.dumps([icon.SIDE, row], sort_keys=True)
+
+    def valid(row, directory=out):
+        if directory == out and (not receipt(row).exists() or receipt(row).read_text("utf8") != recipe(row)):
+            return False
+        for yaw, _ in row["views"]:
+            for suffix in ("mask", f"e{row.get('exposure', -5)}"):
+                file = directory / f"{row['label']}_{yaw}_{suffix}.png"
+                try:
+                    with Image.open(file) as im:
+                        if im.size != (icon.SIDE, icon.SIDE):
+                            return False
+                        im.verify()
+                except (OSError, SyntaxError):
+                    return False
+        return True
+
+    left = [r for r in rows if not valid(r)]
+    say("START", len(left), "remaining of", len(rows))
+    pending = out / "pending.txt"
+    if not left and not pending.exists():
+        return
+    run = Run(Path(folder))
+    say(run.g.ask(CLEAN))
+    pending.unlink(missing_ok=True)
+    if not left:
+        return
+    run.con("set gamehour to 12", "fw 00038EF0")
+    time.sleep(12)
+    count, failed, start = 0, [], time.monotonic()
+    def capture(batch, stage):
+        nonlocal count
+        ready = []
+        for i, row in enumerate(batch):
+            spec = ";".join(p.removeprefix("/Game/") + "|" + ",".join(m.removeprefix("/Game/") if m else "-" for m in over) for p, over in row["parts"])
+            answer = run.g.ask(LOAD, f"{i} {spec}")
+            if not answer.startswith(("worn", "lying")):
+                say("FAIL", row["label"], answer)
+                failed.append(row["label"])
+                continue
+            ready.append((i, row, time.monotonic()))
+        for i, row, when in ready:
+            time.sleep(max(0, 4 - (time.monotonic() - when)))
+            for yaw, pitch in row["views"]:
+                lens = row.get("lens", 20)
+                if not isinstance(lens, int) or not 10 <= lens <= 60:
+                    raise ValueError(f"Bad field of view: {lens}")
+                light = "studio " if row.get("studio") else ""
+                answer = run.g.ask(TAKE, f"{i} {lens} {light}{stage.as_posix()}/ {row['label']} {icon.SIDE} {yaw} {pitch} {row.get('zoom', 1)} {row.get('exposure', -5)}")
+                if not answer.startswith("taken"):
+                    raise RuntimeError(f"{row['label']}: {answer}")
+            if not valid(row, stage):
+                raise RuntimeError(f"Missing or incomplete view of {row['label']}")
+            # Old images cannot satisfy the new shoot. The receipt is valid only
+            # after all of the new files are in place, even across interruption.
+            receipt(row).unlink(missing_ok=True)
+            for file in stage.glob("*.png"):
+                file.replace(out / file.name)
+            receipt(row).write_text(recipe(row), "utf8")
+            count += 1
+            say("TAKEN", count, "of", len(left), row["label"], round(time.monotonic()-start,1))
+
+    for at in range(0, len(left), 7):
+        if (out.parent / "pause.txt").exists():
+            say("PAUSED", count, "completed")
+            return
+        batch = left[at:at+7]
+        pending.write_text("active", "utf8")
+        # A channel error blocks even a cleanup RPC. Keep the witness so the
+        # next healthy session can clear the scene before trusting any receipt.
+        blocked = False
+        try:
+            with tempfile.TemporaryDirectory(dir=out) as stage:
+                capture(batch, Path(stage))
+        except SystemExit:
+            blocked = True
+            raise
+        finally:
+            if not blocked:
+                say(run.g.ask(CLEAN))
+                pending.unlink()
+    say("END", count, "failed", failed)
+    if failed:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

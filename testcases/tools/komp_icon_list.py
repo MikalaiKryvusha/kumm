@@ -2,7 +2,7 @@
 
   komp_icon_list.py unpack <game folder> <folder>          forms, drawings and models of clothes out of the archives of the game, 30 s. Textures are left out
   komp_icon_list.py list <pack> <game folder> <folder>     <folder>/list.json, list.md and shots.json. <pack> is a composed pack: catalog.json and payload
-  komp_icon_list.py bags <folder> <file>                   bags of eleven things for the look in the game, one thing for every picture, as many as a page shows without scrolling
+  komp_icon_list.py bags <folder> <file> [ring plugin]     groups for inventory checks, optionally applying the final ring overrides to the original art list
   komp_icon_list.py some <folder> <file> <label> ...       the shots of shots.json with these labels alone, for a trial
 
 shots.json is the plan of komp_icon_shot.py: one shot for every model with its materials, however many pictures want it.
@@ -357,16 +357,26 @@ def page(out, file):
     print("SEE", file)
 
 
-def bags(folder, target):
+def bags(folder, target, rings=None):
     """A thing of the game itself for every picture. A thing with two pictures serves both."""
     rows, left, things = json.loads((Path(folder) / "list.json").read_text("utf8")), set(), {}
     for sex in ("hers", "his"):
         for x in rows:
             for t in x["things"]:
                 if sex in x["sexes"]:
-                    things.setdefault(t["form"], {"kind": x["kind"], "plugin": t["plugin"], "ok": t["playable"] and t["plugin"] == "oblivion.esm"})[sex] = x["picture"]
+                    things.setdefault((t["plugin"], t["form"]), {"kind": x["kind"], "ok": t["playable"] and t["plugin"] == "oblivion.esm"})[sex] = x["picture"]
+    # The art list predates the new ring paths. Read winning records before picking representatives. [TESTED: 2026-12-25, testcases/reports/2026-12-25_komp050_t4.md]
+    if rings:
+        plugin = Path(rings)
+        overrides, _ = records([(plugin.name, plugin.read_bytes())])
+        if not overrides:
+            raise ValueError(f"No clothing overrides in {plugin}")
+        for (owner, number), row in overrides.items():
+            item = things.get((owner, f"{number:06X}"))
+            if item and item["ok"] and row["his"]:
+                item.update(his=picture(row["his"]), hers=picture(row["hers"] or row["his"]))
     chosen, served = {}, set()
-    for form, t in sorted(things.items(), key=lambda p: (-len({p[1].get("his"), p[1].get("hers")} - {None}), p[0])):
+    for (_, form), t in sorted(things.items(), key=lambda p: (-len({p[1].get("his"), p[1].get("hers")} - {None}), p[0])):
         two = {t.setdefault("his", t.get("hers")), t.setdefault("hers", t.get("his"))}
         if t["ok"] and two - served:
             chosen[form] = t
