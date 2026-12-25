@@ -17,11 +17,11 @@ s = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(s)
 os.environ["KOMP_ICONS_OUT"] = str(OUT)
 ROW = {"label": "trial", "parts": [["/Game/Art/x", []]], "views": [[55, 60]], "zoom": 1}
-sky, taken, wrong = .18, 0, 0
+sky, taken, wrong, suns = .18, 0, 0, "even, suns 1"
 
 
 class Game:
-    """Answers the four questions of the shoot."""
+    """Answers the five questions of the shoot."""
     def __init__(self, _): self.g = self
     def con(self, *_): pass
 
@@ -38,6 +38,8 @@ class Game:
             return "taken"
         if body == s.CLEAN:
             return "cleared"
+        if body == s.EVEN:
+            return suns
         return f"SkyLight visible=true intensity=1 real=true black=true lower={sky:.3f} 0 0 source=0"
 
 
@@ -73,5 +75,9 @@ play("the milk room, and the game has its own light", {**ROW, "sky": 15}, "meant
 play("the milk room", {**ROW, "sky": 15}, 2, 15)
 play("the light of the game, and the milk room was left on", ROW, "the light of the game", 15)
 play("two lights in one plan", [ROW, {**ROW, "label": "other", "sky": 15}], "one light")
+suns = "a sun keeps the shadow of the clouds"
+play("a cloud that cannot be taken from the sun", {**ROW, "warm": 1}, "keeps the shadow")
+suns = "no sun"
+play("no sun at all", {**ROW, "warm": 1}, "no sun")
 shutil.rmtree(OUT)
 sys.exit(1 if wrong else 0)

@@ -354,6 +354,8 @@ class Game:
             self.god = not self.god
         if w[:2] == ["player.forceav", "health"]:
             self.values[8], self.wound, self.burns = 329, 0, []
+        if line == "player.resethealth":
+            self.wound, self.burns = 0, []
         if w[:2] == ["player.modav", "health"]:
             self.wound -= int(w[2])
         if line == c.GUILD_DONE:
@@ -640,7 +642,7 @@ EXPECTED = [
     ("fire", "0.4.6", "", ()),
     ("fire", "0.4.7", "", ()),
     ("fire", "0.4.7", "cold fire", ("R6 the fire",)),
-    ("fire", "0.4.7", "burns on", ("stops burning",)),
+    ("fire", "0.4.7", "burns on", ("R6 the fire", "stops burning")),
     ("fire", "0.4.7", "no Kvatch", ("left the cave for Kvatch",)),
     ("arrows", "0.4.6", "", ()),
     ("arrows", "0.4.7", "", ()),

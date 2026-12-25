@@ -848,35 +848,38 @@ class Stand(run.Run):
     def fire(self):
         """R6 by the real way: the hero stands in a large fire of RockmilkCave and walks out of it. Then one look at Kvatch."""
         def burn():
+            # One burn and out of the fire again: 16 a second for 4 s of the pack take 64, 8 for 2 s of 0.4.6 take 16. The hero of the test save has 73 points and `forceav` gives him no more,
+            # run fire015415, so he must not stand in it for a second one.
             self.travel("coc RockmilkCave")
             home = self.g.ask(run.WHERE).split()
-            self.strong()
+            self.g.console("player.resethealth")
+            time.sleep(1)
             shield = [self.value(61), self.value(64)]
             self.god(False)
+            went, full, now = False, self.value(8), None
             for spot in FIRES:              # the zone that burns begins with a step into it
-                full = self.value(8)
-                went = self.move(*spot)
-                time.sleep(1)
-                if self.value(8) < full:
+                went, ends = self.move(*spot), time.time() + 2.5
+                while (now := self.value(8)) >= full and time.time() < ends:
+                    time.sleep(.1)
+                if now < full:
                     break
-            began, rows = time.time(), [full, self.value(8)]
-            while time.time() - began < 8 and rows[-1] > 70:
-                time.sleep(1)
+            outside = f"{home[0]} {home[1]} {float(home[2]) + 60:.0f} 0"
+            self.g.ask(run.MOVE, outside)
+            rows = [full, now]
+            for _ in range(14):
+                time.sleep(.5)
                 rows.append(self.value(8))
-            self.g.still("R6_fire", 1920)
-            stood, lost = time.time() - began + 1, full - rows[-1]
-            self.g.ask(run.MOVE, f"{home[0]} {home[1]} {float(home[2]) + 60:.0f} 0")
-            after = [self.value(8)]
-            for _ in range(7):
-                time.sleep(1)
-                after.append(self.value(8))
             self.god(True)
             resist = (1 - min(100, max(0, shield[0])) / 100) * (1 - min(100, max(0, shield[1])) / 100)
-            pace = lost / stood / max(.01, resist)
-            low, high = (3.5, 9.5) if self.before else (13, 27)
-            self.check("R6 the fire of a camp", went and low <= pace <= high, f"{pace:.1f} a second over {stood:.0f} s, health {rows}", f"{low} to {high} a second: a burn of {'8 for 2 s' if self.before else '16 for 4 s'} anew every 3 s",
+            lost = (full - rows[-1]) / max(.01, resist)
+            low, high = (10, 34) if self.before else (52, 90)
+            self.check("R6 the fire of a camp", went and now < full and low <= lost <= high, f"one burn took {lost:.0f}, health {rows}", f"{low} to {high}, a burn of {'8 for 2 s' if self.before else '16 for 4 s'}",
                        f"resistances {shield}")
-            self.check("R6 it stops burning outside", after[-1] == after[-2], after, "still at the end")
+            self.check("R6 it stops burning outside", rows[-1] > 0 and rows[-1] == rows[-4], rows, "still at the end, and the hero lives")
+            self.move(*FIRES[0])            # the picture for the eye, the hero cannot be hurt any more
+            time.sleep(1)
+            self.g.still("R6_fire", 1920)
+            self.g.ask(run.MOVE, outside)
         self.case("R6", burn)
 
         def kvatch():

@@ -46,6 +46,16 @@ InventoryBatch=nil
 return 'cleared'
 """
 
+# Clouds go over the sun and their shadow goes over the thing: one view of one book, seven times in twenty seconds, had a light of 14 to 20, without that shadow 23.63 seven times,
+# 26 December 2026. The corners of the sky tell nothing of it. `SetLightFunctionMaterial` makes the engine build the light anew, so the flag beside it is read too. For this start of the game alone.
+EVEN = """
+ local n=0 for _,c in ipairs(FindAllOf("DirectionalLightComponent") or {}) do if valid(c) and c:IsVisible() then
+  c.bCastCloudShadows=false c:SetLightFunctionMaterial(nil) n=n+1
+  if c.bCastCloudShadows or valid(c.LightFunctionMaterial) then return "a sun keeps the shadow of the clouds" end
+ end end
+ return n>0 and "even, suns "..n or "no sun"
+"""
+
 WARM, HOUR = .4, 12
 
 
@@ -82,7 +92,7 @@ def main(folder, plan, first=0, end=None):
 
     # What the shot was taken with stands in the receipt: a cold camera, another hour or another sky is another picture of the same plan. The light is in the row.
     def recipe(row):
-        return json.dumps([icon.SIDE, {**row, "warm": row.get("warm", WARM), "hour": HOUR}], sort_keys=True)
+        return json.dumps([icon.SIDE, {**row, "warm": row.get("warm", WARM), "hour": HOUR, "even": True}], sort_keys=True)
 
     def valid(row, directory=out):
         if directory == out and (not receipt(row).exists() or receipt(row).read_text("utf8") != recipe(row)):
@@ -127,6 +137,8 @@ def main(folder, plan, first=0, end=None):
         """The light of every shot is that of the first one with the same view and exposure. The sky behind the thing tells it: on 25 December 2026 the sun had gone down behind a shoot of half an hour
         and nobody had noticed, [OWNER] 23:36 Minsk «нужно было предусмотреть, чтобы был свет постоянный»."""
         for yaw, pitch in row["views"]:
+            if pitch < 0:                   # a camera that looks up has the clouds themselves in its corners, they move
+                continue
             exposure = row.get("exposure", -5)
             with Image.open(stage / f"{row['label']}_{yaw}_e{exposure}.png") as im:
                 now = corners(im)
@@ -185,6 +197,8 @@ def main(folder, plan, first=0, end=None):
         pending.write_text("active", "utf8")
         # The clock of the game goes on: after half an hour of shooting the sun was low and polished steel had lost its gleam, 25 December 2026, seen by Nikolai.
         run.con(f"set gamehour to {HOUR}")
+        if not (said := run.g.ask(EVEN)).startswith("even"):
+            raise RuntimeError(said)
         # A channel error blocks even a cleanup RPC. Keep the witness so the
         # next healthy session can clear the scene before trusting any receipt.
         blocked = False

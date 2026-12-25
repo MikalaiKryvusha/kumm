@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0879 · 2026-12-26 · ❌→✅ · #oblivion #art #light #control #owner #review
+class: the-guard-watches-the-sign-and-not-the-thing
+mechanized: `EVEN` in `testcases/tools/komp_items_shoot.py` takes the shadow of the clouds away before every batch and refuses when a sun keeps it
+**Context:** a guard compared the sky in the corners of every shot, EXP-0875, 514 of 514 had passed. Then three books were taken in four heights and two exposures, and the darker exposure was the lighter picture twice.
+**Result:** ❌ clouds go over the sun, their shadow changes the light on the thing up to 1.4 times from second to second, and the sky in the corner does not show it. ✅ one view taken seven times in a row told it in half a minute: 14 to 20, without that shadow 23.63 seven times.
+**Lesson:** prove a steady condition on the subject itself: the same shot several times in a row has to give one number. A guard that looks at a neighbour of the thing is green for the wrong reason. And a remark of the owner on one card is held against all the others first: he asked for all books anew, 16 of 17 were as he wants them, one was wrong.
+**Trigger:** «the light is constant», a guard on a stand-in value, two exposures in the wrong order, «all of them anew».   → link: games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md
+
 ### EXP-0876 · 2026-12-26 · ❌→✅ · #oblivion #testing #stand #claims
 class: the-threshold-lies-before-the-obstacle
 mechanized: `komp_film047_fake.py` stops the hero before the posts and asks for a red, `crossed` tells through, around and stopped apart
