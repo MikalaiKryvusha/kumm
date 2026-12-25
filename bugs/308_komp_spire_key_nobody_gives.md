@@ -1,6 +1,6 @@
 # Bug 308 — Nobody gives the key of Frostcrag Spire, the tower stays shut in every published Full
 
-**Status:** 🔧 seen in 0.4.6: the archmage had robe and hood and no key, 25 December 2026 14:42, run old144017, and at 15:05 the door answered «Этот замок невозможно взломать. Вам нужен ключ.», run olddoor150245. The repair, row `tower_key`, is merged into 0.5.0 and was seen in the trial pack t3 at 15:26, run key152232: a new archmage gets one key beside robe and hood, a hero below the end has none and the door is shut for him, the quest of the spire begins. Seven windows of the guild hold the world for 18 s after the last quest, the key comes when the last one is closed. After a new start he has one, and a key that is taken away does not come again, 15:31, run keykept. Not seen yet: the door opening with it, the archmage of 0.4.6
+**Status:** 🔧 seen in 0.4.6: the archmage had robe and hood and no key, 25 December 2026 14:42, run old144017, and at 15:05 the door answered «Этот замок невозможно взломать. Вам нужен ключ.», run olddoor150245. The repair, row `tower_key`, is merged into 0.5.0 and was seen in the trial pack t3 at 15:26, run key152232: a new archmage gets one key beside robe and hood, a hero below the end has none and the door is shut for him, the quest of the spire begins. Seven windows of the guild hold the world for 18 s after the last quest, the key comes when the last one is closed. After a new start he has one, and a key that is taken away does not come again, 15:31, run keykept. The archmage of 0.4.6 has it right after the load, one, and the door answers «Дверь открыта. Использован: Ключ от Шпиля Фросткрег.», he stands inside, 15:35, run keyold. So the acceptance below is met in Full RU. Open: the name in Full EN, the release
 **Severity:** S2: a whole house of the game, its altars and its travel are closed for every player of Full who plays by the rules
 **Version/build:** Full 0.4.1, 0.4.2, 0.4.4, 0.4.5 and 0.4.6, both languages, by the packs on the disk. Fixed Vanilla: to be confirmed that it does not hold the mod
 **When/context:** 25 December 2026 14:13, found by the chat «Моды дорог Krinik Oblivion 0.4.7» while reading mod 1496
@@ -10,8 +10,8 @@
 - Action. The save is loaded in the pack with `tower_key`.
 - Result. The bag holds one key of the spire, the door opens. After a second load the bag still holds one.
 - Check. The same save in 0.4.6 gives no key and the door says that a key is needed. Cases stand in `.work/team047/QUEUE.md`.
-**Fixing:** now, for 0.4.7
-**GitHub:** no issue yet, it follows once the game has shown the closed door in 0.4.6
+**Fixing:** done in the trial pack, goes out with 0.5.0
+**GitHub:** no issue yet
 
 ## Symptom
 
