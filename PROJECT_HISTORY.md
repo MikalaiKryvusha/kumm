@@ -1,5 +1,14 @@
 # KUMM — Project History (the chronicle)
 
+## 25 December 2026 · closed points of the coordinator's chat
+
+Moved out of STATUS.md on 25.12.2026 13:58 +03:00, verbatim.
+
+[OWNER] 25 December 2026 01:12:56 Minsk «Через 10 минут начинай закрывать чат». Closure began at 01:23. The owner's 00:11 direction stands, «да, рано готовить релиз. Работаем. Пишем планы, реализуем фичи, тестируем». [Earlier instructions and snapshots](PROJECT_HISTORY.md#25-december-2026--komp-development-handover-archive).
+- [x] [D drive cleanup and merge evidence](testcases/reports/2026-12-24_komp_owner_rays.md). 33 local branch names and 21 worktrees retired. 0.5.0 includes main in both repositories. Preserve unique saves in `.work/saves_kept_20261224`, the player's original saves, film material, archives, current fixtures and unrelated changes in shared worktrees.
+- [x] 4. ✅ **The 42 mods are answered,** 25 December 13:28, [interview 063](interviews/interview_063_komp_mods42.md): 35 wanted, 7 not. [The versions](reports/komp_approved_mods_versions_ru.md): 10 for 0.4.8, 10 for 0.4.9, 8 for 0.5.0, 7 for 0.5.1. Two are shown to him before the word is final: the new sprint 384 and Cluttered Bruma 2727. Of 1701 the campfires alone.
+- [x] 🐙 **35 approved mods have an issue each,** 8 to 42 of the public repository, his word of 13:31. They are closed by `komp_mod_issues.mjs close` after the release that holds the mod.
+
 ## 25 December 2026 · KOMP development handover archive
 
 Superseded status snapshots and completed work, kept verbatim. See [current handover](STATUS.md) for the installed build and current branches.

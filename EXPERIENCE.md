@@ -114,8 +114,26 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0861 · 2026-12-25 · ❌→✅ · #oblivion #team #owner #tools
+class: helpers-the-owner-cannot-see
+mechanized: `tools/open_chat.mjs` and house rule 5, which names it as the only way
+**Context:** Nikolai asked for three helpers. They were started with the Agent tool inside the chat of the coordinator.
+**Result:** ❌ after 22 minutes he asked why there were none: his list of chats shows chats alone. They also end with the chat that has started them, so a closing at 77 % of the window needed handovers from all three.
+**Lesson:** a helper for him is a chat of RemoteLLM, `node tools/open_chat.mjs`, house rule 5. Name the chats to him in the first answer.
+**Trigger:** «подними помощников» → open_chat.mjs, never the Agent tool.   → link: HOUSE_RULES.md, rule 5
+
+### EXP-0860 · 2026-12-25 · ❌→✅ · #oblivion #testing #stand #alchemy
+class: stand-read-the-wrong-place
+none-cheap: a stand cannot know which name of the engine is the right one, the first case alone shows it in two minutes
+**Context:** the first brews of Alchemy in the game. The stand was written from the names of functions and had never run.
+**Tried / did:** three runs. The lines of the potion were asked of the wrong view model, a function and a variable had one name, `modav` was taken for the way above 100, and the next run was started while the game of the last one was still open.
+**Result:** ✅ the guard «a game is open» refused the second start, every file came back each time. ❌ Four faults, none of them of the module, cost three starts.
+**Lesson:** a stand that has never run is asked first for one page and one brew, then for the whole list. What a page shows is read from its blueprint, not from the name of a function. The next run waits for the notice that the last one has ended.
+**Trigger:** a stand marked [NOT-TESTED] → one case alone first.   → link: testcases/reports/2026-12-25_komp_brew_module.md
+
 ### EXP-0859 · 2026-12-25 · ❌→✅ · #oblivion #crash #dump #ue4ss #perffix #logs
 class: blamed-the-hook-instead-of-the-caller
+none-cheap: reading a stack needs a person, the thread start is one command of cdb
 **Context:** the archive of a player whose game falls at every start, and bug 304 with the same write to 0x24. Bug 304 had blamed UE4SS, because its frames stood right above the function of the game.
 **Tried / did:** read the stack down to the first frame of the thread, disassembled the call in `version.dll`, read the table of names it walks, then compared the delay after «fixes set up» in both cases.
 **Result:** ✅ the call comes from OblivionPerfFix, the frames of UE4SS are only its hook on that function. 1.87 s for the player, 1.86 s for us: a clock of its own. ❌ On the way I took the line `[crash]` of its log for the moment of the fault, it is written 3 s later. The name of the dump holds the moment.

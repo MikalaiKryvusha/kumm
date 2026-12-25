@@ -92,13 +92,13 @@ The code of the game runs in Unicorn with the wrappers of plan 185 in their plac
 
 | Case | Steps | Expected | Status |
 |---|---|---|---|
-| C1 smoke | Alchemy 100, one brew of B5 | the bottle of today, 16 for 34 s: the law is 1 at 100 | |
-| C2 | the same at 5, 25, 50, 200, 400 | the column of plan 185 for his answer, to the whole number | |
+| C1 smoke | Alchemy 100, one brew of B5 | the bottle of today, 16 for 34 s: the law is 1 at 100 | pass, run m1349, 25 December 2026 |
+| C2 | the same at 5, 25, 50, 200, 400 | the column of plan 185 for his answer, to the whole number | 50 pass, run m1349. 5 and 25 beside the code of the game alone, 200 and 400 to be run |
 | C3 the way over 100 | a hero with own 99 and the points one brew short, two brews | +594 is 1, then grows, the page of the hero says 100 and more, the price is that of 100 and no more that of 99 | |
 | C4 an old save | a save made before the module, own Alchemy 100 | after the load 99 + 1, the next brew brings points | |
 | C5 the chain | the dice of the game set, 200 brews at 24, 25, 100 and 200 | 200 bottles at 24, and the means of plan 185 within three deviations | |
-| C6 experience | brews of one, two, three and four herbs, the bottles counted | 5, and his numbers × bottles, once for a brew | |
-| C7 a raised skill | B3 again | as he answered | |
+| C6 experience | brews of one, two, three and four herbs, the bottles counted | 5, and his numbers × bottles, once for a brew | two herbs pass, run m1349. One, three and four to be run |
+| C7 a raised skill | B3 again | as he answered | a ring of the game pass, 201 s. An enchanted thing to be run |
 | C8 control | the module taken out | B5 again to the whole number | |
 | C9 neighbours | an eaten herb, a spell, a repair by the hammer, a blow, the blades above 100, the price of the 20 other skills | as before the module | |
 | C10 back to 0.4.6 | the save of C3 in the pack before | the hero loads, 99 and +594 stand, the bottles of C2 keep their numbers | |
