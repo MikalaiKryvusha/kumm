@@ -37,6 +37,26 @@ class Swap(unittest.TestCase):
         swap.back(self.kept)
         self.assertTrue(self.old())
 
+    def test_a_file_is_added_and_another_taken_away(self):
+        c = self.game / "c.dll"
+        swap.put({self.a: None, c: b"new c"}, self.kept)
+        self.assertEqual((self.a.exists(), c.read_bytes(), self.b.read_bytes()), (False, b"new c", b"old b"))
+        swap.back(self.kept)
+        self.assertTrue(self.old() and not c.exists())
+
+    def test_a_file_somebody_else_put_back_stays(self):
+        swap.put({self.a: None}, self.kept)
+        self.a.write_bytes(b"his own")
+        with self.assertRaisesRegex(AssertionError, "somebody else"):
+            swap.back(self.kept)
+        self.assertEqual(self.a.read_bytes(), b"his own")
+
+    def test_nothing_to_take_away_is_an_error_before_anything_happens(self):
+        for files in ({self.a: b"new a", self.game / "none.pak": None}, {self.a: b"new a", self.game / "none/c.dll": b"c"}):
+            with self.assertRaisesRegex(AssertionError, "no such file"):
+                swap.put(files, self.kept)
+            self.assertTrue(self.old())
+
     def test_a_second_put_is_refused_and_keeps_the_originals(self):
         swap.put({self.a: b"new a"}, self.kept)
         with self.assertRaisesRegex(AssertionError, "earlier run"):

@@ -1,15 +1,20 @@
 """The stand of the four rings, epic 82, cases of testcases/TC_komp_rings.md. The game stands on a hidden desktop. [NOT-TESTED]
 
+  komp_rings.py pack on [folder with the DLL]              the installed pack without Redux and its scripts, with the module of the folder, .work/rings050/build. The game is closed
+  komp_rings.py pack bare                                  the same without any module of rings, for the control C0
+  komp_rings.py pack off                                   every file of the game back as it was, each compared
   komp_rings.py open <run name> [folder with saves]        takes the machine lock as kumm-rings, starts the installed pack, enters the world and leaves the game open
   komp_rings.py step <run name> <method> [arguments]       one thing in the open game, for example `step r1 fingers`
   komp_rings.py close <run name>                           quits, waits until every save is back, gives the lock back
 
+A case by hand: step r1 give · step r1 wear <name of a ring in the bag> · step r1 look, which prints the marks of the core, the values and the models on the fingers.
 Pictures and logs of a run lie in .work/rings050/runs/<run name>. Nothing here is part of the pack: the models of `fingers` are hung on the hero from outside, for the
 choice of the two new fingers alone.
 """
 
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import time
@@ -20,6 +25,13 @@ sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
 import komp_session as session  # noqa: E402
 
 WORK, WHO = KUMM / ".work/rings050", "kumm-rings"
+GAME = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered")
+WIN, DATA = GAME / "Binaries/Win64", GAME / "Content/Dev/ObvData/Data"
+MODULE, LOG = "KrinikOblivionFourRings", WIN / "MSPR/logs/MSPR.log"
+# Four rings that each raise another attribute, and the fifth. Form, the value it raises, by how much, its model.
+RINGS = {"00091AC1": ("strength", 10, "ebony diamond"), "00091AC4": ("intelligence", 10, "gold emerald"), "00091ACC": ("speed", 8, "silver ruby"), "00091ACA": ("agility", 10, "copper topaz"),
+         "00091AC7": ("willpower", 10, "jade ruby")}
+VALUES = {"strength": 0, "intelligence": 1, "willpower": 2, "agility": 3, "speed": 4, "endurance": 5, "health": 8, "magicka": 9}
 SAVES = KUMM / ".work/save276/overlay_clean"
 
 # What every piece of Lua below needs: the hero, his two meshes, an asset by its short path.
@@ -117,6 +129,25 @@ SOLID = """
  return n.." meshes solid, were "..table.concat(was," ").." fade off in "..#out
 """
 
+# Every model of a ring that hangs on the hero, on his own arms or on the figure of the bag: whose, bone, model, seen or not.
+SEEN = HEAD + """
+ local out={}
+ local figure=FindFirstOf("VInventoryPlayerCharacter")
+ local function hidden(c)
+  local o=c:GetOwner() return (c:IsVisible() and not c.bHiddenInGame and not (valid(o) and o.bHidden)) and "seen" or "hidden"
+ end
+ for name,mesh in pairs({body=hero.Mesh,eyes=hero.FirstPersonSkeletalMeshComponent,figure=valid(figure) and figure.Mesh or false}) do
+  if mesh and valid(mesh) then mesh.AttachChildren:ForEach(function(_,e)
+   local c=e:get()
+   if valid(c) and c:GetClass():GetFName():ToString()=="StaticMeshComponent" and valid(c.StaticMesh) then
+    local m=c.StaticMesh:GetFName():ToString()
+    if m:find("Ring") then out[#out+1]=name.." "..c:GetAttachSocketName():ToString().." "..m.." "..hidden(c) end
+   end end) end
+ end
+ table.sort(out) return #out==0 and "no ring is on a hand" or table.concat(out,"; ")
+"""
+MANY = 'local p=controller():K2_GetPawn().ActorValuesPairingComponent local o={} for n in arg:gmatch("%d+") do o[#o+1]=p:GetIntModifiedActorValue(tonumber(n)) end return table.concat(o," ")'
+
 STOCK = {"l": ("Jewelry_Ring_l_Socket", "0 0 0", "0 0 0", "1"), "r": ("Jewelry_Ring_r_Socket", "0 0 0", "0 0 0", "1")}
 SIZE = {"index": .94, "middle": .96, "ring": .92, "pinky": .82, "thumb": 1.1}
 TUNE = {}           # finger and side: x y z, roll, scale, for a try by hand: step <run> tune pinky_l 2.4 0 0 -20 .84
@@ -133,6 +164,48 @@ def ring(model, finger, side):
     return f"{model}|{finger}_01_{side}|{2.6 * way} {-.04 * way} {.06 * way}|{0 if side == 'l' else 180} 0 0|{SIZE[finger]}"
 
 
+def marks(forms):
+    """[(form, hand)] of every ring of the hero that carries a mark, read in the memory of the core: 1B is the right hand, 1C the left one. For control: without the module."""
+    found, entry = [], forms.u64(forms.form(0x14) + 0x90)
+    while entry and forms.kind(entry) != 0x1A:
+        entry = forms.u64(entry + 0x10)
+    node = forms.u64(forms.u64(entry + 0x18)) if entry else 0
+    while node:
+        row, node = forms.u64(node), forms.u64(node + 8)
+        thing = row and forms.u64(row + 0x10)
+        if not thing or forms.kind(thing) != 0x16 or not int.from_bytes(forms.read(thing + 0xB8, 2), "little") & 0xC0:
+            continue
+        data = forms.u64(row)
+        while data:
+            extra, data = forms.u64(data), forms.u64(data + 8)
+            bits = forms.read(extra + 0x13, 1)[0] if extra else 0
+            found += [(f"{forms.u32(thing + 0x10):08X}", hand) for bit, hand in ((8, "right"), (16, "left")) if bits & bit]
+    return found
+
+
+def pack(what, folder=None):
+    """The pack of today as it will be: Redux with its plugin, its two scripts and the old guard out, the module in, the pictures of the rings made from the records without Redux."""
+    import komp_swap as swap
+    kept = WORK / "game_files"
+    if what == "off":
+        return swap.back(kept)
+    old = "UnlimitedRingsRedux.esp"
+    pictures = runpy.run_path(str(KUMM / ".work/ft_rings/tools/pack050/ring_pictures.py"))
+    order, scripts = (DATA / "Plugins.txt").read_bytes(), (WIN / "ue4ss/Mods/mods.txt").read_bytes()
+    names = [x.strip() for x in order.decode("utf-8-sig").splitlines() if x.strip() and x[0] != "#"]
+    line, script = [next(x for x in body.splitlines(True) if x.strip().startswith(word)) for body, word in ((order, old.encode()), (scripts, b"DynamicMagicCrafting"))]
+    plugin, changed, _ = pictures["plugin"]([(n, (DATA / n).read_bytes()) for n in names if n not in (old, pictures["PLUGIN"])])
+    crafting = WIN / "ue4ss/Mods/DynamicMagicCrafting"
+    files = {DATA / "Plugins.txt": order.replace(line, b""), DATA / old: None, DATA / pictures["PLUGIN"]: plugin, WIN / "ue4ss/Mods/mods.txt": scripts.replace(script, b""),
+             crafting / "enabled.txt": None, WIN / "OBSE/Plugins/KrinikFourRings.dll": None}
+    if what == "on":
+        files[WIN / f"MSPR/mods/{MODULE}.dll"] = Path(folder or WORK / "build", MODULE + ".dll").read_bytes()
+    elif what != "bare":
+        raise SystemExit(__doc__)
+    swap.put(files, kept)
+    print("PASS", len(files), "files of the game changed,", len(changed), "pictures of rings without Redux, back with: komp_rings.py pack off")
+
+
 def stand(folder):
     import run  # of komp-mods045
 
@@ -141,6 +214,48 @@ def stand(folder):
             answer = self.g.ask(body, arg)
             session.say(answer[:300])
             return answer
+
+        def rows(self):
+            """The bag as the player sees it, its rows alone. The menu has to be open."""
+            import komp_common047
+            return [x.split("|", 5) for x in self.g.ask(komp_common047.BAG).splitlines() if x.count("|") >= 5]
+
+        def give(self, *forms):
+            for form in forms or RINGS:
+                self.g.console(f"player.additem {form} 1")
+            self.open("Inventory")
+            for r in self.rows():
+                session.say("row", r[0], "worn" if r[1] == "1" else "-", "x" + r[2], r[5])
+
+        def look(self, label=""):
+            """What the core, the numbers of the hero and Unreal say about his rings."""
+            from komp_forms import Forms
+            on = marks(Forms(self.g.pid))
+            session.say("marks", len(on), *(f"{f} {h}" + (f" ({RINGS[f][2]})" if f in RINGS else "") for f, h in on))
+            session.say("values", dict(zip(VALUES, self.g.ask(MANY, " ".join(map(str, VALUES.values()))).split())))
+            session.say("models", self.g.ask(SEEN))
+            for text in LOG.read_text("utf8", "replace").splitlines():
+                if MODULE in text or "rings" in text.lower() or "FAULT" in text:
+                    session.say("log", text[11:230])
+            if label:
+                self.g.still(label, 3840)
+
+        def wear(self, *words):
+            """A click on the row of the bag, as the mouse does it: on or off. The name as the bag shows it, a part is enough."""
+            import komp_common047
+            name = " ".join(words).lower()
+            found = [r for r in self.rows() if name in r[5].lower()]
+            assert len(found) == 1, f"{len(found)} rows for {name}"
+            self.g.ask(komp_common047.CLICK, found[0][0])
+            time.sleep(2)
+            session.say("clicked", found[0][5], "was worn" if found[0][1] == "1" else "was not worn")
+            self.look()
+
+        def menu(self):
+            self.open("Inventory")
+
+        def away(self):
+            self.close()
 
         def bones(self):
             self.ask(BONES)
@@ -238,6 +353,10 @@ def inside(what, name, *rest):
 
 def outside(what, name, *rest):
     lock = session.LOCK
+    if what == "pack":
+        with session.with_lock(WHO, "four rings, files of the pack", 5):
+            pack(name, *rest)
+        return 0
     if what == "open":
         taken = subprocess.run([*lock, "take", "--who", WHO, "--what", "four rings, " + name, "--minutes", "90"], capture_output=True, text=True, encoding="utf8")
         print(taken.stdout.strip())
@@ -258,6 +377,6 @@ if __name__ == "__main__":
     command, *words = sys.argv[1:] or [""]
     if command == "inside":
         sys.exit(inside(*words))
-    if command not in ("open", "step", "close") or not words:
+    if command not in ("pack", "open", "step", "close") or not words:
         raise SystemExit(__doc__)
     sys.exit(outside(command, *words))
