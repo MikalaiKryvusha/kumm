@@ -20,3 +20,14 @@
 - **Quality.** The repair itself is good: the form `DeadSkeleton` (277 in the world) gets a blueprint with other physics. 🔴 The second form, `DeadSkeleton2`, gets a scale of 0.01 instead of 1. It stands 124 times in the world and carries loot, among it a ring (LL0LootRing25). The page does not say so.
 
 **Open.** Our own: the same blueprint for both forms, the scale stays 1. Does the scale in the form count or that of the record, see one of them in the game, reference 0A631A.
+
+## Read on 25 December 2026, 14:00 to 14:07, by mods-own: the cause is not in the files, 0.4.9
+
+[AI] Steam 1.512.105.0, nothing seen in the game. Two guesses are disproved, do not walk them again:
+
+1. **The physics asset whose head and arms hang on nothing,** `ArtOriginal/meshes/Creatures/Skeleton/PA_skeleton`, is named by no package of the game (the import lists in the header of the archive, 433666 packages). The five forms of the dead name `Art/Creatures/Skeleton/PA_Skeleton`.
+2. **Links that break.** 33 links of `PA_Skeleton` may break in the profile Paralyzed (hips, knees, ankles, elbows, wrists, shoulders, jaw, head, the first of the spine). Not one of the 60598 triangles of `SK_skeleton` lies over such a link, each of those bones is a rigid piece. So a broken skeleton falls to pieces, it does not stretch.
+
+What can stretch at all is the spine: 9232 triangles lie over two bodies, all between Spine1, Spine2, Chest and Neck. Their links are locked, projected and unbreakable, the same in `PA_Skeleton_Dark`, which differs in six links of legs and shoulders and one double. So neither asset explains the rubber, and the Dark one is no cure by itself.
+
+**Next, in the game:** the cases D1 and D2 of the common run of 0.4.7, `.work/team047/QUEUE.md`: which physics asset the live 000A631A has and how far its spine is pulled apart, at rest 14.7, 13.9, 14.2 and 13.4 cm, the same for 000C49BA at the water of the lake Rumare. Then the repair of the author, the archive of 5672 is not on this disk. [/AI]

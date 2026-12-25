@@ -17,6 +17,10 @@
 
 **Defects and verification.** Record reproducible defects from the candidate check or later gameplay. Consult the current catalog evidence. [Evidence](../../games/OblivionRemastered/PACK_CANDIDATES.md)
 
+## The trial of 25 December 2026
+
+[AI] The stand is written and passes offline, not run in the game: `tools/pack050/design/sprint_film.py trial`, branch `feature/mods-own-047`, cases S1 to S4 in `.work/team047/QUEUE.md`. The source on the disk is Closed Palms, 6489ba24. Three animations of the third person change, bare hands, one hand and two hands. Length and rate stay near the game: 0.533 s, rate 0.65 for bare hands, 0.7 instead of 0.65 for the other two. Bow, staff and the first person keep the run of the game. The mod brings a skeleton of its own, `Mike_HumanoidSkeleton`, which only these three name. No archive of 0.4.6 has one of the four assets. [/AI]
+
 ## Original Nexus description
 
 Nexus API 1.2, retrieved 2026-12-13. External material, local reference only.
