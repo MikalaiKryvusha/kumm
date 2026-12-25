@@ -14,8 +14,8 @@ The installed Full RU 0.4.6 of Nikolai, Oblivion Remastered 1.512.105.0, hidden 
 
 On the word of Nikolai, 25 December 2026 13:31 Minsk.
 
-- 13:19 and 13:26, the author's self-test on the repaired and on the old tick, each about 400 s: `pwsh -File .work/perffix_src/src/OblivionPerfFix/build.ps1 -SelfTest -Exe <exe>`, the second in `.work/perffix_control`
-- 13:32 to 13:37, two starts: `python -B -X utf8 testcases/tools/komp_late_start.py guest kumm-late307 <our version.dll> plain,late`
+- 2026-12-25 13:19 and 2026-12-25 13:26, the author's self-test on the repaired and on the old tick, each about 400 s: `pwsh -File .work/perffix_src/src/OblivionPerfFix/build.ps1 -SelfTest -Exe <exe>`, the second in `.work/perffix_control`
+- 2026-12-25 13:32 to 13:37, two starts: `python -B -X utf8 testcases/tools/komp_late_start.py guest kumm-late307 <our version.dll> plain,late`
 
 ## 4. Checks
 
