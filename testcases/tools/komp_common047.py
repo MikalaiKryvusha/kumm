@@ -10,14 +10,18 @@ Things, stages, hour and place are set through the remote. Records of plugins ar
 Results: .work/common047/<run>.out, stills and texts in .work/common047/runs/<run>. Saves for a later start: .work/common047/saves.
 Exit code 0 when every case passed, 1 when one failed, 2 when the start did not come to its end.
 """
+import csv
 import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
+import struct
 import subprocess
 import sys
 import time
+import wave
 
 HERE = Path(__file__).resolve().parent
 KUMM = HERE.parent.parent
@@ -38,28 +42,20 @@ MESSAGE = """
  local vm=FindFirstOf("VMessageMenuViewModel") if not valid(vm) then return "no message" end
  local text=vm:GetMessage():ToString() local line=text:match("[^\\r\\n]+")
  if not line or actions.widgets(line)=="" then return "no message" end
- vm:RegisterSendClickedButton(0) return "answered: "..line
+ vm:RegisterSendClickedButton(tonumber(arg) or 0) return "answered: "..line
 """
-# Turns the view until the crosshair names a door, a few frames for each direction. The answer lies in KompSeen, SEEN reads it.
-SWEEP = """
- local pc=controller() local vm=FindFirstOf("VHUDInfoViewModel") if not valid(vm) then return "no crosshair" end
- pc:SetIgnoreLookInput(true) KompSeen="looking"
- local turns={} for _,p in ipairs({0,-12,10,-28}) do for y=0,345,15 do turns[#turns+1]={p,y} end end
- local function step(i)
-  if not valid(pc) or not valid(vm) then KompSeen="gone" return end
-  if i>0 and vm:HasContent() then
-   local to=vm:GetTargetedDoorDestinationName():ToString()
-   if to~="" then KompSeen=("door|%s|%s|%d %d"):format(vm:GetTargetedItemName():ToString(),to,turns[i][1],turns[i][2]) return end
-  end
-  if i==#turns then KompSeen="nothing" return end
-  pc:SetControlRotation({Pitch=turns[i+1][1],Yaw=turns[i+1][2],Roll=0})
-  ExecuteInGameThreadAfterFrames(6,function()
-   local ok,why=pcall(step,i+1) if not ok then KompSeen="LUA "..tostring(why) end
-  end)
- end
- step(0) return "looking"
+# The door under the crosshair, by the words a player sees. The model of the crosshair keeps the words of the last thing after the hero has looked away, run olddoor145418
+# pressed Activate with his back to the door, so the name of the place behind it has to stand on the screen as well.
+SEEN = """
+ local vm=FindFirstOf("VHUDInfoViewModel") if not valid(vm) then return "no crosshair" end
+ local to=vm:GetTargetedDoorDestinationName():ToString()
+ if to=="" or actions.widgets(to)=="" then return "nothing" end
+ return ("door|%s|%s"):format(vm:GetTargetedItemName():ToString(),to)
 """
-SEEN = "return tostring(KompSeen)"
+LOOK = """
+ local pc=controller() local p,y=arg:match("^(%S+) (%S+)$") pc:SetIgnoreLookInput(true)
+ pc:SetControlRotation({Pitch=tonumber(p),Yaw=tonumber(y),Roll=0}) return "looks"
+"""
 # Some steps away from where the hero stands: distance and direction in degrees.
 ASIDE = """
  local d,a=arg:match("^(%S+) (%S+)$") a=math.rad(tonumber(a)) d=tonumber(d)
@@ -77,42 +73,101 @@ MARKERS = """
 TOWNS = {"Chorrol": (-64641, 92031, 14184), "Bruma": (30488, 149134, 25832), "Cheydinhal": (112502, 92067, 7154)}
 SPIRE = "dlcfrostcrag.esp"
 KEY, DOOR = (SPIRE, 0x000D50), (SPIRE, 0x003EF3)
-# Three fighters whose style mod 2792 changes, each with the part of the changes that fits it: (base, name). Bandits of close combat have no style, the mod does not touch them.
-FIGHTERS = {"goblin": "0001FCB1", "skeleton": "0002F474", "wolf": "0006E912"}
-# Follows one fighter for so many seconds: every change of his action of the old engine is counted, the hero stands with his back to him and swings his sword into the air
-# every 1.6 s, because an enemy blocks against a blow alone. The numbers lie in KompFight, FOUGHT reads them.
-FIGHT = """
- local ref,seconds=arg:match("^(%S+) (%S+)$") local pc=controller() local h=pc:K2_GetPawn() local foe
- for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do
-  if valid(p) and valid(p.ActorValuesPairingComponent) then local o=p.ActorValuesPairingComponent.ObjectRefComponent
-   if valid(o) and ("%08x"):format(o.FormIDInstance)==ref then foe=p end end
- end
- if not foe then return "gone" end
- local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
- local swing=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/IA_Game_Combat_Attack.IA_Game_Combat_Attack")
- local me={n={},frames=0,near=0,ends=os.clock()+tonumber(seconds),state="fighting"} KompFight=me local last
+# R7. Mod 2792: a creature or person, where the record holds the pointer to its style, the style. Read in the open game on 25 December 2026, 14:55: a style is kind 3E, its
+# numbers lie from +30 as the plugin has them, a person points to it at +310, a creature at +200.
+STYLE_MOD, READER = "Responsive Combat AI.esp", KUMM / ".work/ft_047/tools/pack050/plugin_file.py"
+FIGHTERS = {"a wolf": (0x06E912, 0x200, 0x064F45), "a goblin": (0x01FCB1, 0x200, 0x02F243), "a skeleton": (0x02F474, 0x200, 0x02F47D), "a bandit with a bow": (0x03DC47, 0x310, 0x0CA0D7)}
+BLADE = 0x03DB2B
+CAMP_FIRE, STONE, SOUND = "000689B2", "00066CC2", KUMM / ".work/voice_lipsync/bin/game_sound.exe"
+ASK_EFFECTS = 'controller():K2_GetPawn():RequestActiveEffectsFromOG() return "asked"'
+EFFECTS = """
+ local out={} controller():K2_GetPawn().ActiveEffectsPairingComponent.ActiveEffectList:ForEach(function(_,e) local r=e:get()
+  out[#out+1]=("%s|%s|%.2f|%.1f"):format(r.EffectName:ToString(),r.AdditionalEffectName:ToString(),r.Magnitude,r.RemainingDuration) end)
+ return table.concat(out,"\n")
+"""
+CLICK = 'FindFirstOf("VInventoryMenuViewModel"):RegisterSendClickOnItemHandler(tonumber(arg)) return "clicked"'
+CLOSE_BOOK = 'local m=FindFirstOf("VBookMenuViewModel") if not valid(m) then return "no book" end m:RegisterSendCloseButtonClicked() return "closed"'
+# case, thing, its record, the price in the new pack and in 0.4.6. None: only for the neighbours
+GOODS = (("R4", "00000B86", "MiddleShirt04", 25, 2), ("R4", "00073909", "SEDementiaLowerPants01", 10, 10), ("R4", "00038026", "JewelryRing6Ebony6Diamond", 260, 260),
+         ("R4", "00038013", "JewelryRing3Jade", None, None), ("R4", "0003801F", "JewelryRing4Silver", None, None), ("R4", "0001C6D1", "IronCuirass", None, None), ("R4", "0001E7FF", "LowerRobe01", None, None),
+         ("R5", "0001F112", "Book2CommonThiefOfVirtue", 20, 10), ("R5", "0000A2B3", "Book4RareGloriesAndLaments", 55, 45), ("R5", "00073A69", "SKLxAlteration4", 25, 25))
+# R8, R9. A copy of Armand at his place in the garden, his answers ask for his record and for that marker within 100 units
+ARMAND, GARDEN = "00034870", "000034A9"
+JOBS = {"ru": "Особая работа", "en": "special jobs"}
+NOT_YET = {"ru": "набраться опыта", "en": "need more experience"}
+CLOSE_TALK = 'local m=FindFirstOf("VDialogueMenuViewModel") if not valid(m) then return "no talk" end m:RegisterSendClickedCloseIcon() return "closed"'
+# R6. The two large fires of RockmilkCave, ActivatorFlameNode8, the game's numbers
+FIRES = ((3904, 1565, 7170), (3904, 1525, 7170), (3864, 1565, 7170), (3944, 1565, 7170), (3904, 1605, 7170))
+# A1 to A6. Arrows that lie, fly or stick, each with its name, its age, its place and who carries it. The one on the bowstring hangs on the hero.
+ARROW, BOW = "00017829", "00025231"
+LYING = """
+ local out={} for _,a in ipairs(FindAllOf("VAmmunition") or {}) do if valid(a) then
+  local p,l=a:GetAttachParentActor(),a:K2_GetActorLocation()
+  out[#out+1]=("%s|%.1f|%.0f %.0f %.0f|%s"):format(a:GetFName():ToString(),a.OblivionArrowAge,l.X,l.Y,l.Z,valid(p) and p:GetFName():ToString() or "-") end end
+ return table.concat(out,"\n")
+"""
+# So many shots by the player's own Attack: hold, pause, pitch, all in real seconds. The view goes a little to the side with every shot.
+SHOOT = """
+ local n,hold,pause,pitch=arg:match("^(%S+) (%S+) (%S+) (%S+)$") n,hold,pause,pitch=tonumber(n),tonumber(hold),tonumber(pause),tonumber(pitch)
+ local pc=controller() local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem") pc:SetIgnoreLookInput(true)
+ local attack=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/IA_Game_Combat_Attack.IA_Game_Combat_Attack")
+ local yaw,began=pc:GetControlRotation().Yaw,os.clock() KompShots="shooting"
  local function frame()
-  local now=os.clock()
-  if now>me.ends then me.state="over" return end
-  if not valid(foe) or not valid(h) then me.state="gone" return end
-  local a=foe:GetOblivionAnimAction()
-  if a~=last then last=a local k=tostring(a) me.n[k]=(me.n[k] or 0)+1 end
-  local x,y=h:K2_GetActorLocation(),foe:K2_GetActorLocation()
-  me.frames=me.frames+1 if (x.X-y.X)^2+(x.Y-y.Y)^2<400^2 then me.near=me.near+1 end
-  pc:SetControlRotation({Pitch=0,Yaw=math.deg(math.atan(x.Y-y.Y,x.X-y.X)),Roll=0})
-  if now%1.6<.06 then input:InjectInputVectorForAction(swing,{X=1,Y=0,Z=0},{},{}) end
-  ExecuteInGameThreadAfterFrames(1,function() local ok,why=pcall(frame) if not ok then me.state="LUA "..tostring(why) end end)
+  local now=os.clock()-began local k=math.floor(now/(hold+pause))
+  if k>=n or not valid(pc) then pc:SetControlRotation({Pitch=pitch,Yaw=yaw,Roll=0}) KompShots="over" return end
+  pc:SetControlRotation({Pitch=pitch-(k%5)*1.5,Yaw=yaw+((k%9)-4)*2.5,Roll=0})
+  if now-k*(hold+pause)<hold then input:InjectInputVectorForAction(attack,{X=1,Y=0,Z=0},{},{}) end
+  ExecuteInGameThreadAfterFrames(1,function() local ok,why=pcall(frame) if not ok then KompShots="LUA "..tostring(why) end end)
  end
- frame() return "fighting"
+ frame() return "shooting"
 """
-FOUGHT = """
- local me=KompFight local e=StaticFindObject("/Script/Altar.EOblivionAnimAction") local out={me.state,me.frames,me.near}
- for k,n in pairs(me.n) do local name=k pcall(function() name=e:GetNameByValue(tonumber(k)):ToString():match("[^:]+$") end) out[#out+1]=name.."="..n end
- return table.concat(out,"|")
+SHOTS = "return tostring(KompShots)"
+PACE = 'StaticFindObject("/Script/Engine.Default__GameplayStatics"):SetGlobalTimeDilation(controller(),tonumber(arg)) return "pace "..arg'
+# To an arrow by its name, looking down at it from a step beside.
+TO_ARROW = """
+ for _,a in ipairs(FindAllOf("VAmmunition") or {}) do if valid(a) and a:GetFName():ToString()==arg then
+  local pc=controller() local h,l=pc:K2_GetPawn(),a:K2_GetActorLocation()
+  local went=h:K2_TeleportTo({X=l.X-70,Y=l.Y,Z=l.Z+110},h:K2_GetActorRotation()) local c=pc.PlayerCameraManager:GetCameraLocation()
+  local e=h:K2_GetActorLocation() local x,y,z=l.X-e.X,l.Y-e.Y,l.Z-(e.Z+60)
+  pc:SetControlRotation({Pitch=math.deg(math.atan(z,math.sqrt(x*x+y*y))),Yaw=math.deg(math.atan(y,x)),Roll=0}) return tostring(went)
+ end end return "gone"
 """
-# The actions of the old engine by number, for a game that does not tell their names.
-ACTIONS = dict(enumerate("EquipWeapon UnequipWeapon Attack AttackFollowThrough AttackBow AttackBowArrowAttached Block Recoil Stagger Dodge LowerBodyAnim SpecialIdle ScriptAnimation".split()))
-ACTIONS = {str(k): v for k, v in ACTIONS.items()}
+# N1 to N4. The plant of the wood, komp-mods045 has seen it there, in Unreal units
+PLANT = (-51529 * run.UNREAL, -25566 * run.UNREAL, 6530 * run.UNREAL)
+CHIME = """
+ local o={} for _,a in ipairs(FindAllOf("BP_NirnrootPlant_C") or {}) do local s=a.VAltarAkAudioComponent local l=a:K2_GetActorLocation()
+  if valid(s) then o[#o+1]=("%s %.1f %.0f %.0f %.0f"):format(tostring(s.bOverrideAttenuationScalingFactor),s.AttenuationScalingFactor,l.X,l.Y,l.Z) end end return table.concat(o,"\n")
+"""
+# The hero so many metres from a point, on ground he can stand on, his face to it. arg: x y z metres
+FROM = """
+ local x,y,z,m=arg:match("^(%S+) (%S+) (%S+) (%S+)$") x,y,z,m=tonumber(x),tonumber(y),tonumber(z),tonumber(m)*100
+ local pc=controller() local h=pc:K2_GetPawn()
+ for up=0,3000,150 do for turn=0,330,30 do local a=math.rad(turn)
+  if h:K2_TeleportTo({X=x+math.cos(a)*m,Y=y+math.sin(a)*m,Z=z+100+up},h:K2_GetActorRotation()) then
+   pc:SetIgnoreLookInput(true) pc:SetControlRotation({Pitch=0,Yaw=turn+180,Roll=0}) return turn.." degrees, "..up.." up" end end end
+ return "no place"
+"""
+AWAY_FROM = """
+ local x,y,z=arg:match("^(%S+) (%S+) (%S+)$") local l=controller():K2_GetPawn():K2_GetActorLocation()
+ return ("%.1f"):format(math.sqrt((l.X-x)^2+(l.Y-y)^2+(l.Z-z)^2)/100)
+"""
+FACE_PLANT = """
+ local pc=controller() local e=pc.PlayerCameraManager:GetCameraLocation() local best,near
+ for _,a in ipairs(FindAllOf("BP_NirnrootPlant_C") or {}) do if valid(a) then local l=a:K2_GetActorLocation() local d=(l.X-e.X)^2+(l.Y-e.Y)^2+(l.Z-e.Z)^2 if not near or d<near then best,near=l,d end end end
+ if not best then return "no plant" end local x,y,z=best.X-e.X,best.Y-e.Y,best.Z+25-e.Z
+ pc:SetControlRotation({Pitch=math.deg(math.atan(z,math.sqrt(x*x+y*y))),Yaw=math.deg(math.atan(y,x)),Roll=0}) return "looks"
+"""
+# D1, D2. The four distances of the spine of every skeleton near, the line of mods-own
+BONES = """
+ local o={} local B={"Neck_M","Chest_M","Spine2_M","Spine1_M","Root_M"}
+ for _,a in ipairs(FindAllOf("BP_Skeleton_C") or {}) do local m=a.Mesh if valid(m) then
+  local p=m.PhysicsAssetOverride if not valid(p) then p=m.SkinnedAsset.PhysicsAsset end local r={}
+  for i=1,4 do local s,t=m:GetSocketLocation(FName(B[i])),m:GetSocketLocation(FName(B[i+1])) r[i]=("%.1f"):format(math.sqrt((s.X-t.X)^2+(s.Y-t.Y)^2+(s.Z-t.Z)^2)) end
+  local l=a:K2_GetActorLocation()
+  o[#o+1]=("%.0f %.0f %.0f|%s|%.2f|%s|%s"):format(l.X,l.Y,l.Z,valid(p) and p:GetFName():ToString() or "none",a:GetActorScale3D().X,tostring(m:IsSimulatingPhysics(FName("Chest_M"))),table.concat(r," "))
+ end end return table.concat(o,"\n")
+"""
+SOUND_SPINE = (14.7, 13.9, 14.2, 13.4)
 MEMOIRS, ARRIVAL = (SPIRE, 0x00EFBF), (65488, 144544, 38848)       # the book of the main room, the marker whose 500 units begin the quest of the spire
 GUILD_DONE = "setstage MG18KingofWorms 100"
 KEY_NAME = {"ru": "Ключ от Шпиля Фросткрег", "en": "Frostcrag Spire Key"}
@@ -125,6 +180,26 @@ BAG = """
   out[#out+1]=("%d|%d|%d|%.2f|%.2f|%s|%s"):format(r.InventoryIndex,r.bIsEquiped and 1 or 0,r.Count,r.Price,r.ArmorRating,own,r.Name:ToString()) end
  return table.concat(out,"\n")
 """
+
+
+def chime_levels(files, band=None):
+    """(the tones of the chime in Hz, {name: level in dB}). files: {metres: wav}. The tones are those that stand out at 10 m against 100 m, the level is the power of these tones alone,
+    so wind, water and birds count little."""
+    import numpy as np
+
+    def spectrum(file):
+        with wave.open(str(file)) as f:
+            rate, raw = f.getframerate(), np.frombuffer(f.readframes(f.getnframes()), np.int16).reshape(-1, f.getnchannels()).mean(1) / 32768
+        size = 8192
+        blocks = np.lib.stride_tricks.sliding_window_view(raw, size)[::size // 2] * np.hanning(size) if len(raw) >= size else np.zeros((1, size))
+        return np.fft.rfftfreq(size, 1 / rate), (np.abs(np.fft.rfft(blocks)) ** 2).mean(0) + 1e-9
+    seen = {m: spectrum(f) for m, f in files.items()}
+    hertz = next(iter(seen.values()))[0]
+    if band is None:
+        ratio = np.where((hertz > 300) & (hertz < 12000), seen[10][1] / seen[100][1], 0)
+        band = sorted(float(hertz[i]) for i in np.argsort(ratio * seen[10][1])[-12:])
+    at = [int(round(f / hertz[1])) for f in band]
+    return [round(f) for f in band], {m: round(float(10 * np.log10(s[1][at].sum())), 1) for m, s in seen.items()}
 
 
 class Stand(run.Run):
@@ -276,18 +351,20 @@ class Stand(run.Run):
         self.g.first_person()
 
     def find_door(self):
-        """The view on the door of the spire. The hero stands in its frame after moveto, so the next tries begin some steps away."""
+        """The view on the door of the spire. After moveto the hero looks at it by himself, so that view comes first, then a turn on the spot, then the same some steps away."""
         for aside in (None, "150 0", "150 90", "150 180", "150 270"):
             if aside:
                 self.g.ask(ASIDE, aside)
                 time.sleep(.8)
-            self.g.ask(SWEEP)
-            ends = time.time() + 40
-            while (row := self.g.ask(SEEN)) == "looking" and time.time() < ends:
-                time.sleep(.4)
-            session.say("the crosshair:", row)
-            if row.startswith("door"):
-                return row
+            for view in (None, *(f"{pitch} {yaw}" for pitch in (0, -15) for yaw in range(0, 360, 30))):
+                if view:
+                    self.g.ask(LOOK, view)
+                    time.sleep(.5)
+                row = self.g.ask(SEEN)
+                if row.startswith("door"):
+                    session.say("the crosshair:", row, "· view", view or "of his own", "· aside", aside or "no")
+                    return row
+        self.g.still("no_door", 1920)
         raise RuntimeError("no door under the crosshair")
 
     def try_door(self, case, opens):
@@ -387,70 +464,579 @@ class Stand(run.Run):
         _, found = live.in_game(Game(self.g.pid), live.Names(Exe(str(live.EXE))), [name])
         return sorted({v for _, v in found.get(name, [])})
 
-    def duel(self, name, seconds=45):
-        """How often one fighter strikes and blocks in so many seconds. Returns {action: times}."""
-        self.g.place(FIGHTERS[name], 250, hold=False)
-        ref = self.g.state["target"]
-        self.g.console(f'"{ref}".startcombat player')
-        time.sleep(4)
-        assert self.g.ask(FIGHT, f"{ref} {seconds}") == "fighting", "the fighter is gone"
-        time.sleep(seconds / 2)
-        self.g.still(f"R7_{name}", 1920)
-        ends = time.time() + seconds
-        while (row := self.g.ask(FOUGHT).split("|"))[0] == "fighting" and time.time() < ends:
-            time.sleep(1)
-        assert row[0] == "over", row
-        done = dict(state=row[0], frames=int(row[1]), near=int(row[2]), **{ACTIONS.get(k, k): int(v) for k, v in (x.rsplit("=", 1) for x in row[3:])})
-        session.say("R7", name, done)
-        self.g.clear()
-        return done
+    def styles(self):
+        """R7, mod 2792 without a fight, his word of 25 December 2026 14:53: the numbers the engine holds for a style are those of the plugin and not those of the game."""
+        file = runpy.run_path(str(READER))
+        data = turn.GAME / "OblivionRemastered/Content/Dev/ObvData/Data"
 
-    def fight(self):
-        """R7 and its neighbours. The same start on 0.4.6 gives the numbers it is compared with, they lie in fight_<version>.json."""
-        counted = {}
-        self.g.console("player.additem 00000C0C 1")
-        self.g.console("player.equipitem 00000C0C")
+        def written(name):
+            return {r.form[1]: {k: v for k, v, _ in file["fields"](r.body)}[b"CSTD"] for r in file["walk"]((data / name).read_bytes(), name) if r.tag == b"CSTY"}
+        game, mod = written("Oblivion.esm"), written(STYLE_MOD) if (data / STYLE_MOD).exists() else {}
+        self.check("R7 the plugin of 2792 is in the pack", bool(mod) != self.before, len(mod), "0 styles" if self.before else "86 styles")
+        show = lambda x: dict(block=x[36], attack=x[37], pause=[round(v, 2) for v in struct.unpack_from("<2f", x, 28)], hold=[round(v, 2) for v in struct.unpack_from("<2f", x, 72)])
+        for name, (person, at, style) in FIGHTERS.items():
+            wanted = game[style] if self.before else mod.get(style, b"")
+            holds = self.forms.form(style)
+            live = self.forms.read(holds + 0x30, len(wanted) or 124)
+            uses = self.forms.u64(self.forms.form(person) + at) == holds
+            # only the numbers are compared, the bytes between them carry rubbish of the editor
+            self.check(f"R7 {name} fights by the style {style:06X} with the numbers of {'0.4.6' if self.before else 'the plugin'}", uses and bool(wanted) and show(live) == show(wanted), show(live), show(wanted) if wanted else "?",
+                       "· in the game without the mod:", show(game[style]))
+        blade = self.forms.u64(self.forms.form(BLADE) + 0x310)
+        self.check("R7 a bandit with a blade has no style, as before", blade == 0, hex(blade), 0)
+        limit = self.setting("iNumberActorsInCombatPlayer")
+        self.check("R7 iNumberActorsInCombatPlayer", limit == [80], limit, [80])
+
+    # -- R1 to R5, blessings, clothes, books
+    def effects(self):
+        """[(name, second name, strength, seconds that are left)] of everything that works on the hero."""
+        self.g.ask(ASK_EFFECTS)
+        time.sleep(.6)
+        rows = [x.split("|") for x in self.g.ask(EFFECTS).splitlines()]
+        return [(r[0], r[1], float(r[2]), float(r[3])) for r in rows if len(r) == 4]
+
+    def free(self):
+        self.g.console("player.dispelallspells")
+        time.sleep(1.2)
+
+    def blessing(self, case, spell, gains, lasts):
+        """A spell on the hero as the shrine casts it. gains: {name: (number of the value, new, old)}, lasts: (new, old) seconds."""
+        self.free()
+        now = 1 if self.before else 0
+        was = {n: self.value(v[0]) for n, v in gains.items()}
+        self.g.console(f"player.cast {spell} player")
+        time.sleep(1.5)
+        got, want = {n: self.value(v[0]) - was[n] for n, v in gains.items()}, {n: v[1 + now] for n, v in gains.items()}
+        self.check(f"{case}, how much", got == want, got, want)
+        rows = [r for r in self.effects() if r[3] > 0]
+        longest = max((r[3] for r in rows), default=0)
+        self.check(f"{case}, how long", lasts[now] - 30 <= longest <= lasts[now], f"{longest:.0f} s", f"{lasts[now]} s", rows[:6])
+        names = [x for r in rows for x in r[:2] if x]
+        good = bool(names) and not any("LOC_" in x or "MISSING" in x for x in names) and all(bool(re.search("[а-яё]", x, re.I)) == (self.language == "ru") for x in names)
+        self.check(f"{case}, the names in the language of the edition", good, names[:6], self.language)
+        return rows
+
+    def wounded(self, much):
+        """(health before, health after the wound). The console first, the fire of the camps should it not hurt him."""
+        self.god(False)
+        full = self.value(8)
+        self.g.console(f"player.modav health -{much}")
+        left = self.value(8)
+        for _ in range(6):
+            if full - left >= .8 * much:
+                break
+            self.g.console(f"player.cast {CAMP_FIRE} player")
+            time.sleep(4.5)
+            left = self.value(8)
+        return full, left
+
+    def shrine(self):
+        self.blessing("R1 Tiber Septim, Strength", "00177207", {"Strength": (0, 25, 10)}, (1800, 600))
+        self.free()
+        self.strong()
+        full, left = self.wounded(280)
+        self.g.console("player.cast 00177207 player")
+        time.sleep(1.5)
+        healed, want = self.value(8) - left, min(full - left, 200 if self.before else 500)
+        self.god(True)
+        self.check("R1 the shrine heals at once", full - left > 210 and abs(healed - want) <= 3, f"{healed} of {full - left} lost", want)
+
+    def stone(self):
+        """R3 by the real way: the standing stone of the game stands before the hero, he touches it and says yes."""
+        self.free()
+        was = self.value(28)
+        sound = subprocess.Popen([str(SOUND), str(self.g.pid), "14", str(Path(self.g.run) / "R3_stone.wav")])
+        self.g.put(STONE)
+        self.g.press("Actions/IA_Game_Actions_Activate", 3)
         time.sleep(2)
-        session.say(self.scene.send("draw"))
-        self.g.ask("controller():SetIgnoreLookInput(true) return 'look input off'")
-        self.g.console("set gamehour to 12")
-        self.calm(False)
-        for name in FIGHTERS:
-            self.case(f"R7 {name}", lambda: counted.update({name: self.duel(name)}))
-        self.calm(True)
-        rows = {n: dict(blows=sum(v for k, v in d.items() if re.search("attack", k, re.I) and not re.search("follow", k, re.I)), blocks=sum(v for k, v in d.items() if re.search("block", k, re.I)),
-                        beside=round(d["near"] / max(1, d["frames"]), 2)) for n, d in counted.items()}
-        file = WORK / f"fight_{self.version}.json"
-        file.write_text(json.dumps(dict(rows=rows, raw=counted), indent=1), "utf8")
-        for name, row in rows.items():
-            self.check(f"R7 {name} stood beside the hero and struck", row["blows"] > 0 and row["beside"] > .5, row, "blows in 45 s, beside him for more than half of the time")
-        before = WORK / "fight_0.4.6.json"
-        if self.before:
-            session.say("INFO", "R7 the control is written,", file)
-        elif not before.exists():
-            self.say("SEE", "R7 no numbers of 0.4.6 to compare with", rows)
-        else:
-            was = json.loads(before.read_text("utf8"))["rows"]
-            both = {n: (was[n]["blows"], rows[n]["blows"], was[n]["blocks"], rows[n]["blocks"]) for n in rows if n in was}
-            a, b = (sum(x[i] for x in both.values()) for i in (0, 1))
-            self.check("R7 blows follow each other faster than in 0.4.6", b > 1.15 * a, f"{b} blows, {both}", f"more than 1.15 times the {a} of 0.4.6")
-            a, b = (sum(x[i] for x in both.values()) for i in (2, 3))
-            self.check("R7 blocks are not rarer than in 0.4.6", b >= a, b, f"{a} or more")
-        self.case("R7 setting", lambda: self.check("R7 iNumberActorsInCombatPlayer", self.setting("iNumberActorsInCombatPlayer") == [80], self.setting("iNumberActorsInCombatPlayer"), [80]))
+        self.g.still("R3_stone_question", 1920)
+        said = self.g.ask(MESSAGE, "1")
+        time.sleep(3)
+        gained = self.value(28) - was
+        sound.wait(30)
+        self.check("R3 the standing stone asks and gives the same", said.startswith("answered") and gained == (0 if self.before else 25) and bool(self.effects()), [said, f"Marksman +{gained}"], "a question, Marksman +" + ("0" if self.before else "25"))
+        self.say("SEE", "R3 the sound of the stone, R3_stone.wav, and R3_stone_question.webp")
 
-        def head():
-            self.g.ready_up()
-            self.g.place()
-            self.g.crouch("off")
-            self.g.log("^$")
-            text, arrows = [], 0
-            while not text and arrows < 6:
+    def bow_and_helmet(self):
+        before = self.held()
+        rows = self.blessing("R3 the stone of bow and helmet", "0006A8DA", {"Marksman": (28, 25, 0)}, (600, 120))
+        new = {k for k, v in self.held().items() if v > before.get(k, 0)}
+        self.check("R3 bow and helmet are both there", {0x02627D, 0x026272} <= new, sorted(f"{k:06X}" for k in new), "02627D bow, 026272 helmet")
+        self.check("R3 all of it lasts as long", len({round(r[3] / 10) for r in rows}) == 1, [r[3] for r in rows], "one time")
+
+    def prices(self):
+        """R4 and R5: the value in the bag, then what the neighbours still do."""
+        now = 1 if self.before else 0
+        for _, form, *_ in GOODS:
+            self.g.console(f"player.additem {form} 1")
+        rows = {r["record"]: r for r in self.bag()}
+        self.g.still("R4_bag", 3840)
+        for case, form, record, new, old in GOODS:
+            row, want = rows.get(record), (new, old)[now]
+            if want is not None:
+                self.check(f"{case} {record}", bool(row) and round(row["price"]) == want, row and row["price"], want, row["name"] if row else f"not in the bag among {len(rows)}")
+
+        def wear(*records):
+            for record in records:
+                self.g.ask(CLICK, rows[record]["place"])
+                time.sleep(1.8)
+            seen = {x[5]: x[1] == "1" for x in (x.split("|", 6) for x in self.g.ask(BAG).splitlines()) if len(x) == 7}
+            return {r: seen.get(r) for r in records}
+        for case, records in (("R4 three rings at once", ("JewelryRing6Ebony6Diamond", "JewelryRing3Jade", "JewelryRing4Silver")), ("R4 a robe over armour", ("IronCuirass", "LowerRobe01"))):
+            self.case(case, lambda: (lambda worn: self.check(case, all(worn.values()), worn, "all worn"))(wear(*records)))
+        was = self.value(20)
+        self.g.ask(CLICK, rows["SKLxAlteration4"]["place"])
+        time.sleep(2.5)
+        self.g.still("R5_book", 1920)
+        self.g.ask(CLOSE_BOOK)
+        time.sleep(1.5)
+        self.check("R5 a book that teaches still teaches", self.value(20) == was + 1, f"Alteration {was} -> {self.value(20)}", "one more")
+        self.close()
+
+    def fire_spell(self):
+        """R6 in numbers: the spell every camp fire casts, once."""
+        self.free()
+        self.strong()
+        self.god(False)
+        shield = [self.value(61), self.value(64)]             # resistance to fire and to magic
+        began, first, rows = time.time(), self.value(8), []
+        self.g.console(f"player.cast {CAMP_FIRE} player")
+        while time.time() - began < 7:
+            rows.append((round(time.time() - began, 1), first - self.value(8)))
+            time.sleep(.25)
+        self.god(True)
+        want = (16 if self.before else 64) * (1 - min(100, max(0, shield[0])) / 100) * (1 - min(100, max(0, shield[1])) / 100)
+        self.check("R6 one burn of a camp fire", abs(rows[-1][1] - want) <= max(3, .12 * want), f"{rows[-1][1]} health, over time {rows[::3]}", f"{want:.0f}, that is {'8 a second for 2 s' if self.before else '16 a second for 4 s'} less his resistances {shield}")
+
+    def rules(self):
+        """R1 to R7 of mods-rules in one place, without a journey."""
+        def reader():
+            self.free()
+            self.g.console("player.addspell 00014F0C")
+            self.g.console("player.cast 00014F0C player")
+            time.sleep(1.5)
+            rows = self.effects()
+            self.check("R0 the stand sees an effect, a shield of 80 for 60 s", any(r[2] == 80 and 40 < r[3] <= 60 for r in rows), rows, "80 and up to 60 s")
+        self.case("R0", reader)
+        self.case("R7", self.styles)
+        self.case("R1", self.shrine)
+        self.case("R2 Akatosh", lambda: self.blessing("R2 Akatosh, Speed and Magicka", "00177206", {"Speed": (4, 25, 10), "Magicka": (9, 100, 10)}, (1800, 600)))
+        self.case("R2 Arkay", lambda: self.blessing("R2 Arkay, Health", "00177204", {"Health": (8, 100, 10)}, (1800, 600)))
+        self.case("R3 standing stone", self.bow_and_helmet)
+        self.case("R3 doom stone", lambda: self.blessing("R3 the doom stone Jone", "0006B69E", {"Sneak": (31, 30, 30), "Acrobatics": (26, 30, 30), "Athletics": (13, 30, 30)}, (300, 120)))
+        self.case("R3 well", lambda: self.blessing("R3 the well, Magicka", "0006A8D8", {"Magicka": (9, 100, 50)}, (1800, 300)))
+        self.case("R3 real stone", self.stone)
+        self.free()
+        self.case("R6", self.fire_spell)
+        self.case("R4 R5", self.prices)
+
+    # -- R8 and R9, the sums of the Thieves Guild
+    def journal(self, seconds):
+        """The entries of the journal that come as windows within so many seconds."""
+        at, ends = len(self.notices), time.time() + seconds
+        while time.time() < ends and len(self.notices) == at:
+            self.windows(quiet=1)
+        self.windows()
+        return self.notices[at:]
+
+    def entry(self, case, rows, amount):
+        """One entry of the journal with this sum in it, in the language of the edition."""
+        good = [x for x in rows if re.search(rf"(?<!\d){amount}(?!\d)", x)]
+        self.check(case, bool(good), good or rows, f"an entry with {amount}")
+        text = " ".join(rows)
+        self.check(f"{case}, its language", bool(rows) and "LOC_" not in text and "MISSING" not in text and bool(re.search("[а-яё]{3}", text, re.I)) == (self.language == "ru"), text[:200], self.language)
+
+    def ask_armand(self):
+        """The talk about special jobs. Returns (is his answer «not yet», what he said, what stood on the screen afterwards)."""
+        rows = self.talk("Armand", JOBS[self.language])
+        said = " ".join(x.split("\t")[3] for x in rows if len(x.split("\t")) > 3)
+        seen = self.said_after(lambda: self.g.ask(CLOSE_TALK), 4)
+        self.windows()
+        return NOT_YET[self.language] in said, said[-200:], seen
+
+    def guild(self):
+        """R8 and R9: a hero who has just joined, then the last sum. The sums go up by the console, everything else is the game's own way."""
+        first, last = (50, 1000) if self.before else (250, 5000)
+
+        def begin():
+            for line in ("startquest TG01BestThief", "setstage TG01BestThief 90", "startquest TGStolenGoods"):
+                self.g.console(line)
+            self.windows()
+            self.travel(f"player.moveto {GARDEN}")
+            self.windows()
+            self.g.console(f"player.placeatme {ARMAND} 1 60 0")
+            time.sleep(3)
+            at = len(self.notices)
+            late, said, seen = self.ask_armand()
+            self.check("R8 Armand says «not yet» to a hero who has sold nothing", late, said, NOT_YET[self.language])
+            rows = self.notices[at:] + self.journal(8)
+            self.entry("R8 the journal, stage 20", rows, first)
+        self.case("R8 begin", begin)
+
+        def below():
+            self.g.console(f"ModAmountSoldStolen {first - 1}")
+            rows = self.journal(12)                     # the script of the quest looks every 5 s
+            self.check(f"R8 nothing happens at {first - 1}", not rows, rows, "no entry in 12 s")
+            late, said, seen = self.ask_armand()
+            self.check(f"R8 «not yet» at {first - 1}", late, said, NOT_YET[self.language])
+            counted = [x for x in seen if re.search(rf"(?<!\d){first - 1}(?!\d)", x)]
+            self.check("R9 the game still says how much was sold, with the number", bool(counted), counted or seen, first - 1)
+        self.case("R8 below", below)
+
+        def reached():
+            self.g.console("ModAmountSoldStolen 1")
+            self.entry(f"R8 the journal at {first}, stage 25", self.journal(15), first)
+            late, said, _ = self.ask_armand()
+            self.check(f"R8 no «not yet» at {first}", not late and bool(said), said, "another answer")
+        self.case("R8 reached", reached)
+
+        def top():
+            for line in ("stopquest TG02Taxes", "startquest TG11Heist", "setstage TG11Heist 1"):
+                self.g.console(line)
+            self.windows()
+            at = len(self.notices)
+            self.g.console("setstage TGStolenGoods 110")
+            self.entry("R9 the journal, stage 110", self.notices[at:] + self.journal(8), last)
+            self.g.console(f"ModAmountSoldStolen {last - 1 - first}")
+            rows = self.journal(12)
+            self.check(f"R9 nothing happens at {last - 1}", not rows, rows, "no entry in 12 s")
+            self.g.console("ModAmountSoldStolen 1")
+            self.entry(f"R9 the journal at {last}, stage 115", self.journal(15), last)
+        self.case("R9", top)
+
+    # -- R6, a camp fire
+    def fire(self):
+        """R6 by the real way: the hero stands in a large fire of RockmilkCave and walks out of it. Then one look at Kvatch."""
+        def burn():
+            self.travel("coc RockmilkCave")
+            home = self.g.ask(run.WHERE).split()
+            self.strong()
+            shield = [self.value(61), self.value(64)]
+            self.god(False)
+            for spot in FIRES:              # the zone that burns begins with a step into it
+                full = self.value(8)
+                went = self.move(*spot)
+                time.sleep(1)
+                if self.value(8) < full:
+                    break
+            began, rows = time.time(), [full, self.value(8)]
+            while time.time() - began < 8 and rows[-1] > 70:
+                time.sleep(1)
+                rows.append(self.value(8))
+            self.g.still("R6_fire", 1920)
+            stood, lost = time.time() - began + 1, full - rows[-1]
+            self.g.ask(run.MOVE, f"{home[0]} {home[1]} {float(home[2]) + 60:.0f} 0")
+            after = [self.value(8)]
+            for _ in range(7):
+                time.sleep(1)
+                after.append(self.value(8))
+            self.god(True)
+            resist = (1 - min(100, max(0, shield[0])) / 100) * (1 - min(100, max(0, shield[1])) / 100)
+            pace = lost / stood / max(.01, resist)
+            low, high = (3.5, 9.5) if self.before else (13, 27)
+            self.check("R6 the fire of a camp", went and low <= pace <= high, f"{pace:.1f} a second over {stood:.0f} s, health {rows}", f"{low} to {high} a second: a burn of {'8 for 2 s' if self.before else '16 for 4 s'} anew every 3 s",
+                       f"resistances {shield}")
+            self.check("R6 it stops burning outside", after[-1] == after[-2], after, "still at the end")
+        self.case("R6", burn)
+
+        def kvatch():
+            self.travel("coc KvatchEntrance")
+            self.g.still("R6_kvatch", 3840)
+            self.say("SEE", "R6 Kvatch, R6_kvatch.webp")
+        self.case("R6 Kvatch", kvatch)
+
+    # -- A1 to A6, arrows
+    def lying(self):
+        """{name: (age, place, who carries it)} of every arrow but the one on the bowstring."""
+        rows = [x.split("|") for x in self.g.ask(LYING).splitlines() if x.count("|") == 3]
+        return {r[0]: (float(r[1]), tuple(map(float, r[2].split())), r[3]) for r in rows if "PlayerCharacter" not in r[3]}
+
+    def archer(self):
+        self.g.console(f"player.additem {ARROW} 300")
+        self.g.ready_up()
+        self.god(True)
+
+    def volley(self, n, hold, pause, pitch):
+        """Returns how many arrows left the quiver."""
+        had = self.count(ARROW)
+        self.g.ask(SHOOT, f"{n} {hold} {pause} {pitch}")
+        ends = time.time() + n * (hold + pause) + 20
+        time.sleep(n * (hold + pause))
+        while (now := self.g.ask(SHOTS)) == "shooting" and time.time() < ends:
+            time.sleep(.5)
+        assert now == "over", now
+        time.sleep(1.5)
+        return had - self.count(ARROW)
+
+    def grow(self, names, age, step=10):
+        """Until the youngest of these arrows has this age by its own clock. The world runs faster when the arrows obey, else the real time is waited."""
+        def youngest():
+            return min((v[0] for k, v in self.lying().items() if k in names), default=None)
+        first = youngest()
+        if first is None or first >= age:
+            return first
+        self.g.ask(PACE, str(step))
+        began = time.time()
+        time.sleep(3)
+        now = youngest()
+        fast = now is not None and now - first > 3 * (time.time() - began)
+        if not fast:
+            self.g.ask(PACE, "1")
+        while now is not None and now < age and time.time() - began < age + 60:
+            time.sleep(max(.5, min(20, (age - now) / (step if fast else 1) * .8)))
+            now = youngest()
+        self.g.ask(PACE, "1")
+        time.sleep(1)
+        session.say("INFO", f"the youngest arrow is {now} s old after {time.time() - began:.0f} s of the machine")
+        return now
+
+    def loaded_line(self):
+        rows = [x.split("] ", 1)[-1] for x in run.LOG.read_text("utf8", "replace").splitlines() if "Arrows lie:" in x or "Arrows: the settings" in x]
+        self.check("A1 the module says what it has written", (len(rows) == 1 and rows[0].count("now 600 s") == 2) != self.before, rows, "nothing in 0.4.6" if self.before else "one line, twice «90 s, now 600 s»")
+        numbers = [self.setting("fArrowAgeMax"), self.setting("iArrowMaxRefCount")]
+        self.check("A1 the settings of the old engine", numbers == ([[90], [15]] if self.before else [[600], [200]]), numbers, "90 and 15" if self.before else "600 and 200")
+
+    def arrows(self):
+        """A1, A2, A3 and picking one up, in a dungeon with a floor and walls near."""
+        self.case("A1", self.loaded_line)
+        ours = {}
+
+        def shoot():
+            self.travel("coc FortAsh01")
+            self.archer()
+            known = set(self.lying())
+            flew = self.volley(5, 2.3, 1.4, -55) + self.volley(5, 2.3, 1.4, 0)
+            ours.update({k: v for k, v in self.lying().items() if k not in known})
+            self.g.still("A2_arrows", 1920)
+            self.check("A2 ten arrows are shot and lie or stick", flew == 10 and len(ours) == 10, f"{flew} shot, {len(ours)} there", 10)
+        self.case("A2 shoot", shoot)
+        body = {}
+
+        def creature():
+            self.g.place("00009ADD")                # a necromancer of the tests with 54 health and no arrows of his own
+            foe = self.g.state["target"]
+            known = set(self.lying())
+            for _ in range(8):
                 self.g.step(250)
-                self.g.shot("head9")
-                arrows += 1
-                text = [x for x in self.g.last if "headshot" in x and "->" in x]
-            self.check("R7 a shot into the head counts double", bool(text), text[-1:] or f"none in {arrows} arrows", "a line «headshot a -> b» of KrinikOblivionCombat")
-        self.case("R7 headshot", head)
+                self.g.shot("body")
+                if "dead=true" in self.g.look():
+                    break
+            time.sleep(2)
+            body.update({k: v for k, v in self.lying().items() if k not in known and v[2] != "-"})
+            self.check("A3 arrows stick in the body", "dead=true" in self.g.look() and bool(body), body, f"at least one, {foe} dead")
+        self.case("A3", creature)
+
+        def hundred():
+            age = self.grow(set(ours) | set(body), 100, 1)      # by the clock of the machine, until the last arrow in the body is that old as well
+            still = self.lying()
+            left, inside = [k for k in ours if k in still], [k for k in body if k in still]
+            self.check("A2 at 100 s", (len(left) == 0) if self.before else (len(left) == len(ours) == 10), f"{len(left)} of {len(ours)}, the youngest {age} s", "none, 90 s is the end" if self.before else "all ten")
+            if not self.before:
+                self.check("A3 the arrows in the body are there after 90 s", len(inside) == len(body) > 0, f"{len(inside)} of {len(body)}", "all")
+        self.case("A2 100 s", hundred)
+        if self.before:
+            return
+
+        def pick():
+            self.grow(set(ours), 300)
+            floor = min((k for k in self.lying() if k in ours), key=lambda k: ours[k][1][2])
+            had = self.count(ARROW)
+            self.g.ask(TO_ARROW, floor)
+            time.sleep(1)
+            self.g.still("A5_arrow", 1920)
+            self.g.press("Actions/IA_Game_Actions_Activate", 3)
+            time.sleep(1.5)
+            gone = floor not in self.lying()
+            ours.pop(floor)
+            self.check("A5 an arrow of 300 s goes back into the quiver", gone and self.count(ARROW) == had + 1, f"gone {gone}, {self.count(ARROW) - had} more", "gone, one more")
+        self.case("A5", pick)
+
+        def end():
+            age = self.grow(set(ours), 500)
+            left = [k for k in ours if k in self.lying()]
+            self.check("A2 at 500 s", len(left) == len(ours), f"{len(left)} of {len(ours)}, the youngest {age} s", "all that nobody picked up")
+            self.grow(set(ours), 625)
+            left = [k for k in ours if k in self.lying()]
+            self.check("A2 gone after 620 s", not left, len(left), 0)
+        self.case("A2 end", end)
+
+    def manyarrows(self):
+        """A4 and A6: twenty arrows, then more than 200, then what they cost. The world runs four times faster for the volley: the first arrow must not grow old before the last flies."""
+        self.g.console("set gamehour to 12")
+        self.archer()
+        state = {}
+
+        def twenty():
+            known = set(self.lying())
+            self.g.ask(PACE, "4")
+            flew, first = 0, []
+            for timing in ((.35, .2), (.4, .25), (.5, .3), (.7, .4)):         # the fastest hand that looses every arrow
+                out = self.volley(4, *timing, -35)
+                flew += out
+                first = first or [k for k, v in sorted(self.lying().items(), key=lambda x: -x[1][0]) if k not in known][:1]
+                if out == 4:
+                    break
+            assert first and out == 4, f"the bow does not keep pace, {flew} arrows flew"
+            flew += self.volley(max(0, 20 - flew), *timing, -35)
+            now = [k for k in self.lying() if k not in known]
+            state.update(known=known, first=first[0], flew=flew, timing=timing)
+            self.check("A4 twenty arrows and more", flew >= 20 and (first[0] in now) != self.before and len(now) == (15 if self.before else flew), f"{flew} flew, {len(now)} lie, the first {'lies' if first[0] in now else 'is gone'}",
+                       "15 lie, the first is gone" if self.before else "all lie, the first too")
+        self.case("A4", twenty)
+        if self.before:
+            self.g.ask(PACE, "1")
+            return
+
+        def many():
+            for _ in range(5):              # in one go, the pauses between two volleys make the first arrow old
+                if state["flew"] >= 201:
+                    break
+                state["flew"] += self.volley(201 - state["flew"], *state["timing"], -35)
+            self.g.ask(PACE, "1")
+            rows = {k: v for k, v in self.lying().items() if k not in state["known"]}
+            oldest = max((v[0] for v in rows.values()), default=0)
+            self.check("A4 the 201st takes the first away", state["flew"] == 201 and len(rows) == 200 and state["first"] not in rows, f"{state['flew']} flew, {len(rows)} lie, the first {'lies' if state['first'] in rows else 'is gone'}, the oldest {oldest:.0f} s",
+                       "200 lie, the first is gone, nobody near 600 s")
+            self.g.still("A4_200_arrows", 3840)
+        self.case("A4 201", many)
+
+        def price():
+            self.g.console("Altar.GraphicsOptions.ShowFPS 0")
+            session.say(self.scene.send("stow"))
+            lying = len([k for k in self.lying() if k not in state["known"]])
+            with_them = self.frames("A6_with")
+            self.grow({k for k in self.lying() if k not in state["known"]}, 660, 20)
+            left = len([k for k in self.lying() if k not in state["known"]])
+            without = self.frames("A6_without")
+            self.check("A6 the comparison is one of many arrows with none", lying > 150 and left == 0, [lying, left], "about 200 and 0")
+            self.say("SEE", "A6 the price of the arrows, ms a frame, median and worst", f"with {with_them}, without {without}", "the video card is not counted on the hidden desktop" if os.environ.get("KOMP_HIDDEN") else "the game in front")
+        self.case("A6", price)
+
+    def frames(self, label):
+        """[median, worst of 100] of the time between two frames and of the work of the processor, after thirty seconds of standing, house rule 7."""
+        from komp_live import PRESENTMON
+        self.g.console("r.VSync 0")
+        self.g.console("t.MaxFPS 0")
+        time.sleep(30)
+        file = Path(self.g.run) / f"{label}.csv"
+        subprocess.run([str(PRESENTMON), "--process_id", str(self.g.pid), "--output_file", str(file), "--no_console_stats", "--session_name", "KOMP_COMMON", "--terminate_on_proc_exit", "--timed", "15",
+                        "--terminate_after_timed"], check=True, creationflags=subprocess.CREATE_NO_WINDOW)
+        rows, out = list(csv.DictReader(file.open(encoding="utf-8-sig")))[1:], {}
+        for key in ("MsBetweenPresents", "MsCPUBusy", "MsGPUBusy"):
+            a = sorted(float(r[key]) for r in rows if r.get(key, "NA") != "NA")
+            if a:
+                out[key] = [round(a[len(a) // 2], 2), round(a[int(.99 * len(a))], 2)]
+        return out
+
+    # -- N1 to N4, the chime of the Nirnroot
+    def listen(self, label, seconds=5):
+        file = Path(self.g.run) / f"{label}.wav"
+        subprocess.run([str(SOUND), str(self.g.pid), str(seconds), str(file)], check=False, creationflags=subprocess.CREATE_NO_WINDOW)
+        return file
+
+    def hush(self):
+        """Music and voices off for this start, day."""
+        for name in ("Music", "Dialogue", "Footsteps", "Interface"):
+            self.g.console(f"Altar.Audio.{name}Volume 0")
+        self.g.console("set gamehour to 12")
+        self.g.console("set timescale to 0")
+
+    def factors(self, case):
+        rows = [x.split() for x in self.g.ask(CHIME).splitlines() if x]
+        want = ["false", "1.0"] if self.before else ["true", "4.0"]
+        self.check(f"{case} the reach of every plant", bool(rows) and all(r[:2] == want for r in rows), [r[:2] for r in rows], want)
+        return [tuple(map(float, r[2:])) for r in rows]
+
+    def chime(self):
+        """N1 to N3 and the save for N4: the plant from 10, 40 and 100 m, then it is picked."""
+        plants = []
+
+        def reach():
+            self.travel("player.positionworld -51250 25450 6650 0 Tamriel")
+            self.hush()
+            plants.extend(self.factors("N1"))
+        self.case("N1", reach)
+
+        def far():
+            plant = min(plants, key=lambda a: sum((x - y) ** 2 for x, y in zip(a, PLANT))) if plants else PLANT
+            files = {}
+            for metres in (100, 10, 40):
+                where = self.g.ask(FROM, " ".join(map(str, (*plant, metres))))
+                time.sleep(4)
+                away = float(self.g.ask(AWAY_FROM, " ".join(map(str, plant))))
+                session.say("INFO", f"{metres} m: {where}, {away} m away")
+                files[metres] = self.listen(f"N2_{metres}m"), away
+                if metres == 10:
+                    self.save("chime")
+            band, levels = chime_levels({m: f for m, (f, _) in files.items()})
+            (WORK / f"chime_{self.version}.json").write_text(json.dumps(dict(band=band, levels=levels, away={m: a for m, (_, a) in files.items()})), "utf8")
+            over = {m: round(levels[m] - levels[100], 1) for m in (10, 40)}
+            self.check("N2 the stand hears the chime at 10 m", over[10] >= 10, f"{over[10]} dB over the silence at 100 m, tones {band} Hz", "10 dB or more")
+            self.check("N2 at 40 m", (over[40] < 4) if self.before else (4 <= over[40] < over[10]), f"{over[40]} dB, at 10 m {over[10]}", "less than 4, silence" if self.before else "4 or more, quieter than at 10 m")
+        self.case("N2", far)
+
+        def pick():
+            plant = min(plants, key=lambda a: sum((x - y) ** 2 for x, y in zip(a, PLANT)))
+            before = self.held()
+            for metres in ("1.2", "0.9", "1.6"):
+                self.g.ask(FROM, " ".join(map(str, (*plant, metres))))
+                time.sleep(.6)
+                self.g.ask(FACE_PLANT)
+                time.sleep(.6)
+                self.g.press("Actions/IA_Game_Actions_Activate", 3)
+                time.sleep(1.5)
+                new = {f"{k:06X}": v - before.get(k, 0) for k, v in self.held().items() if v > before.get(k, 0)}
+                if new:
+                    break
+            self.g.still("N3_plant", 1920)
+            kept = json.loads((WORK / f"chime_{self.version}.json").read_text("utf8"))
+            _, levels = chime_levels({0: self.listen("N3_after")}, kept["band"])
+            over = round(levels[0] - kept["levels"]["100"], 1)
+            self.check("N3 the root is in the bag and the chime is over", bool(new) and over < 4, [new, f"{over} dB"], "a new thing, less than 4 dB over the silence")
+        self.case("N3", pick)
+
+    def chimekept(self):
+        """N4: the save beside the plant in a new start."""
+        self.hush()
+        time.sleep(5)
+        self.factors("N4")
+
+        def one():
+            kept = json.loads((WORK / f"chime_{self.version}.json").read_text("utf8"))
+            _, levels = chime_levels({0: self.listen("N4_loaded")}, kept["band"])
+            off = round(levels[0] - kept["levels"]["10"], 1)
+            self.check("N4 one chime and not two", abs(off) <= 3, f"{off} dB against the first time at 10 m", "3 dB at most, two would be 3 to 6 louder")
+        self.case("N4", one)
+        self.g.console("set gamehour to 0")
+        time.sleep(4)
+        self.g.still("N4_glow", 3840)
+        self.say("SEE", "N4 the glow of 5229 at night, N4_glow.webp")
+
+    # -- D1 and D2, dead skeletons, a reading alone
+    def spines(self, case):
+        rows = [x.split("|") for x in self.g.ask(BONES).splitlines() if x.count("|") == 4]
+        for place, asset, scale, moves, spine in rows:
+            parts = [float(v) / max(.01, float(scale)) for v in spine.split()]
+            worst = max(a / b for a, b in zip(parts, SOUND_SPINE))
+            session.say("INFO", case, f"at {place}, {asset}, scale {scale}, simulated {moves}, spine {spine}", "· RUBBER, the longest is" if worst > 1.5 else "· sound, the longest is", f"{worst:.2f} times the sound one")
+        self.say("SEE" if rows else "FAIL", f"{case} {len(rows)} skeletons read")
+
+    def bones(self):
+        """D1, D2: what the bodies of dead skeletons are made of, two journeys, nothing is changed."""
+        def cave():
+            self.travel("coc FelgageldtCave")
+            self.move(-1511 + 90, 1483, 687, 180)
+            time.sleep(3)
+            self.g.still("D1_skeleton", 3840)
+            self.spines("D1")
+        self.case("D1", cave)
+
+        def lake():
+            self.to_world("D2", 25946, 33948, 150)
+            time.sleep(3)
+            self.g.still("D2_skeleton", 3840)
+            self.spines("D2")
+        self.case("D2", lake)
 
     # -- the starts
     def old(self):
@@ -499,7 +1085,14 @@ STARTS = {
     "key": ("T1, T2, T3, T6: no key and a shut door, then archmage, the key, the open door, the quest of the spire. Leaves the save for `keykept`", 8, None, "the new pack"),
     "keykept": ("T4: one key after a new start, a key taken away does not come again", 3, "has_key", "the new pack, `key` before it"),
     "keyold": ("T5 second half: the archmage of 0.4.6 gets the key at the load and the door opens", 5, "archmage", "the new pack, `old` has run in 0.4.6"),
-    "fight": ("R7: a goblin, a skeleton and a wolf for 45 s each, their blows and blocks are counted. Neighbours: the setting 80, a headshot", 8, None, "any pack, 0.4.6 first: it gives the numbers to compare with"),
+    "rules": ("R1 to R5, R7 and the numbers of R6: shrines, stones and the well cast on the hero, the real standing stone, prices, rings, robe, a book that teaches, the styles of combat in memory", 8, None, "any pack, 0.4.6 gives the control"),
+    "guild": ("R8, R9: Armand and the journal at the first and the last sum of the fences, in the language of the edition", 7, None, "any pack, once in Full RU and once in Full EN"),
+    "fire": ("R6 by the real way: eight seconds in a camp fire of RockmilkCave, a still of Kvatch", 6, None, "any pack"),
+    "arrows": ("A1, A2, A3, A5: ten arrows in floor and wall and some in a body, at 100, 300, 500 and 620 s of their age", 8, None, "any pack. When an arrow does not age faster with the world it takes 15 min and says so"),
+    "manyarrows": ("A4, A6: twenty arrows, then 201, the time of a frame with 200 and with none", 9, None, "any pack, 0.4.6 ends behind the twenty"),
+    "chime": ("N1, N2, N3: the reach in the two blueprints, the chime at 10, 40 and 100 m by its own tones, the plant is picked", 6, None, "any pack"),
+    "chimekept": ("N4: the save beside the plant in a new start, one chime, the glow at night", 4, "chime", "`chime` before it in the same pack"),
+    "bones": ("D1, D2: the spines of dead skeletons, a reading alone, the first to leave out", 5, None, "any pack"),
     "olddoor": ("T5, the refusal of the door alone, when `old` has its save but not the door", 4, "archmage", "0.4.6 installed"),
 }
 
