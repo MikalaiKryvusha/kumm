@@ -95,6 +95,20 @@ def main(folder, plan, first=0, end=None):
     run.con("set gamehour to 12", "fw 00038EF0")
     time.sleep(12)
     count, failed, start = 0, [], time.monotonic()
+    skies = {}
+
+    def steady(row, stage):
+        """The light of every shot is that of the first one with the same view and exposure. The sky behind the thing tells it: on 25 December 2026 the sun had gone down behind a shoot of half an hour
+        and nobody had noticed, [OWNER] 23:36 Minsk «нужно было предусмотреть, чтобы был свет постоянный»."""
+        for yaw, pitch in row["views"]:
+            exposure = row.get("exposure", -5)
+            with Image.open(stage / f"{row['label']}_{yaw}_e{exposure}.png") as im:
+                now = im.convert("RGB").crop((0, 0, im.width, im.height // 12)).resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
+            first = skies.setdefault((yaw, pitch, exposure, row.get("lens", 20), bool(row.get("studio"))), now)
+            if max(abs(a - b) for a, b in zip(now, first)) > 7:
+                say("LIGHT", row["label"], "sky", now, "and not", first)
+                return False
+        return True
     def capture(batch, stage):
         nonlocal count
         ready = []
@@ -123,6 +137,11 @@ def main(folder, plan, first=0, end=None):
                     raise RuntimeError(f"{row['label']}: {answer}")
             if not valid(row, stage):
                 raise RuntimeError(f"Missing or incomplete view of {row['label']}")
+            if not steady(row, stage):          # no receipt, so the same plan takes it once more
+                failed.append(row["label"])
+                for file in stage.glob("*.png"):
+                    file.unlink()
+                continue
             # Old images cannot satisfy the new shoot. The receipt is valid only
             # after all of the new files are in place, even across interruption.
             receipt(row).unlink(missing_ok=True)

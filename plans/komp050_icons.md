@@ -10,6 +10,8 @@ Achieve original inventory pictures made from the models of all item families in
 
 🔴 **How a picture is chosen, his own rule.** [OWNER] 25 December 2026 23:01 Minsk · «есть да, где пересвечено, я вижу, что я выбираю где предмет имеет глубину, фактуру, насыщенный темный, но не перетемненный». Depth, surface, a rich dark that is not too dark, nothing overexposed. Above every number and every rule of a family. A blade gleams.
 
+📖 **The guide of the mod,** how it is shot, in which light and how a picture is chosen: [manuals/krinik_oblivion_icons](../manuals/krinik_oblivion_icons/README.md), his order of 25 December 2026 23:37 Minsk.
+
 ## Plan and gates
 
 ### All shields against the arm of the hero, 25 December 2026, 20:21 Minsk
