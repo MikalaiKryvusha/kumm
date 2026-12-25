@@ -109,7 +109,7 @@ class Game:
         self.key = int(c.number(c.KEY), 16)
         self.values, self.works, self.wound, self.burns, self.god = {n: 50 for n in range(95)}, [], 0, [], False
         self.values.update({8: 73, 61: 0, 64: 0})
-        self.worn, self.question, self.yaw = set(), False, 0
+        self.worn, self.question, self.yaw, self.stands, self.pilgrim = set(), False, 0, "", False
         self.bench, self.view, self.effects_, self.harmful, self.top, self.at_line, self.every, self.picked_, self.pot = False, False, [], False, 0, -1, False, None, []
         Game.now, self.metres, self.picked = self, 10.0, False
         # the guild, the arrows, the world's pace
@@ -262,15 +262,9 @@ class Game:
         return int(value)
 
     def cast(self, spell):
-        if spell == c.CAMP_FIRE:
-            if not self.god:
-                self.burns.append((clock[0], *((16, 4) if self.new and self.fault != "cold fire" else (8, 2))))
-            return
         rows = SPELLS[spell][0 if self.new else 1]
         if self.fault == "weak" and self.new and spell != "00014F0C":
             rows = SPELLS[spell][1]
-        if self.fault == "English":
-            rows = [("Fist", *r[1:]) for r in rows]
         self.works = [w for w in self.works if w[0] != rows[0][0]] + list(rows)
         if spell in HEALS:
             lost = self.values[8] + sum(w[2] for w in self.works if w[1] == 8) - self.value(8)
@@ -279,6 +273,7 @@ class Game:
             self.give(0x026272), self.give(0x02627D) if self.fault != "no bow" else None
 
     def put(self, base, *_):
+        self.stands = base
         if base == c.STONE:
             self.question = self.fault != "dumb stone"
         return "ff0000aa"
@@ -287,8 +282,11 @@ class Game:
         w = line.split()
         if w[0] == "player.additem" and self.fault != "blind":
             self.give(int(w[1], 16), int(w[2]))
-        if w[0].endswith(".cast") and not (w[0] == "player.cast" and w[1] in HEALS):       # the hero cannot pay for the spell of a shrine
+        if w[0] == "player.cast" and w[1] not in HEALS:     # no command speaks the spell of a shrine
             self.cast(w[1])
+        if line == "setstage NDPilgrim 10":
+            self.pilgrim = True
+            self.entries.append(LONG)
         if w[0] == "player.dispelallspells":
             self.works = []
         if w[:2] == ["player.setav", "alchemy"]:
@@ -335,6 +333,9 @@ class Game:
             self.at = [float(w[1]) * UNREAL, -float(w[2]) * UNREAL, float(w[3]) * UNREAL]
 
     def press(self, action, _=2):
+        blessing = next((s for s, a in c.ALTARS.items() if a == self.stands), None)
+        if action.endswith("Activate") and blessing and self.pilgrim and not self.entries:
+            self.cast(blessing)
         if action.endswith("Activate") and self.world == "plant":
             self.picked = True
             self.give(0x04F7F)
@@ -356,9 +357,9 @@ class Game:
         for at, (_, form, record, new, old) in enumerate(c.GOODS):
             if self.things.get(int(form, 16)):
                 price = (new if self.new and self.fault != "old prices" else old) or 1
-                rows.append(f"{at}|{int(record in self.worn)}|1|{price}|0|{record}|Вещь {record}")
+                rows.append(f"{at}|{int(record in self.worn)}|1|{price}|0|{c.THINGS[record][0]}")
         if self.things.get(self.key) and self.fault != "no name":
-            rows.append("90|0|1|0|0|FrostcragSpireKey|Ключ от Шпиля Фросткрег")
+            rows.append("90|0|1|0|0|Ключ от Шпиля Фросткрег")
         return "\n".join(rows)
 
     def ask(self, body, arg=""):
@@ -414,8 +415,6 @@ class Game:
                 self.worn.discard("IronCuirass")
             if record.startswith("SKL") and self.fault != "dumb book":
                 self.values[20] += 1
-        if body == c.EFFECTS:
-            return "" if self.fault == "no effects" else "\n".join(f"{n}||{p}|{s - 2}" for n, _, p, s in self.works)
         if body == c.PACE:
             self.pass_time()
             self.pace = float(arg)
@@ -456,20 +455,26 @@ class Memory:
     def form(self, number): return number << 16
     def holds(self, _): return list(self.game.things.items())
 
+    def rows(self, number):
+        if number == 0x0689B2:
+            return [(b"FIDG", 16, 4, 8) if self.game.new and self.game.fault != "cold fire" else (b"FIDG", 8, 2, 8)]
+        new = self.game.new and self.game.fault not in ("weak", "short spells")
+        rows = [(b"FOAT", p, s, n) for _, n, p, s in SPELLS[f"{number:08X}"][0 if new else 1]]
+        return [*rows, (b"REHE", 500 if new else 200, 0, 8)] if f"{number:08X}" in HEALS else rows
+
     def read(self, at, size):
-        if at >> 32 == 0x5E:                                    # the effects of a spell: a row of pointers, then four letters and a strength
-            return b"REHE" + struct.pack("<I", 500 if self.game.new and self.game.fault != "weak" else 200)
+        if at >> 40 == 0x5E:                                    # one effect of a spell: letters, strength, area, seconds, range, value
+            code, power, seconds, value = self.rows((at >> 12) & 0xFFFFFF)[(at >> 4) & 0xFF]
+            return struct.pack("<4s4Ii", code, power, 0, seconds, 2, value)
         if at >> 16 not in STYLES:
             raise OSError(hex(at))
         return cstd(*STYLES[at >> 16][self.game.new and self.game.fault != "old styles"])[:size]
 
     def u64(self, at):
-        if at >> 16 == 0x177207:
-            if at & 0xffff == 0x60:
-                return 0x5E << 32
-            if at & 0xffff == 0x68:
-                return 0
-            raise OSError(hex(at))
+        number, off = at >> 16, at & 0xffff
+        if (f"{number:08X}" in SPELLS or number == 0x0689B2) and off >= 0x50:
+            i, last = (off - 0x50) // 16, len(self.rows(number)) - 1
+            return 0x5E << 40 | number << 12 | i << 4 if off % 16 == 0 else (number << 16) + 0x60 + 16 * i if i < last else 0
         return next((style << 16 for person, offset, style in c.FIGHTERS.values() if at == (person << 16) + offset), 0)
 
 
@@ -485,7 +490,7 @@ def play(start, version, fault="", language="ru"):
     said.clear()
     game, stand = Game(version, fault), object.__new__(c.Stand)
     stand.g, stand.scene, stand.open_action, stand.bad, stand.see, stand.since = game, game, "open", [], [], 0
-    stand.forms, stand.version, stand.language, stand.before, stand.notices, stand.priest = Memory(game), version, language, version == "0.4.6", [], ""
+    stand.forms, stand.version, stand.language, stand.before, stand.notices, stand.pilgrim = Memory(game), version, language, version == "0.4.6", [], 0
     numbers = dict(iNumberActorsInCombatPlayer=80, fArrowAgeMax=600 if version != "0.4.6" else 90, iArrowMaxRefCount=200 if version != "0.4.6" else 15)
     stand.setting = lambda name: [50 if fault == "setting" else numbers[name]]
     stand.talk, stand.herbs = game.talk, lambda: HERBS
@@ -533,8 +538,7 @@ EXPECTED = [
     ("rules", "0.4.6", "", ()),
     ("rules", "0.4.7", "", ()),
     ("rules", "0.4.7", "weak", ("R1", "R2 Akatosh", "R2 Arkay", "R3")),
-    ("rules", "0.4.7", "English", ("in the language",)),
-    ("rules", "0.4.7", "no effects", ("R0", "how long", "in the language", "R3 all of it", "R3 the standing stone")),
+    ("rules", "0.4.7", "short spells", ("how long", "R1 how much the engine heals")),
     ("rules", "0.4.7", "no bow", ("both there",)),
     ("rules", "0.4.7", "dumb stone", ("R3 the standing stone",)),
     ("rules", "0.4.7", "old prices", ("R4 MiddleShirt04", "R5 Book2", "R5 Book4")),
@@ -592,6 +596,13 @@ def lua():
             bad += done.returncode != 0
             if done.returncode:
                 print("WRONG Lua of", name, done.stderr.decode("utf8", "replace").strip()[:200])
+    # a method asked of a field or of an element without valid() before it: an empty object ends the game, pcall does not hear it, run rules151644
+    for name, text in vars(c).items():
+        if isinstance(text, str) and name.isupper():
+            for thing in re.findall(r"([\w.]+\.\w+):(?:GetFName|GetFullName|GetClass|K2_GetActorLocation|GetParent|GetListView)\(", text):
+                if f"valid({thing})" not in text:
+                    bad += 1
+                    print("WRONG Lua of", name, "asks", thing, "without valid()")
     twice = {n for n in vars(c.Stand) if n in dir(c.run.Run) and not n.startswith("__")} - {"check", "save"}
     if twice:                                   # a start or a helper that hides one of komp-mods045/run.py
         bad += 1

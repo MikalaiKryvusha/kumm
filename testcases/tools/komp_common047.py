@@ -78,20 +78,20 @@ KEY, DOOR = (SPIRE, 0x000D50), (SPIRE, 0x003EF3)
 STYLE_MOD, READER = "Responsive Combat AI.esp", KUMM / ".work/ft_047/tools/pack050/plugin_file.py"
 FIGHTERS = {"a wolf": (0x06E912, 0x200, 0x064F45), "a goblin": (0x01FCB1, 0x200, 0x02F243), "a skeleton": (0x02F474, 0x200, 0x02F47D), "a bandit with a bow": (0x03DC47, 0x310, 0x0CA0D7)}
 BLADE = 0x03DB2B
-ALTAR = "00177225"            # a wayshrine of Arkay. Its spells cost 19112 magicka, a hero has not that much, so the altar itself has to speak them, run rules150618
-CAMP_FIRE, STONE, SOUND = "000689B2", "00066CC2", KUMM / ".work/voice_lipsync/bin/game_sound.exe"
-ASK_EFFECTS = 'controller():K2_GetPawn():RequestActiveEffectsFromOG() return "asked"'
-EFFECTS = """
- local out={} controller():K2_GetPawn().ActiveEffectsPairingComponent.ActiveEffectList:ForEach(function(_,e) local r=e:get()
-  out[#out+1]=("%s|%s|%.2f|%.1f"):format(r.EffectName:ToString(),r.AdditionalEffectName:ToString(),r.Magnitude,r.RemainingDuration) end)
- return table.concat(out,"\\n")
-"""
+# The wayshrines of the three blessings. A shrine's spell costs 19112 magicka and flies at a target, so no command of the console speaks it: player.cast did nothing in run rules150618,
+# "<altar>".cast in rules151644, there it did nothing even with the well and the stones, which player.cast can do. The hero has to touch the altar.
+ALTARS = {"00177207": "00177222", "00177206": "00177224", "00177204": "00177225"}
+STONE, SOUND = "00066CC2", KUMM / ".work/voice_lipsync/bin/game_sound.exe"
 CLICK = 'FindFirstOf("VInventoryMenuViewModel"):RegisterSendClickOnItemHandler(tonumber(arg)) return "clicked"'
 CLOSE_BOOK = 'local m=FindFirstOf("VBookMenuViewModel") if not valid(m) then return "no book" end m:RegisterSendCloseButtonClicked() return "closed"'
 # case, thing, its record, the price in the new pack and in 0.4.6. None: only for the neighbours
 GOODS = (("R4", "00000B86", "MiddleShirt04", 25, 2), ("R4", "00073909", "SEDementiaLowerPants01", 10, 10), ("R4", "00038026", "JewelryRing6Ebony6Diamond", 260, 260),
          ("R4", "00038013", "JewelryRing3Jade", None, None), ("R4", "0003801F", "JewelryRing4Silver", None, None), ("R4", "0001C6D1", "IronCuirass", None, None), ("R4", "0001E7FF", "LowerRobe01", None, None),
          ("R5", "0001F112", "Book2CommonThiefOfVirtue", 20, 10), ("R5", "0000A2B3", "Book4RareGloriesAndLaments", 55, 45), ("R5", "00073A69", "SKLxAlteration4", 25, 25))
+THINGS = {"MiddleShirt04": ("Красная льняная рубашка", "Burgundy Linen Shirt"), "SEDementiaLowerPants01": ("Рваные штаны", "Patchwork Pants"),
+          "JewelryRing6Ebony6Diamond": ("Эбонитовое кольцо с алмазом", "Ebony Diamond Ring"), "JewelryRing3Jade": ("Нефритовое кольцо", "Jade Ring"), "JewelryRing4Silver": ("Серебряное кольцо", "Silver Ring"),
+          "IronCuirass": ("Железная кираса", "Iron Cuirass"), "LowerRobe01": ("Роба монаха", "Monk Robe"), "Book2CommonThiefOfVirtue": ("Похититель целомудрия", "Thief of Virtue"),
+          "Book4RareGloriesAndLaments": ("Слава и забвение", "Glories and Laments"), "SKLxAlteration4": ("Реальность и заблуждения", "Reality & Other Falsehoods")}
 # R8, R9. A copy of Armand at his place in the garden, his answers ask for his record and for that marker within 100 units
 ARMAND, GARDEN = "00034870", "000034A9"
 JOBS = {"ru": "Особая работа", "en": "special jobs"}
@@ -136,8 +136,8 @@ TO_ARROW = """
 # N1 to N4. The plant of the wood, komp-mods045 has seen it there, in Unreal units
 PLANT = (-51529 * run.UNREAL, -25566 * run.UNREAL, 6530 * run.UNREAL)
 CHIME = """
- local o={} for _,a in ipairs(FindAllOf("BP_NirnrootPlant_C") or {}) do local s=a.VAltarAkAudioComponent local l=a:K2_GetActorLocation()
-  if valid(s) then o[#o+1]=("%s %.1f %.0f %.0f %.0f"):format(tostring(s.bOverrideAttenuationScalingFactor),s.AttenuationScalingFactor,l.X,l.Y,l.Z) end end return table.concat(o,"\\n")
+ local o={} for _,a in ipairs(FindAllOf("BP_NirnrootPlant_C") or {}) do local s=valid(a) and a.VAltarAkAudioComponent
+  if s and valid(s) then local l=a:K2_GetActorLocation() o[#o+1]=("%s %.1f %.0f %.0f %.0f"):format(tostring(s.bOverrideAttenuationScalingFactor),s.AttenuationScalingFactor,l.X,l.Y,l.Z) end end return table.concat(o,"\\n")
 """
 # The hero so many metres from a point, on ground he can stand on, his face to it. arg: x y z metres
 FROM = """
@@ -161,8 +161,8 @@ FACE_PLANT = """
 # D1, D2. The four distances of the spine of every skeleton near, the line of mods-own
 BONES = """
  local o={} local B={"Neck_M","Chest_M","Spine2_M","Spine1_M","Root_M"}
- for _,a in ipairs(FindAllOf("BP_Skeleton_C") or {}) do local m=a.Mesh if valid(m) then
-  local p=m.PhysicsAssetOverride if not valid(p) then p=m.SkinnedAsset.PhysicsAsset end local r={}
+ for _,a in ipairs(FindAllOf("BP_Skeleton_C") or {}) do local m=valid(a) and a.Mesh if m and valid(m) then
+  local p,body=m.PhysicsAssetOverride,m.SkinnedAsset if not valid(p) and valid(body) then p=body.PhysicsAsset end local r={}
   for i=1,4 do local s,t=m:GetSocketLocation(FName(B[i])),m:GetSocketLocation(FName(B[i+1])) r[i]=("%.1f"):format(math.sqrt((s.X-t.X)^2+(s.Y-t.Y)^2+(s.Z-t.Z)^2)) end
   local l=a:K2_GetActorLocation()
   o[#o+1]=("%.0f %.0f %.0f|%s|%.2f|%s|%s"):format(l.X,l.Y,l.Z,valid(p) and p:GetFName():ToString() or "none",a:GetActorScale3D().X,tostring(m:IsSimulatingPhysics(FName("Chest_M"))),table.concat(r," "))
@@ -174,7 +174,8 @@ APPLE, BEEF, GINKGO, GARLIC = 0x03365D, 0x03365F, 0x033678, 0x033677
 ALCHEMY, ATTRIBUTES = 19, {"DGAT", "FOAT", "REAT", "DRAT", "ABAT"}
 PAGE = """
  local page for _,x in ipairs(FindAllOf("WBP_ModernMenu_AlchemyMenu_C") or {}) do if valid(x) and x:IsVisible() then page=x end end
- if not page then return "no page" end local f=page.Alchemy_Filters local list=f.ListView_Filters:GetListView()
+ if not page then return "no page" end local f=page.Alchemy_Filters if not valid(f) or not valid(f.ListView_Filters) then return "no page" end
+ local list=f.ListView_Filters:GetListView() if not valid(list) then return "no page" end
 """
 FILTERS = PAGE + """
  if arg=="open" then page:ToggleFilterWidget(true) elseif arg=="shut" then page:ToggleFilterWidget(false)
@@ -189,7 +190,7 @@ WISHES = PAGE + """
 """
 # The lines that stand on the screen: left flower, rhomb, right flower as their visibility, 3 seen and 1 gone, the plate of the marked line, the words.
 LINES = PAGE + """
- local out={} for _,w in ipairs(FindAllOf("WBP_ModernMenu_FilterEffectEntry_C") or {}) do if valid(w) and w:IsVisible() and w:GetParent() then
+ local out={} for _,w in ipairs(FindAllOf("WBP_ModernMenu_FilterEffectEntry_C") or {}) do if valid(w) and w:IsVisible() and valid(w.EffectText) and valid(w.EffectText:GetParent()) then
   local row=w.EffectText:GetParent() local n=row:GetChildrenCount() local function at(i) return n==4 and tostring(row:GetChildAt(i):GetVisibility()) or "-" end
   out[#out+1]=at(0).."|"..tostring(w.Checkmark:GetVisibility()).."|"..at(3).."|"..tostring(w.Hovered_State:GetVisibility()).."|"..w.EffectText:GetText():ToString() end end
  return table.concat(out,"\\n")
@@ -203,11 +204,12 @@ GUILD_DONE = "setstage MG18KingofWorms 100"
 KEY_NAME = {"ru": "Ключ от Шпиля Фросткрег", "en": "Frostcrag Spire Key"}
 SPIRE_20 = {"ru": "Я у Шпиля Фросткрег", "en": "I've arrived at Frostcrag Spire"}
 SPIRE_30 = {"ru": "Внутри башни Фросткрег", "en": "I've discovered a dusty tome"}
-# What the bag shows: place, worn, count, price, armour, the record's own name, the name a player reads.
+# What the bag shows: place, worn, count, price, armour, the name a player reads. The field `form` of a row is not asked: some rows have none, and a name asked of an empty object
+# ends the game, pcall does not hear it. Run rules151644, access violation at 0x18.
 BAG = """
  local m=FindFirstOf("VInventoryMenuViewModel") if not valid(m) then return "no bag" end local out={}
- for _,e in ipairs(m:GetInventory()) do local r=e:get() local own="?" pcall(function() own=r.form:GetFName():ToString() end)
-  out[#out+1]=("%d|%d|%d|%.2f|%.2f|%s|%s"):format(r.InventoryIndex,r.bIsEquiped and 1 or 0,r.Count,r.Price,r.ArmorRating,own,r.Name:ToString()) end
+ for _,e in ipairs(m:GetInventory()) do local r=e:get()
+  out[#out+1]=("%d|%d|%d|%.2f|%.2f|%s"):format(r.InventoryIndex,r.bIsEquiped and 1 or 0,r.Count,r.Price,r.ArmorRating,r.Name:ToString()) end
  return table.concat(out,"\\n")
 """
 
@@ -248,7 +250,7 @@ class Stand(run.Run):
         self.version, self.language = receipt["version"], receipt["language"]
         self.before = self.version == "0.4.6"
         self.forms = Forms(self.g.pid)
-        self.priest = ""                            # the altar that speaks the blessings, its number
+        self.pilgrim = 0                            # how many wayshrines he has touched
         self.notices = []                           # the entries of the journal that came as a window
         self.g.keep(calm=True, still=True)          # komp_enter.py has sent both toggles, KOMP_CALM
         self.god(True)
@@ -297,10 +299,10 @@ class Stand(run.Run):
         return said
 
     def bag(self):
-        """The rows of the bag as a player sees them, {place, worn, count, price, armour, record, name}."""
+        """The rows of the bag as a player sees them, {place, worn, count, price, armour, name}."""
         self.open("Inventory")
-        rows = [x.split("|", 6) for x in self.g.ask(BAG).splitlines() if x.count("|") >= 6]
-        return [dict(place=r[0], worn=r[1] == "1", count=int(r[2]), price=float(r[3]), armour=float(r[4]), record=r[5], name=r[6]) for r in rows]
+        rows = [x.split("|", 5) for x in self.g.ask(BAG).splitlines() if x.count("|") >= 5]
+        return [dict(place=r[0], worn=r[1] == "1", count=int(r[2]), price=float(r[3]), armour=float(r[4]), name=r[5]) for r in rows]
 
     def move(self, x, y, z, yaw=0):
         """A step inside the loaded world, a place in the numbers of the game. No travel, nothing is loaded."""
@@ -528,90 +530,66 @@ class Stand(run.Run):
         self.check("R7 iNumberActorsInCombatPlayer", limit == [80], limit, [80])
 
     # -- R1 to R5, blessings, clothes, books
-    def effects(self):
-        """[(name, second name, strength, seconds that are left)] of everything that works on the hero."""
-        self.g.ask(ASK_EFFECTS)
-        time.sleep(.6)
-        rows = [x.split("|") for x in self.g.ask(EFFECTS).splitlines()]
-        return [(r[0], r[1], float(r[2]), float(r[3])) for r in rows if len(r) == 4]
-
     def free(self):
         self.g.console("player.dispelallspells")
         time.sleep(1.2)
 
-    def spoken(self, spell):
-        """The spell on the hero, spoken by an altar that stands beside him, as the script of a wayshrine does it."""
-        if not self.priest:
-            for base in (ALTAR, STONE):         # any thing of the world can speak a spell, the stone is the second choice
-                try:
-                    self.priest = self.g.put(base, 160)
-                    break
-                except AssertionError as why:
-                    session.say("INFO", f"{base} has got no body: {why}")
-        self.g.console(f'"{self.priest}".cast {spell} player')
+    def pray(self, altar):
+        """The hero touches a wayshrine, as a player does. The script of the altar speaks the spell, for a pilgrim of stage 10 alone."""
+        if not self.pilgrim:
+            self.g.console("setstage NDPilgrim 10")
+            self.windows()
+        self.pilgrim += 1
+        self.g.ask(LOOK, f"0 {90 * self.pilgrim}")          # each altar gets a side of its own
+        time.sleep(.6)
+        self.g.put(altar)
+        self.g.press("Actions/IA_Game_Actions_Activate", 3)
 
     def blessing(self, case, spell, gains, lasts):
         """A spell on the hero as the shrine casts it. gains: {name: (number of the value, new, old)}, lasts: (new, old) seconds."""
         self.free()
         now = 1 if self.before else 0
         was = {n: self.value(v[0]) for n, v in gains.items()}
-        self.spoken(spell)
-        time.sleep(1.5)
-        got, want = {n: self.value(v[0]) - was[n] for n, v in gains.items()}, {n: v[1 + now] for n, v in gains.items()}
-        self.check(f"{case}, how much", got == want, got, want)
-        rows = [r for r in self.effects() if r[3] > 0]
-        longest = max((r[3] for r in rows), default=0)
-        self.check(f"{case}, how long", lasts[now] - 30 <= longest <= lasts[now], f"{longest:.0f} s", f"{lasts[now]} s", rows[:6])
-        names = [x for r in rows for x in r[:2] if x]
-        good = bool(names) and not any("LOC_" in x or "MISSING" in x for x in names) and all(bool(re.search("[а-яё]", x, re.I)) == (self.language == "ru") for x in names)
-        self.check(f"{case}, the names in the language of the edition", good, names[:6], self.language)
+        self.windows(quiet=1)               # a notice of the last case holds the world, and with it every effect
+        if spell in ALTARS:
+            self.pray(ALTARS[spell])
+        else:
+            self.g.console(f"player.cast {spell} player")
+        want = {n: v[1 + now] for n, v in gains.items()}
+        got, after = self.until(lambda: {n: self.value(v[0]) - was[n] for n, v in gains.items()}, want, 8)
+        self.check(f"{case}, how much", got == want, got, want, f"after {after} s")
+        rows = [r for r in self.spell(int(spell, 16)) if r[2]]
+        self.check(f"{case}, how long, by the engine", {r[2] for r in rows} == {lasts[now]}, rows, f"{lasts[now]} s for every effect that lasts")
         return rows
 
-    def powers(self, spell):
-        """{effect: strength} of a spell as the engine holds it in memory."""
-        at, out = self.forms.form(spell), {}
-        for node_at in range(0x18, 0xC0, 8):                # the row of its effects begins at one of these places, an entry begins with the four letters of its effect
-            node, found = at + node_at, {}
-            for _ in range(20):
-                try:
-                    item, following = self.forms.u64(node), self.forms.u64(node + 8)
-                    code = self.forms.read(item, 8)
-                except OSError:
-                    break
-                if not re.fullmatch(rb"[A-Z0-9]{4}", code[:4]):
-                    break
-                found.setdefault(code[:4].decode(), struct.unpack_from("<I", code, 4)[0])
-                node = following
-                if not node:
-                    break
-            if len(found) > len(out):
-                out = found
+    def spell(self, form):
+        """[(effect, strength, seconds, number of the value)] of a spell as the engine holds it. Read in the open game on 25 December 2026: the row begins at +50 with {effect, next},
+        an effect has its letters at +8, strength +C, area +10, seconds +14, range +18, value +1C. The list of active effects of the hero stays empty, run rules151644."""
+        node, out = self.forms.form(form) + 0x50, []
+        while node and len(out) < 20:
+            item, node = self.forms.u64(node), self.forms.u64(node + 8)
+            if item:
+                code, power, _, seconds, _, value = struct.unpack("<4s4Ii", self.forms.read(item + 8, 24))
+                out.append((code.decode("latin1"), power, seconds, value))
         return out
 
     def wounded(self, much):
-        """(health before, health after the wound). The console first, the fire of the camps should it not hurt him."""
+        """(health before, health after the wound)."""
         self.god(False)
         full = self.value(8)
         self.g.console(f"player.modav health -{much}")
         left = self.value(8)
-        for _ in range(6):
-            if full - left >= .8 * much:
-                break
-            self.g.console(f"player.cast {CAMP_FIRE} player")
-            time.sleep(4.5)
-            left = self.value(8)
         return full, left
 
     def shrine(self):
         self.blessing("R1 Tiber Septim, Strength", "00177207", {"Strength": (0, 25, 10)}, (1800, 600))
         self.free()
         full, left = self.wounded(max(20, self.value(8) - 20))
-        self.spoken("00177207")
-        time.sleep(1.5)
-        healed = self.value(8) - left
+        self.pray(ALTARS["00177207"])
+        healed, _ = self.until(lambda: self.value(8) - left, full - left, 8)
         self.god(True)
         self.check("R1 the shrine heals at once", full - left >= 15 and healed >= min(full - left, 200) - 3, f"{healed} of {full - left} lost", "all that is lost, a hero of the test save has less than 200")
-        power = self.powers(0x177207).get("REHE")
+        power = next((r[1] for r in self.spell(0x177207) if r[0] == "REHE"), None)
         self.check("R1 how much the engine heals with it", power == (200 if self.before else 500), power, 200 if self.before else 500)
 
     def stone(self):
@@ -627,22 +605,22 @@ class Stand(run.Run):
         time.sleep(3)
         gained = self.value(28) - was
         sound.wait(30)
-        self.check("R3 the standing stone asks and gives the same", said.startswith("answered") and gained == (0 if self.before else 25) and bool(self.effects()), [said, f"Marksman +{gained}"], "a question, Marksman +" + ("0" if self.before else "25"))
+        self.check("R3 the standing stone asks and gives the same", said.startswith("answered") and gained == (0 if self.before else 25), [said, f"Marksman +{gained}"], "a question, Marksman +" + ("0" if self.before else "25"))
         self.say("SEE", "R3 the sound of the stone, R3_stone.wav, and R3_stone_question.webp")
 
     def bow_and_helmet(self):
         before = self.held()
-        rows = self.blessing("R3 the stone of bow and helmet", "0006A8DA", {"Marksman": (28, 25, 0)}, (600, 120))
+        self.blessing("R3 the stone of bow and helmet", "0006A8DA", {"Marksman": (28, 25, 0)}, (600, 120))
         new = {k for k, v in self.held().items() if v > before.get(k, 0)}
         self.check("R3 bow and helmet are both there", {0x02627D, 0x026272} <= new, sorted(f"{k:06X}" for k in new), "02627D bow, 026272 helmet")
-        self.check("R3 all of it lasts as long", len({round(r[3] / 10) for r in rows}) == 1, [r[3] for r in rows], "one time")
 
     def prices(self):
         """R4 and R5: the value in the bag, then what the neighbours still do."""
         now = 1 if self.before else 0
         for _, form, *_ in GOODS:
             self.g.console(f"player.additem {form} 1")
-        rows = {r["record"]: r for r in self.bag()}
+        known = {THINGS[record][self.language == "en"]: record for _, _, record, _, _ in GOODS}
+        rows = {known[r["name"]]: r for r in self.bag() if r["name"] in known}
         self.g.still("R4_bag", 3840)
         for case, form, record, new, old in GOODS:
             row, want = rows.get(record), (new, old)[now]
@@ -653,7 +631,7 @@ class Stand(run.Run):
             for record in records:
                 self.g.ask(CLICK, rows[record]["place"])
                 time.sleep(1.8)
-            seen = {x[5]: x[1] == "1" for x in (x.split("|", 6) for x in self.g.ask(BAG).splitlines()) if len(x) == 7}
+            seen = {known[x[5]]: x[1] == "1" for x in (x.split("|", 5) for x in self.g.ask(BAG).splitlines()) if len(x) == 6 and x[5] in known}
             return {r: seen.get(r) for r in records}
         for case, records in (("R4 three rings at once", ("JewelryRing6Ebony6Diamond", "JewelryRing3Jade", "JewelryRing4Silver")), ("R4 a robe over armour", ("IronCuirass", "LowerRobe01"))):
             self.case(case, lambda: (lambda worn: self.check(case, all(worn.values()), worn, "all worn"))(wear(*records)))
@@ -667,31 +645,12 @@ class Stand(run.Run):
         self.close()
 
     def fire_spell(self):
-        """R6 in numbers: the spell every camp fire casts, once."""
-        self.free()
-        self.god(False)
-        shield = [self.value(61), self.value(64)]             # resistance to fire and to magic
-        self.calm(True)
-        began, first, rows = time.time(), self.value(8), []
-        self.g.console(f"player.cast {CAMP_FIRE} player")
-        while time.time() - began < 7 and self.value(8) > 5:
-            rows.append((round(time.time() - began, 1), first - self.value(8)))
-            time.sleep(.25)
-        self.god(True)
-        assert first > 70 or self.before, f"{first} health is too little for 64"
-        want = (16 if self.before else 64) * (1 - min(100, max(0, shield[0])) / 100) * (1 - min(100, max(0, shield[1])) / 100)
-        self.check("R6 one burn of a camp fire", abs(rows[-1][1] - want) <= max(3, .12 * want), f"{rows[-1][1]} health, over time {rows[::3]}", f"{want:.0f}, that is {'8 a second for 2 s' if self.before else '16 a second for 4 s'} less his resistances {shield}")
+        """R6 in the numbers of the engine. The burn itself is the start `fire`: cast by the console this spell of touch burns nobody, run rules151644."""
+        rows, want = self.spell(0x0689B2), [("FIDG", 8, 2)] if self.before else [("FIDG", 16, 4)]
+        self.check("R6 the spell of the camp fires, strength and seconds", [r[:3] for r in rows] == want, rows, want)
 
     def rules(self):
         """R1 to R7 of mods-rules in one place, without a journey."""
-        def reader():
-            self.free()
-            self.g.console("player.addspell 00014F0C")
-            self.g.console("player.cast 00014F0C player")
-            time.sleep(1.5)
-            rows = self.effects()
-            self.check("R0 the stand sees an effect, a shield of 80 for 60 s", any(r[2] == 80 and 40 < r[3] <= 60 for r in rows), rows, "80 and up to 60 s")
-        self.case("R0", reader)
         self.case("R7", self.styles)
         self.case("R1", self.shrine)
         self.case("R2 Akatosh", lambda: self.blessing("R2 Akatosh, Speed and Magicka", "00177206", {"Speed": (4, 25, 10), "Magicka": (9, 100, 10)}, (1800, 600)))

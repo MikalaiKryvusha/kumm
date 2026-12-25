@@ -1,6 +1,6 @@
 # Bug 308 — Nobody gives the key of Frostcrag Spire, the tower stays shut in every published Full
 
-**Status:** 🔧 seen in 0.4.6: the archmage had robe and hood and no key, 25 December 2026 14:42, run old144017. The repair, row `tower_key`, is merged into 0.4.7 and not seen in the game yet
+**Status:** 🔧 seen in 0.4.6: the archmage had robe and hood and no key, 25 December 2026 14:42, run old144017, and at 15:05 the door answered «Этот замок невозможно взломать. Вам нужен ключ.», run olddoor150245. The repair, row `tower_key`, is merged into 0.4.7 and not seen in the game yet
 **Severity:** S2: a whole house of the game, its altars and its travel are closed for every player of Full who plays by the rules
 **Version/build:** Full 0.4.1, 0.4.2, 0.4.4, 0.4.5 and 0.4.6, both languages, by the packs on the disk. Fixed Vanilla: to be confirmed that it does not hold the mod
 **When/context:** 25 December 2026 14:13, found by the chat «Моды дорог Krinik Oblivion 0.4.7» while reading mod 1496
@@ -40,6 +40,31 @@ Mod 2471 was changed by us in December: it no longer gives the key at the start,
 
 1. The start script of the spire in the plugin of 2471 gives the key once when MG18 has reached stage 100 and the hero has none. No record of a quest is touched, so it does not depend on 1496 and 259.
 2. The class: a repair of ours that lives in another plugin than the mod it serves. When a plugin leaves the pack, everything it gave to others has to be asked for. To be searched: all our own plugins that were in the private 0.4.0 and are in no published pack.
+
+## The class, searched 2026-12-25 15:18 +03:00
+
+**Answer: the key was the only gift of this kind that was lost.** No branch feature/mods-lost-047 was made, there is nothing to repair.
+
+The catalogue of `releases/0.4.0-rc1` is the wrong one to compare with: `KrinikMapQuest.esp` had already left it, only 42 files differ there. The build that still gave the key lies in `OblivionRemastered/_work/menu125-70336665c9c7`, Full with 779 paths, 146 of them and 36 plugins are not in 0.4.6 (the list of RU names AllOriginalVoices too, today it comes with the choice of the voices). Read by
+
+    python -B -X utf8 testcases/tools/komp_lost_repairs.py ../OblivionRemastered/_work/menu125-70336665c9c7/Krinik_Oblivion_Mod_Pack_0_4_0 .work/own046c/Krinik_Oblivion_Mod_Pack_0_4_6 ru
+
+It looks for two ties between a plugin that left and a mod that stayed: both hold the same record and the version of today is another one, or a script, a quest or an answer that left named a thing the mod uses. It finds this very bug, that is its proof: «QUST 00C03C named 000D50 of dlcfrostcrag.esp», a thing of the mod of the spire.
+
+| What left | What it gave to others | Does anything in 0.4.6 wait for it |
+|---|---|---|
+| `KrinikMapQuest.esp` | the key of the spire at stage 100 of MG18 | **yes, bug 308**, row `tower_key` |
+| `KrinikRandomGateCooldown.esp` | the pause between gates of Oblivion, script 084B06 | no. It shares only the clock of the game, 000038 and 000039, with others |
+| `KrinikWorldCompatibility.esp` | the two drivers of 1496 and the test person 009AC1 | no. It served 1496, which left too and comes back with its own row `travel` |
+| `KrinikLootCompatibility.esp` | 331 records it held together with ChargeX2 (223), our staves (91) and AllOriginalVoices (17): loot of ORWO joined with them | no. ORWO left with it, the versions of ChargeX2, the staves and the voices are the last ones today |
+| two patches of `LI_EmpireHeart` | 21 lamps of Lumiere and 25 of RealLightsImperialCity moved out of its way | no. The new heart of the city left, so the lamps have to stand where their authors put them |
+| `Patch-UORP-MaxOblivionGates-Standalone.esp` | joined 4 records of the mod with the unofficial patch | no. The mod left with it |
+| `KrinikOblivionNPCManager.esp`, `…Animals.esp`, `KrinikOblivionLevelingSystem.esp` | the creature generator, its own feature | no. Branch `feature/creature-generator` |
+| 26 plugins of other authors | their own features, towns, water, gates, prices, blessings | no. Eleven of them are rows of 0.5.0: 1496, 259, 1834, 3433, 4171, 3967, 4428, 2967, 1701, 2792, 732 stand in QUEUE.md with their numbers |
+
+The scripts for UE4SS that left were replaced one by one: BetterSneak, SpellSneak and BowHeadshotDamage by KrinikOblivionStealth and KrinikOblivionCombat, StatusEffectFix by KrinikStatus in Tweaks, HideUI and KillSlowMotion by our own, ArrowDuration600 by row `arrows`. Three have no successor that I found by name: GameSettingsLoader itself, which carried only settings, and with it MarksmanFatigue and LessAlchemyDoubleCrafting. They are features and no repairs. Whether they are wanted stands with their cards, not read.
+
+GAP: the tool compares plugins. What an archive with textures or a table of texts gave to another mod is not in it, the names of the archives were read by eye. EN was not run apart, its list of lost plugins is the same but for AllOriginalVoices.
 
 For a player of today: `player.additem xx000D50 1` in the console, xx is the place of DLCFrostcrag.esp in the load order.
 
