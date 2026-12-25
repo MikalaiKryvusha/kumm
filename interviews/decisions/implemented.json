@@ -200,5 +200,23 @@
       "at": "2026-12-21T16:00:41+03:00",
       "where": "plans/69_EPIC_komp_launcher.md"
     }
+  },
+  "interviews/interview_062_komp_alchemy.md": {
+    "Q1": {
+      "at": "2026-12-25T13:22:57+03:00",
+      "where": "OblivionRemastered plans/185_epic176_alchemy.md"
+    },
+    "Q2": {
+      "at": "2026-12-25T13:22:57+03:00",
+      "where": "OblivionRemastered plans/185_epic176_alchemy.md"
+    },
+    "Q3": {
+      "at": "2026-12-25T13:22:58+03:00",
+      "where": "OblivionRemastered plans/185_epic176_alchemy.md"
+    },
+    "Q4": {
+      "at": "2026-12-25T13:22:58+03:00",
+      "where": "OblivionRemastered plans/185_epic176_alchemy.md"
+    }
   }
 }

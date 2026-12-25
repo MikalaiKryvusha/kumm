@@ -1,7 +1,7 @@
 # Алхимия без предела в 0.4.7
 
 > Created: 2026-12-25 13:14 +03:00
-> Status: **🟡 awaiting the owner's answers**
+> Status: ✅ ANSWERS RECEIVED 2026-12-25 13:20 +03:00 · carried into plan 185, epic 176 and plan 182 of OblivionRemastered
 > Source: [OWNER] 25 December 2026 13:13 Minsk, in the chat with the coordinator · «по алхимии интервью откройте в интерактивном контуре»
 
 Все числа посчитаны по коду игры для героя со ступкой подмастерья. Кода алхимии ещё нет, работа начнётся после ваших ответов.
