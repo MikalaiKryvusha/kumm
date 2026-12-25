@@ -20,7 +20,8 @@ Determine how the unmodified game handles two ring positions and where an extens
 - [x] **The page for Nikolai,** answered 18:49, the middle finger. From the hero's own eyes none of the three fingers shows a second ring, the fist hides it: which finger, middle or ring finger or little finger, one for both hands. Still missing for it is the view of his own eyes, `komp_rings.py step <run> eyes` and `eyes 00000C0D`. Until then the source says the middle finger, one line, `newFinger`.
 - [x] The step of the composer, `tools/pack050/four_rings.py` with `test_four_rings.py`, private 7f635ce of `feature/native-rings`, 25 December 18:10. The rows `four_rings` and `rings` were composed twice on the published 0.4.4 and verified. `ring_pictures.py` gives 200 pictures without Redux, one ring needed one name for both languages. Not merged into `0.4.7` yet: Codex has uncommitted work in `.work/ft_047`.
 - [x] The words: README of the module, `mods.json`, `chapters.json`, the tables of the README, seen in the game before they went in. Merged with KrinikOblivionIcons into `0.4.7`, private 7df5490 pushed, public 5e3ba67 not pushed.
-- [ ] Trial pack t9 out of that, `.work/trial047/t9`, log `t9_build.txt`, then the first start of the composed pack.
+- [x] Trial pack t9 out of that, `.work/trial047/t9`, catalogue `7a1b18c5ed1a`, 25 December 19:23, all eight variants verified, the module in every Full and nothing of the old mod.
+- [ ] The first start of the composed pack.
 - [ ] C7 a ring of a quest, C13 the neighbours, C15 the cost with the bag open, the quick key of C3, a sword and a spell for C8, Full EN once.
 - [x] A save of the old mod with four rings, C11, 19:00. It was made on 0.5.0 t8 with Redux in it, the same mod as in 0.4.6.
 

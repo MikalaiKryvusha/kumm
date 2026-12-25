@@ -1,20 +1,20 @@
 # KUMM — Current Status
 
-## 25 December 2026, 19:17 Minsk · four rings work in the game, merged with the icons of Codex
+## 25 December 2026, 19:25 Minsk · four rings work in the game, t9 is composed, the third coordinator has closed
 
-The third coordinator since 17:58, his word «закрывай чат, открывай нового координатора».
+[OWNER] 25 December 2026 19:21 Minsk · «закрывай твой чат, подними нового координатора». The fourth one gets `.work/team047/prompt_coordinator5.md`.
 
 **KrinikOblivionFourRings 1.0.0 build 3 works,** [report](testcases/reports/2026-12-25_komp050_four_rings.md), nine starts: four rings with four effects on four fingers, a fifth refused with a line on the screen, everything back after a new start and a quick load, a save of the old mod loads with two rings on each hand. Three faults of the game with its own rings are cured on the way. [OWNER] 25 December 2026 18:49 Minsk · the answer B, the middle finger, [interview 067](interviews/interview_067_komp_ring_finger.md). Unlimited Rings Redux and its scripts are out by the row `four_rings`.
 
-**The release branch `0.4.7` holds the rings and KrinikOblivionIcons:** private 7df5490, pushed, public 5e3ba67, NOT pushed, 3d98aa6 is test metadata. Trial pack t9 is composed out of it since 19:13, `.work/trial047/t9`, log `.work/trial047/t9_build.txt`, installed is t8 of Codex, catalogue `7565d12bac9f`.
+**The release branch `0.4.7` holds the rings and KrinikOblivionIcons:** private 7df5490, pushed, public 5e3ba67, NOT pushed, 3d98aa6 is test metadata. **Trial pack t9 is composed out of it,** 19:23, `.work/trial047/t9`, catalogue `7a1b18c5ed1a`, all eight variants verified, log `.work/trial047/t9_build.txt`. It has not been in the game. Installed is t8 of Codex, catalogue `7565d12bac9f`, without our rings.
 
-**Next, in this order:** the first start of t9 as composed, rings and the new icons in the bag · the rest of [plan 83](plans/83_epic82_phase1_native_slots.md), C7, C13, C15, quick key, sword and spell, Full EN · `komp_queue050.py` with key, arrows, chime, chimekept, guild, fire, manyarrows, flowers, then travel seen, middle, north, west, south, guides, then look · what switches the achievements off, [plan](plans/komp050_achievements.md) · the one reader for the batch.
+**Next, in this order:** t9 into his game and its first start as composed, rings and the new icons in the bag · the rest of [plan 83](plans/83_epic82_phase1_native_slots.md), C7, C13, C15, quick key, sword and spell, Full EN · `komp_queue050.py` with key, arrows, chime, chimekept, guild, fire, manyarrows, flowers, then travel seen, middle, north, west, south, guides, then look · what switches the achievements off, [plan](plans/komp050_achievements.md) · the one reader for the batch.
 
 ❓ **For Nikolai:** may TesSyncMapInjector leave the pack. A start hung for ever at 18:50 in the very second this mod wrote into a list of the game from a second thread, [bug 309](bugs/309_komp_start_hang_sync_map.md). MSPR does the same work already.
 
-KNOWLEDGE, 25 December 19:17: the three faults of the game with two rings and who makes the rings of the first person, in [research 82](researches/82_native_four_rings.md) · what the mark of the achievements does NOT react to, in its plan · raised hands need four frames of input, REMOTE.md · lessons EXP-0869, EXP-0870.
+KNOWLEDGE, 25 December 19:25: the three faults of the game with two rings and who makes the rings of the first person, in [research 82](researches/82_native_four_rings.md) · what the mark of the achievements does NOT react to, in its plan · raised hands need four frames of input, REMOTE.md · lessons EXP-0869, EXP-0870.
 
-⚠️ Owed: nobody else has read the module, `four_rings.py`, `komp_rings.py` and the change of `komp_swap.py`, they go to the one reader of the batch. No judge pass over this seat.
+⚠️ Owed: nobody else has read the module, `four_rings.py`, `komp_rings.py` and the change of `komp_swap.py`, they go to the one reader of the batch. The judge pass was this seat's own second look at its claims, no independent one.
 
 ## 25 December 2026, 18:23 Minsk · Full 0.5.0 with KrinikOblivionIcons
 
