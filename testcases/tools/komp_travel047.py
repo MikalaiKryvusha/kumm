@@ -6,7 +6,8 @@
                                                             Full RU, which the start `old` of komp_common047.py leaves there. visits() below makes another one
   komp_travel047.py check [<BetterCyrodiilTravel.esp>]      no game: the prices of this file against the scripts of the plugin, the names of the 44 markers
 
-  first    V1 a town nobody visited is on the map and closed, a click leads nowhere · V2 a stable and a gate open by a visit, the hero goes away and is saved · V10 Cloud Ruler Temple
+  first    V1 a town nobody visited is on the map and closed, a click leads nowhere · V2 a stable in Tamriel, then Chorrol and the Market District entered through their gates, open by a visit,
+           the hero goes away and is saved · V10 Cloud Ruler Temple
   kept     V2 the second half, a new start with the save of `first`: both still open, a click brings him there. THIS DECIDES ABOUT 259
   seen     V3 which of the three towns are still open for a hero of 0.4.6. A FAIL here is the answer Nikolai needs and no defect of the stand
   middle   V4 Cheydinhal, Imperial City, Skingrad by coach: the boxes, the gold, the hour, the place · V5 without gold · V11 a groom has no such answer
@@ -83,6 +84,10 @@ TEMPLE = {"en": "Cloud Ruler", "ru": "Повелител"}              # a part
 STABLE, GATE = ("North Country Stables", (-64237, 88546, 14072)), ("Chorrol South Gate", (-64641, 92031, 14184))
 THREE = [GATE, ("Wildeye Stables", (30488, 149134, 25832)), ("Black Waterside Stables", (112502, 92067, 7154))]  # the points of komp_common047.py, 435 and 150 units from their markers
 AWAY = (-2100, 62600, 1400)                                 # Weye, by the road
+# Of the 44 markers 14 stand in Tamriel, one in the castle of Skingrad and 29 in the worlds behind the gates, read in Oblivion.esm on 25 December 2026. So a town is entered:
+# its marker, the door that leads in from Tamriel, the world, where the door puts him. 29 and 5 units from the marker.
+INSIDE = (("Chorrol South Gate", "0000092F", "ChorrolWorld", (-64641, 92002, 14193)), ("Imperial City Market District", "0001C2C1", "ICMarketDistrict", (33596, 72017, 3331)))
+LEVEL = "return controller():K2_GetPawn():GetFullName()"
 SAYS = {
     "ru": {"travel": "Отправиться в путь", "question": "Куда вы хотите отправиться?", "next": "Далее", "previous": "Назад", "cancel": "Отмена", "price": "{} ({} зол.)", "poor": "недостаточно золота",
            "teleport": "Куда вы хотите переместиться? Телепортация стоит 200 золотых", "stranger": "только члены гильдии", "member": "нужна рекомендация", "closed": "Связь с отделением гильдии в Бравиле",
@@ -192,6 +197,20 @@ class Travel(Run):
 
     def go(self, place):
         self.travel("player.positionworld {} {} {} 0 Tamriel".format(*place), unreal(place), 47)
+
+    def enter(self, name, door, world, place):
+        """Into a town through its gate, the door of the game is used by the hero. Should it not take him, the console puts him behind it, and the line says so."""
+        self.con(f'"{door}".activate player')
+        time.sleep(50)                      # a journey the remote does not know, its 45 s are waited here
+        way = "through the gate"
+        if world.lower() not in self.g.ask(LEVEL).lower():
+            way = "by the console, the gate did not take him"
+            self.travel("player.positionworld {} {} {} 0 {}".format(*place, world), unreal(place), 47)
+        level = self.g.ask(LEVEL)
+        self.g.press("Movement/IA_Game_Movement_MovementForward", 40)       # some steps, as a player comes in
+        time.sleep(4)
+        self.check(f"V2 the hero is inside, {name}", world.lower() in level.lower() and self.near(place) < 1500, way, level.split(".")[0][-60:], f"{self.near(place):.0f} units from the gate")
+        self.say("INFO", "inside", name, "on the screen:", self.g.screen("V2_in_" + world)[:12])
 
     def quiet(self):
         """The windows of new and finished quests and the notices of a guild, until the world goes on."""
@@ -313,11 +332,16 @@ class Travel(Run):
         for name, place in (STABLE, GATE):
             self.go(place)
             self.say("INFO", "at", name, "on the screen:", self.g.screen("V2_" + name.split()[0])[:12])
+        _, may = open_ones(marks(self), self.language)
+        self.say("INFO", "V2 before the gate of Chorrol, not yet inside, its marker is", "open" if local(GATE[0], self.language) in may else "closed")
+        for town_ in INSIDE:
+            self.enter(*town_)
         self.go(AWAY)
         rows = marks(self)
         _, may = open_ones(rows, self.language)
-        for name, _ in (STABLE, GATE):
-            self.check(f"V2 the visit has opened {name}", local(name, self.language) in may, may)
+        self.check(f"V2 in Tamriel: the visit has opened {STABLE[0]}", local(STABLE[0], self.language) in may, may)
+        for name, _, world, _ in INSIDE:
+            self.check(f"V2 behind the gates, {world}: the visit has opened {name}", local(name, self.language) in may, may)
         self.check("V2 Bravil is still closed", town not in may)
         self.save()
         before = [r for r in rows if TEMPLE[self.language] in r[0]]
@@ -328,8 +352,9 @@ class Travel(Run):
 
     def kept(self):
         _, may = open_ones(marks(self), self.language)
-        for name, _ in (STABLE, GATE):
-            self.check(f"V2 {name} is still open after a new start", local(name, self.language) in may, may)
+        self.check(f"V2 in Tamriel: {STABLE[0]} is still open after a new start", local(STABLE[0], self.language) in may, may)
+        for name, _, world, _ in INSIDE:
+            self.check(f"V2 behind the gates, {world}: {name} is still open after a new start", local(name, self.language) in may, may)
         self.check("V2 Bravil is still closed after a new start", local("Bravil", self.language) not in may)
         said = self.click(local(STABLE[0], self.language), 50)
         self.check("V2 the map brings him back there", self.near(STABLE[1]) < 1500, f"{self.near(STABLE[1]):.0f} units from the marker, the game said:", said)
@@ -461,6 +486,7 @@ def inside(start, name, saves):
     if start == "first":
         (WORK / "last_first.txt").write_text(name, "ascii")
     session.say("RESULT", start, "FAILED: " + "; ".join(run.bad) if run and run.bad else "ALL PASS" if run else "NO RUN")
+    sys.exit(1 if not run or run.bad else 0)
 
 
 def go(starts, who, saves=None):
@@ -476,9 +502,13 @@ def go(starts, who, saves=None):
         name = f"{start}_{time.strftime('%H%M')}"
         output = WORK / f"{name}.out"
         code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", start, name, str(folder)]).returncode
-        print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|RESULT|INFO|SEE) |Error|GONE", x)), "\nexit", code, "·", output, flush=True)
+        text = output.read_text("utf8", "replace")
+        code = code if " RESULT " in text else 2
+        print("\n".join(x for x in text.splitlines() if re.search(r" (PASS|FAIL|RESULT|INFO|SEE) |Error|GONE", x)), "\nexit", code, "·", output, flush=True)
         if session.running():
             raise SystemExit("the game is still open, the starts behind it do not begin")
+        if code:                # 1 a case failed, 2 it did not come to its end: nothing goes on behind a red start
+            raise SystemExit(code)
 
 
 def check(plugin=PLUGIN):

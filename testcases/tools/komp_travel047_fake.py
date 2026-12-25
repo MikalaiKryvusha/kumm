@@ -9,6 +9,7 @@ import io
 import math
 import re
 import struct
+import subprocess
 import sys
 import time
 
@@ -20,7 +21,9 @@ import king  # noqa: E402
 COACHES = {"Cheydinhal": (112502, 92067), "Imperial City": (17037, 64537), "Skingrad": (-73370, 3890), "Kvatch": (-146938, -27357), "Anvil": (-191165, -25587), "Bravil": (65757, -28266),
            "Leyawiin": (83603, -138690), "Bruma": (30488, 149134), "Chorrol": (-64548, 88345), "Frostcrag Spire": (65042, 146880), "Battlehorn Castle": (-89584, 100213)}
 WAYS = {"Frostcrag Spire": "Bruma", "Battlehorn Castle": "Chorrol"}
-PLACES = {"North Country Stables": (-64237, 88546), "Chorrol South Gate": (-64641, 92031), "Bravil": (66239, -31943), "Wildeye Stables": (30554, 148711), "Black Waterside Stables": (112352, 92083)}
+PLACES = {"North Country Stables": (-64237, 88546), "Chorrol South Gate": (-64641, 92031), "Bravil": (66239, -31943), "Wildeye Stables": (30554, 148711), "Black Waterside Stables": (112352, 92083),
+          "Imperial City Market District": (33597, 72011)}
+BEHIND = {"Chorrol South Gate": "ChorrolWorld", "Bravil": "BravilWorld", "Imperial City Market District": "ICMarketDistrict"}      # markers of towns stand in worlds of their own
 
 
 class Game:
@@ -30,7 +33,7 @@ class Game:
     def __init__(self, language, fault="", visited=(), kept=()):
         self.language, self.fault, self.words, self.state = language, fault, T.SAYS[language], {}
         self.place, self.hall, self.purse, self.time = (0.0, 0.0), None, 0, 12.0
-        self.opened, self.visited = set(kept), set(visited)
+        self.opened, self.visited, self.world = set(kept), set(visited), "Tamriel"
         self.stages, self.rank, self.menu, self.window, self.talking, self.line, self.told = {}, 5, False, None, None, "", ""
 
     # -- what the stand asks for outside of the remote
@@ -69,14 +72,19 @@ class Game:
 
     def visit(self):
         for name, at in PLACES.items():
-            if math.dist(at, self.place) < 1500 and self.fault != "no visit opens a town":
+            if math.dist(at, self.place) < 1500 and self.fault != "no visit opens a town" and BEHIND.get(name, "Tamriel") == self.world and not (self.world != "Tamriel" and self.fault == "a town stays closed inside"):
                 self.opened.add(name)
 
     def console(self, line):
         word = line.split()
         if "positionworld" in line:
-            self.place, self.hall = (float(word[1]), float(word[2])), None
+            self.place, self.hall, self.world = (float(word[1]), float(word[2])), None, word[-1]
             self.visit()
+        elif any(door in line for _, door, _, _ in T.INSIDE):
+            if self.fault != "the gates are shut":
+                _, _, self.world, place = next(x for x in T.INSIDE if x[1] in line)
+                self.place = place[:2]
+                self.visit()
         elif line.startswith("coc"):
             self.hall, self.place = "Anvil", (0.0, 0.0)
         elif "gamehour" in line:
@@ -167,6 +175,8 @@ class Game:
         return rows
 
     def ask(self, body, arg=""):
+        if body == T.LEVEL:
+            return f"BP_Hero_C /Game/Maps/World/L_{self.world}.L_{self.world}:PersistentLevel.Hero"
         if body == T.WHERE:
             x, y = T.unreal(self.place)
             return f"{x:.0f} {y:.0f} 0 300"
@@ -232,7 +242,7 @@ def main():
     time.sleep = lambda s: clock.__setitem__(0, clock[0] + s)
     time.monotonic = time.time = lambda: clock.__setitem__(0, clock[0] + .01) or clock[0]
     T.session.running = lambda: True
-    both = ("North Country Stables", "Chorrol South Gate")
+    both = ("North Country Stables", "Chorrol South Gate", "Imperial City Market District")
     worlds = {"kept": dict(kept=both), "seen": dict(kept=[n for n, _ in T.THREE])}
     for language in ("ru", "en"):
         for start in (*T.STARTS, "seen"):
@@ -242,7 +252,9 @@ def main():
     # fault: (start, what the stand has to call wrong, the world)
     faults = {
         "every town is open": ("first", "V1 Bravil is closed", {}),
-        "no visit opens a town": ("first", "V2 the visit has opened", {}),
+        "no visit opens a town": ("first", "V2 in Tamriel: the visit has opened", {}),
+        "a town stays closed inside": ("first", "V2 behind the gates, ChorrolWorld", {}),
+        "a town inside is forgotten": ("kept", "V2 behind the gates, ICMarketDistrict", dict(kept=("North Country Stables",))),
         "a new start closes them": ("kept", "is still open after a new start", {}),
         "an old save has none open": ("seen", "V3 a hero of 0.4.6 keeps", {}),
         "another price": ("middle", "all 8 prices", {}),
@@ -253,7 +265,30 @@ def main():
     for fault, (start, wanted, world) in faults.items():
         bad, said = play(start, "ru", fault, **world)
         assert any(wanted in b for b in bad), (fault, bad, said[-1500:])
+        assert fault not in ("a town stays closed inside", "a town inside is forgotten") or not any("in Tamriel" in b for b in bad), ("the stable is a line of its own", bad)
         print("PASS caught:", fault, "·", next(b for b in bad if wanted in b))
+    bad, said = play("first", "ru", "the gates are shut")
+    assert not bad and "by the console, the gate did not take him" in said, (bad, said[-1500:])
+    print("PASS the gates are shut: the console brings him in, and the line says so")
+    # every piece of Lua through the parser of the real one, run rules150618 of komp_common047.py had a line break inside of quotes
+    for name, text in vars(T).items():
+        if isinstance(text, str) and name.isupper() and "return" in text:
+            body = "local valid,controller,actions,FindFirstOf,FindAllOf" + chr(10) + "local f=function(arg)" + chr(10) + text + chr(10) + "end"
+            done = subprocess.run(["luac", "-p", "-"], input=body.encode(), capture_output=True)
+            assert not done.returncode, (name, done.stderr)
+    print("PASS the Lua of the stand is read by the parser")
+    # the exit code of a start: 0 green, 1 a red case
+    for bad, code in (([], 0), (["V2"], 1)):
+        T.session.start, T.session.stop, T.edition = lambda *_: None, lambda *_: None, lambda: "ru"
+        T.Travel, kept = (lambda _: type("Run", (), dict(g=Game("ru"), bad=bad, god=lambda *_: None, case=lambda *_: None, west=None))()), T.Travel
+        try:
+            T.inside("west", "none", "")
+        except SystemExit as end:
+            assert end.code == code, (bad, end.code)
+        else:
+            raise AssertionError("no exit code")
+        T.Travel = kept
+    print("PASS a red start ends with 1, a green one with 0")
     lines = re.findall(r"def (\w+)\(self", (T.HERE / "komp_travel047.py").read_text("utf8"))
     assert len(lines) == len(set(lines)), "a method stands twice"
 
