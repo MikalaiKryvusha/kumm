@@ -336,6 +336,8 @@ class Game:
             self.counted()
         if line == "coc RockmilkCave":
             self.world = "RockmilkCave"
+        if line == "coc KvatchMainPlaza" and self.fault != "no Kvatch":
+            self.world = "KvatchPlaza"
         if line == "tgm":
             self.god = not self.god
         if w[:2] == ["player.forceav", "health"]:
@@ -613,6 +615,7 @@ EXPECTED = [
     ("fire", "0.4.7", "", ()),
     ("fire", "0.4.7", "cold fire", ("R6 the fire",)),
     ("fire", "0.4.7", "burns on", ("stops burning",)),
+    ("fire", "0.4.7", "no Kvatch", ("left the cave for Kvatch",)),
     ("arrows", "0.4.6", "", ()),
     ("arrows", "0.4.7", "", ()),
     ("arrows", "0.4.7", "stubborn", ()),

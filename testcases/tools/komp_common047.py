@@ -842,9 +842,12 @@ class Stand(run.Run):
         self.case("R6", burn)
 
         def kvatch():
-            self.travel("coc KvatchEntrance")
+            cave = self.g.ask(PLACE).split("|")[0]
+            self.travel("coc KvatchMainPlaza")          # a cell with two burning zones. KvatchEntrance is a world: coc goes nowhere with it and says OK
+            there = self.g.ask(PLACE).split("|")[0]
             self.g.still("R6_kvatch", 3840)
-            self.say("SEE", "R6 Kvatch, R6_kvatch.webp")
+            if self.check("R6 the hero has left the cave for Kvatch", there != cave, there, "another level than the cave"):
+                self.say("SEE", "R6 Kvatch, R6_kvatch.webp")
         self.case("R6 Kvatch", kvatch)
 
     # -- A1 to A6, arrows
