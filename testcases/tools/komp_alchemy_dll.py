@@ -7,7 +7,8 @@ changed runs in Unicorn together with the machine code of the plugin. The cases 
 module and plan are asked the same questions. New here:
   I1 a changed byte in any of the places is refused and nothing is written · I2 a second installation is refused · I3 nothing beside the places is changed
   K1 every page that lists the effects of a herb counts the raised skill, seven places · K2 one herb brews alone from the rank Master on, rings counted
-  O1 the own skill above 99 goes over to the other part before a brew, by the two functions the script uses
+  O1 the own skill above 99 goes over to the other part around a brew, by the two functions the script uses
+  N4 after a raise by a brew, and with the script behind it, the next level asks for the price of the new skill. In the game it asked for that of the old one, run m1357
 Stand-ins: the living value of a skill (slot 0x578), the record of the hero (0x310, 0x278, 0x290), the part above 99 (0x5B0), the dice.
 What this cannot show: that these slots answer so in the game. Those are the cases C1 to C10 of testcases/TC_komp_alchemy.md.
 """
@@ -93,6 +94,13 @@ class Game(stand.Game):
         self.put(0x8FB3098, i32(99))                        # iSkillMasterMin of Full
         self.moved = 0
 
+    def beat(self):
+        """The script of the uncapped skills in its two steps. SetAV brings 65A4AB0, which counts every need anew while the part beyond is still the old one. ModAV, 6605BB0, counts none."""
+        if self.own > 99:
+            over, self.own = self.own - 99, 99
+            self.needs()
+            self.plus += over
+
     def answers(self, who, answer):
         r = self.u.reg_read
         assert r(RCX) == who, f"another object: {r(RCX):x}"
@@ -155,7 +163,19 @@ def pages():
     assert (g.own, g.moved) == (99, 1) and g.plus >= 9, f"O1 own {g.own}, beyond {g.plus}, moved {g.moved} times"
     g.brew(2)
     assert g.moved == 1 or g.own == 99, "O1 the second brew has nothing to move"
-    print(f"K1, K2, O1: {seen + 2} answers hold")
+    for own, plus in ((50, 0), (98, 0), (99, 0), (99, 1), (99, 101), (99, 301)):
+        g.own, g.plus, g.points = own, plus, 0.0
+        g.go(0x65F21D0, STUBS + 0xF000, rcx=HERO, rdx=ALCHEMY, rsp=g.home())
+        while g.trained() < own + plus + 3:
+            was = g.trained()
+            g.brew(4)
+            brewed = g.need
+            g.beat()
+            if g.trained() > was:
+                want = model.price(g.trained())
+                assert max(abs(brewed - want), abs(g.need - want)) < .02, f"N4 the level behind {g.trained()} asks for {brewed:.2f} after the brew, {g.need:.2f} after the script, wanted {want:.2f}"
+                seen += 1
+    print(f"K1, K2, O1, N4: {seen + 2} answers hold")
 
 
 def main():

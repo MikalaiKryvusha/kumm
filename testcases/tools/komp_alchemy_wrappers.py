@@ -371,8 +371,8 @@ def cases(broken="", make=None, throws_each=6000):
                 g.points, need = 0.0, g.need
                 n = g.brew(herbs)
                 want = POINTS[herbs] * n
-                if abs(g.points + (need if g.own > own else 0) - want) > .01:
-                    return f"E1 {herbs} herbs at {own + plus} with {worn:+}, {n} bottles: {g.points + (need if g.own > own else 0):.2f} points, wanted {want}"
+                if abs(g.points + (need if g.trained() > own + plus else 0) - want) > .01:
+                    return f"E1 {herbs} herbs at {own + plus} with {worn:+}, {n} bottles: {g.points + (need if g.trained() > own + plus else 0):.2f} points, wanted {want}"
                 if own + plus + worn < 25 and n != 1:
                     return f"E2 {n} bottles below 25"
                 seen += 1
