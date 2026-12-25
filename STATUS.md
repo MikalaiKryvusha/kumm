@@ -1,5 +1,19 @@
 # KUMM — Current Status
 
+## 26 December 2026 · he chooses the light of every picture, the seventh coordinator
+
+Session ee60dd7b, since 25 December 23:45. State of 00:18 Minsk. The handover of the sixth stands below and in `.work/team047/HANDOVER_COORDINATOR.md`.
+
+🔴 **The game is OPEN on the hidden desktop, run sh4, lock `kumm-rings` until 01:44, his saves are away until the run is closed.** The last passes run by themselves: `noon2b.out`, then `after7.sh`, log `after7.log`, `AFTER7 DONE` about 00:47. Then `komp_rings.py close sh4`, read «verified».
+
+- 🎯 **He chooses the light himself,** [OWNER] 25 December 2026 23:50 Minsk · «короче, делайте мне с прогретой геометрией несколько вариантов по свету, я буду выбирать и нажимать ПРИНЯТО». Letters, pages and tools: [the plan](plans/komp050_icons.md), first red point below the parchment of 23:33. What he takes for which material: [the guide](manuals/krinik_oblivion_icons/README.md).
+- ✅ **Page 2, weapons, 135 of 135 accepted at 00:14.** ⏳ Page 3, shields, rings and what was turned, 201, open since 00:15, port 50972. 🔲 Page 4, the rest with the red weapons, port 50973, after the shoot.
+- **Behind his last answer:** `python -B -X utf8 .work/redo050/put7.py look`, then `go`, it takes the very shot of his letter. `test_krinik_icons.py`, `test_build.py`, commit in the private `0.4.7`, push it. Then the word to the helper for t10.
+- ✅ **The branch would not have composed:** the build record of the graphics module said 37 and its code is 38. Private f5a7a99, public 0145c14, NOT pushed. The levels of our pictures begin at 512 now, eleven cuirasses gain by it.
+- ✅ **One helper,** chat «Сборка t10 Krinik Oblivion 0.5.0», the second of its seat by his word of 23:49. It has read the private half, [report](testcases/reports/2026-12-26_komp050_review4.md). It waits for «съёмка кончилась» (finding 3 in `komp_items_shoot.py`), «игра свободна» (guild first) and for the pictures in the branch (t10).
+
+KNOWLEDGE: what light he takes for which material, in the guide · the guard of the light measures the two upper corners, `komp_items_shoot.py`.
+
 ## 25 December 2026, 23:50 Minsk · the warm model in the old light, handover of the sixth coordinator
 
 [OWNER] 25 December 2026 23:38 Minsk · «чтобы не потерялось и не забылось, потому что тебе через 5 минут передавать работу новому координатору». The sixth coordinator, session 02de1ad7, closes here. **The handover, step by step: `.work/team047/HANDOVER_COORDINATOR.md`,** the text for the next chat: `.work/team047/prompt_coordinator8.md`.

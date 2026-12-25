@@ -57,6 +57,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 - [x] Page 2, weapons, 135 things, port 50971, opened for him at 23:57. Walked before by `walk7.cjs`, all cases pass. Answers: `interviews/decisions/KrinikOblivionIcons_2.json`. **All 135 are answered at 00:14, all accepted,** [OWNER] 26 December 2026 00:15 Minsk · «вроде сделал». Which light he took for which material stands in the guide
 - [x] Page 3, port 50972, opened at 00:15: shields, rings, amulets, greaves, hoods, glass and what was turned, 201 things with one light each, beside 24 clothes he has accepted before. Walked before by `walk8.cjs`
 - [ ] Page 4, port 50973: all other stiff things, the red weapons of daedra and Mehrunes with the darker noon, 13 weapons shot anew, clothes in the old and in the newer light, 25 black things a step lighter
+- [ ] **All 38 shields once more, lighter,** [OWNER] 26 December 2026 00:17 Minsk · «щиты темноваты», the same word stands on ten cards of page 3. Four lights each, two of noon at -4.3 and -3.6, two of the milk room at -5 and -4.4, `shields7.py`, they come on page 4
 - [ ] What he sends back with «Заменить» gets further lights and a page of its own
 - [ ] Behind his answers: `put.py` reads the answers of every page, then the branch
 
