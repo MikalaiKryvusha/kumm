@@ -1,6 +1,6 @@
 # Bug 307 — The performance fix makes engine names before the game has started, and the start ends in a box
 
-**Status:** 🔬 the cause is read in our dump and in the logs of a player, 2026-12-25 13:07 +03:00 Minsk. Not reproduced on purpose, no fix written
+**Status:** 🔬 the cause is read in our dump and in the logs of a player, 2026-12-25 13:07 +03:00 Minsk. The place is found in the source of the author, a repair is written, 2026-12-25 13:19 +03:00. Not reproduced on purpose, the repair has not run in the game
 **Severity:** S2: for one player 9 of 12 starts in two days ended or were disturbed this way, on 0.4.1 and on 0.4.2. The pack is then hard to play at all
 **Version/build:** OblivionPerfFix 2.0.2, the newest release of LTSharpe on 25 December 2026. Packs 0.4.1 and 0.4.2 of the player. The installed 0.4.6 holds the same `version.dll` with `CloudEmptyLayerFix=1`. Oblivion Remastered 1.512.105.0, Steam
 **When/context:** a player sent `KOMP-feedback-20261222-234239-743.zip` by mail, Nikolai handed it over on 25 December 2026 12:58
@@ -10,8 +10,8 @@
 - Action. The game is started by the launcher.
 - Result. The main menu comes, no box of UE4SS, no new `crash_*.dmp` in the folder `ue4ss`.
 - Check. The same hold with the pack of today leaves a dump about 1.9 s after «fixes set up». Without that control the case proves nothing.
-**Fixing:** next in the work on 0.4.7, version for the players is Nikolai's decision
-**GitHub:** [issue 7](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/7), no milestone: the version waits for Nikolai
+**Fixing:** now, in the source of OblivionPerfFix. The coordinator names 0.4.7 as the version, by a word of Nikolai of 13:13 in that chat
+**GitHub:** [issue 7](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/7), no milestone yet. **At the author:** [issue 128](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/128), filed on the word of Nikolai, 25 December 2026 13:14 Minsk «Заводи баг на LTSharpe» · 13:16 «если получится починить, то можно PR будет оформить ЛТШарперу»
 
 ## Symptom
 
@@ -60,10 +60,14 @@ The moment of the fault is the name of the dump, `crash_2026_12_22_23_19_26.1847
 - the thread begins in `version.dll` and is one of OblivionPerfFix;
 - `version.dll+0x44722` calls `FName::FName(wchar_t const*)` of the game, `exe+0xF3B8B0`, in a loop of five;
 - the five names are `02_Coverage`, `C02_Altitude`, `03_Storm`, `Storm_Stratus_Coverage`, `01_Coverage`, read from the table at `version.dll+0x1EF3C0`. The caller, `+0x457C0`, writes the lines `[clouds]` and `CloudEmptyLayerFix`;
-- the game wants the lock of its name table, `RtlEnterCriticalSection` finds it not made yet, access violation, write to 0x24;
+- the constructor comes to a static of a function, `_Init_thread_header` of the C runtime of the exe (`exe+0x6BEFD70`) enters its critical section `exe+0x94E3050`. The entry point of the exe makes that section and has not run: the main thread stands at `ntdll!RtlUserThreadStart`. Access violation, write to 0x24;
 - `UnhandledExceptionFilter` hands it to UE4SS, whose `MessageBoxW` waits for a click.
 
 There the fault came 1.86 s after the end of the set-up, for the player 1.87 s. So the thread works by a clock of its own and does not wait for the game.
+
+**In the source of the author** (MIT, commit 04fec1a, the same code as v2.0.2): `MonitorThread` sleeps one second, `core/main.cpp:145`, and calls `CloudEmptyLayerTick`, which calls `NamesReady`, `guards/cloud_empty_layer.cpp:221`. The comment over it says that the names and the name table exist by then. That holds for its other caller, the render path. The neighbours `CompassMountedHeadingTick` and `HorseTurnDeadBandTick` wait for `FindFNamePool()`, which only reads memory.
+
+**Nobody else does it.** A script followed every call by name from that first pass through 4198 functions: the constructor is reached by `CloudEmptyLayerTick` alone. Calls through pointers are not seen by it.
 
 ## Root cause
 
@@ -84,9 +88,11 @@ UE4SS is only the one that shows the box. In our three cases the game ran on for
 
 ## Fix plan
 
-- [ ] 1. **Stand.** Hold the loader thread for 4 s after «fixes set up», see the fault with the pack of today. Then the same hold with `CloudEmptyLayerFix=0`: no dump, main menu. This also answers whether another part of OblivionPerfFix makes names as early.
-- [ ] 2. **Pack, a decision of Nikolai after 1.** `CloudEmptyLayerFix=0` for everybody is the quick way and has a price: with it on, the flicker of the sky fell on our NVIDIA machine from 2.093 to 0.029 in the largest step of brightness, [plan 153](../../OblivionRemastered/plans/153_ltsharpe_cloud_repeat.md). The better way is the repair of the author, then nobody loses the clouds.
-- [ ] 3. **Author.** After 1 a report to LTSharpe with both stacks, sent when Nikolai says so, as in plan 153: the names may be made only after the main thread has run, `[fgasync]` of the same DLL already knows that moment.
+- [ ] 1. **Repair at its place.** The tick waits for `FindFNamePool()` as its neighbours do, `CloudEmptyLayerFix` stays on and nobody loses the clouds. With it two checks for the self-test of the author: a tick without a name table does not call the game, a tick with one does. The control is the old tick with the new checks, it has to fail.
+- [ ] 1a. **Stand, waits for the word of Nikolai,** house rule 46c: the main thread of the game is held for 4 s after «fixes set up», once with the file of the author, once with ours. Nothing of the game folder changes for the hold.
+- [ ] 2. **Pack, a decision of Nikolai after 1a:** our build of `version.dll` until the author releases his, or waiting for him. House rule 46h and `komp_perffix_latest.py` ask for his file byte for byte, so our build needs a named exception. `CloudEmptyLayerFix=0` for everybody is the quick way and has a price: with it on, the flicker of the sky fell on our NVIDIA machine from 2.093 to 0.029 in the largest step of brightness, [plan 153](../../OblivionRemastered/plans/153_ltsharpe_cloud_repeat.md). The better way is the repair of the author, then nobody loses the clouds.
+- [x] 3. **Author.** Issue 128 is filed with the stack, the timing and the proposed lines.
+- [ ] 3a. **Pull request** to him when 1 and 1a hold.
 - [ ] 4. **Player.** Ask to set `CloudEmptyLayerFix=0` in `OblivionRemastered\Binaries\Win64\OblivionPerfFix.ini` and to start the game twice.
 - [ ] 5. **Collector of the launcher.** It takes neither `OblivionPerfFix-crash*.txt` nor `MSPR\logs\crash-*.txt`, `FeedbackReport.cs` lines 108 to 115, also on `feature/launcher-dead-ends` 13be06e. With them this archive would have held the stack. Goes to [epic 84](../plans/84_EPIC_launcher060.md).
 
