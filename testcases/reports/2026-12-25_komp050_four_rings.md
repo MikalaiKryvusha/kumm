@@ -21,6 +21,8 @@ The installed game through Play on the hidden desktop, the machine lock as kumm-
 - 2026-12-25 19:08 `… quiet r9`, build 3, C14, no overlay
 - 2026-12-25 18:58 `… pack on`, `… open r7 .work/rings050/saves/r6b`, build 3 with the save of the old mod
 
+![Four rings on the figure of the bag, r2](2026_12_25_komp050_four_rings.webp)
+
 ## Checks
 
 Hygiene: `test_rules.cpp` ALL PASS, `komp_rings_places.py` 8 places, 0 wrong, `test_four_rings.py` 6 of 6, `test_build.py` 30 cases, two red, repaired, those two and two neighbours green again.
