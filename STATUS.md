@@ -10,7 +10,7 @@
 
 **Next, in this order:** t9 into his game and its first start as composed, rings and the new icons in the bag · the rest of [plan 83](plans/83_epic82_phase1_native_slots.md), C7, C13, C15, quick key, sword and spell, Full EN · `komp_queue050.py` with key, arrows, chime, chimekept, guild, fire, manyarrows, flowers, then travel seen, middle, north, west, south, guides, then look · what switches the achievements off, [plan](plans/komp050_achievements.md) · the one reader for the batch.
 
-❓ **For Nikolai:** may TesSyncMapInjector leave the pack. A start hung for ever at 18:50 in the very second this mod wrote into a list of the game from a second thread, [bug 309](bugs/309_komp_start_hang_sync_map.md). MSPR does the same work already.
+🎯 **TesSyncMapInjector leaves the pack when the game does without it.** [OWNER] 25 December 2026 19:25 Minsk · «Проверьте, пожалуйста, если мы можем без TesSyncMapInjector сборку собирать и он нам пользы не даёт, то отказываемся от него». First half answered: no use, eleven starts of 25 December, f1, f2, r1 to r9 of `komp_syncmap_log.py .work/rings050/runs`: 585 pairs known to the game before the mod in each, changed 0, unknown 0. MSPR in r9: «added 585, read back 585, failed 0». Second half open: one start without it, the three looks of [bug 309](bugs/309_komp_start_hang_sync_map.md), then the row of the composer. With a pass no further question to him.
 
 KNOWLEDGE, 25 December 19:25: the three faults of the game with two rings and who makes the rings of the first person, in [research 82](researches/82_native_four_rings.md) · what the mark of the achievements does NOT react to, in its plan · raised hands need four frames of input, REMOTE.md · lessons EXP-0869, EXP-0870.
 

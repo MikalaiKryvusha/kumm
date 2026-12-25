@@ -5,7 +5,7 @@
 **Version/build:** Full RU 0.5.0, trial pack t9_chosen of 25 December 2026, catalogue 30a13062dfd5, voice SynthVoiceRu, 1.512.105.0. The two mods concerned are the ones of 0.4.0 to 0.4.6 too
 **When/context:** 25 December 2026 18:50, run r6 of the stand of the four rings, the pack with the old mod of rings
 **Goal:** Avoid. No start of the game hangs.
-**Fixing:** as soon as Nikolai has said yes to the way out of TesSyncMapInjector, a row of the composer
+**Fixing:** by the fourth coordinator, now. The word is there, on two conditions, see the plan
 
 ## Symptom
 
@@ -31,9 +31,10 @@ All of it in `.work/rings050/hang`: the dump `r6.dmp`, the record of OblivionPer
 
 The mod repeats what MSPR has done a second before, in the thread of the game: 38 starts with a kept log, not one pair was new, not one was changed. So it leaves the pack, the verdict of the audit since 24 December, and the word is Nikolai's.
 
-- [ ] His yes. Asked again on 25 December 2026 with this hang.
-- [ ] A row in the composer that takes the folder and its line of `mods.txt` out of Full.
-- [ ] One start: `MSPR.log` says «read back 585, failed 0», a staff of ours in the hand, a creature of Arena Infinitum and a person of Little Locations are seen.
+- [x] His word, with two conditions. [OWNER] 25 December 2026 19:25 Minsk · «Проверьте, пожалуйста, если мы можем без TesSyncMapInjector сборку собирать и он нам пользы не даёт, то отказываемся от него».
+- [x] No use: eleven starts of 25 December, f1, f2, r1 to r9 of `komp_syncmap_log.py .work/rings050/runs`: 585 pairs known to the game before the mod in each, changed 0, unknown 0. MSPR in r9: «added 585, read back 585, failed 0».
+- [ ] The pack without it, first by hand with `komp_swap.py`: the folder and its line of `mods.txt` out. One start: `MSPR.log` says «read back 585, failed 0», a staff of ours in the hand, a creature of Arena Infinitum and a person of Little Locations are seen.
+- [ ] With a pass: a row in the composer that takes the folder and its line out of Full, its row out of `owners.json`, `mods.json`, README and guide, the credit of the author stays in the history. With a fail he is told what is missing.
 - [ ] Who else writes exe+8F16120, so that the first hypothesis is shown or falls.
 
 ## Links
