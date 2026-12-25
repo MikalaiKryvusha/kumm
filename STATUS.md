@@ -18,6 +18,10 @@ KNOWLEDGE, 25 December 19:25: the three faults of the game with two rings and wh
 
 ## 25 December 2026, 18:23 Minsk · Full 0.5.0 with KrinikOblivionIcons
 
+Codex handover, 25 December 20:09 Minsk. [Gallery decisions, live pages, branches and next shots](plans/komp050_icons.md#full-gallery-review-25-december-2026). Owner feedback is still arriving on 50968. Check .work/team047/TO_CODEX.md and FROM_CODEX.md before game work. First the remaining item shots, then the open part of the second read. Keep both servers and the owner's answers. The coordinator owns the release and the machine lock schedule.
+
+KNOWLEDGE: A form can point to just the stand of a crystal ball or a single paintbrush. Read the placed blueprint with its component transforms. [Entry and evidence](plans/komp050_icons.md#full-gallery-review-25-december-2026). The new gallery browser checks passed separately from any inherited hook debt. Full EN gameplay and frame cost remain with the coordinator.
+
 [OWNER] 16:43 «Найди чат Клода Четыре Кольца, он там стал на паузу» · «Выполни resume и делай другие моды, которые на 0.5.0 запланировали». Session 72a8e069 stopped at 16:39, resumed separately and closed at 18:00. The native four-slot work stayed with that seat and its coordinator. The game lock was released after the icon tests, then taken by kumm-rings at 18:23.
 
 [OWNER] 17:20 «Снимаем для всех предметов. Выкидываем мод OblivionUI» · «Делаем наш мод KrinikOblivionIcons». [Plan and choices](plans/komp050_icons.md). Codex left Full RU SynthVoiceRu t9_chosen installed, 30a13062dfd5, all 857 files verified after exit. The coordinator should read the receipt again before switching. [Final trial](testcases/reports/2026-12-25_komp050_icons.md) · [t4, t5 and rules](testcases/reports/2026-12-25_komp050_t4.md) · .work/team047/HANDOVER_icons.md. No publication. No need to install t4. The t3 and t4 instructions below are historical.

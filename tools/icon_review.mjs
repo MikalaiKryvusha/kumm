@@ -1,0 +1,81 @@
+// Local review of Full inventory artwork. No game installation, dependencies or external listeners.
+// node tools/icon_review.mjs [--port 50968] [--out path] [--no-open]
+// [TESTED: 2026-12-25, Chrome, testcases/reports/2026-12-25_komp050_icon_review.md] See testcases/TC_komp050_icon_review.md.
+import {createServer} from 'node:http';
+import {readFileSync,existsSync,mkdirSync,renameSync,writeFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawn} from 'node:child_process';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const args=process.argv.slice(2);
+const arg=(name,fallback)=>args.includes(name)?args[args.indexOf(name)+1]:fallback;
+const port=Number(arg('--port',50968));
+const dir=resolve(root,'interviews/decisions');
+const out=resolve(arg('--out',resolve(dir,'komp050_icon_review.json')));
+if(args.includes('--html')&&!args.includes('--out'))throw Error('Use an independent decision file for an alternate page');
+const doc=resolve(arg('--html',resolve(root,'reports/komp050_icon_review.html')));
+const page=readFileSync(doc);
+const catalog=page.toString('utf8').match(/const catalog='([a-f0-9]{64})'/)?.[1];
+if(!catalog)throw Error('Missing build ID');
+const data=Buffer.from('<script id="data" type="application/json">');
+const pos=page.indexOf(data)+data.length;
+const inventory=JSON.parse(page.toString('utf8',pos,page.indexOf('</script>',pos)));
+const ids=new Map(inventory.map(({key,sha,title,n})=>[key,{sha,title,n}]));
+if(!ids.size||ids.size!==inventory.length)throw Error('Missing or duplicated icon');
+const saved=existsSync(out)?JSON.parse(readFileSync(out,'utf8')):{
+ document:'KrinikOblivionIcons',catalog,by:'Николай',total:ids.size,choices:{}
+};
+if(saved.catalog!==catalog||!saved.choices||Object.keys(saved.choices).some(k=>ids.get(k)?.sha!==saved.choices[k].sha))
+ throw Error('A different review already exists. Keep it and start the new review under another file name.');
+mkdirSync(dirname(out),{recursive:true});
+const bind='127.0.0.1';
+const url='http://'+bind+':'+port;
+function openPage(){
+ if(!args.includes('--no-open'))spawn('rundll32.exe',['url.dll,FileProtocolHandler',url+'/'],{detached:true,windowsHide:true,stdio:'ignore'}).unref()
+}
+const server=createServer((req,res)=>{
+ const send=(code,obj)=>{
+  res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+  res.end(JSON.stringify(obj))
+ };
+ if(req.headers.host!==bind+':'+port)return send(403,{});
+ if(req.method==='GET'){
+  if(req.url==='/'||req.url==='/icons.html'){
+   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':page.length,'Cache-Control':'no-cache','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});
+   return res.end(page)
+  }
+  if(req.url==='/decisions')return send(200,saved);
+  if(req.url==='/favicon.ico'){res.writeHead(204);return res.end()}
+  return send(404,{})
+ }
+ if(req.method!=='POST'||req.url!=='/decision'||req.headers.origin!==url||req.headers['content-type']!=='application/json')return send(403,{});
+ const chunks=[];let size=0;
+ req.on('data',part=>{size+=part.length;if(size<=32768)chunks.push(part)});
+ req.on('end',()=>{
+  if(size>32768)return send(413,{});
+  let row;
+  try{row=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return send(400,{})}
+  const item=ids.get(row?.key);
+  if(!item||row.catalog!==catalog||row.sha!==item.sha||!['yes','no',''].includes(row.choice)||typeof row.comment!=='string'||row.comment.length>4000||!Number.isSafeInteger(row.revision))return send(400,{});
+  const old=saved.choices[row.key]||{revision:0,choice:'',comment:''};
+  // A retry after a lost response must not apply the same change twice.
+  if(old.choice===row.choice&&old.comment===row.comment)return send(200,{revision:old.revision});
+  if(row.revision!==old.revision)return send(409,{conflict:old});
+  const at=new Date().toISOString();
+  const next={...item,choice:row.choice,comment:row.comment,revision:old.revision+1,at};
+  const image={...saved,at,choices:{...saved.choices,[row.key]:next}};
+  try{
+   writeFileSync(out+'.tmp',JSON.stringify(image,null,1)+'\n',{encoding:'utf8',flush:true});
+   renameSync(out+'.tmp',out);
+   Object.assign(saved,image);send(200,{revision:next.revision})
+  }catch(error){console.error('Cannot save',error.code);send(503,{})}
+ })
+});
+server.on('error',async e=>{
+ if(e.code==='EADDRINUSE'&&!args.includes('--out')&&!args.includes('--no-open')){
+  const r=await fetch(url+'/decisions',{signal:AbortSignal.timeout(2000)}).catch(()=>null);
+  if(r?.ok&&(await r.json()).catalog===catalog){openPage();return}
+ }
+ console.error(e.message);process.exitCode=1
+});
+server.listen(port,bind,()=>{console.log(url+'/',ids.size,'icons, saved at',out);openPage()});

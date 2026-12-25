@@ -118,6 +118,10 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 class: stale-render-at-a-reused-name
 mechanized: [capture receipt and isolated staging](testcases/tools/komp_items_shoot.py), [pitch-only retry and actor cleanup](testcases/reports/2026-12-25_komp050_icons.md). A complete PNG and mask at the expected resolution can still belong to an earlier view.
 
+### EXP-0871 · 2026-12-25 · #oblivion #art #review
+class: inventory-picture-is-not-an-item-id
+mechanized: [gallery browser checks](testcases/tools/test_icon_review.cjs). A shared picture may have several independent game paths. Keep each decision with its path and image revision. The first gallery had 1011 paths for 987 distinct pictures.
+
 ### EXP-0870 · 2026-12-25 · ❌→✅ · #oblivion #stand #saves #tools
 class: the-stop-takes-the-guard-along
 none-cheap: the guard has to be a process nobody of this chat owns

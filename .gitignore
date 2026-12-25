@@ -85,3 +85,9 @@ tools/hooks/.mod-reconciliation-read.stamp
 .kaif/codex-runtime/
 .kaif/kimi-voice.log
 .kaif/work-area-knowledge/
+
+# Owner votes and full-size local review snapshots stay on this machine.
+/interviews/decisions/komp050_icon_review.json*
+/interviews/decisions/komp050_icons_revision_*.json*
+/reports/komp050_icon_review.html
+/reports/komp050_icons_revision_*.html
