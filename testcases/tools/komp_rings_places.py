@@ -1,4 +1,4 @@
-"""The eight places of KrinikOblivionFourRings against the game file: komp_rings_places.py <exe> <four_rings.cpp>. Reads files only.
+"""The nine places of KrinikOblivionFourRings against the game file: komp_rings_places.py <exe> <four_rings.cpp>. Reads files only.
 
 For every row of places[] in the source: the bytes it expects stand at the address, and its lengths are those of whole instructions. A FAIL names the place, the
 module would then leave the game its two rings. Trigger: by hand, after a change of a place or of the game.
@@ -21,4 +21,4 @@ for name, address, wanted, lengths in rows:
     bad += not fine
     print("PASS" if fine else "FAIL", address, name)
 print(len(rows), "places,", bad, "wrong")
-sys.exit(1 if bad or len(rows) != 8 else 0)
+sys.exit(1 if bad or len(rows) != 9 else 0)

@@ -5,7 +5,7 @@
 **Version/build:** Full RU 0.5.0, trial pack t9_chosen of 25 December 2026, catalogue 30a13062dfd5, voice SynthVoiceRu, 1.512.105.0. The two mods concerned are the ones of 0.4.0 to 0.4.6 too
 **When/context:** 25 December 2026 18:50, run r6 of the stand of the four rings, the pack with the old mod of rings
 **Goal:** Avoid. No start of the game hangs.
-**Fixing:** by the fourth coordinator, now. The word is there, on two conditions, see the plan
+**Fixing:** the mod has left the release branch, row `sync_map` of the composer, 25 December 2026. The composed pack has to start once
 
 ## Symptom
 

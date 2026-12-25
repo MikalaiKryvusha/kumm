@@ -143,6 +143,7 @@ def go(who, starts):
         output = WORK / f"{name}.out"
         code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name, start]).returncode
         print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|RESULT|wells|at) |Error|GONE", x)), "\nexit", code, "·", output, flush=True)
+        code = code if " RESULT " in output.read_text("utf8", "replace") else 2        # it has not come to its end: the queue must not go on behind it
         red = red or code
         if (WORK / "runs" / name).exists():
             tour.sheets(WORK / "runs" / name)

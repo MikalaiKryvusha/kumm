@@ -14,6 +14,15 @@
 
 **When it does:** first choice, the module stops calling the console and writes the number another way, or gives the mark back when it was on before its own call, so a player who uses the console himself is treated as the game treats him. Second choice, a plugin of others, [Baka 4.0.0](../ideas/oblivion/nexus-145.md) or [Universal 1.6.2](../ideas/oblivion/nexus-125.md), current on Nexus today: they switch the rule off for everybody, that is more than he has asked for. A real unlock cannot be seen on this machine, a player with Steam has to say it.
 
+✅ **Answered, 25 December 2026 20:04: only a line the player types into the console of the game costs the achievements, no part of the pack does.** Read in the game file and shown in run n1, [report](../testcases/reports/2026-12-25_komp050_t9.md).
+
+- `VAltarConsole` has its own command function, 4954540. For every line that is not on a list of forbidden words it calls 497BDD0, which writes 1 into +2B0 and +2B1 of the game instance. Nobody else calls it.
+- 4977BA0 gives an achievement. It asks +2B1 first and goes home when it stands.
+- 48AE220 writes +2B1 into the head of a save as `bIsAchievementsDisabled`. 4983D70 takes it back at a load, but only while +2B0 is 0. So whoever has typed one line has every save of that start without achievements, and an older save loaded in a new start has them again.
+- With four rings on, and behind `tcai`, `tai`, `additem`, `unequipitem`, `tgm`, `setav`, `placeatme` and `coc` through the controller, the mark stayed on. That is the way of every mod: `ExecuteConsoleCommand` and the controller do not pass the console object. Behind one typed line it was off.
+- So the pack needs no repair and no plugin of others. The three saves of the stand that are off had a console opened by hand behind them.
+- Not seen: an achievement that Steam really gives. No account with Steam is on this machine.
+
 **Goal.** A player using the normal pack controls continues to earn Steam achievements. Keep the four-ring decision in [issue 166](../bugs/166_komp_ring_slots.md). Fixed Vanilla stays frozen. No changes to player saves or achievements during investigation.
 
 ## Evidence and risk

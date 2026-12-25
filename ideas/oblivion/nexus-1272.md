@@ -26,6 +26,7 @@ Read ten SyncMap inputs on the Full RU stand. Recheck plugin IDs whenever the or
 - **What he gains:** one writer less on a second thread at the start, [bug 281](../../bugs/281_DONE_komp_lua_second_thread.md), and a log one can read.
 - **Not worth a repair:** moved to the game thread it would still write what stands there already.
 - **When he says yes:** a row in the composer that removes the folder and its line in `mods.txt`, then one start: MSPR.log says «read back 585, failed 0», a staff of ours in the hand, a creature of Arena Infinitum and a person of Little Locations are seen. [NOT-TESTED]
+- ✅ **Seen without it, 25 December 2026 19:48, run n1:** «read back 585, failed 0», staff, creature and person are there, [report](../../testcases/reports/2026-12-25_komp050_t9.md). The row `sync_map` of the composer takes the folder and the line out, Data/SyncMap stays.
 - **Beside the matter:** MSPR warns that form 000EDA of ThievesGuildInfinitum has the model of the Varla stone, so the inventory may show that thing with the text and the button of the stone. Not looked at.
 
 **Check:** `python -B -X utf8 testcases/tools/komp_syncmap_log.py .work/mods045/runs`, and in MSPR.log the line `syncmap: run 1 on thread`.

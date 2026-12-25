@@ -34,16 +34,17 @@ Left out: the version for Game Pass, other heroes in one start more than once, r
 | C0 | control | without the module and without Redux: put on 1, 2, 3 plain rings, look, save, load | hands by the record, the third replaces one, after the load one ring at most is seen [guess from the code] | pass, 18:25, r1. Three faults of the game with two rings, research 82 |
 | C1 | smoke | with the module: put on four rings from the bag | four marks, four models on four fingers, still of both hands | pass, 18:33, r2 |
 | C2 | smoke | take them off one after the other | after each step the finger and the mark of that ring alone are gone | pass, 18:39, r3, after a load |
-| C3 | boundary | ask for a fifth from the bag, then by a quick key, five times in a row | refused each time, a sentence on the screen, the same four | pass from the bag, r2, r7 · quick key not run |
+| C3 | boundary | ask for a fifth from the bag, then by a quick key, five times in a row | refused each time, a sentence on the screen, the same four | pass from the bag, r2, r7, t9a · by a quick key 19:36, t9a, a wrong sentence, bug 310, with build 4 pass, 19:52, n1 |
 | C4 | boundary | take one of the four off, ask for the fifth again | worn, on the finger that is free | pass, 18:35, r2 |
 | C5 | effects | four rings with known magnitudes, each step read by `player.getav` | base + sum at every step, base at the end | pass, r2, r3 |
 | C6 | pair | two rings of one record, plain and enchanted | as in C0 with two, both counted | pass, equal to the game: neither with the module nor without is the second one put on, r3, r5 |
-| C7 | quest | a ring that a quest holds on: put on, take off while held | the game's own answer | not run |
-| C8 | look | four rings seen from behind, own eyes, figure of the bag, sword in hand, a spell | each on its finger, none in the air | pass in part: behind, own eyes, figure, fists, r4 · sword and spell not run |
+| C7 | quest | a ring that a quest holds on: put on, take off while held | the game's own answer | pass, 19:45, t9a: the lock takes the place of one ring of its hand, the click does not take it off, the script does |
+| C8 | look | four rings seen from behind, own eyes, figure of the bag, sword in hand, a spell | each on its finger, none in the air | pass: behind, own eyes, figure, fists, r4 · sword and spell, 19:38 and 19:41, t9a |
 | C9 | gloves | gauntlets on and off | all four hidden and back as the game hides two | pass, 18:41, r3 |
 | C10 | save | four rings, quicksave, load, then a new start | same forms, fingers, effects | pass, 18:38, new start r3, r4, quick load r4 |
 | C11 | old save | the save of 0.4.6 with four rings, a copy | R8, the bag has no leftover of Redux | pass, 19:00, r7: the old mod marks all four right, two go to the left hand, four effects, four fingers |
 | C12 | absent | the save of C10 without the module | R9 | pass, 18:48, r5: four marks and effects stay, one ring is seen, all can be taken off |
-| C13 | neighbours | shield, torch, amulet, a robe on and off, another person puts on rings | as before | not run |
-| C14 | achievements | C1 to C3 and a save without one console command | `ach2.py` says the mark is on | pass, 19:10, r9, without four rings: this hero has none and a ring comes by the console alone. No command was found that switches the mark off |
-| C15 | cost | the handlers of the module over C1 to C10 | count, sum and worst call in the log, nothing while nothing changes | not run |
+| C13 | neighbours | shield, torch, amulet, a robe on and off, another person puts on rings | as before | pass, 19:41 to 19:46, t9a, the other person wears two of four |
+| C14 | achievements | C1 to C3 and a save without one console command | `ach2.py` says the mark is on | pass, 19:10, r9, without rings · with four rings 19:51, n1 · control: one line typed into the game's console turns the mark off, 20:04, n1 |
+| C15 | cost | the handlers of the module over C1 to C10 | count, sum and worst call in the log, nothing while nothing changes | read, t9a and n1: core 116 us at the worst, body 5 to 10 ms in the frame of a new model, the game's own making of it inside · no scene of its own |
+| C16 | neighbours | the Ring of Disrobing 00081E68, a ring that covers the whole body, as the fourth | its script strips the hero, the ring stays alone, everything can be put on again | pass, 19:53, n1 |

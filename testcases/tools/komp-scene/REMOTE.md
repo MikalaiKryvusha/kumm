@@ -181,6 +181,14 @@ Learned with the rings on 25 December 2026, 16:30 to 16:40, `komp_rings.py`:
 - **A picture of a hand, a foot, a buckle:** a `CameraActor` as view target, placed by the bones of the hero, `CAMERA` in the stand. The hero stays in the picture, `wcam` hides him.
 - **`player.removeallitems`** makes a hero with bare hands in four seconds, nothing stays worn.
 
+Learned with the quick keys and the console on 25 December 2026, 19:30 to 20:04, `komp_rings.py keyed`, `quick`, `console`, `flag`, `mark`:
+
+- **A page of the bag** is turned by `IA_UI_Specific_Common_NextTab` and `…_PreviousTab`, and the bag opens on the page of the last visit.
+- **A thing comes on a quick key** by the light of its row and the number, `LIGHT` in the stand. Hovering by `RegisterSendItemHoverHandler` puts the first row on the key instead.
+- **Always press the key of a thing that is worn too.** It has to come off. Without that control «nothing changed» may mean an empty key.
+- 🔴 **Text into the game's own console** switches the achievements of that start off, for every save it writes. On the hidden desktop the tilde does not arrive: put F10 into `ConsoleKeys[1]` of `/Script/Engine.Default__InputSettings`, then a letter needs its key and its character, WM_KEYDOWN, WM_CHAR, WM_KEYUP.
+- **`step` prints the last 3500 characters alone,** the log lines of the module fill them. The whole answer stands in the newest `<run>_step_*.txt`.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

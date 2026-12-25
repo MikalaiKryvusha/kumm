@@ -151,6 +151,25 @@ SEEN = HEAD + """
 DRAWN = 'local c=controller():K2_GetPawn().WeaponsPairingComponent return tostring(valid(c) and c:IsWeaponDrawn())'
 MANY = 'local p=controller():K2_GetPawn().ActorValuesPairingComponent local o={} for n in arg:gmatch("%d+") do o[#o+1]=p:GetIntModifiedActorValue(tonumber(n)) end return table.concat(o," ")'
 
+# The light on the row of a thing, by the list itself: the number goes to the row that has the light, a pointer from outside does not move it. Another page of the bag has no such row.
+LIGHT = """
+ local v=FindFirstOf("VInventoryMenuViewModel") local said="no list"
+ for _,w in ipairs(FindAllOf("WBP_ModernMenu_ContainerInventory_MainContent_C") or {}) do
+  local list=valid(w) and w:IsVisible() and w.inv_cont_listview
+  if list and valid(list) then
+   local n=list:GetSize() said=n.." rows"
+   if tonumber(arg)<n then list:NavigateToIndex(tonumber(arg)) said=said..", the light on "..list:GetCurrentElementIndex() end
+  end
+ end
+ return said
+"""
+UI_KEY = """
+ local i=FindFirstOf("EnhancedInputLocalPlayerSubsystem") local n=arg:match("[^/]+$")
+ local a=StaticFindObject("/Game/Dev/Input/UserInterface/InputActions/"..arg.."."..n)
+ if not (valid(i) and valid(a)) then return "no action "..arg end
+ i:InjectInputVectorForAction(a,{X=1,Y=0,Z=0},{},{}) return "pressed "..n
+"""
+
 STOCK = {"l": ("Jewelry_Ring_l_Socket", "0 0 0", "0 0 0", "1"), "r": ("Jewelry_Ring_r_Socket", "0 0 0", "0 0 0", "1")}
 SIZE = {"index": .94, "middle": .96, "ring": .92, "pinky": .82, "thumb": 1.1}
 TUNE = {}           # finger and side: x y z, roll, scale, for a try by hand: step <run> tune pinky_l 2.4 0 0 -20 .84
@@ -183,6 +202,21 @@ def marks(forms):
             extra, data = forms.u64(data), forms.u64(data + 8)
             bits = forms.read(extra + 0x13, 1)[0] if extra else 0
             found += [(f"{forms.u32(thing + 0x10):08X}", hand) for bit, hand in ((8, "right"), (16, "left")) if bits & bit]
+    return found
+
+
+def achievements(data):
+    """[(number of the save, are the achievements off)] of saves_meta.sav, in the order of the file. A bool of Unreal is its name, its type, eight bytes of size and the value."""
+    def after(name, start, end=None):
+        at = data.find(name.encode() + bytes(1), start, end)
+        at = data.index(bytes(1), data.index(bytes(1), at) + 5) + 9 if at >= 0 else None        # behind the name comes the length of the type, then the type itself
+        return at
+    found, at = [], data.find(b"SaveNumber" + bytes(1))
+    while at >= 0:
+        following = data.find(b"SaveNumber" + bytes(1), at + 1)
+        off = after("bIsAchievementsDisabled", at, following if following >= 0 else None)
+        found.append((int.from_bytes(data[after("SaveNumber", at) + 1:][:4], "little"), bool(data[off]) if off else None))
+        at = following
     return found
 
 
@@ -309,6 +343,37 @@ def stand(folder):
                 (keep / ("quicksave.sav" if file == new[0] else file.name)).write_bytes(file.read_bytes())
             session.say("saved", new[0].name, new[0].stat().st_size, "as", keep)
 
+        def mark(self, why="now"):
+            """C14: a quicksave, and what its row in saves_meta.sav says about the achievements of Steam, plans/komp050_achievements.md."""
+            self.save()
+            data = (WORK / "saves" / Path(self.g.run).name / "saves_meta.sav").read_bytes()
+            rows = achievements(data)
+            session.say("mark", why, "|", *(f"{number} {'OFF' if off else 'on'}" for number, off in rows))
+
+        def console(self, *words):
+            """The console of the game itself, opened by its key and typed into, the way a player does it. The one way that costs the achievements, control of C14."""
+            import komp_common047
+            from komp_hidden_still import user, window
+            komp_common047.post_key(self.g.pid, 0x79)          # F10, the key of the tilde does not come through a hidden desktop: ConsoleKeys[1] is set to F10 before
+            time.sleep(1)
+            for c in "".join(words):                               # the console takes a letter only behind the key it belongs to. Letters alone, any line counts
+                hwnd = window(self.g.pid)
+                for message, code, flags in ((0x100, ord(c.upper()), 1), (0x102, ord(c), 1), (0x101, ord(c.upper()), 0xC0000001)):
+                    user.PostMessageW(hwnd, message, code, flags)
+                    time.sleep(.06)
+            time.sleep(.5)
+            self.g.still("console", 1920)
+            komp_common047.post_key(self.g.pid, 0x0D)
+            time.sleep(1)
+            session.say("typed", " ".join(words))
+
+        def flag(self):
+            """The two bytes of the game instance: +2B0 the console was used in this start, +2B1 no achievement is given, read by 4977BA0."""
+            from komp_forms import Forms
+            at = int(self.g.ask('return ("%x"):format(FindFirstOf("VAltarGameInstance"):GetAddress())').split()[-1], 16)
+            used, off = Forms(self.g.pid).read(at + 0x2B0, 2)
+            session.say("flag", "console used", used, "achievements off", off)
+
         def load(self):
             """The player's own key for the quick load, inside of this start."""
             self.ask('local pc=controller() pc:QuickLoadInput_Pressed() pc:QuickLoadInput_Released() return "asked for the quick save"')
@@ -395,6 +460,59 @@ def stand(folder):
                 self.hang(*(ring(m, f, s) for s in "lr" for m, f in (("SM_gold_diamond_Ring", "index"), ("SM_silver_ruby_Ring", finger))))
                 time.sleep(1)
                 self.g.still(f"eyes_{'fists' if not weapon else 'sword'}_{finger}", 3840)
+
+        def ui(self, action, times=1):
+            """An input of the open menu, for example Specific/Common/IA_UI_Specific_Common_NextTab."""
+            for _ in range(int(times)):
+                self.ask(UI_KEY, action)
+                time.sleep(.5)
+            time.sleep(1)
+
+        def keyed(self, number, row):
+            """The thing on a quick key as the player does it: the light on its row of the page that is open, then the number. The bag keeps its page from one opening to the next."""
+            self.away()
+            self.menu()
+            self.ask(LIGHT, row)
+            time.sleep(.7)
+            self.ui(f"Specific/QuickKeys/IA_UI_Specific_QuickKeys_Keyboard_{number}")
+            self.g.still(f"key_{number}", 1920)
+
+        def quick(self, number, times=1):
+            """The number pressed in the world. What the hero wears before and after, and what stands on the screen."""
+            from komp_forms import Forms
+            before = marks(Forms(self.g.pid))
+            for n in range(int(times)):
+                self.g.press(f"QuickKeys/Keyboard/IA_Game_QuickKeys_Keyboard_{number}", 2)
+                said = set()
+                for _ in range(3):
+                    time.sleep(.4)
+                    said |= {x.partition("\t")[2] for x in self.scene.send("widgets").splitlines() if "кольц" in x.lower() or "rings" in x.lower()}
+                after = marks(Forms(self.g.pid))
+                session.say("key", number, "press", n + 1, "marks", len(before), "to", len(after), "the same" if sorted(before) == sorted(after) else "changed", "screen", sorted(said))
+                before = after
+
+        def key_still(self, number):
+            """The key pressed once and two stills of what the screen says then."""
+            self.g.press(f"QuickKeys/Keyboard/IA_Game_QuickKeys_Keyboard_{number}", 2)
+            time.sleep(.3)
+            for n in range(2):
+                self.g.still(f"key_{number}_said_{n}", 1920)
+
+        def con(self, *words):
+            """One line of the old console, then what the hero wears."""
+            self.g.console(" ".join(words))
+            time.sleep(2)
+            self.look()
+
+        def casts(self, spell):
+            """The hero casts by the player's own action. Four stills in a row, the hands move all the time."""
+            self.g.console(f"player.addspell {spell}")
+            self.g.console(f"player.equipspell {spell}")
+            time.sleep(1.5)
+            self.g.press("Combat/IA_Game_Combat_Cast", 4)
+            for n in range(4):
+                self.g.still(f"cast_{spell}_{n}", 1920)
+            session.say("models", self.g.ask(SEEN))
 
         def lua(self, file, arg=""):
             print(self.g.ask(Path(file).read_text("utf8"), arg))
