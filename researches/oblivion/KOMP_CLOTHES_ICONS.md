@@ -57,6 +57,8 @@ Run `ico2g`, 21 of 21 taken in 188 s, exposure -5: -6 is too dark for robes and 
 
 ## A picture for every kind of ring, what it would take
 
+✅ **Built on 25 December 2026 15:50,** `tools/pack050/ring_pictures.py` of the pack, row `rings`, branch 0.4.7. The kind is read out of the record, `MODL` names the model, and it agrees with the blueprint the game shows for all 224, one file of the game is called RiingBrassTopaz. So no table of rings is kept. All 21 new pictures use one shell, `T_RingAzaniBlackheart`, 256 pixels, under names of its length, `T_Ringgolddiamond____`. 200 records change, 187 of the 21 kinds and 13 golden rings that showed the ring of the novice. Not seen in the game yet, the question in red below is still open. If the game refuses, the row `rings` leaves build.py and the 197 stay.
+
 Read by icons047b, 24 December 2026 22:49 Minsk, from candidate c3 of 0.4.6 in both languages and from the exe 1.512.105.0. Nothing of it is built, Q3 of the interview decides. Programs: `.work/icons047b/rings.py`, `shells.py`, `mod_icons.py`.
 
 | | Rings | Amulets of the five metals |
