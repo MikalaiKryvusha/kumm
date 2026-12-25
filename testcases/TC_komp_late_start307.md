@@ -8,8 +8,8 @@
 
 | # | Kind | Steps | Expected | Status |
 |---|---|---|---|---|
-| S0 | hygiene | the author's self-test on the old tick with the new checks | «a tick before the name table exists does not call the game» fails | |
-| S1 | hygiene | the author's self-test on the repaired source | the checks `cloudlayer` pass, nothing fails that passes in S0 | |
+| S0 | hygiene | the author's self-test on the old tick with the new checks | «a tick before the name table exists does not call the game» fails | pass, 25 December 2026: it fails, and `ReadHostEnv: a non-ASCII name` besides |
+| S1 | hygiene | the author's self-test on the repaired source | the checks `cloudlayer` pass, nothing fails that passes in S0 | pass: 4718 checks pass, `ReadHostEnv: a non-ASCII name` fails as in S0 |
 | S2 | hygiene | the hold on a harmless process | it runs only after the hold is given back | pass, 1.59 s for 1.5 s |
 | L1 | smoke | an ordinary start with the repaired file | the world, no dump, no `[crash]` line | |
 | L2 | smoke | a start with the main thread held for 4 s | `[fgasync]` says 4000 ms or more, the world, no dump, no `[crash]` line | |

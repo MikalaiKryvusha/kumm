@@ -88,11 +88,11 @@ UE4SS is only the one that shows the box. In our three cases the game ran on for
 
 ## Fix plan
 
-- [ ] 1. **Repair at its place.** The tick waits for `FindFNamePool()` as its neighbours do, `CloudEmptyLayerFix` stays on and nobody loses the clouds. With it two checks for the self-test of the author: a tick without a name table does not call the game, a tick with one does. The control is the old tick with the new checks, it has to fail.
+- [x] 1. **Repair at its place,** commit ba70094 on the branch `fix/cloud-tick-before-start` of a checkout of the author's source, `.work/perffix_src`. The self-test: 4718 checks pass and one fails, `ReadHostEnv: a non-ASCII name`. The old tick fails that one too, and the new check besides. The tick waits for `FindFNamePool()` as its neighbours do, `CloudEmptyLayerFix` stays on and nobody loses the clouds. With it two checks for the self-test of the author: a tick without a name table does not call the game, a tick with one does. The control is the old tick with the new checks, it has to fail.
 - [ ] 1a. **Stand, waits for the word of Nikolai,** house rule 46c: the main thread of the game is held for 4 s after «fixes set up», once with the file of the author, once with ours. Nothing of the game folder changes for the hold.
 - [ ] 2. **Pack, a decision of Nikolai after 1a:** our build of `version.dll` until the author releases his, or waiting for him. House rule 46h and `komp_perffix_latest.py` ask for his file byte for byte, so our build needs a named exception. `CloudEmptyLayerFix=0` for everybody is the quick way and has a price: with it on, the flicker of the sky fell on our NVIDIA machine from 2.093 to 0.029 in the largest step of brightness, [plan 153](../../OblivionRemastered/plans/153_ltsharpe_cloud_repeat.md). The better way is the repair of the author, then nobody loses the clouds.
 - [x] 3. **Author.** Issue 128 is filed with the stack, the timing and the proposed lines.
-- [ ] 3a. **Pull request** to him when 1 and 1a hold.
+- [ ] 3a. **Pull request** to him. [OWNER] 25 December 2026 13:29 Minsk «на отправку ПР даю добро, нестируй в игре». The last word can be read two ways, with or without a test in the game. Asked at once, no game is started before the answer.
 - [ ] 4. **Player.** Ask to set `CloudEmptyLayerFix=0` in `OblivionRemastered\Binaries\Win64\OblivionPerfFix.ini` and to start the game twice.
 - [ ] 5. **Collector of the launcher.** It takes neither `OblivionPerfFix-crash*.txt` nor `MSPR\logs\crash-*.txt`, `FeedbackReport.cs` lines 108 to 115, also on `feature/launcher-dead-ends` 13be06e. With them this archive would have held the stack. Goes to [epic 84](../plans/84_EPIC_launcher060.md).
 

@@ -2,7 +2,7 @@
 [NOT-TESTED in the game]
 
   komp_late_start.py self                              the hold alone on a harmless process of ours, no game, three seconds
-  komp_late_start.py guest <lock name> <version.dll>   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed. The given
+  komp_late_start.py guest <lock name> <version.dll> [plain,late]   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed. The given
                                                        file stands in for the installed OblivionPerfFix, two starts on the hidden desktop: `plain` as always, `late`
                                                        with the main thread held for 4 s after «fixes set up». Then the installed file is back and compared
 
@@ -169,7 +169,7 @@ def inside(name):
     check("L5 the repair of the clouds works", "[clouds] the game's cloud material found" in said)
 
 
-def guest(who, dll):
+def guest(who, dll, parts="plain,late"):
     import turn
     from komp_swap import swapped
     os.environ["KOMP_LATE_WHO"] = turn.WHO = who
@@ -180,7 +180,7 @@ def guest(who, dll):
     (WORK / "runs").mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%H%M")
     with swapped({installed: body}, WORK / "kept"):
-        for part in ("plain", "late"):
+        for part in parts.split(","):
             output = WORK / f"{part}_{stamp}.out"
             code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside",
                                    f"{part}_{stamp}"]).returncode
