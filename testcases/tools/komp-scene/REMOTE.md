@@ -189,6 +189,13 @@ Learned with the quick keys and the console on 25 December 2026, 19:30 to 20:04,
 - 🔴 **Text into the game's own console** switches the achievements of that start off, for every save it writes. On the hidden desktop the tilde does not arrive: put F10 into `ConsoleKeys[1]` of `/Script/Engine.Default__InputSettings`, then a letter needs its key and its character, WM_KEYDOWN, WM_CHAR, WM_KEYUP.
 - **`step` prints the last 3500 characters alone,** the log lines of the module fill them. The whole answer stands in the newest `<run>_step_*.txt`.
 
+Learned with `guild`, `chime` and the bag on 26 December 2026, 01:00 to 01:53, [report](../../reports/2026-12-26_komp050_t10.md):
+
+- **The entries of the quests that run** stand in `VMapMenuViewModel.Quests`, Name and Body, once the page of the quests was turned to: `open("Map")`, `turn(QUEST)`. Behind the map the list is empty. An entry written by an answer in a talk has no window, it is read here alone.
+- **Ask whether a window stands, then read, then press.** A window that comes between the look and the press is closed unread, `STANDS` in `komp_common047.py`.
+- 🔴 **`K2_TeleportTo` puts the hero under the land without a word,** he falls and hears the wind. Take the height from the land records of Oblivion.esm and read the distance behind it.
+- **Before Activate wait for the name of the thing on the screen.** Three presses 0.6 s behind the turn went nowhere, one behind the name took the root.
+
 Learned from the runs `key` and `guild` without the game, 25 December 2026, 22:58:
 
 - **An answer in a talk:** `Run.answer(rows, words)` of `komp-mods045/run.py`, or `ANSWER` of `komp-voices/king.py` with the ResponseID that `TALK` prints. It finds the place in the list by itself. `DEAF` in the output means that nothing has changed.
