@@ -134,3 +134,7 @@ Twelve more pictures of clothes stand for two to five models, mostly two colours
 - **Medium: the bag may show the woman's picture to every hero.** It was seen once on 24 December for armour, but the hero of that save is a woman, `.work/sliders8/runs/j1/icons_one.webp`. If a man got it too, a coat would carry the picture of a dress. Step 3 answers it before the sheet is shown.
 - **Medium: a model without its cloth.** The skirt of a robe may live in the `CCA_` asset alone. The size of the files says no, 2.0 MB against 3.4, the trial shows it.
 - **Low: weight.** 194 pictures of 256 are 17 MB before packing in an archive of 16 MB, the player loads it once.
+
+## The size of a picture in the pack, 26 December 2026
+
+Read from the archives of trial pack t9, [report](../../testcases/reports/2026-12-26_komp050_review4.md). The shell of the game decides the size, not our source. Of 1011 pictures 999 have 256 pixels, 11 have 512: the cuirasses of the arena and the champion. One has 32 and is no thing at all, `t_icon_small_book_scroll_read`, a sign of the old interface that only the test book 0C5252 names. `drawn()` of `oblivion_ui.py` makes levels from 256 down, so the 11 large ones are blown up and lose about a third of their fine detail.

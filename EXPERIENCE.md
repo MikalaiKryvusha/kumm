@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0876 · 2026-12-26 · ❌→✅ · #oblivion #testing #stand #claims
+class: the-threshold-lies-before-the-obstacle
+mechanized: `komp_film047_fake.py` stops the hero before the posts and asks for a red, `crossed` tells through, around and stopped apart
+**Context:** case G2, «the hero comes through the county gate», was ready to run. It was green as soon as he had gone 500 units.
+**Result:** ❌ the sign stands 1069 units ahead, so a hero who ran into it would have been green. His line passed 3 units beside a stone post, and the «gate» is a wall with a sign that nobody walks through. ✅ the plugin itself, eight places in two seconds, said what stands there and which paths cross it.
+**Lesson:** for a case «he gets past X» write the place of X into the check and let the double put a wall there. And read what the thing is before the way to it is planned, the name of the mod is no description.
+**Trigger:** «has walked», «has moved», a distance without the place of the obstacle, a walk past something.   → link: testcases/reports/2026-12-26_komp050_review4.md
+
 ### EXP-0875 · 2026-12-25 · ❌→✅ · #oblivion #art #light #control #owner
 class: a-condition-set-once-and-believed-for-ever
 mechanized: `steady` in `testcases/tools/komp_items_shoot.py`, the sky behind every thing is held against the first shot of the same view and exposure, no receipt beyond 7 of 255. On the shots of that night it refuses 77 of 136

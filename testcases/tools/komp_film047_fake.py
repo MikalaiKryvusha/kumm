@@ -14,6 +14,8 @@ from cases import VIEW
 
 
 class Game(fake.Game):
+    reach = 1
+
     def __init__(self, folder):
         super().__init__("ru")
         self.run, self.pov, self.arrows, self.stills = Path(folder), 1, 0, 0
@@ -45,7 +47,8 @@ class Game(fake.Game):
             return " ".join(f"{n}={self.rays.get(n, 1)}" for n in arg.split())
         if body == F.WALK:
             x, y = map(float, arg.split(";")[-1].split(","))
-            self.place = x / F.UNREAL, -y / F.UNREAL
+            # a wall lets him come a part of the way, at the sign the old case called that a passage
+            self.place = tuple(p + (q - p) * self.reach for p, q in zip(self.place, (x / F.UNREAL, -y / F.UNREAL)))
             return "walks"
         if body == F.SHOOT:
             self.arrows += 1
@@ -107,6 +110,22 @@ def main():
                 assert not film.bad and (game.stills >= 3 if trial else films), (scene, trial, film.bad, said.getvalue()[-900:])
                 print("PASS", "trial" if trial else "film ", scene, f"{game.stills} stills" if trial else " ".join(films))
 
+
+    for scene, reach, wants in (("gate", .3, 1), ("posts", .1, len(F.POSTS))):
+        with tempfile.TemporaryDirectory() as folder:
+            film = F.Film.__new__(F.Film)
+            film.g, film.bad, film.see, film.trial = Game(folder), [], [], True
+            film.g.reach = reach
+            with contextlib.redirect_stdout(io.StringIO()):
+                film.begin()
+                film.case(scene, lambda: getattr(film, scene)(10))
+            assert len(film.bad) == wants, (scene, film.bad)
+            print("PASS a wall turns", scene, "red,", wants, "times")
+    posts = ((0, 0), (100, 0))
+    for way, want in ((((50, -200), (50, 200)), "through"), (((50, -200), (50, -30)), "stopped"), (((50, -200), (50, 20)), "stopped"), (((50, -200), (180, -50), (180, 50), (50, 200)), "around"),
+                      (((50, 200), (-60, 30), (-60, -30), (50, -200)), "around"), (((90, -100), (90, 100)), "through")):
+        assert F.crossed(way, posts) == want, (way, F.crossed(way, posts))
+    print("PASS through, around and stopped are told apart, six ways")
 
     # house rule 4: one of the two is 0, nothing may be filmed, and a trial goes on. inside() itself is asked, with the game replaced
     F.session.start = F.session.stop = lambda *_: None

@@ -45,7 +45,8 @@ SCENES = {
     "road": (1, 20, DATA / "Lanterns of Cyrodiil.esp", "a road and a bridge with lanterns at dusk"),
     "inn": (1, 19.5, DATA / "quaintinns.esp", "the way to the Roxey Inn at dusk, its garden and lights"),
     "shrine": (1, 11, DATA / "quaintwayshrines.esp", "a wayshrine with the statue at its side by day"),
-    "gate": (1, 10, DATA / "CountyGates.esp", "the hero walks through a county gate, the sign over him"),
+    "gate": (1, 10, DATA / "CountyGates.esp", "the hero walks along the road by the stone posts with the sign of Chorrol"),
+    "posts": (4, 10, DATA / "CountyGates.esp", "case G2, no film for the notes: between the posts of Bravil, Bruma, Cheydinhal and Kvatch, where the paths of the people go"),
     "well": (1, 12, MODS / "KrinikOblivionTweaks_Wells_P.pak", "from the road to the well of the Faregyl Inn and a look down on the water"),
     "camera": (1, 15, CAMERA, "the wheel takes the camera from close behind the hero to far and back while he walks"),
     "arrows": (1, 12, DATA / "KrinikOblivionArrows.esp", "twenty arrows in a target, the last one hits, then he picks some up"),
@@ -55,7 +56,14 @@ SCENES = {
 ROAD = [(29952, 27904, 504), (29941, 27180, 449), (30328, 27026, 471), (30666, 26908, 549), (31051, 26767, 575), (31345, 26655, 557), (31872, 26459, 449), (32485, 26281, 443), (32842, 26209, 447)]
 INN = [(49408, 101120, 3064), (49218, 101471, 3025), (48999, 101870, 3052), (48949, 102189, 3068), (48729, 102495, 3034), (48311, 102768, 3032), (47949, 102962, 3032)]
 SHRINE, STATUE = [(49408, 6400, 2184), (49664, 6656, 2104), (49920, 6912, 1960), (50432, 7168, 1736), (50688, 7168, 1704)], (50948, 7408, 2244)
-GATE = [(-25856, 75520, 7832), (-26112, 75264, 7888), (-26368, 75008, 7896), (-26880, 75008, 7920), (-27392, 75008, 7968), (-27904, 75008, 7904), (-28089, 75068, 8000)]
+# Chorrol has a stone wall between its posts, nobody walks through. The path of the people, y 75008, goes 3 units beside the post -26717 75005, so the hero takes the line of the road, ROAD 068BC3
+GATE = [(-26000, 74735, 7652), (-26250, 74723, 7778), (-26500, 74711, 7825), (-26800, 74697, 7859), (-27100, 74682, 7889), (-27350, 74670, 7880), (-27600, 74658, 7850), (-27900, 74644, 7797)]
+SIGN = (-26755, 74941)
+# town: (its two posts in CountyGates.esp, the link of PGRD in Oblivion.esm that crosses the line between them). At Bravil a stone wall fills it, at the others the wooden gate of a fence
+POSTS = {"Bravil": (((28317, -1927), (28448, -1836)), ((28416, -2304, 3512), (28416, -1792, 3456))),
+         "Bruma": (((35283, 108508), (35496, 108414)), ((35328, 108288, 4504), (35584, 108800, 4768))),
+         "Cheydinhal": (((93883, 84487), (93779, 84276)), ((93440, 84992, 4632), (93952, 84224, 4752))),
+         "Kvatch": (((-174747, -11895), (-174792, -11667)), ((-174336, -12032, 8088), (-174848, -11776, 7992)))}
 WELL, WATER = [(22272, -768, 1360), (22528, -256, 1352), (22625, 180, 1327), (22528, 512, 1312)], (22446, 876, 1450)
 OPEN = [(23808, 256, 1680), (23282, 525, 1536), (23013, 930, 1376), (22736, 1205, 1380), (22401, 1269, 1382), (21990, 1454, 1404)]
 SPIRE_DOOR = (64920, 144482, 39300, 269)                    # before the door, his heading towards it: the game lets him out here with 89
@@ -139,6 +147,18 @@ def yaw_to(a, b):
     """The heading from one place to another, both in units of Tamriel, as the remote wants it."""
     (x, y), (u, v) = travel.unreal(a), travel.unreal(b)
     return math.degrees(math.atan2(v - y, u - x))
+
+
+def crossed(way, posts):
+    """How the hero came past two posts, out of the places he stood at: 'through' between them, 'around' beside them, 'stopped' before them. Units of Tamriel."""
+    (ax, ay), (bx, by) = posts
+    wide = math.dist(*posts)
+    # his place along the line of the posts, 0 at the first and 1 at the second, and his distance from that line
+    seen = [(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / wide ** 2, ((bx - ax) * (y - ay) - (by - ay) * (x - ax)) / wide) for x, y in way]
+    if seen[0][1] * seen[-1][1] >= 0 or abs(seen[-1][1]) < 40:      # 40 units, half a metre: he himself stands in the line still
+        return "stopped"
+    at = next(t + (u - t) * a / (a - b) for (t, a), (u, b) in zip(seen, seen[1:]) if a * b <= 0 and a != b)
+    return "through" if 0 <= at <= 1 else "around"
 
 
 class Film(tour.Tour, travel.Travel):
@@ -241,6 +261,30 @@ class Film(tour.Tour, travel.Travel):
     def gate(self, hour):
         self.arrive(GATE, hour)
         self.way("gate", GATE, 14, pitch=2)
+        (ax, ay, _), (bx, by, _), (x, y) = GATE[0], GATE[-1], self.place()
+        past = ((x - SIGN[0]) * (bx - ax) + (y - SIGN[1]) * (by - ay)) / math.dist((ax, ay), (bx, by))
+        self.check("gate: the hero has come past the sign", past > 250, f"{past:.0f} units behind it")
+
+    def place(self):
+        x, y = self.here()
+        return x / UNREAL, -y / UNREAL
+
+    def posts(self, hour):
+        """The people follow their path and not their eyes. So the hero walks the very link, and the places he comes by say whether he got through, went around or was stopped."""
+        for town, (posts, (a, b)) in POSTS.items():
+            far = 1 + 300 / math.dist(a[:2], b[:2])
+            line, way = [a, b, tuple(p + (q - p) * far for p, q in zip(a, b))], []
+            self.arrive(line, hour)
+
+            def act():
+                way.append(self.place())
+                self.walk(line, 9)
+                for _ in range(20):
+                    time.sleep(.5)
+                    way.append(self.place())
+            self.roll("G2_" + town, 9, act)
+            how = crossed(way, posts)
+            self.check(f"G2 the hero comes through between the posts of {town}", how == "through", how, "· his places", " ".join(f"{x:.0f},{y:.0f}" for x, y in way[::3]))
 
     def well(self, hour):
         self.arrive(WELL, hour)
