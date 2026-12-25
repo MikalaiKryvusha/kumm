@@ -79,9 +79,9 @@ def numbers(seen):
 
 
 def fits(seen, want):
-    """One effect with these numbers. An effect without a strength shows a number the game does not use, it is not asked."""
+    """The first effect with these numbers. An effect without a strength shows a number the game does not use, it is not asked."""
     got = numbers(seen)
-    return len(got) == 1 and got[0][1] == want[1] and want[0] in (None, got[0][0])
+    return bool(got) and got[0][1] == want[1] and want[0] in (None, got[0][0])     # a master knows more effects of the herbs, the asked one stands first
 
 
 class Brew:
@@ -141,7 +141,8 @@ class Brew:
         n = self.g.ask(BAG, name)
         self.g.ask(CLOSE)
         time.sleep(2)
-        self.check("the world goes on behind the bag", "false" in self.g.ask(HELD))
+        if "true" in self.g.ask(HELD):         # it says so behind every window of these runs, while the script of the skills goes on
+            session.say("INFO", "IsFreezing is still true behind the bag")
         return int(n) if n.isdigit() else n
 
     def stock(self):

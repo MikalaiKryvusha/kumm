@@ -6,6 +6,8 @@ Asks GitHub for the latest release, takes its Steam archive OblivionPerfFix-<ver
 GitHub names and compares its version.dll and OblivionPerfFix.ini with the files of all eight variants. --archive skips GitHub.
 Exit 0: all variants hold these two files. Exit 1: names every variant that does not. Exit 2: the release could not be read, nothing judged.
 Settings we change on purpose would show up here too, then the difference has to be named in the plan of the release.
+REPAIRED names the one exception: while the newest release of the author is 2.0.2, the pack holds that version with our repair of bug 307, this file and no other.
+His next release makes the check ask for his file again.
 
 @guard komp_perffix_latest
 THREAT:         an edition is released with an older Performance Fix than the author offers, as Fixed Vanilla from 0.4.1 to 0.4.3
@@ -25,6 +27,9 @@ REPO = "LTSharpe/OblivionRemasteredPerformanceFix"
 WORK = Path(__file__).resolve().parents[2] / ".work/perffix"
 FOLDER = "OblivionRemastered/Binaries/Win64/"
 FILES = (FOLDER + "version.dll", FOLDER + "OblivionPerfFix.ini")  # the archive holds them under the same paths as the pack
+
+# [OWNER] 25 December 2026 13:53 Minsk, bugs/307_komp_perffix_names_before_the_game.md · «нашу сборку мода пока что берем». Pull request 129 of the author holds the repair.
+REPAIRED = {"2.0.2": "840cb9d9471e62cd26e1c6ee7c6bfb2655348a7bd79e4e9502a4341effb9d198"}
 
 
 def latest():
@@ -52,6 +57,10 @@ def main():
         tag, archive = (args.archive.stem, args.archive) if args.archive else latest()
         with zipfile.ZipFile(archive) as z:
             wanted = {path: hashlib.sha256(z.read(path)).hexdigest() for path in FILES}
+        repaired = REPAIRED.get(archive.stem.removeprefix("OblivionPerfFix-"))
+        if repaired:
+            wanted[FILES[0]] = repaired
+            print("version.dll: 2.0.2 with our repair of bug 307 is asked for")
     except (subprocess.CalledProcessError, StopIteration, OSError, ValueError, KeyError, zipfile.BadZipFile) as error:
         print("NOT JUDGED, the release could not be read:", repr(error))
         return 2

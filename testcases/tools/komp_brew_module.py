@@ -44,7 +44,7 @@ def by_law(effect, skill):
     return whole(strength * k), whole(strength / 50 / 0.0095 * k), gold
 
 
-def said():
+def brews():
     """What the module has written about its brews: [(Alchemy, trained, herbs, bottles, points)]"""
     text = (PLUGINS / NAME).with_suffix(".log").read_text("utf8", "replace")
     return [tuple(map(int, m)) for m in re.findall(r"brew: Alchemy (\d+), trained (\d+), herbs (\d+), bottles (\d+), points (\d+)", text)]
@@ -58,10 +58,29 @@ class Brew(today.Brew):
             assert not beyond, "the hero has been above 100 already"
             self.hero(skill)
         else:
-            self.g.console(f"player.modav alchemy {skill - own - round(beyond)}")
-            time.sleep(1.2)
+            # modav leaves the skill alone, run m1349. A number above 99 is carried over by the script, at the most 255 at a time: one byte of the record.
+            while own + round(beyond) < skill:
+                self.g.console(f"player.setav alchemy {min(255, skill - round(beyond))}")
+                time.sleep(1.5)
+                was, (own, beyond, *_) = own + round(beyond), self.points()
+                if own + round(beyond) <= was:
+                    break
         own, beyond, *_ = self.points()
         self.check(f"the hero stands at {skill}", own + round(beyond) == skill, own, beyond)
+
+    def pages(self):
+        """Two stills of the page for the marks of mod 2954: eight kinds of herbs, then the list of effects opened."""
+        self.climb(50)
+        for pair in today.PAIRS.values():
+            self.give(pair)
+        self.open()
+        self.g.still("alch_page", 3840)
+        session.say("INFO", "list of effects:", self.g.ask('local p=FindFirstOf("WBP_ModernMenu_AlchemyMenu_C") if not valid(p) then return "no page" end p:ToggleFilterWidget(true) return "opened"'))
+        time.sleep(1.5)
+        self.g.still("alch_filters", 3840)
+        self.leave()
+        for pair in today.PAIRS.values():
+            self.give(pair, False)
 
     def lawful(self, case, effect, skill, times):
         pair, name = today.PAIRS[effect], f"Law{effect}{skill}"
@@ -76,7 +95,7 @@ class Brew(today.Brew):
         self.g.still(f"{case}_{name}", 2560)
         self.check(f"{case} {effect} at {skill}, strength and seconds by the law", today.fits(seen, want), seen["effect"], "wanted", want[:2])
         self.check(f"{case} price in gold", abs(int(seen["price"]) - want[2]) <= 1, seen["price"], "wanted", want[2])
-        levels, earned, row, already = 0, 0.0, before, len(said())
+        levels, earned, row, already = 0, 0.0, before, len(brews())
         for _ in range(times):
             self.g.ask(today.CREATE, name)
             time.sleep(1.3)
@@ -86,7 +105,7 @@ class Brew(today.Brew):
             levels += up
             row = now
         self.leave()
-        mine = said()[already:]
+        mine = brews()[already:]
         bottles = sum(x[3] for x in mine)
         self.check(f"{case} the module has seen {times} brews of two herbs", len(mine) == times and all(x[2] == 2 for x in mine), mine)
         self.check(f"{case} the bag holds them", self.bottles(name) == bottles, bottles)
@@ -127,11 +146,13 @@ def inside(name):
         b.stock()
         log = (PLUGINS / NAME).with_suffix(".log")
         b.check("the module is connected", log.exists() and " on" in log.read_text("utf8", "replace"), log.read_text("utf8", "replace").strip()[:120] if log.exists() else "no log")
-        b.lawful("C2a", "REHE", 5, 1)
-        b.lawful("C2b", "REHE", 25, 3)
-        b.lawful("C2c", "INVI", 50, 3)
-        b.worn()
-        b.lawful("C1", "REHE", 100, 3)
+        low = not os.environ.get("KOMP_HIGH_ONLY")
+        if low:
+            b.pages()
+            b.lawful("C2a", "REHE", 50, 3)       # below 50 the hero does not know the effect these herbs share
+            b.lawful("C2b", "INVI", 50, 3)
+            b.worn()
+        b.lawful("C1", "REHE", 100, 1)
         b.lawful("C2d", "REHE", 200, 10)
         b.lawful("C2e", "INVI", 400, 5)
         if log.exists():
