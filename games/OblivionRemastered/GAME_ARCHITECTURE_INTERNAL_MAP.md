@@ -303,6 +303,14 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 - Where staves lie in the loot: `testcases/tools/komp_staff_lists.py`. A list named 10, 25 or 50 says its chance only by its own byte: `LL2NPCStaff25` gives a staff in 75 of 100 cases.
 - Source: `researches/NEW_staves.md` in `feature/staves` of the private repository, stand `testcases/tools/komp_staves.py`. Who writes a field of a class: `komp_exe_field.py`.
 
+### How a ring is worn (25 December 2026, read in the executable and the assets, 1.512.105.0, the fingers seen in the game)
+
+- A worn ring is a mark in the extra data of the thing in the bag, 1B right hand, 1C left hand, any number of them. The number two stands in `AddWornItem` 659F4C0 alone. The record names one hand, 219 of 264 rings the right one.
+- Unreal hears of it by `Character_Body_Update_Right_Ring` and `…_Left_Ring`, slots 7 and 8 of `CharacterBodyPairingComponent`. The mesh hangs on `Jewelry_Ring_r_Socket` and `Jewelry_Ring_l_Socket`, bones `index_01_r` and `index_01_l`. Every other finger has bones and no socket.
+- 680BBD0 sends the whole outfit anew and gives one ring at most, always to the right hand [read, not seen in the game].
+- Gloves hide rings by a flag, `VHandsModularBodyPart` +340. A camera near the hero fades him, `VCharacterFadeInOutComponent`.
+- All addresses and the way of a message: [research 82](../../researches/82_native_four_rings.md). Stand: `testcases/tools/komp_rings.py`.
+
 ### How an amulet follows the shirt (23 December 2026, read in the code of Nexus 5865 and with the remote, 1.512.105.0)
 
 - The upper body part holds the wanted value, `AmuletChestSnappingAlpha`, for a woman `AmuletFemaleChestSnappingAlpha`. The animation of the amulet holds the one in use, `ChestSnappingAlpha`. `VAmuletModularBodyPart:UpdateChestSnappingAlpha` brings it over. `bShouldHideAmulet` of the shirt hides the amulet, `bIgnoreChestSnapping` of the amulet leaves the rule out.

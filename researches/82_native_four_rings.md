@@ -8,9 +8,9 @@ Steam 1.512.105.0, static reading of the executable and of the reflection dump `
 
 - **A worn ring is a mark in the extra data of that one thing in the bag:** type 1B `Worn` is the right hand, 1C `WornLeft` the left one. The list of extras has no limit, so any number of rings can carry a mark, and the marks are what the save keeps.
 - **The number two stands in one place only.** `Actor::EquipObject` 65AA960 asks nothing about rings and calls the virtual `AddWornItem` (slot 240). `Character` and `PlayerCharacter` have the wrapper 6807C70 around `Actor::AddWornItem` 659F4C0. There, at 659F577 to 659F7FD: the thing has slot 6 or 7 of the biped form, 6649B80 `(bag, left)` looks for the first ring with the mark of each hand, and
-  - no ring worn or only the right hand taken: the new one goes to the left hand,
-  - only the left hand taken: it goes to the right one,
-  - both taken: the ring of the left hand is taken off by 65CBD90 and the new one gets its place. A ring whose record has slot 6 alone replaces the right one.
+  - its own hand is free, the one the record names: it goes there,
+  - its own hand is taken and the other one is free: it goes to the other one,
+  - both are taken: the ring of its own hand is taken off by 65CBD90 and the new one gets its place. Most records name the right hand, see below.
 - After that 66356D0 `(bag, thing, count, actor, extra, left, force)` puts the mark, and the enchantment begins through 664F260. Taking off is 65CBD90 → slot 5E0 → 65C5590 → 66478F0, and the hand is read from the mark of the thing itself, 6618550 `(extra, left)`: 0 asks for any mark, 1 for 1C.
 - 6641520 `(bag, biped slot)` gives the first thing worn in a slot, 6 is a ring with 1B, 7 a ring with 1C.
 - The table of the body, 16 places of 20 from +98 on, place 6 at +158 and place 7 at +178, holds one form each.
@@ -48,7 +48,7 @@ Steam 1.512.105.0, static reading of the executable and of the reflection dump `
 
 Read on 25 December 2026, 16:27 to 16:40, the same way.
 
-- **A record names one hand, not both.** Of the 264 rings in AltarESPMain.esp 219 name the right hand (BMDT 40), 44 the left one (80) and one both, `SE07BRingofLordshipMania`. The game puts a ring on its own hand when that is free, else on the other. With both taken it takes off the ring of the hand the new record names. So most third rings replace the RIGHT one, the sentence about the left hand above holds for the 45 others.
+- **A record names one hand, not both.** Of the 264 rings in AltarESPMain.esp 219 name the right hand (BMDT 40), 44 the left one (80) and one both, `SE07BRingofLordshipMania`. The game puts a ring on its own hand when that is free, else on the other. With both taken it takes off the ring of the hand the new record names. So most third rings replace the RIGHT one, a third one of the 45 others the LEFT one.
 - **The first person and the figure of the bag follow by themselves.** 483B6C0 walks every slot of the hero's map and puts the same form into the figure (+FE0), as long as the figure knows the slot, 48C0FE0. A change of the view, 48403D0, shows and hides the mesh of the body and the mesh of the first person with their children, and a ring is their child.
 - **Slots are registered in the constructor,** 4847FA7 to 4848009 calls 48C8830 eight times. `RegisterSupportedSlot` is a function of the component that Unreal knows, so a living hero can get two more.
 - **Code that asks for the actor of a slot does not look at an empty answer:** 48625F0 (the look is refreshed) and 484F710 (the list of models to load) read through the answer of 4856980 at once. A new slot without a component in that answer ends the game. 47FC530 (the naked model of a slot) answers «none» for a number above 9.
