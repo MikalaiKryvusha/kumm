@@ -1,5 +1,7 @@
 # Amulet Position Fix
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «не хочу». [AI] Not taken, this word is the newest one. [/AI]
+
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md)
 > **Status:** read on 23 December 2026 by the seat main050, never started. [AI] Advice: the same repair as our own code in KrinikOblivionTweaks. [/AI] **Decided:** 21:23 «5865, амулет Пишем сами».
 

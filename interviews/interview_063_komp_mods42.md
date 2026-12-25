@@ -1,7 +1,7 @@
 # 42 одобренных мода: хочу или не хочу
 
 > Created: 2026-12-25 13:20 +03:00
-> Status: **🟡 awaiting the owner's answers**
+> Status: ✅ ANSWERS RECEIVED 2026-12-25 13:28 +03:00 · 35 «хочу», 7 «не хочу» · carried into the 42 cards and the table of versions
 > Source: [OWNER] 25 December 2026 13:14 Minsk, in the chat with the coordinator · «42 одобренных мода, Тоже в отдельном контуре в браузере откройте, как ты уже по модам делал подборку, с пояснением, комментарием твоим и мои выбором хочу или не хочу»
 
 Страница с картинками, пояснениями и выбором открывается одной командой:

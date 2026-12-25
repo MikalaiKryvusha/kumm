@@ -1,5 +1,7 @@
 # [More expensive books](https://www.nexusmods.com/oblivionremastered/mods/2716)
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI]
+
 2026-12-13 · [Plan 96](../../../OblivionRemastered/plans/96_mod_queue.md). Approved for Full 13 December 13:10 Minsk. «ценность книг ставим». Historical list line 107. Local archive 6cf97826bf3d8e81, version 1.0. No installation. Review English text for the RU edition, check for a matching Russian translation and reconcile with KrinikOblivionRussianLocalisation.
 
 ## [Discussion](https://www.nexusmods.com/oblivionremastered/mods/2716?tab=posts)

@@ -1,5 +1,7 @@
 # [Longer Arrow Duration](https://www.nexusmods.com/oblivionremastered/mods/3787)
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI]
+
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:22. Ten real minutes (600 seconds), explicit exception to world time. Check actual timer semantics. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3787?tab=posts). Comment coverage is partial, no complete transcript.
 
 ## Original Nexus description

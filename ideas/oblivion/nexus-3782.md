@@ -1,5 +1,7 @@
 # [Marksman Fatigue Perk Rebalanced](https://www.nexusmods.com/oblivionremastered/mods/3782)
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «не хочу» · «мы напишем свой мод с логарифмами, этот берем на память как референс». [AI] Not taken, this word is the newest one. Not in a pack. The numbers stay here as a reference for our own Marksman with the law of epic 176. [/AI]
+
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:22. Keep 20/15/10/5/1 including 1 at 100 and above. One commenter raised version 1.2 support; read back the active settings. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3782?tab=posts). Comment coverage is partial, no complete transcript.
 
 ## Original Nexus description

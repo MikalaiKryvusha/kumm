@@ -1,5 +1,7 @@
 # [Less Alchemy Double Yield Potion Crafting](https://www.nexusmods.com/oblivionremastered/mods/3776)
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «не хочу». [AI] Not taken, this word is the newest one. [/AI]
+
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved Less per June list line 78. Author proportions 10/20/30/40%. Reconstruct from the Even Less archive with logged changes. Avoid duplicate ini files. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3776?tab=posts). Comment coverage is partial, no complete transcript.
 
 ## Original Nexus description

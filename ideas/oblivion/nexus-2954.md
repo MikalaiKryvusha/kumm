@@ -1,5 +1,7 @@
 # Alchemy Menu Enhanced
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «пишем сами. чтобы работал с геймпадами. И может более красиво эффект придумаем, чем просто текст зеленым выделять.». [AI] Proposed for 0.4.8. Our own, works with a gamepad, the mark is to be more beautiful than green text. Ways of it go before him first. [/AI]
+
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md) · **Page for him:** [verdicts](../../researches/oblivion/nexus_verdicts_ru.html)
 > **Status:** **Decided:** our own after 0.4.5, first ways to mark a line in the style of the game, not plain green. The advice was: write our own
 

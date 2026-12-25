@@ -21,9 +21,10 @@ KNOWLEDGE: A saved setting has to be read again after restart. A camera arm targ
 
 ### Other open work
 
-- [ ] 4. ❓ **Before Nikolai since 25 December 13:21:** [the choice of 42 mods](interviews/interview_063_komp_mods42.md), a page in his browser, want or do not want, with a comment for each. After it his answers go into the cards and into [the table of versions](reports/komp_approved_mods_versions_ru.md). Film 3 and the original voice archives remain. Two redundant voice extracts were deleted after archive verification.
+- [x] 4. ✅ **The 42 mods are answered,** 25 December 13:28, [interview 063](interviews/interview_063_komp_mods42.md): 35 wanted, 7 not. [The versions](reports/komp_approved_mods_versions_ru.md): 10 for 0.4.8, 10 for 0.4.9, 8 for 0.5.0, 7 for 0.5.1. Two are shown to him before the word is final: the new sprint 384 and Cluttered Bruma 2727. Of 1701 the campfires alone.
+- [ ] 4a. Film 3 and the original voice archives remain. Two redundant voice extracts were deleted after archive verification.
 - [ ] 5a. 🧱 **How a thing keeps its properties is decided by the team** and told to him at 22:33, [the decision](reports/komp_item_storage_2026_12_24_ru.md): fields in the thing itself, the record of its quality in memory alone. Final after three measurements in the game, no module before them.
-- [ ] 5b. 📋 **What he has asked for and has not got,** [the list](reports/komp_wishes_2026_12_24_ru.md) of `care047`, he has the link. 42 mods he approved are in no release: the proposal which version takes which of them is written, point 4.
+- [ ] 5b. 📋 **What he has asked for and has not got,** [the list](reports/komp_wishes_2026_12_24_ru.md) of `care047`, he has the link. The mods in it have their versions since 25 December, point 4.
 - [ ] 5c. ❓ Without an answer: one ring drawing for 225 rings, `icons047`, the records could be split.
 - [ ] 6. ⚖️ **[Epic 180](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3:** [verdicts](ideas/oblivion/VERDICTS.md), 57 keep, 13 repair, 2 take out, 84 open, `komp_verdicts.py` checks it. tour_1002 has no still, the game fell before the first one.
 - [ ] 7. 🎬 **The page of 0.4.5:** the Russian map with the cursor, blocks docs056 and game045d. Four promises wait for a run: `sounds`, `unvoiced`, `guard`, `noise`.

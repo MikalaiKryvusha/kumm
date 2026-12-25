@@ -1,5 +1,7 @@
 # [Descension - Vanilla-Plus Loot Balance](https://www.nexusmods.com/oblivionremastered/mods/2269)
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «не хочу». [AI] Not taken, this word is the newest one. [/AI]
+
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved loot redistribution ONLY at 13:40, no change to iLevCreaLevelDifferenceMax. 567 base overrides, 156 shared in each Full. Merge inventory changes for 111 shared NPCs. Exclude Balanced Tutorial Loot. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/2269?tab=posts). Comment coverage is partial, no complete transcript.
 
 ## Original Nexus description

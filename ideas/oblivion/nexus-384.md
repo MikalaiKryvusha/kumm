@@ -1,5 +1,7 @@
 # Alternative Sprint
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «сначала смотрим, брать/не брать решим отдельно». [AI] Proposed for 0.4.8. A look in the game first, whether it is taken is decided apart. [/AI]
+
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:19, Closed Palms, supersedes earlier rejection. Comments mention staff animation and visual arm problems. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/384?tab=posts). Comment coverage is partial, no complete transcript.
 
 **Created:** 2026-12-10 ? **Parent:** [KOMP mod intake](README.md) ? **Status:** Alternative Sprint, Closed Palms 1.2.2b (withdrawn). batch 3, owner disliked animation, files removed at 02:08–02:12; idea 28 revisits

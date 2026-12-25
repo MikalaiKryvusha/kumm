@@ -1,5 +1,7 @@
 # [UE4SS Game Settings Loader](https://www.nexusmods.com/oblivionremastered/mods/833)
 
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «не хочу». [AI] Not taken, this word is the newest one. 3787 loses its loader with it: the ten minutes are to be set by a module of ours. [/AI]
+
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Required by 3782, 3787 and 3776 INIs. Steam 0.1.1. Better Sneak loads its own presets separately. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/833?tab=posts). Comment coverage is partial, no complete transcript.
 
 ## Original Nexus description
