@@ -253,6 +253,7 @@ def inside(step, name):
             session.stop(folder)
     (WORK / f"last_{step}.txt").write_text(name, "ascii")
     session.say("RESULT", step, "FAILED: " + "; ".join(b.bad) if b and b.bad else "ALL PASS" if b else "NO RUN")
+    sys.exit(2 if not b else 1 if b.bad else 0)
 
 
 def start(step, who, built):
@@ -289,7 +290,7 @@ def start(step, who, built):
 def everything(who, built):
     for step in ("old", "low", "high", "back"):
         if start(step, who, built):
-            raise SystemExit(f"{step} did not come to its end")
+            raise SystemExit(f"{step} has a red case or did not come to its end")
 
 
 if __name__ == "__main__":

@@ -73,6 +73,24 @@ WELLS = """local o={} for _,k in ipairs({"BP_StoneWallWell01_C","BP_CastleWell01
   return k.." "..("%.1f"):format(c.RelativeLocation.Z).." "..m:GetFName():ToString().." rough "..rough end) o[#o+1]=ok and said or k.." ?" end end return table.concat(o,"; ")"""
 
 
+# Where the disc of a well lies below its rim with the new pack, wells.py. In 0.4.6 the discs of a castle and of Cheydinhal lie at -155, out of sight.
+DISC = {"BP_StoneWallWell01_C": -78.5, "BP_CastleWell01_C": -118.0, "BP_CheydinhalWell01_C": -118.0, "BP_KvatchStoneWell01_C": -136.3}
+
+
+def dry(wells):
+    """What is wrong with the wells the game has named, an empty list when all are right. No well at a place that has one is wrong as well."""
+    if not wells:
+        return ["no well was found here"]
+    bad = []
+    for row in wells.split("; "):
+        kind, *rest = row.split(" ")
+        if len(rest) != 4 or rest[1] != "MIC_WellWaterDepthPlane_01" or rest[3] != "0.05":
+            bad.append("no water: " + row)
+        elif kind in DISC and abs(float(rest[0]) - DISC[kind]) > 0.2:
+            bad.append(f"the disc lies at {rest[0]}, wanted {DISC[kind]}: {row}")
+    return bad
+
+
 class Look(tour.Tour):
     def journey(self, name, point, spots):
         x, y, z = point
@@ -89,11 +107,13 @@ class Look(tour.Tour):
         wells = self.g.ask(WELLS)
         if wells:
             session.say("wells", name, wells)
-            if any(label.startswith("W2") for label, *_ in spots):
-                self.check(f"W1 {name}: the discs of the wells are wet", wells.count("MIC_WellWaterDepthPlane_01 rough 0.05") == len(wells.split("; ")), wells[:300])
+        if any(label.startswith("W2") for label, *_ in spots):
+            bad = dry(wells)
+            self.check(f"W1 {name}: the discs of the wells are wet and lie at their height", not bad, "; ".join(bad)[:300] or wells[:300])
 
 
 def inside(name, start):
+    look = None
     folder, language = WORK / "runs" / name, json.loads(turn.RECEIPT.read_text("utf-8-sig"))["language"]
     try:
         session.start(folder, turn.WHO, turn.SAVES["full", language], language)
@@ -108,9 +128,11 @@ def inside(name, start):
     finally:
         if folder.exists():
             session.stop(folder)
+    sys.exit(1 if look.bad else 0)
 
 
 def go(who, starts):
+    red = 0
     os.environ["KOMP_TOUR_WHO"] = turn.WHO = who
     turn.mine()
     assert json.loads(turn.RECEIPT.read_text("utf-8-sig"))["profile"] == "full", "a Full edition has to be installed"
@@ -121,10 +143,12 @@ def go(who, starts):
         output = WORK / f"{name}.out"
         code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", name, start]).returncode
         print("\n".join(x for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|RESULT|wells|at) |Error|GONE", x)), "\nexit", code, "·", output, flush=True)
+        red = red or code
         if (WORK / "runs" / name).exists():
             tour.sheets(WORK / "runs" / name)
         if session.running():
             raise SystemExit("the game is still open, the starts behind it do not begin")
+    return red
 
 
 def table():
@@ -140,4 +164,4 @@ if __name__ == "__main__":
     steps = {"list": table, "go": go, "inside": inside, "sheets": tour.sheets}
     if step not in steps:
         raise SystemExit(__doc__)
-    steps[step](*rest)
+    sys.exit(steps[step](*rest) or 0)

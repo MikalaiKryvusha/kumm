@@ -162,7 +162,7 @@ def pages():
     g.brew(2)
     assert (g.own, g.moved) == (99, 1) and g.plus >= 9, f"O1 own {g.own}, beyond {g.plus}, moved {g.moved} times"
     g.brew(2)
-    assert g.moved == 1 or g.own == 99, "O1 the second brew has nothing to move"
+    assert (g.own, g.moved) == (99, 1), f"O1 the second brew has nothing to move: own {g.own}, moved {g.moved} times"
     for own, plus in ((50, 0), (98, 0), (99, 0), (99, 1), (99, 101), (99, 301)):
         g.own, g.plus, g.points = own, plus, 0.0
         g.go(0x65F21D0, STUBS + 0xF000, rcx=HERO, rdx=ALCHEMY, rsp=g.home())

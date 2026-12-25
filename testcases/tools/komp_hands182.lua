@@ -36,7 +36,7 @@ local function run(code)
     local env = setmetatable({
         io = {open = function() end},
         require = function(name)
-            return setmetatable({active = yes}, {__index = function(_, k) return function(...) if name == "menu" then told_menu[#told_menu + 1] = k if menuFails then error("the menu has failed") end else told[#told + 1] = {k, ...} end end end})
+            return setmetatable({active = yes, key = name == "WaterRays" and "KrinikOblivionGraphics.WaterRays" or nil}, {__index = function(_, k) return function(...) if name == "menu" then told_menu[#told_menu + 1] = k if menuFails then error("the menu has failed") end else told[#told + 1] = {k, ...} end end end})
         end,
         ModRef = {SetSharedVariable = function() end}, FName = function(s) return s end, FText = function(s) return s end,
         FindFirstOf = function(c)
@@ -62,7 +62,9 @@ local function run(code)
     local function row(class, name, number)
         local s = {IsValid = yes, GetAddress = function() return name end, GetClass = named("WBP_Modern_Settings_Slider_C"),
             SettingData = {CVAR = {ToString = function() return name end}, Value = number, ScrollbarValueProperties = {MinValue = 0, MaxValue = 4, StepSize = 0.05}}}
-        return {IsValid = yes, GetAddress = function() return class .. name end, GetClass = named(class), Slider = s, GetCurrentWidgetValue = function() return number end}
+        return {IsValid = yes, GetAddress = function() return class .. name end, GetClass = named(class), Slider = s, GetCurrentWidgetValue = function() return number end,
+            -- What a row with fixed choices is asked: is it the switch of the water? The scaling is none.
+            GetSettingRow = function() return {StepProperties = {Steps = {{get = function() return {Command = {ConsoleCommand = {ToString = function() return name .. " 0" end}}} end}}}} end}
     end
     local function slide(name, x) hooks.ApplyNewValue(param(row("WBP_Modern_Settings_SliderWidget_C", name, 1)), param(x)) end
     local function scaling(x) hooks.ApplyNewValue(param(row("WBP_Modern_Settings_StepsWidget_C", "FSR3Mode", 1 - x)), param(x)) cvars[FSR] = x frames() end
