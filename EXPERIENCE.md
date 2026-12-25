@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0867 · 2026-12-25 · ❌→✅ · #oblivion #release #plans #recon
+class: a-decision-asked-of-the-code-and-not-of-the-plans
+none-cheap: one search in plans/ and PROJECT_HISTORY.md for the word of the task before a gap is written down
+**Context:** he asked for a release that holds every file and needs no older one. The research read `pieces.py`, saw that `stage` always looks for older sources, and wrote «no way to make a whole release», a new switch into phase 5 and a risk for the old launchers.
+**Result:** ❌ the way had been written two days before, on his own word, plan 179: `cumulative.py` without a base makes X.Y.0, `pieces.py` refuses it on purpose and says so in its message. ✅ found by asking every branch what the release lacks, EXP-0864, half an hour later.
+**Lesson:** a tool that refuses a case may do so because the case has another tool. Read the refusal, then search the plans and the history for the owner's word on it, and only then write a gap.
+**Trigger:** «there is no way to», «needs a switch of its own» in a research.   → link: researches/oblivion/KOMP_RELEASE_050.md, plan 179 of OblivionRemastered
+
 ### EXP-0866 · 2026-12-25 · ❌→✅ · #oblivion #stand #lua #ue4ss #crash
 class: double-does-not-speak-the-language
 mechanized: `lua()` in testcases/tools/komp_common047_fake.py, luac over every piece of Lua and a method asked of a field without valid()
