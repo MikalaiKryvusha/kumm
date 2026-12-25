@@ -1,16 +1,30 @@
 # KUMM — Current Status
 
+## 25 December 2026, 23:35 Minsk · the pictures are taken, he chooses on the page
+
+The sixth coordinator, session 02de1ad7, since 22:14. One helper by his word of 22:45 «подними одного агента работника тебе в помощь по сборке»: the chat «сборка t10», its order is `.work/team047/prompt_worker.md`, lock `kumm-build`.
+
+- 🎯 **The page KrinikOblivionIcons is open for him,** port 50970, `reports/KrinikOblivionIcons.html`, answers in `interviews/decisions/KrinikOblivionIcons.json`. First group «Выбор за вами», 30 things in several shots, his word of 22:50. 🔴 Never lay the page out anew on this port while his tab is open. A second page goes to another port with its own file of answers.
+- ✅ **The shoot is through,** 643 of 643, run sh2 closed at 23:20, his saves given back, «verified 64». Behind it came the failed light, 30 empty masks and all weapons in the light he chose, the milk room at 15 and -5.6. All in one store, `.work/rings050/runs/sh1/icons`.
+- 🔴 **How a picture is chosen,** his own rule of 23:01: depth, surface, a rich dark that is not too dark. By eye among several shots, never by a number, the old picture stays when it is the more beautiful one. [The plan](plans/komp050_icons.md) has every word of his. `.work/redo050/choose.py` makes the sheets and takes a choice, `eye.json` names the old pictures that stay.
+- **Learned from his first choices on the page:** for silver, brass and pewter he takes the milk room, where the pattern is seen in the dark half. 21 pieces of ware have gone over to it behind his page, they and what else his choices teach come on a second, short page.
+- **Behind his yes:** `python -B -X utf8 .work/redo050/put.py look`, then `go`. It takes his choices, 990 pictures to `own_icons`, 21 rings to `ring_icons`. Then `test_build.py`, commit and push of the private branch, then the helper composes t10.
+- ✅ **The water by rays, build 38,** public c303e63, NOT pushed: the world of the rays changes only while the rays stand still. Finding 2 of [the third reader](testcases/reports/2026-12-25_komp050_review3.md), who is the helper. NOT-TESTED in the game.
+- ✅ The start `guild` was red by the stand and not by the game: the click of a topic gives the number of the row and not the id of the answer. Repaired by the helper, EXP-0874. The case «no refusal at 250» counts as not seen until its new run.
+
+KNOWLEDGE: noon before every batch, the gleam of steel, the light of weapons and ware, in `researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md` · the row number of a topic, in the game map.
+
+⚠️ Owed: the scripts of `.work/redo050` are not in git · the findings 3, 5 and 6 of the third reader, small ones in `komp_items_shoot.py`, `komp_shields.py` and `komp_sky.py`.
+
 ## 25 December 2026, 22:15 Minsk · all pictures are taken anew, handover of the fifth coordinator
 
-[OWNER] 25 December 2026 22:10 Minsk · «Может этот чат закроешь и перейдешь в новый подробнейшей инструкцией новому координатору?» The fifth coordinator, session ea4a8682, closes here. **The handover, step by step: `.work/team047/HANDOVER_COORDINATOR.md`,** the text for the next chat: `.work/team047/prompt_coordinator7.md`. 🔴 **The game is OPEN on the hidden desktop, run sh2, lock `kumm-rings`, the shoot goes on,** his word of 22:12 «да не обязательно игру останавливать, там же съемка идет».
+[OWNER] 25 December 2026 22:10 Minsk · «Может этот чат закроешь и перейдешь в новый подробнейшей инструкцией новому координатору?» The fifth coordinator, session ea4a8682, closes here. **The handover, step by step: `.work/team047/HANDOVER_COORDINATOR.md`,** the text for the next chat: `.work/team047/prompt_coordinator7.md`.
 
 - 🔴 **All pictures of stiff things were taken from the coarse geometry of Nanite,** the camera was cold, EXP-0873. `komp_items_shoot.py` takes each view twice now. [OWNER] 21:02 «можешь вообще все снимки проверить, может ещё где-то не успели прогреть». So all 1011 are taken anew, the accepted ones from their own view.
 - ✅ **The shields.** 37 models on the arm of the hero, run sh1, `testcases/tools/komp_shields.py`: he was right, every picture of t9 stood on its head. All are taken anew the right way up, five of them brighter, Leyawiin and the Thorn from the model the arm wears.
 - ✅ Greaves from the side, hoods and one helmet turned, curved blades with the belly down, staffs, arrows and outfits closer, 35 small things from chosen views.
 - ✅ **The light of the rings is his choice,** 21:43 «можно даже средние тени, они чуть-чуть более выразительные»: the ring upright, camera at 26 degrees, the lower half of the sky at 15. [Notes on product photography](researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md), his order of 21:31.
 - ✅ Rings, 34, «кольца получились  ОХУЕЕННО!», 22:01. Glass is seen, dark edge and gleams, his choice of 22:05. Amulets in the soft light.
-- 🎯 **Being shot: the pictures he likes,** `.work/redo050/again.out`, 139 of the last 643 at 22:11, the end about 22:45. What is taken stays taken, `bash .work/redo050/shoot.sh again` goes on after a break. Then close the run: `python -B -X utf8 testcases/tools/komp_rings.py close sh2`.
-- **Then** `python -B -X utf8 .work/redo050/finish.py` does the rest in one go: waits for the long run, cuts amulets, dark things and glass, fits every accepted picture to its old frame, asks the light, lays out the page. A word behind it runs one step: polished, glass, near, match, light, page. The rings, the shields, greaves, hoods, blades and small things are cut already, in `.work/redo050/new`. The plan with all his words of the evening: [plans/komp050_icons.md](plans/komp050_icons.md).
 - **The page.** [OWNER] 21:03 «этот документ считаем устаревшим, переверстаешь новый» · 21:04 «и назвать его по моду KrinikOblivionIcons». `page.py` writes `reports/KrinikOblivionIcons.html`, old beside new, never into git, it is large. Serve it on port 50970, the command stands in the head of `page.py`. What he had accepted and what looks the same stands accepted beforehand.
 - **Behind his yes:** the 512 pictures from `new/` and `again/` go to `tools/pack050/own_icons` of `.work/ft_047`, the labels into `item_icons.json`, `python -B tools/pack050/test_build.py`, commit in the private branch `0.4.7`.
 - A name of the game itself is wrong in Russian: number 1010 «ТестСотрудник03» is a staff, his remark. Not repaired, the thing cannot be had in the game.
