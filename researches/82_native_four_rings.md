@@ -55,6 +55,14 @@ Read on 25 December 2026, 16:27 to 16:40, the same way.
 - **The core and Unreal run on two threads,** the header of the Mainspring SDK says so and offers events on both sides. Marks are changed on the thread of the core, models on the game thread.
 - **A module has a corner of its own in the save,** `api->save` of the same SDK, a text of up to 64 kB under the name of the module. A save made with it loads without the module, the text stays unread.
 
+### Where a second ring of one hand can be missed, read on 25 December 2026, 17:46 to 17:52
+
+- **Two walks over ten slots, table 8FAA668 = 0 to 8 and 13, take one ring of a hand each:** 65A1AB0 `(actor, worn things too)` begins the enchantment of every worn thing by the caster at +148, 65A8080 `(actor)` ends it by 673D810. They are called when an actor changes its level of processing, slots 3B8 to 3D0 and 3F8 of the table of an actor, and at the birth of a person, 6841B90 and 6847230. Whether the hero passes there at a load is not seen. If he does, the third and the fourth ring lose their effect after a load, and both walks need our own turn behind them.
+- 65C3010 and 65CC180 walk the same table with 664F260 and 664F970. They only load and drop the models and sounds of an effect.
+- **673D810 ends an effect by the FORM of the thing.** Two worn rings of one record share it, so taking off one ends the effect of both. That is the game's own, also with two rings.
+- 6809570 counts the points of clothing by slots, 68090A0 the rating of armour. The third and fourth ring do not count there.
+- A script that forces a thing on, the last argument of 65AA960, would make the game take off the form that stands in the table of the body, +158 or +178, with the data list of the first ring of that hand. With two rings on a hand these can be two different rings. So the module takes one off itself first.
+
 ### What Redux does to it
 
 All 263 rings of its plugin have lost both slots in BMDT. The game then takes them for things without a place: no hand is asked, every ring gets the mark 1B, no message goes to Unreal, so no model. A save of 0.4.x therefore holds up to four rings with the mark of the RIGHT hand [guess until such a save is read]. When Redux leaves the pack, the records have their slots back and such a save has to be put in order once: two of the four go to the left hand.

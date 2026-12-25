@@ -6,6 +6,17 @@
 
 Determine how the unmodified game handles two ring positions and where an extension can preserve that behavior. The result is a reproducible trace for each equip and unequip path, including a third-ring control, and a recorded comparison of possible extension points. This phase changes no released package.
 
+## State, 25 December 2026, 18:00
+
+- [x] The module is written and compiles without a warning, `.work/ft_rings/github/mods/KrinikOblivionFourRings`, commit 7cbd902 of the public half, not pushed: a push of that branch would publish 3d98aa6 too.
+- [x] Without the game: `test_rules.cpp`, 16 states of the hands, the memory of the fingers, the text of the save. `komp_rings_places.py`, seven places against the game file, a spoilt byte was found.
+- [ ] **Nothing of it has run in the game.** First run, one start: t4 or t5 with UnlimitedRingsRedux.esp out of Plugins.txt, the scripts of DynamicMagicCrafting off, KrinikFourRings.dll away, the new DLL in `MSPR/mods`. Then C1, C2, C3 of [the cases](../testcases/TC_komp_rings.md). The log line `KrinikOblivionFourRings 1.0.0 build …` in `MSPR/logs/MSPR.log` first, a refused place is named there.
+- [ ] **What the run has to answer:** do four effects live after a load, 65A1AB0 · is the text behind `LOC_SC_KR_RingsLimitFour` shown, the key came with the pack of Redux and its table has to stay · does the figure of the bag show slots 11 and 12 · does a ring in the first person appear when it is put on from behind · are two rings of one record possible at all.
+- [ ] The control C0 without any module of rings, before or after, one start.
+- [ ] **The page for Nikolai:** which finger, middle or ring finger or little finger, one for both hands. Still missing for it is the view of his own eyes, `komp_rings.py step <run> eyes` and `eyes 00000C0D`. Until then the source says the middle finger, one line, `newFinger`.
+- [ ] The step of the composer, `tools/pack050/four_rings.py` with a test: the DLL in, Redux, the scripts of rings, worn.dll and KrinikFourRings.dll out, `ring_pictures.py` without Redux, the line for FEATURES.
+- [ ] The save of 0.4.6 with four rings, a copy, C11.
+
 ## The build of the module, a proposal of 25 December 2026, 16:38, not shown to Nikolai yet
 
 [AI] From the code read in [research 82](../researches/82_native_four_rings.md), nothing of it is written or has run. A Mainspring module, KrinikOblivionFourRings, seven functions of the game are hooked at their start, no tick, no console, no change of a record.
