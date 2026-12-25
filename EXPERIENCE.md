@@ -131,6 +131,15 @@ none-cheap: a stand cannot know which name of the engine is the right one, the f
 **Lesson:** a stand that has never run is asked first for one page and one brew, then for the whole list. What a page shows is read from its blueprint, not from the name of a function. The next run waits for the notice that the last one has ended.
 **Trigger:** a stand marked [NOT-TESTED] → one case alone first.   → link: testcases/reports/2026-12-25_komp_brew_module.md
 
+### EXP-0860 · 2026-12-25 · ❌→✅ · #oblivion #uassetgui #retoc #tools #team
+class: a-shared-tool-fails-now-and-then
+mechanized: `blueprints.py` of the pack takes a spoiled turn again · `testcases/tools/komp_gui_turn.py` is the queue, not installed on that day
+**Context:** water in the wells, four cooked assets changed through UAssetGUI. The same test failed three times in three different places.
+**Tried / did:** the first failure I took for load and ran the test again. After the second one I measured: one reading at a time and four at once.
+**Result:** ✅ 7 of 7 good alone, 5 of 8 with four at once. A spoiled reading hands an export back as bare text, a spoiled writing leaves no file. Three other chats used the program that hour. ❌ In the same work a new name vanished: a cooked asset counts the names its data may use, `NamesReferencedFromExportDataCount`, and retoc drops a name behind that number. A name used as a value goes inside the count, a name of a field may stand at the end.
+**Lesson:** a failure that moves from place to place belongs to what all the places share. Measure the shared tool alone and under company before the third run.
+**Trigger:** «string indices must be integers» or a missing .uexp after UAssetGUI · a name that comes back as a number.   → link: ideas/oblivion/nexus-5505.md
+
 ### EXP-0859 · 2026-12-25 · ❌→✅ · #oblivion #crash #dump #ue4ss #perffix #logs
 class: blamed-the-hook-instead-of-the-caller
 none-cheap: reading a stack needs a person, the thread start is one command of cdb

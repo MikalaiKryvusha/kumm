@@ -2,6 +2,8 @@
 
 🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «пишем сами». [AI] Proposed for 0.4.9. Our own. [/AI] [Issue 26](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/26), closed when a pack holds it.
 
+✅ **Ready offline, not run in the game,** 25 December 2026, `tools/pack050/wells.py` on feature/mods-tail-047. The disc the game lays into its wells gets a wet surface, 55 wells, 8 KB. Anvil (4) and the courtyard of castle Skingrad (1) have no disc and stay dry. Cases W1 to W5 in the queue of 0.4.7.
+
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md) · **Page for him:** [verdicts](../../researches/oblivion/nexus_verdicts_ru.html)
 > **Status:** **Decided:** our own, after 0.4.5. The advice was: write our own
 
