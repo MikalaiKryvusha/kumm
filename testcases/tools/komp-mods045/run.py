@@ -124,6 +124,7 @@ MOVE = """
 
 class Run:
     asked_at = ""                   # the row of the talk before the last answer, see talk()
+    each = None                     # called with every look at an open talk, for what stands on the screen beside it
 
     def __init__(self, folder):
         from texts import MENU as OPEN, ROWS, Texts, form, scene
@@ -574,6 +575,8 @@ class Run:
         while time.time() < ends and quiet < 8:
             time.sleep(.25)
             now = self.g.ask(reader)
+            if self.each:
+                self.each()
             part = now.split("\t")
             shown = len(part) > 3 and part[2] == "true" and part[3]
             quiet = 0 if shown else quiet + 1

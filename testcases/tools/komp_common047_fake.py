@@ -116,7 +116,8 @@ class Game:
         Game.now, self.metres, self.picked = self, 10.0, False
         # the guild, the arrows, the world's pace
         self.sold, self.stage, self.quests, self.talking = 0, 0, set(), False
-        self.lines_, self.offers, self.brief = [], False, []        # his lines as (words, from, to), the question whether the hero takes the work, lines in the corner as (words, end)
+        self.lines_, self.offers, self.brief = [], False, []        # his lines as (words, from, to), the question whether the hero takes the work, lines in the corner as (words, from, to)
+        self.page = {}                                              # the journal: {quest: its last entry}
         self.arrows, self.loosed, self.pace, self.since, self.foe, self.fires_at = {}, 0, 1.0, clock[0], "", None
 
     # the windows of quests, one after the other with a second between, as in run old144017
@@ -128,7 +129,7 @@ class Game:
 
     def send(self, action, _=""):
         if action == "widgets":
-            brief = [text for text, ends in self.brief if clock[0] < ends]
+            brief = [text for text, begins, ends in self.brief if begins <= clock[0] < ends]
             return "OK " + "\n".join(f"w{i}\t{x}" for i, x in enumerate(self.shown + brief + self.entries[:1] * self.window()))
         if action == "quicksave" and self.fault != "no save" and not self.entries:
             for name in ("quicksave.sav", "saves_meta.sav"):
@@ -238,7 +239,10 @@ class Game:
         if stage > self.stage:
             self.stage = stage
             text = f"Мне придётся сдать краденого добра как минимум на {named} золотых, запись {stage}."
-            self.entries.append("LOC_LE_TGStolenGoods_STAGE_LOG0 " + str(named) + " and more words here" if self.fault == "no words" else text)
+            text = "LOC_LE_TGStolenGoods_STAGE_LOG0 " + str(named) + " and more words here" if self.fault == "no words" else text
+            self.page["TG"] = text
+            if stage != 20:                                         # an answer in a talk writes without a window, run guild232202
+                self.entries.append(text)
 
     def counted(self):
         first, last = self.sums()
@@ -270,7 +274,7 @@ class Game:
             self.speaks(("Тебе нужно набраться опыта, тогда я смогу поручать тебе особые дела.", 9), ("Пополняй сундуки Гильдии, продавая краденое Онгару.", 9))
             self.write(20)
             if self.fault != "silent fence":
-                self.brief.append((f"Продано краденых товаров: {self.sold},00 золотых", clock[0] + 26))
+                self.brief.append((f"Продано краденых товаров: {self.sold},00 золотых", self.lines_[-1][2], self.lines_[-1][2] + 2.5))
         elif which == "106":
             self.speaks(("Серый Лис попросил меня решить одну проблему.", 5))
             self.offers = True
@@ -379,10 +383,10 @@ class Game:
                 self.give(int(c.ARROW, 16))
         if action.endswith("Activate") and self.door and not self.entries:
             if self.things.get(self.key) or self.fault == "open door":
-                self.brief.append(("Дверь открыта. Использован: Ключ от Шпиля Фросткрег.", clock[0] + 3))
+                self.brief.append(("Дверь открыта. Использован: Ключ от Шпиля Фросткрег.", clock[0], clock[0] + 3))
                 self.world = "L_PersistentDungeon"
             else:
-                self.brief.append(("Этот замок невозможно взломать. Вам нужен ключ.", clock[0] + 3))
+                self.brief.append(("Этот замок невозможно взломать. Вам нужен ключ.", clock[0], clock[0] + 3))
 
     def bag(self):
         rows = []
@@ -484,6 +488,8 @@ class Game:
             return self.row() if self.lines_ else "none"
         if body == king.ANSWER:
             return self.answered(arg)
+        if body == c.BOOK:
+            return "\n".join(f"{k}|{v}" for k, v in self.page.items()) if self.menu else "no journal"
         if body == c.ARMAND_AT:
             return "140.0" if self.fault == "Armand stands far" else "60.0"
         if body == c.CHIME:

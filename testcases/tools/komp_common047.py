@@ -116,6 +116,10 @@ ARMAND_AT = """
 JOBS = {"ru": "Особая работа", "en": "special jobs"}
 NOT_YET = {"ru": "набраться опыта", "en": "need more experience"}
 REFUSE = {"ru": "Не сейчас", "en": "Not right now"}
+BOOK = """
+ local vm=FindFirstOf("VMapMenuViewModel") if not valid(vm) then return "no journal" end local out={}
+ vm.Quests:ForEach(function(_,e) local q=e:get() out[#out+1]=q.Name:ToString().."|"..q.Body:ToString():gsub("[\\r\\n]+"," ") end) return table.concat(out,"\\n")
+"""
 CLOSE_TALK = 'local m=FindFirstOf("VDialogueMenuViewModel") if not valid(m) then return "no talk" end m:RegisterSendClickedCloseIcon() return "closed"'
 # R6. The two large fires of RockmilkCave, ActivatorFlameNode8, the game's numbers
 FIRES = ((3904, 1565, 7170), (3904, 1525, 7170), (3864, 1565, 7170), (3944, 1565, 7170), (3904, 1605, 7170))
@@ -733,6 +737,14 @@ class Stand(run.Run):
         self.windows()
         return self.notices[at:]
 
+    def book(self):
+        """The entries of the quests that run, as the page of the journal holds them. What an answer in a talk writes there comes without a window."""
+        self.windows()
+        self.open("Map")
+        rows = self.g.ask(BOOK).splitlines()
+        self.close()
+        return [x for x in rows if "|" in x]
+
     def entry(self, case, rows, amount):
         """One entry of the journal with this sum in it, in the language of the edition."""
         good = [x for x in rows if re.search(rf"(?<!\d){amount}(?!\d)", x)]
@@ -743,14 +755,22 @@ class Stand(run.Run):
     def ask_armand(self):
         """The talk about special jobs. Returns (is his answer «not yet», what he said to it, what came on the screen since before the talk). His greeting is no answer: it stays
         in the model, and in run guild202439 «no not yet at 250» was green by the greeting alone. The line with the sum may come while he still speaks."""
-        known = set(self.texts())
-        rows = self.talk("Armand", JOBS[self.language])
-        greeting = self.asked_at.split("\t")[3:4]
-        said = " ".join(dict.fromkeys(x.split("\t")[3] for x in rows if len(x.split("\t")) > 3 and x.split("\t")[3:4] != greeting)).strip()
-        if any(REFUSE[self.language] in x for x in self.options(rows).values()):
-            self.answer(rows, REFUSE[self.language])    # he has offered the work, and a talk with such a question does not end before it is answered
-        during = [x for x in self.texts() if x not in known]
-        seen = during + [x for x in self.said_after(lambda: self.g.ask(CLOSE_TALK), 4) if x not in during]
+        known, seen = set(self.texts()), []
+
+        def look():
+            new = [x for x in self.texts() if x not in known]
+            known.update(new)
+            seen.extend(new)
+        self.each = look                    # his script speaks while the talk is still open, and its line is gone three seconds later, run guild232202
+        try:
+            rows = self.talk("Armand", JOBS[self.language])
+            greeting = self.asked_at.split("\t")[3:4]
+            said = " ".join(dict.fromkeys(x.split("\t")[3] for x in rows if len(x.split("\t")) > 3 and x.split("\t")[3:4] != greeting)).strip()
+            if any(REFUSE[self.language] in x for x in self.options(rows).values()):
+                self.answer(rows, REFUSE[self.language])    # he has offered the work, and a talk with such a question does not end before it is answered
+        finally:
+            self.each = None
+        seen += [x for x in self.said_after(lambda: self.g.ask(CLOSE_TALK), 4) if x not in known]
         self.windows()
         return NOT_YET[self.language] in said, said[-300:], seen
 
@@ -772,7 +792,8 @@ class Stand(run.Run):
             late, said, seen = self.ask_armand()
             self.check("R8 Armand says «not yet» to a hero who has sold nothing", late, said, NOT_YET[self.language])
             rows = self.notices[at:] + self.journal(8)
-            self.entry("R8 the journal, stage 20", rows, first)
+            self.say("INFO", "R8 stage 20 comes as a window:", rows or "no", "· beside the talk:", [x for x in seen if len(x) > 40 and x not in said])
+            self.entry("R8 the journal, stage 20", self.book(), first)
         self.case("R8 begin", begin)
 
         def below():
