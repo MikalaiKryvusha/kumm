@@ -165,6 +165,15 @@ Learned with candidates c5 and c6 of 0.4.5 on 24 December 2026, 02:23 to 03:37, 
 - **Ask for a placed creature by its number, never by «the nearest of its kind».** The game holds creatures of the same class that nobody sees, 0 m away from the hero: three scamps and an ogre in run r9a, a wolf in run l0934, where every angle to «the wolf» came out as 0. What they are is not known, spare bodies are likely. `NEW` of `komp-combat/cases.py` before and after `placeatme` gives the number, and a stand checks first that its creature stands apart from the hero. 24 December 2026.
 - **Every travel costs memory.** After four of them with 4K stills the game held 21.5 GB, and 3 GB were left of the 51 the machine can promise. Cut a tour into starts of four or five places, `memwatch.py` beside it.
 
+Learned with the common run on 25 December 2026, 14:40 to 15:20, [report](../../reports/2026-12-25_komp_common047.md), `komp_common047.py`:
+
+- 🔴 **A method asked of an empty object ends the game,** `pcall` hears errors of Lua alone. `valid()` before every method of a field or of an element, a row of the bag may have no `form`.
+- **Lua in a Python string:** `"\\n"` in the source, else a real line break lands inside of the quotes and the file of the remote does not load. `luac -p -` reads it before the game does.
+- **Windows of quests come in a row,** ten of them after `setstage MG18KingofWorms 100`, a second apart. Wait until none has come for 4 s, `windows()`. Behind one of them a quicksave writes nothing and says nothing, and a press goes to the window.
+- **After `player.moveto <door>`** the hero looks at the door by himself. The model of the crosshair keeps the words of the last thing, ask the screen.
+- **How many of a thing the hero holds:** `Forms.holds(form(0x14))` of `komp_forms.py`, no menu. Give him one thing first and see it, then a 0 means something.
+- `forceav health 5000` left the hero of the test save at 73.
+
 ### Cost of the effect repair
 
 `lua testcases/tools/komp_status_cost.lua <new KrinikStatus.lua> <old one>` walks ten cases without the game, compares the results of both files and holds the new one to 1 ms per frame. `komp_status_cost_mutants.py` proves that the check can fail. For numbers from the game `komp_status_probe.py <KrinikStatus.lua> <copy>` writes a measuring copy: put it in place of the module for the run, read the `[KrinikProbe]` lines, never ship it. `os.clock` steps by 1 ms here, the copy uses GameplayStatics.GetAccurateRealTime.

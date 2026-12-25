@@ -114,6 +114,20 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0866 · 2026-12-25 · ❌→✅ · #oblivion #stand #lua #ue4ss #crash
+class: double-does-not-speak-the-language
+mechanized: `lua()` in testcases/tools/komp_common047_fake.py, luac over every piece of Lua and a method asked of a field without valid()
+**Context:** a stand of fourteen starts was walked against a double of the game, 62 plays, all as expected. The first start of the new part in the game was red from top to bottom.
+**Result:** ❌ the double compared the pieces of Lua as texts and never read them: seven had a line break inside of quotes. The repaired stand then ended the game: a row of the bag has an empty `form`, `GetFName()` on it is an access violation, and `pcall` hears errors of Lua alone. ✅ the parser of the real Lua and a search for unguarded methods run with the double, both were seen red on the very line.
+**Lesson:** a double proves the logic around the calls and nothing about the calls. What is written in another language goes through the parser of that language, and what a call does to an empty object is asked before the game.
+**Trigger:** Lua inside of a Python string · a method on a field of a struct · a green double before the first run.   → link: testcases/reports/2026-12-25_komp_common047.md
+
+### EXP-0865 · 2026-12-25 · ✅ · #oblivion #stand #testing #control
+**Context:** new cases for a pack that was not there yet. The same starts were run on the pack of today first, with the old numbers as what is wanted.
+**Result:** ✅ five runs on 0.4.6 found seven faults of the stand and showed bug 308, until then only read in the records. Each would have been a red line against the new mods an hour later. The first case of the stand was the control of its own eye: a thing is given and has to be seen, else a zero of keys says nothing.
+**Lesson:** a stand gets both numbers, the old and the new, and is run on the old pack first. A red line there is a fault of the stand by construction.
+**Trigger:** cases are written while the pack is composed · a case whose pass is a zero.   → link: testcases/reports/2026-12-25_komp_common047.md
+
 ### EXP-0864 · 2026-12-25 · ❌→✅ · #oblivion #git #merge #testing #claims
 class: evidence-of-another-revision
 none-cheap: one command for each feature branch, it needs the list of branches a release is made of

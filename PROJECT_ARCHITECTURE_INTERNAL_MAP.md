@@ -124,7 +124,9 @@ Framework skill source lives in `.kaif/skills-canonical/`. Use `node .kaif/kaif-
 
 - `github/mods/KrinikOblivionHeroLeveling/main.cpp` of the pack repository changes fifteen calls and 26 bytes of the game: the law of a potion, the chain of bottles, the points, the price of a level. `tools/pack050/leveling.py` builds it and lifts the limit in Simple Uncapped Skills.
 - `testcases/tools/komp_alchemy_dll.py <folder>` runs the built module beside the code of the game in Unicorn, no game needed. Its cases are those of `komp_alchemy_wrappers.py`, the numbers those of `komp_alchemy_model.py`.
-- `testcases/tools/komp_brew_module.py` and `komp_brew_rest.py` brew in the running game on the hidden desktop, both stand on `komp_brew201.py`.
+- `testcases/tools/komp_common047.py` is the common run of a release in short starts, `list` names them. It stands on Run of `komp-mods045/run.py`, asks 0.4.6 for the old numbers and every other pack for the new ones, and keeps saves for a later start in `.work/common047/saves`. `komp_common047_fake.py` is its double: one fault for each play, the parser of Lua, names that would hide those of run.py. `komp_travel047.py` and `komp_film047.py` have doubles of their own. Exit 0 green, 1 red, 2 no result.
+- `testcases/tools/komp_lost_repairs.py` asks what a plugin that left the pack gave to the mods that stayed, `komp_styles.py` whom a mod of combat styles touches. Both read plugins alone.
+- `testcases/tools/komp_brew_module.py` and `komp_brew_rest.py` brew in the running game on the hidden desktop, both stand on `komp_brew201.py`, whose double is `komp_brew201_fake.py`.
 - `testcases/tools/komp_look047.py` makes the stills of the roads, inns, wayshrines and wells of 0.4.7, seven starts.
 
 ## Key decisions embedded in the architecture

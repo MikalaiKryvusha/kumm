@@ -11,6 +11,19 @@
 
 **Effect.** Changes enemy combat parameters and pacing.
 
+**Whom it touches,** counted 25 December 2026 over the installed 0.4.6 by the last record of everybody, `python -B -X utf8 testcases/tools/komp_styles.py <Responsive Combat AI.esp>`. A style hangs on the record of a person or creature, who has none is not touched.
+
+| | Changed | Without a style | Another style |
+|---|---|---|---|
+| Creatures, 1066 | 750 | 27 | 289 |
+| People, 2744 | 477 | 2240 | 27 |
+
+- Changed: goblins, grummites, zombies, skeletons, wraiths, most ghosts and liches, rats, wolves, bears, boars, mountain lions, trolls, ogres, atronachs, clannfears, scamps, spider daedra, xivilai. Of people the archers and mages of bandits, marauders and vampires, conjurers, half of the necromancers and of the dremora.
+- Not changed: bandits, marauders and vampires with a blade or a club, their bosses, highwaymen, the Mythic Dawn, most guards. Minotaurs and slaughterfish have styles the mod leaves alone. The page of the author promises «especially bandits», of them only the archers and mages.
+- Of its 86 styles the longest pause between two actions is shorter in 82, a blow is held back for less time in 79, blocks are more frequent in 49, attacks in 44, dodges in 42, power attacks in 27. Nothing goes down.
+
+**How it is checked.** [OWNER] 25 December 2026 14:53 Minsk · «бой я сам проверю. Ты лишь проверь, что мод загружается и раотает под копотом». Our part is case R7 of the common run of 0.4.7: the engine holds the numbers of the plugin in memory.
+
 **Compatibility.** Shares GMST 0000AA07 with Actor Limit and Corpse Fix.
 
 **Integration and remaining work.** Include the styles in the next trial. Verify the winning combat setting and test combat in game.
