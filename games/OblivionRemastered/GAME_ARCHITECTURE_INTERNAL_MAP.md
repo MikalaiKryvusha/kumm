@@ -309,6 +309,7 @@ A caught soul is one byte, size 1 to 5, in the gem's own data list (`ExtraSoul`,
 
 ### How a ring is worn (25 December 2026, read in the executable and the assets, 1.512.105.0, the fingers seen in the game)
 
+- **Seen in the game on 25 December 2026:** the marks are as below, and the pictures of the rings lie in three ways, a third ring on the wrong hand, none left when one goes off, bare hands in the first person after a change of the view, 4830170. KrinikOblivionFourRings cures them, [research 82](../../researches/82_native_four_rings.md).
 - A worn ring is a mark in the extra data of the thing in the bag, 1B right hand, 1C left hand, any number of them. The number two stands in `AddWornItem` 659F4C0 alone. The record names one hand, 219 of 264 rings the right one.
 - Unreal hears of it by `Character_Body_Update_Right_Ring` and `…_Left_Ring`, slots 7 and 8 of `CharacterBodyPairingComponent`. The mesh hangs on `Jewelry_Ring_r_Socket` and `Jewelry_Ring_l_Socket`, bones `index_01_r` and `index_01_l`. Every other finger has bones and no socket.
 - 680BBD0 sends the whole outfit anew and gives one ring at most, always to the right hand [read, not seen in the game].

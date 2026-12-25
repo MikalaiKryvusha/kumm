@@ -29,3 +29,5 @@ Read ten SyncMap inputs on the Full RU stand. Recheck plugin IDs whenever the or
 - **Beside the matter:** MSPR warns that form 000EDA of ThievesGuildInfinitum has the model of the Varla stone, so the inventory may show that thing with the text and the button of the stone. Not looked at.
 
 **Check:** `python -B -X utf8 testcases/tools/komp_syncmap_log.py .work/mods045/runs`, and in MSPR.log the line `syncmap: run 1 on thread`.
+
+**A start hung for ever on 25 December 2026, 18:50,** in the very second this mod wrote its 585 pairs from the second thread, [bug 309](../../bugs/309_komp_start_hang_sync_map.md). That it is the cause is not shown. Nikolai was asked again at 19:20.
