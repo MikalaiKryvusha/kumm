@@ -1,18 +1,19 @@
 # KUMM — Current Status
 
-## 26 December 2026 · t10 stands in his game with his pictures, handover of the seventh coordinator
+## 26 December 2026 · the eighth coordinator, the common run on t10 goes on and the glass of the game is built
 
-[OWNER] 26 December 2026 01:54 Minsk · «пора закрывать твой чат». The seventh coordinator, session ee60dd7b, 25 December 23:45 to 26 December 01:57, closes here. **The handover, step by step: `.work/team047/HANDOVER_COORDINATOR.md`,** the text for the next chat: `.work/team047/prompt_coordinator9.md`.
+The eighth coordinator, session 6d1e25ca, since 26 December 01:57. [OWNER] 02:11 Minsk · «И давай продолжим программирование и тестирование сборки». Handover of the seventh: `.work/team047/HANDOVER_COORDINATOR.md`. No helper is at work, ❓ whether a third one is raised was asked at 01:58 and waits for his word.
 
 ### Where to continue, the newest first
 
-- [ ] 1. 🎯 **All books anew, seen a little from below.** [OWNER] 26 December 2026 01:54 Minsk, on the card of 707 · «все книги переснять, на них нужно смотреть слега снизу, а не как тут ты смотришь слегка сверху». The numbers and their view of today: [plan](plans/komp050_icons.md) and handover, part 1. Show him two or three books from several angles before all are taken.
-- [ ] 2. **His choice of pictures goes on,** page 5, port 50974, 243 open. 01:09 «остальные выберу позже», nothing presses him. After each batch: `put7.py go part`, test, commit, push.
-- [ ] 3. **The common run on t10,** catalogue d5e5627718d9, in his game since 01:29. Green: first start, water by rays 34 of 34, inventory with the new pictures, `guild` whole, `chimekept`. `chime` is right but for one place of the stand. `fire` ran at 01:55. Left: arrows, manyarrows, flowers, travel, posts, look. The helper was closed by Nikolai at 01:54 too, its handover `HANDOVER_build.md`, the text for a third one `prompt_build3.md`, raised only by his word. The file `.work/common047/stop` keeps every start back, take it away first.
-- [ ] 4. **The glass of the game as on the pictures,** [OWNER] 26 December 2026 00:29 Minsk · «то, как у тебя получилось стекло алхимических приборов, хрустального шара, часов - так нужно чтобы их модели выглядели и в игре». The first trial works, a navy patch has to go, [idea 41](ideas/oblivion/41_glass_like_on_the_pictures.md).
-- [ ] 5. Then his order: the next trial pack with the newer pictures, phase 2 of [epic 186](../OblivionRemastered/plans/186_EPIC_komp050_release.md), the trials 384 and 2727 for his eye.
+- [ ] 1. 🎯 **The common run on t10,** catalogue d5e5627718d9, in his game since 01:29. Green: first start, water by rays, inventory, `guild`, `chimekept`, `chime` but for one place of the stand, since 02:18 `fire` too, one burn takes 64 points. Running: `arrows`, `manyarrows`, `flowers`, log `.work/common047/queue10_4.log`. Behind them: travel, posts, look, in the order of `HANDOVER_build.md`, part 2. The coordinator runs it himself.
+- [ ] 2. **The glass of the game as on the pictures,** [OWNER] 26 December 2026 00:29 Minsk · «то, как у тебя получилось стекло алхимических приборов, хрустального шара, часов - так нужно чтобы их модели выглядели и в игре». The navy patch is understood: the material is drawn as water and swallows light, its numbers go to zero. `glass.py` and `test_glass.py` stand in `.work/ft_047/tools/pack050`, 6 tests green, a row in `build.py`, NOT committed: first a still in a room, `.work/glass188/room.py`, then his eye. [Idea 41](ideas/oblivion/41_glass_like_on_the_pictures.md).
+- [ ] 3. **His choice of pictures goes on,** when he likes: page 5, port 50974, 243 open, and page 6, port 50975, three books, one of them open. [OWNER] 26 December 2026 02:10 Minsk · «У тебя многие книги уже были правильно сняты»: 16 of 17 stay as they are, only the Mysterium Xarxes was wrong. After each batch: `put7.py go part`, test, commit, push. [Plan](plans/komp050_icons.md).
+- [ ] 4. Then his order: the next trial pack with the newer pictures and the glass, phase 2 of [epic 186](../OblivionRemastered/plans/186_EPIC_komp050_release.md), the trials 384 and 2727 for his eye.
 
-### Done in this chat
+The seventh coordinator, session ee60dd7b, 25 December 23:45 to 26 December 01:57, closed by his word of 01:54.
+
+### Done by the seventh
 
 - ✅ **He chooses the light himself since 25 December 23:50,** «короче, делайте мне с прогретой геометрией несколько вариантов по свету, я буду выбирать и нажимать ПРИНЯТО». The shoot of about 1300 shots is over. **457 pictures and 21 rings with his yes are in the private branch, 6f5da73,** t10 holds 341 of them. [The plan](plans/komp050_icons.md), [the guide](manuals/krinik_oblivion_icons/README.md), [the report](testcases/reports/2026-12-26_komp050_icons_and_glass.md).
 - ✅ The branch composes again: build record of the graphics module 38, the levels of our pictures begin at 512. `test_build.py` 30 of 30 on 965ef8e. Public half 0145c14, 37 commits, NOT pushed, his word.

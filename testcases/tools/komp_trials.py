@@ -6,6 +6,8 @@ Cases of testcases/TC_komp_trials180.md. [NOT-TESTED in the game]
   komp_trials.py step <lock name> <run> <trial>[,<trial>...]   one or more trials in that game, the names stand in TRIALS below
   komp_trials.py close <lock name> <run>         the game ends, the saves are compared
 
+Exit code: 0 done, 1 a red trial, 2 the start or the step has no RESULT.
+
 Nothing is saved. A trial gives the hero what it needs and reads the answer in the memory of the game or in the models of its menus, `komp_forms.py` and the remote.
 """
 import json
@@ -448,6 +450,7 @@ def inside(name, trials):
         assert trial in TRIALS, f"{trial} is none of {TRIALS}"
         run.case(trial, getattr(run, trial))
     session.say("RESULT", name, "FAILED: " + "; ".join(run.bad) if run.bad else "nothing failed")
+    return 1 if run.bad else 0
 
 
 def hidden(who, name, label, *words, join=False):
@@ -456,7 +459,9 @@ def hidden(who, name, label, *words, join=False):
     (WORK / "runs").mkdir(parents=True, exist_ok=True)
     output = WORK / f"{Path(name).name}_{label}.out"      # a run of another stand comes as a path
     code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), *(("--join", who) if join else ()), str(output), sys.executable, "-B", "-X", "utf8", __file__, *words]).returncode
-    print("\n".join(x[:600] for x in output.read_text("utf8", "replace").splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Traceback|Error:|GONE", x)), "\nexit", code, flush=True)
+    said = output.read_text("utf8", "replace")
+    print("\n".join(x[:600] for x in said.splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT) |Traceback|Error:|GONE", x)), "\nexit", code, flush=True)
+    return code if label == "close" or " RESULT " in said else 2
 
 
 if __name__ == "__main__":
@@ -464,16 +469,17 @@ if __name__ == "__main__":
     if step == "open":
         assert not session.running(), "a game is open"
         assert json.loads(turn.RECEIPT.read_text("utf-8-sig"))["profile"] == "full", "a Full edition has to be installed"
-        hidden(rest[0], rest[1], "open", "begin", rest[1])
+        sys.exit(hidden(rest[0], rest[1], "open", "begin", rest[1]))
     elif step == "step":
-        hidden(rest[0], rest[1], rest[2].split(",")[0], "inside", rest[1], rest[2], join=True)
+        sys.exit(hidden(rest[0], rest[1], rest[2].split(",")[0], "inside", rest[1], rest[2], join=True))
     elif step == "close":
-        hidden(rest[0], rest[1], "close", "end", rest[1], join=True)
+        ended = hidden(rest[0], rest[1], "close", "end", rest[1], join=True)
         tour.sheets(WORK / "runs" / rest[1])
+        sys.exit(ended)
     elif step == "begin":
         begin(rest[0])
     elif step == "inside":
-        inside(*rest)
+        sys.exit(inside(*rest))
     elif step == "end":
         session.stop(WORK / "runs" / rest[0])
     else:

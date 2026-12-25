@@ -1,4 +1,4 @@
-"""The exit codes of komp_wheel_slow.py and komp_brew_module.py without the game. Finding 5 of testcases/reports/2026-12-26_komp050_review4.md.
+"""The exit codes of komp_wheel_slow.py, komp_brew_module.py and komp_trials.py without the game. Finding 5 of testcases/reports/2026-12-26_komp050_review4.md.
 
   PYTHONPATH=.work/poison255/python python -B -X utf8 testcases/tools/komp_review050/stand_exit.py        the brews ask for unicorn, which lies in that folder
 
@@ -15,6 +15,7 @@ import types
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(TOOLS), str(TOOLS / "komp-mods045")]
 import komp_brew_module as brew  # noqa: E402
+import komp_trials as tries  # noqa: E402
 import komp_wheel_slow as wheel  # noqa: E402
 
 GREEN, RED, BROKEN = "12:00:00 RESULT x nothing failed", "12:00:00 RESULT x FAILED: W1", "Traceback"
@@ -55,6 +56,17 @@ with tempfile.TemporaryDirectory() as folder:
     for what, text, code, want in (("green", GREEN, 0, 0), ("a red case", RED, 1, 1), ("no RESULT and code 0", BROKEN, 0, 2), ("no RESULT and code 1", BROKEN, 1, 2)):
         wheel.subprocess = second(text, code)
         ask("wheel, step, " + what, want, lambda: wheel.main("step", "nobody", "x"))
+
+    # the trials, their `open` stands before the wheel
+    tries.WORK, tries.turn = folder, types.SimpleNamespace(mine=lambda: None)
+    tries.Trials, tries.session = lambda _: types.SimpleNamespace(bad=bad, case=lambda name, body: None, stones=None), types.SimpleNamespace(say=print)
+    ask("trials, inside, a red trial", 1, lambda: tries.inside("x", "stones"))
+    bad.clear()
+    ask("trials, inside, every trial green", 0, lambda: tries.inside("x", "stones"))
+    for what, label, text, code, want in (("open, green", "open", GREEN, 0, 0), ("open broke off, code 0", "open", BROKEN, 0, 2), ("a red step", "stones", RED, 1, 1), ("close, saves whole", "close", "verified 64", 0, 0),
+                                          ("close, saves not whole", "close", "the saves are not verified", 1, 1)):
+        tries.subprocess = second(text, code)
+        ask("trials, " + what, want, lambda: tries.hidden("nobody", "x", label, "word"))
 
     # the brews
     game = folder / "game"

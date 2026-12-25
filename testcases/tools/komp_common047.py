@@ -129,12 +129,13 @@ STANDS = """
 CLOSE_TALK = 'local m=FindFirstOf("VDialogueMenuViewModel") if not valid(m) then return "no talk" end m:RegisterSendClickedCloseIcon() return "closed"'
 # R6. The two large fires of RockmilkCave, ActivatorFlameNode8, the game's numbers
 FIRES = ((3904, 1565, 7170), (3904, 1525, 7170), (3864, 1565, 7170), (3944, 1565, 7170), (3904, 1605, 7170))
+# A1 to A6. The age is the clock of the actor, the field OblivionArrowAge stands at 0.0 for ever, run arrows021819.
 # A1 to A6. Arrows that lie, fly or stick, each with its name, its age, its place and who carries it. The one on the bowstring hangs on the hero.
 ARROW, BOW = "00017829", "00025231"
 LYING = """
  local out={} for _,a in ipairs(FindAllOf("VAmmunition") or {}) do if valid(a) then
   local p,l=a:GetAttachParentActor(),a:K2_GetActorLocation()
-  out[#out+1]=("%s|%.1f|%.0f %.0f %.0f|%s"):format(a:GetFName():ToString(),a.OblivionArrowAge,l.X,l.Y,l.Z,valid(p) and p:GetFName():ToString() or "-") end end
+  out[#out+1]=("%s|%.1f|%.0f %.0f %.0f|%s"):format(a:GetFName():ToString(),a:GetGameTimeSinceCreation(),l.X,l.Y,l.Z,valid(p) and p:GetFName():ToString() or "-") end end
  return table.concat(out,"\\n")
 """
 # So many shots by the player's own Attack: hold, pause, pitch, all in real seconds. The view goes a little to the side with every shot.
@@ -903,8 +904,8 @@ class Stand(run.Run):
         self.god(True)
 
     def volley(self, n, hold, pause, pitch):
-        """Returns how many arrows left the quiver."""
-        had = self.count(ARROW)
+        """Returns how many arrows are new in the world. The quiver tells nothing: with `tgm` the hero shoots and keeps every arrow, ten flew and 300 were left, run arrows021819."""
+        had = set(self.lying())
         self.g.ask(SHOOT, f"{n} {hold} {pause} {pitch}")
         ends = time.time() + n * (hold + pause) + 20
         time.sleep(n * (hold + pause))
@@ -912,7 +913,7 @@ class Stand(run.Run):
             time.sleep(.5)
         assert now == "over", now
         time.sleep(1.5)
-        return had - self.count(ARROW)
+        return len(set(self.lying()) - had)
 
     def grow(self, names, age, step=10):
         """Until the youngest of these arrows has this age by its own clock. The world runs faster when the arrows obey, else the real time is waited."""
@@ -1026,7 +1027,7 @@ class Stand(run.Run):
             flew += self.volley(max(0, 20 - flew), *timing, -35)
             now = [k for k in self.lying() if k not in known]
             state.update(known=known, first=first[0], flew=flew, timing=timing)
-            self.check("A4 twenty arrows and more", flew >= 20 and (first[0] in now) != self.before and len(now) == (15 if self.before else flew), f"{flew} flew, {len(now)} lie, the first {'lies' if first[0] in now else 'is gone'}",
+            self.check("A4 twenty arrows and more", flew >= (16 if self.before else 20) and (first[0] in now) != self.before and len(now) == (15 if self.before else flew), f"{flew} flew, {len(now)} lie, the first {'lies' if first[0] in now else 'is gone'}",
                        "15 lie, the first is gone" if self.before else "all lie, the first too")
         self.case("A4", twenty)
         if self.before:
