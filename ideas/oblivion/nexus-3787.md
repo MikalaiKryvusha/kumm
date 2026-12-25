@@ -4,6 +4,8 @@
 
 ✅ **Ready offline, not run in the game,** 25 December 2026, `tools/pack050/arrows.py` and `KrinikArrows.lua` on feature/mods-tail-047. Three numbers have to become 600: `ArrowDurationAfterCollideForEnv`, `ForPawns` and the setting `fArrowAgeMax`. The sixteenth arrow removes the first, `iArrowMaxRefCount`. ✅ [OWNER] 25 December 2026 14:20 Minsk, [interview 064](../../interviews/interview_064_komp_flowers_arrows.md), Q2 · «200 стрел». [AI] So the setting becomes 200, the price of 200 arrows in view is measured in the common run, case A6. [/AI] Cases A1 to A6.
 
+🔧 **Seen in the game on 26 December 2026, trial pack t10,** ten arrows and seven in a body lie at 100 s, one of 300 s goes back into the quiver. The seconds are real ones, as he wants them, a faster world does not change them. Open: that they go at 600 s, and the price of 200, [report](../../testcases/reports/2026-12-26_komp050_t10.md).
+
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:22. Ten real minutes (600 seconds), explicit exception to world time. Check actual timer semantics. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3787?tab=posts). Comment coverage is partial, no complete transcript.
 
 ## Original Nexus description

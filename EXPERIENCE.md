@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0880 · 2026-12-26 · ❌→✅ · #oblivion #art #materials #pack #recon
+class: the-archive-of-the-game-is-not-the-running-game
+mechanized: `glass.py` of the pack asks every other archive for the same materials and refuses when one stands before ours, `.work/glass188/probe.py` reads the numbers in the running game
+**Context:** the glass of the alchemy things could hardly be seen. Its materials were read out of the archive of the game, the root was found unable, and a stranger material of a statue was fitted with zeros, an archive and six tests.
+**Result:** ❌ the numbers of the running game were others: a mod of our own pack had taken the glass away, and its card had said so for three days, «look at an alembic first». Our archive would even have lost to it by the alphabet. ✅ two numbers in the game's own material do it, found in seven minutes once the trial stood in a room.
+**Lesson:** before a thing of the game is repaired, ask the running game with the pack what it holds, and grep the cards of our mods for the thing. A number that has to be set again although the file has it already is the sign.
+**Trigger:** «the game cannot», a material, a texture, a record read from the stock archive, a cure that needs a stranger part.   → link: ideas/oblivion/41_glass_like_on_the_pictures.md
+
 ### EXP-0879 · 2026-12-26 · ❌→✅ · #oblivion #art #light #control #owner #review
 class: the-guard-watches-the-sign-and-not-the-thing
 mechanized: `EVEN` in `testcases/tools/komp_items_shoot.py` takes the shadow of the clouds away before every batch and refuses when a sun keeps it

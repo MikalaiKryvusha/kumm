@@ -17,4 +17,6 @@
 - **Adaptation and text.** No text. Works on every version of the game.
 - **Quality.** Read number by number against the game: four materials get a lower tint, metal or roughness. The glass of the alchemy apparatus is moved to the material of windows (`M_Window_Layered`), much more than a number.
 
-**Open.** 🔴 The one bug on the page, 4 November 2026, unanswered: the glass of the alembic is not seen at all. Look at an alembic first. If it is gone, our archive leaves `MIC_apparatusnovice_glass` out.
+🔴 **Seen in our game on 26 December 2026 02:37 Minsk, trial pack t10:** the bug of the page is true, alembic and retort are gone, the hourglass is nearly so. The glass of the apparatus has no metal and a density of 0 0 0 here, the hourglass 0.1, the ball 0.08. [OWNER] 26 December 2026 02:44 Minsk · «ClutterGlareFix можно отказаться, если он тебе мешает». [AI] Our `0000_KrinikOblivionTweaks_Glass_P` takes these three materials, the mod keeps dishes, silver and bottles. When it is in the way there too it leaves. [/AI] [Idea 41](41_glass_like_on_the_pictures.md)
+
+**Open, as it stood before.** 🔴 The one bug on the page, 4 November 2026, unanswered: the glass of the alembic is not seen at all. Look at an alembic first. If it is gone, our archive leaves `MIC_apparatusnovice_glass` out.

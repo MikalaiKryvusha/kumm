@@ -212,11 +212,11 @@ class Game:
             self.things[self.pot[-1]] -= 1
         return "asked"
 
-    # the arrows: an age that grows with the world, or with the machine alone when they do not obey
+    # the arrows: their end comes by the machine, seen in the game on 26 December 2026. «obeys»: by the world
     def pass_time(self):
         spent, self.since = clock[0] - self.since, clock[0]
         for a in self.arrows.values():
-            a["age"] += spent * (self.pace if self.fault != "stubborn" else 1)
+            a["age"] += spent * (self.pace if self.fault == "obeys" else 1)
         end = 600 if self.new and self.fault != "short life" else 90
         self.arrows = {k: a for k, a in self.arrows.items() if a["age"] <= end or self.fault == "for ever"}
 
@@ -646,7 +646,7 @@ EXPECTED = [
     ("fire", "0.4.7", "no Kvatch", ("left the cave for Kvatch",)),
     ("arrows", "0.4.6", "", ()),
     ("arrows", "0.4.7", "", ()),
-    ("arrows", "0.4.7", "stubborn", ()),
+    ("arrows", "0.4.7", "obeys", ()),
     ("arrows", "0.4.7", "no module", ("A1 the module",)),
     ("arrows", "0.4.7", "short life", ("A2 at 100 s", "A3 the arrows", "A5", "A2 at 500")),
     ("arrows", "0.4.7", "for ever", ("gone after 620",)),

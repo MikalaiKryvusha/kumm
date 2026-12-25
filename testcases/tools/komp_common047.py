@@ -915,8 +915,9 @@ class Stand(run.Run):
         time.sleep(1.5)
         return len(set(self.lying()) - had)
 
-    def grow(self, names, age, step=10):
-        """Until the youngest of these arrows has this age by its own clock. The world runs faster when the arrows obey, else the real time is waited."""
+    def grow(self, names, age, step=1):
+        """Until the youngest of these arrows has this age. In real time: the old engine takes them away by a clock of its own, in a world ten times faster nine arrows lay at 626 s of the
+        world and 220 s of the machine, run arrows022529."""
         def youngest():
             return min((v[0] for k, v in self.lying().items() if k in names), default=None)
         first = youngest()
@@ -974,7 +975,7 @@ class Stand(run.Run):
         self.case("A3", creature)
 
         def hundred():
-            age = self.grow(set(ours) | set(body), 100, 1)      # by the clock of the machine, until the last arrow in the body is that old as well
+            age = self.grow(set(ours) | set(body), 100)         # until the last arrow in the body is that old as well
             still = self.lying()
             left, inside = [k for k in ours if k in still], [k for k in body if k in still]
             self.check("A2 at 100 s", (len(left) == 0) if self.before else (len(left) == len(ours) == 10), f"{len(left)} of {len(ours)}, the youngest {age} s", "none, 90 s is the end" if self.before else "all ten")
@@ -991,11 +992,13 @@ class Stand(run.Run):
             self.g.ask(TO_ARROW, floor)
             time.sleep(1)
             self.g.still("A5_arrow", 1920)
-            self.g.press("Actions/IA_Game_Actions_Activate", 3)
-            time.sleep(1.5)
-            gone = floor not in self.lying()
+            more = []
+            for _ in range(2):                  # the actor stays in the list for a while behind the picking, run arrows022529. What the player knows: the place gives one arrow and not two
+                self.g.press("Actions/IA_Game_Actions_Activate", 3)
+                time.sleep(1.5)
+                more.append(self.count(ARROW) - had)
             ours.pop(floor)
-            self.check("A5 an arrow of 300 s goes back into the quiver", gone and self.count(ARROW) == had + 1, f"gone {gone}, {self.count(ARROW) - had} more", "gone, one more")
+            self.check("A5 an arrow of 300 s goes back into the quiver", more == [1, 1], f"{more} more behind the first and the second press", "[1, 1]")
         self.case("A5", pick)
 
         def end():
@@ -1012,6 +1015,11 @@ class Stand(run.Run):
         self.g.console("set gamehour to 12")
         self.archer()
         state = {}
+        if not self.before:                 # the price first, no arrow lies yet: they would have to be waited for, eleven minutes
+            def none():
+                self.g.console("Altar.GraphicsOptions.ShowFPS 0")
+                state["without"] = self.frames("A6_without")
+            self.case("A6 none", none)
 
         def twenty():
             known = set(self.lying())
@@ -1048,15 +1056,11 @@ class Stand(run.Run):
         self.case("A4 201", many)
 
         def price():
-            self.g.console("Altar.GraphicsOptions.ShowFPS 0")
             session.say(self.scene.send("stow"))
             lying = len([k for k in self.lying() if k not in state["known"]])
             with_them = self.frames("A6_with")
-            self.grow({k for k in self.lying() if k not in state["known"]}, 660, 20)
-            left = len([k for k in self.lying() if k not in state["known"]])
-            without = self.frames("A6_without")
-            self.check("A6 the comparison is one of many arrows with none", lying > 150 and left == 0, [lying, left], "about 200 and 0")
-            self.say("SEE", "A6 the price of the arrows, ms a frame, median and worst", f"with {with_them}, without {without}", "the video card is not counted on the hidden desktop" if os.environ.get("KOMP_HIDDEN") else "the game in front")
+            self.check("A6 the comparison is one of many arrows with none", lying > 150 and "without" in state, [lying, state.get("without")], "about 200, and the numbers of before")
+            self.say("SEE", "A6 the price of the arrows, ms a frame, median and worst", f"with {with_them}, without {state.get('without')}", "the video card is not counted on the hidden desktop" if os.environ.get("KOMP_HIDDEN") else "the game in front")
         self.case("A6", price)
 
     def frames(self, label):
@@ -1429,7 +1433,7 @@ STARTS = {
     "rules": ("R1 to R5, R7 and the numbers of R6: shrines, stones and the well cast on the hero, the real standing stone, prices, rings, robe, a book that teaches, the styles of combat in memory", 8, None, "any pack, 0.4.6 gives the control"),
     "guild": ("R8, R9: Armand and the journal at the first and the last sum of the fences, in the language of the edition", 7, None, "any pack, once in Full RU and once in Full EN"),
     "fire": ("R6 by the real way: eight seconds in a camp fire of RockmilkCave, a still of Kvatch", 6, None, "any pack"),
-    "arrows": ("A1, A2, A3, A5: ten arrows in floor and wall and some in a body, at 100, 300, 500 and 620 s of their age", 8, None, "any pack. When an arrow does not age faster with the world it takes 15 min and says so"),
+    "arrows": ("A1, A2, A3, A5: ten arrows in floor and wall and some in a body, at 100, 300, 500 and 620 s of their age", 16, None, "any pack. In real time, the old engine takes the arrows away"),
     "manyarrows": ("A4, A6: twenty arrows, then 201, the time of a frame with 200 and with none", 9, None, "any pack, 0.4.6 ends behind the twenty"),
     "chime": ("N1, N2, N3: the reach in the two blueprints, the chime at 10, 40 and 100 m by its own tones, the plant is picked", 6, None, "any pack"),
     "chimekept": ("N4: the save beside the plant in a new start, one chime, the glow at night", 4, "chime", "`chime` before it in the same pack"),
