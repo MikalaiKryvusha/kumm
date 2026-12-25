@@ -29,7 +29,8 @@ sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
 SIDE, EXPOSURES = 2048, tuple(int(x) for x in os.environ.get("KOMP_ICON_EXPOSURES", "-8 -6 -4").split())
 # The model comes into the world and asks for its fine textures. They need some seconds, so the pictures are a call of their own.
 PLACE = """
- -- arg: model[|material,...][;model...], paths below /Game, - keeps the material of the model itself. All parts of a thing share the skeleton, so they stand at one place.
+ -- arg: model[|material,...[|x y z pitch yaw roll scale]][;model...], paths below /Game, - keeps the material of the model itself. All parts of a thing share the skeleton, so
+ -- they stand at one place. A thing of several stiff models has a place for each of them, as its blueprint says, PARTS reads it.
  local pc=controller() local h=pc:K2_GetPawn():K2_GetActorLocation() local gs=StaticFindObject("/Script/Engine.Default__GameplayStatics")
  local function asset(short)
   local path="/Game/"..short.."."..short:match("[^/]+$") local o=StaticFindObject(path)
@@ -40,7 +41,8 @@ PLACE = """
  KompIcon={actors={},parts={}}
  local pieces,low,high={},{X=1e9,Y=1e9,Z=1e9},{X=-1e9,Y=-1e9,Z=-1e9}
  for piece in arg:gmatch("[^;]+") do
-  local short,list=piece:match("^([^|]+)|?(.*)$") local mesh=asset(short)
+  local short,list,spot=piece:match("^([^|]+)|?([^|]*)|?(.*)$") local mesh=asset(short)
+  local at={} for n in spot:gmatch("%S+") do at[#at+1]=tonumber(n) end
   if not mesh then return "no model "..short end
   local cloth={} for m in list:gmatch("[^,]+") do
    local over=m~="-" and asset(m) or false
@@ -48,8 +50,16 @@ PLACE = """
    cloth[#cloth+1]=over
   end
   local b=mesh:GetBounds() local o,e=b.Origin,b.BoxExtent
-  for _,n in ipairs({"X","Y","Z"}) do low[n]=math.min(low[n],o[n]-e[n]) high[n]=math.max(high[n],o[n]+e[n]) end
-  pieces[#pieces+1]={mesh=mesh,cloth=cloth}
+  if #at==7 then                   -- turned any way it stays inside of the ball around its own origin
+   local far=0 for _,n in ipairs({"X","Y","Z"}) do far=far+(math.abs(o[n])+e[n])^2 end far=math.sqrt(far)*at[7]
+   local flat=at[4]==0 and at[5]==0 and at[6]==0
+   for i,n in ipairs({"X","Y","Z"}) do
+    low[n]=math.min(low[n],at[i]+(flat and (o[n]-e[n])*at[7] or -far)) high[n]=math.max(high[n],at[i]+(flat and (o[n]+e[n])*at[7] or far))
+   end
+  else
+   for _,n in ipairs({"X","Y","Z"}) do low[n]=math.min(low[n],o[n]-e[n]) high[n]=math.max(high[n],o[n]+e[n]) end
+  end
+  pieces[#pieces+1]={mesh=mesh,cloth=cloth,at=#at==7 and at or nil}
  end
  local e={X=(high.X-low.X)/2,Y=(high.Y-low.Y)/2,Z=(high.Z-low.Z)/2} local r=math.sqrt(e.X^2+e.Y^2+e.Z^2)
  local s=math.max(1,40/r)         -- a ring is smaller than the nearest thing a camera sees
@@ -64,6 +74,10 @@ PLACE = """
   if bones then c:SetSkinnedAssetAndUpdate(p.mesh,true) else c:SetStaticMesh(p.mesh) end
   a=gs:FinishSpawningActor(a,xf,1) KompIcon.actors[#KompIcon.actors]=a
   a:SetActorEnableCollision(false)
+  if p.at then
+   local t=p.at a:SetActorScale3D({X=s*t[7],Y=s*t[7],Z=s*t[7]})
+   a:K2_SetActorLocationAndRotation({X=h.X+t[1]*s,Y=h.Y+t[2]*s,Z=h.Z+6000+t[3]*s},{Pitch=t[4],Yaw=t[5],Roll=t[6]},false,{},true)
+  end
   c=bones and a.SkeletalMeshComponent or a.StaticMeshComponent
   for i,over in ipairs(p.cloth) do if over and i<=c:GetNumMaterials() then c:SetMaterial(i-1,over) end end
   c:PrestreamTextures(60,true,0)
@@ -73,6 +87,28 @@ PLACE = """
  local k=KompIcon
  k.x,k.y,k.z,k.r,k.hz=h.X+(low.X+high.X)/2*s,h.Y+(low.Y+high.Y)/2*s,h.Z+6000+(low.Z+high.Z)/2*s,r*s,e.Z*s
  return ("%s, half sizes %.1f %.1f %.1f, scale %.1f, %s materials"):format(bones and "worn" or "lying",e.X,e.Y,e.Z,s,count)
+"""
+# arg: a blueprint below /Game. Its models with the place of each, in the shape PLACE takes. The nodes hang in each other, so the places add up. [NOT-TESTED]
+PARTS = """
+ local path="/Game/"..arg.."."..arg:match("[^/]+$").."_C" local c=StaticFindObject(path)
+ if not valid(c) then LoadAsset("/Game/"..arg) c=StaticFindObject(path) end
+ if not valid(c) then return "no blueprint "..arg end
+ local out={} local maths=StaticFindObject("/Script/Engine.Default__KismetMathLibrary")
+ local function walk(node,base)
+  local t=node.ComponentTemplate local mine=base
+  if valid(t) and t.RelativeLocation then
+   local own=maths:MakeTransform(t.RelativeLocation,t.RelativeRotation,t.RelativeScale3D)
+   mine=base and maths:ComposeTransforms(own,base) or own
+   local ok,mesh=pcall(function() return t.StaticMesh end)
+   if ok and mesh and valid(mesh) and t.bVisible then
+    local l,r,s={},{},{} maths:BreakTransform(mine,l,r,s) l,r,s=l.Location or l,r.Rotation or r,s.Scale or s
+    out[#out+1]=("%s||%.3f %.3f %.3f %.2f %.2f %.2f %.4f"):format(mesh:GetFullName():match("/Game/(.-)%."),l.X,l.Y,l.Z,r.Pitch,r.Yaw,r.Roll,s.X)
+   end
+  end
+  node.ChildNodes:ForEach(function(_,e) local n=e:get() if valid(n) then walk(n,mine) end end)
+ end
+ c.SimpleConstructionScript.RootNodes:ForEach(function(_,e) local n=e:get() if valid(n) then walk(n,nil) end end)
+ return #out==0 and "no models" or table.concat(out,";")
 """
 # arg: folder, label, side, yaw, pitch, zoom, then the exposures. The camera stands at the angle yaw around the thing and looks at its middle, with a zoom above 1 at its lower end.
 SHOOT = """

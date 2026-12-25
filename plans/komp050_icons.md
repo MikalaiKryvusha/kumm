@@ -10,6 +10,15 @@ Achieve original inventory pictures made from the models of all item families in
 
 ## Plan and gates
 
+### All shields against the arm of the hero, 25 December 2026, 20:21 Minsk
+
+[OWNER] 20:21 Minsk · «Все щиты полностью перепроверить, как они сидят в руке героя. Подозреваю, что ты их вверх ногами наснимал»
+
+The truth is the arm and not the emblem. Every shield of Full is put on, raised to a block and photographed, and the axis of its model that points up is read from the component. Then the up of every picture is compared with it, the ones of t9 and the 25 repaired in 1a6ee6f. The spike of the Grummite shield points down by his earlier word, it is compared too and named to him if the arm says otherwise.
+
+- [ ] Table: shield, up of the model in the block, angle of the picture against it, verdict
+- [ ] Every wrong picture cut anew from its shot with the right turn, shown to him old beside new beside the arm
+
 ### Ring portraits, 25 December 2026, 20:13 Minsk
 
 [OWNER] «по всем кольцаv предложение: давай их все попробуем в таких ракурсах переснять». Two jewellery references, a clear stone and a violet stone. Keep the actual game model and metal. The stone faces the viewer above the opening at about twelve o'clock, the band forms a tall ellipse with the bottom toward the lower left. Keep transparency and compare both the inventory size and a close view.

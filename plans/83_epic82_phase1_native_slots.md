@@ -21,8 +21,9 @@ Determine how the unmodified game handles two ring positions and where an extens
 - [x] The step of the composer, `tools/pack050/four_rings.py` with `test_four_rings.py`, private 7f635ce of `feature/native-rings`, 25 December 18:10. The rows `four_rings` and `rings` were composed twice on the published 0.4.4 and verified. `ring_pictures.py` gives 200 pictures without Redux, one ring needed one name for both languages. Not merged into `0.4.7` yet: Codex has uncommitted work in `.work/ft_047`.
 - [x] The words: README of the module, `mods.json`, `chapters.json`, the tables of the README, seen in the game before they went in. Merged with KrinikOblivionIcons into `0.4.7`, private 7df5490 pushed, public 5e3ba67 not pushed.
 - [x] Trial pack t9 out of that, `.work/trial047/t9`, catalogue `7a1b18c5ed1a`, 25 December 19:23, all eight variants verified, the module in every Full and nothing of the old mod.
-- [ ] The first start of the composed pack.
-- [ ] C7 a ring of a quest, C13 the neighbours, C15 the cost with the bag open, the quick key of C3, a sword and a spell for C8, Full EN once.
+- [x] The first start of the composed pack, t9, 25 December 19:28, [report](../testcases/reports/2026-12-25_komp050_t9.md). With build 4 it is still to come, t10.
+- [x] C7, C13, the quick key of C3 with build 4, a sword and a spell for C8, C16 the ring that strips the hero, 25 December 19:28 to 20:04.
+- [ ] Full EN once. C15 has numbers and no scene of its own.
 - [x] A save of the old mod with four rings, C11, 19:00. It was made on 0.5.0 t9_chosen with Redux in it, the same mod as in 0.4.6.
 
 ## The build of the module, a proposal of 25 December 2026, 16:38, not shown to Nikolai yet

@@ -98,7 +98,7 @@ def main(folder, plan, first=0, end=None):
         nonlocal count
         ready = []
         for i, row in enumerate(batch):
-            spec = ";".join(p.removeprefix("/Game/") + "|" + ",".join(m.removeprefix("/Game/") if m else "-" for m in over) for p, over in row["parts"])
+            spec = ";".join(p.removeprefix("/Game/") + "|" + ",".join(m.removeprefix("/Game/") if m else "-" for m in over) + ("|" + at[0] if at else "") for p, over, *at in row["parts"])
             answer = run.g.ask(LOAD, f"{i} {spec}")
             if not answer.startswith(("worn", "lying")):
                 say("FAIL", row["label"], answer)
