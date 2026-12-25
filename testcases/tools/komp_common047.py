@@ -300,7 +300,12 @@ class Stand(run.Run):
 
     def bag(self):
         """The rows of the bag as a player sees them, {place, worn, count, price, armour, name}."""
-        self.open("Inventory")
+        # A notice of the guild comes up to twenty seconds behind the others and lies over the bag: the list below it is an old one, run key152232.
+        for _ in range(4):
+            self.windows()
+            self.open("Inventory")
+            if self.g.ask(run.POPUP) == "no window":
+                break
         rows = [x.split("|", 5) for x in self.g.ask(BAG).splitlines() if x.count("|") >= 5]
         return [dict(place=r[0], worn=r[1] == "1", count=int(r[2]), price=float(r[3]), armour=float(r[4]), name=r[5]) for r in rows]
 
@@ -469,7 +474,8 @@ class Stand(run.Run):
             self.move(64867, 144482, 39342)
             time.sleep(2)
         self.case("T6 arrival", arrival)
-        self.case("T3", lambda: self.try_door("T3 the door opens with the key", opens=True))
+        # moveto turns his face to the door. Behind the arrival he stood with his back to it, and the words of the door were still on the screen, run key152232.
+        self.case("T3", lambda: (self.to_the_door(), self.try_door("T3 the door opens with the key", opens=True)))
 
         def book():
             self.travel(f"player.moveto {number(MEMOIRS)}")
