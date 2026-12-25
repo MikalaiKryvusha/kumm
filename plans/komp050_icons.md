@@ -75,7 +75,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 | Staffs and arrows | close to the head, not the whole length |
 | Bows | the arc up to the left, the string below and seen on any ground, a light core with a dark edge |
 | Tools, spoons, ladles, kitchen knives, oars, broom, shovel, pitchfork | the working end up to the right, close to it. Pickaxe, hammer, scythe and sickle stand upright, he has accepted them |
-| Keys and what is shaped like one | the bit up to the right |
+| Keys and what is shaped like one, the lockpick too | the bit up to the right. [OWNER] 26 December 2026 00:20 Minsk · «отмычка это почти ключ, так что вправо вверх должна смотреть» |
 | Rolls of cloth, yarn | aslant, going away from the viewer |
 | Stones of souls, welkynd and like stones | upright |
 | Flat things, tablets, stars, panels | parallel to the picture |
