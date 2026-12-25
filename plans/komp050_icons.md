@@ -59,6 +59,8 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 - [ ] Page 4, port 50973: all other stiff things, the red weapons of daedra and Mehrunes with the darker noon, 13 weapons shot anew, clothes in the old and in the newer light, 25 black things a step lighter
 - [ ] **All 38 shields once more, lighter,** [OWNER] 26 December 2026 00:17 Minsk · «щиты темноваты», the same word stands on ten cards of page 3. Four lights each, two of noon at -4.3 and -3.6, two of the milk room at -5 and -4.4, `shields7.py`, they come on page 4
 - [ ] **The tear of Garridan, 706,** [OWNER] 26 December 2026 00:22 Minsk · «было по свету лучше, давай попробуем как было, но кончиком вперед, и вообще несколько вариантов нужно». Eight shots with the tail to the viewer, `tear7.py`, page 4. The lockpick 676 is turned already, `fixes7.json`
+- [ ] **Page 3 is answered, 00:24 Minsk, 181 accepted, 21 sent back.** [OWNER] 26 December 2026, on the cards: 709 nirnroot «батвой вправо нужно» · 741 scythe «можно верх оставить как у лопаты, метлы» · 772 cheap wine «этикеткой к камере повернуть» · 775 pelt of the wolf «некрасиво, нужны несколько вариантов» · 15 shields «темновато». Shots in `more7.py`, all of it comes on page 4
+- [ ] My own faults, found on a sheet of kin and not by him: hoe 665 and rake 728 had been cut from the wrong side by the fitting of `again.py`, score 0.42 and 0.25. Below 0.6 the score says look, not take
 - [ ] What he sends back with «Заменить» gets further lights and a page of its own
 - [ ] Behind his answers: `put.py` reads the answers of every page, then the branch
 
@@ -75,13 +77,15 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 | Swords, daggers, axes, arms of the gatekeeper, torches | the point or the head up to the left, the flat side seen, a curved blade with its belly down |
 | Staffs and arrows | close to the head, not the whole length |
 | Bows | the arc up to the left, the string below and seen on any ground, a light core with a dark edge |
-| Tools, spoons, ladles, kitchen knives, oars, broom, shovel, pitchfork | the working end up to the right, close to it. Pickaxe, hammer, scythe and sickle stand upright, he has accepted them |
+| Tools, spoons, ladles, kitchen knives, oars, broom, shovel, pitchfork | the working end up to the right, close to it, the scythe at its blade too. Pickaxe, hammer and sickle stand upright, he has accepted them |
 | Keys and what is shaped like one, the lockpick too | the bit up to the right. [OWNER] 26 December 2026 00:20 Minsk · «отмычка это почти ключ, так что вправо вверх должна смотреть» |
 | Rolls of cloth, yarn | aslant, going away from the viewer |
 | Stones of souls, welkynd and like stones | upright |
 | Flat things, tablets, stars, panels | parallel to the picture |
 | Amulets | the face to the camera, the chain up |
-| Plants | the root down |
+| Plants | the root down. The nirnroot with its leaves to the right |
+| Bottles | the label to the camera |
+| Pelts | several ways, he chooses |
 | Glass | is seen: a dark edge and gleams, `glass3.py keep В` |
 | Rings | portrait, the stone up, soft even light from all sides, no deep shadows |
 | Light | from above, no large shadow over the upper part of a thing. A blade gleams, white on steel is no fault |

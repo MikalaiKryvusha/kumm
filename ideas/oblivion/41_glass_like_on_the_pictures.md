@@ -1,6 +1,6 @@
 # The glass of the game looks as on our pictures
 
-**Created:** 2026-12-26 00:32 +03:00 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** 🔲 ordered by him, first facts read from the archives, nothing tried in the game
+**Created:** 2026-12-26 00:32 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** 🔲 ordered by him, first facts read from the archives, nothing tried in the game
 **Outbound:** [the pictures and their glass](../../plans/komp050_icons.md) · [notes on product photography](../../researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md) · [game map](../../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «Glass of the small things»
 
 [OWNER] 26 December 2026 00:29 Minsk · «то, как у тебя получилось стекло алхимических приборов, хрустального шара, часов - так нужно чтобы их модели выглядели и в игре»
