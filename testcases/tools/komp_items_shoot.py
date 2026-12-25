@@ -11,6 +11,7 @@ import tempfile
 import time
 
 import komp_icon_shot as icon
+import komp_sky as sky
 from komp_session import say
 from run import Run
 
@@ -45,6 +46,17 @@ InventoryBatch=nil
 return 'cleared'
 """
 
+WARM, HOUR = .4, 12
+
+
+def light(said):
+    """The strength of the milk room out of what komp_sky.py reads, None for the sky of the game. There the lower half is black or below 1."""
+    lines = [x for x in said.splitlines() if " visible=true " in x]
+    if not lines:
+        raise RuntimeError("no sky light is seen: " + said[:200])
+    lower = float(re.search(r"lower=(\S+)", lines[0])[1])
+    return round(lower, 1) if lower >= 1 else None
+
 
 def main(folder, plan, first=0, end=None):
     rows = json.loads(Path(plan).read_text("utf8"))
@@ -57,6 +69,10 @@ def main(folder, plan, first=0, end=None):
         if not row["views"] or len({str(yaw) for yaw, _ in row["views"]}) != len(row["views"]):
             raise ValueError(f"Empty or duplicate views of {key}")
     rows = rows[int(first):int(end) if end else None]
+    # "sky" in a row: the strength of the milk room it is meant for, nothing for the light of the game
+    asked = {row.get("sky") for row in rows}
+    if len(asked) > 1:
+        raise ValueError(f"One plan, one light: {asked}")
     out = Path(os.environ.get("KOMP_ICONS_OUT") or Path(folder) / "icons").resolve()       # one store of shots for several starts of the game
     out.mkdir(exist_ok=True)
     from PIL import Image
@@ -64,8 +80,9 @@ def main(folder, plan, first=0, end=None):
     def receipt(row):
         return out / (row["label"] + ".json")
 
+    # What the shot was taken with stands in the receipt: a cold camera, another hour or another sky is another picture of the same plan. The light is in the row.
     def recipe(row):
-        return json.dumps([icon.SIDE, row], sort_keys=True)
+        return json.dumps([icon.SIDE, {**row, "warm": row.get("warm", WARM), "hour": HOUR}], sort_keys=True)
 
     def valid(row, directory=out):
         if directory == out and (not receipt(row).exists() or receipt(row).read_text("utf8") != recipe(row)):
@@ -92,8 +109,11 @@ def main(folder, plan, first=0, end=None):
     pending.unlink(missing_ok=True)
     if not left:
         return
-    run.con("set gamehour to 12", "fw 00038EF0")
+    run.con(f"set gamehour to {HOUR}", "fw 00038EF0")
     time.sleep(12)
+    here, wanted = light(run.g.ask(sky.BODY, "look")), next(iter(asked))
+    if here != wanted:
+        raise RuntimeError(f"The plan is meant for {wanted or 'the light of the game'}, the game has {here or 'its own light'}: komp_sky.py")
     count, failed, start = 0, [], time.monotonic()
     skies = {}
 
@@ -135,10 +155,10 @@ def main(folder, plan, first=0, end=None):
                 light = "studio " if row.get("studio") else ""
                 # The colour is taken first, and a view nobody has asked for yet has only the coarse geometry of Nanite, the mask behind it the fine one: white slits, a rim of sky
                 # and angular shapes, seen on 25 December 2026. The same view taken before, some frames earlier, brings the fine geometry in.
-                for warm in (True, False) if row.get("warm", .4) else (False,):
+                for warm in (True, False) if row.get("warm", WARM) else (False,):
                     answer = run.g.ask(TAKE, f"{i} {lens} {light}{stage.as_posix()}/ {row['label']} {icon.SIDE} {yaw} {pitch} {row.get('zoom', 1)} {row.get('exposure', -5)}")
                     if warm:
-                        time.sleep(row.get("warm", .4))
+                        time.sleep(row.get("warm", WARM))
                 if not answer.startswith("taken"):
                     raise RuntimeError(f"{row['label']}: {answer}")
             if not valid(row, stage):
@@ -164,7 +184,7 @@ def main(folder, plan, first=0, end=None):
         batch = left[at:at+7]
         pending.write_text("active", "utf8")
         # The clock of the game goes on: after half an hour of shooting the sun was low and polished steel had lost its gleam, 25 December 2026, seen by Nikolai.
-        run.con("set gamehour to 12")
+        run.con(f"set gamehour to {HOUR}")
         # A channel error blocks even a cleanup RPC. Keep the witness so the
         # next healthy session can clear the scene before trusting any receipt.
         blocked = False
