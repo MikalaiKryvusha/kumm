@@ -1,6 +1,6 @@
 # The glass of the game looks as on our pictures
 
-**Created:** 2026-12-26 00:32 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** 🔲 ordered by him, first facts read from the archives, nothing tried in the game
+**Created:** 2026-12-26 00:32 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** 🔧 the first trial shows the glass, the numbers of the material are to be found
 **Outbound:** [the pictures and their glass](../../plans/komp050_icons.md) · [notes on product photography](../../researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md) · [game map](../../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «Glass of the small things»
 
 [OWNER] 26 December 2026 00:29 Minsk · «то, как у тебя получилось стекло алхимических приборов, хрустального шара, часов - так нужно чтобы их модели выглядели и в игре»
@@ -24,7 +24,9 @@
 
 ## Ways, in the order they are tried
 
-- [ ] 0. The quickest look, no code: `parts` of a row for `komp_items_shoot.py` takes a material for each slot, so an instance of the ice, of the crystal and of the potion on `SM_apparatusalembicnovice_glass`, one shot each beside today's glass.
+- [x] **0 is done, 26 December 2026 01:27, and it works:** `/Game/Art/Environment/Architecture/statue/MIC_GarridanFrozenIce` on the bulbs of alembic, hourglass and ball gives form, edge and gleams, today's glass is nearly invisible beside it, [report](../../testcases/reports/2026-12-26_komp050_icons_and_glass.md). Open: a navy patch in a part of the bulb, in daylight and in the milk room alike. [AI] Suspects, none proven: the picture of the ice (`Opacity Mask`, `BC_ColorTint`), `Use Depth in Opacity`, refraction that looks at the black below the stage. [/AI] Next: the same material on a thing in a room of a mages guild, then a dynamic child with `Min Opacity`, `Max Opacity`, `Depth_Bias`, `Refraction_Index` and the tint one by one.
+- [ ] 0a. The way into the pack, when the numbers are found: three copies of that instance under the names of the three glasses, `under_her_name()` of `oblivion_ui.py` does the same for pictures, with the numbers changed. No new shader, no Lua.
+- [x] 0b. The quickest look, no code: `parts` of a row for `komp_items_shoot.py` takes a material for each slot, so an instance of the ice, of the crystal and of the potion on `SM_apparatusalembicnovice_glass`, one shot each beside today's glass.
 - [ ] 1. In the running game, by the remote, no file: a dynamic child of each material, `Opacity `, `RoughnessMin`, `Metallic` and the refraction turned one by one, a sheet of stills. All settings of the root are listed, any with fresnel, rim or edge in its name is tried. Refraction alone may give the dark edge, as real glass does.
 - [ ] 2. When settings are enough: the three materials changed in our own archive, the same tool chain as the pictures, a row of its own in the composer.
 - [ ] 3. When they are not: another translucent root of the game with a rim is looked for in `/Game/Materials`, water, ice, ghosts.
