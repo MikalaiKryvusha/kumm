@@ -1452,6 +1452,9 @@ def inside(step, name):
 
 
 def start(step, who):
+    if (WORK / "stop").exists():        # whoever has to leave lays this file down: the start that runs comes to its end, none begins behind it, and the queue stops at the 2
+        print("stopped by .work/common047/stop, no game was started")
+        return 2
     os.environ["KOMP_LOCK_WHO"], os.environ["KOMP_CALM"] = who, "1"
     turn.WHO = who
     turn.mine()
