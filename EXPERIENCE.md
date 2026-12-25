@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0864 · 2026-12-25 · ❌→✅ · #oblivion #git #merge #testing #claims
+class: evidence-of-another-revision
+none-cheap: one command for each feature branch, it needs the list of branches a release is made of
+**Context:** the independent reading of release 0.5.0. Two reports proved the camera on the wheel in the game, the release branch had «camera-wheel-047» among its merges.
+**Result:** ❌ the merge was older than the work: the branch had gone on from build 4 to build 9, the reports spoke of 9 and the pack held 4, with eight cases of the offline model red. No test of the composer saw it, all of them compare the pack with its own sources. ✅ `git log --oneline <release>..<feature branch>` over every feature branch named the two missing commits in one second.
+**Lesson:** a report proves the revision it ran on. Before a pack is composed ask every feature branch of the release what it has that the release has not, and compare the build number in the report with the one in the pack.
+**Trigger:** a feature branch lives on after its merge · a report names a build, a commit or a digest.   → link: testcases/reports/2026-12-25_komp047_review.md, finding 10
+
 ### EXP-0863 · 2026-12-25 · ❌→✅ · #oblivion #testing #stand #owner
 class: stand-in-hides-the-order
 mechanized: `komp_alchemy_dll.py`, case N4, red on the old module. For the advice there is no guard
