@@ -1,6 +1,6 @@
 # Bug 308 — Nobody gives the key of Frostcrag Spire, the tower stays shut in every published Full
 
-**Status:** 🔧 the cause is read in the records of the installed 0.4.6, not seen in the game yet. The repair is being written by the chat «дороги», row `tower_key` of 0.4.7
+**Status:** 🔧 seen in 0.4.6: the archmage had robe and hood and no key, 25 December 2026 14:42, run old144017. The repair, row `tower_key`, is merged into 0.4.7 and not seen in the game yet
 **Severity:** S2: a whole house of the game, its altars and its travel are closed for every player of Full who plays by the rules
 **Version/build:** Full 0.4.1, 0.4.2, 0.4.4, 0.4.5 and 0.4.6, both languages, by the packs on the disk. Fixed Vanilla: to be confirmed that it does not hold the mod
 **When/context:** 25 December 2026 14:13, found by the chat «Моды дорог Krinik Oblivion 0.4.7» while reading mod 1496
@@ -29,6 +29,8 @@
 | script 000D54 of the start | the same | names the form, the line that gave the key is gone from the text |
 | quest 000D53 | Unofficial Oblivion Remastered Patch.esp | the line `player.additem FrostcragSpireKey 1` is a comment |
 | anything else, containers and scripts included | none | |
+
+In the game, Full RU 0.4.6, `komp_common047.py old`, 25 December 2026 14:42: before stage 100 of MG18KingofWorms the bag holds no key, after it robe and hood came, ten seconds later the key was still missing. The stand sees a thing that is given, case T0. What the door says was not readable, a window of the guild lay over it.
 
 ## Root cause
 
