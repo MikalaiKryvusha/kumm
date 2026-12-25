@@ -23,7 +23,7 @@ Determine how the unmodified game handles two ring positions and where an extens
 - [x] Trial pack t9 out of that, `.work/trial047/t9`, catalogue `7a1b18c5ed1a`, 25 December 19:23, all eight variants verified, the module in every Full and nothing of the old mod.
 - [ ] The first start of the composed pack.
 - [ ] C7 a ring of a quest, C13 the neighbours, C15 the cost with the bag open, the quick key of C3, a sword and a spell for C8, Full EN once.
-- [x] A save of the old mod with four rings, C11, 19:00. It was made on 0.5.0 t8 with Redux in it, the same mod as in 0.4.6.
+- [x] A save of the old mod with four rings, C11, 19:00. It was made on 0.5.0 t9_chosen with Redux in it, the same mod as in 0.4.6.
 
 ## The build of the module, a proposal of 25 December 2026, 16:38, not shown to Nikolai yet
 

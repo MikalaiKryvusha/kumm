@@ -30,4 +30,4 @@ Read ten SyncMap inputs on the Full RU stand. Recheck plugin IDs whenever the or
 
 **Check:** `python -B -X utf8 testcases/tools/komp_syncmap_log.py .work/mods045/runs`, and in MSPR.log the line `syncmap: run 1 on thread`.
 
-**A start hung for ever on 25 December 2026, 18:50,** in the very second this mod wrote its 585 pairs from the second thread, [bug 309](../../bugs/309_komp_start_hang_sync_map.md). That it is the cause is not shown. Nikolai was asked again at 19:20.
+**A start hung for ever on 25 December 2026, 18:50,** in the very second this mod wrote its 585 pairs from the second thread, [bug 309](../../bugs/309_komp_start_hang_sync_map.md). That it is the cause is not shown. Nikolai was asked again at 19:20. [OWNER] 25 December 2026 19:25 Minsk · «TesSyncMapInjector - нам не нужен?» [AI] A question, answered with «no, we do not need it» and the reasons. His yes to taking it out is still to come. [/AI]

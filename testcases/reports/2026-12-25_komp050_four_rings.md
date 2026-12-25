@@ -1,6 +1,6 @@
 # Test run report: four rings of our own, KrinikOblivionFourRings 1.0.0
 
-**Created:** 2026-12-25 18:46 +03:00 +03:00 · **Run by:** the third coordinator of 0.5.0, Claude Opus 5.6 · **Version/build:** builds 1 to 3 of the module, Full RU 0.5.0, trial pack t8 of Codex, 1.512.105.0
+**Created:** 2026-12-25 18:46 +03:00 +03:00 · **Run by:** the third coordinator of 0.5.0, Claude Opus 5.6 · **Version/build:** builds 1 to 3 of the module, Full RU 0.5.0, trial pack t9_chosen of Codex, catalogue 30a13062dfd5, 1.512.105.0
 
 ## Work
 

@@ -42,7 +42,7 @@ Steam 1.512.105.0, static reading of the executable and of the reflection dump `
 
 ### Seen in the game, 25 December 2026, 18:25 to 18:36, runs r1 and r2 of `komp_rings.py`
 
-Full RU, the pack t8 with Redux and its scripts out, a hero with nothing on, five rings that each raise another attribute.
+Full RU, the pack t9_chosen of Codex with Redux and its scripts out, a hero with nothing on, five rings that each raise another attribute.
 
 - **The marks are as read above.** Without any module: the first ring goes to the right hand, the second, a right one too by its record, to the left. The third takes the right one off, its effect ends.
 - **The picture then lies.** The third ring has the mark of the right hand and its model hangs on the LEFT socket, the emerald that is worn there has no model any more. When the emerald goes off, no ring is on a hand while the silver one is worn. So the second copy of the rule, 6807CC3, is a fault the player sees with two rings, no load is needed for it.
