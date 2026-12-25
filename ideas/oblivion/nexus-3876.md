@@ -1,6 +1,6 @@
 # [Pell's Gate - Quaint addon](https://www.nexusmods.com/oblivionremastered/mods/3876)
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.1. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.1. [/AI] [Issue 38](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/38), closed when a pack holds it.
 
 [AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). monkeyangie, file 14199. Checked a world transition to the settlement. Inspect structures visually. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
 

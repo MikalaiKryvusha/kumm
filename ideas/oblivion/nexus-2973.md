@@ -1,6 +1,6 @@
 # Enhanced Goblin Wars
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.0. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.0. [/AI] [Issue 34](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/34), closed when a pack holds it.
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved Frequent 1.0.0, 13 December 13:12. Keep Goblin Jim changes and UORP collision updates. Comments report lost interior fog values and mention compatibility patches. Compare edited cells and avoid overriding parent records unnecessarily. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/2973?tab=posts). Comment coverage is partial, no complete transcript.
 

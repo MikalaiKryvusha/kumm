@@ -1,6 +1,6 @@
 # Responsive Combat AI
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.0. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.0. [/AI] [Issue 35](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/35), closed when a pack holds it.
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). [OWNER] 21:02 Minsk. «Я говорил, что нужен». Approved for integration. [AI] 86 styles do not overlap trial Full. Only shared setting is iNumberActorsInCombatPlayer, 50 vs 80. Suggest preserving 80. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/2792?tab=posts). Comment coverage is partial, no complete transcript.
 

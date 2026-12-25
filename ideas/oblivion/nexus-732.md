@@ -1,6 +1,6 @@
 # [Higher Thieves' Guild Fence Amounts](https://www.nexusmods.com/oblivionremastered/mods/732)
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI] [Issue 9](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/9), closed when a pack holds it.
 
 **Krinik Modified** · LameJames · [interview #054, Q4](../../interviews/interview_054_komp_040_scope.md). The private Full variant uses the original quest layout, remaster dialogue notifications and UORP quest entry. Ten thresholds are five times vanilla, 250 to 5000. The archive's X3 values are deliberately replaced. The four additional late quest scripts and all six special jobs responses use the corresponding new thresholds. The separate greeting 00017C2A only calls the hero a novice and retains its previous greeting condition. Check advancement on a fresh hero.
 

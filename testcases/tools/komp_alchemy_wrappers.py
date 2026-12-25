@@ -37,6 +37,8 @@ def i32(x):
 
 
 class Game:
+    base = 0                                            # where the image lies, komp_alchemy_dll.py puts it where the game has it
+
     def __init__(self, broken=""):
         self.broken = broken
         self.image, self.parts = memoryview(model.EXE.read_bytes()), []
@@ -51,28 +53,34 @@ class Game:
         self.stand_ins()
         self.wrappers()
 
+    def real(self, at):
+        """An address of the game as it lies here. The objects of the stand stay where they are."""
+        return at + self.base if at < IMAGE else at
+
     # -- memory --------------------------------------------------------------------------------------------------------------
     def page(self, at):
         at &= ~0xFFF
         if at in self.mapped:
             return True
-        if not (0x1000 <= at < IMAGE or STUBS <= at < STUBS + 0x10000 or HEAP <= at < HEAP + 0x20000 or STACK <= at < STACK + 0x10000):
+        if not (0x1000 <= at - self.base < IMAGE or STUBS <= at < STUBS + 0x10000 or HEAP <= at < HEAP + 0x20000 or STACK <= at < STACK + 0x10000):
             return False
         self.u.mem_map(at, 0x1000)
         self.mapped.add(at)
         for size, va, raw, start in self.parts:
-            if at < IMAGE and va <= at < va + size:
-                body = bytes(self.image[start + at - va:start + min(raw, at - va + 0x1000)])
+            if va <= at - self.base < va + size:
+                body = bytes(self.image[start + at - self.base - va:start + min(raw, at - self.base - va + 0x1000)])
                 self.u.mem_write(at, body)
         return True
 
     def put(self, at, body):
+        at = self.real(at)
         for p in range(at & ~0xFFF, at + len(body), 0x1000):
             assert self.page(p), hex(at)
         self.u.mem_write(at, body)
         self.u.ctl_remove_cache(at, at + len(body))
 
     def get(self, at, size):
+        at = self.real(at)
         self.page(at)
         return bytes(self.u.mem_read(at, size))
 
@@ -101,7 +109,7 @@ class Game:
         self.q(0x9480018, VOID)
         self.q(HERO, TABLE)
         self.q(HERO + 0x148, TABLE + 0x1000)
-        self.q(TABLE + 0x7B8, 0x660D4C0)
+        self.q(TABLE + 0x7B8, self.real(0x660D4C0))
         self.q(MENU + 0x190, LIST)
         self.q(MENU + 0x120, POTION)
         self.q(ITEM + 0x28, EFFECT)
@@ -120,7 +128,7 @@ class Game:
                 u.reg_write(RAX, value & 0xFFFFFFFFFFFFFFFF)
             if number is not None:
                 self.x(0, number)
-        self.u.hook_add(UC_HOOK_CODE, run, begin=at, end=at)
+        self.u.hook_add(UC_HOOK_CODE, run, begin=self.real(at), end=self.real(at))
 
     def stand_ins(self):
         r = self.u.reg_read
@@ -130,7 +138,7 @@ class Game:
         def power():
             self.x(0, self.x(0) ** self.x(1))
         self.put(model.POWF, b"\xc3")
-        self.u.hook_add(UC_HOOK_CODE, lambda *_: power(), begin=model.POWF, end=model.POWF)
+        self.u.hook_add(UC_HOOK_CODE, lambda *_: power(), begin=self.real(model.POWF), end=self.real(model.POWF))
         self.stand_in(0x65B17E0, whole=lambda: model.skilled(self.own, self.luck))
         self.stand_in(0x65AEF60, lambda: {ALCHEMY: self.own, LUCK: self.luck}.get(r(RDX) & 0xFF, 40))
         self.stand_in(0x65B3590, lambda: sum(self.own >= n for n in (25, 50, 75, 99)))
@@ -148,7 +156,7 @@ class Game:
         self.q(TABLE + 0x228, self.code(b"\xc3", lambda: (self.give(r(X.UC_X86_REG_R9) & 0xFFFFFFFF), self.spoil())))
         # The raise of a level, 65F11C0 as read: the need is paid, the rest stays, the own skill is one higher, then the new need, 65F21D0, still runs as the code of the game.
         self.put(0x65F11C0, b"\xe9" + i32(0x65F21D0 - 0x65F11C5))
-        self.u.hook_add(UC_HOOK_CODE, lambda *_: self.raise_level(), begin=0x65F11C0, end=0x65F11C0)
+        self.u.hook_add(UC_HOOK_CODE, lambda *_: self.raise_level(), begin=self.real(0x65F11C0), end=self.real(0x65F11C0))
 
     def give(self, n):
         self.given = n
@@ -273,7 +281,7 @@ class Game:
 
     # -- one run ------------------------------------------------------------------------------------------------------------------
     def go(self, begin, end, **registers):
-        u = self.u
+        u, begin, end = self.u, self.real(begin), self.real(end)
         self.page(STACK + 0x7000), self.page(STACK + 0x8000)
         for name, value in {"rsp": STACK + 0x8008, "rbp": STACK + 0x7800, "r12": 0, "r13": 0, "r14": 0, "rbx": 0, "rsi": 0, "rdi": 0, "r15": 0, **registers}.items():
             u.reg_write(getattr(X, "UC_X86_REG_" + name.upper()), value)
@@ -290,7 +298,7 @@ class Game:
         self.put(MENU + 0x138, b"\0")
         for n, value in ((6, float(self.mortar)), (7, 0.0), (8, 0.0), (9, 0.0)):
             self.u.reg_write(X.UC_X86_REG_XMM0 + n, struct.unpack("<I", struct.pack("<f", value))[0])
-        self.go(0x67A452B, 0x67A489B, r13=MENU, rbx=1)
+        self.go(0x67A452B, 0x67A489B, r13=MENU, rbx=1, rsp=STACK + 0x8000)  # inside of a function the stack is even
         return self.said["strength"], self.said["time"], struct.unpack("<i", self.get(POTION + 0x118, 4))[0]
 
     def brew(self, herbs):
@@ -318,11 +326,12 @@ PAGE = {"REHE": {25: (5, 11), 50: (9, 20), 100: (16, 34), 200: (25, 54), 400: (3
 WORN = {0: (1.00, 1.72), 10: (1.07, 1.83), 61: (1.38, 2.51), 549: (2.90, 9.05)}
 
 
-def cases(broken=""):
+def cases(broken="", make=None, throws_each=6000):
     """The first thing that does not hold, or None."""
+    make = make or Game
     effects = model.effects()
     seen = 0
-    g = Game(broken)
+    g = make(broken)
     for name, rows in PAGE.items():
         for skill, answer in rows.items():
             g.own, g.plus, g.luck, g.mortar = min(99, skill), max(0, skill - 99), 50, 50
@@ -352,7 +361,7 @@ def cases(broken=""):
             if abs(got[2] - gold) > 1.001 or got[2] > gold + 1e-3:
                 return f"P4 the price of a potion at {skill} with {worn:+} is {got[2]}, wanted {gold:.1f}"
             seen += 1
-    g = Game(broken)
+    g = make(broken)
     # E1, one brew: his points for every bottle, the bottles that are paid are those in the bag, one herb brings 5.
     for herbs in (1, 2, 3, 4):
         for own, plus, worn in ((20, 0, 0), (30, 0, 0), (60, 0, 0), (99, 1, 0), (99, 301, 0), (20, 4, 0), (30, 0, -10), (99, 1, 61), (99, 1, 549)):
@@ -371,11 +380,11 @@ def cases(broken=""):
     # E4, the same with things on: a ring opens the chain at 20 + 10, and at 100 the means are those of the page.
     for skill, worn in ((25, 0), (100, 0), (200, 0), (400, 0), (20, 10), (100, 10), (100, 61), (100, 549)):
         g.own, g.plus, g.worn = min(99, skill), max(0, skill - 99), worn
-        throws = [g.throw() for _ in range(6000)]
-        mean, want = sum(throws) / 6000, model.chain(skill + worn)
+        throws = [g.throw() for _ in range(throws_each)]
+        mean, want = sum(throws) / throws_each, model.chain(skill + worn)
         if skill == 100 and worn in WORN and (abs(want - WORN[worn][1]) > .006 or abs(model.law(100 + worn) - WORN[worn][0]) > .006):
             return f"E4 the page says {WORN[worn]} for {worn:+}, the formula {model.law(100 + worn):.2f} and {want:.2f}"
-        spread = (sum((t - mean) ** 2 for t in throws) / 6000 / 6000) ** .5
+        spread = (sum((t - mean) ** 2 for t in throws) / throws_each ** 2) ** .5
         if abs(mean - want) > 4 * spread:
             return f"E{'4' if worn else '3'} {mean:.2f} bottles at {skill} with {worn:+}, wanted {want:.2f}"
     # N1, the need of a level: Alchemy goes on above 99, before and after the script has set the skill back, the 20 other skills stay.
@@ -402,7 +411,7 @@ def cases(broken=""):
             return f"W1 {n} brews of {herbs} herbs from 25 to 100, the page says {brews}"
         seen += 1
     # Q1, a brew every 0.2 s above 100, the script beats twice a second: no brew without points, and own + 594 never loses a level on the way.
-    q = Game(broken)
+    q = make(broken)
     lost, highest = quick_brews(q, 0.2)
     if lost or highest != q.trained():
         return f"Q1 {lost} of 300 fast brews gave no point"

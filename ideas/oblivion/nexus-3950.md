@@ -1,6 +1,6 @@
 # [Playful Flame Atronach Sound Replacer Remastered](https://www.nexusmods.com/oblivionremastered/mods/3950)
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI] [Issue 14](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/14), closed when a pack holds it.
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved conditional on June use. Confirmed line 116, original Quieter Attack. Public question about folder path. Use the archive structure. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3950?tab=posts). Comment coverage is partial, no complete transcript.
 

@@ -1,6 +1,6 @@
 # Oh Well
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «пишем сами». [AI] Proposed for 0.4.9. Our own. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «пишем сами». [AI] Proposed for 0.4.9. Our own. [/AI] [Issue 26](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/26), closed when a pack holds it.
 
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md) · **Page for him:** [verdicts](../../researches/oblivion/nexus_verdicts_ru.html)
 > **Status:** **Decided:** our own, after 0.4.5. The advice was: write our own

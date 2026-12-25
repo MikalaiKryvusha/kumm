@@ -1,6 +1,6 @@
 # No Starting Map Markers
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.9. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.9. [/AI] [Issue 18](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/18), closed when a pack holds it.
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved per interview 044 Q1. 44 visible markers, first visit unlocks fast travel. Adapt three guide markers and the Cloud Ruler Temple stage in MQ04. Posts mention marker reversion on relaunch and after removal. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/259?tab=posts). Comment coverage is partial, no complete transcript.
 

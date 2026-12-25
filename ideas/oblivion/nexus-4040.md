@@ -1,6 +1,6 @@
 # [Max Possible Oblivion Gates](https://www.nexusmods.com/oblivionremastered/mods/4040)
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.0. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.0. [/AI] [Issue 33](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/33), closed when a pack holds it.
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Postgame approved: quarter of the crisis chance, cap 30 after MQ16. Using the peak 50% as the reference gives 12.5%. During crisis 90. Seven game-day cooldown per site. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/4040?tab=posts). Comment coverage is partial, no complete transcript.
 

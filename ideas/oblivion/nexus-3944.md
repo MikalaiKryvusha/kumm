@@ -1,6 +1,6 @@
 # [Vicious Trolls Sound Replacer Remastered](https://www.nexusmods.com/oblivionremastered/mods/3944)
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.8. [/AI] [Issue 13](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/13), closed when a pack holds it.
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved conditional on June use. Confirmed line 117. Public comments praise the sound and request other creature soundsets. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/3944?tab=posts). Comment coverage is partial, no complete transcript.
 

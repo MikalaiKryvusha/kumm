@@ -1,6 +1,6 @@
 # [Wayshrines - Quaint addon](https://www.nexusmods.com/oblivionremastered/mods/3967)
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.9. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.9. [/AI] [Issue 23](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/23), closed when a pack holds it.
 
 [AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). monkeyangie, file 14446. Used the side statue variant as planned. One point visited, not a complete traversal. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
 

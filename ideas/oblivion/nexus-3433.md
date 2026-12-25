@@ -1,6 +1,6 @@
 # [Lanterns of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/3433)
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.9. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.4.9. [/AI] [Issue 21](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/21), closed when a pack holds it.
 
 [OWNER] 2026-12-12 22:55 Minsk · Approved by Nikolai. This is the intended road in trailer 3. Scope if included is Full RU and EN. No installation at the time of this decision. [Batch decisions](../../../OblivionRemastered/researches/92_mod_report.md). <!-- attribution-ok: OblivionRemastered/researches/92_mod_report.md, December 12 owner decision log, and KUMM commit 70a1c81a -->
 

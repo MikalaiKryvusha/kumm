@@ -1,6 +1,6 @@
 # Alternative Sprint
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «сначала смотрим, брать/не брать решим отдельно». [AI] Proposed for 0.4.8. A look in the game first, whether it is taken is decided apart. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «сначала смотрим, брать/не брать решим отдельно». [AI] Proposed for 0.4.8. A look in the game first, whether it is taken is decided apart. [/AI] [Issue 15](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/15), closed when a pack holds it.
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:19, Closed Palms, supersedes earlier rejection. Comments mention staff animation and visual arm problems. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/384?tab=posts). Comment coverage is partial, no complete transcript.
 

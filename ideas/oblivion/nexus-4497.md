@@ -1,6 +1,6 @@
 # [Outer Suburbs ALL-IN-ONE](https://www.nexusmods.com/oblivionremastered/mods/4497)
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.1. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу». [AI] Proposed for 0.5.1. [/AI] [Issue 37](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/37), closed when a pack holds it.
 
 [AI] 2026-12-14 · [Full trial 112](../../../OblivionRemastered/plans/112_settlements.md). Skullzy, file 18799 · **Krinik Modified**. Separated repurposed base forms. Toddtest belongs to the Anvil tower only. Localized 44 named fields, six keys and four script message sets. Purchased properties and key use still need gameplay evidence. [Evidence](../../testcases/reports/2026-12-14_komp040_settlements112.md). Earlier intake notes below predate this trial.
 

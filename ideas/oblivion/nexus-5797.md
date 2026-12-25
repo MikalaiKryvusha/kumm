@@ -1,6 +1,6 @@
 # Loud Nirnroot Range
 
-🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «пишем сами x4 дистанцию». [AI] Proposed for 0.4.9. Our own, four times the distance. [/AI]
+🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «пишем сами x4 дистанцию». [AI] Proposed for 0.4.9. Our own, four times the distance. [/AI] [Issue 24](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/24), closed when a pack holds it.
 
 > **Created:** 2026-12-10 · **Parent:** [KOMP mod intake](README.md) · [owner brief](28_oblivion_krinik_additional_mod_candidates.md)
 > **Status:** read by the seat alchemy047b, 2026-12-24 23:03 +03:00, no code, nothing seen in the game. **Decided:** the variant ×4, owner brief, «Нужен вариант ×4». `coord047` gave it to our own small mods on 24 December 2026 22:40. The version is open: his order said 0.4.8, [his table of versions](../../reports/komp_approved_mods_versions_ru.md) says 0.4.9
