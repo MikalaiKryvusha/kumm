@@ -164,6 +164,7 @@ def look(folder, only=""):
         case.ask(rings.OFF)
         case.ask('SetHud(true) return "interface"')
     say("DONE", len(done), "known, failed:", bad or "none")
+    return bad
 
 
 def turn(up):
@@ -184,12 +185,13 @@ if __name__ == "__main__":
     elif word == "table":
         table(KUMM / ".work/rings050/runs" / rest[0])
     elif word == "inside":
-        look(*rest)
+        sys.exit(1 if look(*rest) else 0)
     elif word == "look":
         folder = KUMM / ".work/rings050/runs" / rest[0]
         output = folder / f"shields_{time.strftime('%H%M%S')}.out"
         code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), "--join", WHO, str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside",
                                str(folder), *rest[1:]]).returncode
         print("\n".join(x[:300] for x in output.read_text("utf8", "replace").splitlines() if any(w in x for w in (" shields ", " READ ", " FAIL ", " DONE ", "Traceback", "Error"))), "\nexit", code)
+        sys.exit(code)                          # 1: a shield was not read, or it broke off. Nothing may go on behind that
     else:
         raise SystemExit(__doc__)
