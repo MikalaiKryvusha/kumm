@@ -114,6 +114,22 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0872 · 2026-12-25 · ❌→✅ · #oblivion #testing #lua #fault-injection
+class: one-broken-place-instead-of-every-place
+mechanized: `every_command` in tools/pack050/test_water_rays.lua of the pack, the engine refuses each command of the switch in turn, on and off, with and without the player's own light
+**Context:** a reader broke the switch of the water at one command and found settings left behind. The two older cases for errors broke the first command alone and were green for hours.
+**Result:** ✅ a loop over all commands took three lines more than the one case. It showed the reported fault and a second one nobody had seen: the question to the video card left the rays on.
+**Lesson:** code that writes a list of settings can fail behind each of them. Break it at every step in a loop and ask for the first state, one chosen step proves that step alone.
+**Trigger:** a test named «an error does not …» with one place of the error in it.   → link: testcases/reports/2026-12-25_komp050_review2.md
+
+### EXP-0871 · 2026-12-25 · ❌→✅ · #oblivion #testing #stand #control
+class: nothing-changed-because-nothing-was-asked
+mechanized: `komp_rings.py quick` prints what the hero wears before and behind each press, REMOTE.md asks for the key of a worn thing beside it
+**Context:** a fifth ring on a quick key had to be refused. Three presses, the same four rings each time, the case looked green.
+**Result:** ❌ the key held the amulet, the ring had never been on it. ✅ A second key, for a ring that was worn, had to take it off and did not: the stand was wrong. With the right thing on the key the refusal held, and a false sentence on the screen came to light, bug 310.
+**Lesson:** a case whose pass is «nothing happens» needs a twin whose pass is «something happens», by the same way, in the same minute.
+**Trigger:** refused, blocked, unchanged, the same as before.   → link: testcases/reports/2026-12-25_komp050_t9.md
+
 ### EXP-0869 · 2026-12-25 · #oblivion #inventory #rendering #retry
 class: stale-render-at-a-reused-name
 mechanized: [capture receipt and isolated staging](testcases/tools/komp_items_shoot.py), [pitch-only retry and actor cleanup](testcases/reports/2026-12-25_komp050_icons.md). A complete PNG and mask at the expected resolution can still belong to an earlier view.

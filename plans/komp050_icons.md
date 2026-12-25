@@ -10,6 +10,12 @@ Achieve original inventory pictures made from the models of all item families in
 
 ## Plan and gates
 
+### Ring portraits, 25 December 2026, 20:13 Minsk
+
+[OWNER] «по всем кольцаv предложение: давай их все попробуем в таких ракурсах переснять». Two jewellery references, a clear stone and a violet stone. Keep the actual game model and metal. The stone faces the viewer above the opening at about twelve o'clock, the band forms a tall ellipse with the bottom toward the lower left. Keep transparency and compare both the inventory size and a close view.
+
+- [ ] Before the next scheduled shoot, read .work/team047/TO_CODEX.md. Use .work/icon_review/rings_portrait_pilot.json on the guarded hidden desktop via komp_items_shoot.py. Three poses of three real models, followed by rings_portrait1.json through rings_portrait3.json for all 34 paths. Use the specified turn in the cut. Treat the angles as candidates until seen. Correct the pose of signet rings independently. Show the comparison with existing icons and preserve the current files pending selection. Plans verified for 34 distinct labels, 9 pilot shots. No portrait capture yet.
+
 ### Full gallery review, 25 December 2026
 
 [OWNER] 19:20 Minsk · «гоу, напиши координатору, возьми еще работы» · 19:38 «это HTML можно положить в Github и сослаться на него в README и в релизноутсах 0.5.0, и на него же сослаться в руководстве пользователя». Both coordinators received the request. The fourth coordinator's assignments and the response are in .work/team047/TO_CODEX.md and FROM_CODEX.md. [Page report](../testcases/reports/2026-12-25_komp050_icon_review.md).
