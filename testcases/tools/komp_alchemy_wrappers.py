@@ -9,7 +9,8 @@ The code of the installed executable, Steam 1.512.105.0, runs in Unicorn at its 
 Everything the wrappers call into and that needs a living hero is a stand-in: the own skill, the class, the record of a skill, the raise of a level. After a stand-in and after a wrapper all
 registers a function of Windows may spoil are spoilt, so a call site that counts on one of them is found.
 What this cannot show: that the menu calls these places in the game, what the window writes, the speed. Those are the cases C1 to C10 of testcases/TC_komp_alchemy.md.
-His answers are open, so both ways of question 2 are built: `time` False, the strength grows and the duration stands, or True, both grow. An effect without a strength grows in its duration.
+His answers of 25 December 2026 13:20, KUMM interviews/interview_062_komp_alchemy.md: his chain alone, 10, 20, 40 and 5 points, strength and duration both grow, a raised Alchemy counts in every number of a brew.
+So a brew reads the living value of the skill, `living`, and the price of a level the trained one, `trained`.
 """
 import math
 import random
@@ -36,8 +37,8 @@ def i32(x):
 
 
 class Game:
-    def __init__(self, broken="", time=False, raised=False):
-        self.broken, self.time, self.raised = broken, time, raised
+    def __init__(self, broken=""):
+        self.broken = broken
         self.image, self.parts = memoryview(model.EXE.read_bytes()), []
         pe = struct.unpack_from("<I", self.image, 0x3C)[0]
         count, opt = struct.unpack_from("<H", self.image, pe + 6)[0], struct.unpack_from("<H", self.image, pe + 20)[0]
@@ -187,6 +188,10 @@ class Game:
         """The skill of the hero without elixirs and things: the own one and what the uncapped part holds."""
         return self.own + self.plus
 
+    def living(self):
+        """The value a brew reads, slot 0x578: with rings, signs, things of the altar, and with a skill damaged by an illness below the trained one."""
+        return max(0, self.trained() + self.worn)
+
     def wrappers(self):
         r, w, bad = self.u.reg_read, self.u.reg_write, self.broken
         for site, target, which, results in ((0x67A468D, 0x68A2050, 3, ("strength", "time")), (0x67A46C7, 0x68A1F10, 2, ("alone",)), (0x67A46FB, 0x68A22E0, 2, ("strength",))):
@@ -196,7 +201,7 @@ class Game:
         def skill():
             assert r(RCX) == HERO and r(RDX) & 0xFFFFFFFF == ALCHEMY
             mult, base = self.f(0x8FB49D8), struct.unpack("<i", self.get(0x8FB49C8, 4))[0]
-            self.law = max(0.0, self.trained() + (self.worn if self.raised else 0) + self.luck * mult + base)
+            self.law = max(0.0, (self.trained() if bad == "a ring does not count in the strength" else self.living()) + self.luck * mult + base)
             if bad == "the limit of 100 stays":
                 self.law = min(100.0, self.law)
             self.spoil()
@@ -228,7 +233,7 @@ class Game:
 
         def own():
             asked = r(RDX) & 0xFFFFFFFF
-            value = self.trained() if asked == ALCHEMY else 40
+            value = 40 if asked != ALCHEMY else self.living() if bad == "a ring makes a level dearer" else self.trained()
             self.spoil()
             w(RAX, value)
         if bad != "the need stays that of 99":
@@ -249,7 +254,7 @@ class Game:
 
         def ends():
             for kind, at in zip(results, slot["to"]):
-                if kind != "time" or self.time != (self.broken == "the duration follows the wrong answer"):
+                if kind != "time" or self.broken != "the duration stands":
                     self.put(at, struct.pack("<f", self.f(at) * model.law(self.law)))
             self.put(after + 6, slot["back"])
             self.spoil()
@@ -260,8 +265,9 @@ class Game:
 
     def throw(self):
         """His chain: the first bottle always, with the perk bottle n has the chance Alchemy / n in whole per cent, the first failure ends it. The dice and the comparison are the game's."""
-        n, skill = 1, self.trained()
-        while self.own >= 25 and math.ceil(skill / (n + 1)) / 100 >= self.dice.randrange(32768) / 32767:
+        n, skill = 1, self.trained() if self.broken == "a ring does not count in the bottles" else self.living()
+        perk = self.own if self.broken == "the perk asks for the own skill" else self.living()
+        while perk >= 25 and math.ceil(skill / (n + 1)) / 100 >= self.dice.randrange(32768) / 32767:
             n += 1
         return n
 
@@ -307,79 +313,84 @@ class Game:
 
 
 # -- the cases ---------------------------------------------------------------------------------------------------------------------
-# The numbers of the page that lies with Nikolai, researches/oblivion/alchemy_questions_ru.md: strength and seconds by the skill, answer A and answer B.
-PAGE = {"REHE": {25: ((5, 34), (5, 11)), 50: ((9, 34), (9, 20)), 100: ((16, 34), (16, 34)), 200: ((25, 34), (25, 54)), 400: ((37, 34), (37, 79))},
-        "INVI": {25: ((1, 95), (1, 95)), 100: ((1, 296), (1, 296)), 400: ((1, 687), (1, 687))}}
+# The numbers he chose by, interview 062: strength and seconds by the skill. At 100 with a ring of 10, one thing of the altar and nine: the strength in hundredths of that at 100.
+PAGE = {"REHE": {25: (5, 11), 50: (9, 20), 100: (16, 34), 200: (25, 54), 400: (37, 79)}, "INVI": {25: (1, 95), 100: (1, 296), 400: (1, 687)}}
+WORN = {0: (1.00, 1.72), 10: (1.07, 1.83), 61: (1.38, 2.51), 549: (2.90, 9.05)}
 
 
 def cases(broken=""):
     """The first thing that does not hold, or None."""
     effects = model.effects()
     seen = 0
-    for time in (False, True):
-        g = Game(broken, time)
-        for name, rows in PAGE.items():
-            for skill, answers in rows.items():
-                g.own, g.plus, g.luck, g.mortar = min(99, skill), max(0, skill - 99), 50, 50
-                got = g.potion(effects[name])
-                if got[:2] != answers[time]:
-                    return f"P1 the page says {answers[time]} for {name} at {skill}, the menu made {got[:2]}"
-                seen += 1
-        # P2, every effect of a herb: what the menu writes is the potion of 100 times the law, both rounded as the game does it. P3, at 100 it is the potion of today, with the price.
-        for skill, luck, mortar in ((5, 50, 25), (25, 30, 50), (60, 100, 75), (100, 50, 50), (150, 50, 100), (400, 80, 50)):
-            g.own, g.plus, g.luck, g.mortar = min(99, skill), max(0, skill - 99), luck, mortar
-            law = max(0.0, skill + .4 * luck - 20)
-            k = model.law(law)
-            for name, (cost, no_time, no_strength) in effects.items():
-                top, now = (model.raw(s + .25 * mortar, cost, no_time, no_strength) for s in (100, law))
-                want = [1 if no_strength else top[0] * k, 1 if no_time else top[1] * (k if time or no_strength else 1)]
-                if no_time and no_strength:
-                    want = [1, 1]
-                if skill == 100 and luck == 50:
-                    want = list(now)
-                got = g.potion((cost, no_time, no_strength))
-                gold = (law + .25 * mortar) * .45
-                for a, b in zip(got, (*want, None)):
-                    if b is not None and a != model.whole(b) and abs(b % 1 - .5) > 2e-3:
-                        return f"P2 {name} at {skill}, luck {luck}, mortar {mortar}: the menu made {got}, wanted {want}"
-                if abs(got[2] - gold) > 1.001 or got[2] > gold + 1e-3:
-                    return f"P4 the price of a potion at {skill} is {got[2]}, wanted {gold:.1f}"
-                seen += 2
+    g = Game(broken)
+    for name, rows in PAGE.items():
+        for skill, answer in rows.items():
+            g.own, g.plus, g.luck, g.mortar = min(99, skill), max(0, skill - 99), 50, 50
+            got = g.potion(effects[name])
+            if got[:2] != answer:
+                return f"P1 the page says {answer} for {name} at {skill}, the menu made {got[:2]}"
+            seen += 1
+    # P2, every effect of a herb: what the menu writes is the potion of 100 times the law, both rounded as the game does it. P3, at 100 it is the potion of today, with the price.
+    # P5, a ring, a sign, a thing of the altar and a damaged skill count point for point: 40 with a ring of 60 brews as 100.
+    for skill, worn, luck, mortar in ((5, 0, 50, 25), (25, 0, 30, 50), (60, 0, 100, 75), (100, 0, 50, 50), (150, 0, 50, 100), (400, 0, 80, 50),
+                                      (20, 10, 50, 50), (40, 60, 50, 50), (100, 61, 50, 50), (100, 549, 50, 75), (300, 122, 60, 100), (100, -30, 50, 50)):
+        g.own, g.plus, g.worn, g.luck, g.mortar = min(99, skill), max(0, skill - 99), worn, luck, mortar
+        law = max(0.0, skill + worn + .4 * luck - 20)
+        k = model.law(law)
+        for name, (cost, no_time, no_strength) in effects.items():
+            top, now = (model.raw(s + .25 * mortar, cost, no_time, no_strength) for s in (100, law))
+            want = [1 if no_strength else top[0] * k, 1 if no_time else top[1] * k]
+            if no_time and no_strength:
+                want = [1, 1]
+            if skill + worn == 100 and luck == 50:
+                want = list(now)
+            got = g.potion((cost, no_time, no_strength))
+            gold = (law + .25 * mortar) * .45
+            for a, b in zip(got, want):
+                if a != model.whole(b) and abs(b % 1 - .5) > 2e-3:
+                    return f"P{'5' if worn else '2'} {name} at {skill} with {worn:+}, luck {luck}, mortar {mortar}: the menu made {got}, wanted {want}"
+            if abs(got[2] - gold) > 1.001 or got[2] > gold + 1e-3:
+                return f"P4 the price of a potion at {skill} with {worn:+} is {got[2]}, wanted {gold:.1f}"
+            seen += 1
     g = Game(broken)
     # E1, one brew: his points for every bottle, the bottles that are paid are those in the bag, one herb brings 5.
     for herbs in (1, 2, 3, 4):
-        for own, plus in ((20, 0), (30, 0), (60, 0), (99, 1), (99, 301)):
+        for own, plus, worn in ((20, 0, 0), (30, 0, 0), (60, 0, 0), (99, 1, 0), (99, 301, 0), (20, 4, 0), (30, 0, -10), (99, 1, 61), (99, 1, 549)):
             for _ in range(12):
-                g.own, g.plus = own, plus
+                g.own, g.plus, g.worn = own, plus, worn
                 g.go(0x65F21D0, STUBS + 0xF000, rcx=HERO, rdx=ALCHEMY, rsp=g.home())
                 g.points, need = 0.0, g.need
                 n = g.brew(herbs)
                 want = POINTS[herbs] * n
                 if abs(g.points + (need if g.own > own else 0) - want) > .01:
-                    return f"E1 {herbs} herbs at {own + plus}, {n} bottles: {g.points + (need if g.own > own else 0):.2f} points, wanted {want}"
-                if own < 25 and n != 1:
-                    return f"E2 {n} bottles without the perk"
+                    return f"E1 {herbs} herbs at {own + plus} with {worn:+}, {n} bottles: {g.points + (need if g.own > own else 0):.2f} points, wanted {want}"
+                if own + plus + worn < 25 and n != 1:
+                    return f"E2 {n} bottles below 25"
                 seen += 1
     # E3, the mean of the chain.
-    for skill in (25, 100, 200, 400):
-        g.own, g.plus = min(99, skill), max(0, skill - 99)
+    # E4, the same with things on: a ring opens the chain at 20 + 10, and at 100 the means are those of the page.
+    for skill, worn in ((25, 0), (100, 0), (200, 0), (400, 0), (20, 10), (100, 10), (100, 61), (100, 549)):
+        g.own, g.plus, g.worn = min(99, skill), max(0, skill - 99), worn
         throws = [g.throw() for _ in range(6000)]
-        mean, want = sum(throws) / 6000, model.chain(skill)
+        mean, want = sum(throws) / 6000, model.chain(skill + worn)
+        if skill == 100 and worn in WORN and (abs(want - WORN[worn][1]) > .006 or abs(model.law(100 + worn) - WORN[worn][0]) > .006):
+            return f"E4 the page says {WORN[worn]} for {worn:+}, the formula {model.law(100 + worn):.2f} and {want:.2f}"
         spread = (sum((t - mean) ** 2 for t in throws) / 6000 / 6000) ** .5
         if abs(mean - want) > 4 * spread:
-            return f"E3 {mean:.2f} bottles at {skill}, wanted {want:.2f}"
+            return f"E{'4' if worn else '3'} {mean:.2f} bottles at {skill} with {worn:+}, wanted {want:.2f}"
     # N1, the need of a level: Alchemy goes on above 99, before and after the script has set the skill back, the 20 other skills stay.
-    for own, plus in ((50, 0), (99, 0), (100, 0), (99, 1), (100, 100), (99, 101), (99, 301)):
-        g.own, g.plus = own, plus
+    # N3, a ring makes no level dearer.
+    for own, plus, worn in ((50, 0, 0), (99, 0, 0), (100, 0, 0), (99, 1, 0), (100, 100, 0), (99, 101, 0), (99, 301, 0), (50, 0, 61), (99, 1, 549)):
+        g.own, g.plus, g.worn = own, plus, worn
         rows = g.needs()
         if abs(rows[7] - model.price(own + plus)) > .02:
-            return f"N1 a level at {own} + {plus} asks for {rows[7]:.1f}, wanted {model.price(own + plus):.1f}"
+            return f"N{'3' if worn else '1'} a level at {own} + {plus} with {worn:+} asks for {rows[7]:.1f}, wanted {model.price(own + plus):.1f}"
         if any(abs(v - model.price(40)) > .01 for n, v in enumerate(rows) if n != 7):
             return "N2 the need of another skill has changed"
         seen += 1
     # W1, the whole way with the dice, the script beats after every brew: brews from 25 to 100, then 30 levels beyond.
     for herbs, brews in ((3, 404), (4, 202)):
-        g.own, g.plus, g.points, n = 25, 0, 0.0, 0
+        g.own, g.plus, g.worn, g.points, n = 25, 0, 0, 0.0, 0
         g.go(0x65F21D0, STUBS + 0xF000, rcx=HERO, rdx=ALCHEMY, rsp=g.home())
         while g.trained() < 100:
             g.brew(herbs)
@@ -406,7 +417,7 @@ def cases(broken=""):
     print(f"{seen + 1} numbers hold · from 25 to 100 in {n} brews of four herbs, from 100 to 130 in {beyond}, the formula says {want}")
 
 
-SPOIL = ("the skill is not set back before a brew", "the limit of 100 stays", "the skill goes into the formula as well", "the duration follows the wrong answer", "a brew is paid once", "the dice are thrown twice", "the need stays that of 99")
+SPOIL = ("the skill is not set back before a brew", "the limit of 100 stays", "the skill goes into the formula as well", "the duration stands", "a ring does not count in the strength", "a ring does not count in the bottles", "the perk asks for the own skill", "a ring makes a level dearer", "a brew is paid once", "the dice are thrown twice", "the need stays that of 99")
 
 
 def quick_brews(g, pace, brews=300, shift=0.0):

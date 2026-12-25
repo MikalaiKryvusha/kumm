@@ -76,13 +76,16 @@ The code of the game runs in Unicorn with the wrappers of plan 185 in their plac
 
 | Case | Steps | Expected | Status, 24 December 2026 22:47, [report](reports/2026-12-24_komp_alchemy_wrappers.md) |
 |---|---|---|---|
-| P1 smoke | Restore Health at 25, 50, 100, 200, 400 and Invisibility at 25, 100, 400, both answers about the duration | the numbers of the page that lies with Nikolai | pass |
+| P1 smoke | Restore Health at 25, 50, 100, 200, 400 and Invisibility at 25, 100, 400, strength and duration both by the law, his answer of 25 December | the numbers of the page he chose by, interview 062 | pass |
 | P2, P3 | every effect of a herb at six heroes with other Luck and mortars | the potion of 100 times the law, at 100 with Luck 50 the potion of today | pass |
 | P4 | the same | the price in gold goes on above 100 in a straight line | pass |
+| P5 | rings of 10, 60, 61, 122, 549 and a skill damaged by 30 | every point counts in strength, duration and price, 40 with a ring of 60 brews as 100 | pass, 25 December 13:24 |
 | E1, E2 | one to four herbs at 20, 30, 60, 100, 400 | his points for every bottle, as many bottles paid as given, one bottle without the perk | pass |
 | E3 | 6000 throws at 25, 100, 200, 400 | the mean of the chain | pass |
+| E4 | the chain at 20 with a ring of 10, at 100 with 10, 61 and 549 | the ring opens the chain, 1.83, 2.51 and 9.05 bottles on the mean | pass, 25 December 13:24 |
 | N1, N2 | own skill and the part above 99 in seven pairs | the need goes on above 99, the 20 other skills keep theirs | pass |
-| W1, W2 | brews from 25 to 100 and on to 130 | 404 and 202 brews of the page within 12 %, then the formula within 25 %, dice are dice | pass, 205 brews of four herbs, 155 beyond, the formula says 168 |
+| N3 | a level at 50 with a thing of 61, at 100 with 549 | the ring makes no level dearer | pass, 25 December 13:24 |
+| W1, W2 | brews from 25 to 100 and on to 130 | 404 and 202 brews of the page within 12 %, then the formula within 25 %, dice are dice | pass, 206 brews of four herbs, 172 beyond, the formula says 168 |
 | Q1 | 300 brews above 100, five in a second, `quick` for three and two, twelve runs each | no brew without points | pass at 22:59, the wrapper sets the skill back before a brew. Without that 34 of 300 are lost at five a second and 18, from 12 to 25, at three |
 
 ## The module, plan 185, when his answers are here
