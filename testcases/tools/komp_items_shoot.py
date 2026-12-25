@@ -97,13 +97,19 @@ def main(folder, plan, first=0, end=None):
     count, failed, start = 0, [], time.monotonic()
     skies = {}
 
+    def corners(im):
+        """The sky in the two upper corners, an eighth of the width each. A tall thing reaches into the middle of the strip: number 786 was refused three times on 26 December 2026 under a right sky."""
+        im, wide, high = im.convert("RGB"), im.width // 8, im.height // 12
+        two = [im.crop(box).resize((1, 1), Image.Resampling.BOX).getpixel((0, 0)) for box in ((0, 0, wide, high), (im.width - wide, 0, im.width, high))]
+        return tuple(round((x + y) / 2) for x, y in zip(*two))
+
     def steady(row, stage):
         """The light of every shot is that of the first one with the same view and exposure. The sky behind the thing tells it: on 25 December 2026 the sun had gone down behind a shoot of half an hour
         and nobody had noticed, [OWNER] 23:36 Minsk «нужно было предусмотреть, чтобы был свет постоянный»."""
         for yaw, pitch in row["views"]:
             exposure = row.get("exposure", -5)
             with Image.open(stage / f"{row['label']}_{yaw}_e{exposure}.png") as im:
-                now = im.convert("RGB").crop((0, 0, im.width, im.height // 12)).resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
+                now = corners(im)
             first = skies.setdefault((yaw, pitch, exposure, row.get("lens", 20), bool(row.get("studio"))), now)
             if max(abs(a - b) for a, b in zip(now, first)) > 7:
                 say("LIGHT", row["label"], "sky", now, "and not", first)
