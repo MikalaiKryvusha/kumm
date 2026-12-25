@@ -172,7 +172,10 @@ Learned with the common run on 25 December 2026, 14:40 to 15:20, [report](../../
 - **Windows of quests come in a row,** ten of them after `setstage MG18KingofWorms 100`, a second apart. Wait until none has come for 4 s, `windows()`. Behind one of them a quicksave writes nothing and says nothing, and a press goes to the window.
 - **After `player.moveto <door>`** the hero looks at the door by himself. The model of the crosshair keeps the words of the last thing, ask the screen.
 - **How many of a thing the hero holds:** `Forms.holds(form(0x14))` of `komp_forms.py`, no menu. Give him one thing first and see it, then a 0 means something.
-- `forceav health 5000` left the hero of the test save at 73.
+- `forceav health 5000` left the hero of the test save at 73. For a harm that has to be measured: `player.resethealth`, one harm, out of it, the sum behind it. A camp fire of the pack took 64, run fire021414.
+- **How old a thing of the world is:** `actor:GetGameTimeSinceCreation()`, in seconds of the world, so it runs with `SetGlobalTimeDilation`. The field `OblivionArrowAge` of a shot arrow stands at 0.0 for ever, run arrows021819.
+- **With `tgm` the hero shoots and keeps every arrow,** ten flew and the quiver had what it had before. Count the new arrows of the world.
+- **A run that has to end early:** `.work/common047/stop`, then end the own game by its number. The stand says NotReady, the saves come back, «verified 64», the queue stops with code 2.
 
 Learned with the rings on 25 December 2026, 16:30 to 16:40, `komp_rings.py`:
 
