@@ -1,5 +1,5 @@
 """The main thread of the game starts late, as on the slow disk of a player: does the pack come to the world all the same? KUMM bug 307.
-[NOT-TESTED in the game]
+[TESTED: 2026-12-25 · both starts with a repaired file · testcases/reports/2026-12-25_komp_late_start307.md]
 
   komp_late_start.py self                              the hold alone on a harmless process of ours, no game, three seconds
   komp_late_start.py guest <lock name> <version.dll> [plain,late]   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed. The given

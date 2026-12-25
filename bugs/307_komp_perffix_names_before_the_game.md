@@ -1,6 +1,6 @@
 # Bug 307 — The performance fix makes engine names before the game has started, and the start ends in a box
 
-**Status:** 🔬 the cause is read in our dump and in the logs of a player, 2026-12-25 13:07 +03:00 Minsk. The place is found in the source of the author, a repair is written, 2026-12-25 13:19 +03:00. Not reproduced on purpose, the repair has not run in the game
+**Status:** 🔧 repaired in our build of OblivionPerfFix and [run in the game](../testcases/reports/2026-12-25_komp_late_start307.md), sent to the author as [pull request 129](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/pull/129). No pack holds it yet, the player has not tried it. History: the cause is read in our dump and in the logs of a player, 2026-12-25 13:07 +03:00 Minsk. The place is found in the source of the author, a repair is written, 2026-12-25 13:19 +03:00. Not reproduced on purpose
 **Severity:** S2: for one player 9 of 12 starts in two days ended or were disturbed this way, on 0.4.1 and on 0.4.2. The pack is then hard to play at all
 **Version/build:** OblivionPerfFix 2.0.2, the newest release of LTSharpe on 25 December 2026. Packs 0.4.1 and 0.4.2 of the player. The installed 0.4.6 holds the same `version.dll` with `CloudEmptyLayerFix=1`. Oblivion Remastered 1.512.105.0, Steam
 **When/context:** a player sent `KOMP-feedback-20261222-234239-743.zip` by mail, Nikolai handed it over on 25 December 2026 12:58
@@ -89,17 +89,17 @@ UE4SS is only the one that shows the box. In our three cases the game ran on for
 ## Fix plan
 
 - [x] 1. **Repair at its place,** commit ba70094 on the branch `fix/cloud-tick-before-start` of a checkout of the author's source, `.work/perffix_src`. The self-test: 4718 checks pass and one fails, `ReadHostEnv: a non-ASCII name`. The old tick fails that one too, and the new check besides. The tick waits for `FindFNamePool()` as its neighbours do, `CloudEmptyLayerFix` stays on and nobody loses the clouds. With it two checks for the self-test of the author: a tick without a name table does not call the game, a tick with one does. The control is the old tick with the new checks, it has to fail.
-- [ ] 1a. **Stand, waits for the word of Nikolai,** house rule 46c: the main thread of the game is held for 4 s after «fixes set up», once with the file of the author, once with ours. Nothing of the game folder changes for the hold.
+- [x] 1a. **Stand,** `testcases/tools/komp_late_start.py`: the main thread of the game is held for 4 s after «fixes set up». With our file it began after 4.03 s, the world came, no dump, the clouds are repaired. The file of the author was not started late, rule 46c.
 - [ ] 2. **Pack, a decision of Nikolai after 1a:** our build of `version.dll` until the author releases his, or waiting for him. House rule 46h and `komp_perffix_latest.py` ask for his file byte for byte, so our build needs a named exception. `CloudEmptyLayerFix=0` for everybody is the quick way and has a price: with it on, the flicker of the sky fell on our NVIDIA machine from 2.093 to 0.029 in the largest step of brightness, [plan 153](../../OblivionRemastered/plans/153_ltsharpe_cloud_repeat.md). The better way is the repair of the author, then nobody loses the clouds.
 - [x] 3. **Author.** Issue 128 is filed with the stack, the timing and the proposed lines.
-- [ ] 3a. **Pull request** to him. [OWNER] 25 December 2026 13:29 Minsk «на отправку ПР даю добро, нестируй в игре». The last word can be read two ways, with or without a test in the game. Asked at once, no game is started before the answer.
-- [ ] 4. **Player.** Ask to set `CloudEmptyLayerFix=0` in `OblivionRemastered\Binaries\Win64\OblivionPerfFix.ini` and to start the game twice.
+- [x] 3a. **Pull request** to him, 129, 25 December 2026. Watch it for his questions. [OWNER] 25 December 2026 13:29 Minsk «на отправку ПР даю добро, нестируй в игре». Asked what the last word means, he answered at 13:31 «тестируй». So the test in the game comes first, then the request.
+- [ ] 4. **Player.** The repaired file in a pack is the answer for him. Until then: ask to set `CloudEmptyLayerFix=0` in `OblivionRemastered\Binaries\Win64\OblivionPerfFix.ini` and to start the game twice.
 - [ ] 5. **Collector of the launcher.** It takes neither `OblivionPerfFix-crash*.txt` nor `MSPR\logs\crash-*.txt`, `FeedbackReport.cs` lines 108 to 115, also on `feature/launcher-dead-ends` 13be06e. With them this archive would have held the stack. Goes to [epic 84](../plans/84_EPIC_launcher060.md).
 
 TWINS: searched the logs of our runs for a write to 0x24, found 3, all of them named above.
 
-**Hygiene:** none, nothing was changed.
-**Functional run:** NONE. The cause is read in a dump and in logs, no start was made for it.
+**Hygiene:** the self-test of the author, 4718 checks pass on the repair, one fails there and on the old code. The old tick fails the new check.
+**Functional run:** two starts of the installed Full RU 0.4.6 with our `version.dll`, one of them 4 s late, to the world and out again. [Report](../testcases/reports/2026-12-25_komp_late_start307.md). Not on the machine of the player.
 
 ## Decisions made without the owner
 
