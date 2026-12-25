@@ -64,6 +64,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 - [ ] My own faults, found on a sheet of kin and not by him: hoe 665 and rake 728 had been cut from the wrong side by the fitting of `again.py`, score 0.42 and 0.25. Below 0.6 the score says look, not take
 - [ ] What he sends back with «Заменить» gets further lights and a page of its own
 - [x] **Page 4, the first 70 of 440, all accepted.** [OWNER] 26 December 2026 01:09 Minsk · «немного выбрал иконок, остальные выберу позже» · 01:10 «продолжаем делать сборку». So the 341 pictures and 21 rings with his yes went into the private branch, 965ef8e, `put7.py go part`, and t10 does not wait for the other 370. The tear of Garridan: he took the old picture
+- [x] Seen in the running game, t10, 26 December 2026 01:35: eight shields the right way up, nine weapons, every string, the Amulet of Kings, stills `.work/t10_look`. 892, the claymore, is thin and dark in the list, for his eye
 - [ ] Behind the rest of his answers: `put7.py look`, then `go`. It reads all three pages, a later page wins over an earlier one, a letter means that very shot
 
 [OWNER] 25 December 2026, first page, answers saved until 23:49 · on 885, 967, 969 «может старый в более низком качестве, потому что не было прогрева, но свет на эфейсе луче» · 970 «в старом геометрия испорчена, но свет лучше. нужно переснимать» · 972 «не хватает света в новом, слишком темный» · 973 «новый слишком темный». So the red weapons lie between noon and the evening light, and the evening one is too dark for them.
