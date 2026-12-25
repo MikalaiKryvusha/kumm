@@ -2,16 +2,17 @@
 
 ## 26 December 2026 · he chooses the light of every picture, the seventh coordinator
 
-Session ee60dd7b, since 25 December 23:45. State of 00:59 Minsk. **My handover, kept current: `.work/team047/HANDOVER_COORDINATOR.md`.
+Session ee60dd7b, since 25 December 23:45. State of 01:13 Minsk. **My handover, kept current: `.work/team047/HANDOVER_COORDINATOR.md`.
 
 ✅ **The shoot is over, the game is closed since 00:56, his saves are back, verified 64.** The game belongs to the helper now, lock `kumm-build`, the common run on t9.
 
 - 🎯 **He chooses the light himself,** [OWNER] 25 December 2026 23:50 Minsk · «короче, делайте мне с прогретой геометрией несколько вариантов по свету, я буду выбирать и нажимать ПРИНЯТО». Letters, pages and tools: [the plan](plans/komp050_icons.md), first red point below the parchment of 23:33. What he takes for which material: [the guide](manuals/krinik_oblivion_icons/README.md).
-- ✅ **Page 2, weapons, 135 of 135 accepted at 00:14.** ✅ **Page 3, rings and what was turned, all answered at 00:24,** 181 accepted, 21 sent back: 15 shields «темновато», so all 38 are taken lighter, and six things for their turn. ⏳ **Page 4, the last one, is open since 00:58, port 50973,** 440 things without an answer: shields lighter, what he sent back, the red weapons, the rest.
-- **Behind his last answer:** `python -B -X utf8 .work/redo050/put7.py look`, then `go`, it takes the very shot of his letter. `test_krinik_icons.py`, `test_build.py`, commit in the private `0.4.7`, push it. Then the word to the helper for t10.
+- ✅ **Page 2, weapons, 135 of 135 accepted at 00:14.** ✅ **Page 3, rings and what was turned, all answered at 00:24,** 181 accepted, 21 sent back: 15 shields «темновато», so all 38 are taken lighter, and six things for their turn. ⏳ **Page 4, port 50973,** 70 of 440 answered, all accepted, [OWNER] 26 December 2026 01:09 Minsk · «немного выбрал иконок, остальные выберу позже» · 01:10 «продолжаем делать сборку». The page stays open, nothing presses him.
+- ✅ **341 pictures and 21 rings with his yes are in the private branch, 965ef8e,** each compared byte for byte with the shot of his letter. 370 keep the picture of today until he has chosen: `put7.py look`, `go part`, they come with t11. `test_build.py` runs since 01:12, `.work/tmp/tb8.log`.
+- 🔧 **t10 is being composed by the helper,** then it goes into his game, then the rest of the common run on t10.
 - 🆕 **The glass of the game itself as on the pictures,** [OWNER] 26 December 2026 00:29 Minsk · «то, как у тебя получилось стекло алхимических приборов, хрустального шара, часов - так нужно чтобы их модели выглядели и в игре». Three materials of the game carry it, [idea 41](ideas/oblivion/41_glass_like_on_the_pictures.md). First the trial by the remote, behind the common run.
 - ✅ **The branch would not have composed:** the build record of the graphics module said 37 and its code is 38. Private f5a7a99, public 0145c14, NOT pushed. The levels of our pictures begin at 512 now, eleven cuirasses gain by it.
-- ✅ **One helper,** chat «Сборка t10 Krinik Oblivion 0.5.0», the second of its seat by his word of 23:49. It has read the private half, [report](testcases/reports/2026-12-26_komp050_review4.md). Since 00:58 it has both words: finding 3 first, then the common run on t9. t10 waits for the pictures in the branch.
+- ✅ **One helper,** chat «Сборка t10 Krinik Oblivion 0.5.0», the second of its seat by his word of 23:49. It has read the private half, [report](testcases/reports/2026-12-26_komp050_review4.md). Since 00:58 it has both words: finding 3 first, then the common run on t9.
 
 KNOWLEDGE: what light he takes for which material, in the guide · the guard of the light measures the two upper corners, `komp_items_shoot.py`.
 

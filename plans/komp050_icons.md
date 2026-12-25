@@ -63,7 +63,8 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 - [ ] **Page 3 is answered, 00:24 Minsk, 181 accepted, 21 sent back.** [OWNER] 26 December 2026, on the cards: 709 nirnroot «батвой вправо нужно» · 741 scythe «можно верх оставить как у лопаты, метлы» · 772 cheap wine «этикеткой к камере повернуть» · 775 pelt of the wolf «некрасиво, нужны несколько вариантов», 00:41 on the shot 20/40 with the long hair to the left «вот этот мех должен вниз смотреть» · 15 shields «темновато». Shots in `more7.py`, all of it comes on page 4
 - [ ] My own faults, found on a sheet of kin and not by him: hoe 665 and rake 728 had been cut from the wrong side by the fitting of `again.py`, score 0.42 and 0.25. Below 0.6 the score says look, not take
 - [ ] What he sends back with «Заменить» gets further lights and a page of its own
-- [ ] Behind his answers: `put7.py look`, then `go`. It reads all three pages, a later page wins over an earlier one, a letter means that very shot
+- [x] **Page 4, the first 70 of 440, all accepted.** [OWNER] 26 December 2026 01:09 Minsk · «немного выбрал иконок, остальные выберу позже» · 01:10 «продолжаем делать сборку». So the 341 pictures and 21 rings with his yes went into the private branch, 965ef8e, `put7.py go part`, and t10 does not wait for the other 370. The tear of Garridan: he took the old picture
+- [ ] Behind the rest of his answers: `put7.py look`, then `go`. It reads all three pages, a later page wins over an earlier one, a letter means that very shot
 
 [OWNER] 25 December 2026, first page, answers saved until 23:49 · on 885, 967, 969 «может старый в более низком качестве, потому что не было прогрева, но свет на эфейсе луче» · 970 «в старом геометрия испорчена, но свет лучше. нужно переснимать» · 972 «не хватает света в новом, слишком темный» · 973 «новый слишком темный». So the red weapons lie between noon and the evening light, and the evening one is too dark for them.
 
