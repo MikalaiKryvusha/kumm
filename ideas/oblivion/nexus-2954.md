@@ -2,6 +2,10 @@
 
 🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «пишем сами. чтобы работал с геймпадами. И может более красиво эффект придумаем, чем просто текст зеленым выделять.». [AI] Proposed for 0.4.8. Our own, works with a gamepad, the mark is to be more beautiful than green text. Ways of it go before him first. [/AI] [Issue 17](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/17), closed when a pack holds it.
 
+✅ [OWNER] 25 December 2026 14:16 Minsk, sent by the coordinator · «2. Цветки». The second way of the page `.work/team047/alchemy_marks.html`: a flower of the game on each side of the name of an effect that two different herbs in the bag share. [AI] It moves to 0.4.7. The code is `tools/pack050/alchemy_marks.py` in `.work/ft_mods_own`. [/AI]
+
+✅ [OWNER] 25 December 2026 14:20 Minsk, [interview 064](../../interviews/interview_064_komp_flowers_arrows.md), Q1 = A. The flowers mean «this potion can be brewed now» for every hero, so a master sees them for a single herb as well.
+
 > **Created:** 2026-12-23 · **Parent:** [KOMP mod intake](README.md) · **Page for him:** [verdicts](../../researches/oblivion/nexus_verdicts_ru.html)
 > **Status:** **Decided:** our own after 0.4.5, first ways to mark a line in the style of the game, not plain green. The advice was: write our own
 
@@ -19,4 +23,4 @@
 - **Adaptation and text.** No text.
 - **Quality.** Needs a Blueprint Mod Loader of its own (2610), opened by J and a name typed in by hand. With a gamepad it does not work, the author never repaired it. Not opened from the inside.
 
-**Open.** Our own on the event of the alchemy page.
+**How ours works,** 25 December 2026, read in 1.512.105.0, not seen in the game yet. [AI] When the filters open the menu walks the herbs of the bag once and puts each known effect into a list. A second herb with the same effect now marks the entry, and for a master the first effect of a herb does. The mark travels in `bIsUnknow`, a field that is always off in this list. The line `WBP_ModernMenu_FilterEffectEntry` shows its two flowers by it whenever it gets a text, so scrolling is safe. The master begins at 99, `iSkillMasterMin` of Simple Uncapped Skills, and his living Alchemy is asked once per opening, rings counted. Nothing runs per frame. Offline the code of the packed menu runs over 300 bags. Cases M1 to M9 in `.work/team047/QUEUE.md`. [/AI]
