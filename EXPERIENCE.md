@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0862 · 2026-12-25 · ❌→✅ · #oblivion #plugins #quest #release
+class: two-halves-in-two-plugins
+mechanized: `tools/pack050/test_tower_key.py` of the pack for this case. The class has no guard: a lock whose key nobody gives is not looked for
+**Context:** Frostcrag Spire was locked by one plugin and its key given by another, KrinikMapQuest.esp, which also carried the change of the map markers. The markers were put off before 0.4.1, the plugin went, the lock stayed.
+**Result:** ❌ in every Full from 0.4.1 to 0.4.6 nobody could enter the spire. The verdict «keep, the key comes with the robe» rested on a run of the private 0.4.0, which still had both. Bug 308, found while reading another mod.
+**Lesson:** a lock and its key, a price and its payment, belong into one plugin. When a plugin leaves the pack, ask of every form it named who names it now: a search of the form through the whole load order takes a minute. A run of an older pack proves nothing about today's when the list of plugins has changed.
+**Trigger:** a plugin goes out of the pack, or a verdict rests on a report of an older version → search its forms in the load order of today.   → link: bugs/308, commit 52cb516 of the pack
+
 ### EXP-0861 · 2026-12-25 · ❌→✅ · #oblivion #team #owner #tools
 class: helpers-the-owner-cannot-see
 mechanized: `tools/open_chat.mjs` and house rule 5, which names it as the only way
