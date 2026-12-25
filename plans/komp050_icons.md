@@ -66,6 +66,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 - [x] **Page 4, the first 70 of 440, all accepted.** [OWNER] 26 December 2026 01:09 Minsk · «немного выбрал иконок, остальные выберу позже» · 01:10 «продолжаем делать сборку». So the 341 pictures and 21 rings with his yes went into the private branch, 965ef8e, `put7.py go part`, and t10 does not wait for the other 370. The tear of Garridan: he took the old picture
 - [x] Seen in the running game, t10, 26 December 2026 01:35: eight shields the right way up, nine weapons, every string, the Amulet of Kings, stills `.work/t10_look`. 892, the claymore, is thin and dark in the list, for his eye
 - [x] Page 5, port 50974, 01:49: only what is open, 267 things, [OWNER] 26 December 2026 01:48 Minsk · «отсортируешь? оставишь то, что не одобрил еще». The Mysterium Xarxes, 707, «вверх ногами», stands right now
+- [ ] 🔴 **All books anew, seen a little from below.** [OWNER] 26 December 2026 01:54 Minsk · «все книги переснять, на них нужно смотреть слега снизу, а не как тут ты смотришь слегка сверху». Today 22 of them have the view yaw 86, pitch 68, turn -16. Numbers 595 to 607, 633, 707, 788, 811 are books, 611, 628, 641, 710, 711, 739, 740 are sheets, scrolls and letters: ask by two examples whether they follow. 707 has to stand the right way up, today's shot was turned by 180 degrees afterwards
 - [ ] Behind the rest of his answers: `put7.py look`, then `go`. It reads all three pages, a later page wins over an earlier one, a letter means that very shot
 
 [OWNER] 25 December 2026, first page, answers saved until 23:49 · on 885, 967, 969 «может старый в более низком качестве, потому что не было прогрева, но свет на эфейсе луче» · 970 «в старом геометрия испорчена, но свет лучше. нужно переснимать» · 972 «не хватает света в новом, слишком темный» · 973 «новый слишком темный». So the red weapons lie between noon and the evening light, and the evening one is too dark for them.
@@ -89,6 +90,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 | Amulets | the face to the camera, the chain up |
 | Plants | the root down. The nirnroot with its leaves to the right |
 | Bottles | the label to the camera |
+| Books | seen a little from below, never from above, the sign on the cover the right way up |
 | Pelts | the long hair down, several ways, he chooses |
 | Glass | is seen: a dark edge and gleams, `glass3.py keep В` |
 | Rings | portrait, the stone up, soft even light from all sides, no deep shadows |
