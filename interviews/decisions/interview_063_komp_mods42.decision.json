@@ -1,0 +1,178 @@
+{
+  "document": "interviews/assets/063/texts.json",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-25T10:28:31.947Z",
+  "atHuman": "25.12.2026, 13:28:31",
+  "done": true,
+  "comment": "",
+  "choices": {
+    "234": {
+      "choice": "no",
+      "comment": ""
+    },
+    "259": {
+      "choice": "want",
+      "comment": ""
+    },
+    "309": {
+      "choice": "want",
+      "comment": ""
+    },
+    "384": {
+      "choice": "want",
+      "comment": "сначала смотрим, брать/не брать решим отдельно"
+    },
+    "732": {
+      "choice": "want",
+      "comment": ""
+    },
+    "833": {
+      "choice": "no",
+      "comment": ""
+    },
+    "1496": {
+      "choice": "want",
+      "comment": ""
+    },
+    "1701": {
+      "choice": "want",
+      "comment": "пусть костры обжигают сильнее, а ловушки остаются сильными, смертельными"
+    },
+    "1797": {
+      "choice": "want",
+      "comment": ""
+    },
+    "1834": {
+      "choice": "want",
+      "comment": "возможно текстуры или текста придется локализовывать для русской сборки."
+    },
+    "2207": {
+      "choice": "want",
+      "comment": "нужна будет локализация и проверка на конфликтность"
+    },
+    "2228": {
+      "choice": "want",
+      "comment": "нужна будет локализация и проверка на конфликтность"
+    },
+    "2269": {
+      "choice": "no",
+      "comment": ""
+    },
+    "2357": {
+      "choice": "no",
+      "comment": ""
+    },
+    "2716": {
+      "choice": "want",
+      "comment": ""
+    },
+    "2727": {
+      "choice": "want",
+      "comment": "покажешь, как выглядит, тогда примем решение, брать или нет"
+    },
+    "2792": {
+      "choice": "want",
+      "comment": ""
+    },
+    "2892": {
+      "choice": "want",
+      "comment": ""
+    },
+    "2954": {
+      "choice": "want",
+      "comment": "пишем сами. чтобы работал с геймпадами. И может более красиво эффект придумаем, чем просто текст зеленым выделять."
+    },
+    "2967": {
+      "choice": "want",
+      "comment": ""
+    },
+    "2973": {
+      "choice": "want",
+      "comment": ""
+    },
+    "3433": {
+      "choice": "want",
+      "comment": ""
+    },
+    "3776": {
+      "choice": "no",
+      "comment": ""
+    },
+    "3782": {
+      "choice": "no",
+      "comment": "мы напишем свой мод с логарифмами, этот берем на память как референс"
+    },
+    "3787": {
+      "choice": "want",
+      "comment": ""
+    },
+    "3876": {
+      "choice": "want",
+      "comment": ""
+    },
+    "3944": {
+      "choice": "want",
+      "comment": ""
+    },
+    "3950": {
+      "choice": "want",
+      "comment": ""
+    },
+    "3967": {
+      "choice": "want",
+      "comment": ""
+    },
+    "4028": {
+      "choice": "want",
+      "comment": "нужна будет локализация и проверка на конфликтность"
+    },
+    "4040": {
+      "choice": "want",
+      "comment": ""
+    },
+    "4043": {
+      "choice": "want",
+      "comment": ""
+    },
+    "4171": {
+      "choice": "want",
+      "comment": "возможно текстуры или текста придется локализовывать для русской сборки."
+    },
+    "4173": {
+      "choice": "want",
+      "comment": "нужна будет локализация и проверка на конфликтность"
+    },
+    "4405": {
+      "choice": "want",
+      "comment": ""
+    },
+    "4428": {
+      "choice": "want",
+      "comment": ""
+    },
+    "4497": {
+      "choice": "want",
+      "comment": ""
+    },
+    "5505": {
+      "choice": "want",
+      "comment": "пишем сами"
+    },
+    "5672": {
+      "choice": "want",
+      "comment": "пишем сами"
+    },
+    "5797": {
+      "choice": "want",
+      "comment": "пишем сами x4 дистанцию"
+    },
+    "5865": {
+      "choice": "no",
+      "comment": ""
+    },
+    "5868": {
+      "choice": "want",
+      "comment": "пишем сами."
+    }
+  }
+}
