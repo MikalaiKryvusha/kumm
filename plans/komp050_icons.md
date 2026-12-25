@@ -54,8 +54,9 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 
 🔴 [OWNER] 25 December 2026 23:50 Minsk · «короче, делайте мне с прогретой геометрией несколько вариантов по свету, я буду выбирать и нажимать ПРИНЯТО». From here on he chooses the light of every thing himself. The agent advises one shot and never decides alone. A letter means the same light on every card: А noon at -5, Б half a step darker, В the milk room, Г the evening of the long run, Д the picture of the pack for comparison, its model is the coarse one. A light that looks like another one of the same thing is left out. `picks_all.py` lays the shots, `page7.py` the page.
 
-- [x] Page 2, weapons, 135 things, port 50971, opened for him at 23:57. Walked before by `walk7.cjs`, all cases pass. Answers: `interviews/decisions/KrinikOblivionIcons_2.json`
-- [ ] Page 3, port 50972: all other stiff things, the red weapons of daedra and Mehrunes with the darker noon, 13 weapons shot anew, clothes in the old and in the newer light
+- [x] Page 2, weapons, 135 things, port 50971, opened for him at 23:57. Walked before by `walk7.cjs`, all cases pass. Answers: `interviews/decisions/KrinikOblivionIcons_2.json`. **All 135 are answered at 00:14, all accepted,** [OWNER] 26 December 2026 00:15 Minsk · «вроде сделал». Which light he took for which material stands in the guide
+- [x] Page 3, port 50972, opened at 00:15: shields, rings, amulets, greaves, hoods, glass and what was turned, 201 things with one light each, beside 24 clothes he has accepted before. Walked before by `walk8.cjs`
+- [ ] Page 4, port 50973: all other stiff things, the red weapons of daedra and Mehrunes with the darker noon, 13 weapons shot anew, clothes in the old and in the newer light, 25 black things a step lighter
 - [ ] What he sends back with «Заменить» gets further lights and a page of its own
 - [ ] Behind his answers: `put.py` reads the answers of every page, then the branch
 
