@@ -52,6 +52,15 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 
 [OWNER] 25 December 2026 23:33 Minsk · «Мо многих старых свет лучше, они светлее, фактура эфейса видна, а многие новые лучше в том смысле что прогрузилась прогретам 3D модель, но ты свет испортил» · 23:36 «нужно было предусмотреть, чтобы был свет постоянный, а ты позволил движущемуся солнцу испортить съемки» · 23:44 on the grummite mace 859 «некоторые предметы в полдне смотрятся пересвеченными, тут вот явный пример справа». 23:45 on the cleaver 857 «и этот» · 23:45 «но в стальном полдень луше» · «и многое красное оружие, дреморское - оно более устрашающее, когда чуть меньше света». The light brings out the character of the thing, the table is in the guide. All stiff things are taken at a steady noon, and once more half a step darker, `noon.py`. Which of the two stands is chosen by eye.
 
+🔴 [OWNER] 25 December 2026 23:50 Minsk · «короче, делайте мне с прогретой геометрией несколько вариантов по свету, я буду выбирать и нажимать ПРИНЯТО». From here on he chooses the light of every thing himself. The agent advises one shot and never decides alone. A letter means the same light on every card: А noon at -5, Б half a step darker, В the milk room, Г the evening of the long run, Д the picture of the pack for comparison, its model is the coarse one. A light that looks like another one of the same thing is left out. `picks_all.py` lays the shots, `page7.py` the page.
+
+- [x] Page 2, weapons, 135 things, port 50971, opened for him at 23:57. Walked before by `walk7.cjs`, all cases pass. Answers: `interviews/decisions/KrinikOblivionIcons_2.json`
+- [ ] Page 3, port 50972: all other stiff things, the red weapons of daedra and Mehrunes with the darker noon, 13 weapons shot anew, clothes in the old and in the newer light
+- [ ] What he sends back with «Заменить» gets further lights and a page of its own
+- [ ] Behind his answers: `put.py` reads the answers of every page, then the branch
+
+[OWNER] 25 December 2026, first page, answers saved until 23:49 · on 885, 967, 969 «может старый в более низком качестве, потому что не было прогрева, но свет на эфейсе луче» · 970 «в старом геометрия испорчена, но свет лучше. нужно переснимать» · 972 «не хватает света в новом, слишком темный» · 973 «новый слишком темный». So the red weapons lie between noon and the evening light, and the evening one is too dark for them.
+
 **The rules of his remarks, 16:47 to 20:50.** [AI] Gathered from his comments on the page, the words are in `interviews/decisions/komp050_icon_review.json`.
 
 | Family | Rule |
