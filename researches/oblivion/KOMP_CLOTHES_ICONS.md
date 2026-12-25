@@ -45,6 +45,16 @@ The part a successor needs, the maps carry the short form of it.
 4. What lies on the ground is another model, `SM_…_gnd`, folded. The black robe of 0.4.6 was taken from it and looks like a waistcoat, so robes are taken worn.
 5. The biped flags of a ring name no place. The name of the model says that it is a ring.
 
+## How a thing has to be turned, seen on the trial of 25 December 2026 15:16
+
+Run `ico2g`, 21 of 21 taken in 188 s, exposure -5: -6 is too dark for robes and trousers, -4 pales the jewels.
+
+- **A ring from the side, yaw 45 and pitch 35.** From the front, yaw 90, the hole is not seen and in the size of the bag it looks like a plate. `.work/icons047/picked.json` holds the choice, the plan of the 196 shots needs the same view for its 13 rings.
+- **An amulet in the view «whole».** The closer one cuts the chain and the lower edge.
+- Clothes, hoods and shoes: the first view of the plan is right.
+
+The two sheets lie before Nikolai in [interview 065](../../interviews/interview_065_komp_050_pictures_version.md).
+
 ## A picture for every kind of ring, what it would take
 
 Read by icons047b, 24 December 2026 22:49 Minsk, from candidate c3 of 0.4.6 in both languages and from the exe 1.512.105.0. Nothing of it is built, Q3 of the interview decides. Programs: `.work/icons047b/rings.py`, `shells.py`, `mod_icons.py`.
