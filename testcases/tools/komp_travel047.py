@@ -199,14 +199,23 @@ class Travel(Run):
         self.travel("player.positionworld {} {} {} 0 Tamriel".format(*place), unreal(place), 47)
 
     def enter(self, name, door, world, place):
-        """Into a town through its gate, the door of the game is used by the hero. Should it not take him, the console puts him behind it, and the line says so."""
-        self.con(f'"{door}".activate player')
-        time.sleep(50)                      # a journey the remote does not know, its 45 s are waited here
+        """Into a town through its gate, as a player goes: the hero stands before the door and presses Activate. Should it not take him, the console puts him behind it, and the
+        line says so. Never `"<door>".activate player`: the game travels at once and keeps the opening of the door for the end of a fade as well. The window of the quest held the
+        world behind the gate of Chorrol for 57 s, and with its button the game opened a door of the world he had left and ended itself, 66AA473, run first_1535."""
+        self.quiet()
+        self.travel(f"player.moveto {door}")
+        self.g.first_person()
         way = "through the gate"
-        if world.lower() not in self.g.ask(LEVEL).lower():
+        for _ in range(2):
+            self.g.press("Actions/IA_Game_Actions_Activate", 3)
+            time.sleep(50)                  # a journey the remote does not know, its 45 s are waited here
+            if world.lower() in self.g.ask(LEVEL).lower():
+                break
+        else:
             way = "by the console, the gate did not take him"
             self.travel("player.positionworld {} {} {} 0 {}".format(*place, world), unreal(place), 47)
         level = self.g.ask(LEVEL)
+        self.quiet()                        # the window of a quest that knows the town
         self.g.press("Movement/IA_Game_Movement_MovementForward", 40)       # some steps, as a player comes in
         time.sleep(4)
         self.check(f"V2 the hero is inside, {name}", world.lower() in level.lower() and self.near(place) < 1500, way, level.split(".")[0][-60:], f"{self.near(place):.0f} units from the gate")

@@ -33,7 +33,7 @@ class Game:
     def __init__(self, language, fault="", visited=(), kept=()):
         self.language, self.fault, self.words, self.state = language, fault, T.SAYS[language], {}
         self.place, self.hall, self.purse, self.time = (0.0, 0.0), None, 0, 12.0
-        self.opened, self.visited, self.world = set(kept), set(visited), "Tamriel"
+        self.opened, self.visited, self.world, self.before = set(kept), set(visited), "Tamriel", None
         self.stages, self.rank, self.menu, self.window, self.talking, self.line, self.told = {}, 5, False, None, None, "", ""
 
     # -- what the stand asks for outside of the remote
@@ -59,9 +59,16 @@ class Game:
     def still(self, label, width=0):
         pass
 
+    def first_person(self):
+        pass
+
     def press(self, action, frames=0):
         assert not self.window, "a box holds the world"
         self.line = "..."
+        if "Activate" in action and self.before and self.fault != "the gates are shut":
+            _, _, self.world, place = self.before
+            self.place, self.before = place[:2], None
+            self.visit()
 
     def screen(self, label, words=""):
         rows = ["hud | " + x for x in (self.told, self.words["sail"]) if x]
@@ -81,10 +88,8 @@ class Game:
             self.place, self.hall, self.world = (float(word[1]), float(word[2])), None, word[-1]
             self.visit()
         elif any(door in line for _, door, _, _ in T.INSIDE):
-            if self.fault != "the gates are shut":
-                _, _, self.world, place = next(x for x in T.INSIDE if x[1] in line)
-                self.place = place[:2]
-                self.visit()
+            assert "moveto" in line, "a door is opened by the hero, the console ends the game: " + line
+            self.before = next(x for x in T.INSIDE if x[1] in line)
         elif line.startswith("coc"):
             self.hall, self.place = "Anvil", (0.0, 0.0)
         elif "gamehour" in line:
