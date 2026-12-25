@@ -58,6 +58,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 - [x] Page 3, port 50972, opened at 00:15: shields, rings, amulets, greaves, hoods, glass and what was turned, 201 things with one light each, beside 24 clothes he has accepted before. Walked before by `walk8.cjs`
 - [ ] Page 4, port 50973: all other stiff things, the red weapons of daedra and Mehrunes with the darker noon, 13 weapons shot anew, clothes in the old and in the newer light, 25 black things a step lighter
 - [ ] **All 38 shields once more, lighter,** [OWNER] 26 December 2026 00:17 Minsk · «щиты темноваты», the same word stands on ten cards of page 3. Four lights each, two of noon at -4.3 and -3.6, two of the milk room at -5 and -4.4, `shields7.py`, they come on page 4
+- [ ] **The tear of Garridan, 706,** [OWNER] 26 December 2026 00:22 Minsk · «было по свету лучше, давай попробуем как было, но кончиком вперед, и вообще несколько вариантов нужно». Eight shots with the tail to the viewer, `tear7.py`, page 4. The lockpick 676 is turned already, `fixes7.json`
 - [ ] What he sends back with «Заменить» gets further lights and a page of its own
 - [ ] Behind his answers: `put.py` reads the answers of every page, then the branch
 

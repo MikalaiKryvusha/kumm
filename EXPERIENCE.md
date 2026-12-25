@@ -124,7 +124,7 @@ mechanized: `komp_film047_fake.py` stops the hero before the posts and asks for 
 
 ### EXP-0875 · 2026-12-25 · ❌→✅ · #oblivion #art #light #control #owner
 class: a-condition-set-once-and-believed-for-ever
-mechanized: `steady` in `testcases/tools/komp_items_shoot.py`, the sky behind every thing is held against the first shot of the same view and exposure, no receipt beyond 7 of 255. On the shots of that night it refuses 77 of 136
+mechanized: `steady` in `testcases/tools/komp_items_shoot.py`, the sky behind every thing is held against the first shot of the same view and exposure, no receipt beyond 7 of 255. Since 26 December in the two upper corners alone, the whole strip caught tall things and refused three good shots, `guard7.py`: 514 of 514 pass. On the shots of that night it refuses 77 of 136
 **Context:** a shoot of 643 things set noon once and ran for half an hour. The clock of the game went on, the sun sank. A number then took the gleam of steel for a burnt spot, and another number chose the darker shots.
 **Result:** ❌ every polished thing lost its light, 515 are taken once more. The agent saw darker pairs early, looked for a drift with a measure over all materials, found a median of 0.86 to 0.98 and called it no drift. The owner saw it on one dagger. ✅ The sky in the corner of the raw shot told it at once: 206 before, 183 now.
 **Lesson:** what has to stay the same is measured in every shot, on something that does not depend on the subject. A mean over many things hides a fault that sits in one material. And beauty is chosen by the eye, among several shots, one thing at a time.
