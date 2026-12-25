@@ -78,12 +78,13 @@ KEY, DOOR = (SPIRE, 0x000D50), (SPIRE, 0x003EF3)
 STYLE_MOD, READER = "Responsive Combat AI.esp", KUMM / ".work/ft_047/tools/pack050/plugin_file.py"
 FIGHTERS = {"a wolf": (0x06E912, 0x200, 0x064F45), "a goblin": (0x01FCB1, 0x200, 0x02F243), "a skeleton": (0x02F474, 0x200, 0x02F47D), "a bandit with a bow": (0x03DC47, 0x310, 0x0CA0D7)}
 BLADE = 0x03DB2B
+ALTAR = "00177225"            # a wayshrine of Arkay. Its spells cost 19112 magicka, a hero has not that much, so the altar itself has to speak them, run rules150618
 CAMP_FIRE, STONE, SOUND = "000689B2", "00066CC2", KUMM / ".work/voice_lipsync/bin/game_sound.exe"
 ASK_EFFECTS = 'controller():K2_GetPawn():RequestActiveEffectsFromOG() return "asked"'
 EFFECTS = """
  local out={} controller():K2_GetPawn().ActiveEffectsPairingComponent.ActiveEffectList:ForEach(function(_,e) local r=e:get()
   out[#out+1]=("%s|%s|%.2f|%.1f"):format(r.EffectName:ToString(),r.AdditionalEffectName:ToString(),r.Magnitude,r.RemainingDuration) end)
- return table.concat(out,"\n")
+ return table.concat(out,"\\n")
 """
 CLICK = 'FindFirstOf("VInventoryMenuViewModel"):RegisterSendClickOnItemHandler(tonumber(arg)) return "clicked"'
 CLOSE_BOOK = 'local m=FindFirstOf("VBookMenuViewModel") if not valid(m) then return "no book" end m:RegisterSendCloseButtonClicked() return "closed"'
@@ -104,7 +105,7 @@ LYING = """
  local out={} for _,a in ipairs(FindAllOf("VAmmunition") or {}) do if valid(a) then
   local p,l=a:GetAttachParentActor(),a:K2_GetActorLocation()
   out[#out+1]=("%s|%.1f|%.0f %.0f %.0f|%s"):format(a:GetFName():ToString(),a.OblivionArrowAge,l.X,l.Y,l.Z,valid(p) and p:GetFName():ToString() or "-") end end
- return table.concat(out,"\n")
+ return table.concat(out,"\\n")
 """
 # So many shots by the player's own Attack: hold, pause, pitch, all in real seconds. The view goes a little to the side with every shot.
 SHOOT = """
@@ -136,7 +137,7 @@ TO_ARROW = """
 PLANT = (-51529 * run.UNREAL, -25566 * run.UNREAL, 6530 * run.UNREAL)
 CHIME = """
  local o={} for _,a in ipairs(FindAllOf("BP_NirnrootPlant_C") or {}) do local s=a.VAltarAkAudioComponent local l=a:K2_GetActorLocation()
-  if valid(s) then o[#o+1]=("%s %.1f %.0f %.0f %.0f"):format(tostring(s.bOverrideAttenuationScalingFactor),s.AttenuationScalingFactor,l.X,l.Y,l.Z) end end return table.concat(o,"\n")
+  if valid(s) then o[#o+1]=("%s %.1f %.0f %.0f %.0f"):format(tostring(s.bOverrideAttenuationScalingFactor),s.AttenuationScalingFactor,l.X,l.Y,l.Z) end end return table.concat(o,"\\n")
 """
 # The hero so many metres from a point, on ground he can stand on, his face to it. arg: x y z metres
 FROM = """
@@ -165,9 +166,38 @@ BONES = """
   for i=1,4 do local s,t=m:GetSocketLocation(FName(B[i])),m:GetSocketLocation(FName(B[i+1])) r[i]=("%.1f"):format(math.sqrt((s.X-t.X)^2+(s.Y-t.Y)^2+(s.Z-t.Z)^2)) end
   local l=a:K2_GetActorLocation()
   o[#o+1]=("%.0f %.0f %.0f|%s|%.2f|%s|%s"):format(l.X,l.Y,l.Z,valid(p) and p:GetFName():ToString() or "none",a:GetActorScale3D().X,tostring(m:IsSimulatingPhysics(FName("Chest_M"))),table.concat(r," "))
- end end return table.concat(o,"\n")
+ end end return table.concat(o,"\\n")
 """
 SOUND_SPINE = (14.7, 13.9, 14.2, 13.4)
+# M1 to M9, the flowers of mod 2954. Apple, beef, ginkgo, garlic. Everything is done through the widgets of the page itself.
+APPLE, BEEF, GINKGO, GARLIC = 0x03365D, 0x03365F, 0x033678, 0x033677
+ALCHEMY, ATTRIBUTES = 19, {"DGAT", "FOAT", "REAT", "DRAT", "ABAT"}
+PAGE = """
+ local page for _,x in ipairs(FindAllOf("WBP_ModernMenu_AlchemyMenu_C") or {}) do if valid(x) and x:IsVisible() then page=x end end
+ if not page then return "no page" end local f=page.Alchemy_Filters local list=f.ListView_Filters:GetListView()
+"""
+FILTERS = PAGE + """
+ if arg=="open" then page:ToggleFilterWidget(true) elseif arg=="shut" then page:ToggleFilterWidget(false)
+ elseif arg=="good" or arg=="bad" then f["Switch Effect Tab"](f,arg=="good")
+ elseif arg=="all" then page.VAlchemyMenuViewModel:OnMustContainSelectedFiltersClicked() elseif arg=="clear" then page.VAlchemyMenuViewModel:OnClearAllFiltersClicked()
+ elseif arg=="is all" then return tostring(page.VAlchemyMenuViewModel:MustContainAllSelectedFilters()) elseif arg=="is open" then return tostring(page.bIsFilterViewOpen) end
+ return arg
+"""
+# The whole list of the page: the mark of the two flowers, harmful or not, the words.
+WISHES = PAGE + """
+ local out={} f.EffectsList:ForEach(function(_,e) local r=e:get() out[#out+1]=(r.bIsUnknow and 1 or 0).."|"..(r.bIsHostile and 1 or 0).."|"..r.Text:ToString() end) return table.concat(out,"\\n")
+"""
+# The lines that stand on the screen: left flower, rhomb, right flower as their visibility, 3 seen and 1 gone, the plate of the marked line, the words.
+LINES = PAGE + """
+ local out={} for _,w in ipairs(FindAllOf("WBP_ModernMenu_FilterEffectEntry_C") or {}) do if valid(w) and w:IsVisible() and w:GetParent() then
+  local row=w.EffectText:GetParent() local n=row:GetChildrenCount() local function at(i) return n==4 and tostring(row:GetChildAt(i):GetVisibility()) or "-" end
+  out[#out+1]=at(0).."|"..tostring(w.Checkmark:GetVisibility()).."|"..at(3).."|"..tostring(w.Hovered_State:GetVisibility()).."|"..w.EffectText:GetText():ToString() end end
+ return table.concat(out,"\\n")
+"""
+STEP_TO = PAGE + "local n=tonumber(arg) list:ScrollIndexIntoView(n) list:SetSelectedIndex(n) return 'line '..n"
+WISH = PAGE + "page.VAlchemyMenuViewModel:OnEffectFilterClicked(arg) return 'clicked'"
+# The words of the four effects that can be brewed out of apple, beef, ginkgo and garlic
+FLOWERY = {"REFA": {"ru": "запас", "en": "fatigue"}, "REAT4": {"ru": "скорост", "en": "speed"}, "RSDI": {"ru": "болезн", "en": "disease"}, "DGAT7": {"ru": "удач", "en": "luck"}}
 MEMOIRS, ARRIVAL = (SPIRE, 0x00EFBF), (65488, 144544, 38848)       # the book of the main room, the marker whose 500 units begin the quest of the spire
 GUILD_DONE = "setstage MG18KingofWorms 100"
 KEY_NAME = {"ru": "Ключ от Шпиля Фросткрег", "en": "Frostcrag Spire Key"}
@@ -178,7 +208,7 @@ BAG = """
  local m=FindFirstOf("VInventoryMenuViewModel") if not valid(m) then return "no bag" end local out={}
  for _,e in ipairs(m:GetInventory()) do local r=e:get() local own="?" pcall(function() own=r.form:GetFName():ToString() end)
   out[#out+1]=("%d|%d|%d|%.2f|%.2f|%s|%s"):format(r.InventoryIndex,r.bIsEquiped and 1 or 0,r.Count,r.Price,r.ArmorRating,own,r.Name:ToString()) end
- return table.concat(out,"\n")
+ return table.concat(out,"\\n")
 """
 
 
@@ -202,6 +232,15 @@ def chime_levels(files, band=None):
     return [round(f) for f in band], {m: round(float(10 * np.log10(s[1][at].sum())), 1) for m, s in seen.items()}
 
 
+def post_key(pid, code):
+    """A key as a message to the window, the only one a hidden desktop knows. Unreal hears it, a library that asks for the keyboard itself does not."""
+    from komp_hidden_still import user, window
+    hwnd = window(pid)
+    for message, flags in ((0x100, 1), (0x101, 0xC0000001)):
+        user.PostMessageW(hwnd, message, code, flags | user.MapVirtualKeyW(code, 0) << 16)
+        time.sleep(.08)
+
+
 class Stand(run.Run):
     def __init__(self, folder):
         super().__init__(folder)
@@ -209,6 +248,7 @@ class Stand(run.Run):
         self.version, self.language = receipt["version"], receipt["language"]
         self.before = self.version == "0.4.6"
         self.forms = Forms(self.g.pid)
+        self.priest = ""                            # the altar that speaks the blessings, its number
         self.notices = []                           # the entries of the journal that came as a window
         self.g.keep(calm=True, still=True)          # komp_enter.py has sent both toggles, KOMP_CALM
         self.god(True)
@@ -499,12 +539,23 @@ class Stand(run.Run):
         self.g.console("player.dispelallspells")
         time.sleep(1.2)
 
+    def spoken(self, spell):
+        """The spell on the hero, spoken by an altar that stands beside him, as the script of a wayshrine does it."""
+        if not self.priest:
+            for base in (ALTAR, STONE):         # any thing of the world can speak a spell, the stone is the second choice
+                try:
+                    self.priest = self.g.put(base, 160)
+                    break
+                except AssertionError as why:
+                    session.say("INFO", f"{base} has got no body: {why}")
+        self.g.console(f'"{self.priest}".cast {spell} player')
+
     def blessing(self, case, spell, gains, lasts):
         """A spell on the hero as the shrine casts it. gains: {name: (number of the value, new, old)}, lasts: (new, old) seconds."""
         self.free()
         now = 1 if self.before else 0
         was = {n: self.value(v[0]) for n, v in gains.items()}
-        self.g.console(f"player.cast {spell} player")
+        self.spoken(spell)
         time.sleep(1.5)
         got, want = {n: self.value(v[0]) - was[n] for n, v in gains.items()}, {n: v[1 + now] for n, v in gains.items()}
         self.check(f"{case}, how much", got == want, got, want)
@@ -515,6 +566,27 @@ class Stand(run.Run):
         good = bool(names) and not any("LOC_" in x or "MISSING" in x for x in names) and all(bool(re.search("[а-яё]", x, re.I)) == (self.language == "ru") for x in names)
         self.check(f"{case}, the names in the language of the edition", good, names[:6], self.language)
         return rows
+
+    def powers(self, spell):
+        """{effect: strength} of a spell as the engine holds it in memory."""
+        at, out = self.forms.form(spell), {}
+        for node_at in range(0x18, 0xC0, 8):                # the row of its effects begins at one of these places, an entry begins with the four letters of its effect
+            node, found = at + node_at, {}
+            for _ in range(20):
+                try:
+                    item, following = self.forms.u64(node), self.forms.u64(node + 8)
+                    code = self.forms.read(item, 8)
+                except OSError:
+                    break
+                if not re.fullmatch(rb"[A-Z0-9]{4}", code[:4]):
+                    break
+                found.setdefault(code[:4].decode(), struct.unpack_from("<I", code, 4)[0])
+                node = following
+                if not node:
+                    break
+            if len(found) > len(out):
+                out = found
+        return out
 
     def wounded(self, much):
         """(health before, health after the wound). The console first, the fire of the camps should it not hurt him."""
@@ -533,13 +605,14 @@ class Stand(run.Run):
     def shrine(self):
         self.blessing("R1 Tiber Septim, Strength", "00177207", {"Strength": (0, 25, 10)}, (1800, 600))
         self.free()
-        self.strong()
-        full, left = self.wounded(280)
-        self.g.console("player.cast 00177207 player")
+        full, left = self.wounded(max(20, self.value(8) - 20))
+        self.spoken("00177207")
         time.sleep(1.5)
-        healed, want = self.value(8) - left, min(full - left, 200 if self.before else 500)
+        healed = self.value(8) - left
         self.god(True)
-        self.check("R1 the shrine heals at once", full - left > 210 and abs(healed - want) <= 3, f"{healed} of {full - left} lost", want)
+        self.check("R1 the shrine heals at once", full - left >= 15 and healed >= min(full - left, 200) - 3, f"{healed} of {full - left} lost", "all that is lost, a hero of the test save has less than 200")
+        power = self.powers(0x177207).get("REHE")
+        self.check("R1 how much the engine heals with it", power == (200 if self.before else 500), power, 200 if self.before else 500)
 
     def stone(self):
         """R3 by the real way: the standing stone of the game stands before the hero, he touches it and says yes."""
@@ -596,15 +669,16 @@ class Stand(run.Run):
     def fire_spell(self):
         """R6 in numbers: the spell every camp fire casts, once."""
         self.free()
-        self.strong()
         self.god(False)
         shield = [self.value(61), self.value(64)]             # resistance to fire and to magic
+        self.calm(True)
         began, first, rows = time.time(), self.value(8), []
         self.g.console(f"player.cast {CAMP_FIRE} player")
-        while time.time() - began < 7:
+        while time.time() - began < 7 and self.value(8) > 5:
             rows.append((round(time.time() - began, 1), first - self.value(8)))
             time.sleep(.25)
         self.god(True)
+        assert first > 70 or self.before, f"{first} health is too little for 64"
         want = (16 if self.before else 64) * (1 - min(100, max(0, shield[0])) / 100) * (1 - min(100, max(0, shield[1])) / 100)
         self.check("R6 one burn of a camp fire", abs(rows[-1][1] - want) <= max(3, .12 * want), f"{rows[-1][1]} health, over time {rows[::3]}", f"{want:.0f}, that is {'8 a second for 2 s' if self.before else '16 a second for 4 s'} less his resistances {shield}")
 
@@ -1012,6 +1086,196 @@ class Stand(run.Run):
         self.g.still("N4_glow", 3840)
         self.say("SEE", "N4 the glow of 5229 at night, N4_glow.webp")
 
+    # -- M1 to M9, the flowers in the filters of alchemy
+    def herbs(self):
+        """{number for the console: [its effects in their order]} of every herb of the load order, the last record wins."""
+        file, data, out = runpy.run_path(str(READER)), turn.GAME / "OblivionRemastered/Content/Dev/ObvData/Data", {}
+        order = [x.strip() for x in (data / "Plugins.txt").read_text("utf8", "replace").splitlines() if x.strip()]
+        places = {n.lower(): i for i, n in enumerate(order)}
+        for name in order:
+            for r in file["walk"]((data / name).read_bytes(), name):
+                if r.tag == b"INGR" and r.form[0] in places:
+                    rows = [v for t, v, _ in file["fields"](r.body) if t == b"EFIT"]
+                    out[places[r.form[0]] << 24 | r.form[1]] = [v[:4].decode("latin1") + (str(struct.unpack_from("<i", v, 20)[0]) if v[:4].decode("latin1") in ATTRIBUTES else "") for v in rows]
+        return out
+
+    def brewable(self, bag, skill):
+        """(all known effects of these herbs, those that can be brewed now). Four steps of knowledge at 25, 50 and 75, a master needs one herb for its first effect."""
+        known = {h: self.all_herbs[h][:1 + (skill >= 25) + (skill >= 50) + (skill >= 75)] for h in bag}
+        every = {e for row in known.values() for e in row}
+        return every, {e for e in every if sum(e in row for row in known.values()) >= 2 or skill >= 99 and any(row[0] == e for row in known.values())}
+
+    def alchemist(self, skill, bag):
+        """A hero with this skill, these herbs {number: how many} and no other, one mortar, the window open and the filters open."""
+        import komp_brew201 as brew
+        for form in [k for k, n in self.held().items() if n > 0 and (k in self.all_herbs or f"{k:08X}" in brew.TOOLS)]:
+            self.g.console(f"player.removeitem {form:08X} 999")
+        for form, n in bag.items():
+            self.g.console(f"player.additem {form:08X} {n}")
+        self.g.console(f"player.additem {brew.MORTAR} 1")
+        self.g.console(f"player.setav alchemy {skill}")
+        now, _ = self.until(lambda: self.value(ALCHEMY), skill, 5)
+        assert now == skill, f"Alchemy is {now} and not {skill}"
+        self.workbench()
+
+    def workbench(self):
+        import komp_brew201 as brew
+        self.g.console("player.equipitem " + brew.MORTAR)
+        time.sleep(3)
+        said = self.g.ask(FILTERS, "open")
+        assert said == "open", f"the window of alchemy: {said}"
+        time.sleep(1.2)
+
+    def leave_bench(self):
+        import komp_brew201 as brew
+        self.g.ask(FILTERS, "shut")
+        time.sleep(.6)
+        self.g.ask(brew.LEAVE)
+        time.sleep(2)
+
+    def wishes(self):
+        return [(m == "1", h == "1", text) for m, h, text in (x.split("|", 2) for x in self.g.ask(WISHES).splitlines() if x.count("|") >= 2)]
+
+    def lines(self):
+        """[(left flower, right flower, rhomb, plate, words)] on the screen, True for seen."""
+        rows = [x.split("|", 4) for x in self.g.ask(LINES).splitlines() if x.count("|") >= 4]
+        return [(r[0] == "3", r[2] == "3", r[1] not in ("1", "2"), r[3] not in ("1", "2"), r[4]) for r in rows]
+
+    def flowers_at(self, case, bag, skill):
+        """The list against the records: how many effects, how many flowers, and at which of the four."""
+        every, marked = self.brewable(bag, skill)
+        if self.before:
+            marked = set()
+        rows = self.wishes()
+        got = [text for mark, _, text in rows if mark]
+        self.check(f"{case}: effects and flowers by the herbs and the skill", (len(rows), len(got)) == (len(every), len(marked)), f"{len(rows)} effects, {len(got)} with flowers: {got[:8]}", f"{len(every)} effects, {len(marked)} with flowers")
+        for effect, words in FLOWERY.items():
+            if effect in every and len(bag) <= 4:
+                mine = [mark for mark, _, text in rows if words[self.language] in text.lower() and (effect != "REAT4" or not re.search("повыш|fortify", text, re.I))]
+                self.check(f"{case}: {words[self.language]}", mine == [effect in marked], mine, [effect in marked])
+        return rows
+
+    def same_lines(self, case, rows):
+        """Every line on the screen shows the mark of its effect, both flowers or none."""
+        marks, seen = {text: mark for mark, _, text in rows}, self.lines()
+        wrong = [x for x in seen if (x[0], x[1]) != (marks.get(x[4]),) * 2]
+        self.check(f"{case}: the lines show it", bool(seen) and not wrong, wrong or f"{len(seen)} lines right", "both flowers or none, as the list says")
+        return seen
+
+    def flowers(self):
+        """M1 to M7 and M9, M8 in the English Full. Mouse and gamepad themselves are for the hand, here the list is walked by its own selection."""
+        self.all_herbs = self.herbs()
+        four = dict.fromkeys((APPLE, BEEF, GINKGO, GARLIC), 1)
+        self.fresh(".")
+
+        def novice():
+            self.alchemist(5, four)
+            rows = self.flowers_at("M1 Alchemy 5", four, 5)
+            self.g.still("M1_novice", 3840)
+            self.same_lines("M1 Alchemy 5", rows)
+            for n in range(len(rows)):              # M4
+                self.g.ask(STEP_TO, str(n))
+                time.sleep(.4)
+                seen = self.same_lines(f"M4 the selection on line {n + 1}", rows)
+                self.check(f"M4 one plate, line {n + 1}", sum(x[3] for x in seen) == 1, [x[4] for x in seen if x[3]], "one line")
+            self.g.still("M4_plate", 3840)
+        self.case("M1", novice)
+
+        def chosen():
+            rows = self.wishes()
+            for mark in (True, False):
+                name = next((text for m, _, text in rows if m == mark), rows[0][2])
+                self.g.ask(WISH, name)
+                time.sleep(1)
+                line = [x for x in self.lines() if x[4] == name]
+                self.check(f"M5 a chosen filter {'with' if mark else 'without'} flowers", line == [(mark and not self.before,) * 2 + (True, line[0][3], name)] if line else False, line, "rhomb and name, flowers as before")
+                self.g.still(f"M5_{'flower' if mark else 'plain'}", 3840)
+                herbs = len(self.g.ask(__import__("komp_brew201").LIST).split(";"))
+                self.check(f"M5 the herbs are filtered by «{name}»", 0 < herbs < 4, herbs, "fewer than four, more than none")
+                was = self.g.ask(FILTERS, "is all")
+                self.g.ask(FILTERS, "all")
+                time.sleep(.5)
+                self.check("M9 the button «all chosen effects» turns", self.g.ask(FILTERS, "is all") != was, [was, self.g.ask(FILTERS, "is all")], "the other way")
+                self.g.ask(FILTERS, "all")
+                self.g.ask(FILTERS, "clear")
+                time.sleep(.6)
+        self.case("M5", chosen)
+        self.case("M1 leave", self.leave_bench)
+
+        def brewed():
+            import komp_brew201 as brew
+            self.alchemist(5, {APPLE: 1, BEEF: 1, GINKGO: 2, GARLIC: 3})
+            self.g.ask(FILTERS, "shut")
+            for place in ("0", "1"):
+                self.g.ask(brew.PLACE, place)
+                time.sleep(1.2)
+                at = [x.split()[0] for x in self.g.ask(brew.LIST).split(";") if x and x.split()[1] == "1"]
+                assert at, "apple and beef are not in the list"
+                self.g.ask(brew.TAKE, at[0])
+                time.sleep(1.2)
+            self.g.ask(brew.CREATE, "Flower")
+            time.sleep(1.5)
+            self.g.ask(FILTERS, "open")
+            time.sleep(1)
+            left = {GINKGO: 2, GARLIC: 3}
+            self.check("M7 apple and beef are used up", not any(self.count(f"{x:08X}") for x in (APPLE, BEEF)), [self.count(f"{x:08X}") for x in (APPLE, BEEF)], [0, 0])
+            self.same_lines("M7 after the brew", self.flowers_at("M7 after the brew", left, 5))
+            self.leave_bench()
+        self.case("M7", brewed)
+        for skill in (98, 99):
+            self.case(f"M2 {skill}", lambda: (self.alchemist(skill, four), self.both_tabs(f"M2 Alchemy {skill}", four, skill), self.leave_bench()))
+
+        def ring():
+            self.alchemist(90, four)
+            self.leave_bench()
+            thing = number(("oblivion.esm", 0x092ABB))
+            self.g.console(f"player.additem {thing} 1")
+            self.g.console(f"player.equipitem {thing}")
+            living, _ = self.until(lambda: self.value(ALCHEMY), 100, 8)
+            self.workbench()
+            self.both_tabs(f"M3 Alchemy 90 with a ring, {living} living", four, living)
+            self.leave_bench()
+            self.g.console(f"player.unequipitem {thing}")
+            self.g.console(f"player.removeitem {thing} 1")
+        self.case("M3", ring)
+
+        def many():
+            bag = dict(four)
+            for form in sorted(self.all_herbs):
+                if len(bag) < 24 and form >> 24 == 0 and form not in bag:
+                    bag[form] = 1
+            self.alchemist(76, bag)
+            here = {k: 1 for k in bag if self.count(f"{k:08X}")}
+            rows = self.flowers_at(f"M6 {len(here)} kinds of herbs", here, 76)
+            end = len([1 for _, bad, _ in rows if not bad]) - 1
+            for n in (0, end // 2, end, end // 3, 0):
+                self.g.ask(STEP_TO, str(n))
+                time.sleep(.6)
+                self.same_lines(f"M6 scrolled to line {n + 1}", rows)
+            longest = max((x for x in rows if not x[1]), key=lambda x: (x[0], len(x[2])))[2]
+            self.g.ask(STEP_TO, str(sorted(x[2] for x in rows if not x[1]).index(longest)))
+            time.sleep(.6)
+            self.g.still("M8_longest", 3840)
+            self.say("SEE", "M6 M8", f"the longest name with flowers, «{longest}», M8_longest.webp")
+        self.case("M6", many)
+
+        def back():
+            post_key(self.g.pid, 0x1B)
+            time.sleep(1.2)
+            self.check("M9 Esc closes the filters and not the page", self.g.ask(FILTERS, "is open") == "false", self.g.ask(FILTERS, "is open"), "false, the page stands")
+            self.leave_bench()
+            errors = [x for x in self.fresh("rror|ccessed None") if "KompScene" not in x]
+            self.check("M9 no new error in the log", not errors, errors[:4], "none")
+        self.case("M9", back)
+
+    def both_tabs(self, case, bag, skill):
+        rows = self.flowers_at(case, bag, skill)
+        for tab, bad in (("good", False), ("bad", True)):
+            self.g.ask(FILTERS, tab)
+            time.sleep(.8)
+            self.g.still(re.sub(r"\W+", "_", case)[:24] + tab, 3840)
+            self.same_lines(f"{case}, tab {tab}", rows)
+
     # -- D1 and D2, dead skeletons, a reading alone
     def spines(self, case):
         rows = [x.split("|") for x in self.g.ask(BONES).splitlines() if x.count("|") == 4]
@@ -1092,6 +1356,7 @@ STARTS = {
     "manyarrows": ("A4, A6: twenty arrows, then 201, the time of a frame with 200 and with none", 9, None, "any pack, 0.4.6 ends behind the twenty"),
     "chime": ("N1, N2, N3: the reach in the two blueprints, the chime at 10, 40 and 100 m by its own tones, the plant is picked", 6, None, "any pack"),
     "chimekept": ("N4: the save beside the plant in a new start, one chime, the glow at night", 4, "chime", "`chime` before it in the same pack"),
+    "flowers": ("M1 to M7 and M9: the flowers of mod 2954 at Alchemy 5, 98, 99, 90 with a ring, with 24 herbs and after a brew. M8 is the same start in Full EN", 8, None, "a pack with the row alchemy_marks"),
     "bones": ("D1, D2: the spines of dead skeletons, a reading alone, the first to leave out", 5, None, "any pack"),
     "olddoor": ("T5, the refusal of the door alone, when `old` has its save but not the door", 4, "archmage", "0.4.6 installed"),
 }

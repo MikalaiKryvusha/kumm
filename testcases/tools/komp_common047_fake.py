@@ -3,14 +3,16 @@ A check of the stand itself, no run in the game. The clock is made up as well, a
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import struct
+import subprocess as REAL
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import komp_common047 as c
 
-TEMP = c.WORK / "fake"
+TEMP = c.WORK / f"fake{os.getpid()}"          # several plays may run side by side
 clock, said = [1000.0], []
 
 
@@ -100,7 +102,7 @@ class Game:
         self.door, self.menu, self.shown, self.entries, self.next = False, None, ["компас"], [], 0.0
         self.key = int(c.number(c.KEY), 16)
         self.values, self.works, self.wound, self.burns, self.god = {n: 50 for n in range(95)}, [], 0, [], False
-        self.values.update({8: 60, 61: 0, 64: 0})
+        self.values.update({8: 73, 61: 0, 64: 0})
         self.worn, self.question, self.yaw = set(), False, 0
         Game.now, self.metres, self.picked = self, 10.0, False
         # the guild, the arrows, the world's pace
@@ -204,13 +206,16 @@ class Game:
         if spell == "0006A8DA":
             self.give(0x026272), self.give(0x02627D) if self.fault != "no bow" else None
 
-    def put(self, _): self.question = self.fault != "dumb stone"
+    def put(self, base, *_):
+        if base == c.STONE:
+            self.question = self.fault != "dumb stone"
+        return "ff0000aa"
 
     def console(self, line):
         w = line.split()
         if w[0] == "player.additem" and self.fault != "blind":
             self.give(int(w[1], 16), int(w[2]))
-        if w[0] == "player.cast":
+        if w[0].endswith(".cast") and not (w[0] == "player.cast" and w[1] in HEALS):       # the hero cannot pay for the spell of a shrine
             self.cast(w[1])
         if w[0] == "player.dispelallspells":
             self.works = []
@@ -368,9 +373,19 @@ class Memory:
     def holds(self, _): return list(self.game.things.items())
 
     def read(self, at, size):
+        if at >> 32 == 0x5E:                                    # the effects of a spell: a row of pointers, then four letters and a strength
+            return b"REHE" + struct.pack("<I", 500 if self.game.new and self.game.fault != "weak" else 200)
+        if at >> 16 not in STYLES:
+            raise OSError(hex(at))
         return cstd(*STYLES[at >> 16][self.game.new and self.game.fault != "old styles"])[:size]
 
     def u64(self, at):
+        if at >> 16 == 0x177207:
+            if at & 0xffff == 0x60:
+                return 0x5E << 32
+            if at & 0xffff == 0x68:
+                return 0
+            raise OSError(hex(at))
         return next((style << 16 for person, offset, style in c.FIGHTERS.values() if at == (person << 16) + offset), 0)
 
 
@@ -386,7 +401,7 @@ def play(start, version, fault="", language="ru"):
     said.clear()
     game, stand = Game(version, fault), object.__new__(c.Stand)
     stand.g, stand.scene, stand.open_action, stand.bad, stand.see, stand.since = game, game, "open", [], [], 0
-    stand.forms, stand.version, stand.language, stand.before, stand.notices = Memory(game), version, language, version == "0.4.6", []
+    stand.forms, stand.version, stand.language, stand.before, stand.notices, stand.priest = Memory(game), version, language, version == "0.4.6", [], ""
     numbers = dict(iNumberActorsInCombatPlayer=80, fArrowAgeMax=600 if version != "0.4.6" else 90, iArrowMaxRefCount=200 if version != "0.4.6" else 15)
     stand.setting = lambda name: [50 if fault == "setting" else numbers[name]]
     stand.talk = game.talk
@@ -477,6 +492,23 @@ EXPECTED = [
     ("bones", "0.4.7", "no bones", ("D1", "D2")),
 ]
 
+def lua():
+    """Every piece of Lua goes through the parser of the real one. In run rules150618 six pieces had a line break inside of quotes, and no double hears that."""
+    bad = 0
+    for name, text in vars(c).items():
+        if isinstance(text, str) and name.isupper() and re.search(r"\breturn\b", text):
+            done = REAL.run(["luac", "-p", "-"], input=("local valid,controller,actions,engineCommand\nlocal f=function(arg)\n" + text + "\nend").encode(), capture_output=True)
+            bad += done.returncode != 0
+            if done.returncode:
+                print("WRONG Lua of", name, done.stderr.decode("utf8", "replace").strip()[:200])
+    twice = {n for n in vars(c.Stand) if n in dir(c.run.Run) and not n.startswith("__")} - {"check", "save"}
+    if twice:                                   # a start or a helper that hides one of komp-mods045/run.py
+        bad += 1
+        print("WRONG names that komp-mods045/run.py has as well:", twice)
+    print("ok    the Lua of the stand is read by the parser" if not bad else f"{bad} pieces are broken")
+    return bad
+
+
 if __name__ == "__main__":
     only, wrong = [x for x in sys.argv[1:] if x != "-v"], 0
     for start, version, fault, words in EXPECTED:
@@ -489,4 +521,4 @@ if __name__ == "__main__":
         if not good or "-v" in sys.argv:
             print("\n".join("      " + x for x in said))
     shutil.rmtree(TEMP, ignore_errors=True)
-    raise SystemExit(wrong)
+    raise SystemExit(wrong + lua())
