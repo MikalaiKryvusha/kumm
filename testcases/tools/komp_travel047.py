@@ -152,6 +152,9 @@ def visits(run):
     run.check("V3 in 0.4.6 all three towns are open", {local(n, language) for n, _ in THREE} <= set(may), f"{len(may)} of the {len(there)} on the map are open")
 
 
+SHUT = 'local m=FindFirstOf("VDialogueMenuViewModel") if not valid(m) then return "no talk" end m:RegisterSendClickedCloseIcon() return "shut"'
+
+
 class Travel(Run):
     def __init__(self, folder):
         super().__init__(folder)
@@ -259,7 +262,17 @@ class Travel(Run):
 
     def hail(self, who, name):
         """Speak to a person and ask for the journey. The lines he says."""
-        rows = [r.split("\t") for r in self.talk(who, self.words["travel"])]
+        for more in (True, False):          # a window of a quest over the talk leaves it without answers, runs north, south and guides of 26 December 2026: once more behind it
+            try:
+                spoken = self.talk(who, self.words["travel"])
+                break
+            except AssertionError as e:
+                if not more or not str(e).endswith("{}"):
+                    raise
+                self.say("INFO", "no answers yet, the talk is shut and begun once more", self.g.ask(SHUT))
+                self.quiet()
+                time.sleep(6)
+        rows = [r.split("\t") for r in spoken]
         speakers = {r[1] for r in rows if len(r) > 1 and r[1]}
         self.check(f"he is called {name}", name in speakers, speakers)
         return [r[3] for r in rows if len(r) > 3 and r[3]]
@@ -279,7 +292,7 @@ class Travel(Run):
         second = self.box(first)
         want = {self.label(to, fare) for to, (fare, _) in FARES[town].items() if to not in BY_QUEST or to in quests}
         offered = [x for page in (first, second) for x in page[1:] if x not in (self.words["next"], self.words["previous"], self.words["cancel"], *(self.label(to, FARES[town][to][0]) for to in maybe))]
-        self.check(f"{case} {town}: the question and all {len(want)} prices", sorted(offered) == sorted(want) and first[0] == second[0] == self.words["question"], "missing", sorted(want - set(offered)),
+        self.check(f"{case} {town}: the question and all {len(want)} prices", sorted(offered) == sorted(want) and first[0].strip() == second[0].strip() == self.words["question"], "missing", sorted(want - set(offered)),
                    "odd", sorted(set(offered) - want), first[0])
         self.g.still(f"{case}_{town.replace(' ', '')}_box", 2560)
         return first, second
@@ -442,6 +455,8 @@ class Travel(Run):
         self.press(second, self.words["cancel"])
         time.sleep(2)
         self.con("setstage MG18KingofWorms 100")
+        self.quiet()
+        time.sleep(12)                      # ten windows of the guild come in a row, a second apart, REMOTE.md. With one of them open the coachman gave no answer, run north_0347
         self.quiet()
         self.ride("V7 as archmage,", "Bruma", "Frostcrag Spire", ("Frostcrag Spire",))
         self.straight("V7 back,", "Bruma")
