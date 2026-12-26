@@ -1,5 +1,11 @@
 # KUMM — Project History (the chronicle)
 
+## 26 December 2026 · Delayed RemoteLLM notifications
+
+[OWNER] 13:41 Minsk · «Я не останавливал помощника. Откуда ты взял это?» · 13:42 Minsk · «Напиши агенту, который делает РемоутЛЛМ, может это баг?»
+
+The coordinator incorrectly attributed a helper stop to Nikolai in chat, the board and STATUS.md. In the coordinator's RemoteLLM history events 1160 and 1161 were recorded at 12:19:35 Minsk. The two notices reached the model at 13:37:50 and 13:38:35 with the wording “the user stopped it”. The helper log has a denied permission at 12:19:35 and one interrupted turn at 12:19:36. These entries do not identify the initiator. The same helper was working at 13:41 and had written both draft files at 13:40. The coordinator withdrew the instruction to take no further work, corrected both records and sent the incident to the RemoteLLM agent. The cause of the delay is unconfirmed.
+
 ## 26 December 2026 · Team communication in RemoteLLM
 
 [OWNER] 12:11 Minsk · «И ты главный координатор. Подними себе работника в помощь. Регулярно с ним общайтесь по вашим направлениям работ.»
