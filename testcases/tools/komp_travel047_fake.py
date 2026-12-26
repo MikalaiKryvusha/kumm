@@ -199,6 +199,8 @@ class Game:
         if body == T.LEVEL:
             return f"BP_Hero_C /Game/Maps/World/L_{self.world}.L_{self.world}:PersistentLevel.Hero"
         if body == T.WHERE:
+            if getattr(self, "plaque", False):
+                return "-274008 49180 -181 300" if self.fault == "underwater" else "-274008 49180 194 300"
             x, y = T.unreal(self.place)
             return f"{x:.0f} {y:.0f} 0 300"
         if body == R.STATE:
@@ -234,7 +236,9 @@ class Game:
             return "model [] 0"
         elif body == T.APPROACH:
             self.plaque = True
-            return "near"
+            return "true"
+        elif body == T.SAIL_AIM:
+            return "272"
         elif body == king.TALK:
             name = self.speaker()
             if self.fault == "empty speaker":
@@ -294,6 +298,7 @@ def main():
         "bad aim": ("south", "south", {}),
         "missing groom": ("middle", "V11", {}),
         "wrong plaque": ("west", "west", {}),
+        "underwater": ("west", "west", {}),
         "every town is open": ("first", "V1 Bravil is closed", {}),
         "no visit opens a town": ("first", "V2 in Tamriel: the visit has opened", {}),
         "a town stays closed inside": ("first", "V2 behind the gates, ChorrolWorld", {}),

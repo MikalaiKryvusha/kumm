@@ -2,6 +2,8 @@
 
 ## Travel during dialogue
 
+The [engine notebook](../../../OblivionRemastered/researches/132_instances.md#dialogue-and-immediate-travel) also records the equipment shadow flags before and after a trip and camera changes. The [first-person shadow report](../../testcases/reports/2026-12-26_komp050_shadows.md) includes the unpaid menu control and a working Anvil plaque position.
+
 Steam 1.512.105.0, Full RU t11. [Dialogue and immediate travel](../../../OblivionRemastered/researches/132_instances.md#dialogue-and-immediate-travel) records the first invalid read after a one-way reply at Frostcrag Spire. [Bug 311](../../bugs/311_komp_spire_coach_crash.md).
 
 ## Inventory and wayshrines on 1.512.105.0, 25 December 2026

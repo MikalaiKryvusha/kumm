@@ -18,7 +18,7 @@
   castle   V6 Chorrol to Battlehorn Castle and back, followed by the ordinary menu
   retry    V7 a refused trip with 49 and another request with exactly 50
   returns  V6 and V7 in one session, castle then retry
-  contacts V9, V11 and V8, live interaction targets on the installed build
+  contacts V11 and V8, live interaction targets on the installed build. V9 needs the arrival in west.
   guides   V8 a guide of the Mages Guild: a stranger, a member, a member with the recommendation
 
 For the start in 0.4.6 that makes the save of V3, in a game that is open: `import komp_travel047 as travel`, then `travel.visits(run)` with any Run of komp-mods045, three journeys of
@@ -174,15 +174,14 @@ DIALOGUES = """
 
 APPROACH = """
  local h=controller():K2_GetPawn()
- for _,o in ipairs(FindAllOf("VTESObjectRefComponent") or {}) do
-  if valid(o) and ("%08x"):format(o.FormIDInstance)==arg then
-   local p,b=h:K2_GetActorLocation(),o:GetOwner():K2_GetActorLocation()
-   local x,y=p.X-b.X,p.Y-b.Y local d=math.sqrt(x*x+y*y)
-   if d<=120 then return "near" end
-   return tostring(h:K2_TeleportTo({X=b.X+110*x/d,Y=b.Y+110*y/d,Z=p.Z+15},h:K2_GetActorRotation()))
-  end
- end
- return "gone"
+ return tostring(h:K2_TeleportTo({X=-274008,Y=49180,Z=300},h:K2_GetActorRotation()))
+"""
+# The collision centre is below the dock. The upper face is usable from the northeast (dock1).
+SAIL_AIM = """
+ local pc=controller() local c=pc.PlayerCameraManager:GetCameraLocation()
+ local x,y,z=-274142-c.X,49348-c.Y,157-c.Z
+ pc:SetControlRotation({Pitch=math.deg(math.atan(z,math.sqrt(x*x+y*y))),Yaw=math.deg(math.atan(y,x)),Roll=0})
+ return tostring(c.Z)
 """
 
 
@@ -506,12 +505,14 @@ class Travel(Run):
         from texts import FACE
         self.quiet()
         self.g.first_person()
-        moved = self.g.ask(APPROACH, plaque.lower())
-        assert moved in ("true", "near"), f"V9 plaque approach: {moved}"
-        time.sleep(1)
         facing = self.g.ask(FACE, plaque.lower())
         self.say("INFO", "the plaque:", facing)
         assert facing != "gone", "V9 plaque disappeared"
+        assert self.g.ask(APPROACH) == "true", "V9 could not approach the quay"
+        time.sleep(2)
+        place = tuple(map(float, self.g.ask(WHERE).split()[:3]))
+        assert math.dist(place, (-274008, 49180, 194)) < 45, f"V9 quay not loaded: {place}"
+        self.g.ask(SAIL_AIM)
         time.sleep(1)
         seen = self.g.screen("V9_plaque", self.words["sail"])
         self.say("SEE", "V9 the word under the crosshair", seen[:2], "V9_plaque.webp")
@@ -521,7 +522,6 @@ class Travel(Run):
         self.check("V9 the boat does not go to a cove nobody has cleared", bool(said) and self.near((-191875, -34300)) < 1500, said[:2])
 
     def contacts(self):
-        self.case("V9", self.boat)
         self.go((112352, 92083, 7300))
         self.hour(12)
         self.case("V11", lambda: self.groom(return_outside=False))
