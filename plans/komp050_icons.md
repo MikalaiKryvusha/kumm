@@ -1,5 +1,11 @@
 # KrinikOblivionIcons for Full 0.5.0
 
+## Live review batches on 26 December
+
+Private release branch through 4fbf57e, 13:32:41 Minsk snapshot. 490 selected pictures, 21 rings, 297 retained, 203 pending. The 13:18 and 13:30 batches were 5930961 and 10f4a7e. The 13:32 batch used one snapshot of page 5 for both application and verification. Four icon checks passed each time. The live game remains on t12 until the next composition.
+
+The owner can revise a choice while a batch is being read. On item 489 the selected shot changed from А to Д before the previous batch was staged. The older writer skips retained originals. A skip will preserve a provisional edit still on disk. Use one immutable decision snapshot per batch, compare the selected sources with each changed file, and compare retained choices against the actual original in the release tree. For 489 the restored source matches 3f298c7 and its original index entry. Reconcile later decisions as a new batch.
+
 [OWNER] 26 December 2026 13:02 Minsk · «Сделай в KrinikOblivionIcons ленивую загрузку по порядку по одному элементу. На медленном интернете ничего загрузиться не может»
 
 INTENT: the online review sends 46,516,185 bytes before rendering the first item. Serve a compressed index and fetch the pictures for one visible item at a time in display order. Preserve offline snapshots, identity, decisions, selection, comparison, comments, filters and detail view.
