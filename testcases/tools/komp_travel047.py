@@ -683,7 +683,7 @@ def go(starts, who, saves=None):
         code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", start, name, str(folder)]).returncode
         text = output.read_text("utf8", "replace")
         code = code if " RESULT " in text else 2
-        print("\n".join(x for x in text.splitlines() if re.search(r" (PASS|FAIL|RESULT|INFO|SEE) |Error|GONE", x)), "\nexit", code, "·", output, flush=True)
+        print("\n".join(x for x in text.splitlines() if re.search(r"(?:^| )(PASS|FAIL|RESULT|INFO|SEE) |Error|GONE", x)), "\nexit", code, "·", output, flush=True)
         if session.running():
             raise SystemExit("the game is still open, the starts behind it do not begin")
         if code:                # 1 a case failed, 2 it did not come to its end: nothing goes on behind a red start

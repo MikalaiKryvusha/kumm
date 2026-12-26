@@ -4,10 +4,11 @@
 
 Stands: common, travel and look, that is komp_common047.py, komp_travel047.py, komp_look047.py. A red case does not stop the queue, the next start is a game of its own. A start that has not
 come to its end, code 2 and more, or a game that is still open does: what runs behind it is worth nothing, EXP-0843. The caller holds the machine lock.
-Every line of the starts goes into the log at once, so that it can be followed.
+Every line of the starts goes into the log at once. Film quality is reported separately from gameplay exit codes.
 """
 from pathlib import Path
 import os
+import re
 import subprocess
 import sys
 import time
@@ -25,7 +26,7 @@ def main(who, log, *starts):
     if strange or not wanted:
         raise SystemExit(__doc__)
     env = {**os.environ, "TEMP": str(KUMM / ".work/tmp"), "TMP": str(KUMM / ".work/tmp"), "PYTHONIOENCODING": "utf8"}
-    red = []
+    red, failed_captures = [], []
     with open(log, "a", encoding="utf8", buffering=1) as out:
         def say(*words):
             print(time.strftime("%H:%M:%S"), *words, file=out)
@@ -40,6 +41,8 @@ def main(who, log, *starts):
                                    text=True, encoding="utf8", errors="replace")
             for line in run.stdout:
                 out.write(line)
+                if re.match(r"^(?:\d{2}:\d{2}:\d{2} )?FAIL FILM(?: |$)", line):
+                    failed_captures.append(f"{stand}:{start} {line.partition('FAIL FILM')[2].strip()}".rstrip())
             code = run.wait()
             say(f"QUEUE ends {stand}:{start}, code {code}")
             if code == 1:
@@ -47,7 +50,11 @@ def main(who, log, *starts):
             elif code:
                 say("QUEUE STOPPED: that start has not come to its end")
                 return 2
-        say("QUEUE DONE", f"red: {', '.join(red)}" if red else "all green")
+        gameplay = f"red: {', '.join(red)}" if red else "gameplay passed"
+        if failed_captures:
+            say("QUEUE DONE", gameplay, "· capture failed:", " | ".join(failed_captures))
+        else:
+            say("QUEUE DONE", gameplay if red else "all green")
     return 1 if red else 0
 
 

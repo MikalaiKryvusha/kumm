@@ -1513,7 +1513,7 @@ def start(step, who):
     output = WORK / f"{name}.out"
     code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside", step, name]).returncode
     text = output.read_text("utf8", "replace")
-    print("\n".join(x for x in text.splitlines() if re.search(r" (PASS|FAIL|SEE|RESULT|INFO) |Error|GONE|gone", x)), "\nexit", code, "·", output, flush=True)
+    print("\n".join(x for x in text.splitlines() if re.search(r"(?:^| )(PASS|FAIL|SEE|RESULT|INFO) |Error|GONE|gone", x)), "\nexit", code, "·", output, flush=True)
     return code if " RESULT " in text else 2
 
 
