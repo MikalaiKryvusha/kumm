@@ -6,7 +6,7 @@ Coordinator 16 (Claude, chat 19d16b7c) took over at 00:25. It owns the plan, thi
 
 **Seats.**
 - **Game and shooting:** Claude chat 5261c7a0, opened 00:30 at his word, [OWNER] 27 December 2026 00:29 Minsk · «Подними, работайте сообща». Lines D, E, G, G2, F of plan 187, the six pictures owed, views for README and guide, the English pictures of bug 314, later the last installation. Task: .work/coord16/prompt_game.txt.
-- **The former helper of the pack,** Claude chat 00173563, 75 % full: ends line C (guide at rank 9, boat), closes the game, gives back the lock kumm-pack15. Its handover: .work/handovers/00173563-95ee-4495-96ce-768cd70d600c/STATUS.md, with every command of the stand.
+- **The former helper of the pack,** Claude chat 00173563, closed at 00:33, line C is reported, the lock given back. Its handover: .work/handovers/00173563-95ee-4495-96ce-768cd70d600c/STATUS.md, with every command of the stand.
 - **Coordinator:** texts, `english_words.py` of the private half (uncommitted, waits for three pictures), the last composition, phase 5 and 6 of epic 186.
 
 **First to him:** at his next «Играть» does the game come to the front when the launcher closes, nobody has seen that on a visible desktop.
