@@ -30,7 +30,7 @@ None is proven.
 
 ## Fix plan
 
-- [ ] Read the second run, `.work/common047/queue11_4.log`, start `north`. It was begun at 05:12.
+- [ ] Read the second run, `.work/common047/queue11_4.log`, start `north`. The queue was begun at 05:10, north stands last in it.
 - [ ] Fallen again: the same journey after 60 s of standing at the spire. Whole: hypothesis 1.
 - [ ] What exe+6760067 reads: the function by `komp_exe_refs.py`, the object in the dump.
 - [ ] The same way by hand in 0.4.6 with 1496 alone, when the stand cannot tell.
