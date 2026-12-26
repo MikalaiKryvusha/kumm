@@ -4,10 +4,12 @@
 
 [AI] 2026-12-13 · [Decisions](../../../OblivionRemastered/plans/96_mod_queue.md). Approved 13 December 13:19, Closed Palms, supersedes earlier rejection. Comments mention staff animation and visual arm problems. [Discussion](https://www.nexusmods.com/oblivionremastered/mods/384?tab=posts). Comment coverage is partial, no complete transcript.
 
-**Created:** 2026-12-10 ? **Parent:** [KOMP mod intake](README.md) ? **Status:** Alternative Sprint, Closed Palms 1.2.2b (withdrawn). batch 3, owner disliked animation, files removed at 02:08–02:12; idea 28 revisits
+**Created:** 2026-12-10 ? **Parent:** [KOMP mod intake](README.md) ? **Status:** 🟢 approved for Full 0.5.0, Closed Palms 1.2.2b. [OWNER] 26 December 2026 20:25 Minsk · «Бег отсмотрел, нравится.» In the combined candidate b1866ce84ae0, not in the installed t24. The withdrawal of batch 3 in December is superseded
 **Outbound:** Effect, compatibility and integration evidence for this mod.
 
 **Source:** [Nexus Mods 384](https://www.nexusmods.com/oblivionremastered/mods/384) ? [owner brief](28_oblivion_krinik_additional_mod_candidates.md)
+
+**Author:** miken1ke, from a secondary source: [Sportskeeda, best mods of Oblivion Remastered](https://sportskeeda.com/esports/oblivion-remastered-best-mods), read through a web search on 2026-12-26 20:52 Minsk. The mod's own skeleton is named Mike_HumanoidSkeleton, which fits. The Nexus page answered 403 to an automated read. To be confirmed on the page of the mod before the notes and the guide name him.
 
 **Effect.** Owner brief: Меняет скорость и анимацию спринта. В декабре вариант Closed Palms сняли после прогона. Николай снова вынес мод на рассмотрение.
 
