@@ -31,3 +31,12 @@ Functional run: HTTPS 200 on both pages. Owner files at startup contained 24 of 
 ## Verdict
 
 Pass on the owner's computer through both private URLs. Phone access requires Tailscale under the same account.
+
+## Slow connections, 13:02–13:09 Minsk
+
+The original HTTPS body held the same embedded images as the offline file. HTML lazy image decoding alone still required a 46,516,185 byte download. For HTTP, serve the current template with inventory metadata and a catalogue-specific URL per item. One IntersectionObserver tracks the viewport and a 240 px lookahead. One worker loads all distinct variants of one item before taking the next visible item in display order. Offline snapshots still include their own artwork.
+
+- 13:05 · Chrome with delayed artwork responses on a disposable copy of page 5. The second request failed deliberately. The first card accepted a decision, the third loaded, manual retry succeeded and a search fetched the final item directly. The initial search by count found no item because numbers are original IDs. Used the last actual ID. The detail view had three 512 px pictures and reload restored the decision.
+- 13:06 · Replaced both loopback servers with the new version. Both decision file hashes were unchanged. Page 6 now has all three decisions.
+- 13:07 · Cold Chrome mobile emulation at 390 × 844 via HTTPS. CDP `Network.emulateNetworkConditions` with 64,000 B/s down, 32,000 B/s up, latency 200 ms. Page 5 sent 43,242 compressed bytes, cards at 2.84 s and first decoded art at 4.46 s. Page 6 sent 17,684 bytes and first art at 4.42 s. Both requested 0 then 1 with a peak of one simultaneous transfer. After filtering and skipping down the list, page 5 fetched 30, 31, 32 without fetching 2–29.
+- 13:08 · `node testcases/tools/test_icon_review.cjs` passed. Browser exercises lazy loading, failure, retry, zoom, state, search and offline mode. A separate direct check decoded the 1,011 bundles. The real owner's decision files were untouched by that check.

@@ -1,5 +1,11 @@
 # KrinikOblivionIcons for Full 0.5.0
 
+[OWNER] 26 December 2026 13:02 Minsk · «Сделай в KrinikOblivionIcons ленивую загрузку по порядку по одному элементу. На медленном интернете ничего загрузиться не может»
+
+INTENT: the online review sends 46,516,185 bytes before rendering the first item. Serve a compressed index and fetch the pictures for one visible item at a time in display order. Preserve offline snapshots, identity, decisions, selection, comparison, comments, filters and detail view.
+
+- [x] Tested a cold mobile view over throttled HTTPS. No embedded image payload in the index, one active artwork transfer, no distant cards before scrolling. Search, scroll, retry and state restoration verified in the [run report](../testcases/reports/2026-12-26_komp050_remote_icons.md).
+
 [OWNER] 26 December 2026 12:43 Minsk · «Откроешь мне через ремоут ллм и тейлскейл сайт с иконками? Я бы дальше отсматривал»
 
 - [x] Restore the two private review pages for the owner. Use separate Tailscale Serve HTTPS ports, preserve RemoteLLM on 8443, test the rendered pictures and saved counts, then send both links in RemoteLLM. No public listener. [Serve identity headers](https://tailscale.com/docs/features/tailscale-serve), checked 26 December. The app binds only to loopback and accepts the current device owner's login on the exact HTTPS host. Match the write origin to the accepted host. [Results and restart procedure](../testcases/reports/2026-12-26_komp050_remote_icons.md).
@@ -72,7 +78,7 @@ The truth is the arm and not the emblem. Every shield of Full is put on, raised 
 - [x] Page 5, port 50974, 01:49: only what is open, 267 things, [OWNER] 26 December 2026 01:48 Minsk · «отсортируешь? оставишь то, что не одобрил еще». The Mysterium Xarxes, 707, «вверх ногами», stands right now
 - [x] **Books seen a little from below: 16 of 17 were right already.** [OWNER] 26 December 2026 01:54 Minsk, on the card of 707 · «все книги переснять, на них нужно смотреть слега снизу, а не как тут ты смотришь слегка сверху» · 02:10 «У тебя многие книги уже были правильно сняты». The view 86/68 shows the lower edge of a book. The model of the Mysterium Xarxes, 707, has its sign upside down there, its shot was turned by 180 degrees afterwards, so the upper edge stood on top. His yes to the other 16 stands
 - [x] 457 pictures and 21 rings with his yes are in trial pack t11, in his game since 26 December 2026 03:29, 52 of them seen in the bag
-- [ ] **Page 6, port 50975, three cards, for when he likes.** 707 with the model itself turned, two heights on its back and two upright. Beside it 595 and 603, accepted, in the new way: the book upright, the sun behind it, the cover lit by the lamps alone, the colour is deep and the gold burns. He is asked whether he wants more books that way, nothing is retaken before. `.work/books8/plan.py`, `page.py`
+- [x] **Page 6, port 50975.** Three choices saved. At 12:58 Minsk on 26 December the owner selected А for 707, Mysterium Xarxes. Applied via `put7.py go part` to the release branch in fc961c3. Only this artwork and its index changed. All four test_krinik_icons.py checks passed. The installed t12 predates this choice. Keep 595 and 603. No wider change requested.
 - [ ] Behind the rest of his answers: `put7.py look`, then `go`. It reads all three pages, a later page wins over an earlier one, a letter means that very shot
 
 [OWNER] 25 December 2026, first page, answers saved until 23:49 · on 885, 967, 969 «может старый в более низком качестве, потому что не было прогрева, но свет на эфейсе луче» · 970 «в старом геометрия испорчена, но свет лучше. нужно переснимать» · 972 «не хватает света в новом, слишком темный» · 973 «новый слишком темный». So the red weapons lie between noon and the evening light, and the evening one is too dark for them.

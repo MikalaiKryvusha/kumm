@@ -2,6 +2,7 @@
 // node tools/icon_review.mjs [--port 50968] [--out path] [--no-open]
 // [TESTED: 2026-12-25, Chrome, testcases/reports/2026-12-25_komp050_icon_review.md] See testcases/TC_komp050_icon_review.md.
 import {createServer} from 'node:http';
+import {gzipSync} from 'node:zlib';
 import {readFileSync,existsSync,mkdirSync,renameSync,writeFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -14,12 +15,28 @@ const dir=resolve(root,'interviews/decisions');
 const out=resolve(arg('--out',resolve(dir,'komp050_icon_review.json')));
 if(args.includes('--html')&&!args.includes('--out'))throw Error('Use an independent decision file for an alternate page');
 const doc=resolve(arg('--html',resolve(root,'reports/komp050_icon_review.html')));
-const page=readFileSync(doc);
-const catalog=page.toString('utf8').match(/const catalog='([a-f0-9]{64})'/)?.[1];
+const snapshot=readFileSync(doc,'utf8');
+const catalog=snapshot.match(/const catalog='([a-f0-9]{64})'/)?.[1];
 if(!catalog)throw Error('Missing build ID');
-const data=Buffer.from('<script id="data" type="application/json">');
-const pos=page.indexOf(data)+data.length;
-const inventory=JSON.parse(page.toString('utf8',pos,page.indexOf('</script>',pos)));
+const data='<script id="data" type="application/json">';
+const pos=snapshot.indexOf(data)+data.length;
+const inventory=JSON.parse(snapshot.slice(pos,snapshot.indexOf('</script>',pos)));
+// Keep the self-contained file for offline use. One private, cacheable bundle per
+// item keeps its comparisons together and sends identical shots only once.
+const artwork=new Map();
+const index=inventory.map(({image,old,arm,picks,...meta},n)=>{
+ const path='/art/'+catalog+'/'+n;
+ const shots=[image,old,arm,...(picks||[]).map(p=>p.image)];
+ const unique=[...new Set(shots.filter(Boolean))];
+ artwork.set(path,Buffer.from(JSON.stringify({unique,slots:shots.map(s=>unique.indexOf(s))})));
+ return {...meta,path,old:!!old,arm:!!arm,picks:picks?.map(({image,...p})=>p)}
+});
+const template=readFileSync(new URL('icon_review.html',import.meta.url),'utf8');
+const page=Buffer.from(template.replace(/<title>.*?<\/title>|<h1>.*?<\/h1>|^const sets=.*$/gm,line=>{
+ const pattern=line.startsWith('<title>')?/<title>.*?<\/title>/:line.startsWith('<h1>')?/<h1>.*?<\/h1>/:/^const sets=.*$/m;
+ return snapshot.match(pattern)?.[0]||line
+}).replace('__CATALOG__',catalog).replace('__ITEMS__',()=>JSON.stringify(index).replaceAll('<','\\u003c')));
+const compressed=gzipSync(page);
 const ids=new Map(inventory.map(({key,sha,title,n})=>[key,{sha,title,n}]));
 // A thing in doubt is shown in several shots, the letter of the one he takes is kept beside his choice.
 const letters=new Map(inventory.map(({key,picks})=>[key,(picks||[]).map(p=>p.k)]));
@@ -58,9 +75,17 @@ const server=createServer((req,res)=>{
  const origin=local?url:'https://'+remote.host;
  if(req.method==='GET'){
   if(req.url==='/'||req.url==='/icons.html'){
-   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':page.length,'Cache-Control':'no-cache','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});
-   return res.end(page)
+   const gzip=/(^|,)\s*gzip\s*(,|$)/i.test(req.headers['accept-encoding']||'');
+   const body=gzip?compressed:page;
+   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':body.length,'Cache-Control':'no-cache',Vary:'Accept-Encoding',...(gzip?{'Content-Encoding':'gzip'}:{}),'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});
+   return res.end(body)
   }
+  const art=artwork.get(req.url);
+  if(art){
+   res.writeHead(200,{'Content-Type':'application/json','Content-Length':art.length,'Cache-Control':'private, max-age=86400, immutable','X-Content-Type-Options':'nosniff'});
+   return res.end(art)
+  }
+  if(req.url.startsWith('/art/'))return send(410,{});
   if(req.url==='/decisions')return send(200,saved);
   if(req.url==='/favicon.ico'){res.writeHead(204);return res.end()}
   return send(404,{})

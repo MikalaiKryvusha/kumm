@@ -37,7 +37,21 @@ async function run(){
  const saved=()=>p.waitForFunction(()=>document.querySelector('#saved').textContent.includes('Сохранено на диске'));
  const stored=()=>JSON.parse(fs.readFileSync(out,'utf8'));
  const list=()=>p.evaluate(()=>items.map(({key,sha,title,n})=>({key,sha,title,n})));
- await p.goto(url);await saved();
+ let inflight=0,peak=0;const loaded=[];
+ const art=r=>r.url().includes('/art/');
+ p.on('request',r=>{if(art(r)){peak=Math.max(peak,++inflight);loaded.push(Number(r.url().split('/').at(-1)))}});
+ for(const event of ['requestfinished','requestfailed'])p.on(event,r=>{if(art(r))inflight--});
+ let failFirst=true;
+ await p.route('**/art/**',async route=>{
+  if(failFirst){failFirst=false;await route.abort();return}
+  await route.continue()
+ });
+ const initialPage=await p.goto(url);await saved();
+ assert(!(await initialPage.text()).includes('"image":"'),"image payload in the index");
+ await q('article').first().locator('.retry-art').click();
+ await p.waitForFunction(()=>document.querySelector('article .main').naturalWidth>0);
+ assert.equal(loaded[0],0);assert(loaded.length<48);assert.equal(peak,1);
+ console.log('PASS lazy loading, retry, peak',peak);
  const rows=await list();
  assert.equal(rows.length,1011);assert.equal(new Set(rows.map(i=>i.key)).size,1011);
  assert.equal(rows.filter(i=>!i.title).length,0);
@@ -111,10 +125,12 @@ async function run(){
   await q('[data-size="'+n+'"]').click();assert.equal(await q('.art img').first().evaluate(x=>x.clientWidth),n)
  }
  await q('#per').selectOption('all');assert.equal(await q('article').count(),1011);
+ // Directly validate the bytes of every bundle without making the visible page eager.
  const decoded=await p.evaluate(async()=>{
   let count=0;
   for(let i=0;i<items.length;i+=20)await Promise.all(items.slice(i,i+20).map(async row=>{
-    const img=new Image();img.src='data:image/webp;base64,'+row.image;await img.decode();
+    const {unique,slots}=await (await fetch(row.path)).json();
+    const img=new Image();img.src='data:image/webp;base64,'+unique[slots[0]];await img.decode();
     if(img.naturalWidth===row.size&&img.naturalHeight===row.size)count++
   }));
   return count
