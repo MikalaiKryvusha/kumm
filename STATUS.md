@@ -4,7 +4,7 @@
 
 Coordinator 16 (Claude) closes at the word of Nikolai, [OWNER] 27 December 2026 01:34 Minsk · «Закрывай твой чат, и открой новый - финальный на сегодняшную ночь. В нем путь ты координатор сделаешь то, что успеешь до переполнения контекста по сборке 0.5.0, а выпустим её уже завтра. Ну и перфоманс фикс хорошенько погонять, отчет автору написать, и понять, как его поставлять в сборке нашей, не конфликтует ли, ничего ли не ломает. И может он креш фиксит, который мы ему подсветили.»
 
-**Coordinator 17 is a Claude chat, the last of this night,** task .work/coord16/prompt17.txt. It owns the plan, this file, commits, voice, publications and the talk with him. **No release this night.**
+**Coordinator 17 is a Claude chat, the last of this night,** task .work/coord16/prompt17.txt. It owns the plan, this file, commits, voice, publications and the talk with him. **No release this night.** **It opens no chat behind itself,** [OWNER] 27 December 2026 01:38 Minsk · «Новых не поднимай после твоей работы, продолжим завтра. Работай автономно». The next coordinator is opened by Nikolai. 01:39 · «Включай в этом чате режим строгих ревью. И работай автономно. Все тебе разрешаю самостоятельно делать». Reviews are strict in this chat, and the release stays with tomorrow.
 
 **Seat of the game and the shooting:** Claude chat 5261c7a0 «KOMP 0.5.0 | Игра и съёмка, помощник Клод», opened at his word of 00:29, at 57 % of its window at 01:28, it says when it reaches 75 %. Task .work/coord16/prompt_game.txt, lock kumm-pack15, stand .work/pack15 and .work/shoot16. 🖥️ The screen is ours until he says otherwise, [OWNER] 27 December 2026 01:00 Minsk · «Играй, комп твой».
 

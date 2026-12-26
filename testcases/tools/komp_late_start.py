@@ -4,15 +4,18 @@
   komp_late_start.py self                              the hold alone on a harmless process of ours, no game, three seconds
   komp_late_start.py guest <lock name> <version.dll> [plain,late]   inside the turn of a seat that holds that lock, a Full edition is installed, the game is closed. The given
                                                        file stands in for the installed OblivionPerfFix, two starts on the hidden desktop: `plain` as always, `late`
-                                                       with the main thread held for 4 s after «fixes set up». Then the installed file is back and compared
+                                                       with the main thread held for 4 s after «fixes set up». Then the installed file is back and compared.
+                                                       `installed` in place of the file: both starts with what the pack has installed, nothing is changed
 
 🔴 Give it a repaired file. With 2.0.2 of the author the late start is a fall on purpose, house rule 46c asks for the word of Nikolai first.
 
 obse64_loader makes the game in suspension and wakes its main thread when every loader is done. The hold takes one more suspension on that thread, so the wake-up of
 the loader changes nothing until ours is given back. Nothing in the game or its folder is changed for it.
 """
+from contextlib import nullcontext
 import ctypes as ct
 import ctypes.wintypes as wt
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -27,6 +30,7 @@ KUMM = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE / "komp-mods045")]
 WORK, HOLD = KUMM / ".work/late307", 4.0
 IMAGE = "OblivionRemastered-Win64-Shipping.exe"
+FALLS = "e5e99f95fa73de02994508ca06c39a56379baf00e7d32c8022352e6f562367e6"  # version.dll of 2.0.2
 PATIENCE = 240  # seconds until the process has to be there: komp_run.ps1 keeps the saves first
 LIMIT = 90  # seconds after which the hold lets go whatever happens
 
@@ -175,11 +179,11 @@ def guest(who, dll, parts="plain,late"):
     os.environ["KOMP_LATE_WHO"] = turn.WHO = who
     turn.mine()
     installed = turn.GAME / "OblivionRemastered/Binaries/Win64/version.dll"
-    body = Path(dll).read_bytes()
-    assert body != installed.read_bytes(), "this is the installed file, a late start with it falls: house rule 46c"
+    body = installed.read_bytes() if dll == "installed" else Path(dll).read_bytes()
+    assert hashlib.sha256(body).hexdigest() != FALLS, "2.0.2 of the author, a late start with it falls: house rule 46c"
     (WORK / "runs").mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%H%M")
-    with swapped({installed: body}, WORK / "kept"):
+    with nullcontext() if dll == "installed" else swapped({installed: body}, WORK / "kept"):
         for part in parts.split(","):
             output = WORK / f"{part}_{stamp}.out"
             code = subprocess.run([sys.executable, "-B", "-X", "utf8", str(HERE / "komp_hidden.py"), str(output), sys.executable, "-B", "-X", "utf8", __file__, "inside",

@@ -114,6 +114,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0894 · 2026-12-27 · ❌→✅ · #oblivion #perffix #benchmark #stand #claims
+class: tool-of-another-measures-another-thing
+mechanized: `testcases/tools/komp_perffix_bench.py` refuses to fly with a kit that has not been patched
+**Context:** the kit 2.1.0 of LTSharpe lay unpacked beside a script that called it, «one start away from the flights».
+**Result:** ❌ the three changes that made the earlier flights ours lived only inside the old unpacked kit, no document named them. A fresh kit puts its own UE4SS in place of ours, so no Lua mod is there, starts the exe itself, so no plugin of OBSE is there, and takes the size the hidden window happens to have. It would have measured the bare game and called it Full. ✅ found by comparing the old kit with the new one file by file, the changes are a step of a tool now, anchored to the lines of the author, a new version that moved them is refused.
+**Lesson:** a change made by hand inside a downloaded tool is lost with the next download. It goes into a script on the day it is made.
+**Seen with it:** most keys of OblivionPerfFix 2.1.0 act in the running game through `OblivionPerfFixCustom.ini`, read once a second, its log names the change. RayTracedLeavesFix asks for a new start, LoadingScreenKeepsMoving and CloudEmptyLayerFix only when they stood at 0 at the start. So one start compares many keys.
+**Trigger:** a new version of a tool we have used before → compare it with the copy that worked, before the first run.
+
 ### EXP-0892 · 2026-12-27 · ❌→✅ · #disk #team #cleanup
 class: rule-without-a-moment
 mechanized: `tools/hooks/scratch-sweep.mjs` names a drive with less than 120 GB at every start, `tools/work_inventory.py` says what fills `.work`
