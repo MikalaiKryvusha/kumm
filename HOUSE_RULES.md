@@ -37,6 +37,13 @@
 5. **At most one helper (Agent, workflow) at a time.** Cut big work into pieces and queue them; a second helper waits until the first has
    finished. Helpers spend the owner's tokens: late in a long chat the work is done inline. `[OWNER]` 2026-12-12 01:05 +03:00 (two helpers were
    running on the launcher) · the verbatim lives in KUMM STATUS.md, the line of 2026-12-12 on the launcher rework.
+
+   **Keep in touch through RemoteLLM.** The coordinator and each helper use `list_chats` to identify their counterpart and `send_message` to exchange progress on their respective tasks. Confirm the assignment at the start, share findings and next steps regularly during work, and report blockers or overlapping changes immediately. The coordinator consolidates results and speaks to the owner. [OWNER] 26 December 2026 12:11–12:12 Minsk · [Team communication in RemoteLLM](PROJECT_HISTORY.md#26-december-2026--team-communication-in-remotellm). <!-- attribution-ok: verbatim in PROJECT_HISTORY.md under Team communication in RemoteLLM -->
+
+   **Start every new KUMM helper and coordinator in RemoteLLM Full Auto** (`fullAuto: true`, project scope). Verify the mode before sending the first assignment. Full Access is a separate setting. [OWNER] 26 December 2026 12:15 Minsk · [Team communication in RemoteLLM](PROJECT_HISTORY.md#26-december-2026--team-communication-in-remotellm). <!-- attribution-ok: verbatim in PROJECT_HISTORY.md under Team communication in RemoteLLM -->
+
+   **The coordinator actively manages each helper.** Assign a clear scope and acceptance criteria, track progress and blockers, and queue the next independent task before the current one ends. Check availability between your own steps and during long runs. Resolve blockers or reassign work promptly. Verify and integrate each result. If no useful work remains, report the helper as available. [OWNER] 26 December 2026 12:38–12:39 Minsk · [Team communication in RemoteLLM](PROJECT_HISTORY.md#26-december-2026--team-communication-in-remotellm). <!-- attribution-ok: verbatim in PROJECT_HISTORY.md under Team communication in RemoteLLM -->
+
 6. **Saves during development are the agent's to use freely.** The owner does not play the Conan build for progress: load, overwrite, break and
    delete the game save and the mods' saves (`Saved/Game_0.db`, `Saved/SaveGames/*.sav`, `Saved/KrinikSettings.lua`) as a test needs — no copy before a run,
    no restore after it, no question to the owner. A save that broke world entry is a stand to repair (`_config/save-restore.sh` from any copy).

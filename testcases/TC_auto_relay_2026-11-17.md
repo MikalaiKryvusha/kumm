@@ -59,6 +59,15 @@ The VS Code route (R7, R8, L0 to L2) is gone together with `open-chat.ps1`: the 
 | N5 | `--until`: a second before and at the time | before: next chat, at the time: the run ends | pass, self-test 24/24 |
 | L3 | the live chain: a real closure opens the next chat, its first command is `relay.mjs continue` | `relay.log` relay → open → RemoteLLM chat …; continue | open, comes with the first closure of the run |
 
+### Part T · RemoteLLM team chat, 26 December 2026
+
+[Rule 5](../HOUSE_RULES.md). INTENT: the team opener copies a permission string and looks for a Claude session. New KUMM helpers and coordinators must enter project Full Auto before receiving work. RemoteLLM exposes that mode separately (app/src/api.ts enableFullAuto, server/src/http.ts and runtime.ts, 26 December).
+
+- [x] T1. Run the team opener with a Codex parent for each role. Same KUMM project, gpt-6.3-astra with medium effort for a helper and high for a coordinator, Full Auto confirmed before the message on the test server.
+- [x] T2. Return an inactive mode. Nonzero exit, no prompt and no second chat. Fresh valid runs passed.
+- [x] T3. Check the real helper in RemoteLLM and exchange progress. [Report](reports/2026-12-26_team_modes.md) distinguishes a running turn from a new launch.
+- [x] Neighbours. All nine ordinary relay checks still pass. No second live team chat was started.
+
 ## 4. Not covered (risks named)
 
 - The old chat was archived before its farewell: RemoteLLM does not list it, the opener goes to the CLI.

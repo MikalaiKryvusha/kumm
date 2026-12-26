@@ -30,7 +30,7 @@ The seat `coordinator` belongs to one session, the board names it. All sessions 
 
 ## 2. Communication regimen
 
-Messages go through `SendMessage`, `ListAgents` shows who is alive. Windows may share a name, then add the `[ref]`. Messages carry coordination, the results themselves lie in branches and files.
+Use [house rule 5](HOUSE_RULES.md) for RemoteLLM team launches and regular two-way updates. Match the project and chat ID in `list_chats` before using `send_message`. Messages carry coordination, the results themselves lie in branches and files.
 
 1. **One message — one matter.** The first line says what it is about, the other side sees only that line at first.
 2. **Assignment form**: what to do, why, when it counts as done, which files are yours, what not to touch, whom to report to. An assignment without a done criterion may be returned. The scope is quoted in the owner's own words, and what the present code does not cover yet is named as open work (EXP-0745).
@@ -121,7 +121,7 @@ A work is cut so that one chat can finish it. A seat that notices its context ru
 
 ## Role contracts
 
-**Coordinator.** Splits the works, answers new sessions, keeps plan 173 and the top of `STATUS.md`, merges into `0.5.0`, collects questions for Nikolai. Takes one work himself, but the answers to the others come first. Does not widen the scope of a version and does not publish.
+**Coordinator.** Actively direct the helpers under [house rule 5](HOUSE_RULES.md). Keep a current task and the next available task for each helper on the board. Check progress in RemoteLLM between steps and during long runs. Review evidence, clear blockers and replenish the queue before it runs out. Integrate verified work on the release branch, maintain the plan and `STATUS.md`, and collect questions for Nikolai. Coordinate the team while taking a task of your own. Keep the agreed scope and publication boundaries.
 
 **Release session.** Owns one release from the candidate to the publication: its branch, its folder, the game runs of the candidate, the questions about its contents. May hand out parts of its release and tells the coordinator about it.
 

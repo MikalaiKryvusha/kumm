@@ -1,5 +1,21 @@
 # KUMM — Project History (the chronicle)
 
+## 26 December 2026 · Team communication in RemoteLLM
+
+[OWNER] 12:11 Minsk · «И ты главный координатор. Подними себе работника в помощь. Регулярно с ним общайтесь по вашим направлениям работ.»
+
+[OWNER] 12:12 Minsk · «Вы теперь в RemoteLMM  сможете общаться между собой» · «Запиши это в правила проекта KUMM»
+
+[OWNER] 12:15 Minsk · «Новых помощников и координаторов поднимать в фул авто режиме, запиши в правила»
+
+[OWNER] 12:28 Minsk · «Почему не представляешься, как велит канон?» The coordinator omitted the required spoken introduction. Follow the [shared invocation rules](D:/work/_devtools/silero_tts/VOICE_RULES.md) for each recording. The first corrected file is the 12:28 voice_intro entry.
+
+[OWNER] 12:36 Minsk · «Ты написал это обычным текстом, я тебя не слышу». The coordinator sent the castle observation in full and verified delivery. Check the recording's delivery before repeating it in chat when voice is enabled.
+
+[OWNER] 12:38 Minsk · «Чего твой помощник стоит без дела?» · 12:39 Minsk · «Запиши в правила проекта, что если координатор работает в паре с помощниками, то стоит руководить ими»
+
+[House rule 5](HOUSE_RULES.md) applies to the coordinator and helper chats. The ninth coordinator owns live runs and the Spire crash. One helper takes the other transport routes offline.
+
 ## 26 December 2026 · what the seventh coordinator had done, moved out of STATUS.md by the eighth
 
 The seventh coordinator, session ee60dd7b, 25 December 23:45 to 26 December 01:57, closed by his word of 01:54.

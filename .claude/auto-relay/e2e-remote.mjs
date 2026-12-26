@@ -12,6 +12,8 @@ mkdirSync(join(SRC, '.work'), { recursive: true });
 const ROOT = mkdtempSync(join(SRC, '.work', 'auto-relay-remote-')), DIR = join(ROOT, '.claude', 'auto-relay');
 mkdirSync(DIR, { recursive: true });
 for (const f of ['relay.mjs', 'next-chat.mjs']) copyFileSync(join(HERE, f), join(DIR, f));
+mkdirSync(join(ROOT, 'tools'));
+copyFileSync(join(SRC, 'tools/open_chat.mjs'), join(ROOT, 'tools/open_chat.mjs'));
 const T = join(ROOT, 'transcript.jsonl'), CALLS = join(ROOT, 'calls.jsonl'), CFG = join(ROOT, 'config.json'), KEY = 'k'.repeat(40);
 const lines = (f) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter(Boolean) : []);
 const results = [], ok = (name, c, extra = '') => results.push([name, !!c, extra]);
@@ -24,9 +26,11 @@ const s = createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }).
   const end = (code, o) => { r.writeHead(code, { 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
   if (q.headers.authorization !== 'Bearer ' + key) return end(401, { error: 'token' });
   appendFileSync(calls, JSON.stringify({ m: q.method, p: q.url, b: b ? JSON.parse(b) : null }) + String.fromCharCode(10));
-  if (q.method === 'GET') return end(200, [{ id: 'side', sessionId: 'side', permissionMode: 'auto' }, old]);
+  if (q.method === 'GET') return end(200, [{ id: 'side', sessionId: 'side', permissionMode: 'auto' }, old,
+    { ...old, engine: 'codex', sessionId: 'run-2', id: 'parent', permissionMode: 'default' }]);
   if (q.method === 'POST' && q.url === '/api/chats') return end(201, { id: JSON.parse(b).title.includes('broken') ? 'bad' : 'new' });
   if (q.url === '/api/chats/bad/messages') return end(500, { error: 'no message today' });
+  if (q.url.endsWith('/full-auto')) return end(200, {id:'new', fullAuto: !q.url.includes('/bad/'), fullAccess:false});
   end(q.method === 'POST' ? 202 : 200, { ok: true }); }); });
 s.listen(0, '127.0.0.1', () => writeFileSync(cfg, JSON.stringify({ port: s.address().port, token: key })));`;
 
@@ -70,6 +74,21 @@ try {
 
   const e = open({ active: false });
   ok('a stopped run opens nothing', e.code === 0 && e.calls.length === 0 && /was stopped while waiting/.test(e.log), e.log);
+  const prompt = join(ROOT, 'task.txt');
+  writeFileSync(prompt, 'resume\nTravel');
+  for (const [title, role, effort] of [['broken', '', 'medium'], ['Travel', '', 'medium'], ['Lead', 'coordinator', 'high']]) {
+    rmSync(CALLS, {force:true});
+    const r = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), prompt, title, ...(role ? [role] : [])],
+      {env: env({CODEX_THREAD_ID:'run-2', CLAUDE_CODE_SESSION_ID:''}), encoding:'utf8'});
+    const calls = lines(CALLS).map((line) => JSON.parse(line));
+    const [,created,tuned,mode,message] = calls;
+    ok('team role ' + title, created?.b.engineId === 'codex' && created.b.projectId === 'kumm' &&
+      tuned?.b.model === 'gpt-6.3-astra' && tuned.b.effort === effort &&
+      mode?.m === 'POST' && mode.p.endsWith('/full-auto') && mode.b.scope === 'full-auto' &&
+      mode.b.confirmed === true && mode.b.projectId === 'kumm' && mode.b.engineId === 'codex' &&
+      (title === 'broken' ? r.status === 1 && calls.length === 4 :
+        r.status === 0 && calls.length === 5 && message.p === '/api/chats/new/messages' && message.b.text === 'resume\nTravel'), r.stderr);
+  }
 } catch (e) { ok(`crashed: ${e.message}`, false); }
 server.kill();
 for (const [n, c, x] of results) console.log(`${c ? '✓' : '✗'} ${n}${x && !c ? ' · ' + x : ''}`);

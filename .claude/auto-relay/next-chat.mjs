@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // next-chat — opens the next chat of an auto-relay run without a key press of the owner. His order of 2026-12-23 03:09 stands in STATUS.md,
 // the run block. Two ways, the first that is there:
-//   1. RemoteLLM, the owner's own chat server on this machine: a new chat in the project of the old one, with exactly its agent, permission mode,
-//      model and effort — never more rights than the old chat had. He sees it in the same list, on the phone too.
+//   1. RemoteLLM: ordinary relays inherit their parent's settings. Explicit KUMM team launches use house rule 5.
 //   2. `claude --bg`, when the server does not answer or does not know the old chat: a background session with the project's default mode.
 // The access key of RemoteLLM is read from its settings at the moment of the call. It is never printed, logged or stored here.
 // Once a chat is created the second way is closed: a failure after that is reported, two chats on one work would be worse than none.
@@ -22,7 +21,7 @@ export const heir = (old, title) => ({
   tune: { ...(old.modelChoice ? { model: old.modelChoice } : {}), ...(old.effort ? { effort: old.effort } : {}) },
 });
 
-async function remote(from, prompt, title, look) {
+async function remote(from, prompt, title, look, role) {
   let call, old;
   try {
     const cfg = JSON.parse(readFileSync(remoteSettings(), 'utf8'));
@@ -37,13 +36,27 @@ async function remote(from, prompt, title, look) {
   } catch (e) { return { ok: false, created: false, text: `RemoteLLM does not answer: ${e.message}` }; }
   if (!old) return { ok: false, created: false, text: 'RemoteLLM does not know the old chat' };
   const h = heir(old, title);
-  if (look) return { ok: true, created: false, text: `would copy «${old.title}»: ${JSON.stringify({ ...h.create, ...h.tune })}` };
+  if (role) {
+    if (old.projectId !== 'kumm' || !['helper', 'coordinator'].includes(role))
+      return { ok: false, created: false, text: 'Expected a KUMM team role and parent' };
+    h.create.engineId = 'codex';
+    h.create.permissionMode = 'default';
+    h.tune = { model: 'gpt-6.3-astra', effort: role === 'helper' ? 'medium' : 'high' };
+  }
+  if (look) return { ok: true, created: false, text: `would copy «${old.title}»: ${JSON.stringify({ ...h.create, ...h.tune, fullAuto: role ? true : undefined })}` };
   let id = '';
   try {
     id = (await call('POST', '/api/chats', h.create)).id;
     if (Object.keys(h.tune).length) await call('PATCH', `/api/chats/${id}`, h.tune);
+    // A team chat must be ready before it can receive an assignment. A deferred change is insufficient.
+    if (role) {
+      const { projectId, engineId } = h.create;
+      const chat = await call('POST', `/api/chats/${id}/full-auto`, { projectId, engineId, scope: 'full-auto', confirmed: true });
+      if (chat.id !== id || chat.fullAuto !== true || chat.fullAccess || chat.nextSettings?.mode)
+        throw new Error('Project Full Auto was not confirmed');
+    }
     await call('POST', `/api/chats/${id}/messages`, { text: prompt });
-    return { ok: true, created: true, text: `RemoteLLM chat ${id} «${title}», mode ${h.create.permissionMode}` };
+    return { ok: true, created: true, text: `RemoteLLM chat ${id} «${title}», mode ${role ? 'full-auto' : h.create.permissionMode}` };
   } catch (e) { return { ok: false, created: !!id, text: `RemoteLLM chat ${id || '(none)'} failed: ${e.message}` }; }
 }
 
@@ -59,7 +72,8 @@ function cli(prompt, title, cwd, look) {
 }
 
 /** Opens one chat. → { ok, text }, text says which way it went and why. */
-export async function openNext({ from, prompt, title, cwd, way = '', look = false }) {
+export async function openNext({ from, prompt, title, cwd, way = '', look = false, role }) {
+  if (role) return remote(from, prompt, title, look, role);
   const a = way === 'cli' ? { ok: false, created: false, text: 'RemoteLLM skipped' } : await remote(from, prompt, title, look);
   if (a.ok || a.created || way === 'remote') return a;
   const b = cli(prompt, title, cwd, look);
