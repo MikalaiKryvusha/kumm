@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 26 December 2026 · what the seventh coordinator had done, moved out of STATUS.md by the eighth
+
+The seventh coordinator, session ee60dd7b, 25 December 23:45 to 26 December 01:57, closed by his word of 01:54.
+
+### Done by the seventh
+
+- ✅ **He chooses the light himself since 25 December 23:50,** «короче, делайте мне с прогретой геометрией несколько вариантов по свету, я буду выбирать и нажимать ПРИНЯТО». The shoot of about 1300 shots is over. **457 pictures and 21 rings with his yes are in the private branch, 6f5da73,** t10 holds 341 of them. [The plan](plans/komp050_icons.md), [the guide](manuals/krinik_oblivion_icons/README.md), [the report](testcases/reports/2026-12-26_komp050_icons_and_glass.md).
+- ✅ The branch composes again: build record of the graphics module 38, the levels of our pictures begin at 512. `test_build.py` 30 of 30 on 965ef8e. Public half 0145c14, 37 commits, NOT pushed, his word.
+- ✅ The private half has been read, [review 4](testcases/reports/2026-12-26_komp050_review4.md), [review 3](testcases/reports/2026-12-25_komp050_review3.md).
+
+KNOWLEDGE: what light he takes for which material, books from below, in the guide · which materials of the game have an edge, in the game map · lesson EXP-0878.
+
 ## 26 December 2026 · blocks of three coordinators of 25 December, moved out of STATUS.md by the seventh
 
 Word by word, headings one step lower.

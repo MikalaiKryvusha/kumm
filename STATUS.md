@@ -16,15 +16,7 @@ KNOWLEDGE of the eighth: the shadow of clouds in a shoot, how dense glass is, ho
 
 ⚠️ Owed by the eighth: nobody else has read `glass.py`, `test_glass.py`, the changes of `komp_items_shoot.py`, `komp_common047.py`, `komp_travel047.py`, `komp_trials.py` of this night, nor the scripts of the pictures in `.work/redo050`, they go to the one reader of the batch behind phase 1. Old trial packs in `.work/trial047`, t3 to t9_chosen, may go then.
 
-The seventh coordinator, session ee60dd7b, 25 December 23:45 to 26 December 01:57, closed by his word of 01:54.
-
-### Done by the seventh
-
-- ✅ **He chooses the light himself since 25 December 23:50,** «короче, делайте мне с прогретой геометрией несколько вариантов по свету, я буду выбирать и нажимать ПРИНЯТО». The shoot of about 1300 shots is over. **457 pictures and 21 rings with his yes are in the private branch, 6f5da73,** t10 holds 341 of them. [The plan](plans/komp050_icons.md), [the guide](manuals/krinik_oblivion_icons/README.md), [the report](testcases/reports/2026-12-26_komp050_icons_and_glass.md).
-- ✅ The branch composes again: build record of the graphics module 38, the levels of our pictures begin at 512. `test_build.py` 30 of 30 on 965ef8e. Public half 0145c14, 37 commits, NOT pushed, his word.
-- ✅ The private half has been read, [review 4](testcases/reports/2026-12-26_komp050_review4.md), [review 3](testcases/reports/2026-12-25_komp050_review3.md).
-
-KNOWLEDGE: what light he takes for which material, books from below, in the guide · which materials of the game have an edge, in the game map · lesson EXP-0878.
+[What the seventh coordinator had done](PROJECT_HISTORY.md#26-december-2026--what-the-seventh-coordinator-had-done-moved-out-of-statusmd-by-the-eighth).
 
 ⚠️ Owed: nobody but the coordinator himself has read the scripts of this night, `.work/redo050`, they are not in git · the claymore 892 is thin and dark in the list of the game, for his eye · from the evening before, [moved to the history](PROJECT_HISTORY.md#26-december-2026--blocks-of-three-coordinators-of-25-december-moved-out-of-statusmd-by-the-seventh): Full EN of the four rings once, a sentence on achievements in the notes · 20 older stands always end with code 0, listed in review 4.
 
