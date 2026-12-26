@@ -40,6 +40,22 @@ The machine carried sixteen chats, 0.8 GB of 50 GB of memory were free some minu
 The main thread stands at `RtlUserThreadStart`, suspended. The game would be ended only when the box of the loader is answered, `TerminateProcess` comes behind it. On a hidden desktop nobody answers, so it looked like a hang: no processor, 207 MB.
 Until then our launcher takes the living `obse64_loader` for a running game, `GameProcesses` in `KrinikOblivionInstall.cs`, line 142. The next start, `c3rl2c`, never came to a game. [hypothesis] its launcher had a box open about that, nobody looked at it.
 
+## The second start that ended, run `art12a`, 26 December 2026
+
+Full 0.5.0 trial t24, launcher 0.5.4, which starts the loader without the switch. Read by coordinator 13 at 2026-12-26 21:23 Minsk, the leftover process found by the game seat 8562dd0a.
+
+| Moment | What | From |
+|---|---|---|
+| 20:28:11 | `obse64_loader.exe`, 43564, starts | the game seat, process list |
+| 20:28:13 | the game, 41788 | `.work/sliders8/runs/art12a/game.txt` |
+| 20:29:23.8 | UE4SS opens its console, 70 s after the game was made, the minute of the loader is over by then | `.work/coord12/art12a_stall.log` |
+| 20:29:28.96 | the last line, `FNameConstructorVerificationHook`, and nothing behind it | the same |
+| 20:35:49 | the seat ends the game, exit −1. The loader 43564 stays | `art12a/exit.txt` |
+| 20:36 to 20:43 | the next start `art12b` ends in the box «Oblivion Remastered уже запущена»: `GameRunningFrom` counts the loader that was left. The hypothesis of the first run about its own next start is true | `.work/coord12/dialog.out` |
+
+A good start of the same pack, 21:04:23 the game, 21:04:31 the console of UE4SS: 7 s. No dump was taken of `art12a`, so the fault behind the last line is not seen, the times are.
+**It reaches players of 0.5.0 more than before:** a whole release puts 14.5 GB of new files on the disk, and the first start reads them for the first time. [hypothesis] That is where a slow disk needs its minute.
+
 ## Hypotheses
 
 
@@ -50,7 +66,7 @@ Until then our launcher takes the living `obse64_loader` for a running game, `Ga
 
 - [x] 🧱 [Phase 1 results](../testcases/reports/2026-12-24_launcher060_manifest.md). **The pack names the switch, the launcher hands it on.** [OWNER] 24 December 2026 Minsk · 23:10 «Загрузчик OBSE даёт модам минуту, а им понадобилось 66 - это нужно починить, чтобы загрузчик давал больше» · 23:11 «почему загрузчик должен этот флаг передавать, а не сборка в маничесте?» · 23:12 «а почему лаунчер это делает, а не поставка сборки ?» · 23:13 «я думал, что конфиги, поставляются в манифесте, а лаунчер лишь транскрибирует их и выполняет». So a variant of `catalog.json` that names `launch`, `obse64_loader.exe`, names `launchArguments` beside it, `["-notimeout"]`. The launcher checks the words, keeps them in the receipt and starts the program with them. The launchers of today read their catalogue by the names they know and pass over the new one, `KompJson` in `KrinikOblivionInstall.cs`, so a pack with it installs with them too and starts as before.
 - [ ] 🚀 **How the switch comes to the loader, by the point above and not by a name in the launcher.** The launcher starts the loader with `-notimeout`, `Options.cpp` line 154 of OBSE64 0.2.2, in `KrinikOblivionLauncher` and `Planning.cs`. Case: a start whose modules are held for 70 s by a stand comes to the main menu. Control: without the switch it ends as above.
-- [ ] The launcher tells a loader that has a box open from a running game, and offers to close it.
+- [ ] The launcher tells a loader that has a box open from a running game, and offers to close it. Seen live on 26 December, table above: after a hang a player cannot start the game again until the loader is ended by hand or Windows is restarted.
 - [ ] Does the button «Играть» of the shortcut of Steam pass the same way, [hypothesis] yes.
 - [ ] A line in the guide for a player who sees «Couldn't inject DLL»: close the box and start again, the second start reads from the memory of Windows and is faster.
 - [x] The count, main045l: 219 kept starts, 218 pass the step, as a rule in 0.79 s, the three slowest in 1.71, 2.04 and 2.55 s, one start ended.
