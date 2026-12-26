@@ -4,6 +4,8 @@
 
 ### Complete working collection
 
+🔴 **One tool for every choice of a picture.** [OWNER] 26 December 2026 21:41 Minsk · «Почему какой-то отдельной страницей поднял, а не нашим утверждённым инструментом работы с иконками?» 1. Before showing anything read the newest `interviews/decisions/KrinikOblivionIcons_<round>.json`, what he has answered is never asked again. 2. New shots become a round of `tools/icon_review.mjs`. 3. The round is joined into the collection on 50974. No page beside it.
+
 26 December 20:00 Minsk. [Thirteen selections in private build inputs](../testcases/reports/2026-12-26_komp050_coordinator12.md). Separate paths for all thirteen. The 523 picture stays intact, 1015 uses its own selected A for 01C616. Trial t24 passed four final order checks and all 29 cooked additions. Still check actual inventory quality, 0104C1 and material-dependent records. Do not infer installation from this input change.
 
 [OWNER] 26 December 2026 19:01 Minsk · «Итоговую со всеми иконками сверстаешь?» Also accepted the two matching-light photographs, round 10 at 19:01. Keep the existing origin and earlier clients. Join all current views by card number. Preserve separate source and display identities for 523 and 1015 even though the old snapshot shared an asset key. Keep ever-superseded photos available separately and save only through the original writer. Mark installation from a verified selection snapshot. Missing artwork stays outside the count of photographed cards.
