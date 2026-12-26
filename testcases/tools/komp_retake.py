@@ -80,10 +80,18 @@ def plan(analysis):
     return jobs
 
 
-def make_page(jobs, folder, target):
+def make_page(jobs, folder, target, captions=None):
     """Only use shots with the complete receipt and matched colour and mask."""
     cards = {}
     for job in jobs:
+        info = captions[job["label"]] if captions is not None else job
+        title = info["title"]
+        group = info.get("group", "weapons" if job["kind"]=="weapons" else "misc")
+        dest, = job["pictures"]
+        card = cards.setdefault(info["n"],dict(n=info["n"],key=dest,title=title,
+             names=[title],refs=[],part="",group=group,
+             size=512,did=info["why"],said=info["note"],picks=[]))
+        require(card["key"]==dest and card["title"]==title, "conflicting card")
         receipt = folder/"icons"/(job["label"]+".json")
         require(receipt.is_file(),f"missing warm capture {receipt.name}")
         (yaw,pitch), = job["views"]
@@ -92,16 +100,16 @@ def make_page(jobs, folder, target):
             images = Path(temp)/"icons"
             images.mkdir()
             require(shoot.reusable(job, folder/"icons", images), f"stale capture {receipt.name}")
-            image, problems, _ = icon.alone(Path(temp), job["label"], yaw, job["exposure"], job["turn"])
-        require(not problems, f"invalid crop {job['label']}: {problems}")
-        stream = io.BytesIO()
-        image(512).save(stream,"WEBP",lossless=True,method=1)
-        raw = base64.b64encode(stream.getvalue()).decode()
-        card = cards.setdefault(job["n"],dict(n=job["n"],key=job["pictures"][0],title=job["title"],
-             names=[job["title"]],refs=[],part="",group="weapons" if job["kind"]=="weapons" else "misc",
-             size=512,did=job["why"],said=job["note"],picks=[]))
-        n = len(card["picks"])
-        card["picks"].append(dict(k="АБВ"[n],say=("светлее","средний свет","темнее")[n],image=raw))
+            for value in shoot.exposures(job):
+                image, problems, _ = icon.alone(Path(temp), job["label"], yaw, value, job["turn"])
+                require(not problems, f"invalid crop {job['label']}: {problems}")
+                stream = io.BytesIO()
+                image(512).save(stream,"WEBP",lossless=True,method=1)
+                raw = base64.b64encode(stream.getvalue()).decode()
+                n = len(card["picks"])
+                require(n<3,"too many views")
+                card["picks"].append(dict(k="АБВ"[n],say=("светлее","средний свет","темнее")[n],image=raw))
+    require(len({c["key"] for c in cards.values()})==len(cards)>0, "missing or duplicate cards")
     for card in cards.values():
         require(len(card["picks"])==3,"incomplete comparison")
         card["image"] = card["picks"][1]["image"]

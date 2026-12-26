@@ -68,8 +68,19 @@ try {
     Start-Sleep 4
     $l=@(Get-Process | Where-Object Path -eq $exe)
     if($l.Count -ne 1){throw 'launcher'}
-    & .work/komp112/player125/play.ps1 -ProcessId $l[0].Id -Hex '418,433,440,430,442,44c'
-    if($LASTEXITCODE){throw 'Play'}
+    # Guide and Feedback may appear before Play while the launcher reads the installation.
+    # Only exit 3 guarantees that no click was sent. Never resend a successful click.
+    $until=[Diagnostics.Stopwatch]::StartNew()
+    do {
+        if($l[0].HasExited){throw 'Launcher exited before Play'}
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File .work/komp112/player125/play.ps1 -ProcessId $l[0].Id -Hex '418,433,440,430,442,44c'
+        $result=$LASTEXITCODE
+        if($result -eq 0){break}
+        if($result -ne 3){throw "Play failed with exit $result"}
+        if($until.Elapsed.TotalSeconds -ge 45){throw 'Play did not appear within 45 seconds'}
+        Start-Sleep -Milliseconds 500
+    } while($true)
+    "Play acknowledged after $($until.ElapsedMilliseconds) ms"
     for($i=0;$i -lt 60;$i++){ $game=Get-Process 'OblivionRemastered-Win64-Shipping' -ErrorAction SilentlyContinue; if($game){break}; Start-Sleep 1 }
     if(!$game){throw 'no game'}
     $game.Id | Set-Content "$t/game.txt" -Encoding ascii

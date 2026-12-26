@@ -42,13 +42,13 @@ class Game:
             events.append(("take", clock[0]))
             words = arg.split()
             folder = next(x for x in words if x.endswith("/"))
-            for end in ("mask", "e"+words[-1]):
+            for end in ["mask", *("e"+ev for ev in words[words.index(folder)+6:])]:
                 image = Image.new("RGBA", (128,128), "black")
                 offset = 4 if taken and fault == "mask" else 0
                 if end == "mask":
                     if fault != "empty":
                         image.paste((0,0,0,0), (32+offset,32,96+offset,96))
-                elif taken and fault=="colour":
+                elif taken and (fault=="colour" or fault=="middle" and end=="e-5.25"):
                     image.paste("white", (50,50,70,70))
                 image.save(f"{folder}{words[words.index(folder)+1]}_{words[words.index(folder)+3]}_{end}.png")
             taken += 1
@@ -156,6 +156,20 @@ with patch.object(Path, "replace", swap):
     play("pixel change during publication", ROW, "Changed during publication")
 check(not receipt.exists(), "unexpected receipt on mismatch")
 play("retry after swapped file", ROW, 2)
+bracket = dict(ROW, exposures=[-5, -5.25, -5.5])
+play("one pose, three exposures",bracket,2)
+check(len(list(s.shot_names(bracket)))==4, "capture must include three colours and one mask")
+check([t for kind,t in events if kind=="take"][0]-events[0][1]==30,"each pose warms exactly once")
+play("unchanged bracket",bracket,0)
+(OUT/"trial_55_e-5.25.png").unlink()
+fault="middle"
+play("unstable middle colour",bracket,"not settled")
+fault=""
+play("whole bracket after loss",bracket,2)
+play("two poses, three exposures",dict(bracket,views=multi["views"]),4)
+for invalid in ([],[-5,-5.0],[float("inf")],[True],["-5"]):
+    play("invalid exposure list",dict(ROW,exposures=invalid),"Invalid exposures")
+play("conflicting settings",dict(bracket,exposure=-4),"Invalid exposures")
 play("longer warmth", {**ROW, "warm": 35}, 2)
 play("cannot disable warm-up", {**ROW, "warm": 0}, 2)
 play("minimum enforced for eight seconds", {**ROW, "label":"trial", "warm": 8, "views":[[55,30],[64,22]]}, 4)

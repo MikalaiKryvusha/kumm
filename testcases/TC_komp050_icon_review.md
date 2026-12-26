@@ -1,5 +1,13 @@
 # Owner review of KrinikOblivionIcons
 
+## Separate appearances
+
+- [x] R. The real launcher on 26 December showed the guide before Play. On the hidden stand wait for Play on the same verified PID. Retry only when the child confirms that no button matched. Fail immediately on any other error or if the original process exits. Check a delayed button, immediate button, deadline and a lost launcher. The first successful click must be the only click.
+
+- [x] O. Shoot one view with three exposures and two views with different directions. Expect one hold per direction, two complete captures per direction, all colours and one mask. Corrupt the middle colour, retry and then repeat unchanged. Reject no exposures, repeated values and non-finite values. Retain the single-exposure contract.
+- [x] P. On t18 regenerate routes and compare them to the previous audit. Build on a disposable directory. Require the selected final records to change only ICON or ICO2, preserving master references, language-specific strings and all other fields. Exercise a stale identity, missing and conflicting texture, unknown field, retry and repeated build. Compare all eight variants.
+- [x] Q. Under the machine lock with the usual test overlay, observe the three meats before and after the asset change. Verify real texture paths and rows, names, neighbouring items and the active plugin. Check exit, saves, the receipt and every installed digest. Keep unapproved images out of the owner's installed game after testing.
+
 ## Six private rounds, 26 December
 
 - [x] H. On isolated copies, open the combined page at phone width. Expect all 1,011 distinct paths in number order, their latest choices, original letters and comments. Compare each round with its source. Open the first and last, search for 522 and 707 and inspect the earlier exposures. No horizontal overflow.

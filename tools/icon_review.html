@@ -158,6 +158,13 @@ dialog.wide{width:min(96vw,1080px)}.did{font-size:13px;line-height:1.4;margin-to
  .gallery dialog .iconbtn{width:44px;height:44px}
  .gallery dialog textarea{font-size:16px}
 }
+
+.sample .art.pair{padding:32px 6px 10px;gap:6px;min-height:208px;height:auto}
+.sample .art.pair figure{width:calc(50% - 3px)}
+.sample .art.pair figure img,.sample .art.pair .was img{width:100%;height:auto;max-width:100%;aspect-ratio:1;opacity:1}
+.sample .art.pair figcaption{font-size:14px}
+dialog.sample .art.pair{padding:52px 10px 12px}
+dialog.sample .art.pair figure{width:min(90%,350px)}
 </style></head>
 <body>
 <header><div class="frame"><div class="brand">
@@ -521,7 +528,8 @@ function fill(el,i,large=false){
  }
  const label=large?'':'<span class="expand">'+svg('zoom')+'</span>';
  const picture='<img class="main" width="'+i.size+'" height="'+i.size+'">';
- const pictures=i.old?'<figure class="was"><img class="old" alt=""><figcaption>было</figcaption></figure><figure>'+picture+'<figcaption>стало</figcaption></figure>'+(i.arm?'<figure class="arm"><img alt=""><figcaption>на руке</figcaption></figure>':''):picture;
+ el.classList.toggle('sample',!!i.reference);
+ const pictures=i.old?'<figure class="was"><img class="old" alt=""><figcaption>'+(i.reference?'Образец':'было')+'</figcaption></figure><figure>'+picture+'<figcaption>'+(i.reference?'Новый снимок':'стало')+'</figcaption></figure>'+(i.arm?'<figure class="arm"><img alt=""><figcaption>на руке</figcaption></figure>':''):picture;
  const kind='art'+(i.old?' pair':'');
  const art=(large?'<div class="'+kind+'">':'<button class="'+kind+'" type="button">')+
   '<span class="index">'+number(i)+'</span>'+label+pictures+(large?'</div>':'</button>');

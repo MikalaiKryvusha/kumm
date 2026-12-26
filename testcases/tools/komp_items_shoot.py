@@ -5,6 +5,7 @@ komp_hidden.py --join <lock> <out> python -B -X utf8 testcases/tools/komp_items_
 import hashlib
 import io
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -97,9 +98,23 @@ def stable_pair(first, final, stem, exposure):
         raise ValueError(f"{stem}: geometry or surface not settled")
 
 
+def exposures(row):
+    """One view can have several brightness settings, with a single shared mask."""
+    values = row.get("exposures", [row.get("exposure", -5)])
+    if ("exposures" in row and "exposure" in row or not isinstance(values, list)
+            or not values or any(type(ev) not in (int, float) or not math.isfinite(ev) for ev in values)
+            or len(set(values)) != len(values)):
+        raise ValueError(f"Invalid exposures for {row['label']}")
+    return values
+
+
 def take_view(game, row, stage, yaw, request):
+    values = exposures(row)
+
     def take(body, folder):
-        answer = game.ask(body, request(folder))
+        # Warm the camera once. Export every exposure in both final passes.
+        sequence = values[:1] if body == PREVIEW else values
+        answer = game.ask(body, request(folder) + " " + " ".join(map(str, sequence)))
         if not answer.startswith("taken"):
             raise RuntimeError(f"{row['label']}: {answer}")
 
@@ -117,7 +132,8 @@ def take_view(game, row, stage, yaw, request):
         take(TAKE, Path(first))
         time.sleep(CONFIRM)
         take(TAKE, stage)
-        stable_pair(Path(first), stage, f"{row['label']}_{yaw}", row.get("exposure", -5))
+        for value in values:
+            stable_pair(Path(first), stage, f"{row['label']}_{yaw}", value)
 
 
 def recipe(row):
@@ -125,7 +141,7 @@ def recipe(row):
 
 def shot_names(row):
     for yaw, _ in row["views"]:
-        for end in ("mask", f"e{row.get('exposure', -5)}"):
+        for end in ["mask", *(f"e{value}" for value in exposures(row))]:
             name = f"{row['label']}_{yaw}_{end}.png"
             if Path(name).name != name or ":" in name:
                 raise ValueError("Invalid shot filename")
@@ -196,6 +212,7 @@ def main(folder, plan, first=0, end=None):
         if not re.fullmatch("[a-z0-9_]+", key) or key in labels:
             raise ValueError(f"Invalid or duplicate label: {key}")
         labels.add(key)
+        exposures(row)
         if not row["views"] or len({str(yaw) for yaw, _ in row["views"]}) != len(row["views"]):
             raise ValueError(f"Empty or duplicate views of {key}")
     rows = rows[int(first):int(end) if end else None]
@@ -237,13 +254,13 @@ def main(folder, plan, first=0, end=None):
         for yaw, pitch in row["views"]:
             if pitch < 0:                   # a camera that looks up has the clouds themselves in its corners, they move
                 continue
-            exposure = row.get("exposure", -5)
-            with Image.open(stage / f"{row['label']}_{yaw}_e{exposure}.png") as im:
-                now = corners(im)
-            first = skies.setdefault((yaw, pitch, exposure, row.get("lens", 20), bool(row.get("studio"))), now)
-            if max(abs(a - b) for a, b in zip(now, first)) > 7:
-                say("LIGHT", row["label"], "sky", now, "and not", first)
-                return False
+            for value in exposures(row):
+                with Image.open(stage / f"{row['label']}_{yaw}_e{value}.png") as im:
+                    now = corners(im)
+                first = skies.setdefault((yaw, pitch, value, row.get("lens", 20), bool(row.get("studio"))), now)
+                if max(abs(a - b) for a, b in zip(now, first)) > 7:
+                    say("LIGHT", row["label"], value, "sky", now, "and not", first)
+                    return False
         return True
     def capture(batch, stage):
         nonlocal count
@@ -264,7 +281,7 @@ def main(folder, plan, first=0, end=None):
                     raise ValueError(f"Bad field of view: {lens}")
                 light = "studio " if row.get("studio") else ""
                 def request(folder):
-                    return f"{i} {lens} {light}{folder.as_posix()}/ {row['label']} {icon.SIDE} {yaw} {pitch} {row.get('zoom', 1)} {row.get('exposure', -5)}"
+                    return f"{i} {lens} {light}{folder.as_posix()}/ {row['label']} {icon.SIDE} {yaw} {pitch} {row.get('zoom', 1)}"
                 take_view(run.g, row, stage, yaw, request)
             try:
                 record = receipt_bytes(row, stage)

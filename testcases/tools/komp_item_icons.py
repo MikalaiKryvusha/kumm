@@ -51,14 +51,12 @@ def inventory(pack, game, reader):
     return all_items
 
 
-def study(pack, game, work, source):
-    step = source / "tools/pack050"
-    reader = runpy.run_path(str(step / "plugin_file.py"))
-    known = runpy.run_path(str(step / "oblivion_ui.py"))["ours"]()
-    items = inventory(pack, game, reader)
+def mesh_reader(work):
+    """Read shared assets once for stock and mapped item forms."""
     names = {(p.parent.name.lower(), p.stem.lower()): p for d in ("forms", "extra") for p in (work / d / CONTENT / "Forms").rglob("*.uasset")}
     if not names:
         raise ValueError("Unpack the item forms first")
+    parents = {p.stem.lower(): p for p in (work / "kinds" / CONTENT / "Dev").rglob("*.uasset")}
     cache = {}
 
     def refs(file):
@@ -72,9 +70,18 @@ def study(pack, game, work, source):
             return []
         links = refs(path)
         # The worn view is in BP_BDP, the dropped mesh often lies folded or in a sack.
-        parent = [names.get((kind, last(s).lower())) for s in links if last(s).startswith(("BP_BDP", "BP_DEA_", "BP_DEM_") if kind in ("armor", "clothing") else "BP_")]
+        # Some armour uses a clothing blueprint or vice versa. Follow the actual package.
+        parent = [names.get((s.split("/")[-2].lower(), last(s).lower())) for s in links
+                  if last(s).startswith(("BP_BDP", "BP_DEA_", "BP_DEM_") if kind in ("armor", "clothing") else "BP_")]
         direct = [s for s in links if last(s).startswith(("SK_", "SM_"))]
         inherited = [s for p in parent if p for s in refs(p) if last(s).startswith(("SK_", "SM_"))]
+        if not inherited and kind == "clothing":
+            # A hood may specify only its material. The shared parent holds the worn geometry.
+            for child in filter(None, parent):
+                for link in refs(child):
+                    base = parents.get(last(link).lower())
+                    if base and link.lower().startswith("/game/dev/clothing/"):
+                        inherited.extend(s for s in refs(base) if last(s).startswith(("SK_", "SM_")))
         if not inherited and kind == "armor":
             # Arena colours inherit the armour mesh from Heavy Blue and override the materials.
             for p in filter(None, parent):
@@ -83,8 +90,20 @@ def study(pack, game, work, source):
                     if base and base != p and last(link).startswith("BP_BDP"):
                         inherited.extend(s for s in refs(base) if last(s).startswith(("SK_", "SM_")))
         candidates = (inherited or direct) if kind in ("armor", "clothing", "weapons") else (direct or inherited)
-        return [s for s in candidates if not re.search("argonian|khajiit|kjajiit|scabbard|splatter|_gnd|_blood$|_vines$|_orc$", last(s), re.I)]
+        # Argonian Bloodwine is a bottle, not a race-specific suit.
+        if kind in ("armor", "clothing"):
+            candidates = [s for s in candidates if not re.search("argonian|khajiit|kjajiit|_orc$", last(s), re.I)]
+        return [s for s in candidates if not re.search("scabbard|splatter|_gnd|_blood$|_vines$", last(s), re.I)]
 
+    return meshes
+
+
+def study(pack, game, work, source):
+    step = source / "tools/pack050"
+    reader = runpy.run_path(str(step / "plugin_file.py"))
+    known = runpy.run_path(str(step / "oblivion_ui.py"))["ours"]()
+    items = inventory(pack, game, reader)
+    meshes = mesh_reader(work)
     catalog = defaultdict(list)
     for (owner, form), (kind, edid, paths, old) in sorted(set(items["ru"].items()) | set(items["en"].items())):
         if not paths:
