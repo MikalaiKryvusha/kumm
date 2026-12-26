@@ -9,7 +9,7 @@
 
 **Source:** [Nexus Mods 384](https://www.nexusmods.com/oblivionremastered/mods/384) ? [owner brief](28_oblivion_krinik_additional_mod_candidates.md)
 
-**Author:** miken1ke, from a secondary source: [Sportskeeda, best mods of Oblivion Remastered](https://sportskeeda.com/esports/oblivion-remastered-best-mods), read through a web search on 2026-12-26 20:52 Minsk. The mod's own skeleton is named Mike_HumanoidSkeleton, which fits. The Nexus page answered 403 to an automated read. To be confirmed on the page of the mod before the notes and the guide name him.
+**Author:** miken1ke, by the answer of the Nexus API saved in `.work/mods42/mods.json` of KUMM (field written by its fetch.mjs, game 7587), found by audit11 on 26 December 2026. [Sportskeeda](https://sportskeeda.com/esports/oblivion-remastered-best-mods) names him too, and the mod's own skeleton is Mike_HumanoidSkeleton.
 
 **Effect.** Owner brief: Меняет скорость и анимацию спринта. В декабре вариант Closed Palms сняли после прогона. Николай снова вынес мод на рассмотрение.
 
