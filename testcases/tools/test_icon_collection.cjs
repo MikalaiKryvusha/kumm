@@ -29,7 +29,7 @@ const url=process.argv[2],out=process.argv[3];
   await p.waitForFunction(()=>document.querySelectorAll('article').length===1038);
   assert.deepEqual(await p.evaluate(()=>items.map(i=>[i.n,i.original,i.source,i.sha,get(i)])),rows);
   const votes=new Map();
-  for(let n=1;n<=10;n++){
+  for(let n=1;n<=12;n++){
    const path='interviews/decisions/KrinikOblivionIcons'+(n>1?'_'+n:'')+'.json';
    if(fs.existsSync(path)){const x=JSON.parse(fs.readFileSync(path));votes.set(x.catalog,x.choices)}
   }
@@ -52,7 +52,7 @@ const url=process.argv[2],out=process.argv[3];
     await p.locator('article img').first().evaluate(i=>i.decode());await photo('todo')
    }
   }
-  for(const n of [1,523,1015,1026,1027,1038]){
+  for(const n of [1,523,839,1012,1013,1015,1019,1020,1026,1027,1038]){
    await p.locator('#query').fill(String(n));
    await p.locator('article .art').click();
    await p.waitForFunction(()=>document.querySelector('#detail .main')?.naturalWidth>0);
