@@ -145,6 +145,18 @@ internal static class FeedbackReportStand
                 && partial.Files.ContainsKey("mods/ue4ss.log") && partial.Files["summary.txt"].Contains("mainspring.log unavailable"),
                 "Missing optional and exclusively locked logs leave the other sources available");
         }
+        // The stack of a crash, KUMM bug 307: the newest three of each writer, an empty file and a dump stay out, a private word is cleaned.
+        Put(win, "OblivionPerfFix-crash.txt", "");
+        Put(win, "OblivionPerfFix-crash.1.txt", "PERFFIX_STACK " + Environment.UserName);
+        Put(win, @"MSPR\logs\crash-1.dmp", "PRIVATE_DUMP");
+        for (int i = 1; i <= 4; i++)
+            File.SetLastWriteTimeUtc(Put(win, @"MSPR\logs\crash-2026122" + i + "-000000.txt", "STACK_" + i), DateTime.UtcNow.AddDays(i - 9));
+        var fallen = FeedbackReport.Collect(game, null, null, "0.1.0").Files;
+        Check(String.Join(" ", fallen.Keys.Where(k => k.StartsWith("crash/")).OrderBy(k => k, StringComparer.Ordinal))
+            == "crash/OblivionPerfFix-crash.1.txt crash/crash-20261222-000000.txt crash/crash-20261223-000000.txt crash/crash-20261224-000000.txt",
+            "The newest three crash reports of each writer, no empty file and no dump");
+        Check(fallen["crash/OblivionPerfFix-crash.1.txt"].Contains("PERFFIX_STACK") && !fallen["crash/OblivionPerfFix-crash.1.txt"].Contains(Environment.UserName),
+            "A crash report is cleaned like every other file");
         Check(!Directory.EnumerateFiles(root,"*.tmp").Any(), "No temporary ZIP left behind");
         Console.WriteLine("{0} checks, {1} failures", checks, failures);
         return failures == 0 ? 0 : 1;
