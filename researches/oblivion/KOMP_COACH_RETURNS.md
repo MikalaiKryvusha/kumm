@@ -1,5 +1,13 @@
 # One-way coach replies
 
+## Travel interaction targets
+
+Full RU t12, 1.512.105.0. In Oblivion.esm the groom is NPC_ 000034E0. His placed actor is ACHR 0004BF2B (TovasSelvaniRef) in CELL 0004F551 (CheydinhalBlackWatersideStables), TES position (15.858, 4.322, -72.865). No ACHR override found in the installed plugin list. This is the record's starting position. In contacts_1257 the exterior search found nobody and the interior prompt showed Tovas. The menu offered buying a horse, rumours and Cheydinhal.
+
+BetterCyrodiilTravel.esp uses persistent REFR 00CECB, bctAnvilDocksActiRef, TES (-191875.328, -34539.465, -18.959), scale 10, yaw -0.899997 rad. Resolve the file prefix from the active order. Its ACTI 000C79A0 runs SCPT 00CECA (bctSail) on activation. Within 512 TES units the Anvil branch checks DLC06ThievesDen stage >= 11 or stage 100 done. Otherwise it displays LOC_SC_KrinikTravel_65. [Observed upper-face interaction and refusal](../../testcases/reports/2026-12-26_komp050_shadows.md). The inactive branch did not establish a successful crossing.
+
+## Return trips and dialogue
+
 26 December 2026 · [Bug 311](../../bugs/311_komp_spire_coach_crash.md) · Full RU 0.5.0 t11, Better Cyrodiil Travel 4.5, 1.512.105.0.
 
 The [author](https://www.nexusmods.com/oblivionremastered/mods/1496) warns about both returns when the map marker is undiscovered. The [TES4 scripting notes](https://cs.uesp.net/wiki/Common_Bugs) advise using a variable to defer player movement from dialogue results to an NPC or quest. They describe a different symptom in the original game. Neither source identifies the null read in this build. [The two dumps](../../bugs/311_komp_spire_coach_crash.md) establish the failing dialogue path. Marker discovery was not logged in the old runs.
