@@ -1,8 +1,86 @@
 # KrinikOblivionIcons for Full 0.5.0
 
+## All pictures on the phone
+
+### Complete working collection
+
+[OWNER] 26 December 2026 19:01 Minsk · «Итоговую со всеми иконками сверстаешь?» Also accepted the two matching-light photographs, round 10 at 19:01. Keep the existing origin and earlier clients. Join all current views by card number. Preserve separate source and display identities for 523 and 1015 even though the old snapshot shared an asset key. Keep ever-superseded photos available separately and save only through the original writer. Mark installation from a verified selection snapshot. Missing artwork stays outside the count of photographed cards.
+
+At 19:19 Minsk, [collection](../testcases/reports/2026-12-26_komp050_collection.md) showed 1,038 decisions, 1,033 accepted. Matched all sixteen saved answers from round 7 with the collection endpoint. The owner's six comments are stored with their original cards. Always re-read the live files before application.
+
+- [ ] Re-shoot the rejected silver vase 839 and silver glass 1013. Match the accepted soft silver series first. Verify the exact selected images, exposure, light rig, yaw, pitch and material for both items. Preserve the Wedding Gift route.
+- [ ] Re-shoot the ceramic cup 1012 and pitchers 1019 and 1020 against approved **ceramic** controls. Do not copy a metal recipe by assumption. Show each reference beside its new photo as in round 10. Separate document and answers.
+- [ ] 1015 has an affirmative A and a distinct quality complaint. [OWNER] «Очень низкое разрешение текстур». Compare the actual material, warmed source, cooked level and lossless 4K row. Do not change the vote. Give 1015 its own safe path instead of writing over 523. Check 0104C1 separately.
+- [ ] Apply the remaining affirmative choices only through verified routing. New-path approvals and replacements of existing textures have different delivery paths. Keep the other variants and all earlier comments accessible.
+
+### Ninth review of the urn and bowl
+
+[OWNER] 26 December 2026 18:45 Minsk · «Посмотрел урну и миску. Гавно. Переделывайте пожалуйста». Round 9 notes on the two objects respectively, «Наклон делай как у других урн, и свет меня на мягий, какой я одобрял другой посуды.» and «Наклон делай как у других мисок, и свет меня на мягий, какой я одобрял другой посуды.»
+
+Round 10 supersedes those rejected pictures for review only. The repeat uses the same lamp placement and camera as the original approved В choices for 520 and 514. The left reference is never applied to the new object. [Evidence](../testcases/reports/2026-12-26_komp050_distinct_art.md#installed-result-and-soft-light-comparison).
+
+[OWNER] 26 December 2026 18:27 Minsk · «Дал там отзывы по картинкам». Round 8, 1026 and 1027, revision 15 each, «Плохо все три». The owner rejected all views of both objects. One button explicitly said no, the other choice was empty. Neither can enter a build. Sixteen other cards have explicit approved letters. Preserve the comments and existing votes. Change the camera and lighting, use the actual polished materials, compare the variants at inventory scale and offer new pictures on separate cards.
+
+- [x] Verify all 18 paths, artwork hashes, letters and comments against the HTTPS response. Exclude both rejected images and their routes. Handle an amended choice during a build by refusing that output.
+- [x] Observe the other 16 choices in the built Full profiles. Verify that neither the urn nor the bowl receives the rejected photos. Show the new angles separately, without treating a pilot as a decision.
+
+[OWNER] 26 December 2026 16:49–16:50 Minsk · «И дай ссылку на рисунки» · «И открой мне все, все картинки. Переверстай страницу».
+
+- [x] Show the latest card per game path from all six rounds, including accepted items, in number order. Keep older shots visible in the enlarged view. A choice belongs to the exact round and artwork shown.
+- [x] Keep the existing private HTTPS origin. Preserve each original answer, including the later book and the withdrawn cup. Route writes through a single writer per round. Verify old tabs, search, transitions, mobile layout and retry on isolated copies before switching.
+- [x] Check the actual page over HTTPS and give Nikolai the direct link. Keep replacement shots separate until inspected. [Results](../testcases/reports/2026-12-26_komp050_gallery.md).
+
+The private release tree contained a previous choice for 522 after its withdrawal. Reconcile every refusal against the original before-review bytes, tag and decision journal on each stage. The previous recipe-only capture receipt cannot detect substituted images of the same dimensions. For the running shoot compare log events, observed digests and full crops independently. Require new receipts to include colour and mask digests on subsequent shoots. [Cases K–M](../testcases/TC_komp050_icon_review.md#release-art-and-material-controls).
+
+Implementation basis, 26 December. The six input documents contain 1,011 distinct paths and stable numbers. The previous client sends one revision-checked change per path. Use the existing [viewport observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) for on-demand transfers and keep drafts in the [same origin](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage). Preserve the two existing local decision servers behind [Serve](https://tailscale.com/kb/1312/serve). See [cases](../testcases/TC_komp050_icon_review.md).
+
+## Replacement review requested on 26 December
+
+[OWNER] 16:24 Minsk · «Меняй, редактируй, переснимай, переверстай мне по новому на одобрение». Keep the original HTTPS address. Seven original cards and nine additional models are queued for fresh photographs. All 48 views require a warmed camera, two stable final exposures, the intended material, an inspected crop and a fresh review identity. The separate comparison of two unapproved old variants is not a replacement review. [Run and limits](../testcases/reports/2026-12-26_komp050_review_close.md).
+
+## 522 · phone decision takes priority
+
+[OWNER] 26 December 2026 16:22 Minsk · «Это керамическая чашка? Долго эти конфликты будут без твоего внимания?» The screenshot shows the owner chose «Заменить» and started a question in the comment field. Page 5 revision 13 on the server still said yes, В, with the partial text «Ты 3». Treat this stale approval as withdrawn. Never infer the rest of the phone's text or copy the server response over the local draft. The pictured MiddleClassPewterCup04 is pewter. UpperCupCeramic01 needs its own ceramic view. Keep the existing t17 folder as historical evidence only. Do not promote the old art as approved.
+
+## Wedding Gift and borrowed appearances
+
+[OWNER] 26 December 2026 16:03 Minsk, item 839 · «Точно это свадебный подарок?» The quest item MS04StolenVase and UpperSilverVase01 share the same silver vase model. All offered views use it. UpperPitcherCeramic01 and UpperPitcherCeramic02 each need their own art. Preserve the refusal on the page until the owner revises it. Verify the vase, both pitchers and the quest item together in the inventory.
+
+The Full model audit follows enabled SyncMap rows, the worn blueprint, inherited geometry and selected shot materials. A link to a different item class is a review case. For LLLeipaKey the borrowed SE11MilcharKey01 points at a skull. Leave the key artwork unchanged until its world and inventory appearance are inspected. No generated art used.
+
+## Varla Stone, item 765
+
+[OWNER] 26 December 2026 15:15 Minsk · «Б сбоку» on [the two-view comparison](../reports/komp050_varla.webp). This selects the angle only. The obsolete first-pass reference is .work/ki050/master/sm_arvarlastone01_9aca901.webp, SHA-256 1e87416b2df26dbb8d1c8fbc5d82e1f35b936f81361b980bfcc758153ce61586. This is a separate decision after page 5 revision 35. The letter Б on that older page is a lighting variant from above. Keep the online record intact. No override may import the cold source. The chat override was removed before any application.
+
+[OWNER] 26 December 2026 15:15 Minsk · «Прогреться геометрии давал?» · 15:17 «8 секунд это неудовлетворительно». Logs .work/sliders8/ki01_open.out and .work/ki050/all2.out show world ready at 17:28:19 on 25 December, last model of the group placed at 17:46:03 and one Varla capture at 17:46:11. EXP-0873 applies. Retake yaw 64, pitch 22 with the camera warmed on the same view. The coordinator chose 30 seconds from first render as a minimum, followed by two independent captures. Check the silhouette and object detail before accepting a new receipt. Preserve the world hold separately. Exercise a stale receipt, short plan, longer custom hold, alternate angle, failed warm-up, moving mask, changing surface and retry.
+
+## Distinct item models in Full 0.5.0
+
+### Camera and delivery, 26 December 17:55 Minsk
+
+- [ ] Give each resolved appearance one stable path. Reuse an existing picture only when its mesh and materials agree and the source is unambiguous. For a new picture, keep all exposures of one pose on the same camera. Warm that pose once for at least 30 seconds. Verify the stability and file digest of every exposure before making any one selectable. Reuse the game's existing SHOOT exposure loop. Keep earlier single-exposure jobs valid.
+- [ ] Rebuild the proposed routes from t18. Validate final winners, names, linked forms, model evidence, source path and destination texture. Refuse an incomplete or contradictory selection. The review identity covers each choice and its image bytes. Trial-only selections are never owner votes.
+- [ ] Test beef, boar meat and existing venison together. Check the different cups and the identical vase model as neighbours. Confirm all four Full variants and both languages, preserve Fixed, and check interruption, retry, repeated build and actual inventory after a save guard. No new game-thread work. [Cases](../testcases/TC_komp050_icon_review.md#separate-appearances).
+
+[OWNER] 26 December 2026 15:03 Minsk, [interview 070](../interviews/interview_070_komp_shared_icons.md) · «Исправлять, чтобы иконка соответствовала предмету».
+
+[OWNER] 26 December 2026 15:55 Minsk · «Если для каких-то предметов не найдешь достойной 3Д модели в игре для снимка, то можешь применить imagegen но это крайняя мера». Prefer a warmed capture of the actual item. Check direct forms, inherited blueprints, material overrides and active SyncMap entries before treating a model as unavailable or unsuitable. A missing capture, wrong framing or unavailable game session alone is insufficient. Record any exceptional generated illustration separately from game captures and include it in the owner's review.
+
+- [ ] Resolve the final in-game item, model and materials for each shared picture, in both languages and both voice options. Use one view for identical appearances. Separate visibly different objects in the inventory. Keep each existing approved shot paired with the object depicted. No changes to Fixed Vanilla.
+- [ ] Prove the route on beef, venison and boar meat, then on tableware and ore. Check identical appearances, unknown models, missing art, collisions and retry. Never present an unresolved alternative as verified. Keep gameplay records, save identity, ring changes, texts and unrelated plugin fields intact.
+- [ ] Check the actual inventory and dropped object together after the stationary hold, with a matching save and re-entry. No per-frame work. Verify frame time and the full release artefacts before acceptance.
+
+[First implementation and test results](../testcases/reports/2026-12-26_komp050_inventory.md). The working tree includes 580 WebP replacements relative to 8c825ee and 21 ring images. The 195/267 batch includes four returned items after the book decision on page 6 takes precedence. [Bug 313](../bugs/313_komp_review_conflicts_and_names.md) tracks client deployment. [Phone comparisons](../reports/komp050_icons_1.webp) and the [bone and stone](../reports/komp050_icons_2.webp) are reference views only.
+
 ## Live review batches on 26 December
 
-Private release branch through 4fbf57e, 13:32:41 Minsk snapshot. 490 selected pictures, 21 rings, 297 retained, 203 pending. The 13:18 and 13:30 batches were 5930961 and 10f4a7e. The 13:32 batch used one snapshot of page 5 for both application and verification. Four icon checks passed each time. The live game remains on t12 until the next composition.
+Earlier review snapshot at 14:12:54 Minsk. Main page 104/267, books 3/3. The original book rejection on page 5 is superseded by page 6. The top-level catalogue has 515 changed pictures, 21 rings, 312 retained including 844 and 163 pending. Of the 24 changes since t13, 491 is a revised view. Against installed t12, 58 WebPs differ. [t14 evidence](../testcases/reports/2026-12-26_komp050_t13.md).
+
+Coordinator 10 acceptance check. Replay the five decision files against disposable copies of the release art at 4fbf57e. Confirm the page identities against the served catalogues. Expect only 493 and 494 to change at 67/267 and 3/3, with 492 kept. Simulate an interrupted write and a retry. On the copy change 489, then select the original and verify both bytes and label against 8c825ee. Repeat without writes. Stop on any unaccounted difference. Keep the receipt and recovery journal local. Recheck the live snapshot before integration.
+
+[26 December run](../testcases/reports/2026-12-26_komp050_t13.md). The new writer has been applied under .work/redo050. Its first receipt pins the migration from 4fbf57e, and explicit original choices come from 8c825ee. Keep put7-state.json locally. Never clear a pending journal to allow another write. Compare its staged and original bytes with the live files. At 67/267 and 3/3 the release worktree has 492 changes, 21 rings, 298 retained (including 844) and 200 unanswered. The two topaz changes first entered t13. Reconcile later decisions separately.
+
+Previous snapshot through 4fbf57e, 13:32:41 Minsk snapshot. 490 selected pictures, 21 rings, 297 retained, 203 pending. The 13:18 and 13:30 batches were 5930961 and 10f4a7e. The 13:32 batch used one snapshot of page 5 for both application and verification. Four icon checks passed each time. The live game remains on t12 until the next composition.
 
 The owner can revise a choice while a batch is being read. On item 489 the selected shot changed from А to Д before the previous batch was staged. The older writer skips retained originals. A skip will preserve a provisional edit still on disk. Use one immutable decision snapshot per batch, compare the selected sources with each changed file, and compare retained choices against the actual original in the release tree. For 489 the restored source matches 3f298c7 and its original index entry. Reconcile later decisions as a new batch.
 

@@ -1,5 +1,7 @@
 # Owner review of KrinikOblivionIcons
 
+- [x] S. Open the complete working collection over the same tailnet address. Confirm numbers 1 through 1038, no lost votes, all 16 pending cards from round 7, latest pair 1026/1027 and earlier images accessible. On isolated copies edit 1015 independently of 523, reject stale submissions, exercise filters, export and reload, compare earlier endpoints. Check screenshots and a read-only real mobile-sized browser. Record the current verified build separately.
+
 ## Separate appearances
 
 - [x] R. The real launcher on 26 December showed the guide before Play. On the hidden stand wait for Play on the same verified PID. Retry only when the child confirms that no button matched. Fail immediately on any other error or if the original process exits. Check a delayed button, immediate button, deadline and a lost launcher. The first successful click must be the only click.

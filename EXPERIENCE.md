@@ -114,6 +114,27 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0885 · 2026-12-26 · #oblivion #icons #camera #lighting
+class: same-material-does-not-mean-same-light
+mechanized: [paired camera checks and original source comparison](testcases/reports/2026-12-26_komp050_distinct_art.md#installed-result-and-soft-light-comparison)
+**Lesson:** For a family of objects reuse the exact accepted recipe and light rig. Changing camera tilt and switching on the studio rig changed the metal substantially even at the same sky strength. Compare the approved source and the actual new model side by side. Multiple brightness settings fit inside each paired shot of the same warmed pose.
+
+### EXP-0884 · 2026-12-26 · #oblivion #icons #resolution #inventory
+class: judging-ui-detail-from-a-reduced-video
+mechanized: [case N and paired captures](testcases/reports/2026-12-26_komp050_gallery.md#apparent-resolution)
+**Lesson:** Compare original game-window pixels and actual runtime texture sizes. The same 256-square mug occupied 36 by 43 pixels at 1080p and 72 by 88 at 4K. The first mobile presentation shrank the 1080p frame again. The horn lost contrast at both sizes. Keep contrast, texture size and presentation separate.
+
+### EXP-0883 · 2026-12-26 · #oblivion #review #offline
+class: stale-revision-after-lost-acknowledgement
+mechanized: testcases/tools/test_icon_conflict.cjs drops a committed reply with and without a reload.
+**Context:** The review client reported a second writer in a single tab.
+**Tried / did:** Change the selection during an outstanding save and lose the reply. Persist the in-flight value with the newer draft and reconcile the acknowledged revision before saving the final selection.
+**Result:** Both retries kept the last letter. A separate conflicting choice still requires a decision. [Report](testcases/reports/2026-12-26_komp050_review_close.md).
+**Lesson:** A complete count of server answers does not establish agreement with the phone. Inspect the conflicting path, letter and comment before accepting a batch.
+**Repro:** node testcases/tools/test_icon_conflict.cjs
+**Trigger:** A save client offers to overwrite a newer revision or blames a second tab.
+**Not for:** Non-idempotent operations or different catalogue identities.
+
 ### EXP-0881 · 2026-12-26 · ❌→✅ · #oblivion #travel #dialogue
 class: moving-the-player-in-a-dialogue-result
 mechanized: tools/pack050/test_travel.py test_return_trips checks every travel reply and both quest branches.
