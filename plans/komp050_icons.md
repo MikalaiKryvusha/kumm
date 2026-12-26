@@ -4,13 +4,15 @@
 
 ### Complete working collection
 
+26 December 20:00 Minsk. [Thirteen selections in private build inputs](../testcases/reports/2026-12-26_komp050_coordinator12.md). Separate paths for all thirteen. The 523 picture stays intact, 1015 uses its own selected A for 01C616. Trial t24 passed four final order checks and all 29 cooked additions. Still check actual inventory quality, 0104C1 and material-dependent records. Do not infer installation from this input change.
+
 [OWNER] 26 December 2026 19:01 Minsk · «Итоговую со всеми иконками сверстаешь?» Also accepted the two matching-light photographs, round 10 at 19:01. Keep the existing origin and earlier clients. Join all current views by card number. Preserve separate source and display identities for 523 and 1015 even though the old snapshot shared an asset key. Keep ever-superseded photos available separately and save only through the original writer. Mark installation from a verified selection snapshot. Missing artwork stays outside the count of photographed cards.
 
 At 19:19 Minsk, [collection](../testcases/reports/2026-12-26_komp050_collection.md) showed 1,038 decisions, 1,033 accepted. Matched all sixteen saved answers from round 7 with the collection endpoint. The owner's six comments are stored with their original cards. Always re-read the live files before application.
 
 - [ ] Re-shoot the rejected silver vase 839 and silver glass 1013. Match the accepted soft silver series first. Verify the exact selected images, exposure, light rig, yaw, pitch and material for both items. Preserve the Wedding Gift route.
 - [ ] Re-shoot the ceramic cup 1012 and pitchers 1019 and 1020 against approved **ceramic** controls. Do not copy a metal recipe by assumption. Show each reference beside its new photo as in round 10. Separate document and answers.
-- [ ] 1015 has an affirmative A and a distinct quality complaint. [OWNER] «Очень низкое разрешение текстур». Compare the actual material, warmed source, cooked level and lossless 4K row. Do not change the vote. Give 1015 its own safe path instead of writing over 523. Check 0104C1 separately.
+- [ ] 1015 has an affirmative A and a distinct quality complaint. [OWNER] «Очень низкое разрешение текстур». Compare the actual material, warmed source, cooked level and lossless 4K row. Do not change the vote. Give 1015 its own safe path instead of writing over 523. Check 0104C1 separately. Result without the game, 26 December 20:58: the blocks are already in the 512 source, before packing (.work/audit11/feedback.md), so the cooked size of 256 is not the cause of his remark. The photographs 523 and 1015 of the same model, taken in different sessions, show the same blocks in the same places, while 522 and 1014 are crisp (.work/coord13/model02.webp, pewter3.webp). Two causes are left, the texture of the model itself or a coarse level of it in both sessions. Audit 11 decides it from the files of the game: size of the texture, its levels and the layout of the model.
 - [ ] Apply the remaining affirmative choices only through verified routing. New-path approvals and replacements of existing textures have different delivery paths. Keep the other variants and all earlier comments accessible.
 
 ### Ninth review of the urn and bowl
