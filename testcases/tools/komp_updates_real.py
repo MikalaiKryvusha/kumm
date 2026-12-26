@@ -5,8 +5,9 @@ feed: do players still update and repair after a release has been deleted? Witho
 candidate that differs from a seen one in files the other cases do not ask.
 
 R0  the releases up to the old one: its clean Fixed Vanilla in English, about 205 MB, all from GitHub.
-R1  Full in Russian: the old pack is installed from its folder, one setting is changed by hand, then the launcher updates to the staged pack. Only its own
-    files are fetched, the changed setting stays, and the log says what the look before the download has cost.
+R1  Full in Russian: the old pack is installed from its folder, two settings files are changed by hand, one the new pack has as it was and one it has anew, then the launcher
+    updates to the staged pack. Only its own files are fetched, the first one stays, the second one is replaced and its copy lies in repair-backups, as the launcher
+    promises. The log says what the look before the download has cost.
 R2  one file of the pack is lost that lies in v0.4.4 and one that lies in v0.4.0: «Проверить» fetches both from the real releases on GitHub
     and puts the setting of the pack back, with a copy of the changed one.
 R4  The removal after R2. Every file of the pack goes, every stock file comes back, and the run says what is left in the folders of the pack. From the update
@@ -188,15 +189,26 @@ with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_c
     shutil.copyfile(old_pack / "catalog.json", here / "old/catalog.json")
     _, took = go(here, *FULL[:2], old["release"], old["release"], old_pack.name, "old")
     print(f"     {old['release']} stands, {equal(here, old, FULL)} files, {took:.0f} s", flush=True)
-    setting = "OblivionRemastered/Binaries/Win64/OblivionPerfFix.ini"
-    own = {setting: (here / "game" / setting).read_bytes() + b"\r\n; changed by the player\r\n"}
-    (here / "game" / setting).write_bytes(own[setting])
+    # The launcher keeps a changed settings file as long as the pack has nothing new for it, else it places the new one and lays the changed one into repair-backups.
+    before, after = items(old, FULL), items(new, FULL)
+    settings = [p for p in before.keys() & after.keys() if p.endswith((".ini", ".toml")) and not before[p]["original"]]
+    stays = sorted(p for p in settings if before[p]["sha256"] == after[p]["sha256"])[:1]
+    placed = sorted(p for p in settings if before[p]["sha256"] != after[p]["sha256"])[:1]
+    assert stays or placed, "no settings file in both packs"
+    own = {p: (here / "game" / p).read_bytes() + b"\r\n; changed by the player\r\n" for p in stays + placed}
+    for p, body in own.items():
+        (here / "game" / p).write_bytes(body)
+
+    def copies():
+        return sorted(p.read_bytes() for p in (here / "game/.komp/repair-backups").rglob("*") if p.is_file())
+    print(f"     changed by hand: {stays or 'nothing'} has to stay, {placed or 'nothing'} has to be replaced with a copy", flush=True)
     mark = here / "game" / MARK
     mark.parent.mkdir(parents=True, exist_ok=True)      # Fixed Vanilla has no such folder, a file of a player may lie there all the same
     mark.write_bytes(b"2")
-    offers, took = go(here, *FULL[:2], old["release"], new["release"], folder, "upgrade", kept=True)
+    offers, took = go(here, *FULL[:2], old["release"], new["release"], folder, "upgrade", kept=bool(stays))
     assert mark.read_bytes() == b"2", "the update has touched the mark"
-    count = equal(here, new, FULL, gone=items(old, FULL), own=own)
+    count = equal(here, new, FULL, gone=items(old, FULL), own={p: own[p] for p in stays})
+    assert copies() == sorted(own[p] for p in placed), "the changed settings file that was replaced has no copy"
     looks = [line for log in root.rglob("KrinikOblivionLauncher.log") for line in log.read_text("utf-8-sig", errors="replace").splitlines() if "look before" in line]
     print("     " + (max(looks) if looks else "no look before the download in the log"), flush=True)
     assert set(asked) <= {p.name for p in staged.iterdir()}
@@ -207,7 +219,7 @@ with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_c
     offers, took = go(here, *FULL[:2], old["release"], new["release"], folder, "profile", "verify", FULL[2])
     fetched = {a for a in asked if not a.endswith(".json")}
     assert offers[-1] == lost and len(fetched) == (2 if whole else 0), (offers, lost, asked)
-    assert [p.read_bytes() for p in (here / "game/.komp/repair-backups").rglob("*") if p.is_file()] == list(own.values())
+    assert copies() == sorted(own.values()), "a changed settings file has no copy"
     print(f"PASS R2 repair {'from the new release alone' if whole else 'from GitHub'} · {lost} bytes{'' if whole else ' from v0.4.4 and v0.4.0'}, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
     assert mark.read_bytes() == b"2", "the repair has touched the mark"
     if short:

@@ -1,6 +1,6 @@
 """Parts C and E of testcases/TC_komp_perf210.md beside an open game that is in front: one word one case. [NOT-TESTED]
 
-  komp_perf210_cases.py <run folder> keys NAME=VALUE ...    settings of OblivionPerfFix through OblivionPerfFixCustom.ini, live, read back from its log
+  komp_perf210_cases.py <run folder> keys NAME=VALUE ...    settings of OblivionPerfFix through OblivionPerfFixCustom.ini, live, read back from its log. They stay: `keys` alone clears them
   komp_perf210_cases.py <run folder> clouds                 C4, the bridge with three arches, CloudEmptyLayerFix 1 0 0 1, 26 s each
   komp_perf210_cases.py <run folder> bow <label>            C5, a lake with a raised bow, WaterReflectionFogFix 1 0
   komp_perf210_cases.py <run folder> shade <label>          C7, trees in the lake under a closed sky, RayHitCloudShade 1 0 and the price
@@ -50,6 +50,7 @@ class Case:
     def __exit__(self, *_):
         CUSTOM.write_bytes(self.first)
         scene.send("wcam", "stop")
+        self.g.lua("controller():SetIgnoreLookInput(false) return 'free'")
         (self.g.run / (self.name + ".json")).write_text(json.dumps(self.found, indent=1), "utf8")
 
     def ask(self, body, arg=""):
@@ -66,6 +67,8 @@ class Case:
             f.seek(size)
             new = [x for x in f.read().decode("utf8", "replace").splitlines() if re.search("|".join(wanted) + "|customini", x)]
         self.g.say("keys", wanted, *[x[24:230] for x in new[:4]])
+        # A misspelt or dead key would pass for «no difference». Its own words are not known for every key, so the count of settings that came into force is asked.
+        assert new, f"the log says nothing of {wanted}, the state is not proven"
         return new
 
     def sky(self, weather, hour):
@@ -163,9 +166,12 @@ def night(c):
         before, _ = c.light(c.film(f"night_{i}_{key}_before", 1))
         c.ask(MENU, "Inventory")
         time.sleep(6)
-        film = c.film(f"night_{i}_{key}", 7, lambda: c.ask(CLOSE), 1.5)
+        said = []
+        film = c.film(f"night_{i}_{key}", 7, lambda: said.append(c.ask(CLOSE)), 1.5)
+        assert "no menu" not in said[0], said
         mean, change = c.light(film)
         cut = int(np.argmax(change[30:])) + 31          # the frame the world comes back
+        assert change[cut - 1] > 5 * np.median(change[30:]), "no cut from the menu to the world in the film"
         level = float(before.mean())
         c.note(key=key, before=round(level, 2), cut_frame=cut,
                percent_off={f"{s:.1f}": round((float(mean[min(cut + int(s * 60), len(mean) - 1)]) / level - 1) * 100, 1) for s in (.1, .2, .4, .8, 1.5, 3)})
@@ -205,7 +211,10 @@ if __name__ == "__main__":
     where, what, *more = sys.argv[1:]
     if what == "keys":
         case = Case(where, "keys")
-        case.keys(**dict(x.split("=") for x in more))
+        if more:
+            case.keys(**dict(x.split("=") for x in more))
+        else:
+            CUSTOM.write_text("; no setting of our own\n", "utf8")
     else:
         with Case(where, "_".join([what, *more])) as case:
             {"clouds": clouds, "bow": bow, "shade": shade, "night": night, "loading": loading, "price": price}[what](case, *more)
