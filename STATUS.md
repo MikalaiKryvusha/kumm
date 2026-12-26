@@ -9,7 +9,7 @@ Coordinator 16 (Claude, chat 19d16b7c) took over at 00:25. It owns the plan, thi
 - **The former helper of the pack,** Claude chat 00173563, closed at 00:33, line C is reported, the lock given back. Its handover: .work/handovers/00173563-95ee-4495-96ce-768cd70d600c/STATUS.md, with every command of the stand.
 - **Coordinator:** texts, `english_words.py` of the private half (uncommitted, waits for three pictures), the last composition, phase 5 and 6 of epic 186.
 
-**First to him:** at his next «Играть» does the game come to the front when the launcher closes, nobody has seen that on a visible desktop.
+🖥️ **The screen is ours until he says otherwise,** [OWNER] 27 December 2026 01:00 Minsk · «Играй, комп твой». The game seat runs on the visible desktop: line H of plan 187, the frames with the game in front, and the start by «Играть» of launcher 0.6.0, does the game come to the front when the launcher closes, nobody has seen that yet. While it measures, no other seat starts anything heavy.
 
 ### Where to continue
 
