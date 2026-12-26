@@ -53,7 +53,7 @@ Full 0.5.0 trial t24, launcher 0.5.4, which starts the loader without the switch
 | 20:35:49 | the seat ends the game, exit −1. The loader 43564 stays | `art12a/exit.txt` |
 | 20:36 to 20:43 | the next start `art12b` ends in the box «Oblivion Remastered уже запущена»: `GameRunningFrom` counts the loader that was left. The hypothesis of the first run about its own next start is true | `.work/coord12/dialog.out` |
 
-A good start of the same pack, 21:04:23 the game, 21:04:31 the console of UE4SS: 7 s. No dump was taken of `art12a`, so the fault behind the last line is not seen, the times are.
+A good start of the same pack, 21:04:23 the game, 21:04:31 the console of UE4SS: 7 s. **The fault behind the last line is on the disk,** found by the reviewer of 26 December, read by coordinator 14: `MSPR/logs/crash-20261226-202928.txt` and `OblivionPerfFix-crash.1.txt` of the game, 20:29:28, 75 s after the start, access violation, execution of 0x1E41E240810, the callers are kernel32 and ntdll alone, the thread never went on. The page of that address begins at 0x1E41E240000, and 0x810 is the place of the injected code in `InjectDLLThreadData`, Inject.cpp of OBSE64 0.2.2. So: the loader waits a minute, gives up and frees the page with VirtualFreeEx, the modules come back 15 s later and the thread returns into memory that is gone. With `-notimeout` the loader does not free the page before the thread has ended, the switch takes away the cause of this fault.
 **It reaches players of 0.5.0 more than before:** a whole release puts 14.5 GB of new files on the disk, and the first start reads them for the first time. [hypothesis] That is where a slow disk needs its minute.
 
 ## Hypotheses

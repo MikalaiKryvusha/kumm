@@ -19,11 +19,12 @@ REAL WORLD: accumulated, his installation of t24 with its saves guarded; data an
 | Moment | Command | Outcome |
 |---|---|---|
 | 2026-12-26 21:57 +03:00 | `komp060_manifest.py`, `komp056_settings.py`, `komp_arch045.py` | exit 0 three times, on b102a795, the same source without the repair of the just-made game |
-| 2026-12-26 22:02 +03:00 | `komp_hidden.py <log> python komp060_failed_start.py <sources>` | 16 rows, one over its time limit: 794 ms, the wait of .NET itself. The limit of that artificial row is 2500 ms since, not run again yet |
+| 2026-12-26 22:02 +03:00 | `komp_hidden.py <log> python komp060_failed_start.py <sources>` | 16 rows, one over its time limit: 794 ms, the wait of .NET itself. The limit of that artificial row is 2500 ms since. Again at 22:29: cases 16 bad 0 |
 | 2026-12-26 22:02 +03:00 | `komp060_ways_back.py <sources>` | 6 of 6 |
 | 2026-12-26 22:02 +03:00 | `KOMP_LAUNCHER_EXE=<bd647c7c> komp060_ways_back.py <sources>` | red in five, green in `lost`, the refusal that has to stay |
 | 2026-12-26 22:03 +03:00 | `komp-feedback-report.cs` against FeedbackReport.cs, `komp159_feedback.ps1` | 65 checks, 0 failures · the letter in both languages |
 | 2026-12-26 22:03 to 22:11 +03:00 | `komp060_window.py <folder>`, H1 also at 300 percent | H1, H2, H3, H4, G1, G2 pass in Russian and English |
+| 2026-12-26 22:28 +03:00 | `komp060_window.py <folder> H5`, then `F5`, while the installed game of another seat was running | pass in Russian and English, four of four |
 | 2026-12-26 22:06 to 22:07 +03:00 | `Komp.StartHeld` of this EXE asked every 3 s, read only, while the real loader held the real game | held from 22:06:33 to 22:06:57, not held from 22:07:00, when the loader had let the game go. 15 to 41 ms a question |
 
 ## Checks
@@ -36,8 +37,8 @@ REAL WORLD: accumulated, his installation of t24 with its saves guarded; data an
 | I1 a start that hangs | pass | asked, «Подождать» leaves both processes, «Завершить» ends both and the press goes on. A game that has come through meanwhile is left alone |
 | I2 the way back | pass | a file gone or changed no longer stops it, «Проверить» repairs it afterwards. The last original of the game is not given up |
 | I3 an odd INI | pass | 26 combinations, 8 refused with the name of the file, 18 as wanted byte for byte |
-| M1 «Восстановить» | open | the code asks like the other buttons, the case of the window has not passed: the stand cut the installation after the launcher had looked at it |
-| M2 a game of another folder | pass | «Играть» starts the game of this folder, the other start stays |
+| M1 «Восстановить» | pass | a start that hangs is asked about, the box of a failed one is answered without a question, the way back goes on by itself both times. The first tries were red by the stand, it cut the installation after the launcher had looked at it |
+| M2 a game of another folder | pass | «Играть» starts the game of this folder, the other start stays. H5 and F5 worked beside the real running game |
 | M4, M5, M7, M8, M9 | pass | stands above |
 
 ## Found
@@ -51,4 +52,4 @@ REAL WORLD: accumulated, his installation of t24 with its saves guarded; data an
 
 ## Verdict
 
-partial: M1 in the window, the second review and the new window of the start are open.
+pass for the repairs named above. Not part of it and open: the second review, the control on the real game with the published 0.5.6, the new window of the start.

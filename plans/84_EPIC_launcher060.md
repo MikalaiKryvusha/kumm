@@ -17,7 +17,7 @@ Report: KUMM `.work/review060/REPORT.md`, 21:48, on 5a620b6. No blocker, three i
 | I1 with `-notimeout` a start that really hangs locks Play, update and removal, no box comes | repair: a question ends that start. It is offered only while the main thread of the game is still suspended, so nothing can be lost |
 | I2 the way back closes for good when a file not touched yet is gone or changed | repair, the refusal stays where the old file is really lost |
 | I3 one unusual line in an INI of the player stops the installation without the name of the file | repair, the same for letters outside UTF-8 |
-| M1 «Восстановить» forgets the failed loader · M2 a game of another folder blocks this one | repair: one check for every button instead of four copies |
+| M1 «Восстановить» forgets the failed loader · M2 a game of another folder blocks this one | repaired: one check for every button instead of four copies, all buttons walked in the window, [the run](../testcases/reports/2026-12-26_launcher060_repairs.md) |
 | M4 one identical file revives a dead receipt · M5 no copy of the receipt for present installations · M7 the copy is not flushed · M8 «Отзыв» does not read the copy · M9 old crash reports · M11 comments | repair, each is a few lines |
 | M3 0.5.6 cannot take back a removal that 0.6.0 began | left, starting 0.6.0 again finishes it, the repair would touch the transaction itself |
 | M6 a new installation applies `setIniOnce` again · M10 a pack installed by 0.5.6 gets its switches with «Проверить» or its next update · M12 dead code of old stands · M13 Russian refusals of older versions in the English window | left, [backlog](launcher057_backlog.md) |
