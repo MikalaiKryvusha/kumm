@@ -56,6 +56,29 @@ One start with the six menu keys at 1 and one with them at 0: PauseOpenPageFirst
 | C9 | Chameleon with a bow behind a fast travel |
 | C10 | Our own mods beside it: slow motion of the wheel and of a kill, the FPS counter, the alchemy filters, «Облики» |
 
+## E. Experiments, more than the formal benchmark
+
+[OWNER] 27 December 2026 01:24 Minsk · «Ну и можем не только формально его бенч погонять, а и поэкспериментировать. Поставить его свет, поставить наш свет, меню пооткрывать, сундуки пооткрывать, воду проверить, отражения в воде, тени под деревьями, наснимать ему логов, трейсов, производительности отчетов, гифок, снимков сравнения графики»
+
+[AI] «His light» is read as his ray traced water, WaterReflectionRayTraced=1 with WaterFarTrees and RayHitSunReach, and as his repairs of the light, «our light» as our row «Трассировка лучей в воде», KrinikOblivionGraphics, WaterRays.lua. [/AI]
+
+Never two owners of the water at once: his key at 1 only while our row is off, and the other way round. Between two states the game is started anew when a key asks for it. Same save, camera, hour, weather, 3840 x 2160, a hero who stands, 30 s before a number is taken.
+
+| Case | Places and states | Kept for him |
+|---|---|---|
+| E1 water, four states | screen space · his rays · our rays · our rays with Nanite.Mode 0 and his leaves. Lake Rumare with the Imperial City at golden hour, the stone bridge, the swamp at Leyawiin, a pond under trees. With and without a raised bow | one still per state side by side with letters, the GPU ms of each, one loop of 5 s where the hero turns with the bow |
+| E2 shadows under trees | a pine wood and a birch wood at noon, «Lumen Hardware RT» on, RayTracedLeavesFix 0 and 1. The same with the software light, where nothing may change | two stills and the difference in brightness by number, he says 6 to 8 % |
+| E3 a closed sky | shore with trees under heavy clouds, RayHitCloudShade 0 and 1, wet stone and armour too | stills |
+| E4 menus and chests | cases B1 to B5, filmed | one loop for a menu that got faster or broke, the table of longest frames |
+| E5 loading screens | C3 | one loop at key 1 and one at 0, the stops in ms |
+| E6 a walk of ten minutes | Imperial City, a wood, a lake, a dungeon, one fight, one conversation, both editions. The way a player plays | the frame log of his mod, the PresentMon CSV, every hitch over 50 ms with its place |
+
+**What goes to him:** `OblivionPerfFix.log` of each kept start, `OblivionPerfFix-gpu.txt`, a crash or hang report if one came, the frame logs and PresentMon CSV, both kit reports with `result-*.json`, stack samples of a flight by `-Stacks` when a hitch has no name, the comparison sheets, the loops. Trace: Unreal Insights first tried with `-trace=cpu,gpu,frame`, a shipping build may refuse it, then the report says so.
+
+**How it gets there.** GitHub takes no file through `gh issue create`, so pictures, loops and one archive lie in the public repository of the pack, `docs/perffix-2.1.0/`, and the issue links to them by commit. Before the push every text file is searched for the account name, home folders, receipts and mail, every picture is looked at in full size. A loop is a WebP of 5 MB at most, a sheet has its states written into it in English.
+
+Order inside one start: a state is set, read back out of the game, still, number, next state. A state that could not be read back is not in the report.
+
 ## D. The report
 
 1. One issue in English, title as before: «Benchmark result: 2.1.0 at 4K in two Krinik Oblivion Mod Pack 0.5.0 editions …».
