@@ -1,7 +1,9 @@
 """Capture the inventory in small prestreamed batches. Developer desktop only.
 komp_hidden.py --join <lock> <out> python -B -X utf8 testcases/tools/komp_items_shoot.py <run> <plan> [first [end]]
-[TESTED: 2026-12-25, live capture and restart, testcases/reports/2026-12-25_komp050_icons.md]
+[TESTED: 2026-12-26 · 48 timed paired views and one digest receipt pilot with a zero-work retry, testcases/reports/2026-12-26_komp050_gallery.md]
 """
+import hashlib
+import io
 import json
 import os
 import re
@@ -56,7 +58,125 @@ EVEN = """
  return n>0 and "even, suns "..n or "no sun"
 """
 
-WARM, HOUR = .4, 12
+# Render the same view to request fine geometry. No preview files, no per-frame loop.
+PREVIEW = TAKE.replace("lib:ExportRenderTarget(pc,rt,folder,name)", "").replace(
+    'take(0,2,label.."_"..w[4].."_mask.png")', '')
+if "ExportRenderTarget" in PREVIEW or "pass:CaptureScene()" not in PREVIEW:
+    raise RuntimeError("Review the preview pass after a change to the capture code")
+WARM, HOUR = 30, 12
+PULSE, CONFIRM = 5, 1
+
+
+def hold(row):
+    seconds = float(row.get("warm", WARM))
+    if not 0 <= seconds < float("inf"):
+        raise ValueError("Invalid warm-up duration")
+    return max(seconds, WARM)
+
+
+def stable_pair(first, final, stem, exposure):
+    """Measure changes over the item itself, excluding any sky outside both masks."""
+    from PIL import Image, ImageChops
+
+    def read(folder, kind, mode):
+        with Image.open(folder / f"{stem}_{kind}.png") as im:
+            if im.size != (icon.SIDE, icon.SIDE):
+                raise ValueError(f"{stem}: invalid resolution")
+            return im.getchannel("A") if mode == "A" else im.convert(mode)
+
+    masks = [read(folder, "mask", "A").point(lambda x: 255 if x < 128 else 0) for folder in (first, final)]
+    area = ImageChops.darker(*masks).histogram()[255]
+    if not .002 < area / icon.SIDE**2 < .98:
+        raise ValueError(f"{stem}: empty, invalid or disjoint masks")
+    motion = ImageChops.difference(*masks).histogram()[255] / area
+    colour = ImageChops.difference(*(read(folder, f"e{exposure}", "RGB") for folder in (first, final)))
+    largest = ImageChops.lighter(ImageChops.lighter(*colour.split()[:2]), colour.getchannel("B"))
+    detail = sum(largest.histogram(mask=ImageChops.darker(*masks))[17:]) / area
+    say("STABILITY", stem, "edge", round(motion, 6), "surface", round(detail, 6))
+    if motion > .001 or detail > .005:
+        raise ValueError(f"{stem}: geometry or surface not settled")
+
+
+def take_view(game, row, stage, yaw, request):
+    def take(body, folder):
+        answer = game.ask(body, request(folder))
+        if not answer.startswith("taken"):
+            raise RuntimeError(f"{row['label']}: {answer}")
+
+    take(PREVIEW, stage)
+    began = time.monotonic()
+    seconds = hold(row)
+    while True:
+        left = seconds - (time.monotonic() - began)
+        if left <= 0:
+            break
+        time.sleep(min(PULSE, left))
+        take(PREVIEW, stage)
+    say("WARM", row["label"], yaw, round(time.monotonic()-began, 3))
+    with tempfile.TemporaryDirectory(dir=stage) as first:
+        take(TAKE, Path(first))
+        time.sleep(CONFIRM)
+        take(TAKE, stage)
+        stable_pair(Path(first), stage, f"{row['label']}_{yaw}", row.get("exposure", -5))
+
+
+def recipe(row):
+    return json.dumps([icon.SIDE, {**row, "warm": hold(row), "paired": True, "pulse": PULSE, "confirm": CONFIRM, "hour": HOUR, "even": True}], sort_keys=True)
+
+def shot_names(row):
+    for yaw, _ in row["views"]:
+        for end in ("mask", f"e{row.get('exposure', -5)}"):
+            name = f"{row['label']}_{yaw}_{end}.png"
+            if Path(name).name != name or ":" in name:
+                raise ValueError("Invalid shot filename")
+            yield name
+
+
+def receipt_bytes(row, directory, copy_to=None):
+    """Validate, hash and optionally copy exactly the same bytes."""
+    from PIL import Image
+    hashes = {}
+    for name in shot_names(row):
+        if name in hashes:
+            raise ValueError(f"Duplicate view: {name}")
+        data = (directory / name).read_bytes()
+        with Image.open(io.BytesIO(data), formats=["PNG"]) as im:
+            if im.size != (icon.SIDE, icon.SIDE):
+                raise ValueError(f"Invalid size: {name}")
+            im.verify()
+        hashes[name] = hashlib.sha256(data).hexdigest()
+        if copy_to is not None:
+            dest = copy_to / name
+            if dest.write_bytes(data) != len(data) or dest.read_bytes() != data:
+                raise RuntimeError(f"Incomplete crop input: {name}")
+    if not hashes:
+        raise ValueError("Empty capture")
+    return json.dumps({"version": 2, "recipe": json.loads(recipe(row)),
+                       "sha256": hashes}, sort_keys=True).encode("utf8")
+
+
+def reusable(row, directory, copy_to=None):
+    receipt = directory / (row["label"] + ".json")
+    try:
+        recorded = receipt.read_bytes()
+        return (recorded == receipt_bytes(row, directory, copy_to)
+                and receipt.read_bytes() == recorded)
+    except (OSError, SyntaxError, ValueError):
+        return False
+
+
+def publish(row, stage, out, record):
+    """Invalidate first. Commit the receipt last by same-volume replacement."""
+    receipt = out / (row["label"] + ".json")
+    receipt.unlink(missing_ok=True)
+    for name in shot_names(row):
+        (stage / name).replace(out / name)
+    if receipt_bytes(row, out) != record:
+        raise RuntimeError(f"Changed during publication: {row['label']}")
+    temp = stage / "receipt.tmp"
+    if temp.write_bytes(record) != len(record) or temp.read_bytes() != record:
+        raise RuntimeError("Incomplete receipt")
+    temp.replace(receipt)
 
 
 def light(said):
@@ -87,29 +207,7 @@ def main(folder, plan, first=0, end=None):
     out.mkdir(exist_ok=True)
     from PIL import Image
 
-    def receipt(row):
-        return out / (row["label"] + ".json")
-
-    # What the shot was taken with stands in the receipt: a cold camera, another hour or another sky is another picture of the same plan. The light is in the row.
-    def recipe(row):
-        return json.dumps([icon.SIDE, {**row, "warm": row.get("warm", WARM), "hour": HOUR, "even": True}], sort_keys=True)
-
-    def valid(row, directory=out):
-        if directory == out and (not receipt(row).exists() or receipt(row).read_text("utf8") != recipe(row)):
-            return False
-        for yaw, _ in row["views"]:
-            for suffix in ("mask", f"e{row.get('exposure', -5)}"):
-                file = directory / f"{row['label']}_{yaw}_{suffix}.png"
-                try:
-                    with Image.open(file) as im:
-                        if im.size != (icon.SIDE, icon.SIDE):
-                            return False
-                        im.verify()
-                except (OSError, SyntaxError):
-                    return False
-        return True
-
-    left = [r for r in rows if not valid(r)]
+    left = [r for r in rows if not reusable(r, out)]
     say("START", len(left), "remaining of", len(rows))
     pending = out / "pending.txt"
     if not left and not pending.exists():
@@ -165,27 +263,19 @@ def main(folder, plan, first=0, end=None):
                 if not isinstance(lens, int) or not 10 <= lens <= 60:
                     raise ValueError(f"Bad field of view: {lens}")
                 light = "studio " if row.get("studio") else ""
-                # The colour is taken first, and a view nobody has asked for yet has only the coarse geometry of Nanite, the mask behind it the fine one: white slits, a rim of sky
-                # and angular shapes, seen on 25 December 2026. The same view taken before, some frames earlier, brings the fine geometry in.
-                for warm in (True, False) if row.get("warm", WARM) else (False,):
-                    answer = run.g.ask(TAKE, f"{i} {lens} {light}{stage.as_posix()}/ {row['label']} {icon.SIDE} {yaw} {pitch} {row.get('zoom', 1)} {row.get('exposure', -5)}")
-                    if warm:
-                        time.sleep(row.get("warm", WARM))
-                if not answer.startswith("taken"):
-                    raise RuntimeError(f"{row['label']}: {answer}")
-            if not valid(row, stage):
+                def request(folder):
+                    return f"{i} {lens} {light}{folder.as_posix()}/ {row['label']} {icon.SIDE} {yaw} {pitch} {row.get('zoom', 1)} {row.get('exposure', -5)}"
+                take_view(run.g, row, stage, yaw, request)
+            try:
+                record = receipt_bytes(row, stage)
+            except (OSError, ValueError, SyntaxError):
                 raise RuntimeError(f"Missing or incomplete view of {row['label']}")
             if not steady(row, stage):          # no receipt, so the same plan takes it once more
                 failed.append(row["label"])
                 for file in stage.glob("*.png"):
                     file.unlink()
                 continue
-            # Old images cannot satisfy the new shoot. The receipt is valid only
-            # after all of the new files are in place, even across interruption.
-            receipt(row).unlink(missing_ok=True)
-            for file in stage.glob("*.png"):
-                file.replace(out / file.name)
-            receipt(row).write_text(recipe(row), "utf8")
+            publish(row, stage, out, record)
             count += 1
             say("TAKEN", count, "of", len(left), row["label"], round(time.monotonic()-start,1))
 

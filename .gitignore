@@ -91,3 +91,9 @@ tools/hooks/.mod-reconciliation-read.stamp
 /interviews/decisions/komp050_icons_revision_*.json*
 /reports/komp050_icon_review.html
 /reports/komp050_icons_revision_*.html
+# Private read-only snapshots containing the owner's decisions.
+/reports/compare.html
+/reports/compare-lite.html
+# Private multi-round inventory photographs, answers and temporary writes.
+/interviews/decisions/KrinikOblivionIcons*.json*
+/reports/KrinikOblivionIcons*.html

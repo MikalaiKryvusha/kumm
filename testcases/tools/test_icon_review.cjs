@@ -81,9 +81,9 @@ async function run(){
  await q('#query').fill('');
  await q('#groups [data-group=rings]').click();assert.equal(await q('article').count(),34);
  await one.locator('.art').click();
- assert(await q('dialog').isVisible());const initial=await q('dialog h3').textContent();
- await p.keyboard.press('ArrowRight');assert.notEqual(initial,await q('dialog h3').textContent());
- await q('dialog .yes').click();await q('dialog textarea').fill('из просмотра');await saved();await p.keyboard.press('Escape');
+ assert(await q('#detail').isVisible());const initial=await q('#detail h3').textContent();
+ await p.keyboard.press('ArrowRight');assert.notEqual(initial,await q('#detail h3').textContent());
+ await q('#detail .yes').click();await q('#detail textarea').fill('из просмотра');await saved();await p.keyboard.press('Escape');
  await q('#groups [data-group=all]').click();
  await q('#top select').selectOption({index:21});assert.equal(await q('article').last().getAttribute('data-n'),'1011');
  await q('article').last().locator('.no').click();await saved();
@@ -102,9 +102,10 @@ async function run(){
  const other=await ctx.newPage();await other.goto(url);await other.waitForSelector('article');
  await one.locator('.no').click();await saved();
  await other.locator('article').first().locator('textarea').fill('conflict');
- await other.waitForSelector('#notice button');
+ await other.waitForSelector('#compareVotes');
  assert.equal(stored().choices[rows[0].key].choice,'no');
- await other.getByText('Взять с диска',{exact:true}).click();
+ await other.locator('#compareVotes').click();
+ await other.getByText('Выбрать справа',{exact:true}).click();
  await other.close();
  await stop();await one.locator('textarea').fill('после остановки');
  await p.waitForFunction(()=>document.querySelector('#saved').textContent.includes('подключения'));

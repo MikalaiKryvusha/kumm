@@ -100,6 +100,64 @@ dialog.wide{width:min(96vw,1080px)}.did{font-size:13px;line-height:1.4;margin-to
 @media(max-width:1090px){aside{display:none}.layout{display:block}#category{display:block}header .frame{gap:20px}.brand>svg{height:54px;width:44px}.brand{gap:10px}.frame{padding-inline:18px}.summary{max-width:290px}.filters{gap:5px}.filter{font-size:13px}.sizes button{padding-inline:9px}}
 @media(max-width:830px){header .frame{flex-wrap:wrap;gap:12px;padding-block:14px}.summary{order:3;max-width:none;min-width:100%}.track{margin-top:5px}.countline strong,.countline{font-size:13px}.search{max-width:none;min-width:100%}.toolbar{gap:9px}.controls{padding-top:11px}.row{flex-wrap:wrap}.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.filter{white-space:nowrap}.nav h2{font-size:20px}.nav small{display:block;margin:4px 0 0}.savebox button{font-size:13px;padding:7px}.sizes button{padding:0 9px}.nav{flex-wrap:wrap}.pager{gap:5px}.over{font-size:10px}.brand>svg{width:36px;height:45px}h1{font-size:25px}}
 @media(max-width:580px){.frame{padding-inline:12px}.savebox{flex-direction:row-reverse;justify-content:space-between;width:100%}.savebox button{padding:5px 9px}.controls{position:static}.brand>svg{width:32px}.sizes{width:100%}.sizes button{flex:1}.row{width:100%;justify-content:space-between}#category{flex:1;max-width:61%}.nav{gap:12px}.card .votes button{font-size:15px;min-height:44px}.card .body{gap:8px}.card .label{min-height:40px}.card textarea{font-size:16px}.card .art img{max-width:83%}dialog .body{padding:14px}.art img{max-height:100%}.grid{gap:14px}.pager button{width:40px;height:40px}#toast{width:90%}}
+#compareVotes{color:#fff3ce;background:#355d51}
+#compareVotes:hover{background:#436e60}
+#resolve button{padding:10px 12px;border-radius:8px;min-height:44px;background:var(--green);color:white;text-decoration:none;margin:0}
+#resolve{padding:16px;width:min(96vw,690px)}
+#resolve .resolution-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+#resolve .resolution-head button{color:var(--green);background:#efeee8}
+#resolve .compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#resolve section{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:8px;overflow-wrap:anywhere;background:#f2eee4;padding:10px;border-radius:10px}
+#resolve img{width:100%;height:min(26vh,220px);object-fit:contain}
+#resolve p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#resolve section button{margin-top:auto}
+@media(max-width:580px){
+ .savebox{flex-wrap:wrap}
+ .grid:has(.picks){grid-template-columns:minmax(0,1fr)}
+ .picks{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+ .picks button{overflow-wrap:anywhere;min-height:44px}
+ .card .picks img{width:100%;max-width:130px}
+ .card textarea{min-height:76px}
+ #resolve{padding:12px}#resolve section{padding:8px}#resolve h3{font-size:20px}
+}
+.gallery .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--art) + 32px)),1fr));gap:12px}
+.gallery .card{contain-intrinsic-size:auto calc(var(--art) + 112px)}
+.gallery .card .art{height:auto;display:flex;flex-direction:column;justify-content:flex-start;flex:1;background:#fffefa;text-align:left}
+.gallery .card .art img{width:100%;max-width:100%;height:calc(var(--art) + 40px);padding:20px 7px 4px;background:radial-gradient(ellipse at 50% 40%,#f8efdb,#ded0b8)}
+.gallery .card .art strong{display:block;width:100%;padding:9px 10px 0;font:normal 18px/1.12 var(--serif);overflow-wrap:anywhere}
+.gallery .card .art small{margin-top:auto;display:block;width:100%;padding:6px 10px 10px;color:var(--muted);font-size:13px}
+.gallery .card[data-state=yes] small{color:var(--yes)}
+.gallery .card[data-state=no] small{color:var(--no);font-weight:bold}
+.gallery .index{top:5px;left:6px}
+.gallery .card .art:focus-visible{outline-offset:-3px}
+.gallery .card .art:hover{background:#f2ecdc}
+.gallery .archive{margin:12px 14px 0;border-top:1px solid var(--line);padding-top:10px}
+.archive summary{cursor:pointer;color:var(--green);padding:6px}
+.archive div{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.archive img{background:#ebdfc9;object-fit:contain;width:100%;aspect-ratio:1;border-radius:8px}
+.gallery dialog .art.pair .main{width:min(56vh,440px,78vw);height:min(56vh,440px,78vw)}
+.gallery dialog .art.pair .arm img{max-width:74vw;object-fit:contain}
+.gallery .filters{scrollbar-width:thin}
+.gallery [data-filter=all]{order:-2}
+.gallery [data-filter=no]{order:-1}
+@media(max-width:580px){
+ .gallery .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .gallery .card .art img{height:clamp(125px,42vw,210px)}
+ .gallery .card .art strong{font-size:17px}
+ .gallery .sizes{display:none}
+ .gallery #category{min-width:0}
+ .gallery .controls{position:sticky;padding:8px 0}
+ .gallery .filters{padding-top:7px}
+ .gallery .filter{min-height:44px}
+ .gallery .search,.gallery select{height:44px}
+ .gallery .search input{font-size:16px}
+ .gallery .toolbar{gap:7px}
+ .gallery #per{max-width:38%}
+ .gallery dialog .picks{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
+ .gallery dialog .picks img{width:100%;max-height:160px}
+ .gallery dialog .iconbtn{width:44px;height:44px}
+ .gallery dialog textarea{font-size:16px}
+}
 </style></head>
 <body>
 <header><div class="frame"><div class="brand">
@@ -107,7 +165,7 @@ dialog.wide{width:min(96vw,1080px)}.did{font-size:13px;line-height:1.4;margin-to
 <path fill="#d2a35a" stroke="#f6db9d" d="M30 14 42 30 30 54 18 30Z"/><path fill="#fff1bc" stroke="none" d="m30 14 5 16-17 0Z"/><path fill="#9d6432" stroke="none" d="M35 30h7L30 54Z"/><path d="M18 30h24M30 14l-5 16 5 24 5-24z"/></svg>
 <div><div class="over">Krinik Oblivion · 0.5.0</div><h1>Значки инвентаря</h1></div></div>
 <div class="summary"><div class="meter"><div class="countline"><span>Просмотрено <strong id="counter"></strong></span><b id="percent"></b></div><div class="track"><span id="goodbar"></span><span id="badbar"></span></div></div></div>
-<div class="savebox"><button id="export" title="Скачать файл с решениями и комментариями"></button><span class="save" role="status" id="saved">Загружаю решения…</span></div></div></header>
+<div class="savebox"><button id="compareVotes" hidden></button><button id="export" title="Скачать файл с решениями и комментариями"></button><span class="save" role="status" id="saved">Загружаю решения…</span></div></div></header>
 <div class="layout frame">
 <aside><div class="side"><div class="caption">Разделы инвентаря</div><div id="groups"></div><p class="leftnote">Нажмите на рисунок, чтобы рассмотреть его крупнее. Повторное нажатие на выбранную кнопку снимает отметку.</p></div></aside>
 <main><div class="controls"><div class="toolbar"><label class="search"><span id="lens"></span><input id="query" type="search" placeholder="Найти предмет или номер" aria-label="Поиск по названию или номеру"></label>
@@ -117,6 +175,7 @@ dialog.wide{width:min(96vw,1080px)}.did{font-size:13px;line-height:1.4;margin-to
 <div class="grid" id="cards"></div><div id="empty" hidden><h2>В этой выборке нет значков</h2><p>Попробуйте другое название или снимите фильтры.</p><button class="textbtn" id="reset">Показать все значки</button></div>
 <div id="bottom" class="pager bottom"></div>
 </main></div>
+<dialog id="resolve" aria-label="Сравнить решения"></dialog>
 <dialog id="detail" aria-label="Крупный план"></dialog><div id="toast" hidden></div>
 <script id="data" type="application/json">__ITEMS__</script>
 <script>
@@ -125,6 +184,13 @@ const $=id=>document.getElementById(id);
 const items=JSON.parse($('data').textContent);$('data').remove();
 const catalog='__CATALOG__', online=location.protocol!=='file:';
 const ns='krinik-icons/v1/'+catalog+'/', byKey=new Map(items.map(i=>[i.key,i]));
+const gallery=!!items[0]?.source;
+const api=gallery?'/all':'';
+if(gallery){
+ document.body.classList.add('gallery');
+ document.title=document.querySelector('h1').textContent='Все рисунки инвентаря';
+ document.querySelector('.leftnote').textContent='Откройте рисунок, чтобы сравнить варианты и изменить решение.';
+}
 const fmt=n=>n.toLocaleString('ru-RU'), number=i=>'№ '+String(i.n).padStart(4,'0');
 const norm=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[\s_]+/g,' ').trim();
 const icons={
@@ -156,36 +222,90 @@ const sets=compared?{all:'Вся съёмка',...(items.some(i=>i.picks)?{pick:
 const empty={choice:'',comment:'',pick:'',revision:0};
 const state={},pending=new Map(),conflicts=new Map(),active=new Map();
 let outdated=false, busy=false, fail=false, localOK=true, ready=false, timer, reminder, current, pageRows=[], matched=[], detailList=[];
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(ns+key))??fallback}catch{return fallback}};
+// The old round-five tab and the gallery share the same phone origin.
+// Drafts follow the source catalogue, display preferences follow the page.
+function storageKey(key){
+ const source=gallery&&key.startsWith('edit/')&&byKey.get(key.slice(5))?.source;
+ return (source?'krinik-icons/v1/'+source+'/':ns)+key
+}
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(storageKey(key)))??fallback}catch{return fallback}};
 function write(key,value){
- try{if(value===null)localStorage.removeItem(ns+key);else localStorage.setItem(ns+key,JSON.stringify(value))}
+ try{if(value===null)localStorage.removeItem(storageKey(key));else localStorage.setItem(storageKey(key),JSON.stringify(value))}
  catch{localOK=false}
 }
 const prefs=read('display',{});let group=Object.hasOwn(groups,prefs.group)?prefs.group:'all',filter=Object.hasOwn(filters,prefs.filter)?prefs.filter:'all',set=Object.hasOwn(sets,prefs.set)?prefs.set:'all';
-let page=prefs.page||1, per=prefs.per||48, size=prefs.size||146;
+let page=prefs.page||1, per=prefs.per||(gallery?items.length:48), size=prefs.size||146;
 function remember(){write('display',{group,filter,set,page,per,size,find:$('query').value,y:scrollY})}
 const get=i=>state[i.key]||empty;
+// Keep the in-flight choice with the draft until its acknowledgement arrives.
+// A phone may reload after the server commits but before the reply arrives.
+const vote=value=>({choice:value.choice,pick:value.pick||'',comment:value.comment,revision:value.revision});
+const sameVote=(a,b)=>a.choice===b.choice&&(a.pick||'')===(b.pick||'')&&a.comment===b.comment;
+function describe(value){
+ return [value.pick?'вариант '+value.pick:filters[value.choice]||'без решения',value.comment].filter(Boolean).join(' · ')
+}
+function forgetDraft(key,value){
+ const draft=read('edit/'+key,null);
+ if(draft?.at===value.at&&sameVote(draft,value))write('edit/'+key,null)
+}
+function compareConflict(){
+ const dialog=$('resolve');
+ if(!conflicts.size){if(dialog.open)dialog.close();return}
+ const [key,other]=conflicts.entries().next().value;
+ const i=byKey.get(key),mine=get(i);
+ dialog.replaceChildren();
+ function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+ const head=add(dialog,'div','');head.className='resolution-head';
+ add(head,'h3',number(i)+' · '+i.title);
+ add(head,'button','Позже').onclick=()=>dialog.close();
+ const pair=add(dialog,'div','');pair.className='compare-grid';
+ for(const [name,value,local] of [['В этой вкладке',mine,true],['На компьютере',other,false]]){
+  const cell=add(pair,'section','');
+  add(cell,'span',name);
+  if(i.image){
+   const img=add(cell,'img','');
+   img.src='data:image/webp;base64,'+(i.picks?.find(p=>p.k===value.pick)?.image||i.image);
+   img.alt=name
+  }
+  add(cell,'strong',describe({...value,comment:''}));
+  add(cell,'p',value.comment);
+  const choose=add(cell,'button',local?'Выбрать слева':'Выбрать справа');
+  choose.disabled=!i.image;
+  choose.onclick=()=>{
+   if(conflicts.get(key)!==other||get(i)!==mine)return compareConflict();
+   conflicts.delete(key);
+   if(local)edit(i,{revision:other.revision,sent:undefined});
+   else{forgetDraft(key,mine);state[key]=other;pending.delete(key);saving();flush()}
+   render();
+   if($('detail').open&&current===i)showArt($('detail'),i);
+   compareConflict()
+  }
+ }
+ if(!i.image){
+  if(failed.has(i))add(dialog,'button','Повторить загрузку').onclick=()=>{failed.delete(i);compareConflict()};
+  else add(dialog,'p','Загружаю рисунки…')
+ }
+ if(!dialog.open)dialog.showModal();
+ dialog.onclose=()=>pump();pump()
+}
 function saving(){
  let text='Сохранено на диске';
  if(!ready)text='Загружаю решения…';
  else if(!online)text=localOK?'Сохранено в браузере':'Скачайте решения';
- else if(conflicts.size)text='Есть расхождения';
+ else if(conflicts.size)text='Сохранено в браузере';
  else if(outdated)text='Страница устарела';
  else if(fail)text=localOK?'Ждём подключения':'Сохранение недоступно';
  else if(pending.size)text='Сохраняю…';
- $('saved').classList.toggle('warn',fail||!localOK||!!conflicts.size);
+ $('saved').classList.toggle('warn',fail||!localOK);
+ $('compareVotes').hidden=!conflicts.size;
+ $('compareVotes').textContent='Сверить выбор · '+conflicts.size;
+ $('compareVotes').onclick=compareConflict;
  $('saved').innerHTML=svg(!pending.size&&!fail?'yes':'todo')+text;
  const n=$('notice');
  n.hidden=true;n.replaceChildren();
  function notice(message){n.hidden=false;n.textContent=message+' '}
  function action(title,fn){let b=document.createElement('button');b.textContent=title;b.onclick=fn;n.append(b)}
- if(conflicts.size){
-  const [key,other]=conflicts.entries().next().value;
-  const i=byKey.get(key);
-  notice('В другой вкладке изменён значок '+number(i)+' «'+i.title+'». На диске '+(filters[other.choice]||'без решения')+' '+other.comment);
-  action('Оставить мой вариант',()=>{conflicts.delete(key);edit(i,{revision:other.revision});render()});
-  action('Взять с диска',()=>{conflicts.delete(key);state[key]=other;pending.delete(key);write('edit/'+key,null);render();saving();flush()})
- }else if(!localOK)notice('Хранилище браузера недоступно. Скачайте решения перед закрытием.');
+ if(!localOK)notice('Хранилище браузера недоступно. Скачайте решения перед закрытием.');
  else if(!online)notice('Открыта отдельная копия. Решения сохраняются в этом браузере. Скачайте их, чтобы передать в проект.');
  else if(outdated){notice('Открыта новая версия этой страницы. Последние отметки остались только в этой вкладке. Скачайте их и обновите страницу.');action('Скачать решения',download)}
  else if(fail){notice('Связь с проектом прервалась. Изменения остались в браузере. Повторю сохранение автоматически.');action('Повторить',flush)}
@@ -194,7 +314,7 @@ function edit(i,values){
  const value={...get(i),...values,sha:i.sha,at:new Date().toISOString()};
  state[i.key]=value;
  write('edit/'+i.key,value);
- if(online){pending.set(i.key,value);clearTimeout(timer);timer=setTimeout(flush,values.choice===undefined?280:0)}
+ if(online){pending.set(i.key,value);clearTimeout(timer);timer=setTimeout(flush,values.choice===undefined?280:values.pick?180:0)}
  saving()
 }
 async function request(path,options={}){
@@ -204,17 +324,35 @@ async function request(path,options={}){
  return r.json()
 }
 async function flush(){
- if(busy||!online||!ready)return;
+ if(busy||!online||!ready||![...pending.keys()].some(key=>!conflicts.has(key)))return;
  busy=true;clearTimeout(timer);
  try{
   while(pending.size){
    const key=[...pending.keys()].find(k=>!conflicts.has(k));if(!key)break;
    const value=pending.get(key);
-   const answer=await request('/decision',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({catalog,key,...value})});
-   if(answer.conflict){conflicts.set(key,answer.conflict);continue}
-   state[key].revision=answer.revision;
-   if(pending.get(key)===value){pending.delete(key);write('edit/'+key,null)}
-   else write('edit/'+key,state[key])
+   const sent=value.sent??=vote(value);
+   const answer=await request(api+'/decision',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({catalog,source:byKey.get(key).source,key,sha:value.sha,...sent})});
+   const latest=pending.get(key);
+   if(answer.conflict){
+    const disk=answer.conflict;
+    // A matching vote with two nonempty notes can keep both without a choice prompt.
+    if(latest.choice===disk.choice&&(latest.pick||'')===(disk.pick||'')&&latest.comment&&disk.comment){
+     const notes=disk.comment.split('\n').includes(latest.comment)?disk.comment:disk.comment+'\n'+latest.comment;
+     if(notes.length<=4000){
+      latest.comment=notes;
+      latest.revision=disk.revision;
+      delete latest.sent;
+      write('edit/'+key,latest);
+      if(notes!==disk.comment)continue
+     }
+    }
+    if(!sameVote(latest,disk)){conflicts.set(key,disk);continue}
+    answer.revision=disk.revision
+   }
+   latest.revision=answer.revision;
+   delete latest.sent;
+   if(answer.conflict||sameVote(latest,sent)){pending.delete(key);forgetDraft(key,latest)}
+   else write('edit/'+key,latest)
   }
   fail=false
  }catch{fail=true;if(!outdated)timer=setTimeout(flush,2500)}
@@ -223,7 +361,7 @@ async function flush(){
 async function restore(){
  if(online){
   try{
-   const stored=await request('/decisions');
+   const stored=await request(api+'/decisions');
    if(stored.catalog!==catalog)throw Error('version');
    Object.assign(state,stored.choices);
   }catch{
@@ -273,13 +411,13 @@ function fits(i){
 }
 function select(i,choice){
  if(!i.image)return;
- const previous=get(i).choice;
+ const {choice:previous,pick:previousPick=''}=get(i);
  if(choice==='yes'&&previous==='yes'&&get(i).pick){notify(number(i)+' · вариант '+get(i).pick+' уже принят');return}       // the shot he has chosen stands, a second yes does not take it back
  const next=previous===choice?'':choice;
  edit(i,next==='yes'?{choice:next}:{choice:next,pick:''});
  if(!fits(i)&&!$('detail').open){
   render();
-  notify(number(i)+' · '+(filters[next]||'Отметка снята'),()=>{edit(i,{choice:previous});render()})
+  notify(number(i)+' · '+(filters[next]||'Отметка снята'),()=>{edit(i,{choice:previous,pick:previousPick});render()})
  }else{
   renderCounts();paint(active.get(i.key),i);if($('detail').open)paint($('detail'),i)
  }
@@ -293,6 +431,14 @@ function pick(i,k){
 function paint(el,i){
  if(!el)return;
  const a=get(i);el.dataset.state=a.choice;
+ if(gallery&&el.classList.contains('card')){
+  const pick=i.picks?.findIndex(p=>p.k===a.pick)??-1;
+  const url=i.path+'/'+(pick<0?0:pick+3)+'.webp';
+  const img=el.querySelector('img');
+  if(img.getAttribute('src')!==url)img.src=url;
+  el.querySelector('small').textContent=(filters[a.choice]||'Без решения')+(a.pick?' · '+a.pick:'')+(a.comment?' · ✎':'');
+  return
+ }
  for(const b of el.querySelectorAll('[data-vote]'))b.setAttribute('aria-pressed',String(b.dataset.vote===a.choice));
  for(const b of el.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',String(b.dataset.pick===a.pick));
  if(i.image&&i.picks){const chosen=i.picks.find(k=>k.k===a.pick);const src='data:image/webp;base64,'+(chosen?chosen.image:i.image);const m=el.querySelector('.main');if(m.src!==src)m.src=src}
@@ -334,8 +480,9 @@ function showArt(el,i){
  paint(el,i)
 }
 function refreshArt(i){
- showArt(active.get(i.key),i);
- if(current===i&&$('detail').open)showArt($('detail'),i)
+ if(gallery)paint(active.get(i.key),i);else showArt(active.get(i.key),i);
+ if(current===i&&$('detail').open)showArt($('detail'),i);
+ if($('resolve').open&&conflicts.keys().next().value===i.key)compareConflict()
 }
 async function pump(){
  if(loading)return;
@@ -343,7 +490,8 @@ async function pump(){
  try{
   while(true){
    const needs=i=>!i.image&&!failed.has(i);
-   const i=$('detail').open?(current&&needs(current)?current:null):pageRows.find(x=>visible.has(x)&&needs(x));
+   const disputed=$('resolve').open&&byKey.get(conflicts.keys().next().value);
+   const i=disputed?(needs(disputed)?disputed:null):$('detail').open?(current&&needs(current)?current:null):pageRows.find(x=>visible.has(x)&&needs(x));
    if(!i)break;
    try{
     const r=await fetch(i.path,{signal:AbortSignal.timeout(90000)});
@@ -362,6 +510,15 @@ async function pump(){
 window.addEventListener('online',()=>{for(const i of failed){failed.delete(i);refreshArt(i)}pump()});
 function fill(el,i,large=false){
  const name=number(i)+' · '+i.title;
+ if(gallery&&!large){
+  el.dataset.n=i.n;
+  el.innerHTML='<button class="art" type="button"><span class="index"></span><img loading="lazy" decoding="async" alt=""><strong></strong><small></small></button>';
+  el.querySelector('.index').textContent=number(i);
+  el.querySelector('strong').textContent=i.title;
+  el.querySelector('button').onclick=()=>openDetail(i);
+  el.querySelector('img').onerror=()=>{el.querySelector('small').textContent='Откройте для повтора'};
+  paint(el,i);return
+ }
  const label=large?'':'<span class="expand">'+svg('zoom')+'</span>';
  const picture='<img class="main" width="'+i.size+'" height="'+i.size+'">';
  const pictures=i.old?'<figure class="was"><img class="old" alt=""><figcaption>было</figcaption></figure><figure>'+picture+'<figcaption>стало</figcaption></figure>'+(i.arm?'<figure class="arm"><img alt=""><figcaption>на руке</figcaption></figure>':''):picture;
@@ -375,6 +532,13 @@ function fill(el,i,large=false){
  el.dataset.n=i.n;
  el.querySelector('h3').textContent=i.title;
  el.querySelector('.sub').textContent=[groups[i.group],i.part].filter(Boolean).join(' · ');
+ if(i.names.length>1){
+  const others=i.names.filter(name=>name!==i.title);
+  const uses=document.createElement('div');uses.className='sub';
+  const visible=large?others:others.slice(0,2);
+  uses.textContent='Этот же рисунок у других предметов — '+visible.join(', ')+(visible.length<others.length?' и ещё '+(others.length-visible.length):'');
+  el.querySelector('.label').append(uses)
+ }
  if(i.did)el.querySelector('.did').textContent=i.did;
  if(i.said)el.querySelector('.said').textContent='Ваше замечание: '+i.said;
  const img=el.querySelector('.main');img.alt=i.title;
@@ -390,7 +554,9 @@ function fill(el,i,large=false){
  t.value=get(i).comment;
  t.oninput=()=>{
   edit(i,{comment:t.value});
-  if(large&&active.has(i.key))active.get(i.key).querySelector('textarea').value=t.value;
+  if(large&&active.has(i.key)){
+   if(gallery)paint(active.get(i.key),i);else active.get(i.key).querySelector('textarea').value=t.value
+  }
   renderCounts()
  };
  t.onfocus=()=>{if(!large)t.rows=2};
@@ -398,11 +564,31 @@ function fill(el,i,large=false){
  showArt(el,i);
  if(!i.image&&!large){entries.set(el,i);observer.observe(el)}
 }
+// Previous photographs are evidence, not choices on the current card.
+function addArchive(d,i){
+ const box=document.createElement('details');box.className='archive';
+ box.innerHTML='<summary>Прежние снимки</summary><div></div>';
+ const grid=box.lastElementChild;
+ box.ontoggle=async()=>{
+  if(!box.open||grid.childElementCount)return;
+  grid.textContent='Загружаю…';
+  try{
+   const bundles=await Promise.all(i.history.map(path=>request(path)));
+   const photos=new Set(bundles.flatMap(b=>b.unique));
+   grid.replaceChildren();
+   for(const photo of photos){
+    const img=new Image();img.alt='Прежний снимок';img.src='data:image/webp;base64,'+photo;grid.append(img)
+   }
+  }catch{grid.textContent='Не удалось загрузить. Закройте и снова откройте снимки.'}
+ };
+ d.querySelector('.body').after(box)
+}
 function openDetail(i){
  const d=$('detail');
  if(!d.open){detailList=matched.slice();d.showModal()}
  current=i;d.classList.toggle('wide',!!i.old);
  const pos=detailList.indexOf(i);fill(d,i,true);
+ if(i.history?.length)addArchive(d,i);
  pump();
  const panel=d.querySelector('.art');
  for(const [key,title,delta] of [['close','Закрыть',0],['prev','Предыдущий',-1],['next','Следующий',1]]){
@@ -418,7 +604,8 @@ function openDetail(i){
 $('detail').onclose=()=>{
  const y=window.scrollY, was=current;
  if(was&&fits(was))page=Math.floor(matched.filter(fits).indexOf(was)/per)+1;
- render();window.scrollTo(0,y);
+ if(!gallery||!fits(was)||!active.has(was.key))render();
+ window.scrollTo(0,y);
  const el=active.get(was?.key);current=null;
  if(el){
   const box=el.getBoundingClientRect();
@@ -428,7 +615,7 @@ $('detail').onclose=()=>{
 };
 $('detail').onclick=e=>{if(e.target===$('detail')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}};
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return;
+ if($('resolve').open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return;
  if($('detail').open){
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('detail').querySelector(e.key==='ArrowRight'?'.next':'.prev').click()}
   if((e.key==='1'||e.key==='2')&&!e.repeat)select(current,e.key==='1'?'yes':'no');
@@ -479,7 +666,7 @@ for(const [id,title] of Object.entries(filters)){
  const b=document.createElement('button');b.dataset.filter=id;b.className='filter';b.innerHTML=(id==='all'?'':svg(id))+title+'<span></span>';b.onclick=()=>{filter=id;turn(1)};
  $('filters').append(b)
 }
-for(const [id,title] of Object.entries(sets)){
+for(const [id,title] of Object.entries(gallery?{}:sets)){
  const b=document.createElement('button');b.dataset.set=id;b.className='filter';b.innerHTML=title+'<span></span>';b.onclick=()=>{set=id;turn(1)};$('sets').append(b)
 }
 $('query').value=prefs.find||'';$('lens').innerHTML=svg('lens');
