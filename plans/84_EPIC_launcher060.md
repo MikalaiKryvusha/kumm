@@ -4,7 +4,38 @@
 
 ## The owner takes it for released, 26 December
 
-[OWNER] 26 December 2026 21:26 Minsk, to coordinator 13 · «Я просил починить! Я был уверен, что ты уже это починил!» · «Я думал, что мы УЖЕ ВЫПУСТИЛИ лаунчер, который может из манифеста сборки читать конфигурацию ключей для ПО, в данном случае, для OBSE.» [AI] So 0.6.0 is a debt of ours and comes before the pack 0.5.0, no small 0.5.7 beside it. Left until it can be shown to him: 1. a real start whose loaders need more than 60 s reaches the main menu, 2. a loader left behind after a hang does not lock the next start, 3. the archive of «Отзыв» holds the reports of a crash, 4. the release checklist. The publication itself still waits for his word. [/AI]
+[OWNER] 26 December 2026 21:26 Minsk, to coordinator 13 · «Я просил починить! Я был уверен, что ты уже это починил!» · «Я думал, что мы УЖЕ ВЫПУСТИЛИ лаунчер, который может из манифеста сборки читать конфигурацию ключей для ПО, в данном случае, для OBSE.» [AI] So 0.6.0 is a debt of ours and comes before the pack 0.5.0, no small 0.5.7 beside it. Left until it can be shown to him: 1. a real start whose loaders need more than 60 s reaches the main menu, 2. a loader left behind after a hang does not lock the next start, 3. the archive of «Отзыв» holds the reports of a crash, 4. the release checklist. [/AI]
+
+**The word for the publication is given.** [OWNER] 26 December 2026 21:53 Minsk · «Добро на решил лаунчера 0.6.0 после ревью» · «Чините ошибки, тестируйте, повторное ревью». [AI] «решил» is read as «релиз», told to him at once. The order: 1. repair what the review found, 2. test, 3. a second independent review of the repaired launcher, 4. publish, no further question, if that review lets it go. An important finding left open stops the publication. [/AI]
+
+## The first review and its repairs, 26 December
+
+Report: KUMM `.work/review060/REPORT.md`, 21:48, on 5a620b6. No blocker, three important findings, thirteen minor ones. Each was read against the code by coordinator 14, the three important ones are true.
+
+| Finding | Decision |
+|---|---|
+| I1 with `-notimeout` a start that really hangs locks Play, update and removal, no box comes | repair: a question ends that start. It is offered only while the main thread of the game is still suspended, so nothing can be lost |
+| I2 the way back closes for good when a file not touched yet is gone or changed | repair, the refusal stays where the old file is really lost |
+| I3 one unusual line in an INI of the player stops the installation without the name of the file | repair, the same for letters outside UTF-8 |
+| M1 «Восстановить» forgets the failed loader · M2 a game of another folder blocks this one | repair: one check for every button instead of four copies |
+| M4 one identical file revives a dead receipt · M5 no copy of the receipt for present installations · M7 the copy is not flushed · M8 «Отзыв» does not read the copy · M9 old crash reports · M11 comments | repair, each is a few lines |
+| M3 0.5.6 cannot take back a removal that 0.6.0 began | left, starting 0.6.0 again finishes it, the repair would touch the transaction itself |
+| M6 a new installation applies `setIniOnce` again · M10 a pack installed by 0.5.6 gets its switches with «Проверить» or its next update · M12 dead code of old stands · M13 Russian refusals of older versions in the English window | left, [backlog](launcher057_backlog.md) |
+
+## The window stays until the game is there, 26 December
+
+[OWNER] 26 December 2026 22:14 Minsk · «Мне не нравится, что лаунчер мгновенно закрывается по кнопке "Играть", и дальше мы оставляем на неопределённое время игроком с его пустым рабочим экраном. Что мы могли бы изменить в последовательности запуска, чтобы лаунчер был открыт, пока игра не запустится?» [AI] It replaces the first half of house rule 26 for this launcher. Told to him at once: it goes into 0.6.0, the publication waits for its tests and review, unless he wants 0.6.0 first.
+
+1. A press on «Играть» leaves the window open, the button gives way to the running bar «Игра запускается».
+2. While the loader holds the game the line says that the mods are loading.
+3. The window of the game is there: the launcher closes by itself.
+4. The start takes longer than two minutes: «Завершить запуск» comes up in the same window, by the same check as the question of finding I1.
+5. The start ends without a window, by a box of the loader or by a crash: the launcher says so and offers a new start and «Отзыв».
+6. The launcher may be minimised or closed at any time, the game goes on.
+
+Accepted when each of the six is seen by the buttons on the stand in both languages, and 1 to 3 on the real game. [/AI]
+
+[OWNER] 26 December 2026 22:15 Minsk · «Макеты нарисуешь? Варианты как это показывать игроку?» · «Крутить спинер "Запуск" с кнопокой [Отмена] или как?» · 22:18 «Не "Загружаются моды", а что-то про Сиродил. Например "Сиродил оживает" или такое» · 22:19 «Сиродил просыпается...». [AI] So: a spinner and never a percentage, the loader tells no progress. «Отмена» from the first second, it takes the place of point 4, before the main menu no save is open. The first line is «Сиродил просыпается…», five more take turns. Mockup with three variants, А the plate at the lower right, Б the spinner inside the button, В a sheet in the middle: `design/start.html` of the launcher branch, on his phone at HTTPS 50990, served by .work/coord14/serve.cjs. **His choice of the letter is open, the window is not built before it.** [/AI]
 
 ## Goal and acceptance
 
