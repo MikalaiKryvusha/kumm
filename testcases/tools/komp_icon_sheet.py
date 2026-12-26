@@ -18,7 +18,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 KUMM = HERE.parents[1]
-STEP = KUMM / ".work/ft_clothes_icons/tools/pack050/oblivion_ui.py"
+STEP = KUMM / ".work/ft_047/tools/pack050/oblivion_ui.py"
 ICONS, PAPER, INK = "menus/icons/", (214, 206, 196), (60, 44, 34)
 SIZE, EXPOSURE = 512, -5
 DARK, BRIGHT = 0.07, 0.80           # the mean light of a thing, 0 to 1. The black robe has its place above the first one

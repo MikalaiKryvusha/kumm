@@ -227,7 +227,7 @@ def pack(what, folder=None):
     if what == "off":
         return swap.back(kept)
     old = "UnlimitedRingsRedux.esp"
-    pictures = runpy.run_path(str(KUMM / ".work/ft_rings/tools/pack050/ring_pictures.py"))
+    pictures = runpy.run_path(str(KUMM / ".work/ft_047/tools/pack050/ring_pictures.py"))
     order, scripts = (DATA / "Plugins.txt").read_bytes(), (WIN / "ue4ss/Mods/mods.txt").read_bytes()
     names = [x.strip() for x in order.decode("utf-8-sig").splitlines() if x.strip() and x[0] != "#"]
     line, script = [next(x for x in body.splitlines(True) if x.strip().startswith(word)) for body, word in ((order, old.encode()), (scripts, b"DynamicMagicCrafting"))]

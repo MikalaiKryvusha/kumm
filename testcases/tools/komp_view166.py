@@ -8,7 +8,7 @@
   komp_view166.py take [run folder]    the released files are back and compared, with a run folder the module starts anew too. Also with the game closed
 
 Works behind komp_hidden.py --join: no mouse and no key is used. What a hand does is another proof, on a free screen. The hero stands outside by day, no enemy near.
-The caller holds the lock of the game. The branch: KUMM .work/ft_transparent/github, another one by KOMP_VIEW_BRANCH.
+The caller holds the lock of the game. The branch: KUMM .work/ft_047/github, another one by KOMP_VIEW_BRANCH.
 """
 import hashlib
 import os
@@ -22,7 +22,7 @@ KUMM = HERE.parents[1]
 sys.path[:0] = [str(HERE)]
 from komp_options import Options, OPEN  # noqa: E402
 
-BRANCH = Path(os.environ.get("KOMP_VIEW_BRANCH", KUMM / ".work/ft_transparent/github")) / "mods/KrinikOblivionGraphics/Scripts"
+BRANCH = Path(os.environ.get("KOMP_VIEW_BRANCH", KUMM / ".work/ft_047/github")) / "mods/KrinikOblivionGraphics/Scripts"
 HOME = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionGraphics/Scripts")
 KEPT = KUMM / ".work/view166/kept"
 RELEASED = "481cfbc08f7d4d6edaef7c527ffd0fd82ba6d3c9f92f30c8992b0f5f6076aae1"  # main.lua of build 11, packs 0.4.2 to 0.4.5

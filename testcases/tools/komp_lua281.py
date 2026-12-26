@@ -446,7 +446,7 @@ def editor(who):
     assert not session.running(), "a game is open"
     receipt = json.loads(turn.RECEIPT.read_text("utf-8-sig"))
     assert (receipt["profile"], receipt["language"]) == ("full", "ru"), "Full RU has to be installed"
-    step = runpy.run_path(str(Path(os.environ.get("KOMP_LUA281_BRANCH", KUMM / ".work/ft_lua_thread")) / "tools/pack050/one_thread.py"))
+    step = runpy.run_path(str(Path(os.environ.get("KOMP_LUA281_BRANCH", KUMM / ".work/ft_047")) / "tools/pack050/one_thread.py"))
     files = {GAME / path: body for path, body in step["build"]()["ru"].items()}
     files = {path: body for path, body in files.items() if path.read_bytes() != body}
     (WORK / "runs").mkdir(parents=True, exist_ok=True)

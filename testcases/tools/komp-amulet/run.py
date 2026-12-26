@@ -16,7 +16,7 @@ import komp_session as session  # noqa: E402
 
 WORK = KUMM / ".work/amulet"
 SCRIPTS = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/ue4ss/Mods/KrinikOblivionTweaks/Scripts")
-NEW = KUMM / ".work/ft_045/github/mods/KrinikOblivionTweaks/Scripts"  # main.lua of the branch: the released one loops on a second thread, bug 281
+NEW = KUMM / ".work/ft_047/github/mods/KrinikOblivionTweaks/Scripts"  # main.lua of the branch: the released one loops on a second thread, bug 281
 LOG = SCRIPTS.parents[2] / "UE4SS.log"
 WHO = "kumm-amulet"
 SAVES = KUMM / ".work/save276/overlay_clean"

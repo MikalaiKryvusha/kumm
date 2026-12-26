@@ -690,6 +690,8 @@ try {
   check('the fresh session stays', existsSync(join(root, 'fresh-session', 'scratchpad', 'deep', 'work.bin')), true);
   check('the current session stays even when idle', existsSync(join(root, 'current-session', 'scratchpad', 'deep', 'work.bin')), true);
   check('the report reaches the agent', /убрано[^\n]*— 1 /.test(r.stdout), true);
+  check('a drive that runs full is named with the way out', /свободно 39 ГБ[^\n]*work_inventory\.py/.test(run('--free-gb', '39').stdout), true);
+  check('control: a drive with room is not named', /свободно/.test(run('--free-gb', '230').stdout), false);
   const outside = newTmp(); mkdirSync(join(outside, 'x'), { recursive: true }); utimesSync(join(outside, 'x'), old, old);
   const ref = spawnSync(process.execPath, [SW, '--root', outside, '--session', 's'], { encoding: 'utf8' });
   check('a root outside <TEMP>/claude is refused', /отказ/.test(ref.stdout) && existsSync(join(outside, 'x')), true);

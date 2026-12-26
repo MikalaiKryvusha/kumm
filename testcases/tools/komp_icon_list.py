@@ -26,7 +26,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 KUMM = HERE.parents[1]
-PACK_STEPS = KUMM / ".work/ft_046/tools/pack050"
+PACK_STEPS = KUMM / ".work/ft_047/tools/pack050"
 RETOC = Path("D:/work/ai_sandbox/_tools/retoc-5.8/retoc.exe")
 PAKS, DATA = "OblivionRemastered/Content/Paks", "OblivionRemastered/Content/Dev/ObvData/Data/"
 CONTENT = "OblivionRemastered/Content/"

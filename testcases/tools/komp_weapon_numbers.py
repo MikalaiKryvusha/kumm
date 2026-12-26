@@ -5,7 +5,7 @@ import runpy
 import struct
 import sys
 
-S = runpy.run_path("D:/work/ai_sandbox/KUMM/.work/ft_045/tools/pack050/staves.py")
+S = runpy.run_path("D:/work/ai_sandbox/KUMM/.work/ft_047/tools/pack050/staves.py")
 F = S["FILE"]
 raw = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Content/Dev/ObvData/Data/Oblivion.esm").read_bytes()
 at = 20 + struct.unpack_from("<I", raw, 4)[0]

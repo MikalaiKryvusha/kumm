@@ -25,7 +25,7 @@ import turn
 
 HERE = Path(__file__).resolve().parent
 WORK = today.KUMM / ".work/brew_module"
-PACK = today.KUMM / ".work/ft_alchemy/tools/pack050"
+PACK = today.KUMM / ".work/ft_047/tools/pack050"
 NAME = "KrinikOblivionHeroLeveling.dll"
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered")
 PLUGINS = GAME / "Binaries/Win64/OBSE/Plugins"

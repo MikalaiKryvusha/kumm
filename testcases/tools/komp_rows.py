@@ -49,7 +49,7 @@ WALK = """
 
 def kinds(many):
     """Numbers of kinds that make a row of their own."""
-    read = runpy.run_path(str(KUMM / ".work/ft_clothes_icons/tools/pack050/plugin_file.py"))
+    read = runpy.run_path(str(KUMM / ".work/ft_047/tools/pack050/plugin_file.py"))
     out = []
     for r in read["walk"](ESM.read_bytes(), "Oblivion.esm"):
         if r.tag in (b"WEAP", b"ARMO"):
@@ -154,7 +154,7 @@ def go(who, folder, out, many="1000"):
 
 def chest():
     """Chests of the game a hero can open, for CHEST: without a lock of its own, a script or a list that rolls."""
-    read = runpy.run_path(str(KUMM / ".work/ft_clothes_icons/tools/pack050/plugin_file.py"))
+    read = runpy.run_path(str(KUMM / ".work/ft_047/tools/pack050/plugin_file.py"))
     rows = []
     for r in read["walk"](ESM.read_bytes(), "Oblivion.esm"):
         if r.tag == b"CONT":

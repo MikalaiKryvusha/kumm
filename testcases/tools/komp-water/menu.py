@@ -31,7 +31,7 @@ from rays import NAMES, R  # noqa: E402
 
 ROOT = HERE.parents[2]
 RUNS, WHO = ROOT / ".work/water_menu/runs", "kumm-water"
-BRANCH = ROOT / ".work/ft_water_rays"
+BRANCH = ROOT / ".work/ft_047"
 TABLES = ROOT / ".work/water_menu/withwater"  # graphics_sliders.py <game> <this folder> --water
 KEY = "KrinikOblivionGraphics.WaterRays"
 ALL = [*NAMES, R + "Allow", "r.RayTracing.Nanite.ForceUpdateVisible", "Altar.GraphicsOptions.ReflectionQuality", "Altar.GraphicsOptions.EnableHardwareRaytracing",

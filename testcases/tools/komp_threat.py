@@ -32,7 +32,7 @@ from komp_swap import swapped  # noqa: E402
 
 WORK, WHO = KUMM / ".work/threat", os.environ.get("KOMP_THREAT_WHO", "kumm-threat")
 turn.WHO = WHO
-STEP = runpy.run_path(str(Path(os.environ.get("KOMP_THREAT_BRANCH", KUMM / ".work/ft_lua_thread")) / "tools/pack050/restore.py"))
+STEP = runpy.run_path(str(Path(os.environ.get("KOMP_THREAT_BRANCH", KUMM / ".work/ft_047")) / "tools/pack050/restore.py"))
 DATA = turn.GAME / STEP["DATA"]
 STOCK = ("oblivion.esm", "altarespmain.esp", "altardeluxe.esp", "knights.esp")
 NAMES = {0x01BF4D: "TrollEasy", 0x01BF4E: "TrollMedium", 0x01CEC2: "TrollMedium", 0x01BF4F: "TrollHard", 0x01BF50: "TrollVeryHard", 0x033E70: "Ghost", 0x05D2BC: "GhostAncient",

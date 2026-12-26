@@ -165,7 +165,7 @@ class Queue:
         self.own("brew", KUMM / ".work/brew201/runs", *PY, HERE / "komp_brew201.py", "guest", WHO)
 
     def camera(self):
-        self.own("camera", KUMM / ".work/camera_recon/runs", *PY, HERE / "komp-camera/run.py", "guest", WHO, KUMM / ".work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts")
+        self.own("camera", KUMM / ".work/camera_recon/runs", *PY, HERE / "komp-camera/run.py", "guest", WHO, KUMM / ".work/ft_047/github/mods/KrinikOblivionTweaks/Scripts")
         if (KUMM / ".work/camera_recon/kept_main").exists():
             raise Stop("main.lua of KrinikOblivionTweaks is not back: komp_swap.py back .work/camera_recon/kept_main")
 
@@ -308,7 +308,7 @@ def check():
 
     def module():
         file = tmp / "main_with_camera.lua"
-        file.write_bytes(camera.with_module((camera.SCRIPTS / "main.lua").read_bytes(), (KUMM / ".work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts" / f"{camera.NAME}.lua").read_bytes()))
+        file.write_bytes(camera.with_module((camera.SCRIPTS / "main.lua").read_bytes(), (KUMM / ".work/ft_047/github/mods/KrinikOblivionTweaks/Scripts" / f"{camera.NAME}.lua").read_bytes()))
         said = subprocess.run(["luac", "-p", file.name], cwd=tmp, capture_output=True, text=True)
         return said.returncode == 0 and not camera.STORED.exists() and not camera.KEPT.exists(), said.stderr or "goes into the installed main.lua, nothing of an earlier run is left"
     ask("camera: the module", module)

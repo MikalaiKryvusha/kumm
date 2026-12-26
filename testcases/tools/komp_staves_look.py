@@ -19,7 +19,7 @@ sys.path[:0] = [str(TOOLS), str(TOOLS / "komp-combat"), str(TOOLS / "komp-texts"
 import komp_session as session  # noqa: E402
 
 WORK, WHO, SAVE = KUMM / ".work/mods045/runs", "kumm-mods045", KUMM / ".work/save276/overlay_clean"
-STAVES = runpy.run_path(str(KUMM / ".work/ft_045/tools/pack050/staves.py"))["STAVES"]
+STAVES = runpy.run_path(str(KUMM / ".work/ft_047/tools/pack050/staves.py"))["STAVES"]
 NUMBER = {"UnenchantedStaff01": 0x800, "UnenchantedStaff02": 0x801, "UnenchantedStaff03": 0x802, "UnenchantedGoblinStaff": 0x803, "UnenchantedCrystalStaff": 0x804,
           "UnenchantedBonesStaff": 0x805, "UnenchantedNatureStaff": 0x806, "UnenchantedIceStaff": 0x807, "UnenchantedScampStaff": 0x808, "ReplicaSanguineRose": 0x809,
           "ReplicaSkullofCorruption": 0x80A, "ReplicaWabbajack": 0x80B, "ReplicaStaffofSheogorath": 0x80C}

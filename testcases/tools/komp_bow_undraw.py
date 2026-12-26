@@ -30,7 +30,7 @@ import turn  # noqa: E402
 
 WORK, WHO = KUMM / ".work/bow", os.environ.get("KOMP_BOW_WHO", "kumm-bow")
 turn.WHO = WHO
-BRANCH = Path(os.environ.get("KOMP_BOW_BRANCH", KUMM / ".work/ft_lua_thread"))
+BRANCH = Path(os.environ.get("KOMP_BOW_BRANCH", KUMM / ".work/ft_047"))
 PACK = KUMM / ".work/lua281/t2"         # the trial pack holds the three files, any pack of 0.4.6 will do
 NAMES = ["MSPR_BowUndraw_997_P" + end for end in (".pak", ".ucas", ".utoc")]
 # attack from, attack to, the key at, end, all in seconds. A key below zero is not pressed.

@@ -28,7 +28,7 @@ import turn  # noqa: E402
 WORK, WHO = KUMM / ".work/walks", os.environ.get("KOMP_WALKS_WHO", "kumm-walks")
 turn.WHO = WHO
 MODS = turn.GAME / "OblivionRemastered/Binaries/Win64/MSPR/mods"
-BRANCH = Path(os.environ.get("KOMP_WALKS_BRANCH", KUMM / ".work/ft_lua_thread"))
+BRANCH = Path(os.environ.get("KOMP_WALKS_BRANCH", KUMM / ".work/ft_047"))
 PAGE, HUD, THREAT = "MSPRModMenu.dll", "KrinikOblivionHUD.dll", "MSPREnemyThreat.dll"
 # A row of the page of saving is a wrapper and no button itself, the button stands inside it. The loader puts its own wrapper behind the one for loading.
 BUTTON = """

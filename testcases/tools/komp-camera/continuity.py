@@ -16,7 +16,7 @@ import komp_hidden
 
 MAP = runpy.run_path(str(TOOLS / "komp-mods045/run.py"))
 WHO = "kumm-mods045"
-FEATURE = KUMM / ".work/ft_camera_wheel/github/mods/KrinikOblivionTweaks/Scripts"
+FEATURE = KUMM / ".work/ft_047/github/mods/KrinikOblivionTweaks/Scripts"
 EXPECTED = FIRST_LENGTH * FACTOR ** 3
 
 

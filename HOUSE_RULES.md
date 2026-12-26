@@ -491,7 +491,9 @@ WebP, never PNG; for the build's own images rule 37 above governs). The context-
     1. Keep on disk only the source, the installed games, the release the owner plays now and the working set of the task in progress.
     2. A build output, a test copy of a game or catalogue, a stand, a build or package cache (`.cache`, `.pio`, `node_modules` of a throwaway copy, a pnpm store, `dist/` test builds), a clean pushed git worktree and a pre-test backup are deleted when their task closes, in the same session: `node D:/work/ai_sandbox/ConanExiles/_config/rm-tree.mjs <dirs>`.
     3. A published build is fetched from GitHub when it is needed again; it is never kept as a local copy for later.
-    4. Before closing a session, measure the project's work folders (`python -I -X utf8 tools/tree_sizes.py <folder>`, hard links counted once) and delete what point 2 names.
+    4. Before closing a session, measure the project's work folders (`python -I -X utf8 tools/work_inventory.py`, hard links counted once) and delete what point 2 names.
+    5. Every seat clears its own runs, raw shots and trial packs at its closing, a helper too, and says the gigabytes in its handover. The coordinator checks it. A start hook names a drive with less than 120 GB free.
+    [OWNER] 27 December 2026 00:35 Minsk · verbatim in EXPERIENCE.md, EXP-0892. <!-- attribution-ok: his words stand in that entry -->
     `[OWNER]` 2026-12-19 16:06–16:08 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 16:08.
 
 55. **Every mod is built properly from its first version, designed for the versions after it; a draft or mockup never enters the build and is never maintained as the product.**

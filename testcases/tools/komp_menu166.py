@@ -39,7 +39,7 @@ sys.path[:0] = [str(HERE)]
 import komp_view166 as V  # noqa: E402
 from komp_live import scene  # noqa: E402
 
-BRANCH = Path(os.environ.get("KOMP_MENU_SCRIPTS", KUMM / ".work/ft_transparent/github/mods/KrinikOblivionGraphics/Scripts"))
+BRANCH = Path(os.environ.get("KOMP_MENU_SCRIPTS", KUMM / ".work/ft_047/github/mods/KrinikOblivionGraphics/Scripts"))
 LOG = V.HOME.parents[2] / "UE4SS.log"
 PAKS = V.HOME.parents[6] / "OblivionRemastered/Content/Paks/~mods"
 KEPT = KUMM / ".work/menu166/kept"

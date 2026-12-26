@@ -102,7 +102,7 @@ def in_game(game, names, wanted):
 
 def settings_of_the_pack():
     """{name: (value, plugin)} by the load order, the last one wins, and what the game's own files say."""
-    file = runpy.run_path(str(KUMM / ".work/ft_046/tools/pack050/plugin_file.py"))
+    file = runpy.run_path(str(KUMM / ".work/ft_047/tools/pack050/plugin_file.py"))
     order = [x.strip() for x in (DATA / "Plugins.txt").read_text("utf-8-sig").splitlines() if x.strip() and x[0] != "#"]
     last, own = {}, {}
     for name in order:

@@ -106,6 +106,15 @@ Learned with the water on 23 December, [report](../../reports/2026-12-23_komp_wa
 - **`wcam "x y z yaw pitch"`** is a free camera without hero and interface, `wcam stop` ends it, both through `scene.send`. It sways until `StopAllCameraShakes(true)`. Its numbers are those of Unreal: the position of the game times 1.42875, the sign of y turned, heading minus 90.
 - **A look at the frames comes before the numbers.** Four series of that night were void: a turning camera, a game left in the variant before, the load menu after a death.
 
+Learned with the coaches and the benches of 0.5.0 on 27 December, [line B](../../reports/2026-12-26_komp050_B_rest.md), [line C](../../reports/2026-12-27_komp050_C.md):
+
+- **`positionworld` to a town drops everybody through the land** while it is not loaded: hero, coachman and horse of Anvil lay 9 m too low, movement mode 4, swimming. Whoever is to be looked at is reached the way of the player, by coach or by the map.
+- **`prid` keeps no selection for the next command.** `"00015DA3".command` names the person in the same line. `moveto player` counts as a travel, the remote is locked for 45 s behind it.
+- **Never `addscriptpackage`:** the person did not walk and the game fell at its exit, exe+6625288.
+- **Keys reach a hidden desktop** as `WM_KEYDOWN`, a held Shift needs the state of the keyboard as well, EXP-0890.
+- **A talk that broke off leaves the game paused,** `SHUT` of `komp_travel047.py` ends it.
+- **`KOMP_LAUNCHER` in the environment names the launcher** `komp_run.ps1` starts, a pack with instructions of its own wants the one it was installed with.
+
 Learned with the texts of 0.4.3 on 23 December, [report](../../reports/2026-12-23_komp043_game.md), tools `komp-texts/texts.py` and `komp-voices/talk.py`. `komp-voices/queue043.py` runs the voice cases V1 to V11 as one queue, its `ends` says whether a line was heard to its last word. `komp-souls/wear.py` is for the wear of soul gems. Neither has been in the game on 23 December 04:20:
 
 - **`widgets` also lists texts that have faded out,** and the sample texts of widgets («Acrobatics increased to 20»). The name of a thing stays in the list after the hero has walked away. Take a still with every reading, `Texts.screen` does both.

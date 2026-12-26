@@ -27,7 +27,7 @@ from komp_swap import swapped  # noqa: E402
 
 WORK, WHO = KUMM / ".work/fog", os.environ.get("KOMP_FOG_WHO", "kumm-fog")
 turn.WHO = WHO
-BRANCH = Path(os.environ.get("KOMP_FOG_BRANCH", KUMM / ".work/ft_lua_thread"))
+BRANCH = Path(os.environ.get("KOMP_FOG_BRANCH", KUMM / ".work/ft_047"))
 LOG = turn.GAME / "OblivionRemastered/Binaries/Win64/ue4ss/UE4SS.log"
 # What the fog of the world is right now, and the hour the script goes by.
 FOG = """

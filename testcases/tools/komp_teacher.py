@@ -32,7 +32,7 @@ from run import POPUP, Run  # noqa: E402
 
 WORK, WHO = KUMM / ".work/teacher", os.environ.get("KOMP_TEACHER_WHO", "kumm-teacher")
 turn.WHO = WHO
-STEP = runpy.run_path(str(Path(os.environ.get("KOMP_TEACHER_BRANCH", KUMM / ".work/ft_lua_thread")) / "tools/pack050/teachers.py"))
+STEP = runpy.run_path(str(Path(os.environ.get("KOMP_TEACHER_BRANCH", KUMM / ".work/ft_047")) / "tools/pack050/teachers.py"))
 PATCH = turn.GAME / STEP["PATCH"]
 ALAWEN, TASK, MARKSMAN = "0003C15F", "TrainingMarksman", 28
 LESSON = """

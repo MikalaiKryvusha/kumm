@@ -27,7 +27,7 @@ import turn  # noqa: E402
 
 WORK, WHO = KUMM / ".work/gold", os.environ.get("KOMP_GOLD_WHO", "kumm-gold")
 turn.WHO = WHO
-STEP = runpy.run_path(str(Path(os.environ.get("KOMP_GOLD_BRANCH", KUMM / ".work/ft_lua_thread")) / "tools/pack050/gold_map.py"))
+STEP = runpy.run_path(str(Path(os.environ.get("KOMP_GOLD_BRANCH", KUMM / ".work/ft_047")) / "tools/pack050/gold_map.py"))
 WAS, NOW = ({end: turn.GAME / (name + end) for end in STEP["RELEASED"]} for name in (STEP["WAS"], STEP["NOW"]))
 TEXTURES = """
  local out={}

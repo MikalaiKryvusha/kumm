@@ -22,12 +22,18 @@
 //                 kept 23 fresh ones, this session among them; wired by the owner 2026-10-30 11:59 (SessionStart/startup, .claude/settings.local.json);
 //                 the first real sweep — the next chat's start
 // [NOT-TESTED]
-import { readFileSync, readdirSync, statSync, lstatSync, unlinkSync, rmdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, lstatSync, unlinkSync, rmdirSync, existsSync, statfsSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const IDLE_HOURS = 24;   // сутки тишины = сессия закрыта; /pause дольше суток — нужное уже в репозитории (HOUSE_RULES §1 п. 15)
 const HOUR_MS = 3600 * 1000;
+const LOW_GB = 120;       // [OWNER] 27 December 2026 00:35 Minsk, HOUSE_RULES 54: 39 GB were left, a week of helpers had kept 133 GB in .work
+
+// One line for the agent when the work drive runs low, nothing otherwise. The hook deletes none of it: what a run still needs only its chat knows.
+export const diskLine = (freeGb) => freeGb < LOW_GB
+  ? `scratch-sweep: на рабочем диске свободно ${freeGb.toFixed(0)} ГБ, меньше ${LOW_GB}. До новой работы запусти python -I -X utf8 tools/work_inventory.py и убери отработанные прогоны, пробные сборки и слитые рабочие копии (HOUSE_RULES 54).`
+  : '';
 
 // Папка проекта в черновиках Claude Code: D:\work\ai_sandbox\KUMM → d--work-ai-sandbox-KUMM (всё, кроме букв и цифр, — дефис).
 export const projectSlug = (cwd) => String(cwd).replace(/[^A-Za-z0-9]/g, '-');
@@ -91,6 +97,9 @@ function main() {
     ? `scratch-sweep: ${head} черновиков прошлых сессий — ${res.removed.length} (${res.removed.reduce((s, r) => s + r.files, 0)} файлов, ${gb.toFixed(1)} ГБ по размерам файлов); оставлено ${res.kept.length}.`
     : `scratch-sweep: черновиков старше ${IDLE_HOURS} ч нет; оставлено ${res.kept.length}.`;
   process.stdout.write(line + '\n');
+  const disk = statfsSync(cwd);
+  const low = diskLine(opt('--free-gb') ? Number(opt('--free-gb')) : disk.bavail * disk.bsize / 1e9);
+  if (low) process.stdout.write(low + '\n');
 }
 
 try { main(); } catch { /* fail-open: хук сессию не роняет */ }

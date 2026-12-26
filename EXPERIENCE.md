@@ -114,6 +114,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0892 · 2026-12-27 · ❌→✅ · #disk #team #cleanup
+class: rule-without-a-moment
+mechanized: `tools/hooks/scratch-sweep.mjs` names a drive with less than 120 GB at every start, `tools/work_inventory.py` says what fills `.work`
+**Context:** D had 171 GB free after the cleanup of 19 December and 39 GB on the 27th. [OWNER] 27 December 2026 00:35 Minsk · «А хули опять 39 гигов только свободно!!!!??? Когда было блять 230 раньше!!» · «Удаляйте нахуй временный мусор!»
+**Result:** ❌ `.work` held 133 GB of its own: 21 GB of raw icon shots of one night, 14 GB of a trial feed, thirty trial packs, fifteen merged working copies. House rule 54 asked for the cleanup at every closing, fourteen coordinators and their helpers closed in that week and passed the list on in STATUS instead. ✅ 24 tools read the merged branches from `.work/ft_047` now, so the old copies could go.
+**Lesson:** «to delete later» in a handover is not a cleanup. The seat that made the files deletes them before it says goodbye, while it still knows what they are. Raw shots leave as soon as the finished picture is committed.
+**Trigger:** a picture, a pack or a branch is accepted → its raw material goes in the same turn.
+
 ### EXP-0890 · 2026-12-26 · ❌→✅ · #oblivion #testing #stand #input #hidden-desktop
 class: declared-impossible-without-trying
 none-cheap: `.work/pack15/sprint_keys.py` is the working stand, it goes to testcases/tools with the next use

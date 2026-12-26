@@ -400,7 +400,7 @@ def beside(folder, labels, out):
     """In the size of the inventory, on the paper of the inventory, between two new icons of OblivionUI."""
     import runpy
     from PIL import Image
-    step = runpy.run_path(str(KUMM / ".work/ft_lua_thread/tools/pack050/oblivion_ui.py"))
+    step = runpy.run_path(str(KUMM / ".work/ft_047/tools/pack050/oblivion_ui.py"))
     new = step["assets"](os.environ.get("KOMP_ICONS_NEW", KUMM / ".work/icons293/oui/new"))
 
     def theirs(path):

@@ -16,6 +16,13 @@
 
 The pictures were taken in the Russian game. `own_icons/clutter/t_iconflour.webp` and `t_iconbeer.webp` have one version each, and the three archives of pictures are byte for byte the same in all four Full variants (1bce62dae1, 8839958ab6, 9a589434c9 in the candidate). The Russian words come from SFRusTranslationTextures_P, 256 textures. Of these the ones on things a hero carries: T_ingredflour_A · T_beerbottle_D · T_alebottle_D · T_meadbottle_D · T_brandybottle_D · T_winebottle01_D, 02 and 03 · T_broadsheet01_D · T_goldcoin01_D. Signs, posters and walls are no items.
 
+**Looked at, 27 December 2026, without the game:** of all pictures only three show Russian words, `t_iconbeer`, `t_iconflour` and `t_iconbroadsheet`. The label of `t_iconwine` has grapes and no word, its texture is the same in both languages there. Two more findings, both for Nikolai to decide:
+
+- **Ale and mead have the picture of the beer,** so the bag shows a bottle that says «Пиво» for both. Their models are bottles of their own, `SM_alebottle` and `SM_meadbottle`.
+- **The coin speaks English in the Russian pack too:** its picture reads PRAISE BE AKATOSH, the texture of the translation «СЛАВА АКАТОШУ». Not yet looked at in the Russian game.
+
+The accepted pictures come back to the pixel from their raw shots by `.work/pack15/words_cut.py`, the plan of the English shoot is `.work/pack15/words_plan.json` with two controls without words. The step of the composer and its guard are written, `tools/pack050/english_words.py` of the private half, they wait for the three English pictures.
+
 ## Fix plan
 
 ✅ **Decided.** [OWNER] 26 December 2026 21:45 Minsk · «Все русские иконки переснять в англ вариантом с точно таким же светом, и в англ сборку ставятся англ наборы иконок, а ру версию сборки (текст) ставятся ру иконки». [AI] The language of the text decides, not the voice: both voices with English text take the English set, both with Russian text the Russian one. [/AI]

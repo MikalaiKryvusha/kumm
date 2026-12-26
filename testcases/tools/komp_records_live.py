@@ -39,7 +39,7 @@ WAYS = ("code", "things", "effects")                 # what is reached by a poin
 
 def plugins():
     """{(owner, number): [(plugin, kind, {label: value})]} in load order, and the order itself."""
-    file = runpy.run_path(str(KUMM / ".work/ft_046/tools/pack050/plugin_file.py"))
+    file = runpy.run_path(str(KUMM / ".work/ft_047/tools/pack050/plugin_file.py"))
     order = [x.strip() for x in (DATA / "Plugins.txt").read_text("utf-8-sig").splitlines() if x.strip() and x[0] != "#"]
     order = [x for x in order if (DATA / x).exists()]
     kinds, words = set(NUMBERS) | set(LISTS) | set(SCRIPTS) | set(EFFECTS), defaultdict(list)

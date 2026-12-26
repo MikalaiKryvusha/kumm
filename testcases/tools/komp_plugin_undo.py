@@ -18,7 +18,7 @@ import struct
 import sys
 
 KUMM = Path(__file__).resolve().parents[2]
-FILE = runpy.run_path(str(KUMM / ".work/ft_lua_thread/tools/pack050/plugin_file.py"))
+FILE = runpy.run_path(str(KUMM / ".work/ft_047/tools/pack050/plugin_file.py"))
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Content/Dev/ObvData/Data")
 DATA = "OblivionRemastered/Content/Dev/ObvData/Data/"
 STOCK = {"oblivion.esm", "altarespmain.esp", "altardeluxe.esp", "knights.esp"}
