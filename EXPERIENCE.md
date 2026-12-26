@@ -114,6 +114,22 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0888 · 2026-12-26 · ❌→✅ · #launcher #backup #receipt #review
+class: a-comment-taken-for-a-fact
+mechanized: `testcases/tools/komp060_ways_back.py`, case copy: a receipt of zeros, one press on «Играть», the copy stays whole
+**Context:** launcher 0.6.0 renews the spare copy of the receipt at every start when it differs from the receipt.
+**Result:** ❌ the line stood under a comment of mine, «this one has just been read as sound». It had not: a damaged receipt is read from its copy, so the start went on and the damaged one was written over the last whole copy. The independent reviewer reproduced it within the hour. ✅ the copy is written only from a receipt that has been parsed at that very place.
+**Lesson:** whoever writes over a spare copy checks the source in the same few lines, never by what an earlier step is said to have done. A fallback read hides exactly the damage that matters here.
+**Trigger:** any code that refreshes a backup, a cache or a mirror from its original.
+
+### EXP-0889 · 2026-12-26 · ✅ · #launcher #winforms #stand #ui #double-click
+class: the-place-of-a-button-is-part-of-its-behaviour
+mechanized: `testcases/tools/komp060_start.py`, S10 and `uppermost`
+**Context:** after «Играть» a plate with «Отмена» comes up at the lower right, where the button was.
+**Result:** ❌ «Отмена» lay under the right part of «Играть»: a double click started the game and cancelled it. No stand saw it, they press by handle. ❌ a stand pressed the covered one of two buttons with the same word, Windows Forms drops such a click, and the product looked guilty.
+**Lesson:** a button that appears under the pointer is deaf for the first second. A stand that presses by its caption takes the uppermost one, and a new screen gets one case with two clicks in the same place.
+**Trigger:** a screen that changes on a click and shows another button in the same area.
+
 ### EXP-0886 · 2026-12-26 · ❌→✅ · #launcher #dotnet #process #stand #parallel
 class: verified-on-the-easy-case
 mechanized: `testcases/tools/komp060_failed_start.py`, rows `just_made` and `just_made_and_ended`
