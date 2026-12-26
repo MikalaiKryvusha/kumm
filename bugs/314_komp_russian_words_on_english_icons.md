@@ -18,6 +18,8 @@ The pictures were taken in the Russian game. `own_icons/clutter/t_iconflour.webp
 
 ## Fix plan
 
+✅ **Decided.** [OWNER] 26 December 2026 21:45 Minsk · «Все русские иконки переснять в англ вариантом с точно таким же светом, и в англ сборку ставятся англ наборы иконок, а ру версию сборки (текст) ставятся ру иконки». [AI] The language of the text decides, not the voice: both voices with English text take the English set, both with Russian text the Russian one. [/AI]
+
 - [ ] Look at the picture of every thing with one of these textures: flour 649, ale 584, wine 772, the coin, the newspapers, mead, brandy, both vintages. Name those with Russian words. Card 584 is called «Эль» and its bottle says «Пиво»: is the model that of this very item?
 - [ ] In the English start shoot them with the light, the view and the exposure of the Russian picture he has accepted, so that the word alone differs. Compare the two outlines.
 - [ ] The composer gets a second set for the English text, both voices: the row that is Russian alone, `RUSSIAN` in build.py, shows the way. The Russian archive stays byte for byte as it is.
