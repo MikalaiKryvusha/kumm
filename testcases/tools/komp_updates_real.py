@@ -13,6 +13,8 @@ R4  The removal after R2. Every file of the pack goes, every stock file comes ba
     on a file lies among them that no catalogue knows, MARK, the module writes it in the game, KUMM bug 301, case L4. Update and repair have to leave it alone.
 R3  Fixed Vanilla in English on a clean game, about 210 MB, everything old comes from the real releases. Skipped when the list takes nothing from the
     releases that are gone, the answer would be the one of the run before.
+A whole release, X.Y.0, has manifest.json in place of cumulative.json and takes nothing from an older one. Then R2 asks the new release itself for the two lost files, and R3 fetches the
+clean Fixed Vanilla from it alone, whatever `--gone` says. KOMP_UPDATE_LIMIT names the bytes an update may cost, 500 MB without it.
 After each step every file of the game folder is compared with the catalogue by SHA-256. The work folder holds feed.json, the live list of releases.
 The new release is served on 127.0.0.1. The original files of the game are copied from the installed game, nothing is written there. The payload of the
 old pack is linked, and every one of its files is hashed again at the end. The game must be closed. Work: two to three minutes, 15 GB of names, 2 GB of bytes.
@@ -43,6 +45,9 @@ work, old_pack, staged, new_pack = (Path(a).resolve() for a in sys.argv[1:5])
 if sys.argv[5:] and (sys.argv[5] != "--gone" or not sys.argv[6:]):
     raise SystemExit(__doc__)
 absent = set(sys.argv[6:])
+whole = (staged / "manifest.json").is_file()
+LIST = staged / ("manifest.json" if whole else "cumulative.json")
+LIMIT = os.environ.get("KOMP_UPDATE_LIMIT", "499999999")
 app = stand.app
 asked = []
 
@@ -106,7 +111,7 @@ def fixture(name, cat, profile):
     return here
 
 
-def go(here, *args, limit="499999999", kept=False):
+def go(here, *args, limit=LIMIT, kept=False):
     asked.clear()
     started = time.time()
     done = sp.run([driver, app, root, *args], cwd=here, capture_output=True, timeout=600, text=True, encoding="utf8", errors="replace",
@@ -131,12 +136,13 @@ def equal(here, cat, profile, gone=(), own=None):
 
 
 def lose(here, source, small):
-    """Take one file of the pack away from the game and from the store, its piece lies alone in the release `source`."""
-    m = json.loads((staged / "cumulative.json").read_bytes())
-    names = set(m["sources"][source])
+    """Take one file of the pack away from the game and from the store, its piece lies alone in the release `source`, in the new one itself when that is whole."""
+    m = json.loads(LIST.read_bytes())
+    names = {f["asset"] for f in m["files"] if f.get("asset")} if whole else set(m["sources"][source])
     want = items(new, FULL)
     by_sha = {i["sha256"]: p for p, i in want.items() if not i["original"]}
-    row = min((f for f in m["files"] if f.get("asset") in names and f["sha256"] in by_sha and f["size"] > small), key=lambda f: f["size"])
+    there = lambda f: (here / "game" / folder / f["path"]).exists() and (here / "game" / by_sha[f["sha256"]]).exists()  # noqa: E731
+    row = min((f for f in m["files"] if f.get("asset") in names and f["sha256"] in by_sha and f["size"] > small and there(f)), key=lambda f: f["size"])
     (here / "game" / by_sha[row["sha256"]]).unlink()
     (here / "game" / folder / row["path"]).unlink()
     return row["size"]
@@ -199,9 +205,10 @@ with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_c
 
     lost = lose(here, "v0.4.4", 1_100_000) + lose(here, "v0.4.0", 1_100_000)
     offers, took = go(here, *FULL[:2], old["release"], new["release"], folder, "profile", "verify", FULL[2])
-    assert offers[-1] == lost and not [a for a in asked if not a.endswith(".json")], (offers, lost, asked)
+    fetched = {a for a in asked if not a.endswith(".json")}
+    assert offers[-1] == lost and len(fetched) == (2 if whole else 0), (offers, lost, asked)
     assert [p.read_bytes() for p in (here / "game/.komp/repair-backups").rglob("*") if p.is_file()] == list(own.values())
-    print(f"PASS R2 repair from GitHub · {lost} bytes from v0.4.4 and v0.4.0, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
+    print(f"PASS R2 repair {'from the new release alone' if whole else 'from GitHub'} · {lost} bytes{'' if whole else ' from v0.4.4 and v0.4.0'}, {equal(here, new, FULL)} files equal the catalogue, {took:.0f} s", flush=True)
     assert mark.read_bytes() == b"2", "the repair has touched the mark"
     if short:
         site.shutdown()
@@ -217,8 +224,8 @@ with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_c
     print(f"PASS R4 removal · {len(want)} files are gone or the game's own again, the mark of the module {'STAYS' if mark.exists() else 'is gone'}, "
           f"left beside it: {left or 'nothing'}, {took:.0f} s", flush=True)
 
-    sources = json.loads((staged / "cumulative.json").read_bytes())["sources"]
-    if absent and not absent & set(sources):
+    sources = {} if whole else json.loads(LIST.read_bytes())["sources"]
+    if not whole and absent and not absent & set(sources):
         print(f"SKIPPED R3, the new list takes no file from {', '.join(sorted(absent))}, only from {', '.join(sorted(sources))}. The run without --gone has it", flush=True)
     else:
         here = fixture("plain", new, PLAIN)
