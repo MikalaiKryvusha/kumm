@@ -114,6 +114,22 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0886 · 2026-12-26 · ❌→✅ · #launcher #dotnet #process #stand #parallel
+class: verified-on-the-easy-case
+mechanized: `testcases/tools/komp060_failed_start.py`, rows `just_made` and `just_made_and_ended`
+**Context:** launcher 0.6.0 asks for every process of the game whether its program lies in this folder, `Process.MainModule.FileName`.
+**Result:** ❌ a process that has just been created has no list of modules yet, .NET Framework 4.8 answers with a NullReferenceException, and it waits 0.8 s before. No review saw it. Two stands that ran side by side did: one made processes named like the game while the other installed.
+**Lesson:** ask a foreign process nothing without an answer for «not born yet» and «gone already». A process created suspended without any thread holds that moment for good, so the case needs no race. Stands with processes of the same name are worth one run side by side. The window stands of the launcher are not: it allows one copy in a session of Windows, also beside a run of the real game by another seat.
+**Trigger:** code that lists processes and reads their path, parent or threads.
+
+### EXP-0887 · 2026-12-26 · ✅ · #oblivion #text #lore #names #translation
+class: recall-instead-of-looking
+mechanized: `testcases/tools/komp_lore.py`, both languages of the game side by side
+**Context:** forty lines about Cyrodiil for the launcher, names wanted as the player reads them.
+**Result:** ✅ the game's own texts, 56,524 pairs, gave names no memory would have given: Ян Гассилдор, Восторженный поклонник, Тенегривая, Университет волшебства. Two searches of the web gave none of them.
+**Lesson:** a name, a place or a saying of the game is looked up in its texts before a word is written. Notes: `researches/oblivion/LORE_ru.md`.
+**Trigger:** any text for players that names something of Cyrodiil.
+
 ### EXP-0885 · 2026-12-26 · #oblivion #icons #camera #lighting
 class: same-material-does-not-mean-same-light
 mechanized: [paired camera checks and original source comparison](testcases/reports/2026-12-26_komp050_distinct_art.md#installed-result-and-soft-light-comparison)
