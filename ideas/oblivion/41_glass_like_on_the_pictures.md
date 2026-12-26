@@ -1,6 +1,6 @@
 # The glass of the game looks as on our pictures
 
-**Created:** 2026-12-26 00:32 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** 🔧 the numbers are found in a room of the game, the archive is built, his eye comes next
+**Created:** 2026-12-26 00:32 +03:00 · **Parent:** [KOMP mod intake](README.md) · **Status:** ✅ in trial pack t11 since 26 December 2026 03:29, seen in the game out of the archive at 03:39 · ❓ his eye
 **Outbound:** [the pictures and their glass](../../plans/komp050_icons.md) · [notes on product photography](../../researches/oblivion/KOMP_PRODUCT_PHOTOGRAPHY_ru.md) · [game map](../../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «Glass of the small things»
 
 [OWNER] 26 December 2026 00:29 Minsk · «то, как у тебя получилось стекло алхимических приборов, хрустального шара, часов - так нужно чтобы их модели выглядели и в игре»
