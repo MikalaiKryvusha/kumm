@@ -88,6 +88,9 @@ def still(window, file):
     thread.join(20)
 
 
+LIMIT = 60   # seconds for one walk, komp060_start.py waits for more
+
+
 def walk(name, launcher, lang, feed, act):
     """Start the launcher over a game folder with 0.4.4 and let `act` look at the captions until it returns a sentence."""
     player = stand.Player(name + lang)
@@ -111,7 +114,7 @@ def walk(name, launcher, lang, feed, act):
     win.env = dict(os.environ, KRINIK_LAUNCHER_STATE_DIR=str(state), KRINIK_LAUNCHER_FEED=f"{stand.url}/{player.run}/releases", TMP=str(player.here),
                    TEMP=str(player.here), KRINIK_LAUNCHER_FRAMES=str(frames) + ";" + DPI, KRINIK_LAUNCHER_SEARCH_ROOTS=str(player.game), KRINIK_LAUNCHER_STEAM=str(state))
     win.env.pop("KRINIK_LAUNCHER_DRY", None)
-    pid, main, end = win.start(app), None, time.monotonic() + 60
+    pid, main, end = win.start(app), None, time.monotonic() + LIMIT
     try:
         while time.monotonic() < end:
             time.sleep(.15)

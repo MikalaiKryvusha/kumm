@@ -98,7 +98,7 @@ def twice(root):
 
 
 def lost(root):
-    """The refusal that stays: the new file stands and the old one is gone from the workspace. The saved original of the game must not go."""
+    """The new file stands and the old one is gone from the workspace: the saved original comes back. That one is broken too: refused by name."""
     S["FILES"][STOCK] = (4096, True)
     try:
         s = stand(root, "lost")
@@ -113,10 +113,14 @@ def lost(root):
     before.unlink()
     saved = s.game / ".komp/originals" / STOCK
     assert saved.exists()
+    saved.write_bytes(b"broken")
     answer = host(s, EXE, a, "recover")
     assert answer[0] == 42 and "Stock.bsa" in answer[2] and undo(s).exists(), answer
-    assert saved.read_bytes() == S["STOCK"], "the last original of the game is gone"
-    return "refused by name, the original of the game is still there"
+    saved.write_bytes(S["STOCK"])
+    answer = host(s, EXE, a, "recover")
+    assert answer[0] == 0 and not undo(s).exists(), answer
+    assert (s.game / STOCK).read_bytes() == S["STOCK"], "the original of the game is not back"
+    return "refused by name while both are lost, with its saved original the file of the game is back"
 
 
 def edits(folder, action):

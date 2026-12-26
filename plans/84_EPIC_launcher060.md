@@ -22,6 +22,19 @@ Report: KUMM `.work/review060/REPORT.md`, 21:48, on 5a620b6. No blocker, three i
 | M3 0.5.6 cannot take back a removal that 0.6.0 began | left, starting 0.6.0 again finishes it, the repair would touch the transaction itself |
 | M6 a new installation applies `setIniOnce` again · M10 a pack installed by 0.5.6 gets its switches with «Проверить» or its next update · M12 dead code of old stands · M13 Russian refusals of older versions in the English window | left, [backlog](launcher057_backlog.md) |
 
+## The second review, its probes and the repairs, 26 December
+
+The reviewer was stopped at 22:45 before the report. Coordinator 15 read the outputs in KUMM `.work/review060b` and repeated each against the code.
+
+| Probe | What the player met | Repair |
+|---|---|---|
+| elevated | a game run as administrator: Play, «Восстановить» and the update answered «Отказано в доступе», 0.5.6 said that the game runs | the path of a program is asked with PROCESS_QUERY_LIMITED_INFORMATION, Windows grants it |
+| folders | a game started through a junction or a letter of subst was not seen, an update could run under it | the folder is compared by the name its files have, GetFinalPathNameByHandle |
+| undo_matrix, undo_more | an installation is cut off and the old file is gone from the workspace: the way back erased the saved original too, the last copy | that saved original comes back into its place. Whatever is the last copy goes into repair-backups before it is erased. 258 states, no original lost, in the build before 27 of them lost it |
+| receipts | 0.6.0, then an update by 0.5.6: the copy of the receipt stays that of the version before | «Играть» writes the copy anew whenever it differs |
+
+Left as it is: the file of the workspace is lost after an update or a removal has placed the new one. The way back refuses by name, the state needs a stranger inside `.komp/transaction`.
+
 ## The window stays until the game is there, 26 December
 
 [OWNER] 26 December 2026 22:14 Minsk · «Мне не нравится, что лаунчер мгновенно закрывается по кнопке "Играть", и дальше мы оставляем на неопределённое время игроком с его пустым рабочим экраном. Что мы могли бы изменить в последовательности запуска, чтобы лаунчер был открыт, пока игра не запустится?» [AI] It replaces the first half of house rule 26 for this launcher. Told to him at once: it goes into 0.6.0, the publication waits for its tests and review, unless he wants 0.6.0 first.
@@ -40,6 +53,8 @@ Accepted when each of the six is seen by the buttons on the stand in both langua
 ✅ **Chosen.** [OWNER] 26 December 2026 22:29 Minsk · «А, одна строчка на один запуск. И 40 строчек мало. Давай 300» · 22:31 «По лору игры, по описанию игры в интернете, на тематических и профессиональных форумах Обливион». [AI] «А» is read as variant A, the plate at the lower right, told to him, he may correct it. One line at random for one start, it does not change while the game starts. The 300 lines in both languages: `KrinikOblivionLauncher/Cyrodiil.txt` of the launcher branch, to be built in as a resource, checked by `testcases/tools/komp_cyrodiil_lines.py`. Sources: the game's texts, Wikiquote, two pages of DTF, T—J, GameRant. UESP and TV Tropes refused the reading. He may strike lines out by number, the page has all of them.
 
 **To build now:** `Job.Stage.Start` with a spinner and «Отмена» in the plate of a running work, the window closes when the window of the game is there, a start that ends without one says «Игра не запустилась». The states come from `Komp.StartHeld` and the processes of the folder, asked by the window's own timer on a worker. The class and the moment of the first window of the real game have to be observed first. Then stands, review, release. [/AI]
+
+**Observed and built, 26 December.** [Three starts of the real game](../testcases/reports/2026-12-26_launcher060_start_watch.md): the loader is gone after 10 to 11 s, two small windows of the game (150 × 150, UAC Input Indicator) come first, its real window after 26 to 30 s, the first picture 5 to 9 s later. So the launcher waits for a visible window of the class UnrealWindow, out of this folder, neither minimised nor cloaked. Then it says «Сиродил ждёт вас…», hands the front over when the player is still in the launcher, and closes a second later. The black seconds after that belong to the game. A start without any process for ten seconds or with the box of the loader has failed. After two minutes the line says that it takes longer. Code: KrinikOblivionStart.cs, `BeginStart` to `EndStart` in KrinikOblivionLauncher.cs. Cases: `testcases/tools/komp060_start.py`, S1 to S9, and `komp060_plate.py`, all 300 lines in both languages take one or two rows.
 
 ## Goal and acceptance
 
