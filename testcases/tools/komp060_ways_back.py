@@ -215,12 +215,37 @@ def copy(root):
     good(host(s, EXE, a, "switches"), "")
     assert beside.stat().st_mtime_ns == stamp, "written at every start"
     receipt.write_bytes(bytes(len(whole)))
+    good(host(s, EXE, a, "switches"), "")
+    assert beside.read_bytes() == whole, "a damaged receipt has gone over its whole copy"
     good(host(s, EXE, a, "recognize"), "play True")
     good(host(s, EXE, a, "install"), "status installed")
     return "one copy at the first start, then a receipt of zeros is no dead end"
 
 
-CASES = dict(removal=removal, twice=twice, lost=lost, inis=inis, dead=dead, copy=copy)
+def waiting(root):
+    """Red before. An installation is cut off before it has reached a file of the player, then that file goes or changes. Its copy waits in the workspace."""
+    mine, said = b"a mod of the player that stood here before the pack" + bytes(900), []
+    for name in ("nothing", "gone", "changed"):
+        s = stand(root, "waiting" + name)
+        s.put(B, mine)
+        a = s.pack("0.4.6")
+        s.kill(a, 1)
+        file = s.game / B
+        if name == "gone":
+            file.unlink()
+        elif name == "changed":
+            file.write_bytes(b"something else")
+        answer = host(s, EXE, a, "recover")
+        assert answer[0] == 0 and not undo(s).exists(), answer
+        lies = [p.relative_to(s.game).as_posix() for p in s.game.rglob("*") if p.is_file() and p.read_bytes() == mine]
+        assert lies, name + ": the last copy of his file is gone"
+        assert (lies == [B]) == (name != "changed"), (name, lies)
+        assert name != "changed" or file.read_bytes() == b"something else", "his newer file is touched"
+        said.append(name + ": " + lies[0].split("/")[1 if lies[0].startswith(".komp") else 0])
+    return " · ".join(said)
+
+
+CASES = dict(removal=removal, twice=twice, lost=lost, inis=inis, dead=dead, copy=copy, waiting=waiting)
 
 if __name__ == "__main__":
     failed = 0

@@ -35,6 +35,23 @@ The reviewer was stopped at 22:45 before the report. Coordinator 15 read the out
 
 Left as it is: the file of the workspace is lost after an update or a removal has placed the new one. The way back refuses by name, the state needs a stranger inside `.komp/transaction`.
 
+## The last review, its findings and the repairs, 26 December
+
+Reviewer of 0e499e0, folder KUMM `.work/review060c`, at work since 23:15. Verdict: release after three repairs, no blocker. The three and six of his minor findings are repaired in 7cfcbba, checked by coordinator 15, [report](../testcases/reports/2026-12-27_launcher060_release.md).
+
+| Finding | Repair |
+|---|---|
+| a damaged receipt goes over its whole copy at «Играть», a mistake of coordinator 15 of the same evening | the copy is written only from a receipt parsed in the same lines. Case copy of `komp060_ways_back.py`, red before, green after |
+| the words of the loader's box are lost, the advice is wrong after an update of the game or with an antivirus in the way | the sheet shows its first thought, the log all of it |
+| «Отмена» lies under the right part of «Играть», a double click cancels the start | the first second it is deaf, S10 |
+| Steam may take a start over for longer than ten seconds | the sheet «Игра не запустилась» goes by itself when the game comes, S11 |
+| a minimised window of the game counted as none, «Отмена» ended that game | every window of the game counts, S12, and it goes before the box of a second loader |
+| the last copy of a file that waits in the workspace is thrown away with it | it comes back into its place or goes into repair-backups, in both directions. 300 states with two faults: none lost, before 15 |
+| a program file in small letters is not seen as the game | any letter case |
+| a failed start behind a minimised launcher is silent | the button on the taskbar lights up |
+
+Left: a lost or changed `N.previous` closes the way back by name · a game left suspended after somebody ended its loader alone · 0.5.0 needs the sentence «first the launcher, then the pack, or «Проверить»», given to the helper.
+
 ## The window stays until the game is there, 26 December
 
 [OWNER] 26 December 2026 22:14 Minsk · «Мне не нравится, что лаунчер мгновенно закрывается по кнопке "Играть", и дальше мы оставляем на неопределённое время игроком с его пустым рабочим экраном. Что мы могли бы изменить в последовательности запуска, чтобы лаунчер был открыт, пока игра не запустится?» [AI] It replaces the first half of house rule 26 for this launcher. Told to him at once: it goes into 0.6.0, the publication waits for its tests and review, unless he wants 0.6.0 first.
@@ -64,7 +81,7 @@ A pack author changes launch switches, mod settings and delivered files by shipp
 
 1. [x] **Carry the pack instructions from catalogue to installation, recovery and Play.** Use the [phase plan](85_epic84_manifest.md). Close with executable evidence and independent review. This precedes real builds so a pack cannot promise missing actions.
 2. [ ] **[Integrate and measure](86_epic84_integration.md).** Start with the pack and launcher together. Run both editions, languages and voice choices. Prove bug 304 on a slow stand, new and published readers, power interruption, changed receipt, clean uninstall including the old launcher and a full-size update I/O comparison. Keep the player's ray build in place.
-3. [ ] **Release readiness.** Revisit the [remaining backlog](launcher057_backlog.md), then the [release checklist](../researches/oblivion/KOMP_RELEASE_NOTES.md). Check the two language buttons and launcher and pack downloads. Publish only by explicit decision.
+3. [x] **Release readiness.** ✅ Public since 27 December 2026 00:02 Minsk. Revisit the [remaining backlog](launcher057_backlog.md), then the [release checklist](../researches/oblivion/KOMP_RELEASE_NOTES.md). Check the two language buttons and launcher and pack downloads. Publish only by explicit decision.
 
 ## Decisions made without the owner
 

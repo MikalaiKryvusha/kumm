@@ -48,7 +48,7 @@ if(a[0]=="held"||a[0]=="late"||a[0]=="wait"||a[0]=="bare"){
  if(a[0]=="wait")WaitForSingleObject(p.process,0xFFFFFFFF);
  return 0;}
 var g=a[1]=="game"?Process.Start(new ProcessStartInfo(exe){UseShellExecute=false}):null;
-if(a[0]=="-")Thread.Sleep(60000);else MessageBox(IntPtr.Zero,"Couldn't inject DLL.",a[0],0x30);
+if(a[0]=="-")Thread.Sleep(60000);else MessageBox(IntPtr.Zero,File.Exists(Path.Combine(here,"words.txt"))?File.ReadAllText(Path.Combine(here,"words.txt")):"Couldn't inject DLL.",a[0],0x30);
 if(g!=null)g.Kill();return 1;}}"""
 # Prints: milliseconds of the action, is a game seen, is a start held. ask is what a button does before it decides.
 HOST = r"""using System;using System.IO;using System.Reflection;using System.Threading;static class H{static void Main(string[] a){var t=Assembly.LoadFrom(a[0]).GetType("Komp",true);
@@ -73,7 +73,7 @@ def main():
         compile_fakes(BUILD["find_csc"](), d)
         env, bad, count = dict(os.environ, KRINIK_LAUNCHER_STATE_DIR=str(d / "state")), 0, 0
 
-        def case(name, title, behind="", action="close", real=False, elsewhere=False, kill_game=False, want=(False, False, False), limit=1000):
+        def case(name, title, behind="", action="close", real=False, elsewhere=False, kill_game=False, want=(False, False, False), limit=1000, small=False):
             """want: (is the loader still there, does the launcher see a running game, may the player be asked)"""
             nonlocal bad, count
             root = d / name
@@ -82,7 +82,7 @@ def main():
                 folder.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REAL if real else d / "fake.exe", here / "obse64_loader.exe")
             if not real:
-                shutil.copyfile(d / "fake.exe", here / GAME)
+                shutil.copyfile(d / "fake.exe", here / (GAME.lower() if small else GAME))
             p = sp.Popen([here / "obse64_loader.exe", *([] if real else [title, behind])], cwd=here, env=env)
             time.sleep(4 if real else 2)
             children = f"Get-CimInstance Win32_Process -Filter 'ParentProcessId={p.pid}' | ForEach-Object {{ $_.ProcessId }}"
@@ -106,6 +106,8 @@ def main():
         case("box_with_game", "OBSE64 Loader", "game")
         case("box_alone", "OBSE64 Loader", "game", kill_game=True)
         case("loader_with_running_game", "-", "game", want=(True, True, False))
+        # Windows names a process as its file is written on the disk.
+        case("game_in_small_letters", "-", "game", want=(True, True, False), small=True)
         case("another_box", "Some question", "game", want=(True, True, False))
         case("another_folder", "OBSE64 Loader", "game", elsewhere=True, want=(True, False, False))
         case("held_is_not_ended_unasked", "held", "game", action="ask", want=(True, True, True), limit=250)

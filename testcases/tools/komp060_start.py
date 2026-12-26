@@ -14,6 +14,10 @@ S6  The launcher is closed while the game starts: the game goes on.
 S7  The first program ends and another one takes over five seconds later, as Steam does it: no word of a failure, the launcher waits for the window.
 S8  Two minutes without a window: the plate says that it takes longer, both processes are left alone. Prints what the launcher costs meanwhile.
 S9  The language is changed during the start: the same line in the other language.
+S10 A double click on «Играть»: its second half falls on «Отмена», which comes up in that very place. The start goes on. A second later «Отмена» works.
+S11 No process for more than ten seconds, then the game comes after all: the sheet «Игра не запустилась» goes by itself, the launcher waits and closes.
+S13 The loader says that the game has been updated: the sheet shows its words in place of the advice about a slow start. Look at S13_*/failed.webp.
+S12 The player has minimised the window of the game: the launcher closes, «Отмена» cannot end that game.
 Russian and English each. Exit 1 when a case fails. Look at the pictures.
 """
 import ctypes as c
@@ -36,7 +40,7 @@ CANCEL, AGAIN, CLOSE = {"отмена", "cancel"}, {"запустить снов
 FEEDBACK = {"ru": "отзыв", "en": "feedback"}
 SLOW = {"ru": "сиродилу нужно ещё немного времени", "en": "cyrodiil needs a little more time"}
 SHIPPING, LOADER = "OblivionRemastered-Win64-Shipping.exe", "obse64_loader.exe"
-# One word: window, hidden, gone, box, relay. Without arguments it is read from start.txt beside the program.
+# One word: window, hidden, small, gone, box, relay, late. Without arguments it is read from start.txt beside the program.
 SCENE = r"""using System;using System.Diagnostics;using System.IO;using System.Runtime.InteropServices;using System.Threading;
 static class P{delegate IntPtr Proc(IntPtr w,uint m,IntPtr a,IntPtr b);
 [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)]struct WC{public uint style;public Proc proc;public int a,b;public IntPtr inst,icon,cursor,brush;public string menu,name;}
@@ -56,11 +60,11 @@ static int Main(string[] a){id=GetCurrentThreadId();string here=AppDomain.Curren
 string word=a.Length>0?a[0]:File.ReadAllText(Path.Combine(here,"start.txt")).Trim();
 if(word=="gone"){Thread.Sleep(1500);return 3;}
 if(word=="box"){Process.Start(new ProcessStartInfo(Path.Combine(here,@"OblivionRemastered\Binaries\Win64\obse64_loader.exe"),"\"OBSE64 Loader\" game \""+Path.Combine(here,@"OblivionRemastered\Binaries\Win64\standin")+"\""){UseShellExecute=false});return 0;}
-if(word=="relay"){Process.Start(new ProcessStartInfo(Path.Combine(here,@"..\relay.exe"),"wait \""+Path.Combine(here,@"OblivionRemastered\Binaries\Win64\scene\OblivionRemastered-Win64-Shipping.exe")+"\""){UseShellExecute=false});return 0;}
-if(word=="wait"){Thread.Sleep(5000);Process.Start(new ProcessStartInfo(a[1],"window"){UseShellExecute=false});return 0;}
+if(word=="relay"||word=="late"){Process.Start(new ProcessStartInfo(Path.Combine(here,@"..\relay.exe"),(word=="late"?"14000":"5000")+" \""+Path.Combine(here,@"OblivionRemastered\Binaries\Win64\scene\OblivionRemastered-Win64-Shipping.exe")+"\""){UseShellExecute=false});return 0;}
+int ms;if(int.TryParse(word,out ms)){Thread.Sleep(ms);Process.Start(new ProcessStartInfo(a[1],"window"){UseShellExecute=false});return 0;}
 Pump(1000);ShowWindow(Make("UAC_InputIndicatorOverlayWnd","",0,0),4);ShowWindow(Make("UAC Input Indicator","UAC Input Indicator",150,150),4);
 var game=Make("UnrealWindow","The Elder Scrolls IV: Oblivion Remastered  ",1280,720);
-Pump(4000);if(word=="window")ShowWindow(game,1);Pump(200000);return 0;}}"""
+Pump(4000);if(word=="window")ShowWindow(game,1);if(word=="small")ShowWindow(game,7);Pump(200000);return 0;}}"""
 
 
 def compile_scene(csc):
@@ -139,13 +143,13 @@ def plate(scene, lang):
 
 
 def started(lang, keep, name="start"):
-    """«Играть» and the plate. Everything else of the first screen is hidden, as on the mockup."""
+    """«Играть» and the plate. Everything else of the first screen is hidden, as on the mockup. Returns more than a second later, «Отмена» works then."""
     yield from w.until(lambda s: s.press(w.plain(w.PLAY[lang])))
     scene = yield from w.until(lambda s: plate(s, lang))
     said = text_of(scene).split(". ", 1)[1]
     assert w.plain(said) in lines(lang), said
     assert not {FEEDBACK[lang], w.SETTINGS[lang]} & scene.own.keys(), list(scene.own)
-    time.sleep(.6)
+    time.sleep(1.1)
     scene.shoot(name)
     keep["said"] = said
     keep["ready"] = True
@@ -191,7 +195,9 @@ def s3(lang):
         scene = yield
         scene.press(AGAIN)
         yield from w.until(lambda s: plate(s, lang))
-        log.write_text(w.lines(log).replace("игра не запустилась", "(the first start)"), "utf8")
+        text = w.lines(log)
+        assert "в нём было: Couldn't inject DLL." in text, text[-500:]
+        log.write_text(text.replace("игра не запустилась", "(the first start)"), "utf8")
         keep["ready"] = True
         yield from w.until(lambda s: False)
     return scenario("S3", lang, "box", steps, went_on)
@@ -308,7 +314,64 @@ def s9(lang):
     return scenario("S9", lang, "hidden", steps, None)
 
 
-CASES = dict(S1=s1, S2=s2, S3=s3, S4=s4, S5=s5, S6=s6, S7=s7, S8=s8, S9=s9)
+def s10(lang):
+    def steps(player, log, keep):
+        yield from w.until(lambda s: s.press(w.plain(w.PLAY[lang])))
+        scene = yield from w.until(lambda s: plate(s, lang))
+        w.click(scene.own[next(iter(CANCEL & scene.own.keys()))])
+        time.sleep(1.5)
+        scene = yield
+        assert plate(scene, lang) and running(player), "the double click has cancelled the start"
+        scene.press(CANCEL)
+        yield from w.until(lambda s: w.plain(w.PLAY[lang]) in s.own and not text_of(s))
+        assert not running(player)
+        return "the second half of a double click is not heard, a press later is"
+    return scenario("S10", lang, "hidden", steps, None)
+
+
+def s11(lang):
+    def steps(player, log, keep):
+        yield from started(lang, keep)
+        keep["ready"] = False
+        yield from failed(lang)
+        yield from w.until(lambda s: plate(s, lang) and not AGAIN & s.own.keys())
+        text = w.lines(log)
+        assert "игра всё же запускается, лист закрыт" in text, text[-500:]
+        log.write_text(text.replace("игра не запустилась", "(the sheet)"), "utf8")
+        keep["ready"] = True
+        yield from w.until(lambda s: False)
+    return scenario("S11", lang, "late", steps, went_on)
+
+
+def s12(lang):
+    def steps(player, log, keep):
+        yield from started(lang, keep)
+        yield from w.until(lambda s: False)
+    return scenario("S12", lang, "small", steps, went_on)
+
+
+WORDS = ("""Couldn't find OBSE64 DLL (obse64_1_512_105.dll).
+Either you have not installed OBSE64 correctly, or a new version of Oblivion Remastered has been released.
+Please make sure you have installed OBSE64 correctly and are running it from your Oblivion Remastered folder.
+
+You have game version 1.513.200 installed.""")
+
+
+def s13(lang):
+    def steps(player, log, keep):
+        (player.game / "OblivionRemastered/Binaries/Win64/words.txt").write_text(WORDS, "utf8")
+        yield from started(lang, keep)
+        scene = yield from failed(lang)
+        text = w.lines(log)
+        assert "в нём было: Couldn't find OBSE64 DLL" in text and "You have game version 1.513.200" in text, text[-700:]
+        assert not running(player)
+        scene.press(CLOSE)
+        yield from w.until(lambda s: w.plain(w.PLAY[lang]) in s.own and not AGAIN & s.own.keys())
+        return "the words of the loader are in the log and on the sheet"
+    return scenario("S13", lang, "box", steps, None)
+
+
+CASES = dict(S1=s1, S2=s2, S3=s3, S4=s4, S5=s5, S6=s6, S7=s7, S8=s8, S9=s9, S10=s10, S11=s11, S12=s12, S13=s13)
 
 if __name__ == "__main__":
     w.OUT = OUT
