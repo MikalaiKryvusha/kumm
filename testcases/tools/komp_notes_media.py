@@ -20,8 +20,13 @@ import urllib.parse
 import urllib.request
 
 
-def moving(address):
-    """True when the picture has frames: a GIF, or a WebP whose head says so in its flags, the byte 20 of the extended form."""
+def moving(address, home):
+    """True when the picture has frames: a GIF, or a WebP whose head says so in its flags, the byte 20 of the extended form. A draft names its
+    pictures beside itself, media/<version>/..., published notes name them by the address of a commit."""
+    if "://" not in address:
+        with open(home / urllib.parse.unquote(address), "rb") as file:
+            head = file.read(32)
+        return head[:3] == b"GIF" or head[12:16] == b"VP8X" and bool(head[20] & 2)
     request = urllib.request.Request(urllib.parse.quote(address, safe=":/%"), headers={"Range": "bytes=0-31"})
     with urllib.request.urlopen(request, timeout=30) as answer:
         head = answer.read(32)
@@ -47,7 +52,7 @@ def main(path):
     assert found, "no items in these notes"
     addresses = sorted({a for x in found for a in x[2]})
     with ThreadPoolExecutor(8) as pool:
-        moves = dict(zip(addresses, pool.map(moving, addresses)))
+        moves = dict(zip(addresses, pool.map(lambda a: moving(a, Path(path).parent), addresses)))
     gaps = 0
     for language, words, pictures, reason in found:
         gap = not pictures and not reason

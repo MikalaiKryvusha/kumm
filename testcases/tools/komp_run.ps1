@@ -27,10 +27,14 @@ if($lock -notmatch "^BUSY $([regex]::Escape($Who))\b"){throw "take the machine l
 if((Get-GameBusyReason) -or (Test-Path "$script:BenchRun/game.lock") -or (Test-Path "$script:BenchRun/save-guard/pending.json") -or
    (Get-Process 'Oblivion*','CrashReportClient*','KrinikOblivionLauncher*' -ErrorAction SilentlyContinue | Where-Object {$Beside -notcontains $_.Id})){throw 'busy'}
 # The shortcut carries the number of the launcher, so it is found by its name without the number. One has to lie there, not two.
-$links=@(Get-ChildItem -LiteralPath ([Environment]::GetFolderPath('Desktop')) -Filter 'Krinik Oblivion *.lnk')
-if($links.Count -ne 1){throw "$($links.Count) launcher shortcuts on the desktop"}
-$link=$links[0].FullName
-$exe=(New-Object -ComObject WScript.Shell).CreateShortcut($link).TargetPath
+# KOMP_LAUNCHER names another launcher in the folder of the game: a pack with instructions of its own (0.5.0, -notimeout) wants the launcher it was installed with.
+if($env:KOMP_LAUNCHER){$link=$exe=(Resolve-Path -LiteralPath $env:KOMP_LAUNCHER).Path}
+else{
+    $links=@(Get-ChildItem -LiteralPath ([Environment]::GetFolderPath('Desktop')) -Filter 'Krinik Oblivion *.lnk')
+    if($links.Count -ne 1){throw "$($links.Count) launcher shortcuts on the desktop"}
+    $link=$links[0].FullName
+    $exe=(New-Object -ComObject WScript.Shell).CreateShortcut($link).TargetPath
+}
 if($exe -notmatch '^D:\\Games\\Oblivion\\Oblivion_Remastered\\KrinikOblivionLauncher_\d+\.\d+\.\d+\.exe$' -or !(Test-Path -LiteralPath $exe)){throw $exe}
 if($Overlay -and !(Get-ChildItem -LiteralPath $Overlay -File -Filter *.sav)){throw 'empty overlay'}
 $b="$t/backup"

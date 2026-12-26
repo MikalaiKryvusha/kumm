@@ -114,6 +114,23 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0890 · 2026-12-26 · ❌→✅ · #oblivion #testing #stand #input #hidden-desktop
+class: declared-impossible-without-trying
+none-cheap: `.work/pack15/sprint_keys.py` is the working stand, it goes to testcases/tools with the next use
+**Context:** «the sprint by ordinary input» was carried from chat to chat as a case for the screen of the owner, because real keys do not reach a hidden desktop.
+**Tried / did:** W and left Shift as `WM_KEYDOWN` to the window of the game. Unreal asks `GetKeyState` whether Shift is still down and lets it go otherwise, so the stand joins the thread of the game by `AttachThreadInput` and sets the state of the keyboard for the time of the run.
+**Result:** ✅ bare hands, sword, claymore and staff sprint and stop, read in the game, nothing injected into the input of Unreal, the screen of the owner untouched.
+**Lesson:** a hidden desktop has a keyboard of its own. Before a case is parked until the owner gives his screen, name the message Windows would send and send it.
+**Repro:** `python -B -X utf8 .work/pack15/stand.py do <run> .work/pack15/sprint_keys.py`
+
+### EXP-0891 · 2026-12-26 · ❌→✅ · #oblivion #testing #stand #remote #control #crash
+class: the-stand-is-the-fault
+**Context:** plan 187, line B, a citizen was to walk past a bench on command.
+**Tried / did:** `prid` and a second command, `moveto player`, `addscriptpackage 0009828A`.
+**Result:** ❌ `prid` keeps no selection for the next command of the remote, `"00015DA3".command` does. `moveto player` counts as a travel and locks the remote for 45 s. The package did not make him walk, not even on free ground, and the game fell at its exit, exe+6625288, where the old engine deletes its list of packages. ✅ everybody's place written twice a second inside the game while the town goes its own ways, and patrols set on the path in question: they walk on by themselves.
+**Lesson:** a free leg without the thing under test comes first. It failed here, so every «stopped at the bench» was a word about the stand and not about the bench. Never give a package to a person of the game.
+**Repro:** `python -B -X utf8 .work/pack15/town15.py judge <file.json>`, [report](testcases/reports/2026-12-26_komp050_B_rest.md)
+
 ### EXP-0888 · 2026-12-26 · ❌→✅ · #launcher #backup #receipt #review
 class: a-comment-taken-for-a-fact
 mechanized: `testcases/tools/komp060_ways_back.py`, case copy: a receipt of zeros, one press on «Играть», the copy stays whole
