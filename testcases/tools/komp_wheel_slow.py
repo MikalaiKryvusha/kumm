@@ -1,7 +1,7 @@
-"""The open shortcut wheel and a kill slow the world together, KrinikOblivionSlowMotion 1.1.0. Cases W1 to W8 of testcases/TC_komp_wheel_slow.md. [NOT-TESTED in the game]
+"""The open shortcut wheel and a kill slow the world together, KrinikOblivionSlowMotion 1.1.0. Cases W1 to W8 of testcases/TC_komp_wheel_slow.md.
 
   komp_trials.py open <lock name> <run>         a Full edition with the module of feature/wheel-slowmotion and without SlowMotionShortcutWheel, the game opens and stays open
-  komp_wheel_slow.py step <lock name> <run>     the cases, about four minutes. It ends in a loaded save, so it is the last trial of a game. Exit: 0 green, 1 a red case, 2 no RESULT
+  komp_wheel_slow.py step <lock name> <run>     the cases, two minutes. [TESTED: 2026-12-26, t11, testcases/reports/2026-12-26_komp050_t11.md] It ends in a loaded save, so it is the last trial of a game. Exit: 0 green, 1 a red case, 2 no RESULT
   komp_trials.py close <lock name> <run>
   komp_wheel_slow.py selftest                   no game: the checks of W1 to W5 over a model of our module and over a model of the two mods it replaces, which has to fail
 

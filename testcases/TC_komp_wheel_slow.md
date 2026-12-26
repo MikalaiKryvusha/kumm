@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-24 22:55 +03:00 Minsk · seat main045l, session 1e179739
 > **Parent:** [plan 182, pack 0.4.7](../../OblivionRemastered/plans/182_komp047.md) · [card 1201](../ideas/oblivion/nexus-1201.md) · [bug 296](../bugs/296_DONE_komp_wheel_keeps_a_tenth.md)
-> **Status:** the owner of the speed walks right without the game, 13 walks, four broken owners are seen. [NOT-TESTED in the game]: no case below has run
+> **Status:** ✅ W1 to W8 pass in the game on trial pack t11, 26 December 2026 05:02 to 05:03, [report](reports/2026-12-26_komp050_t11.md). The marks in the table below are those of the day before
 > **Outbound:** source `feature/wheel-slowmotion` of the public half, `mods/KrinikOblivionSlowMotion` 1.1.0 · walks without the game `test_speed_owner.py` beside it · stand [komp_wheel_slow.py](tools/komp_wheel_slow.py)
 
 **Goal.** Achieve: the world runs at a tenth while the shortcut wheel is open, and for 0.7 s after a kill, and either of them ends without touching the other. Avoid: a world that stays slow, a number of the game that stays changed.
