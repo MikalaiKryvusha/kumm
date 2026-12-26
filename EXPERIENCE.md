@@ -114,6 +114,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0881 · 2026-12-26 · ❌→✅ · #oblivion #travel #dialogue
+class: moving-the-player-in-a-dialogue-result
+mechanized: tools/pack050/test_travel.py test_return_trips checks every travel reply and both quest branches.
+**Lesson:** A goodbye still has a speaker to update. Queue the trip in the reply and consume it in GameMode before charging. Measure the purse after arrival. Verify refusal and a fresh order separately. [Bug 311](bugs/311_komp_spire_coach_crash.md) · [t12](testcases/reports/2026-12-26_komp050_t12.md).
+
+### EXP-0882 · 2026-12-26 · ❌→✅ · #oblivion #alchemy #testing
+class: ingredient-selection-before-create
+mechanized: komp_common047_fake.py leaves the stock unchanged until Create, including a repair window over the inventory.
+**Lesson:** The ingredient list retains both singletons. Choose distinct indices, read the effect first, then count the bottle after dismissing the repair view. [M7](testcases/reports/2026-12-26_komp050_t12.md).
+
 ### EXP-0880 · 2026-12-26 · ❌→✅ · #oblivion #art #materials #pack #recon
 class: the-archive-of-the-game-is-not-the-running-game
 mechanized: `glass.py` of the pack asks every other archive for the same materials and refuses when one stands before ours, `.work/glass188/probe.py` reads the numbers in the running game

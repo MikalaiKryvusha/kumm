@@ -1,6 +1,6 @@
 # Bug 311 — the game fell when the coachman at Frostcrag Spire drove the hero to Bruma
 
-**Status:** 🔴 OPEN, two of two, 05:09 and 05:30 · **Severity:** S1, a crash on a row of the release · **Fixing:** in the next session, before phase 1 of epic 186 is closed
+**Status:** Fixed on Full RU t12, release verification pending · **Severity:** S1 · **Change:** private pack b768e7b, [live evidence](../testcases/reports/2026-12-26_komp050_t12.md).
 **Version/build:** Full RU 0.5.0, trial pack t11, catalogue d8d842005b4a, SynthVoiceRu, 1.512.105.0 · **When/context:** 26 December 2026 05:09 +03:00, the common run, start `north`, [report](../testcases/reports/2026-12-26_komp050_t11.md)
 **Parent:** [epic 186](../../OblivionRemastered/plans/186_EPIC_komp050_release.md) · **Row:** 1496 Better Cyrodiil Travel with 259, `travel`
 
@@ -23,13 +23,28 @@ Five other journeys of the night went well, Cheydinhal, Imperial City, Kvatch, B
 
 ## Root cause / hypotheses
 
-None is proven. What speaks for the third: it comes each time, and the coachman of the castle and the guide of the guild for a member, who drive without a box as well, gave no answers at all in the same night. The five journeys with a box went well.
+The installed mod performed MoveTo in a dialogue result. The menu still queried its speaker after that result. Both dumps show a null result of that query. The [repair](../researches/oblivion/KOMP_COACH_RETURNS.md) changes the two direct replies into requests for the existing GameMode script. There is no new hook. A missing map flag as a prerequisite is unproven. The guild uses a different trigger. Earlier hypotheses follow.
 
 1. A journey begins while the world of the last one is not whole yet: the old engine reads an object of a cell that has gone. The way back came 27 s after the arrival, REMOTE.md wants 45 s after a travel for commands of ours.
 2. The fault of the stand: it closes a talk or a box while the journey runs. The last answers of the remote are the line of the coachman, then nothing.
 3. The script of the coachman of the spire itself.
 
 ## Fix plan
+
+### 26 December, ninth coordinator
+
+INTENT: two dialogue results take 50 and move the player while the dialogue menu still reads the speaker. V6/V7 require arrival and a single fare. The [research](../researches/oblivion/KOMP_COACH_RETURNS.md) and the nine ordinary replies put the trip in GameMode. Keep the existing fare, time and destinations.
+
+TWINS: searched all compiled INFO statements in BetterCyrodiilTravel.esp for MoveTo (109E). CEBD has one other site, CEC2 at Battlehorn Castle. TWINS-MECH: moving the player before the conversation ends can invalidate the speaker. Scan the compiled calls as well as the source in both languages.
+
+- [x] Read both dumps and the compiled results. The [engine notebook](../../OblivionRemastered/researches/132_instances.md#dialogue-and-immediate-travel) identifies the first null read. The castle has the same code, no crash observed there.
+- [x] Guard both triggers and clear before charging. The new guard failed on CEBD before the change. Only the two INFO and the existing quest script differ from t11. Preserve the ordinary menus and the original add-topic and essential operations.
+- [x] [Spire round trip on t12](../testcases/reports/2026-12-26_komp050_t12.md). Reached Bruma with FastTravelEnabled=false at departure, spent exactly 50 each way, reopened the menu, no second debit. The original two dumps did not record discovery, so this does not establish a map prerequisite.
+- [x] Check 49, 50 and 500 gold, refusal, retry, no second trip. returns_1231 refused at 49, held position with 50 until ordered again and reached Bruma for exactly 50. The castle coach reached Chorrol for 50 out of 500.
+- [x] On the hidden desktop with the test save, check the Bruma page before and after the guild, then both legs. Read the map state at the Spire, gold after landing, the hour, the next dialogue and a second route. Both runs verified 64 files after exit.
+- [ ] Before release, check the full composition, English interaction and matched performance. No controlled frame-time claim from the filmed sessions.
+
+The earlier options below are historical. Avoid deliberate crash reproduction. An extra wait alone cannot confirm a cause.
 
 - [x] Second run, 05:30: fallen again.
 - [ ] Read the script of this coachman in `BetterCyrodiilTravel.esp` beside the one with the box: what is moved, faded, taken, and in which order. Then the same journey after 60 s of standing at the spire: whole, and hypothesis 1 is right.
@@ -40,7 +55,7 @@ None is proven. What speaks for the third: it comes each time, and the coachman 
 
 ## Decisions made without the owner
 
-None.
+Preserved both routes, fares, hour behavior and the existing destination markers. Reused the ordinary coach refusal at insufficient gold. The original replies debited up to 50 even when the hero had less.
 
 ## Links
 

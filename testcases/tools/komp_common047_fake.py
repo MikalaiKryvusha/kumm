@@ -52,7 +52,8 @@ def program(command, **_):
         f.writeframes(np.repeat((np.clip(sound, -1, 1) * 32767).astype("<i2"), 2).tobytes())
 
 
-c.time = c.run.time = Clock
+import komp_brew201 as brewing
+c.time = c.run.time = brewing.time = Clock
 c.session.say = lambda *a: said.append(" ".join(map(str, a)))
 c.session.running = lambda: True
 c.run.math.dist = lambda *_: 0
@@ -170,6 +171,7 @@ class Game:
         import komp_brew201 as brew
         if body == brew.LEAVE:
             self.bench = False
+            self.repair = self.fault == "repair covers bag"
         elif not self.bench:
             return "no page"
         elif body == c.FILTERS:
@@ -209,7 +211,14 @@ class Game:
             return ";".join(f"{i} {self.things[h]}" for i, h in enumerate(bag) if not self.picked_ or code in HERBS[h])
         elif body == brew.TAKE:
             self.pot.append([h for h in HERBS if self.things.get(h, 0) > 0][int(arg)])
-            self.things[self.pot[-1]] -= 1
+        elif body == brew.READ:
+            return "effect|Restore Fatigue|1|1" if set(self.pot) == {c.APPLE, c.BEEF} else "price|0"
+        elif body == brew.CREATE and self.fault != "ignored Create":
+            assert len(set(self.pot)) == 2
+            for herb in self.pot:
+                self.things[herb] -= 1
+            if self.fault != "missing bottle":
+                self.bottle = arg
         return "asked"
 
     # the arrows: their end comes by the machine, seen in the game on 26 December 2026. «obeys»: by the world
@@ -409,9 +418,22 @@ class Game:
         return "\n".join(rows)
 
     def ask(self, body, arg=""):
+        import komp_brew201 as brew
+        if body == brew.REPAIR:
+            self.repair = False
+            return "repair closed"
+        if body == brew.OPEN_BAG:
+            if getattr(self, "repair", False):
+                return "blocked"
+            self.menu = "bag"
+            return "asked"
+        if body == brew.BAG:
+            return str(int(self.menu == "bag" and getattr(self, "bottle", None) == arg))
         if "VAlchemyMenuViewModel" in body or body in (c.WISHES, c.LINES, c.STEP_TO, c.FILTERS):
             return self.alchemy(body, arg)
         if body == c.HELD:
+            if getattr(self, "repair", False):
+                return "true"
             return "true" if self.window() and self.fault != "a window without a hold" or self.menu else "false"
         if body == c.STANDS:
             return "stands" if self.window() and self.up() else "no window"
@@ -664,9 +686,13 @@ EXPECTED = [
     ("chimekept", "0.4.7", "", ()),
     ("chimekept", "0.4.7", "two chimes", ("one chime and not two",)),
     ("chimekept", "0.4.7", "no archive", ("N4 the reach",)),
+    ("m7", "0.4.7", "", ()),
+    ("m7", "0.4.7", "repair covers bag", ()),
+    ("m7", "0.4.7", "ignored Create", ("M7",)),
+    ("m7", "0.4.7", "missing bottle", ("M7 new potion",)),
     ("flowers", "0.4.6", "", ()),
     ("flowers", "0.4.7", "", ()),
-    ("flowers", "0.4.7", "no archive", ("M1", "M2", "M3", "M5", "M6")),
+    ("flowers", "0.4.7", "no archive", ("M1", "M2", "M3", "M5", "M6", "M7")),
     ("flowers", "0.4.7", "a novice is a master", ("M1", "M2 Alchemy 98", "M5", "M6", "M7")),
     ("flowers", "0.4.7", "ring not asked", ("M3",)),
     ("flowers", "0.4.7", "a flower stays behind", ("the lines show it",)),

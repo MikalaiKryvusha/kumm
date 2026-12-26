@@ -64,13 +64,27 @@ class Game:
 
     def press(self, action, frames=0):
         assert not self.window, "a box holds the world"
+        if "Activate" in action and getattr(self, "plaque", False):
+            self.plaque = False
+            self.told = {"ru": "Вы пока не можете отплыть в Сумеречную пещеру.", "en": "You can't sail to Dunbarrow Cove yet."}[self.language]
+            return
         self.line = "..."
         if "Activate" in action and self.before and self.fault != "the gates are shut":
             _, _, self.world, place = self.before
             self.place, self.before = place[:2], None
             self.visit()
 
+    def speaker(self):
+        groom = "Товас" if self.language == "ru" else "Tovas"
+        return {T.COACHMAN: self.words["name"], T.GUIDE: self.words["guide"], T.GROOM: groom}.get(self.talking, "?")
+
     def screen(self, label, words=""):
+        if "_aim_" in label:
+            if self.fault == "bad aim" or self.fault == "retry aim" and label.endswith("_0"):
+                return ["hud | someone else"]
+            return ["hud | " + self.speaker()]
+        if label == "V9_plaque" and self.fault == "wrong plaque":
+            return []
         rows = ["hud | " + x for x in (self.told, self.words["sail"]) if x]
         return [r for r in rows if not words or words.lower() in r.lower()]
 
@@ -102,8 +116,6 @@ class Game:
             self.stages[word[1]] = max(int(word[2]), self.stages.get(word[1], 0))
         elif "setfactionrank" in line:
             self.rank = int(word[-1])
-        elif "activate" in line:
-            self.told = {"ru": "Вы пока не можете отплыть в Сумеречную пещеру.", "en": "You can't sail to Dunbarrow Cove yet."}[self.language]
         elif "timescale" not in line and line != "tgm":
             raise AssertionError("the double does not know " + line)
 
@@ -112,7 +124,8 @@ class Game:
 
     def boxes(self, town, page):
         way = {to: v for to, v in T.FARES[town].items() if to not in T.BY_QUEST or self.fault == "the spire for everybody" or
-               to == "Frostcrag Spire" and self.stages.get("MG18KingofWorms") == 100 and self.stages.get("DLCFrostcragSpire", 0) >= 20}
+               to == "Frostcrag Spire" and self.stages.get("MG18KingofWorms") == 100 and self.stages.get("DLCFrostcragSpire", 0) >= 20 or
+               to == "Battlehorn Castle" and self.stages.get("DLCBattlehornCastle", 0) >= 30}
         names = list(way)
         cut = names.index("Imperial City") + 1 if "Imperial City" in names else 5
         part = names[:cut] if page == 0 else names[cut:]
@@ -165,7 +178,10 @@ class Game:
         town = self.near(COACHES)
         self.line = "?"
         if town in WAYS:
-            self.purse, self.place = self.purse - 50, T.ENDS[WAYS[town]]
+            if self.purse < 50 and self.fault != "free ride":
+                self.told = self.words["poor"]
+            else:
+                self.purse, self.place = self.purse - (100 if self.fault == "double debit" else 50), T.ENDS[WAYS[town]]
         else:
             self.show(town, 0)
 
@@ -210,9 +226,19 @@ class Game:
             else:
                 self.button(int(arg))
         elif body == R.BEFORE:
+            if arg == T.GROOM and (self.fault == "missing groom" or self.fault == "inside groom" and not self.hall):
+                return "nobody"
             self.talking = arg
+            return arg + " true"
+        elif body == T.DIALOGUES:
+            return "model [] 0"
+        elif body == T.APPROACH:
+            self.plaque = True
+            return "near"
         elif body == king.TALK:
-            name = {T.COACHMAN: self.words["name"], T.GUIDE: self.words["guide"]}.get(self.talking, "?")
+            name = self.speaker()
+            if self.fault == "empty speaker":
+                return "speaker\t\tfalse\t\t"
             line, self.line = self.line, ""
             wants = self.words["travel"] if self.talking != T.GROOM or self.fault == "the groom sells journeys" else "..."
             return f"speaker\t{name}\t{str(bool(line)).lower()}\t{line}\t7={wants} / 8=Bye"
@@ -251,12 +277,23 @@ def main():
     both = ("North Country Stables", "Chorrol South Gate", "Imperial City Market District")
     worlds = {"kept": dict(kept=both), "seen": dict(kept=[n for n, _ in T.THREE])}
     for language in ("ru", "en"):
-        for start in (*T.STARTS, "seen"):
+        for start in (*T.STARTS, "seen", "castle", "retry", "contacts"):
             bad, said = play(start, language, **worlds.get(start, {}))
             assert not bad and " PASS " in said, (language, start, bad, said[-1500:])
             print("PASS", language, start, said.count(" PASS "), "checks")
     # fault: (start, what the stand has to call wrong, the world)
+    bad, said = play("guides", "ru", "retry aim")
+    assert not bad, (bad, said[-800:])
+    bad, said = play("middle", "en", "inside groom")
+    assert not bad and "CheydinhalBlackWatersideStables" in said, (bad, said[-800:])
+    print("PASS retry aim and indoor groom")
     faults = {
+        "double debit": ("north", "it costs 50", {}),
+        "free ride": ("retry", "V7 refusal", {}),
+        "empty speaker": ("guides", "guides", {}),
+        "bad aim": ("south", "south", {}),
+        "missing groom": ("middle", "V11", {}),
+        "wrong plaque": ("west", "west", {}),
         "every town is open": ("first", "V1 Bravil is closed", {}),
         "no visit opens a town": ("first", "V2 in Tamriel: the visit has opened", {}),
         "a town stays closed inside": ("first", "V2 behind the gates, ChorrolWorld", {}),

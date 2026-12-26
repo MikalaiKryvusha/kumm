@@ -1245,6 +1245,48 @@ class Stand(run.Run):
         self.check(f"{case}: the lines show it", bool(seen) and not wrong, wrong or f"{len(seen)} lines right", "both flowers or none, as the list says")
         return seen
 
+    def m7(self):
+        """[TESTED: 2026-12-26 · Full RU, m7124755, testcases/reports/2026-12-26_komp050_t12.md]"""
+        if not hasattr(self, "all_herbs"):
+            self.all_herbs = self.herbs()
+
+        def brewed():
+            import komp_brew201 as brew
+            bag = {APPLE: 1, BEEF: 1, GINKGO: 2, GARLIC: 3}
+            self.alchemist(5, bag)
+            self.flowers_at("M7 before the brew", bag, 5)
+            self.g.ask(FILTERS, "shut")
+            selected = set()
+            for place in ("0", "1"):
+                self.g.ask(brew.PLACE, place)
+                time.sleep(1.2)
+                at = [x.split()[0] for x in self.g.ask(brew.LIST).split(";") if x and x.split()[1] == "1"]
+                # flowers032003: the list keeps both singletons until Create.
+                at = [x for x in at if x not in selected]
+                assert len(at) == 2 - len(selected), f"unexpected singleton indices {at}, selected {selected}"
+                selected.add(at[0])
+                self.g.ask(brew.TAKE, at[0])
+                time.sleep(1.2)
+            preview = self.g.ask(brew.READ)
+            assert preview.startswith("effect|"), f"no potion effect: {preview}"
+            name = f"Flower{int(time.time())}"
+            self.g.ask(brew.CREATE, name)
+            time.sleep(1.5)
+            self.g.ask(FILTERS, "open")
+            time.sleep(1)
+            left = {GINKGO: 2, GARLIC: 3}
+            held = self.held()
+            counts = {h: held[h] for h in bag if held.get(h, 0) > 0}
+            self.check("M7 only apple and beef are used up", counts == left, counts, left)
+            self.same_lines("M7 after the brew", self.flowers_at("M7 after the brew", left, 5))
+            # The repair view can still cover the bag after the alchemy window exits (m7124012).
+            self.g.ask(FILTERS, "shut")
+            time.sleep(.6)
+            brew.Brew.leave(self)
+            bottles = brew.Brew.bottles(self, name)
+            self.check("M7 new potion in the bag", isinstance(bottles, int) and bottles > 0, (name, bottles), "at least one")
+        self.case("M7", brewed)
+
     def flowers(self):
         """M1 to M7 and M9, M8 in the English Full. Mouse and gamepad themselves are for the hand, here the list is walked by its own selection."""
         self.all_herbs = self.herbs()
@@ -1286,26 +1328,7 @@ class Stand(run.Run):
         self.case("M5", chosen)
         self.case("M1 leave", self.leave_bench)
 
-        def brewed():
-            import komp_brew201 as brew
-            self.alchemist(5, {APPLE: 1, BEEF: 1, GINKGO: 2, GARLIC: 3})
-            self.g.ask(FILTERS, "shut")
-            for place in ("0", "1"):
-                self.g.ask(brew.PLACE, place)
-                time.sleep(1.2)
-                at = [x.split()[0] for x in self.g.ask(brew.LIST).split(";") if x and x.split()[1] == "1"]
-                assert at, "apple and beef are not in the list"
-                self.g.ask(brew.TAKE, at[0])
-                time.sleep(1.2)
-            self.g.ask(brew.CREATE, "Flower")
-            time.sleep(1.5)
-            self.g.ask(FILTERS, "open")
-            time.sleep(1)
-            left = {GINKGO: 2, GARLIC: 3}
-            self.check("M7 apple and beef are used up", not any(self.count(f"{x:08X}") for x in (APPLE, BEEF)), [self.count(f"{x:08X}") for x in (APPLE, BEEF)], [0, 0])
-            self.same_lines("M7 after the brew", self.flowers_at("M7 after the brew", left, 5))
-            self.leave_bench()
-        self.case("M7", brewed)
+        self.m7()
         for skill in (98, 99):
             self.case(f"M2 {skill}", lambda: (self.alchemist(skill, four), self.both_tabs(f"M2 Alchemy {skill}", four, skill), self.leave_bench()))
 
@@ -1440,6 +1463,7 @@ STARTS = {
     "manyarrows": ("A4, A6: twenty arrows, then 201, the time of a frame with 200 and with none", 9, None, "any pack, 0.4.6 ends behind the twenty"),
     "chime": ("N1, N2, N3: the reach in the two blueprints, the chime at 10, 40 and 100 m by its own tones, the plant is picked", 6, None, "any pack"),
     "chimekept": ("N4: the save beside the plant in a new start, one chime, the glow at night", 4, "chime", "`chime` before it in the same pack"),
+    "m7": ("M7 only: brew apple and beef, check the filters and the bottle", 3, None, "a pack with the row alchemy_marks"),
     "flowers": ("M1 to M7 and M9: the flowers of mod 2954 at Alchemy 5, 98, 99, 90 with a ring, with 24 herbs and after a brew. M8 is the same start in Full EN", 8, None, "a pack with the row alchemy_marks"),
     "bones": ("D1, D2: the spines of dead skeletons, a reading alone, the first to leave out", 5, None, "any pack"),
     "olddoor": ("T5, the refusal of the door alone, when `old` has its save but not the door", 4, "archmage", "0.4.6 installed"),
@@ -1454,7 +1478,15 @@ def inside(step, name):
         session.start(folder, os.environ["KOMP_LOCK_WHO"], saves, receipt["language"])
         stand = Stand(folder)
         session.say("pack", stand.version, stand.language, receipt["recipeId"][:12])
-        getattr(stand, step)()
+        if step == "m7":
+            from komp_menu_film import RESIZE, SIZE, Tape
+            stand.g.ask(RESIZE, SIZE)
+            time.sleep(4)
+            with Tape(stand.g.pid, folder / "brew.mp4"):
+                stand.m7()
+            stand.g.ask(RESIZE, "3840x2160")
+        else:
+            getattr(stand, step)()
         session.say("RESULT", step, "FAILED: " + "; ".join(stand.bad) if stand.bad else "ALL PASS", *(("· for the eye:", "; ".join(stand.see)) if stand.see else ()))
     finally:
         if folder.exists():

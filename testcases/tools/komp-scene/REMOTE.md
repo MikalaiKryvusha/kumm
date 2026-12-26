@@ -202,6 +202,7 @@ Learned with `guild`, `chime` and the bag on 26 December 2026, 01:00 to 01:53, [
 Learned from the runs `key` and `guild` without the game, 25 December 2026, 22:58:
 
 - **An answer in a talk:** `Run.answer(rows, words)` of `komp-mods045/run.py`, or `ANSWER` of `komp-voices/king.py` with the ResponseID that `TALK` prints. It finds the place in the list by itself. `DEAF` in the output means that nothing has changed.
+- **A travel request** needs a named speaker and options. A crosshair alone did not open a talk in returns_1231. Retry aiming only before choosing a topic. For the castle use the coach from Chorrol. A direct position command left the ground unloaded. **After brewing** the ingredient list still included both rows between selections. Read the effect before Create, use Brew.leave to clear the overlapping repair view before opening the bag and count the named bottle. [t12 observations](../../reports/2026-12-26_komp050_t12.md).
 - **A line in the corner stands for some three seconds, a still in 4K takes as long.** Read the texts first and take the still behind them, `said_after(action, seconds, until)`.
 - **A person who offers work asks a question.** Answer it before the talk is closed, else the talk stays open and no window of a quest comes.
 

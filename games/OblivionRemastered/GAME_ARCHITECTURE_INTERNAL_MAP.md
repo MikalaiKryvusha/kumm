@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+## Travel during dialogue
+
+Steam 1.512.105.0, Full RU t11. [Dialogue and immediate travel](../../../OblivionRemastered/researches/132_instances.md#dialogue-and-immediate-travel) records the first invalid read after a one-way reply at Frostcrag Spire. [Bug 311](../../bugs/311_komp_spire_coach_crash.md).
+
 ## Inventory and wayshrines on 1.512.105.0, 25 December 2026
 
 See the [engine notebook](../../../OblivionRemastered/researches/132_instances.md#full-050-inventory-and-wayshrines) and [t4 and t5 evidence](../../testcases/reports/2026-12-25_komp050_t4.md). The protected female save with the equipment tab open can show new ICON paths. Use the ring override when selecting inventory samples. At Memorial Cave a spawned altar can overlap the door. Confirm the visible interaction target before activating anything.

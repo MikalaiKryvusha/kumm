@@ -1,6 +1,16 @@
 # KUMM — Current Status
 
-## 26 December 2026 · t11 stands in his game with the glass and 457 pictures, handover of the eighth coordinator
+## 26 December 2026 · Ninth coordinator, Full 0.5.0
+
+- **t12 installed and verified**, Full RU ce11a27500d2, 850 files. Private b768e7b. The Spire and castle round trips passed. Refusal at 49 gold and a new trip at 50 passed. The first castle setup left the ground unloaded. The actual trip from Chorrol loaded the gate, road, horse and coachman. M7 passed with one bottle. [Report](testcases/reports/2026-12-26_komp050_t12.md).
+- [Interview 068, Q1](interviews/interview_068_komp_old_map.md). [OWNER] 26 December 2026 12:42 Minsk · «А». Keep first-visit travel for everyone and warn existing players in both languages. Recorded in plan 187 and the 0.5.0 release draft.
+- [Icon review](plans/komp050_icons.md) resumed on the owner's tailnet. Pages 5 and 6 have separate decision files. The helper is preparing the next cases, see `.work/travel9/progress.md`. [The team rule](TEAM_CONSTITUTION.md#role-contracts) requires the coordinator to keep a queue of useful work.
+- The [private review pages](testcases/reports/2026-12-26_komp050_remote_icons.md) now load one nearby item at a time. Page 6 complete. Choice А for the Mysterium Xarxes is in fc961c3 after t12. Reconcile further answers with `put7.py look` before the next build. Public draft d2bf39e is local only.
+- [First-person equipment shadows](bugs/312_komp_first_person_bow_shadow.md) were reported by Nikolai. The guide accepted a paid trip after both recommendations and the groom offered no journey. For the boat, repeat with a loaded dock using `.work/travel9/boat.md`. Check the English cases separately. The camera, slider and roadmap proposals in `.work/travel9` are drafts.
+
+[Owner assignment and communication rule](PROJECT_HISTORY.md#26-december-2026--team-communication-in-remotellm). RemoteLLM chat `KOMP 0.5.0 | Travel | 9` covers the castle, guild, groom and boat offline. The coordinator handles [the crash when leaving Frostcrag Spire](bugs/311_komp_spire_coach_crash.md), integration and all live runs. The helper question below is settled.
+
+## 26 December 2026 · Historical handover of the eighth coordinator, t11
 
 **The handover, step by step: `.work/team047/HANDOVER_COORDINATOR.md`,** a text for the next chat: `.work/team047/prompt_coordinator10.md`, it is opened by his word alone. The eighth coordinator, session 6d1e25ca, began on 26 December at 01:57. [OWNER] 02:11 Minsk · «И давай продолжим программирование и тестирование сборки». Handover of the seventh: `.work/team047/HANDOVER_COORDINATOR.md`. 🔴 [OWNER] 26 December 2026 02:51 Minsk · «Твой чат на сегодня будет заключительным, работай автономно до переполнения контекста, а затем закрывай чат и новый не открывай». So: the loop `/dayloop` in queue mode until the window is full, then `/end-chat-soft`, and no new chat is opened. No helper is raised today.
 

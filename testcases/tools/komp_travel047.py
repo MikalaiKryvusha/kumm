@@ -1,4 +1,5 @@
-"""Closed towns and coaches of 0.4.7, the row `travel` of the composer, Nexus 259 with 1496: cases V1 to V11 of .work/team047/QUEUE.md. [NOT-TESTED in the game]
+"""Closed towns and coaches for 0.5.0, the row `travel` of the composer, Nexus 259 with 1496: cases V1 to V11 of .work/team047/QUEUE.md.
+[TESTED: 2026-12-26 · north, returns, castle and contacts on Full RU, testcases/reports/2026-12-26_komp050_t12.md. Boat activation unverified.]
 
   komp_travel047.py <start>[,<start>...] <lock name>        the caller holds the lock, a Full edition with `travel` is installed, the game is closed. One start on the hidden desktop for
                                                             each, five to seven minutes. `all` is every start but `seen`
@@ -14,6 +15,10 @@
   west     V6 Kvatch to Anvil · V9 the plaque of the boat
   south    V6 Bravil to Leyawiin, Battlehorn Castle to Chorrol
   north    V7 Bruma: the spire is offered to an archmage alone, there and back
+  castle   V6 Chorrol to Battlehorn Castle and back, followed by the ordinary menu
+  retry    V7 a refused trip with 49 and another request with exactly 50
+  returns  V6 and V7 in one session, castle then retry
+  contacts V9, V11 and V8, live interaction targets on the installed build
   guides   V8 a guide of the Mages Guild: a stranger, a member, a member with the recommendation
 
 For the start in 0.4.6 that makes the save of V3, in a game that is open: `import komp_travel047 as travel`, then `travel.visits(run)` with any Run of komp-mods045, three journeys of
@@ -37,7 +42,7 @@ KUMM = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE / "komp-mods045"), str(HERE / "komp-texts"), str(HERE / "komp-combat")]
 import komp_session as session  # noqa: E402
 import turn  # noqa: E402
-from run import POPUP, UNREAL, WHERE, Run  # noqa: E402
+from run import BEFORE, POPUP, UNREAL, WHERE, Run  # noqa: E402
 
 WORK, ARCHMAGE = KUMM / ".work/travel047", KUMM / ".work/common047/saves/archmage"
 PLUGIN = turn.GAME / "OblivionRemastered/Content/Dev/ObvData/Data/BetterCyrodiilTravel.esp"
@@ -63,7 +68,7 @@ BY_QUEST = ("Frostcrag Spire", "Battlehorn Castle")
 SCRIPTS = {"IC": "Imperial City"}                           # the name of a script behind bctStablesTravel, where it is not that of the town
 # where a journey ends, units of Tamriel
 ENDS = {"Imperial City": (17177, 64592), "Skingrad": (-73392, 3662), "Anvil": (-191210, -25774), "Leyawiin": (83258, -138645), "Frostcrag Spire": (65060, 147042), "Bruma": (30554, 148711),
-        "Chorrol": (-64237, 88546)}
+        "Chorrol": (-64237, 88546), "Battlehorn Castle": (-89318, 99906)}
 # the 44 markers of No Starting Map Markers as the map of each edition writes them
 MARKS = {
     "Skingrad Castle": "Замок Скинград", "Weynon Priory": "Приорат Вейнон", "Kvatch": "Кватч", "Imperial City Waterfront": "Портовый район Имперского города", "Anvil Lighthouse": "Маяк Анвила",
@@ -153,6 +158,32 @@ def visits(run):
 
 
 SHUT = 'local m=FindFirstOf("VDialogueMenuViewModel") if not valid(m) then return "no talk" end m:RegisterSendClickedCloseIcon() return "shut"'
+
+
+DIALOGUES = """
+ local out={}
+ for _,m in ipairs(FindAllOf("VDialogueMenuViewModel") or {}) do
+  if valid(m) then
+   local n=0 m.Responses:ForEach(function() n=n+1 end)
+   out[#out+1]=m:GetFullName().." ["..m.SpeakerName:ToString().."] "..n
+  end
+ end
+ return table.concat(out," / ")
+"""
+
+
+APPROACH = """
+ local h=controller():K2_GetPawn()
+ for _,o in ipairs(FindAllOf("VTESObjectRefComponent") or {}) do
+  if valid(o) and ("%08x"):format(o.FormIDInstance)==arg then
+   local p,b=h:K2_GetActorLocation(),o:GetOwner():K2_GetActorLocation()
+   local x,y=p.X-b.X,p.Y-b.Y local d=math.sqrt(x*x+y*y)
+   if d<=120 then return "near" end
+   return tostring(h:K2_TeleportTo({X=b.X+110*x/d,Y=b.Y+110*y/d,Z=p.Z+15},h:K2_GetActorRotation()))
+  end
+ end
+ return "gone"
+"""
 
 
 class Travel(Run):
@@ -300,17 +331,21 @@ class Travel(Run):
     def ride(self, case, town, to, quests=()):
         """A whole journey by coach, from the greeting to the numbers behind it."""
         fare, hours = FARES[town][to]
-        self.hail(COACHMAN, self.words["name"])
+        if to == "Battlehorn Castle":
+            self.service(COACHMAN, self.words["name"], "V6_chorrol")
+        else:
+            self.hail(COACHMAN, self.words["name"])
         first, second = self.pages(case, town, quests)
         if self.label(to, fare) in first:
             self.press(second, self.words["previous"])
             second = self.box(second)
         purse, began = self.gold(), self.hour(12)
         self.press(second, self.label(to, fare))
-        self.landed(case, to, purse - self.gold(), fare, began, hours)
+        self.landed(case, to, purse, fare, began, hours)
 
-    def landed(self, case, to, paid, fare, began, hours):
+    def landed(self, case, to, purse, fare, began, hours):
         time.sleep(50)              # a journey by a script is one the remote does not know, so its 45 s are waited here
+        paid = purse - self.gold()  # A GameMode result can execute after the dialogue view has closed.
         far = self.near(ENDS[to])
         self.check(f"{case} the coach goes to {to}", far < 600, f"{far:.0f} units from the marker")
         self.check(f"{case} it costs {fare}", paid == fare, paid)
@@ -406,44 +441,147 @@ class Travel(Run):
         time.sleep(5)
         self.check("V5 without gold nobody travels", bool(said) and math.dist(was, self.here()) < 300 and self.gold() == 10, said[:2], self.gold(), "gold")
 
-    def groom(self):
-        rows = self.talk(GROOM)
-        answers = rows[-1].split("\t")[-1] if rows else ""
-        self.say("INFO", self.g.ask(LEAVE))
-        time.sleep(3)
-        self.check("V11 the groom has no such answer", "=" in answers and self.words["travel"] not in answers, answers)
+    def contact(self, who, name, label):
+        """Check the target before Activate. Never retry a purchase."""
+        sys.path.insert(0, str(HERE / "komp-voices"))
+        from king import TALK
+
+        def matches(value):
+            return (value.split(" ")[0] if who == GROOM else value) == name
+
+        for attempt in range(2):
+            self.quiet()
+            self.g.first_person()
+            self.g.ask("controller():SetIgnoreLookInput(false) return 'look input on'")
+            self.g.ask(BEFORE, who)
+            time.sleep(1)
+            placed = self.g.ask(BEFORE, who)
+            time.sleep(.6)
+            hud = self.g.screen(f"{label}_aim_{attempt}")
+            self.say("INFO", label, placed, hud[-10:])
+            if not placed.endswith(" true") or not any(matches(x.partition(" | ")[2]) for x in hud):
+                continue
+            self.g.press("Actions/IA_Game_Actions_Activate", 3)
+            rows = self.heard(TALK, 12)
+            last = rows[-1].split("\t") if rows else []
+            if len(last) >= 5 and matches(last[1]) and self.options(rows):
+                return rows
+            self.say("INFO", label, "dialogue", last, self.g.ask(DIALOGUES), self.g.screen(f"{label}_talk_{attempt}")[-10:])
+            if len(last) >= 5 and last[1]:
+                self.g.ask(LEAVE)
+            time.sleep(3)
+        raise AssertionError(f"{label}: no confirmed talk with {name}, last placement {placed}")
+
+    def service(self, who, name, label):
+        rows = self.contact(who, name, label)
+        spoken = self.answer(rows, self.words["travel"])
+        return [r[3] for line in spoken if len(r := line.split("\t")) > 3 and r[3]]
+
+    def groom(self, return_outside=True):
+        inside = self.g.ask(BEFORE, GROOM) == "nobody"
+        if inside:
+            self.travel("coc CheydinhalBlackWatersideStables", None, 47)
+        try:
+            rows = self.contact(GROOM, "Товас" if self.language == "ru" else "Tovas", "V11")
+            answers = rows[-1].split("\t")[-1] if rows else ""
+            self.say("INFO", self.g.ask(LEAVE))
+            time.sleep(3)
+            self.check("V11 the groom has no such answer", "=" in answers and self.words["travel"] not in answers, answers)
+        except AssertionError:
+            if return_outside and inside:
+                self.go((112352, 92083, 7300))
+            raise
+        if return_outside and inside:
+            self.go((112352, 92083, 7300))
 
     def west(self):
         self.go((-146938, -27082, 7500))
         self.purse(500)
         self.ride("V6", "Kvatch", "Anvil")
+        self.boat()
+
+    def boat(self):
         self.go((-191875, -34300, 120))
         plaque = self.form(("BetterCyrodiilTravel.esp", 0x00CECB))
         from texts import FACE
-        self.say("INFO", "the plaque:", self.g.ask(FACE, plaque.lower()))
+        self.quiet()
+        self.g.first_person()
+        moved = self.g.ask(APPROACH, plaque.lower())
+        assert moved in ("true", "near"), f"V9 plaque approach: {moved}"
+        time.sleep(1)
+        facing = self.g.ask(FACE, plaque.lower())
+        self.say("INFO", "the plaque:", facing)
+        assert facing != "gone", "V9 plaque disappeared"
         time.sleep(1)
         seen = self.g.screen("V9_plaque", self.words["sail"])
         self.say("SEE", "V9 the word under the crosshair", seen[:2], "V9_plaque.webp")
-        self.con(f'"{plaque}".activate player')
+        assert any(row.endswith(" | " + self.words["sail"]) for row in seen), "V9 no Sail target"
+        self.g.press("Actions/IA_Game_Actions_Activate", 3)
         said = self.told("V9_boat", self.words["boat"])
         self.check("V9 the boat does not go to a cove nobody has cleared", bool(said) and self.near((-191875, -34300)) < 1500, said[:2])
+
+    def contacts(self):
+        self.case("V9", self.boat)
+        self.go((112352, 92083, 7300))
+        self.hour(12)
+        self.case("V11", lambda: self.groom(return_outside=False))
+        self.case("V8", self.guides)
 
     def south(self):
         self.go((65907, -28276, 1050))
         self.purse(500)
         self.ride("V6", "Bravil", "Leyawiin")
-        self.go((-89400, 100213, 17150))
+        self.castle()
+
+    def castle(self):
+        # A direct positionworld into Battlehorn left the landscape unloaded (returns_1231).
+        self.go((-64548, 88345, 14153))
+        self.purse(500)
+        self.con("setstage DLCBattlehornCastle 30")
+        time.sleep(5)
+        self.quiet()
+        self.ride("V6 outbound", "Chorrol", "Battlehorn Castle", ("Battlehorn Castle",))
+        self.quiet()
+        self.g.still("V6_castle_grounds", 1920)
         self.straight("V6", "Chorrol")
+        self.quiet()
         self.hail(COACHMAN, self.words["name"])
-        _, second = self.pages("V6", "Chorrol", maybe=("Battlehorn Castle",))      # his quest is not known of the hero of the test save
+        _, second = self.pages("V6", "Chorrol", ("Battlehorn Castle",))
         self.press(second, self.words["cancel"])
+        self.check("V6 two fares only", self.gold() == 400, self.gold())
 
     def straight(self, case, to):
         """The coachmen of the castle and of the spire know one way only, they ask nothing and take 50."""
+        from contextlib import nullcontext
         purse, began = self.gold(), self.hour(12)
-        lines = self.hail(COACHMAN, self.words["name"])
+        film = nullcontext()
+        if os.environ.get("KOMP_RETURN_FILM"):
+            from komp_menu_film import Tape
+            film = Tape(self.g.pid, self.g.run / f"return_{to}.mp4")
+        with film:
+            lines = (self.service(COACHMAN, self.words["name"], "V6_castle") if to == "Chorrol"
+                     else self.hail(COACHMAN, self.words["name"]))
+            if os.environ.get("KOMP_RETURN_FILM"):
+                time.sleep(10)
         self.say("INFO", case, "he says", lines[-1:])
-        self.landed(case, to, purse - self.gold(), 50, began, 0)
+        self.landed(case, to, purse, 50, began, 0)
+
+    def returns(self):
+        self.case("castle", self.castle)
+        self.case("retry", self.retry)
+
+    def retry(self):
+        """A rejected request must be consumed before the hero can afford the next one."""
+        self.go((65060, 147042, 38000))
+        self.quiet()
+        self.purse(49)
+        self.hail(COACHMAN, self.words["name"])
+        said = self.told("V7_poor", self.words["poor"], 8)
+        self.check("V7 refusal", bool(said) and self.gold() == 49 and self.near(ENDS["Frostcrag Spire"]) < 600, said[:2], self.gold())
+        self.purse(50)
+        time.sleep(8)
+        assert self.gold() == 50 and self.near(ENDS["Frostcrag Spire"]) < 600, "a refused order was replayed"
+        self.straight("V7 retry", "Bruma")
 
     def north(self):
         self.go((30554, 148711, 25950))
@@ -459,22 +597,28 @@ class Travel(Run):
         time.sleep(12)                      # ten windows of the guild come in a row, a second apart, REMOTE.md. With one of them open the coachman gave no answer, run north_0347
         self.quiet()
         self.ride("V7 as archmage,", "Bruma", "Frostcrag Spire", ("Frostcrag Spire",))
+        self.say("INFO", "V7 map before return", [r[:3] for r in marks(self) if re.search("крег|crag|bruma|брум|wildeye|сильные лошади", r[0], re.I)])
         self.straight("V7 back,", "Bruma")
+        self.hail(COACHMAN, self.words["name"])
+        _, second = self.pages("V7 after return,", "Bruma", ("Frostcrag Spire",))
+        self.press(second, self.words["cancel"])
+        time.sleep(5)
+        self.check("V7 no second charge after closing the menu", self.gold() == 400, self.gold())
 
     def guides(self):
         self.travel("coc AnvilMagesGuild", None, 47)
         self.purse(500)
         for word, rank in (("stranger", -1), ("member", 0)):
             self.con(f"player.setfactionrank {GUILD} {rank}")
-            time.sleep(1)
-            lines = self.hail(GUIDE, self.words["guide"])
+            time.sleep(3)
+            lines = self.service(GUIDE, self.words["guide"], f"V8_{word}")
             self.check(f"V8 what he tells a {word}", any(self.words[word] in x for x in lines), lines)
             self.say("INFO", self.g.ask(LEAVE))
             time.sleep(3)
         self.con("setstage MG04Restore 100")
         self.quiet()
         town = TOWNS["Bravil"] if self.language == "ru" else "Bravil"
-        self.hail(GUIDE, self.words["guide"])
+        self.service(GUIDE, self.words["guide"], "V8_origin")
         box = self.box()
         self.check("V8 with the recommendation he asks where to", box[0].startswith(self.words["teleport"]) and len(box) == 9, box)
         self.g.still("V8_box", 2560)
@@ -484,10 +628,10 @@ class Travel(Run):
         self.con("setstage MG03Illusion 100")
         self.quiet()
         was = self.here()
-        self.hail(GUIDE, self.words["guide"])
+        self.service(GUIDE, self.words["guide"], "V8_destination")
         self.press(self.box(), town)
         time.sleep(50)
-        self.check("V8 the guide brings him to Bravil for 200", self.gold() == 300 and math.dist(was, self.here()) > 100, self.gold(), "gold left")
+        self.check("V8 selecting Bravil moves the hero for 200", self.gold() == 300 and math.dist(was, self.here()) > 100, self.gold(), "gold left")
         self.g.still("V8_bravil", 3840)
         self.say("SEE", "V8", "the hall of Bravil, the hero stands free")
 
@@ -503,7 +647,18 @@ def inside(start, name, saves):
         run = Travel(folder)
         run.g.ready()
         run.god(True)
-        run.case(start, getattr(run, start))
+        if os.environ.get("KOMP_RETURN_FILM"):
+            from komp_menu_film import RESIZE, SIZE
+            run.g.ask(RESIZE, SIZE)
+            time.sleep(4)
+        if start == "contacts" and os.environ.get("KOMP_RETURN_FILM"):
+            from komp_menu_film import Tape
+            with Tape(run.g.pid, folder / "contacts.mp4"):
+                run.case(start, run.contacts)
+        else:
+            run.case(start, getattr(run, start))
+        if os.environ.get("KOMP_RETURN_FILM"):
+            run.g.ask(RESIZE, "3840x2160")
     finally:
         if folder.exists():
             session.stop(folder)
@@ -519,7 +674,7 @@ def go(starts, who, saves=None):
     assert json.loads(turn.RECEIPT.read_text("utf-8-sig"))["profile"] == "full" and PLUGIN.exists(), "a Full edition with the row `travel` has to be installed"
     (WORK / "runs").mkdir(parents=True, exist_ok=True)
     for start in STARTS if starts == "all" else starts.split(","):
-        assert start in (*STARTS, "seen"), f"{start}: no such start"
+        assert start in (*STARTS, "seen", "castle", "retry", "returns", "contacts"), f"{start}: no such start"
         assert not session.running(), "a game is open"
         folder = saves or ARCHMAGE if start == "seen" else WORK / "runs" / (WORK / "last_first.txt").read_text("ascii") / "after/SaveGames" if start == "kept" else turn.SAVES["full", edition()]
         assert Path(folder).is_dir(), f"no saves in {folder}"
