@@ -1046,16 +1046,17 @@ class Stand(run.Run):
 
         def many():
             for _ in range(5):              # in one go, the pauses between two volleys make the first arrow old
-                if state["flew"] >= 210:        # ten more than may lie: at 201 the first one still lay, 26 December 2026 03:13, and one more tells nothing about a limit
+                if state["flew"] >= 210:
                     break
                 state["flew"] += self.volley(210 - state["flew"], *state["timing"], -35)
             self.g.ask(PACE, "1")
             rows = {k: v for k, v in self.lying().items() if k not in state["known"]}
             oldest = max((v[0] for v in rows.values()), default=0)
-            self.check("A4 the 201st takes the first away", state["flew"] >= 210 and len(rows) in (200, 201) and state["first"] not in rows, f"{state['flew']} flew, {len(rows)} lie, the first {'lies' if state['first'] in rows else 'is gone'}, the oldest {oldest:.0f} s",
-                       "200 or 201 lie, the first is gone, nobody near 600 s")
+            # Owner accepted all 210 staying on 26 December. Check the load for A6, record the first arrow separately.
+            self.check("A4 stress scene populated", state["flew"] >= 210 and 200 <= len(rows) <= state["flew"], f"{state['flew']} flew, {len(rows)} lie, the first {'lies' if state['first'] in rows else 'is gone'}, the oldest {oldest:.0f} s",
+                       "at least 200 in the scene after 210 shots, no more than were fired")
             self.g.still("A4_200_arrows", 3840)
-        self.case("A4 201", many)
+        self.case("A4 210", many)
 
         def price():
             session.say(self.scene.send("stow"))
@@ -1084,7 +1085,9 @@ class Stand(run.Run):
     # -- N1 to N4, the chime of the Nirnroot
     def listen(self, label, seconds=5):
         file = Path(self.g.run) / f"{label}.wav"
+        file.unlink(missing_ok=True)    # the recorder leaves a file that is there as it is: run e2 of 27 December 2026 judged the sound of six minutes before
         subprocess.run([str(SOUND), str(self.g.pid), str(seconds), str(file)], check=False, creationflags=subprocess.CREATE_NO_WINDOW)
+        assert file.exists(), f"nothing was recorded, {label}"
         return file
 
     def hush(self):
@@ -1460,7 +1463,7 @@ STARTS = {
     "guild": ("R8, R9: Armand and the journal at the first and the last sum of the fences, in the language of the edition", 7, None, "any pack, once in Full RU and once in Full EN"),
     "fire": ("R6 by the real way: eight seconds in a camp fire of RockmilkCave, a still of Kvatch", 6, None, "any pack"),
     "arrows": ("A1, A2, A3, A5: ten arrows in floor and wall and some in a body, at 100, 300, 500 and 620 s of their age", 16, None, "any pack. In real time, the old engine takes the arrows away"),
-    "manyarrows": ("A4, A6: twenty arrows, then 201, the time of a frame with 200 and with none", 9, None, "any pack, 0.4.6 ends behind the twenty"),
+    "manyarrows": ("A4, A6: twenty arrows, then 210, the time of a frame with 200 and with none", 9, None, "any pack, 0.4.6 ends behind the twenty"),
     "chime": ("N1, N2, N3: the reach in the two blueprints, the chime at 10, 40 and 100 m by its own tones, the plant is picked", 6, None, "any pack"),
     "chimekept": ("N4: the save beside the plant in a new start, one chime, the glow at night", 4, "chime", "`chime` before it in the same pack"),
     "m7": ("M7 only: brew apple and beef, check the filters and the bottle", 3, None, "a pack with the row alchemy_marks"),

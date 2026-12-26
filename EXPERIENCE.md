@@ -123,6 +123,16 @@ mechanized: `testcases/tools/komp_perffix_bench.py` refuses to fly with a kit th
 **Seen with it:** most keys of OblivionPerfFix 2.1.0 act in the running game through `OblivionPerfFixCustom.ini`, read once a second, its log names the change. RayTracedLeavesFix asks for a new start, LoadingScreenKeepsMoving and CloudEmptyLayerFix only when they stood at 0 at the start. So one start compares many keys.
 **Trigger:** a new version of a tool we have used before → compare it with the copy that worked, before the first run.
 
+### EXP-0893 · 2026-12-27 · ❌→✅ · #oblivion #icons #light #stand #control
+class: the-stand-is-the-fault
+mechanized: `.work/pack15/cases15.py icons` makes the hero immortal and refuses a sky light other than 0.800, `.work/shoot16/fit_light.py` measures a shot against the accepted picture outside of the words
+**Context:** bug 314, the English pictures of beer, flour and newspaper in exactly the light of the accepted Russian ones.
+**Tried / did:** the same plan, exposure, hour and weather as on 25 December. The outline agreed to the pixel, the newspaper was 37 of 255 too light, the sack 13 too dark.
+**Result:** ❌ first shoot: nobody had made the hero immortal, he died behind it, the world stood still, hour and weather never came, the sky light read 0.949. ❌ then the shadow of the clouds, the language and the save were tried one after the other, none of them was it. ✅ the clouds had covered the sun on 25 December. With the sun at 10 to 50 percent the sack cannot be told from the accepted one, 6 of 255 instead of 24.
+**Lesson:** «the same recipe» is not the same light: weather and hour name a state of the sky, the clouds in it are a throw of the dice. Measure a new shot against the accepted picture before the second one is taken. And for a change of words alone no light has to be found: two shots in one light, both languages, their quotient is 1 outside of the words, so the accepted picture times that quotient keeps its light by itself.
+**Beware:** `SetIntensity` on the sun holds the sky at that hour until the next journey, nights of the same start are bright. A console `positionworld` to land nobody has loaded puts the hero under it, no creature stands there and nothing can be heard.
+**Repro:** `python -B -X utf8 .work/pack15/stand.py do <run> .work/shoot16/fit_light.py nb0493 00038EF0 0.1,0.5 0.8,1.6`, [report](testcases/reports/2026-12-27_komp050_DEFG.md)
+
 ### EXP-0892 · 2026-12-27 · ❌→✅ · #disk #team #cleanup
 class: rule-without-a-moment
 mechanized: `tools/hooks/scratch-sweep.mjs` names a drive with less than 120 GB at every start, `tools/work_inventory.py` says what fills `.work`
@@ -143,6 +153,7 @@ none-cheap: `.work/pack15/sprint_keys.py` is the working stand, it goes to testc
 
 ### EXP-0891 · 2026-12-26 · ❌→✅ · #oblivion #testing #stand #remote #control #crash
 class: the-stand-is-the-fault
+none-cheap: a leg without the thing under test is a line of the plan of a run, no tool can ask for it
 **Context:** plan 187, line B, a citizen was to walk past a bench on command.
 **Tried / did:** `prid` and a second command, `moveto player`, `addscriptpackage 0009828A`.
 **Result:** ❌ `prid` keeps no selection for the next command of the remote, `"00015DA3".command` does. `moveto player` counts as a travel and locks the remote for 45 s. The package did not make him walk, not even on free ground, and the game fell at its exit, exe+6625288, where the old engine deletes its list of packages. ✅ everybody's place written twice a second inside the game while the town goes its own ways, and patrols set on the path in question: they walk on by themselves.

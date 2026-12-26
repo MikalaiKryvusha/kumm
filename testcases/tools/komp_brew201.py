@@ -48,7 +48,9 @@ CREATE = MENU + "m:RegisterSendClickedCreate(FText(arg)) return 'asked'"
 LEAVE = MENU + "m:RegisterSendClickedExit() return 'asked'"
 # The window of repair has stood over that of alchemy, run b1340. It is asked to go as well, whatever has opened it.
 REPAIR = """local said={} for _,name in ipairs({"VRepairMenuViewModel","VRepairItemMenuViewModel","VRepairServiceMenuViewModel"}) do local r=FindFirstOf(name)
- if valid(r) then local ok=pcall(function() r:RegisterSendClickedExit() end) said[#said+1]=name.." "..tostring(ok) end end return table.concat(said,", ")"""
+ -- only a window that is to be seen: with no menu of repair behind it the exit reads address 0 and the game falls, exe+EA20E0, run r1 of 27 December 2026
+ local seen=false for _,w in ipairs(FindAllOf("WBP_ModernMenu_RepairMenu_C") or {}) do if valid(w) and w:IsVisible() and w:IsActivated() then seen=true end end
+ if valid(r) and seen then local ok=pcall(function() r:RegisterSendClickedExit() end) said[#said+1]=name.." "..tostring(ok) end end return table.concat(said,", ")"""
 OPEN_BAG = """ local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
  local action=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Default/IA_Game_Default_OpenInventoryMenu.IA_Game_Default_OpenInventoryMenu")
  input:InjectInputVectorForAction(action,{X=1,Y=0,Z=0},{},{}) return "asked" """
