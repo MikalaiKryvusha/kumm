@@ -35,6 +35,10 @@ for f in [notes,root/'README.md']:
         assert name in info.text and sha in info.text
         assert info.find_next_sibling('p').find('a')['href']==scan
     if f==notes:
+        # [OWNER] 27 December 2026 00:21 Minsk, KOMP_RELEASE_NOTES.md: no failure on the storefront.
+        words=doc.get_text(' ')+' '.join(i.get('alt','') for i in doc.find_all('img'))
+        gloom=re.findall(r'\b(?:не запустил\w*|неудач\w*|завис\w*|упал\w*|паден\w*|вылет\w*|ошибк\w*|прерва\w*|did not start|fail\w*|crash\w*|stuck|hang\w*|interrupt\w*|errors?)\b',words,re.I)
+        assert not gloom,('a failure on the storefront',gloom)
         assert not doc.find('h1') and doc.find('img')['width']=='960'
         assert [x.text for x in doc.find_all('h2')]==['Русский','English']
         items=len(doc.find_all("li"))
