@@ -4,6 +4,8 @@
 
 ## Выпуски
 
+- [Лор Сиродила](LORE_ru.md). Города, люди, природа и речь по текстам самой игры, имена в нашем переводе, сорок строк для запуска игры в лаунчере. Читает их `testcases/tools/komp_lore.py`.
+
 - [Как писать «Что нового»](KOMP_RELEASE_NOTES.md). Steamworks, Conan Exiles Enhanced, Medieval Dynasty, Palworld, Baldur’s Gate 3, правки Николая в выпуске 0.4.0 и два сюжета для GIF в 0.4.1.
 
 ## Изображение и скорость
