@@ -5,7 +5,7 @@
 The built EXE is loaded and its Komp.CloseFailedStart, GameRunningFrom, StartHeld and EndHeldStart are called. Loader and game are stand-ins of ours in a
 folder of their own. A held start is made as OBSE64 0.2.2 makes it, main.cpp and Inject.cpp: the game is created suspended, a thread of the loader runs in
 it, the loader waits for that thread without an end. The last two cases take a copy of the real obse64_loader.exe, which finds no game beside it and shows
-its real box. The installed game is only read. The buttons of the window: komp060_window.py. [TESTED: 2026-12-26 · testcases/reports/2026-12-26_launcher060_repairs.md]
+its real box and writes My Games/.../OBSE/Logs/obse64_loader.txt, the log of the real game: not beside a run of another seat, see the lock. The installed game is only read. The buttons of the window: komp060_window.py. [TESTED: 2026-12-26 · testcases/reports/2026-12-26_launcher060_repairs.md]
 """
 import os
 from pathlib import Path
