@@ -8,7 +8,7 @@ Coordinator 15 (Claude) is open since 22:46 Minsk: [OWNER] 26 December 2026 22:4
 
 - [x] 1. ✅ **Launcher 0.6.0 is public since 27 December 2026 00:02 Minsk,** tag launcher-v0.6.0, SHA-256 d81083c0b9c3, public main 4f4c0af, [release](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/launcher-v0.6.0), [report](testcases/reports/2026-12-27_launcher060_release.md), [epic 84](plans/84_EPIC_launcher060.md).
   - His word: [OWNER] 26 December 2026 21:53 Minsk · «Добро на решил лаунчера 0.6.0 после ревью».
-  - [ ] a. The updates of the published 0.5.3, 0.5.2, 0.5.1 and 0.5.0 to it: `.work/coord15/handoff_*.txt`, they wait for the other launcher of this Windows session. 0.5.6, 0.5.5 and 0.5.4 pass.
+  - [x] a. All seven published launchers from 0.5.0 to 0.5.6 update to it, `.work/coord15/handoff_*.txt`.
   - [ ] b. Nobody but coordinator 15 has read 7cfcbba, the repairs after the last review. The front goes from the launcher to the game by `GameStart.HandOver`, never seen on a visible desktop: he will see it at his next «Играть».
   - [ ] c. [Bug 304](bugs/304_komp_ue4ss_fault_at_start.md) closes with pack 0.5.0, the first that carries the switch for the slow start.
 - [ ] 2. **[Bug 314](bugs/314_komp_russian_words_on_english_icons.md):** every picture with Russian words is shot again in English with exactly the same light, English text takes the English set, Russian text the Russian one, his word of 21:45. Before the pack, in the English start of plan 187, line F.

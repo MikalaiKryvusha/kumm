@@ -25,7 +25,7 @@ The exact file of the release on private desktops with made-up games, then on th
 | 2026-12-27 00:00 | `komp060_manifest.py` · `komp056_settings.py <tree>` · `komp_arch045.py <tree>` | 16 of 16 · 22 of 22 · exit 0 |
 | 2026-12-27 00:02 | `komp_launcher_publish.py 0.6.0 check / draft / publish` | public, loaded without a login, equal by digest, «Latest» stays at v0.4.6 |
 | 2026-12-27 00:03 | `komp_page_links.py README.md docs/releases/launcher-0.6.0.md` · the page by a browser without a login | 59 own links, none bad · nine pictures of nine decoded, looked at |
-| 2026-12-27 00:03 to 00:04 | `KOMP_PLAYER_LAUNCHER=<exe> komp165_handoff.py --published` for 0.5.6, 0.5.5, 0.5.4 | exit 0 three times |
+| 2026-12-27 00:03 to 00:04 | `KOMP_PLAYER_LAUNCHER=<exe> komp165_handoff.py --published` for 0.5.6 down to 0.5.0 | exit 0 seven times, the last four after a wait for the launcher of another seat |
 
 ## Checks
 
@@ -44,4 +44,4 @@ The exact file of the release on private desktops with made-up games, then on th
 
 ## Verdict
 
-**pass**, published at 2026-12-27 00:02. The updates of 0.5.3 to 0.5.0 are under way, see STATUS.md
+**pass**, published at 2026-12-27 00:02. All seven published launchers from 0.5.0 on update to it
