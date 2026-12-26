@@ -4,7 +4,7 @@
   komp_lore.py --ru <regular expression over the Russian text> [most rows] [longest text]
 
 Reads en.locres and ru.locres of .work/voice_lipsync/text, unpacked from the game and from the Russian language of the pack in December 2026. Notes made
-from it: researches/oblivion/LORE_ru.md. Equal pairs are printed once, short texts first. Work: one pass over 90 thousand lines, about a second.
+from it: researches/oblivion/LORE_ru.md. Equal pairs are printed once, short texts first. Work: one pass over 56,524 pairs, about two seconds.
 """
 import importlib.util
 from pathlib import Path
