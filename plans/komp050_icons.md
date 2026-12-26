@@ -1,5 +1,9 @@
 # KrinikOblivionIcons for Full 0.5.0
 
+[OWNER] 26 December 2026 12:43 Minsk · «Откроешь мне через ремоут ллм и тейлскейл сайт с иконками? Я бы дальше отсматривал»
+
+- [x] Restore the two private review pages for the owner. Use separate Tailscale Serve HTTPS ports, preserve RemoteLLM on 8443, test the rendered pictures and saved counts, then send both links in RemoteLLM. No public listener. [Serve identity headers](https://tailscale.com/docs/features/tailscale-serve), checked 26 December. The app binds only to loopback and accepts the current device owner's login on the exact HTTPS host. Match the write origin to the accepted host. [Results and restart procedure](../testcases/reports/2026-12-26_komp050_remote_icons.md).
+
 Created 25 December 2026 Minsk. Parent [release 186](../../OblivionRemastered/plans/186_EPIC_komp050_release.md). [Earlier work](../researches/oblivion/KOMP_CLOTHES_ICONS.md), [comparison](../reports/komp050_icons_ru.html), [cases](../testcases/TC_komp050_inventory.md).
 
 Achieve original inventory pictures made from the models of all item families in Full, with no OblivionUI archive or art dependency. Preserve approved art, item data, language choice, Fixed and frame time. The pack carries cooked textures. No capture code, polling or game thread callbacks in the product.

@@ -5,7 +5,7 @@ import {createServer} from 'node:http';
 import {readFileSync,existsSync,mkdirSync,renameSync,writeFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {spawn} from 'node:child_process';
+import {execFileSync,spawn} from 'node:child_process';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
 const arg=(name,fallback)=>args.includes(name)?args[args.indexOf(name)+1]:fallback;
@@ -32,6 +32,18 @@ if(saved.catalog!==catalog||!saved.choices||Object.keys(saved.choices).some(k=>i
 mkdirSync(dirname(out),{recursive:true});
 const bind='127.0.0.1';
 const url='http://'+bind+':'+port;
+// Optional owner review over Tailscale Serve. Only trust its identity on loopback.
+// Read the device owner once, never log it or store it with the decisions.
+function tailnetOwner(){
+ // Tailscale numeric IDs can exceed Number.MAX_SAFE_INTEGER. Match the exact digits of the User map key.
+ const status=JSON.parse(execFileSync('tailscale',['status','--json'],{encoding:'utf8',windowsHide:true}),
+  (k,v,ctx)=>k==='UserID'&&typeof v==='number'?ctx.source:v);
+ const login=status.User?.[status.Self.UserID]?.LoginName;
+ const host=status.Self.DNSName?.replace(/\.$/,'');
+ if(!login||!host||!status.Self.Online)throw Error('Missing Tailscale owner or host');
+ return {login,host:host+':'+port}
+}
+const remote=args.includes('--tailnet')?tailnetOwner():null;
 function openPage(){
  if(!args.includes('--no-open'))spawn('rundll32.exe',['url.dll,FileProtocolHandler',url+'/'],{detached:true,windowsHide:true,stdio:'ignore'}).unref()
 }
@@ -40,7 +52,10 @@ const server=createServer((req,res)=>{
   res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
   res.end(JSON.stringify(obj))
  };
- if(req.headers.host!==bind+':'+port)return send(403,{});
+ const local=req.headers.host===bind+':'+port&&!req.headers['x-forwarded-for'];
+ const owner=remote&&req.headers.host===remote.host&&req.headers['tailscale-user-login']===remote.login;
+ if(!local&&!owner)return send(403,{});
+ const origin=local?url:'https://'+remote.host;
  if(req.method==='GET'){
   if(req.url==='/'||req.url==='/icons.html'){
    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':page.length,'Cache-Control':'no-cache','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});
@@ -50,7 +65,7 @@ const server=createServer((req,res)=>{
   if(req.url==='/favicon.ico'){res.writeHead(204);return res.end()}
   return send(404,{})
  }
- if(req.method!=='POST'||req.url!=='/decision'||req.headers.origin!==url||req.headers['content-type']!=='application/json')return send(403,{});
+ if(req.method!=='POST'||req.url!=='/decision'||req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send(403,{});
  const chunks=[];let size=0;
  req.on('data',part=>{size+=part.length;if(size<=32768)chunks.push(part)});
  req.on('end',()=>{
