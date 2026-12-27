@@ -9316,6 +9316,7 @@ class: heavy-work-beside-a-held-frame
 **Result:** ❌ the answer of the game to a held frame came too late, the channel shut, the game had to be closed, one start and about ten minutes were lost. The takes on the disk stayed whole.
 **Lesson:** a held frame waits for nobody. While a take is written nothing compiles, encodes or unpacks on this machine, whoever does it. The holder of the lock says when a take is over, heavy work goes between two takes or behind the window.
 **Trigger:** a build, a test of the composer, an encoder → `node D:/work/ai_sandbox/_tools/machine-lock.mjs status` first, BUSY with a film means ask its chat.
+**Beside a take one looks at its sheet:** `<take>_sheet.webp` and three stills in `film4/takes` are written by the kit itself, `.work/coord27/sheet_small.py <take>` makes the sheet small. Eight single frames sought out of one 4K take, two threads at the lowest priority, were not done in two minutes, 27 December 20:47, stopped. The whole look with `look.sh` waits for the end of the window.
 
 ### EXP-0912 · 2026-12-27 · ❌→✅ · #team #owner
 class: assignment-in-the-last-answer
