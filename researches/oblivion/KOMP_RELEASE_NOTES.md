@@ -132,6 +132,8 @@ During the v0.4.1 upload all three new GIF URLs returned HTTP 404 on main, which
 
 ## KOMP editorial policy · 20 December 2026, 21:05–21:12 Minsk
 
+- **No foolish line in an advertising text.** The writer reads it aloud and grades it before anybody sees it, the measure is the cinematics of Blizzard and the films of Nolan. [OWNER] 27 December 2026 20:12 Minsk · his words and the way of grading stand in [EPIC.md](../../manuals/cinematography/EPIC.md), «The writer grades his own line».
+
 Omit the former qualification about SynthVoiceRu dialogue coverage everywhere, in every language and generated surface. Do not reintroduce it in future text or claim universal coverage. Keep the track name and the player's language choices. Use attractive, precise descriptions of the visible change. Name the mod, the specific variant change or removal and the player benefit. Present the Presets work as bug fixes. ✏️ Since 26 December 2026 the Krinik mods have no table of their own, see the checklist above. Every row of ours keeps its purpose, version with a parenthesized build and short local date and time.
 
 ## Как собрать список
