@@ -219,6 +219,48 @@
       "where": "OblivionRemastered plans/185_epic176_alchemy.md"
     }
   },
+  "interviews/interview_065_komp_050_pictures_version.md": {
+    "Q1": {
+      "at": "2026-12-25T15:43:17+03:00",
+      "where": "KOMP_CLOTHES_ICONS.md, epics 186 and 139"
+    },
+    "Q2": {
+      "at": "2026-12-25T15:43:17+03:00",
+      "where": "KOMP_CLOTHES_ICONS.md, epics 186 and 139"
+    },
+    "Q3": {
+      "at": "2026-12-25T15:43:17+03:00",
+      "where": "KOMP_CLOTHES_ICONS.md, epics 186 and 139"
+    },
+    "Q4": {
+      "at": "2026-12-25T15:43:17+03:00",
+      "where": "KOMP_CLOTHES_ICONS.md, epics 186 and 139"
+    },
+    "Q5": {
+      "at": "2026-12-25T15:43:17+03:00",
+      "where": "KOMP_CLOTHES_ICONS.md, epics 186 and 139"
+    }
+  },
+  "interviews/interview_066_komp_icons.md": {
+    "Q1": {
+      "at": "2026-12-25T18:14:59+03:00",
+      "where": "plans/komp050_icons.md"
+    },
+    "Q2": {
+      "at": "2026-12-25T18:14:59+03:00",
+      "where": "plans/komp050_icons.md"
+    },
+    "Q3": {
+      "at": "2026-12-25T18:14:59+03:00",
+      "where": "plans/komp050_icons.md"
+    }
+  },
+  "interviews/interview_067_komp_ring_finger.md": {
+    "Q1": {
+      "at": "2026-12-25T18:50:42+03:00",
+      "where": ".work/ft_rings/github/mods/KrinikOblivionFourRings/four_rings.cpp, newFinger"
+    }
+  },
   "interviews/interview_068_komp_old_map.md": {
     "Q1": {
       "at": "2026-12-26T12:48:43+03:00",

@@ -215,8 +215,44 @@
     "at": "2026-12-25T10:16:33.040Z",
     "transport": "страница"
   },
+  "interviews/interview_063_komp_mods42.md": {
+    "at": "2026-12-25T10:23:29.757Z",
+    "transport": "page"
+  },
+  "interviews/interview_064_komp_flowers_arrows.md": {
+    "at": "2026-12-25T11:19:49.207Z",
+    "transport": "страница"
+  },
+  "interviews/interview_065_komp_050_pictures_version.md": {
+    "at": "2026-12-25T12:17:59.404Z",
+    "transport": "страница"
+  },
+  "interviews/interview_066_komp_icons.md": {
+    "at": "2026-12-25T15:11:57.126Z",
+    "transport": "страница"
+  },
+  "interviews/interview_067_komp_ring_finger.md": {
+    "at": "2026-12-25T15:30:37.382Z",
+    "transport": "страница"
+  },
   "interviews/interview_068_komp_old_map.md": {
     "at": "2026-12-26T09:59:11.760Z",
+    "transport": "chat"
+  },
+  "interviews/interview_069_komp_first_person_shadow.md": {
+    "at": "2026-12-26T10:24:53.608Z",
+    "transport": "chat"
+  },
+  "interviews/interview_070_komp_shared_icons.md": {
+    "at": "2026-12-26T11:54:41.098Z",
+    "transport": "chat"
+  },
+  "interviews/interview_071_komp_next_steps.md": {
+    "at": "2026-12-27T12:07:29.102Z",
+    "transport": "chat"
+  },
+  "interviews/interview_072_komp_combat_curves.md": {
+    "at": "2026-12-27T12:56:57.150Z",
     "transport": "chat"
   }
 }

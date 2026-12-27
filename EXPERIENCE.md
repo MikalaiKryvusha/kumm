@@ -9232,3 +9232,16 @@ mechanized: `test_komp_queue047.py` gives `handed_over()` two pretended rosters,
 **Result:** ❌ `tasklist` alone had taken that long, two other seats held the disk with 200 MB/s. The stop hit the row in the second in which the installation had begun. `komp_switch.ps1` is a process of its own and went on, with nobody left to tell its result to. ✅ Nothing was broken: I waited for it and hashed every file of the receipt myself, 827 files in 12 s, `.work/game046l/verify.py`.
 **Lesson:** silence is not a hang. Before a stop look at what the children of the row do, their read and written bytes over some seconds, and at what a stop leaves half done. The same counter names the seat that holds the disk in ten seconds, then one message settles it.
 **Trigger:** a stand is quiet longer than the last time → bytes of each process first, never the stop. A heavy job on the disk → under the lock of the machine, or a question to the seat that holds it.   → link: testcases/reports/2026-12-24_komp046_c3_game.md
+
+### EXP-0904 · 2026-12-27 · ✅ · #team #review #dataloss #oblivion
+**Context:** seven chats, one batch of 0.5.1. A helper who had written none of it was free, so he became its one independent reader before the first run in the game, not after it.
+**Result:** ✅ in five minutes he showed with a stand that our button «Delete» could take another spell than the one its question named, and that a window closed without an answer counted as a yes. 81 green tests of the authors had not asked that.
+**Lesson:** a module that deletes or overwrites something of the player is read by a stranger BEFORE the first run on any save. He gets the code and the requirement, never the explanation of the author.
+**Trigger:** «remove», «delete», «overwrite», «reset» in a new module of ours → first the reader, then the game.   → link: bugs/251_komp_delete_spells_ru.md
+
+### EXP-0905 · 2026-12-27 · ❌→✅ · #tooling #bash #automode
+class: cwd-drift-under-the-permission-check
+**Context:** several Bash calls in one answer, each beginning with `cd` into another folder.
+**Result:** ❌ the check of permissions reviews a call without its leading `cd`. When an earlier call of the same answer had moved the shell, it gave no verdict and three reads were refused. ✅ One folder for the whole answer and absolute paths for everything else, `git -C <folder>`.
+**Lesson:** parallel calls never change the folder for each other.
+**Trigger:** two Bash calls in one answer → the same `cd` in both, or none.
