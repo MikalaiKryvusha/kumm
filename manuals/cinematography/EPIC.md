@@ -6,7 +6,7 @@
 
 ## Why this level
 
-[OWNER] 27 December 2026 19:20 Minsk, on the voices and sounds of Oblivion · «Поэтому я так её люблю, и я надеюсь, что ты проникнуться сможешь этой моей любовью, и поймешь, какого уровня качества  я прошу. И почему у меня хватает смелости простить тебя качества и глубины эпика синематиков Близарда и Нолана, Циммера, ридли скота»
+The letter to the whole team with all his words of that evening: [NERVE_RU.md](NERVE_RU.md). [OWNER] 27 December 2026 19:20 Minsk, on the voices and sounds of Oblivion · «Поэтому я так её люблю, и я надеюсь, что ты проникнуться сможешь этой моей любовью, и поймешь, какого уровня качества  я прошу. И почему у меня хватает смелости простить тебя качества и глубины эпика синематиков Близарда и Нолана, Циммера, ридли скота»
 
 He knows this game by heart, its voices, its Arena, its gates. The film is a declaration of love to it, and only then an advertisement. Before a shot, a line or a sound is shown to him, three questions:
 
