@@ -1,5 +1,7 @@
 # Bug 311 — the game fell when the coachman at Frostcrag Spire drove the hero to Bruma
 
+> ✅ **DONE, pack 0.5.0.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** Fixed on Full RU t12, release verification pending · **Severity:** S1 · **Change:** private pack b768e7b, [live evidence](../testcases/reports/2026-12-26_komp050_t12.md).
 **Version/build:** Full RU 0.5.0, trial pack t11, catalogue d8d842005b4a, SynthVoiceRu, 1.512.105.0 · **When/context:** 26 December 2026 05:09 +03:00, the common run, start `north`, [report](../testcases/reports/2026-12-26_komp050_t11.md)
 **Parent:** [epic 186](../../OblivionRemastered/plans/186_EPIC_komp050_release.md) · **Row:** 1496 Better Cyrodiil Travel with 259, `travel`
@@ -60,3 +62,9 @@ Preserved both routes, fares, hour behavior and the existing destination markers
 ## Links
 
 [Card 1496](../ideas/oblivion/nexus-1496.md) · [bug 202, the hang of a load](202_komp_load_hang.md) · [bug 274, a crash of the queue between the engines](274_DONE_komp_voice_demo_crashes.md)
+
+## ✅ STATUS: DONE (2026-12-27 13:37 +03:00)
+
+- What was done: The two journeys that began inside the talk begin behind it, the trigger is cleared before the fare is taken. Places, fares and hours are the same.
+- Where: pack 0.5.0.
+- How verified: Round trip to the spire and the way from Battlehorn Castle, 49 gold refused, 50 taken once, [t12](../testcases/reports/2026-12-26_komp050_t12.md), a coach journey in the English edition of the published composition, [report](../testcases/reports/2026-12-27_komp050_english.md).

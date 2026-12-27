@@ -1,5 +1,7 @@
 # Bug 308 — Nobody gives the key of Frostcrag Spire, the tower stays shut in every published Full
 
+> ✅ **DONE, pack 0.5.0.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 seen in 0.4.6: the archmage had robe and hood and no key, 25 December 2026 14:42, run old144017, and at 15:05 the door answered «Этот замок невозможно взломать. Вам нужен ключ.», run olddoor150245. The repair, row `tower_key`, is merged into 0.5.0 and was seen in the trial pack t3 at 15:26, run key152232: a new archmage gets one key beside robe and hood, a hero below the end has none and the door is shut for him, the quest of the spire begins. Seven windows of the guild hold the world for 18 s after the last quest, the key comes when the last one is closed. After a new start he has one, and a key that is taken away does not come again, 15:31, run keykept. The archmage of 0.4.6 has it right after the load, one, and the door answers «Дверь открыта. Использован: Ключ от Шпиля Фросткрег.», he stands inside, 15:35, run keyold. So the acceptance below is met in Full RU. Open: the name in Full EN, the release
 **Severity:** S2: a whole house of the game, its altars and its travel are closed for every player of Full who plays by the rules
 **Version/build:** Full 0.4.1, 0.4.2, 0.4.4, 0.4.5 and 0.4.6, both languages, by the packs on the disk. Fixed Vanilla: to be confirmed that it does not hold the mod
@@ -71,3 +73,13 @@ For a player of today: `player.additem xx000D50 1` in the console, xx is the pla
 ## Links
 
 [Mod 2471](../ideas/oblivion/nexus-2471.md) · [verdicts](../ideas/oblivion/VERDICTS.md) · [plan 182](../../OblivionRemastered/plans/182_komp047.md)
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-27 13:37 +03:00)
+
+- What was done: A new archmage gets the key of Frostcrag Spire beside robe and hood, a hero who is archmage already gets it once, row `tower_key`.
+- Where: pack 0.5.0.
+- How verified: The key was given in the game on the trial pack t3, run key152232, and the door of 0.4.6 without it is on film, run olddoor150245, both named above. The class was searched, no other gift was lost.

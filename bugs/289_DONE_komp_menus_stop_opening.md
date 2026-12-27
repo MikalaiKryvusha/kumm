@@ -1,5 +1,7 @@
 # Bug 289 — From graphics to another page, the menu closed there, and no menu of the game opens any more
 
+> ✅ **DONE, pack 0.4.6.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** ✅ repaired in the code that goes into 0.4.6, the menu «Графика» calls the freeze with `false`. Seven ways out of the window after the menu, 24 December 2026 13:13 to 13:15, run g3: the stack of menus is 0 each time and the window opens again, [report](../testcases/reports/2026-12-24_komp046_menu_hand.md). No released pack ever had the fault. The file gets its DONE when 0.4.6 is out
 **Severity:** S1 for 0.4.6: an ordinary way of a player, and afterwards he can neither save nor quit by the menu. The released 0.4.5 does not have this code, `iso.py plain` is fine there
 **Version/build:** Full RU 0.4.5, candidate c7, game 1.512.105.0. The same with the released module of graphics and with the one of 0.4.6 · **When/context:** 2026-12-24 07:41 +03:00 Minsk, seat game045c, runs r8c and r9a
@@ -97,3 +99,13 @@ Closed from the living page everything is well, that is why `visits` and `cases`
 ## Links
 
 [Report r9](../testcases/reports/2026-12-24_komp046_r9.md), Found 4 · [report r8](../testcases/reports/2026-12-24_komp045_c7_r8.md)
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-27 13:37 +03:00)
+
+- What was done: The menu «Графика» calls the freeze of the game with `false`, so nothing of ours stays in the stack of menus.
+- Where: pack 0.4.6.
+- How verified: Seven ways out of the window, the stack is 0 each time and the window opens again, [report](../testcases/reports/2026-12-24_komp046_menu_hand.md). No released pack ever had the fault.

@@ -1,5 +1,7 @@
 # Bug 309 — The game hangs at the title, the core walks a list of the game that has become a ring
 
+> ✅ **DONE, pack 0.5.0.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔬 seen once, the place of the hang is read, who has spoilt the list is a hypothesis with one strong witness
 **Severity:** S1: the game does not start, the window does not answer, only the task manager ends it. HOUSE_RULES 38
 **Version/build:** Full RU 0.5.0, trial pack t9_chosen of 25 December 2026, catalogue 30a13062dfd5, voice SynthVoiceRu, 1.512.105.0. The two mods concerned are the ones of 0.4.0 to 0.4.6 too
@@ -39,4 +41,14 @@ The mod repeats what MSPR has done a second before, in the thread of the game: 3
 
 ## Links
 
-[Bug 281](281_DONE_komp_lua_second_thread.md), other scripts on the second thread · [bug 202](202_komp_load_hang.md), a hang at a load, another place · [bug 304](304_komp_ue4ss_fault_at_start.md)
+[Bug 281](281_DONE_komp_lua_second_thread.md), other scripts on the second thread · [bug 202](202_komp_load_hang.md), a hang at a load, another place · [bug 304](304_DONE_komp_ue4ss_fault_at_start.md)
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2026-12-27 13:37 +03:00)
+
+- What was done: TesSyncMapInjector has left the pack at his word. MSPR writes the same 585 pairs in the thread of the game.
+- Where: pack 0.5.0.
+- How verified: The published pack holds neither its folder nor its line in `mods.txt`, read on 27 December 2026. The hang was seen once and never without it. That its second thread spoilt the list stays the best hypothesis and no proof.

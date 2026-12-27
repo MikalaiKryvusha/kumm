@@ -1,6 +1,6 @@
 # Test cases: the game starts late behind its loaders, bug 307
 
-> **Created:** 2026-12-25 · **Parent:** [bug 307](../bugs/307_komp_perffix_names_before_the_game.md) · **Status:** run on 25 December 2026, [report](reports/2026-12-25_komp_late_start307.md)
+> **Created:** 2026-12-25 · **Parent:** [bug 307](../bugs/307_DONE_komp_perffix_names_before_the_game.md) · **Status:** run on 25 December 2026, [report](reports/2026-12-25_komp_late_start307.md)
 > **Basis:** the goal of bug 307, «no module of the pack calls into the engine before the main thread of the game has run» · the timing of the player, 5.95 s
 > **Stand:** `testcases/tools/komp_late_start.py`, a repaired `version.dll` stands in for the installed one and goes back afterwards
 

@@ -1,6 +1,6 @@
 # Launcher 0.6.0 · catalogue instructions
 
-> 24 December 2026 Minsk · [Plan 85](../../plans/85_epic84_manifest.md) · [Bug 304](../../bugs/304_komp_ue4ss_fault_at_start.md) · Codex
+> 24 December 2026 Minsk · [Plan 85](../../plans/85_epic84_manifest.md) · [Bug 304](../../bugs/304_DONE_komp_ue4ss_fault_at_start.md) · Codex
 
 ## Work
 

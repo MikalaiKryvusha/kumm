@@ -249,7 +249,7 @@ mechanized: testcases/tools/test_icon_conflict.cjs drops a committed reply with 
 ### EXP-0881 · 2026-12-26 · ❌→✅ · #oblivion #travel #dialogue
 class: moving-the-player-in-a-dialogue-result
 mechanized: tools/pack050/test_travel.py test_return_trips checks every travel reply and both quest branches.
-**Lesson:** A goodbye still has a speaker to update. Queue the trip in the reply and consume it in GameMode before charging. Measure the purse after arrival. Verify refusal and a fresh order separately. [Bug 311](bugs/311_komp_spire_coach_crash.md) · [t12](testcases/reports/2026-12-26_komp050_t12.md).
+**Lesson:** A goodbye still has a speaker to update. Queue the trip in the reply and consume it in GameMode before charging. Measure the purse after arrival. Verify refusal and a fresh order separately. [Bug 311](bugs/311_DONE_komp_spire_coach_crash.md) · [t12](testcases/reports/2026-12-26_komp050_t12.md).
 
 ### EXP-0882 · 2026-12-26 · ❌→✅ · #oblivion #alchemy #testing
 class: ingredient-selection-before-create
@@ -441,7 +441,7 @@ none-cheap: reading a stack needs a person, the thread start is one command of c
 **Tried / did:** read the stack down to the first frame of the thread, disassembled the call in `version.dll`, read the table of names it walks, then compared the delay after «fixes set up» in both cases.
 **Result:** ✅ the call comes from OblivionPerfFix, the frames of UE4SS are only its hook on that function. 1.87 s for the player, 1.86 s for us: a clock of its own. ❌ On the way I took the line `[crash]` of its log for the moment of the fault, it is written 3 s later. The name of the dump holds the moment.
 **Lesson:** a frame of a hook is not the caller. Follow the stack to the start of the thread before a module is named. Two logs that disagree by a constant are a delay of one of them, look for its rule before a second fault is invented.
-**Trigger:** a stack with UE4SS, MSPR or OBSE between the game and another module → who started this thread?   → link: bugs/307_komp_perffix_names_before_the_game.md
+**Trigger:** a stack with UE4SS, MSPR or OBSE between the game and another module → who started this thread?   → link: bugs/307_DONE_komp_perffix_names_before_the_game.md
 
 ### EXP-0858 · 2026-12-25 · ❌→✅ · #oblivion #camera #testing
 class: verified-on-the-easy-case
@@ -474,7 +474,7 @@ none-cheap: a rule for the one who writes the calls, the calls themselves are in
 ### EXP-0855 · 2026-12-24 · ❌→✅ · #oblivion #testing #stand #team #memory #crash
 **Context:** the last gate of pack 0.4.6, a restart of the installed game on the hidden desktop, sixteen chats open on the machine.
 **Tried / did:** two starts were given up by a limit of 95 s, a third one stood still without a second of the processor and was called hung.
-**Result:** ❌ 0.5 of 49.5 GB of commit memory were free: 18 `claude` and 56 `node` processes held 9 GB, the game 8. ✅ The still game had crashed in the start of UE4SS and showed two message boxes, which nobody sees on that desktop. A dump and its stacks told so in a minute, [bug 304](bugs/304_komp_ue4ss_fault_at_start.md). The word «rare» came from a count, 1 of 219 kept starts, not from a feeling.
+**Result:** ❌ 0.5 of 49.5 GB of commit memory were free: 18 `claude` and 56 `node` processes held 9 GB, the game 8. ✅ The still game had crashed in the start of UE4SS and showed two message boxes, which nobody sees on that desktop. A dump and its stacks told so in a minute, [bug 304](bugs/304_DONE_komp_ue4ss_fault_at_start.md). The word «rare» came from a count, 1 of 219 kept starts, not from a feeling.
 **Lesson:** 1. A chat costs about half a gigabyte. Before a gate ask Windows for the free commit memory, and the seats that have handed over close first. 2. On the hidden desktop a crash behind a message box looks like a hang: the processor stands and the last line of the log is old. Dump, then close. 3. A start limit is measured on a loaded machine, not on a free one.
 **Trigger:** the game stands still on the hidden desktop → processor of the process, last line of `UE4SS.log`, dump. More than eight chats are to run beside the game → free commit memory first.
 

@@ -39,7 +39,7 @@ Functional run: the page and the menu over the living world on his own build, hi
 
 ## 5. Found
 
-- [bugs/298](../../bugs/298_komp_settings_window_brings_ssr_back.md) — the window of the settings brings the trace of the screen back into the water by rays. It has been so in his game since 23 December. Repaired in build 30.
+- [bugs/298](../../bugs/298_DONE_komp_settings_window_brings_ssr_back.md) — the window of the settings brings the trace of the screen back into the water by rays. It has been so in his game since 23 December. Repaired in build 30.
 - The long names of the rows are cut on the page of the game too, «Качество глобального освещени». In the menu the list is narrower and the cut comes earlier, «освещ». Shown to him for his word.
 - The exit 3 of w1 is an access violation in the game thread while the game closed, after four probes with hooks of their own. w2 without them closed with 0.
 

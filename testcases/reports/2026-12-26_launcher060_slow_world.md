@@ -1,6 +1,6 @@
 # Launcher 0.6.0 · real OBSE64 startup past the one-minute boundary
 
-[Bug 304](../../bugs/304_komp_ue4ss_fault_at_start.md) · [integration plan](../../plans/86_epic84_integration.md) · [prior timer control](2026-12-25_launcher060_integration.md)
+[Bug 304](../../bugs/304_DONE_komp_ue4ss_fault_at_start.md) · [integration plan](../../plans/86_epic84_integration.md) · [prior timer control](2026-12-25_launcher060_integration.md)
 
 ## Scope and expected result
 

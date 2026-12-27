@@ -1,6 +1,6 @@
 # Run report: the game starts late with the repaired OblivionPerfFix, bug 307
 
-> **Created:** 2026-12-25 · **Parent:** [bug 307](../../bugs/307_komp_perffix_names_before_the_game.md) · **Status:** both starts passed
+> **Created:** 2026-12-25 · **Parent:** [bug 307](../../bugs/307_DONE_komp_perffix_names_before_the_game.md) · **Status:** both starts passed
 
 ## 1. Work
 

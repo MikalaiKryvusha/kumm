@@ -1,5 +1,7 @@
 # Bug 307 — The performance fix makes engine names before the game has started, and the start ends in a box
 
+> ✅ **DONE, pack 0.5.0.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 **the author has it:** pull request 129 was merged on 26 December 2026 23:41 Minsk, OblivionPerfFix 2.1.0 ships a somewhat wider version with thanks, and the pack 0.5.0 takes his files, private 0133561. Open: a start of candidate p16 and the answer to the player in issue 7 behind the release. Before that it was repaired in our build of OblivionPerfFix and [run in the game](../testcases/reports/2026-12-25_komp_late_start307.md), sent to the author as [pull request 129](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/pull/129). No pack holds it yet, the player has not tried it. History: the cause is read in our dump and in the logs of a player, 2026-12-25 13:07 +03:00 Minsk. The place is found in the source of the author, a repair is written, 2026-12-25 13:19 +03:00. Not reproduced on purpose
 **Severity:** S2: for one player 9 of 12 starts in two days ended or were disturbed this way, on 0.4.1 and on 0.4.2. The pack is then hard to play at all
 **Version/build:** OblivionPerfFix 2.0.2, the newest release of LTSharpe on 25 December 2026. Packs 0.4.1 and 0.4.2 of the player. The installed 0.4.6 holds the same `version.dll` with `CloudEmptyLayerFix=1`. Oblivion Remastered 1.512.105.0, Steam
@@ -55,7 +57,7 @@ Start 12 against our healthy starts of 25 December 2026 (three logs `OblivionPer
 
 The moment of the fault is the name of the dump, `crash_2026_12_22_23_19_26.1847974.dmp`. OblivionPerfFix writes its line at 23:19:29.370: it reports a fault when the thread still stands in it 3 s later, its own words in `OblivionPerfFix-crash.1.txt` of ours are «why written: the thread was still inside this exception's handling 3 s after it».
 
-**Who calls.** The same fault stands in three places of ours: 23 December 11:21:38, 24 December 22:17:47 and 24 December 22:56:47, [bug 304](304_komp_ue4ss_fault_at_start.md). The dump of the third, `.work/bug304/hang_c3rl2b.dmp`, thread 31, read with cdb:
+**Who calls.** The same fault stands in three places of ours: 23 December 11:21:38, 24 December 22:17:47 and 24 December 22:56:47, [bug 304](304_DONE_komp_ue4ss_fault_at_start.md). The dump of the third, `.work/bug304/hang_c3rl2b.dmp`, thread 31, read with cdb:
 
 - the thread begins in `version.dll` and is one of OblivionPerfFix;
 - `version.dll+0x44722` calls `FName::FName(wchar_t const*)` of the game, `exe+0xF3B8B0`, in a loop of five;
@@ -107,4 +109,10 @@ The logs of the player lie in the private repository of the pack, `testcases/rep
 
 ## Links
 
-[Bug 304](304_komp_ue4ss_fault_at_start.md) · [review of OblivionPerfFix](../testcases/reports/2026-12-12_komp_perf201.md) · [the cloud fix measured](../testcases/reports/2026-12-19_komp_perf202.md) · [how the modules come into the game](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md)
+[Bug 304](304_DONE_komp_ue4ss_fault_at_start.md) · [review of OblivionPerfFix](../testcases/reports/2026-12-12_komp_perf201.md) · [the cloud fix measured](../testcases/reports/2026-12-19_komp_perf202.md) · [how the modules come into the game](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md)
+
+## ✅ STATUS: DONE (2026-12-27 13:37 +03:00)
+
+- What was done: LTSharpe has taken the repair, pull request 129, and the pack holds his OblivionPerfFix 2.1.0. The launcher 0.6.0 also collects `OblivionPerfFix-crash*.txt` and the dumps of MSPR for a report.
+- Where: pack 0.5.0.
+- How verified: All four variants of the published composition were started with his file, [report](../testcases/reports/2026-12-27_komp050_morning.md), a start 4 s late passed with our build of the same repair, [report](../testcases/reports/2026-12-25_komp_late_start307.md). The player has the answer in issue 7. Not seen on his machine.

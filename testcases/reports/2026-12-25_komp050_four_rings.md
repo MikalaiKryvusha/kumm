@@ -17,7 +17,7 @@ The installed game through Play on the hidden desktop, the machine lock as kumm-
 - 2026-12-25 18:37 `… open r3 .work/rings050/saves/r2`, build 2, a new start with the save of r2
 - 2026-12-25 18:41 `… open r4 .work/rings050/saves/r2`, build 3, a new start with the same save
 - 2026-12-25 18:46 `… pack bare`, `… open r5 .work/rings050/saves/r2`, no module of rings, no Redux
-- 2026-12-25 18:49 `… pack off`, `… open r6`: the game hung at the title, [bug 309](../../bugs/309_komp_start_hang_sync_map.md). 18:56 `… open r6b`, the pack with Redux, four rings put on and saved
+- 2026-12-25 18:49 `… pack off`, `… open r6`: the game hung at the title, [bug 309](../../bugs/309_DONE_komp_start_hang_sync_map.md). 18:56 `… open r6b`, the pack with Redux, four rings put on and saved
 - 2026-12-25 19:08 `… quiet r9`, build 3, C14, no overlay
 - 2026-12-25 18:58 `… pack on`, `… open r7 .work/rings050/saves/r6b`, build 3 with the save of the old mod
 

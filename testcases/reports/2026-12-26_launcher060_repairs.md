@@ -1,7 +1,7 @@
 # Test run report · launcher 0.6.0, the repairs after the first review
 
 > **Created:** 2026-12-26 22:20 +03:00 Minsk · coordinator 14
-> **Parent:** [epic 84](../../plans/84_EPIC_launcher060.md), the table of findings · [bug 304](../../bugs/304_komp_ue4ss_fault_at_start.md)
+> **Parent:** [epic 84](../../plans/84_EPIC_launcher060.md), the table of findings · [bug 304](../../bugs/304_DONE_komp_ue4ss_fault_at_start.md)
 > **Version:** KrinikOblivionLauncher_0.6.0.exe, SHA-256 7bc6d983593be88f338054608cfc07b8eb20dd5ecfa31cbc8fc79eb8f522f749, branch feature/launcher-dead-ends c0f160a. Local, not published
 
 ## Work

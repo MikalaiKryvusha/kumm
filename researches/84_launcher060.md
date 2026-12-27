@@ -7,7 +7,7 @@
 >
 > Манифест - наше ДНК
 
-From the preceding coordinator's thread, «0,6,0 будет версия лаунчера следующая, раз она так экономит трафик». The measured saving is disk reads, 3.4 to 1.2 copies on the small update fixture. The 35 MB download is outside this change. See [architecture review](../testcases/reports/2026-12-24_komp045_architecture.md), [bug 304](../bugs/304_komp_ue4ss_fault_at_start.md), [launcher backlog](../plans/launcher057_backlog.md) and EXP-0762.
+From the preceding coordinator's thread, «0,6,0 будет версия лаунчера следующая, раз она так экономит трафик». The measured saving is disk reads, 3.4 to 1.2 copies on the small update fixture. The 35 MB download is outside this change. See [architecture review](../testcases/reports/2026-12-24_komp045_architecture.md), [bug 304](../bugs/304_DONE_komp_ue4ss_fault_at_start.md), [launcher backlog](../plans/launcher057_backlog.md) and EXP-0762.
 
 ## Evidence and design
 

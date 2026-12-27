@@ -1,5 +1,7 @@
 # Bug 279 · Fixed Vanilla stayed behind Full: old Russian voices, Performance Fix, UE4SS and menu module
 
+> ✅ **DONE, pack 0.4.4.** The section at the end says how it was verified, the status lines below are history.
+
 > ✅ **DONE, public since pack 0.4.4.** The section at the end says how it was verified, the status lines below are history.
 
 > **Created:** 2026-12-23 18:00 +03:00 Minsk · **Updated:** 2026-12-23 18:15 +03:00 +03:00 · **Severity:** S1, the owner's trust and every player of Fixed Vanilla
@@ -55,3 +57,9 @@ TWINS: searched every shared path of all four Fixed variants against Full — fo
 - What was done: Fixed Vanilla has the Russian voices, the newest OblivionPerfFix, UE4SS and menu module, and `tools/editions.py` refuses an edition that stays behind.
 - Where: public since pack 0.4.4.
 - How verified: both languages in the game and four updates by the public launcher, [run](../testcases/reports/2026-12-23_komp044_fixed.md).
+
+## ✅ STATUS: DONE (2026-12-27 13:37 +03:00)
+
+- What was done: Fixed Vanilla has the Russian voices, the Performance Fix, UE4SS and the menu module of Full, and `tools/editions.py` refuses an edition that falls behind.
+- Where: pack 0.4.4.
+- How verified: Both languages ran in the game for 0.4.4, [runs](../testcases/reports/2026-12-23_komp044_fixed.md). On 27 December 2026 both Fixed editions of 0.5.0 were installed and started, [report](../testcases/reports/2026-12-27_komp050_morning.md).

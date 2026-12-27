@@ -1,5 +1,7 @@
 # Bug 298 — The window of the settings brings the trace of the screen back into the water by rays
 
+> ✅ **DONE, pack 0.5.0.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** 🔧 repaired in `feature/water-rays`, KrinikOblivionGraphics 1.1.0 build 30, run w2 passes 32 of 32. In his own game since 24 December 2026 17:15, 32 of 32 there too, [report](../testcases/reports/2026-12-24_komp_own_menu_installed.md), his eye is open
 **Severity:** S2: with the water by rays on, the reflection of the finished picture lies in the water again, the trail of the bow with it, and nothing says so
 **Version/build:** KrinikOblivionGraphics 1.1.0 build 13, his own 0.4.4 since 23 December 2026 14:26. No published pack has the water by rays · **When/context:** 2026-12-24 16:06 +03:00, run w1, the join of the menu with the water, seat main045h
@@ -42,3 +44,9 @@ Run w1 ended with exit 3, an access violation in the game thread while the game 
 ## Decisions made without the owner
 
 The water by rays stays out of 0.4.6 by his word of 15:57, so nothing of this goes into the pack.
+
+## ✅ STATUS: DONE (2026-12-27 13:37 +03:00)
+
+- What was done: Two frames after the page of the settings is made the module calls `water.follow()`, the numbers of the water by rays come back at once.
+- Where: pack 0.5.0.
+- How verified: 32 of 32 in the game and again in his own installation, [report](../testcases/reports/2026-12-24_komp_own_menu_installed.md). The published `main.lua` holds the call, the case of `test_water_page.lua` passes on it.
