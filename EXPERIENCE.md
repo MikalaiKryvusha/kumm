@@ -156,7 +156,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -171,6 +171,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
      repaint-after-build, rule-half-applied, rule-overapplied, shader-owns-its-own-formula, shared-state-two-owners,
      stale-stand, stand-differs-from-owner-world, text-color-blind-to-background, translator-delay, wrong-api-assumption,
      wrong-model-of-the-frame, wrong-proxy, scope-wider-than-ask, eyeballed-number, visual-proxy-for-mechanic,
+     one-step-expectation-on-a-merged-list,
      scripted-edit-anchor-unchecked, cheat-left-on-in-owner-game, test-toggle-left-changed, repro-condition-not-established, environment-assumed-not-probed, guard-not-run, experiment-left-live, bp-post-hook-silent, unguarded-remote-read, known-trap-walked-again, tool-format-assumed, map-not-read-before-probe, comment-wrap-broke-script, address-space-ceiling,
      stand-output-aliases-game-root, full-sheet-review-hides-control-scale-defects, kuips-layer-shared-captures, lfs-file-size-and-player-bandwidth, future-task-mistaken-for-stop,
      game-bootstrap-leaves-client-running, game-log-console-and-ambiguous-stand-description,
@@ -192,6 +193,8 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > | `shared-archive-amplifies-update` | a tiny change invalidates a large mixed archive |
 > | `settings-change-reapplied` | a migration overwrites a player's later choice |
 > | `field-dropped-in-rebuild` | a field or section silently lost when an artifact was regenerated |
+> | `requested-skill-exceeds-the-base-field` | setup truncates a value before a gameplay test |
+> | `secondary-effect-counted-as-one-contact` | a later sample combines direct and sustained damage |
 >
 > The `#tags` are **trigger-tags**: before a task, grep by the task's tags and QUOTE the relevant
 > lessons in your report (id + one line) — or state "no relevant lessons". An unquoted recall is
@@ -200,6 +203,34 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0924 · 2026-12-28 · ❌→✅ · #oblivion #skills #combat
+class: requested-skill-exceeds-the-base-field
+mechanized: private pack testcases/tools/komp_combat_skills.py, set_weapon_skill
+**Context:** A neutral trial could reach 200. Asking directly for 400 and adjusting the result stopped at 299.
+**Tried / did:** Read base and modified values together on a disposable hero. Changed the base by bounded increments, waited for the normal skill transfer and rechecked the effective value.
+**Result:** Reached 400 twice and returned to zero twice. Live sword and hammer contacts at 400 matched the expected damage. See [bug 323](bugs/323_komp_neutral_hit.md).
+**Lesson:** Establish what a setup command can represent before inferring a gameplay limit from its readback.
+**Trigger:** Testing a skill beyond 100 → inspect both values again after the transfer and before contact.
+**Not for:** Claims about natural training or the contents of an old save.
+
+### EXP-0923 · 2026-12-28 · ❌→✅ · #oblivion #combat #measurements
+class: secondary-effect-counted-as-one-contact
+mechanized: private pack testcases/tools/komp_combat_skills.py, blade_samples and sustained_loss
+**Context:** A single later HP reading counted both the sword hit and a timed effect.
+**Tried / did:** Sampled the same fresh target at several times. Compared successive rates with the independently documented light Blade effect.
+**Result:** At skill 98, 39.58688354 HP lost with the effect and 12.58688354 on a fresh isolated contact. The difference was 27.
+**Lesson:** Identify a timed contribution independently of the direct-hit oracle. Exclude only the verified case, preserve the trace and keep the original acceptance tolerances.
+**Trigger:** Measuring instantaneous damage where a secondary effect can occur → measure a time series and require a plateau for an ordinary hit.
+**Not for:** Discarding unexplained outliers, failed actions or missed shots.
+
+### EXP-0922 · 2026-12-27 · ❌→✅ · #oblivion #pack #tests
+class: one-step-expectation-on-a-merged-list
+mechanized: `.work/ft_060_d6/tools/pack050/test_build.py` · test_the_hook_pad_is_gone_and_the_other_script_mods_stay
+**Context:** The Full pack removed a hook helper, split Tweaks and added the WildlifeStages switch. The removal test compared the whole result to the old list minus one row.
+**Result:** It failed on the new camera, then on WildlifeStages. The isolated change and the complete ordered list both passed after specifying both contracts. All 31 composer tests passed.
+**Lesson:** Exercise a removal by itself against its exact input. Independently enumerate the permitted additions and substitutions for the complete variant. Preserve the comparison of every unrelated entry.
+**Trigger:** Several features change the same ordered list in one candidate.
 
 ### EXP-0894 · 2026-12-27 · ❌→✅ · #oblivion #perffix #benchmark #stand #claims
 class: tool-of-another-measures-another-thing
