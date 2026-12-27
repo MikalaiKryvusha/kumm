@@ -4,7 +4,7 @@
 
 ## 27 December 2026 · Handover of coordinator 20, the work on 0.5.1 has begun
 
-✅ **0.5.0 is public since 13:03:56 and tested out of GitHub,** [report](testcases/reports/2026-12-27_komp050_release.md). v0.5.0 is private d864576 and public 8ae6421. No player has written yet.
+✅ **0.5.0 is public since 13:03:56 and tested out of GitHub,** [report](testcases/reports/2026-12-27_komp050_release.md). v0.5.0 is private d864576 and public 8ae6421, public main has gone on with the notes alone. No player has written yet.
 
 🎯 **The next version,** [plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md), [OWNER] 27 December 2026 13:44 Minsk · «Может ты дальше будешь над модами сборки работать для следующей версии? План следующей версии написать может стоит». The coordinator works on the mods, autonomously.
 
@@ -17,6 +17,7 @@
 - [ ] 3. **When the game is free,** one run for bug 315 (W17, W10), [bug 303](bugs/303_komp_first_start_mark_before_numbers.md) (C3, C4) and [bug 173](bugs/173_komp_altar_name.md) (names of a spell, a staff and a potion behind a restart).
 - [ ] 4. **The film is the work of the second agent alone,** chat afb1e063-5035-461d-b35d-72dcd9bc4587, he talks to it himself, [OWNER] 27 December 2026 13:44 Minsk · «Работой над тизером занимается же второй агент». The coordinator hands over the game and looks at the finished cut before Nikolai does. It goes public by his word alone.
 - [ ] 5. **Epic 186, phase 7:** answer players. 0.5.0 proves itself until 10 January 2027: no open message of a crash or a lost save, then the list of old releases goes to him and only his word deletes them.
+- [ ] 5a. 🔴 **Two pictures of the notes of 0.5.0 are shot anew,** a sign with the name of the town and an inn with porch and board, his word of 27 December 14:16 in the [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md). `roads.webp` left the page and the text of the release at 14:30, public main holds it no more, 33 pictures are whole. Coordinator 21 shoots since 14:29, then looks at every picture of 0.5.0 with the same question, `sliders_*.webp` first. Nikolai sees the new ones before the page does. The text of the release is changed by `gh release edit v0.5.0 --notes-file`, its pictures carry full addresses.
 - [ ] 6. **Shown to him,** the three hours of Bruma, HTTPS 50985 `/bruma_views.html`. Which one goes into the README is his word, no hurry. The pictures of ale and mead are row 9 of plan 189, they go through the gallery.
 - [ ] 7. **Named to him and open:** a full chest, frames with the game in front (L4, A6), the camera on horseback, the voice of the atronach by ear. He keeps the fight of beasts and undead for himself.
 - [ ] 8. ⚠️ **Read by nobody else yet,** for the one reader of the batch of 0.5.1: `tools/hooks/media-gate.mjs`, `komp043_publish.py` upload, `komp_draft_look.cjs`, `tools/private_pages.mjs`, `tools/pack050/build.py` on its new base, build 40 of the graphics module. No judge pass at this closing, that is owed with them.
