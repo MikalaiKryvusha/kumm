@@ -34,8 +34,8 @@ The earlier guess: the game builds the name of an effect on an attribute out of 
 
 The [live filter check](../testcases/reports/2026-12-28_komp060_live29.md) passed for the two attributes and inspected 22 lines. The second tab label ends at «Негативные послед» on both pages in 4K. The filter-entry check excludes headers. Preserve both filters and the existing navigation and layout.
 
-- [ ] Update only the two Russian tab labels in ST_AltarStaticTexts, both editions and voices. Preserve all English records. Check the real container against the previous candidate, malformed input, repeat and recovery.
-- [ ] Inspect both tabs in Full RU with focus on each. Require readable complete titles, navigation ornaments and controls. Verify the list still switches and shows the correct effects. Leave Fixed and every other outstanding surface open until observed.
+- [x] Updated only the two Russian tab labels in ST_AltarStaticTexts, both editions and voices. All English records preserved. Checked actual containers, malformed input, repeat and recovery.
+- [x] [Both tabs on Full RU in 4K](../testcases/reports/2026-12-28_komp060_d8.md) show complete titles and controls and switch effects. Fixed and the other surfaces remain open.
 
 - [x] 1. The row `effect_names` changes the texts in the Russian variants of both editions, rule 46i. Two neighbours went with them: «Вы создали {0} новый зелье.» is «Создано зелий: {0}» now, «Вы успешно собрали {0}.» is «Собрано: {0}». How a text of the game is changed: tools/pack050/soul_sentence.py and words_and_rooms.py of the private half.
 - [x] 2. `test_effect_names.py`, three cases on 0.5.0 and on the trial d5: the five keys say the new form, no other key has changed, the English text is untouched.

@@ -25,7 +25,7 @@ Maintain the last complete slider settings across an interrupted replacement and
 
 - [x] Keep the file on failed recovery, interrupted replacement and disk full. Retry from the settings page and reopen with the new values. [Build 42 report](../testcases/reports/2026-12-28_komp060_d7.md).
 - [x] Exercise real files in a disposable directory, the packaged script as negative control, the source and prepared script as positive controls. No polling or writes on a normal unchanged start.
-- [ ] Check the new candidate in the game with protected settings and saves. Keep the old build and its evidence separate.
+- [x] [Full RU d8](../testcases/reports/2026-12-28_komp060_d8.md) recovered all 19 rows byte for byte from the truncated copy. A second boot with intact preferences completed normally. The two-fault injection remains a separate disk test.
 
 ### Build 41
 
