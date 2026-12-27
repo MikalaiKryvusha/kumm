@@ -110,7 +110,7 @@ def digest(file):
 def state():
     """Saves, settings and what the kit touches in the folder of the game. Logs and dumps may change."""
     saved = Path(os.environ["USERPROFILE"]) / "Documents/My Games/Oblivion Remastered/Saved"
-    files = [f for part in ("Config", "SaveGames") for f in (saved / part).rglob("*") if f.is_file()]
+    files = [f for part in ("Config", "SaveGames") for f in (saved / part).rglob("*") if f.is_file() and "CrashReportClient" not in f.parts]  # the game makes one of those at every start
     files += [f for f in BIN.iterdir() if f.is_file() and f.suffix.lower() in (".dll", ".ini", ".exe")]
     files += [f for f in (BIN / "ue4ss").rglob("*") if f.is_file() and f.suffix.lower() not in (".log", ".dmp")]
     return {str(f): digest(f) for f in files}
