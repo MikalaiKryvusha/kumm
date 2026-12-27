@@ -1,6 +1,6 @@
 // The page of a DRAFT release as GitHub renders it: node testcases/tools/komp_draft_look.cjs <tag> <folder for the stills>
 //   GitHub gives the finished HTML of the text to whoever may see the draft (application/vnd.github.html+json), gh asks for it with its own login.
-//   every picture has come and has a size · every film moves · both languages have the same number of points and pictures · every address answers, those that wait for the publication are named
+//   every picture has come and has a size · each language has a multi-frame picture and a button with its own destination · both languages have the same number of points and pictures · every address answers, those that wait for the publication are named
 //   stills of the page, one per screen, 1280 wide as a computer and 390 as a phone
 // Exit 1 when something is missing. komp_page_look.cjs asks the same of a public page. [NOT-TESTED]
 const fs = require('node:fs');
@@ -15,6 +15,23 @@ const gh = (...args) => JSON.parse(execFileSync('gh', ['api', ...args], { encodi
 const bad = [];
 const say = (ok, ...text) => { console.log(ok ? 'PASS' : 'FAIL', ...text); if (!ok) bad.push(text.join(' ')); };
 
+// Inspect the bytes Chrome actually received. A file extension or a GIF header cannot prove motion.
+async function animated(page, response) {
+  if (!response) return false;
+  const type = response.headers()['content-type']?.split(';')[0];
+  if (!['image/gif', 'image/webp'].includes(type)) return false;
+  const bytes = await response.body();
+  if (type === 'image/webp' && (bytes.toString('ascii', 12, 16) !== 'VP8X' || !(bytes[20] & 2))) return false;
+  return page.evaluate(async ({ type, encoded }) => {
+    const data = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+    const decoder = new ImageDecoder({ type, data, preferAnimation: true });
+    try {
+      await decoder.tracks.ready;
+      return decoder.tracks.selectedTrack.frameCount > 1;
+    } finally { decoder.close(); }
+  }, { type, encoded: bytes.toString('base64') });
+}
+
 (async () => {
   fs.mkdirSync(folder, { recursive: true });
   const found = gh(`repos/${REPO}/releases?per_page=100`).find((r) => r.tag_name === tag);
@@ -26,18 +43,46 @@ const say = (ok, ...text) => { console.log(ok ? 'PASS' : 'FAIL', ...text); if (!
   try {
     for (const [device, width] of [['computer', 1280], ['phone', 390]]) {
       const page = await browser.newPage({ viewport: { width, height: 1400 } });
+      const images = new Map();
+      if (device === 'computer') page.on('response', response => {
+        let request = response.request();
+        if (request.resourceType() !== 'image' || !response.ok()) return;
+        while (request) {
+          images.set(request.url(), response);
+          request = request.redirectedFrom();
+        }
+      });
       await page.goto('file:///' + path.resolve(file).replaceAll('\\', '/'), { waitUntil: 'load', timeout: 120000 });
       await page.waitForFunction(() => [...document.querySelectorAll('.markdown-body img')].every((i) => i.complete), null, { timeout: 90000 }).catch(() => {});
       const seen = await page.evaluate(() => {
-        const list = [...document.querySelectorAll('.markdown-body img')].map((i) => ({ alt: i.alt.slice(0, 60), w: i.naturalWidth, shown: Math.round(i.getBoundingClientRect().width) }));
         const heads = [...document.querySelectorAll('.markdown-body h2')];
+        const list = [...document.querySelectorAll('.markdown-body img')].map(i => ({
+          alt: i.alt.slice(0, 60), w: i.naturalWidth, shown: Math.round(i.getBoundingClientRect().width),
+          src: i.currentSrc, link: i.closest('a')?.href,
+          section: heads.filter(h => h.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING).length - 1,
+        }));
         const parts = heads.map((h) => { let points = 0, pictures = 0; for (let e = h.nextElementSibling ?? h.parentElement.nextElementSibling; e && !e.matches('h2') && !e.querySelector(':scope > h2'); e = e.nextElementSibling) { points += e.querySelectorAll('li').length; pictures += e.querySelectorAll('img').length; } return { title: h.textContent.trim(), points, pictures }; });
         return { list, parts, wide: document.documentElement.scrollWidth, links: [...new Set([...document.querySelectorAll('.markdown-body a[href]')].map((a) => a.href))] };
       });
       const empty = seen.list.filter((i) => !i.w || i.shown < 20);
       say(seen.list.length > 0 && !empty.length, device, `${seen.list.length} pictures, all have come`, empty.length ? JSON.stringify(empty) : '');
       say(seen.wide <= width + 1, device, `nothing is wider than the screen, ${seen.wide} of ${width}`);
+      for (const language of ['Русский', 'English']) {
+        const button = seen.list.find(i => i.section < 0 && i.alt === language);
+        const wanted = `https://github.com/${REPO}/blob/main/docs/releases/${tag.slice(1)}.md#${language.toLowerCase()}`;
+        say(button?.link && decodeURI(button.link) === wanted && seen.parts.some(p => p.title === language),
+          device, 'language button', language, button?.link ?? 'missing');
+      }
       if (device === 'computer') {
+        const checked = new Map();
+        for (const [section, part] of seen.parts.entries()) {
+          let moving = false;
+          for (const item of seen.list.filter(i => i.section === section)) {
+            if (!checked.has(item.src)) checked.set(item.src, await animated(page, images.get(item.src)));
+            if (checked.get(item.src)) { moving = true; break; }
+          }
+          say(moving, 'moving picture in', part.title);
+        }
         const [one, two] = seen.parts;
         say(seen.parts.length === 2 && one.points === two.points && one.pictures === two.pictures, 'both languages hold the same', JSON.stringify(seen.parts));
         const waits = [`/blob/main/docs/releases/${tag.slice(1)}.md`, `_${tag.slice(1)}_guide.pdf`];      // both come to main with the publication

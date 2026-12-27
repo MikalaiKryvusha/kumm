@@ -8,7 +8,8 @@ check    compares names, sizes and SHA-256 of every file and the text with the s
 publish  only on the owner's word. Refuses unless check is clean and the tag v<version> is on GitHub, then makes it public and latest.
 A pack made of pieces (cumulative.json, format 3) takes files from earlier releases: check and publish also ask pack/pieces.py whether each of them
 lies there. The public tree is OblivionRemastered/github or KOMP_LAUNCHER_TREE.
-A release that is public already is never touched. [NOT-TESTED]
+Mutating calls require the same draft. Use one publisher at a time: the API cannot lock a draft between
+a status read and a write. Tested with a local service substitute only (TC_quality_m_051.md).
 """
 import hashlib
 import json
@@ -32,11 +33,35 @@ def gh(*args):
 
 def release(tag):
     found = [r for r in json.loads(gh("api", f"repos/{REPO}/releases?per_page=100")) if r["tag_name"] == tag]
-    assert len(found) < 2, "two releases of one tag"
+    if len(found) > 1:
+        raise RuntimeError("two releases of one tag")
     if not found:
         return None, {}
     pages = json.loads(gh("api", "--paginate", "--slurp", f"repos/{REPO}/releases/{found[0]['id']}/assets?per_page=100"))
     return found[0], {a["name"]: a for page in pages for a in page}
+
+
+def require_draft(found, release_id):
+    if not found or found["id"] != release_id or found["draft"] is not True:
+        raise RuntimeError("the release is absent, public or no longer the same draft")
+
+
+def current_assets(tag, release_id):
+    found, assets = release(tag)
+    require_draft(found, release_id)
+    return assets
+
+
+def prepare_asset(tag, release_id, name, path=None):
+    """Refresh before every deletion. A lost reply can hide a completed upload."""
+    local = (path.stat().st_size, digest(path)) if path is not None else None
+    old = current_assets(tag, release_id).get(name)
+    if not old:
+        return False
+    if local and old["state"] == "uploaded" and (old["size"], old["digest"]) == local:
+        return True
+    gh("api", "-X", "DELETE", old["url"].removeprefix("https://api.github.com/"))
+    return False
 
 
 def digest(path):
@@ -64,18 +89,18 @@ def upload(tag, release_id, files, assets):
     started, sent, lock = time.time(), [0, 0], threading.Lock()
 
     def one(path):
-        old = assets.get(path.name)
-        for _ in range(4):
-            if old:
-                gh("api", "-X", "DELETE", old["url"].removeprefix("https://api.github.com/"))
+        for attempt in range(4):
+            if (attempt or path.name in assets) and prepare_asset(tag, release_id, path.name, path):
+                break
             stored, said = send(release_id, path, token)
             if stored:
                 break
             print("again", path.name[:16], said, flush=True)
             time.sleep(8)
-            old = release(tag)[1].get(path.name)            # a broken upload leaves a piece of that name
         else:
-            raise RuntimeError(f"{path.name} does not go up")
+            last = current_assets(tag, release_id).get(path.name)
+            if not last or not same(path, last):
+                raise RuntimeError(f"{path.name} does not go up")
         with lock:
             sent[0] += path.stat().st_size
             sent[1] += 1
@@ -120,31 +145,48 @@ def main(version, action, stage):
     title = "Krinik Oblivion Mod Pack " + version
     found, assets = release(tag)
     if action == "sync":
-        assert not found or found["draft"], "this release is public"
+        if found:
+            require_draft(found, found["id"])
         if not found:
             gh("release", "create", tag, "-R", REPO, "--draft", "--target", "main", "--title", title, "--notes-file", stage / "patch.notes.md")
             found, assets = release(tag)
         # The large files first, they are the same in every candidate. manifest and cumulative.json last, they name all the others.
         files = sorted((stage / "patch").iterdir(), key=lambda p: (p.suffix == ".json", -p.stat().st_size))
+        if not found:
+            raise RuntimeError("no draft after creation")
+        release_id = found["id"]
+        require_draft(found, release_id)
+        if not files or not all(p.is_file() for p in files):
+            raise ValueError("empty or incomplete patch directory")
         for name in assets.keys() - {p.name for p in files}:
-            gh("api", "-X", "DELETE", assets[name]["url"].removeprefix("https://api.github.com/"))
+            prepare_asset(tag, release_id, name)
             print("left", name)
         upload(tag, found["id"], [p for p in files if not (p.name in assets and same(p, assets[p.name]))], assets)
+        current_assets(tag, release_id)
         gh("release", "edit", tag, "-R", REPO, "--title", title, "--notes-file", stage / "patch.notes.md")
         found, assets = release(tag)
+        require_draft(found, release_id)
     elif action not in ("check", "publish"):
         raise SystemExit(__doc__)
-    assert found, "no release of this tag"
+    if not found:
+        raise RuntimeError("no release of this tag")
     wrong = differences(stage, found, assets)
     print("draft" if found["draft"] else "public", found["id"], len(assets), "files", sum(a["size"] for a in assets.values()), "bytes", wrong or "equal to the stage")
     if wrong or action != "sync" and not (pictured(stage) and sources(stage)):
         raise SystemExit(1)
     if action == "publish":
-        assert found["draft"], "public already"
-        assert json.loads(gh("api", f"repos/{REPO}/git/ref/tags/{tag}"))["ref"].endswith(tag)
+        release_id = found["id"]
+        require_draft(found, release_id)
+        if json.loads(gh("api", f"repos/{REPO}/git/ref/tags/{tag}"))["ref"] != "refs/tags/" + tag:
+            raise RuntimeError("release tag missing")
+        found, assets = release(tag)
+        require_draft(found, release_id)
+        if differences(stage, found, assets):
+            raise RuntimeError("draft changed before publication")
         gh("api", "-X", "PATCH", f"repos/{REPO}/releases/{found['id']}", "-F", "draft=false", "-f", "make_latest=true")
-        found, _ = release(tag)
-        assert not found["draft"], "still a draft"
+        found, assets = release(tag)
+        if not found or found["id"] != release_id or found["draft"] is not False or differences(stage, found, assets):
+            raise RuntimeError("release was not published as checked")
         print("public", found["html_url"], found["published_at"])
 
 

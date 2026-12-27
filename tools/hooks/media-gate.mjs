@@ -18,20 +18,25 @@
 // GAP:            whether the picture is beautiful, that is for the eye
 // ON-REAL-PATH:   27 December 2026 13:01, a feat commit on mods/ of the public half was refused there, KUMM .work/coord19
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
+import { existsSync, statSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
 import path from 'node:path';
 
 const SEEN = /^(mods\/|tools\/pack\d+\/)(?!.*(?:^|\/)(?:test_|README|version\.json))/;
 const PACKS = ['D:/work/ai_sandbox/OblivionRemastered', 'D:/work/ai_sandbox/OblivionRemastered/github'];
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 27 }).trim();
 const lines = (text, key) => text.split(/\r?\n/).filter((x) => x.startsWith(key + ':')).map((x) => x.slice(key.length + 1).trim());
-const there = (repo, file) => existsSync(path.isAbsolute(file) ? file : path.join(repo, file));
+function there(repo, file) {
+  if (!file) return false;
+  const entry = statSync(path.resolve(repo, file), { throwIfNoEntry: false });
+  return entry?.isFile() && entry.size > 0;
+}
+const payment = row => /^([0-9a-f]{7,40})\s+(.+)$/i.exec(row);
 
 /** Commits with `Media: wait` that no later `Media-for:` has paid. */
 function debts(repo, ...range) {
-  const log = git(repo, 'log', '--format=%h%x1f%s%x1f%b%x1e', ...range).split('\x1e').map((x) => x.trim()).filter(Boolean).map((x) => x.split('\x1f'));
-  const paid = log.flatMap(([, , body]) => lines(body ?? '', 'Media-for')).map((x) => x.split(/\s+/)[0]);
-  return log.filter(([sha, , body]) => lines(body ?? '', 'Media').some((x) => x.startsWith('wait')) && !paid.some((p) => p.length >= 7 && (p.startsWith(sha) || sha.startsWith(p))));
+  const log = git(repo, 'log', '--format=%H%x1f%s%x1f%b%x1e', ...range).split('\x1e').map((x) => x.trim()).filter(Boolean).map((x) => x.split('\x1f'));
+  const paid = log.flatMap(([, , body]) => lines(body ?? '', 'Media-for')).map(x => payment(x)?.[1].toLowerCase()).filter(Boolean);
+  return log.filter(([sha, , body]) => lines(body ?? '', 'Media').some((x) => x.startsWith('wait')) && !paid.some((p) => sha.startsWith(p)));
 }
 
 function commitMessage(file) {
@@ -41,9 +46,13 @@ function commitMessage(file) {
     console.error(`media-gate: ${why}\n  Media: <file that lies there> · Media: none, <why> · Media: wait, <the run that films it>\n  A picture is taken while the thing is built, house rule 4a.`);
     process.exit(1);
   };
+  const paid = new Set();
   for (const row of lines(text, 'Media-for')) {
-    const [sha, picture] = row.split(/\s+/);
-    if (!picture || !there(repo, picture)) no(`Media-for ${sha}: no such file, ${picture ?? 'none named'}`);
+    const match = payment(row);
+    if (!match || !there(repo, match[2])) no(`Media-for needs a commit and a nonempty file: ${row}`);
+    try {
+      paid.add(git(repo, 'rev-parse', '--verify', match[1] + '^{commit}'));
+    } catch { no(`Media-for: unknown or ambiguous commit ${match[1]}`); }
   }
   if (!/^(feat|fix)\b/.test(text.trimStart())) return;
   const touched = git(repo, 'diff', '--cached', '--name-only').split('\n').filter((x) => SEEN.test(x));
@@ -53,11 +62,11 @@ function commitMessage(file) {
   for (const row of said) {
     if (/^none\b/.test(row)) { if (row.replace(/^none[,\s]*/, '').length < 8) no('«none» wants its reason'); continue; }
     if (/^wait\b/.test(row)) {
-      const owed = debts(repo, '-n', '400', 'HEAD').filter(([sha]) => !text.includes(sha));
+      const owed = debts(repo, '-n', '400', 'HEAD').filter(([sha]) => !paid.has(sha));
       if (owed.length) no(`${owed[0][0]} «${owed[0][1]}» still waits for its picture, take that one first`);
       continue;
     }
-    if (!there(repo, row)) no(`no such file: ${row}`);
+    if (!there(repo, row)) no(`not a nonempty file: ${row}`);
   }
 }
 
