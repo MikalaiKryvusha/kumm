@@ -4,6 +4,7 @@
     "researches/oblivion/mod_audit/review_051.md": "Проверка 0.5.1",
     "researches/oblivion/mod_audit/people21_syncmap.md": "Модели персонажей",
     "researches/oblivion/mod_audit/audit_old_mods.md": "Старые моды",
+    "researches/oblivion/mod_audit/audit_treasure.md": "Добыча и цены",
     "researches/oblivion/mod_audit/audit_balance.md": "Баланс боя",
     "researches/oblivion/mod_audit/review_combat_quality_p_2.md": "Боевые навыки",
     "researches/oblivion/mod_audit/review_060_quality_p_2.md": "Повторная проверка 0.6.0",
@@ -180,6 +181,7 @@
     "researches/oblivion/mod_audit/review_051.md",
     "researches/oblivion/mod_audit/people21_syncmap.md",
     "researches/oblivion/mod_audit/audit_old_mods.md",
+    "researches/oblivion/mod_audit/audit_treasure.md",
     "researches/oblivion/mod_audit/audit_balance.md",
     "researches/oblivion/mod_audit/review_combat_quality_p_2.md",
     "researches/oblivion/mod_audit/review_060_quality_p_2.md"
@@ -233,7 +235,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "testcases/reports/2026-12-24_komp045_leaves_cost.md"
+        "testcases/reports/2026-12-24_komp045_leaves_cost.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "KrinikOblivionTweaks",
       "author": "Krinik",
@@ -241,7 +244,15 @@
       "nexus": null,
       "section": "Интерфейс и камера",
       "effect": "Колесо мыши приближает и отдаляет камеру, и выбранное расстояние сохраняется. В фильтрах алхимии цветки отмечают эффекты, зелье с которыми можно сварить сейчас. Стрелы лежат десять минут, корень Нирна слышен вчетверо дальше, а во многих колодцах видна вода. Стекло перегонных кубов, реторт, песочных часов и хрустальных шаров стало заметным: у него есть край и блики. Счётчик FPS в углу экрана обновляется дважды в секунду. При спринте угол обзора больше не расширяется. Когда заканчивается магический эффект, герой и его снаряжение выглядят как прежде. Листва на ветру меньше мерцает, ошибку в шейдерах игры нашёл viktor2097. Мод развивает идеи Alchemy Menu Enhanced автора nathdev, Longer Arrow Duration автора AniHVX, Loud Nirnroot Range автора Chokamah и Oh Well автора electionis.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "balance": [
+        {
+          "group": "KrinikOblivionArrows",
+          "found": "Выпущенные стрелы можно искать до десяти минут. Дополнительных стрел мод не выдаёт.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "krinikoblivionicons",
@@ -1162,7 +1173,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "ideas/oblivion/nexus-2852.md"
+        "ideas/oblivion/nexus-2852.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Rabbit's Real Lights Imperial City",
       "author": "RabbitDoesStuff",
@@ -1172,7 +1184,8 @@
       "effect": "Вечером на улицах Имперского города горят новые огни.",
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
-      "found": "Изменения мода сохранились после объединения с другими модами."
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 12
     },
     {
       "id": "4197",
@@ -1183,7 +1196,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "ideas/oblivion/nexus-4197.md"
+        "ideas/oblivion/nexus-4197.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Rabbit's Real Lights Cheydinhal",
       "author": "RabbitDoesStuff",
@@ -1193,7 +1207,8 @@
       "effect": "Улицы Чейдинхола освещают новые огни.",
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
-      "found": "Изменения мода сохранились после объединения с другими модами."
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 2
     },
     {
       "id": "4460",
@@ -1204,7 +1219,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "ideas/oblivion/nexus-4460.md"
+        "ideas/oblivion/nexus-4460.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Rabbit's Real Lights Bruma",
       "author": "RabbitDoesStuff",
@@ -1214,7 +1230,8 @@
       "effect": "После заката Бруму освещают новые огни.",
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
-      "found": "Изменения мода сохранились после объединения с другими модами."
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 3
     },
     {
       "id": "rabbit-s-real-lights-skingrad",
@@ -1225,7 +1242,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "ideas/oblivion/nexus-5087.md"
+        "ideas/oblivion/nexus-5087.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Rabbit's Real Lights Skingrad",
       "author": "RabbitDoesStuff",
@@ -1235,7 +1253,8 @@
       "effect": "На улицах и в домах Скинграда горят новые огни.",
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
-      "found": "Изменения мода сохранились после объединения с другими модами."
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 6
     },
     {
       "id": "rabbit-s-real-lights-wawnet-inn",
@@ -1246,7 +1265,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "ideas/oblivion/nexus-4316.md"
+        "ideas/oblivion/nexus-4316.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Rabbit's Real Lights Wawnet Inn",
       "author": "RabbitDoesStuff",
@@ -1256,7 +1276,8 @@
       "effect": "В таверне «Ваунет» у Имперского города горят новые огни.",
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
-      "found": "Изменения мода сохранились после объединения с другими модами."
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 1
     },
     {
       "id": "rabbit-s-real-lights-west-weald-inn",
@@ -1267,7 +1288,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "ideas/oblivion/nexus-4015.md"
+        "ideas/oblivion/nexus-4015.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Rabbit's Real Lights West Weald Inn",
       "author": "RabbitDoesStuff",
@@ -1277,7 +1299,8 @@
       "effect": "Таверну «Западный вельд» в Скинграде освещают новые огни.",
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
-      "found": "Изменения мода сохранились после объединения с другими модами."
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 2
     },
     {
       "id": "3100",
@@ -1288,7 +1311,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "ideas/oblivion/nexus-3100.md"
+        "ideas/oblivion/nexus-3100.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Lumière – Lights of Cyrodiil",
       "author": "Tewix",
@@ -1298,7 +1322,8 @@
       "effect": "Фонари освещают дороги у указателей и трактиров.",
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
-      "found": "Изменения мода сохранились после объединения с другими модами."
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 1
     },
     {
       "id": "3433",
@@ -1308,7 +1333,8 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-3433.md"
+        "ideas/oblivion/nexus-3433.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Lanterns of Cyrodiil · Krinik Modified",
       "author": "Skullzy",
@@ -1318,7 +1344,8 @@
       "effect": "Вдоль дорог Сиродила добавлено больше двухсот фонарей.",
       "history": [
         "25 декабря 2026 года, 13:28. «хочу»"
-      ]
+      ],
+      "places": 3
     },
     {
       "id": "3689",
@@ -1452,7 +1479,8 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-4171.md"
+        "ideas/oblivion/nexus-4171.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Inns – Quaint addon · Krinik Modified",
       "author": "monkeyangie",
@@ -1462,7 +1490,8 @@
       "effect": "Возле трактиров появились огороды, сено, плющ и подвесные фонари. Овец и лошадей из исходного мода в сборке нет.",
       "history": [
         "25 декабря 2026 года, 13:28. «хочу» «возможно текстуры или текста придется локализовывать для русской сборки.»"
-      ]
+      ],
+      "places": 12
     },
     {
       "id": "2727",
@@ -1472,7 +1501,8 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-2727.md"
+        "ideas/oblivion/nexus-2727.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Cluttered Bruma · Krinik Modified",
       "author": "Modr9k",
@@ -1482,7 +1512,20 @@
       "effect": "У домов Брумы появились скамейки, цветы в кадках и коврики у дверей.",
       "history": [
         "25 декабря 2026 года, 13:28. «хочу» «покажешь, как выглядит, тогда примем решение, брать или нет»"
-      ]
+      ],
+      "places": 7,
+      "risks": [
+        {
+          "place": "Брума, камень на украшении",
+          "found": "Велкиндский камень стоит 60 монет. Нужно проверить, можно ли его взять.",
+          "advice": "Спросить Николая",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        }
+      ],
+      "wait": true,
+      "question": "Оставить ли велкиндский камень на украшении в Бруме?",
+      "without": "С украшения нельзя будет взять камень.",
+      "scope": "Велкиндский камень стоит 60 монет. Нужно проверить, можно ли его взять."
     },
     {
       "id": "3967",
@@ -1492,7 +1535,8 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-3967.md"
+        "ideas/oblivion/nexus-3967.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "Wayshrines – Quaint addon, side statue variant · Krinik Modified",
       "author": "monkeyangie",
@@ -1502,7 +1546,8 @@
       "effect": "У придорожных святилищ стоят статуи богов, горят свечи, вьётся плющ и летают светлячки. Дорогих подношений из исходного мода в сборке нет.",
       "history": [
         "25 декабря 2026 года, 13:28. «хочу»"
-      ]
+      ],
+      "places": 29
     },
     {
       "id": "5532",
@@ -1649,6 +1694,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3371.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Arena - Infinitum",
@@ -1660,6 +1706,7 @@
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 1,
       "balance": [
         {
           "group": "Arena Infinitum",
@@ -1679,6 +1726,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3264.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Fighter's Guild - Infinitum",
@@ -1690,6 +1738,7 @@
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 8,
       "balance": [
         {
           "group": "Fighters Guild Infinitum",
@@ -1712,6 +1761,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3170.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Dark Brotherhood - Infinitum",
@@ -1723,6 +1773,7 @@
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 1,
       "balance": [
         {
           "group": "Dark Brotherhood Infinitum",
@@ -1742,6 +1793,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3529.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Thieves Guild - Infinitum",
@@ -1753,6 +1805,27 @@
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 170,
+      "risks": [
+        {
+          "place": "Дом Карандиала в Бравиле",
+          "found": "Цель кражи стоит 30 000 монет. Она появляется по заданию. Возможность продать её не подтверждена.",
+          "advice": "Оставить",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        },
+        {
+          "place": "Брума и часовня Бравила",
+          "found": "Два предмета по 25 000 монет появляются только по заданию. Возможность продать их не подтверждена.",
+          "advice": "Оставить",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        },
+        {
+          "place": "Набережная",
+          "found": "В ящике числятся 500 монет. Через него сдают украденную вещь. Доступ к деньгам не подтвердили.",
+          "advice": "Оставить",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        }
+      ],
       "balance": [
         {
           "group": "Thieves Guild Infinitum + Higher Thieves’ Guild Fence Amounts",
@@ -1801,6 +1874,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3734.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Mages Guild - Infinitum",
@@ -1812,6 +1886,22 @@
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 13,
+      "risks": [
+        {
+          "place": "Библиотека Гильдии магов в Корроле",
+          "found": "30 заготовок посохов стоят 90 000 монет. Они лежат в запертом сундуке торговца. Бесплатно их не раздают.",
+          "advice": "Спросить Николая",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        },
+        {
+          "place": "Гильдия магов в Лейавине",
+          "found": "Двенадцать книг по 5000 монет нужны для обучения. Если убрать их, обучение перестанет работать.",
+          "advice": "Оставить",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        }
+      ],
+      "wait": true,
       "balance": [
         {
           "group": "Mages Guild Infinitum + Simple Uncapped Attributes",
@@ -1824,7 +1914,6 @@
           "advice": "Спросить Николая."
         }
       ],
-      "wait": true,
       "question": "Как часто разрешать обмен эссенций на постоянную прибавку?",
       "excess": false,
       "without": "Гильдия перестанет выдавать новые поручения на изучение зверей, изготовление посохов и доставку эликсиров."
@@ -1839,6 +1928,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3858.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Radiant Mages Guild Dungeon Quests · Krinik Modified",
@@ -1850,6 +1940,15 @@
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 107,
+      "risks": [
+        {
+          "place": "Эленглинн и другие подземелья",
+          "found": "В заданиях участвуют 39 магических камней по 1000 монет. Доступ к ним до задания не подтверждён.",
+          "advice": "Оставить",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        }
+      ],
       "balance": [
         {
           "group": "Mages Guild Radiant Necro Quests",
@@ -1902,6 +2001,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5478.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Radiant Knights of the Nine Dungeon Quests · Krinik Modified",
@@ -1913,6 +2013,7 @@
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 100,
       "balance": [
         {
           "group": "KOTN Infinitum + Knights of Nine Radiant Dungeon Quests",
@@ -1932,6 +2033,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5724.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "County Bounties - Bounty Quests for Oblivion Remastered",
@@ -1943,6 +2045,7 @@
       "verdict": "open",
       "open": "Осталось подтвердить действие мода в игре.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 150,
       "balance": [
         {
           "group": "County Bounties",
@@ -1993,6 +2096,7 @@
         "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-2225.md",
         "researches/oblivion/mod_audit/people21_syncmap.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Little Locations",
@@ -2004,6 +2108,503 @@
       "verdict": "open",
       "open": "Проверить свёрнутую страницу, подсказки и награду в сундуке.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 99,
+      "risks": [
+        {
+          "place": "Сиродил, орочья кираса и камень Варла",
+          "found": "Рядом лежат кираса за 940 и камень за 1000 монет. В отчёте предлагают убрать оба предмета.",
+          "advice": "Убрать",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        },
+        {
+          "place": "Сиродил, три пустых камня душ",
+          "found": "Чёрный, большой и великий камни вместе стоят 800 монет. Отчёт предлагает убрать чёрный и великий. Большой обсуждается отдельно.",
+          "advice": "Убрать",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        },
+        {
+          "place": "Затонувший корабль",
+          "found": "Дневник под водой стоит 750 монет. Можно сохранить рассказ и снизить цену.",
+          "advice": "Спросить Николая",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        },
+        {
+          "place": "Камень Варла · 85250 46764 2079",
+          "found": "Цена в монетах 1000.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Орочья кираса · 85318 46766 2070",
+          "found": "Цена в монетах 940.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Эльфийский шлем · 85194 -163667 117",
+          "found": "Цена в монетах 860.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Амулет здоровья · 67695 28843 1123",
+          "found": "Цена в монетах 800.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Дневник с затонувшего корабля · 95262 -166954 -1142",
+          "found": "Цена в монетах 750.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Лук браконьера · 122723 -133207 5017",
+          "found": "Цена в монетах 700.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Дубина с захватом душ · 98085 -118257 182",
+          "found": "Цена в монетах 600.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Эбонитовый шлем · -18210 14238 2796",
+          "found": "Цена в монетах 550.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Стальной тесак · 112554 115980 11554",
+          "found": "Цена в монетах 500.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Чёрный камень душ · 103228 -162831 980",
+          "found": "Цена в монетах 500.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Орочий щит · -149170 39077 11960",
+          "found": "Цена в монетах 460.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Посох · -179043 -24446 4649",
+          "found": "Цена в монетах 400.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Яд против удачи · 28293 158811 27556",
+          "found": "Цена в монетах 316.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Яд против выносливости · 151343 -57587 65",
+          "found": "Цена в монетах 316.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Мантия холода · -35797 152987 34042",
+          "found": "Цена в монетах 300.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Меч · 153910 116037 29153",
+          "found": "Цена в монетах 250.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Ступка и пестик · 53113 984 4942",
+          "found": "Цена в монетах 250.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Реторта · 151300 -57439 98",
+          "found": "Цена в монетах 250.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Зелье восстановления выносливости · -210154 -31330 95",
+          "found": "Цена в монетах 223.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Великий камень душ · 103052 -162761 1016",
+          "found": "Цена в монетах 200.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Алмаз · -158952 41607 11799",
+          "found": "Цена в монетах 200.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Двемерский огненный меч · -180070 -684 7273",
+          "found": "Цена в монетах 200.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Алмаз · -79016 64777 10803",
+          "found": "Цена в монетах 200.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Оружие против троллей · -80252 146511 36664",
+          "found": "Цена в монетах 200.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Учебник стрельбы · 115586 55489 2311",
+          "found": "Цена в монетах 170.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Учебник стрельбы · 171837 -67002 1303",
+          "found": "Цена в монетах 170.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Учебник стрельбы · -38562 128561 21214",
+          "found": "Цена в монетах 170.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Изумруд · -969 10802 1542",
+          "found": "Цена в монетах 160.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Кольцо с сапфиром · 4388 114626 14578",
+          "found": "Цена в монетах 120.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Сапфир · -158959 41610 11800",
+          "found": "Цена в монетах 120.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Сапфир · -79015 64775 10809",
+          "found": "Цена в монетах 120.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Посох подчинения существ · 2184 2418 2963",
+          "found": "Цена в монетах 100.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Большой камень душ · 103068 -162757 1016",
+          "found": "Цена в монетах 100.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Большой камень душ · 98104 -118279 177",
+          "found": "Цена в монетах 100.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Посох устрашения · 182524 26487 19245",
+          "found": "Цена в монетах 100.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Алмаз · -101545 -6289 4848",
+          "found": "Цена в монетах 100.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Щит · 153878 115995 29151",
+          "found": "Цена в монетах 90.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Кольцо с рубином · 4381 114598 14570",
+          "found": "Цена в монетах 80.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Лесной дневник · 103034 -162730 1018",
+          "found": "Цена в монетах 75.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Эльфийские ледяные стрелы · 142876 -30126 617",
+          "found": "Количество 9. Цена в монетах 72.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Мифриловые сапоги · -118983 93154 29803",
+          "found": "Цена в монетах 65.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Двемерские стрелы безмолвия · 84542 23497 1679",
+          "found": "Количество 12. Цена в монетах 60.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Серебряный топор · 105867 -106349 3056",
+          "found": "Цена в монетах 60.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Велкиндский камень · -158931 41639 11797",
+          "found": "Цена в монетах 60.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Велкиндский камень · -104170 36536 14240",
+          "found": "Цена в монетах 60.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Велкиндский камень · -78980 64842 10776",
+          "found": "Цена в монетах 60.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Книга · 31392 30864 138",
+          "found": "Цена в монетах 50.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Книга · 53236 1240 4935",
+          "found": "Цена в монетах 50.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Книга · 40932 -5269 5361",
+          "found": "Цена в монетах 50.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Книга · -104183 36530 14221",
+          "found": "Цена в монетах 50.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Книга · -41986 110971 14797",
+          "found": "Цена в монетах 50.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Золотой самородок · 124521 1339 3552",
+          "found": "Цена в монетах 40.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Серебряный кинжал · 28289 158832 27599",
+          "found": "Цена в монетах 40.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Стальная булава · -144520 7857 6042",
+          "found": "Цена в монетах 40.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Туфли · -149316 39041 11909",
+          "found": "Цена в монетах 40.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Рубин · -101558 -6307 4845",
+          "found": "Цена в монетах 40.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Изумруд · -101534 -6330 4865",
+          "found": "Цена в монетах 40.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Рубашка · -180987 -16281 5347",
+          "found": "Цена в монетах 35.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Мантия некроманта · 145921 45250 8307",
+          "found": "Цена в монетах 30.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Сапфир · -79011 64776 10804",
+          "found": "Цена в монетах 30.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Дневник охотника за головами · 72198 39853 1450",
+          "found": "Цена в монетах 25.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Серебряный самородок · 124513 1374 3553",
+          "found": "Цена в монетах 25.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Рубашка · -180944 -16348 5315",
+          "found": "Цена в монетах 25.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Железный лук · -18549 14626 2678",
+          "found": "Количество 2. Цена в монетах 22.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Серебряные огненные стрелы · -76740 -5548 8493",
+          "found": "Количество 4. Цена в монетах 12.",
+          "advice": "Убрать",
+          "loose": true
+        },
+        {
+          "place": "Капюшон некроманта · 145937 45257 8314",
+          "found": "Цена в монетах 10.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Рубашка · -180899 -16111 5497",
+          "found": "Цена в монетах 10.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Рубашка · 19758 130571 20004",
+          "found": "Цена в монетах 7.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Штаны · 19725 130481 20012",
+          "found": "Цена в монетах 6.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Рубашка · 19679 130533 20005",
+          "found": "Цена в монетах 5.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Туфли · 19696 130477 20008",
+          "found": "Цена в монетах 4.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Меховой шлем · 84524 79504 5691",
+          "found": "Цена в монетах 4.",
+          "advice": "Оставить",
+          "loose": true
+        },
+        {
+          "place": "Свиток очарования · 80882 125882 20668",
+          "found": "Цена в монетах 0.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Свиток восстановления скорости · 110829 -57891 -14",
+          "found": "Цена в монетах 0.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Свиток восстановления удачи · 110832 -57905 -5",
+          "found": "Цена в монетах 0.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Свиток взлома · 110848 -57929 -14",
+          "found": "Цена в монетах 0.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Свиток взлома · 110753 -57777 -14",
+          "found": "Цена в монетах 0.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Свиток очарования · -153301 8697 6498",
+          "found": "Цена в монетах 0.",
+          "advice": "Спросить Николая",
+          "loose": true
+        },
+        {
+          "place": "Свиток обнаружения жизни · -158968 41605 11795",
+          "found": "Цена в монетах 0.",
+          "advice": "Спросить Николая",
+          "loose": true
+        }
+      ],
+      "excess": true,
+      "wait": true,
       "balance": [
         {
           "group": "Little Locations",
@@ -2011,9 +2612,7 @@
           "advice": "Спросить Николая о постоянных прибавках."
         }
       ],
-      "wait": true,
       "question": "Оставить ли постоянные прибавки за находки?",
-      "excess": false,
       "without": "Из мира пропадут добавленные места вместе с их находками."
     },
     {
@@ -2056,7 +2655,8 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-15_komp040_cellars193.md",
-        "ideas/oblivion/nexus-4400.md"
+        "ideas/oblivion/nexus-4400.md",
+        "researches/oblivion/mod_audit/audit_treasure.md"
       ],
       "name": "House Basements · Krinik Modified",
       "author": "El Ha",
@@ -2065,8 +2665,24 @@
       "section": "Приключения",
       "effect": "В шести домах героя появились подвалы. Спутники могут остаться у входа.",
       "verdict": "keep",
-      "found": "Проверили все шесть спусков и подъёмов.",
-      "observed": true
+      "found": "В домах Брумы и Чейдинхола вещи в письменных столах могли исчезнуть при обновлении содержимого.",
+      "observed": true,
+      "places": 6,
+      "risks": [
+        {
+          "place": "Подвал в Лейавине",
+          "found": "Два сильных зелья стоят 583 монеты. Доступ зависит от владения домом.",
+          "advice": "Спросить Николая",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        }
+      ],
+      "wait": true,
+      "question": "Оставить ли оба зелья в подвале?",
+      "without": "В подвале не будет двух сильных зелий.",
+      "scope": "Два сильных зелья стоят 583 монеты. Доступ зависит от владения домом.",
+      "broken": true,
+      "fixed": "Для 0.5.1 подготовили замену двух столов на такие же без обновления содержимого.",
+      "open": "Проверить вещи в столах на старом сохранении. Ранее потерянные вещи исправление не вернёт."
     },
     {
       "id": "2471",
@@ -2079,6 +2695,7 @@
         "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-15_komp040_tower192.md",
         "ideas/oblivion/nexus-2471.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Frostcrag Spire as Mages Guild Questline Reward · Krinik Modified",
@@ -2090,6 +2707,7 @@
       "verdict": "repair",
       "found": "В версиях с 0.4.1 по 0.4.6 никто не выдавал ключ от башни.",
       "open": "Проверить получение ключа после исправления.",
+      "places": 1,
       "balance": [
         {
           "group": "Better Cyrodiil Travel + No Starting Map Markers + Frostcrag",
@@ -2686,7 +3304,8 @@
       ],
       "links": [
         "ideas/oblivion/VERDICTS.md",
-        "ideas/oblivion/nexus-4433.md"
+        "ideas/oblivion/nexus-4433.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Stop combat guard fix",
       "author": "hexaae",
@@ -2695,7 +3314,15 @@
       "section": "Бой и снаряжение",
       "effect": "Стражник, который согласился прекратить бой, возвращается к своим делам, если штраф героя меньше 500 золотых.",
       "verdict": "open",
-      "open": "Нужно увидеть, как стражник останавливает бой."
+      "open": "Нужно увидеть, как стражник останавливает бой.",
+      "balance": [
+        {
+          "group": "Dungeon Detection Fix + StayPutSurrender + EnemysWeaponStaysOnCorpse",
+          "found": "Расстояние, на котором враги поднимают тревогу, сократилось в четыре раза.",
+          "advice": "Спросить Николая о радиусе тревоги в городах."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "5759",
@@ -3415,6 +4042,7 @@
       "links": [
         "ideas/oblivion/VERDICTS.md",
         "researches/oblivion/mod_audit/people21_syncmap.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Respawning Varla and Welkynd Stones · Krinik Modified",
@@ -3426,6 +4054,19 @@
       "verdict": "open",
       "open": "В Анютвиле проверить, что герой получает ровно один камень и тот появляется снова.",
       "found": "Изменения мода сохранились после объединения с другими модами.",
+      "places": 86,
+      "risks": [
+        {
+          "place": "Макаментейн",
+          "found": "Четыре камня Варла стоят по 1000 монет. Их можно собирать повторно. Время до следующего сбора в игре ещё не проверили.",
+          "advice": "Спросить Николая",
+          "source": "researches/oblivion/mod_audit/audit_treasure.md"
+        }
+      ],
+      "wait": true,
+      "question": "Как часто давать герою собирать камни заново?",
+      "without": "После сбора камни больше не появятся.",
+      "scope": "Четыре камня Варла стоят по 1000 монет. Их можно собирать повторно. Время до следующего сбора в игре ещё не проверили.",
       "balance": [
         {
           "group": "Respawning Varla and Welkynd Stones + Valuable Clutter",
@@ -4108,6 +4749,7 @@
         "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_records.md",
         "researches/oblivion/mod_audit/audit_old_mods.md",
+        "researches/oblivion/mod_audit/audit_treasure.md",
         "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Unofficial Oblivion Remastered Patch",
@@ -4132,6 +4774,7 @@
         }
       ],
       "broken": true,
+      "places": 57,
       "balance": [
         {
           "group": "UORP, Deluxe, Bashed Patch, патчи совместимости",
@@ -4775,6 +5418,7 @@
         "testcases/reports/2026-12-24_komp180_tour.md"
       ],
       "verdict": "repair",
+      "effect": "Заменяет значки оружия и доспехов.",
       "found": "Игра не показывала 273 значка доспехов, потому что они лежали в другой папке."
     },
     {
@@ -4789,6 +5433,7 @@
       "verdict": "repair",
       "nexus": 1201,
       "fixed": "После смерти с открытым колесом время больше не остаётся замедленным.",
+      "effect": "При выборе предмета в круговом меню время замедляется.",
       "history": [
         "24 декабря 2026 года, 22:29. «Slow Motion Shortcut Wheel  - можем выкинуть и свой написать?» «для стрельбы уже свой написали» «гоу, не стоим, программируем»"
       ],
@@ -4804,6 +5449,7 @@
       ],
       "verdict": "repair",
       "nexus": 2457,
+      "effect": "Герой может носить несколько колец одновременно.",
       "found": "В папке этого мода разместили собственную поддержку четырёх колец.",
       "history": [
         "21 декабря 2026 года, 17:26. «нельзя было мод сделать номмально, иболированно, чтобы он просто переопределял нативное ограничение внутри игры?» «Именно»",
@@ -4823,6 +5469,7 @@
       "nexus": 1272,
       "owner": "27 декабря 2026 года, 17:00. «Убрать оба».",
       "removed": "Мод убрали в 0.5.0.",
+      "effect": "Связывает новые предметы и персонажей с их моделями в игре.",
       "found": "Загрузчик Mainspring делает ту же работу раньше. За 38 запусков мод ничего не изменил.",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/1272",
       "without": "Модели предметов по-прежнему подключает Mainspring."
@@ -4853,6 +5500,12 @@
       "place": "Стрелы Базурга",
       "found": "При обновлении снаряжения у него может измениться запас стрел.",
       "advice": "Исправить количество и проверить запас после боя."
+    },
+    {
+      "place": "Тестовые комнаты",
+      "found": "Кошелёк на 65 535 монет есть в самой игре. Доступного магазина с такой суммой не нашли.",
+      "advice": "Оставить",
+      "source": "researches/oblivion/mod_audit/audit_treasure.md"
     }
   ]
 }

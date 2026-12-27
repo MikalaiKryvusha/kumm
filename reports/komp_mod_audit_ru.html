@@ -138,6 +138,7 @@ async function start(){
   add(a,'p',item.found)
   add(a,'strong','Совет')
   add(a,'p',item.advice)
+  if(item.source)link(a,item.source)
   vote(a,'risk/'+item.place)
  }
  function group(parent,title,rows){
@@ -152,14 +153,22 @@ async function start(){
    add(s,'b',m.question||m.name)
    if(m.question)add(s,'small',m.name)
    if(m.effect)add(s,'p',m.effect)
-   if(m.risks)add(s,'small',m.risks.map(r=>r.place).join(' · '))
+   if(m.risks)add(s,'small',m.risks.filter(r=>!r.loose).map(r=>r.place).join(' · '))
    add(s,'small',[m.section,...m.versions,m.removed?'Убрано':m.fixed?'Исправлено':verdicts[m.verdict]].filter(Boolean).join(' · '))
    if(m.wait&&m.id==='5799'){
     add(s,'p',m.found)
     add(s,'b','Решение касается только Hook Pad. Сам загрузчик останется.')
-   }else if(m.wait&&m.balance)add(s,'p',m.balance.find(b=>b.advice.includes('Спросить Николая'))?.found)
+   }else if(m.scope)add(s,'p',m.scope)
+   else if(m.wait&&m.balance)add(s,'p',m.balance.find(b=>b.advice.includes('Спросить Николая'))?.found)
    vote(m.wait?holder:d,m.id)
-   for(const issue of m.risks||[])risk(d,issue)
+   for(const issue of m.risks||[])if(!issue.loose)risk(d,issue)
+   const loose=m.risks?.filter(r=>r.loose)||[]
+   if(loose.length){
+    const list=add(d,'details')
+    add(list,'summary','Решить по каждой находке · '+loose.length)
+    add(list,'p','Рядом с названием указаны координаты в Сиродиле. Цена дана до торга.')
+    loose.forEach(item=>risk(list,item))
+   }
    for(const b of m.balance||[]){
     const a=add(d,'article')
     add(a,'small',b.group)
@@ -169,6 +178,7 @@ async function start(){
     vote(a,'balance/'+b.group)
    }
    if(m.author)add(d,'p','Автор · '+m.author)
+   if(m.places)add(d,'p','В отчёте о добыче проверено мест по этому моду '+m.places+'.')
    if(m.verdict)add(d,'p','Ревизия работы мода · '+verdicts[m.verdict])
    for(const [key,label] of Object.entries(fields)){
     if(m[key]&&!(key==='found'&&m.wait&&m.id==='5799')){add(d,'strong',label);add(d,'p',m[key])}

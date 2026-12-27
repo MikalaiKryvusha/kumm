@@ -67,7 +67,7 @@ Magic Skill|3965|Промах тоже приносит опыт. Стоит п�
 Blessings Rework|4428|Айлейдский колодец даёт 100 единиц магии на полчаса вместо 50 на пять минут.
 Alchemy Overhaul|496|Обычное лечебное зелье возвращает 35 единиц здоровья за пять секунд.
 Responsive Combat|2792 1536|Вместо десяти врагов на героя могут напасть сразу восемьдесят.
-Dungeon Detection|2195 321|Расстояние, на котором враги поднимают тревогу, сократилось в четыре раза.|На каком расстоянии в городе должны услышать тревогу?
+Dungeon Detection|2195 4433 321|Расстояние, на котором враги поднимают тревогу, сократилось в четыре раза.|На каком расстоянии в городе должны услышать тревогу?
 CampFireDmg|1701 5891|Костёр наносит в сумме 64 единицы урона вместо 16.
 UORP,|477|Урон меча Агамира снизился с 11 до 8.
 Mages Guild Radiant|3858|За мага платят до 1500 монет. В другой ветке задания растёт навык.|Стоит ли давать опыт сверх платы за задание гильдии магов?
@@ -86,6 +86,7 @@ ReAjusted|5842 smartsoulgems|В мире появляются 13 новых по
 Unlimited Shop|3200|Каждые 500 монет вложений повышают торговый лимит на 500, а отношение торговца на 10.
 Adjusted Timescale|258 1659|Игровые сутки без ожидания длятся 144 минуты вместо 48.
 Better Cyrodiil|1496 259 2471|Поездка по новому маршруту стоит от 50 до 170 монет.
+KrinikOblivionArrows|tweaks|Выпущенные стрелы можно искать до десяти минут. Дополнительных стрел мод не выдаёт.
 """
 
 
@@ -276,6 +277,119 @@ def owner_history(card):
         if date and date[1]!='23' and quotes and not any('Nexus' in q for q in quotes):
             history.append(f'{date[1]} декабря 2026 года, {date[2]}. '+ ' '.join(quotes))
     return history
+# The room index also counts quest-only and inaccessible stock. Keep it
+# separate from the author's shortlist of actual decisions.
+TREASURE = """
+434 170|3734|Библиотека Гильдии магов в Корроле|30 заготовок посохов стоят 90 000 монет. Они лежат в запертом сундуке торговца. Бесплатно их не раздают.
+2664 2329||Тестовые комнаты|Кошелёк на 65 535 монет есть в самой игре. Доступного магазина с такой суммой не нашли.
+−301 −313|3529|Дом Карандиала в Бравиле|Цель кражи стоит 30 000 монет. Она появляется по заданию. Возможность продать её не подтверждена.
+4 117 −104|3529|Брума и часовня Бравила|Два предмета по 25 000 монет появляются только по заданию. Возможность продать их не подтверждена.
+85318 46766|2225|Сиродил, орочья кираса и камень Варла|Рядом лежат кираса за 940 и камень за 1000 монет. В отчёте предлагают убрать оба предмета.
+816 84|3734|Гильдия магов в Лейавине|Двенадцать книг по 5000 монет нужны для обучения. Если убрать их, обучение перестанет работать.
+3904 −192|1895|Макаментейн|Четыре камня Варла стоят по 1000 монет. Их можно собирать повторно. Время до следующего сбора в игре ещё не проверили.
+−4282 2099|3858|Эленглинн и другие подземелья|В заданиях участвуют 39 магических камней по 1000 монет. Доступ к ним до задания не подтверждён.
+103228 −162831|2225|Сиродил, три пустых камня душ|Чёрный, большой и великий камни вместе стоят 800 монет. Отчёт предлагает убрать чёрный и великий. Большой обсуждается отдельно.
+95262 −166954|2225|Затонувший корабль|Дневник под водой стоит 750 монет. Можно сохранить рассказ и снизить цену.
+784 463|4400|Подвал в Лейавине|Два сильных зелья стоят 583 монеты. Доступ зависит от владения домом.
+15044 46038|3529|Набережная|В ящике числятся 500 монет. Через него сдают украденную вещь. Доступ к деньгам не подтвердили.
+26244 149812|2727|Брума, камень на украшении|Велкиндский камень стоит 60 монет. Нужно проверить, можно ли его взять.
+"""
+ROOM_MODS = {
+    'ThievesGuildInfinitum':'3529','CountyBounties':'5724','MagesGuildRadiantNecroQuests':'3858',
+    'KnightsOfNineRadiantDungeonQuests':'5478','LittleLocations':'2225',
+    'RespawningVarlaAndWelkyndStones':'1895','Unofficial Oblivion Remastered Patch':'477',
+    'quaintwayshrines':'3967','MagesGuildInfinitum':'3734','quaintinns':'4171',
+    'RealLightsImperialCity':'2852','FightersGuildInfinitum':'3264','ClutteredBruma':'2727',
+    'HouseBasements':'4400','RRL - Skingrad':'rabbit-s-real-lights-skingrad',
+    'Lanterns of Cyrodiil':'3433','RRL - Bruma':'4460','RRL - WestWealdInn':'rabbit-s-real-lights-west-weald-inn',
+    'RRL - Cheydinhal':'4197','RRL - Wawnet Inn':'rabbit-s-real-lights-wawnet-inn',
+    'ArenaInfinitum':'3371','DarkBrotherhoodInfinitum':'3170',
+    'Frostcrag Spire home access only after mages guild questline':'2471','Lumiere':'3100',
+}
+
+
+ITEMS = {
+    'BlackSoulGem':'Чёрный камень душ','EbonyHelmet':'Эбонитовый шлем',
+    'EncArrow3':'Серебряные огненные стрелы','EncArrow4':'Двемерские стрелы безмолвия',
+    'EncArrow5':'Эльфийские ледяные стрелы','EnchDwarven':'Двемерский огненный меч',
+    'EnchOrcish':'Орочий щит','FurHelmet':'Меховой шлем','Gem0Gold':'Золотой самородок',
+    'Gem0Silver':'Серебряный самородок','Gem3':'Рубин','Gem4':'Сапфир','Gem5':'Изумруд',
+    'Gem6':'Алмаз','JewelryRing3':'Кольцо с рубином','JewelryRing4':'Кольцо с сапфиром',
+    'LLAmelionShield':'Щит','LLAmelionSword':'Меч','LLAmuletHealth':'Амулет здоровья',
+    'LLBookForest':'Учебник стрельбы','LLBounty':'Дневник охотника за головами',
+    'LLBow':'Лук браконьера','LLElven':'Эльфийский шлем','LLForest':'Лесной дневник',
+    'LLRobe':'Мантия холода','LLStaff':'Посох','LLSunk':'Дневник с затонувшего корабля',
+    'LLTheShadow':'Книга','LLTroll':'Оружие против троллей','LLWeapSteel':'Стальной тесак',
+    'LLWeaponsClub':'Дубина с захватом душ','LowerPants':'Штаны','LowerShirt':'Рубашка',
+    'LowerShoes':'Туфли','MiddleShirt':'Рубашка','Mithril':'Мифриловые сапоги',
+    'Mortar':'Ступка и пестик','NecromancerHood':'Капюшон некроманта',
+    'NecromancerRobe':'Мантия некроманта','OrcishCuirass':'Орочья кираса',
+    'PotionDamageAttrEndurance':'Яд против выносливости','PotionDamageAttrLuck':'Яд против удачи',
+    'PotionRestoreEndurance':'Зелье восстановления выносливости','Retort':'Реторта',
+    'ScrollStandardCharm':'Свиток очарования','ScrollStandardDetect':'Свиток обнаружения жизни',
+    'ScrollStandardOpen':'Свиток взлома','ScrollStandardRestoreAttribLuck':'Свиток восстановления удачи',
+    'ScrollStandardRestoreAttribSpeed':'Свиток восстановления скорости',
+    'SoulGemEmpty4':'Большой камень душ','SoulGemEmpty5':'Великий камень душ',
+    'StaffofCommand':'Посох подчинения существ','StaffofDemoralize':'Посох устрашения',
+    'UpperShoes':'Туфли','VarlaStone':'Камень Варла','WeapIron':'Железный лук',
+    'WeapSilverDagger':'Серебряный кинжал','WeapSilverWarAxe':'Серебряный топор',
+    'WeapSteel':'Стальная булава','WelkyndStone':'Велкиндский камень',
+}
+
+
+def loose_items(body):
+    section=body.partition('## Что лежит')[2].partition('## Продавцы')[0]
+    for line in section.splitlines():
+        if not re.match(r'^\| -?\d',line):
+            continue
+        coords,item,price,advice,why=map(str.strip,line.strip('|').split('|'))
+        name=next((v for k,v in ITEMS.items() if item.startswith(k)),None)
+        if name:
+            count=item.partition(' × ')[2]
+            yield dict(place=name+' · '+coords.split('·')[0].strip(),
+                       found=('Количество '+count+'. ' if count else '')+'Цена в монетах '+price+'.',
+                       advice=advice,loose=True)
+def treasure(mods,path):
+    body=read(ROOT/path)
+    extra=[]
+    for line in body.partition('### Указатель')[2].splitlines():
+        if line.startswith('| ') and (key:=ROOM_MODS.get(line.split('|')[1].strip())):
+            row=mods[key]
+            row['places']=row.get('places',0)+1
+            if path not in row['links']:
+                row['links'].append(path)
+    for spec in TREASURE.strip().splitlines():
+        anchor,key,place,found=spec.split('|')
+        line=next((l for l in body.splitlines() if l.startswith('| ') and anchor in l),None)
+        if not line:
+            continue
+        advice=line.split('|')[4].strip()
+        item=dict(place=place,found=found,advice=advice,source=path)
+        if not key:
+            extra.append(item)
+            continue
+        row=mods[key]
+        row.setdefault('risks',[]).append(item)
+        if path not in row['links']:
+            row['links'].append(path)
+        if advice=='Убрать':
+            row['excess']=True
+        if advice=='Спросить Николая':
+            row['wait']=True
+            if key in {'4400','1895','2727'}:
+                row.update(question={'4400':'Оставить ли оба зелья в подвале?',
+                    '1895':'Как часто давать герою собирать камни заново?',
+                    '2727':'Оставить ли велкиндский камень на украшении в Бруме?'}[key],
+                    without={'4400':'В подвале не будет двух сильных зелий.',
+                     '1895':'После сбора камни больше не появятся.',
+                     '2727':'С украшения нельзя будет взять камень.'}[key],
+                    scope=found)
+    mods['2225'].setdefault('risks',[]).extend(loose_items(body))
+    if 'У двух столов' in body:
+        mods['4400'].update(broken=True,found='В домах Брумы и Чейдинхола вещи в письменных столах могли исчезнуть при обновлении содержимого.',
+            fixed='Для 0.5.1 подготовили замену двух столов на такие же без обновления содержимого.',
+            open='Проверить вещи в столах на старом сохранении. Ранее потерянные вещи исправление не вернёт.')
+    return extra
 def build():
     sources = archive()
     reports = list(sources)
@@ -336,7 +450,11 @@ def build():
         mods['5799'].update(wait=True,question='Убрать UE4SS Hook Pad MSPR?',
             found='Модуль AAA_EOBHookPad обходил ошибку UE4SS. Наша версия UE4SS уже содержит исправление. Модуль по-прежнему следит за 16 функциями, которые игра не вызывает.',
             advice='Убрать только Hook Pad и проверить запуск игры. Сам загрузчик Mainspring нужен другим модам.')
-    mods['1272']['found']='Загрузчик Mainspring делает ту же работу раньше. За 38 запусков мод ничего не изменил.'
+    mods['1272'].update(effect='Связывает новые предметы и персонажей с их моделями в игре.',
+        found='Загрузчик Mainspring делает ту же работу раньше. За 38 запусков мод ничего не изменил.')
+    mods['1201']['effect']='При выборе предмета в круговом меню время замедляется.'
+    mods['2457']['effect']='Герой может носить несколько колец одновременно.'
+    mods['oblivion-ui']['effect']='Заменяет значки оружия и доспехов.'
     mods['3795'].update(found='На открытом воздухе туман отнимал 0,1 миллисекунды на каждом кадре, хотя менялся раз в шесть секунд.',open='Замерить затраты после изменения частоты обновления.')
     mods['2471'].update(found='В версиях с 0.4.1 по 0.4.6 никто не выдавал ключ от башни.',open='Проверить получение ключа после исправления.')
     mods['108'].update(found='У орков и даэдротов не появлялись новые глаза.',open='Проверить глаза остальных существ.')
@@ -370,7 +488,9 @@ def build():
                 row['links'].append(path)
     for path in reports:
         if path.endswith('/audit_old_mods.md'):
-            extra=faults(mods,path)
+            extra.extend(faults(mods,path))
+        if path.endswith('/audit_treasure.md'):
+            extra.extend(treasure(mods,path))
         if path.endswith('/audit_balance.md'):
             balance(mods,path)
         for key, file, finding, fix, remaining in CHECKS:
@@ -388,8 +508,8 @@ def build():
             mods[key]['fixed']=text
     for row in mods.values():
         if row.get('balance'):
-            row['excess']=any('Ослабить' in b['advice'] for b in row['balance'])
-            if row.get('wait'):
+            row['excess']=row.get('excess',False) or any('Ослабить' in b['advice'] for b in row['balance'])
+            if row.get('wait') and row['id'] in WITHOUT:
                 row['without']=WITHOUT[row['id']]
         if row.get('verdict')=='open':
             row['open']=OPEN.get(row['id'],row['open'])

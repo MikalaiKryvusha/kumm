@@ -18,8 +18,8 @@ import cases15 as c  # noqa: E402
 k = c.common
 DELETE, ESCAPE = 0x2E, 0x1B
 # Every number is read from Oblivion.esm, komp_magic.py: a scroll given as a spell, 0008AD9E, ended the game in run r23b, 6607D68 calls what the record does not have.
-# WATER is StandardFireDamageTarget4Expert, NIGHT StandardFeather2Apprentice. The module leaves FLARE and HEAL to every hero.
-WATER, NIGHT, FLARE, HEAL = "000A97E2", "000A9800", "000A97DF", "00000136"
+# WATER is StandardLight1Novice, NIGHT StandardFeather2Apprentice, both on the hero himself: the page opens on that tab and shows no other. The module leaves FLARE and HEAL to every hero.
+WATER, NIGHT, FLARE, HEAL = "000A9825", "000A9800", "000A97DF", "00000136"
 MENU = """
  local m for _,w in ipairs(FindAllOf("WBP_ModernMenu_MagicMenu_C") or {}) do if valid(w) and w:IsVisible() then m=w end end
  if not m then return "no menu" end

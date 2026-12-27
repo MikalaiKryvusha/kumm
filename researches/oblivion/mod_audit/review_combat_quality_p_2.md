@@ -4,6 +4,10 @@
 [Agreement](../../../interviews/interview_072_komp_combat_curves.md) · [Cases](../../ft_060_combat/plans/NEW_epic176_combat.md)
 Private d106c04 and public 83aedb7, feature/060-combat-skills. No source changes.
 
+**Follow-up, 17:26 Minsk.** The author's revised driver addresses the observation gaps below
+on the offline stand. See the [retest](review_c3_quality_p_2.md). The older reproduction loads
+the original driver from d106c04 in memory to preserve the counterexample. Reran at 17:26:41.
+
 ## Checks planned before execution
 
 **Verdict · partial.** The two weapon calls agree with answer A on the private image.
