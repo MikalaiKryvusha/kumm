@@ -1,5 +1,9 @@
 # KUMM — Project History (the chronicle)
 
+## 27 December 2026 · A status question
+
+[OWNER] 27 December 2026 15:57 Minsk, to coordinator 22, who had answered his «Статус, как движутся работы?» with two lines and a promise · «Не коротко блять! А отчет мне!» · a minute later, the report was there · «Уже вижу выше, спасибо». House rule 14.
+
 ## 27 December 2026 · The second block of coordinator 20
 
 Moved verbatim at the closing of coordinator 21, its headings stand one level lower.
