@@ -9375,3 +9375,11 @@ none-cheap: the check is `.work/film4/op/media_saves.py`, a cleaner reads this e
 **Result:** ✅ each of 303 run folders holds `backup/SaveGames`, the saves of Nikolai as they were before that start. In 268 every save lies byte for byte in the newest backup too. In 35, of 22 and 23 December, seven files lie nowhere in it: two autosaves, a quicksave, settings, lists. Deleted whole, those folders would have taken the last known copies with them. Some hold the only sound recordings and frame times of their cases as well.
 **Lesson:** before a run folder goes, compare its saves by SHA-256 with the newest backup, look for its bare name in both repositories and in the open handovers, and look for wav, csv and mp4. One «no» keeps the folder.
 **Trigger:** `rm-tree.mjs` with a path under `.work/*/runs`.   → link: `.work/coord27/media_order.md`, house rules 15, 47 and 54
+
+### EXP-0919 · 2026-12-27 · ❌ · #oblivion #stand #testing #settings #combat
+class: the-owners-setting-inside-the-measurement
+none-cheap: komp_combat_skills.py is to set the neutral step and to read x1.000 before its first case
+**Context:** run d527hits, 62 blows against the formula of the skills, «neutral damage» stood in the head of the script as a word.
+**Result:** ❌ the first blow took 0.990 for 1.5 and ended the run after six minutes. The start had his own difficulty, step 3, and our module says so in MSPR.log: the hero deals x0.660. The formula was right to the third digit.
+**Lesson:** a precondition of a measurement is a command and a reading in the script, never a sentence above it. A stand with clean saves still carries the settings of the owner.
+**Trigger:** «neutral», «clean», «default» in the head of a test → which line of it asks the game.   → link: testcases/TC_komp_combat.md
