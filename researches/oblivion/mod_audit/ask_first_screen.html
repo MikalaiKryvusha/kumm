@@ -14,11 +14,49 @@
 #ask .st{display:block;margin-top:10px;font-size:17px;font-weight:700;min-height:24px;color:#1f5946}
 #ask .st.bad{color:#a32717}
 #ask .done{opacity:.8}
+#ask .decision{background:#e8f3ec;color:#153e32;padding:.8em;border-left:4px solid #205548}
+#ask .decision b{display:block;margin-bottom:.3em}
 #more{display:block;width:100%;font:inherit;font-size:18px;padding:14px;margin:26px 0;border:2px solid #1f5946;border-radius:12px;background:#fff;color:#1f5946;cursor:pointer}
 </style>
 <section id="ask"><h1>Что решить по модам</h1><p id="left" style="font-size:20px"></p><div id="open"></div><h2 id="dh" hidden>Уже решено</h2><div id="done"></div></section>
 <script>
 (async()=>{
+// Compare the installed page revision, including changes made while the tab slept.
+const revision=document.querySelector('meta[name="audit-version"]')?.content
+let checking=false
+function safeToReload(){
+ return !document.hidden&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&
+  !document.querySelector('#ask [data-dirty],#ask [data-sending]')&&!window.auditDraftPending?.()
+}
+async function checkPage(){
+ if(!revision||checking||!safeToReload())return
+ checking=true
+ try{
+  const response=await fetch(location.href,{cache:'no-store',signal:AbortSignal.timeout(8000)})
+  if(!response.ok)return
+  const next=(await response.text()).match(/<meta name="audit-version" content="([a-f0-9]+)">/)?.[1]
+  if(next&&next!==revision&&safeToReload())location.reload()
+ }catch{}finally{checking=false}
+}
+setInterval(checkPage,30000)
+document.addEventListener('visibilitychange',checkPage)
+window.addEventListener('pageshow',checkPage)
+window.addEventListener('online',checkPage)
+// Phase 4 of plan 180. Never show an old consequence after a different choice.
+const effects={
+ '1895':['Исправить','Через три игровых дня отсутствия героя камни Варла и Велкинд должны появляться вместе с врагами и остальной добычей.'],
+ '5799':['Убрать','Из сборки 0.5.1 уберём только Hook Pad. Загрузчик Mainspring и меню настроек останутся.'],
+ '2195':['Исправить','В подземельях бой должны слышать за 14 метров, в городе за 57. Проверяем, позволит ли игра разделить эти расстояния в 0.5.1. Позже изучим, как стены и проходы влияют на звук.'],
+ 'shade-s-repair-and-armorer-tweaks-5x-variant':['Оставить','Оружие и броня изнашиваются впятеро медленнее. Починка даёт впятеро больше опыта. На будущее записали идею, что каждый ремонт понемногу снижает прочность вещи навсегда.'],
+ '2225':['Оставить','Все описанные находки и постоянные прибавки остаются наградой за исследование. Отдельно разберём только явные случаи, когда награда слишком велика.'],
+ '3264':['Оставить','На 50-м уровне охота приносит 800 или 1600 монет. На будущее записали идею платить больше за более опасного противника.'],
+ '3858':['Оставить','В заданиях гильдии магов останутся и деньги, и повышение навыка. Позже рассмотрим зависимость награды от опасности противника.'],
+ '2727':['Оставить','Велкиндский камень стоимостью 60 монет останется в Бруме.'],
+ '3734':['Оставить','За каждые три одинаковые эссенции герой сможет навсегда повысить характеристику на единицу. Ограничения на число обменов за уровень не будет.'],
+ '4400':['Оставить','Оба зелья общей стоимостью 583 монеты останутся в подвале купленного дома в Лейавине.'],
+ krinikoblivionmagicaltars:['Оставить','Алтарь учтёт прибавку к интеллекту от кольца. По расчёту, при росте интеллекта с 50 до 81 цена следующего зачарования снизится с 6100 до 889 монет.'],
+ krinikoblivioncombat:['Оставить','При скрытности 100 выстрел в голову из укрытия по-прежнему наносит шестикратный урон.']
+}
 // c: the word the server keeps, the text of the choice goes into the note. a: our advice.
 const Q=[
 ['1895','Через сколько дней на месте взятого камня Варла или Велкинд появляется новый','Это светящиеся камни в айлейдских руинах. В самой игре каждый можно взять один раз. С нашим модом на месте взятого камня уже на следующий игровой день лежит новый. Камень Варла стоит 1000 монет, в руинах Макаментейн их четыре, так что герой может каждый день уносить оттуда камней на 4000 монет.',[
@@ -63,13 +101,33 @@ for(const [id,title,now,choices,answer] of Q){
  if(!solved)box.append(E('p','n','Вопрос '+k))
  box.append(E('h2','',title));if(was&&!solved&&answer)box.append(E('p','n','Вы спросили: '+was.note.split('·').slice(1).join('·').trim()),E('p','',answer));box.append(E('p','',now))
  const note=E('textarea');note.placeholder='Своё слово';const st=E('span','st'),bs=[]
- const mark=w=>{if(!w)return;bs.forEach((b,i)=>b.classList.toggle('on',choices[i][0]===w.choice&&(w.note.startsWith(choices[i][1])||!w.note.includes('·')&&choices.findIndex(c=>c[0]===w.choice)===i)));note.value=w.note.includes('·')?w.note.split('·').slice(1).join('·').trim():w.note
+ const decision=E('p','decision');decision.hidden=true
+ box.querySelector('h2').after(decision)
+ note.maxLength=2800
+ note.oninput=()=>{note.dataset.dirty='1'}
+ const mark=w=>{if(!w)return
+  const label=w.note.split('·')[0].trim()
+  const picked=choices.find(c=>c[0]===w.choice&&c[1]===label)||
+   (choices.filter(c=>c[0]===w.choice).length===1?choices.find(c=>c[0]===w.choice):null)
+  bs.forEach((b,i)=>b.classList.toggle('on',choices[i]===picked))
+  decision.hidden=!w.choice
+  const result=effects[id]
+  decision.replaceChildren(E('b','','Решено · '+(picked?.[1]||w.choice)),
+   result?.[0]===w.choice?result[1]:picked?.[2]||'')
+  if(!note.dataset.dirty)note.value=w.note.includes('·')?w.note.split('·').slice(1).join('·').trim():w.note
   st.className='st';st.textContent='Записано '+new Date(w.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
  const send=async(choice,label)=>{const item=JSON.stringify({id,choice,note:(label+' · '+note.value.trim()).trim(),request:crypto.randomUUID()})
+  if(note.dataset.sending)return
+  const submitted=note.value
+  note.dataset.sending='1'
+  for(const button of [...bs,say])button.disabled=true
+  try{
   st.className='st';st.textContent='Записываю…'
-  for(let i=0;i<5;i++){try{const r=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:item,signal:AbortSignal.timeout(8000)});if(r.ok){known[id]=await r.json();mark(known[id]);count();return}}catch{}
+  for(let i=0;i<5;i++){try{const r=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:item,signal:AbortSignal.timeout(8000)});if(r.ok){known[id]=await r.json();if(note.value===submitted)delete note.dataset.dirty;mark(known[id]);count();if(note.dataset.dirty)st.textContent='Новый текст ещё не записан.';return}}catch{}
    st.className='st bad';st.textContent='Не записано, повторяю…';await wait(2000)}
-  st.textContent='Не записано. Нажмите ещё раз.'}
+  note.dataset.dirty='1'
+  st.textContent='Не записано. Нажмите ещё раз.'
+  }finally{delete note.dataset.sending;for(const button of [...bs,say])button.disabled=false}}
  for(const [c,label,why,a] of choices){const b=E('button','v');b.append(E('b','',label));if(why)b.append(E('span','',why));if(a){b.append(E('br'),E('span','tip','Наш совет'))}b.onclick=()=>send(c,label);bs.push(b);box.append(b)}
  const say=E('button','say','Записать своё слово');say.onclick=()=>{if(!note.value.trim()){note.focus();return}const i=bs.findIndex(b=>b.classList.contains('on'));send(i<0?'':choices[i][0],i<0?'Своё слово':choices[i][1])}
  box.append(note,say,st);mark(was);if(!solved){note.value='';st.textContent=''}(solved?done:open).append(box);if(solved){box.classList.add('done');document.getElementById('dh').hidden=false}}
