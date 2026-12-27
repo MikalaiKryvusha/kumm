@@ -1,53 +1,38 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="audit-version" content="0f1fba6000a5ef6b0b83">
+<meta name="audit-version" content="70a46ccb4f5f4e5944f1">
 <title>Проверка модов · Krinik Oblivion Mod Pack</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0 auto;padding:1rem;max-width:45em;background:#faf9f5;color:#1b332f;font:clamp(16px,1vw,23px)/1.45 system-ui}
-h1,h2{line-height:1.2;margin:.35em 0}h1{font: bold 1.8em Georgia,serif}h2{font-size:1.16em}
-p{margin:.5em 0}small,output{color:#46635b}a{color:#095744;display:inline-block;margin:.5em 1em .5em 0}
-nav,.vote,.tools{display:flex;gap:.45em;align-items:center;flex-wrap:wrap}
-button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #b6c4bd;border-radius:.45em;padding:.5em;min-height:44px;min-width:0}
-button,select{cursor:pointer}button[aria-pressed=true]{color:white;background:#155943;border-color:#155943}
-nav{margin:.8em 0;gap:.25em}nav button{flex:1;font-size:.92em;padding:.35em}
-article{border-top:1px solid #bcc9bf;padding:1.2em 0;overflow-wrap:anywhere}
-.vote{margin-top:.85em;display:grid;grid-template-columns:repeat(3,1fr)}
-.vote button{font-size:.94em;padding:.4em .15em}
-textarea{grid-column:span 2;width:100%;height:2.9em;resize:vertical}
-output{grid-column:1/-1;font-size:.86em}.warn{color:#932e12}
-.tools>*{flex:1;width:100%}.tools{margin:.6em 0}input{flex-basis:100%}
-[hidden]{display:none}
+body{margin:0 auto;padding:1.1em;max-width:48em;background:#faf9f5;color:#1b332f;font:clamp(16px,1vw,22px)/1.45 system-ui;overflow-wrap:anywhere}
+header{color:#855322;font-size:.8em;letter-spacing:.08em;font-weight:700}
+h1,h2{font: bold 1.8em Georgia,serif;margin:.4em 0}
+h2{font-size:1.5em;margin-top:1em}
+h3{margin:.25em 0;font-size:1.12em}
+p{margin:.4em 0}article{padding:1em 0;border-top:1px solid #ccc9bd;scroll-margin-top:4em}
+small,#left{color:#51665e}
+a{display:inline-block;color:#155943;padding:.4em .5em .4em 0}
+nav{display:flex;justify-content:space-between;position:sticky;top:0;background:#faf9f5;border-bottom:1px solid #bcc9bf;font-size:.94em}
+nav a{padding:.75em 0}
+section{scroll-margin-top:3em}
+#done h3{display:flex;justify-content:space-between;gap:.45em;align-items:start}
+span{background:#dcece3;color:#144935;font-size:.78em;padding:.2em .55em;border-radius:.5em;white-space:nowrap}
+blockquote{margin:.7em 0;padding-left:.8em;border-left:3px solid #ae874e;color:#584323}
+blockquote:before{content:'«'}blockquote:after{content:'»'}
+p a{margin-left:.5em}
 </style>
 <!-- ask:begin · the first screen: only what waits for his word, nothing folded, a reason and an advice beside every choice. [OWNER] 27 December 2026 17:39 -->
-<style>
-#ask .q{background:#fff9e3;border:2px solid #b98a3c;border-radius:14px;padding:18px 16px;margin:0 0 26px}
-#ask .q h2{font-size:23px;line-height:1.3;margin:0 0 10px;color:#23382f}
-#ask .q p{margin:0 0 14px;font-size:18px;line-height:1.5}
-#ask .n{color:#8a5a1a;font-weight:700;font-size:15px;margin:0 0 6px}
-#ask button.v{display:block;width:100%;text-align:left;font:inherit;font-size:18px;line-height:1.4;padding:14px 14px;margin:0 0 10px;background:#fff;border:2px solid #c9c4b4;border-radius:12px;color:#23382f;cursor:pointer;white-space:normal}
-#ask button.v b{display:block}
-#ask button.v.on{background:#1f5946;border-color:#1f5946;color:#fff}
-#ask .tip{display:inline-block;margin-top:6px;font-size:15px;font-weight:700;color:#8a5a1a}
-#ask .on .tip{color:#ffe6a8}
-#ask textarea{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border:2px solid #c9c4b4;border-radius:12px;min-height:76px}
-#ask .say{font:inherit;font-size:18px;padding:12px 18px;margin-top:8px;border:2px solid #1f5946;background:#fff;color:#1f5946;border-radius:12px;cursor:pointer}
-#ask .st{display:block;margin-top:10px;font-size:17px;font-weight:700;min-height:24px;color:#1f5946}
-#ask .st.bad{color:#a32717}
-#ask .done{opacity:.8}
-#ask .decision{background:#e8f3ec;color:#153e32;padding:.8em;border-left:4px solid #205548}
-#ask .decision b{display:block;margin-bottom:.3em}
-#more{display:block;width:100%;font:inherit;font-size:18px;padding:14px;margin:26px 0;border:2px solid #1f5946;border-radius:12px;background:#fff;color:#1f5946;cursor:pointer}
-</style>
-<section id="ask"><h1>Что решить по модам</h1><p id="left" style="font-size:20px"></p><div id="open"></div><h2 id="dh" hidden>Уже решено</h2><div id="done"></div></section>
+<header id="top">KRINIK OBLIVION MOD PACK</header>
+<h1>Проверка модов</h1>
+<nav><a href="#done">Решения</a><a href="#mods">Моды</a><a href="#findings">Находки</a><a href="#reports">Отчёты</a></nav>
+<section id="done"><h2>Решения Николая</h2><p id="left">Загружаю решения…</p></section>
 <script>
 (async()=>{
 // Compare the installed page revision, including changes made while the tab slept.
 const revision=document.querySelector('meta[name="audit-version"]')?.content
 let checking=false
 function safeToReload(){
- return !document.hidden&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&
-  !document.querySelector('#ask [data-dirty],#ask [data-sending]')&&!window.auditDraftPending?.()
+ return !document.hidden&&!window.getSelection()?.toString()
 }
 async function checkPage(){
  if(!revision||checking||!safeToReload())return
@@ -79,91 +64,50 @@ const effects={
  krinikoblivioncombat:['Оставить','При скрытности 100 выстрел в голову из укрытия по-прежнему наносит шестикратный урон.']
 }
 // c: the word the server keeps, the text of the choice goes into the note. a: our advice.
-const Q=[
-['1895','Через сколько дней на месте взятого камня Варла или Велкинд появляется новый','Это светящиеся камни в айлейдских руинах. В самой игре каждый можно взять один раз. С нашим модом на месте взятого камня уже на следующий игровой день лежит новый. Камень Варла стоит 1000 монет, в руинах Макаментейн их четыре, так что герой может каждый день уносить оттуда камней на 4000 монет.',[
- ['Исправить','Новый камень через три игровых дня','Если героя три дня не было в руинах, игра заново расставляет там врагов и наполняет сундуки. За новыми камнями придётся снова пробиваться с боем.',1],
- ['Оставить','Новый камень каждый день','Как сейчас.'],['Убрать','Каждый камень можно взять только один раз','Как в самой игре.']],
- 'Подземелья никуда не уходили, это мы плохо написали. Речь только о камнях: герой взял камень, и через какое-то время на этом месте лежит новый. Мы спрашиваем, через какое. Варианты ниже переписали.'],
-['krinikoblivionmagicaltars','Кольцо на интеллект и цена зачарования','При интеллекте 50 сильное зачарование стоит 6100 монет. По расчёту герой надевает кольцо на +31 к интеллекту и платит 889. В игре это ещё не проверено.',[
- ['Исправить','Считать цену по собственному интеллекту героя','Кольца, зелья и заклинания цену не снижают.',1],
- ['Оставить','Оставить как есть','Подготовиться и сэкономить может любой герой.']]],
-['2225','Находки в маленьких местах, Little Locations','Мод даёт больше сотни новых мест. В некоторых герой навсегда получает до пяти единиц удачи или две единицы интеллекта. Рядом просто так лежат орочья кираса за 940 монет, камень Варла за 1000 и камни душ на 800.',[
- ['Исправить','Прибавки оставить, даровые сокровища убрать','Так же мы сделали с домиком Уизера.',1],
- ['Оставить','Оставить всё',''],['Исправить','Убрать и прибавки, и сокровища','Места и их истории останутся.']]],
-['krinikoblivioncombat','Скрытный выстрел в голову','Попадание в голову удваивает урон, выстрел из укрытия при скрытности 100 утраивает. Вместе получается шестикратный урон.',[
- ['Оставить','Оставить шестикратный','Мастер скрытной стрельбы заслужил сильный первый выстрел.',1],
- ['Исправить','Сделать четырёхкратный','Две прибавки складываются, а не умножаются.'],['Исправить','Только тройной','Из укрытия голова ничего не добавляет.']]],
-['2195','Насколько далеко слышно бой и преступление','В самой игре тревогу поднимали за 57 метров, сейчас за 14. В подземельях это удобно, а в городе стража почти не слышит преступлений.',[
- ['Исправить','В подземельях 14 метров, в городах 57','Если окажется, что игра не даёт их разделить, вернёмся к тебе.',1],
- ['Оставить','Оставить 14 метров везде',''],['Убрать','Вернуть 57 метров везде','']]],
-['shade-s-repair-and-armorer-tweaks-5x-variant','Ремонт и опыт оружейника','Вещи изнашиваются впятеро медленнее, а каждая починка даёт впятеро больше опыта. Чинить приходится реже, поэтому в итоге навык растёт примерно как в самой игре.',[
- ['Оставить','Оставить','',1],['Исправить','Опыт за починку вернуть к обычному','Навык будет расти впятеро медленнее.'],['Убрать','Убрать мод','Вещи снова изнашиваются быстро.']]],
-['3858','Награда за задания гильдии магов в подземельях','За мага-некроманта платят до 1500 монет. В другой ветке вместе с заданием растёт ещё и навык.',[
- ['Оставить','Оставить и деньги, и опыт','Ради награды герой проходит целое подземелье.',1],
- ['Исправить','Оставить что-то одно, деньги или опыт',''],['Убрать','Убрать эти задания','']]],
-['4400','Два сильных зелья в подвале дома в Лейавине','Зелья вместе стоят 583 монеты и лежат в подвале дома, который герой покупает.',[
- ['Оставить','Оставить','За дом герой уже заплатил.',1],['Исправить','Убрать зелья','Подвал останется.']]],
-['3734','Обмен эссенций в гильдии магов','За три одинаковые эссенции герой навсегда получает единицу характеристики.',[
- ['Оставить','Оставить без ограничений',''],['Исправить','Не чаще одного раза за уровень героя','',1],['Убрать','Убрать обмен','']]],
-['3264','Плата гильдии бойцов за охоту','На 50 уровне за повторное задание платят 800 или 1600 монет.',[
- ['Оставить','Оставить','',1],['Исправить','Платить меньше','']]],
-['2727','Велкиндский камень на украшении в Бруме','Камень стоит 60 монет.',[['Оставить','Оставить','',1],['Исправить','Сделать так, чтобы его нельзя было взять','']]],
-['5799','Модуль UE4SS Hook Pad','Он обходил ошибку, которая у нас уже исправлена, и продолжает работать впустую.',[['Убрать','Убрать','Для игрока ничего не изменится.',1],['Оставить','Оставить','']]]]
-const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-const wait=ms=>new Promise(r=>setTimeout(r,ms))
-let saved=null
-for(let i=0;i<4&&!saved;i++){try{const r=await fetch('/decision',{signal:AbortSignal.timeout(8000)});if(r.ok)saved=await r.json()}catch{}if(!saved)await wait(1500)}
-const known=saved||{}
-const count=()=>{const n=Q.filter(q=>!known[q[0]]?.choice).length;left.textContent=!saved&&n?'Прежние ответы не загрузились, обновите страницу.':n?'Осталось вопросов: '+n+'. Нажмите вариант или напишите своё слово. Ответ сохраняется сразу.':'Все вопросы решены, спасибо.'}
-const left=document.getElementById('left'),open=document.getElementById('open'),done=document.getElementById('done')
-let k=0
-for(const [id,title,now,choices,answer] of Q){
- const box=E('div','q'),was=known[id],solved=was&&was.choice;if(!solved)k++   // a word of his without a choice is a question to us, the card stays open
- if(!solved)box.append(E('p','n','Вопрос '+k))
- box.append(E('h2','',title));if(was&&!solved&&answer)box.append(E('p','n','Вы спросили: '+was.note.split('·').slice(1).join('·').trim()),E('p','',answer));box.append(E('p','',now))
- const note=E('textarea');note.placeholder='Своё слово';const st=E('span','st'),bs=[]
- const decision=E('p','decision');decision.hidden=true
- box.querySelector('h2').after(decision)
- note.maxLength=2800
- note.oninput=()=>{note.dataset.dirty='1'}
- const mark=w=>{if(!w)return
-  const label=w.note.split('·')[0].trim()
-  const picked=choices.find(c=>c[0]===w.choice&&c[1]===label)||
-   (choices.filter(c=>c[0]===w.choice).length===1?choices.find(c=>c[0]===w.choice):null)
-  bs.forEach((b,i)=>b.classList.toggle('on',choices[i]===picked))
-  decision.hidden=!w.choice
-  const result=effects[id]
-  decision.replaceChildren(E('b','','Решено · '+(picked?.[1]||w.choice)),
-   result?.[0]===w.choice?result[1]:picked?.[2]||'')
-  if(!note.dataset.dirty)note.value=w.note.includes('·')?w.note.split('·').slice(1).join('·').trim():w.note
-  st.className='st';st.textContent='Записано '+new Date(w.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
- const send=async(choice,label)=>{const item=JSON.stringify({id,choice,note:(label+' · '+note.value.trim()).trim(),request:crypto.randomUUID()})
-  if(note.dataset.sending)return
-  const submitted=note.value
-  note.dataset.sending='1'
-  for(const button of [...bs,say])button.disabled=true
-  try{
-  st.className='st';st.textContent='Записываю…'
-  for(let i=0;i<5;i++){try{const r=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:item,signal:AbortSignal.timeout(8000)});if(r.ok){known[id]=await r.json();if(note.value===submitted)delete note.dataset.dirty;mark(known[id]);count();if(note.dataset.dirty)st.textContent='Новый текст ещё не записан.';return}}catch{}
-   st.className='st bad';st.textContent='Не записано, повторяю…';await wait(2000)}
-  note.dataset.dirty='1'
-  st.textContent='Не записано. Нажмите ещё раз.'
-  }finally{delete note.dataset.sending;for(const button of [...bs,say])button.disabled=false}}
- for(const [c,label,why,a] of choices){const b=E('button','v');b.append(E('b','',label));if(why)b.append(E('span','',why));if(a){b.append(E('br'),E('span','tip','Наш совет'))}b.onclick=()=>send(c,label);bs.push(b);box.append(b)}
- const say=E('button','say','Записать своё слово');say.onclick=()=>{if(!note.value.trim()){note.focus();return}const i=bs.findIndex(b=>b.classList.contains('on'));send(i<0?'':choices[i][0],i<0?'Своё слово':choices[i][1])}
- box.append(note,say,st);mark(was);if(!solved){note.value='';st.textContent=''}(solved?done:open).append(box);if(solved){box.classList.add('done');document.getElementById('dh').hidden=false}}
-count()
-document.getElementById('more').onclick=e=>{const a=document.getElementById('all');a.hidden=!a.hidden;e.target.textContent=a.hidden?'Показать все моды и отчёты':'Скрыть все моды и отчёты';if(!a.hidden)a.scrollIntoView()}
+const labels={
+ '1895':'Камни Варла и Велкинд','5799':'Модуль Hook Pad','2195':'Шум боя и тревога',
+ 'shade-s-repair-and-armorer-tweaks-5x-variant':'Ремонт оружия и доспехов',
+ '2225':'Находки в Сиродиле','3264':'Плата за охоту','3858':'Награды Гильдии магов',
+ '2727':'Камень в Бруме','3734':'Обмен эссенций','4400':'Зелья в подвале',
+ krinikoblivionmagicaltars:'Цена зачарования',krinikoblivioncombat:'Выстрел в голову из укрытия'
+}
+const decisionBox=document.getElementById('done')
+const status=document.getElementById('left')
+const line=(parent,tag,text)=>{
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
+}
+async function loadAnswers(){
+ try{
+  const response=await fetch('/decision',{cache:'no-store',signal:AbortSignal.timeout(8000)})
+  if(!response.ok)throw Error(response.status)
+  const saved=await response.json()
+  const ids=Object.keys(labels).filter(id=>saved[id]?.choice)
+  status.textContent='Принято решений '+ids.length+' из '+Object.keys(labels).length+'.'
+  for(const id of ids){
+   const {choice,note,at}=saved[id]
+   const row=line(decisionBox,'article','')
+   row.id='decision-'+id
+   const title=line(row,'h3',labels[id])
+   line(title,'span',choice)
+   if(effects[id]?.[0]===choice)line(row,'p',effects[id][1])
+   const words=note.includes('·')?note.slice(note.indexOf('·')+1).trim():note.trim()
+   if(words)line(row,'blockquote',words)
+   line(row,'small',new Date(at).toLocaleString('ru-RU',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Minsk'}))
+  }
+  window.auditAnswers=saved
+  document.dispatchEvent(new Event('audit-answers'))
+ }catch{
+  status.textContent='Нет связи с сервером решений. Повторяю запрос…'
+  setTimeout(loadAnswers,5000)
+ }
+}
+loadAnswers()
 })()
 </script>
-<button id="more">Показать все моды и отчёты</button>
 <!-- ask:end -->
-<div id="all" hidden>
-<h1>Проверка модов</h1>
-<nav></nav>
-<div class="tools" hidden><input type="search" placeholder="Поиск по названию или номеру" aria-label="Поиск"><select aria-label="Фильтр"></select></div>
-<p id="stats" role="status">Загружаю…</p>
-<main></main></div><!-- all -->
+<section id="mods"><h2>Моды сборки</h2><p id="stats">Загружаю отчёты…</p></section>
+<section id="findings"><h2>Находки и баланс</h2></section>
+<section id="reports"><h2>Исходные отчёты</h2></section>
 <script>
 const $=s=>document.querySelector(s)
 function add(parent,tag,value){
@@ -173,147 +117,58 @@ function add(parent,tag,value){
  return node
 }
 async function start(){
- const {mods,reports,sources,extra=[]}=await (await fetch('komp_mod_audit.json')).json()
- const verdicts={keep:'Оставить',repair:'Исправить','take out':'Убрать',open:'Проверка продолжается'}
- const fields={found:'Что нашли',fixed:'Что исправили',removed:'Что убрали',open:'Что осталось проверить',advice:'Совет',without:'Если убрать',owner:'Слово Николая'}
- function link(parent,path,title=sources[path]){
-  const a=add(parent,'a',title)
+ const response=await fetch('komp_mod_audit.json')
+ if(!response.ok)throw Error(response.status)
+ const {mods,reports,sources,extra=[]}=await response.json()
+ const links=new Map()
+ const findings=new Map()
+ function link(row,path,title=sources[path]){
+  const a=add(row,'a',title)
   a.href=path;a.target='_blank';a.rel='noopener'
  }
-
- const remaining=document.getElementById('stats')
- let tab='mods'
- const storage='komp-audit-queue'
- const queue=JSON.parse(localStorage.getItem(storage)||'[]')
- const drafts=new Map(),widgets=new Map()
- window.auditDraftPending=()=>drafts.size>0||queue.length>0||busy
- let saved={},busy=false,ready=false
- function refresh(id){
-  const pending=queue.findLast(x=>x.id===id)
-  const last=saved[id],current=pending||last
-  for(const v of widgets.get(id)||[]){
-   const note=v.querySelector('textarea')
-   const value=drafts.get(id)??current?.note??''
-   if(note.value!==value)note.value=value
-   for(const b of v.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',b.value===current?.choice)
-   const msg=v.querySelector('output')
-   msg.className=pending||!ready||drafts.has(id)?'warn':''
-   msg.textContent=pending?'Не сохранено. Повторяю отправку…':drafts.has(id)?'Комментарий не сохранён':
-    !ready?'Загружаю решения…':last?'Сохранено '+new Date(last.at).toLocaleString('ru-RU'):''
+ const count=v=>mods.filter(m=>m.versions.includes(v)).length
+ $('#stats').textContent='В руководстве 0.5.1 указан '+count('0.5.1')+' мод. В черновике 0.6.0 их '+count('0.6.0')+'. В архиве с прошлыми версиями '+mods.length+'.'
+ add($('#mods'),'p','Ревизия охватила '+mods.filter(m=>m.verdict).length+' модов. По '+mods.filter(m=>m.observed).length+' модам собраны наблюдения в игре.')
+ for(const m of mods.sort((a,b)=>a.name.localeCompare(b.name,'ru'))){
+  const row=add($('#mods'),'article')
+  add(row,'small',[m.section,...m.versions].filter(Boolean).join(' · '))
+  add(row,'h3',m.name)
+  add(row,'p',m.effect)
+  if(m.verdict)add(row,'small','Первая ревизия · '+({keep:'оставить',repair:'исправить','take out':'убрать',open:'проверка продолжается'})[m.verdict])
+  for(const [key,label] of Object.entries({found:'Что нашли',fixed:'Что исправили',removed:'Что убрали',open:'Что проверить',advice:'Совет',without:'Если убрать',owner:'Слово Николая'})){
+   if(m[key]){const p=add(row,'p');add(p,'b',label+' · ');p.append(m[key])}
+  }
+  for(const l of m.history||[])add(row,'p',l)
+  if(m.author)add(row,'small',m.author+' · ')
+  if(m.url)link(row,m.url,m.nexus?'Nexus '+m.nexus:'Страница мода')
+  for(const path of m.links)link(row,path)
+  links.set(m.id,row)
+  for(const r of m.risks||[])findings.set('risk/'+r.place,{...r,mod:m.name})
+  for(const r of m.balance||[])findings.set('balance/'+r.group,{...r,place:r.group})
+ }
+ for(const r of extra)findings.set('risk/'+r.place,r)
+ for(const [id,r] of findings){
+  const row=add($('#findings'),'article')
+  if(r.mod)add(row,'small',r.mod)
+  add(row,'h3',r.place)
+  add(row,'p',r.found)
+  if(r.advice&&!r.advice.startsWith('Спросить Николая'))add(row,'p','Совет ревизии · '+r.advice)
+  if(r.source)link(row,r.source)
+  links.set(id,row)
+ }
+ function annotate(){
+  for(const [id,answer] of Object.entries(window.auditAnswers||{})){
+   const row=links.get(id)
+   if(!row||!answer.choice)continue
+   const p=add(row,'p');add(p,'b','Николай решил · '+answer.choice)
+   if(document.getElementById('decision-'+id))add(p,'a','К решению').href='#decision-'+id
+   else if(answer.note)add(row,'blockquote',answer.note)
+   row.querySelector('h3').after(p)
   }
  }
- async function flush(){
-  if(busy)return
-  busy=true
-  try{
-   while(queue.length){
-    const item=queue[0]
-    const r=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item),signal:AbortSignal.timeout(8000)})
-    if(!r.ok)throw Error(r.status)
-    saved[item.id]=await r.json()
-
-    queue.shift()
-    localStorage.setItem(storage,JSON.stringify(queue))
-    refresh(item.id)
-   }
-  }catch{setTimeout(flush,3500)}
-  finally{busy=false}
- }
- async function load(){
-  try{
-   const r=await fetch('/decision',{signal:AbortSignal.timeout(8000)})
-   if(!r.ok)throw Error(r.status)
-   saved=await r.json();ready=true
-   for(const id of widgets.keys())refresh(id)
-   flush()
-  }catch{
-   remaining.textContent='Не удалось загрузить решения. Повторяю запрос…'
-   setTimeout(load,4000)
-  }
- }
- window.addEventListener('online',flush)
- function vote(parent,id){
-  const v=add(parent,'div');v.className='vote';v.dataset.id=id
-  if(!widgets.has(id))widgets.set(id,[])
-  widgets.get(id).push(v)
-  function save(choice){
-   queue.push({id,choice,note:note.value,request:crypto.randomUUID()})
-   drafts.delete(id)
-   localStorage.setItem(storage,JSON.stringify(queue))
-   refresh(id);flush()
-  }
-  for(const label of ['Оставить','Убрать','Исправить']){
-   const b=add(v,'button',label)
-   b.value=label;b.onclick=()=>save(label)
-  }
-  const note=add(v,'textarea')
-  note.rows=2;note.maxLength=3000;note.placeholder='Комментарий по желанию'
-  note.setAttribute('aria-label','Слово Николая')
-  note.oninput=()=>{drafts.set(id,note.value);refresh(id)}
-  add(v,'button','Сохранить').onclick=()=>save(queue.findLast(x=>x.id===id)?.choice??saved[id]?.choice??'')
-  add(v,'output')
-  refresh(id)
- }
-
- const main=$('main'),search=$('input'),filter=$('select')
- const findings=new Map()
- for(const m of mods){
-  for(const item of m.risks||[])findings.set('risk/'+item.place,{...item,mod:m.name})
-  for(const item of m.balance||[])findings.set('balance/'+item.group,{...item,place:item.group})
- }
- for(const item of extra)findings.set('risk/'+item.place,item)
- function show(){
-  widgets.clear();main.replaceChildren()
-  const q=search.value.toLowerCase().trim()
-  const match=(...words)=>words.join(' ').toLowerCase().includes(q)
-  $('.tools').hidden=!['mods','findings'].includes(tab)
-  filter.hidden=tab!=='mods'
-  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.value===tab)
-  if(tab==='mods'){
-   for(const m of mods){
-    if(filter.value&&!m[filter.value]||!match(m.name,m.id,m.nexus,m.section))continue
-    const row=add(main,'article')
-    add(row,'small',[m.section,...m.versions].filter(Boolean).join(' · '))
-    add(row,'h2',m.name)
-    add(row,'p',m.effect)
-    if(m.verdict)add(row,'p','Вывод ревизии · '+verdicts[m.verdict])
-    for(const [key,label] of Object.entries(fields)){
-     if(m[key]){const p=add(row,'p');add(p,'b',label+' · ');p.append(m[key])}
-    }
-    for(const line of m.history||[])add(row,'p',line)
-    if(m.wait){
-     const back=add(row,'a','К вопросам в начале страницы')
-     back.href='#ask'
-    }else vote(row,m.id)
-    if(m.author)add(row,'small',m.author+' · ')
-    if(m.url)link(row,m.url,m.nexus?'Nexus '+m.nexus:'Страница мода')
-    m.links.forEach(path=>link(row,path))
-   }
-   remaining.textContent='Найдено модов '+main.children.length
-  }else if(tab==='findings'){
-   for(const [id,item] of findings){
-    if(!match(item.mod,item.place,item.found,item.advice))continue
-    const row=add(main,'article')
-    if(item.mod)add(row,'small',item.mod)
-    add(row,'h2',item.place)
-    add(row,'p',item.found)
-    if(item.advice!=='Спросить Николая')add(row,'p','Совет · '+item.advice)
-    vote(row,id)
-   }
-   remaining.textContent='Найдено '+main.children.length+'. Ответ относится только к этой находке.'
-  }else{
-   remaining.textContent='В руководстве 0.5.1 указан '+mods.filter(m=>m.versions.includes('0.5.1')).length+' мод. В черновике 0.6.0 их '+mods.filter(m=>m.versions.includes('0.6.0')).length+'.'
-   add(main,'p','Ревизия охватила '+mods.filter(m=>m.verdict).length+' модов. Для '+mods.filter(m=>m.observed).length+' модов на странице есть наблюдения из игры.')
-   for(const path of reports)link(add(main,'p'),path)
-  }
-  if(!main.children.length)add(main,'p','Ничего не найдено. Измените запрос.')
- }
- for(const [key,label] of Object.entries({'':'Все моды',fixed:'Исправлено',removed:'Убрано',open:'Открыто',new:'Новые в 0.6.0',observed:'Видели в игре',excess:'Что даёт слишком много',broken:'Что ломается'}))add(filter,'option',label).value=key
- for(const [key,label] of Object.entries({mods:'Моды',findings:'Находки',reports:'Отчёты'})){
-  const b=add($('nav'),'button',label)
-  b.value=key;b.onclick=()=>{tab=key;search.value='';filter.value='';show()}
- }
- search.oninput=show;filter.onchange=show;show();load()
+ if(window.auditAnswers)annotate()
+ else document.addEventListener('audit-answers',annotate,{once:true})
+ for(const path of reports)link(add($('#reports'),'p'),path)
 }
 start().catch(e=>{$('#stats').textContent='Не удалось загрузить отчёты. Обновите страницу.';console.error(e)})
 </script></html>

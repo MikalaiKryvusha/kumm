@@ -1,32 +1,15 @@
 <!-- ask:begin · the first screen: only what waits for his word, nothing folded, a reason and an advice beside every choice. [OWNER] 27 December 2026 17:39 -->
-<style>
-#ask .q{background:#fff9e3;border:2px solid #b98a3c;border-radius:14px;padding:18px 16px;margin:0 0 26px}
-#ask .q h2{font-size:23px;line-height:1.3;margin:0 0 10px;color:#23382f}
-#ask .q p{margin:0 0 14px;font-size:18px;line-height:1.5}
-#ask .n{color:#8a5a1a;font-weight:700;font-size:15px;margin:0 0 6px}
-#ask button.v{display:block;width:100%;text-align:left;font:inherit;font-size:18px;line-height:1.4;padding:14px 14px;margin:0 0 10px;background:#fff;border:2px solid #c9c4b4;border-radius:12px;color:#23382f;cursor:pointer;white-space:normal}
-#ask button.v b{display:block}
-#ask button.v.on{background:#1f5946;border-color:#1f5946;color:#fff}
-#ask .tip{display:inline-block;margin-top:6px;font-size:15px;font-weight:700;color:#8a5a1a}
-#ask .on .tip{color:#ffe6a8}
-#ask textarea{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border:2px solid #c9c4b4;border-radius:12px;min-height:76px}
-#ask .say{font:inherit;font-size:18px;padding:12px 18px;margin-top:8px;border:2px solid #1f5946;background:#fff;color:#1f5946;border-radius:12px;cursor:pointer}
-#ask .st{display:block;margin-top:10px;font-size:17px;font-weight:700;min-height:24px;color:#1f5946}
-#ask .st.bad{color:#a32717}
-#ask .done{opacity:.8}
-#ask .decision{background:#e8f3ec;color:#153e32;padding:.8em;border-left:4px solid #205548}
-#ask .decision b{display:block;margin-bottom:.3em}
-#more{display:block;width:100%;font:inherit;font-size:18px;padding:14px;margin:26px 0;border:2px solid #1f5946;border-radius:12px;background:#fff;color:#1f5946;cursor:pointer}
-</style>
-<section id="ask"><h1>Что решить по модам</h1><p id="left" style="font-size:20px"></p><div id="open"></div><h2 id="dh" hidden>Уже решено</h2><div id="done"></div></section>
+<header id="top">KRINIK OBLIVION MOD PACK</header>
+<h1>Проверка модов</h1>
+<nav><a href="#done">Решения</a><a href="#mods">Моды</a><a href="#findings">Находки</a><a href="#reports">Отчёты</a></nav>
+<section id="done"><h2>Решения Николая</h2><p id="left">Загружаю решения…</p></section>
 <script>
 (async()=>{
 // Compare the installed page revision, including changes made while the tab slept.
 const revision=document.querySelector('meta[name="audit-version"]')?.content
 let checking=false
 function safeToReload(){
- return !document.hidden&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&
-  !document.querySelector('#ask [data-dirty],#ask [data-sending]')&&!window.auditDraftPending?.()
+ return !document.hidden&&!window.getSelection()?.toString()
 }
 async function checkPage(){
  if(!revision||checking||!safeToReload())return
@@ -58,82 +41,44 @@ const effects={
  krinikoblivioncombat:['Оставить','При скрытности 100 выстрел в голову из укрытия по-прежнему наносит шестикратный урон.']
 }
 // c: the word the server keeps, the text of the choice goes into the note. a: our advice.
-const Q=[
-['1895','Через сколько дней на месте взятого камня Варла или Велкинд появляется новый','Это светящиеся камни в айлейдских руинах. В самой игре каждый можно взять один раз. С нашим модом на месте взятого камня уже на следующий игровой день лежит новый. Камень Варла стоит 1000 монет, в руинах Макаментейн их четыре, так что герой может каждый день уносить оттуда камней на 4000 монет.',[
- ['Исправить','Новый камень через три игровых дня','Если героя три дня не было в руинах, игра заново расставляет там врагов и наполняет сундуки. За новыми камнями придётся снова пробиваться с боем.',1],
- ['Оставить','Новый камень каждый день','Как сейчас.'],['Убрать','Каждый камень можно взять только один раз','Как в самой игре.']],
- 'Подземелья никуда не уходили, это мы плохо написали. Речь только о камнях: герой взял камень, и через какое-то время на этом месте лежит новый. Мы спрашиваем, через какое. Варианты ниже переписали.'],
-['krinikoblivionmagicaltars','Кольцо на интеллект и цена зачарования','При интеллекте 50 сильное зачарование стоит 6100 монет. По расчёту герой надевает кольцо на +31 к интеллекту и платит 889. В игре это ещё не проверено.',[
- ['Исправить','Считать цену по собственному интеллекту героя','Кольца, зелья и заклинания цену не снижают.',1],
- ['Оставить','Оставить как есть','Подготовиться и сэкономить может любой герой.']]],
-['2225','Находки в маленьких местах, Little Locations','Мод даёт больше сотни новых мест. В некоторых герой навсегда получает до пяти единиц удачи или две единицы интеллекта. Рядом просто так лежат орочья кираса за 940 монет, камень Варла за 1000 и камни душ на 800.',[
- ['Исправить','Прибавки оставить, даровые сокровища убрать','Так же мы сделали с домиком Уизера.',1],
- ['Оставить','Оставить всё',''],['Исправить','Убрать и прибавки, и сокровища','Места и их истории останутся.']]],
-['krinikoblivioncombat','Скрытный выстрел в голову','Попадание в голову удваивает урон, выстрел из укрытия при скрытности 100 утраивает. Вместе получается шестикратный урон.',[
- ['Оставить','Оставить шестикратный','Мастер скрытной стрельбы заслужил сильный первый выстрел.',1],
- ['Исправить','Сделать четырёхкратный','Две прибавки складываются, а не умножаются.'],['Исправить','Только тройной','Из укрытия голова ничего не добавляет.']]],
-['2195','Насколько далеко слышно бой и преступление','В самой игре тревогу поднимали за 57 метров, сейчас за 14. В подземельях это удобно, а в городе стража почти не слышит преступлений.',[
- ['Исправить','В подземельях 14 метров, в городах 57','Если окажется, что игра не даёт их разделить, вернёмся к тебе.',1],
- ['Оставить','Оставить 14 метров везде',''],['Убрать','Вернуть 57 метров везде','']]],
-['shade-s-repair-and-armorer-tweaks-5x-variant','Ремонт и опыт оружейника','Вещи изнашиваются впятеро медленнее, а каждая починка даёт впятеро больше опыта. Чинить приходится реже, поэтому в итоге навык растёт примерно как в самой игре.',[
- ['Оставить','Оставить','',1],['Исправить','Опыт за починку вернуть к обычному','Навык будет расти впятеро медленнее.'],['Убрать','Убрать мод','Вещи снова изнашиваются быстро.']]],
-['3858','Награда за задания гильдии магов в подземельях','За мага-некроманта платят до 1500 монет. В другой ветке вместе с заданием растёт ещё и навык.',[
- ['Оставить','Оставить и деньги, и опыт','Ради награды герой проходит целое подземелье.',1],
- ['Исправить','Оставить что-то одно, деньги или опыт',''],['Убрать','Убрать эти задания','']]],
-['4400','Два сильных зелья в подвале дома в Лейавине','Зелья вместе стоят 583 монеты и лежат в подвале дома, который герой покупает.',[
- ['Оставить','Оставить','За дом герой уже заплатил.',1],['Исправить','Убрать зелья','Подвал останется.']]],
-['3734','Обмен эссенций в гильдии магов','За три одинаковые эссенции герой навсегда получает единицу характеристики.',[
- ['Оставить','Оставить без ограничений',''],['Исправить','Не чаще одного раза за уровень героя','',1],['Убрать','Убрать обмен','']]],
-['3264','Плата гильдии бойцов за охоту','На 50 уровне за повторное задание платят 800 или 1600 монет.',[
- ['Оставить','Оставить','',1],['Исправить','Платить меньше','']]],
-['2727','Велкиндский камень на украшении в Бруме','Камень стоит 60 монет.',[['Оставить','Оставить','',1],['Исправить','Сделать так, чтобы его нельзя было взять','']]],
-['5799','Модуль UE4SS Hook Pad','Он обходил ошибку, которая у нас уже исправлена, и продолжает работать впустую.',[['Убрать','Убрать','Для игрока ничего не изменится.',1],['Оставить','Оставить','']]]]
-const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-const wait=ms=>new Promise(r=>setTimeout(r,ms))
-let saved=null
-for(let i=0;i<4&&!saved;i++){try{const r=await fetch('/decision',{signal:AbortSignal.timeout(8000)});if(r.ok)saved=await r.json()}catch{}if(!saved)await wait(1500)}
-const known=saved||{}
-const count=()=>{const n=Q.filter(q=>!known[q[0]]?.choice).length;left.textContent=!saved&&n?'Прежние ответы не загрузились, обновите страницу.':n?'Осталось вопросов: '+n+'. Нажмите вариант или напишите своё слово. Ответ сохраняется сразу.':'Все вопросы решены, спасибо.'}
-const left=document.getElementById('left'),open=document.getElementById('open'),done=document.getElementById('done')
-let k=0
-for(const [id,title,now,choices,answer] of Q){
- const box=E('div','q'),was=known[id],solved=was&&was.choice;if(!solved)k++   // a word of his without a choice is a question to us, the card stays open
- if(!solved)box.append(E('p','n','Вопрос '+k))
- box.append(E('h2','',title));if(was&&!solved&&answer)box.append(E('p','n','Вы спросили: '+was.note.split('·').slice(1).join('·').trim()),E('p','',answer));box.append(E('p','',now))
- const note=E('textarea');note.placeholder='Своё слово';const st=E('span','st'),bs=[]
- const decision=E('p','decision');decision.hidden=true
- box.querySelector('h2').after(decision)
- note.maxLength=2800
- note.oninput=()=>{note.dataset.dirty='1'}
- const mark=w=>{if(!w)return
-  const label=w.note.split('·')[0].trim()
-  const picked=choices.find(c=>c[0]===w.choice&&c[1]===label)||
-   (choices.filter(c=>c[0]===w.choice).length===1?choices.find(c=>c[0]===w.choice):null)
-  bs.forEach((b,i)=>b.classList.toggle('on',choices[i]===picked))
-  decision.hidden=!w.choice
-  const result=effects[id]
-  decision.replaceChildren(E('b','','Решено · '+(picked?.[1]||w.choice)),
-   result?.[0]===w.choice?result[1]:picked?.[2]||'')
-  if(!note.dataset.dirty)note.value=w.note.includes('·')?w.note.split('·').slice(1).join('·').trim():w.note
-  st.className='st';st.textContent='Записано '+new Date(w.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
- const send=async(choice,label)=>{const item=JSON.stringify({id,choice,note:(label+' · '+note.value.trim()).trim(),request:crypto.randomUUID()})
-  if(note.dataset.sending)return
-  const submitted=note.value
-  note.dataset.sending='1'
-  for(const button of [...bs,say])button.disabled=true
-  try{
-  st.className='st';st.textContent='Записываю…'
-  for(let i=0;i<5;i++){try{const r=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:item,signal:AbortSignal.timeout(8000)});if(r.ok){known[id]=await r.json();if(note.value===submitted)delete note.dataset.dirty;mark(known[id]);count();if(note.dataset.dirty)st.textContent='Новый текст ещё не записан.';return}}catch{}
-   st.className='st bad';st.textContent='Не записано, повторяю…';await wait(2000)}
-  note.dataset.dirty='1'
-  st.textContent='Не записано. Нажмите ещё раз.'
-  }finally{delete note.dataset.sending;for(const button of [...bs,say])button.disabled=false}}
- for(const [c,label,why,a] of choices){const b=E('button','v');b.append(E('b','',label));if(why)b.append(E('span','',why));if(a){b.append(E('br'),E('span','tip','Наш совет'))}b.onclick=()=>send(c,label);bs.push(b);box.append(b)}
- const say=E('button','say','Записать своё слово');say.onclick=()=>{if(!note.value.trim()){note.focus();return}const i=bs.findIndex(b=>b.classList.contains('on'));send(i<0?'':choices[i][0],i<0?'Своё слово':choices[i][1])}
- box.append(note,say,st);mark(was);if(!solved){note.value='';st.textContent=''}(solved?done:open).append(box);if(solved){box.classList.add('done');document.getElementById('dh').hidden=false}}
-count()
-document.getElementById('more').onclick=e=>{const a=document.getElementById('all');a.hidden=!a.hidden;e.target.textContent=a.hidden?'Показать все моды и отчёты':'Скрыть все моды и отчёты';if(!a.hidden)a.scrollIntoView()}
+const labels={
+ '1895':'Камни Варла и Велкинд','5799':'Модуль Hook Pad','2195':'Шум боя и тревога',
+ 'shade-s-repair-and-armorer-tweaks-5x-variant':'Ремонт оружия и доспехов',
+ '2225':'Находки в Сиродиле','3264':'Плата за охоту','3858':'Награды Гильдии магов',
+ '2727':'Камень в Бруме','3734':'Обмен эссенций','4400':'Зелья в подвале',
+ krinikoblivionmagicaltars:'Цена зачарования',krinikoblivioncombat:'Выстрел в голову из укрытия'
+}
+const decisionBox=document.getElementById('done')
+const status=document.getElementById('left')
+const line=(parent,tag,text)=>{
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
+}
+async function loadAnswers(){
+ try{
+  const response=await fetch('/decision',{cache:'no-store',signal:AbortSignal.timeout(8000)})
+  if(!response.ok)throw Error(response.status)
+  const saved=await response.json()
+  const ids=Object.keys(labels).filter(id=>saved[id]?.choice)
+  status.textContent='Принято решений '+ids.length+' из '+Object.keys(labels).length+'.'
+  for(const id of ids){
+   const {choice,note,at}=saved[id]
+   const row=line(decisionBox,'article','')
+   row.id='decision-'+id
+   const title=line(row,'h3',labels[id])
+   line(title,'span',choice)
+   if(effects[id]?.[0]===choice)line(row,'p',effects[id][1])
+   const words=note.includes('·')?note.slice(note.indexOf('·')+1).trim():note.trim()
+   if(words)line(row,'blockquote',words)
+   line(row,'small',new Date(at).toLocaleString('ru-RU',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Minsk'}))
+  }
+  window.auditAnswers=saved
+  document.dispatchEvent(new Event('audit-answers'))
+ }catch{
+  status.textContent='Нет связи с сервером решений. Повторяю запрос…'
+  setTimeout(loadAnswers,5000)
+ }
+}
+loadAnswers()
 })()
 </script>
-<button id="more">Показать все моды и отчёты</button>
 <!-- ask:end -->
