@@ -9241,6 +9241,7 @@ mechanized: `test_komp_queue047.py` gives `handed_over()` two pretended rosters,
 
 ### EXP-0905 · 2026-12-27 · ❌→✅ · #tooling #bash #automode
 class: cwd-drift-under-the-permission-check
+none-cheap: the check of permissions belongs to the harness, a hook of ours does not see the other calls of the same answer
 **Context:** several Bash calls in one answer, each beginning with `cd` into another folder.
 **Result:** ❌ the check of permissions reviews a call without its leading `cd`. When an earlier call of the same answer had moved the shell, it gave no verdict and three reads were refused. ✅ One folder for the whole answer and absolute paths for everything else, `git -C <folder>`.
 **Lesson:** parallel calls never change the folder for each other.
