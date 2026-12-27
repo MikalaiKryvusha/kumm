@@ -40,12 +40,12 @@ const say = (ok, ...text) => { console.log(ok ? 'PASS' : 'FAIL', ...text); if (!
       if (device === 'computer') {
         const [one, two] = seen.parts;
         say(seen.parts.length === 2 && one.points === two.points && one.pictures === two.pictures, 'both languages hold the same', JSON.stringify(seen.parts));
-        const waits = `/blob/main/docs/releases/${tag.slice(1)}.md`;
+        const waits = [`/blob/main/docs/releases/${tag.slice(1)}.md`, `_${tag.slice(1)}_guide.pdf`];      // both come to main with the publication
         const own = seen.links.filter((u) => u.startsWith('http') && !u.includes('camo.githubusercontent.com'));
         const answers = await Promise.all(own.map((u) => fetch(u, { method: 'HEAD', redirect: 'follow' }).then((r) => [u, r.status], (e) => [u, String(e)])));
-        const dead = answers.filter(([u, s]) => s !== 200 && !u.includes(waits));
+        const dead = answers.filter(([u, s]) => s !== 200 && !waits.some((w) => u.includes(w)));
         say(!dead.length, `${own.length} addresses, all answer`, dead.length ? JSON.stringify(dead) : '');
-        console.log('WAITS for the publication:', answers.filter(([u, s]) => s !== 200 && u.includes(waits)).map(([u]) => decodeURIComponent(u)).join(' · ') || 'nothing');
+        console.log('WAITS for the publication:', answers.filter(([u, s]) => s !== 200 && waits.some((w) => u.includes(w))).map(([u]) => decodeURIComponent(u)).join(' · ') || 'nothing');
       }
       const height = await page.evaluate(() => document.documentElement.scrollHeight);
       const step = device === 'phone' ? 2800 : 1800;
