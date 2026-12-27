@@ -18,7 +18,7 @@ Read this sheet before each shoot. A shoot is one capture invocation, which can 
 ## 3. Rehearse, record and inspect
 
 - Capture real engine views. Follow the project lock, save guard, hidden desktop and world hold. Use the approved camera kit. Keep matching comparisons at the same pose, lens, light and action timing. Verify actual camera and gameplay state. Never substitute a mock, a still-image zoom or a simulated run.
-- Inspect the first, middle and last full frames and watch the entire move at delivery speed. Reject clipping, wall intersections, stutter, drift, UI leaks and long stretches without a visual change. Check the motion of the subject itself. A sprint flag can be true while stationary.
+- Inspect the first, middle and last full frames and watch the entire move at delivery speed. Three stills accept nothing: lay at least ten frames in a row of every take on one sheet and look at feet, falls, jerks, the way of a spell, what the hit ones do afterwards and what the caption covers (EXP-0904). Reject clipping, wall intersections, stutter, drift, UI leaks and long stretches without a visual change. Check the motion of the subject itself. A sprint flag can be true while stationary.
 - Watch two loops on the target screen without narration. Where does the eye go first? What did it learn? Check the seam, the real duration, the phone layout, load time and file size. If a viewer has to search for the change, shoot again.
 - Retain originals, shot coordinates, build identity, timing and rejected-take reasons in `.work`. Select one clear demonstration for each promise. Ask for the owner's verdict before treating a creative choice as approved.
 

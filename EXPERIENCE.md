@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0904 · 2026-12-27 · ❌ · #film #oblivion #review #claims
+class: a-moving-thing-judged-by-its-stills
+none-cheap: ten frames in a row out of every take, on one sheet, before the word «accepted»
+**Context:** twenty-four shots of film 4 were accepted in one afternoon, each by its first, middle and last frame.
+**Result:** ❌ Nikolai watched the film once and found in two minutes what the stills could not show: the hero falls off the ruins, skeletons twitch in the blast and stand on alive, bodies jerk, the great fire goes into the floor, a plate lies over the very thing the shot is about, the title card at the beginning is missing. [OWNER] 27 December 2026 17:59 and 18:01 Minsk, his words stand in plan 188.
+**Lesson:** SHOOT.md said it in plain words, watch the entire move at delivery speed, and I read that sheet four times that day. Beauty of a still is no evidence about a shot. A take is accepted after its motion has been looked at frame after frame: feet, falls, poses at the cut, where the spell goes, what the hit ones do afterwards, what the caption covers.
+**Trigger:** three proofs of a take look good → that is the moment to open the row of frames, not to write the verdict.   → link: manuals/cinematography/SHOOT.md, section 3
+
 ### EXP-0903 · 2026-12-27 · ❌ · #vpn #remote #windows #network #testing
 class: test-cuts-the-owners-own-line
 mechanized: `nordvpn_watch.ps1` gives a place a minute, tries two at most and starts NordVPN anew when nothing works. The move itself is not tested
