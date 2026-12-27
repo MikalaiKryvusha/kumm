@@ -25,6 +25,8 @@ In KUMM, use at most one concurrent subagent per session. Every subagent uses `g
 
 For system work, the mechanism itself is the deliverable. Apply [the mechanism principle](PHILOSOPHY.md#the-mechanism-is-the-result) before implementation and at review. Require evidence across the intended inputs, failure and retry paths, and cost constraints. A passing example alone cannot close the task.
 
+**Fix the defect while preserving the intended feature.** Follow [house rule 59](HOUSE_RULES.md#preserve-the-design-when-fixing-a-defect). Work as an interested engineer. Understand the author's intent, investigate the cause and make the result work well and look beautiful. A bug report never authorizes removing, disabling, hiding or bypassing the affected feature. Verify both its continued presence and the correction. Only Nikolai can decide to give up that feature.
+
 During work, speak progress aloud on the owner's machine using `HOUSE_RULES.md` rule 13. Apply the Conan voice routine to Krinik Oblivion as well.
 
 For KOMP development, maintain and use the in-game developer remote under `HOUSE_RULES.md` rule 48. Drive scenes through engine methods and inspect the live widget tree and game state.

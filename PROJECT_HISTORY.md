@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## Repair the feature and preserve the design
+
+27 December 2026, Minsk (UTC+03). [House rule 59](HOUSE_RULES.md#preserve-the-design-when-fixing-a-defect). [Issue 43](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/43).
+
+- [OWNER] 20:03 · «Если я прошу баг завести, то значит ЧИНИТЬ я прошу, а не убирать. Ты как Сталин - нет человека - нет проблемы?»
+- [OWNER] 20:04 · «Разве не понятно, что эти огни были авторской задумкой? Разве не понятно, что они в сантиметрах от фанаря? Разве трудно догадаться, что они внутри фонарей долдны были быть вместе с огненными языками?»
+- [OWNER] 20:04:51 · «ЗАПИШИ ЭТО В ПОВЕДЕНИЕ ИИ АГЕНТА!!!»
+- [OWNER] 20:05:09 · «НЕ БЫТЬ СТАЛИНЫМ, КОТОРЫЙ ПРИ ПРОБЛЕМАХ ПЫТАЕТСЯ ИХ УБИТЬ!»
+- [OWNER] 20:05:24 · «А БЫТЬ ИНЖЕНЕРОМ ЗАИНТЕРЕСОВАННЫМ, КОТОРЫЙ ХОЧЕТ РАЗОБРАТЬСЯ И СДЕЛАТЬ ХОРОШО И КРАСИВО!»
+
+Four violet effects hung below the lamps outside Wither's Lodge. The first attempted fix omitted them. Nikolai rejected it. The repeated pairing shows the design. Keep all four effects, align them with the orange fire, and review the appearance from both sides in daylight and after dark. A check that only looks for the absence of floating fire would accept the rejected solution.
+
 ## Codex audio and video review
 
 27 December 2026, Minsk (UTC+03). Recorded 2026-12-27 19:58 +03:00. [House rule 58](HOUSE_RULES_REFERENCE.md#rule-58).
