@@ -501,12 +501,14 @@ def ready(r, F, shot, data, here):
     if hero.get("unreal"):
         x, y, z = x / UNREAL, -y / UNREAL, z / UNREAL
     place, note = shot.get("cell") or shot["world"], r.g.run / "place.txt"      # the note of the last journey of this run: a second command does not travel again
+    sky, wanted = r.g.run / "sky.txt", f"{place} {shot['weather']} {shot['hour']}"     # what stands over this place already. The clock is still, so it stays: a second view here does not wait 20 s for it
     far = 0
     if "world" in shot and note.exists():           # a long jump by MOVE inside one world stopped the sky for the rest of the start, runs f4c, f4d, f4e. A journey does not
         now = [float(v) for v in r.g.ask(WHERE).split()]
         far = math.dist(now[:2], (x * UNREAL, -y * UNREAL)) / 100
     if far > 60 or place != (here or note.exists() and note.read_text("utf-8")):
         note.unlink(missing_ok=True)
+        sky.unlink(missing_ok=True)
         r.calm(True)
         r.travel("coc " + shot["cell"] if "cell" in shot else f"player.positionworld {x} {y} {z} {hero['yaw']} {shot['world']}")
         note.write_text(place, "utf-8")
@@ -518,6 +520,7 @@ def ready(r, F, shot, data, here):
     if max(off[:2]) > 200 or off[2] > 250:        # a jump inside one world can end under land that is not loaded, REMOTE.md
         print("HE IS NOT WHERE HE SHOULD BE, off by", off[:3], "a journey instead")
         assert "cell" not in shot, "no journey back into a cell he is in"
+        sky.unlink(missing_ok=True)
         r.travel(f"player.positionworld {x} {y} {z} {hero['yaw']} {shot['world']}")
         r.g.ask(F.MOVE, mark)
     if hero.get("torch"):           # a torch burns down and is gone: the one of `dress` had left him before the third place of run f4e
@@ -540,7 +543,9 @@ def ready(r, F, shot, data, here):
     if "spell" in hero:
         r.con("player.addspell " + hero["spell"], "SelectPlayerSpell " + hero["spell"])
     hour(r, shot["hour"])
-    if "settle" in shot:            # the storm over Kvatch needs hours of the game to come, plan 95: `set timescale to 600`. The hour runs away meanwhile and is set again
+    if sky.exists() and sky.read_text("utf-8") == wanted:
+        print("the sky stands already:", wanted)
+    elif "settle" in shot:          # the storm over Kvatch needs hours of the game to come, plan 95: `set timescale to 600`. The hour runs away meanwhile and is set again
         r.con(f"set timescale to {shot['settle']}", f"fw {data['weather'][shot['weather']]} 1")
         time.sleep(18)
         r.con("set timescale to 0", f"set gamehour to {shot['hour']}")
@@ -549,6 +554,7 @@ def ready(r, F, shot, data, here):
         r.con("set timescale to 10", "fw " + data["weather"][shot["weather"]])
         time.sleep(18)
         r.con("set timescale to 0")
+    sky.write_text(wanted, "utf-8")
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
     if "alone" in shot:             # metres: passers-by within them are hidden for this start, they would argue with him for the eye
         print(r.g.ask(ALONE, str(shot["alone"])))
@@ -609,6 +615,8 @@ def take(name, shot_id, label=None):
     ready(r, F, shot, data, None)
     if "mages" in shot:
         assert r.g.ask(GANG, " ".join(shot["mages"])) == str(len(shot["mages"])), "the mages of mages.json are not here alive, mages.py put first"
+    if any("timescale" in line for _, line in shot.get("say", [])):      # the clock runs in this take, the sky behind it is another one
+        (r.g.run / "sky.txt").unlink(missing_ok=True)
     file = r.g.run / f"track_{target.stem}.txt"
     write(shot, file)
     if shot.get("alive"):                       # seconds the world lives before the first frame: nobody stands there switched off, [OWNER] 27 December 2026 18:01, remark 9

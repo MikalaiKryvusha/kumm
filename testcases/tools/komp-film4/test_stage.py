@@ -289,7 +289,9 @@ class Ready(unittest.TestCase):
         with tempfile.TemporaryDirectory() as where, mock.patch.object(stage.time, "sleep"), mock.patch.object(stage, "solid"):
             for view in views or [{}]:
                 lines.clear()
-                stage.ready(R(where), F, shot | {"hero": shot["hero"] | view}, stage.shots()[0], None)
+                view = dict(view)
+                outer = {k: view.pop(k) for k in ("hour", "weather", "world") if k in view}
+                stage.ready(R(where), F, shot | outer | {"hero": shot["hero"] | view}, stage.shots()[0], None)
         return lines
 
     def test_a_storm_gets_hours_and_the_hour_comes_back(self):
@@ -304,6 +306,15 @@ class Ready(unittest.TestCase):
         self.assertEqual([], clothes(hood, hood))
         self.assertEqual(["player.equipitem 00064FE3"], clothes(hood, {}))
         self.assertEqual([], clothes(hood, {}, {}))
+
+    def test_the_same_sky_is_not_waited_for_twice(self):
+        """Same place, hour and weather: no word about the weather. Another hour, another weather, a journey of 100 m or into another world: it is called again."""
+        calls = lambda *views: [line for line in self.said(*views) if line.startswith("fw")]
+        self.assertEqual(1, len(calls({})))
+        self.assertEqual([], calls({}, {}))
+        self.assertEqual([], calls({}, {"at": [1 + 20 * stage.METRE, 2, 3]}))
+        for other in ({"hour": 9}, {"weather": "clear"}, {"at": [1 + 100 * stage.METRE, 2, 3]}, {"world": "ChorrolWorld"}):
+            self.assertEqual(1, len(calls({}, other)), other)
 
     def test_without_settle_the_weather_comes_as_before(self):
         lines = self.said()
