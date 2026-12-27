@@ -1,0 +1,27 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_072_komp_combat_curves.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-27T13:28:07.656Z",
+  "atHuman": "27 декабря 2026, 16:28 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "A",
+      "text": "",
+      "comment": "За увеличенный урон из скрытности влияет навык скрытности."
+    },
+    "Q3": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    }
+  },
+  "rev": "e80d2d7f24e692b3051fd58dd784c78e6f151cc8606d1356db5bf469b40dc5c8",
+  "revAfter": "e9fa69b8137a2e7ab8a8b506ece26ed4fe1de173674ecb9194b9c7e60f472b3f"
+}
