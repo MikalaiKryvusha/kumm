@@ -1,5 +1,45 @@
 # KUMM — Project History (the chronicle)
 
+## 27 December 2026 · Notes, pictures and the word for 0.5.0
+
+[OWNER] 27 December 2026 Minsk, to coordinator 19, verbatim:
+
+- 12:18 · «Как идет сборка 0.5.0? Получается?»
+- 12:31 · «Неправильно. Не всё, что заявляем, нужно доказывать. Доказал, проверил, снял кадры - хорошо. Не получилось, но косвенно подтверждается - хватит и такого для заметок. Более неправильно — что-то сделать, добавить, и ВООБЩЕ не упомянуть об этом.»
+- 12:32 · «Ты хоть запиши себе эти правила в руководства»
+- between 12:42 and 12:47 · «Выпускать, тестировать» · «Много фото и гиф медиа материала красивого получилось к релизу 0.5.0 крупному?»
+
+Before 12:59 he asked for a radical cure for pictures that are not made while the pack is built, a hook, a skill or a machine that checks. Those words stand in the release checklist.
+
+## 27 December 2026 · The block of coordinator 18
+
+[OWNER] 27 December 2026 11:22 Minsk · «Закрывай твой чат, переходи в новый, в нем продолжай релиз 0.5.0». **The next chat works autonomously and leads two things, the release of 0.5.0 and the agent who films the teaser,** [OWNER] 27 December 2026 11:26 Minsk · «В новом чате сразу давай себе инструкцию работать автономно и вести и выпуск 0.5.0, и агента по съемке рекламного тизер синематика». To the runs of the game, [OWNER] 27 December 2026 11:13 Minsk · «Запускай, тестируй, без вопросов», to the runs of the four variants. **Nothing of 0.5.0 is published. Publication is by his word alone.**
+
+**In his game:** f17, `.work/trial047/f17`, catalogue b27f6a4bcaab, Full RU SynthVoiceRu, 861 files hashed at 12:34. From 12:34 to 13:40 the film chat has the game, lock `kumm-film4`. Hidden desktop for every run, his screen stays free. The lock of the machine is `kumm-pack15`, free at this closing.
+
+### Where to continue
+
+- [ ] 1. **The draft of 0.5.0 waits for its last files and for his word.** Release 499352599, private, filled since 12:20 by `.work/coord19/push19.py`, log `.work/coord19/push.txt`, 155 files, 14.5 GB, 5 to 6 MB/s. A file that failed: run the program again, it passes over what lies there. 🔴 Not by `gh release upload`, it breaks off after five minutes and begins again without a word, `komp043_publish.py sync` uses curl since today. The text, the pictures and both languages were looked at, `node testcases/tools/komp_draft_look.cjs v0.5.0 <folder>`. **Then:** `bash .work/coord19/release19.sh ready` has to be green, ✅ **his word is given,** [OWNER] 27 December 2026, between 12:42 and 12:47 Minsk · «Выпускать, тестировать», to the question whether 0.5.0 goes public as soon as all files are up and the last check has passed. So `merge`, `publish`, `after` follow at once, then the public release is tested as a player gets it. Behind the release: `komp_mod_issues.mjs close`, issue 308 and 7, the list of what may be deleted.
+- [x] 2. ✅ **The page of alchemy in English and all English cases,** 12:00, coordinator 19: T2, R8, R9, M8, a coach journey, signs of two towns, [report](testcases/reports/2026-12-27_komp050_english.md). `komp_notes_media.py` says no gap. Full RU is back in his game since 11:57, f17, 861 files.
+- [x] 3. ✅ **Point 5 of «Accepted when»:** all four variants of f17 were installed, verified and started between 11:13 and 11:25, `.work/coord18/tour18.txt`, menus `.work/coord18/menu_*.webp`: logo, 0.5.0 and «Отзыв» or «Feedback» stand alike, no new dump.
+- [x] 4. ✅ **The clean Full in Russian,** 14.26 GB, 861 files, removal clean, `komp_updates_real.py --clean`, KOMP_LAUNCHER_TREE is needed. [The report of the morning](testcases/reports/2026-12-27_komp050_morning.md), it holds every case of today.
+- [x] 5. ✅ **Plan 187 is walked,** 12:34, coordinator 19: arrows behind a load, M9, the tower lamp, guard, groom, whistle, «Облики», the last sign, particles, the voice of the troll, [report](testcases/reports/2026-12-27_komp050_noon.md). Not run and named to him: a full chest, frames with the game in front (L4, A6), the camera on horseback, the voice of the atronach by ear.
+- [x] 6. ✅ **The independent reader,** 12:00, no finding asks for a new composition, [the review and what became of each finding](reports/komp050_review_2026_12_27.md). [Bug 315](bugs/315_komp_water_rays_one_failed_question.md) is for the next version.
+- [ ] 7. **To show him,** a page for his phone by house rule 57: three views of `.work/ft_047/art/screenshots/0.5.0`, the pictures of ale, mead and the coin. ❓ [The shadow in first person](interviews/interview_069_komp_first_person_shadow.md), explained in the chat, no hurry, a later version.
+- [ ] 8. **LTSharpe:** read his answers in [issue 123](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/123#issuecomment-8115201204), our work on SSR with the code, and [issue 131](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/131). The branches `docs/ssr-report`, `docs/perffix-2.1.0`, `feature/ssr-fix`, `feature/ssr-marks` of the public repository carry what they link to, never delete them.
+
+**How to run:** `. .work/pack15/env.sh`, `$S open <run> .work/coord18/saves_rays ru`, `bash .work/coord18/do.sh <run> <script> <case> …` with F for the lines and T for the seconds, `$S close <run>`. `saves_rays` and `saves_rings` carry his settings with the water by rays. Read the red lines of `testcases/tools/komp-scene/REMOTE.md` first: three ways a stand kills the game or its remote.
+
+**Both halves of the pack,** .work/ft_047, branch 0.4.7: private d864576, pushed. Public .work/ft_047/github fd9ea90, 70 commits ahead, NOT pushed on purpose, it holds the notes of 0.5.0.
+
+🎬 **The film chat «Рекламный ролик сборки», a5773052-423c-4103-a918-b023dca4aac8, is led by the coordinator from now on,** house rule 5. Read [plan 188](../OblivionRemastered/plans/188_film_4_wow.md) and [what the stand can stage](manuals/cinematography/EPIC.md), agree on steps, acceptance and the hours of the game by `send_message`, look at its takes. One game and one lock: the release has them first, between its runs the film may rehearse. Two attributions of its lines are red in the lint, HOUSE_RULES.md:83 and STATUS.md 4b. Never delete `.work/film4` and `.work/komp_research`. Heavy films of every chat live in `F:/ai_sandbox/KUMM_TEMP`, house rule 15.
+
+**The drive D:** 129 GB free. 🔴 **To delete right behind the release of 0.5.0,** [OWNER] 27 December 2026 00:54 Minsk · «После релиза удалишь, хорошо»: the packs 0.4.1, 0.4.4, 0.4.5 and 0.4.6 kept for the update tests, komp041/_work, komp045, komp046, komp047, ft_fixed_ru with cand5, the base of the composer. Of these nights: `.work/perf210/kit`, `.work/perf210/results`, `.work/coord16`, `.work/coord17`, `.work/shoot16`, `.work/coord18`. `r1/play.mp4` and `r3/play.mp4` under .work/sliders8/runs show his desktop, they never leave the disk. A refusal of the auto mode is told to him in the same minute with the exact list, [OWNER] 27 December 2026 00:53 Minsk · «Не надо обходить! Надо блять делать по моему прямому приказу УДАЛИТЬ».
+
+**To keep alive:** the private pages HTTPS 50974 (to 50988), 50975, 50985, 50986, 50987, 50989, 50990 and their servers, never a second writer to a file of decisions. The working tree carries about 950 changes of other sessions, never `git add -A`: HOUSE_RULES.md, its reference and PROJECT_HISTORY.md are staged as HEAD plus one's own lines, the way of .work/coord18/close18.py.
+
+KNOWLEDGE: which wells show their water and where the sun stands by the hour, research 132 · an exit to a closed window ends the game, `draw` with bare hands shuts the remote, REMOTE.md · a false pass from the window before, EXP-0895 · why SSR is not repaired by us and how far we came, the comment in issue 123. The block of coordinator 17 stands [in the history](PROJECT_HISTORY.md#27-december-2026--the-block-of-coordinator-17).
+
 ## 27 December 2026 · Film 4 and the place of heavy video
 
 [OWNER] 27 December 2026 Minsk, to the film chat, verbatim:
