@@ -9323,3 +9323,11 @@ class: assignment-in-the-last-answer
 **Result:** ❌ one seat stood idle from 18:56, another from 18:41, and Nikolai saw it first, 19:05 Minsk · «Там стоят агенты без дела, это плохо». ✅ Both got their work by `send_message` within two minutes.
 **Lesson:** an assignment is a letter of its own, `send_message` with the chat id. The answer that ends a turn may be replaced by the line a hook wants. Behind it `list_chats`: a seat that says «idle» has either finished or never heard.
 **Trigger:** a helper reports «done» → the next work by `send_message` in the same step, then `list_chats`.
+
+### EXP-0913 · 2026-12-27 · ❌→✅ · #team #stand #guard #tasklist #build
+class: a-guard-tried-with-the-live-round
+mechanized: `d5_one.sh guard` asks for the game and ends, nothing is composed behind it
+**Context:** coordinator 25 wanted to see the script of the trial d5 refuse beside the running game, and started the whole script for it.
+**Result:** ❌ the guard looked for the long name in the table of `tasklist`, which cuts it after 25 letters, known since EXP-0056 and EXP-0574. It let the build through, two minutes of compiling ran beside the run of coordinator 26, 20:03 to 20:05. ✅ The build fell by itself on a step that wants the history of git, sixteen minutes before the real one would have. The coordinator was told at once which two minutes to distrust.
+**Lesson:** a guard is tried by a way of its own that ends behind it. If the guard is wrong, the trial costs nothing. A process is asked for by `tasklist //FO CSV //NH`. Before a line that asks Windows for a process, search this file for `tasklist`.
+**Trigger:** a script with heavy or destroying work behind a check → an argument `guard` first.
