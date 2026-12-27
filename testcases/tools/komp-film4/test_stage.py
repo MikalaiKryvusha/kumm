@@ -179,6 +179,21 @@ function FindAllOf(k) return k=="VPairedPawn" and {man} or {} end
                     self.assertEqual(([], []), (jerks, pops))
                     self.assertAlmostEqual(2 / 480 * 100 * 60, said["per cent of the width a second"], delta=2)
 
+    def test_the_twelfth_is_not_the_first(self):
+        """The gate lets fourteen daedra go one by one: @12 has to become the twelfth number, not the first one with a 2 behind it. Every line of the shot finds its own."""
+        import json
+        shot = stage.choice()[1]["pG"]
+        with folder() as where:
+            refs = [f"ff0009{n:02x}" for n in range(1, len(shot["people"]) + 1)]
+            (Path(where) / "mages.json").write_text(json.dumps(refs))
+            said = stage.named(shot, where)["say"]
+        self.assertEqual(len(shot["say"]), len(said))
+        for (_, before), (_, after) in zip(shot["say"], said):
+            number, order = before[1:].split(".", 1)
+            self.assertEqual(f'"{refs[int(number) - 1]}".{order}', after)
+        held = [n for n, person in enumerate(shot["people"], 1) if person["yaw"] == 180]
+        self.assertEqual(held, sorted({int(line[1:].split(".")[0]) for _, line in shot["say"]}))
+
     def test_a_take_nobody_has_watched_move_does_not_count(self):
         """Two words out of two files, both yes and both long enough. A REJECTED of the stand stays a no whatever they say."""
         import json
