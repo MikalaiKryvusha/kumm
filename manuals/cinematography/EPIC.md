@@ -34,7 +34,7 @@ Read on 27 December 2026 at his order of 17:25, six pages through a page reader.
 
 | Lesson | Who says it | What it changed |
 |---|---|---|
-| «People care about the flavor, not the ingredients.» | Jack Railton-Woodcock, quoted by Derek Lieu, [the worst Firewatch trailer](https://derek-lieu-yrd2.squarespace.com/blog/2023/3/11/i-made-the-worst-firewatch-trailer-ever) | «100+ high-resolution textures» was an ingredient. Now «Рассмотри древние руины в мельчайших деталях» |
+| «People care about the flavor, not the ingredients.» | Jack Railton-Woodcock, quoted by Derek Lieu, [the worst Firewatch trailer](https://derek-lieu-yrd2.squarespace.com/blog/2023/3/11/i-made-the-worst-firewatch-trailer-ever) | «100+ high-resolution textures» was an ingredient. Now «Сиродил стал так красив, что в столицу идёшь пешком» |
 | «write better title cards which sound like your game and your game only» | Derek Lieu, same page | «от столичных мостов до заснеженных улиц Брумы» |
 | «The lines need to be clever, but not too clever. Less is more.» | Mark Trux, Trailer Park, [the art of the tagline](https://www.motionpictures.org/?p=153) | two to five words above, one fact below |
 | «serve the film rather than attempting to be clever» | Ross Evison, [Sundance](https://www.sundance.org/blogs/an-industry-insiders-top-tips-on-cutting-a-trailer-3/) | no wit of our own between the player and the picture |
@@ -43,7 +43,11 @@ Read on 27 December 2026 at his order of 17:25, six pages through a page reader.
 
 **What the great ones write on their own pages,** read on Steam on 27 December: «Исследуйте необъятные просторы Сиродила» · «Его сила будет расти с каждым уровнем» · «сражения с бесконечными силами зла» · «Более 600 заклинаний и действий дают вам практически безграничную свободу». A verb to the player or the world as the subject, then the gain, named outright. A number only as the size of the riches. No riddle.
 
-**The form.** One plain sentence with the gain in it, understood at the first reading. A second line, smaller, names the thing when the first one alone does not. In shots.json `above|below`, `one||two` for two lines of one weight. My own lines and the first council, short blows like «100. 101. 102…» and «Помнишь дорогу домой?», were wit and no gain. The lines that stand are by Codex, written from this list and from his refusals with their reasons.
+**The question that was missing.** Chris Zukowski takes every feature and asks «so what?» until a benefit stands there, [howtomarketagame](https://howtomarketagame.com/2020/07/06/how-to-make-your-games-features-more-interesting/), read as a search summary. 1000 lights, so what? The nights are worth a walk. No cap of 100, so what? One hero can be played for ever. 170 mods, so what? Nobody has to put them together himself.
+
+**The form.** The upper line is the gain, the lower one, smaller, is the fact that proves it. An order to the player («Рассмотри», «Создай», «Открой») gives him nothing. In shots.json `above|below`, `one||two` for two lines of one weight.
+
+**His last word on it,** 17:53 · «Это сборка приносит игроку? Приказ рассмотреть древние руины? От этого у игрока должен встать писюн на сборку и появиться желание скачать сборку?» So the test of a line is one: does he want to download it now.
 
 **His measure,** [OWNER] 27 December 2026 17:18 to 17:31 Minsk · «Глупых  малозначительных подписей не делал? Все ВАУ рекламирующие широкие возможности сборки?» · «Новый облик - красиво, но слишком обще и без пояснения люди не поймут» · «Прогоняют ночь - это дэбильство» · «Сломай предел - дэбильство» · «Сиродил заново - дэбилизм» · «Которых не было на картах - это должен ценить игрок? Дэбилизм» · 17:41 «100, 101, 102 - какая нахуй тут для меня ценность, как для игрока?» · 17:42 «Иди проси Кодекса писать тебе текста». A line is read aloud before it goes into a frame: would a man say it, does a stranger know what he gets, does he want it. Pathos without a thing falls, a thing without a wish falls too.
 
