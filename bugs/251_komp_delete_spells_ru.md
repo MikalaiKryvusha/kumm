@@ -1,6 +1,8 @@
 # Bug 251 · English Delete Spells confirmation in Full RU
 
-> 🔧 **Native replacement prepared on 27 December 2026, 15:38 Minsk.** The translated question shipped in 0.4.3. A separate button and a confirmation with the selected name are on feature/051-magic-delete at 00bd023. [Offline report](../testcases/reports/2026-12-27_komp051_magic_delete.md). [Full RU and EN checks](../testcases/TC_komp_magic_delete.md) are still open. Keep the two implementations mutually exclusive.
+> 🔴 **Do not install 00bd023.** On 27 December the independent reader found a stale-answer deletion and an index race. Reproduced at 15:55 Minsk with review_probe.cpp: the delayed answer to A removed B and a request naming C (333) removed 222. Exit with no response left the next request blocked. [Offline report](../testcases/reports/2026-12-27_komp051_magic_delete.md). [Full RU and EN checks](../testcases/TC_komp_magic_delete.md) remain open.
+
+The original handler checked 1016, but the message window is 1001 (677E230). At 677DF9D the button writes its result relative to the byte at C0, and a close without a press copies C0 at 677CB65. In 00bd023 that default was Yes. The destructor hands the callback to a shared slot (677C742) that can be replaced before execution (65D98D1). No callback from this slot may authorize deletion. Bind the identity at TES hover, check that same identity before the prompt, when answering and before committing. Only a second-button press on the actual live prompt can authorize the request. Repeat with replacement, closure without callback and late replies. This finding is confined to the unreleased candidate.
 
 ✅ Public since pack 0.4.3 of 23 December 2026, «Удалить это заклинание?», case T5, [report](../testcases/reports/2026-12-23_komp043_game.md) · found on 21 December 2026 · Full RU 0.4.1 · 1.512.105.0 · Windows
 

@@ -1,5 +1,13 @@
 # Magic menu · offline checks for the native confirmation
 
+**Superseded candidate.** 00bd023 failed the independent review. Do not install that version or the original c1. The updated source is a working change in .work/ft_delspell/github on 861e72d, delete.hpp blob f0dba1b. It is not in the release. The new evidence below qualifies it only for D1 on an isolated test character.
+
+## Recheck after the independent review
+
+- 15:55 Minsk, `.work/delspell/review/old.cmd` reproduced the previous response authorizing the next request, a replacement of 333 by 222 before display, and a blocked retry when no response arrived.
+- 16:13–16:14 Minsk, reran the commands below with timestamp 2026-12-27T16:13:00+03:00. Sixteen sites and two hook prologues matched. Seven mutations were rejected. The new native request records the TES focus, form, instance, name key and selection revision. The game thread compares the actual translation. Message 1001 owns the prompt. A callback from the shared slot never authorizes removal. Only the native second button at the identified call site can approve the same live prompt. A menu exit cancels the request.
+- The independent reader reran the selection and stale-response cases with the new header. At 16:18 Minsk `tests/test_ui.py` also ran D11 in the controlled stand without a second row. The same-slot replacement stays blocked until Magic is closed and opened again. The real first appearance, physical Escape, routing from the controller, message text, visibility and cost remain open. No gameplay verification yet. Candidate SHA-256 3457818bd70ea2351a43ae420da019b2f10c41d96813d3574b7f28ee0268f4fb. Rebuild when the new manifest is integrated.
+
 ## Work
 [Case set](../TC_komp_magic_delete.md), [bug 251](../../bugs/251_komp_delete_spells_ru.md), 27 December 2026, helper delspell. Check the real selection, footer path, denial and retry before a separate game run.
 
