@@ -9278,3 +9278,18 @@ none-cheap: the check of permissions belongs to the harness, a hook of ours does
 **Result:** ❌ the check of permissions reviews a call without its leading `cd`. When an earlier call of the same answer had moved the shell, it gave no verdict and three reads were refused. ✅ One folder for the whole answer and absolute paths for everything else, `git -C <folder>`.
 **Lesson:** parallel calls never change the folder for each other.
 **Trigger:** two Bash calls in one answer → the same `cd` in both, or none.
+
+### EXP-0908 · 2026-12-27 · ❌→✅ · #promo #copywriting #team #film
+class: feature-list-instead-of-a-wonder
+none-cheap: taste, only his word decides
+**Context:** the captions of film 4, six sets refused in forty minutes, a council of seven seats called by him.
+**Result:** ❌ slogans, riddles, orders to the player, lists of what the pack changes, and in the first round of the council the same thing said politely. ✅ His own line showed the way, «Турниры на Великой Имперской Арене продолжаются ВЕЧНО!», and his law of 18:15: a line is a stunning fact about how the world lives, told like a legend, true of the pack, and it explains nothing. The best find came from the files of the game and not from the web: three sentences of Uriel in the 1C voices that speak to the viewer himself.
+**Lesson:** ask him for one line he likes before the first draft, take it apart, write the rest beside it. Look for the voice of the world in the game first. Send his words to every seat verbatim the minute they come: he spoke to three chats at once.
+**Trigger:** a text that has to sell → [the law of a line](manuals/cinematography/EPIC.md), then the archives of the game, then the web.
+
+### EXP-0909 · 2026-12-27 · ❌→✅ · #team #tooling
+class: message-before-the-write-has-landed
+**Context:** one answer held the call that writes his model line into the brief and seven messages «read the end of the brief».
+**Result:** ❌ the guard refused the write, the messages went out, seven seats would have read a brief without it. ✅ Noticed in the next step, written within a minute.
+**Lesson:** a message that points to a file goes out in the answer behind the write, never beside it.
+**Trigger:** a file for others and the message about it → two steps.
