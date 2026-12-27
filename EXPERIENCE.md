@@ -9376,6 +9376,14 @@ none-cheap: the check is `.work/film4/op/media_saves.py`, a cleaner reads this e
 **Lesson:** before a run folder goes, compare its saves by SHA-256 with the newest backup, look for its bare name in both repositories and in the open handovers, and look for wav, csv and mp4. One «no» keeps the folder.
 **Trigger:** `rm-tree.mjs` with a path under `.work/*/runs`.   → link: `.work/coord27/media_order.md`, house rules 15, 47 and 54
 
+### EXP-0921 · 2026-12-27 · ❌→✅ · #film #oblivion #stand #combat #team
+class: hidden-is-not-gone
+mechanized: `hp.py` of the film kit ends the chain when the foe stands farther than 175 units, the clearing by class is closed by bug 321
+**Context:** window three of the new film, run f5e, half an hour in the game, four takes of one fight, none good.
+**Result:** ❌ Take 01: 3.2 m between the two, the blade cuts the air. ❌ 02: he falls by the first blow, and the guild of the mod puts its quest window over the picture. ❌ 03: two real hits with blood and no fall, `setav health 5` had left him at 43, `forceav health 1` gives 1. ❌ 04: the freed foe had walked out of the frame. ❌ «People gone» only hides them: two hidden foes lived on and threw the hero 14 m away. ❌ To be rid of shooters I sent `kill` to everybody within 90 m and two named guards of Kvatch died, bug 321. ✅ The empty stands of EXP-0920 were full, only dark, seen when a corner of an old still was made brighter. ✅ The eyes move, by a number nobody had looked for.
+**Lesson:** a fight is measured before it is filmed: way to the foe, his health read back, who else lives there, what his death starts. A command goes to the reference one has made and to nobody by radius or class. «Nothing is there» is said of a picture only after its dark part has been lifted.
+**Trigger:** a second take of the same fight → first a table of what is measured, then the camera.   → link: bugs/321_komp_film_cast_scope.md, games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md
+
 ### EXP-0919 · 2026-12-27 · ❌ · #oblivion #stand #testing #settings #combat
 class: the-owners-setting-inside-the-measurement
 none-cheap: komp_combat_skills.py is to set the neutral step and to read x1.000 before its first case
@@ -9388,6 +9396,6 @@ none-cheap: komp_combat_skills.py is to set the neutral step and to read x1.000 
 class: a-key-of-the-stand-first-tried-inside-the-window
 none-cheap: a window of the film opens with the keys the game has never seen, one still for each, before any journey is planned on them
 **Context:** the second window of the new film, run f5d, eleven minutes, no take.
-**Result:** ❌ `SetControlRotation` turns the camera and leaves eyes and head of the standing hero as they are. ❌ `ObjectRefComponent.TESForm.m_formID` of a creature out of a plugin shows the form of the game that shares its model: 00000fe2 for 0e008ccd, the xivilai of the guild. For creatures of the game itself it is the base. ❌ ArenaMatchCell has no crowd one can see. ❌ The game fell while two held fighters stood on the sand, cause open.
+**Result:** ❌ `SetControlRotation` turns the camera and leaves eyes and head of the standing hero as they are. ❌ `ObjectRefComponent.TESForm.m_formID` of a creature out of a plugin shows the form of the game that shares its model: 00000fe2 for 0e008ccd, the xivilai of the guild. For creatures of the game itself it is the base. ❌ ArenaMatchCell has no crowd one can see. (Wrong, corrected the same evening: 36 spectators stand there in the dark, EXP-0921.) ❌ The game fell while two held fighters stood on the sand, cause open.
 **Lesson:** three of four plans rested on something read in files. A name of a base is asked where the reference is made, by the number of the reference, and a model is judged by eye.
 **Trigger:** NOT-TESTED beside a key of a shot, and a window with a clock → the key first, in the rest of any other start.   → link: testcases/tools/komp-film4/README.md

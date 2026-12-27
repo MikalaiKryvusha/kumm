@@ -393,6 +393,15 @@ Name field on «Обзор» (`PlayerNameEditableText`, `WBP_ModernPrefab_Editab
 - A line is `WBP_ModernMenu_FilterEffectEntry`, it gets its text in `SetProperties`, also when it is used again while scrolling.
 - A widget reaches the living skill by `GetPlayerController` → `GetPlayerCharacter` → `ActorValuesPairingComponent` → `GetIntModifiedActorValue`, Alchemy is 19 in `EVActorValues`. In Full a master begins at 99, `iSkillMasterMin` of Simple Uncapped Skills.
 
+### What moves the eyes of the hero, and who stands in the Arena (27 December 2026, 1.512.105.0, run f5e, Full d5, seen in the game)
+
+- **The head has its own numbers for the eyes.** `VHumanoidHeadComponent` of the pawn: `CurrentEyePitch`, `CurrentEyeHeading`, `TargetLocation`, `IsLookingAtTarget`. Its anim instance `ABP_HumanoidHead_C`: `EyesPitchRangeInDegree` 30, `EyesHeadingRangeInDegree` 60, `EyeHeadingMultiplier` 0.5, `EyeHeadingBias` 0. The game writes pitch and heading on every frame, small glances of its own included, and sets `IsLookingAtTarget` back to false.
+- **Written behind the tick of the hero they hold:** a hook on `BP_OblivionPlayerCharacter_C:ReceiveTick`. Pitch -1 drops lids and eyes, +1 lifts them, head and shoulders stand. `EyeHeadingBias` turns both eyes to the side and the game leaves it alone. Written from the timer of UE4SS all of it is overwritten before the picture.
+- **What did not move them:** the rotation of the controller, and `TargetLocation` and `VPairedPawn.LookAtPoint` written from the timer. Behind the tick these two were never tried. The point of the hero is her own place, `HasValidLookAtPoint` says false although the layer `TABP_LookAt_C` may look. People of the game were not asked.
+- **ArenaMatchCell holds 36 spectators** in one ring over the sand, static models 0018B6A4 and 0018B6A5, seven or eight stand over the north gate. At 21:00 they are dark against dark. From behind their backs they are black figures with raised arms before the lit sand. ICArena has 50. Places: `.work/film4/op4/crowd.json`.
+
+The tools `eyes.py` and `face.py` lie in `.work/film4/kit`. Stills: `.work/film4/op4/late.webp`, `.work/sliders8/runs/f5e/eye_crowd.webp`.
+
 ### Bones, bodies and skin of a skeleton (25 December 2026, Steam 1.512.105.0, read in the assets)
 
 `PA_Skeleton` has 40 bodies. 33 of its links may break when the ragdoll is Paralyzed, and the mesh is rigid at every one of them: a skeleton falls to pieces by design. Skin lies over two bodies in the spine and the neck alone, those links are locked. The dead ones that are placed have a pose of their own in `Art/Animation/RagdollData/Skeleton`. Why some stretch is open, [card 5672](../../ideas/oblivion/nexus-5672.md).
