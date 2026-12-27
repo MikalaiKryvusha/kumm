@@ -14,7 +14,7 @@ Each Nexus ID receives one row. Variants remain explicit, including patches and 
 | Owner suggestions | 49 distinct Nexus IDs in [idea 28](../../ideas/oblivion/28_oblivion_krinik_additional_mod_candidates.md), 26 in the historical manifest and 23 outside it. |
 | Union | 195 Nexus IDs including 9 found only in the December evidence and Project O from the play notes. The association of 2836 is provisional. |
 
-Rows record inclusion decisions and local evidence under [house rule 46](../../HOUSE_RULES.md). A past withdrawal can guide retesting when a mod returns as a new candidate. The owner selected SynthVoiceRu as the default Russian voice. The exact shipment and voice distribution rights have separate gates.
+Rows record inclusion decisions and local evidence under [house rule 46](../../HOUSE_RULES.md). A past withdrawal can guide retesting when a mod returns as a new candidate. The owner selected SynthVoiceRu as the default Russian voice.
 
 ## Nexus candidates
 

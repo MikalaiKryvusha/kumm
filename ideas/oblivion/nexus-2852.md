@@ -12,3 +12,5 @@
 **Integration and remaining work.** Version 1.0.3 is retained and active in the December working build. Install the plugin and verify the city at night.
 
 **Verification.** Recheck the selected archive and inspect the affected scene in the assembled Full build.
+
+[Retained by owner decision, 21 December 2026 22:15 Minsk](../../../OblivionRemastered/plans/166_krinik_oblivion_graphics.md#full-light-sliders). Verified installed RealLightsImperialCity.esp and Plugins.txt in Full RU. Independent of the two viewport scripts.

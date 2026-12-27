@@ -1,7 +1,7 @@
 # KrinikOblivionTrueColor
 
 > Created: 2026-12-17 01:04 +03:00
-> Status: **🟡 awaiting the owner's answers**
+> Status: **Closed without a decision on 17 December 2026 per STATUS.md**
 
 ## QUESTIONS
 

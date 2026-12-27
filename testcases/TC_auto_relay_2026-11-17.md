@@ -68,9 +68,15 @@ The VS Code route (R7, R8, L0 to L2) is gone together with `open-chat.ps1`: the 
 - [x] T3. Check the real helper in RemoteLLM and exchange progress. [Report](reports/2026-12-26_team_modes.md) distinguishes a running turn from a new launch.
 - [x] Neighbours. All nine ordinary relay checks still pass. No second live team chat was started.
 
+### All KUMM successors, 26 December 19:26 Minsk
+
+26 December 19:29 Minsk. `node .claude/auto-relay/e2e-remote.mjs` passed 14/14 on the isolated endpoint. The live `next-chat.mjs --look` selected KUMM, Codex, high coordinator effort and Full Auto. No live successor was created.
+
+Run the local RemoteLLM fixture. Expect each successor to confirm project Full Auto before delivery even if its parent used a different mode. Reject a deferred change, refusal, wrong chat or Full Access. An unknown parent or offline service must leave the assignment unsent. Check both team roles and the automatic relay without opening a real chat.
+
 ## 4. Not covered (risks named)
 
-- The old chat was archived before its farewell: RemoteLLM does not list it, the opener goes to the CLI.
+- An archived parent cannot be matched. The opener reports failure.
 
 - The extension's Stop hook kills a detached child when the hook exits — only L3 shows it (the opener writes «open: waiting…» first).
 - A Windows foreground lock when the owner is in another app (a game, a browser): the window may not come forward → `FAILED`, Enter not sent; the owner

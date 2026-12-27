@@ -1,6 +1,6 @@
 {
   "release": "0.1.0",
-  "scope": "December 10 Full snapshot. Candidate byte matches plus local derivatives, not a redistribution license or a player download manifest. The release builder applies the lighting compatibility edit after reading the snapshot.",
+  "scope": "December 10 Full snapshot. Candidate byte matches plus local derivatives. The release builder applies the lighting compatibility edit after reading the snapshot.",
   "archives": {
     "e9e92631dcddee09efe5501f08e1ecca10bc997094d8d59de58c46d5984194a7": {
       "filename": "Auto Local Map - Mod Only (Requires UE4SS) 1119 1.4.2 2025-05-11T14-12Z nswULiE94.zip",

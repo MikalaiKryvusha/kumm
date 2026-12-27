@@ -4,6 +4,8 @@
 
 ## Выпуски
 
+- [Возвращение от шпиля и замка](KOMP_COACH_RETURNS.md). Почему перенос героя во время разговора опасен и как проверить обе поездки.
+
 - [Лор Сиродила](LORE_ru.md). Города, люди, природа и речь по текстам самой игры, имена в нашем переводе, сорок строк для запуска игры в лаунчере. Читает их `testcases/tools/komp_lore.py`.
 
 - [Как писать «Что нового»](KOMP_RELEASE_NOTES.md). Steamworks, Conan Exiles Enhanced, Medieval Dynasty, Palworld, Baldur’s Gate 3, правки Николая в выпуске 0.4.0 и два сюжета для GIF в 0.4.1.
@@ -24,6 +26,16 @@
 
 - [Разведка Nexus, декабрь 2026](nexus_search_2026_12_23.md). Просмотрены названия и описания всех 4465 модов, отобраны кандидаты для проверки по файлам. Разведка на паузе.
 
+- [Четыре кольца](../82_native_four_rings.md). Сохраняем два штатных слота и добавляем по одному на каждую руку. [План замены Redux](../../plans/82_EPIC_native_four_rings.md).
+
+- [Достижения Steam в полной сборке 0.5.0](../../plans/komp050_achievements.md). Проверить, влияет ли на достижения команда, которую мод колец вызывает при открытии инвентаря.
+
 - [Боевая система и замедление](../../games/OblivionRemastered/mods/KrinikOblivionSlowMotion.md). В [конспекте исследования](../../../OblivionRemastered/researches/139_spell_kill_attribution.md) сохранены разбор исходного мода и проверка событий. [Первые гипотезы и ссылки](../../bugs/203_DONE_komp_kill_credit.md).
 - [Загрузчик Mainspring](../../ideas/oblivion/nexus-5799.md) и [панель Quickbar](../../ideas/oblivion/nexus-5803.md). [Состояние остальных досье](../../ideas/oblivion/nexus_coverage.md).
-- [Доверие к выпуску](KOMP_RELEASE_TRUST_ru.md). Сохранили контрольные суммы и выбрали проверку лаунчера на VirusTotal при выпуске. [Процедура выпуска](KOMP_RELEASE_VERIFICATION.md).
+- [Доверие к выпуску](KOMP_RELEASE_TRUST_ru.md). Для каждого выпуска лаунчера сохраняем контрольную сумму и только локальный отчёт Защитника Windows. [Процедура выпуска](KOMP_RELEASE_VERIFICATION.md).
+
+[Лимит частоты кадров и числовые настройки](../../../OblivionRemastered/researches/166_graphics_ru.md) · 21 декабря 2026.
+
+[Какие переменные меняют настройки графики](../../../OblivionRemastered/researches/166_quality.html) · [CSV](../../../OblivionRemastered/researches/166_quality.csv) · 21 декабря 2026.
+
+[Лук, отражения, эффекты и принадлежность экипировки](../../../OblivionRemastered/researches/132_instances.md#почему-лук-меняет-отражение-острова) · 21 декабря 2026.

@@ -1,5 +1,13 @@
 # Launcher 1.1.0 delivery by profile
 
+## 21 December 2026 · cross-release reuse
+
+[OWNER] «я думал именно так у нас будут устроены кумулятывные обвнодения» · «значит установка 0.4.1 - это установка 0.4.0 + поверх мелкая 0.4.1». A cumulative pack should allow the publisher to send only the delta above a complete base. The player should be able to start from a clean game or any earlier supported installation. Resolve the final target once and apply the final profile once. Do not copy obsolete base files into the game.
+
+The public 0.4.0 manifest matched the pinned local reference byte for byte. Of 116 planned 0.4.1 assets, 93 match the *published* 0.4.0 assets by name, size and digest (7,616,762,890 bytes). The remaining 23 total 61,804,252 bytes with the current ZIP boundaries. At the individual-object level 638 of 677 paths reuse a digest. The other 39 objects plus the manifest total 5,927,010 bytes before packaging. The latter is not a measured upload. Neither figure is the player's patch size.
+
+The published launcher's Delta.UnfitAsset and Assemble search only the selected release for missing files. Reuse across remote tags requires explicit source resolution and a legacy delivery boundary. Check clean and warm installs, switching profiles, deleted files, skipped versions, unavailable base, hash mismatch, interrupted fetch, retry and total upload bytes. Keep the final manifest authoritative. Do not assume the previous release has identical ZIP membership.
+
 [Plan 147](../../../OblivionRemastered/plans/147_DONE_EPIC_launcher110.md) · [cases](../../testcases/TC_komp110_delivery.md) · [baseline](../../testcases/reports/2026-12-20_komp041_release_progress.md)
 
 20 December 2026. full05 has one catalogue-only ZIP (505,427 bytes), 676 payload objects and a 168,861-byte manifest. The existing group_small splits by consumers and reuse. BuildUpdate.RunByManifest passed the entire manifest into Delta.MakePlan before reading the journal. ApplySettings went straight to KompInstall. A directory marker previously meant every profile was present. A partial set must never advertise this to an old reader.
