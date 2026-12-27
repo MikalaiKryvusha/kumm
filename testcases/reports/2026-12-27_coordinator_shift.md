@@ -23,7 +23,7 @@ The opener: the copy of the project the end-to-end test makes, against a stand-i
 ## 4. Checks
 
 Hygiene: test-guards 346/346 · e2e-remote 15/15
-Functional run: the page of the storyboard opened over HTTPS at 390 px, its text read, folded and open nothing leaves the screen. The opener was not run to the end on the real server, that would open a second coordinator.
+Functional run: the page of the storyboard opened over HTTPS at 390 px, its text read, folded and open nothing leaves the screen. The opener ran to its end on the real server at 21:31, the change of the shift itself.
 
 | Case | Status | Observation |
 |---|---|---|
@@ -32,7 +32,7 @@ Functional run: the page of the storyboard opened over HTTPS at 390 px, its text
 | A helper keeps its own assignment | pass | run 3, «Travel» |
 | A heading that is not in the document | pass | refused, no page written |
 | The page at 390 px | pass | 390 of 390 folded and open, before the repair 417 when open |
-| A real successor | skipped | the next change of the shift shows it |
+| A real successor | pass | 21:31, chat «Координатор 28», a Codex, took the shift by the one line and answered at 21:33 |
 
 ## 5. Found
 
@@ -44,4 +44,4 @@ Functional run: the page of the storyboard opened over HTTPS at 390 px, its text
 
 ## 7. Verdict
 
-partial: the page passes, the line of the shift waits for the first real successor.
+pass: the page and the line, the first real successor took the shift by it at 21:33. What no line can give: a Codex in Full Auto may not write the lock of the machine, STATUS.md says it.

@@ -6,7 +6,7 @@
 // House rule 5 selects project Full Auto before delivery. The prompt of a helper begins with the word
 // resume, then the task: who coordinates, the seat on the board, the works in order, what not to touch, whom to report to.
 // A coordinator gets the line written here and never a letter: AGENT_GUIDE.md, «The coordinator's shift». A prompt file for a coordinator is refused.
-// [TESTED: 2026-12-27 · e2e-remote.mjs 15/15 and --look on the real server · testcases/reports/2026-12-27_coordinator_shift.md, a real successor by shift is open]
+// [TESTED: 2026-12-27 · e2e-remote.mjs 15/15 and --look on the real server · testcases/reports/2026-12-27_coordinator_shift.md, the first real successor took the shift by it at 21:33]
 import { readFileSync } from 'node:fs';
 import { openNext } from '../.claude/auto-relay/next-chat.mjs';
 

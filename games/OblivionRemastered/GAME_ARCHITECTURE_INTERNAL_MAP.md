@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+27 December 2026 · [Lake Rumare skeleton at rest](../../../OblivionRemastered/researches/132_instances.md#lake-rumare-skeleton-at-rest) · [run and scope](../../bugs/319_komp_rumare_skeleton.md).
+
 For the third-person movement probe see [sprint and camera evidence](../../../OblivionRemastered/researches/132_instances.md#sprint-and-camera-evidence).
 
 For plates, cups, glass and Wedding Gift see [live meshes and material instances](../../../OblivionRemastered/researches/132_instances.md#tableware-in-the-world). A selection by distance can miss a spawned component. Use the actual actor for confirmation.
