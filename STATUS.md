@@ -2,6 +2,8 @@
 
 ## 27 December 2026 · Handover of coordinator 22, twelve of the thirteen mods of 0.6.0 compose
 
+Coordinator 23 since 16:15, chat 46025c60-f838-4b51-b75e-a97f8a6e2ba8.
+
 📷 **Pictures owed, the first thing of the next run:** private 0752b98 and 7ab07c2, public 861e72d, fb7e0d6, 00bd023. The button «Удалить» with its question, the quay of Anvil without a hanging bow, one still each of Pell's Gate, the island, the Elven Gardens, and the lodge 7d98fc4. Paid by a commit with `Media-for: <sha> <file>`. The steps of the helpers for 0.6.0 are committed as `build(pack060)`, no player has them, each gets its `feat` commit with a still after the run.
 
 🧭 **Decided by him at 15:16,** [interview 071](interviews/interview_071_komp_next_steps.md), all eight answers, carried into plans 189, 176, 183, 184, GOAL and bug 312: **0.6.0 is the thirteen approved mods, the generator and the quality of things go to 0.7.0,** «Генератор и качество переезжают дальше, на 0.7.0. 0.6.0 посвящаем наполнению игры согласованными модами». Quality everywhere but in things of the story. The test of NordVPN waits.
