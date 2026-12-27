@@ -8,7 +8,9 @@ Read ten SyncMap inputs on the Full RU stand. Recheck plugin IDs whenever the or
 
 [Batch test, limits and remaining checks](../../testcases/reports/2026-12-12_komp040_evening.md). No public release.
 
-## Verdict of the audit, epic 180, 24 December 2026: take out, the word is Nikolai's
+✅ [OWNER] 27 December 2026 17:00 Minsk · «Убрать оба». [AI] Said of this mod and Display Date Time Location. This one left the pack with 0.5.0, before his word, he was told so at 17:01. [/AI]
+
+## Verdict of the audit, epic 180, 24 December 2026: take out
 
 > Read whole by the seat lua046: `main.lua` 0.1.8, `LIP.lua`, the parts of `json.lua` it uses. Measured in kept logs, no run of its own.
 
