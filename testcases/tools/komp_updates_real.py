@@ -91,7 +91,7 @@ def items(cat, profile):
     return {cat["artifacts"][k]["path"]: cat["artifacts"][k] for k in row["artifacts"]}
 
 
-def fixture(name, cat, profile):
+def fixture(name, cat, profile, later=None):
     here = root / name
     game = here / "game"
     for rel in ["OblivionRemastered.exe", *cat["requiredFiles"]]:
@@ -99,7 +99,8 @@ def fixture(name, cat, profile):
         shutil.copyfile(live / rel, game / rel)
     (game / shipping).parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(original, game / shipping)
-    for path, item in items(cat, profile).items():
+    # `later`: a stock file the new pack replaces and the old one did not lies in a real game folder too, AltarDeluxe.bsa between 0.4.1 and 0.5.0.
+    for path, item in {**(items(later, profile) if later else {}), **items(cat, profile)}.items():
         if item["original"]:
             (game / path).parent.mkdir(parents=True, exist_ok=True)
             # Which edition stands in his game decides where the original lies: behind the file of the pack or still in its place.
@@ -182,7 +183,7 @@ with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_c
         assert not asked
         print(f"PASS R0 the releases of today, clean {old['release']}, Fixed Vanilla in English · {offers[-1]} bytes, {equal(here, old, PLAIN)} files equal the catalogue, {took:.0f} s", flush=True)
 
-    here = fixture("full", old, FULL)
+    here = fixture("full", old, FULL, new)
     (here / "old/payload").mkdir(parents=True)
     for p in (old_pack / "payload").iterdir():
         os.link(p, here / "old/payload" / p.name)
