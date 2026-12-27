@@ -1,8 +1,8 @@
 # Bug 317 · The Russian filters of alchemy say «Восстановить Сила», «Восстановить Скорость»
 
-**Status:** 🔴 OPEN · **Severity:** S3, a slip of grammar, nothing breaks
+**Status:** 🔧 repaired in the composer of 0.6.0, c6ed90d, to be seen in the game · **Severity:** S3, a slip of grammar, nothing breaks
 **Version/build:** Full RU 0.5.0, f17 · **When/context:** 2026-12-27 18:48, seen by the seat modpage23 on the picture flowers_ru.webp of the notes
-**Fixing:** with [bug 173](173_komp_altar_name.md), the Russian names of spells and potions, not before 0.5.1 is out
+**Fixing:** done on 27 December 2026 by coordinator 25, the case in the game goes with the trial d6
 
 ## Symptom
 
@@ -30,6 +30,6 @@ The earlier guess: the game builds the name of an effect on an attribute out of 
 
 ## Fix plan
 
-- [ ] 1. A row of the composer changes the three texts in the Russian text of Full, and in Fixed Vanilla too when it holds that text, rule 46i. How a text of the game is changed: tools/pack050/soul_sentence.py and words_and_rooms.py of the private half.
-- [ ] 2. A test: the three keys say the new form, no other key has changed, the English text is untouched.
-- [ ] 3. Case in the game: the filters of alchemy, the card of a potion that restores Strength, the altar of spells, the list of active effects.
+- [x] 1. The row `effect_names` changes the texts in the Russian variants of both editions, rule 46i. Two neighbours went with them: «Вы создали {0} новый зелье.» is «Создано зелий: {0}» now, «Вы успешно собрали {0}.» is «Собрано: {0}». How a text of the game is changed: tools/pack050/soul_sentence.py and words_and_rooms.py of the private half.
+- [x] 2. `test_effect_names.py`, three cases on 0.5.0 and on the trial d5: the five keys say the new form, no other key has changed, the English text is untouched.
+- [ ] 3. Case in the game: the filters of alchemy, the card of a potion that restores Strength, the altar of spells, the list of active effects, the message behind a brewed potion and behind a picked plant. Both editions.
