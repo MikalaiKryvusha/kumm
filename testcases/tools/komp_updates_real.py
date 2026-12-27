@@ -1,4 +1,4 @@
-"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <old pack> <staged new pack> <new pack folder> [--fixed] [--short] [--gone v0.4.3]
+"""The real packs in a made-up game folder: komp_updates_real.py <work folder> <old pack> <staged new pack> <new pack folder> [--fixed] [--short | --clean] [--gone v0.4.3]
 
 The old pack may be any published one, 0.4.4 or 0.4.3, its folder needs the files of Full in Russian only. `--gone` leaves releases out of the
 feed: do players still update and repair after a release has been deleted? Without the old release itself R0 is skipped. `--short` runs R1 and R2 alone, for a
@@ -16,6 +16,8 @@ R3  Fixed Vanilla in English on a clean game, about 210 MB, everything old comes
     releases that are gone, the answer would be the one of the run before.
 A whole release, X.Y.0, has manifest.json in place of cumulative.json and takes nothing from an older one. Then R2 asks the new release itself for the two lost files, and R3 fetches the
 clean Fixed Vanilla from it alone, whatever `--gone` says. KOMP_UPDATE_LIMIT names the bytes an update may cost, 500 MB without it.
+`--clean` runs R5 alone: Full in Russian with the Russian voices on a clean game, the whole 14.3 GB of the release go through the launcher, then the removal. It wants 50 GB of free
+space on the drive of the work folder and KOMP_UPDATE_LIMIT above the size of the release.
 After each step every file of the game folder is compared with the catalogue by SHA-256. The work folder holds feed.json, the live list of releases.
 The new release is served on 127.0.0.1. The original files of the game are copied from the installed game, nothing is written there. The payload of the
 old pack is linked, and every one of its files is hashed again at the end. The game must be closed. Work: two to three minutes, 15 GB of names, 2 GB of bytes.
@@ -41,7 +43,8 @@ import komp_updates_install as stand
 
 plain = "--fixed" in sys.argv       # R1 and R2 for Fixed Vanilla in Russian in place of Full
 short = "--short" in sys.argv       # R1 and R2 alone
-sys.argv = [a for a in sys.argv if a not in ("--fixed", "--short")]
+clean = "--clean" in sys.argv       # R5 alone, the whole Full on a clean game
+sys.argv = [a for a in sys.argv if a not in ("--fixed", "--short", "--clean")]
 work, old_pack, staged, new_pack = (Path(a).resolve() for a in sys.argv[1:5])
 if sys.argv[5:] and (sys.argv[5] != "--gone" or not sys.argv[6:]):
     raise SystemExit(__doc__)
@@ -116,7 +119,7 @@ def fixture(name, cat, profile, later=None):
 def go(here, *args, limit=LIMIT, kept=False):
     asked.clear()
     started = time.time()
-    done = sp.run([driver, app, root, *args], cwd=here, capture_output=True, timeout=600, text=True, encoding="utf8", errors="replace",
+    done = sp.run([driver, app, root, *args], cwd=here, capture_output=True, timeout=3000 if clean else 600, text=True, encoding="utf8", errors="replace",
                   env=dict(os.environ, **({"KOMP_KEPT": "1"} if kept else {}), KRINIK_LAUNCHER_DRY="1", KRINIK_LAUNCHER_STATE_DIR=str(here / "state"), KRINIK_LAUNCHER_FEED="http://127.0.0.1:1/",
                            KOMP_TRANSFER_LIMIT=limit, TMP=str(here), TEMP=str(here)))
     assert done.returncode == 0, (done.stdout + done.stderr)[-1500:]
@@ -172,6 +175,23 @@ with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_c
     driver = root / "trial.exe"
     sp.run([stand.build["find_csc"](), "-nologo", "-langversion:latest", "-out:" + str(driver), Path(__file__).with_name("komp040_transfer.cs")], check=True)
 
+    if clean:
+        free = shutil.disk_usage(work).free
+        assert whole and free > 50e9, ("a whole release and 50 GB of free space", whole, free)
+        here = fixture("clean", new, FULL)
+        offers, took = go(here, *FULL[:2], "0.0.0", new["release"], folder, "profile", "cold", FULL[2])
+        fetched = sum((staged / a).stat().st_size for a in set(asked))
+        assert set(asked) <= {p.name for p in staged.iterdir()}, "something was asked of another place"
+        print(f"PASS R5 clean, {EDITION} with {FULL[2]} · {offers[-1]} bytes offered, {fetched} fetched, {len(set(asked))} files of the new release, "
+              f"{equal(here, new, FULL)} files equal the catalogue, {took:.0f} s, free space at the end {shutil.disk_usage(work).free / 1e9:.0f} GB", flush=True)
+        _, took = go(here, *FULL[:2], "0.0.0", new["release"], folder, "remove")
+        want = items(new, FULL)
+        stay = [p for p, item in want.items() if not item["original"] and (here / "game" / p).exists()]
+        wrong = [p for p, item in want.items() if item["original"] and sha(here / "game" / p) != item["original"]]
+        assert not stay and not wrong, (stay[:5], wrong[:5])
+        print(f"PASS R5 removal · {len(want)} files are gone or the game's own again, {took:.0f} s", flush=True)
+        site.shutdown()
+        raise Enough
     if short:
         print("SKIPPED R0, R3 and R4, the short round", flush=True)
     elif "v" + old["release"] in absent:

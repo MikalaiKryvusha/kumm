@@ -36,7 +36,7 @@ Two settings files were changed by hand before each update: the one that is new 
 
 - The first run from 0.4.1 stopped: the launcher found no stock `AltarDeluxe.bsa` and changed nothing. The made-up folder had only the stock files of the old pack. Repaired in the stand, 0.4.5 as the control.
 - After the removal `levels.txt` of KrinikOblivionGraphics stays, the module writes it in the game, KUMM bug 301, as before.
-- Not covered: a clean Full, 14.3 GB in Russian with the voices. A game without `AltarDeluxe.bsa` at all. A download that breaks off.
+- ✅ The clean Full in Russian with the voices passed at 11:08, [the report of the morning](2026-12-27_komp050_morning.md). Not covered: a game without `AltarDeluxe.bsa` at all. A download that breaks off.
 
 ## Traces
 
@@ -44,4 +44,4 @@ Two settings files were changed by hand before each update: the one that is new 
 
 ## Verdict
 
-pass for the update from every pack the players have. The clean Full is open.
+pass for the update from every pack the players have. The clean Full passed on 27 December at 11:08.

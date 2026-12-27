@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0895 · 2026-12-27 · ❌→✅ · #oblivion #stand #testing #claims
+class: red-from-the-step-before
+mechanized: `window()` of `.work/coord18/shop18.py` refuses to begin while another window is open
+**Context:** a trader and a chest in one run beside OblivionPerfFix 2.1.0.
+**Result:** ❌ the window of the trader was never closed, so «chest opens, 18 rows» was the trader once more, a false pass. The repair then sent an exit to a window that was not there and the game fell, exe+0xEA20E0, as the night before.
+**Lesson:** a check of a window asks twice: before the act that nothing is open, behind it that the thing seen is the new one. An exit goes only to a window that is visible now.
+**Trigger:** two windows in one run, a view model that answers although its window is gone.   → link: testcases/tools/komp-scene/REMOTE.md
+
 ### EXP-0816 · 2026-12-24 · ❌→✅ · #git #merge #release #oblivion #plan
 class: verified-on-the-easy-case
 none-cheap: one command asked before a merge, it stands in plan 178 and in this entry
