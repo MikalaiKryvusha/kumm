@@ -59,16 +59,18 @@ Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools 
 |---|---|---|
 | Put a person or a creature | `g.put(<base>, <distance>)` in `komp-texts/texts.py`, `Combat.place` in `komp-combat/cases.py`. The new number is 0xff…, found by `VTESObjectRefComponent.FormIDInstance` | works |
 | Dress, arm, turn him | `"<number>".additem`, `equipitem`, `setav`, `addspell`, `setpos`, `setangle z` in one line with the number | in the code, first check for a person |
-| Hold and release a fight | Build the frame with `tcai` off, then on. `tcai` and `tai` are toggles | works |
-| The hero casts | `player.addspell`, `SelectPlayerSpell <form>`, `press("Combat/IA_Game_Combat_Cast", 3)`, `v11.py` | in the code |
-| Another mage casts at a given frame | No tool. Film the fight with a margin and cut on the flashes | untried by command |
+| Hold and release a fight | Build the frame with `tcai` off, then on. Both are toggles, and `KOMP_CALM=1` sends them at the start without a note in `combat.json`: the next `calm(True)` wakes everybody. The copy of `stand.py` for the film writes the note | works |
+| The hero casts | `hero.cast`, `hero.lead` and `hero.spell` of a shot. The key is held for four frames. The great fire 000A97E9 against the ground bursts 45 frames after it, 1.6 s of light, sparks for two more | works, takes s24_01 and s28_01 |
+| Another mage casts at a given frame | `"<number>".cast <spell> player` does nothing, said to three mages inside a take, 27 December. With their AI on they cast by themselves. A line of the console can be said at any frame, `say` of a shot | the line works, the spell does not |
 | The hero walks a path | `WALK` in `komp_film047.py`, the input of the player on every frame, the view turns smoothly | works |
 | Freeze a pose | `hero.Mesh.bPauseAnims`. Poses come last, menus and saves stop behind them, the quick load heals | works |
 | Camera with lens and depth of field | `CAMERA` in `komp_rings.py`, `FRONT` in `shots18.py`: a CameraActor, `SetFieldOfView`, `DepthOfFieldFstop`, `SetViewTargetWithBlend`. Give the view back to `GameCamera()` | works |
-| Orbit, follow, spline | The same camera, its place on every frame from `ExecuteInGameThreadAfterFrames(1, …)`. The points are computed in Python | parts work, the whole untried |
-| Slow the world | `PACE` in `komp_common047.py`. With held frames: film 2 s and compare the way of a projectile | in the code |
+| Orbit, follow, spline | The same camera, its place on every frame from `ExecuteInGameThreadAfterFrames(1, …)`. The points are computed in Python | works, `stage.py`: follow, orbit, points, street |
+| Slow the world | `pace` of a shot, `SetGlobalTimeDilation` inside the held frames. A ball of fire flies 32.5 units a frame at full speed and 3.2 at a tenth | works, 27 December, `stage.py probe` |
 | Weather | `fw <form>`: Clear 00038EEE, Cloudy 00038EF0, Overcast 00038EEC, Fog 00038EEF, Rain 00038EF2, Thunderstorm 00038EF1, Snow 00038EED. The hour first, then the weather, the clock running for 15 to 20 s | clear and cloudy work, the other forms are read from Oblivion.esm |
-| Night and storm in the Arena | ICArena 00037867, ArenaMatchCell 00091B46 and ChorrolArena 0001C60F behave like outdoor cells with the climate 0000015F, so hour and weather should reach them | read from Oblivion.esm, not seen |
+| Night and storm in the Arena | ICArena 00037867, ArenaMatchCell 00091B46 and ChorrolArena 0001C60F behave like outdoor cells with the climate 0000015F, so hour and weather reach them. ArenaMatchCell at 21:00 in the storm: black sky, rain, braziers all around, mist from the grates, blood on the walls | seen 27 December |
+| Light the lamps of a town one after the other | `wave` of a shot: every point light with the flame of its actor goes out, then each comes back when the wave has reached it, OFF gives the powers back. Windows and the glass of far street lamps glow by themselves and stay | works, takes s01 to s03 |
+| Torch in his hand | `player.equipitem 0002CF9F`. The flame stands before his left shoulder: from straight behind it seems to burn on the hood, the lens has to go a step to the left | works |
 | A light of our own | `BeginDeferredActorSpawnFromClass` with a PointLight. Never touch the sun by `SetIntensity` | idea |
 | Sound of the game | `komp-audio/game_sound.cpp`, built by `build.cmd`, takes the sound of the process of the game alone. On the hidden desktop the game is almost silent, record on the visible one, `visible.py` | works on the visible desktop |
 
@@ -95,4 +97,8 @@ Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools 
 - `draw` with empty hands shuts the channel. `addscriptpackage` breaks the exit. A method asked of an empty object ends the game.
 - `coc` to a bare town name ends the game, ask `komp_cells.py` first. After a travel the remote is locked for 45 s.
 - A placed body fades in for 1.5 s. A camera close to the hero shows him transparent, `SOLID` in `komp_rings.py`.
-- Four travels with 4K stills fill the memory. Four or five places for one start.
+- Four travels with 4K stills fill the memory. Four or five places for one start. Three places, 21 stills and eight takes in 4K: 11.7 GB after 40 minutes, no trouble.
+- In the view of his own eyes the game hides the body of the hero, a free camera sees a bow and an arm in the air. `stage.py dress` presses the key of the player first.
+- A row of lamps read from the files is not a street: the line ran through houses. One still from 130 metres above, looking down, shows a district better than any list. `eye.py` takes it.
+- Two scripts beside one game shut its channel, because a held frame answers nobody. A wait with a time limit that has run out is not «done». Since then `stand.py do` refuses the second one, `shut.py` closes a game whose channel is shut.
+- The candles of Little Locations carry no light, only a small flame. The torch of the hero lights such a place.

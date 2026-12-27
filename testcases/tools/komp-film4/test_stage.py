@@ -28,6 +28,7 @@ function controller() return pc end
 function valid(x) return x~=nil and x~=false and not rawget(x,"dead") end
 local forward,cast={}, {}
 function StaticFindObject(n) if n:find("GameplayStatics") then return gs elseif n:find("MovementForward") then return forward elseif n:find("Combat_Cast") then return cast else return {} end end
+function FindAllOf() return {} end
 local walked,casts,first=false,0,nil
 function FindFirstOf() return thing{InjectInputVectorForAction=function(_,a) if a==forward then walked=true elseif a==cast then casts=casts+1 end end} end
 """
@@ -74,7 +75,7 @@ def fly(stuck="false", obeys="dilation"):
 
 class Geometry(unittest.TestCase):
     def test_every_shot_is_sound(self):
-        self.assertEqual(26, sum("camera" in s for s in ROWS.values()))
+        self.assertEqual(25, sum("camera" in s for s in ROWS.values()))
         for shot in ROWS.values():
             for key in ("discover", "first", "last", "reason", "reject", "place", "bars", "launch"):
                 self.assertTrue(key in shot, (shot["id"], key))
@@ -100,8 +101,10 @@ class Geometry(unittest.TestCase):
                 self.assertEqual([], stage.judge(one, stage.track(one))[0], shot["id"])
 
     def test_street_looks_along_the_lamps(self):
-        row = stage.track(ROWS["s01"])[stage.front(ROWS["s01"])]
-        self.assertAlmostEqual(math.degrees(math.atan2(23964 - 21242, 64686 - 61875)) - 90, row[5], delta=.5)
+        a, b = (21242, 61875, 3772), (23964, 64686, 4200)
+        shot = dict(ROWS["s04"], camera=dict(ROWS["s04"]["camera"], a=a, b=b, side=[0, 0], look_high=13))
+        row = stage.track(shot)[stage.front(shot)]
+        self.assertAlmostEqual(math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) - 90, row[5], delta=.5)
         self.assertGreater(row[4], 0)
 
     def test_orbit_stands_where_it_says(self):
@@ -116,10 +119,11 @@ class Geometry(unittest.TestCase):
             for a, b in zip(rows[k][1:4], stage.unreal(point)):
                 self.assertAlmostEqual(a, b, delta=.01)
 
-    def test_pair_is_the_same_take(self):
-        for a, b in (("s01", "s02"), ("s07", "s08")):
-            one, two = stage.track(ROWS[a]), stage.track(ROWS[b])
-            self.assertLess(math.dist(one[stage.HANDLE][1:6], two[stage.HANDLE][1:6]), .01)
+    def test_nothing_is_proved(self):
+        """[OWNER] 27 December 2026 12:40 Minsk, of the pairs with the original game: they are an excuse and not epic. No pair, no words in the corner, no journey into the game without the pack."""
+        for shot in ROWS.values():
+            self.assertFalse({"pair", "same_as", "tag", "tag_en"} & set(shot), shot["id"])
+            self.assertNotEqual("L0", shot["launch"], shot["id"])
 
     def test_faults_are_found(self):
         def broken(**change):
@@ -140,7 +144,7 @@ class Geometry(unittest.TestCase):
 
 class Played(unittest.TestCase):
     def test_camera_and_clock_go_by_the_track(self):
-        shot = ROWS["s28"]
+        shot = dict(ROWS["s27"], pace=ROWS["s28"]["pace"])
         rows, log = stage.track(shot), play(shot)
         self.assertEqual(len(rows), len(log))
         for row, seen in zip(rows, log):
@@ -153,7 +157,7 @@ class Played(unittest.TestCase):
             shot = ROWS[name]
             log = play(shot)
             self.assertEqual(4, log[-1][10])                    # the key is held for four frames, once
-            flies = log[-1][11] + stage.CAST - stage.front(shot) - 1
+            flies = log[-1][11] + shot["hero"].get("lead", stage.CAST) - stage.front(shot) - 1
             self.assertAlmostEqual(shot["hero"]["cast"] * stage.length(shot), flies, delta=.51)
             self.assertGreater(log[-1][11], stage.HANDLE)
 
@@ -166,8 +170,50 @@ class Played(unittest.TestCase):
             self.assertLess(seen[1], seen[8] - 300)             # the camera is behind him on his way
             self.assertGreater(seen[2], seen[9])                # and at his right shoulder
 
+    def test_lamps_are_lit_by_their_distance(self):
+        """A lamp at the hero, one 10 m and one 90 m away, one out of reach. Dark first, then one after the other, at the end the power they had, and OFF gives it back at any time."""
+        shot = dict(copy.deepcopy(ROWS["s16"]), wave={"from": .25, "speed": 50, "reach": 100})
+        world = """
+local LIT={} local ALL={}
+for i,x in ipairs({0,1000,9000,20000}) do
+ local own=thing{GetFullName=function() return "lamp"..i end}
+ local bulb=thing{Intensity=100*i,GetOwner=function() return own end,IsVisible=function() return true end,K2_GetComponentLocation=function() return {X=1000+x,Y=2000,Z=590} end}
+ bulb.SetIntensity=function(_,v) LIT[i]=v end LIT[i]=100*i ALL[#ALL+1]=bulb
+end
+function FindAllOf(k) return k=="PointLightComponent" and ALL or {} end
+"""
+        with folder() as where:
+            way, log = Path(where) / "track.txt", Path(where) / "log.txt"
+            stage.write(shot, way)
+            frames = len(stage.track(shot))
+            lua(FAKE.replace("LOG", (Path(where) / "unused.txt").as_posix()).replace("YAW", "0") + "function GameCamera() return nil end\n" + world + stage.lua(shot, way)
+                + f"local out=io.open('{log.as_posix()}','w') for n=1,{frames} do each(n) out:write(('%d %.1f %.1f %.1f %.1f\\n'):format(n,LIT[1],LIT[2],LIT[3],LIT[4])) end each(1)"
+                + " local function off() " + stage.OFF + " end off() out:write(('0 %.1f %.1f %.1f %.1f\\n'):format(LIT[1],LIT[2],LIT[3],LIT[4])) out:close()")
+            seen = [list(map(float, line.split())) for line in log.read_text().splitlines()]
+        self.assertEqual([0, 0, 0, 400], seen[0][1:])
+        start = [next(r[0] for r in seen if r[i] > 0) for i in (1, 2, 3)]
+        first = stage.front(shot) + 1 + round(.25 * stage.length(shot))
+        for at, metres in zip(start, (0, 10, 90)):
+            self.assertAlmostEqual(first + metres / 50 * stage.FPS, at, delta=1.01)
+        self.assertGreater(max(r[1] for r in seen), 200)            # it flares up
+        self.assertEqual([100, 200], seen[-2][1:3])
+        self.assertEqual([0, 100, 200, 300, 400], seen[-1])
+
+    def test_lines_are_said_at_their_frames(self):
+        """Two lines at one part and one later, each once, with the numbers of the mages in the place of @1 and @2."""
+        with folder() as where:
+            (Path(where) / "mages.json").write_text('["ff01", "ff02"]')
+            shot = stage.named(dict(copy.deepcopy(ROWS["s16"]), say=[[.5, "@2.cast 1 @1"], [0, "@1.cast 1 player"], [0, "tai"]]), where)
+            way, log = Path(where) / "track.txt", Path(where) / "log.txt"
+            stage.write(shot, way)
+            lua(FAKE.replace("LOG", (Path(where) / "unused.txt").as_posix()).replace("YAW", "0") + f"local out=io.open('{log.as_posix()}','w') local now=0 gs.ExecuteConsoleCommand=function(_,_,line) out:write(now..' '..line..string.char(10)) end\n"
+                + "local find=StaticFindObject function StaticFindObject(n) return n:find('KismetSystem') and gs or find(n) end\n" + stage.lua(shot, way) + f" for n=1,{len(stage.track(shot))} do now=n each(n) end out:close()")
+            said = log.read_text().splitlines()
+        first = stage.front(shot) + 1
+        self.assertEqual([f'{first} "ff01".cast 1 player', f"{first} tai", f'{first + round(.5 * stage.length(shot))} "ff02".cast 1 "ff01"'], said)
+
     def test_standing_hero_does_not_walk(self):
-        log = play(ROWS["s01"])
+        log = play(ROWS["s16"])
         self.assertEqual(log[0][8:10], log[-1][8:10])
         self.assertEqual(0, log[-1][10])
 
@@ -195,7 +241,7 @@ class Captions(unittest.TestCase):
     def spans(self, key):
         out = []
         for shot in ROWS.values():
-            text, long = shot.get(key, ""), min(stage.seconds(shot, m)[1] for m in ("theme", "live"))
+            text, long = shot.get(key, ""), min(stage.seconds(shot, m)[1] for m in ("theme", "live")) * shot.get("caption_until", 1)
             if out and out[-1][0] == text:
                 out[-1][1] += long
             else:
@@ -210,8 +256,24 @@ class Captions(unittest.TestCase):
                 known.add(text)
 
     def test_no_caption_lies_on_the_fire(self):
-        for name in ("s12", "s27", "s28", "s29"):
+        for name in ("s12", "s24", "s25", "s26", "s27", "s28", "s29"):
             self.assertFalse(ROWS[name].get("caption"), name)
+
+    def test_a_take_begins_at_its_cut(self):
+        """60 frames a second in the take, 30 in the rough cut: on 27 December every take began a second late."""
+        import animatic
+        with folder() as where:
+            (Path(where) / "film4/takes").mkdir(parents=True)
+            for name, said in (("s24_01", "ACCEPTED"), ("s24_02", "REJECTED, too far")):
+                (Path(where) / f"film4/takes/{name}.mp4").write_bytes(b"")
+                (Path(where) / f"film4/takes/{name}.json").write_text(stage.json.dumps({"shot": ROWS["s24"], "verdict": said, "from": 15}), "utf-8")
+            kept, animatic.F = animatic.F, Path(where)
+            try:
+                file, at = animatic.chosen("s24")
+            finally:
+                animatic.F = kept
+        self.assertEqual("s24_01.mp4", file.name)               # the refused one stays out although it is newer
+        self.assertAlmostEqual((stage.HANDLE + 45 + 15) / 60, at)
 
     def test_lines_are_even(self):
         import animatic

@@ -6,6 +6,7 @@ Without the game:
 
 Beside an open game, with the yes of the coordinator and the lock held (stand.py do <run> stage.py ...):
   probe                                    a spell flies ten frames at full speed, thirty at a tenth, then at full speed again: does its way per frame follow
+  dress [robe form]                        once for a start: the view from outside, an empty bag, robe, gloves, boots and torch on, the body solid, the counter of frames away
   look <shot>[@hour][:weather][,<shot>...] the hero to the place, three small stills on the way of the camera, then one from each other angle of `scout`. s02@20.5:rain
   take <shot> [name]                       the take in 4K, 60 frames a second, straight to F, with half a second more at both ends, then first, middle and last frame and a sheet
 
@@ -24,7 +25,8 @@ HERE = Path(__file__).resolve().parent
 TOOLS, KUMM = HERE.parent, HERE.parents[2]
 TAKES = Path("F:/ai_sandbox/KUMM_TEMP/film4/takes")
 FPS, HANDLE = 60, 30                # half a second before and behind the cut
-CAST = 79                           # frames from the key of a spell to its projectile, 1.32 s, measured on 20 December, komp-editor/probes/probes51.lua
+CAST = 79       # hero.lead of a shot goes before it: the great fire 000A97E9 against the sand of the Arena bursts 45 frames after the key, take x2_01
+#                          # frames from the key of a spell to its projectile, 1.32 s, measured on 20 December, komp-editor/probes/probes51.lua
 UNREAL, METRE = 1.42875, 69.99      # units of the game to units of Unreal, units of the game in a metre
 LIMITS = {"speed": 25, "turn": 75, "jerk": 3.0}      # metres a second, degrees a second, metres a second from one frame to the next
 BT709 = ("-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv")
@@ -62,7 +64,7 @@ def length(shot):
 
 def front(shot):
     """Frames before the first cut. A spell that flies at the cut has to be begun 1.32 s earlier."""
-    return HANDLE + (CAST if "cast" in shot.get("hero", {}) else 0)
+    return HANDLE + (shot["hero"].get("lead", CAST) if "cast" in shot.get("hero", {}) else 0)
 
 
 def blend(pair, k):
@@ -203,7 +205,8 @@ def listing():
 # Before the loop of the held frames: the track, the camera of our own, the way of the hero. PLACE and WAY are filled in by take().
 STAGE = """
  local T={} for line in io.lines("TRACK") do local r={} for w in line:gmatch("%S+") do r[#r+1]=tonumber(w) or w end T[#T+1]=r end
- local way,castat=WAY,CAST
+ local way,castat,says=WAY,CAST,SAYS
+ local console=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
  local gs=StaticFindObject("/Script/Engine.Default__GameplayStatics") local pc=controller() local hero=pc:K2_GetPawn()
  local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
  local forward=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Movement/IA_Game_Movement_MovementForward.IA_Game_Movement_MovementForward")
@@ -216,10 +219,13 @@ STAGE = """
  end
  pc:SetViewTargetWithBlend(KompFilmCamera,0,0,0,false)
  local at,yaw,speed,heading=1,pc:GetControlRotation().Yaw,nil,nil
+ LAMPS
  local function turnto(a,b,most) local d=(b-a+180)%360-180 return a+math.max(-most,math.min(most,d)) end
  local function each(n)
   local r=T[math.min(n,#T)] if not r or not valid(KompFilmCamera) or not valid(hero) then return end
   if not speed or math.abs(r[9]-speed)>.0005 then speed=r[9] gs:SetGlobalTimeDilation(pc,speed) end
+  if wave then wave(n) end
+  while says[1] and n>=says[1][1] do console:ExecuteConsoleCommand(pc.Player,table.remove(says,1)[2],pc,true) end
   local l=hero:K2_GetActorLocation()
   while way[at] and way[at+1] and (way[at][1]-l.X)^2+(way[at][2]-l.Y)^2<160^2 do at=at+1 end
   local to=way[at]
@@ -240,7 +246,38 @@ STAGE = """
   KompFilmCamera:K2_SetActorLocationAndRotation(eye,look,false,{},true) KompFilmCamera.CameraComponent:SetFieldOfView(r[8])
  end
 """
+# Every lamp within reach goes out, then each is lit when the wave has come to it: a flash, then its own power. The state follows from the number of the frame alone, so a still can ask
+# for any frame. KompLights keeps the power each lamp had, OFF gives it back. Light and flame of one lamp belong to one actor.
+WAVE_LUA = """
+ local first,perframe,reach,fade=FIRST,PERFRAME,REACH,10
+ if not KompLights then
+  KompLights={} local by={} local foot=hero:K2_GetActorLocation()
+  for _,kind in ipairs({"PointLightComponent","SpotLightComponent"}) do for _,c in ipairs(FindAllOf(kind) or {}) do if valid(c) and c:IsVisible() and c.Intensity>0 and valid(c:GetOwner()) then
+   local p=c:K2_GetComponentLocation() local d=math.sqrt((p.X-foot.X)^2+(p.Y-foot.Y)^2+(p.Z-foot.Z)^2)
+   if d<reach then
+    local own=c:GetOwner():GetFullName() local lamp=by[own] or {d=d<250 and 0 or d,lights={},fires={}}
+    if not by[own] then by[own]=lamp KompLights[#KompLights+1]=lamp end lamp.lights[#lamp.lights+1]={c,c.Intensity}
+   end end end end
+  for _,c in ipairs(FindAllOf("NiagaraComponent") or {}) do if valid(c) and valid(c:GetOwner()) then
+   local lamp=by[c:GetOwner():GetFullName()] if lamp then lamp.fires[#lamp.fires+1]=c end end end
+ end
+ local function wave(n)
+  for _,lamp in ipairs(KompLights) do
+   local t=(n-first-lamp.d/perframe)/fade
+   local k=t<=0 and 0 or t<1 and 2.2*t or t<4 and 2.2-1.2*(t-1)/3 or 1
+   if lamp.k~=k then
+    for _,l in ipairs(lamp.lights) do if valid(l[1]) then l[1]:SetIntensity(l[2]*k) end end
+    if (k>0)~=lamp.burns then lamp.burns=k>0 for _,c in ipairs(lamp.fires) do if valid(c) then c:SetVisibility(lamp.burns,false) end end end
+    lamp.k=k
+   end
+  end
+ end
+"""
 OFF = """
+ for _,lamp in ipairs(KompLights or {}) do
+  for _,l in ipairs(lamp.lights) do if valid(l[1]) then l[1]:SetIntensity(l[2]) end end
+  for _,c in ipairs(lamp.fires) do if valid(c) then c:SetVisibility(true,false) end end
+ end KompLights=nil
  StaticFindObject("/Script/Engine.Default__GameplayStatics"):SetGlobalTimeDilation(controller(),1)
  controller():SetViewTargetWithBlend(GameCamera(),0,0,0,false)
  if KompFilmCamera and valid(KompFilmCamera) then KompFilmCamera:K2_DestroyActor() end KompFilmCamera=nil return "the game's own camera"
@@ -252,8 +289,28 @@ def lua(shot, trackfile):
     """The Lua that stands before the loop of the held frames."""
     hero = shot["hero"]
     way = ",".join("{%.1f,%.1f}" % (x * UNREAL, -y * UNREAL) for x, y in hero.get("walk", []))
-    cast = front(shot) + 1 - CAST + round(hero["cast"] * length(shot)) if "cast" in hero else "nil"      # hero.cast: when the spell leaves the hand, a part of the shot
-    return STAGE.replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT))
+    cast = front(shot) + 1 - hero.get("lead", CAST) + round(hero["cast"] * length(shot)) if "cast" in hero else "nil"      # hero.cast: when the spell leaves the hand, a part of the shot
+    said = sorted((front(shot) + 1 + round(part * length(shot)), line) for part, line in shot.get("say", []))      # say: [part of the shot, line of the console], @1 @2 @3 are the mages
+    says = "{" + ",".join("{%d,%s}" % (n, json.dumps(line)) for n, line in said) + "}"
+    lamps = "local wave"
+    if "wave" in shot:                          # from: the part of the shot at which the hero's own light is lit, speed: metres a second, reach: metres
+        w = shot["wave"]
+        lamps = (WAVE_LUA.replace("PERFRAME", f"{w['speed'] * 100 / FPS:.2f}").replace("FIRST", str(front(shot) + 1 + round(w["from"] * length(shot)))).replace("REACH", str(w["reach"] * 100)))
+    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says)
+
+
+def named(shot, run):
+    """@1 @2 @3 in the lines of a shot become the numbers of the mages this run has placed, mages.json."""
+    if "say" not in shot:
+        return shot
+    mages = json.loads((Path(run) / "mages.json").read_text())
+    out = []
+    for part, line in shot["say"]:
+        for n, ref in enumerate(mages, 1):
+            line = line.replace(f"@{n}", f'"{ref}"')
+        assert "@" not in line, line
+        out.append([part, line])
+    return dict(shot, say=out)
 
 
 def write(shot, file):
@@ -268,26 +325,63 @@ def stand(name):
     return travel.Travel(KUMM / ".work/sliders8/runs" / name), F          # where stand.py keeps its runs
 
 
+# The counter of frames in the corner is a setting of the game, the guard brings his settings back after the run. Particles at 4 of our slider make the rain visibly thicker, coordinator 19.
+COUNTER_OFF = 'local k=StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") for _,line in ipairs({"Altar.GraphicsOptions.ShowFPS 0","fx.Niagara.QualityLevel 4"}) do k:ExecuteConsoleCommand(controller(),line,controller(),false) end return "no counter, particles 4"'
+
+
+def solid(r):
+    """Every mesh of the hero without the fade that a near camera or a new thing starts."""
+    import komp_rings
+    print("solid", r.g.ask(komp_rings.SOLID))
+
+
+def dress(name, robe=None):
+    data, _ = shots()
+    r, F = stand(name)
+    import komp_rings  # its imports know the way to komp-combat
+    import cases
+    print(r.g.ask(OFF), r.g.ask(COUNTER_OFF))
+    for _ in range(5):
+        seen = r.g.ask(cases.VIEW)
+        print("view", seen)
+        if int(seen.split()[1]) != 0:
+            break
+        r.g.press("Actions/IA_Game_Actions_TogglePOV", 1)       # in the view of his own eyes the game hides the body and leaves bow and arm in the air
+        time.sleep(1.5)
+    else:
+        raise AssertionError("the view does not change")
+    r.con("player.removeallitems")
+    time.sleep(4)
+    for form in [robe or data["wear"]["robe"], *data["wear"]["more"], data["wear"]["torch"]]:
+        r.con(f"player.additem {form} 1", f"player.equipitem {form}")
+        time.sleep(1)
+    time.sleep(2)
+    solid(r)
+    return 0
+
+
 def ready(r, F, shot, data, here):
     """The hero at his mark, the hour before the weather, the clock running until the weather has come, then still."""
     hero = shot["hero"]
     x, y, z = hero["at"]
     if hero.get("unreal"):
         x, y, z = x / UNREAL, -y / UNREAL, z / UNREAL
-    place = shot.get("cell") or shot["world"]
-    if place != here:
+    place, note = shot.get("cell") or shot["world"], r.g.run / "place.txt"      # the note of the last journey of this run: a second command does not travel again
+    if place != (here or note.exists() and note.read_text("utf-8")):
+        note.unlink(missing_ok=True)
         r.calm(True)
         r.travel("coc " + shot["cell"] if "cell" in shot else f"player.positionworld {x} {y} {z} {hero['yaw']} {shot['world']}")
-    r.g.ask(F.MOVE, f"{x * UNREAL:.0f} {-y * UNREAL:.0f} {z * UNREAL + FOOT:.0f} {hero['yaw'] - 90}")
-    worn = [data["wear"]["robe"]] + [data["wear"]["torch"]] * bool(hero.get("torch"))
-    for form in worn:
-        r.con(f"player.additem {form} 1", f"player.equipitem {form}")
+        note.write_text(place, "utf-8")
+    if r.g.ask(F.MOVE, f"{x * UNREAL:.0f} {-y * UNREAL:.0f} {z * UNREAL + FOOT:.0f} {hero['yaw'] - 90}") != "true":
+        print("NOT AT HIS MARK, something stands there:", shot["id"])
+    r.con(f"player.{'' if hero.get('torch') else 'un'}equipitem {data['wear']['torch']}")
     if "spell" in hero:
         r.con("player.addspell " + hero["spell"], "SelectPlayerSpell " + hero["spell"])
     r.con(f"set gamehour to {shot['hour']}", "set timescale to 10", "fw " + data["weather"][shot["weather"]])
     time.sleep(18)
     r.con("set timescale to 0")
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
+    solid(r)
     return place
 
 
@@ -303,15 +397,15 @@ def look(name, *ids):
         mark = "".join("_" + v for v in (hour, weather) if v)
         here = ready(r, F, shot, data, here)
         path = track(shot)
-        views = [("a", path[front(shot)]), ("b", path[(front(shot) + len(path) - HANDLE) // 2]), ("c", path[len(path) - HANDLE - 1])]
+        marks = [front(shot), (front(shot) + len(path) - HANDLE) // 2, len(path) - HANDLE - 1]
+        views = [(label, path[at], at) for label, at in zip("abc", marks)]
         for n, camera in enumerate(shot.get("scout", []), 1):
-            other = track(dict(shot, camera=camera))
-            views.append((f"other{n}", other[len(other) // 2]))
+            views.append((f"other{n}", track(dict(shot, camera=camera))[marks[1]], marks[1]))
         file = r.g.run / f"look_{shot['id']}.txt"
-        for label, view in views:
-            file.write_text(" ".join(map(str, view)) + "\n", "ascii")
+        for label, view, at in views:
+            file.write_text((" ".join(map(str, view)) + "\n") * (at + 1), "ascii")
             still = dict(shot, hero={k: v for k, v in shot["hero"].items() if k not in ("walk", "cast")})
-            print(shot["id"], label, r.g.ask(lua(still, file) + ' each(1) return "stands"'))
+            print(shot["id"], label, r.g.ask(lua(still, file) + f' each({at + 1}) return "stands"'))
             time.sleep(2.5)
             r.g.still(f"look_{shot['id']}{mark}_{label}", 1280)
     print(r.g.ask(OFF))
@@ -329,6 +423,7 @@ def take(name, shot_id, label=None):
     number = 1 + len(list(TAKES.glob(shot_id + "_*.mp4")))
     target = TAKES / f"{shot_id}_{label or f'{number:02d}'}.mp4"
     assert not target.exists(), target
+    shot = named(shot, r.g.run)
     ready(r, F, shot, data, None)
     file = r.g.run / f"track_{target.stem}.txt"
     write(shot, file)
@@ -451,7 +546,7 @@ def probe(name, spell="000A97DF"):
 
 def main(name, what, *rest):
     """The way stand.py calls a script: the name of the run comes first."""
-    return {"look": look, "take": take, "probe": probe}[what](name, *rest)
+    return {"look": look, "take": take, "probe": probe, "dress": dress}[what](name, *rest)
 
 
 if __name__ == "__main__":
@@ -459,6 +554,6 @@ if __name__ == "__main__":
         sys.exit(dry(*sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "list":
         sys.exit(listing())
-    if len(sys.argv) > 2 and sys.argv[2] in ("look", "take", "probe"):
+    if len(sys.argv) > 2 and sys.argv[2] in ("look", "take", "probe", "dress"):
         sys.exit(main(*sys.argv[1:]))
     sys.exit(__doc__)
