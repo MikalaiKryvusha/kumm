@@ -1,6 +1,7 @@
 """The rough cut of film 4: every shot of shots.json at its bars, on the real music, from stand-ins. For the rhythm and the captions, never for show.
 
   animatic.py <theme | live> [bare]        720p, 30 frames a second, into F:/ai_sandbox/KUMM_TEMP/film4/rough. bare: without the working titles in the corner
+  animatic.py plates                       the captions of both languages in 4K with transparency, into film4/master/captions
   animatic.py phone <theme | live>         one frame of every shot at the width of a phone, 390, beside the cut: can the captions be read, is the hero seen
 
 A shot that has a take in film4/takes uses it in place of the stand-in: the newest <id>_*.mp4, from the cut on.
@@ -45,29 +46,53 @@ def lines(text, font, wide):
     return min(([" ".join(words[:i]), " ".join(words[i:])] for i in range(1, len(words))), key=lambda pair: max(map(font.getlength, pair)))
 
 
-def overlay(shot, working, file):
-    """The caption on a shade at the foot, the name of the game at the upper right, the working title at the upper left."""
-    im = Image.new("RGBA", (W, H))
+def overlay(shot, working, file, k=1, lang=""):
+    """The caption on a shade at the foot, the name of the game at the upper right, the working title at the upper left. k: 1 for the rough cut, 3 for 4K. lang: "" or "_en"."""
+    w, h = W * k, H * k
+    im = Image.new("RGBA", (w, h))
     d = ImageDraw.Draw(im)
-    if shot.get("caption"):
-        font = ImageFont.truetype(SERIF, LETTER)
-        rows = lines(shot["caption"], font, W * .84)
-        assert max(map(font.getlength, rows)) <= W * .94, shot["id"]
-        top = H - 70 - 58 * len(rows)
-        for y in range(top - 60, H):
-            d.line((0, y, W, y), (0, 0, 0, min(165, int(165 * (y - top + 60) / 110))))
+    caption, tag = shot.get("caption" + lang, ""), shot.get("tag" + lang, "")
+    if caption:
+        font = ImageFont.truetype(SERIF, LETTER * k)
+        rows = lines(caption, font, w * .84)
+        assert max(map(font.getlength, rows)) <= w * .94, shot["id"]
+        top = h - (70 + 58 * len(rows)) * k
+        for y in range(top - 60 * k, h):
+            d.line((0, y, w, y), (0, 0, 0, min(165, int(165 * (y - top + 60 * k) / (110 * k)))))
         for i, text in enumerate(rows):
-            d.text((W / 2, H - 58 - 58 * (len(rows) - 1 - i)), text, (252, 246, 230), font, "mm", stroke_width=2, stroke_fill=(0, 0, 0, 200))
-    if shot.get("tag"):
-        font = ImageFont.truetype(SERIF, 38)
-        long = font.getlength(shot["tag"])
-        d.rounded_rectangle((W - long - 62, 22, W - 22, 80), 6, (0, 0, 0, 150))
-        d.text((W - 42 - long, 52), shot["tag"], (252, 246, 230), font, "lm")
+            d.text((w / 2, h - (58 + 58 * (len(rows) - 1 - i)) * k), text, (252, 246, 230), font, "mm", stroke_width=2 * k, stroke_fill=(0, 0, 0, 200))
+    if tag:
+        font = ImageFont.truetype(SERIF, 38 * k)
+        long = font.getlength(tag)
+        d.rounded_rectangle((w - long - 62 * k, 22 * k, w - 22 * k, 80 * k), 6 * k, (0, 0, 0, 150))
+        d.text((w - 42 * k - long, 52 * k), tag, (252, 246, 230), font, "lm")
     if working:
-        text, font = f"{shot['id']} · такт {shot['bars'][0]} · {shot['title']}", ImageFont.truetype(SANS, 18)
-        d.rectangle((14, 12, 26 + font.getlength(text), 38), (0, 0, 0, 150))
-        d.text((20, 25), text, (255, 214, 120), font, "lm")
+        text, font = f"{shot['id']} · такт {shot['bars'][0]} · {shot['title']}", ImageFont.truetype(SANS, 18 * k)
+        d.rectangle((14 * k, 12 * k, 26 * k + font.getlength(text), 38 * k), (0, 0, 0, 150))
+        d.text((20 * k, 25 * k), text, (255, 214, 120), font, "lm")
     im.save(file)
+
+
+def plates():
+    """Every caption of both languages in 4K with transparency, and a sheet of them on grey at the width of a phone."""
+    _, rows = stage.shots()
+    folder, small = F / "film4/master/captions", []
+    folder.mkdir(parents=True, exist_ok=True)
+    for lang, name in (("", "ru"), ("_en", "en")):
+        for shot in rows.values():
+            if shot.get("caption" + lang) or shot.get("tag" + lang):
+                file = folder / f"{shot['id']}_{name}.png"
+                overlay(shot, False, file, 3, lang)
+                one = Image.open(file)
+                assert one.size == (3840, 2160) and one.mode == "RGBA" and one.getpixel((1920, 1000))[3] == 0, file
+                grey = Image.new("RGB", one.size, (120, 124, 118))
+                grey.paste(one, (0, 0), one)
+                small.append(grey.resize((390, 219), Image.LANCZOS))
+    sheet = Image.new("RGB", (390 * 5, 223 * ((len(small) + 4) // 5)))
+    for i, one in enumerate(small):
+        sheet.paste(one, (i % 5 * 390, i // 5 * 223))
+    sheet.save(folder / "phone.webp", quality=90)
+    print(folder, len(small), "plates")
 
 
 def card(file):
@@ -145,4 +170,5 @@ def phone(music="theme"):
 
 
 if __name__ == "__main__":
-    phone(*sys.argv[2:]) if sys.argv[1:2] == ["phone"] else cut(*sys.argv[1:])
+    commands = {"phone": phone, "plates": plates}
+    commands[sys.argv[1]](*sys.argv[2:]) if sys.argv[1:2] and sys.argv[1] in commands else cut(*sys.argv[1:])

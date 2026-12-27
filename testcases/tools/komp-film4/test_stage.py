@@ -193,7 +193,7 @@ class Captions(unittest.TestCase):
         return out
 
     def test_every_caption_can_be_read(self):
-        for key in ("caption", "tag"):
+        for key in ("caption", "tag", "caption_en", "tag_en"):
             known = set()
             for text, long in self.spans(key):              # words that were read before are recognised, they need less time
                 self.assertLessEqual(len(text) / long, 20 if text in known else 15, (text, round(long, 2)))
@@ -206,7 +206,7 @@ class Captions(unittest.TestCase):
     def test_lines_are_even(self):
         import animatic
         font = animatic.ImageFont.truetype(animatic.SERIF, animatic.LETTER)
-        for text in {s["caption"] for s in ROWS.values() if s.get("caption")}:
+        for text in {s[k] for s in ROWS.values() for k in ("caption", "caption_en") if s.get(k)}:
             rows = animatic.lines(text, font, animatic.W * .84)
             self.assertEqual(text, " ".join(rows))
             self.assertLessEqual(max(map(font.getlength, rows)), animatic.W * .94, text)
