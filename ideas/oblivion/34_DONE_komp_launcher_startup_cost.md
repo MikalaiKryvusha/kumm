@@ -19,7 +19,7 @@ Measure initial startup, refresh, settings and recovery separately. Reuse unchan
 
 ## Fit and boundaries
 
-[Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/215_komp_reads.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
+[Launcher backlog](../../plans/launcher050_backlog.md) · [Related defect](../../bugs/215_DONE_komp_reads.md). Preserve independent pack and launcher versions, the offline game and the publication hold. No product scope change follows from this proposal.
 
 [Operational plan and results](../../testcases/reports/2026-12-21_launcher159.md)
 
@@ -32,4 +32,4 @@ None recorded in this document.
 - What was done: the first look at the game folder and its fingerprint run beside the window, an unchanged picture is not drawn anew.
 - Where: public since launcher 0.5.0.
 - How verified: twenty refreshes in 4.77 ms, a change of scale in 3.10 ms at most, [release run](../../testcases/reports/2026-12-21_launcher050_release.md).
-- Not covered: the time from the click on the shortcut to the finished window on a slow disk. The reading of the whole pack during an installation is [bug 215](../../bugs/215_komp_reads.md).
+- Not covered: the time from the click on the shortcut to the finished window on a slow disk. The reading of the whole pack during an installation is [bug 215](../../bugs/215_DONE_komp_reads.md).

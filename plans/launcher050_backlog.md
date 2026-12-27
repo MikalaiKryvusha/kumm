@@ -47,7 +47,7 @@ Process-loss recovery, preflight and feedback drafts passed on the local candida
 ### PARTIAL · 10
 
 
-- [215 · Repeated hashing scales with total installation size](../bugs/215_komp_reads.md)
+- [215 · Repeated hashing scales with total installation size](../bugs/215_DONE_komp_reads.md)
 - [217 · Interactive test error reached the owner desktop](../bugs/217_DONE_komp_test_window.md)
 - [220 · Fixed 0.1.0 packaging rejects its own small files · low priority](../bugs/220_legacy.md)
 - [221 · A stale setup can replace a newer installed release](../bugs/221_DONE_stale.md)

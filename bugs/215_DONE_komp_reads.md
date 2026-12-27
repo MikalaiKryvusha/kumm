@@ -1,5 +1,7 @@
 # Bug 215 · Repeated hashing scales with total installation size
 
+> ✅ **DONE, launcher 0.6.0.** The section at the end says how it was verified, the status lines below are history.
+
 > 🔴 **Open, state of 24 December 2026, 22:20.** Repaired in the branch of the next launcher, finding 11 of [its backlog](../plans/launcher057_backlog.md). Closed when that launcher is public.
 
 **Status:** PARTIAL · follow-up required
@@ -43,3 +45,9 @@ Functional run: Final Full 21,428,933,493 B and Fixed 17,205,822,957 B. Commands
 ## Links
 
 [Launcher backlog](../plans/launcher050_backlog.md) · [Plan 154](../../OblivionRemastered/plans/154_DONE_EPIC_launcher_compatibility.md)
+
+## ✅ STATUS: DONE (2026-12-27 13:38 +03:00)
+
+- What was done: The installer reads only what a decision needs, planning and execution share one inspection under the lock.
+- Where: launcher 0.6.0.
+- How verified: Counted by GetProcessIoCounters on the real Full in Russian: an update reads 17.0 GiB in place of 48.0, a removal 23.4 in place of 128.3, every file equal the catalogue behind it, [report](../testcases/reports/2026-12-25_launcher060_integration.md).
