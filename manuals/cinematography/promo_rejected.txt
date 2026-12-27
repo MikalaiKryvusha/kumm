@@ -1,0 +1,23 @@
+# Lines that were refused for the advertising texts of the pack. tools/promo_lines.py reads this file. One line: the core of the phrase | who refused it | when.
+# The core is what makes the phrase, so that a changed ending is caught too. Add a line in the minute it is refused, never take one out.
+новый облик древнего сиродила | Nikolai | 2026-12-27 17:18
+прогонят ночь | Nikolai | 2026-12-27 17:18
+ночь отступает | Nikolai | 2026-12-27 18:13
+сломай предел | Nikolai | 2026-12-27 17:18
+твоей силе нет предела | Nikolai | 2026-12-27 18:13
+сиродил заново | Nikolai | 2026-12-27 17:18
+древность оживает | Nikolai | 2026-12-27 18:13
+не было на картах | Nikolai | 2026-12-27 17:18
+100 101 102 | Nikolai | 2026-12-27 17:41
+рассмотри древние руины | Nikolai | 2026-12-27 17:53
+титул чемпиона завоеван | Nikolai | 2026-12-27 18:12
+выбери число соперников | Nikolai | 2026-12-27 18:11
+руины целого города | Nikolai | 2026-12-27 19:12
+жаждут твоей крови | Nikolai | 2026-12-27 19:13
+клинок находит нового врага | Nikolai | 2026-12-27 19:31, again 20:11
+unreal engine 5 укрощен | Nikolai | 2026-12-27 20:14
+unreal engine 5 has been tamed | Nikolai | 2026-12-27 20:14
+служит сиродилу в полную силу | coordinator 25 | 2026-12-27 20:12
+не складывает мечей никогда | coordinator 25 | 2026-12-27 20:11
+сила героев сиродила растет бесконечно | coordinator 25 | 2026-12-27 20:11
+загорается тысяча новых огней | coordinator 25 | 2026-12-27 20:11
