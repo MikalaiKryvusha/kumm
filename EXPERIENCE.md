@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0900 · 2026-12-27 · ❌→✅ · #pages #phone #handover #windows
+class: a-line-of-the-handover-nobody-asked
+mechanized: `tools/private_pages.mjs` asks every page over HTTPS and starts the silent ones
+**Context:** «To keep alive: the private pages» went from handover to handover for a day, seven coordinators copied it.
+**Result:** ❌ five of the pages answered 502, the gallery of pictures among them. Their servers had been children of the chat that opened them, the listeners of Tailscale stood on and looked alive. ✅ Started through WMI they belong to no chat, the answers of Nikolai are the same byte for byte.
+**Lesson:** «keep alive» in a handover is a command that asks, not a list of ports. A server that has to outlive the chat is not started by the shell of the chat.
+**Trigger:** a line of the handover says that something runs → ask it over the way the owner takes.   → link: tools/private_pages.mjs
+
 ### EXP-0897 · 2026-12-27 · ❌→✅ · #release #github #upload #tools
 class: silent-retry
 mechanized: `komp043_publish.py sync` sends files by curl over HTTP/1.1
