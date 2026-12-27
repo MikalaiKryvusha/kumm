@@ -2,7 +2,7 @@
 
 ## 27 December 2026 · Handover of coordinator 18, the release of 0.5.0 goes on
 
-[OWNER] 27 December 2026 11:22 Minsk · «Закрывай твой чат, переходи в новый, в нем продолжай релиз 0.5.0». The next chat is the coordinator and goes on by itself, [OWNER] 11:13 Minsk · «Запускай, тестируй, без вопросов», to the runs of the four variants. **Nothing of 0.5.0 is published. Publication is by his word alone.**
+[OWNER] 27 December 2026 11:22 Minsk · «Закрывай твой чат, переходи в новый, в нем продолжай релиз 0.5.0». **The next chat works autonomously and leads two things, the release of 0.5.0 and the agent who films the teaser,** [OWNER] 27 December 2026 11:26 Minsk · «В новом чате сразу давай себе инструкцию работать автономно и вести и выпуск 0.5.0, и агента по съемке рекламного тизер синематика». To the runs of the game, [OWNER] 27 December 2026 11:13 Minsk · «Запускай, тестируй, без вопросов», to the runs of the four variants. **Nothing of 0.5.0 is published. Publication is by his word alone.**
 
 **In his game:** f17, `.work/trial047/f17`, catalogue b27f6a4bcaab, Full RU SynthVoiceRu, 861 files verified, back since 11:24. Hidden desktop for every run, his screen stays free. The lock of the machine is `kumm-pack15`, free at this closing.
 
@@ -21,7 +21,7 @@
 
 **Both halves of the pack,** .work/ft_047, branch 0.4.7: private d864576, pushed. Public .work/ft_047/github fd9ea90, 70 commits ahead, NOT pushed on purpose, it holds the notes of 0.5.0.
 
-🎬 **The film chat «Рекламный ролик сборки», a5773052,** waits for one word by `send_message` when the game and the lock are free behind the release. Never delete `.work/film4` and `.work/komp_research`. Heavy films of every chat live in `F:/ai_sandbox/KUMM_TEMP`, house rule 15.
+🎬 **The film chat «Рекламный ролик сборки», a5773052-423c-4103-a918-b023dca4aac8, is led by the coordinator from now on,** house rule 5. Read [plan 188](../OblivionRemastered/plans/188_film_4_wow.md) and [what the stand can stage](manuals/cinematography/EPIC.md), agree on steps, acceptance and the hours of the game by `send_message`, look at its takes. One game and one lock: the release has them first, between its runs the film may rehearse. Two attributions of its lines are red in the lint, HOUSE_RULES.md:83 and STATUS.md 4b. Never delete `.work/film4` and `.work/komp_research`. Heavy films of every chat live in `F:/ai_sandbox/KUMM_TEMP`, house rule 15.
 
 **The drive D:** 129 GB free. 🔴 **To delete right behind the release of 0.5.0,** [OWNER] 27 December 2026 00:54 Minsk · «После релиза удалишь, хорошо»: the packs 0.4.1, 0.4.4, 0.4.5 and 0.4.6 kept for the update tests, komp041/_work, komp045, komp046, komp047, ft_fixed_ru with cand5, the base of the composer. Of these nights: `.work/perf210/kit`, `.work/perf210/results`, `.work/coord16`, `.work/coord17`, `.work/shoot16`, `.work/coord18`. `r1/play.mp4` and `r3/play.mp4` under .work/sliders8/runs show his desktop, they never leave the disk. A refusal of the auto mode is told to him in the same minute with the exact list, [OWNER] 27 December 2026 00:53 Minsk · «Не надо обходить! Надо блять делать по моему прямому приказу УДАЛИТЬ».
 
