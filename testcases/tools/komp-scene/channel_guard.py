@@ -193,29 +193,32 @@ class Channel:
             if inbox.exists():
                 raise RemoteError("BUSY: previous request is still in the inbox")
             os.rename(outgoing,inbox)
-            while time.monotonic() < stop:
-                if reply.is_file():
-                    # Windows can deny access briefly after publication.
-                    # Retry this read only, within the same request deadline.
-                    try:
-                        response = reply.read_text("utf8")
-                    except PermissionError:
-                        time.sleep(min(0.08, max(0, stop-time.monotonic())))
-                        continue
-                    if time.monotonic() >= stop:
-                        break
+            denials = 0
+            while True:
+                # The local reader can wake after the deadline. Inspect the
+                # same atomically published file once more, never redispatch.
+                final = time.monotonic() >= stop
+                try:
+                    response = reply.read_text("utf8") if reply.is_file() else None
+                except PermissionError:
+                    denials += 1
+                    response = None
+                if response is not None:
                     if not response.startswith(uid+" "):
                         raise RemoteError("PROTOCOL: mismatched reply")
                     result = response[len(uid)+1:]
                     if not result.startswith(("OK ","ERROR ","REJECTED ")):
                         raise RemoteError("PROTOCOL: invalid reply")
                     reply.unlink()
-                    self.event(session,"reply",id=uid,action=action,status=result.split(" ",1)[0])
+                    self.event(session,"reply",id=uid,action=action,status=result.split(" ",1)[0],
+                               denials=denials,late=final or time.monotonic() >= stop)
                     if result.startswith("REJECTED "):
                         raise ActionError(result)
                     if result.startswith("ERROR "):
                         raise RemoteError(f"{result}. Action started, outcome unknown. Session blocked.")
                     return result
+                if final:
+                    break
                 time.sleep(min(0.08,max(0,stop-time.monotonic())))
             # If still unclaimed, withdraw it. An in-flight action may have
             # executed already. Its result is unknown even if the UI looks right.
@@ -232,7 +235,7 @@ class Channel:
                             stage = line.decode("utf8","replace").strip().split(uid+" ")[-1]
             except OSError:
                 stage = "log unavailable"
-            self.event(session,"no_reply",id=uid,action=action,last=stage)
+            self.event(session,"no_reply",id=uid,action=action,last=stage,denials=denials)
             raise RemoteError(f"NO_REPLY {uid} ({stage}). Outcome unknown. Session blocked.")
         finally:
             outgoing.unlink(missing_ok=True)

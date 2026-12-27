@@ -228,6 +228,39 @@ class ChannelTest(unittest.TestCase):
             self.client().send("kcscmd","fail")
         self.assertFalse(self.inbox.exists())
 
+    def test_last_read(self):
+        # A local read is denied once. The second poll starts past the deadline.
+        import json
+        self.channel.records.mkdir(exist_ok=True)
+        for payload, expected in (("id OK here", "OK here"), ("other OK here", "mismatched"),
+                                  ("id UNKNOWN", "invalid"), ("id ERROR fail", "Action started"),
+                                  ("id REJECTED busy", "REJECTED")):
+            with self.subTest(payload=payload):
+                uid = WINDOW["uuid"].uuid4().hex
+                reply = self.scripts / (uid+".reply")
+                original = Path.read_text
+                def locked(path, *args, **kwargs):
+                    if path == reply and not reads:
+                        reads.append(path)
+                        raise PermissionError("locked")
+                    return original(path, *args, **kwargs)
+                reads = []
+                clock = iter((0, 0, 0, 4))
+                def publish(src, dst):
+                    Path(src).unlink()
+                    reply.write_text(payload.replace("id ",uid+" "),encoding="utf8")
+                with patch.object(WINDOW["uuid"],"uuid4",return_value=WINDOW["uuid"].UUID(uid)), \
+                     patch.object(WINDOW["os"],"rename",publish), patch.object(Path,"read_text",locked), \
+                     patch.dict(WINDOW,time=type("Clock",(),dict(monotonic=lambda:next(clock,4),sleep=lambda _:None,time=time.time))):
+                    if payload=="id OK here":
+                        self.assertEqual(self.channel.exchange(self.session,"widgets","",None),expected)
+                        event=json.loads(self.channel.state(self.session,"jsonl").read_text().splitlines()[-1])
+                        self.assertEqual((event["denials"],event["late"]),(1,True))
+                    else:
+                        with self.assertRaisesRegex(RemoteError,expected):
+                            self.channel.exchange(self.session,"widgets","",None)
+                reply.unlink(missing_ok=True)
+
     def test_locked_reply(self):
         # A published reply can still be locked on Windows. Do not reissue.
         original = Path.read_text
