@@ -278,9 +278,15 @@ class Ready(unittest.TestCase):
 
         class G:
             def __init__(self, where):
-                self.run = Path(where)
+                self.run, self.drawn = Path(where), False
+
+            def press(self, action, frames):
+                self.drawn = not self.drawn
+                lines.append("the key of the weapon")
 
             def ask(self, code, arg=""):
+                if code == stage.DRAWN:
+                    return str(self.drawn).lower()
                 if code == "MOVE":
                     place[:] = [float(v) for v in arg.split()[:3]]
                     return "true"
@@ -297,12 +303,13 @@ class Ready(unittest.TestCase):
         class F:
             MOVE = "MOVE"
         shot = {"id": "x", "world": "Tamriel", "hero": {"at": [1, 2, 3], "yaw": 0}, "hour": 17.813, "weather": "gate", **more}
-        with tempfile.TemporaryDirectory() as where, mock.patch.object(stage.time, "sleep"), mock.patch.object(stage, "solid"):
+        with tempfile.TemporaryDirectory() as where, mock.patch.object(stage.time, "sleep"), mock.patch.object(stage, "solid"), mock.patch("builtins.print"):
+            world = R(where)
             for view in views or [{}]:
                 lines.clear()
                 view = dict(view)
                 outer = {k: view.pop(k) for k in ("hour", "weather", "world") if k in view}
-                stage.ready(R(where), F, shot | outer | {"hero": shot["hero"] | view}, stage.shots()[0], None)
+                stage.ready(world, F, shot | outer | {"hero": shot["hero"] | view}, stage.shots()[0], None)
         return lines
 
     def test_a_storm_gets_hours_and_the_hour_comes_back(self):
@@ -317,6 +324,16 @@ class Ready(unittest.TestCase):
         self.assertEqual([], clothes(hood, hood))
         self.assertEqual(["player.equipitem 00064FE3"], clothes(hood, {}))
         self.assertEqual([], clothes(hood, {}, {}))
+
+    def test_the_blade_of_a_fight_is_put_away_for_the_next_view(self):
+        """He draws once, a second fight does not press the key again, the view behind it presses it once and takes the blade out of his hands, the one behind that says nothing of it."""
+        fight, word = {"arm": ["00035E70"]}, "the key of the weapon"
+        said = lambda *views: [line for line in self.said(*views) if line == word or "00035E70" in line]
+        draw = ["player.additem 00035E70 1", "player.equipitem 00035E70"]
+        self.assertEqual([*draw, word], said(fight))
+        self.assertEqual(draw, said(fight, fight))
+        self.assertEqual([word, "player.unequipitem 00035E70"], said(fight, {}))
+        self.assertEqual([], said(fight, {}, {}))
 
     def test_the_same_sky_is_not_waited_for_twice(self):
         """Same place, hour and weather: no word about the weather. Another hour, another weather, a journey of 100 m or into another world: it is called again."""

@@ -533,12 +533,20 @@ def ready(r, F, shot, data, here):
         r.con(*(f"player.equipitem {form}" for form in before if form not in off), *(f"player.unequipitem {form}" for form in off))
         bare.write_text(" ".join(off))
         time.sleep(1.5)
+    armed = r.g.run / "arm.txt"     # behind a fight the next view would show him with the bare blade in his hands: it goes away first, then out of his hands
+    if "arm" not in hero and armed.exists():
+        if r.g.ask(DRAWN) == "true":
+            r.g.press("Combat/IA_Game_Combat_ReadyItem", 1)
+            time.sleep(2)
+        r.con(*(f"player.unequipitem {form}" for form in armed.read_text().split()))
+        armed.unlink()
     if "arm" in hero:               # the forms of his weapon and shield. He draws before the take: with empty hands the key shuts the channel, so the weapon is asked for first
         r.con(*(line for form in hero["arm"] for line in (f"player.additem {form} 1", f"player.equipitem {form}")))
         time.sleep(1.5)
         if r.g.ask(DRAWN) == "false":
             r.g.press("Combat/IA_Game_Combat_ReadyItem", 1)
             time.sleep(2)
+        armed.write_text(" ".join(hero["arm"]))
         print("his weapon is drawn:", r.g.ask(DRAWN))
     if "spell" in hero:
         r.con("player.addspell " + hero["spell"], "SelectPlayerSpell " + hero["spell"])
