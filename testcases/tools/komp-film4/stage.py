@@ -228,7 +228,7 @@ STAGE = """
  local function each(n)
   local r=T[math.min(n,#T)] if not r or not valid(KompFilmCamera) or not valid(hero) then return end
   if not speed or math.abs(r[9]-speed)>.0005 then speed=r[9] gs:SetGlobalTimeDilation(pc,speed) end
-  if wave then wave(n) end
+  if wave then wave(n) end if march then march(n) end
   while says[1] and n>=says[1][1] do console:ExecuteConsoleCommand(pc.Player,table.remove(says,1)[2],pc,true) end
   local l=hero:K2_GetActorLocation()
   while way[at] and way[at+1] and (way[at][1]-l.X)^2+(way[at][2]-l.Y)^2<160^2 do at=at+1 end
@@ -287,6 +287,23 @@ OFF = """
  if KompFilmCamera and valid(KompFilmCamera) then KompFilmCamera:K2_DestroyActor() end KompFilmCamera=nil return "the game's own camera"
 """
 FOOT = 90       # the middle of the body over the ground, units of Unreal
+# The great moon at a place of the sky, azimuth and height in degrees, the order of film 3, plan 95. Its light does not follow the disc.
+MOON = """
+ local a=FindFirstOf("BP_Moon_Masser_C") local m=a.Masser local p=a:K2_GetActorLocation() local t,e,r=math.rad(AZIMUTH-90),math.rad(HEIGHT),25000000
+ m:K2_SetWorldLocation({X=p.X+r*math.cos(e)*math.cos(t),Y=p.Y+r*math.cos(e)*math.sin(t),Z=p.Z+r*math.sin(e)},false,{},true) return "the moon stands"
+"""
+# The marched mages of a shot: walk pushes them the way a player is pushed, glide carries them from point to point, the robe hides the feet.
+MARCH = """
+ local gang={} for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then
+  local o=p.ActorValuesPairingComponent.ObjectRefComponent if valid(o) then gang[("%08x"):format(o.FormIDInstance)]=p end end end
+ local rows={ROWS}
+ local function march(n)
+  local k=math.max(0,(n-FIRST)/LONG)
+  for _,r in ipairs(rows) do local p=gang[r[1]] if p and valid(p) then
+   if r[2]=="walk" then p:AddMovementInput({X=r[3],Y=r[4],Z=0},r[5],true)
+   else p:K2_SetActorLocation({X=r[3]+(r[6]-r[3])*k,Y=r[4]+(r[7]-r[4])*k,Z=r[5]+(r[8]-r[5])*k+90},false,{},true) end end end
+ end
+"""
 
 
 def lua(shot, trackfile):
@@ -297,25 +314,32 @@ def lua(shot, trackfile):
     said = sorted((front(shot) + 1 + round(part * length(shot)), line) for part, line in shot.get("say", []))      # say: [part of the shot, line of the console], @1 @2 @3 are the mages
     says = "{" + ",".join("{%d,%s}" % (n, json.dumps(line)) for n, line in said) + "}"
     focus = "{%.0f,%.2f}" % (shot["focus"][0] * 100, shot["focus"][1]) if "focus" in shot else "nil"      # focus: [metres to the sharp plane, f-stop]
-    lamps = "local wave"
+    lamps = "local wave\n"
     if "wave" in shot:                          # from: the part of the shot at which the hero's own light is lit, speed: metres a second, reach: metres
         w = shot["wave"]
         lamps = (WAVE_LUA.replace("PERFRAME", f"{w['speed'] * 100 / FPS:.2f}").replace("FIRST", str(front(shot) + 1 + round(w["from"] * length(shot)))).replace("REACH", str(w["reach"] * 100)))
+    if "march" in shot and "mages" in shot:      # march: [[mage 1 to 3, "walk", yaw, how hard] or [mage, "glide", from, to]], places in units of the game
+        rows = []
+        for who, how, a, b in shot["march"]:
+            here = [math.cos(math.radians(a - 90)), math.sin(math.radians(a - 90)), b] if how == "walk" else [*unreal(a), *unreal(b)]
+            rows.append("{%s,%s,%s}" % (json.dumps(shot["mages"][who - 1]), json.dumps(how), ",".join(f"{v:.3f}" for v in here)))
+        lamps += "\n" + MARCH.replace("ROWS", ",".join(rows)).replace("FIRST", str(front(shot) + 1)).replace("LONG", str(length(shot)))
+    else:
+        lamps += "\n local march"
     return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("STRIDE", str(hero.get("stride", 1))).replace("FOCUS", focus)
 
 
 def named(shot, run):
     """@1 @2 @3 in the lines of a shot become the numbers of the mages this run has placed, mages.json."""
-    if "say" not in shot:
+    if "say" not in shot and "march" not in shot:
         return shot
-    mages = json.loads((Path(run) / "mages.json").read_text())
-    out = []
-    for part, line in shot["say"]:
+    mages, out = json.loads((Path(run) / "mages.json").read_text()), []
+    for part, line in shot.get("say", []):
         for n, ref in enumerate(mages, 1):
             line = line.replace(f"@{n}", f'"{ref}"')
         assert "@" not in line, line
         out.append([part, line])
-    return dict(shot, say=out)
+    return dict(shot, say=out, mages=mages)
 
 
 def write(shot, file):
@@ -413,6 +437,8 @@ def ready(r, F, shot, data, here):
     time.sleep(18)
     r.con("set timescale to 0")
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
+    if "moon" in shot:
+        print(r.g.ask(MOON.replace("AZIMUTH", str(shot["moon"][0])).replace("HEIGHT", str(shot["moon"][1]))))
     solid(r)
     open_world(r)
     return place

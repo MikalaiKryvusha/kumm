@@ -1,5 +1,5 @@
-"""stand.py do <run> mages.py put | stand | fight | calm | where      three mages of the Arena mod, their numbers stay in <run>/mages.json
-put: places them, dark robes on. stand: each to his mark of MARKS. fight: the AI on, all against the hero. calm: the AI off. where: how far each is from the hero, alive or dead."""
+"""stand.py do <run> mages.py put | stand | fight | calm | where [shot]      three mages of the Arena mod, their numbers stay in <run>/mages.json
+put: places them, dark robes on. stand: each to his mark, those of the shot when it has `marks`, else the Arena. fight: the AI on, all against the hero. calm: the AI off. where: how far each is from the hero, alive or dead."""
 import json
 from pathlib import Path
 import sys
@@ -44,7 +44,7 @@ def main(name, what, *rest):
             r.con(f'"{ref}".setav health 3000', f'"{ref}".setav magicka 9000')
         note.write_text(json.dumps(mages))
     if what in ("put", "stand"):
-        for ref, (x, y, z, yaw) in zip(mages, MARKS):
+        for ref, (x, y, z, yaw) in zip(mages, stage.choice()[1][rest[0]]["marks"] if rest else MARKS):
             r.con(f'"{ref}".setpos x {x}', f'"{ref}".setpos y {y}', f'"{ref}".setpos z {z}', f'"{ref}".setangle z {yaw}')
     if what == "fight":
         r.con("player.setav health 9000") if "strong" in rest else None

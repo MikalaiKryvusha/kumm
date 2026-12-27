@@ -112,6 +112,24 @@ class Geometry(unittest.TestCase):
         self.assertAlmostEqual(699.9, eye[0], delta=.1)         # 90 degrees is east, the positive x of the game
         self.assertAlmostEqual(0, eye[1], delta=.1)
 
+    def test_the_three_march(self):
+        """glide: at the first cut on the first point, at the last on the second. walk: pushed on every frame towards its yaw. The land of the game turns y round."""
+        with folder() as where:
+            way, log = Path(where) / "track.txt", Path(where) / "log.txt"
+            shot = dict(ROWS["s13"], mages=["ff0000aa", "ff0000bb", "ff0000cc"], march=[[1, "glide", [100, 200, 300], [170, 340, 300]], [2, "walk", 90, .5]])
+            stage.write(shot, way)
+            frames = len(stage.track(shot))
+            lua(FAKE.replace("LOG", (Path(where) / "unused.txt").as_posix()).replace("YAW", "0") + """
+local pushed,where={},{} local function pawn(id) return thing{ActorValuesPairingComponent=thing{ObjectRefComponent=thing{FormIDInstance=id}},
+ AddMovementInput=function(_,v,k) pushed[#pushed+1]={v.X,v.Y,k} end,K2_SetActorLocation=function(_,v) where[#where+1]=v end} end
+function FindAllOf(k) return k=="VPairedPawn" and {pawn(0xff0000aa),pawn(0xff0000bb)} or {} end
+""" + stage.lua(shot, way) + f"for n=1,{frames} do each(n) end local f=io.open('{log.as_posix()}','w') f:write(#pushed,' ',pushed[1][1],' ',pushed[1][2],' ',pushed[1][3],' ',#where) "
+                + f"for _,n in ipairs({{{stage.front(shot) + 1},{stage.front(shot) + 1 + stage.length(shot)}}}) do f:write(' ',where[n].X,' ',where[n].Y) end f:close()")
+            got = list(map(float, log.read_text().split()))
+        self.assertEqual([frames, frames], [got[0], got[4]])
+        for a, b in zip([1, 0, .5, 100 * stage.UNREAL, -200 * stage.UNREAL, 170 * stage.UNREAL, -340 * stage.UNREAL], got[1:4] + got[5:]):
+            self.assertAlmostEqual(a, b, delta=.01)
+
     def test_points_are_reached_at_the_cuts(self):
         shot = ROWS["s07"]
         rows, lead = stage.track(shot), stage.front(shot)

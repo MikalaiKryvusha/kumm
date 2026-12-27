@@ -14,6 +14,8 @@
 | `eye.py` | a free eye beside an open game: stills from any point, no travel. The first thing in a new place, straight down from 130 m |
 | `mages.py` | three mages of the Arena mod in black hoods: `put`, `stand`, `fight`, `calm`, `where` |
 | `master.py` | the film in 4K at 60 frames a second, both languages, from accepted takes alone, `missing` names the holes |
+| `sight.py` | what a camera could see of the road lanterns and the Tower over the bare land, by numbers and without the game. It found the hill and the road of the third window |
+| `mix.py` | the sound of the game from the archives of the installed game, [SOUND.md](SOUND.md) |
 | `weigh.py` | how dark a frame is, how much of it is bright, warm or cold, and where the light lies. For a still beside its reference frame |
 | `test_stage.py` | the tests. The Lua of a take runs in Lua 5.4 against stand-ins of the engine |
 
