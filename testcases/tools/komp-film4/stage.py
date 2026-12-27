@@ -512,9 +512,15 @@ def ready(r, F, shot, data, here):
     if "spell" in hero:
         r.con("player.addspell " + hero["spell"], "SelectPlayerSpell " + hero["spell"])
     hour(r, shot["hour"])
-    r.con("set timescale to 10", "fw " + data["weather"][shot["weather"]])
-    time.sleep(18)
-    r.con("set timescale to 0")
+    if "settle" in shot:            # the storm over Kvatch needs hours of the game to come, plan 95: `set timescale to 600`. The hour runs away meanwhile and is set again
+        r.con(f"set timescale to {shot['settle']}", f"fw {data['weather'][shot['weather']]} 1")
+        time.sleep(18)
+        r.con("set timescale to 0", f"set gamehour to {shot['hour']}")
+        time.sleep(4)
+    else:
+        r.con("set timescale to 10", "fw " + data["weather"][shot["weather"]])
+        time.sleep(18)
+        r.con("set timescale to 0")
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
     if "alone" in shot:             # metres: passers-by within them are hidden for this start, they would argue with him for the eye
         print(r.g.ask(ALONE, str(shot["alone"])))

@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess as sp
 import tempfile
 import unittest
+from unittest import mock
 
 import stage
 
@@ -255,6 +256,48 @@ function FindAllOf(k) return k=="VPairedPawn" and {man} or {} end
         rows[60][1] += 40
         self.assertIn("jerk", " ".join(stage.judge(stage.choice()[1]["t18"], rows)[0]))
         self.assertIn("frames instead of", " ".join(stage.judge(stage.choice()[1]["t18"], rows[:-1])[0]))
+
+
+class Ready(unittest.TestCase):
+    """What `ready` says to the console for the weather, without a game."""
+
+    def said(self, **more):
+        lines, place = [], [0, 0, 0]
+
+        class G:
+            def __init__(self, where):
+                self.run = Path(where)
+
+            def ask(self, code, arg=""):
+                if code == "MOVE":
+                    place[:] = [float(v) for v in arg.split()[:3]]
+                    return "true"
+                return " ".join(map(str, place)) if code == stage.WHERE else "no window"
+
+        class R:
+            def __init__(self, where):
+                self.g = G(where)
+
+            def con(self, *words):
+                lines.extend(words)
+            calm = travel = quiet = lambda self, *a: None
+
+        class F:
+            MOVE = "MOVE"
+        shot = {"id": "x", "world": "Tamriel", "hero": {"at": [1, 2, 3], "yaw": 0}, "hour": 17.813, "weather": "gate", **more}
+        with tempfile.TemporaryDirectory() as where, mock.patch.object(stage.time, "sleep"), mock.patch.object(stage, "solid"):
+            stage.ready(R(where), F, shot, stage.shots()[0], None)
+        return lines
+
+    def test_a_storm_gets_hours_and_the_hour_comes_back(self):
+        lines = self.said(settle=600)
+        at = lines.index("set timescale to 600")
+        self.assertEqual(lines[at + 1:at + 4], ["fw 000836D5 1", "set timescale to 0", "set gamehour to 17.813"])
+
+    def test_without_settle_the_weather_comes_as_before(self):
+        lines = self.said()
+        at = lines.index("set timescale to 10")
+        self.assertEqual(lines[at + 1:at + 3], ["fw 000836D5", "set timescale to 0"])
 
 
 class Played(unittest.TestCase):

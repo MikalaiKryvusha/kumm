@@ -21,6 +21,16 @@ WHERE = """
    out[#out+1]=("%08x at %.0f %.0f %.0f looks %.0f, %s, %s"):format(o.FormIDInstance,l.X/1.42875,-l.Y/1.42875,l.Z/1.42875,p:K2_GetActorRotation().Yaw+90,p:IsDead() and "dead" or "alive",p:GetClass():GetFName():ToString()) end end end
  return table.concat(out,"; ")
 """
+# Every reference made in this game, living or not, and the place of one of them.
+MADE = """
+ local out={} for _,o in ipairs(FindAllOf("VTESObjectRefComponent") or {}) do if valid(o) and o.FormIDInstance>=0xff000000 then out[#out+1]=("%08x"):format(o.FormIDInstance) end end
+ return table.concat(out," ")
+"""
+STANDS = """
+ for _,o in ipairs(FindAllOf("VTESObjectRefComponent") or {}) do if valid(o) and ("%08x"):format(o.FormIDInstance)==arg and valid(o:GetOwner()) then
+  local l=o:GetOwner():K2_GetActorLocation() return ("%.0f %.0f %.0f %s"):format(l.X/1.42875,-l.Y/1.42875,l.Z/1.42875,o:GetOwner():GetFullName():match("^%S+")) end end
+ return "nowhere"
+"""
 HIDE = """
  local n=0 for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then local o=p.ActorValuesPairingComponent.ObjectRefComponent
   if valid(o) and arg:find(("%08x"):format(o.FormIDInstance)) then p:SetActorHiddenInGame(true) n=n+1 end end end return n.." hidden"
@@ -54,6 +64,19 @@ def main(name, what, *rest):
             if person.get("held"):              # he stands ready with his mind on, `say` of the shot lets him go: "@3.setrestrained 0", "@3.startcombat player". So the daedra of film 3 came out of the gate
                 r.con(f'"{ref}".setrestrained 1', f'"{ref}".setalert 1')
         note.write_text(json.dumps(refs))
+        for thing in stage.choice()[1][rest[0]].get("things", []):      # a fire on a wall: [{"base": "0002CF89", "at": [x, y, z]}]. Not in mages.json, `take` counts living people there
+            before = set(r.g.ask(MADE).split())
+            r.con(f"player.placeatme {thing['base'].lower()} 1 300 2")
+            for _ in range(20):
+                time.sleep(.5)
+                fresh = set(r.g.ask(MADE).split()) - before
+                if fresh:
+                    break
+            assert len(fresh) == 1, fresh
+            ref = fresh.pop()
+            r.con(*(f'"{ref}".setpos {axis} {v}' for axis, v in zip("xyz", thing["at"])))
+            time.sleep(1)
+            print("THING", thing["base"], ref, r.g.ask(STANDS, ref))
         time.sleep(2)
     if what == "gone":
         print(r.g.ask(HIDE, " ".join(refs)))
