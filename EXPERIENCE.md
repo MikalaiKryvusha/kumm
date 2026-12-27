@@ -9247,6 +9247,14 @@ mechanized: `test_komp_queue047.py` gives `handed_over()` two pretended rosters,
 **Lesson:** a module that deletes or overwrites something of the player is read by a stranger BEFORE the first run on any save. He gets the code and the requirement, never the explanation of the author.
 **Trigger:** «remove», «delete», «overwrite», «reset» in a new module of ours → first the reader, then the game.   → link: bugs/251_komp_delete_spells_ru.md
 
+### EXP-0907 · 2026-12-27 · ❌→✅ · #owner #waiting #tooling
+class: a-foreground-wait-shuts-the-owner-out
+none-cheap: the harness hands a message over only between two tool calls, a hook of ours does not see how long a command will wait
+**Context:** the coordinator waited for the lock of the game with one command of ten minutes in front.
+**Result:** ❌ two messages of the owner lay unread for nine minutes, one of them a question. ✅ The wait went into the background, in front never more than a minute and a half.
+**Lesson:** a message reaches the agent between two calls. The length of the longest call is the longest time he waits for an answer.
+**Trigger:** sleep, until or a loop over a lock, a build or a log in front → background, or at most 90 seconds.
+
 ### EXP-0906 · 2026-12-27 · ✅ · #team #review #mods #oblivion
 **Context:** thirteen mods of others composed by three seats, every test of theirs green, the first run an hour away.
 **Tried / did:** the one seat that had written none of it read plugins and memory code against five questions: what does a save lose, what lies there free, whose order wins, what does a frame cost, are the authors right.
