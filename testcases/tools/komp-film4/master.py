@@ -1,6 +1,8 @@
 """The film itself: 3840 x 2160, 60 frames a second, from the takes alone, in both languages. The bars and the choice of the takes are those of animatic.py.
 
   master.py missing                        the shots that have no accepted take yet
+  master.py motion <take>                  twelve frames in a row of a take between its cuts, <take>_motion.webp beside it. To be looked at before a take is accepted
+  master.py seen <take> <claude | codex> <yes | no> <words>      what the twelve frames show: feet, falls, jerks, the way of a spell, what the hit ones do afterwards, what the caption covers. Without it a take does not count
   master.py <ru | en> <theme | live> [draft]      into F:/ai_sandbox/KUMM_TEMP/film4/master/film4_<language>_<music>.mp4. draft: stand-ins fill the holes, the name says draft
 
 The sound of the game lies in film4/sound/mix_<music>.wav, made to the length of the film. It is laid anew with every cut.
@@ -29,9 +31,35 @@ def missing():
         if "camera" in shot:
             found = animatic.chosen(key)
             note = found and stage.json.loads(found[0].with_suffix(".json").read_text("utf-8"))
-            if not found or not note["verdict"].startswith("ACCEPTED"):
+            if not found or not note["verdict"].startswith("ACCEPTED") or not both(note):
                 out.append(key)
     return out
+
+
+def both(note):
+    """His order of 18:04: every shot has to satisfy Claude and Codex, each has watched it move and says what he saw."""
+    said = note.get("motion", {})
+    return isinstance(said, dict) and all(said.get(who, "").startswith("yes ") and len(said[who]) >= 60 for who in ("claude", "codex"))
+
+
+def motion(name):
+    """Nikolai, 27 December 2026: skeletons that stand on alive behind the blast, a hero who falls off the ruins. Three stills of each take had shown neither."""
+    take = animatic.TAKES / f"{name}.mp4"
+    shot = stage.json.loads(take.with_suffix(".json").read_text("utf-8"))["shot"]
+    long, sheet = stage.length(shot) / stage.FPS, take.with_name(name + "_motion.webp")
+    sp.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{stage.front(shot) / stage.FPS:.3f}", "-t", f"{long:.3f}", "-i", str(take), "-vf", f"fps={12 / long:.4f},scale=480:-1,tile=4x3:padding=4", "-frames:v", "1", str(sheet)], check=True)
+    print(sheet)
+
+
+def seen(name, who, verdict, *words):
+    note = animatic.TAKES / f"{name}.json"
+    assert who in ("claude", "codex") and verdict in ("yes", "no")
+    said = verdict + " " + " ".join(words)
+    assert (animatic.TAKES / f"{name}_motion.webp").exists(), "the twelve frames have not been made: master.py motion " + name
+    assert len(said) >= 60, "say what the frames show, not that they are fine"
+    data = stage.json.loads(note.read_text("utf-8"))
+    note.write_text(stage.json.dumps(data | {"motion": data.get("motion", {}) | {who: said}}, indent=1, ensure_ascii=False), "utf-8")
+    print(name, who, said)
 
 
 def spans(rows, music):
@@ -123,6 +151,8 @@ def film(language, music="theme", draft=""):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["missing"]:
         print("without an accepted take:", missing())
+    elif sys.argv[1:2] and sys.argv[1] in ("motion", "seen"):
+        {"motion": motion, "seen": seen}[sys.argv[1]](*sys.argv[2:])
     elif sys.argv[1:2] and sys.argv[1] in ("ru", "en"):
         film(*sys.argv[1:])
     else:

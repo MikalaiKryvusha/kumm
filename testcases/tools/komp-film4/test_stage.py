@@ -130,6 +130,21 @@ function FindAllOf(k) return k=="VPairedPawn" and {pawn(0xff0000aa),pawn(0xff000
         for a, b in zip([1, 0, .5, 100 * stage.UNREAL, -200 * stage.UNREAL, 170 * stage.UNREAL, -340 * stage.UNREAL], got[1:4] + got[5:]):
             self.assertAlmostEqual(a, b, delta=.01)
 
+    def test_a_take_nobody_has_watched_move_does_not_count(self):
+        import json
+        import animatic
+        import master
+        kept = animatic.chosen
+        try:
+            with folder() as where:
+                take = Path(where) / "s99_01.mp4"
+                for motion, holes in (({}, 24), ({"claude": "yes " + "w" * 60}, 24), ({"claude": "yes " + "w" * 60, "codex": "no " + "w" * 60}, 24), ({"claude": "yes fine", "codex": "yes fine"}, 24), ({"claude": "yes " + "w" * 60, "codex": "yes " + "w" * 60}, 0)):
+                    take.with_suffix(".json").write_text(json.dumps({"verdict": "ACCEPTED", "motion": motion}), "utf-8")
+                    animatic.chosen = lambda key: (take, 0)
+                    self.assertEqual(holes, len(master.missing()), motion)
+        finally:
+            animatic.chosen = kept
+
     def test_the_sounds_are_there_and_belong_to_shots(self):
         """Every name of the mix stands in the archives of the game, and each starts inside its shot in both recordings."""
         import mix
