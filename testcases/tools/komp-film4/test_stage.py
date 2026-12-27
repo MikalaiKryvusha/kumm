@@ -323,7 +323,8 @@ class Captions(unittest.TestCase):
         font = animatic.ImageFont.truetype(animatic.SERIF, animatic.LETTER)
         for text in {s[k] for s in ROWS.values() for k in ("caption", "caption_en") if s.get(k)}:
             rows = animatic.lines(text, font, animatic.W * .84)
-            self.assertEqual(text, " ".join(rows))
+            rows = [r if isinstance(r, str) else r[0] for r in rows]
+            self.assertEqual(text.replace("||", " ").replace("|", " "), " ".join(rows))
             self.assertLessEqual(max(map(font.getlength, rows)), animatic.W * .94, text)
 
 

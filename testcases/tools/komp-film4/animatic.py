@@ -36,12 +36,17 @@ STANDINS = {
     "s26": (TAKES / "x2_01.mp4", 4.4, ""), "s27": (TAKES / "x2_01.mp4", 8, ""), "s28": (OLD / "gateLowerO.mp4", 9, "eq=brightness=.12:contrast=1.3"),
     "s29": (OLD / "arena05.mp4", 34, NIGHT), "s30": (OLD / "eastRiver.mp4", 3, "colorbalance=rs=.12:rm=.1:bs=-.08"),
 }
-SERIF, SANS = "C:/Windows/Fonts/georgia.ttf", "C:/Windows/Fonts/segoeui.ttf"
-LETTER = 42                 # 13 pixels at the width of a phone, 9 in film 3
+SERIF, SANS = "C:/Windows/Fonts/pala.ttf", "C:/Windows/Fonts/segoeui.ttf"
+LETTER = 46                 # 14 pixels at the width of a phone, the fact below it 11. Film 3 had 9
 
 
 def lines(text, font, wide):
     """Two lines of nearly one length read easier than a long one and a rest."""
+    if "||" in text:                # two lines of one weight
+        return text.split("||")
+    if "|" in text:                 # the blow | the fact that explains it
+        above, below = text.split("|")
+        return [(above, 1), (below, .76)]
     words = text.split()
     if font.getlength(text) <= wide:
         return [text]

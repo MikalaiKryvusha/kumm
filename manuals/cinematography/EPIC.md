@@ -28,6 +28,23 @@
 | The action must not drown the person | Kevin Feige on The Avengers, [Rotten Tomatoes](https://editorial.rottentomatoes.com/article/kevin-feiges-oral-history-of-the-marvel-cinematic-universe) (search) | The hero is recognised by his outline in every chapter: one robe, one hood, one torch |
 | The last picture stays | Ross Evison, Sundance, same page: «The final image is important» | The hero at dawn before the capital, then the logo |
 
+## The lines on the picture
+
+Read on 27 December 2026 at his order of 17:25, six pages through a page reader. No notes of the copywriters of Blizzard were found in the open, only their campaign.
+
+| Lesson | Who says it | What it changed |
+|---|---|---|
+| «People care about the flavor, not the ingredients.» | Jack Railton-Woodcock, quoted by Derek Lieu, [the worst Firewatch trailer](https://derek-lieu-yrd2.squarespace.com/blog/2023/3/11/i-made-the-worst-firewatch-trailer-ever) | «100+ high-resolution textures» was an ingredient. Now «Виден каждый камень», the fact stands below it, small |
+| «write better title cards which sound like your game and your game only» | Derek Lieu, same page | «100. 101. 102…» means something only where 100 was the end |
+| «The lines need to be clever, but not too clever. Less is more.» | Mark Trux, Trailer Park, [the art of the tagline](https://www.motionpictures.org/?p=153) | two to five words above, one fact below |
+| «serve the film rather than attempting to be clever» | Ross Evison, [Sundance](https://www.sundance.org/blogs/an-industry-insiders-top-tips-on-cutting-a-trailer-3/) | the first line asks for the way home, the last one says «Ты дома» |
+| dozens of attempts at a line of six words, many hands | [The Ringer](https://www.theringer.com/2018/07/23/movies/movie-trailer-editors-marvel-pixar-how-made) | one brief without my own verdicts to Codex and to a fresh Claude, the best of both |
+| a verb that speaks to the player, «Choose your allegiance» | World of Warcraft, [Muse by Clio](https://musebyclios.com/?p=49402) | the upper line talks to him |
+
+**The form.** Above a short blow that speaks to the player, below it and smaller the plain fact: what he gets. In shots.json `above|below`, `one||two` for two lines of one weight.
+
+**His measure,** [OWNER] 27 December 2026 17:18 to 17:31 Minsk · «Глупых  малозначительных подписей не делал? Все ВАУ рекламирующие широкие возможности сборки?» · «Новый облик - красиво, но слишком обще и без пояснения люди не поймут» · «Прогоняют ночь - это дэбильство» · «Сломай предел - дэбильство» · «Сиродил заново - дэбилизм» · «Которых не было на картах - это должен ценить игрок? Дэбилизм». A line is read aloud before it goes into a frame: would a man say it, does a stranger know what he gets, does he want it. Pathos without a thing falls, a thing without a wish falls too.
+
 ## Reference frames
 
 Chosen and looked at on 27 December 2026, private copies for comparison in `F:/ai_sandbox/KUMM_TEMP/film4/ref`, never shown or published. Dark: share of the frame under 50 of 255, bright: over 180, measured by `weigh.py`.

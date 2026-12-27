@@ -29,6 +29,7 @@ const PAGES = [
   round(50989, '.work/coord12/bone13.html', 13),
   { port: 50985, args: '.work/coord12/preview.mjs', page: '/index.html' },
   { port: 50990, args: 'serve.cjs 50990', cwd: '.work/coord14' },
+  { port: 50991, args: 'testcases/tools/komp-film4/page.cjs 50991' },          // film 4
   { port: 50988, args: 'tools/icon_collection.mjs --port 50988 --tailnet --sources 50976,50978,50981,50982,50983,50986,50987', https: 50974 },
 ]
 

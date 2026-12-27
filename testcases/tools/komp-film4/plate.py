@@ -38,19 +38,23 @@ def weight(ink):
 
 def caption(size, rows, font, k, foot=6, step=1.24, side=150, over=66):
     """The caption in its frame at the foot of a clear picture. rows: one or two lines, foot: from the plate to the lower edge in pixels of 720p, k: 1 for 720p, 3 for 4K.
-    The text stands by its optical weight and not by its box: the whole block balances on the middle height of the frame, every line stands on its axis halfway between its weight and its edges. [OWNER] 27 December 2026 17:20 Minsk ·
+    The text stands by its optical weight and not by its box: the whole block balances on the middle height of the frame, every line stands on its axis halfway between its weight and its edges. A row may be (text, part of the size of the letters): the blow above and the fact below it. [OWNER] 27 December 2026 17:20 Minsk ·
     «Выравнивать текст внутри рамки нужно по оптическому весу». step: from line to line in heights of the letters, side and over: from the ink to the frame in units of the ornament."""
     unit = font.size / AS_DRAWN
     face = ImageFont.truetype(font.path, round(font.size * SMOOTH))
     s = unit * SMOOTH
-    tall, broad = round(face.size * (step * (len(rows) - 1) + 2)), round(max(map(face.getlength, rows)) + 4 * face.size)
+    rows = [r if isinstance(r, tuple) else (r, 1) for r in rows]
+    faces = [ImageFont.truetype(font.path, round(face.size * part)) for _, part in rows]
+    tall, broad = round(face.size * (step * (len(rows) - 1) + 2)), round(max(f.getlength(t) for f, (t, _) in zip(faces, rows)) + 4 * face.size)
     block = Image.new("L", (broad, tall))
-    for i, text in enumerate(rows):
+    for i, (text, part) in enumerate(rows):
         line = Image.new("L", block.size)
-        ImageDraw.Draw(line).text((broad / 2, face.size * (1.2 + step * i)), text, 255, face, "ms", stroke_width=round(.6 * s))
+        ImageDraw.Draw(line).text((broad / 2, face.size * (1.2 + step * i)), text, 255, faces[i], "ms", stroke_width=round(.6 * s * part))
         ink = line.getbbox()                    # across, the eye weighs the strokes and the two margins alike: halfway between both middles
         block.paste(255, (round(broad / 2 - (weight(line)[0] + (ink[0] + ink[2]) / 2) / 2), 0), line)
     balance, (left, top, right, bottom) = weight(block), block.getbbox()
+    if len({part for _, part in rows}) > 1:             # a large line over a small one: its weight alone would push the small one to the edge of the frame
+        balance = (balance[0], (balance[1] + (top + bottom) / 2) / 2)
     half = max(broad / 2 - left, right - broad / 2) / s + side
     rise = max(balance[1] - top, bottom - balance[1]) / s + over
     wide, high = 2 * half, 2 * rise
