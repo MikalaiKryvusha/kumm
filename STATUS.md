@@ -12,7 +12,6 @@
 
 ### Where to continue
 
-- [ ] 0. 🎬 **A picture is owed:** 4bf24d3 of the public half, the quick key that puts the worn weapon away, build 5 of KrinikOblivionCombat. Coordinator 21 has the game until 15:49 and films it in that run, the commit that pays it carries `Media-for: 4bf24d3 <file>`.
 - [ ] 1. **0.5.1, plan 189.** ✅ The composer starts from 0.5.0, `komp_candidate.py make 0.5.1 <name>`, `test_build.py` 24 of 24, the repair of [bug 315](bugs/315_komp_water_rays_one_failed_question.md) is its first row. **Next step, without the game: [bug 206](bugs/206_komp_quickkey_weapon_stow.md),** a quick key puts the weapon away as F does. The place in the executable is read, four steps stand in the bug. Then the causes of rows 4, 6, 7 and 10 of the plan, row 8 is read, it wants one still of the list of mods, and how the game counts the damage of a bow, for the talk about Marksman.
 - [ ] 2. ❓ **Three forks of plan 189 are asked of him,** in the farewell of 27 December: whether towns and houses become 0.6.0 and the generator 0.7.0, advice yes · Marksman as the next skill, advice yes · [the shadow of the bow in first person](interviews/interview_069_komp_first_person_shadow.md), advice to hide it. His answer goes into the plan and into interview 069. None of them stops point 1.
 - [ ] 3. **When the game is free,** one run for bug 315 (W17, W10), [bug 303](bugs/303_komp_first_start_mark_before_numbers.md) (C3, C4) and [bug 173](bugs/173_komp_altar_name.md) (names of a spell, a staff and a potion behind a restart).
