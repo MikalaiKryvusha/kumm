@@ -155,6 +155,7 @@ Before each operation, open its linked **Details** section by heading. Read only
 37. **Use WebP for images including test originals, previews and comparisons. Use lossless WebP for pixel measurements. JPEG quality 95 is the fallback where WebP cannot be used.**
     [OWNER] 2026-12-15 01:34 Minsk · verbatim in commit 0135319b, PROJECT_HISTORY.md, Visual evidence and image formats.
     Keep the launcher’s embedded panel-ivory.png with its transparency. [Compatibility decision](plans/launcher050_backlog.md#21-december--final-launcher-checks).
+    37a. **The gallery of beautiful pictures of the game is kept for later,** `F:/ai_sandbox/KUMM_TEMP/gallery/OblivionRemastered`: WebP, 4K, quality 90, ten gigabytes at most, one line in its README.md for a picture. `tools/gallery_add.py` adds, nothing there is ever deleted. A still or a frame of a take that is beautiful goes there in the same session. [OWNER] 27 December 2026 21:15 and 21:18 Minsk · verbatim in the README.md of the gallery and in PROJECT_HISTORY.md, The gallery. <!-- attribution-ok: his words stand in both -->
     All art sources live in ONE folder `art/` at the pack root (logos, icons, wallpapers, wallpapers_source,
     screenshots); scripts and published copies read from there. `[OWNER]` 2026-11-18 15:38 · interview #040 Q2, Q3.
 

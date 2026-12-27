@@ -1,5 +1,11 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-27 · The gallery
+
+[OWNER] 27 December 2026 21:15 Minsk · «Красивые кажды картинки в webp 4K, 90% качества ркзрешаю хранить в галлерее локальной красивого медиа по игре для будущего. До 10 Гб разрешаю под такую галерею.» 21:18 · «И переноси в одно место галлереии то медиа, что у нас уже есть, наведи порядок с фото медиа». House rule 37a.
+
+About the take of the shore at dawn, pD_01, coordinator 27 had refused it for the butterflies before the lens. 21:15 · «Бабочек в кадр поймали - молодцы. Красиво.» 21:18 · «А тебе что, бабочки показались некрасивыми?» The take stays with its butterflies.
+
 ## 2026-12-27 · The handover of a coordinator is one line
 
 [OWNER] 27 December 2026 20:26 Minsk · «Каждый раз такие передачи писать будешь? Или […] в конце концов по КАИФ это сведётся в AGENT_GUIDE?» He had been shown the letter of coordinator 26 to coordinator 27, about fifty lines: words of the day, chat ids, tricks of the tools, the order of the works. Most of it already stood in the rules. The constant part went into [the guide](AGENT_GUIDE.md#the-coordinators-shift), the changing part belongs to the top section of STATUS.md, and `tools/open_chat.mjs shift` writes the line itself and refuses a letter.
