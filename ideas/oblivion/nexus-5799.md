@@ -2,6 +2,7 @@
 
 > **Created:** 2026-12-20 · [KrinikOblivionSlowMotion](../../games/OblivionRemastered/mods/KrinikOblivionSlowMotion.md)
 > **Status:** Installed 0.6.0 API 40. [Latest 0.6.1](https://www.nexusmods.com/oblivionremastered/mods/5799?tab=files) as of 20 December 2026. The 13 December main file also uses API 40. SDK download has API 39 headers.
+> **Decided by him on 27 December 2026 17:32:** its part UE4SS Hook Pad leaves with 0.5.1, our UE4SS has the repair it stood in for. The loader stays.
 > **Outbound:** No loader update requested. Local archive in the private pack's `_library/_nexus_notes/5799.md`.
 
 ## Description and compatibility

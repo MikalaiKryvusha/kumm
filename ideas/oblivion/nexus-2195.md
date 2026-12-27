@@ -17,4 +17,6 @@
 - **Adaptation and text.** No text.
 - **Quality.** 4000 units are 57 metres, 1000 are 14. The same number tells how far a guard hears a crime, so a theft in town becomes easier the smaller it is.
 
+**Decided anew by him on 27 December 2026 17:44:** 14 metres in dungeons, 57 in towns, and the sound along its way in space, [idea 44](44_sound_goes_through_the_passages.md).
+
 **Open.** He took the variant 1000. 🔴 The file named DetectionFix-1000 holds 200, the same bytes as the default one, read on 23 December 23:38. The step of the composer writes 1000 into it.
