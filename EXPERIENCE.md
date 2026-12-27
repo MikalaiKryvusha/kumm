@@ -33,6 +33,14 @@ mechanized: `stand.py do` of the film refuses a second script while one speaks t
 **Lesson:** numbers find candidates, a look from above finds the place, a reference frame finds the lens. In this order each step costs seconds.
 **Trigger:** a place known only from data → a still from above first. A camera to be chosen → two reference frames beside it first.   → link: manuals/cinematography/EPIC.md, Reference frames
 
+### EXP-0902 · 2026-12-27 · ✅ · #film #oblivion #scouting #data
+class: a-place-planned-from-a-list-and-never-asked-what-it-sees
+mechanized: `testcases/tools/komp-film4/sight.py`
+**Context:** two shots of film 4 stood on «the longest chain of road lanterns», 239 of them, read from the plugins. The game was held by another chat for an hour.
+**Result:** ✅ the heights of the land out of the same plugin answer in seconds what a camera could see. From the planned road not one lantern is visible, all lie behind the ground. The road down to Weye has six in one frame with the Tower, the hill of the Chorrol road nine within the cells the game keeps alive. A measured table of the sun, made for wells, said that at dawn it stands behind the Tower from the west shore.
+**Lesson:** a list says that things are there, not that they are seen from somewhere. When land and points are both in the data, line of sight is a cheap question, and it is asked before a minute of the game. An hour without the game is the time for it.
+**Trigger:** a view, a post or a camera chosen from a list of coordinates → `sight.py from x,y yaw` first.   → link: manuals/cinematography/EPIC.md
+
 ### EXP-0901 · 2026-12-27 · ❌→✅ · #git #release #claims #readme
 class: a-local-branch-taken-for-the-published-page
 none-cheap: one look at the address a player opens

@@ -73,7 +73,9 @@ Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools 
 | Light the lamps of a town one after the other | `wave` of a shot: every point light with the flame of its actor goes out, then each comes back when the wave has reached it, OFF gives the powers back. Windows and the glass of far street lamps glow by themselves and stay | works, takes s01 to s03 |
 | Torch in his hand | `player.equipitem 0002CF9F`. The flame stands before his left shoulder: from straight behind it seems to burn on the hood, the lens has to go a step to the left | works |
 | A light of our own | `BeginDeferredActorSpawnFromClass` with a PointLight. Never touch the sun by `SetIntensity` | idea |
-| Sound of the game | `komp-audio/game_sound.cpp`, built by `build.cmd`, takes the sound of the process of the game alone. On the hidden desktop the game is almost silent, record on the visible one, `visible.py` | works on the visible desktop |
+| Sound of the game | `mix.py` lays single sounds out of the archives of the installed game, no start and no desktop, [SOUND.md](../../testcases/tools/komp-film4/SOUND.md). For a sound they do not have: `komp-audio/game_sound.cpp` on the visible desktop, the hidden one is almost silent | laid, 27 December |
+| The great moon where the picture needs it | `moon: [azimuth, height]` of a shot, the order of film 3 | written, waits for the third window |
+| Two or three people walk | `march` of a shot, `walk` pushes them like a player, `glide` carries them, a robe hides the feet | written, waits for the third window |
 
 `visible.py`, `shoot16.py`, `v11.py` and `shots18.py` are kept in `.work/film4/kit`.
 
@@ -103,4 +105,5 @@ Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools 
 - A row of lamps read from the files is not a street: the line ran through houses. One still from 130 metres above, looking down, shows a district better than any list. `eye.py` takes it.
 - Two scripts beside one game shut its channel, because a held frame answers nobody. A wait with a time limit that has run out is not «done». Since then `stand.py do` refuses the second one, `shut.py` closes a game whose channel is shut.
 - The notice of a new mastery («Повышено мастерство») and the load menu after a death stand over the world and freeze it. `dress` lifts every skill to 100 and makes him immortal, `open_world` closes what is there, a take tells when a window came.
+- A chain of lanterns in a list is not a chain in a picture: from the first planned road the land hid every one of them. `sight.py hills`, `road` and `from` ask the land and the trees of the plugins, EXP-0902. The cells of the old game live two around the hero, `uGridsToLoad=5`, about 150 m: a lantern further away may not be there at all [to be seen in the third window].
 - The candles of Little Locations carry no light, only a small flame. The torch of the hero lights such a place.
