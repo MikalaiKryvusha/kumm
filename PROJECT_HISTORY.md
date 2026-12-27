@@ -4,6 +4,8 @@
 
 [OWNER] 27 December 2026 15:57 Minsk, to coordinator 22, who had answered his «Статус, как движутся работы?» with two lines and a promise · «Не коротко блять! А отчет мне!» · a minute later, the report was there · «Уже вижу выше, спасибо». House rule 14.
 
+[OWNER] 27 December 2026 Minsk, to coordinator 23 · 17:01 «Чтобы отчёты разведки по модам не потерялись, сводите их в html», house rule 46a · 17:01 «Не "кумм"» · 17:02 «Нет, ты должен представляться, но правильно произноситт твое имя», house rule 13 · 16:52 «Следи, чтобы все работали, чтобы не стояли без дела агенты-помощники твои», house rule 5.
+
 ## 27 December 2026 · The second block of coordinator 20
 
 Moved verbatim at the closing of coordinator 21, its headings stand one level lower.

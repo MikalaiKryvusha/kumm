@@ -13,7 +13,8 @@
 // @guard voice-cyrillic-gate
 // THREAT:         фраза голосу владельцу с латиницей («Николай, это KUMM») — голос читает её неверно
 // PROVED-AGAINST: прогон 2026-11-09 на файлах в черновике: «Николай, это KUMM.» → код 2; «…минус 31 %…» → код 2; «Николай, это Кей Ю Эм Эм.» → код 0
-// GAP:            фразу, переданную текстом в аргументе (не файлом), не судит — по правилу 13 фраза всегда идёт файлом
+// GAP:            закрыт 2026-12-27: файл, который пишет та же команда, не судился (фразы «это Кумм» прошли трижды), теперь отказ. Остаётся:
+//                 фразу, переданную текстом в аргументе (не файлом), не судит — по правилу 13 фраза всегда идёт файлом
 // ON-REAL-PATH:   NOT YET — wired in `.claude/settings.local.json` (PreToolUse, Bash|PowerShell) 2026-11-09 20:18; a live call in the same session was NOT
 //                 refused: the client reads hooks at session start — check in the next chat with `echo "voice-soft.mjs --file <a Latin phrase file>"`
 // Hygiene 2026-11-09: stdin runs — Latin «KUMM» → 2, digits and «%» → 2, a Cyrillic phrase → 0, an unrelated command → 0. The live path is open (above).
@@ -34,7 +35,13 @@ try {
   if (!m) process.exit(0);
   let path = m[2] || m[3] || m[4];
   if (!isAbsolute(path)) path = join(process.env.CLAUDE_PROJECT_DIR || process.cwd(), path);
-  if (!existsSync(path)) process.exit(0);
+  // The hook reads the file BEFORE the command runs. A phrase written and played by one command was never judged: on 27 December 2026 three phrases said
+  // «это Кумм» past this guard, his word at 17:01. So a phrase that does not lie there yet is refused, it is written by a call of its own first.
+  if (!existsSync(path)) {
+    process.stderr.write('KUMM guard (tools/hooks/voice-cyrillic-gate.mjs): the phrase file is not there yet, so nobody has read it: ' + path + '.' + String.fromCharCode(10) +
+      'Write the phrase with a call of its own, then play it with the next one (HOUSE_RULES rule 13).' + String.fromCharCode(10));
+    process.exit(2);
+  }
   const text = readFileSync(path, 'utf8');
   // Stress (owner 2026-12-10 23:28 and again 2026-12-11 21:44 «облИвиона, правильно произноси»): Silero reads stress only as «+» before the
   // stressed vowel; the combining acute U+0301 is ignored, and «Обливион» unmarked is read with the wrong stress. One pass over one phrase file.
