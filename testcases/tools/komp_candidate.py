@@ -28,11 +28,11 @@ KUMM = Path(__file__).resolve().parents[2]
 WORK, TOOLS = KUMM / ".work", KUMM / "testcases/tools"
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered")
 # The published 0.5.0, catalogue b27f6a4bcaab. It is the only pack kept on this machine since 27 December 2026, the older ones lie on GitHub.
-# The next version composes from it: its digits go into BASES of tools/pack050/build.py, the steps of 0.5.0 leave the table there, they are in the base.
+# 0.5.1 composes from it since 27 December 2026, its digits stand in BASES of tools/pack050/build.py.
 P050 = WORK / "trial047/f17"
 # version: (the private half, `github` in it is the public one, the base of the composer, the packs before, mod list check)
 VERSIONS = {
-    # "0.5.1": (WORK / "ft_051", P050, [P050], True),   the shape of a row, no next version has been begun
+    "0.5.1": (WORK / "ft_047", P050, [P050], True),
 }
 # The published launchers and the sources the stands are built with.
 LAUNCHERS, LAUNCHER_TREE = WORK / "updates/exe", WORK / "launcher056"

@@ -33,6 +33,14 @@ mechanized: `stand.py do` of the film refuses a second script while one speaks t
 **Lesson:** numbers find candidates, a look from above finds the place, a reference frame finds the lens. In this order each step costs seconds.
 **Trigger:** a place known only from data → a still from above first. A camera to be chosen → two reference frames beside it first.   → link: manuals/cinematography/EPIC.md, Reference frames
 
+### EXP-0901 · 2026-12-27 · ❌→✅ · #git #release #claims #readme
+class: a-local-branch-taken-for-the-published-page
+none-cheap: one look at the address a player opens
+**Context:** a search for the build of a module in the README of the published 0.5.0, `git show main:README.md` in a work tree.
+**Result:** ❌ the answer said fifteen sliders where nineteen are true, and Nikolai was told of a fault of the page. The local `main` of that folder still stood at 0.4.6, a push by `git push origin 0.4.7:main` moves the remote branch alone. ✅ The page itself was right, he was told so right behind it, both local branches are at the head again.
+**Lesson:** what a player reads is asked at the address a player opens, `raw.githubusercontent.com` or `origin/main` behind a fetch. A fault of a public page is named to him only after that look.
+**Trigger:** `git show main:` or a search in a work tree, and then a sentence about the published page.   → link: testcases/reports/2026-12-27_komp050_release.md
+
 ### EXP-0900 · 2026-12-27 · ❌→✅ · #pages #phone #handover #windows
 class: a-line-of-the-handover-nobody-asked
 mechanized: `tools/private_pages.mjs` asks every page over HTTPS and starts the silent ones
