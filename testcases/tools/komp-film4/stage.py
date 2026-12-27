@@ -264,7 +264,7 @@ WAVE_LUA = """
   KompLights={} local by={} local foot=hero:K2_GetActorLocation()
   for _,kind in ipairs({"PointLightComponent","SpotLightComponent"}) do for _,c in ipairs(FindAllOf(kind) or {}) do if valid(c) and c:IsVisible() and c.Intensity>0 and valid(c:GetOwner()) then
    local p=c:K2_GetComponentLocation() local d=math.sqrt((p.X-foot.X)^2+(p.Y-foot.Y)^2+(p.Z-foot.Z)^2)
-   if d<reach then
+   if d<reach and not (KEEP and d<250) then
     local own=c:GetOwner():GetFullName() local lamp=by[own] or {d=d<250 and 0 or d,lights={},fires={}}
     if not by[own] then by[own]=lamp KompLights[#KompLights+1]=lamp end lamp.lights[#lamp.lights+1]={c,c.Intensity}
    end end end end
@@ -327,8 +327,8 @@ def lua(shot, trackfile):
     focus = "{%.0f,%.2f}" % (shot["focus"][0] * 100, shot["focus"][1]) if "focus" in shot else "nil"      # focus: [metres to the sharp plane, f-stop]
     lamps = "local wave\n"
     if "wave" in shot:                          # from: the part of the shot at which the hero's own light is lit, speed: metres a second, reach: metres
-        w = shot["wave"]
-        lamps = (WAVE_LUA.replace("PERFRAME", f"{w['speed'] * 100 / FPS:.2f}").replace("FIRST", str(front(shot) + 1 + round(w["from"] * length(shot)))).replace("REACH", str(w["reach"] * 100)))
+        w = shot["wave"]            # keep: his own torch burns on. from 9: the lamps stay out for the whole shot
+        lamps = (WAVE_LUA.replace("PERFRAME", f"{w['speed'] * 100 / FPS:.2f}").replace("FIRST", str(front(shot) + 1 + round(w["from"] * length(shot)))).replace("REACH", str(w["reach"] * 100)).replace("KEEP", str(w.get("keep", False)).lower()))
     if "march" in shot and "mages" in shot:      # march: [[mage 1 to 3, "walk", yaw, how hard] or [mage, "glide", from, to]], places in units of the game
         rows = []
         for who, how, a, b in shot["march"]:

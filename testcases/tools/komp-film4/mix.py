@@ -46,7 +46,7 @@ SOUNDS = [
     ("s10", 2.4, "npc_skeleton_idle_02", -15, dict(fx=HALL, pan=.6)), ("s10", "0.12", "amb_caverumble_lp", -14, dict(long=3.7, fade=(1.2, .2))),
     ("s12", 0, "spl_fireball_travel_lp", -8, dict(long=.75, fade=(.6, .02))), ("s12", .70, "spl_fireball_hit", 0, dict(over=True)), ("s12", .70, "spl_destruction_hit", 1, dict(fx=BOOM, long=2.6, fade=(.01, 1.6), over=True)),
     ("s13", 0, "amb_obelisk_heart_01", -9, dict(long=2.1, fade=(.05, .3), fx=DEEP)), ("s13", 0, "ambr_forest_windgust_02", -15, dict(long=2.6, fade=(.4, .8), over=True)), ("s13", 0, "ambr_forest_crickets_lp_02", -24, dict(to="s14", fade=(.4, .5))),
-    *(("s13", t, "fst_grass_0#", -11, dict(pan=p)) for t, p in ((.25, -.4), (.42, .1), (.6, .5), (.95, -.3), (1.1, .2), (1.3, .5))),
+    *(("s13", t, "fst_stone_0#", -10, dict(pan=p, fx=HALL)) for t, p in ((.2, .1), (.32, -.5), (.41, .5), (.85, .1), (.97, -.5), (1.06, .5), (1.5, .1), (1.62, -.5))),
     ("s14", "0.10", "itm_torchheld_equip", -4, {}), ("s14", "0.12", "spl_fireball_cast", -14, dict(fx=DEEP, long=1.4, fade=(.02, .7))), ("s14", "0.14", "itm_torchheld_lp", -15, dict(long=3.6, fade=(.2, .3))),
     *(("s14", t, "itm_torchheld_ext", d, dict(fx=DEEP, pan=p)) for t, d, p in ((.75, -9, -.5), (1.25, -11, -.3), (2.2, -14, -.6), (2.65, -16, 0))), *(("s14", t, "fst_earth_0#", -13, {}) for t in (.4, 1.0, 1.6, 2.2, 2.8, 3.4)),
     ("s16", 0, "itm_torchheld_lp", -15, dict(long=2.15, fade=(.1, .1))), *(("s16", t, "fst_stone_0#", -9, dict(fx=HALL)) for t in (.1, .67, 1.24, 1.81)), ("s16", 0, "amb_windlight_lp", -20, dict(long=2.2, fade=(.1, .1))),
@@ -62,7 +62,7 @@ SOUNDS = [
     ("s28", .14, "spl_fireball_hit", 1, dict(fx=BOOM)), ("s28", .14, "spl_destruction_hit", 2, dict(fx=BOOM, long=3, fade=(.005, 1.6), over=True)), ("s28", .2, "spl_shock_hit", -6, dict(fx=DEEP)),
     ("s29", .35, "phy_bodyfall_h_01", -3, dict(pan=-.4)), ("s29", .43, "phy_bodyfall_h_02", -3, dict(pan=0)), ("s29", .55, "phy_bodyfall_h_03", -3, dict(pan=.4)), ("s29", .7, "amb_arenacrowdcheerwin", -9, dict(long=3.6, fade=(.5, 2), over=True)),
     ("s30", 0, "amb_water_lake_lp", -14, dict(to="s32", fade=(1, 3))), ("s30", .3, "ambr_forest_bird_05", -14, dict(pan=.5)), ("s30", 1.6, "ambr_forest_bird_11", -15, dict(pan=-.5)), ("s30", 0, "amb_forest_birds_day_lp_01", -23, dict(to="s32", fade=(1.4, 3))),
-    ("s30", 0, "itm_torchheld_lp", -14, dict(long=1.6, fade=(.3, .2))), ("s30", 1.5, "itm_torchheld_unequip", -6, {}), ("s30", 2.6, "ambr_forest_bird_14", -15, dict(pan=.2, over=True)),
+    ("s30", 0, "itm_torchheld_lp", -14, dict(long=2.2, fade=(.3, .2))), ("s30", "0.5", "itm_torchheld_unequip", -6, {}), ("s30", 2.6, "ambr_forest_bird_14", -15, dict(pan=.2, over=True)),
 ]
 
 TRIM = {"s03": 6, "s05": 7, "s06": 3, "s07": 8, "s08": 5, "s09": 6, "s10": 2, "s12": -5, "s14": 3, "s16": 6, "s17": 4, "s19": 6, "s21": 2, "s24": -4, "s26": 2, "s28": -6, "s29": -1, "s30": 3}      # dB for a whole shot, set by `levels`

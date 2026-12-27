@@ -29,13 +29,13 @@ function valid(x) return x~=nil and x~=false and not rawget(x,"dead") end
 local forward,cast={}, {}
 function StaticFindObject(n) if n:find("GameplayStatics") then return gs elseif n:find("MovementForward") then return forward elseif n:find("Combat_Cast") then return cast else return thing{} end end
 function FindAllOf() return {} end
-local walked,casts,first=false,0,nil
+local walked,casts,keyed=false,0,nil
 function FindFirstOf() return thing{InjectInputVectorForAction=function(_,a) if a==forward then walked=true elseif a==cast then casts=casts+1 end end} end
 """
 LOOP = """
-for n=1,FRAMES do walked=false each(n) if casts>0 and not first then first=n end
+for n=1,FRAMES do walked=false each(n) if casts>0 and not keyed then keyed=n end
  if walked then local a=math.rad(R.Yaw) L.X=L.X+math.cos(a)*6*dilation L.Y=L.Y+math.sin(a)*6*dilation end
- log:write(("%d %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %d %d\\n"):format(n,eye.X,eye.Y,eye.Z,look.Pitch,look.Yaw,lens,dilation,L.X,L.Y,casts,first or 0)) end log:close()
+ log:write(("%d %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %d %d\\n"):format(n,eye.X,eye.Y,eye.Z,look.Pitch,look.Yaw,lens,dilation,L.X,L.Y,casts,keyed or 0)) end log:close()
 """
 # A hand that lights up at frame 40, a projectile from frame 84 on that flies 50 units a frame and dies after 90 of them. STUCK: it answers one place for ever.
 FLIGHT = """
