@@ -45,3 +45,4 @@ The project registers `tools/hooks/film-manual.mjs` for both clients. On a filmi
 - 27 December 2026 18:36 · EPIC.md, «The lines on the picture»: his word of 18:28, a line has two floors, the legend above and what the pack brings below.
 - 27 December 2026 18:40 · EPIC.md, «The long views, his measure»: the first film of Nikolai in numbers, the drift of the picture as the measure of a fast camera, his accepted views stand in plan 95 and come before new ones, what the shore of Weye shows at five hours. `motion.py` lays twelve frames and twelve neighbours of a take and names jerks.
 - 27 December 2026 18:52 · EPIC.md, traps: the path of film 3 at the stone of the Tower goes through grass now.
+- 27 December 2026 19:21 · EPIC.md, «Why this level»: his love of the game is the measure of the film, three questions before anything is shown to him.

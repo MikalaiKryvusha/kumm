@@ -4,6 +4,16 @@
 > **Parent:** [field sheet](SHOOT.md) · **Applied in:** [plan 188](../../../OblivionRemastered/plans/188_film_4_wow.md)
 > **Status:** read on 27 December through page readers and search. Lines marked (search) rest on a search summary, the page itself was not opened. Not opened at all: Blizzard's «Making the Scene», the full CG Channel interview on Wrath of the Lich King, the transcript of Stanton's talk.
 
+## Why this level
+
+[OWNER] 27 December 2026 19:20 Minsk, on the voices and sounds of Oblivion · «Поэтому я так её люблю, и я надеюсь, что ты проникнуться сможешь этой моей любовью, и поймешь, какого уровня качества  я прошу. И почему у меня хватает смелости простить тебя качества и глубины эпика синематиков Близарда и Нолана, Циммера, ридли скота»
+
+He knows this game by heart, its voices, its Arena, its gates. The film is a declaration of love to it, and only then an advertisement. Before a shot, a line or a sound is shown to him, three questions:
+
+1. Would a man who has loved this game for twenty years recognise it with a shiver? What the game has itself, a voice, a place, a sound, comes before anything of ours.
+2. Does the shot hold beside the names he gives? [AI] Blizzard: one voice speaks of fate. Nolan: the scale is real and the time presses. Zimmer: the silence is part of the music. Ridley Scott: smoke, light out of the depth, a small man before something huge. [/AI]
+3. Is it true? He sees a pair of stones where a line says a city, his word of 19:12.
+
 ## Lessons and decisions
 
 | Lesson | Who says it | Our decision |
