@@ -127,7 +127,7 @@ class Geometry(unittest.TestCase):
 
     def test_faults_are_found(self):
         def broken(**change):
-            shot = copy.deepcopy(ROWS["s16"])
+            shot = copy.deepcopy(stage.choice()[1]["t18"])
             shot["camera"].update({k: v for k, v in change.items() if k != "pace"})
             if "pace" in change:
                 shot["pace"] = change["pace"]
@@ -136,10 +136,10 @@ class Geometry(unittest.TestCase):
         self.assertIn("turns", broken(turn=[0, 300]))
         self.assertIn("lens", broken(fov=[80, 130]))
         self.assertIn("speed of the world", broken(pace=[[0, 1], [1, .01]]))
-        rows = stage.track(ROWS["s16"])
+        rows = stage.track(stage.choice()[1]["t18"])
         rows[60][1] += 40
-        self.assertIn("jerk", " ".join(stage.judge(ROWS["s16"], rows)[0]))
-        self.assertIn("frames instead of", " ".join(stage.judge(ROWS["s16"], rows[:-1])[0]))
+        self.assertIn("jerk", " ".join(stage.judge(stage.choice()[1]["t18"], rows)[0]))
+        self.assertIn("frames instead of", " ".join(stage.judge(stage.choice()[1]["t18"], rows[:-1])[0]))
 
 
 class Played(unittest.TestCase):
@@ -213,7 +213,7 @@ function FindAllOf(k) return k=="PointLightComponent" and ALL or {} end
         self.assertEqual([f'{first} "ff01".cast 1 player', f"{first} tai", f'{first + round(.5 * stage.length(shot))} "ff02".cast 1 "ff01"'], said)
 
     def test_standing_hero_does_not_walk(self):
-        log = play(ROWS["s16"])
+        log = play(stage.choice()[1]["t18"])
         self.assertEqual(log[0][8:10], log[-1][8:10])
         self.assertEqual(0, log[-1][10])
 

@@ -15,6 +15,7 @@ The game is almost silent on the hidden desktop. Every sound below comes from on
 | 19–20 | the wind grows with the music | `mountain` again |
 | 21–22 | the crowd of the Arena, rain, thunder far away | `arena_crowd` 60 s in ArenaMatchCell, `storm` 60 s outside with the weather 00038EF1 |
 | 23–27 | the spell in the hand, fire, frost and shock with their impacts | `cast_fire`, `cast_frost`, `cast_shock`, three times each |
+| 25–28 | frost that bursts, a bolt of lightning, the violet gate of a summons, plate of two daedra | `arena_fight` 60 s in ArenaMatchCell, three mages awake, `mages.py put` and `fight`, the hero immortal |
 | 28 | all three at once, then everything deep and slow | the three impacts on one beat, slowed in the cut to a quarter |
 | 29 | bodies fall, the crowd roars | `arena_crowd`, its loudest part |
 | 30–33 | birds, small waves, the torch goes out | `lake_dawn` at 6:30 |

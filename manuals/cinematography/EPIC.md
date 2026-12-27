@@ -102,4 +102,5 @@ Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools 
 - In the view of his own eyes the game hides the body of the hero, a free camera sees a bow and an arm in the air. `stage.py dress` presses the key of the player first.
 - A row of lamps read from the files is not a street: the line ran through houses. One still from 130 metres above, looking down, shows a district better than any list. `eye.py` takes it.
 - Two scripts beside one game shut its channel, because a held frame answers nobody. A wait with a time limit that has run out is not «done». Since then `stand.py do` refuses the second one, `shut.py` closes a game whose channel is shut.
+- The notice of a new mastery («Повышено мастерство») and the load menu after a death stand over the world and freeze it. `dress` lifts every skill to 100 and makes him immortal, `open_world` closes what is there, a take tells when a window came.
 - The candles of Little Locations carry no light, only a small flame. The torch of the hero lights such a place.

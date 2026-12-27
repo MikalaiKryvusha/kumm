@@ -340,6 +340,29 @@ def solid(r):
     print("solid", r.g.ask(komp_rings.SOLID))
 
 
+# The windows of a skill that has reached a new mastery, of a new quest and of a message. The game stands still behind them: run f4b lost two takes to «Повышено мастерство: Тяжёлые доспехи».
+WINDOW = """
+ for _,w in ipairs(FindAllOf("WBP_GenericMenu_Specific_SkillIncrease_C") or {}) do if valid(w) and w:IsVisible() and valid(w.ContinueButton) then
+  w.BndEvt__WBP_GenericMenu_Specific_SkillIncrease_ContinueButton_K2Node_ComponentBoundEvent_0_CommonButtonBaseClicked__DelegateSignature(w,w.ContinueButton) return "closed the notice of a skill" end end
+ for _,w in ipairs(FindAllOf("WBP_ModernMenu_QuestSkillPopup_C") or {}) do if valid(w) and w:IsVisible() then return "a notice fades" end end
+ return "no window"
+"""
+SKILLS = "heavyarmor lightarmor block blade blunt handtohand armorer athletics acrobatics destruction restoration alteration conjuration illusion mysticism marksman sneak".split()
+
+
+def open_world(r):
+    """Closes what stands over the world. True when nothing was there."""
+    first = r.g.ask(WINDOW)
+    for _ in range(12):
+        if r.g.ask(WINDOW) == "no window":
+            break
+        time.sleep(1)
+    else:
+        raise AssertionError("a window stays over the world")
+    r.quiet()
+    return first == "no window"
+
+
 def dress(name, robe=None):
     data, _ = shots()
     r, F = stand(name)
@@ -359,6 +382,8 @@ def dress(name, robe=None):
         raise AssertionError("the view does not change")
     r.con("player.removeallitems")
     time.sleep(4)
+    r.con(*(f"player.setav {skill} 100" for skill in SKILLS))       # no mastery is left to be reached in a fight
+    open_world(r)
     for form in [robe or data["wear"]["robe"], *data["wear"]["more"], data["wear"]["torch"]]:
         r.con(f"player.additem {form} 1", f"player.equipitem {form}")
         time.sleep(1)
@@ -389,6 +414,7 @@ def ready(r, F, shot, data, here):
     r.con("set timescale to 0")
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
     solid(r)
+    open_world(r)
     return place
 
 
@@ -443,7 +469,9 @@ def take(name, shot_id, label=None):
         frames = shoot(r.g, F.menu_film.F, lua(shot, file), len(track(shot)), target)
     finally:
         print(r.g.ask(OFF))
-    target.with_suffix(".json").write_text(json.dumps({"shot": shot, "frames": frames, "rays": said, "verdict": ""}, indent=1, ensure_ascii=False), "utf-8")
+    spoiled = "" if open_world(r) else "REJECTED, a window of the game stood over the world"
+    print(spoiled or "no window came during the take")
+    target.with_suffix(".json").write_text(json.dumps({"shot": shot, "frames": frames, "rays": said, "verdict": spoiled}, indent=1, ensure_ascii=False), "utf-8")
     print(proofs(target, frames, front(shot)))
     return 0
 

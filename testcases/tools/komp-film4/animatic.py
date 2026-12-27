@@ -96,19 +96,25 @@ def plates():
     print(folder, len(small), "plates")
 
 
-def card(file):
-    im = Image.new("RGB", (W, H), "black")
+def card(file, k=1):
+    im = Image.new("RGB", (W * k, H * k), "black")
     logo = Image.open(LOGO).convert("RGBA")
-    logo.thumbnail((620, 330))
-    im.paste(logo, ((W - logo.width) // 2, 130), logo)
+    ratio = min(620 * k / logo.width, 330 * k / logo.height)
+    logo = logo.resize((round(logo.width * ratio), round(logo.height * ratio)), Image.LANCZOS)
+    im.paste(logo, ((im.width - logo.width) // 2, 130 * k), logo)
     d = ImageDraw.Draw(im)
     for y, size, text in ((500, 46, "0.5.0"), (590, 38, "github.com/MikalaiKryvusha/krinik-oblivion-mod-pack")):
-        d.text((W / 2, y), text, (240, 236, 226), ImageFont.truetype(SERIF, size), "mm")
+        d.text((im.width / 2, y * k), text, (240, 236, 226), ImageFont.truetype(SERIF, size * k), "mm")
     im.save(file)
 
 
 def chosen(shot_id):
     """The take for the cut: the last one that is not REJECTED, else the last of all. (file, seconds to its first frame) by the shot as it was filmed, `from` in the json moves the beginning by frames."""
+    use = stage.shots()[1].get(shot_id, {}).get("use")           # [take, frames after its cut]: a piece of a long take of the battle
+    if use:
+        take = F / f"film4/takes/{use[0]}.mp4"
+        note = stage.json.loads(take.with_suffix(".json").read_text("utf-8"))
+        return take, (stage.front(note["shot"]) + use[1]) / stage.FPS
     takes = sorted((F / "film4/takes").glob(shot_id + "_*.mp4"), key=lambda p: p.stat().st_mtime)
     notes = [(t, stage.json.loads(t.with_suffix(".json").read_text("utf-8"))) for t in takes if t.with_suffix(".json").exists()]
     if not notes:

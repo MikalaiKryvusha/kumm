@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-27 11:47 +03:00 · the film chat, led by coordinator 19
 > **Parent:** [plan 188](../../../../OblivionRemastered/plans/188_film_4_wow.md) · **Craft and staging:** [EPIC.md](../../../manuals/cinematography/EPIC.md) · **Before every shoot:** [SHOOT.md](../../../manuals/cinematography/SHOOT.md)
-> **Status:** [NOT-TESTED] in the game. Tested without it: 16 cases in `test_stage.py`, `stage.py dry all`
+> **Status:** [TESTED: 27 December 2026 · runs f4a and f4b, 4K takes without a lost frame, slow motion, the wave of lamps, spells at their frames] Without the game: 21 cases in `test_stage.py`, `stage.py dry all`. `master.py` has made one Russian draft
 
 | File | What it does |
 |---|---|
@@ -11,6 +11,9 @@
 | `bars.json`, `beats.py` | the bars of the theme and of the orchestral take, and how they were found |
 | `animatic.py` | the rough cut from stand-ins or takes, and its sheet at the width of a phone |
 | `places.py` | places, lamps, streets, halls, weathers, spells and the numbers of the captions, read from the plugins |
+| `eye.py` | a free eye beside an open game: stills from any point, no travel. The first thing in a new place, straight down from 130 m |
+| `mages.py` | three mages of the Arena mod in black hoods: `put`, `stand`, `fight`, `calm`, `where` |
+| `master.py` | the film in 4K at 60 frames a second, both languages, from accepted takes alone, `missing` names the holes |
 | `weigh.py` | how dark a frame is, how much of it is bright, warm or cold, and where the light lies. For a still beside its reference frame |
 | `test_stage.py` | the tests. The Lua of a take runs in Lua 5.4 against stand-ins of the engine |
 
