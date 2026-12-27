@@ -261,7 +261,8 @@ function FindAllOf(k) return k=="VPairedPawn" and {man} or {} end
 class Ready(unittest.TestCase):
     """What `ready` says to the console for the weather, without a game."""
 
-    def said(self, **more):
+    def said(self, *views, **more):
+        """The lines of the last of several views in one run, or of one view with `more` in it."""
         lines, place = [], [0, 0, 0]
 
         class G:
@@ -286,13 +287,23 @@ class Ready(unittest.TestCase):
             MOVE = "MOVE"
         shot = {"id": "x", "world": "Tamriel", "hero": {"at": [1, 2, 3], "yaw": 0}, "hour": 17.813, "weather": "gate", **more}
         with tempfile.TemporaryDirectory() as where, mock.patch.object(stage.time, "sleep"), mock.patch.object(stage, "solid"):
-            stage.ready(R(where), F, shot, stage.shots()[0], None)
+            for view in views or [{}]:
+                lines.clear()
+                stage.ready(R(where), F, shot | {"hero": shot["hero"] | view}, stage.shots()[0], None)
         return lines
 
     def test_a_storm_gets_hours_and_the_hour_comes_back(self):
         lines = self.said(settle=600)
         at = lines.index("set timescale to 600")
         self.assertEqual(lines[at + 1:at + 4], ["fw 000836D5 1", "set timescale to 0", "set gamehour to 17.813"])
+
+    def test_the_hood_comes_off_for_one_view_and_goes_on_again(self):
+        hood = {"off": ["00064FE3"]}
+        clothes = lambda *views: [line for line in self.said(*views) if "00064FE3" in line]
+        self.assertEqual(["player.unequipitem 00064FE3"], clothes(hood))
+        self.assertEqual([], clothes(hood, hood))
+        self.assertEqual(["player.equipitem 00064FE3"], clothes(hood, {}))
+        self.assertEqual([], clothes(hood, {}, {}))
 
     def test_without_settle_the_weather_comes_as_before(self):
         lines = self.said()

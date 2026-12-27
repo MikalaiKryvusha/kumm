@@ -524,6 +524,12 @@ def ready(r, F, shot, data, here):
         r.con(f"player.unequipitem {data['wear']['torch']}", f"player.additem {data['wear']['torch']} 1", f"player.equipitem {data['wear']['torch']}")
     else:
         r.con(f"player.unequipitem {data['wear']['torch']}")
+    bare = r.g.run / "off.txt"      # hero.off: forms he takes off for this view alone, the hood for his face. The next view puts them on again
+    before, off = bare.read_text().split() if bare.exists() else [], hero.get("off", [])
+    if before != off:
+        r.con(*(f"player.equipitem {form}" for form in before if form not in off), *(f"player.unequipitem {form}" for form in off))
+        bare.write_text(" ".join(off))
+        time.sleep(1.5)
     if "arm" in hero:               # the forms of his weapon and shield. He draws before the take: with empty hands the key shuts the channel, so the weapon is asked for first
         r.con(*(line for form in hero["arm"] for line in (f"player.additem {form} 1", f"player.equipitem {form}")))
         time.sleep(1.5)
