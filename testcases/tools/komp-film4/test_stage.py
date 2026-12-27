@@ -285,6 +285,8 @@ class Ready(unittest.TestCase):
                 lines.append("the key of the weapon")
 
             def ask(self, code, arg=""):
+                if code == stage.SKY:
+                    return "17.9 storm:1.00"
                 if code == stage.DRAWN:
                     return str(self.drawn).lower()
                 if code == "MOVE":
@@ -314,8 +316,10 @@ class Ready(unittest.TestCase):
 
     def test_a_storm_gets_hours_and_the_hour_comes_back(self):
         lines = self.said(settle=600)
-        at = lines.index("set timescale to 600")
-        self.assertEqual(lines[at + 1:at + 4], ["fw 000836D5 1", "set timescale to 0", "set gamehour to 17.813"])
+        at = lines.index("fw 000836D5 1")
+        self.assertEqual("set gamehour to 16.313", lines[at - 1])
+        self.assertEqual(["set timescale to 600", "set timescale to 0"], lines[at + 1:at + 3])
+        self.assertFalse([line for line in lines[at:] if "gamehour" in line])           # set back behind the storm it goes out
 
     def test_the_hood_comes_off_for_one_view_and_goes_on_again(self):
         hood = {"off": ["00064FE3"]}
@@ -338,6 +342,7 @@ class Ready(unittest.TestCase):
     def test_the_same_sky_is_not_waited_for_twice(self):
         """Same place, hour and weather: no word about the weather. Another hour, another weather, a journey of 100 m or into another world: it is called again."""
         calls = lambda *views: [line for line in self.said(*views) if line.startswith("fw")]
+        self.assertFalse([line for line in self.said({}, {}) if "gamehour" in line])           # the hour said anew would put the storm out
         self.assertEqual(1, len(calls({})))
         self.assertEqual([], calls({}, {}))
         self.assertEqual([], calls({}, {"at": [1 + 20 * stage.METRE, 2, 3]}))
@@ -392,6 +397,22 @@ local down=false function FindFirstOf() return thing{InjectInputVectorForAction=
         self.assertEqual([n + i for n in first for i in range(4)], [int(r[0]) for r in seen if r[1]])
         self.assertEqual(90, seen[-1][2])
         self.assertTrue(all(abs(b[2] - a[2]) <= 6.01 for a, b in zip(seen, seen[1:])))
+
+    def test_his_look_rises_at_its_frames(self):
+        """Down until frame 78 of the shot, up by frame 102, never back: the word of the Emperor falls between them."""
+        shot = copy.deepcopy(stage.choice()[1]["pVb"])
+        long = stage.length(shot)
+        shot["hero"]["gaze"] = [[0, -18, -10], [78 / long, -18, -10], [102 / long, 0, 32]]
+        with folder() as where:
+            way, log = Path(where) / "track.txt", Path(where) / "log.txt"
+            stage.write(shot, way)
+            frames = len(stage.track(shot))
+            lua(FAKE.replace("LOG", (Path(where) / "unused.txt").as_posix()).replace("YAW", "5") + stage.lua(shot, way)
+                + f"local out=io.open('{log.as_posix()}','w') for n=1,{frames} do each(n) out:write(('%.2f %.2f\\n'):format(R.Pitch,R.Yaw)) end out:close()")
+            seen = [tuple(map(float, line.split())) for line in log.read_text().splitlines()][stage.front(shot):]
+        self.assertEqual({(-18, -5)}, set(seen[:79]))
+        self.assertEqual({(0, 37)}, set(seen[102:]))
+        self.assertTrue(all(b[0] >= a[0] for a, b in zip(seen, seen[1:])))
 
     def test_no_blow_at_a_dead_foe_and_his_death_is_written_down(self):
         """The foe dies at frame 100, before the second blow: the key goes down once, the file names the frame and the man, the other one lives on."""

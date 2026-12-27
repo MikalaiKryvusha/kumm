@@ -240,6 +240,7 @@ STAGE = """
  local cast=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/IA_Game_Combat_Cast.IA_Game_Combat_Cast")
  local attack=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/IA_Game_Combat_Attack.IA_Game_Combat_Attack")
  local blows,opponent,foe=BLOWS,OPPONENT,nil
+ local gaze,ahead={GAZE},pc:GetControlRotation().Yaw
  for _,p in ipairs(opponent and FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then
   local o=p.ActorValuesPairingComponent.ObjectRefComponent if valid(o) and ("%08x"):format(o.FormIDInstance)==opponent then foe=p end end end
  local alive,watched={},{WATCHED}         -- who of the people of this shot still lives. The frame of a death goes into a file beside the track, the cutter wants it
@@ -271,6 +272,9 @@ STAGE = """
    pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) input:InjectInputVectorForAction(forward,{X=STRIDE,Y=0,Z=0},{},{})
   end
   if foe and valid(foe) then local t=foe:K2_GetActorLocation() yaw=turnto(yaw,math.deg(math.atan(t.Y-l.Y,t.X-l.X)),6*speed) pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) end
+  if #gaze>0 then local a,b=gaze[1],gaze[1] for _,g in ipairs(gaze) do if g[1]<=n then a,b=g,g elseif b==a then b=g end end
+   local k=b[1]>a[1] and math.max(0,(n-a[1])/(b[1]-a[1])) or 0 k=k*k*(3-2*k)
+   pc:SetControlRotation({Pitch=a[2]+(b[2]-a[2])*k,Yaw=ahead+a[3]+(b[3]-a[3])*k,Roll=0}) end
   for w,p in pairs(alive) do if valid(p) and p:IsDead() then alive[w]=nil local f=io.open("OBITUARY","a") if f then f:write(n.." "..w.."\\n") f:close() end end end
   for i,b in ipairs(blows) do if n==b and #watched>0 and not alive[opponent] then blows[i],b=-9,-9 end if n>=b and n<b+4 and valid(input) and valid(attack) then input:InjectInputVectorForAction(attack,{X=1,Y=0,Z=0},{},{}) end end
   if AIM and castat and n<castat+60 then pc:SetControlRotation({Pitch=AIM,Yaw=yaw,Roll=0}) end
@@ -325,7 +329,16 @@ OFF = """
 """
 FOOT = 90       # the middle of the body over the ground, units of Unreal
 WHERE = 'local l=controller():K2_GetPawn():K2_GetActorLocation() return ("%.0f %.0f %.0f"):format(l.X,l.Y,l.Z)'
-DRAWN = "return tostring(controller():K2_GetPawn():IsWeaponDrawn())"
+DRAWN = "return tostring(controller():K2_GetPawn().WeaponsPairingComponent:IsWeaponDrawn())"       # fists count too
+WITHOUT = """
+ local n=0 for _,o in ipairs(FindAllOf("VTESObjectRefComponent") or {}) do if valid(o) and valid(o:GetOwner()) and o:GetOwner():GetFullName():lower():find(arg,1,true) then
+  o:GetOwner():SetActorHiddenInGame(true) n=n+1 end end return n.." hidden with "..arg
+"""
+# The hour of the sky and the weathers over it with their blend, ATMSubsystem, from film 3
+SKY = """
+ local a=FindFirstOf("ATMSubsystem") local out={("%.3f"):format(a:GetTime())}
+ a.ActiveEvents:ForEach(function(_,v) local i=v:get() if valid(i) then out[#out+1]=("%s:%.2f"):format(i.PresetBase:GetFName():ToString(),i.CachedAlpha) end end) return table.concat(out," ")
+"""
 ALONE = '''local h=controller():K2_GetPawn() local a=h:K2_GetActorLocation() local n=0
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and p:GetFullName()~=h:GetFullName() then local l=p:K2_GetActorLocation()
   if math.sqrt((l.X-a.X)^2+(l.Y-a.Y)^2)<tonumber(arg)*100 then p:SetActorHiddenInGame(true) n=n+1 end end end return n.." hidden"'''
@@ -373,6 +386,8 @@ def lua(shot, trackfile):
     says = "{" + ",".join("{%d,%s}" % (n, json.dumps(line)) for n, line in said) + "}"
     # hero.strike: the parts of the shot at which the key of the blow goes down for four frames. hero.face: the number of the person he keeps his eyes on, 1 is the first of `people`
     blows = "{" + ",".join(str(front(shot) + 1 + round(part * length(shot))) for part in hero.get("strike", [])) + "}"
+    # hero.gaze: [[part of the shot, degrees up, degrees to the right of where he stands], ...], his look between them, eased. Whether head and eyes follow in a close view is NOT-TESTED in the game
+    gaze = ",".join("{%d,%.2f,%.2f}" % (front(shot) + 1 + round(part * length(shot)), up, right) for part, up, right in hero.get("gaze", []))
     watched = ",".join(map(json.dumps, shot.get("mages", []))) if "people" in shot else ""
     opponent = json.dumps(shot["mages"][hero["face"] - 1]) if "face" in hero and "mages" in shot else "nil"
     focus = "{%.0f,%.2f}" % (shot["focus"][0] * 100, shot["focus"][1]) if "focus" in shot else "nil"      # focus: [metres to the sharp plane, f-stop]
@@ -391,7 +406,7 @@ def lua(shot, trackfile):
         lamps += "\n" + MARCH.replace("ROWS", ",".join(rows)).replace("FIRST", str(front(shot) + 1)).replace("LONG", str(length(shot))).replace("LEAD", str(front(shot))).replace("NOTE", Path(trackfile).with_name(Path(trackfile).stem + "_people.txt").as_posix())
     else:
         lamps += "\n local march"
-    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("BLOWS", blows).replace("OPPONENT", opponent).replace("WATCHED", watched).replace("OBITUARY", Path(trackfile).with_name(Path(trackfile).stem + "_deaths.txt").as_posix()).replace("STRIDE", str(hero.get("stride", 1))).replace("AIM", str(hero.get("aim", "nil"))).replace("FOCUS", focus)
+    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("BLOWS", blows).replace("OPPONENT", opponent).replace("WATCHED", watched).replace("GAZE", gaze).replace("OBITUARY", Path(trackfile).with_name(Path(trackfile).stem + "_deaths.txt").as_posix()).replace("STRIDE", str(hero.get("stride", 1))).replace("AIM", str(hero.get("aim", "nil"))).replace("FOCUS", focus)
 
 
 def named(shot, run):
@@ -534,36 +549,48 @@ def ready(r, F, shot, data, here):
         bare.write_text(" ".join(off))
         time.sleep(1.5)
     armed = r.g.run / "arm.txt"     # behind a fight the next view would show him with the bare blade in his hands: it goes away first, then out of his hands
-    if "arm" not in hero and armed.exists():
+    if "arm" not in hero:           # and near a gate he raises his fists by himself, run f5c: four frames of the key, with one the hands stay as they are, REMOTE.md
         if r.g.ask(DRAWN) == "true":
-            r.g.press("Combat/IA_Game_Combat_ReadyItem", 1)
+            r.g.press("Combat/IA_Game_Combat_ReadyItem", 4)
             time.sleep(2)
-        r.con(*(f"player.unequipitem {form}" for form in armed.read_text().split()))
-        armed.unlink()
+        if armed.exists():
+            r.con(*(f"player.unequipitem {form}" for form in armed.read_text().split()))
+            armed.unlink()
     if "arm" in hero:               # the forms of his weapon and shield. He draws before the take: with empty hands the key shuts the channel, so the weapon is asked for first
         r.con(*(line for form in hero["arm"] for line in (f"player.additem {form} 1", f"player.equipitem {form}")))
         time.sleep(1.5)
         if r.g.ask(DRAWN) == "false":
-            r.g.press("Combat/IA_Game_Combat_ReadyItem", 1)
+            r.g.press("Combat/IA_Game_Combat_ReadyItem", 4)
             time.sleep(2)
         armed.write_text(" ".join(hero["arm"]))
         print("his weapon is drawn:", r.g.ask(DRAWN))
     if "spell" in hero:
         r.con("player.addspell " + hero["spell"], "SelectPlayerSpell " + hero["spell"])
-    hour(r, shot["hour"])
-    if sky.exists() and sky.read_text("utf-8") == wanted:
-        print("the sky stands already:", wanted)
+    stands = sky.exists() and sky.read_text("utf-8") == wanted
+    if not stands:                  # `set gamehour` puts a storm out even when it names the hour that is there, run f5c, 20:46
+        hour(r, shot["hour"])
+    if stands:
+        print("the sky stands already:", wanted, "·", r.g.ask(SKY))
     elif "settle" in shot:          # the storm over Kvatch needs hours of the game to come, plan 95: `set timescale to 600`. The hour runs away meanwhile and is set again
-        r.con(f"set timescale to {shot['settle']}", f"fw {data['weather'][shot['weather']]} 1")
-        time.sleep(18)
-        r.con("set timescale to 0", f"set gamehour to {shot['hour']}")
-        time.sleep(4)
+        # A weather is an event of the clock: an hour set back before its beginning puts it out, alpha 0.00, run f5c. So the hour goes back first and runs up to the shot
+        r.con(f"set gamehour to {shot['hour'] - 1.5}")
+        time.sleep(2)
+        r.con(f"fw {data['weather'][shot['weather']]} 1", f"set timescale to {shot['settle']}")
+        for _ in range(40):
+            time.sleep(1)
+            if float(r.g.ask(SKY).split()[0]) >= shot["hour"]:
+                break
+        r.con("set timescale to 0")
+        time.sleep(3)
+        print("the sky:", r.g.ask(SKY))
     else:
         r.con("set timescale to 10", "fw " + data["weather"][shot["weather"]])
         time.sleep(18)
         r.con("set timescale to 0")
     sky.write_text(wanted, "utf-8")
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
+    if "without" in shot:           # things with this word in the name of their class are hidden, the butterflies of the pier. NOT-TESTED in the game
+        print(r.g.ask(WITHOUT, shot["without"].lower()))
     if "alone" in shot:             # metres: passers-by within them are hidden for this start, they would argue with him for the eye
         print(r.g.ask(ALONE, str(shot["alone"])))
     if shot.get("aurora"):
