@@ -49,6 +49,8 @@ Read on 27 December 2026 at his order of 17:25, six pages through a page reader.
 
 **His last word on it,** 17:53 · «Это сборка приносит игроку? Приказ рассмотреть древние руины? От этого у игрока должен встать писюн на сборку и появиться желание скачать сборку?» So the test of a line is one: does he want to download it now.
 
+**The line he praised, the model for all others,** [OWNER] 27 December 2026 18:11 Minsk · «Турниры на Великой Имперской Арене продолжаются ВЕЧНО! - вот это сильная рекламная зацепка» · 18:09 «Текста должны быть не банальными, и не шуточными, а драмой и величием» · «Как в Синематиках Близард» · 18:11 «Решение, сколько выбрать врагов - слабая рекламная зацепка». Why it works: the full grand name of a place, an event that goes on by itself, one absolute word at the end, and inside it a real gift of the pack. Nobody is ordered about and nothing has to be guessed.
+
 **His measure,** [OWNER] 27 December 2026 17:18 to 17:31 Minsk · «Глупых  малозначительных подписей не делал? Все ВАУ рекламирующие широкие возможности сборки?» · «Новый облик - красиво, но слишком обще и без пояснения люди не поймут» · «Прогоняют ночь - это дэбильство» · «Сломай предел - дэбильство» · «Сиродил заново - дэбилизм» · «Которых не было на картах - это должен ценить игрок? Дэбилизм» · 17:41 «100, 101, 102 - какая нахуй тут для меня ценность, как для игрока?» · 17:42 «Иди проси Кодекса писать тебе текста». A line is read aloud before it goes into a frame: would a man say it, does a stranger know what he gets, does he want it. Pathos without a thing falls, a thing without a wish falls too.
 
 ## Reference frames
