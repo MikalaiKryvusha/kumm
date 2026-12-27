@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0897 · 2026-12-27 · ❌→✅ · #release #github #upload #tools
+class: silent-retry
+mechanized: `komp043_publish.py sync` sends files by curl over HTTP/1.1
+**Context:** the draft of 0.5.0, 155 files, 14.5 GB, over a link of 5 to 7 MB/s.
+**Result:** ❌ `gh release upload` breaks off at 300 s and begins the file again without a word: 19 minutes, four attempts, not one file. The times of birth of the unfinished file on GitHub, five minutes apart, gave it away. ✅ curl brought 1.4 GB up in 303 s. Three streams at once share the link, so one file of 1.35 GB was cut by the server after 721 s: the largest files go one at a time.
+**Lesson:** a long transfer is asked for its count of finished files after the time of one file. No finished file and no error means a retry nobody speaks of.
+**Trigger:** an upload or download that prints nothing for longer than one file should take.   → link: testcases/reports/2026-12-27_komp050_noon.md
+
 ### EXP-0896 · 2026-12-27 · ❌→✅ · #oblivion #stand #testing #dialogue #quests
 class: many-reds-one-condition
 mechanized: `guild` of `.work/coord19/en19.py` sets the hour to 0.2 before the case

@@ -128,6 +128,15 @@ Learned with the texts of 0.4.3 on 23 December, [report](../../reports/2026-12-2
 - **A hero whose menus do not open and who makes no quicksave** came out of a still with paused animation and a drawn bow, a18, 10:07. The cause is not known, the view target was right again. The quick load heals him, `QuickLoadInput_Pressed` and `_Released`, 35 s. So the bag, the clothes and a quicksave come first, the poses last.
 - **`KompHandCamera` of komp_rings.py: `OFF` gives the view to the hero himself.** The player's view belongs to `GameCamera()`, a VAltarCameraActor, `BACK` in `.work/coord18/shots18.py`.
 
+Learned with the last cases of 0.5.0 on 27 December, [report](../../reports/2026-12-27_komp050_noon.md):
+
+- **`KOMP_CALM=1` belongs before `stand.py open`.** `Stand` of `komp_common047.py` believes that both toggles were sent, without the word nobody is held.
+- **A notice of the step before passes for an answer.** `v11.py whistle` was green by «Свисток добавлено в список заклинаний». Read the screen before the act, count only what is new behind it, `whistle` in `.work/coord19/ru19.py`.
+- **A placed chest stands behind the counter of an inn** when the hero faces it. `placeatme <form> 1 110 1` puts it behind him. The words of the crosshair stay in the list after he has turned away, look at the still.
+- **The camera cannot go out where a wall stands behind the hero,** so the wheel is measured under the open sky.
+- **A creature's sound on the hidden desktop** is quiet and still good enough to say whose it is: `match_deaths19.py` in `.work/coord19`, spectrograms, pitch 0.75 to 1.33, a control for every known sound. It holds for the troll, 21 of 24, and fails for the noise of the atronach.
+- **Armand Christophe waits in the garden from midnight on,** set the hour before the journey, EXP-0896.
+
 Learned with the voices of 0.4.3 on 23 December, 04:28 to 04:53:
 
 - **`prid` with `disable` does not remove a placed person.** Ten of them stood at the shore, blocked the teleport and took the Activate of the next talk. `AWAY` in `komp-voices/talk.py` moves them off.
