@@ -294,6 +294,9 @@ OFF = """
 """
 FOOT = 90       # the middle of the body over the ground, units of Unreal
 WHERE = 'local l=controller():K2_GetPawn():K2_GetActorLocation() return ("%.0f %.0f %.0f"):format(l.X,l.Y,l.Z)'
+ALONE = '''local h=controller():K2_GetPawn() local a=h:K2_GetActorLocation() local n=0
+ for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and p:GetFullName()~=h:GetFullName() then local l=p:K2_GetActorLocation()
+  if math.sqrt((l.X-a.X)^2+(l.Y-a.Y)^2)<tonumber(arg)*100 then p:SetActorHiddenInGame(true) n=n+1 end end end return n.." hidden"'''
 GANG = 'local n=0 for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then local o=p.ActorValuesPairingComponent.ObjectRefComponent if valid(o) and arg:find(("%08x"):format(o.FormIDInstance)) and not p:IsDead() then n=n+1 end end end return tostring(n)'
 # The great moon at a place of the sky, azimuth and height in degrees, the order of film 3, plan 95. Its light does not follow the disc.
 MOON = """
@@ -339,7 +342,7 @@ def lua(shot, trackfile):
 
 def named(shot, run):
     """@1 @2 @3 in the lines of a shot become the numbers of the mages this run has placed, mages.json."""
-    if "say" not in shot and "march" not in shot:
+    if "march" not in shot and not any("@" in line for _, line in shot.get("say", [])):
         return shot
     mages, out = json.loads((Path(run) / "mages.json").read_text()), []
     for part, line in shot.get("say", []):
@@ -425,7 +428,7 @@ def dress(name, robe=None):
 
 
 def hour(r, target):
-    """The sky did not follow jumps of nine hours and more: run f4c stayed in the night from 6.6 to 12, run f4d in the morning at 20.3. So the hour goes in steps, the last one stands in hour.txt of the run."""
+    """The hour in steps of 2.5, the last one stands in hour.txt of the run. The steps are caution: what stopped the sky in runs f4c to f4e was a long jump by MOVE, `ready` travels instead."""
     note = r.g.run / "hour.txt"
     now = float(note.read_text()) if note.exists() else target
     while abs(target - now) > 2.5:
@@ -444,7 +447,11 @@ def ready(r, F, shot, data, here):
     if hero.get("unreal"):
         x, y, z = x / UNREAL, -y / UNREAL, z / UNREAL
     place, note = shot.get("cell") or shot["world"], r.g.run / "place.txt"      # the note of the last journey of this run: a second command does not travel again
-    if place != (here or note.exists() and note.read_text("utf-8")):
+    far = 0
+    if "world" in shot and note.exists():           # a long jump by MOVE inside one world stopped the sky for the rest of the start, runs f4c, f4d, f4e. A journey does not
+        now = [float(v) for v in r.g.ask(WHERE).split()]
+        far = math.dist(now[:2], (x * UNREAL, -y * UNREAL)) / 100
+    if far > 60 or place != (here or note.exists() and note.read_text("utf-8")):
         note.unlink(missing_ok=True)
         r.calm(True)
         r.travel("coc " + shot["cell"] if "cell" in shot else f"player.positionworld {x} {y} {z} {hero['yaw']} {shot['world']}")
@@ -459,7 +466,10 @@ def ready(r, F, shot, data, here):
         assert "cell" not in shot, "no journey back into a cell he is in"
         r.travel(f"player.positionworld {x} {y} {z} {hero['yaw']} {shot['world']}")
         r.g.ask(F.MOVE, mark)
-    r.con(f"player.{'' if hero.get('torch') else 'un'}equipitem {data['wear']['torch']}")
+    if hero.get("torch"):           # a torch burns down and is gone: the one of `dress` had left him before the third place of run f4e
+        r.con(f"player.unequipitem {data['wear']['torch']}", f"player.additem {data['wear']['torch']} 1", f"player.equipitem {data['wear']['torch']}")
+    else:
+        r.con(f"player.unequipitem {data['wear']['torch']}")
     if "spell" in hero:
         r.con("player.addspell " + hero["spell"], "SelectPlayerSpell " + hero["spell"])
     hour(r, shot["hour"])
@@ -467,6 +477,8 @@ def ready(r, F, shot, data, here):
     time.sleep(18)
     r.con("set timescale to 0")
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
+    if "alone" in shot:             # metres: passers-by within them are hidden for this start, they would argue with him for the eye
+        print(r.g.ask(ALONE, str(shot["alone"])))
     if "moon" in shot:
         print(r.g.ask(MOON.replace("AZIMUTH", str(shot["moon"][0])).replace("HEIGHT", str(shot["moon"][1]))))
     solid(r)
