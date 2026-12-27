@@ -29,12 +29,21 @@ def running():
     return b"Shipping.exe" in out
 
 
+def take_lock(who, what, minutes):
+    """Only exit 3 means contention. Preserve file errors for the coordinator."""
+    taken = subprocess.run([*LOCK, "take", "--who", who, "--what", what, "--minutes", str(minutes)], capture_output=True, text=True, encoding="utf8")
+    line = taken.stdout.strip()
+    if taken.returncode == 3:
+        raise SystemExit(line or "machine lock busy")
+    if taken.returncode or not line.startswith((f"TAKEN {who} ", f"EXTENDED {who} ")):
+        detail = taken.stderr.strip() or line or "missing acknowledgement"
+        raise SystemExit(f"cannot acquire machine lock (exit {taken.returncode}): {detail}")
+    say(line)
+
+
 @contextmanager
 def with_lock(who, what, minutes):
-    taken = subprocess.run([*LOCK, "take", "--who", who, "--what", what, "--minutes", str(minutes)], capture_output=True, text=True, encoding="utf8")
-    say(taken.stdout.strip())
-    if taken.returncode:
-        raise SystemExit("the lock is taken")
+    take_lock(who, what, minutes)
     try:
         yield
     finally:

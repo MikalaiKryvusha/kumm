@@ -41,11 +41,7 @@ def start(run, dll, base, tree):
     wrong = [p.name for p, (was, _) in files.items() if sha(p) != was]
     if wrong:
         raise SystemExit(f"the installed container is not the one of the base pack: {wrong}")
-    taken = subprocess.run([*session.LOCK, "take", "--who", souls.WHO, "--what", "sentence of the recharge window, altar", "--minutes", "40"],
-                           capture_output=True, text=True, encoding="utf8")
-    print(taken.stdout.strip(), flush=True)
-    if taken.returncode:
-        raise SystemExit("the lock is taken")
+    session.take_lock(souls.WHO, "sentence of the recharge window, altar", 40)
     keep.mkdir(parents=True)
     for path in files:
         shutil.copy2(path, keep / path.name)

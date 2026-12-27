@@ -23,7 +23,8 @@ RECEIPT, PAKS = GAME / ".komp/installation.json", GAME / "OblivionRemastered/Con
 CANDIDATE, HIS = KUMM / ".work/komp045/c7", KUMM / ".work/own044b/Krinik_Oblivion_Mod_Pack_0_4_4"
 KEEP = WORK / "his"
 COMPASS = ["0000_KrinikOblivionHUD_P" + end for end in (".pak", ".ucas", ".utoc")]
-LOCK = ["node", "D:/work/ai_sandbox/_tools/machine-lock.mjs"]
+sys.path.insert(0, str(TOOLS))
+from komp_session import LOCK, take_lock  # noqa: E402
 WHO = "kumm-mods045"
 SAVES = {("full", "ru"): KUMM / ".work/save276/overlay_clean", ("full", "en"): KUMM / ".work/names044/over_fen",
          ("fixed", "ru"): KUMM / ".work/names044/over_ru", ("fixed", "en"): KUMM / ".work/names044/over_en"}
@@ -48,9 +49,7 @@ def hidden(output, *command):
 
 
 def take():
-    done = subprocess.run([*LOCK, "take", "--who", WHO, "--what", "the candidate of 0.4.5, four editions", "--minutes", "60"], capture_output=True, text=True, encoding="utf8")
-    print(done.stdout.strip())
-    assert done.returncode == 0, "the lock is taken"
+    take_lock(WHO, "the candidate of 0.4.5, four editions", 60)
     assert not KEEP.exists(), "an earlier turn has not been brought back"
     KEEP.mkdir(parents=True)
     shutil.copy2(RECEIPT, KEEP / "installation.json")

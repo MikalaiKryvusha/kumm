@@ -44,6 +44,8 @@ KAGO — нашей игрой. Работает — значит второй �
 
 ## 5. Control cases
 
+KOMP acquisition checks, 28 December 2026. Run `python -B -X utf8 testcases/tools/test_komp_lock.py` on a disposable copy of the shared lock tool. Expect a competing owner to block entry, a write denial to identify the actual file and error, and invalid arguments to report usage. No failure may enter the protected block or release a foreign lock. After the fault clears, the same request must enter once and release on exit. Repeat the access check on the shared machine after a permission change.
+
 | # | Control → expected | Status + evidence |
 |---|---|---|
 | K1 | без замка (`status` → FREE) строка замка `run-game.sh` берёт его → `TAKEN` (отказ C7 — от чужого замка, а не всегда) | pass — `TAKEN kumm · svarog run-game` на 30 мин, rc=0 |
