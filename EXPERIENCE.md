@@ -9383,3 +9383,11 @@ none-cheap: komp_combat_skills.py is to set the neutral step and to read x1.000 
 **Result:** ❌ the first blow took 0.990 for 1.5 and ended the run after six minutes. The start had his own difficulty, step 3, and our module says so in MSPR.log: the hero deals x0.660. The formula was right to the third digit.
 **Lesson:** a precondition of a measurement is a command and a reading in the script, never a sentence above it. A stand with clean saves still carries the settings of the owner.
 **Trigger:** «neutral», «clean», «default» in the head of a test → which line of it asks the game.   → link: testcases/TC_komp_combat.md
+
+### EXP-0920 · 2026-12-27 · ❌ · #film #oblivion #stand #identity #mods
+class: a-key-of-the-stand-first-tried-inside-the-window
+none-cheap: a window of the film opens with the keys the game has never seen, one still for each, before any journey is planned on them
+**Context:** the second window of the new film, run f5d, eleven minutes, no take.
+**Result:** ❌ `SetControlRotation` turns the camera and leaves eyes and head of the standing hero as they are. ❌ `ObjectRefComponent.TESForm.m_formID` of a creature out of a plugin shows the form of the game that shares its model: 00000fe2 for 0e008ccd, the xivilai of the guild. For creatures of the game itself it is the base. ❌ ArenaMatchCell has no crowd one can see. ❌ The game fell while two held fighters stood on the sand, cause open.
+**Lesson:** three of four plans rested on something read in files. A name of a base is asked where the reference is made, by the number of the reference, and a model is judged by eye.
+**Trigger:** NOT-TESTED beside a key of a shot, and a window with a clock → the key first, in the rest of any other start.   → link: testcases/tools/komp-film4/README.md
