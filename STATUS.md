@@ -1,6 +1,6 @@
 # KUMM — Current Status
 
-## 27 December 2026 · Coordinator 27, chat 160aadf8-b463-45a6-818d-e71a01654cc1, since 20:24
+## 27 December 2026 · Coordinator 28, a Codex, chat 8963ad88-14ee-4b8d-b283-82c0ab6cee48, since 21:33, taken over from coordinator 27, chat 160aadf8-b463-45a6-818d-e71a01654cc1, who ends the start d527first
 
 📷 **Pictures owed, paid by a commit with `Media-for: <sha> <file>`, in the repository of the commit itself:** private 0752b98, public 861e72d and 00bd023, the button «Удалить», its key and its question are filmed and stand in the notes, the deletion itself waits for build 9 · 83aedb7, the 62 blows, the start d527hits · 6013c3c, a rare daedra away from the gates, `.work/coord27/d5_views.py wild`. Paid: 7d98fc4, the yard of the lodge, d8edd8e. The notes want a picture or a reason for 39 of 64 points at 21:20. modpage24 reads the stills of d527first as they come. `mesta.html` on his phone wants the new yard, `.work/coord26/places_page.py`.
 
@@ -10,9 +10,10 @@ How a shift is taken, held and given away: [the guide](AGENT_GUIDE.md#the-coordi
 
 **The order of the works, 27 December 21:35:**
 
+0. 🔴 **A Codex chat in Full Auto writes inside of KUMM and into `D:/Games/Oblivion` alone,** tried by coordinator 28 at 21:33: no writing into `D:/work/ai_sandbox/_tools`, where the lock of the machine lies, and none on F, where the takes and the gallery lie. `tasklist` is refused too, `Get-Process` works. So no Codex takes the game before Nikolai has switched Full Access on for that chat, he was asked by coordinator 27 at 21:35. Until then the operator Claude 3 `5aa65cd8-5fd6-481a-a638-fedee33a3efc` takes and gives the lock and writes on F by the word of the coordinator.
 1. ▶️ **The run on d5, run d527first, open since 21:16,** his question of 21:12 «А чего не проверяете?», lock `kumm-pack15` until 23:04. The starter is `PACK=d5 bash .work/coord27/go.sh open|do|close <run>`, the sheet `.work/coord27/run_d6.md`. Coordinator 27 walks the row `.work/coord27/chain1.sh` to its end and closes the start, its words stand in `.work/pack15/d527first_*.out`.
    - ✅ All four bowls of the lodge hold both flames, day, dusk and night, nothing under them, issue 43. ✅ «Del» stands in the native frame. ✅ The question is whole on the screen. ✅ The tavern of the harbour with porch and sign, `dock_270.webp`.
-   - 🔴 «Удалить» deletes nothing: build 8 looks for the question on the wrong branch of the tree, [bug 251](bugs/251_komp_delete_spells_ru.md), the last section, the cause is seen in the live game. life21 3 writes build 9 with its tests into `.work/team21/life21/delete9/`, the builder puts it in and compiles.
+   - 🔴 «Удалить» deletes nothing: build 8 looks for the question on the wrong branch of the tree, [bug 251](bugs/251_komp_delete_spells_ru.md), the last section, the cause is seen in the live game. build 9 with its tests lies ready in `.work/team21/life21/delete9/` since 21:33, the builder puts it in and compiles, never beside the open game.
    - Open in this start: the skeletons of issue 25, an animal, daedra in nine wild places, `wild` moves the main quest and stays last.
 2. The gap behind it, ten minutes, a free lock: the rough cut with sound, `python -B -X utf8 .work/film4/kit/rough90.py --draft`, the operator starts it by the word of the director, and the builder compiles build 9 of the button and `.work/team21/life21/slow060/`. One after the other.
 3. The start d527hits, the clean hero, `.work/save276/overlay_clean`, the 62 blows of the three skills, a quarter of an hour.
