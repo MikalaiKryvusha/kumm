@@ -9301,3 +9301,10 @@ class: subtitle-taken-for-the-spoken-word
 **Result:** ❌ the recording 425700071 says «Найди его и затвори накрепко врата Обливиона», the subtitle of the same line «захлопни пасть Обливиона». Nikolai had been shown the subtitle as the voice. ✅ The recogniser inside ffmpeg wrote down six recordings in half a minute, five agree with their text.
 **Lesson:** the Russian voices of 1C and the Russian text of the game are two translations. A spoken line is quoted by the recording, never by the text file, and no caption stands under it before both are compared.
 **Trigger:** a voice in a film, a quotation of a hero → `HOUSE_RULES_REFERENCE.md`, the row «Speech into text».
+
+### EXP-0911 · 2026-12-27 · ❌ · #team #film #stand #channel
+class: heavy-work-beside-a-held-frame
+**Context:** the film held the game, its lock named the game alone. The coordinator composed the trial c6 on the same machine, contact sheets were encoded, the operator tried a codec in the same second.
+**Result:** ❌ the answer of the game to a held frame came too late, the channel shut, the game had to be closed, one start and about ten minutes were lost. The takes on the disk stayed whole.
+**Lesson:** a held frame waits for nobody. While a take is written nothing compiles, encodes or unpacks on this machine, whoever does it. The holder of the lock says when a take is over, heavy work goes between two takes or behind the window.
+**Trigger:** a build, a test of the composer, an encoder → `node D:/work/ai_sandbox/_tools/machine-lock.mjs status` first, BUSY with a film means ask its chat.
