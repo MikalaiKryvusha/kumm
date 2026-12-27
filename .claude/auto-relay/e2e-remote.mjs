@@ -82,7 +82,7 @@ try {
   for (const [title, role, effort] of [['broken', '', 'medium'], ['Travel', '', 'medium'], ['Lead', 'coordinator', 'high']]) {
     rmSync(CALLS, {force:true});
     const r = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), prompt, title, ...(role ? [role] : [])],
-      {env: env({CODEX_THREAD_ID:'run-2', CLAUDE_CODE_SESSION_ID:''}), encoding:'utf8'});
+      {cwd: ROOT, env: env({CODEX_THREAD_ID:'run-2', CLAUDE_CODE_SESSION_ID:''}), encoding:'utf8'}   /* in the copy, or the helper is registered in the real project */);
     const calls = lines(CALLS).map((line) => JSON.parse(line));
     const [,created,tuned,mode,message] = calls;
     ok('team role ' + title, created?.b.engineId === 'codex' && created.b.projectId === 'kumm' &&
