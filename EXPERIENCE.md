@@ -9355,3 +9355,11 @@ mechanized: `tools/open_chat.mjs shift` writes the line itself and refuses a pro
 **Result:** ❌ Nikolai saw it at 20:26 and asked whether such letters would be written for ever or would at last become a part of AGENT_GUIDE. Nearly everything in the letter stood in a rule, in this file or in STATUS.md already, and one thing in it was wrong: the session id in the place of the chat id, so the first answer of the successor failed. ✅ AGENT_GUIDE.md, «The coordinator's shift»: the constant there, the changing in the top section of STATUS.md, a word of his in its rule, the successor gets one line. KAIF 247.
 **Lesson:** a handover that seems to need a letter has found a hole in one of the three places. Fill the hole, the letter dies with the window that read it.
 **Trigger:** the hand starts a prompt for a successor → look which of its lines stands in no document.
+
+### EXP-0917 · 2026-12-27 · ❌→✅ · #film #oblivion #stand #weather
+class: a-state-said-twice-undoes-itself
+mechanized: `Ready` in komp-film4/test_stage.py, no word about the hour under a sky that stands, the hour goes back before the storm is called
+**Context:** run f5c, the gate of Kvatch. The storm was called with the clock at 600, then the hour of the shot was set again, as plan 95 seemed to say.
+**Result:** ❌ clear sky over the gate, no error anywhere, 35 tests green. ✅ One question to the game, `ATMSubsystem` with the blend of each weather, named the cause in a minute: a weather is an event of the clock, an hour set back or said once more puts it out. ✅ Stills before the takes caught three such silent faults, the storm, the raised fists, the hood over the eyes, no take was lost to them.
+**Lesson:** tests against stand-ins prove what I say to the game and never what the game makes of it. After a command that sets a state read the state back, and look at a still before every take in a new place.
+**Trigger:** «set», then «set again to be sure» → read it back instead.   → link: testcases/tools/komp-scene/REMOTE.md, the last lines
