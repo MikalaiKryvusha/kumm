@@ -16,6 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const round = (port, html, n) => ({ port, args: `tools/icon_review.mjs --port ${port} --html ${html} --out interviews/decisions/KrinikOblivionIcons_${n}.json --no-open --tailnet` })
 // In the order of the start: the collection reads the rounds, so it comes last. `https` is the door of the phone when it is another port, null when there is none.
 const PAGES = [
+  { port: 50994, args: 'tools/komp_mod_audit.mjs' },
   { ...round(50974, 'reports/KrinikOblivionIcons_5.html', 5), https: null },
   round(50975, 'reports/KrinikOblivionIcons_6.html', 6),
   { port: 50976, args: 'tools/icon_gallery.mjs --port 50976 --https-port 50974 --tailnet', https: null },

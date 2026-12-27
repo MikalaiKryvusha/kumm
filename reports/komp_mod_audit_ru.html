@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка модов · Krinik Oblivion Mod Pack</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f3eb;color:#23372f;font:clamp(16px,1vw,22px)/1.5 system-ui;margin:auto;padding:1.2em;max-width:86em}
+h1,h2{font-family:Georgia,serif;line-height:1.14;margin:.5em 0}h1{font-size:clamp(32px,4vw,70px)}header{color:#855322;letter-spacing:.1em;font-size:.85em;font-weight:650}
+nav,.grid{display:flex;flex-wrap:wrap;gap:.5em;align-items:start}input,button,summary{font:inherit;cursor:pointer}input,button,details{border:1px solid #cecabc;background:#fffef9;color:inherit;border-radius:.65em}
+input,button{padding:.62em .85em;min-height:44px}input{width:100%;margin:1em 0 .6em;cursor:text}button[aria-pressed=true]{background:#205548;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23em),1fr));gap:.9em}
+details{overflow-wrap:anywhere;padding:0 1em}summary{padding:1em 0}small,a{color:#426558}a{display:inline-block;padding:.5em .8em .5em 0}p{margin:.5em 0}summary small{display:block;margin-top:.4em}
+#pending details{background:#fff5da;border-color:#bc8a45}#pending h2{color:#75440e}h2{margin-top:1.2em}#library{margin-top:1em}#result{margin-top:1em}
+</style>
+<header>KRINIK OBLIVION MOD PACK</header><h1>Проверка модов</h1>
+<div id="stats" role="status">Загружаю отчёты…</div>
+<details id="library"><summary>Исходные отчёты</summary></details>
+<input type="search" aria-label="Поиск по названию" placeholder="Название мода или номер Nexus">
+<nav></nav><div id="result" aria-live="polite"></div><section id="pending"></section><section id="rest"></section>
+<script>
+const $=s=>document.querySelector(s)
+function add(parent,tag,value){
+ const node=document.createElement(tag)
+ node.textContent=value||''
+ parent.append(node)
+ return node
+}
+async function start(){
+ const {mods,reports,sources}=await (await fetch('komp_mod_audit.json')).json()
+ const verdicts={keep:'Оставить',repair:'Исправить','take out':'Убрать',open:'Проверка продолжается'}
+ const fields={found:'Что нашли',fixed:'Что исправили',removed:'Что убрали',open:'Что осталось проверить',advice:'Совет',owner:'Решение Николая'}
+ function link(parent,path,title=sources[path]){
+  const a=add(parent,'a',title)
+  a.href=path;a.target='_blank';a.rel='noopener'
+ }
+ reports.forEach(path=>link($('#library'),path))
+ const waiting=mods.filter(m=>m.wait)
+ $('#stats').textContent='Всего модов '+mods.length+' · Проверено по ревизии '+mods.filter(m=>m.verdict&&m.verdict!=='open').length+' · Ждут решения '+waiting.length
+ add($('#stats'),'small','Состав 0.5.0 взят из выпуска. Для 0.5.1 и 0.6.0 указаны данные черновиков руководства. Ревизия не охватывает весь игровой баланс.')
+ let active=''
+ function group(parent,title,rows){
+  parent.replaceChildren()
+  if(!rows.length)return
+  add(parent,'h2',title)
+  const grid=add(parent,'div');grid.className='grid'
+  for(const m of rows){
+   const d=add(grid,'details'),s=add(d,'summary')
+   add(s,'b',m.question||m.name)
+   if(m.question)add(s,'small',m.name)
+   if(m.effect)add(s,'p',m.effect)
+   add(s,'small',[m.section,...m.versions,m.removed?'Убрано':m.fixed?'Исправлено':verdicts[m.verdict]].filter(Boolean).join(' · '))
+   if(m.wait)d.open=true
+   if(m.author)add(d,'p','Автор · '+m.author)
+   if(m.verdict)add(d,'p','Вывод ревизии · '+verdicts[m.verdict])
+   for(const [key,label] of Object.entries(fields)){
+    if(m[key]){add(d,'strong',label);add(d,'p',m[key])}
+   }
+   if(m.url)link(d,m.url,m.nexus?'Nexus '+m.nexus:'Страница мода')
+   else if(m.nexus)add(d,'p','Nexus '+m.nexus)
+   m.links.forEach(path=>link(d,path))
+  }
+ }
+ function render(){
+  const q=$('input').value.trim().toLowerCase()
+  const rows=mods.filter(m=>(!active||m[active])&&[m.name,m.question,m.id,m.nexus].filter(Boolean).join(' ').toLowerCase().includes(q))
+  $('#result').textContent=rows.length?'Найдено модов '+rows.length:'Ничего не найдено. Измените запрос или выберите «Все».'
+  group($('#pending'),'Ждут решения Николая',rows.filter(m=>m.wait))
+  group($('#rest'),'Моды сборки',rows.filter(m=>!m.wait))
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===active))
+ }
+ for(const [key,label] of Object.entries({'':'Все',wait:'Ждёт решения',fixed:'Исправлено',removed:'Убрано',open:'Открыто',new:'Новые в 0.6.0'})){
+  const b=add($('nav'),'button',label)
+  b.value=key;b.onclick=()=>{active=key;render()}
+ }
+ $('input').oninput=render;render()
+}
+start().catch(e=>{$('#stats').textContent='Не удалось загрузить отчёты. Обновите страницу.';console.error(e)})
+</script></html>
