@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0903 · 2026-12-27 · ❌ · #vpn #remote #windows #network #testing
+class: test-cuts-the-owners-own-line
+mechanized: `nordvpn_watch.ps1` gives a place a minute, tries two at most and starts NordVPN anew when nothing works. The move itself is not tested
+**Context:** he asked for a watch that moves NordVPN when the line stays bad. I tried it at once on the living line, `-Pretend bad`, while he was away from the computer.
+**Result:** ❌ four moves in two minutes, 14:37:08 to 14:38:53. NordVPN says «Connected» and its own name service stands up 18 s later (14:38:31, 14:38:49 in its logs), each move killed that service again, the fourth ran into «reached the connection limit» and hung. The script ended and left a dead tunnel. He lost every chat and had to reset the computer at 14:41, a game run died with it. Before that I had told him that the line works past the VPN: `curl --interface` under a standing tunnel had gone through the tunnel.
+**Lesson:** the line a person reaches the machine by is no test stand. First the logic without the line, then one move at a time he has named, with a way back that runs by itself and does not end before the line works. «Connected» of a program is no proof, an answer of the server is.
+**Trigger:** any change of VPN, network, power, login or remote access on a machine whose owner is away.   → link: `D:/work/ai_sandbox/_tools/nordvpn`, testcases/reports/2026-12-27_komp051_quick_key.md
+
 ### EXP-0898 · 2026-12-27 · ❌→✅ · #oblivion #stand #film #waiting #channel
 class: a-wait-that-ran-out-read-as-done
 mechanized: `stand.py do` of the film refuses a second script while one speaks to the game (`busy.txt`), `shut.py` closes a game whose channel is shut

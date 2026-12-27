@@ -1,5 +1,44 @@
 # KUMM — Project History (the chronicle)
 
+## 27 December 2026 · The second block of coordinator 20
+
+Moved verbatim at the closing of coordinator 21, its headings stand one level lower.
+
+🎬 **Owed a picture:** 4bf24d3 of the public pack, KrinikOblivionCombat build 5, the quick key of the worn weapon puts it away. Film it in the next run of 0.5.1 and close it by a commit with the line «Media-for: 4bf24d3 <file>». Seat: the coordinator.
+
+### 27 December 2026 · Handover of coordinator 20, the work on 0.5.1 has begun
+
+✅ **0.5.0 is public since 13:03:56 and tested out of GitHub,** [report](testcases/reports/2026-12-27_komp050_release.md). v0.5.0 is private d864576 and public 8ae6421, public main has gone on with the notes alone. No player has written yet.
+
+🎯 **The next version,** [plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md), [OWNER] 27 December 2026 13:44 Minsk · «Может ты дальше будешь над модами сборки работать для следующей версии? План следующей версии написать может стоит». The coordinator works on the mods, autonomously.
+
+**In his game:** f17, the very files of 0.5.0, `.work/trial047/f17`, catalogue b27f6a4bcaab, Full RU SynthVoiceRu. The film chat has the game until about 14:51, lock `kumm-film4`. Hidden desktop for every run.
+
+#### Where to continue
+
+- [ ] 1. **0.5.1, plan 189.** ✅ The composer starts from 0.5.0, `komp_candidate.py make 0.5.1 <name>`, `test_build.py` 24 of 24, the repair of [bug 315](bugs/315_komp_water_rays_one_failed_question.md) is its first row. **Next step, without the game: [bug 206](bugs/206_komp_quickkey_weapon_stow.md),** a quick key puts the weapon away as F does. The place in the executable is read, four steps stand in the bug. Then the causes of rows 4, 6, 7 and 10 of the plan, row 8 is read, it wants one still of the list of mods, and how the game counts the damage of a bow, for the talk about Marksman.
+- [ ] 2. ❓ **Three forks of plan 189 are asked of him,** in the farewell of 27 December: whether towns and houses become 0.6.0 and the generator 0.7.0, advice yes · Marksman as the next skill, advice yes · [the shadow of the bow in first person](interviews/interview_069_komp_first_person_shadow.md), advice to hide it. His answer goes into the plan and into interview 069. None of them stops point 1.
+- [ ] 3. **When the game is free,** one run for bug 315 (W17, W10), [bug 303](bugs/303_komp_first_start_mark_before_numbers.md) (C3, C4) and [bug 173](bugs/173_komp_altar_name.md) (names of a spell, a staff and a potion behind a restart).
+- [ ] 4. **The film is the work of the second agent alone,** chat afb1e063-5035-461d-b35d-72dcd9bc4587, he talks to it himself, [OWNER] 27 December 2026 13:44 Minsk · «Работой над тизером занимается же второй агент». The coordinator hands over the game and looks at the finished cut before Nikolai does. It goes public by his word alone.
+- [ ] 5. **Epic 186, phase 7:** answer players. 0.5.0 proves itself until 10 January 2027: no open message of a crash or a lost save, then the list of old releases goes to him and only his word deletes them.
+- [ ] 5a. 🔴 **Two pictures of the notes of 0.5.0 are shot anew,** a sign with the name of the town and an inn with porch and board, his word of 27 December 14:16 in the [checklist](researches/oblivion/KOMP_RELEASE_NOTES.md). `roads.webp` left the page and the text of the release at 14:30, public main holds it no more, 33 pictures are whole. Coordinator 21 shoots since 14:29, then looks at every picture of 0.5.0 with the same question, `sliders_*.webp` first. Nikolai sees the new ones before the page does. The text of the release is changed by `gh release edit v0.5.0 --notes-file`, its pictures carry full addresses.
+- [ ] 6. **Shown to him,** the three hours of Bruma, HTTPS 50985 `/bruma_views.html`. Which one goes into the README is his word, no hurry. The pictures of ale and mead are row 9 of plan 189, they go through the gallery.
+- [ ] 7. **Named to him and open:** a full chest, frames with the game in front (L4, A6), the camera on horseback, the voice of the atronach by ear. He keeps the fight of beasts and undead for himself.
+- [ ] 8. ⚠️ **Read by nobody else yet,** for the one reader of the batch of 0.5.1: `tools/hooks/media-gate.mjs`, `komp043_publish.py` upload, `komp_draft_look.cjs`, `tools/private_pages.mjs`, `tools/pack050/build.py` on its new base, build 40 of the graphics module. No judge pass at this closing, that is owed with them.
+- [ ] 9. **LTSharpe:** no answer yet in [issue 123](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/123#issuecomment-8115201204) and [issue 131](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/131). The branches `docs/ssr-report`, `docs/perffix-2.1.0`, `feature/ssr-fix`, `feature/ssr-marks` of the public repository carry what they link to, never delete them.
+
+**How to run:** `. .work/pack15/env.sh`, its BASE is f17 now, `$S open <run> .work/pack15/nights/coord18/saves_rays ru`, `bash .work/pack15/nights/coord18/do.sh <run> <script> <case> …` with F for the lines and T for the seconds, `$S close <run>`. Read the red lines of `testcases/tools/komp-scene/REMOTE.md` first.
+
+**Both halves of the pack,** .work/ft_047, stand on the branch `0.5.1`, private 9cebc8c, public d7f78ac, pushed. The branch 0.4.7 equals main. The branch `docs/media-0.5.0` of the public repository holds the pictures of the release page, never delete it.
+
+**The drive D:** 149 GB free. No older pack lies here, a stand that wants 0.4.x fetches it from its release on GitHub. Keep `.work/trial047/f17`, the base, `.work/film4`, `.work/komp_research`, `.work/pack15`. `r1/play.mp4` and `r3/play.mp4` under .work/sliders8/runs show his desktop, they never leave the disk. A refusal of the auto mode is told to him in the same minute with the exact list, [OWNER] 27 December 2026 00:53 Minsk · «Не надо обходить! Надо блять делать по моему прямому приказу УДАЛИТЬ».
+
+**To keep alive:** the private pages of his phone, `node tools/private_pages.mjs` names the silent ones, with `start` it brings them back. Never a second writer to a file of decisions.
+
+**The working tree is clean** since 13:44. What still lies there on purpose: private answers under `interviews/decisions`, big local pages under `reports`, three files of nobody, and the files of a chat at work. Two chats may write one document at once: `.work/coord20/own.py` stages one's own lines alone. Never `git add -A`.
+
+KNOWLEDGE: in a Claude chat `context-window.mjs --measure` says «may close» from 80 % on, that is the level of Kimi, the gate opens at 85 %, AGENT_GUIDE.md · servers for his phone end with the chat that started them, EXP-0900 · a local `main` is not the published page, EXP-0901 · the branch of a quick key on the game map · the composer on 0.5.0, plan 189 · ten bugs closed against the published files. The block of this chat stands [in the history](PROJECT_HISTORY.md#27-december-2026--the-block-of-coordinator-20).
+
 ## 27 December 2026 · Notes, pictures and the word for 0.5.0
 
 [OWNER] 27 December 2026 Minsk, to coordinator 19, verbatim:

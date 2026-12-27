@@ -5,7 +5,6 @@
   stand.py do <run> testcases/tools/komp_quick_weapon.py film <label> <key>   both presses in every frame of 60 a second, by komp-foliage/film.py
 
 A press is the player's own input action. What the hero wears is read in the memory of the game, komp_forms.py.
-[NOT-TESTED] in the game.
 """
 from pathlib import Path
 import sys
@@ -28,20 +27,13 @@ HAND = """
  local a=w:GetEquippedWeaponActor() if not valid(a) then return tostring(w:IsWeaponDrawn()).." nothing" end
  return tostring(w:IsWeaponDrawn()).." "..a:GetAttachParentSocketName():ToString()
 """
-# The rows of the page of the bag that is open, in their order: the name is asked only of a row that is there.
-ROWS = """
- local out={}
- for _,w in ipairs(FindAllOf("WBP_ModernMenu_ContainerInventory_MainContent_C") or {}) do
-  local list=valid(w) and w:IsVisible() and w.inv_cont_listview
-  if list and valid(list) then for i=0,list:GetNumItems()-1 do local r=list:GetItemAt(i)
-   local ok,name=pcall(function() return valid(r) and r.ItemProperties.Name:ToString() end) out[#out+1]=i.."|"..tostring(ok and name) end end
- end
- return table.concat(out,"\\n")
-"""
-
 
 class Keys:
     def __init__(self, name):
+        from komp_live import Live
+        from run import CLOSE
+        if "closed" in Live(c.RUNS / name).lua(CLOSE):          # a bag left open by the step before holds the world
+            time.sleep(2)
         self.r = c.stand(name)
         self.g = self.r.g
 
@@ -93,12 +85,17 @@ class Keys:
                    f"player.equipitem {ARROWS}", f"player.equipitem {SWORD}")
         rows = self.r.bag()
         print("bag", rows)
-        print("rows of the page\n" + self.g.ask(ROWS))
         self.g.still("kit_bag", 1920)
 
     def assign(self, *pairs):
-        """assign sword=3 bow=1: the light on the row of the open page, then the number."""
+        """assign sword=3 bow=1 next ring=0: the light on the row of the page that opens, counted from 0 in the still of `kit`, then the number. next: the next page."""
+        self.r.bag()
         for pair in pairs:
+            if pair == "next":
+                self.g.ask(UI_KEY, "Specific/Common/IA_UI_Specific_Common_NextTab")
+                time.sleep(1.5)
+                self.g.still(f"kit_page_{time.time():.0f}", 1920)
+                continue
             what, row = pair.split("=")
             print(what, self.g.ask(LIGHT, row))
             time.sleep(.7)
@@ -111,6 +108,7 @@ class Keys:
     def twice(self, case, weapon):
         held = self.start(weapon)
         said = self.r.said_after(lambda: self.press(weapon, .2), 2.5)
+        said = [x for x in said if not x.isdigit()]          # the counter of frames in the corner
         away = self.hand()
         self.r.check(f"{case} the key puts the {weapon} away", not away[0] and away[1] not in ("nothing", held[1]), away, f"not drawn, on another socket than {held[1]}")
         self.r.check(f"{case} it is still worn", self.worn(weapon), self.worn(weapon), True)
@@ -205,7 +203,14 @@ class Keys:
 
     def film(self, label, key, frames=300):
         """Both presses, the first at frame 30, the second in the middle. The view is that of the player."""
-        import film
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("foliage_film", HERE / "komp-foliage/film.py")      # another film.py lies on the way of the stand
+        film = importlib.util.module_from_spec(spec)
+        ours = sys.modules.pop("run")          # two stands have a run.py
+        sys.path.insert(0, str(HERE / "komp-foliage"))
+        spec.loader.exec_module(film)
+        sys.path.pop(0)
+        sys.modules["run"] = ours
         presses = (30, int(frames) // 2 + 20)
         extra = f"""if n=={presses[0]} or n=={presses[0] + 1} or n=={presses[1]} or n=={presses[1] + 1} then
    local i=FindFirstOf("EnhancedInputLocalPlayerSubsystem") local a=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/QuickKeys/Keyboard/IA_Game_QuickKeys_Keyboard_{key}.IA_Game_QuickKeys_Keyboard_{key}")
@@ -219,6 +224,10 @@ class Keys:
 
 def main(name, *words):
     keys = Keys(name)
+    if words[0] == "save":
+        keys.start()
+        keys.r.save("quick206")
+        return c.end(keys.r)
     if words[0] in ("kit", "assign", "film"):
         getattr(keys, words[0])(*words[1:])
         return c.end(keys.r)

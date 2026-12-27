@@ -1,13 +1,13 @@
 # Bug 206 · A quick key makes the equipped weapon disappear instead of sheathing it
 
-> 🔧 **Repaired in the code, not seen in the game, 27 December 2026, 14:13.** Build 5 of KrinikOblivionCombat, branch `0.5.1`, private ca47a19, public 4bf24d3. Next: the cases Q0 to Q13 of [the set](../testcases/TC_komp_quick_weapon.md) in the common run of 0.5.1.
+> 🔧 **Repaired and seen in the game, 27 December 2026, 14:56 to 14:58,** sword and bow, [report](../testcases/reports/2026-12-27_komp051_quick_key.md). Open: Q8, Q9, English. Build 5 of KrinikOblivionCombat, branch `0.5.1`, private ca47a19, public 4bf24d3. The cases stand in [the set](../testcases/TC_komp_quick_weapon.md).
 
 **Status:** OPEN · Severity: S2 · KOMP development Full RU · 2026-12-20 15:13 +03:00
 **Source:** [OWNER] «есть баг в уборе оружия через ккив кнопки 1.2.3 - оно просто исчезает из рук. Это плохо! Я ожидаю действие, аналогичное F - зачехлению оржия».
 **Fixing:** 0.5.1, row 3 of [plan 189](../../OblivionRemastered/plans/189_EPIC_next_versions.md).
 
 Hygiene: 81 checks of the handlers, ten versions broken on purpose, the branch of the game read by `test_combat_places.py`.
-Functional run: NONE yet.
+Functional run: Q0 to Q7, Q10 to Q13 on the hidden desktop, the keys pressed as the player presses them, [report](../testcases/reports/2026-12-27_komp051_quick_key.md).
 
 ## Description and reproduction
 
