@@ -2,13 +2,13 @@
 
   komp_notes_media.py <notes.md>
 
-An item of the notes is a line `- **...`. It wants a picture under it, `  ![...](...)`, or the reason why there is none, a line `<!-- no picture: ... -->` right above it.
+An item of the notes is a line `- **...`. It wants a picture in it or under it, `  ![...](...)`, or the reason why there is none, a line `<!-- no picture: ... -->` right above it.
 Each language wants at least one moving picture. A picture is moving when its WebP holds more than one frame, so each address is fetched once. Exit 1 on any gap.
 [OWNER] 24 December 2026 20:53 to 20:54 Minsk, about 0.4.6 · «Медиа наснимали для документации?» · «Только три картинки??? И гифок даже не удосужились записать???» · «Где-то зафиксируйте»
 
 @guard komp_notes_media
 THREAT:         a release goes out with a new menu nobody can see in the notes, 0.4.6 stood so an hour before its publication
-PROVED-AGAINST: the notes of 0.4.6 at ffaec3c, three pictures in Russian and none in English
+PROVED-AGAINST: the notes of 0.4.6 at ffaec3c, three pictures in Russian and none in English. The cases of test_komp_notes_media.py
 GAP:            it counts pictures. Whether a picture shows what its item says is for the eye
 ON-REAL-PATH:   NOT YET
 """
@@ -42,8 +42,14 @@ def items(text):
         if not line.startswith("- **"):
             continue
         reason = re.search(r"<!-- no picture: (.+?) -->", lines[n - 1])
-        below = "\n".join(lines[n + 1:]).split("\n- **")[0].split("\n#")[0]
-        found.append((language, line[4:].split("**")[0], re.findall(r"(?m)^  !\[.*?\]\((\S+?)\)", below), reason[1] if reason else ""))
+        # The point is its line and the indented lines right under it. The line of the next point is not indented, so its picture is never counted here.
+        own = [line]
+        for under in lines[n + 1:]:
+            if not under.startswith("  "):
+                break
+            own.append(under)
+        seen = re.sub(r"(?s)<!--.*?-->", "", "\n".join(own))       # a slot in a comment waits for its picture
+        found.append((language, line[4:].split("**")[0], re.findall(r"!\[[^\]]*\]\((\S+?)\)", seen), reason[1] if reason else ""))
     return found
 
 
