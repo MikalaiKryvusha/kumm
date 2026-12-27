@@ -9316,3 +9316,10 @@ class: heavy-work-beside-a-held-frame
 **Result:** ❌ the answer of the game to a held frame came too late, the channel shut, the game had to be closed, one start and about ten minutes were lost. The takes on the disk stayed whole.
 **Lesson:** a held frame waits for nobody. While a take is written nothing compiles, encodes or unpacks on this machine, whoever does it. The holder of the lock says when a take is over, heavy work goes between two takes or behind the window.
 **Trigger:** a build, a test of the composer, an encoder → `node D:/work/ai_sandbox/_tools/machine-lock.mjs status` first, BUSY with a film means ask its chat.
+
+### EXP-0912 · 2026-12-27 · ❌→✅ · #team #owner
+class: assignment-in-the-last-answer
+**Context:** the coordinator answered two helpers with their next work in the answer that ends the turn. A stop hook asked for one more line, so another answer stood behind it.
+**Result:** ❌ one seat stood idle from 18:56, another from 18:41, and Nikolai saw it first, 19:05 Minsk · «Там стоят агенты без дела, это плохо». ✅ Both got their work by `send_message` within two minutes.
+**Lesson:** an assignment is a letter of its own, `send_message` with the chat id. The answer that ends a turn may be replaced by the line a hook wants. Behind it `list_chats`: a seat that says «idle» has either finished or never heard.
+**Trigger:** a helper reports «done» → the next work by `send_message` in the same step, then `list_chats`.
