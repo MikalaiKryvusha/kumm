@@ -61,6 +61,8 @@ module.exports = async function transfers({ run, games, first, windowTest, relea
   const perFile = structuredClone(newListing);
   const deltaRequests = [];
   let interruptUnit = false;
+  let corruptUnit = null;
+  let corruptResponses = 0;
   for (const name of fs.readdirSync(deltaOutput)) {
     const bytes = fs.readFileSync(path.join(deltaOutput,name));
     perFile.assets.push({name, size:bytes.length, digest:'sha256:'+hash(bytes),
@@ -81,7 +83,9 @@ module.exports = async function transfers({ run, games, first, windowTest, relea
       deltaRequests.push(name);
       if (perFile.assets.slice(1).some(a => a.name === name)) {
         if (interruptUnit && name.endsWith('.p1')) { interruptUnit = false; res.writeHead(503).end(); return; }
-        res.end(fs.readFileSync(path.join(deltaOutput,name))); return;
+        const bytes = fs.readFileSync(path.join(deltaOutput,name));
+        if (name === corruptUnit && corruptResponses > 0) { corruptResponses--; bytes[0] ^= 1; }
+        res.end(bytes); return;
       }
     }
     if (req.url.endsWith('/KOMP-Pack-2.1.0.zip')) { ranges.push(['update',0]); res.end(newBytes); return; }
@@ -269,6 +273,20 @@ module.exports = async function transfers({ run, games, first, windowTest, relea
       await p.getByRole('heading',{name:'Сборка скачана'}).waitFor();
       assert.deepEqual(deltaRequests.slice(beforeFresh).sort(), fs.readdirSync(deltaOutput).sort());
     });
+    corruptUnit = fs.readdirSync(deltaOutput).find(name => name.endsWith('.p1'));
+    for (const corruptions of [1, 2]) {
+      corruptResponses = corruptions;
+      const start = deltaRequests.length;
+      await windowTest('manifest-corrupt-' + corruptions, options, async p => {
+        await p.getByRole('button',{name:'Скачать сборку'}).click();
+        await p.getByRole('heading',{name:corruptions === 1 ? 'Сборка скачана' : 'Загрузка остановлена'}).waitFor();
+        const observed = deltaRequests.slice(start);
+        assert.equal(observed.filter(name => name === corruptUnit).length, 2);
+        const others = observed.filter(name => name !== corruptUnit);
+        assert.equal(new Set(others).size, others.length);
+      });
+    }
+    corruptUnit = null;
     interruptUnit = true;
     await windowTest('install-after-retry',{feed,applyRoot:games},async p => {
       await p.locator('[data-feed="available"]').waitFor();

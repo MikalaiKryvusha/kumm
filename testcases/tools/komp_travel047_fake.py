@@ -273,11 +273,55 @@ def play(start, language, fault="", **world):
     return run.bad, said.getvalue()
 
 
+def check_boat_film():
+    """Only capture the loaded dock, including the prompt, activation and refusal."""
+    from pathlib import Path
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    for language in ("ru", "en"):
+        for fault in ("", "underwater", "wrong plaque", "encoder"):
+            game = Game(language, fault)
+            game.run = Path("west")
+            events = []
+
+            @contextlib.contextmanager
+            def record(pid, target):
+                assert (pid, target) == (game.pid, game.run / "boat.mp4")
+                events.append("start")
+                try:
+                    yield
+                finally:
+                    events.append("end")
+                    if fault == "encoder":
+                        raise OSError("encoder failed")
+
+            screen = game.screen
+
+            def observe(label, words=""):
+                if label in ("V9_plaque", "V9_boat"):
+                    events.append(label)
+                return screen(label, words)
+
+            game.screen = observe
+            run = stand(game)
+            with patch.dict(T.os.environ, KOMP_RETURN_FILM="1"), \
+                    patch.dict(sys.modules, komp_menu_film=SimpleNamespace(Tape=record)), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                run.case("west", run.west)
+            expected = [] if fault == "underwater" else ["start", "V9_plaque", "end"]
+            if fault in ("", "encoder"):
+                expected.insert(-1, "V9_boat")
+            assert events == expected and bool(run.bad) == bool(fault), (language, fault, events, run.bad)
+    print("PASS west film scope, unloaded dock, missing prompt and encoder failure")
+
+
 def main():
     clock = [0.0]
     time.sleep = lambda s: clock.__setitem__(0, clock[0] + s)
     time.monotonic = time.time = lambda: clock.__setitem__(0, clock[0] + .01) or clock[0]
     T.session.running = lambda: True
+    check_boat_film()
     both = ("North Country Stables", "Chorrol South Gate", "Imperial City Market District")
     worlds = {"kept": dict(kept=both), "seen": dict(kept=[n for n, _ in T.THREE])}
     for language in ("ru", "en"):

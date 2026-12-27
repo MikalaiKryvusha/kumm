@@ -28,7 +28,7 @@ const LINKS = [
   { name: 'receiving-code-review', target: `${TOOLS}/superpowers/skills/receiving-code-review` },
   { name: 'requesting-code-review', target: `${TOOLS}/superpowers/skills/requesting-code-review` },
   { name: 'writing-skills', target: `${TOOLS}/superpowers/skills/writing-skills` },
-  // morluto/rea (MIT) — npm package in _tools/node24/rea; update: npm i -g rea-agents@<v> --prefix D:/work/ai_sandbox/_tools/node24/rea
+  // morluto/rea (MIT) — npm package in D:/work/_devtools/ai_sandbox-tools/node24/rea; update: npm i -g rea-agents@<v> --prefix D:/work/_devtools/ai_sandbox-tools/node24/rea
   { name: 'reverse-engineer-anything', target: `${TOOLS}/node24/rea/node_modules/rea-agents/skills/reverse-engineer-anything` },
 ];
 

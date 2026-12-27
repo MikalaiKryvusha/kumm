@@ -1,11 +1,27 @@
 // A reminder for the main agent. Judgment and the public message belong to the agent.
-// No transcript access, content matching, decision, Stop handler or background timer.
+// One local dispatcher for both clients. Inspect operation names only, never
+// the transcript or game data. The engine reminder has no timer or Stop gate.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
+function engineNote(event) {
+    if (event.hook_event_name !== 'PostToolUse') return '';
+    const result = event.tool_response;
+    if (result?.isError || result?.is_error || Number(result?.exit_code ?? 0) !== 0) return '';
+    const input = event.tool_input;
+    const command = String(input?.command ?? input?.cmd ?? input?.code ?? '').replaceAll('\\', '/');
+    const probe = /\.work\/[^\s'"]+\/(?:probe|observe|layer|view|audit|waterread)\.py\b/i.test(command);
+    const oblivion = /komp-(?:scene\/scene|editor\/call)\.py\s+|\b(?:ReflectionTraceScreenTexturesCS|KompScene|OblivionRemastered)\b/i.test(command);
+    const other = /(?:tools\/h\.sh\s+["']?(?:dump|fieldon|callon|find|mats|comps)|\bilspycmd\b|\bdxc(?:\.exe)?\s+-dumpbin\b)/i.test(command);
+    if (!oblivion && !other && !probe) return '';
+    if (!other && !/\b(?:python(?:3|\.exe)?|lua|rg|Get-Content|retoc(?:\.exe)?|dxc(?:\.exe)?)\b/i.test(command)) return '';
+    const target = oblivion ? '../OblivionRemastered/researches/132_instances.md and games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md' : 'the game notebook and GAME_ARCHITECTURE_INTERNAL_MAP.md';
+    return 'KUMM · Engine observation. New or corrected fact? Record it now in ' + target +
+        ' (one source and a link), with the version, evidence and limits. Skip duplicates. Keep hypotheses separate.';
+}
 const interval = 10 * 60 * 1000;
 const instruction = 'KAIF · PHILOSOPHY.md. When a finding calls for a principle, say so in ordinary chat immediately, before the next dependent action. State the observation, name the principle, explain the connection and the adjustment. Apply it, verify the result and report it. Skip principle commentary for routine results. Do not wait for this reminder.';
 
@@ -21,6 +37,12 @@ function remind(event) {
     const config = JSON.parse(readFileSync(join(root, '.kaif', 'kaif.json'), 'utf8').replace(/^\uFEFF/, ''));
     if (config.hooks === 'off') return;
 
+    const line = engineNote(event);
+    const emit = text => {
+        if (text) process.stdout.write(JSON.stringify({
+            hookSpecificOutput: { hookEventName: name, additionalContext: text }
+        }));
+    };
     // Empty exclusive stamps coalesce concurrent commands. Check the preceding
     // interval too, so crossing a clock boundary cannot repeat a recent reminder.
     const key = createHash('sha256').update(event.session_id).digest('hex');
@@ -28,14 +50,12 @@ function remind(event) {
     const slot = Math.floor(now / interval);
     const dir = join(root, '.work', 'philosophy-moment');
     const file = n => join(dir, key + '-' + n);
-    if (statSync(file(slot), { throwIfNoEntry: false })) return;
+    if (statSync(file(slot), { throwIfNoEntry: false })) return emit(line);
     const last = statSync(file(slot - 1), { throwIfNoEntry: false });
-    if (last && now - last.mtimeMs < interval) return;
+    if (last && now - last.mtimeMs < interval) return emit(line);
     mkdirSync(dir, { recursive: true });
     writeFileSync(file(slot), '', { flag: 'wx' });
-    process.stdout.write(JSON.stringify({
-        hookSpecificOutput: { hookEventName: name, additionalContext: instruction }
-    }));
+    emit([instruction,line].filter(Boolean).join('\n'));
 }
 
 try {

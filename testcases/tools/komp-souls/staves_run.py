@@ -32,6 +32,7 @@ DATA = A.GAME.parents[1] / "Content/Dev/ObvData/Data"
 ORDER, KEEP, NAME = DATA / "Plugins.txt", A.ROOT / ".work/staves/his", "KrinikOblivionStaves"
 OURS = {".esp": DATA / (NAME + ".esp"), ".ini": DATA / "SyncMap" / (NAME + ".ini")}
 STAFF = ("unenchantedstaff01", "missing string table entry")
+LONG = "00091326"  # StaffofFireDamageGreater, 80 points for one second
 CONTROL = "00091325"  # StaffofFireDamage of the game, 40 points at the target, nothing else
 HEAL = ("восст. здоров", "восстановление здоров", "восстановить здоров", "восстановл. здоров", "restore health")
 KNOWS = {"паралич": "paralyze", "очаров": "charm"}
@@ -155,7 +156,11 @@ class Staves(A.Altars):
         """What the staff of the game with 40 points takes at 600 units. A spell is no measure, armour weakens it and leaves a staff alone, t2."""
         self.console(f"player.additem {CONTROL} 1")
         forty = max(self.shoot(CONTROL, 600) for _ in range(2))
-        say("the staff of the game, 40 points, takes", forty)
+        # A second measure: 80 points for one second, as the altar writes its effects. The game counts such an effect in another way than one without a time.
+        self.console(f"player.additem {LONG} 1")
+        eighty = max(self.shoot(LONG, 600) for _ in range(2))
+        say("the staves of the game take: 40 points at once", forty, "80 points for a second", eighty)
+        forty = eighty / 2
         self.facts["forty"] = forty
         return forty
 

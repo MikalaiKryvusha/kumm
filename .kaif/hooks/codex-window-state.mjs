@@ -1,5 +1,5 @@
 // Shared Codex window measurements and per-thread boundaries used by the lifecycle hooks.
-import { closeSync, createReadStream, existsSync, mkdirSync, openSync, readFileSync, readdirSync, readSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, createReadStream, lstatSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { createInterface } from 'node:readline';
@@ -31,6 +31,45 @@ export function eventThread(root, ev) {
   const rolloutName = typeof ev.transcript_path === 'string' ? basename(ev.transcript_path) : '';
   return envId === id || existsSync(runtimeDir(root, id)) ||
     (rolloutName.startsWith('rollout-') && rolloutName.endsWith('-' + id + '.jsonl')) ? id : null;
+}
+
+// RemoteLLM helpers are independent main threads. Only an explicit team launch
+// registers the chat. The title, prompt, working directory and model are not roles.
+function helperFolder(root, chat, create = false) {
+  if (!uuid.test(chat)) throw new Error('Invalid helper chat ID');
+  let folder = root;
+  for (const part of ['.work', 'handovers', chat]) {
+    folder = join(folder, part);
+    if (create && !existsSync(folder)) mkdirSync(folder);
+    const info = lstatSync(folder);
+    if (!info.isDirectory() || info.isSymbolicLink()) throw new Error('Invalid helper handover folder');
+  }
+  return folder;
+}
+
+const registration = (root, chat) => join(root, '.kaif', 'codex-runtime', 'helpers', chat);
+
+export function registerHelper(root, chat) {
+  const folder = helperFolder(root, chat, true);
+  const marker = registration(root, chat);
+  mkdirSync(dirname(marker), { recursive: true });
+  writeFileSync(marker, 'helper\n', { flag: 'wx' });
+  return relative(root, folder).replaceAll('\\', '/');
+}
+
+export function handoverRoot(root, id) {
+  if (!uuid.test(id || '')) return root;
+  const dir = runtimeDir(root, id), bound = join(dir, 'helper-chat');
+  let chat = process.env.REMOTELLM_CHAT_ID;
+  if (existsSync(bound)) {
+    chat = readFileSync(bound, 'utf8').trim();
+  } else {
+    if (!uuid.test(chat || '') || !existsSync(registration(root, chat))) return root;
+    mkdirSync(dir, { recursive: true });
+    try { writeFileSync(bound, chat, { flag: 'wx' }); }
+    catch (e) { if (e.code !== 'EEXIST' || readFileSync(bound, 'utf8') !== chat) throw e; }
+  }
+  return helperFolder(root, chat);
 }
 
 export function handoffSaved(root, id, dir) {
@@ -154,10 +193,10 @@ export function closingStage(prior, stage) {
 }
 
 const handoverFile = /^(?:STATUS\.md|FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT\.md)$/i;
-export function handoverTool(ev, root) {
+export function handoverTool(ev, root, scope = root) {
   const tool = ev.tool_name?.split(/[.:]/).at(-1), input = ev.tool_input || {};
   const isHandoverFile = path => typeof path === 'string' &&
-    handoverFile.test(relative(root, resolve(ev.cwd || root, path)));
+    handoverFile.test(relative(scope, resolve(ev.cwd || root, path)));
   if (tool === 'apply_patch') {
     const operations = [...String(input.command || '').matchAll(/^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$/gm)];
     return operations.length > 0 && operations.every(m => isHandoverFile(m[1])) &&

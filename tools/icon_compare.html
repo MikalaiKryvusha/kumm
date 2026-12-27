@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Сверка рисунков · Криник Обливион</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2eb;color:#282f2b;font:16px/1.45 system-ui,sans-serif}
+main,header div{max-width:760px;margin:auto;padding:20px}header{background:#173932;color:#fff8e9;border-bottom:3px solid #caac6c}
+small{font-size:13px;font-weight:600;letter-spacing:.06em}header small{color:#e9c888}h1,h2{font:normal 32px Georgia,serif;margin:8px 0}
+h2{font-size:23px}p{margin:6px 0 12px}section,article{padding:16px;border-radius:13px;border:1px solid #d6cebe;background:#fffefa;margin-bottom:15px}
+button,input,textarea{font:inherit}button,.pick{border-radius:8px;border:1px solid #305949;color:#16473a;min-height:48px;padding:11px 12px;background:#fffefa;cursor:pointer}
+.primary,.pick{display:block;color:white;background:#20594b;font-weight:650;width:100%;text-align:center}
+input[type=file]{opacity:0;position:absolute;width:1px;height:1px}.pick:focus-within{outline:3px solid #d09b40}
+input[type=search],textarea{width:100%;padding:12px;border:1px solid #abafa6;border-radius:8px;background:white}
+#status{font-weight:600;color:#1b5948;overflow-wrap:anywhere}#status.error{color:#8e3420}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.variant{border:1px solid #ddd6c9;background:#f4f1e8;border-radius:10px;overflow-wrap:anywhere;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.variant img{width:100%;height:124px;object-fit:contain;margin:4px auto;background:#e6dfd0;border-radius:7px}
+.variant p{white-space:pre-wrap;font-size:14px}.variant strong{font-size:18px}
+.variant button{margin-top:auto;width:100%;padding:8px 4px;font-size:15px}
+.variant.on{border-color:#196048;background:#edf5ee;box-shadow:inset 0 0 0 1px #196048}
+.on button{color:white;background:#20594b}summary{cursor:pointer;padding:12px 0;font-weight:600}
+#all article{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:7px}#all img{width:78px;height:78px;object-fit:contain;background:#e6dfd0;border-radius:8px}
+#all p{margin:0;font-size:14px;overflow-wrap:anywhere}#all strong{overflow-wrap:anywhere}
+[hidden]{display:none!important}.hint{font-size:14px;color:#625f57}
+@media(max-width:480px){main,header div{padding:14px}section,article{padding:13px}.variant{padding:7px}h1{font-size:29px}}
+</style></head>
+<body><header><div><small>КРИНИК ОБЛИВИОН · 0.5.0</small><h1>Сверка рисунков</h1>
+<p>На компьютере сохранены ответы по всем <b id="total"></b> предметам.</p></div></header>
+<main><section><h2>Сравнить с телефоном</h2>
+<p>В «Загрузках» выбери файл с решениями, который скачал после просмотра значков. Его имя начинается с KrinikOblivionIcons.</p>
+<label class="pick"><input id="file" type="file">Выбрать файл с решениями</label>
+<p class="hint">Файл останется на телефоне. Страница ничего не отправляет и не меняет в сборке.</p>
+<details><summary>Вставить текст вместо файла</summary><textarea rows="4" id="paste" placeholder="Вставь весь текст из файла"></textarea><button id="compare">Сравнить</button></details>
+<p id="status" role="status"></p></section>
+<div id="diff"></div>
+<section id="reply" hidden><h2>Ответ в чат</h2><p>Проверь выбранные варианты и отправь мне этот текст.</p><textarea id="result" rows="4" readonly></textarea><button class="primary" id="copy">Скопировать ответ</button></section>
+<details id="browse"><summary>Посмотреть, что сохранено на компьютере</summary>
+<input id="search" type="search" placeholder="Номер или название предмета"><p class="hint">Снимок решений на момент сверки. Поздние изменения здесь не отображаются.</p><div id="all"></div></details>
+</main>
+<script id="data" type="application/json">__COMPARISON__</script>
+<script>
+const $=id=>document.getElementById(id);
+const {catalog,items}=JSON.parse($('data').textContent);$('data').remove();
+$('total').textContent=items.length;
+const choices=new Map();
+const add=(el,tag,text)=>{const x=document.createElement(tag);x.textContent=text;el.append(x);return x};
+const label=x=>x.choice==='yes'?(x.pick?'Вариант '+x.pick:'Принято'):x.choice==='no'?'Заменить':'Без отметки';
+function picture(el,item,v){
+ const source=item.pics[v.pick||'']||item.pics[''];
+ if(source){const im=add(el,'img','');im.alt=label(v);im.src='data:image/webp;base64,'+source}
+}
+function report(){
+ const lines=[];
+ for(const [item,v] of choices)lines.push('№ '+item.n+' — '+label(v)+(v.comment?' · '+v.comment:''));
+ $('result').value='Мой выбор по расхождениям\n'+lines.join('\n');
+ $('copy').textContent='Скопировать ответ';
+}
+function render(item,phone){
+ const a=add($('diff'),'article','');
+ add(a,'small','№ '+item.n);add(a,'h2',item.title);
+ const pair=add(a,'div','');pair.className='pair';
+ for(const [title,v] of [['Телефон',phone],['Компьютер',item.saved]]){
+  const cell=add(pair,'div','');cell.className='variant';
+  add(cell,'small',title);picture(cell,item,v);add(cell,'strong',label(v));add(cell,'p',v.comment||'');
+  const btn=add(cell,'button','Выбрать');
+  btn.onclick=()=>{
+   choices.set(item,v);
+   for(const c of pair.children){
+    const yes=c===cell;c.classList.toggle('on',yes);
+    const b=c.querySelector('button');b.textContent=yes?'Выбрано':'Выбрать';b.setAttribute('aria-pressed',String(yes))
+   }
+   report();$('reply').hidden=choices.size!==$('diff').children.length;
+  }
+ }
+}
+function compare(text){
+ $('diff').replaceChildren();choices.clear();$('reply').hidden=true;$('result').value='';
+ const status=$('status');status.className='error';
+ let doc;
+ try{doc=JSON.parse(text.replace(/^\uFEFF/,''))}catch{status.textContent='Текст обрывается или файл не читается. Выбери целый файл с решениями.';return}
+ if(!doc||doc.catalog!==catalog||doc.items!==items.length||!doc.choices||typeof doc.choices!=='object'){
+  status.textContent='Это другая подборка. Нужен файл основной страницы на '+items.length+' предметов.';return
+ }
+ const diff=[];
+ for(const i of items){
+  const v=doc.choices[i.key],s=i.saved;
+  if(!v||v.sha!==i.sha||(v.n??v.number)!==i.n||!['yes','no',''].includes(v.choice)||typeof v.comment!=='string'||
+     (v.pick&&(v.choice!=='yes'||!Object.hasOwn(i.pics,v.pick)))){
+   status.textContent='Не удалось сверить № '+i.n+'. Проверь, что выбрал полную выгрузку этой страницы.';return
+  }
+  if(v.choice!==s.choice||(v.pick||'')!==(s.pick||'')||v.comment!==s.comment)diff.push([i,v])
+ }
+ if(Object.keys(doc.choices).length!==items.length){status.textContent='В файле есть неизвестные предметы.';return}
+ status.className='';
+ status.textContent=diff.length?'Совпало '+(items.length-diff.length)+' из '+items.length+'. Различий — '+diff.length+'. Выбери, какой ответ оставить для каждого предмета.':'Все '+items.length+' решений совпали. Буквы и комментарии сохранены.';
+ for(const [i,v] of diff)render(i,v)
+}
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{compare(await file.text())}catch{$('status').textContent='Файл не открылся. Попробуй вставить его текст.'}
+ e.target.value=''
+};
+$('compare').onclick=()=>compare($('paste').value);
+$('copy').onclick=async()=>{
+ const x=$('result');x.focus();x.select();
+ try{await navigator.clipboard.writeText(x.value);$('copy').textContent='Скопировано'}
+ catch{$('copy').textContent=document.execCommand('copy')?'Скопировано':'Скопируй выделенный текст'}
+};
+function browse(){
+ $('all').replaceChildren();const q=$('search').value.toLowerCase().trim().replace(/^№\s*/,'');
+ for(const i of items.filter(i=>!q||String(i.n)===q||i.title.toLowerCase().includes(q))){
+  const a=add($('all'),'article','');picture(a,i,i.saved);const text=add(a,'div','');
+  add(text,'strong','№ '+i.n+' · '+i.title);add(text,'p',label(i.saved));if(i.saved.comment)add(text,'p',i.saved.comment)
+ }
+}
+$('search').oninput=browse;$('browse').ontoggle=()=>{if($('browse').open)browse()};
+</script></body></html>

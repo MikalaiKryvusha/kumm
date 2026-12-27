@@ -46,17 +46,7 @@ actions.kcsfpsapi = function()
     return ok and res or ("PROBE ERROR " .. tostring(res))
 end
 
--- `kcscmd <console line>`: one console command through KismetSystemLibrary (e.g. «Altar.GraphicsOptions.ShowFPS 0», the variable the game's
--- settings toggle for the FPS display).
-actions.kcscmd = function(line)
-    local ok, res = pcall(function()
-        local pc = FindFirstOf("PlayerController")
-        local sys = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
-        sys:ExecuteConsoleCommand(pc, line, pc, nil)
-        return "ran: " .. line
-    end)
-    return ok and res or ("PROBE ERROR " .. tostring(res))
-end
+-- kcscmd belongs to the base remote. Never mask a command failure as a successful probe.
 
 -- `kcsfpsvis`: visibility of the counter widget, its visible «FPS» block, the block FPSTextBlock points to, and «VRAM».
 actions.kcsfpsvis = function()

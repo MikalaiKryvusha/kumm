@@ -369,6 +369,18 @@ try {
   const sid = event?.session_id;
   const handoff = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(sid || '') &&
     join(root, '.kaif', 'codex-runtime', sid, 'handoff');
+  // A helper's validated private farewell is already complete. Never publish its
+  // final turn into the project's shared farewell, including on repeated Stop events.
+  if (handoff && !event.agent_id && !kimi && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+    const { handoverRoot } = await import('./codex-window-state.mjs');
+    if (handoverRoot(root, sid) !== root) {
+      if (event.hook_event_name === 'Stop' && existsSync(handoff)) {
+        renameSync(handoff, join(dirname(handoff), 'closed'));
+        rmSync(join(dirname(handoff), 'handover-start.json'), { force: true });
+      }
+      process.exit(0);
+    }
+  }
   if (handoff && existsSync(handoff) && event.hook_event_name === 'Stop' && !event.agent_id) {
     const text = event.last_assistant_message?.trim();
     if (text) c = { root, text, closureId: sid, farewellWritten: true };

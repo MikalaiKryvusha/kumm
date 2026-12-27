@@ -233,7 +233,7 @@ class Game:
         for _ in range(n):
             self.loosed += 1
             self.arrows[f"arrow{self.loosed}"] = dict(age=age, at=(self.loosed, 0.0, low), by=carrier)
-            most = 200 if self.new and self.fault != "fifteen" else 15
+            most = {"two hundred": 200, "too few": 199, "fifteen": 15}.get(self.fault, self.loosed) if self.new else 15
             while len(self.arrows) > most:
                 self.arrows.pop(next(iter(self.arrows)))
         self.give(int(c.ARROW, 16), -n)
@@ -675,7 +675,9 @@ EXPECTED = [
     ("arrows", "0.4.7", "stuck", ("A5",)),
     ("manyarrows", "0.4.6", "", ()),
     ("manyarrows", "0.4.7", "", ()),
-    ("manyarrows", "0.4.7", "fifteen", ("A4 twenty", "A4 the 201st", "A6")),
+    ("manyarrows", "0.4.7", "two hundred", ()),
+    ("manyarrows", "0.4.7", "too few", ("A4 stress",)),
+    ("manyarrows", "0.4.7", "fifteen", ("A4 twenty", "A4 stress", "A6")),
     ("chime", "0.4.6", "", ()),
     ("chime", "0.4.7", "", ()),
     ("chime", "0.4.7", "no archive", ("N1",)),

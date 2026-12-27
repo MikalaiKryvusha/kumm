@@ -1,4 +1,24 @@
 -- Append to the guarded scene with the supplied test store and wolf role.
+local ogre={id=0xc20d,anchor=1,health=26,magicka=0,fatigue=56,combat=33,magic=0,stealth=0,automatic=true}
+local imp={id=0x1e649,anchor=1,health=15,magicka=20,fatigue=21,combat=20,magic=60,stealth=15,automatic=true}
+local roles={[wolf.id]=wolf,[ogre.id]=ogre,[imp.id]=imp}
+local function anchor(role,id)
+ local base={}
+ for k,v in pairs(role) do base[k]=v end
+ base.id=id
+ roles[id]=base
+ return base
+end
+local fixedOgre=anchor(ogre,0x64006c52)
+local fixedImp=anchor(imp,0x64006388)
+actions.anchors=function()
+ local p=PopTest.pop
+ if not KompNoAI or PopTest.anchors or not p:idle() then return "refused" end
+ PopTest.anchors=true
+ local a=p:place(fixedOgre,40,74,130)
+ local b=p:place(fixedImp,40,18,-220)
+ return ("%d=%d/%d %d=%d/%d"):format(a.uid,a.level,a.health,b.uid,b.level,b.health)
+end
 local path="D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/MSPR/mods/KompPopulation.dll"
 local world=assert(loadfile(dir.."KrinikOblivionNPCManager/store.lua"))()(assert(package.loadlib(path,"storage")))
 actions.sequence=function()return world.read("KOMP:lastUID") or "empty" end
@@ -21,7 +41,7 @@ actions.conflict=function(arg)
  return actions.savedrow()
 end
 local function note(s) table.insert(PopTest.log,s) end
-actions.observe=function()
+actions.observe=function(mode)
  if PopTest then return "busy" end
  local create=assert(loadfile(dir.."KrinikOblivionNPCManager/population.lua"))()
  local route=assert(loadfile(dir.."KrinikOblivionLevelingSystem/pairing.lua"))()
@@ -36,6 +56,15 @@ actions.observe=function()
  end
  local pop=create(Manager,growth,world,submit,collect,later,report,assert(package.loadlib(path,"release")))
  PopTest.pop=pop
+ if mode=="world" then
+  local listen=assert(loadfile(dir.."KrinikOblivionNPCManager/encounters.lua"))()
+  listen(pop,route,{[wolf.id]=wolf,[ogre.id]=ogre,[imp.id]=imp},function()
+   local n=math.random(0,99)
+   note("roll "..n)
+   return n
+  end,function(s) note("failed "..s) end)
+  return "registered world"
+ end
  local pair,loading,ready=route(function(id,base)
   local a=pop:restore(id,base)
   note(("pair %08x %s"):format(id,a and a.uid or "-"))
@@ -62,8 +91,8 @@ actions.observe=function()
   local av=ctx:get()
   if not valid(av) or av:GetClass():GetFName():ToString()~="VActorValuesPairingComponent" then return end
   local ref=av.ObjectRefComponent
-  if not valid(ref) or not valid(ref.TESForm) or ref.TESForm.m_formID~=wolf.id then return end
-  if ref.FormIDInstance>=0xff000000 then pair(ref.FormIDInstance,wolf.id) end
+  if not valid(ref) or not valid(ref.TESForm) or not roles[ref.TESForm.m_formID] then return end
+  if ref.FormIDInstance>=0xff000000 then pair(ref.FormIDInstance,ref.TESForm.m_formID) end
  end)
  return "registered"
 end
@@ -78,6 +107,14 @@ actions.birth=function(arg)
  local p=PopTest.pop
  if not KompNoAI or PopTest.born or world.read("KOMP:lastUID") or not p:idle() then return "refused" end
  PopTest.born=true
+ if arg=="crew" then
+  local births={}
+  for _,input in ipairs({{ogre,40,74,125},{imp,40,18,-280},{wolf,40,18,370}}) do
+   local a=p:place(table.unpack(input))
+   births[#births+1]=("%d=%d/%d"):format(a.uid,a.level,a.health)
+  end
+  return table.concat(births," ")
+ end
  if arg=="gap" then
   PopTest.hold=true
   local a=p:place(wolf,40,18,125)
@@ -100,7 +137,7 @@ actions.savedrow=function()
  for _,o in ipairs(FindAllOf("Character") or {}) do
   if valid(o) and valid(o.ActorValuesPairingComponent) then
    local ref=o.ActorValuesPairingComponent.ObjectRefComponent
-   if valid(ref) and valid(ref.TESForm) and ref.TESForm.m_formID==wolf.id then
+   if valid(ref) and valid(ref.TESForm) and roles[ref.TESForm.m_formID] and ref.FormIDInstance>=0xff000000 then
     local k=("KOMP:actor:%08x"):format(ref.FormIDInstance)
     rows[#rows+1]=k.."="..(world.read(k) or "missing")
    end
@@ -134,7 +171,7 @@ actions.pairview=function(arg)
   if valid(o) and valid(o.ActorValuesPairingComponent) then
    local av=o.ActorValuesPairingComponent
    local ref=av.ObjectRefComponent
-   if valid(ref) and valid(ref.TESForm) and ref.TESForm.m_formID==wolf.id then
+   if valid(ref) and valid(ref.TESForm) and roles[ref.TESForm.m_formID] and ref.FormIDInstance>=0xff000000 then
     local id=ref.FormIDInstance
     local a=pop.manager.live[id]
     local pos=o:K2_GetActorLocation()
@@ -142,7 +179,12 @@ actions.pairview=function(arg)
     local dx,dy,dz=pos.X-src.X,pos.Y-src.Y,pos.Z-src.Z
     local d=math.sqrt(dx*dx+dy*dy)
     local uid=a and a.uid or 0
-    if arg=="inspect" then pop:inspect(id,wolf.id) end
+    if arg=="inspect" then pop:inspect(id,a and a.species or ref.TESForm.m_formID) end
+    if arg=="skills" then
+     local values={}
+     for i=8,32 do if i~=11 then values[#values+1]=av:GetIntModifiedActorValue(i) end end
+     lines[#lines+1]=("av %08x %08x %s"):format(id,ref.TESForm.m_formID,table.concat(values,","))
+    end
     if tonumber(arg)==uid then
      pc:ExitVanityCamera()
      pc.PlayerCameraManager:StopVanityCameraTimer()
@@ -179,6 +221,25 @@ actions.shore=function(arg)
  end
  step()
  return "walking"
+end
+actions.herolevel=function(arg)
+ assert(KompNoAI and PopTest and PopTest.pop:idle())
+ assert(arg=="40" or arg=="300")
+ engineCommand("player.setlevel "..arg)
+ return "sent"
+end
+actions.impden=function()
+ assert(KompNoAI and PopTest and PopTest.pop:idle())
+ engineCommand("coc RobbersGlenCave",true)
+ return "travel"
+end
+actions.group=function()
+ assert(KompNoAI and PopTest and not PopTest.group and PopTest.pop:idle())
+ PopTest.group=true
+ engineCommand("player.placeatme 0000c20d 1 125 0")
+ engineCommand("player.placeatme 0001e649 1 200 2")
+ engineCommand("player.placeatme 0006e912 1 240 3")
+ return "group"
 end
 actions.actorproof=function()
  assert(KompNoAI)

@@ -512,6 +512,14 @@ class Travel(Run):
         time.sleep(2)
         place = tuple(map(float, self.g.ask(WHERE).split()[:3]))
         assert math.dist(place, (-274008, 49180, 194)) < 45, f"V9 quay not loaded: {place}"
+        if os.environ.get("KOMP_RETURN_FILM"):
+            from komp_menu_film import Tape
+            with Tape(self.g.pid, self.g.run / "boat.mp4"):
+                self.sail()
+        else:
+            self.sail()
+
+    def sail(self):
         self.g.ask(SAIL_AIM)
         time.sleep(1)
         seen = self.g.screen("V9_plaque", self.words["sail"])

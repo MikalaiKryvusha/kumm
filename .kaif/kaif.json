@@ -19,9 +19,9 @@
     "callName": "Николай",
     "spokenProjectName": "Кей Ю Эм Эм",
     "voiceFileTool": [
-      "D:/work/ai_sandbox/tools/silero_tts/venv/Scripts/python.exe",
+      "D:/work/_devtools/silero_tts/venv/Scripts/python.exe",
       "-I",
-      "D:/work/ai_sandbox/tools/silero_tts/say.py",
+      "D:/work/_devtools/silero_tts/say.py",
       "--file",
       "{file}"
     ]
@@ -68,6 +68,10 @@
   "build": "0f17a58cd57c",
   "contextWindow": {
     "owner": "kimi-krinik",
+    "warnPct": 70,
+    "cutPct": 75,
+    "closePct": 80,
+    "forcePct": 90,
     "claudePolicy": "project"
   }
 }

@@ -14,6 +14,9 @@ mkdirSync(DIR, { recursive: true });
 for (const f of ['relay.mjs', 'next-chat.mjs']) copyFileSync(join(HERE, f), join(DIR, f));
 mkdirSync(join(ROOT, 'tools'));
 copyFileSync(join(SRC, 'tools/open_chat.mjs'), join(ROOT, 'tools/open_chat.mjs'));
+mkdirSync(join(ROOT, '.kaif/hooks'), {recursive:true});
+writeFileSync(join(ROOT, '.kaif/kaif.json'), '{}');
+copyFileSync(join(SRC,'.kaif/hooks/codex-window-state.mjs'), join(ROOT,'.kaif/hooks/codex-window-state.mjs'));
 const T = join(ROOT, 'transcript.jsonl'), CALLS = join(ROOT, 'calls.jsonl'), CFG = join(ROOT, 'config.json'), KEY = 'k'.repeat(40);
 const lines = (f) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter(Boolean) : []);
 const results = [], ok = (name, c, extra = '') => results.push([name, !!c, extra]);
@@ -28,9 +31,12 @@ const s = createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }).
   appendFileSync(calls, JSON.stringify({ m: q.method, p: q.url, b: b ? JSON.parse(b) : null }) + String.fromCharCode(10));
   if (q.method === 'GET') return end(200, [{ id: 'side', sessionId: 'side', permissionMode: 'auto' }, old,
     { ...old, engine: 'codex', sessionId: 'run-2', id: 'parent', permissionMode: 'default' }]);
-  if (q.method === 'POST' && q.url === '/api/chats') return end(201, { id: JSON.parse(b).title.includes('broken') ? 'bad' : 'new' });
+  if (q.method === 'POST' && q.url === '/api/chats') return end(201, { id: ['broken','pending','access','wrong'].find(x=>JSON.parse(b).title.includes(x)) || '11111111-2222-3333-4444-555555555555' });
   if (q.url === '/api/chats/bad/messages') return end(500, { error: 'no message today' });
-  if (q.url.endsWith('/full-auto')) return end(200, {id:'new', fullAuto: !q.url.includes('/bad/'), fullAccess:false});
+  if (q.url.endsWith('/full-auto')) {
+    const id=q.url.split('/')[3];
+    return end(200, {id:id==='wrong'?'another':id, fullAuto:id!=='broken', fullAccess:id==='access', nextSettings:id==='pending'?{mode:'full-auto'}:{}});
+  }
   end(q.method === 'POST' ? 202 : 200, { ok: true }); }); });
 s.listen(0, '127.0.0.1', () => writeFileSync(cfg, JSON.stringify({ port: s.address().port, token: key })));`;
 
@@ -55,22 +61,19 @@ try {
   for (let i = 0; i < 100 && !existsSync(CFG); i++) await new Promise((r) => setTimeout(r, 50));
 
   const a = open({ title: 'Work' });
-  const [list, create, tune, say] = a.calls;
-  ok('one chat is opened by four calls, exit 0', a.code === 0 && a.calls.length === 4 && list.m === 'GET', a.log);
-  ok('the new chat has the project, the agent and the MODE OF THE OLD CHAT, not of another one', create?.b.projectId === 'kumm' && create.b.engineId === 'claude'
-    && create.b.permissionMode === 'acceptEdits' && create.b.title === 'Work · чат 2', JSON.stringify(create));
-  ok('model and effort are taken over', tune?.m === 'PATCH' && tune.p === '/api/chats/new' && tune.b.model === 'opus' && tune.b.effort === 'xhigh');
-  ok('the first message is the order to go on', say?.p === '/api/chats/new/messages' && say.b.text === 'resume auto-relay continue');
+  const [list, create, tune, mode, say] = a.calls;
+  ok('automatic successor', a.code===0 && a.calls.length===5 && list.m==='GET' && create.b.projectId==='kumm' && create.b.permissionMode==='default' && create.b.engineId==='codex',a.log);
+  ok('Full Auto before first assignment', mode?.p.endsWith('/full-auto') && mode.b.scope==='full-auto' && mode.b.confirmed===true && say?.p===mode.p.replace('full-auto','messages') && say.b.text==='resume auto-relay continue');
+  ok('coordinator settings',tune?.b.model==='gpt-6.3-astra' && tune.b.effort==='high');
   ok('the key is in no log', !a.log.includes(KEY));
-
-  const b = open({ title: 'broken' });
-  ok('a chat that took no message: FAILED, and no second chat by the CLI', b.code === 1 && /open FAILED: RemoteLLM chat bad failed/.test(b.log) && !/claude --bg/.test(b.log), b.log);
-
-  const c = open({ spawnedFrom: 'nobody' });
-  ok('an unknown old chat goes to the CLI, a CLI that fails is told', c.code === 1 && /does not know the old chat → claude --bg exit [^0]/.test(c.log) && c.calls.length === 1, c.log);
-
-  const d = open({}, { REMOTELLM_CONFIG: join(ROOT, 'none.json') });
-  ok('no server settings: the CLI is asked, nothing is posted', d.code === 1 && /RemoteLLM does not answer/.test(d.log) && d.calls.length === 0, d.log);
+  for (const title of ['broken','pending','access','wrong']) {
+    const b=open({title});
+    ok('no delivery for '+title, b.code===1 && b.calls.length===4 && b.calls.at(-1).p.endsWith('/full-auto') && b.log.includes('Full Auto was not confirmed'), b.log);
+  }
+  const c=open({spawnedFrom:'nobody'});
+  ok('unknown parent',c.code===1 && c.calls.length===1 && !c.log.includes('claude --bg'),c.log);
+  const d=open({}, {REMOTELLM_CONFIG:join(ROOT,'none.json')});
+  ok('offline',d.code===1 && !d.calls.length && !d.log.includes('claude --bg'),d.log);
 
   const e = open({ active: false });
   ok('a stopped run opens nothing', e.code === 0 && e.calls.length === 0 && /was stopped while waiting/.test(e.log), e.log);
@@ -87,7 +90,7 @@ try {
       mode?.m === 'POST' && mode.p.endsWith('/full-auto') && mode.b.scope === 'full-auto' &&
       mode.b.confirmed === true && mode.b.projectId === 'kumm' && mode.b.engineId === 'codex' &&
       (title === 'broken' ? r.status === 1 && calls.length === 4 :
-        r.status === 0 && calls.length === 5 && message.p === '/api/chats/new/messages' && message.b.text === 'resume\nTravel'), r.stderr);
+        r.status === 0 && calls.length === 5 && message.p === mode.p.replace('full-auto','messages') && message.b.text.startsWith('resume\nTravel') && message.b.text.includes('KAIF helper closure') === !role), r.stderr);
   }
 } catch (e) { ok(`crashed: ${e.message}`, false); }
 server.kill();

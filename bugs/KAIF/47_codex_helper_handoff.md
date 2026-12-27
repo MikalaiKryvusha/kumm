@@ -1,7 +1,7 @@
 # KAIF bug: Codex helper handoff loops on the coordinator's root files
 
 kaif-fp: codex-context :: helper-handoff-requires-project-files :: v2.11
-**Delivered upstream:** NOT YET
+**Delivered upstream:** https://github.com/MikalaiKryvusha/KAIF/issues/246
 
 Delivery attempt on 26 December 2026 failed at the GitHub CLI authentication check. No issue was created by this command.
 **Autocapture:** KAIF 2.11 · KUMM · programming · Russian · English skills and Russian contour · origin · Codex on Windows · Node 24.15.0 · 26 December 2026
