@@ -242,6 +242,9 @@ STAGE = """
  local blows,opponent,foe=BLOWS,OPPONENT,nil
  for _,p in ipairs(opponent and FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then
   local o=p.ActorValuesPairingComponent.ObjectRefComponent if valid(o) and ("%08x"):format(o.FormIDInstance)==opponent then foe=p end end end
+ local alive,watched={},{WATCHED}         -- who of the people of this shot still lives. The frame of a death goes into a file beside the track, the cutter wants it
+ for _,p in ipairs(#watched>0 and FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then
+  local o=p.ActorValuesPairingComponent.ObjectRefComponent for _,w in ipairs(watched) do if valid(o) and ("%08x"):format(o.FormIDInstance)==w then alive[w]=p end end end end
  if not (KompFilmCamera and valid(KompFilmCamera)) then
   local l=hero:K2_GetActorLocation() local place={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=l.X,Y=l.Y,Z=l.Z+200},Scale3D={X=1,Y=1,Z=1}}
   KompFilmCamera=gs:BeginDeferredActorSpawnFromClass(pc,StaticFindObject("/Script/Engine.CameraActor"),place,1,nil,1)
@@ -268,7 +271,8 @@ STAGE = """
    pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) input:InjectInputVectorForAction(forward,{X=STRIDE,Y=0,Z=0},{},{})
   end
   if foe and valid(foe) then local t=foe:K2_GetActorLocation() yaw=turnto(yaw,math.deg(math.atan(t.Y-l.Y,t.X-l.X)),6*speed) pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) end
-  for _,b in ipairs(blows) do if n>=b and n<b+4 and valid(input) and valid(attack) then input:InjectInputVectorForAction(attack,{X=1,Y=0,Z=0},{},{}) end end
+  for w,p in pairs(alive) do if valid(p) and p:IsDead() then alive[w]=nil local f=io.open("OBITUARY","a") if f then f:write(n.." "..w.."\\n") f:close() end end end
+  for i,b in ipairs(blows) do if n==b and #watched>0 and not alive[opponent] then blows[i],b=-9,-9 end if n>=b and n<b+4 and valid(input) and valid(attack) then input:InjectInputVectorForAction(attack,{X=1,Y=0,Z=0},{},{}) end end
   if AIM and castat and n<castat+60 then pc:SetControlRotation({Pitch=AIM,Yaw=yaw,Roll=0}) end
   if castat and n>=castat and n<castat+4 and valid(input) and valid(cast) then input:InjectInputVectorForAction(cast,{X=1,Y=0,Z=0},{},{}) end
   local eye,look
@@ -369,6 +373,7 @@ def lua(shot, trackfile):
     says = "{" + ",".join("{%d,%s}" % (n, json.dumps(line)) for n, line in said) + "}"
     # hero.strike: the parts of the shot at which the key of the blow goes down for four frames. hero.face: the number of the person he keeps his eyes on, 1 is the first of `people`
     blows = "{" + ",".join(str(front(shot) + 1 + round(part * length(shot))) for part in hero.get("strike", [])) + "}"
+    watched = ",".join(map(json.dumps, shot.get("mages", []))) if "people" in shot else ""
     opponent = json.dumps(shot["mages"][hero["face"] - 1]) if "face" in hero and "mages" in shot else "nil"
     focus = "{%.0f,%.2f}" % (shot["focus"][0] * 100, shot["focus"][1]) if "focus" in shot else "nil"      # focus: [metres to the sharp plane, f-stop]
     lamps = "local wave\n"
@@ -386,7 +391,7 @@ def lua(shot, trackfile):
         lamps += "\n" + MARCH.replace("ROWS", ",".join(rows)).replace("FIRST", str(front(shot) + 1)).replace("LONG", str(length(shot))).replace("LEAD", str(front(shot))).replace("NOTE", Path(trackfile).with_name(Path(trackfile).stem + "_people.txt").as_posix())
     else:
         lamps += "\n local march"
-    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("BLOWS", blows).replace("OPPONENT", opponent).replace("STRIDE", str(hero.get("stride", 1))).replace("AIM", str(hero.get("aim", "nil"))).replace("FOCUS", focus)
+    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("BLOWS", blows).replace("OPPONENT", opponent).replace("WATCHED", watched).replace("OBITUARY", Path(trackfile).with_name(Path(trackfile).stem + "_deaths.txt").as_posix()).replace("STRIDE", str(hero.get("stride", 1))).replace("AIM", str(hero.get("aim", "nil"))).replace("FOCUS", focus)
 
 
 def named(shot, run):
@@ -609,6 +614,9 @@ def take(name, shot_id, label=None):
         print(r.g.ask(OFF))
     spoiled = "" if open_world(r) else "REJECTED, a window of the game stood over the world"
     print(spoiled or "no window came during the take")
+    deaths = file.with_name(file.stem + "_deaths.txt")
+    if deaths.exists():         # counted from the first frame between the cuts, the handle is not in it
+        print("DEATHS", "; ".join(f"frame {int(n) - 1 - front(shot)} of the shot, {int(n) - 1} of the file, person {shot['mages'].index(ref) + 1}" for n, ref in map(str.split, deaths.read_text().splitlines())))
     target.with_suffix(".json").write_text(json.dumps({"shot": shot, "frames": frames, "rays": said, "verdict": spoiled}, indent=1, ensure_ascii=False), "utf-8")
     print(proofs(target, frames, front(shot)))
     return 0

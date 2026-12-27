@@ -343,6 +343,31 @@ local down=false function FindFirstOf() return thing{InjectInputVectorForAction=
         self.assertEqual(90, seen[-1][2])
         self.assertTrue(all(abs(b[2] - a[2]) <= 6.01 for a, b in zip(seen, seen[1:])))
 
+    def test_no_blow_at_a_dead_foe_and_his_death_is_written_down(self):
+        """The foe dies at frame 100, before the second blow: the key goes down once, the file names the frame and the man, the other one lives on."""
+        shot = copy.deepcopy(ROWS["s27"])
+        shot.pop("say")
+        shot["hero"].update(strike=[.2, .7], face=2)
+        shot.update(mages=["ff000001", "ff000002"], people=[{}, {}])
+        world = """
+local now=0
+local function pawn(id,dies) return thing{ActorValuesPairingComponent=thing{ObjectRefComponent=thing{FormIDInstance=id}},K2_GetActorLocation=function() return {X=1000,Y=9000,Z=590} end,IsDead=function() return now>=dies end} end
+local PAWNS={pawn(0xff000001,99999),pawn(0xff000002,100)} function FindAllOf(k) return k=="VPairedPawn" and PAWNS or {} end
+local KEY={} local find=StaticFindObject function StaticFindObject(n) if n:find("Combat_Attack") then return KEY end return find(n) end
+local down=false function FindFirstOf() return thing{InjectInputVectorForAction=function(_,a) if a==KEY then down=true end end} end
+"""
+        with folder() as where:
+            way, log = Path(where) / "track.txt", Path(where) / "log.txt"
+            stage.write(shot, way)
+            frames = len(stage.track(shot))
+            lua(FAKE.replace("LOG", (Path(where) / "unused.txt").as_posix()).replace("YAW", "0") + world + stage.lua(shot, way)
+                + f"local out=io.open('{log.as_posix()}','w') for n=1,{frames} do now=n down=false each(n) if down then out:write(n..'\\n') end end out:close()")
+            pressed = [int(line) for line in log.read_text().split()]
+            deaths = (Path(where) / "track_deaths.txt").read_text().split()
+        first = stage.front(shot) + 1 + round(.2 * stage.length(shot))
+        self.assertEqual([first + i for i in range(4)], pressed)
+        self.assertEqual(["100", "ff000002"], deaths)
+
     def test_follow_stays_behind_the_walking_hero(self):
         shot = copy.deepcopy(ROWS["s14"])
         shot["hero"]["walk"] = [[4000 / stage.UNREAL, -2000 / stage.UNREAL]]           # straight on from the stand-in's mark, yaw 0
