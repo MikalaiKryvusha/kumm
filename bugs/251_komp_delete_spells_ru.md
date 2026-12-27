@@ -35,3 +35,11 @@ The 19 December pre-test quicksave in .work/komp-editor/backup58 and the 20 Dece
 The 17:55 All tab showed only the starting heal, a fire arrow scroll and Clairvoyance after manual deletions. The plugin did not protect Beast Tongue or Flare. [OWNER] 17:55 «верни, чего лишего удалил». Check the selected spell and protect innate abilities before any repeat. The two test mudcrabs FF000865/FF00086C and sheep FF000861/FF000862 were disabled earlier by instance ID after checking class, base and proximity. Four visible before, zero after. The installed actions.lua was restored byte-for-byte.
 
 At 17:56 the owner approved the two restoration commands. The game acknowledged adding 000A97DF and 00047AE9. After reopening Magic, All showed Flare, Beast Tongue, Heal Minor Wounds, the Fire Arrow scroll and Clairvoyance. No test spells remained visible. Live check only, no save written by the agent. The Russian keyboard layout was restored.
+
+## The button of Full in the game · 27 December 2026, 19:24, run d425first, build 6 in the trial 4a17ba136c1a
+
+- ✅ The question is whole and readable, «Удалить заклинание «Звездный свет»?», by the button and by the key, `D1_button_question.webp`. Until build 5 it was a single question mark.
+- 🔴 The answer «Да» deletes nothing, twice out of twice. The log of the module, `.work/sliders8/runs/d425first/logs/MSPR_magic.log`, lines 459, 460, 470, 471: `Magic close … choice=1`, then within a millisecond `Magic refusal … reason=apply occupied`.
+- **Read in the code, not measured:** `delete.hpp`, `apply()` refuses while `tile(1001)` exists. The step runs right behind the close, the message window of the question itself is not gone yet, so the module takes its own window for a foreign one. How many frames that window lives nobody has measured. Build 7 holds the same line.
+- The first `GetMessage` behind the question is empty both times, the right text comes 1 to 2 ms later, lines 457 and 468. Build 7 withdraws the consent on that empty answer, reproduced on the stand by life21 2: no deletion in either language.
+- Fixing: build 8 by combat23, both orders of events go into its stand, then a second pair of eyes, then D1 again on a throwaway hero. D2 to D4 wait for a green D1.

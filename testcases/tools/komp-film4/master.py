@@ -103,7 +103,7 @@ def film(language, music="theme", draft=""):
             else:
                 source = folder / "card.png"
                 animatic.card(source, 3)
-                head, look = ["-loop", "1", "-t", "9", "-i", str(source)], "fade=t=in:st=0:d=0.5"
+                head, look = ["-loop", "1", "-framerate", str(RATE), "-t", "9", "-i", str(source)], "fade=t=in:st=0:d=0.5"
             look += f",scale=3840:2160:force_original_aspect_ratio=increase:flags=lanczos,crop=3840:2160,fps={RATE},tpad=stop_mode=clone:stop_duration=8"
             if key == "s12":
                 look += f",fade=t=out:st={long * .55:.3f}:d=0.12"
