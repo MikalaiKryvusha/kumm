@@ -28,13 +28,16 @@ KUMM = Path(__file__).resolve().parents[2]
 WORK, TOOLS = KUMM / ".work", KUMM / "testcases/tools"
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered")
 # The published 0.5.0, catalogue b27f6a4bcaab. It is the only pack kept on this machine since 27 December 2026, the older ones lie on GitHub.
-# 0.5.1 composes from it since 27 December 2026, its digits stand in BASES of tools/pack050/build.py.
+# 0.6.0 composes from it, its digits stand in BASES of tools/pack050/build.py. The repairs that were to be 0.5.1 are merged into 0.6.0, one version by his word of
+# 27 December 2026 19:07.
 P050 = WORK / "trial047/f17"
 # version: (the private half, `github` in it is the public one, the base of the composer, the packs before, mod list check)
 VERSIONS = {
-    "0.5.1": (WORK / "ft_047", P050, [P050], True),
+    "0.6.0": (WORK / "ft_060_places", P050, [P050], True),
 }
 # The published launchers and the sources the stands are built with.
+# The archives of the authors the nature of 0.6.0 is made of, tools/pack050/wildlife.py.
+WILDLIFE = KUMM.parent / "OblivionRemastered/source"
 LAUNCHERS, LAUNCHER_TREE = WORK / "updates/exe", WORK / "launcher056"
 PY = [sys.executable, "-B", "-X", "utf8"]
 STARTED = time.time()
@@ -63,7 +66,7 @@ class Version:
         self.out = WORK / f"komp{self.digits}" / name if name else None
         self.pack = self.out / self.folder if name else None
         temp = str(WORK / "tmp")
-        self.env = dict(os.environ, TEMP=temp, TMP=temp, GAME=str(GAME), BASE=str(self.base), KOMP_LAUNCHER_TREE=str(LAUNCHER_TREE))
+        self.env = dict(os.environ, TEMP=temp, TMP=temp, GAME=str(GAME), BASE=str(self.base), KOMP_LAUNCHER_TREE=str(LAUNCHER_TREE), KOMP_WILDLIFE_SOURCE=str(WILDLIFE))
 
     def dirty(self):
         return [f"{half.name}: {line}" for half in (self.private, self.public) for line in git(half, "status", "--short").splitlines()]
