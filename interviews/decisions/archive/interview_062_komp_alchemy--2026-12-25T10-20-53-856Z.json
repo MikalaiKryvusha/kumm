@@ -1,0 +1,32 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_062_komp_alchemy.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-25T10:20:53.856Z",
+  "atHuman": "25 декабря 2026, 13:20 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "B",
+      "text": "",
+      "comment": ""
+    },
+    "Q3": {
+      "choice": "B",
+      "text": "",
+      "comment": ""
+    },
+    "Q4": {
+      "choice": "B",
+      "text": "",
+      "comment": "вещи, поднимающие алхимию, действиют так, что поднятое значение алхимии учавствует в варке, и влияет напрямую на механику без условий и обходных путей. Носишь кольцо с алхимией +25? эти 25 очков учавстввуют во всех расчетах, без исключений"
+    }
+  },
+  "rev": "be53c15701442150c1e02b22fec45c46d3476d6ea76636fe8cb62a2c83e25357",
+  "revAfter": "eaf7ec2785c34aa5e3403559bfab1cda30fbfadcb3cb5fdb01be8c1a48993007"
+}

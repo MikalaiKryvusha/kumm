@@ -1,0 +1,22 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_064_komp_flowers_arrows.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-25T11:20:53.817Z",
+  "atHuman": "25 декабря 2026, 14:20 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "C",
+      "text": "200 стрел",
+      "comment": ""
+    }
+  },
+  "rev": "450bd6f576a4471e02593682d1f538e8fa558e4fda963cf57185f3d95765c6c7",
+  "revAfter": "f75f97b00343300e099f11ec2441befe1713f82b31258ad316d212611230552c"
+}

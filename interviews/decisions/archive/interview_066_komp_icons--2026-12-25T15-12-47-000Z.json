@@ -1,0 +1,27 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_066_komp_icons.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-25T15:12:47.000Z",
+  "atHuman": "25 декабря 2026, 18:12 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    },
+    "Q3": {
+      "choice": "D",
+      "text": "лицом к игроку, шип вниз",
+      "comment": ""
+    }
+  },
+  "rev": "b4fb9c96b18c0d4b3143d3419a41aea1597673722545337e2df685e2bee00cc3",
+  "revAfter": "7350a105d400d5ce5c6a10bfc3787a2263d339d619fe913ac64d5b2b5d7a3ab5"
+}

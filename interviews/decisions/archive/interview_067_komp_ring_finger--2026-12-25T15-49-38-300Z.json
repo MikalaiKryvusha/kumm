@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_067_komp_ring_finger.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2026-12-25T15:49:38.300Z",
+  "atHuman": "25 декабря 2026, 18:49 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "B",
+      "text": "",
+      "comment": ""
+    }
+  },
+  "rev": "84d54c2fa127072bf352db57669b6fd49b784bc14b51c3a780224c3e269f411c",
+  "revAfter": "a55fdbb08170a48bfec409580f4245286344abb2ef8953415d8d3c68c17308c1"
+}
