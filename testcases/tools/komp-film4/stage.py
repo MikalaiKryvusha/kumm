@@ -17,6 +17,7 @@ the world. A take is refused while r.Lumen.Reflections.Allow or r.Lumen.Hardware
 import json
 import math
 from pathlib import Path
+import re
 import subprocess as sp
 import sys
 import time
@@ -217,6 +218,9 @@ STAGE = """
   gs:FinishSpawningActor(KompFilmCamera,place,1)
   KompFilmCamera.CameraComponent.bConstrainAspectRatio=false
  end
+ local pp=KompFilmCamera.CameraComponent.PostProcessSettings local focus=FOCUS
+ pp.bOverride_DepthOfFieldFstop=focus~=nil pp.bOverride_DepthOfFieldFocalDistance=focus~=nil
+ if focus then pp.DepthOfFieldFocalDistance=focus[1] pp.DepthOfFieldFstop=focus[2] end
  pc:SetViewTargetWithBlend(KompFilmCamera,0,0,0,false)
  local at,yaw,speed,heading=1,pc:GetControlRotation().Yaw,nil,nil
  LAMPS
@@ -231,7 +235,7 @@ STAGE = """
   local to=way[at]
   if to and (way[at+1] or (to[1]-l.X)^2+(to[2]-l.Y)^2>110^2) and valid(input) and valid(forward) then
    yaw=turnto(yaw,math.deg(math.atan(to[2]-l.Y,to[1]-l.X)),1.6*speed)
-   pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) input:InjectInputVectorForAction(forward,{X=1,Y=0,Z=0},{},{})
+   pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) input:InjectInputVectorForAction(forward,{X=STRIDE,Y=0,Z=0},{},{})
   end
   if castat and n>=castat and n<castat+4 and valid(input) and valid(cast) then input:InjectInputVectorForAction(cast,{X=1,Y=0,Z=0},{},{}) end
   local eye,look
@@ -292,11 +296,12 @@ def lua(shot, trackfile):
     cast = front(shot) + 1 - hero.get("lead", CAST) + round(hero["cast"] * length(shot)) if "cast" in hero else "nil"      # hero.cast: when the spell leaves the hand, a part of the shot
     said = sorted((front(shot) + 1 + round(part * length(shot)), line) for part, line in shot.get("say", []))      # say: [part of the shot, line of the console], @1 @2 @3 are the mages
     says = "{" + ",".join("{%d,%s}" % (n, json.dumps(line)) for n, line in said) + "}"
+    focus = "{%.0f,%.2f}" % (shot["focus"][0] * 100, shot["focus"][1]) if "focus" in shot else "nil"      # focus: [metres to the sharp plane, f-stop]
     lamps = "local wave"
     if "wave" in shot:                          # from: the part of the shot at which the hero's own light is lit, speed: metres a second, reach: metres
         w = shot["wave"]
         lamps = (WAVE_LUA.replace("PERFRAME", f"{w['speed'] * 100 / FPS:.2f}").replace("FIRST", str(front(shot) + 1 + round(w["from"] * length(shot)))).replace("REACH", str(w["reach"] * 100)))
-    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says)
+    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("STRIDE", str(hero.get("stride", 1))).replace("FOCUS", focus)
 
 
 def named(shot, run):
@@ -340,6 +345,8 @@ def dress(name, robe=None):
     r, F = stand(name)
     import komp_rings  # its imports know the way to komp-combat
     import cases
+    r.god(True)                     # three mages kill him in five seconds, run f4b, and a load menu stands over the world
+    r.calm(True)
     print(r.g.ask(OFF), r.g.ask(COUNTER_OFF))
     for _ in range(5):
         seen = r.g.ask(cases.VIEW)
@@ -412,6 +419,12 @@ def look(name, *ids):
     return 0
 
 
+def following(shot_id):
+    """The number after the highest one. Refused takes are deleted, so a count of the files gives a number that is taken."""
+    known = [int(m[1]) for m in (re.fullmatch(re.escape(shot_id) + r"_(\d+)", p.stem) for p in TAKES.glob(shot_id + "_*.mp4")) if m]
+    return f"{max(known, default=0) + 1:02d}"
+
+
 def take(name, shot_id, label=None):
     data, rows = choice()
     shot = rows[shot_id]
@@ -420,8 +433,7 @@ def take(name, shot_id, label=None):
     r, F = stand(name)
     said = r.g.ask(F.CVARS, " ".join(RAYS))
     assert said.split() == [f"{n}=1" for n in RAYS], "no take without the rays: " + said
-    number = 1 + len(list(TAKES.glob(shot_id + "_*.mp4")))
-    target = TAKES / f"{shot_id}_{label or f'{number:02d}'}.mp4"
+    target = TAKES / f"{shot_id}_{label or following(shot_id)}.mp4"
     assert not target.exists(), target
     shot = named(shot, r.g.run)
     ready(r, F, shot, data, None)

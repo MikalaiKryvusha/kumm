@@ -17,7 +17,7 @@ FAKE = """
 local log=io.open("LOG","w")
 local L={X=1000,Y=2000,Z=590}
 local function thing(t) return setmetatable(t or {},{__index=function() return function() end end}) end
-local lens local cam=thing{CameraComponent=thing{SetFieldOfView=function(_,v) lens=v end}}
+local lens local cam=thing{CameraComponent=thing{PostProcessSettings={},SetFieldOfView=function(_,v) lens=v end}}
 local dilation=1 local eye,look
 cam.K2_SetActorLocationAndRotation=function(_,a,b) eye,look=a,b end
 local gs=thing{SetGlobalTimeDilation=function(_,_,v) dilation=v end,BeginDeferredActorSpawnFromClass=function() return cam end}
@@ -27,7 +27,7 @@ local pc=thing{K2_GetPawn=function() return hero end,GetControlRotation=function
 function controller() return pc end
 function valid(x) return x~=nil and x~=false and not rawget(x,"dead") end
 local forward,cast={}, {}
-function StaticFindObject(n) if n:find("GameplayStatics") then return gs elseif n:find("MovementForward") then return forward elseif n:find("Combat_Cast") then return cast else return {} end end
+function StaticFindObject(n) if n:find("GameplayStatics") then return gs elseif n:find("MovementForward") then return forward elseif n:find("Combat_Cast") then return cast else return thing{} end end
 function FindAllOf() return {} end
 local walked,casts,first=false,0,nil
 function FindFirstOf() return thing{InjectInputVectorForAction=function(_,a) if a==forward then walked=true elseif a==cast then casts=casts+1 end end} end
@@ -75,7 +75,7 @@ def fly(stuck="false", obeys="dilation"):
 
 class Geometry(unittest.TestCase):
     def test_every_shot_is_sound(self):
-        self.assertEqual(25, sum("camera" in s for s in ROWS.values()))
+        self.assertEqual(24, sum("camera" in s for s in ROWS.values()))
         for shot in ROWS.values():
             for key in ("discover", "first", "last", "reason", "reject", "place", "bars", "launch"):
                 self.assertTrue(key in shot, (shot["id"], key))
@@ -102,7 +102,7 @@ class Geometry(unittest.TestCase):
 
     def test_street_looks_along_the_lamps(self):
         a, b = (21242, 61875, 3772), (23964, 64686, 4200)
-        shot = dict(ROWS["s04"], camera=dict(ROWS["s04"]["camera"], a=a, b=b, side=[0, 0], look_high=13))
+        shot = dict(stage.choice()[1]["t04"], camera=dict(stage.choice()[1]["t04"]["camera"], a=a, b=b, side=[0, 0], look_high=13))
         row = stage.track(shot)[stage.front(shot)]
         self.assertAlmostEqual(math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) - 90, row[5], delta=.5)
         self.assertGreater(row[4], 0)
@@ -274,6 +274,18 @@ class Captions(unittest.TestCase):
                 animatic.F = kept
         self.assertEqual("s24_01.mp4", file.name)               # the refused one stays out although it is newer
         self.assertAlmostEqual((stage.HANDLE + 45 + 15) / 60, at)
+
+    def test_a_new_take_never_meets_an_old_one(self):
+        """The first take was refused and deleted, the second one stands: on 27 December the third was called the second and the stand refused to film."""
+        with folder() as where:
+            kept, stage.TAKES = stage.TAKES, Path(where)
+            try:
+                self.assertEqual("01", stage.following("s01"))
+                for name in ("s01_02.mp4", "s01_probe.mp4", "s010_07.mp4"):
+                    (Path(where) / name).write_bytes(b"")
+                self.assertEqual("03", stage.following("s01"))
+            finally:
+                stage.TAKES = kept
 
     def test_lines_are_even(self):
         import animatic

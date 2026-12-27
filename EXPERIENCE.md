@@ -19,6 +19,20 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0898 · 2026-12-27 · ❌→✅ · #oblivion #stand #film #waiting #channel
+class: a-wait-that-ran-out-read-as-done
+mechanized: `stand.py do` of the film refuses a second script while one speaks to the game (`busy.txt`), `shut.py` closes a game whose channel is shut
+**Context:** takes for film 4 ran in the background, a loop of 110 s waited for the third «exit».
+**Result:** ❌ the loop ended by its limit, its notice said «completed», and I started the next script beside a take that still held the frames. The game answered nobody, the channel shut, one take was lost. ✅ The window was asked to close by WM_CLOSE from its own desktop: exit 0, 64 saves verified.
+**Lesson:** a loop with a limit has two ends. Print which one it was, and let the next step ask the thing itself, never the loop. Steps that share one channel go into one chain or behind one lock.
+**Trigger:** «wait until X, at most N seconds» and then a step that needs X → test X again in that step.   → link: manuals/cinematography/EPIC.md, traps
+
+### EXP-0899 · 2026-12-27 · ✅ · #film #oblivion #scouting #craft
+**Context:** the opening of film 4 stood on a «street of lamps» computed from the plugin files, and on cameras chosen without a picture.
+**Result:** ❌ the line of lamps ran through houses, seven stills of walls. ✅ One still from 130 m straight down showed the whole district and its axis in ten seconds. Eight frames of masters, looked at before the game, had already said where the lens belongs: at the chest, with the light behind the figure. The first still by that rule was the opening.
+**Lesson:** numbers find candidates, a look from above finds the place, a reference frame finds the lens. In this order each step costs seconds.
+**Trigger:** a place known only from data → a still from above first. A camera to be chosen → two reference frames beside it first.   → link: manuals/cinematography/EPIC.md, Reference frames
+
 ### EXP-0900 · 2026-12-27 · ❌→✅ · #pages #phone #handover #windows
 class: a-line-of-the-handover-nobody-asked
 mechanized: `tools/private_pages.mjs` asks every page over HTTPS and starts the silent ones
