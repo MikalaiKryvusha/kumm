@@ -11,6 +11,7 @@
 | `bars.json`, `beats.py` | the bars of the theme and of the orchestral take, and how they were found |
 | `animatic.py` | the rough cut from stand-ins or takes, and its sheet at the width of a phone |
 | `places.py` | places, lamps, streets, halls, weathers, spells and the numbers of the captions, read from the plugins |
+| `weigh.py` | how dark a frame is, how much of it is bright, warm or cold, and where the light lies. For a still beside its reference frame |
 | `test_stage.py` | the tests. The Lua of a take runs in Lua 5.4 against stand-ins of the engine |
 
 Order of a shoot: the yes of the coordinator, the lock, `node tools/hooks/film-manual.mjs --read <digest>`, `stage.py dry <shot>`, then beside the open game `look`, and `take` when the angle is chosen.

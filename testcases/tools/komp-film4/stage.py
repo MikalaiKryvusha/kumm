@@ -6,7 +6,7 @@ Without the game:
 
 Beside an open game, with the yes of the coordinator and the lock held (stand.py do <run> stage.py ...):
   probe                                    a spell flies ten frames at full speed, thirty at a tenth, then at full speed again: does its way per frame follow
-  look <shot>[@hour][,<shot>...]           the hero to the place, three small stills on the way of the camera, then one from each other angle of `scout`
+  look <shot>[@hour][:weather][,<shot>...] the hero to the place, three small stills on the way of the camera, then one from each other angle of `scout`. s02@20.5:rain
   take <shot> [name]                       the take in 4K, 60 frames a second, straight to F, with half a second more at both ends, then first, middle and last frame and a sheet
 
 The world runs 1/60 s times its speed for every frame of the film, so slow motion is SetGlobalTimeDilation written before the frame is held. The camera moves by the film and not by
@@ -41,6 +41,12 @@ def shots():
             twin = rows[s["same_as"]]
             s.update({k: twin[k] for k in ("hero", "hour", "weather", "camera", "pace", "scout") if k in twin})
     return data, rows
+
+
+def choice():
+    """All shots a stand may film: those of the cut and the spare ones, which wait for the eye to choose them."""
+    data, rows = shots()
+    return data, rows | {s["id"]: s for s in data["spare"]}
 
 
 def seconds(shot, music="theme"):
@@ -164,7 +170,7 @@ def judge(shot, rows):
 
 
 def dry(name="all", every=0):
-    _, rows = shots()
+    _, rows = choice()
     bad = 0
     for shot in rows.values() if name == "all" else [rows[name]]:
         if "camera" not in shot:
@@ -185,7 +191,7 @@ def dry(name="all", every=0):
 
 
 def listing():
-    data, rows = shots()
+    data, rows = choice()
     for key, about in data["launches"].items():
         print(key, "·", about)
         for s in rows.values():
@@ -286,13 +292,15 @@ def ready(r, F, shot, data, here):
 
 
 def look(name, *ids):
-    data, rows = shots()
+    data, rows = choice()
     r, F = stand(name)
     print("rays", r.g.ask(F.CVARS, " ".join(RAYS)))
     here = None
     for word in ",".join(ids).split(","):
+        word, _, weather = word.partition(":")
         key, _, hour = word.partition("@")
-        shot = dict(rows[key], hour=float(hour)) if hour else rows[key]
+        shot = dict(rows[key], **({"hour": float(hour)} if hour else {}), **({"weather": weather} if weather else {}))
+        mark = "".join("_" + v for v in (hour, weather) if v)
         here = ready(r, F, shot, data, here)
         path = track(shot)
         views = [("a", path[front(shot)]), ("b", path[(front(shot) + len(path) - HANDLE) // 2]), ("c", path[len(path) - HANDLE - 1])]
@@ -305,13 +313,13 @@ def look(name, *ids):
             still = dict(shot, hero={k: v for k, v in shot["hero"].items() if k not in ("walk", "cast")})
             print(shot["id"], label, r.g.ask(lua(still, file) + ' each(1) return "stands"'))
             time.sleep(2.5)
-            r.g.still(f"look_{shot['id']}{hour and '_' + hour}_{label}", 1280)
+            r.g.still(f"look_{shot['id']}{mark}_{label}", 1280)
     print(r.g.ask(OFF))
     return 0
 
 
 def take(name, shot_id, label=None):
-    data, rows = shots()
+    data, rows = choice()
     shot = rows[shot_id]
     wrong, _ = judge(shot, track(shot))
     assert not wrong, wrong

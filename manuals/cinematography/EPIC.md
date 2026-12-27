@@ -27,6 +27,30 @@
 | The action must not drown the person | Kevin Feige on The Avengers, [Rotten Tomatoes](https://editorial.rottentomatoes.com/article/kevin-feiges-oral-history-of-the-marvel-cinematic-universe) (search) | The hero is recognised by his outline in every chapter: one robe, one hood, one torch |
 | The last picture stays | Ross Evison, Sundance, same page: «The final image is important» | The hero at dawn before the capital, then the logo |
 
+## Reference frames
+
+Chosen and looked at on 27 December 2026, private copies for comparison in `F:/ai_sandbox/KUMM_TEMP/film4/ref`, never shown or published. Dark: share of the frame under 50 of 255, bright: over 180, measured by `weigh.py`.
+
+[OWNER] 27 December 2026 12:32 Minsk · «Ух какие кадры шикарные», said of the sheet of these eight and the tower below. The bar is the right one.
+
+
+| Frame | Dark | Bright | What makes it strong | Taken for |
+|---|---|---|---|---|
+| 1. 1917, the road through the ruins, [film-grab](https://film-grab.com/2020/09/01/1917/) | 59 % | 3.7 % | The light stands behind him, he is black from head to foot, three quarters of the height. The wet road carries the light down to his feet. One orange fire far off, all the rest without colour | the street s02, the lantern road s14 |
+| 2. 1917, before the burning church, same page | 31 % | 35 % | A wall of one colour, two black shapes on it, nothing else. The fire is out of focus, the outline is sharp | the burst s12, the hero in the fire s26 |
+| 3. Dune, two figures and a ship in the dust, [film-grab](https://film-grab.com/2022/06/24/dune-2021/) | 21 % | 0 % | The size comes from the haze: the giant has no edge, small lamps on it tell how large it is. The people hold one light and take a seventh of the height | the fort s16, the hill s19, fog as a means |
+| 4. Dune: Part Two, the hall, [film-grab](https://film-grab.com/2024/04/08/dune-part-2/) | 94 % | 1.3 % | Nine tenths are black. One shaft of light from above, a small back below in the middle, a crowd at the far end | the hall s09 to s11 |
+| 5. Dune: Part Two, the cloak before the blast, same page | 8 % | 54 % | The cloak blows aside and breaks the outline of the body, legs apart, the feet on an edge | the Arena s26, s28 |
+| 6. Dune: Part Two, the duel before the sun, same page | 66 % | 5.7 % | Both fighters stand clear of each other, the lamp between them, the crowd dark at both edges | the Arena s24, s25 |
+| 7. Oblivion Remastered, the view of the capital, [Steam](https://store.steampowered.com/app/2623190/) | 13 % | 23 % | The picture everybody knows of this game: a back, a tree as a frame, the Tower. By day, no lights | the dawn s30 has to say more than this: the reflection and the torch |
+| 8. Oblivion Remastered, two fires in the University, same page | 43 % | 6.8 % | Orange before, blue behind, the man between them has one side of each colour | the Arena s25, the blue candles s17 |
+
+**What seven of eight have in common.** The light stands behind the figure and in the frame. The lens is at the height of the chest or lower, never above a street looking down. One figure, black, with clear air around the head. One colour of light and at most a second one against it. Haze or wet ground carries the light to the front of the frame.
+
+**What it changes.** The first cameras of s01, s17 and s21 hung 3 to 11 metres high. Low ones were added to their `scout` lists: chest and knee behind the hero. Rain and fog are tried on the street and on the road, `look s02@20.5:rain`.
+
+**A place found by coordinator 19 on 27 December:** the tower at the bridge to the capital, 8248, 63424, 1532 in Tamriel, 22:00, the camera in the middle of the arch, `.work/coord19/tower.webp`. A lantern under the keystone floods the arch with orange, two bowls of fire stand behind it. Dark 72 %, bright 1.7 %, the numbers of frame 1. With the hero below the lantern it is the nearest thing to 1917 seen in the game so far.
+
 ## What the stand can stage
 
 Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools on 27 December, with the answer of coordinator 18 at 11:09.

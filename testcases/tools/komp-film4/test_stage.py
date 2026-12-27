@@ -89,6 +89,16 @@ class Geometry(unittest.TestCase):
             at += shot["bars"][1]
         self.assertEqual(34, at)
 
+    def test_spare_shots_are_sound_and_stay_out_of_the_cut(self):
+        every = stage.choice()[1]
+        spare = [s for key, s in every.items() if key not in ROWS]
+        self.assertEqual(len(ROWS) + len(spare), len(every))
+        self.assertTrue(spare)
+        for shot in spare:
+            for camera in [shot["camera"], *shot.get("scout", [])]:
+                one = dict(shot, camera=camera)
+                self.assertEqual([], stage.judge(one, stage.track(one))[0], shot["id"])
+
     def test_street_looks_along_the_lamps(self):
         row = stage.track(ROWS["s01"])[stage.front(ROWS["s01"])]
         self.assertAlmostEqual(math.degrees(math.atan2(23964 - 21242, 64686 - 61875)) - 90, row[5], delta=.5)
