@@ -16,10 +16,10 @@ One command assembles, updates and repairs a modded game build — for any game,
 
 Krinik Oblivion Mod Pack is the flagship. Launcher and pack versions are independent. See [current state and release evidence](STATUS.md). **Pack 0.5.0 is public since 27 December 2026 and launcher 0.6.0 since 26 December,** [plan 182](../OblivionRemastered/plans/182_komp047.md). Fixed Vanilla and Full go in step since [pack 0.4.4](bugs/279_komp_fixed_ru_voices.md).
 
-What comes behind it, no version has been named yet:
+What comes behind it stands in [plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md): 0.5.1 with repairs and his small wishes, then 0.6.0. [OWNER] 27 December 2026 13:44 Minsk · «Может ты дальше будешь над модами сборки работать для следующей версии? План следующей версии написать может стоит».
 
 - The players come first: their answers to 0.5.0, two weeks without a crash or a lost save, [epic 186](../OblivionRemastered/plans/186_EPIC_komp050_release.md), phase 7.
-- [Epic 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md): every skill grows by one law without an end, one skill in a version, Alchemy first, [plan 185](../OblivionRemastered/plans/185_epic176_alchemy.md). Each mechanic is talked over with him before any code, his words of 24 December 2026 17:43 and 17:48 stand there.
+- [Epic 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md): every skill grows by one law without an end, one skill in a version. Sneak and Alchemy are public, [plan 185](../OblivionRemastered/plans/185_epic176_alchemy.md), Marksman is proposed next. Each mechanic is talked over with him before any code, his words of 24 December 2026 17:43 and 17:48 stand there.
 - [The epic of the generator](../OblivionRemastered/plans/139_EPIC_komp050.md) with [creatures and people](../OblivionRemastered/plans/140_epic139_phase1_birth.md) and [the quality of things](ideas/oblivion/37_item_level_and_quality.md). [OWNER] 25 December 2026 14:54 Minsk · «давай это будет версия 0.5.0, а то, что мы делали - генератор NPC, качетсво предметов, переносится дальше». Separate versioned evidence for inputs, generated objects and live behavior.
 - [The audit of every mod of the pack](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3, beside the others.
 
