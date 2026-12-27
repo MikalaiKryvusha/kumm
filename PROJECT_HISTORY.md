@@ -6,6 +6,12 @@
 
 [OWNER] 27 December 2026 Minsk, to coordinator 23 · 17:01 «Чтобы отчёты разведки по модам не потерялись, сводите их в html», house rule 46a · 17:01 «Не "кумм"» · 17:02 «Нет, ты должен представляться, но правильно произноситт твое имя», house rule 13 · 16:52 «Следи, чтобы все работали, чтобы не стояли без дела агенты-помощники твои», house rule 5.
 
+## 27 December 2026 · The knowledge line of coordinator 22
+
+Moved verbatim at the closing of coordinator 23.
+
+KNOWLEDGE of coordinator 22: new rooms, the shadow of the bow, the damage of a weapon on the game map · the reader before the run EXP-0904, the folder of parallel calls EXP-0905 · house rules 14 and 46j · the price fields in `place_audit.py`. Of 21: F belongs to Unreal, the quick key on the game map · NordDNS stands up 18 s behind the connection, EXP-0903 · what the notes never say, the checklist of releases · `komp_exe_find.py`. The block of coordinator 20 stands [in the history](PROJECT_HISTORY.md#27-december-2026--the-second-block-of-coordinator-20).
+
 ## 27 December 2026 · The second block of coordinator 20
 
 Moved verbatim at the closing of coordinator 21, its headings stand one level lower.
