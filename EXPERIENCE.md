@@ -9346,3 +9346,11 @@ mechanized: `tools/hooks/autonomy-guard.mjs` refuses a pause that waits for a le
 **Result:** ❌ Nikolai, 20:21 Minsk · «Работай без остановок!» · 20:22 · «Письма не обязательно ждать, чтобы они пришли, без работы. Письма имеют свойство приходить сами, даже когда ты не стоишь без дела, а продуктивно работаешь. Записать в канон проекта!» ✅ House rule 5, AGENT_GUIDE.md, the guard with four new cases.
 **Lesson:** a letter reaches a working chat between two steps, a standing chat gains nothing by standing. The step that hangs on it is written down, the next independent work begins in the same step.
 **Trigger:** the word «жду» at the end of an answer → open STATUS.md, the plan of the version, the open bugs, and take one.
+
+### EXP-0916 · 2026-12-27 · ❌→✅ · #team #owner #handover #canon
+class: a-letter-that-repeats-the-canon
+mechanized: `tools/open_chat.mjs shift` writes the line itself and refuses a prompt file for a coordinator, two cases of `e2e-remote.mjs`
+**Context:** coordinator 26 gave the shift to 27 by a letter of about fifty lines, as every coordinator before had done.
+**Result:** ❌ Nikolai saw it at 20:26 and asked whether such letters would be written for ever or would at last become a part of AGENT_GUIDE. Nearly everything in the letter stood in a rule, in this file or in STATUS.md already, and one thing in it was wrong: the session id in the place of the chat id, so the first answer of the successor failed. ✅ AGENT_GUIDE.md, «The coordinator's shift»: the constant there, the changing in the top section of STATUS.md, a word of his in its rule, the successor gets one line. KAIF 247.
+**Lesson:** a handover that seems to need a letter has found a hole in one of the three places. Fill the hole, the letter dies with the window that read it.
+**Trigger:** the hand starts a prompt for a successor → look which of its lines stands in no document.

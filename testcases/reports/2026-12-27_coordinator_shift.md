@@ -1,6 +1,6 @@
 # Test run report — the line of a coordinator's handover, the page of a document on the phone
 
-**Created:** 2026-12-27 20:30 +03:00 +03:00 · **Run by:** coordinator 27, Claude Opus 5.6 · **Version/build:** the commit that brings this file
+**Created:** 2026-12-27 20:30 +03:00 · **Run by:** coordinator 27, Claude Opus 5.6 · **Version/build:** the commit that brings this file
 
 ## 1. Work
 
