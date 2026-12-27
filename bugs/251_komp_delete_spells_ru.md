@@ -1,6 +1,6 @@
 # Bug 251 · English Delete Spells confirmation in Full RU
 
-> 🔴 **Open, state of 24 December 2026, 22:20.** The question is in Russian since pack 0.4.3. Left is his wish of 21 December: a button of its own in the menu of magic, see the follow-up below.
+> 🔧 **Native replacement prepared on 27 December 2026, 15:38 Minsk.** The translated question shipped in 0.4.3. A separate button and a confirmation with the selected name are on feature/051-magic-delete at 00bd023. [Offline report](../testcases/reports/2026-12-27_komp051_magic_delete.md). [Full RU and EN checks](../testcases/TC_komp_magic_delete.md) are still open. Keep the two implementations mutually exclusive.
 
 ✅ Public since pack 0.4.3 of 23 December 2026, «Удалить это заклинание?», case T5, [report](../testcases/reports/2026-12-23_komp043_game.md) · found on 21 December 2026 · Full RU 0.4.1 · 1.512.105.0 · Windows
 

@@ -1,0 +1,18 @@
+# Native spell deletion, Full 0.5.1 candidate
+
+Created 27 December 2026. Parent [visible action in Magic](../bugs/251_komp_delete_spells_ru.md). [NOT-TESTED] in game.
+
+Goal: the footer, Delete, Shift-click and controller combination request deletion of exactly the indicated ordinary spell. No other preset or equipment changes. Source: 1.512.105.0 Full f17, q0a and plan 189 row 4. The legacy plugin is excluded from a candidate that exercises this module. No changes to Fixed.
+
+| Case | Expected observation |
+|---|---|
+| D1 smoke | Full RU, disposable hero. Select a non-starting spell such as Water Breathing. The new native footer button opens exactly one question with that name. Yes removes just that ID, the visible list and the detail panel update, no duplicate confirmation. Repeat via Delete in Full EN. |
+| D2 | No, Escape and closing Magic while waiting preserve the entire set. Try a new valid request after each. A delayed or duplicate reply cannot remove a second spell. |
+| D3 | Change sort, page, chosen item or the inventory while confirmation is pending. A mismatched identity cancels. Sort by cost and repeat with two same-name spells of different IDs. |
+| D4 | Heal Minor Wounds, Flare, innate powers, lesser powers, scroll, disease, active effects, empty list, hidden menu and an open quick wheel cannot be deleted. Try an ordinary spell after each. |
+| D5 | The previous left Shift-click and Back+A reach the same confirmation. Plain clicks still equip. Check controller, reassignment, quick wheel, sort, filter, R, G, Back, text entry and gameplay HideUI. |
+| D6 | Restart from the test save after a confirmed deletion. Only that ID is absent. Check a custom spell, a long Cyrillic name, an already equipped spell and a quick-slot spell separately. Check a cold restart without the new module. |
+| D7 | Record the first and next openings, full footer with no overlap at 720p, 1080p, 2K, 4K. Capture button and dialog with the approved settings. Observe input routing, actual live widget tree, post-callback selection and timings. No frame polling. Check count, total and worst time per event, combined gameplay budget 1 ms and menu event below 16 ms. |
+| D8 | Offline check the exact executable guards and real request/confirm paths with substitute engine calls. Break index, ID, instance, actor, thread handoff, modal creation, request order, duplicate response and removal. A refused operation must allow a fresh request. |
+
+Separate the offline stand from player-path acceptance. Coordinator runs D1–D7 under the machine lock with the developer remote and a named save. No live run is claimed.
