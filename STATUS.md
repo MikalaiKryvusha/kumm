@@ -1,5 +1,15 @@
 # KUMM — Current Status
 
+## 27 December 2026 · Coordinator 24, chat cfaf8c2c, since 17:30
+
+⚖️ **He has decided all twelve cards of the page of the mods,** 17:32 to 17:50, the table stands in [epic 180, phase 4](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), the work of it in rows 14 to 19 of 0.5.1, [plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md). Three ideas for later: 43, 44, 45. House rule 46j is narrower: a find of an explorer stays.
+
+🎮 **The run of 0.5.1.** r23c is closed, verified 64. Passed on the trial c4: water by rays, the gems 450/1600 with their still `.work/sliders8/runs/r24a/E2_misc_450.webp`, taken by eye for the notes, the list of mods with a category for our libraries, `r23c/modlist.webp`. Open: the shadow of the bow (r24a), the button «Удалить», the two notes and the axe on even ground (in r23c nobody can see the notes), the quick key, breath, W17, W10, C3, C4, bug 173.
+
+🧱 **The trial c5** waits for the reader of the button. The private `0.5.1` holds 3bceaa9 and 04f2a72 now, the rows `hook_pad`, `basements`, `script_numbers` stand in build.py, uncommitted as the rest of that tree.
+
+👥 At work since 17:36: quality_p 2 repairs the button, Combat and FourRings, combat23 reads them and looks for the way of sound, wild21 2 bashed_repairs and the stones, people21 2 the guide of 0.6.0, life21 2 (d48e5b96) the notes of 0.5.1, modpage23 the page. The film shows itself to him in its own chat.
+
 ## 27 December 2026 · Handover of coordinator 23, the run of 0.5.1 has begun, the old mods are audited
 
 📷 **Pictures owed, the first thing of the next run:** private 0752b98 and 7ab07c2, public 861e72d, fb7e0d6, 00bd023, 83aedb7 (the three combat skills, the run of 62 blows) and 6013c3c (rare daedra away from the gates, 0.6.0). The button «Удалить» with its question, the quay of Anvil without a hanging bow, one still each of Pell's Gate, the island, the Elven Gardens, and the lodge 7d98fc4. Paid by a commit with `Media-for: <sha> <file>`. The steps of the helpers for 0.6.0 are committed as `build(pack060)`, no player has them, each gets its `feat` commit with a still after the run.
