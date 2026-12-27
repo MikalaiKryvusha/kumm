@@ -9,12 +9,24 @@ input,button{padding:.62em .85em;min-height:44px}input{width:100%;margin:1em 0 .
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23em),1fr));gap:.9em}
 details{overflow-wrap:anywhere;padding:0 1em}summary{padding:1em 0}small,a{color:#426558}a{display:inline-block;padding:.5em .8em .5em 0}p{margin:.5em 0}summary small{display:block;margin-top:.4em}
 #pending details{background:#fff5da;border-color:#bc8a45}#pending h2{color:#75440e}h2{margin-top:1.2em}#library{margin-top:1em}#result{margin-top:1em}
+#stats small{display:block;margin:.8em 0}#stats p{margin:.25em 0}
+article{border-top:1px solid #cecabc;padding:1em 0}
+.vote{display:flex;flex-wrap:wrap;gap:.35em;padding:.6em 0;align-items:center}
+.vote button{font-size:.92em;padding:.45em .55em}
+textarea{resize:vertical;font:inherit;width:100%;min-height:3em;border:1px solid #a69e8c;border-radius:.5em;padding:.5em;background:white}
+.vote output{flex:1;min-width:8em;font-size:.88em;color:#205548}
+.vote output.warn{color:#982816}
+.waiting{background:#fff5da;border:1px solid #bc8a45;border-radius:.65em;padding:0 .8em;min-width:0}
+#pending .waiting details{border:0;padding:0}
+#pending .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr))}
 </style>
 <header>KRINIK OBLIVION MOD PACK</header><h1>Проверка модов</h1>
 <div id="stats" role="status">Загружаю отчёты…</div>
+<a href="#pending" id="jump">Перейти к решениям ↓</a>
 <details id="library"><summary>Исходные отчёты</summary></details>
 <input type="search" aria-label="Поиск по названию" placeholder="Название мода или номер Nexus">
-<nav></nav><div id="result" aria-live="polite"></div><section id="pending"></section><section id="rest"></section>
+<nav></nav><div id="result" aria-live="polite"></div><section id="pending"></section>
+<section id="excess"></section><section id="broken"></section><section id="rest"></section>
 <script>
 const $=s=>document.querySelector(s)
 function add(parent,tag,value){
@@ -24,34 +36,146 @@ function add(parent,tag,value){
  return node
 }
 async function start(){
- const {mods,reports,sources}=await (await fetch('komp_mod_audit.json')).json()
+ const {mods,reports,sources,extra=[]}=await (await fetch('komp_mod_audit.json')).json()
  const verdicts={keep:'Оставить',repair:'Исправить','take out':'Убрать',open:'Проверка продолжается'}
- const fields={found:'Что нашли',fixed:'Что исправили',removed:'Что убрали',open:'Что осталось проверить',advice:'Совет',owner:'Решение Николая'}
+ const fields={found:'Что нашли',fixed:'Что исправили',removed:'Что убрали',open:'Что осталось проверить',advice:'Совет',without:'Если убрать',owner:'Слово Николая'}
  function link(parent,path,title=sources[path]){
   const a=add(parent,'a',title)
   a.href=path;a.target='_blank';a.rel='noopener'
  }
  reports.forEach(path=>link($('#library'),path))
  const waiting=mods.filter(m=>m.wait)
- $('#stats').textContent='Всего модов '+mods.length+' · Проверено по ревизии '+mods.filter(m=>m.verdict&&m.verdict!=='open').length+' · Ждут решения '+waiting.length
- add($('#stats'),'small','Состав 0.5.0 взят из выпуска. Для 0.5.1 и 0.6.0 указаны данные черновиков руководства. Ревизия не охватывает весь игровой баланс.')
+ const storage='komp-audit-queue'
+ const queue=JSON.parse(localStorage.getItem(storage)||'[]')
+ const drafts=new Map(),widgets=new Map()
+ function countWaiting(){
+  const left=waiting.filter(m=>!saved[m.id]?.choice)
+  remaining.textContent='Осталось решить '+left.length+' из '+waiting.length+' вопросов.'
+  $('#jump').hidden=!left.length
+ }
+ let saved={},busy=false,ready=false
+ function refresh(id){
+  const pending=queue.findLast(x=>x.id===id)
+  const last=saved[id],current=pending||last
+  for(const v of widgets.get(id)||[]){
+   const note=v.querySelector('textarea')
+   const value=drafts.get(id)??current?.note??''
+   if(note.value!==value)note.value=value
+   for(const b of v.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',b.value===current?.choice)
+   const msg=v.querySelector('output')
+   msg.className=pending||!ready||drafts.has(id)?'warn':''
+   msg.textContent=pending?'Не сохранено. Повторяю отправку…':drafts.has(id)?'Комментарий не сохранён':
+    !ready?'Загружаю решения…':last?'Сохранено '+new Date(last.at).toLocaleString('ru-RU'):''
+  }
+ }
+ async function flush(){
+  if(busy)return
+  busy=true
+  try{
+   while(queue.length){
+    const item=queue[0]
+    const r=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item),signal:AbortSignal.timeout(8000)})
+    if(!r.ok)throw Error(r.status)
+    saved[item.id]=await r.json()
+    countWaiting()
+    queue.shift()
+    localStorage.setItem(storage,JSON.stringify(queue))
+    refresh(item.id)
+   }
+  }catch{setTimeout(flush,3500)}
+  finally{busy=false}
+ }
+ async function load(){
+  try{
+   const r=await fetch('/decision',{signal:AbortSignal.timeout(8000)})
+   if(!r.ok)throw Error(r.status)
+   saved=await r.json();ready=true
+   countWaiting()
+   for(const id of widgets.keys())refresh(id)
+   flush()
+  }catch{
+   remaining.textContent='Не удалось загрузить решения. Повторяю запрос…'
+   setTimeout(load,4000)
+  }
+ }
+ window.addEventListener('online',flush)
+ function vote(parent,id){
+  const v=add(parent,'div');v.className='vote';v.dataset.id=id
+  if(!widgets.has(id))widgets.set(id,[])
+  widgets.get(id).push(v)
+  function save(choice){
+   queue.push({id,choice,note:note.value,request:crypto.randomUUID()})
+   drafts.delete(id)
+   localStorage.setItem(storage,JSON.stringify(queue))
+   refresh(id);flush()
+  }
+  for(const label of ['Оставить','Убрать','Исправить']){
+   const b=add(v,'button',label)
+   b.value=label;b.onclick=()=>save(label)
+  }
+  const note=add(v,'textarea')
+  note.rows=2;note.maxLength=3000;note.placeholder='Слово Николая'
+  note.setAttribute('aria-label','Слово Николая')
+  note.oninput=()=>{drafts.set(id,note.value);refresh(id)}
+  add(v,'button','Сохранить').onclick=()=>save(queue.findLast(x=>x.id===id)?.choice??saved[id]?.choice??'')
+  add(v,'output')
+  refresh(id)
+ }
+ const stats=$('#stats')
+ stats.replaceChildren()
+ const count=v=>mods.filter(m=>m.versions.includes(v)).length
+ const plural=new Intl.PluralRules('ru')
+ const amount=n=>n+' '+({one:'мод',few:'мода',many:'модов'})[plural.select(n)]
+ add(stats,'b','В 0.5.1 входит '+amount(count('0.5.1'))+'. В черновике 0.6.0 их '+count('0.6.0')+'.')
+ add(stats,'p','Ревизия охватила '+amount(mods.filter(m=>m.verdict).length)+'. В игре проверили как минимум '+amount(mods.filter(m=>m.observed).length)+'.')
+ add(stats,'p','27 декабря проверили, как исправили удаление заклинаний, хранение вещей и возврат тотемов.')
+ const remaining=add(stats,'b','Вопросов к Николаю '+waiting.length+'. Первый касается удаления Hook Pad.')
+ add($('#library'),'p','Состав 0.5.0 взят из выпуска. Для 0.5.1 и 0.6.0 указаны данные черновиков руководства. В число проверенных в игре вошли моды, для которых на странице описаны наблюдения из ревизии. Баланс проверяли отдельно.')
  let active=''
+ function risk(parent,item){
+  const a=add(parent,'article')
+  add(a,'b',item.place)
+  add(a,'p',item.found)
+  add(a,'strong','Совет')
+  add(a,'p',item.advice)
+  vote(a,'risk/'+item.place)
+ }
  function group(parent,title,rows){
   parent.replaceChildren()
   if(!rows.length)return
   add(parent,'h2',title)
   const grid=add(parent,'div');grid.className='grid'
   for(const m of rows){
-   const d=add(grid,'details'),s=add(d,'summary')
+   const holder=m.wait?add(grid,'div'):grid
+   if(m.wait)holder.className='waiting'
+   const d=add(holder,'details'),s=add(d,'summary')
    add(s,'b',m.question||m.name)
    if(m.question)add(s,'small',m.name)
    if(m.effect)add(s,'p',m.effect)
+   if(m.risks)add(s,'small',m.risks.map(r=>r.place).join(' · '))
    add(s,'small',[m.section,...m.versions,m.removed?'Убрано':m.fixed?'Исправлено':verdicts[m.verdict]].filter(Boolean).join(' · '))
-   if(m.wait)d.open=true
+   if(m.wait&&m.id==='5799'){
+    add(s,'p',m.found)
+    add(s,'b','Решение касается только Hook Pad. Сам загрузчик останется.')
+   }else if(m.wait&&m.balance)add(s,'p',m.balance.find(b=>b.advice.includes('Спросить Николая'))?.found)
+   vote(m.wait?holder:d,m.id)
+   for(const issue of m.risks||[])risk(d,issue)
+   for(const b of m.balance||[]){
+    const a=add(d,'article')
+    add(a,'small',b.group)
+    add(a,'p',b.found)
+    add(a,'b','Совет по балансу')
+    add(a,'p',b.advice)
+    vote(a,'balance/'+b.group)
+   }
    if(m.author)add(d,'p','Автор · '+m.author)
-   if(m.verdict)add(d,'p','Вывод ревизии · '+verdicts[m.verdict])
+   if(m.verdict)add(d,'p','Ревизия работы мода · '+verdicts[m.verdict])
    for(const [key,label] of Object.entries(fields)){
-    if(m[key]){add(d,'strong',label);add(d,'p',m[key])}
+    if(m[key]&&!(key==='found'&&m.wait&&m.id==='5799')){add(d,'strong',label);add(d,'p',m[key])}
+   }
+   if(m.history){
+    add(d,'strong','Что Николай говорил раньше')
+    m.history.forEach(line=>add(d,'p',line))
    }
    if(m.url)link(d,m.url,m.nexus?'Nexus '+m.nexus:'Страница мода')
    else if(m.nexus)add(d,'p','Nexus '+m.nexus)
@@ -59,18 +183,31 @@ async function start(){
   }
  }
  function render(){
+  widgets.clear()
   const q=$('input').value.trim().toLowerCase()
-  const rows=mods.filter(m=>(!active||m[active])&&[m.name,m.question,m.id,m.nexus].filter(Boolean).join(' ').toLowerCase().includes(q))
+  const rows=mods.filter(m=>(!active||m[active])&&!(active==='wait'&&saved[m.id]?.choice)&&[m.name,m.question,m.id,m.nexus].filter(Boolean).join(' ').toLowerCase().includes(q))
   $('#result').textContent=rows.length?'Найдено модов '+rows.length:'Ничего не найдено. Измените запрос или выберите «Все».'
-  group($('#pending'),'Ждут решения Николая',rows.filter(m=>m.wait))
-  group($('#rest'),'Моды сборки',rows.filter(m=>!m.wait))
-  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===active))
+  const left=new Set(rows)
+  for(const [key,title] of [['wait','Ждут решения Николая'],['excess','Что даёт слишком много'],['broken','Что ломается']]){
+   const subset=[...left].filter(m=>m[key]&&(key!=='wait'||!saved[m.id]?.choice))
+   subset.forEach(m=>left.delete(m))
+   group($(key==='wait'?'#pending':'#'+key),title,subset.sort((a,b)=>Number(b.id==='5799')-Number(a.id==='5799')))
+  }
+  group($('#rest'),'Другие моды',[...left])
+  if((!active||active==='broken')&&!q&&extra.length){
+   const block=add($('#broken'),'details')
+   add(block,'summary','Сама игра и общие исправления сборки')
+   extra.forEach(item=>risk(block,item))
+   link(block,reports.find(path=>path.endsWith('/audit_old_mods.md')))
+  }
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.value===active))
  }
- for(const [key,label] of Object.entries({'':'Все',wait:'Ждёт решения',fixed:'Исправлено',removed:'Убрано',open:'Открыто',new:'Новые в 0.6.0'})){
+ for(const [key,label] of Object.entries({'':'Все',wait:'Ждёт решения',fixed:'Исправлено',removed:'Убрано',open:'Открыто',new:'Новые в 0.6.0',observed:'Видели в игре',excess:'Что даёт слишком много',broken:'Что ломается'})){
   const b=add($('nav'),'button',label)
   b.value=key;b.onclick=()=>{active=key;render()}
  }
- $('input').oninput=render;render()
+ $('#jump').onclick=()=>{active='wait';$('input').value='';render()}
+ $('input').oninput=render;render();load()
 }
 start().catch(e=>{$('#stats').textContent='Не удалось загрузить отчёты. Обновите страницу.';console.error(e)})
 </script></html>

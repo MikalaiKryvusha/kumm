@@ -4,8 +4,10 @@
     "researches/oblivion/mod_audit/review_051.md": "Проверка 0.5.1",
     "researches/oblivion/mod_audit/people21_syncmap.md": "Модели персонажей",
     "researches/oblivion/mod_audit/audit_old_mods.md": "Старые моды",
+    "researches/oblivion/mod_audit/audit_balance.md": "Баланс боя",
     "researches/oblivion/mod_audit/review_combat_quality_p_2.md": "Боевые навыки",
     "researches/oblivion/mod_audit/review_060_quality_p_2.md": "Повторная проверка 0.6.0",
+    "ideas/oblivion/VERDICTS.md": "Сводная ревизия",
     "testcases/reports/2026-12-24_komp046_lua281.md": "Отчёт ревизии",
     "testcases/reports/2026-12-24_komp046_clock.md": "Отчёт ревизии",
     "testcases/reports/2026-12-24_komp180_records.md": "Отчёт ревизии",
@@ -44,6 +46,7 @@
     "testcases/reports/2026-12-23_komp043_prison.md": "Отчёт ревизии",
     "testcases/reports/2026-12-12_komp040_evening.md": "Отчёт ревизии",
     "testcases/reports/2026-12-19_komp_perf202.md": "Отчёт ревизии",
+    "testcases/reports/2026-12-26_komp050_icons_and_glass.md": "Проверка значков",
     "ideas/oblivion/nexus-177.md": "Карточка мода",
     "ideas/oblivion/nexus-222.md": "Карточка мода",
     "ideas/oblivion/nexus-2998.md": "Карточка мода",
@@ -177,6 +180,7 @@
     "researches/oblivion/mod_audit/review_051.md",
     "researches/oblivion/mod_audit/people21_syncmap.md",
     "researches/oblivion/mod_audit/audit_old_mods.md",
+    "researches/oblivion/mod_audit/audit_balance.md",
     "researches/oblivion/mod_audit/review_combat_quality_p_2.md",
     "researches/oblivion/mod_audit/review_060_quality_p_2.md"
   ],
@@ -189,6 +193,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_lua281.md"
       ],
       "name": "KrinikOblivionManager",
@@ -198,7 +203,7 @@
       "section": "Интерфейс и камера",
       "effect": "Кнопка «Отзыв» в главном меню помогает быстро написать автору сборки.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "Менеджер больше не запускает второй поток."
     },
     {
       "id": "krinikoblivionhideui",
@@ -208,6 +213,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-22_komp_hideui263.md"
       ],
       "name": "KrinikOblivionHideUI",
@@ -226,6 +232,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_leaves_cost.md"
       ],
       "name": "KrinikOblivionTweaks",
@@ -243,7 +250,9 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "testcases/reports/2026-12-26_komp050_icons_and_glass.md"
+      ],
       "name": "KrinikOblivionIcons",
       "author": "Krinik",
       "url": "",
@@ -259,6 +268,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_lua281.md"
       ],
       "name": "KrinikOblivionCharacterSaver",
@@ -268,7 +278,7 @@
       "section": "Интерфейс и камера",
       "effect": "На вкладке «Облики» можно сохранить внешность героя в файл и загрузить её для другого персонажа.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "После отмены экспорта лишний снимок не остаётся."
     },
     {
       "id": "krinikoblivionrussiannames",
@@ -278,6 +288,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/komp040_kiss78.md"
       ],
       "name": "KrinikOblivionRussianNames",
@@ -296,6 +307,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-23_komp_cand8_c10.md"
       ],
       "name": "KrinikOblivionDialogueNames",
@@ -304,7 +316,9 @@
       "nexus": null,
       "section": "Интерфейс и камера",
       "effect": "В разговоре имя собеседника написано прямо на картинке, без тёмной подложки.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Имя видно прямо на изображении без подложки.",
+      "observed": true
     },
     {
       "id": "krinikoblivionhud",
@@ -314,6 +328,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_walks.md"
       ],
       "name": "KrinikOblivionHUD",
@@ -332,6 +347,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_clock.md"
       ],
       "name": "Better HUD Default Size (16:9)",
@@ -340,7 +356,9 @@
       "nexus": 13,
       "section": "Интерфейс и камера",
       "effect": "Шкалы героя стоят в левом нижнем углу широкого экрана.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Здоровье, магия и запас сил видны в левом нижнем углу при разрешении 4К.",
+      "observed": true
     },
     {
       "id": "141",
@@ -350,7 +368,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_records.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_records.md",
+        "researches/oblivion/mod_audit/audit_old_mods.md"
       ],
       "name": "No Annoying Messages",
       "author": "Sasquatch",
@@ -359,7 +379,30 @@
       "section": "Интерфейс и камера",
       "effect": "Часть уведомлений появляется в левом верхнем углу, и их можно читать на ходу.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Нужно увидеть, какие сообщения появляются в углу экрана.",
+      "risks": [
+        {
+          "place": "Слуга в логове",
+          "found": "Если герой сразу уйдёт, слуга может не вернуться вовремя.",
+          "advice": "Исправить отсчёт дней и проверить оба варианта награды."
+        },
+        {
+          "place": "Вороная лошадь из Чейдинхола",
+          "found": "При смене брони игра может счесть лошадь погибшей и снова выставить её на продажу.",
+          "advice": "Сохранить исправление из неофициального патча и поменять только текст уведомления."
+        },
+        {
+          "place": "Кормление вампира",
+          "found": "После кормления вампиризм может усилиться раньше времени.",
+          "advice": "Восстановить отсчёт времени и проверить кормление около полуночи."
+        },
+        {
+          "place": "Статуя дракона",
+          "found": "Первое обращение к статуе может дать другой результат.",
+          "advice": "Дважды обратиться к статуе в один день."
+        }
+      ],
+      "broken": true
     },
     {
       "id": "177",
@@ -369,6 +412,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-177.md"
       ],
@@ -378,7 +422,9 @@
       "nexus": 177,
       "section": "Интерфейс и камера",
       "effect": "Края экрана не темнеют, когда герой крадётся или ранен.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Края экрана остаются светлыми при скрытном движении и с половиной здоровья.",
+      "observed": true
     },
     {
       "id": "222",
@@ -388,6 +434,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_interface.md",
         "ideas/oblivion/nexus-222.md"
       ],
@@ -397,7 +444,9 @@
       "nexus": 222,
       "section": "Интерфейс и камера",
       "effect": "Фон подсказок полностью прозрачный, а текст обведён тонким контуром. В сборке стоит вариант Outlined w Prompt Vanilla Font.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "У текста есть обводка, фон исчез.",
+      "observed": true
     },
     {
       "id": "1814",
@@ -407,6 +456,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md"
       ],
       "name": "Centered Camera",
@@ -415,7 +465,9 @@
       "nexus": 1814,
       "section": "Интерфейс и камера",
       "effect": "Камера поднята выше и стоит прямо за спиной героя.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "На ближнем и дальнем плане герой остаётся в центре.",
+      "observed": true
     },
     {
       "id": "2998",
@@ -425,6 +477,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_cost.md",
         "ideas/oblivion/nexus-2998.md"
       ],
@@ -435,7 +488,7 @@
       "section": "Интерфейс и камера",
       "effect": "С убранным оружием камеру можно свободно вращать вокруг героя.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре."
     },
     {
       "id": "5803",
@@ -445,6 +498,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_walks.md",
         "ideas/oblivion/nexus-5803.md"
       ],
@@ -454,7 +508,9 @@
       "nexus": 5803,
       "section": "Интерфейс и камера",
       "effect": "Внизу экрана видны восемь ячеек быстрого доступа.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "На один кадр уходит 25 микросекунд.",
+      "observed": true
     },
     {
       "id": "5804",
@@ -464,6 +520,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_clock.md",
         "ideas/oblivion/nexus-5804.md"
       ],
@@ -474,7 +531,7 @@
       "section": "Интерфейс и камера",
       "effect": "Показывает здоровье, магию и запас сил числами. У части игроков эта панель не включается.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "Дополнительные часы теперь выключены по умолчанию."
     },
     {
       "id": "1206",
@@ -484,6 +541,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-1206.md"
       ],
       "name": "Press to Confirm – E variant",
@@ -493,7 +551,8 @@
       "section": "Интерфейс и камера",
       "effect": "Выбор в большинстве меню подтверждает клавиша E.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "1064",
@@ -503,6 +562,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_interface.md"
       ],
       "name": "Equipped Item Colors",
@@ -511,7 +571,9 @@
       "nexus": 1064,
       "section": "Интерфейс и камера",
       "effect": "Надетые вещи и оружие в руках выделены в инвентаре фиолетовым.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Оружие в руке, стрелы и доспехи подсвечены фиолетовым.",
+      "observed": true
     },
     {
       "id": "4370",
@@ -520,6 +582,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-10_komp_release_discovery.md"
       ],
       "name": "Display Date Time Location",
@@ -531,7 +594,8 @@
       "verdict": "take out",
       "owner": "27 декабря 2026 года, 17:00. «Убрать оба».",
       "removed": "Мод убрали в 0.5.1.",
-      "found": "Игра использует свои файлы. Мод не меняет часы на экране."
+      "found": "Игра использует свои файлы. Мод не меняет часы на экране.",
+      "without": "Вид часов не изменится. В черновике 0.6.0 ещё осталась старая строка."
     },
     {
       "id": "473",
@@ -541,6 +605,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-23_komp044_names.md",
         "ideas/oblivion/nexus-473.md"
       ],
@@ -550,7 +615,9 @@
       "nexus": 473,
       "section": "Интерфейс и камера",
       "effect": "Из названий вещей пропадает служебная пометка [NL], которую оставляют некоторые моды.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Текст меняется один раз при запуске.",
+      "observed": true
     },
     {
       "id": "4994",
@@ -560,6 +627,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_r1.md",
         "ideas/oblivion/nexus-4994.md"
       ],
@@ -569,7 +637,9 @@
       "nexus": 4994,
       "section": "Интерфейс и камера",
       "effect": "Значки на экране точно показывают, какие магические эффекты действуют на героя.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Значок соответствует действующему эффекту.",
+      "observed": true
     },
     {
       "id": "5767",
@@ -579,6 +649,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5767.md"
       ],
       "name": "Configurable Unvoiced Dialogue",
@@ -588,7 +659,7 @@
       "section": "Интерфейс и камера",
       "effect": "Реплика без озвучки остаётся на экране столько времени, сколько нужно, чтобы её прочитать.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре."
     },
     {
       "id": "2440",
@@ -596,6 +667,7 @@
         "0.5.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-23_komp043_game.md",
         "ideas/oblivion/nexus-2440.md"
       ],
@@ -605,7 +677,9 @@
       "nexus": 2440,
       "section": "Интерфейс и камера",
       "effect": "В меню магии удерживайте левый Shift и щёлкните ненужное заклинание. Игра спросит, удалить ли его.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Игра показывает вопрос о подтверждении.",
+      "observed": true
     },
     {
       "id": "479",
@@ -615,6 +689,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-479.md"
       ],
@@ -624,7 +699,9 @@
       "nexus": 479,
       "section": "Карты и путешествия",
       "effect": "На карте отмечены дома героя, святилища, особые камни и айлейдские колодцы.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "На карте появились все 35 колодцев и 24 камня.",
+      "observed": true
     },
     {
       "id": "3404",
@@ -634,6 +711,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md"
       ],
       "name": "Additional Map Markers Overhaul",
@@ -642,7 +720,9 @@
       "nexus": 3404,
       "section": "Карты и путешествия",
       "effect": "У каждой новой отметки на карте своё название, и похожие места легко различить.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "У каждой метки есть своё название.",
+      "observed": true
     },
     {
       "id": "3915",
@@ -652,6 +732,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md"
       ],
       "name": "Additional Map Markers Overhaul RU",
@@ -660,7 +741,9 @@
       "nexus": 3915,
       "section": "Карты и путешествия",
       "effect": "Названия новых мест на карте написаны по-русски.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Все 59 названий отображаются по-русски.",
+      "observed": true
     },
     {
       "id": "1843",
@@ -670,6 +753,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_gold_map_game.md"
       ],
       "name": "Russian Map Textures 1C",
@@ -679,7 +763,7 @@
       "section": "Карты и путешествия",
       "effect": "Золотистая карта мира в высоком разрешении подписана по-русски, как в переводе 1С.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "Вернули золотистую карту с русскими названиями."
     },
     {
       "id": "2159",
@@ -688,7 +772,9 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md"
+      ],
       "name": "Better Map Menu",
       "author": "Caites",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2159",
@@ -696,7 +782,8 @@
       "section": "Карты и путешествия",
       "effect": "Страница карты в журнале героя получает новое оформление.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "1119",
@@ -706,6 +793,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_r2_r3.md",
         "ideas/oblivion/nexus-1119.md"
       ],
@@ -716,7 +804,7 @@
       "section": "Карты и путешествия",
       "effect": "В городе и в доме карта открывается местным планом с героем в центре.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "Карта работает без второго потока."
     },
     {
       "id": "1212",
@@ -726,6 +814,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_cost.md",
         "ideas/oblivion/nexus-1212.md"
       ],
@@ -736,7 +825,7 @@
       "section": "Карты и путешествия",
       "effect": "Повторное нажатие M закрывает карту и возвращает в игру.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре."
     },
     {
       "id": "259",
@@ -746,14 +835,26 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-259.md"
+        "ideas/oblivion/nexus-259.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "No Starting Map Markers · Krinik Modified",
       "author": "PushTheWinButton",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/259",
       "nexus": 259,
       "section": "Карты и путешествия",
-      "effect": "Города видны на карте сразу. Быстрое перемещение к городу открывается после первого посещения."
+      "effect": "Города видны на карте сразу. Быстрое перемещение к городу открывается после первого посещения.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
+      "balance": [
+        {
+          "group": "Better Cyrodiil Travel + No Starting Map Markers + Frostcrag",
+          "found": "Поездка по новому маршруту стоит от 50 до 170 монет.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "1496",
@@ -763,14 +864,26 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-1496.md"
+        "ideas/oblivion/nexus-1496.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Better Cyrodiil Travel · Krinik Modified",
       "author": "MarinBestGirl",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/1496",
       "nexus": 1496,
       "section": "Карты и путешествия",
-      "effect": "За золото героя отвезёт в другой город кучер у конюшен или перенесёт проводник в отделении Гильдии магов."
+      "effect": "За золото героя отвезёт в другой город кучер у конюшен или перенесёт проводник в отделении Гильдии магов.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
+      "balance": [
+        {
+          "group": "Better Cyrodiil Travel + No Starting Map Markers + Frostcrag",
+          "found": "Поездка по новому маршруту стоит от 50 до 170 монет.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "153",
@@ -780,6 +893,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-23_komp043_game.md"
       ],
       "name": "Horse Whistle",
@@ -788,7 +902,9 @@
       "nexus": 153,
       "section": "Карты и путешествия",
       "effect": "Своего коня можно подозвать свистом.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Лошадь откликается на свист.",
+      "observed": true
     },
     {
       "id": "698",
@@ -798,6 +914,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-698.md"
       ],
       "name": "Shadowmere DB Saddle Fix",
@@ -807,7 +924,8 @@
       "section": "Карты и путешествия",
       "effect": "У Тенегрив чёрное седло и коричневая уздечка. Сёдла других лошадей сохраняют прежний цвет.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "3155",
@@ -817,6 +935,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-23_komp043_game.md"
       ],
       "name": "Horse Whistle RU",
@@ -826,7 +945,7 @@
       "section": "Карты и путешествия",
       "effect": "Подсказки о том, как подозвать коня, выводятся по-русски.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "В сборку вернули недостающие тексты."
     },
     {
       "id": "219",
@@ -836,6 +955,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_records.md",
         "ideas/oblivion/nexus-219.md"
       ],
@@ -845,7 +965,10 @@
       "nexus": 219,
       "section": "Карты и путешествия",
       "effect": "Спутники по заданиям умеют бегать, и ждать их приходится реже.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Во всех 105 приказах спутникам включён бег.",
+      "observed": false,
+      "open": "Посмотреть, бегут ли спутники в игре."
     },
     {
       "id": "258",
@@ -855,8 +978,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
-        "ideas/oblivion/nexus-258.md"
+        "ideas/oblivion/nexus-258.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Adjusted Timescale",
       "author": "Zzyxzz",
@@ -864,7 +989,17 @@
       "nexus": 258,
       "section": "Карты и путешествия",
       "effect": "За минуту игры в Сиродиле проходит десять минут, и день длится дольше.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Время в игре идёт в 9,9 раза быстрее реального.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Adjusted Timescale + FasterSleepWait",
+          "found": "Игровые сутки без ожидания длятся 144 минуты вместо 48.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "1659",
@@ -874,7 +1009,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-1659.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-1659.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Faster Sleep and Wait",
       "author": "xConfused",
@@ -883,7 +1020,15 @@
       "section": "Карты и путешествия",
       "effect": "Когда герой спит или ждёт, часы бегут быстрее.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Нужно замерить скорость ожидания.",
+      "balance": [
+        {
+          "group": "Adjusted Timescale + FasterSleepWait",
+          "found": "Игровые сутки без ожидания длятся 144 минуты вместо 48.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "5886",
@@ -893,6 +1038,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_c5_c6.md",
         "ideas/oblivion/nexus-5886.md"
       ],
@@ -902,7 +1048,9 @@
       "nexus": 5886,
       "section": "Карты и путешествия",
       "effect": "На карте отмечены все взятые задания. Наведите курсор на метку, чтобы увидеть название и цель, и щёлкните по ней, чтобы выбрать задание. Клавиши ] и [ переключают задания во время игры.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Проверили несколько заданий, названия, клавиши и стоимость.",
+      "observed": true
     },
     {
       "id": "krinikobliviongraphics",
@@ -912,6 +1060,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-23_komp_water_switch.md"
       ],
       "name": "KrinikOblivionGraphics",
@@ -930,6 +1079,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-20_komp041_release_progress.md"
       ],
       "name": "KrinikOblivionMagicLight",
@@ -948,6 +1098,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-791.md"
       ],
       "name": "Climates Revised",
@@ -957,7 +1108,8 @@
       "section": "Свет и погода",
       "effect": "Погода над Сиродилом меняется иначе: одни её виды приходят чаще, другие реже.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "2821",
@@ -967,6 +1119,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-2821.md"
       ],
       "name": "Brighter Torches",
@@ -976,7 +1129,7 @@
       "section": "Свет и погода",
       "effect": "Факел в руке освещает вдвое больше пространства вокруг героя.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре."
     },
     {
       "id": "3795",
@@ -986,6 +1139,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_cost.md",
         "ideas/oblivion/nexus-3795.md"
       ],
@@ -995,7 +1149,9 @@
       "nexus": 3795,
       "section": "Свет и погода",
       "effect": "В ясный день видны дальние берега и склоны. На рассвете, вечером и в дождь туман сгущается.",
-      "verdict": "repair"
+      "verdict": "repair",
+      "found": "На открытом воздухе туман отнимал 0,1 миллисекунды на каждом кадре, хотя менялся раз в шесть секунд.",
+      "open": "Замерить затраты после изменения частоты обновления."
     },
     {
       "id": "2852",
@@ -1005,6 +1161,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-2852.md"
       ],
       "name": "Rabbit's Real Lights Imperial City",
@@ -1014,7 +1171,8 @@
       "section": "Свет и погода",
       "effect": "Вечером на улицах Имперского города горят новые огни.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "4197",
@@ -1024,6 +1182,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-4197.md"
       ],
       "name": "Rabbit's Real Lights Cheydinhal",
@@ -1033,7 +1192,8 @@
       "section": "Свет и погода",
       "effect": "Улицы Чейдинхола освещают новые огни.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "4460",
@@ -1043,6 +1203,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-4460.md"
       ],
       "name": "Rabbit's Real Lights Bruma",
@@ -1052,7 +1213,8 @@
       "section": "Свет и погода",
       "effect": "После заката Бруму освещают новые огни.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "rabbit-s-real-lights-skingrad",
@@ -1062,6 +1224,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5087.md"
       ],
       "name": "Rabbit's Real Lights Skingrad",
@@ -1071,7 +1234,8 @@
       "section": "Свет и погода",
       "effect": "На улицах и в домах Скинграда горят новые огни.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "rabbit-s-real-lights-wawnet-inn",
@@ -1081,6 +1245,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-4316.md"
       ],
       "name": "Rabbit's Real Lights Wawnet Inn",
@@ -1090,7 +1255,8 @@
       "section": "Свет и погода",
       "effect": "В таверне «Ваунет» у Имперского города горят новые огни.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "rabbit-s-real-lights-west-weald-inn",
@@ -1100,6 +1266,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-4015.md"
       ],
       "name": "Rabbit's Real Lights West Weald Inn",
@@ -1109,7 +1276,8 @@
       "section": "Свет и погода",
       "effect": "Таверну «Западный вельд» в Скинграде освещают новые огни.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "3100",
@@ -1119,6 +1287,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3100.md"
       ],
       "name": "Lumière – Lights of Cyrodiil",
@@ -1128,7 +1297,8 @@
       "section": "Свет и погода",
       "effect": "Фонари освещают дороги у указателей и трактиров.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "3433",
@@ -1145,7 +1315,10 @@
       "url": "https://www.nexusmods.com/oblivionremastered/mods/3433",
       "nexus": 3433,
       "section": "Свет и погода",
-      "effect": "Вдоль дорог Сиродила добавлено больше двухсот фонарей."
+      "effect": "Вдоль дорог Сиродила добавлено больше двухсот фонарей.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ]
     },
     {
       "id": "3689",
@@ -1155,6 +1328,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_records.md"
       ],
       "name": "Traveling NPCs Carry Torches",
@@ -1164,7 +1338,7 @@
       "section": "Свет и погода",
       "effect": "Ночью путники идут по дорогам с факелами.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Нужно увидеть, зажигают ли путники свои факелы."
     },
     {
       "id": "white-ayleid-ruins-8k-variant",
@@ -1174,6 +1348,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md"
       ],
       "name": "White Ayleid Ruins – 8k variant",
@@ -1182,7 +1357,9 @@
       "nexus": 3985,
       "section": "Облик мира",
       "effect": "Айлейдские руины выглядят белыми, как в оригинальном Oblivion, и получают чёткие текстуры высокого разрешения.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Вильверин сложен из белого камня.",
+      "observed": true
     },
     {
       "id": "enhanced-tree-bark",
@@ -1191,7 +1368,9 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md"
+      ],
       "name": "Enhanced Tree Bark",
       "author": "Kemper",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/4085",
@@ -1199,7 +1378,8 @@
       "section": "Облик мира",
       "effect": "Кора деревьев получает более качественные и чёткие текстуры.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "greener-grass",
@@ -1209,6 +1389,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_r9.md"
       ],
       "name": "Greener grass",
@@ -1217,7 +1398,9 @@
       "nexus": 2279,
       "section": "Облик мира",
       "effect": "Трава и земля окрашены в более сочный зелёный цвет.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Игра использует текстуры мода.",
+      "observed": true
     },
     {
       "id": "855",
@@ -1227,6 +1410,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-855.md"
       ],
@@ -1236,7 +1420,9 @@
       "nexus": 855,
       "section": "Облик мира",
       "effect": "У форта Сатч сохранились развалины старого города.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Руины видны в поле.",
+      "observed": true
     },
     {
       "id": "1834",
@@ -1253,7 +1439,10 @@
       "url": "https://www.nexusmods.com/oblivionremastered/mods/1834",
       "nexus": 1834,
       "section": "Облик мира",
-      "effect": "Границы графств отмечают каменные столбы, ворота и указатели городов."
+      "effect": "Границы графств отмечают каменные столбы, ворота и указатели городов.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «возможно текстуры или текста придется локализовывать для русской сборки.»"
+      ]
     },
     {
       "id": "4171",
@@ -1270,7 +1459,10 @@
       "url": "https://www.nexusmods.com/oblivionremastered/mods/4171",
       "nexus": 4171,
       "section": "Облик мира",
-      "effect": "Возле трактиров появились огороды, сено, плющ и подвесные фонари. Овец и лошадей из исходного мода в сборке нет."
+      "effect": "Возле трактиров появились огороды, сено, плющ и подвесные фонари. Овец и лошадей из исходного мода в сборке нет.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «возможно текстуры или текста придется локализовывать для русской сборки.»"
+      ]
     },
     {
       "id": "2727",
@@ -1287,7 +1479,10 @@
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2727",
       "nexus": 2727,
       "section": "Облик мира",
-      "effect": "У домов Брумы появились скамейки, цветы в кадках и коврики у дверей."
+      "effect": "У домов Брумы появились скамейки, цветы в кадках и коврики у дверей.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «покажешь, как выглядит, тогда примем решение, брать или нет»"
+      ]
     },
     {
       "id": "3967",
@@ -1304,7 +1499,10 @@
       "url": "https://www.nexusmods.com/oblivionremastered/mods/3967",
       "nexus": 3967,
       "section": "Облик мира",
-      "effect": "У придорожных святилищ стоят статуи богов, горят свечи, вьётся плющ и летают светлячки. Дорогих подношений из исходного мода в сборке нет."
+      "effect": "У придорожных святилищ стоят статуи богов, горят свечи, вьётся плющ и летают светлячки. Дорогих подношений из исходного мода в сборке нет.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ]
     },
     {
       "id": "5532",
@@ -1314,6 +1512,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_r1.md",
         "ideas/oblivion/nexus-5532.md"
       ],
@@ -1323,7 +1522,9 @@
       "nexus": 5532,
       "section": "Облик мира",
       "effect": "Стекло витрин прозрачно, вещи за ним хорошо видны.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "За стеклом виден камень.",
+      "observed": true
     },
     {
       "id": "5577",
@@ -1333,6 +1534,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_r1.md",
         "ideas/oblivion/nexus-5577.md"
       ],
@@ -1342,7 +1544,12 @@
       "nexus": 5577,
       "section": "Облик мира",
       "effect": "Оловянная и серебряная посуда и бутылки выглядят естественно даже в тёмной комнате.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Перегонный куб выглядит стеклянным.",
+      "observed": true,
+      "history": [
+        "26 декабря 2026 года, 02:44. «ClutterGlareFix можно отказаться, если он тебе мешает»"
+      ]
     },
     {
       "id": "5262",
@@ -1352,6 +1559,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_r1.md",
         "ideas/oblivion/nexus-5262.md"
       ],
@@ -1361,7 +1569,9 @@
       "nexus": 5262,
       "section": "Облик мира",
       "effect": "Улицы Лейавина чисты: трава под ногами героя больше не вырастает.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "На улице нет травы.",
+      "observed": true
     },
     {
       "id": "5732",
@@ -1371,6 +1581,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_r1.md",
         "ideas/oblivion/nexus-5732.md"
       ],
@@ -1380,7 +1591,9 @@
       "nexus": 5732,
       "section": "Облик мира",
       "effect": "В окна кают на кораблях проходит дневной и лунный свет.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Днём свет тёплый, в полночь голубой.",
+      "observed": true
     },
     {
       "id": "5229",
@@ -1390,6 +1603,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_r2_r3.md",
         "ideas/oblivion/nexus-5229.md"
       ],
@@ -1399,7 +1613,9 @@
       "nexus": 5229,
       "section": "Облик мира",
       "effect": "Корень Нирна светится в темноте, и большой у воды, и маленький в горшке.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В полночь листья светятся.",
+      "observed": true
     },
     {
       "id": "5213",
@@ -1409,6 +1625,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_leaves_cost.md",
         "ideas/oblivion/nexus-5213.md"
       ],
@@ -1418,7 +1635,9 @@
       "nexus": 5213,
       "section": "Облик мира",
       "effect": "В жаровнях замков, фортов и святилищ горят настоящие дрова.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В форте Эш в корзине горят поленья.",
+      "observed": true
     },
     {
       "id": "3371",
@@ -1428,7 +1647,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-3371.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-3371.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Arena - Infinitum",
       "author": "ColdTyrant",
@@ -1437,7 +1658,16 @@
       "section": "Приключения",
       "effect": "Великий чемпион может снова выходить на Арену и выбирать число соперников.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Arena Infinitum",
+          "found": "На 50 уровне за победу над тремя соперниками платят 1200 монет.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "3264",
@@ -1447,7 +1677,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-3264.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-3264.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Fighter's Guild - Infinitum",
       "author": "ColdTyrant",
@@ -1456,7 +1688,19 @@
       "section": "Приключения",
       "effect": "В отделениях Гильдии бойцов можно брать контракты на охоту за чудовищами и даэдра.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Fighters Guild Infinitum",
+          "found": "За повторное задание на 50 уровне платят 800 или 1600 монет.",
+          "advice": "Спросить Николая о верхней сумме."
+        }
+      ],
+      "wait": true,
+      "question": "Сколько должна платить гильдия бойцов за самую дорогую охоту?",
+      "excess": false,
+      "without": "Исчезнут дополнительные контракты на охоту за чудовищами и даэдра."
     },
     {
       "id": "3170",
@@ -1466,7 +1710,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-3170.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-3170.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Dark Brotherhood - Infinitum",
       "author": "ColdTyrant",
@@ -1475,7 +1721,16 @@
       "section": "Приключения",
       "effect": "В убежище Тёмного братства появляются новые контракты.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Dark Brotherhood Infinitum",
+          "found": "Повторные контракты приносят до 800 монет.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "3529",
@@ -1485,7 +1740,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-3529.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-3529.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Thieves Guild - Infinitum",
       "author": "ColdTyrant",
@@ -1494,7 +1751,16 @@
       "section": "Приключения",
       "effect": "В саду Дарелота можно получить заказ на кражу или подделку записей.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Thieves Guild Infinitum + Higher Thieves’ Guild Fence Amounts",
+          "found": "К концу сюжета нужно сбыть краденого на 5000 монет вместо 1000.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "732",
@@ -1504,14 +1770,26 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-732.md"
+        "ideas/oblivion/nexus-732.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Higher Thieves' Guild Fence Amounts · Krinik Modified",
       "author": "LameJames",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/732",
       "nexus": 732,
       "section": "Приключения",
-      "effect": "Гильдия воров ждёт, что герой сбудет впятеро больше краденого: на 250 золотых перед первым особым поручением и на 5000 перед последним."
+      "effect": "Гильдия воров ждёт, что герой сбудет впятеро больше краденого: на 250 золотых перед первым особым поручением и на 5000 перед последним.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
+      "balance": [
+        {
+          "group": "Thieves Guild Infinitum + Higher Thieves’ Guild Fence Amounts",
+          "found": "К концу сюжета нужно сбыть краденого на 5000 монет вместо 1000.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "3734",
@@ -1521,7 +1799,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-3734.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-3734.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Mages Guild - Infinitum",
       "author": "ColdTyrant",
@@ -1530,7 +1810,24 @@
       "section": "Приключения",
       "effect": "Гильдия магов даёт новые поручения: изучать зверей, делать посохи и доставлять эликсиры.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Mages Guild Infinitum + Simple Uncapped Attributes",
+          "found": "За три одинаковые эссенции герой навсегда повышает характеристику на единицу.",
+          "advice": "Спросить Николая о частоте обмена."
+        },
+        {
+          "group": "Mages Guild Infinitum",
+          "found": "Награда за эликсир растёт с 50 до 750 монет.",
+          "advice": "Спросить Николая."
+        }
+      ],
+      "wait": true,
+      "question": "Как часто разрешать обмен эссенций на постоянную прибавку?",
+      "excess": false,
+      "without": "Гильдия перестанет выдавать новые поручения на изучение зверей, изготовление посохов и доставку эликсиров."
     },
     {
       "id": "3858",
@@ -1540,7 +1837,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-3858.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-3858.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Radiant Mages Guild Dungeon Quests · Krinik Modified",
       "author": "roymend",
@@ -1549,7 +1848,19 @@
       "section": "Приключения",
       "effect": "Гильдия магов посылает героя в подземелья за древними реликвиями и на поиски некромантов.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Mages Guild Radiant Necro Quests",
+          "found": "За мага платят до 1500 монет. В другой ветке задания растёт навык.",
+          "advice": "Спросить Николая об опыте сверх оплаты."
+        }
+      ],
+      "wait": true,
+      "question": "Стоит ли давать опыт сверх платы за задание гильдии магов?",
+      "excess": false,
+      "without": "Исчезнут дополнительные походы за реликвиями и некромантами."
     },
     {
       "id": "5470",
@@ -1559,7 +1870,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-5470.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-5470.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Knights of the Nine - Infinitum",
       "author": "ColdTyrant",
@@ -1568,7 +1881,16 @@
       "section": "Приключения",
       "effect": "После победы над Умарилом можно вновь откликаться на молитвы жителей и защищать их от нападений.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "KOTN Infinitum + Knights of Nine Radiant Dungeon Quests",
+          "found": "За задание дают до 500 монет. Двойную выплату не подтвердили.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "5478",
@@ -1578,7 +1900,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-5478.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-5478.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Radiant Knights of the Nine Dungeon Quests · Krinik Modified",
       "author": "roymend",
@@ -1587,7 +1911,16 @@
       "section": "Приключения",
       "effect": "В Приорате Девяти рыцари получают новые задания на поиски священных реликвий.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "KOTN Infinitum + Knights of Nine Radiant Dungeon Quests",
+          "found": "За задание дают до 500 монет. Двойную выплату не подтвердили.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "5724",
@@ -1597,7 +1930,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-5724.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-5724.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "County Bounties - Bounty Quests for Oblivion Remastered",
       "author": "roymend and ChatGPT",
@@ -1606,7 +1941,16 @@
       "section": "Приключения",
       "effect": "В тавернах и замках можно брать поручения местных жителей за награду.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "County Bounties",
+          "found": "На 50 уровне награда за некоторые задания достигает 1000 монет.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "5519",
@@ -1616,7 +1960,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-5519.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-5519.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Simple Bounty System",
       "author": "Sasquatch678",
@@ -1625,7 +1971,16 @@
       "section": "Приключения",
       "effect": "За доказательство гибели главаря разбойников в замке можно получить сто золотых.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Simple Bounty System, файл Basic Bounty System",
+          "found": "За каждый принесённый палец платят 100 монет.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "2225",
@@ -1635,7 +1990,10 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-2225.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-2225.md",
+        "researches/oblivion/mod_audit/people21_syncmap.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Little Locations",
       "author": "hpau",
@@ -1644,7 +2002,19 @@
       "section": "Приключения",
       "effect": "За пределами городов можно найти больше сотни новых мест без отметок на карте.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Проверить свёрнутую страницу, подсказки и награду в сундуке.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Little Locations",
+          "found": "Герой может получить до 1000 монет, пять единиц удачи или две единицы интеллекта.",
+          "advice": "Спросить Николая о постоянных прибавках."
+        }
+      ],
+      "wait": true,
+      "question": "Оставить ли постоянные прибавки за находки?",
+      "excess": false,
+      "without": "Из мира пропадут добавленные места вместе с их находками."
     },
     {
       "id": "4277",
@@ -1654,8 +2024,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-23_komp043_game.md",
-        "ideas/oblivion/nexus-4277.md"
+        "ideas/oblivion/nexus-4277.md",
+        "researches/oblivion/mod_audit/audit_old_mods.md"
       ],
       "name": "Little Locations - Russian",
       "author": "Lavallet",
@@ -1664,7 +2036,15 @@
       "section": "Приключения",
       "effect": "Переводит на русский язык тексты Little Locations.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "Текст о сумке теперь можно дочитать по-русски.",
+      "risks": [
+        {
+          "place": "Смена языка",
+          "found": "После смены языка могут иначе работать сундуки.",
+          "advice": "Открыть сундуки на старом сохранении после смены языка."
+        }
+      ],
+      "broken": true
     },
     {
       "id": "4400",
@@ -1674,6 +2054,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-15_komp040_cellars193.md",
         "ideas/oblivion/nexus-4400.md"
       ],
@@ -1683,7 +2064,9 @@
       "nexus": 4400,
       "section": "Приключения",
       "effect": "В шести домах героя появились подвалы. Спутники могут остаться у входа.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Проверили все шесть спусков и подъёмов.",
+      "observed": true
     },
     {
       "id": "2471",
@@ -1693,8 +2076,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-15_komp040_tower192.md",
-        "ideas/oblivion/nexus-2471.md"
+        "ideas/oblivion/nexus-2471.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Frostcrag Spire as Mages Guild Questline Reward · Krinik Modified",
       "author": "ContextMaker",
@@ -1702,7 +2087,17 @@
       "nexus": 2471,
       "section": "Приключения",
       "effect": "В конце цепочки заданий Гильдии магов герой получает ключ от Шпиля Фросткрег вместе с мантией архимага.",
-      "verdict": "repair"
+      "verdict": "repair",
+      "found": "В версиях с 0.4.1 по 0.4.6 никто не выдавал ключ от башни.",
+      "open": "Проверить получение ключа после исправления.",
+      "balance": [
+        {
+          "group": "Better Cyrodiil Travel + No Starting Map Markers + Frostcrag",
+          "found": "Поездка по новому маршруту стоит от 50 до 170 монет.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "krinikoblivionslowmotion",
@@ -1712,7 +2107,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-20_komp_slow_motion.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-20_komp_slow_motion.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "KrinikOblivionSlowMotion",
       "author": "Krinik",
@@ -1720,7 +2117,15 @@
       "nexus": null,
       "section": "Бой и снаряжение",
       "effect": "Время идёт в десять раз медленнее, пока открыто колесо быстрого доступа, и 0,7 секунды после убийства или нокаута. Мод развивает идею Slow Motion Shortcut Wheel автора Xorberax.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "balance": [
+        {
+          "group": "DifficultySettings, SlowMotion",
+          "found": "Каждые 50 делений сложности удваивают урон или уменьшают его вдвое.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "krinikoblivionautoconfirmpoison",
@@ -1730,6 +2135,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-21_komp_poison255.md"
       ],
       "name": "KrinikOblivionAutoConfirmPoison",
@@ -1748,7 +2154,10 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-23_komp_trial2_bridge.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-23_komp_trial2_bridge.md",
+        "researches/oblivion/mod_audit/audit_balance.md",
+        "researches/oblivion/mod_audit/review_combat_quality_p_2.md"
       ],
       "name": "KrinikOblivionCombat",
       "author": "Krinik",
@@ -1756,7 +2165,19 @@
       "nexus": null,
       "section": "Бой и снаряжение",
       "effect": "Стрела в голову наносит двойной урон и остаётся в голове противника. Мод развивает идею Bow Headshot UE4SS автора zkan.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "balance": [
+        {
+          "group": "Combat + Stealth + 1846 + 2068",
+          "found": "При скрытности 100 выстрел из укрытия наносит тройной урон. Попадание в голову удваивает его ещё раз.",
+          "advice": "Спросить Николая об одновременном бонусе за голову и скрытность."
+        }
+      ],
+      "wait": true,
+      "question": "Должен ли скрытный выстрел в голову наносить шестикратный урон?",
+      "open": "Сверить урон оружия в игре с расчётом.",
+      "excess": false,
+      "without": "Попадание в голову больше не даст двойной урон от этого мода."
     },
     {
       "id": "krinikoblivionstealth",
@@ -1766,7 +2187,10 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-23_komp_stealth_c9.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-23_komp_stealth_c9.md",
+        "researches/oblivion/mod_audit/audit_balance.md",
+        "researches/oblivion/mod_audit/review_combat_quality_p_2.md"
       ],
       "name": "KrinikOblivionStealth",
       "author": "Krinik",
@@ -1774,7 +2198,16 @@
       "nexus": null,
       "section": "Бой и снаряжение",
       "effect": "Навык скрытности прячет героя и усиливает удары, выстрелы и заклинания из укрытия, потолка у навыка нет. Мод развивает идеи Better Sneak автора Priler и SpellSneak автора AddieCat.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "balance": [
+        {
+          "group": "Combat + Stealth + 1846 + 2068",
+          "found": "При скрытности 100 выстрел из укрытия наносит тройной урон. Попадание в голову удваивает его ещё раз.",
+          "advice": "Спросить Николая об одновременном бонусе за голову и скрытность."
+        }
+      ],
+      "open": "Проверить урон скрытного выстрела в голову.",
+      "excess": false
     },
     {
       "id": "krinikobliviondifficultysettings",
@@ -1784,7 +2217,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-23_komp_difficulty_d1.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-23_komp_difficulty_d1.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "KrinikOblivionDifficultySettings",
       "author": "Krinik",
@@ -1792,7 +2227,15 @@
       "nexus": null,
       "section": "Бой и снаряжение",
       "effect": "Шкала «Сложность» плавно меняет урон от −100 до 100. Каждые 50 делений усиливают или ослабляют его вдвое.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "balance": [
+        {
+          "group": "DifficultySettings, SlowMotion",
+          "found": "Каждые 50 делений сложности удваивают урон или уменьшают его вдвое.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "krinikoblivionfourrings",
@@ -1801,13 +2244,28 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "researches/oblivion/mod_audit/audit_balance.md"
+      ],
       "name": "KrinikOblivionFourRings",
       "author": "Krinik",
       "url": "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/tree/main/mods/KrinikOblivionFourRings",
       "nexus": null,
       "section": "Бой и снаряжение",
-      "effect": "Герой носит четыре кольца, по два на каждой руке, и каждое видно на своём пальце. Чтобы надеть пятое, сначала снимите одно из четырёх."
+      "effect": "Герой носит четыре кольца, по два на каждой руке, и каждое видно на своём пальце. Чтобы надеть пятое, сначала снимите одно из четырёх.",
+      "balance": [
+        {
+          "group": "Better Enchanting and Soul Gems + KrinikOblivionSmartSoulGems + FourRings",
+          "found": "Великая душа даёт +61 к характеристике вместо +10. Если эффекты сложатся, четыре кольца дадут до +244.",
+          "advice": "Ослабить слагаемое старого мода. Сохранить слоты и зависимость от заряда."
+        },
+        {
+          "group": "Robe Unlocker + FourRings",
+          "found": "У 67 из 71 проверенной вещи изменилось то, что можно надеть вместе с ней.",
+          "advice": "Оставить после проверки слагаемого 56."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "164",
@@ -1817,6 +2275,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_interface.md",
         "ideas/oblivion/nexus-164.md"
       ],
@@ -1826,7 +2285,9 @@
       "nexus": 164,
       "section": "Бой и снаряжение",
       "effect": "Прицел превращается в маленькую точку.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "При разрешении 4К виден светлый ромб шириной десять пикселей.",
+      "observed": true
     },
     {
       "id": "18",
@@ -1836,6 +2297,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_interface.md",
         "ideas/oblivion/nexus-18.md"
       ],
@@ -1845,7 +2307,9 @@
       "nexus": 18,
       "section": "Бой и снаряжение",
       "effect": "При попадании на прицеле больше не вспыхивает отметка.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "После попадания из посоха отметка не появилась.",
+      "observed": true
     },
     {
       "id": "5805",
@@ -1855,6 +2319,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_walks.md",
         "ideas/oblivion/nexus-5805.md"
       ],
@@ -1865,7 +2330,7 @@
       "section": "Бой и снаряжение",
       "effect": "Полоска здоровья над противником показывает, сколько сил у него осталось.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "Исправили лишний обход объектов игры."
     },
     {
       "id": "5801",
@@ -1875,6 +2340,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_bow.md",
         "ideas/oblivion/nexus-5801.md"
       ],
@@ -1885,7 +2351,7 @@
       "section": "Бой и снаряжение",
       "effect": "Клавиша, которой герой убирает оружие, опускает натянутый лук. Стрела остаётся в колчане.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "Герой опускает лук без потери стрелы, даже последней."
     },
     {
       "id": "1228",
@@ -1895,6 +2361,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-1228.md"
       ],
       "name": "Xorberax’s Attack-Cancelling",
@@ -1903,7 +2370,9 @@
       "nexus": 1228,
       "section": "Бой и снаряжение",
       "effect": "Во время замаха можно прервать атаку и поставить блок.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Блок прерывает удар во время замаха.",
+      "observed": true
     },
     {
       "id": "2792",
@@ -1913,14 +2382,27 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-2792.md"
+        "ideas/oblivion/nexus-2792.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Responsive Combat AI · Krinik Modified",
       "author": "Maddensterror02",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2792",
       "nexus": 2792,
       "section": "Бой и снаряжение",
-      "effect": "Звери, гоблины, нежить и даэдра почти не медлят между ударами, а многие ещё и чаще ставят блок. Так же дерутся лучники и маги среди разбойников. Разбойники с мечами и булавами дерутся как прежде."
+      "effect": "Звери, гоблины, нежить и даэдра почти не медлят между ударами, а многие ещё и чаще ставят блок. Так же дерутся лучники и маги среди разбойников. Разбойники с мечами и булавами дерутся как прежде.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»",
+        "25 декабря 2026 года, 14:53. «бой я сам проверю. Ты лишь проверь, что мод загружается и раотает под копотом»"
+      ],
+      "balance": [
+        {
+          "group": "Responsive Combat AI, Actor Limit and Corpse Fix",
+          "found": "Вместо десяти врагов на героя могут напасть сразу восемьдесят.",
+          "advice": "Оставить с замером большой схватки."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "glorious-holes-of-oblivion-gho-",
@@ -1929,7 +2411,9 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md"
+      ],
       "name": "Glorious Holes of Oblivion (GHO)",
       "author": "electionis",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/4010",
@@ -1937,7 +2421,8 @@
       "section": "Бой и снаряжение",
       "effect": "Сквозь решётки ворот, дверей и клеток можно бить, стрелять и колдовать, но и противник может достать героя.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "321",
@@ -1947,8 +2432,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
-        "ideas/oblivion/nexus-321.md"
+        "ideas/oblivion/nexus-321.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Enemy's Weapon Stays on Corpse",
       "author": "Dispensation",
@@ -1956,7 +2443,17 @@
       "nexus": 321,
       "section": "Бой и снаряжение",
       "effect": "Оружие поверженного врага можно забрать с тела.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Вероятность выронить оружие равна нулю.",
+      "observed": false,
+      "balance": [
+        {
+          "group": "Dungeon Detection Fix + StayPutSurrender + EnemysWeaponStaysOnCorpse",
+          "found": "Расстояние, на котором враги поднимают тревогу, сократилось в четыре раза.",
+          "advice": "Спросить Николая о радиусе тревоги в городах."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "1536",
@@ -1966,7 +2463,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_tour.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_tour.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Actor Limit and Corpse Fix",
       "author": "chevalierdeon",
@@ -1974,7 +2473,17 @@
       "nexus": 1536,
       "section": "Бой и снаряжение",
       "effect": "После большой схватки на поле боя остаётся больше тел.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В игре совпали все восемь проверенных настроек.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Responsive Combat AI, Actor Limit and Corpse Fix",
+          "found": "Вместо десяти врагов на героя могут напасть сразу восемьдесят.",
+          "advice": "Оставить с замером большой схватки."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "836",
@@ -1984,7 +2493,11 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_tour.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_tour.md",
+        "researches/oblivion/mod_audit/people21_syncmap.md",
+        "researches/oblivion/mod_audit/audit_old_mods.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Robe Unlocker · Krinik Modified",
       "author": "Regret",
@@ -1992,7 +2505,30 @@
       "nexus": 836,
       "section": "Бой и снаряжение",
       "effect": "К мантии можно надеть поножи, перчатки и сапоги.",
-      "verdict": "repair"
+      "verdict": "repair",
+      "found": "У некоторых персонажей брюки проступают сквозь пояс мантии.",
+      "open": "Проверить модели пяти мантий.",
+      "broken": true,
+      "risks": [
+        {
+          "place": "Значки мантий",
+          "found": "Пять мантий могут выглядеть одинаково в сумке.",
+          "advice": "Вернуть значки из неофициального патча и сохранить возможность носить другие вещи под мантией."
+        },
+        {
+          "place": "Мантия с другими вещами",
+          "found": "Нужно проверить, какие части тела скрывает одежда.",
+          "advice": "Сравнить оба варианта в игре, сохранив свободные места для вещей."
+        }
+      ],
+      "balance": [
+        {
+          "group": "Robe Unlocker + FourRings",
+          "found": "У 67 из 71 проверенной вещи изменилось то, что можно надеть вместе с ней.",
+          "advice": "Оставить после проверки слагаемого 56."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "5862",
@@ -2002,6 +2538,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5862.md"
       ],
       "name": "Robe Clipping Fixes",
@@ -2011,7 +2548,8 @@
       "section": "Бой и снаряжение",
       "effect": "Исправляет отображение перчаток и амулетов под мантией при смене камеры и переходе через дверь.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "256",
@@ -2021,8 +2559,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_records.md",
-        "ideas/oblivion/nexus-256.md"
+        "ideas/oblivion/nexus-256.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Double Weapon and Staff Charges",
       "author": "SausageSatan",
@@ -2030,7 +2570,22 @@
       "nexus": 256,
       "section": "Бой и снаряжение",
       "effect": "Заряда чар на оружии и посохах хватает вдвое дольше.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В игре проверили заряд у 998 предметов. В одном из примеров заряд вырос с 9000 до 18000.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Double Weapon and Staff Charges + Passive Weapon Enchantment Recharging",
+          "found": "Оружие вмещает вдвое больше заряда и бесплатно восстанавливает 400 единиц в сутки.",
+          "advice": "Ослабить бесплатную подпитку. Не считать удвоение ёмкости удвоением силы."
+        },
+        {
+          "group": "Auto Upgrade Leveled Items + ChargeX2",
+          "found": "Клинок, полученный на первом уровне, может повысить базовый урон с 7 до 21.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "passive-weapon-enchantment-recharging",
@@ -2040,7 +2595,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-4452.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-4452.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Passive Weapon Enchantment Recharging",
       "author": "Zebrina",
@@ -2049,7 +2606,15 @@
       "section": "Бой и снаряжение",
       "effect": "Зачарованное оружие героя понемногу восстанавливает заряд само, без камней душ.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "balance": [
+        {
+          "group": "Double Weapon and Staff Charges + Passive Weapon Enchantment Recharging",
+          "found": "Оружие вмещает вдвое больше заряда и бесплатно восстанавливает 400 единиц в сутки.",
+          "advice": "Ослабить бесплатную подпитку. Не считать удвоение ёмкости удвоением силы."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "567",
@@ -2059,7 +2624,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-567.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-567.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Auto Upgrade Leveled Items",
       "author": "TheOneTrueRy",
@@ -2068,7 +2635,16 @@
       "section": "Бой и снаряжение",
       "effect": "Уровневые награды за задания растут вместе с героем.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Auto Upgrade Leveled Items + ChargeX2",
+          "found": "Клинок, полученный на первом уровне, может повысить базовый урон с 7 до 21.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "leveled-creature-and-item-diversity",
@@ -2078,8 +2654,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
-        "ideas/oblivion/nexus-221.md"
+        "ideas/oblivion/nexus-221.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Leveled Creature and Item Diversity",
       "author": "PushTheWinButton",
@@ -2087,7 +2665,17 @@
       "nexus": 221,
       "section": "Бой и снаряжение",
       "effect": "Слабые существа и простое снаряжение не исчезают из мира, когда герой растёт в уровнях.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В игре подтвердились обе настройки разнообразия.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Leveled Creature Diversity + Leveled Item Diversity",
+          "found": "Даже на 50 уровне герою могут встретиться существа первого уровня.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "4433",
@@ -2097,6 +2685,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-4433.md"
       ],
       "name": "Stop combat guard fix",
@@ -2106,7 +2695,7 @@
       "section": "Бой и снаряжение",
       "effect": "Стражник, который согласился прекратить бой, возвращается к своим делам, если штраф героя меньше 500 золотых.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Нужно увидеть, как стражник останавливает бой."
     },
     {
       "id": "5759",
@@ -2116,8 +2705,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_c5_c6.md",
-        "ideas/oblivion/nexus-5759.md"
+        "ideas/oblivion/nexus-5759.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Shield Spell Durability Bug Fix · Krinik Modified",
       "author": "ArcaneUniversityDropout",
@@ -2125,7 +2716,17 @@
       "nexus": 5759,
       "section": "Бой и снаряжение",
       "effect": "Доспехи изнашиваются с обычной скоростью, когда на герое действует эффект «Щит».",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Под действием щита доспехи по-прежнему изнашиваются.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Shade’s Repair and Armorer Tweaks + Shield Spell Durability Bug Fix",
+          "found": "Снаряжение изнашивается в пять раз медленнее. Ремонт даёт в пять раз больше опыта.",
+          "advice": "Спросить Николая о награде за мелкий ремонт."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "2195",
@@ -2135,8 +2736,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
-        "ideas/oblivion/nexus-2195.md"
+        "ideas/oblivion/nexus-2195.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Dungeon Detection Fix · Krinik Modified",
       "author": "PolishNoble",
@@ -2144,7 +2747,20 @@
       "nexus": 2195,
       "section": "Бой и снаряжение",
       "effect": "Раньше шум боя созывал врагов с 57 метров, теперь его слышно в 14 метрах от героя. С того же расстояния слышат и о преступлении.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Дальность тревоги в игре сократилась в четыре раза.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Dungeon Detection Fix + StayPutSurrender + EnemysWeaponStaysOnCorpse",
+          "found": "Расстояние, на котором враги поднимают тревогу, сократилось в четыре раза.",
+          "advice": "Спросить Николая о радиусе тревоги в городах."
+        }
+      ],
+      "wait": true,
+      "question": "На каком расстоянии в городе должны услышать тревогу?",
+      "excess": false,
+      "without": "Шум боя снова привлечёт врагов с 57 метров вместо 14."
     },
     {
       "id": "1701",
@@ -2154,14 +2770,26 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-1701.md"
+        "ideas/oblivion/nexus-1701.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Not so deadly trap – campfire damage · Krinik Modified",
       "author": "hexaae",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/1701",
       "nexus": 1701,
       "section": "Бой и снаряжение",
-      "effect": "Открытый огонь обжигает вчетверо сильнее: шаг в костёр отнимает 64 здоровья за четыре секунды."
+      "effect": "Открытый огонь обжигает вчетверо сильнее: шаг в костёр отнимает 64 здоровья за четыре секунды.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «пусть костры обжигают сильнее, а ловушки остаются сильными, смертельными»"
+      ],
+      "balance": [
+        {
+          "group": "CampFireDmg, GasTrapFix",
+          "found": "Костёр наносит в сумме 64 единицы урона вместо 16.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "3944",
@@ -2178,7 +2806,10 @@
       "url": "https://www.nexusmods.com/oblivionremastered/mods/3944",
       "nexus": 3944,
       "section": "Бой и снаряжение",
-      "effect": "Тролли рычат новыми, более злобными голосами."
+      "effect": "Тролли рычат новыми, более злобными голосами.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ]
     },
     {
       "id": "3950",
@@ -2195,7 +2826,10 @@
       "url": "https://www.nexusmods.com/oblivionremastered/mods/3950",
       "nexus": 3950,
       "section": "Бой и снаряжение",
-      "effect": "У огненных атронахов новые голоса. В сборке стоит вариант с тихой атакой."
+      "effect": "У огненных атронахов новые голоса. В сборке стоит вариант с тихой атакой.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ]
     },
     {
       "id": "krinikoblivionheroleveling",
@@ -2204,13 +2838,28 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "researches/oblivion/mod_audit/audit_balance.md"
+      ],
       "name": "KrinikOblivionHeroLeveling",
       "author": "Krinik",
       "url": "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/tree/main/mods/KrinikOblivionHeroLeveling",
       "nexus": null,
       "section": "Навыки и сбор ресурсов",
-      "effect": "«Алхимия» растёт выше 100, и с каждым очком зелья становятся сильнее и действуют дольше. С навыка 25 из одной варки может выйти несколько бутылок. Вещи, которые повышают алхимию, учитываются в варке полностью."
+      "effect": "«Алхимия» растёт выше 100, и с каждым очком зелья становятся сильнее и действуют дольше. С навыка 25 из одной варки может выйти несколько бутылок. Вещи, которые повышают алхимию, учитываются в варке полностью.",
+      "balance": [
+        {
+          "group": "Improved Alchemy 4X + Better Enchanting + HeroLeveling",
+          "found": "При алхимии 100 зелье может стать в 3,72 раза сильнее и действовать почти вдвое дольше.",
+          "advice": "Ослабить сочетание, сначала отделить длительность зелий от настройки чар."
+        },
+        {
+          "group": "HeroLeveling, алхимия",
+          "found": "При навыке 100 из одной порции трав выходит в среднем 1,722692 бутылки.",
+          "advice": "Оставить закон и выход бутылок. Пересмотреть старую базу выше."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "krinikoblivionsmartsoulgems",
@@ -2220,7 +2869,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp045_t3.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp045_t3.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "KrinikOblivionSmartSoulGems",
       "author": "Krinik",
@@ -2228,7 +2879,25 @@
       "nexus": null,
       "section": "Навыки и сбор ресурсов",
       "effect": "Пойманная душа доливается в неполный камень, пока он не заполнится. Окно перезарядки и алтарь показывают точный заряд, например 450/1600. Чем больше заряда камень отдал, тем меньше он вмещает.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "balance": [
+        {
+          "group": "Better Enchanting and Soul Gems + KrinikOblivionSmartSoulGems + FourRings",
+          "found": "Великая душа даёт +61 к характеристике вместо +10. Если эффекты сложатся, четыре кольца дадут до +244.",
+          "advice": "Ослабить слагаемое старого мода. Сохранить слоты и зависимость от заряда."
+        },
+        {
+          "group": "KrinikOblivionMagicAltars + SmartSoulGems + Better Enchanting",
+          "found": "При интеллекте 50 работа стоит 1010 монет, при 100 всего 10.",
+          "advice": "Спросить Николая, должна ли временная прибавка от вещи так удешевлять работу."
+        },
+        {
+          "group": "ReAjusted Unenchanted Staves + SmartSoulGems",
+          "found": "В мире появляются 13 новых посохов.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "krinikoblivionmagicaltars",
@@ -2238,7 +2907,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp045_t3.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp045_t3.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "KrinikOblivionMagicAltars",
       "author": "Krinik",
@@ -2246,7 +2917,18 @@
       "nexus": null,
       "section": "Навыки и сбор ресурсов",
       "effect": "Чем выше интеллект героя, тем более сильные заклинания и чары он создаёт на алтарях и тем меньше платит. При интеллекте 100 любая работа стоит 10 золотых. Посохи тоже можно зачаровать.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "balance": [
+        {
+          "group": "KrinikOblivionMagicAltars + SmartSoulGems + Better Enchanting",
+          "found": "При интеллекте 50 работа стоит 1010 монет, при 100 всего 10.",
+          "advice": "Спросить Николая, должна ли временная прибавка от вещи так удешевлять работу."
+        }
+      ],
+      "wait": true,
+      "question": "Должны ли вещи, которые временно повышают интеллект, так сильно снижать цену у алтаря?",
+      "excess": false,
+      "without": "Алтари перестанут снижать цену работы за высокий интеллект."
     },
     {
       "id": "2445",
@@ -2256,7 +2938,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp046_teachers.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp046_teachers.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Simple Uncapped Skills · Krinik Modified",
       "author": "Swampfox",
@@ -2265,7 +2949,15 @@
       "section": "Навыки и сбор ресурсов",
       "effect": "Навыки можно развивать выше 100. «Оружейник» растёт от практики до 100.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "У мастера удалось поднять навык со 110 до 111.",
+      "balance": [
+        {
+          "group": "Simple Uncapped Skills + Patch UORP + Skill and Magicka Cost Scaling Uncapper 1846",
+          "found": "При навыке 200 множитель урона оружия вырос с 1,7 до 3,2.",
+          "advice": "Оставить. Не списывать рост на ошибку."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "2323",
@@ -2274,7 +2966,10 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
+      ],
       "name": "Simple Uncapped Attributes",
       "author": "Swampfox",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2323",
@@ -2282,7 +2977,21 @@
       "section": "Навыки и сбор ресурсов",
       "effect": "Характеристики героя можно поднимать выше 100.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Mages Guild Infinitum + Simple Uncapped Attributes",
+          "found": "За три одинаковые эссенции герой навсегда повышает характеристику на единицу.",
+          "advice": "Спросить Николая о частоте обмена."
+        },
+        {
+          "group": "Simple Uncapped Attributes + Attributes Damage Scaling Uncapper 2068",
+          "found": "При характеристике 200 множитель урона оружия вырос с 1,25 до 1,75.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "1846",
@@ -2292,7 +3001,9 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-1846.md"
+        "ideas/oblivion/VERDICTS.md",
+        "ideas/oblivion/nexus-1846.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Skill and Magicka Cost Scaling Uncapper",
       "author": "Baestus",
@@ -2301,7 +3012,20 @@
       "section": "Навыки и сбор ресурсов",
       "effect": "Навык выше 100 усиливает удар и снижает расход магии на заклинания.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Нужно отдельно измерить урон при навыке выше 100.",
+      "balance": [
+        {
+          "group": "Simple Uncapped Skills + Patch UORP + Skill and Magicka Cost Scaling Uncapper 1846",
+          "found": "При навыке 200 множитель урона оружия вырос с 1,7 до 3,2.",
+          "advice": "Оставить. Не списывать рост на ошибку."
+        },
+        {
+          "group": "Combat + Stealth + 1846 + 2068",
+          "found": "При скрытности 100 выстрел из укрытия наносит тройной урон. Попадание в голову удваивает его ещё раз.",
+          "advice": "Спросить Николая об одновременном бонусе за голову и скрытность."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "2068",
@@ -2310,7 +3034,10 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
+      ],
       "name": "Attributes Damage Scaling Uncapper",
       "author": "Baestus",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2068",
@@ -2318,7 +3045,20 @@
       "section": "Навыки и сбор ресурсов",
       "effect": "Характеристики выше 100 продолжают увеличивать урон героя.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Нужно отдельно измерить урон при характеристике выше 100.",
+      "balance": [
+        {
+          "group": "Simple Uncapped Attributes + Attributes Damage Scaling Uncapper 2068",
+          "found": "При характеристике 200 множитель урона оружия вырос с 1,25 до 1,75.",
+          "advice": "Оставить."
+        },
+        {
+          "group": "Combat + Stealth + 1846 + 2068",
+          "found": "При скрытности 100 выстрел из укрытия наносит тройной урон. Попадание в голову удваивает его ещё раз.",
+          "advice": "Спросить Николая об одновременном бонусе за голову и скрытность."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "3965",
@@ -2328,8 +3068,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_cost.md",
-        "ideas/oblivion/nexus-3965.md"
+        "ideas/oblivion/nexus-3965.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Magic Skill Leveling Fixed · Krinik Modified",
       "author": "Maegfaer",
@@ -2338,7 +3080,15 @@
       "section": "Навыки и сбор ресурсов",
       "effect": "Герой получает опыт школы один раз за сотворённое заклинание, даже при промахе.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Нужно проверить, сколько опыта дают повторные промахи.",
+      "balance": [
+        {
+          "group": "Magic Skill Leveling Fixed + KrinikCast",
+          "found": "Промах тоже приносит опыт. Стоит проверить несколько промахов подряд.",
+          "advice": "Оставить с проверкой повторных промахов."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "1414",
@@ -2348,8 +3098,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
-        "ideas/oblivion/nexus-1414.md"
+        "ideas/oblivion/nexus-1414.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Skill Leveling XP Curvature Increased",
       "author": "Maegfaer",
@@ -2357,7 +3109,17 @@
       "nexus": 1414,
       "section": "Навыки и сбор ресурсов",
       "effect": "До 100 каждое следующее очко навыка требует больше опыта, а выше 100 цена очка не меняется.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В игре сверили оба параметра роста навыка.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Skills XP Curvature Increased",
+          "found": "На высоких уровнях навыка для следующего очка нужно заметно больше опыта.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "2776",
@@ -2367,7 +3129,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_records.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_records.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Block Experience Multiplied – 2x variant",
       "author": "EliLauff",
@@ -2375,7 +3139,17 @@
       "nexus": 2776,
       "section": "Навыки и сбор ресурсов",
       "effect": "За отбитые удары герой получает вдвое больше опыта блока.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "За отражённый удар герой получает 3 очка опыта вместо 1,5.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "ArmorSkillsx2, block_experience_2x, sneak_experience_2x",
+          "found": "За блок и скрытность герой получает вдвое больше опыта.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "2770",
@@ -2385,7 +3159,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_records.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_records.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Sneak Experience Multiplied – 2x variant",
       "author": "EliLauff",
@@ -2393,7 +3169,17 @@
       "nexus": 2770,
       "section": "Навыки и сбор ресурсов",
       "effect": "За скрытность герой получает вдвое больше опыта.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "За скрытность герой получает 1 очко опыта вместо 0,5 и 4 вместо 2.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "ArmorSkillsx2, block_experience_2x, sneak_experience_2x",
+          "found": "За блок и скрытность герой получает вдвое больше опыта.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "4045",
@@ -2403,7 +3189,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_records.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_records.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Heavy and Light Armor Skill exp multiplier – 2x variant",
       "author": "SoraFlamingstar",
@@ -2411,7 +3199,17 @@
       "nexus": 4045,
       "section": "Навыки и сбор ресурсов",
       "effect": "Когда герой пропускает удары, навык лёгких доспехов растёт вдвое быстрее, а навык тяжёлых в 1,7 раза быстрее.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "За удар по лёгкой броне герой получает 3 очка опыта, по тяжёлой 2,5.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "ArmorSkillsx2, block_experience_2x, sneak_experience_2x",
+          "found": "За блок и скрытность герой получает вдвое больше опыта.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "improved-alchemy-4x-variant",
@@ -2421,7 +3219,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_tour.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_tour.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Improved Alchemy – 4X variant",
       "author": "XJiggitsX",
@@ -2429,7 +3229,17 @@
       "nexus": 4470,
       "section": "Навыки и сбор ресурсов",
       "effect": "Зелья, которые готовит герой, действуют вчетверо сильнее.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В игре сверили все четыре настройки алхимии.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Improved Alchemy 4X + Better Enchanting + HeroLeveling",
+          "found": "При алхимии 100 зелье может стать в 3,72 раза сильнее и действовать почти вдвое дольше.",
+          "advice": "Ослабить сочетание, сначала отделить длительность зелий от настройки чар."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "496",
@@ -2439,8 +3249,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_records.md",
-        "ideas/oblivion/nexus-496.md"
+        "ideas/oblivion/nexus-496.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Alchemy Overhaul",
       "author": "Zzyxzz",
@@ -2448,7 +3260,17 @@
       "nexus": 496,
       "section": "Навыки и сбор ресурсов",
       "effect": "Лечебные зелья восстанавливают здоровье в течение пяти секунд. Яды за это время постепенно наносят урон.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Проверили 125 ингредиентов и 25 зелий. Вместо 15 единиц сразу герой получает по три в секунду пять секунд подряд.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Alchemy Overhaul",
+          "found": "Обычное лечебное зелье возвращает 35 единиц здоровья за пять секунд.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "better-enchanting-and-soul-gems",
@@ -2458,7 +3280,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_tour.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_tour.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Better Enchanting and Soul Gems",
       "author": "arkii",
@@ -2466,7 +3290,27 @@
       "nexus": 1500,
       "section": "Навыки и сбор ресурсов",
       "effect": "Зачарования, которые создаёт герой, сильнее и дольше держат заряд, а чары на доспехах заметно мощнее.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В игре сверили все девять настроек зачарования.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Better Enchanting and Soul Gems + KrinikOblivionSmartSoulGems + FourRings",
+          "found": "Великая душа даёт +61 к характеристике вместо +10. Если эффекты сложатся, четыре кольца дадут до +244.",
+          "advice": "Ослабить слагаемое старого мода. Сохранить слоты и зависимость от заряда."
+        },
+        {
+          "group": "Improved Alchemy 4X + Better Enchanting + HeroLeveling",
+          "found": "При алхимии 100 зелье может стать в 3,72 раза сильнее и действовать почти вдвое дольше.",
+          "advice": "Ослабить сочетание, сначала отделить длительность зелий от настройки чар."
+        },
+        {
+          "group": "KrinikOblivionMagicAltars + SmartSoulGems + Better Enchanting",
+          "found": "При интеллекте 50 работа стоит 1010 монет, при 100 всего 10.",
+          "advice": "Спросить Николая, должна ли временная прибавка от вещи так удешевлять работу."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "shade-s-repair-and-armorer-tweaks-5x-variant",
@@ -2476,7 +3320,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_tour.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_tour.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Shade's Repair and Armorer Tweaks – 5x variant",
       "author": "Shadedness",
@@ -2484,7 +3330,20 @@
       "nexus": 3472,
       "section": "Навыки и сбор ресурсов",
       "effect": "Оружие и доспехи изнашиваются впятеро медленнее, а за каждую починку герой получает впятеро больше опыта в навыке «Оружейник».",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В игре сверили все три настройки ремонта.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Shade’s Repair and Armorer Tweaks + Shield Spell Durability Bug Fix",
+          "found": "Снаряжение изнашивается в пять раз медленнее. Ремонт даёт в пять раз больше опыта.",
+          "advice": "Спросить Николая о награде за мелкий ремонт."
+        }
+      ],
+      "wait": true,
+      "question": "Сколько опыта должен приносить мелкий ремонт?",
+      "excess": false,
+      "without": "Снаряжение будет изнашиваться в пять раз быстрее, а ремонт принесёт в пять раз меньше опыта."
     },
     {
       "id": "2485",
@@ -2494,7 +3353,9 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_records.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_records.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Respawning Ore and Amber and Clam Deposits",
       "author": "Avalonica",
@@ -2502,7 +3363,18 @@
       "nexus": 2485,
       "section": "Навыки и сбор ресурсов",
       "effect": "Жилы руды и янтаря со временем восстанавливаются, а в раковинах вновь появляется добыча.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "У 19 мест добычи включено обновление запасов.",
+      "observed": false,
+      "open": "Проверить, появятся ли ресурсы снова через три дня.",
+      "balance": [
+        {
+          "group": "Respawning Nirnroot, Respawning Ore Amber and Clam Deposits",
+          "found": "После обновления местности корень Нирна можно собрать снова.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "2488",
@@ -2511,7 +3383,10 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
+      ],
       "name": "Respawning Nirnroot",
       "author": "Avalonica",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2488",
@@ -2519,7 +3394,16 @@
       "section": "Навыки и сбор ресурсов",
       "effect": "Сорванный корень Нирна со временем отрастает на прежнем месте.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Respawning Nirnroot, Respawning Ore Amber and Clam Deposits",
+          "found": "После обновления местности корень Нирна можно собрать снова.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "1895",
@@ -2528,7 +3412,11 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md",
+        "researches/oblivion/mod_audit/people21_syncmap.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
+      ],
       "name": "Respawning Varla and Welkynd Stones · Krinik Modified",
       "author": "Avalonica",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/1895",
@@ -2536,7 +3424,16 @@
       "section": "Навыки и сбор ресурсов",
       "effect": "Камни Варла и Велкинд восстанавливаются за игровые сутки.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "В Анютвиле проверить, что герой получает ровно один камень и тот появляется снова.",
+      "found": "Изменения мода сохранились после объединения с другими модами.",
+      "balance": [
+        {
+          "group": "Respawning Varla and Welkynd Stones + Valuable Clutter",
+          "found": "Камни можно забрать снова. Камень Варла стоит 1000 монет, Велкинд стоит 60.",
+          "advice": "Ослабить, связать с восстановлением подземелья."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "valuable-clutter",
@@ -2546,8 +3443,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_records.md",
-        "ideas/oblivion/nexus-281.md"
+        "ideas/oblivion/nexus-281.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Valuable Clutter",
       "author": "SamFisher338",
@@ -2555,7 +3454,22 @@
       "nexus": 281,
       "section": "Навыки и сбор ресурсов",
       "effect": "Серебряная посуда, самоцветы, шкуры и другие мелкие вещи стоят дороже.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В игре сверили 226 цен.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "Respawning Varla and Welkynd Stones + Valuable Clutter",
+          "found": "Камни можно забрать снова. Камень Варла стоит 1000 монет, Велкинд стоит 60.",
+          "advice": "Ослабить, связать с восстановлением подземелья."
+        },
+        {
+          "group": "Valuable Clutter + патч UORP, Valuable Clothing and Jewelry, More expensive regular books",
+          "found": "Общая цена 152 предметов одежды выросла с 2078 до 7949 монет.",
+          "advice": "Ослабить цены массовой одежды, книги оставить."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "2967",
@@ -2565,14 +3479,35 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-2967.md"
+        "ideas/oblivion/nexus-2967.md",
+        "researches/oblivion/mod_audit/audit_old_mods.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Valuable Clothing and Jewelry · Krinik Modified",
       "author": "SamFisher338",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2967",
       "nexus": 2967,
       "section": "Навыки и сбор ресурсов",
-      "effect": "Одежда и украшения стоят дороже."
+      "effect": "Одежда и украшения стоят дороже.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
+      "risks": [
+        {
+          "place": "Мантия с другими вещами",
+          "found": "Нужно проверить, какие части тела скрывает одежда.",
+          "advice": "Сравнить оба варианта в игре, сохранив свободные места для вещей."
+        }
+      ],
+      "broken": true,
+      "balance": [
+        {
+          "group": "Valuable Clutter + патч UORP, Valuable Clothing and Jewelry, More expensive regular books",
+          "found": "Общая цена 152 предметов одежды выросла с 2078 до 7949 монет.",
+          "advice": "Ослабить цены массовой одежды, книги оставить."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "2716",
@@ -2582,14 +3517,26 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-2716.md"
+        "ideas/oblivion/nexus-2716.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "More expensive books · Krinik Modified",
       "author": "ContextMaker",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2716",
       "nexus": 2716,
       "section": "Навыки и сбор ресурсов",
-      "effect": "Обычные книги стоят дороже. Цена книг, которые учат навыкам, прежняя."
+      "effect": "Обычные книги стоят дороже. Цена книг, которые учат навыкам, прежняя.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
+      "balance": [
+        {
+          "group": "Valuable Clutter + патч UORP, Valuable Clothing and Jewelry, More expensive regular books",
+          "found": "Общая цена 152 предметов одежды выросла с 2078 до 7949 монет.",
+          "advice": "Ослабить цены массовой одежды, книги оставить."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "4428",
@@ -2599,14 +3546,26 @@
         "0.6.0"
       ],
       "links": [
-        "ideas/oblivion/nexus-4428.md"
+        "ideas/oblivion/nexus-4428.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Blessings Rework · Krinik Modified",
       "author": "Bob (Oblivion882)",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/4428",
       "nexus": 4428,
       "section": "Навыки и сбор ресурсов",
-      "effect": "Благословения алтарей стали сильнее и держатся полчаса. Пять рунных камней, которые призывают оружие и доспехи, повышают ещё и навык на 25."
+      "effect": "Благословения алтарей стали сильнее и держатся полчаса. Пять рунных камней, которые призывают оружие и доспехи, повышают ещё и навык на 25.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
+      "balance": [
+        {
+          "group": "Blessings Rework",
+          "found": "Айлейдский колодец даёт 100 единиц магии на полчаса вместо 50 на пять минут.",
+          "advice": "Ослабить длительность усиленного колодца."
+        }
+      ],
+      "excess": true
     },
     {
       "id": "3200",
@@ -2616,8 +3575,11 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-15_komp040_balance196.md",
-        "ideas/oblivion/nexus-3200.md"
+        "ideas/oblivion/nexus-3200.md",
+        "researches/oblivion/mod_audit/people21_syncmap.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Unlimited Shop Investments · Krinik Modified",
       "author": "TheDaveNexus",
@@ -2625,7 +3587,16 @@
       "nexus": 3200,
       "section": "Навыки и сбор ресурсов",
       "effect": "При навыке торговли 75 можно несколько раз вложить по 500 золотых в одну лавку. Вложения останутся в сохранении после удаления мода.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "open": "Проверить инвентарь торговца после вложения 500 монет.",
+      "balance": [
+        {
+          "group": "Unlimited Shop Investments",
+          "found": "Каждые 500 монет вложений повышают торговый лимит на 500, а отношение торговца на 10.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "5842",
@@ -2635,8 +3606,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_look1.md",
-        "ideas/oblivion/nexus-5842.md"
+        "ideas/oblivion/nexus-5842.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "ReAjusted-Unenchanted Staves · Krinik Modified",
       "author": "RobertX13forNexus",
@@ -2645,7 +3618,21 @@
       "section": "Навыки и сбор ресурсов",
       "effect": "Тринадцать пустых посохов ждут ваших чар. Их продаёт Риндир в Имперском городе, а самые удачливые находят их в сундуках подземелий и у погибших магов.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление."
+      "fixed": "Посохи теперь добавляет один мод.",
+      "history": [
+        "24 декабря 2026 года, 00:41. «частота посохов пока норм»",
+        "24 декабря 2026 года, 00:05. «Деревянный посох с синими полосами это плохое название. Давай придумаем короткие красивые. Предложи таблицей варианты, я отсмотрю»",
+        "24 декабря 2026 года, 00:09. «Ледяной посох Немой Череп Немой Ваббаджек в остальном А»",
+        "24 декабря 2026 года, 00:13. «да, названия посохов одобрены»"
+      ],
+      "balance": [
+        {
+          "group": "ReAjusted Unenchanted Staves + SmartSoulGems",
+          "found": "В мире появляются 13 новых посохов.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "krinikoblivionchameleon",
@@ -2655,6 +3642,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-22_komp_effect263.md"
       ],
       "name": "KrinikOblivionChameleon",
@@ -2680,7 +3668,11 @@
       "url": "https://www.nexusmods.com/oblivionremastered/mods/384",
       "nexus": 384,
       "section": "Персонажи и доспехи",
-      "effect": "При спринте герой держит спину прямее. Новый бег виден от третьего лица, когда руки пусты или в них одноручное либо двуручное оружие."
+      "effect": "При спринте герой держит спину прямее. Новый бег виден от третьего лица, когда руки пусты или в них одноручное либо двуручное оружие.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «сначала смотрим, брать/не брать решим отдельно»",
+        "26 декабря 2026 года, 20:25. «Бег отсмотрел, нравится.»"
+      ]
     },
     {
       "id": "445",
@@ -2690,6 +3682,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-445.md"
       ],
       "name": "Young Textures Revamped",
@@ -2699,7 +3692,8 @@
       "section": "Персонажи и доспехи",
       "effect": "Мужские и женские лица получают молодые текстуры, а у аргониан и каджитов лица прежние.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "1284",
@@ -2709,6 +3703,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-1284.md"
       ],
       "name": "Realistic High Quality Skin",
@@ -2718,7 +3713,8 @@
       "section": "Персонажи и доспехи",
       "effect": "Кожа тела получает более выразительный рельеф.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "1433",
@@ -2728,6 +3724,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-1433.md"
       ],
@@ -2737,7 +3734,9 @@
       "nexus": 1433,
       "section": "Персонажи и доспехи",
       "effect": "Нижнее бельё персонажей получает новые текстуры ткани.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Ткань целая и спереди, и сзади.",
+      "observed": true
     },
     {
       "id": "5850",
@@ -2747,6 +3746,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-5850.md"
       ],
@@ -2756,7 +3756,9 @@
       "nexus": 5850,
       "section": "Персонажи и доспехи",
       "effect": "Оковы в Имперской тюрьме подогнаны по запястьям и лодыжкам героя.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Цепи в камере целые, на них видна ржавчина.",
+      "observed": true
     },
     {
       "id": "108",
@@ -2766,6 +3768,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-108.md"
       ],
       "name": "H.U.E. – Handmade Unique Eyes · Krinik Modified",
@@ -2774,7 +3777,9 @@
       "nexus": 108,
       "section": "Персонажи и доспехи",
       "effect": "У всех рас новые текстуры глаз.",
-      "verdict": "repair"
+      "verdict": "repair",
+      "found": "У орков и даэдротов не появлялись новые глаза.",
+      "open": "Проверить глаза остальных существ."
     },
     {
       "id": "673",
@@ -2784,6 +3789,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-673.md"
       ],
       "name": "Younger Dunmer Lady Head Mesh",
@@ -2793,7 +3799,8 @@
       "section": "Персонажи и доспехи",
       "effect": "Данмерки получают более юные черты лица.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "2570",
@@ -2803,6 +3810,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-2570.md"
       ],
       "name": "Reduced Procedural Slope Leaning",
@@ -2812,7 +3820,8 @@
       "section": "Персонажи и доспехи",
       "effect": "На крутом склоне герой меньше наклоняется корпусом.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "1614",
@@ -2822,6 +3831,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-1614.md"
       ],
@@ -2831,7 +3841,9 @@
       "nexus": 1614,
       "section": "Персонажи и доспехи",
       "effect": "Тела имперцев прорисованы гораздо подробнее.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "На коже не видно шва.",
+      "observed": true
     },
     {
       "id": "3904",
@@ -2841,6 +3853,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3904.md"
       ],
       "name": "HD Reworked Khajiits",
@@ -2850,7 +3863,8 @@
       "section": "Персонажи и доспехи",
       "effect": "Каджиты прорисованы подробнее.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "3233",
@@ -2860,6 +3874,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-3233.md"
       ],
@@ -2869,7 +3884,9 @@
       "nexus": 3233,
       "section": "Персонажи и доспехи",
       "effect": "Железные доспехи получают качественные чёткие текстуры высокого разрешения.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "На имперце осмотрели комплект с двух сторон. Видна фактура металла, швов нет.",
+      "observed": true
     },
     {
       "id": "4567",
@@ -2879,6 +3896,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-4567.md"
       ],
@@ -2888,7 +3906,9 @@
       "nexus": 4567,
       "section": "Персонажи и доспехи",
       "effect": "Кожаные доспехи получают качественные чёткие текстуры высокого разрешения.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Комплект осмотрели с двух сторон. Хорошо видна кожа, швов нет.",
+      "observed": true
     },
     {
       "id": "3395",
@@ -2898,6 +3918,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-3395.md"
       ],
@@ -2907,7 +3928,9 @@
       "nexus": 3395,
       "section": "Персонажи и доспехи",
       "effect": "Эбонитовые доспехи получают качественные чёткие текстуры высокого разрешения.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Золото блестит на обращённых к небу частях доспехов.",
+      "observed": true
     },
     {
       "id": "609",
@@ -2917,6 +3940,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md",
         "ideas/oblivion/nexus-609.md"
       ],
@@ -2926,7 +3950,9 @@
       "nexus": 609,
       "section": "Персонажи и доспехи",
       "effect": "Возвращает доспехам и щитам компании «Чёрный лес» тёмный цвет из оригинала.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Весь комплект и щит выглядят тёмными.",
+      "observed": true
     },
     {
       "id": "3987",
@@ -2936,6 +3962,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-3987.md"
       ],
       "name": "Fix Persistent Character Glow",
@@ -2945,7 +3972,8 @@
       "section": "Персонажи и доспехи",
       "effect": "Свечение от зачарованного снаряжения гаснет вместе с его эффектом.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "При загрузке игра выбирает файлы этого мода."
     },
     {
       "id": "5851",
@@ -2955,6 +3983,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5851.md"
       ],
       "name": "No More Shield Effect Outline",
@@ -2964,7 +3993,8 @@
       "section": "Персонажи и доспехи",
       "effect": "Постоянный эффект «Щит» больше не обводит силуэт героя синим.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "segnetofaza_ru",
@@ -2974,6 +4004,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_gold_map_game.md"
       ],
       "name": "Segnetofaza Russian text and textures",
@@ -2982,7 +4013,9 @@
       "nexus": null,
       "section": "Русский язык",
       "effect": "Диалоги, тексты игры и надписи на текстурах переведены на русский язык.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Тексты перевода видны на всех снимках проверки.",
+      "observed": true
     },
     {
       "id": "garikgrea_voices",
@@ -2992,6 +4025,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-23_komp043_prison.md"
       ],
       "name": "GarikGrea – 1C voices with LipSync 0.6",
@@ -3000,7 +4034,9 @@
       "nexus": null,
       "section": "Русский язык",
       "effect": "Полный липсинк русской озвучки: губы персонажей двигаются под русскую речь. Звучат голоса 1С из оригинального Oblivion 2006 года, новые реплики ремастера озвучила нейросеть.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Прослушали вступительную сцену целиком.",
+      "observed": true
     },
     {
       "id": "1237",
@@ -3009,7 +4045,9 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md"
+      ],
       "name": "All Original Voices Deluxe",
       "author": "Anduric",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/1237",
@@ -3017,7 +4055,8 @@
       "section": "Русский язык",
       "effect": "Возвращает персонажам голоса оригинального Oblivion. На основе этого мода работает русская озвучка.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "3312",
@@ -3026,7 +4065,9 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "ideas/oblivion/VERDICTS.md"
+      ],
       "name": "UORP-RU Deluxe",
       "author": "The Unofficial Patch Project Team",
       "url": "https://www.nexusmods.com/oblivionremastered/mods/3312",
@@ -3034,7 +4075,8 @@
       "section": "Русский язык",
       "effect": "Строки, исправленные неофициальным патчем, переведены на русский язык.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре.",
+      "found": "Изменения мода сохранились после объединения с другими модами."
     },
     {
       "id": "krinikoblivionrussianlocalisation",
@@ -3044,6 +4086,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-12_komp040_evening.md"
       ],
       "name": "KrinikOblivionRussianLocalisation",
@@ -3062,7 +4105,10 @@
         "0.6.0"
       ],
       "links": [
-        "testcases/reports/2026-12-24_komp180_records.md"
+        "ideas/oblivion/VERDICTS.md",
+        "testcases/reports/2026-12-24_komp180_records.md",
+        "researches/oblivion/mod_audit/audit_old_mods.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Unofficial Oblivion Remastered Patch",
       "author": "The Unofficial Patch Project Team",
@@ -3070,7 +4116,30 @@
       "nexus": 477,
       "section": "Исправления и поддержка модов",
       "effect": "Неофициальный патч исправляет ошибки основной игры и дополнений Deluxe.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В запущенной игре сохранились 1156 изменений патча.",
+      "observed": true,
+      "risks": [
+        {
+          "place": "Первое возвращение в Гильдию магов",
+          "found": "Игра может неверно списать пыль вампира и прервать задание.",
+          "advice": "Исправить подсчёт и проверить обычную пыль и пыль для задания."
+        },
+        {
+          "place": "Второе возвращение в Гильдию магов",
+          "found": "Герой рискует не восстановить членство.",
+          "advice": "После исправления сверить ранг героя и содержимое его сумки."
+        }
+      ],
+      "broken": true,
+      "balance": [
+        {
+          "group": "UORP, Deluxe, Bashed Patch, патчи совместимости",
+          "found": "Урон меча Агамира снизился с 11 до 8.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "5709",
@@ -3080,6 +4149,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-19_komp_perf202.md"
       ],
       "name": "OblivionPerfFix",
@@ -3088,7 +4158,9 @@
       "nexus": 5709,
       "section": "Исправления и поддержка модов",
       "effect": "Мод глубоко перерабатывает движок игры: FPS выше, а лагов и фризов радикально меньше.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "В одном сравнении частота выросла с 37,8 до 40,2 кадра в секунду.",
+      "observed": true
     },
     {
       "id": "282",
@@ -3098,6 +4170,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_interface.md"
       ],
       "name": "OBSE64",
@@ -3106,7 +4179,9 @@
       "nexus": 282,
       "section": "Исправления и поддержка модов",
       "effect": "Добавляет игровым скриптам команды, которые нужны модам полной сборки.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Загрузились все 18 дополнений.",
+      "observed": true
     },
     {
       "id": "4475",
@@ -3116,6 +4191,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_interface.md",
         "ideas/oblivion/nexus-4475.md"
       ],
@@ -3125,7 +4201,9 @@
       "nexus": 4475,
       "section": "Исправления и поддержка модов",
       "effect": "Помогает плагинам OBSE находить нужные функции в этой версии игры.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Библиотека нужна загрузчику Mainspring и четырём модам. Два файла из трёх относятся к другим версиям игры.",
+      "observed": false
     },
     {
       "id": "32",
@@ -3135,6 +4213,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_cost.md"
       ],
       "name": "UE4SS",
@@ -3143,7 +4222,9 @@
       "nexus": 32,
       "section": "Исправления и поддержка модов",
       "effect": "Запускает скрипты, которые меняют карту, камеру и интерфейс.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Запустился 21 сценарий.",
+      "observed": true
     },
     {
       "id": "5799",
@@ -3153,6 +4234,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_walks.md",
         "ideas/oblivion/nexus-5799.md"
       ],
@@ -3163,11 +4245,13 @@
       "section": "Исправления и поддержка модов",
       "effect": "Подключает модули Mainspring и открывает их настройки в игре.",
       "verdict": "repair",
-      "fixed": "Ревизия подтверждает исправление.",
+      "fixed": "Исправили меню модов. Закрытое меню зря перебирало объекты игры.",
       "wait": true,
       "question": "Убрать UE4SS Hook Pad MSPR?",
       "found": "Модуль AAA_EOBHookPad обходил ошибку UE4SS. Наша версия UE4SS уже содержит исправление. Модуль по-прежнему следит за 16 функциями, которые игра не вызывает.",
-      "advice": "Убрать только Hook Pad и проверить запуск игры. Сам загрузчик Mainspring нужен другим модам."
+      "advice": "Убрать только Hook Pad и проверить запуск игры. Сам загрузчик Mainspring нужен другим модам.",
+      "without": "После удаления Hook Pad настройки модов останутся доступны. Это нужно подтвердить запуском игры.",
+      "open": "Осталось замерить, как сам загрузчик влияет на время кадра."
     },
     {
       "id": "1966",
@@ -3177,6 +4261,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md"
       ],
       "name": "MagicLoader",
@@ -3185,7 +4270,9 @@
       "nexus": 1966,
       "section": "Исправления и поддержка модов",
       "effect": "Собирает изменения модов в файлы, которые читает игра.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Игра берёт названия для карты из файлов мода.",
+      "observed": true
     },
     {
       "id": "5720",
@@ -3195,6 +4282,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5720.md"
       ],
       "name": "IC Arboretum Echo Fix",
@@ -3204,7 +4292,7 @@
       "section": "Исправления и поддержка модов",
       "effect": "Исправляет эхо голосов в Дендрарии Имперского города.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Николаю осталось послушать звук в игре."
     },
     {
       "id": "5728",
@@ -3214,6 +4302,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5728.md"
       ],
       "name": "Nenalata Ruin Muffle Fix",
@@ -3223,7 +4312,7 @@
       "section": "Исправления и поддержка модов",
       "effect": "Исправляет приглушённый голос Умбакано в финале задания «Тайны айлейдов».",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Николаю осталось послушать звук в игре."
     },
     {
       "id": "5689",
@@ -3233,6 +4322,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5689.md"
       ],
       "name": "Anvil Lighthouse Fire SFX Fix",
@@ -3242,7 +4332,7 @@
       "section": "Исправления и поддержка модов",
       "effect": "Убавляет гул огня на маяке Анвила на 20 дБ.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Николаю осталось послушать звук в игре."
     },
     {
       "id": "5891",
@@ -3252,8 +4342,10 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_c5_c6.md",
-        "ideas/oblivion/nexus-5891.md"
+        "ideas/oblivion/nexus-5891.md",
+        "researches/oblivion/mod_audit/audit_balance.md"
       ],
       "name": "Gas Trap Bug Fix",
       "author": "Belthan",
@@ -3261,7 +4353,17 @@
       "nexus": 5891,
       "section": "Исправления и поддержка модов",
       "effect": "В айлейдских руинах газ ранит героя, только пока герой ближе девяти метров к ловушке.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Газ наносит урон только вблизи ловушки.",
+      "observed": true,
+      "balance": [
+        {
+          "group": "CampFireDmg, GasTrapFix",
+          "found": "Костёр наносит в сумме 64 единицы урона вместо 16.",
+          "advice": "Оставить."
+        }
+      ],
+      "excess": false
     },
     {
       "id": "4978",
@@ -3271,6 +4373,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp045_c5_c6.md",
         "ideas/oblivion/nexus-4978.md"
       ],
@@ -3280,7 +4383,9 @@
       "nexus": 4978,
       "section": "Исправления и поддержка модов",
       "effect": "В сундуках и в инвентаре видны все вещи, даже если там лежит несколько стопок починенных предметов или заполненных камней душ.",
-      "verdict": "keep"
+      "verdict": "keep",
+      "found": "Один камень появился в трёх строках.",
+      "observed": true
     },
     {
       "id": "4957",
@@ -3290,6 +4395,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-4957.md"
       ],
       "name": "Unique Container Sound",
@@ -3299,7 +4405,7 @@
       "section": "Исправления и поддержка модов",
       "effect": "Добавляет сундукам, бочкам и мешкам собственные звуки, когда герой их открывает и закрывает.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Николаю осталось послушать звук в игре."
     },
     {
       "id": "5884",
@@ -3309,6 +4415,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5884.md"
       ],
       "name": "Remastered Stability Fixes",
@@ -3318,7 +4425,7 @@
       "section": "Исправления и поддержка модов",
       "effect": "Делает игру устойчивее, в том числе сразу после загрузки сохранения.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Осталось подтвердить действие мода в игре."
     },
     {
       "id": "5874",
@@ -3328,6 +4435,7 @@
         "0.6.0"
       ],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-5874.md"
       ],
       "name": "Welkynd and Varla Stone Use Sound",
@@ -3337,7 +4445,7 @@
       "section": "Исправления и поддержка модов",
       "effect": "Возвращает звук камням Велкинд и Варла, когда герой использует их силу.",
       "verdict": "open",
-      "open": "Проверка ещё не завершена."
+      "open": "Николаю осталось послушать звук в игре."
     },
     {
       "id": "krinikobliviondeletespells",
@@ -3345,26 +4453,35 @@
         "0.5.1",
         "0.6.0"
       ],
-      "links": [],
+      "links": [
+        "researches/oblivion/mod_audit/review_051.md"
+      ],
       "name": "KrinikOblivionDeleteSpells",
       "author": "Krinik",
       "url": "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/tree/main/mods/KrinikOblivionDeleteSpells",
       "nexus": null,
       "section": "Интерфейс и камера",
-      "effect": "В меню магии выберите ненужное заклинание и нажмите «Удалить» или клавишу Delete. Игра назовёт его и спросит, удалить ли. Мод развивает идею Delete Spells автора xConfused."
+      "effect": "В меню магии выберите ненужное заклинание и нажмите «Удалить» или клавишу Delete. Игра назовёт его и спросит, удалить ли. Мод развивает идею Delete Spells автора xConfused.",
+      "found": "Закрытие вопроса могло подтвердить удаление заклинания. При смене строки можно было удалить другое заклинание.",
+      "fixed": "Меню требует явного согласия и проверяет выбранное заклинание повторно.",
+      "open": "Проверить отмену и повторный выбор на пробном сохранении.",
+      "broken": true
     },
     {
       "id": "krinikoblivionbreath",
       "versions": [
         "0.5.1"
       ],
-      "links": [],
+      "links": [
+        "researches/oblivion/mod_audit/review_060.md"
+      ],
       "name": "KrinikOblivionBreath",
       "author": "Krinik",
       "url": "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/tree/main/mods/KrinikOblivionBreath",
       "nexus": null,
       "section": "Свет и погода",
-      "effect": "На морозе у героя, людей и лошадей идёт пар изо рта. После дождя и купания с героя стекают капли."
+      "effect": "На морозе у героя, людей и лошадей идёт пар изо рта. После дождя и купания с героя стекают капли.",
+      "found": "В раннем варианте 0.6.0 мод отсутствовал."
     },
     {
       "id": "3876",
@@ -3381,6 +4498,9 @@
       "nexus": 3876,
       "section": "Облик мира",
       "effect": "В Пеллс-Гейте появились ферма, огород и пристань с лодками.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
       "new": true
     },
     {
@@ -3398,6 +4518,9 @@
       "nexus": 4043,
       "section": "Облик мира",
       "effect": "Эльфийские сады в столице зазеленели: цветы, плющ, старые статуи и светлячки.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
       "new": true
     },
     {
@@ -3407,7 +4530,8 @@
       ],
       "links": [
         "ideas/oblivion/nexus-2207.md",
-        "researches/oblivion/mod_audit/review_060.md"
+        "researches/oblivion/mod_audit/review_060.md",
+        "researches/oblivion/mod_audit/review_060_quality_p_2.md"
       ],
       "name": "ORWO – Oblivion Remastered Wilderness Overhaul · Krinik Modified",
       "author": "Maddensterror02",
@@ -3415,7 +4539,14 @@
       "nexus": 2207,
       "section": "Приключения",
       "effect": "В лесах, на болотах и в горах Сиродила водятся новые звери, в каждой местности свои.",
-      "new": true
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «нужна будет локализация и проверка на конфликтность»"
+      ],
+      "new": true,
+      "found": "Мод отменял часть исправлений поведения существ.",
+      "fixed": "В файлах восстановили принадлежность сприггана к группе.",
+      "open": "Проверить поведение самки оленя.",
+      "broken": true
     },
     {
       "id": "4028",
@@ -3424,7 +4555,8 @@
       ],
       "links": [
         "ideas/oblivion/nexus-4028.md",
-        "researches/oblivion/mod_audit/review_060.md"
+        "researches/oblivion/mod_audit/review_060.md",
+        "researches/oblivion/mod_audit/review_060_quality_p_2.md"
       ],
       "name": "ORWO – Ghosts and Spirits · Krinik Modified",
       "author": "Maddensterror02",
@@ -3432,7 +4564,14 @@
       "nexus": 4028,
       "section": "Приключения",
       "effect": "В руинах и склепах встречаются новые призраки и духи.",
-      "new": true
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «нужна будет локализация и проверка на конфликтность»"
+      ],
+      "new": true,
+      "found": "Из-за призраков часть оружия могла не встретиться на низких уровнях.",
+      "fixed": "Повторная проверка файлов подтвердила доступность всех десяти вариантов с первого уровня.",
+      "open": "Проверить новую сборку в игре.",
+      "broken": true
     },
     {
       "id": "4173",
@@ -3449,6 +4588,9 @@
       "nexus": 4173,
       "section": "Приключения",
       "effect": "В глубокой воде водятся крупные опасные рыбы, на мелководье крабы.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «нужна будет локализация и проверка на конфликтность»"
+      ],
       "new": true
     },
     {
@@ -3466,6 +4608,9 @@
       "nexus": 2228,
       "section": "Приключения",
       "effect": "Звери по-разному встречают героя: одни нападают, другие уходят.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу» «нужна будет локализация и проверка на конфликтность»"
+      ],
       "new": true
     },
     {
@@ -3483,6 +4628,9 @@
       "nexus": 309,
       "section": "Приключения",
       "effect": "В лесах и полях Сиродила можно встретить даэдра даже вдали от врат Обливиона. В разгар Кризиса они встречаются чаще.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
       "new": true
     },
     {
@@ -3500,6 +4648,9 @@
       "nexus": 4040,
       "section": "Приключения",
       "effect": "Закрытые врата Обливиона могут открыться снова.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
       "new": true
     },
     {
@@ -3517,7 +4668,14 @@
       "nexus": 2973,
       "section": "Приключения",
       "effect": "Племена гоблинов воюют между собой чаще.",
-      "new": true
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
+      "new": true,
+      "found": "Гоблины могли отнести тотем не в тот лагерь.",
+      "fixed": "Исправили выбор родного лагеря.",
+      "open": "Проследить за кражей и возвращением тотема.",
+      "broken": true
     },
     {
       "id": "4405",
@@ -3534,6 +4692,9 @@
       "nexus": 4405,
       "section": "Приключения",
       "effect": "У пристани, у моста и у Университета рядом с Имперским городом появились жители, таверна и дома.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
       "new": true
     },
     {
@@ -3551,7 +4712,14 @@
       "nexus": 4497,
       "section": "Приключения",
       "effect": "За стенами Анвила, Коррола и Лейавина и у Брина-Кросс выросли новые места с жителями. Два дома можно купить.",
-      "new": true
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
+      "new": true,
+      "found": "В доме могли пропасть вещи после обновления сундука. Ключ от корабля встречался сразу в нескольких бочках.",
+      "fixed": "Для домашних вещей выделили отдельные хранилища и убрали лишние ключи.",
+      "open": "Проверить сохранность вещей и пополнение товара у торговца.",
+      "broken": true
     },
     {
       "id": "1797",
@@ -3568,7 +4736,15 @@
       "nexus": 1797,
       "section": "Приключения",
       "effect": "В снегах над Эпплвотчем стоит обставленный дом, герой может в нём поселиться. Смотритель торгует, сокровища автора мы убрали.",
-      "new": true
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»",
+        "27 декабря 2026 года, 16:00. «Что такие сильно имбаланстные вещи убрал - правильно сделал»",
+        "27 декабря 2026 года, 16:40. «Задавая этот вопрос координатору 22, я ждал развернутый ответ с описанием мода, но не дождался.»"
+      ],
+      "new": true,
+      "found": "Если отключить мод, в сохранении останутся ссылки на дом и хранилище.",
+      "open": "Проверить переход на прежнее сохранение.",
+      "broken": true
     },
     {
       "id": "2892",
@@ -3585,6 +4761,9 @@
       "nexus": 2892,
       "section": "Приключения",
       "effect": "На острове столицы спрятаны места, которых нет на карте.",
+      "history": [
+        "25 декабря 2026 года, 13:28. «хочу»"
+      ],
       "new": true
     },
     {
@@ -3592,21 +4771,27 @@
       "name": "OblivionUI",
       "versions": [],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp180_tour.md"
       ],
-      "verdict": "repair"
+      "verdict": "repair",
+      "found": "Игра не показывала 273 значка доспехов, потому что они лежали в другой папке."
     },
     {
       "id": "1201",
       "name": "Xorberax's Slow Motion Shortcut Wheel",
       "versions": [],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "testcases/reports/2026-12-24_komp046_trials.md",
         "ideas/oblivion/nexus-1201.md"
       ],
       "verdict": "repair",
       "nexus": 1201,
-      "fixed": "Ревизия подтверждает исправление.",
+      "fixed": "После смерти с открытым колесом время больше не остаётся замедленным.",
+      "history": [
+        "24 декабря 2026 года, 22:29. «Slow Motion Shortcut Wheel  - можем выкинуть и свой написать?» «для стрельбы уже свой написали» «гоу, не стоим, программируем»"
+      ],
       "url": "https://www.nexusmods.com/oblivionremastered/mods/1201"
     },
     {
@@ -3614,10 +4799,16 @@
       "name": "Unlimited Rings Redux · Krinik Modified",
       "versions": [],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-2457.md"
       ],
       "verdict": "repair",
       "nexus": 2457,
+      "found": "В папке этого мода разместили собственную поддержку четырёх колец.",
+      "history": [
+        "21 декабря 2026 года, 17:26. «нельзя было мод сделать номмально, иболированно, чтобы он просто переопределял нативное ограничение внутри игры?» «Именно»",
+        "21 декабря 2026 года, 17:28. «или было бы правильнее ввести в игру слоты дополнительные: на два пальца правой руки и два пальца левой руки?»"
+      ],
       "url": "https://www.nexusmods.com/oblivionremastered/mods/2457"
     },
     {
@@ -3625,6 +4816,7 @@
       "name": "UE4SS TesSyncMapInjector",
       "versions": [],
       "links": [
+        "ideas/oblivion/VERDICTS.md",
         "ideas/oblivion/nexus-1272.md"
       ],
       "verdict": "take out",
@@ -3632,7 +4824,35 @@
       "owner": "27 декабря 2026 года, 17:00. «Убрать оба».",
       "removed": "Мод убрали в 0.5.0.",
       "found": "Загрузчик Mainspring делает ту же работу раньше. За 38 запусков мод ничего не изменил.",
-      "url": "https://www.nexusmods.com/oblivionremastered/mods/1272"
+      "url": "https://www.nexusmods.com/oblivionremastered/mods/1272",
+      "without": "Модели предметов по-прежнему подключает Mainspring."
+    }
+  ],
+  "extra": [
+    {
+      "place": "Разговор с Илавом в Deluxe",
+      "found": "Разговор может начаться до окончания заклинания. Ошибка есть в самой игре.",
+      "advice": "Исправить отсчёт времени в дополнении к сборке."
+    },
+    {
+      "place": "Персонажи заданий",
+      "found": "Пока неизвестно, сохранят ли 11 персонажей своё состояние после ухода героя.",
+      "advice": "Сравнить поведение до исправления и после него."
+    },
+    {
+      "place": "Бритва Мерунеса",
+      "found": "Невидимая преграда может помешать пройти. Расхождение есть и в самой игре.",
+      "advice": "Сначала пройти это место и проверить, срабатывает ли событие."
+    },
+    {
+      "place": "Снаряжение стражников",
+      "found": "При обыске у двенадцати стражников можно найти лишний комплект одежды.",
+      "advice": "Оставить по одному предмету из каждого списка."
+    },
+    {
+      "place": "Стрелы Базурга",
+      "found": "При обновлении снаряжения у него может измениться запас стрел.",
+      "advice": "Исправить количество и проверить запас после боя."
     }
   ]
 }
