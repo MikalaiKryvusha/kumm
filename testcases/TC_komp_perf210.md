@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-27 · coordinator 16
 > **Parent:** [OWNER] 27 December 2026 01:17 Minsk · «Нужно бенчмарки гонять новой версии его перфоманс фикса на наших сборках 0.5.0 Полной и Пофикшенной ванили, и писать автору расширенный отчет о тестировании» · [plan 187](../../OblivionRemastered/plans/187_epic186_phase1_trial_run.md), line I
-> **Status:** 🔧 written, nothing run
+> **Status:** ✅ run on 27 December 2026, [report](reports/2026-12-27_komp_perf210.md), sent as [issue 131](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/131). Open: a full chest and a trader (B4), «Облики» (C10), his own ray traced water at the level High (E1), the walk of ten minutes (E6)
 > **Before it:** [2.0.1](TC_komp_perf201.md) with [report](reports/2026-12-12_komp_perf201.md) and [issue 85](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/85) · [2.0.2](reports/2026-12-19_komp_perf202.md) with [issue 110](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/110)
 
 **Goal, Achieve:** the author learns what 2.1.0 does on an NVIDIA card and beside a big pack with UI mods, two things he names as untried. We learn whether 0.5.0 may go out with it.

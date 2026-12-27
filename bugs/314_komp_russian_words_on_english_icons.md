@@ -1,6 +1,6 @@
 # Bug 314 — The English edition shows Russian words on inventory pictures
 
-**Status:** 🔴 OPEN, seen in the art and in the catalogue, 2026-12-26 21:41 Minsk · found by Nikolai
+**Status:** 🟡 repaired in the last composition f17, private 704d1de and d864576. Seen in the English bag on 27 December 2026 05:37: FLOUR on the sack, BeeR on the bottle. Open: the newspaper in the bag, the English gallery on GitHub · found by Nikolai, 2026-12-26 21:41 Minsk
 **Severity:** S2, player-visible in every English Full of 0.5.0, not published yet
 **Version/build:** Full 0.5.0, candidate b1866ce84ae0, private 53ff86b
 **When/context:** [OWNER] 26 December 2026 21:41 Minsk · «Иконки Мука и Пиво в англ и в ру версию разные станут?»
