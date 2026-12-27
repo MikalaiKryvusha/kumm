@@ -34,6 +34,8 @@
    "<remote command>"…` (turn desktop HDR off before recording — `powershell -File SvarogsDream/tools/hdr.ps1 off`). Watch the clip before
    the verdict: the frame sheet next to the clip; transitions — `ffmpeg -ss <s> -t <s> -vf fps=10,scale=960:-1,tile=…`; what is seen — one
    line in the case. A UI case without a watched clip does not get `pass`.
+    4a. **No commit of the pack without its picture, a machine holds this.** A `feat` or `fix` a player sees ends with `Media: <file that lies there>`, `Media: none, <why>` or `Media: wait, <the run that films it>`. One debt at a time, paid by a commit with `Media-for: <sha> <file>`. The guard is `tools/hooks/media-gate.mjs`, commit-msg in both pack repositories and Stop in KUMM. A new clone gets it by `media-gate.mjs install <repository>`. Never pass it by. [OWNER] 27 December 2026 12:59 Minsk <!-- attribution-ok: his words stand in the release checklist -->
+
 5. **At most one helper (Agent, workflow) at a time.** Cut big work into pieces and queue them; a second helper waits until the first has
    finished. Helpers spend the owner's tokens: late in a long chat the work is done inline. `[OWNER]` 2026-12-12 01:05 +03:00 (two helpers were
    running on the launcher) · the verbatim lives in KUMM STATUS.md, the line of 2026-12-12 on the launcher rework.
