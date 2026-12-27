@@ -123,11 +123,7 @@ A work is cut so that one chat can finish it. A seat that notices its context ru
 
 ## 9. Launch and stop
 
-**Coordinator succession on context closure.** At every context-driven closing, the outgoing coordinator alone starts one successor. Helpers continue in their existing chats. Before closing:
-
-1. Save the current handover, active chat IDs, assigned files and branches, game lock, pending interviews and next checks. Look for an existing successor for this shift in RemoteLLM and the handover.
-2. Use a single launch path. When automatic relay owns the handover, verify its result. Otherwise run `node tools/open_chat.mjs <prompt-file> "<next coordinator title>" coordinator` once. The first word of the prompt is `resume`. Use house rule 5 to verify the active mode.
-3. If delivery is uncertain, locate the created chat and resume the same handoff there. Do not start a duplicate. Record the new chat ID, receive its acknowledgement, notify the active team and transfer the coordinator role. The new coordinator repeats this procedure at their own context closure.
+**Coordinator succession on context closure.** At every context-driven closing, the outgoing coordinator alone starts one successor by [the procedure of the shift](AGENT_GUIDE.md#the-coordinators-shift). Helpers continue in their existing chats. When automatic relay owns the handover, verify its result and send no line of your own.
 
 [OWNER] 27 December 2026 14:54:12 Minsk · «И регулярно поднимайте новых координаторов по одному, когда старый переполнен и закрывает его чат».
 

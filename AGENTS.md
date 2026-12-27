@@ -1,5 +1,7 @@
 # Agent rules
 
+For every link sent to Nikolai in RemoteLLM, follow [house rule 57](HOUSE_RULES_REFERENCE.md#rule-57). Send a direct HTTPS URL verified against the intended content. Keep local paths out of owner-facing links. If delivery fails, give the essential content in chat.
+
 Before every promotional video, trailer, game fly-through or release GIF, read the [filming field sheet](manuals/cinematography/SHOOT.md) and plan the viewer's discovery. Use the filming hook's reader command before each capture invocation. Apply this rule even to a new wrapper the hook cannot recognize.
 
 For planning, development, documentation and releases, follow the [local KAIF plan and checklists](KAIF_FRAMEWORK.md#plans-and-checklists-in-kumm). Consult the applicable standard and accepted example. Keep KAIF changes inside KUMM. Report framework gaps through the upstream issue process. For KOMP use the [release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска), including both language buttons on launcher and pack releases.

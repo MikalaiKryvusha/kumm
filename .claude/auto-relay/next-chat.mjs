@@ -62,7 +62,8 @@ async function remote(from, prompt, title, look, role, cwd, engine) {
       prompt += '\n\nKAIF helper closure only: save STATUS.md and FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md in ' +
         folder + '/. Only these two handover files are added to your assigned scope. Never change the root handover files.';
     }
-    await call('POST', `/api/chats/${id}/messages`, { text: prompt });
+    // A shift of the coordinator names the chat that gives it away, only the server knows its id.
+    await call('POST', `/api/chats/${id}/messages`, { text: prompt.replaceAll('{old chat}', old.id) });
     return { ok: true, created: true, text: `RemoteLLM chat ${id} «${title}», mode ${role ? 'full-auto' : h.create.permissionMode}` };
   } catch (e) { return { ok: false, created: !!id, text: `RemoteLLM chat ${id || '(none)'} failed: ${e.message}` }; }
 }

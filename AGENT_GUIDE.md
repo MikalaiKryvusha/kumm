@@ -87,7 +87,37 @@ relies entirely on this document to get to work.
 
 For both Codex closing skills, including expedited closure, a KUMM team helper writes the two handover files in the private folder announced by the launcher and by `node .kaif/hooks/codex-context.mjs --begin-handoff`. The words STATUS and farewell in the closing procedure refer to that pair throughout. Never write the project-root pair for a helper. Keep the assigned work scope and leave shared changes, commits and further chat launches to the coordinator. Run `--handoff` after saving both files. The coordinator uses the existing project-root procedure. See [house rule 5](HOUSE_RULES.md) and [the local correction](bugs/KAIF/47_codex_helper_handoff.md).
 
+## The coordinator's shift
+
+One session coordinates KUMM. The next one gets a single line, `node tools/open_chat.mjs shift <number> "<title>" [same]` writes and sends it, and a coordinator prompt written by hand is refused. What is constant stands here. What changes within hours stands in the top section of `STATUS.md`. A word of the owner stands in the rule it changes. When a handover seems to need a letter, one of these three has a hole: fill the hole and send the line.
+
+**Taking the shift.**
+
+1. Run `/resume` in full, then read [the team constitution](TEAM_CONSTITUTION.md). Answer the outgoing coordinator in one line. The id for `send_message` comes from `list_chats` and is not the session id.
+2. Tell the active seats named in the top section of `STATUS.md` in one line who coordinates now. A closed seat is not woken.
+3. Start your own watch of the players in the background, `node testcases/tools/komp_player_watch.mjs --since <the hour the last shift ended>`, and ask the pages of the owner's phone, `node tools/private_pages.mjs`.
+4. Look at the machine lock and at the running game, then take the works in the order of the top section of `STATUS.md`.
+
+**During the shift.**
+
+1. Helpers write one line, ready with the path or stop with the reason. The result lies in a file. Every letter costs both windows.
+2. The machine is alone with a take of the film and with a run of the game: no build, no packing and no second game beside them, EXP-0911 and EXP-0913.
+3. Commands carry full paths and the folder stays the root of KUMM.
+4. A word of the owner goes into its rule in the same step. `STATUS.md` keeps a link to it.
+5. Talk to him in meanings, never in numbers of tasks, lines or builds, [house rule 14](HOUSE_RULES.md). The coordinator alone speaks aloud, rule 13. A document reaches his phone as a page, `tools/phone_doc.py`, rule 57. The name of the machine and its address stay out of every repository.
+6. A release, a publication and a letter to a player need his word. The film is shown to him finished, rule 35a.
+
+**Giving the shift away.** The context hook names the moment.
+
+1. Write the top section of `STATUS.md`: number of the shift, active seats with their chat ids, game, lock and until when, the works in order, what is owed. The section of the shift before goes to `PROJECT_HISTORY.md`. Commit and push.
+2. Send the line once. When the delivery is uncertain, look the chat up in `list_chats` before anything else, a second coordinator is worse than none.
+3. Wait for the one-line answer of the successor, then close by `/end-chat-soft` or `/end-chat-force`.
+
+[OWNER] 27 December 2026 20:26 Minsk · PROJECT_HISTORY.md, The handover of a coordinator is one line. <!-- attribution-ok: his words stand in that entry -->
+
 ## Before every task — checklist
+
+- [ ] Before sending any link to Nikolai, apply [house rule 57](HOUSE_RULES_REFERENCE.md#rule-57). Open the exact HTTPS URL and verify the requested content. When unavailable, give the essential content directly in chat.
 
 **Use a plan and a checklist for every task.** Open the relevant standard, method and accepted example before starting. Reuse the existing plan. For a small change, add a few checkboxes to the working note. Review this list when the scope changes and before reporting results.
 

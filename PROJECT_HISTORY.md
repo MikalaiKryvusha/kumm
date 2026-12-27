@@ -1,5 +1,9 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-27 · The handover of a coordinator is one line
+
+[OWNER] 27 December 2026 20:26 Minsk · «Каждый раз такие передачи писать будешь? Или […] в конце концов по КАИФ это сведётся в AGENT_GUIDE?» He had been shown the letter of coordinator 26 to coordinator 27, about fifty lines: words of the day, chat ids, tricks of the tools, the order of the works. Most of it already stood in the rules. The constant part went into [the guide](AGENT_GUIDE.md#the-coordinators-shift), the changing part belongs to the top section of STATUS.md, and `tools/open_chat.mjs shift` writes the line itself and refuses a letter.
+
 ## 2026-12-27 · Links in RemoteLLM
 
 27 December 2026, Minsk (UTC+03). [House rule 57](HOUSE_RULES_REFERENCE.md#rule-57).

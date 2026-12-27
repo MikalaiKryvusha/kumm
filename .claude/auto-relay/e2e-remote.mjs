@@ -81,7 +81,7 @@ try {
   writeFileSync(prompt, 'resume\nTravel');
   for (const [title, role, effort] of [['broken', '', 'medium'], ['Travel', '', 'medium'], ['Lead', 'coordinator', 'high']]) {
     rmSync(CALLS, {force:true});
-    const r = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), prompt, title, ...(role ? [role] : [])],
+    const r = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), ...(role ? ['shift', '28', title] : [prompt, title])],
       {cwd: ROOT, env: env({CODEX_THREAD_ID:'run-2', CLAUDE_CODE_SESSION_ID:''}), encoding:'utf8'}   /* in the copy, or the helper is registered in the real project */);
     const calls = lines(CALLS).map((line) => JSON.parse(line));
     const [,created,tuned,mode,message] = calls;
@@ -90,8 +90,13 @@ try {
       mode?.m === 'POST' && mode.p.endsWith('/full-auto') && mode.b.scope === 'full-auto' &&
       mode.b.confirmed === true && mode.b.projectId === 'kumm' && mode.b.engineId === 'codex' &&
       (title === 'broken' ? r.status === 1 && calls.length === 4 :
-        r.status === 0 && calls.length === 5 && message.p === mode.p.replace('full-auto','messages') && message.b.text.startsWith('resume\nTravel') && message.b.text.includes('KAIF helper closure') === !role), r.stderr);
+        r.status === 0 && calls.length === 5 && message.p === mode.p.replace('full-auto','messages') && (role ? /^resume\n\nТы координатор 28 .*координатор 27, чат parent:/.test(message.b.text) && message.b.text.length < 500 && !message.b.text.includes('{')
+          : message.b.text.startsWith('resume\nTravel')) && message.b.text.includes('KAIF helper closure') === !role), r.stderr);
   }
+  // A letter for a coordinator is what the owner forbade on 27 December 2026: one line, the rest stands in AGENT_GUIDE.md.
+  rmSync(CALLS, {force:true});
+  const letter = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), prompt, 'Lead', 'coordinator'], {cwd: ROOT, env: env({CODEX_THREAD_ID:'run-2', CLAUDE_CODE_SESSION_ID:''}), encoding:'utf8'});
+  ok('a letter for a coordinator is refused', letter.status === 2 && !lines(CALLS).length && letter.stderr.includes('shift <number>'), letter.stderr);
 } catch (e) { ok(`crashed: ${e.message}`, false); }
 server.kill();
 for (const [n, c, x] of results) console.log(`${c ? '✓' : '✗'} ${n}${x && !c ? ' · ' + x : ''}`);

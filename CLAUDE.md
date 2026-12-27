@@ -1,5 +1,7 @@
 # Agent rules
 
+For every link sent to Nikolai in RemoteLLM, follow [house rule 57](HOUSE_RULES_REFERENCE.md#rule-57). Send a direct HTTPS URL verified against the intended content. Keep local paths out of owner-facing links. If delivery fails, give the essential content in chat.
+
 Before every promotional video, trailer, game fly-through or release GIF, read the [filming field sheet](manuals/cinematography/SHOOT.md) and plan the viewer's discovery. Use the filming hook's reader command before each capture invocation. Apply this rule even to a new wrapper the hook cannot recognize.
 
 This project is KAIF-wrapped. Before every task read `AGENT_GUIDE.md` (the canon) and `STATUS.md` (current state); think per `PHILOSOPHY.md`; write requirements per `REQUIREMENTS_FRAMEWORK.md`; test per `TESTING_FRAMEWORK.md`; debug per `BUG_FIXING_FRAMEWORK.md`; execute tasks per the fable loop (`/fable-method`, `/fable-judge`).
