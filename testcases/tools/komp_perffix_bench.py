@@ -10,6 +10,7 @@ Sides: stock  = every switch of the mod at 0 but FrameRateLimitAtStart, the same
        now    = his files as released
 The order turns with every round, so no side has the same place twice. A flight is a fresh start of the game, 30 s still in the world, 111 s of flight.
 The game is in front and muted, --hidden puts it off the screen. The caller holds the machine lock, the game is closed, the edition is installed.
+KOMP_TRIAL names a folder that is laid over the Lua mods of the pack inside the UE4SS of the kit, for a change of ours that is not installed.
 A round counts when all its sides are kept. A round with a flight that is left out is flown again as a whole, two more rounds at most.
 The settings of the player lie in <kit>/../his_settings.sav from the first write to the last, `fly` refuses while that copy is there.
 
@@ -62,6 +63,7 @@ CARRY = MARK + r""": the Lua mods of the installed pack into the UE4SS of the be
     $own = @(Get-Content -LiteralPath "$backupDir/Mods/mods.txt")
     $his = @(Get-Content -LiteralPath $list | Where-Object { $_ -notmatch '^(BPML_GenericFunctions|BPModLoaderMod)\s*:' })
     ($own + $his) | Set-Content -Encoding ascii $list
+    if ($env:KOMP_TRIAL) { Copy-Item -Path "$env:KOMP_TRIAL\*" -Destination (Join-Path $dir 'Mods') -Recurse -Force; Write-Host "KOMP trial files over the pack: $env:KOMP_TRIAL" }
 """
 LAUNCH = "    if ($env:KOMP_PROFILE -eq 'full') { Start-ObseLaunch; return }   " + MARK + "\n"
 SIZE = "            " + MARK + r""": one size for every flight
@@ -222,7 +224,7 @@ def fly(kit, who, edition, label, sides, rounds, settings, hidden):
     out, off = kit.parent / label, keys(kit)
     out.mkdir()  # a label is used once
     first, broken = state(), True
-    made = {"edition": edition, "language": receipt["language"], "recipe": receipt["recipeId"], "sides": sides, "hidden": hidden, "flights": [],
+    made = {"edition": edition, "language": receipt["language"], "recipe": receipt["recipeId"], "trial": {p.relative_to(os.environ["KOMP_TRIAL"]).as_posix(): digest(p) for p in Path(os.environ["KOMP_TRIAL"]).rglob("*") if p.is_file()} if os.environ.get("KOMP_TRIAL") else None, "sides": sides, "hidden": hidden, "flights": [],
             "settings": hashlib.sha256(Path(settings).read_bytes()).hexdigest() if settings else digest(SETTINGS),
             "gpu": subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,power.limit", "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()}
     env = environment(edition)
