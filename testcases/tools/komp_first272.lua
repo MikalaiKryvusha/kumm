@@ -4,6 +4,7 @@
 -- With "broken" copies of the script with one part changed are loaded, every copy has to fail.
 -- 🔴 Since bug 301 a start drops every saved name without a row, as the game does. A script that keeps its mark there is red, the released ones of 0.4.2 to 0.4.5 too.
 -- Since pack 0.4.7 the file holds the numbers too, case L5 of bug 301: the settings of the game are lost and the numbers come back.
+-- Since build 41 the file is written beside and renamed, and a file that broke off is known as such, judge_old.md of life21 3, point 1.
 -- GAP: the maps, the two calls of AltarGameUserSetting and the file are modelled. That the game applies the numbers and the file outlives a start is proven in the game only.
 local path,broken=arg[1],arg[2]=="broken"
 local source=assert(io.open(path,"rb")):read("a"):gsub("\r\n","\n")
@@ -58,8 +59,10 @@ local function run(code)
             ApplyAltarCVARSettings=function(_,force) assert(force==false); applies=applies+1 end}
         local env=setmetatable({
         io={open=function(name,mode)
-            if mode=="wb" then files[name]="" writes=writes+1 return {write=function(_,s) files[name]=files[name]..s end,close=function() end} end
+            if mode=="wb" then files[name]="" writes=writes+1 return {write=function(self,s) if files.full then return nil,"No space left" end files[name]=files[name]..s return self end,close=function() return true end} end
             return files[name] and {read=function(_,n) if n=="a" then return files[name] end return files[name]~="" and files[name]:sub(1,n) or nil end,close=function() end} or nil end},
+        os=setmetatable({remove=function(name) if files[name]==nil then return nil,"No such file" end files[name]=nil return true end,
+            rename=function(old,new) if files[old]==nil or files[new]~=nil then return nil,"File exists" end files[new],files[old]=files[old],nil return true end},{__index=os}),
         require=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays"},{__index=function() return function() end end}) end, -- menu.lua and WaterRays.lua have models of their own
             ModRef={SetSharedVariable=function(_,k,v) shared[k]=v end,GetSharedVariable=function(_,k) return shared[k] end},
             FindFirstOf=function(c) return c=="AltarGameUserSetting" and object or nil end,
@@ -202,6 +205,25 @@ local function run(code)
         local before=g.writes() g.left({}) assert(g.writes()==before,"the file is written though nothing has changed")
         g=start(player(3),nil,files) clean(g,"the pack is back") numbers(g,mine,"the pack is back") numbers(g,{["r.Shadow.Distance".."Scale"]=1,["r.LightMaxDrawDistanceScale"]=3},"the pack is back")
         assert(g.applies()==1 and g.shared[FOG]==2.35,"the numbers have not reached the engine")
+        if source:find("local function put(",1,true) then
+            local NEW=FILE..".new"
+            assert(g.files[NEW]==nil,"the file beside is left behind")
+            -- Nothing but the mark, or the mark and its line: the numbers of his level, not those of High for ever, on this start and on the next one.
+            for _,rest in ipairs({"3   ","3   \n"}) do for n=0,3 do
+                g=start(player(n),nil,{[FILE]=rest}) numbers(g,level(n),"only the mark, level "..n)
+                g=start(g.saved,nil,g.files) clean(g,"only the mark") numbers(g,level(n),"only the mark, the next start, level "..n) assert(g.applies()==0,"only the mark, set again")
+            end end
+            -- It broke off in the middle of a row: the whole rows come back, the rest takes his level.
+            local at=files[FILE]:find("\nr.ViewDistanceScale ",1,true)
+            g=start(player(3),nil,{[FILE]=files[FILE]:sub(1,at+20)}) numbers(g,{["grass.DensityScale"]=1.15,[FOG]=2.35},"cut in a row") numbers(g,{["r.ViewDistanceScale"]=level(3)["r.ViewDistanceScale"]},"cut in a row")
+            -- The disk is full: the file of before stands, nothing lies beside it, and the next visit writes.
+            g=start(player(3),nil,{[FILE]=files[FILE]}) g.files.full=true g.left({["grass.DensityScale"]="0.55"})
+            assert(g.files[FILE]==files[FILE] and g.files[NEW]==nil,"a failed write has touched the numbers")
+            g.files.full=nil g.left({}) assert(g.files[FILE]~=files[FILE],"the visit behind a failed write writes nothing")
+            -- The game went down behind the first of the two steps: the file beside is the whole one.
+            g=start(player(3),nil,{[NEW]=files[FILE]}) numbers(g,mine,"between the two steps")
+            g=start(player(3)) g.left(mine)
+        end
         g=start(g.saved,nil,g.files) assert(g.applies()==0 and g.writes()==0,"a start without a loss works")
         -- With another level of the shadows meanwhile the sliders of that group take its numbers, the others are his.
         g=start(player(3,{["Altar.GraphicsOptions.ShadowQuality"]="0"}),nil,files) numbers(g,mine,"another level") numbers(g,{["r.Shadow.Virtual.SMRT.RayCountLocal"]=4,["r.Shadow.DistanceScale"]=.6},"another level")
@@ -224,7 +246,7 @@ if broken then
     local function has(text) return source:find(text,1,true)~=nil end
     local copies={
         ["no step"]=cut("adopt() bind()","bind()"),
-        ["forgets the mark"]=WRITES=="3" and cut("    f:write(text)\n","") or cut('f:write("'..WRITES..'")',""),
+        ["forgets the mark"]=has("local function put(") and cut("local good=f:write(text)","local good=true") or WRITES=="3" and cut("    f:write(text)\n","") or cut('f:write("'..WRITES..'")',""),
         ["the mark lies among the saved settings"]=has("marked()>=") and cut("marked()>=",'(tonumber(read(saved,"'..MARK..'")) or 0)>=')
             or has("local done,kept=marked()") and cut("local done,kept=marked()",'local done,kept=tonumber(read(saved,"'..MARK..'") or "") or 0,{}')
             or cut("local done=marked()",'local done=tonumber(read(saved,"'..MARK..'")) or 0'),
@@ -235,6 +257,9 @@ if broken then
         ["the numbers of the first start are not written"]=WRITES=="3" and cut("    adopted=true\n    remember()\n",'    adopted=true\n    local f=io.open(mark,"wb") f:write("3") f:close()\n') or nil,
         ["the level is not looked at"]=WRITES=="3" and cut("(not row or was.level==level)","true") or nil,
         ["a slider without a group is forgotten"]=WRITES=="3" and cut("(was or row and done","(row and was or row and done") or nil,
+        ["a file that broke off is taken for a whole one"]=has("local function put(") and cut("done=0 end","end") or nil,
+        ["written over the old file"]=has("local function put(") and cut('local fresh=mark..".new"','local fresh=mark') or nil,
+        ["the file beside is not read"]=has("local function put(") and cut(' or io.open(mark..".new","rb")',"") or nil,
         ["written at every visit"]=WRITES=="3" and cut("    if text==written then return end\n","") or nil,
         ["an early page writes"]=WRITES=="3" and cut("    if not adopted then return end\n    local s,saved,default=saves()\n    if not s then return end\n    local names","    local s,saved,default=saves()\n    if not s then return end\n    local names") or nil,
         ["the script of 0.4.6 cannot read the mark"]=WRITES=="3" and cut('("%-4d\\n")','("%d\\n")') or nil,
