@@ -9239,6 +9239,14 @@ mechanized: `test_komp_queue047.py` gives `handed_over()` two pretended rosters,
 **Lesson:** a module that deletes or overwrites something of the player is read by a stranger BEFORE the first run on any save. He gets the code and the requirement, never the explanation of the author.
 **Trigger:** «remove», «delete», «overwrite», «reset» in a new module of ours → first the reader, then the game.   → link: bugs/251_komp_delete_spells_ru.md
 
+### EXP-0906 · 2026-12-27 · ✅ · #team #review #mods #oblivion
+**Context:** thirteen mods of others composed by three seats, every test of theirs green, the first run an hour away.
+**Tried / did:** the one seat that had written none of it read plugins and memory code against five questions: what does a save lose, what lies there free, whose order wins, what does a frame cost, are the authors right.
+**Result:** ✅ in fifteen minutes four faults no run of an evening would have shown: chests of a bought house that empty themselves, a totem without its home, a write from the wrong thread, a lost event. Each showed days later in a player's save.
+**Lesson:** ask the reader what a player loses in a week, not whether the mod works. And let him write to the authors himself, the coordinator only takes the closed list.
+**Trigger:** a batch of mods of others before its first run → a reader with these five questions.
+**Not for:** a repair of one file.   → link: games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md, «What a mod of places and nature can break without a word»
+
 ### EXP-0905 · 2026-12-27 · ❌→✅ · #tooling #bash #automode
 class: cwd-drift-under-the-permission-check
 none-cheap: the check of permissions belongs to the harness, a hook of ours does not see the other calls of the same answer
