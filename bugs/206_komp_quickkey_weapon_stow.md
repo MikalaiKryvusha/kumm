@@ -1,10 +1,13 @@
 # Bug 206 · A quick key makes the equipped weapon disappear instead of sheathing it
 
-> 🔴 **Open, state of 24 December 2026, 22:20.** Nobody has begun. His word of 20 December stands.
+> 🔧 **Repaired in the code, not seen in the game, 27 December 2026, 14:13.** Build 5 of KrinikOblivionCombat, branch `0.5.1`, private ca47a19, public 4bf24d3. Next: the cases Q0 to Q13 of [the set](../testcases/TC_komp_quick_weapon.md) in the common run of 0.5.1.
 
 **Status:** OPEN · Severity: S2 · KOMP development Full RU · 2026-12-20 15:13 +03:00
 **Source:** [OWNER] «есть баг в уборе оружия через ккив кнопки 1.2.3 - оно просто исчезает из рук. Это плохо! Я ожидаю действие, аналогичное F - зачехлению оржия».
-**Fixing:** Reproduce alongside [Quickbar visibility](204_DONE_komp_quickbar_weapon_switch.md). Inclusion of an input change in the release is undecided.
+**Fixing:** 0.5.1, row 3 of [plan 189](../../OblivionRemastered/plans/189_EPIC_next_versions.md).
+
+Hygiene: 81 checks of the handlers, ten versions broken on purpose, the branch of the game read by `test_combat_places.py`.
+Functional run: NONE yet.
 
 ## Description and reproduction
 
@@ -23,14 +26,20 @@ The key in the world is 6724FB2 to 6725444, game map, «The quick keys».
 
 INTENT: the code takes a worn weapon off · Nikolai expects the movement of F, the weapon stays worn and goes to its place · the bug says the same.
 
-**Next, in this order:**
+## The cause and the way of F, read on 2026-12-27 14:06 +03:00, coordinator 21, nothing run
 
-1. What 66414D0 reads, and the end of the branch behind 67250E7: `komp_exe_dis.py <exe> 67250E7:19D`.
-2. The action of F, `Combat/IA_Game_Combat_ReadyItem`: the native function behind it. From outside the remote presses it with `press("Combat/IA_Game_Combat_ReadyItem", 4)`, it is a toggle.
-3. The repair by the game's own means: for a weapon that is worn the branch calls the function of F in place of taking off. Armour, torch, spells and rings keep their way. No key is bound in the code.
-4. A stand without the game for the branch, then the cases below on the hidden desktop, film of both presses.
+**The key.** 66414D0 walks over the data lists of the row and answers «worn». Then the branch waits until no movement of the hero runs, 65AE8B0 has to be −1, says «off» through 6726E60 `(form, 1, 0)` with the return at 6725238, and calls **65CBD90, the taking off,** `(hero, form, count, data, 0, 0, 0)`, with the return at 672526E. So the weapon is really taken off, there is nothing left to go to the back. The call behind it, 65A4070 `(hero, null, 0)`, only makes shield and torch agree with the weapon. The game calls it at other times too, with a worn weapon it changes nothing.
 
-Risk: with a bow the arrows are a second thing on another key. A worn weapon that is not in the hand has to come out, so the state of the hand is asked, not the state of the bag.
+**F.** Whether a weapon is in the hand belongs to Unreal in the remaster, the old engine has a copy.
+
+- `VEnhancedAltarPlayerController:ToggleDrawWeaponPressed`, 489AF50, gives the hero the input tag `Input.Action.Combat.DrawWeapon`, 484BA50. His state machine reads the tag every frame and plays the movement.
+- `ToggleDrawWeaponReleased`, 489AFA0, takes the tag away through 4863480. ⚠️ It leaves the lists of the pressed tags too, so a press and a release in one frame are nothing. A finger holds for some frames, the remote does it with 4.
+- Unreal then tells the old engine by the message `Draw_weapon_Reverse_Pairing`, 6556EE0, which only sets the mark at process +1F1 and the light of an enchantment, 65A97B0. Whoever writes that mark alone draws nothing.
+- `ReadyItemInput_Pressed`, 4891190, is the second listener of the same key. It acts only where the control 8 is given to the old engine, byte +B9+8 of the bridge 4593DD0, and there the first one is silent. So F is always exactly one of the two.
+
+**The repair, build 5 of KrinikOblivionCombat, Full alone.** For a form of kind 21, weapon, that is used and goes off, 6726E60 stays silent and 65CBD90 does not take it off. The game thread gets the two functions of F instead, press and four frames later release. Bow, staff and sword are one kind. Armour, torch, arrows, rings and spells keep their way. No key is bound and no state is kept: what F does in this moment, the quick key does.
+
+What changes for a player: a second press no longer leaves bare fists, taking a weapon off stays in the bag. That is the wish of 20 December.
 
 ## Checks
 
