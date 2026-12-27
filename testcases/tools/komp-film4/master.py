@@ -2,7 +2,8 @@
 
   master.py missing                        the shots that have no accepted take yet
   master.py motion <take>                  twelve frames in a row of a take between its cuts, <take>_motion.webp beside it. To be looked at before a take is accepted
-  master.py seen <take> <claude | codex> <yes | no> <words>      what the twelve frames show: feet, falls, jerks, the way of a spell, what the hit ones do afterwards, what the caption covers. Without it a take does not count
+  master.py seen <take> <claude | codex> <yes | no> <words>      what the twelve frames show: feet, falls, jerks, the way of a spell, what the hit ones do afterwards, what the caption covers. Without it a take does not count.
+                                           Each writes his own into .work/film4/seen/<take>_<who>.txt, neither writes that of the other
   master.py <ru | en> <theme | live> [draft]      into F:/ai_sandbox/KUMM_TEMP/film4/master/film4_<language>_<music>.mp4. draft: stand-ins fill the holes, the name says draft
 
 The sound of the game lies in film4/sound/mix_<music>.wav, made to the length of the film. It is laid anew with every cut.
@@ -20,6 +21,7 @@ import stage
 
 RATE, LOUD = 60, -14            # frames a second, LUFS, what YouTube plays without turning it down
 OUT = animatic.F / "film4/master"
+SEEN = stage.KUMM / ".work/film4/seen"
 CODE = ["-c:v", "hevc_nvenc", "-preset", "p7", "-tune", "hq", "-rc", "vbr", "-cq", "17", "-b:v", "0", "-pix_fmt", "yuv420p", "-tag:v", "hvc1", "-video_track_timescale", "60000", *stage.BT709]
 FADE = .25                      # a line comes and goes in a quarter of a second
 
@@ -31,15 +33,15 @@ def missing():
         if "camera" in shot:
             found = animatic.chosen(key)
             note = found and stage.json.loads(found[0].with_suffix(".json").read_text("utf-8"))
-            if not found or not note["verdict"].startswith("ACCEPTED") or not both(note):
+            if not found or note["verdict"].startswith("REJECTED") or not both(found[0].stem):
                 out.append(key)
     return out
 
 
-def both(note):
-    """His order of 18:04: every shot has to satisfy Claude and Codex, each has watched it move and says what he saw."""
-    said = note.get("motion", {})
-    return isinstance(said, dict) and all(said.get(who, "").startswith("yes ") and len(said[who]) >= 60 for who in ("claude", "codex"))
+def both(take):
+    """His order of 18:04: every shot has to satisfy Claude and Codex, each has watched it move and says what he saw. Their two words are the verdict, that of the man who filmed counts for nothing."""
+    said = [SEEN / f"{take}_{who}.txt" for who in ("claude", "codex")]
+    return all(f.exists() and (word := f.read_text("utf-8")).startswith("yes ") and len(word) >= 60 for f in said)
 
 
 def motion(name):
@@ -52,13 +54,12 @@ def motion(name):
 
 
 def seen(name, who, verdict, *words):
-    note = animatic.TAKES / f"{name}.json"
     assert who in ("claude", "codex") and verdict in ("yes", "no")
     said = verdict + " " + " ".join(words)
-    assert (animatic.TAKES / f"{name}_motion.webp").exists(), "the twelve frames have not been made: master.py motion " + name
+    assert (animatic.TAKES / f"{name}_motion.webp").exists(), "the twelve frames have not been made: motion.py " + name
     assert len(said) >= 60, "say what the frames show, not that they are fine"
-    data = stage.json.loads(note.read_text("utf-8"))
-    note.write_text(stage.json.dumps(data | {"motion": data.get("motion", {}) | {who: said}}, indent=1, ensure_ascii=False), "utf-8")
+    SEEN.mkdir(parents=True, exist_ok=True)
+    (SEEN / f"{name}_{who}.txt").write_text(said, "utf-8")
     print(name, who, said)
 
 

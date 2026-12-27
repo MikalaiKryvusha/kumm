@@ -81,6 +81,28 @@ Chosen and looked at on 27 December 2026, private copies for comparison in `F:/a
 
 **A place found by coordinator 19 on 27 December:** the tower at the bridge to the capital, 8248, 63424, 1532 in Tamriel, 22:00, the camera in the middle of the arch, `.work/coord19/tower.webp`. A lantern under the keystone floods the arch with orange, two bowls of fire stand behind it. Dark 72 %, bright 1.7 %, the numbers of frame 1. With the hero below the lantern it is the nearest thing to 1917 seen in the game so far.
 
+## The long views, his measure
+
+Written on 27 December 2026 behind the refusal of film 4, [his nine remarks](../../reports/film4_krinik_review_ru.md). [OWNER] 27 December 2026 18:18 Minsk · «Можно сделать короче сцены, но не ценой плавности камеры!» · «Плавность движения камеры придает вес и солидность сцене» · «Серьезность придает», said in the chat of quality_p and passed on by it.
+
+**His first film in numbers,** `film3/films/Cyrodiil.mp4`, 111 s, measured by phase correlation. A white title on black for 3 s, then five views of 18 to 21 s. The picture drifts 1.2 % of its width a second and never faster than 2.8, about a quarter of the frame in a whole view. One slow turn, the horizon in the frame, three or four depths, water or haze, black between the views, almost no people. The refused film 4: views of 2 to 4 s, leaps to 25 and 30 %.
+
+**The speed that counts is that of the picture, not that of the camera.** His accepted arc over the capital flies at 22 m/s and is calm, 200 m high. The same speed among leaves was refused. `stage.py dry` prints the drift and refuses a `pan` over 2.8.
+
+**Even to the last frame.** He asked on 12 December for a reserve of motion at both ends, no braking, no still last frames, plan 94. So `pan` has a start, an end and a bend, the form of plan 95. A spline through three points slows down at both ends, seen in the dry run.
+
+**🔴 Before a new view is invented, his accepted ones are laid beside the text.** They stand in [plan 95](../../../OblivionRemastered/plans/95_trailer_3_scenes.json) with camera, hour, weather, moon and aurora: the pier before the sewer gate, the ruins of Vilverin, the house west of Bruma, the stone of the Tower, the arc over the capital, Kvatch twice, the island of Sheogorath. On 27 December the operator had read that file, took the pier alone out of it and left the skills to a mage with fire. Nikolai had to ask himself at 18:35 for the stone, the moon and the aurora, and whether it had not been found in the records.
+
+| Place, run f5a, pack c5 | Seen |
+|---|---|
+| The shore south of Weye, -2700, 57350, 13 m over the ground, yaw 62 to 82, lens 92, 19:30 | the last sun gilds the upper half of the Tower, two fires on the bridge, the gold in the water. The best view of that evening |
+| The same shore, 17:30 | the city in warm light, its walls whole in the lake |
+| The same shore, 20:18 | the great moon over the mountains, few lights, the land black |
+| The road down to Weye, -11780, 60330, height of the eyes, 20:18 | one lantern, the Tower between the trees, no chain of lights |
+| Over the water at the foot of the city, 8050, 60750, yaw 262 to 277, 7:30 | white ruins and the arch of the bridge, the shadow of the bridge tower lies black on the shore |
+
+The point of the White-Gold Tower lies at about 16800, from the shore of Weye it wants a lens of 90 and a look 3 degrees up. The lanterns of the roads were dark at 19:57 and burned at 20:18, the fires of the bridge burned at 19:30.
+
 ## What the stand can stage
 
 Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools on 27 December, with the answer of coordinator 18 at 11:09.

@@ -16,6 +16,7 @@ the world. A take is refused while r.Lumen.Reflections.Allow or r.Lumen.Hardware
 """
 import json
 import math
+import os
 from pathlib import Path
 import re
 import subprocess as sp
@@ -53,6 +54,8 @@ def choice():
 
 
 def seconds(shot, music="theme"):
+    if "seconds" in shot:                       # a long view has its own length, the music is laid under it afterwards: [begin in the film, length]
+        return tuple(shot["seconds"])
     bars = json.loads((HERE / "bars.json").read_text("utf-8"))[music]["bars"]
     first, count = shot["bars"]
     return bars[first - 1], bars[first - 1 + count] - bars[first - 1]
@@ -97,6 +100,12 @@ def pose(camera, k):
         x, y, z = camera["around"]
         far, turn = blend(camera["far"], k) * METRE, math.radians(blend(camera["turn"], k))
         return [x + far * math.sin(turn), y + far * math.cos(turn), z + blend(camera["high"], k) * METRE], [x, y, z + camera["look_up"] * METRE]
+    if kind == "pan":                           # one slow turn on a small arc: eyes, two points in units of the game, yaw 0 is north and 90 east, a positive pitch looks up
+        bow = 4 * k * (1 - k)                   # bend: how far the middle of the way lies off the straight line, the form of the accepted views in plan 95. A spline slows down at both ends
+        eye = [blend(way, k) + b * bow for way, b in zip(zip(*camera["eyes"]), camera.get("bend", [0, 0, 0]))]
+        yaw, pitch = math.radians(blend(camera["yaw"], k)), math.radians(blend(camera["pitch"], k))
+        far = 1000 * METRE
+        return eye, [eye[0] + far * math.cos(pitch) * math.sin(yaw), eye[1] + far * math.cos(pitch) * math.cos(yaw), eye[2] + far * math.sin(pitch)]
     if kind == "street":
         a, b = camera["a"], camera["b"]
         d = math.dist(a[:2], b[:2])
@@ -146,6 +155,14 @@ def track(shot):
     return rows
 
 
+CALM = 2.8      # per cent of the width a second, the fastest of the first film of Nikolai, 1.2 on the average, measured on Cyrodiil.mp4 on 27 December 2026
+
+
+def drift(rows):
+    """How fast the far picture turns through the frame, in per cent of its width a second. A flight high over the land is calm at 20 m/s, a turn in a room is not."""
+    return [abs(math.tan(math.radians((b[5] - a[5] + 180) % 360 - 180))) / (2 * math.tan(math.radians(a[-2] / 2))) * 100 * FPS for a, b in zip(rows, rows[1:]) if a[0] == "A"]
+
+
 def judge(shot, rows):
     """What a dry run finds wrong, and the numbers for the eye."""
     wrong, steps, turns = [], [], []
@@ -170,12 +187,15 @@ def judge(shot, rows):
         wrong.append(f"the view turns {max(turns):.0f} degrees a second")
     if jerk > LIMITS["jerk"]:
         wrong.append(f"a jerk of {jerk:.1f} m/s between two frames")
+    moves = drift(rows)
+    if shot["camera"]["kind"] == "pan" and max(moves) > CALM:
+        wrong.append(f"the picture drifts {max(moves):.1f} % of its width a second, his measure is {CALM}")
     if any(not 0.05 <= r[-1] <= 1 for r in rows):
         wrong.append("the speed of the world leaves 0.05 to 1")
     if any(not 20 <= r[-2] <= 110 for r in rows):
         wrong.append("the lens leaves 20 to 110 degrees")
     world = sum(r[-1] for r in rows[lead:lead + frames]) / FPS
-    return wrong, {"frames": frames, "way": sum(steps[lead:lead + frames - 1]) / FPS, "fastest": max(steps), "turn": max(turns, default=0), "world": world}
+    return wrong, {"frames": frames, "way": sum(steps[lead:lead + frames - 1]) / FPS, "fastest": max(steps), "turn": max(turns, default=0), "world": world, "drift": max(moves, default=0)}
 
 
 def dry(name="all", every=0):
@@ -189,7 +209,7 @@ def dry(name="all", every=0):
         wrong, n = judge(shot, path)
         begin, long = seconds(shot)
         bad += bool(wrong)
-        print(f"{shot['id']}  {begin:6.2f} s, {long:.2f} s, {n['frames']:3d} frames  {shot['camera']['kind']:6s} way {n['way']:5.1f} m, fastest {n['fastest']:4.1f} m/s, turn {n['turn']:3.0f} deg/s, "
+        print(f"{shot['id']}  {begin:6.2f} s, {long:.2f} s, {n['frames']:3d} frames  {shot['camera']['kind']:6s} way {n['way']:5.1f} m, fastest {n['fastest']:4.1f} m/s, turn {n['turn']:3.0f} deg/s, drift {n['drift']:4.1f} %/s, "
               f"world {n['world']:.2f} s  {'WRONG: ' + ', '.join(wrong) if wrong else 'ok'}")
         if every:
             print("   frame  " + ("x        y        z     pitch    yaw" if path[0][0] == "A" else "back     side     up    ahead    look up") + "    lens  speed")
@@ -304,7 +324,14 @@ MOON = """
  local a=FindFirstOf("BP_Moon_Masser_C") local m=a.Masser local p=a:K2_GetActorLocation() local t,e,r=math.rad(AZIMUTH-90),math.rad(HEIGHT),25000000
  m:K2_SetWorldLocation({X=p.X+r*math.cos(e)*math.cos(t),Y=p.Y+r*math.cos(e)*math.sin(t),Z=p.Z+r*math.sin(e)},false,{},true) return "the moon stands"
 """
-# The marched mages of a shot: walk pushes them the way a player is pushed, glide carries them from point to point, the robe hides the feet.
+# The aurora as Nikolai chose it for the stone of the Tower, plan 95, scene tower4kE. It lives by the game's own clock, so it is asked for right before the take.
+AURORA = """
+ local n=0 for _,a in ipairs(FindAllOf("BP_Aurora_01_C") or {}) do if valid(a) and a:K2_GetActorLocation().X<200000 then
+  a["Aurora Night Time Percentage"]=100 a["Aurora Probability Percentage"]=100 a["Aurora Current Probability"]=100 a["Aurora Current Night Time"]=100
+  a.NS_Aurora_01:Activate(true) a.Timeline_IN:PlayFromStart() if a.NS_Aurora_01:IsActive() then n=n+1 end end end
+ return n.." auroras burn"
+"""
+# The marched people of a shot: path leads them from point to point by their own legs, walk pushes them in one direction, glide carries them, which Nikolai saw at once and refused.
 MARCH = """
  local gang={} for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then
   local o=p.ActorValuesPairingComponent.ObjectRefComponent if valid(o) then gang[("%08x"):format(o.FormIDInstance)]=p end end end
@@ -312,7 +339,14 @@ MARCH = """
  local function march(n)
   local k=math.max(0,(n-FIRST)/LONG)
   for _,r in ipairs(rows) do local p=gang[r[1]] if p and valid(p) then
-   if r[2]=="walk" then p:AddMovementInput({X=r[3],Y=r[4],Z=0},r[5],true)
+   if r[2]=="path" then
+    local l=p:K2_GetActorLocation() r.at=r.at or 1 r.yaw=r.yaw or p:K2_GetActorRotation().Yaw
+    while r.way[r.at] and (r.way[r.at][1]-l.X)^2+(r.way[r.at][2]-l.Y)^2<70^2 do r.at=r.at+1 end
+    local to=r.way[r.at] local want=to and math.deg(math.atan(to[2]-l.Y,to[1]-l.X)) or r.yaw
+    local d=(want-r.yaw+180)%360-180 r.yaw=r.yaw+math.max(-2,math.min(2,d))
+    if to and n>=FIRST-LEAD then p:AddMovementInput({X=math.cos(math.rad(r.yaw)),Y=math.sin(math.rad(r.yaw)),Z=0},r[3],true) p:K2_SetActorRotation({Pitch=0,Yaw=r.yaw,Roll=0},false) end
+    if n%10==1 then local f=io.open("NOTE","a") if f then f:write(("%d %s %.0f %.0f %.0f %.0f %d\\n"):format(n,r[1],l.X/1.42875,-l.Y/1.42875,l.Z/1.42875,r.yaw+90,r.at)) f:close() end end
+   elseif r[2]=="walk" then p:AddMovementInput({X=r[3],Y=r[4],Z=0},r[5],true)
    else p:K2_SetActorLocation({X=r[3]+(r[6]-r[3])*k,Y=r[4]+(r[7]-r[4])*k,Z=r[5]+(r[8]-r[5])*k+90},false,{},true) end end end
  end
 """
@@ -334,9 +368,12 @@ def lua(shot, trackfile):
     if "march" in shot and "mages" in shot:      # march: [[mage 1 to 3, "walk", yaw, how hard] or [mage, "glide", from, to]], places in units of the game
         rows = []
         for who, how, a, b in shot["march"]:
+            if how == "path":                   # [who, "path", how hard 0 to 1, [[x, y], ...]]: he starts walking before the first cut, so the picture opens on a man under way
+                rows.append("{%s,\"path\",%.3f,way={%s}}" % (json.dumps(shot["mages"][who - 1]), a, ",".join("{%.1f,%.1f}" % (x * UNREAL, -y * UNREAL) for x, y in b)))
+                continue
             here = [math.cos(math.radians(a - 90)), math.sin(math.radians(a - 90)), b] if how == "walk" else [*unreal(a), *unreal(b)]
             rows.append("{%s,%s,%s}" % (json.dumps(shot["mages"][who - 1]), json.dumps(how), ",".join(f"{v:.3f}" for v in here)))
-        lamps += "\n" + MARCH.replace("ROWS", ",".join(rows)).replace("FIRST", str(front(shot) + 1)).replace("LONG", str(length(shot)))
+        lamps += "\n" + MARCH.replace("ROWS", ",".join(rows)).replace("FIRST", str(front(shot) + 1)).replace("LONG", str(length(shot))).replace("LEAD", str(front(shot))).replace("NOTE", Path(trackfile).with_name(Path(trackfile).stem + "_people.txt").as_posix())
     else:
         lamps += "\n local march"
     return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("STRIDE", str(hero.get("stride", 1))).replace("AIM", str(hero.get("aim", "nil"))).replace("FOCUS", focus)
@@ -481,6 +518,9 @@ def ready(r, F, shot, data, here):
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
     if "alone" in shot:             # metres: passers-by within them are hidden for this start, they would argue with him for the eye
         print(r.g.ask(ALONE, str(shot["alone"])))
+    if shot.get("aurora"):
+        print(r.g.ask(AURORA))
+        time.sleep(8)                           # it fades in
     if "moon" in shot:
         print(r.g.ask(MOON.replace("AZIMUTH", str(shot["moon"][0])).replace("HEIGHT", str(shot["moon"][1]))))
     solid(r)
@@ -537,6 +577,9 @@ def take(name, shot_id, label=None):
         assert r.g.ask(GANG, " ".join(shot["mages"])) == str(len(shot["mages"])), "the mages of mages.json are not here alive, mages.py put first"
     file = r.g.run / f"track_{target.stem}.txt"
     write(shot, file)
+    if shot.get("alive"):                       # seconds the world lives before the first frame: nobody stands there switched off, [OWNER] 27 December 2026 18:01, remark 9
+        r.calm(False)
+        time.sleep(shot["alive"])
     try:
         frames = shoot(r.g, F.menu_film.F, lua(shot, file), len(track(shot)), target)
     finally:
@@ -556,8 +599,9 @@ def shoot(g, film, before, frames, target):
     counter.write_text("0 0 end")
     done.write_text("0")
     picture = held.Window(g.pid)
+    small = os.environ.get("FILM_SMALL")        # the height of a trial take, 1080. A take for the film goes without it, in 4K
     encoder = sp.Popen(["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{picture.w}x{picture.t}", "-r", str(FPS), "-i", "pipe:0",
-                        "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "hevc_nvenc", "-preset", "p5", "-cq", "14", "-b:v", "0", "-pix_fmt", "yuv420p", *BT709, str(target)], stdin=sp.PIPE, creationflags=sp.CREATE_NO_WINDOW)
+                        "-vf", (f"scale=-2:{small}:flags=lanczos," if small else "") + "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "hevc_nvenc", "-preset", "p5", "-cq", "14", "-b:v", "0", "-pix_fmt", "yuv420p", *BT709, str(target)], stdin=sp.PIPE, creationflags=sp.CREATE_NO_WINDOW)
 
     def shown():
         for _ in range(200):

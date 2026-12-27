@@ -130,20 +130,74 @@ function FindAllOf(k) return k=="VPairedPawn" and {pawn(0xff0000aa),pawn(0xff000
         for a, b in zip([1, 0, .5, 100 * stage.UNREAL, -200 * stage.UNREAL, 170 * stage.UNREAL, -340 * stage.UNREAL], got[1:4] + got[5:]):
             self.assertAlmostEqual(a, b, delta=.01)
 
+    def test_a_man_walks_his_path(self):
+        """path: he is on his way before the first cut, turns two degrees a frame at most, comes to his last point and stands. Red when he glides, jumps or walks on."""
+        with folder() as where:
+            way = Path(where) / "track.txt"
+            shot = dict(ROWS["s13"], seconds=[0, 8], mages=["ff0000aa"], march=[[1, "path", 1, [[600, 0], [600, 500]]]])
+            stage.write(shot, way)
+            frames = len(stage.track(shot))
+            lua(FAKE.replace("LOG", (Path(where) / "unused.txt").as_posix()).replace("YAW", "0") + """
+local here,yaw={X=0,Y=0,Z=0},0
+local man=thing{ActorValuesPairingComponent=thing{ObjectRefComponent=thing{FormIDInstance=0xff0000aa}},K2_GetActorLocation=function() return here end,K2_GetActorRotation=function() return {Yaw=yaw} end,
+ AddMovementInput=function(_,v,k) here={X=here.X+v.X*k*8,Y=here.Y+v.Y*k*8,Z=0} end,K2_SetActorRotation=function(_,r) yaw=r.Yaw end}
+function FindAllOf(k) return k=="VPairedPawn" and {man} or {} end
+""" + stage.lua(shot, way) + f"for n=1,{frames} do each(n) end")
+            rows = [line.split() for line in (Path(where) / "track_people.txt").read_text().splitlines()]
+        spots = [tuple(map(float, r[2:4])) for r in rows]
+        yaws = [float(r[5]) for r in rows]
+        self.assertEqual("ff0000aa", rows[0][1])
+        self.assertLess(math.dist(spots[-1], (600, 500)), 70)
+        self.assertEqual(spots[-1], spots[-2])
+        self.assertTrue(all(math.dist(a, b) <= 57 for a, b in zip(spots, spots[1:])))
+        self.assertTrue(all(abs(b - a) <= 20.5 for a, b in zip(yaws, yaws[1:])))
+
+    def test_a_jerk_and_a_pop_are_named(self):
+        """A picture that slides 2 pixels a frame: calm it names nothing, with a leap of 9 pixels at frame 40 and a light at frame 70 it names those two."""
+        import subprocess
+        import numpy as np
+        import motion
+        rng = np.random.default_rng(4)
+        land = np.kron(rng.integers(30, 220, (34, 120)), np.ones((8, 8))).astype(np.uint8)
+        with folder() as where:
+            for bad in (False, True):
+                at, rows = 0, []
+                for n in range(100):
+                    at += 11 if bad and n == 40 else 2
+                    one = land[:270, at:at + 480].copy()
+                    if bad and n == 70:
+                        one[60:180, 100:300] = 255
+                    rows.append(one.tobytes())
+                clip = Path(where) / f"clip{bad}.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", "480x270", "-r", "60", "-i", "-", "-c:v", "libx264", "-crf", "8", "-pix_fmt", "yuv420p", str(clip)],
+                               input=b"".join(rows), check=True)
+                jerks, pops, said = motion.measure(clip)
+                if bad:
+                    self.assertIn(40, jerks)
+                    self.assertIn(70, pops)
+                else:
+                    self.assertEqual(([], []), (jerks, pops))
+                    self.assertAlmostEqual(2 / 480 * 100 * 60, said["per cent of the width a second"], delta=2)
+
     def test_a_take_nobody_has_watched_move_does_not_count(self):
+        """Two words out of two files, both yes and both long enough. A REJECTED of the stand stays a no whatever they say."""
         import json
         import animatic
         import master
-        kept = animatic.chosen
+        kept, place = animatic.chosen, master.SEEN
+        good = "yes " + "w" * 60
         try:
-            with folder() as where:
-                take = Path(where) / "s99_01.mp4"
-                for motion, holes in (({}, 24), ({"claude": "yes " + "w" * 60}, 24), ({"claude": "yes " + "w" * 60, "codex": "no " + "w" * 60}, 24), ({"claude": "yes fine", "codex": "yes fine"}, 24), ({"claude": "yes " + "w" * 60, "codex": "yes " + "w" * 60}, 0)):
-                    take.with_suffix(".json").write_text(json.dumps({"verdict": "ACCEPTED", "motion": motion}), "utf-8")
+            for verdict, claude, codex, holes in (("", None, None, 24), ("", good, None, 24), ("", good, "no " + "w" * 60, 24), ("", "yes fine", "yes fine", 24), ("REJECTED, a window", good, good, 24), ("", good, good, 0)):
+                with folder() as where:
+                    take, master.SEEN = Path(where) / "s99_01.mp4", Path(where)
+                    take.with_suffix(".json").write_text(json.dumps({"verdict": verdict}), "utf-8")
+                    for who, word in (("claude", claude), ("codex", codex)):
+                        if word:
+                            (Path(where) / f"s99_01_{who}.txt").write_text(word, "utf-8")
                     animatic.chosen = lambda key: (take, 0)
-                    self.assertEqual(holes, len(master.missing()), motion)
+                    self.assertEqual(holes, len(master.missing()), (verdict, claude, codex))
         finally:
-            animatic.chosen = kept
+            animatic.chosen, master.SEEN = kept, place
 
     def test_the_sounds_are_there_and_belong_to_shots(self):
         """Every name of the mix stands in the archives of the game, and each starts inside its shot in both recordings."""
