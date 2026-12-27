@@ -23,7 +23,9 @@ local function reply(id, ok, value, started)
     busy = false
 end
 
-LoopAsync(350, function()
+-- All callbacks share one Lua state with the action hooks. Keep the poll,
+-- dispatch and reply on one thread (bugs 281 and 320). Never spin for work.
+LoopInGameThreadWithDelay(350, function()
     if busy then return end
     local input = io.open(inbox, "rb")
     if not input then return end
@@ -37,19 +39,24 @@ LoopAsync(350, function()
     deadline = tonumber(deadline)
     if os.time() >= deadline then return reply(id, false, "expired before queue") end
     if not checked and action ~= "selftest" then return reply(id, false, "self-test required") end
+    trace(id, "loading")
     local chunk, problem = loadfile(here .. "actions.lua")
     if not chunk then return reply(id, false, problem) end
-    ExecuteInGameThread(function()
+    trace(id, "queueing")
+    ExecuteInGameThreadAfterFrames(1, function()
+        trace(id, "entered")
         if os.time() >= deadline then
             trace(id, "expired on game thread")
-            ExecuteAsync(function() reply(id, false, "expired on game thread") end)
+            reply(id, false, "expired on game thread")
             return
         end
         -- Only an explicit refusal before the handler runs is safe to retry.
         -- An unexpected error, including one in a local overlay, remains fatal.
         local rejected = false
         local ok, value = pcall(function()
+            trace(id, "initializing")
             local actions = chunk()
+            trace(id, "checking")
             if action == "selftest" then
                 trace(id, "started")
                 local system = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
@@ -73,11 +80,11 @@ LoopAsync(350, function()
         end)
         if rejected then
             trace(id, "rejected")
-            ExecuteAsync(function() reply(id, false, value, false) end)
+            reply(id, false, value, false)
             return
         end
         trace(id, ok and "returned" or "action-error")
         local result = tostring(value or action)
-        ExecuteAsync(function() reply(id, ok, result, true) end)
+        reply(id, ok, result, true)
     end)
 end)

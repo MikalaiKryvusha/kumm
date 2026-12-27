@@ -23,9 +23,15 @@ MENU = "[KrinikOblivionManager] Main-menu logo, version and feedback ready"
 ENGINE = """
 local poll, task, lose
 local now=os.time
-function LoopAsync(_,cb) poll=cb end
-function ExecuteInGameThread(cb) assert(not task); task=cb end
-function ExecuteAsync(cb) if not lose then cb() end end
+-- No worker-thread timer is available in this engine. Model a lost reply at
+-- publication, independently of how the remote scheduled the handler.
+function LoopInGameThreadWithDelay(ms,cb) assert(ms==350 and not poll); poll=cb end
+function ExecuteInGameThreadAfterFrames(n,cb) assert(n==1 and not task); task=cb end
+local publish=os.rename
+function os.rename(from,to)
+    if lose and to:match("%.reply$") then return os.remove(from) end
+    return publish(from,to)
+end
 -- The optional editor overlay registers its spell observer during initialization.
 function NotifyOnNewObject(class,callback)
     assert(type(class)=="string" and type(callback)=="function")
@@ -152,8 +158,15 @@ class ChannelTest(unittest.TestCase):
         while not self.inbox.exists() and time.monotonic()<limit:
             time.sleep(.01)
         self.assertIn(" "+action+" ",self.inbox.read_text("utf8"))
-        self.assertIn("received",self.step("poll"))
-        return self.step(op)
+        accepted = self.step("poll")
+        self.assertIn("received",accepted)
+        output = self.step(op)
+        if "started" in output:
+            stages = re.findall(r"\[KompScene\] ([0-9a-f]{32}) (\S+)", accepted + output)
+            self.assertEqual(len({entry[0] for entry in stages}), 1)
+            self.assertEqual([entry[1] for entry in stages[:7]],
+                             ["received", "loading", "queueing", "entered", "initializing", "checking", "started"])
+        return output
 
     def use_remote(self):
         shutil.copyfile(LUA_SOURCE/"actions.lua",self.scripts/"actions.lua")

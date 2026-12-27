@@ -1,5 +1,7 @@
 # KompScene · startup and transport
 
+[Bug 320](../../../bugs/320_komp_scene_arena_crash.md) · The developer receiver uses the game-thread timer and defers the action by one frame. Check the installed receiver digest before a cold launch. Keep private actions and probes intact. A new receiver requires a fresh process. For one request ID, read received, loading, queueing, entered, initializing, checking, started, then returned or action-error. An explicit rejection can precede started. A missing reply still blocks the session regardless of the last stage. Do not retry an uncertain action.
+
 ## KrinikOblivionDevTools · Direct3D 12
 
 Follow [the plugin guide](../../../../OblivionRemastered/github/mods/KrinikOblivionDevTools/README.md). Arm a single developer boot before Play. After the world settles run these from KUMM. Use fresh output names.

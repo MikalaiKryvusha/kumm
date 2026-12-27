@@ -1,13 +1,13 @@
-# Native spell deletion, Full 0.5.1 candidate
+# Native spell deletion, Full 0.6.0 candidate
 
-Created 27 December 2026. Parent [visible action in Magic](../bugs/251_komp_delete_spells_ru.md). [NOT-TESTED] in game.
+Created 27 December 2026. Parent [visible action in Magic](../bugs/251_komp_delete_spells_ru.md). Partial [RU and EN game checks](reports/2026-12-28_komp060_live29.md). Physical navigation and the complete case matrix remain open.
 
 Goal: the footer, Delete, Shift-click and controller combination request deletion of exactly the indicated ordinary spell. No other preset or equipment changes. Source: 1.512.105.0 Full f17, q0a and plan 189 row 4. The legacy plugin is excluded from a candidate that exercises this module. No changes to Fixed.
 
 | Case | Expected observation |
 |---|---|
 | D1 smoke | Full RU, disposable hero. Select a non-starting spell such as Water Breathing. The new native footer button opens exactly one question with that name. Yes removes just that ID, the visible list and the detail panel update, no duplicate confirmation. Repeat via Delete in Full EN. |
-| D2 | No, Escape and closing Magic while waiting preserve the entire set. Try a new valid request after each. A delayed or duplicate reply cannot remove a second spell. |
+| D2 | No, Escape and closing Magic while waiting preserve the entire set. Verify dismissal before any cleanup. A prompt still visible before a fallback No leaves that method unproven and the run non-green. Never answer a changed prompt. Try a new valid request after each. A delayed or duplicate reply cannot remove a second spell. |
 | D3 | Change sort, page, chosen item or the inventory while confirmation is pending. A mismatched identity cancels. Sort by cost and repeat with two same-name spells of different IDs. |
 | D4 | Heal Minor Wounds, Flare, innate powers, lesser powers, scroll, disease, active effects, empty list, hidden menu and an open quick wheel cannot be deleted. Try an ordinary spell after each. |
 | D5 | The previous left Shift-click and Back+A reach the same confirmation. Plain clicks still equip. Check controller, reassignment, quick wheel, sort, filter, R, G, Back, text entry and gameplay HideUI. |

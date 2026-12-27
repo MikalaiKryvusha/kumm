@@ -14,7 +14,7 @@ param(
     [ValidateSet('ru','en')][string]$Lang='ru',
     [string]$Voice,
     [string]$Backup,
-    [string]$Launcher='D:/Games/Oblivion/Oblivion_Remastered/KrinikOblivionLauncher_0.5.0.exe',
+    [string]$Launcher,
     [int[]]$Beside=@(),
     [switch]$Apply
 )
@@ -27,6 +27,13 @@ if($Apply -and !$Backup){throw 'Name a new -Backup folder'}
 if($Backup -and (Test-Path $Backup)){throw 'The backup folder already exists'}
 $state0=Get-Content -Raw -Encoding utf8 -LiteralPath $receipt | ConvertFrom-Json
 if(!$state0.recipeId.StartsWith($Expect) -or $Expect.Length -lt 8){throw "Installed recipe is $($state0.recipeId)"}
+if(!$Launcher){
+    $Launcher='D:/work/ai_sandbox/KUMM/.work/pack15/KrinikOblivionLauncher_0.6.0.exe'
+    if(!(Test-Path -LiteralPath $Launcher -PathType Leaf) -or
+       (Get-FileHash -LiteralPath $Launcher).Hash -ne 'D81083C0B9C33F13A0DDA4A8BD2FF2CEB9BA503FA7C7BB5C0E87BDC994E1BAF6'){
+        throw 'The verified 0.6.0 launcher is unavailable. Specify -Launcher.'
+    }
+}
 $env:KRINIK_LAUNCHER_STATE_DIR=(New-Item -ItemType Directory -Force "D:/work/ai_sandbox/KUMM/.work/tmp/launcher_state").FullName
 $flags=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance'
 $asm=[Reflection.Assembly]::LoadFile((Resolve-Path $Launcher).Path)
@@ -58,6 +65,18 @@ $planner=Call $asm.GetType('KompPlanner') 'Load' @($folder)
 $state=Call $planner 'Inspect' @($game,$false,$false)
 "before: $($state.Status) $($state.Installed.Version) $($state.Installed.Profile) $($state.Installed.Language) $($state.Installed.Voice) files $($state.Installed.Files.Count)"
 if(!$Voice){$Voice=$state.Installed.Voice}
+# Older launchers silently drop launchArguments even when every file hash matches.
+$catalog=Get-Content -Raw -Encoding utf8 -LiteralPath "$folder/catalog.json" | ConvertFrom-Json
+$selected=@(@($catalog.profiles)+@($catalog.voiceVariants) | Where-Object {
+    $_.id -eq $Edition -and $_.language -eq $Lang -and
+    ($_.voice -eq $Voice -or (!$_.voice -and $Voice -eq 'original'))
+})
+if($selected.Count -ne 1){throw "Expected one catalogue profile for $Edition/$Lang/$Voice"}
+$switches=$selected[0].launchArguments -join ' '
+$profile=Call $planner 'Profile' @($Edition,$Lang,$Voice)
+if(!$profile -or ($profile.Arguments -join ' ') -cne $switches){
+    throw "Launcher does not preserve the catalogue launch arguments for $Edition/$Lang/$Voice"
+}
 $payload=Call $planner 'Payload' @($Edition,$Lang,$Voice)
 $want=@{}; foreach($f in $payload){$want[$f.Path]=$f.Sha256}
 $have=@{}; foreach($f in $state0.files){$have[$f.path]=$f.sha256}
@@ -84,6 +103,10 @@ if(!$done.Applicable){$done.Operations | Where-Object Kind -eq 'conflict' | Form
 $after=Get-Content -Raw -Encoding utf8 -LiteralPath $receipt | ConvertFrom-Json
 $recipe=(Get-FileHash "$folder/catalog.json").Hash.ToLower()
 if($after.recipeId -ne $recipe){throw "Receipt names $($after.recipeId)"}
+if($after.profile -ne $Edition -or $after.language -ne $Lang -or $after.voice -ne $Voice -or
+   ($after.launch.launchArguments -join ' ') -cne $switches){
+    throw 'Installed profile or launch arguments differ from the selected catalogue entry'
+}
 if($after.files.Count -ne $want.Count){throw "Receipt has $($after.files.Count) files"}
 $stands=[KompHash]::All([string[]]@($after.files | ForEach-Object {"$game/$($_.path)"}))
 for($i=0;$i -lt $after.files.Count;$i++){

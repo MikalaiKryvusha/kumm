@@ -30,6 +30,13 @@ The earlier guess: the game builds the name of an effect on an attribute out of 
 
 ## Fix plan
 
+### Full RU d6, 28 December 2026
+
+The [live filter check](../testcases/reports/2026-12-28_komp060_live29.md) passed for the two attributes and inspected 22 lines. The second tab label ends at «Негативные послед» on both pages in 4K. The filter-entry check excludes headers. Preserve both filters and the existing navigation and layout.
+
+- [ ] Update only the two Russian tab labels in ST_AltarStaticTexts, both editions and voices. Preserve all English records. Check the real container against the previous candidate, malformed input, repeat and recovery.
+- [ ] Inspect both tabs in Full RU with focus on each. Require readable complete titles, navigation ornaments and controls. Verify the list still switches and shows the correct effects. Leave Fixed and every other outstanding surface open until observed.
+
 - [x] 1. The row `effect_names` changes the texts in the Russian variants of both editions, rule 46i. Two neighbours went with them: «Вы создали {0} новый зелье.» is «Создано зелий: {0}» now, «Вы успешно собрали {0}.» is «Собрано: {0}». How a text of the game is changed: tools/pack050/soul_sentence.py and words_and_rooms.py of the private half.
 - [x] 2. `test_effect_names.py`, three cases on 0.5.0 and on the trial d5: the five keys say the new form, no other key has changed, the English text is untouched.
 - [ ] 3. Case in the game: the filters of alchemy, the card of a potion that restores Strength, the altar of spells, the list of active effects, the message behind a brewed potion and behind a picked plant. Both editions.
