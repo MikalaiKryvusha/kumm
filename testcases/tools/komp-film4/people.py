@@ -1,8 +1,9 @@
-"""stand.py do <run> people.py put <shot> | where | gone      the people of a shot, for `march` with `path`
+"""stand.py do <run> people.py put <shot> | back <shot> | where | gone      the people of a shot, for `march` with `path`
 
 put: places everybody named in `people` of the shot, [{"base": "000BE330", "at": [x, y, z], "yaw": 90, "give": ["0002CF9F"]}, ...], at his mark. The hero has to be in that place already,
      `look` or `take` of the same shot brings him there. Their numbers go into <run>/mages.json, where `take` finds them as 1, 2, 3 of `march`.
      `held`: true keeps a person on his mark until a line of `say` lets him go, the way of the gate of Kvatch in film 3, sources/pace/kvatch.lua.
+back: everybody of the last `put` on his mark again for the next take, the dead stand up. Fifteen of them in one call and not fifteen new ones beside the old.
 where: where everybody of mages.json stands, alive or dead. gone: hides them for the rest of the start, `disable` of a person blocked the channel in run f4f.
 [NOT-TESTED in the game]
 """
@@ -35,6 +36,18 @@ HIDE = """
  local n=0 for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then local o=p.ActorValuesPairingComponent.ObjectRefComponent
   if valid(o) and arg:find(("%08x"):format(o.FormIDInstance)) then p:SetActorHiddenInGame(true) n=n+1 end end end return n.." hidden"
 """
+
+
+def back(refs, people, where):
+    """The console lines that bring everybody to his mark again: the dead stand up, nobody fights, the held are held. where: what WHERE has answered."""
+    out = []
+    for ref, person in zip(refs, people):
+        x, y, z = person["at"]
+        if f"{ref} at" in where and ", dead," in where.split(f"{ref} at")[1].split(";")[0]:
+            out.append(f'"{ref}".resurrect 1')
+        out += [f'"{ref}".stopcombat', *([f'"{ref}".setrestrained 1'] if person.get("held") else []), f'"{ref}".setpos x {x}', f'"{ref}".setpos y {y}', f'"{ref}".setpos z {z}',
+                f'"{ref}".setangle z {person["yaw"]}', *([f'"{ref}".setalert 1'] if person.get("held") else [])]
+    return out
 
 
 def main(name, what, *rest):
@@ -78,6 +91,12 @@ def main(name, what, *rest):
             r.con(*(f'"{ref}".setpos {axis} {v}' for axis, v in zip("xyz", thing["at"])))
             time.sleep(1)
             print("THING", thing["base"], ref, r.g.ask(STANDS, ref))
+        time.sleep(2)
+    if what == "back":
+        people = stage.choice()[1][rest[0]]["people"]
+        assert len(refs) == len(people), "the people of another shot stand here"
+        r.calm(True)
+        r.con(*back(refs, people, r.g.ask(WHERE, " ".join(refs))))
         time.sleep(2)
     if what == "gone":
         print(r.g.ask(HIDE, " ".join(refs)))

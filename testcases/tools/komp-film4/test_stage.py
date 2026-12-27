@@ -195,6 +195,17 @@ function FindAllOf(k) return k=="VPairedPawn" and {man} or {} end
         held = [n for n, person in enumerate(shot["people"], 1) if person["yaw"] == 180]
         self.assertEqual(held, sorted({int(line[1:].split(".")[0]) for _, line in shot["say"]}))
 
+    def test_everybody_goes_back_to_his_mark(self):
+        """Behind a take one of three is dead, one was held, one not. The dead one stands up first, the held one is held again before he is moved, the third is not held."""
+        import people
+        marks = [{"at": [1, 2, 3], "yaw": 180, "held": True}, {"at": [4, 5, 6], "yaw": 90, "held": True}, {"at": [7, 8, 9], "yaw": 0}]
+        where = "ff000001 at 9 9 9 looks 3, alive, BP_Scamp_C; ff000002 at 9 9 9 looks 3, dead, BP_Clannfear_C; ff000003 at 9 9 9 looks 3, alive, BP_Courier_C"
+        lines = people.back(["ff000001", "ff000002", "ff000003"], marks, where)
+        self.assertEqual(['"ff000002".resurrect 1'], [line for line in lines if "resurrect" in line])
+        second = [line.split(".")[1] for line in lines if "ff000002" in line]
+        self.assertEqual(["resurrect 1", "stopcombat", "setrestrained 1", "setpos x 4", "setpos y 5", "setpos z 6", "setangle z 90", "setalert 1"], second)
+        self.assertEqual(["stopcombat", "setpos x 7", "setpos y 8", "setpos z 9", "setangle z 0"], [line.split(".")[1] for line in lines if "ff000003" in line])
+
     def test_a_take_nobody_has_watched_move_does_not_count(self):
         """Two words out of two files, both yes and both long enough. A REJECTED of the stand stays a no whatever they say."""
         import json
