@@ -38,7 +38,7 @@ mechanized: `guild` of `.work/coord19/en19.py` sets the hour to 0.2 before the c
 
 ### EXP-0895 · 2026-12-27 · ❌→✅ · #oblivion #stand #testing #claims
 class: red-from-the-step-before
-mechanized: `window()` of `.work/coord18/shop18.py` refuses to begin while another window is open
+mechanized: `window()` of `.work/pack15/nights/coord18/shop18.py` refuses to begin while another window is open
 **Context:** a trader and a chest in one run beside OblivionPerfFix 2.1.0.
 **Result:** ❌ the window of the trader was never closed, so «chest opens, 18 rows» was the trader once more, a false pass. The repair then sent an exit to a window that was not there and the game fell, exe+0xEA20E0, as the night before.
 **Lesson:** a check of a window asks twice: before the act that nothing is open, behind it that the thing seen is the new one. An exit goes only to a window that is visible now.
@@ -150,13 +150,13 @@ mechanized: `testcases/tools/komp_perffix_bench.py` refuses to fly with a kit th
 
 ### EXP-0893 · 2026-12-27 · ❌→✅ · #oblivion #icons #light #stand #control
 class: the-stand-is-the-fault
-mechanized: `.work/pack15/cases15.py icons` makes the hero immortal and refuses a sky light other than 0.800, `.work/shoot16/fit_light.py` measures a shot against the accepted picture outside of the words
+mechanized: `.work/pack15/cases15.py icons` makes the hero immortal and refuses a sky light other than 0.800, `.work/pack15/nights/shoot16/fit_light.py` measures a shot against the accepted picture outside of the words
 **Context:** bug 314, the English pictures of beer, flour and newspaper in exactly the light of the accepted Russian ones.
 **Tried / did:** the same plan, exposure, hour and weather as on 25 December. The outline agreed to the pixel, the newspaper was 37 of 255 too light, the sack 13 too dark.
 **Result:** ❌ first shoot: nobody had made the hero immortal, he died behind it, the world stood still, hour and weather never came, the sky light read 0.949. ❌ then the shadow of the clouds, the language and the save were tried one after the other, none of them was it. ✅ the clouds had covered the sun on 25 December. With the sun at 10 to 50 percent the sack cannot be told from the accepted one, 6 of 255 instead of 24.
 **Lesson:** «the same recipe» is not the same light: weather and hour name a state of the sky, the clouds in it are a throw of the dice. Measure a new shot against the accepted picture before the second one is taken. And for a change of words alone no light has to be found: two shots in one light, both languages, their quotient is 1 outside of the words, so the accepted picture times that quotient keeps its light by itself.
 **Beware:** `SetIntensity` on the sun holds the sky at that hour until the next journey, nights of the same start are bright. A console `positionworld` to land nobody has loaded puts the hero under it, no creature stands there and nothing can be heard.
-**Repro:** `python -B -X utf8 .work/pack15/stand.py do <run> .work/shoot16/fit_light.py nb0493 00038EF0 0.1,0.5 0.8,1.6`, [report](testcases/reports/2026-12-27_komp050_DEFG.md)
+**Repro:** `python -B -X utf8 .work/pack15/stand.py do <run> .work/pack15/nights/shoot16/fit_light.py nb0493 00038EF0 0.1,0.5 0.8,1.6`, [report](testcases/reports/2026-12-27_komp050_DEFG.md)
 
 ### EXP-0892 · 2026-12-27 · ❌→✅ · #disk #team #cleanup
 class: rule-without-a-moment

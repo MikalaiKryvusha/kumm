@@ -27,14 +27,12 @@ import time
 KUMM = Path(__file__).resolve().parents[2]
 WORK, TOOLS = KUMM / ".work", KUMM / "testcases/tools"
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered")
-# The composer starts from this published pack, its digits stand in build.py. The checks measure the way from every pack of `before`, the newest first.
-P044 = WORK / "ft_fixed_ru/_work/cand5/Krinik_Oblivion_Mod_Pack_0_4_4"
-P045 = WORK / "komp045/c7/Krinik_Oblivion_Mod_Pack_0_4_5"
-P046 = WORK / "komp046/c3/Krinik_Oblivion_Mod_Pack_0_4_6"
+# The published 0.5.0, catalogue b27f6a4bcaab. It is the only pack kept on this machine since 27 December 2026, the older ones lie on GitHub.
+# The next version composes from it: its digits go into BASES of tools/pack050/build.py, the steps of 0.5.0 leave the table there, they are in the base.
+P050 = WORK / "trial047/f17"
 # version: (the private half, `github` in it is the public one, the base of the composer, the packs before, mod list check)
 VERSIONS = {
-    "0.4.6": (WORK / "ft_046", P044, [P045, P044], False),
-    "0.4.7": (WORK / "ft_047", P044, [P046, P045], True),
+    # "0.5.1": (WORK / "ft_051", P050, [P050], True),   the shape of a row, no next version has been begun
 }
 # The published launchers and the sources the stands are built with.
 LAUNCHERS, LAUNCHER_TREE = WORK / "updates/exe", WORK / "launcher056"
@@ -53,7 +51,7 @@ def git(tree, *words):
 class Version:
     def __init__(self, number, name=None):
         if number not in VERSIONS:
-            raise SystemExit(f"{number} has no row in VERSIONS, there are {', '.join(VERSIONS)}")
+            raise SystemExit(f"{number} has no row in VERSIONS, there are {', '.join(VERSIONS) or 'none, add one'}")
         self.number = number
         self.private, self.base, self.before, self.check_mods = VERSIONS[number]
         self.public = self.private / "github"

@@ -50,12 +50,7 @@ def run(root, flags):
 
 
 if __name__ == "__main__":
-    candidate = K / ".work/komp047/c1/Krinik_Oblivion_Mod_Pack_0_4_7/catalog.json"
-    if candidate.exists():
-        cat = json.loads(candidate.read_bytes())
-    else:
-        cat = json.loads(next((K / ".work/komp046/c3").glob("*/catalog.json")).read_bytes())
-        BUILD["instructions"](cat)
+    cat = json.loads((K / ".work/trial047/f17/catalog.json").read_bytes())   # the published 0.5.0
     flags = next(p["launchArguments"] for p in BUILD["variants"](cat) if p.get("launch") == BIN + "obse64_loader.exe")
     assert flags == ["-notimeout"]
     with tempfile.TemporaryDirectory(dir=K / ".work/tmp") as tmp:

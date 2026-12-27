@@ -123,10 +123,10 @@ Learned with the texts of 0.4.3 on 23 December, [report](../../reports/2026-12-2
 - **Texts behind the menus:** `VStatsMenuViewModel.SkillItemProperties` (all 21 skills with description and rank), `VMapMenuViewModel` → `GetWorldMapMenuViewModel().MapIcons`, `VMessageMenuViewModel:GetMessage()` with `RegisterSendClickedButton(n)`.
 - **Esc toggles.** With no menu open it opens the pause menu. `Texts.play()` looks at `VFreezeInMenuSubsystem:IsFreezing()` before each press.
 
-- 🔴 **An exit sent to a window that is not open ends the game,** exe+0xEA20E0, a read of 0. Repair on 27 December 01:37 (`RegisterSendClickedExit`), trade and chest at 11:03 (`VContainerMenuViewModel:RegisterSendButtonExitHandler`). The view model lives on after its window. Ask first whether the window itself is visible, `STATE` in `.work/coord18/shop18.py`.
+- 🔴 **An exit sent to a window that is not open ends the game,** exe+0xEA20E0, a read of 0. Repair on 27 December 01:37 (`RegisterSendClickedExit`), trade and chest at 11:03 (`VContainerMenuViewModel:RegisterSendButtonExitHandler`). The view model lives on after its window. Ask first whether the window itself is visible, `STATE` in `.work/pack15/nights/coord18/shop18.py`.
 - **`draw` with nothing in the hand shuts the channel until the game ends,** «No equipped actor … Session blocked», run f1 on 25 December and again a18 on 27 December. Bare fists: `press("Combat/IA_Game_Combat_ReadyItem", 4)`, it is a toggle.
 - **A hero whose menus do not open and who makes no quicksave** came out of a still with paused animation and a drawn bow, a18, 10:07. The cause is not known, the view target was right again. The quick load heals him, `QuickLoadInput_Pressed` and `_Released`, 35 s. So the bag, the clothes and a quicksave come first, the poses last.
-- **`KompHandCamera` of komp_rings.py: `OFF` gives the view to the hero himself.** The player's view belongs to `GameCamera()`, a VAltarCameraActor, `BACK` in `.work/coord18/shots18.py`.
+- **`KompHandCamera` of komp_rings.py: `OFF` gives the view to the hero himself.** The player's view belongs to `GameCamera()`, a VAltarCameraActor, `BACK` in `.work/pack15/nights/coord18/shots18.py`.
 
 Learned with the last cases of 0.5.0 on 27 December, [report](../../reports/2026-12-27_komp050_noon.md):
 

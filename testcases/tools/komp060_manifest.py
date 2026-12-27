@@ -205,7 +205,7 @@ def exercise(root):
 
 
 if __name__ == "__main__":
-    catalog = json.loads(next((K / ".work/komp046/c3").glob("*/catalog.json")).read_bytes())
+    catalog = json.loads((K / ".work/trial047/f17/catalog.json").read_bytes())   # the published 0.5.0
     BUILD["instructions"](catalog)
     variants = BUILD["variants"](catalog)
     assert len(variants) == 8

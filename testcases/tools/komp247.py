@@ -13,7 +13,7 @@ shipping = Path('OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Ship
 data = Path('OblivionRemastered/Content/Dev/ObvData/Data')
 original = live / '_original files' / shipping
 version = '1.512.105.0'
-catalog = k / '.work/komp041/_work/full05/Krinik_Oblivion_Mod_Pack_0_4_1/catalog.json'
+catalog = k / '.work/trial047/f17/catalog.json'  # the published 0.5.0
 def sha(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
