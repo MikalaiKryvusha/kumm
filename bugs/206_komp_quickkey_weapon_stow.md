@@ -12,7 +12,7 @@
 
 Draw a weapon assigned to a quick key. Press that quick key again. Compare to the same start and F (ReadyItem). Expected: the same sheathing animation and equipped state as F. Observed by Nikolai: the weapon disappears from the hand. Inspect both bow and sword, assignment, equipped form, drawn flag and attachment socket before and after each press.
 
-## Read in the executable, 27 December 2026 13:57, 1.512.105.0, coordinator 20, nothing run
+## Read in the executable, 27 December 2026 13:55, 1.512.105.0, coordinator 20, nothing run
 
 The key in the world is 6724FB2 to 6725444, game map, «The quick keys».
 
