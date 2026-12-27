@@ -9294,3 +9294,10 @@ none-cheap: the order of the calls inside one answer is seen by no hook of ours
 **Result:** ❌ the guard refused the write, the messages went out, seven seats would have read a brief without it. ✅ Noticed in the next step, written within a minute.
 **Lesson:** a message that points to a file goes out in the answer behind the write, never beside it.
 **Trigger:** a file for others and the message about it → two steps.
+
+### EXP-0910 · 2026-12-27 · ❌→✅ · #film #oblivion #voice #claims
+class: subtitle-taken-for-the-spoken-word
+**Context:** three lines of Uriel went into the speech of the film by the text of ru.locres, the note said «checked», no ear had heard them.
+**Result:** ❌ the recording 425700071 says «Найди его и затвори накрепко врата Обливиона», the subtitle of the same line «захлопни пасть Обливиона». Nikolai had been shown the subtitle as the voice. ✅ The recogniser inside ffmpeg wrote down six recordings in half a minute, five agree with their text.
+**Lesson:** the Russian voices of 1C and the Russian text of the game are two translations. A spoken line is quoted by the recording, never by the text file, and no caption stands under it before both are compared.
+**Trigger:** a voice in a film, a quotation of a hero → `HOUSE_RULES_REFERENCE.md`, the row «Speech into text».
