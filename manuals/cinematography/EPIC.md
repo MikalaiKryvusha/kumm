@@ -34,16 +34,18 @@ Read on 27 December 2026 at his order of 17:25, six pages through a page reader.
 
 | Lesson | Who says it | What it changed |
 |---|---|---|
-| «People care about the flavor, not the ingredients.» | Jack Railton-Woodcock, quoted by Derek Lieu, [the worst Firewatch trailer](https://derek-lieu-yrd2.squarespace.com/blog/2023/3/11/i-made-the-worst-firewatch-trailer-ever) | «100+ high-resolution textures» was an ingredient. Now «Виден каждый камень», the fact stands below it, small |
-| «write better title cards which sound like your game and your game only» | Derek Lieu, same page | «100. 101. 102…» means something only where 100 was the end |
+| «People care about the flavor, not the ingredients.» | Jack Railton-Woodcock, quoted by Derek Lieu, [the worst Firewatch trailer](https://derek-lieu-yrd2.squarespace.com/blog/2023/3/11/i-made-the-worst-firewatch-trailer-ever) | «100+ high-resolution textures» was an ingredient. Now «Рассмотри древние руины в мельчайших деталях» |
+| «write better title cards which sound like your game and your game only» | Derek Lieu, same page | «от столичных мостов до заснеженных улиц Брумы» |
 | «The lines need to be clever, but not too clever. Less is more.» | Mark Trux, Trailer Park, [the art of the tagline](https://www.motionpictures.org/?p=153) | two to five words above, one fact below |
-| «serve the film rather than attempting to be clever» | Ross Evison, [Sundance](https://www.sundance.org/blogs/an-industry-insiders-top-tips-on-cutting-a-trailer-3/) | the first line asks for the way home, the last one says «Ты дома» |
+| «serve the film rather than attempting to be clever» | Ross Evison, [Sundance](https://www.sundance.org/blogs/an-industry-insiders-top-tips-on-cutting-a-trailer-3/) | no wit of our own between the player and the picture |
 | dozens of attempts at a line of six words, many hands | [The Ringer](https://www.theringer.com/2018/07/23/movies/movie-trailer-editors-marvel-pixar-how-made) | one brief without my own verdicts to Codex and to a fresh Claude, the best of both |
 | a verb that speaks to the player, «Choose your allegiance» | World of Warcraft, [Muse by Clio](https://musebyclios.com/?p=49402) | the upper line talks to him |
 
-**The form.** Above a short blow that speaks to the player, below it and smaller the plain fact: what he gets. In shots.json `above|below`, `one||two` for two lines of one weight.
+**What the great ones write on their own pages,** read on Steam on 27 December: «Исследуйте необъятные просторы Сиродила» · «Его сила будет расти с каждым уровнем» · «сражения с бесконечными силами зла» · «Более 600 заклинаний и действий дают вам практически безграничную свободу». A verb to the player or the world as the subject, then the gain, named outright. A number only as the size of the riches. No riddle.
 
-**His measure,** [OWNER] 27 December 2026 17:18 to 17:31 Minsk · «Глупых  малозначительных подписей не делал? Все ВАУ рекламирующие широкие возможности сборки?» · «Новый облик - красиво, но слишком обще и без пояснения люди не поймут» · «Прогоняют ночь - это дэбильство» · «Сломай предел - дэбильство» · «Сиродил заново - дэбилизм» · «Которых не было на картах - это должен ценить игрок? Дэбилизм». A line is read aloud before it goes into a frame: would a man say it, does a stranger know what he gets, does he want it. Pathos without a thing falls, a thing without a wish falls too.
+**The form.** One plain sentence with the gain in it, understood at the first reading. A second line, smaller, names the thing when the first one alone does not. In shots.json `above|below`, `one||two` for two lines of one weight. My own lines and the first council, short blows like «100. 101. 102…» and «Помнишь дорогу домой?», were wit and no gain. The lines that stand are by Codex, written from this list and from his refusals with their reasons.
+
+**His measure,** [OWNER] 27 December 2026 17:18 to 17:31 Minsk · «Глупых  малозначительных подписей не делал? Все ВАУ рекламирующие широкие возможности сборки?» · «Новый облик - красиво, но слишком обще и без пояснения люди не поймут» · «Прогоняют ночь - это дэбильство» · «Сломай предел - дэбильство» · «Сиродил заново - дэбилизм» · «Которых не было на картах - это должен ценить игрок? Дэбилизм» · 17:41 «100, 101, 102 - какая нахуй тут для меня ценность, как для игрока?» · 17:42 «Иди проси Кодекса писать тебе текста». A line is read aloud before it goes into a frame: would a man say it, does a stranger know what he gets, does he want it. Pathos without a thing falls, a thing without a wish falls too.
 
 ## Reference frames
 
