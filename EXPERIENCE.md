@@ -9331,3 +9331,10 @@ mechanized: `d5_one.sh guard` asks for the game and ends, nothing is composed be
 **Result:** ❌ the guard looked for the long name in the table of `tasklist`, which cuts it after 25 letters, known since EXP-0056 and EXP-0574. It let the build through, two minutes of compiling ran beside the run of coordinator 26, 20:03 to 20:05. ✅ The build fell by itself on a step that wants the history of git, sixteen minutes before the real one would have. The coordinator was told at once which two minutes to distrust.
 **Lesson:** a guard is tried by a way of its own that ends behind it. If the guard is wrong, the trial costs nothing. A process is asked for by `tasklist //FO CSV //NH`. Before a line that asks Windows for a process, search this file for `tasklist`.
 **Trigger:** a script with heavy or destroying work behind a check → an argument `guard` first.
+
+### EXP-0914 · 2026-12-27 · ❌→✅ · #team #owner #film #questions
+class: a-question-out-of-an-old-note
+**Context:** coordinator 25 had handed over at 19:14 and woke up again at 19:53. His reports to Nikolai named two things as waiting for his word, out of the notes of the handover.
+**Result:** ❌ one question was his own order to decide for ourselves, 11:03. The other was a line he had refused at 19:31, put before him again at 20:08. His answer of 20:09 stands in EPIC.md. ✅ The coordinator had both decisions in `STATUS.md` and `EPIC.md` already.
+**Lesson:** what waits for his word is read in that minute from `STATUS.md` and from the file of the matter, never from a memory or a farewell. A question first passes one test: has he already given it to us to decide? About the film the answer is yes.
+**Trigger:** the words «жду твоего слова» in a report → open the source of every point below them.
