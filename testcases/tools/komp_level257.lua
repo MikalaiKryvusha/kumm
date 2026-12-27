@@ -40,6 +40,8 @@ local function near(a,b) return math.abs(a-b)<.001 end
 
 local function run(code)
     local engine,saved,rows,level,later,applied,errors={},{},{},{},{},0,{}
+    -- graphics_sliders.py prepends one build announcement to the packaged script.
+    local banner=code:match('^print%("(%[KrinikOblivionGraphics %d+%.%d+%.%d+ build %d+ %d%d%d%d%-%d%d%-%d%dT[%d:+%.Z%-]+%])"%)\n')
     local hook,back,built
     local forced=0
     local function named(name) return function() return {GetFName=function() return {ToString=function() return name end} end} end end
@@ -51,13 +53,17 @@ local function run(code)
         ModRef={GetSharedVariable=function(_,k) return engine[k] end,SetSharedVariable=function(_,k,v) engine[k]=v end}, -- the script of the fog, it is no part of the engine
         NotifyOnNewObject=function(p,f) if p:find("Settings_Slider",1,true) then built=f end end, FindFirstOf=function() end, ExecuteInGameThread=function(f) f() end, FText=function(s) return s end,
         ExecuteInGameThreadAfterFrames=function(_,f) later[#later+1]=f end,
-        print=function(s) errors[#errors+1]=s end,
+        print=function(s)
+            if banner and s==banner then banner=nil return end
+            errors[#errors+1]=s
+        end,
         FindAllOf=function(c) if c=="WBP_Modern_Settings_SliderWidget_C" then return rows end end,
         StaticFindObject=function() return {IsValid=yes,GetAddress=function() return 1 end,
             GetConsoleVariableFloatValue=function(_,n) return n==FOG and 0 or engine[n] end,
             ExecuteConsoleCommand=function(_,_,line) local n,x=line:match("^(%S+) (%S+)$"); engine[n]=float(tonumber(x)) forced=forced+1 end} end,
     },{__index=_G})
     assert(load(code,"main.lua","t",env))()
+    assert(not banner,"missing build announcement")
     -- The native call: the hook sees the value first, then the engine and the saved setting take it.
     local function native(w,x,store)
         local v=float(x)
@@ -234,8 +240,9 @@ local function run(code)
     assert(#errors==0,errors[1])
 end
 
+-- A red baseline must never count as detection of every mutation.
+run(source)
 if not broken then
-    run(source)
     print("PASS: repro, same level, three groups out of range or owned by the pack, preset, neighbours, repeat")
     return
 end
@@ -245,6 +252,7 @@ local function without(a,b)
     return source:sub(1,i-1)..b..source:sub(j+1)
 end
 local MUTANTS={
+    {"unexpected log message","local slider = ",'print("unexpected warning")\nlocal slider = '},
     {"no follow at all","\n    levelChanged(w,v)\n","\n"},
     {"the same level counts as a choice","math.abs(w:GetCurrentWidgetValue()-v:get())>=0.5","true"},
     {"a choice during a waiting pass is lost","pending=pending or other return end","return end"},

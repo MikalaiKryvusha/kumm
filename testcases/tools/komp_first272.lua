@@ -5,7 +5,8 @@
 -- 🔴 Since bug 301 a start drops every saved name without a row, as the game does. A script that keeps its mark there is red, the released ones of 0.4.2 to 0.4.5 too.
 -- Since pack 0.4.7 the file holds the numbers too, case L5 of bug 301: the settings of the game are lost and the numbers come back.
 -- Since build 41 the file is written beside and renamed, and a file that broke off is known as such, judge_old.md of life21 3, point 1.
--- GAP: the maps, the two calls of AltarGameUserSetting and the file are modelled. That the game applies the numbers and the file outlives a start is proven in the game only.
+-- Optional: disk <empty scratch directory> <copy of levels.txt>. Real files and renames, injected short write.
+-- GAP: the maps and the two calls of AltarGameUserSetting are modelled. Only a game run proves the visible settings.
 local path,broken=arg[1],arg[2]=="broken"
 local source=assert(io.open(path,"rb")):read("a"):gsub("\r\n","\n")
 local DEFAULT={["grass.DensityScale"]="0.80",["foliage.DensityScale"]="0.80",["grass.CullDistanceScale"]="1.00",["r.ViewDistanceScale"]="0.80",
@@ -48,7 +49,7 @@ local function markOf(g) local text=g.files[FILE] return text and tostring(math.
 local function run(code)
     -- A table of its own for every copy: a copy that fails while a row is taken out would leave it out, and all copies after it were red for that and not for their own fault.
     local DEFAULT={} for k,v in pairs(TABLE) do DEFAULT[k]=v end
-    local function start(saved,ready,files)
+    local function start(saved,ready,files,disk)
         files=files or {}
         for k in pairs(saved) do if not DEFAULT[k] and not k:find("^Altar%.") then saved[k]=nil end end      -- the load of the game
         local log,hooks,applies,shared,writes={},{},0,{},0
@@ -61,8 +62,8 @@ local function run(code)
         io={open=function(name,mode)
             if mode=="wb" then files[name]="" writes=writes+1 return {write=function(self,s) if files.full then return nil,"No space left" end files[name]=files[name]..s return self end,close=function() return true end} end
             return files[name] and {read=function(_,n) if n=="a" then return files[name] end return files[name]~="" and files[name]:sub(1,n) or nil end,close=function() end} or nil end},
-        os=setmetatable({remove=function(name) if files[name]==nil then return nil,"No such file" end files[name]=nil return true end,
-            rename=function(old,new) if files[old]==nil or files[new]~=nil then return nil,"File exists" end files[new],files[old]=files[old],nil return true end},{__index=os}),
+        os=setmetatable({remove=function(name) if files[name]==nil then return nil,"No such file",2 end files[name]=nil return true end,
+            rename=function(old,new) if files.locked then return nil,"Access denied" end if files[old]==nil or files[new]~=nil then return nil,"File exists" end files[new],files[old]=files[old],nil return true end},{__index=os}),
         require=function() return setmetatable({key="KrinikOblivionGraphics.WaterRays"},{__index=function() return function() end end}) end, -- menu.lua and WaterRays.lua have models of their own
             ModRef={SetSharedVariable=function(_,k,v) shared[k]=v end,GetSharedVariable=function(_,k) return shared[k] end},
             FindFirstOf=function(c) return c=="AltarGameUserSetting" and object or nil end,
@@ -70,6 +71,7 @@ local function run(code)
             ExecuteInGameThread=function(f) f() end,ExecuteInGameThreadAfterFrames=function() end,
             StaticFindObject=function(p) return {IsValid=function() return p:find("WBP_Modern_SettingsMenu",1,true)~=nil end,GetAddress=function() return 1 end,GetConsoleVariableFloatValue=function(_,k) return shared[k] or 0 end,
                 ExecuteConsoleCommand=function(_,_,line) local k,v=line:match("^(%S+) (%S+)$") shared[k]=tonumber(v) end} end,print=function(s) log[#log+1]=s end},{__index=_G})
+        if disk then env.io,env.os=disk.io,disk.os end
         assert(load(code,"main.lua","t",env))()
         return {saved=saved,log=log,shared=shared,files=files,world=function(now) if now then for k,v in pairs(now) do saved[k]=v end end hooks.OnFadeToGameBeginEventReceived({get=function() end}) end,
             left=function(now) for k,v in pairs(now) do saved[k]=v end hooks.BP_OnDeactivated({get=function() end}) end,
@@ -83,6 +85,54 @@ local function run(code)
         return t
     end
     local function clean(g,what) for _,s in ipairs(g.log) do assert(not s:find("main.lua",1,true),what..": "..s) end end
+    if arg[2]=="disk" then
+        local main=assert(arg[3]).."/levels.txt"
+        local new=main..".new"
+        local function read(p)
+            local f=io.open(p,"rb")
+            if not f then return end
+            local s=assert(f:read("a")) assert(f:close()) return s
+        end
+        local function seed(p,s)
+            local f=assert(io.open(p,"wb")) assert(f:write(s)) assert(f:close())
+        end
+        assert(not read(main) and not read(new),"use a fresh scratch directory")
+        local paths={[FILE]=main,[FILE..".new"]=new}
+        local fail,writes=false,0
+        local disk={io={open=function(name,mode)
+            local f=io.open(assert(paths[name]),mode)
+            if not f or mode~="wb" then return f end
+            writes=writes+1
+            if not fail then return f end
+            return {write=function(_,s) assert(f:write(s:sub(1,5))) return nil,"short write" end,
+                    close=function() return f:close() end}
+        end},os={clock=os.clock,remove=function(p) return os.remove(assert(paths[p])) end,
+                 rename=function(a,b) return os.rename(assert(paths[a]),assert(paths[b])) end}}
+        local function boot(level)
+            local g=start(player(level),nil,nil,disk)
+            clean(g,"disk") return g
+        end
+        local grass="grass.DensityScale"
+        local original=assert(read(assert(arg[4])))
+        local prefix=original:match("^(.-\ngrass%.DensityScale [^\n]+\n)")
+        seed(main,assert(prefix).."r.ViewDistanceScale 0.")
+        local g=boot(0)
+        assert(tonumber(g.saved["r.ViewDistanceScale"])==.2 and read(main):sub(-1)=="\n")
+        g.left({[grass]="1.15"})
+        local complete=assert(read(main))
+        assert(complete:find(grass.." 1.15 ",1,true) and not read(new))
+        assert(os.rename(main,new))
+        writes=0
+        g=boot(0)
+        assert(tonumber(g.saved[grass])==1.15 and writes==0)
+        fail=true g.left({[grass]="0.55"})
+        assert(writes==1 and read(main)==complete and not read(new),"lost the recovered file")
+        fail=false g.left({})
+        assert(writes==2 and read(main):find(grass.." 0.55 ",1,true) and not read(new))
+        assert(tonumber(boot(0).saved[grass])==.55 and writes==2 and read(arg[4])==original)
+        print("PASS disk: truncated row, interrupted replacement, short write, retry, cold read")
+        return
+    end
     for level=0,3 do
         local g=start(player(level))
         clean(g,"level "..level)
@@ -222,6 +272,25 @@ local function run(code)
             g.files.full=nil g.left({}) assert(g.files[FILE]~=files[FILE],"the visit behind a failed write writes nothing")
             -- The game went down behind the first of the two steps: the file beside is the whole one.
             g=start(player(3),nil,{[NEW]=files[FILE]}) numbers(g,mine,"between the two steps")
+            local grass="grass.DensityScale"
+            g.files.full=true g.left({[grass]="0.55"})
+            assert(g.files[FILE]==files[FILE] and not g.files[NEW],"failed write lost the recovered file")
+            g.files.full=nil g.left({})
+            g=start(player(3),nil,g.files) numbers(g,{[grass]=.55},"retry after recovery")
+            -- Refuse the rename on startup and again on a page visit. The only copy must stay intact.
+            g=start(player(3),nil,{[NEW]=files[FILE],locked=true})
+            g.left({[grass]="0.65"})
+            assert(g.files[NEW]==files[FILE] and g.writes()==0,"overwrote a blocked recovery")
+            g.files.locked=nil g.left({})
+            g=start(player(3),nil,g.files) numbers(g,{[grass]=.65},"retry after blocked recovery")
+            -- A rename can fail in this session too. Save A, then fail to write B, then retry B.
+            g.files.locked=true g.left({[grass]="0.75"})
+            local a=assert(g.files[NEW])
+            assert(not g.files[FILE] and a:find(grass.." 0.75 ",1,true))
+            g.files.locked=nil g.files.full=true g.left({[grass]="0.95"})
+            assert(g.files[FILE]==a and not g.files[NEW],"retry destroyed the unpublished file")
+            g.files.full=nil g.left({})
+            g=start(player(3),nil,g.files) numbers(g,{[grass]=.95},"retry in one session")
             g=start(player(3)) g.left(mine)
         end
         g=start(g.saved,nil,g.files) assert(g.applies()==0 and g.writes()==0,"a start without a loss works")
@@ -259,9 +328,11 @@ if broken then
         ["a slider without a group is forgotten"]=WRITES=="3" and cut("(was or row and done","(row and was or row and done") or nil,
         ["a file that broke off is taken for a whole one"]=has("local function put(") and cut("done=0 end","end") or nil,
         ["written over the old file"]=has("local function put(") and cut('local fresh=mark..".new"','local fresh=mark') or nil,
-        ["the file beside is not read"]=has("local function put(") and cut(' or io.open(mark..".new","rb")',"") or nil,
+        ["the file beside is not read"]=has("local function put(") and cut('io.open(mark..".new","rb")',"nil") or nil,
         ["written at every visit"]=WRITES=="3" and cut("    if text==written then return end\n","") or nil,
-        ["an early page writes"]=WRITES=="3" and cut("    if not adopted then return end\n    local s,saved,default=saves()\n    if not s then return end\n    local names","    local s,saved,default=saves()\n    if not s then return end\n    local names") or nil,
+        ["an early page writes"]=WRITES=="3" and cut("    if not adopted then return end\n","") or nil,
+        ["forget the only file"]=has("local unpublished") and cut("if not primary then unpublished=written end","") or nil,
+        ["do not retry a blocked rename"]=has("local unpublished") and cut("if unpublished and not publish() then","if unpublished then") or nil,
         ["the script of 0.4.6 cannot read the mark"]=WRITES=="3" and cut('("%-4d\\n")','("%d\\n")') or nil,
         ["no second chance"]=has("OnFadeToGameBeginEventReceived\",adopt)") and cut("OnFadeToGameBeginEventReceived\",adopt)","OnFadeToGameBeginEventReceived\",function() end)")
             or has("OnFadeToGameBeginEventReceived\",guarded(") and cut("OnFadeToGameBeginEventReceived\",guarded(function()\n    adopt()\n","OnFadeToGameBeginEventReceived\",guarded(function()\n")

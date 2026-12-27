@@ -1,6 +1,6 @@
 # Bug 318 · A file of the sliders that broke off leaves High on a weak computer, and a second click on the water is taken back
 
-**Status:** 🔧 repaired in KrinikOblivionGraphics build 41, waits for one ordinary start on the trial d6 · **Severity:** S2
+**Status:** 🔧 [Ordinary start](../testcases/reports/2026-12-27_komp060_d6.md) passed on d6. Two consecutive failures can still lose the only file in build 41. · **Severity:** S2
 **Version/build:** Full, packs 0.4.7 to 0.5.0 and the trial d5, builds up to 40 · **When/context:** 2026-12-27 21:05 +03:00 +03:00, found by life21 3 in the code, [the report](../testcases/reports/2026-12-27_komp_graphics41.md), points 1 and 2 of his reading. No player has reported it
 
 ## Symptom
@@ -18,6 +18,16 @@
 2. The step back waits two frames and did not know that another click had come in between.
 
 ## The fix
+
+### Recovery followed by a failed write, 27 December 2026
+
+Maintain the last complete slider settings across an interrupted replacement and a second failure. A lone `levels.txt.new` is read but never renamed when the values match. Opening it for the next write truncates the only copy. A short write then removes it. Reproduced on the packaged d6 script with the file model in `komp_first272.lua`.
+
+- [x] Keep the file on failed recovery, interrupted replacement and disk full. Retry from the settings page and reopen with the new values. [Build 42 report](../testcases/reports/2026-12-28_komp060_d7.md).
+- [x] Exercise real files in a disposable directory, the packaged script as negative control, the source and prepared script as positive controls. No polling or writes on a normal unchanged start.
+- [ ] Check the new candidate in the game with protected settings and saves. Keep the old build and its evidence separate.
+
+### Build 41
 
 1. The file is written beside, `levels.txt.new`, and renamed. A write that fails leaves the old one. A start between the two steps reads the new one. A file with the mark 3 and no closed line behind it gives its whole lines back, the rest takes the quality levels.
 2. Each click has its number, the step back acts only while its click is the last one.
