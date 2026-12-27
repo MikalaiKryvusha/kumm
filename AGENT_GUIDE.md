@@ -100,7 +100,7 @@ One session coordinates KUMM. The next one gets a single line, `node tools/open_
 
 **During the shift.**
 
-1. Helpers write one line, ready with the path or stop with the reason. The result lies in a file. Every letter costs both windows.
+1. Helpers write one line, ready with the path or stop with the reason. Continue queued work immediately. When free, include a request for the next assignment and send it directly to the active coordinator under [house rule 5](HOUSE_RULES.md). The result lies in a file. Every letter costs both windows.
 2. The machine is alone with a take of the film and with a run of the game: no build, no packing and no second game beside them, EXP-0911 and EXP-0913.
 3. Commands carry full paths and the folder stays the root of KUMM.
 4. A word of the owner goes into its rule in the same step. `STATUS.md` keeps a link to it.

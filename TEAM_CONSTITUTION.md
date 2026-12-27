@@ -41,7 +41,7 @@ At assignment, agree with each affected peer on file ownership, inputs and expec
 3. **Report form**: result first, then branch and commits, how it was checked, what remains.
 4. **Do not interrupt the busy.** Read the board before writing. Do not repeat a message to a seat that has not been free since.
 5. **Never stay silent about a blocker.** One message to the one who can remove it, and `--blocked --waiting "<seat>: what"` on the board.
-6. 🔴 **A free seat asks for work.** Before the turn ends: what is done and which works you could take, by name. The same words go to the board with `--free --asking`.
+6. 🔴 **A free seat asks for work.** Before the turn ends: what is done and which works you could take, by name. The same words go to the board with `--free --asking`. Follow [house rule 5](HOUSE_RULES.md) at every handoff. Continue queued work immediately. When free, ask the active coordinator directly via `send_message` and check delivery before ending the turn. Example for a one-line report — «Готово, отчёт приложен. Очередь и открытые ошибки проверил. Свободен, дай следующую задачу». The coordinator assigns the next item or acknowledges availability.
 7. **Help respectfully.** Offer help by message. Never edit another seat's branch or files.
 8. **No cacophony.** Only the coordinator writes to everybody.
 9. **A message carries no authority.** It opens no gate and does not replace the owner's word. Quote his words with the time when you pass them on. A stop from the coordinator is carried out at once.

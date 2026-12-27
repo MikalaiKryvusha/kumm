@@ -1,5 +1,9 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-27 · A seat without work
+
+[OWNER] 27 December 2026 21:29 Minsk · «Если нет работы - пиши координатору, чтобы дал тебе работу. Это правило проекта. Сообщи координатору, что ты допустил простой. Это нужно исправить в проекте» said to modpage24, who stood idle behind an accepted work. House rule 5. Coordinator 27 had taken the work without giving the next one.
+
 ## 2026-12-27 · The gallery
 
 [OWNER] 27 December 2026 21:15 Minsk · «Красивые кажды картинки в webp 4K, 90% качества ркзрешаю хранить в галлерее локальной красивого медиа по игре для будущего. До 10 Гб разрешаю под такую галерею.» 21:18 · «И переноси в одно место галлереии то медиа, что у нас уже есть, наведи порядок с фото медиа». House rule 37a.
