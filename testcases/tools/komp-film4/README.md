@@ -13,6 +13,7 @@
 | `places.py` | places, lamps, streets, halls, weathers, spells and the numbers of the captions, read from the plugins |
 | `motion.py` | how a take moves: twelve frames over its length, twelve neighbours in a row, jerks and pops by their second. Run on every take before a word about it |
 | `eye.py` | a free eye beside an open game: stills from any point, no travel. The first thing in a new place, straight down from 130 m |
+| `people.py` | places the `people` of a shot with what they carry, their numbers go to `march` [NOT-TESTED in the game] |
 | `mages.py` | three mages of the Arena mod in black hoods: `put`, `stand`, `fight`, `calm`, `where` |
 | `master.py` | the film in 4K at 60 frames a second, both languages, from accepted takes alone, `missing` names the holes |
 | `sight.py` | what a camera could see of the road lanterns and the Tower over the bare land, by numbers and without the game. It found the hill and the road of the third window |

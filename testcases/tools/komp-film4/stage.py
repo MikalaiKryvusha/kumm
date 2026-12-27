@@ -599,9 +599,10 @@ def shoot(g, film, before, frames, target):
     counter.write_text("0 0 end")
     done.write_text("0")
     picture = held.Window(g.pid)
+    # A take for the film loses nothing: at -cq 14 the key frame of the coder pulsed every 250 frames in the dark stone of the Tower, 0.50 against 0.19, coordinator 25 saw it on 27 December
     small = os.environ.get("FILM_SMALL")        # the height of a trial take, 1080. A take for the film goes without it, in 4K
     encoder = sp.Popen(["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{picture.w}x{picture.t}", "-r", str(FPS), "-i", "pipe:0",
-                        "-vf", (f"scale=-2:{small}:flags=lanczos," if small else "") + "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "hevc_nvenc", "-preset", "p5", "-cq", "14", "-b:v", "0", "-pix_fmt", "yuv420p", *BT709, str(target)], stdin=sp.PIPE, creationflags=sp.CREATE_NO_WINDOW)
+                        "-vf", (f"scale=-2:{small}:flags=lanczos," if small else "") + "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "hevc_nvenc", "-preset", "p5", *(("-cq", "14", "-b:v", "0") if small else ("-tune", "lossless")), "-pix_fmt", "yuv420p", *BT709, str(target)], stdin=sp.PIPE, creationflags=sp.CREATE_NO_WINDOW)
 
     def shown():
         for _ in range(200):

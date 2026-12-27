@@ -100,6 +100,11 @@ Written on 27 December 2026 behind the refusal of film 4, [his nine remarks](../
 | The same shore, 20:18 | the great moon over the mountains, few lights, the land black |
 | The road down to Weye, -11780, 60330, height of the eyes, 20:18 | one lantern, the Tower between the trees, no chain of lights |
 | Over the water at the foot of the city, 8050, 60750, yaw 262 to 277, 7:30 | white ruins and the arch of the bridge, the shadow of the bridge tower lies black on the shore |
+| The same water, lens 86, 8:48 | the ruins stand whole in the lake, the arch opens the shore, no black shadow |
+| On the bridge behind its first tower, 3500, 63424, 2.4 m beside the middle, 2.5 m high, lens 84, look 12 degrees up, 21:00 | two fires, the moon, a lantern in the arch, the White-Gold Tower over the gate. The night of the thousand lights |
+| The stone of the Tower, 10515, 31505, 1.0 to 1.5 m over the ground, yaw 6, look 16 up, lens 91, 23:00, moon and aurora of plan 95 | the picture of film 3 with fireflies and the water besides |
+
+**An accepted way of an older pack wants its stills first.** The lens of tower4kE went 11 cm over the ground. In pack 0.4.0 that was free, in c5 tall grass stood there and the take pT_01 went black behind the second second, five minutes lost. `look` shows first, middle and last frame in a minute and a half. A step up of a metre changes nothing in the sky: the moon has no parallax, the Tower stands 520 m away.
 
 The point of the White-Gold Tower lies at about 16800, from the shore of Weye it wants a lens of 90 and a look 3 degrees up. The lanterns of the roads were dark at 19:57 and burned at 20:18, the fires of the bridge burned at 19:30.
 

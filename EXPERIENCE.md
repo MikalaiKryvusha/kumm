@@ -9302,6 +9302,14 @@ class: subtitle-taken-for-the-spoken-word
 **Lesson:** the Russian voices of 1C and the Russian text of the game are two translations. A spoken line is quoted by the recording, never by the text file, and no caption stands under it before both are compared.
 **Trigger:** a voice in a film, a quotation of a hero → `HOUSE_RULES_REFERENCE.md`, the row «Speech into text».
 
+### EXP-0912 · 2026-12-27 · ❌→✅ · #film #oblivion #stand #channel #scouting
+class: trusted-because-it-was-accepted-once
+mechanized: `stage.py` writes a take for the film without loss, `motion.py` names jerks and pops of every take
+**Context:** the first window of the new film, 18:23 to 19:00, six views on pack c5.
+**Result:** ❌ the way Nikolai had accepted on 13 December for the stone of the Tower was filmed without a single still. The lens goes 11 cm over the ground, the grass has grown since pack 0.4.0, the take was black behind two seconds. ❌ A test of the coder ran beside the start of the next take: the reply of the game came later than 15 s, the channel shut, the start was lost with three takes in the queue. ✅ Stills at three heights in a minute and a half gave the picture back, better than the old one. ✅ The pulse coordinator 25 saw every 250 frames in the dark was the key frame of the coder, `-tune lossless` has none.
+**Lesson:** «accepted» belongs to a picture in a build, not to its numbers. After a change of the pack the first, the middle and the last frame are looked at again before the take. While a take begins, nothing else computes on this machine, the smallest check included.
+**Trigger:** coordinates out of an old plan · a free minute beside a running take.   → link: manuals/cinematography/EPIC.md, «The long views, his measure»
+
 ### EXP-0911 · 2026-12-27 · ❌ · #team #film #stand #channel
 class: heavy-work-beside-a-held-frame
 **Context:** the film held the game, its lock named the game alone. The coordinator composed the trial c6 on the same machine, contact sheets were encoded, the operator tried a codec in the same second.

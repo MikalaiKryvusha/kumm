@@ -1,0 +1,63 @@
+"""stand.py do <run> people.py put <shot> | where | gone      the people of a shot, for `march` with `path`
+
+put: places everybody named in `people` of the shot, [{"base": "000BE330", "at": [x, y, z], "yaw": 90, "give": ["0002CF9F"]}, ...], at his mark. The hero has to be in that place already,
+     `look` or `take` of the same shot brings him there. Their numbers go into <run>/mages.json, where `take` finds them as 1, 2, 3 of `march`.
+where: where everybody of mages.json stands, alive or dead. gone: hides them for the rest of the start, `disable` of a person blocked the channel in run f4f.
+[NOT-TESTED in the game]
+"""
+import json
+from pathlib import Path
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import stage  # noqa: E402
+
+WHERE = """
+ local out={} for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then
+  local o=p.ActorValuesPairingComponent.ObjectRefComponent
+  if valid(o) and arg:find(("%08x"):format(o.FormIDInstance)) then local l=p:K2_GetActorLocation()
+   out[#out+1]=("%08x at %.0f %.0f %.0f looks %.0f, %s, %s"):format(o.FormIDInstance,l.X/1.42875,-l.Y/1.42875,l.Z/1.42875,p:K2_GetActorRotation().Yaw+90,p:IsDead() and "dead" or "alive",p:GetClass():GetFName():ToString()) end end end
+ return table.concat(out,"; ")
+"""
+HIDE = """
+ local n=0 for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then local o=p.ActorValuesPairingComponent.ObjectRefComponent
+  if valid(o) and arg:find(("%08x"):format(o.FormIDInstance)) then p:SetActorHiddenInGame(true) n=n+1 end end end return n.." hidden"
+"""
+
+
+def main(name, what, *rest):
+    r, _ = stage.stand(name)
+    import komp_rings  # noqa: F401  the way to komp-combat
+    import cases
+    note = r.g.run / "mages.json"
+    refs = json.loads(note.read_text()) if note.exists() else []
+    if what == "put":
+        refs = []
+        r.calm(True)
+        for n, person in enumerate(stage.choice()[1][rest[0]]["people"]):
+            before = set(r.g.ask(cases.NEW).split())
+            r.con(f"player.placeatme {person['base'].lower()} 1 300 {n % 4}")
+            for _ in range(20):
+                time.sleep(.5)
+                fresh = set(r.g.ask(cases.NEW).split()) - before
+                if fresh:
+                    break
+            assert len(fresh) == 1, fresh
+            ref = fresh.pop()
+            refs.append(ref)
+            x, y, z = person["at"]
+            r.con(f'"{ref}".setpos x {x}', f'"{ref}".setpos y {y}', f'"{ref}".setpos z {z}', f'"{ref}".setangle z {person["yaw"]}')
+            for form in person.get("give", []):
+                r.con(f'"{ref}".additem {form} 1', f'"{ref}".equipitem {form} 1')
+        note.write_text(json.dumps(refs))
+        time.sleep(2)
+    if what == "gone":
+        print(r.g.ask(HIDE, " ".join(refs)))
+    print("PEOPLE", r.g.ask(WHERE, " ".join(refs)))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        raise SystemExit(__doc__)
+    main(*sys.argv[1:])

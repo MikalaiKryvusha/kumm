@@ -1,8 +1,7 @@
 """The film itself: 3840 x 2160, 60 frames a second, from the takes alone, in both languages. The bars and the choice of the takes are those of animatic.py.
 
   master.py missing                        the shots that have no accepted take yet
-  master.py motion <take>                  twelve frames in a row of a take between its cuts, <take>_motion.webp beside it. To be looked at before a take is accepted
-  master.py seen <take> <claude | codex> <yes | no> <words>      what the twelve frames show: feet, falls, jerks, the way of a spell, what the hit ones do afterwards, what the caption covers. Without it a take does not count.
+  master.py seen <take> <claude | codex> <yes | no> <words>      what the sheets of motion.py show: feet, falls, jerks, the way of a spell, what the hit ones do afterwards, what the caption covers. Without it a take does not count.
                                            Each writes his own into .work/film4/seen/<take>_<who>.txt, neither writes that of the other
   master.py <ru | en> <theme | live> [draft]      into F:/ai_sandbox/KUMM_TEMP/film4/master/film4_<language>_<music>.mp4. draft: stand-ins fill the holes, the name says draft
 
@@ -42,15 +41,6 @@ def both(take):
     """His order of 18:04: every shot has to satisfy Claude and Codex, each has watched it move and says what he saw. Their two words are the verdict, that of the man who filmed counts for nothing."""
     said = [SEEN / f"{take}_{who}.txt" for who in ("claude", "codex")]
     return all(f.exists() and (word := f.read_text("utf-8")).startswith("yes ") and len(word) >= 60 for f in said)
-
-
-def motion(name):
-    """Nikolai, 27 December 2026: skeletons that stand on alive behind the blast, a hero who falls off the ruins. Three stills of each take had shown neither."""
-    take = animatic.TAKES / f"{name}.mp4"
-    shot = stage.json.loads(take.with_suffix(".json").read_text("utf-8"))["shot"]
-    long, sheet = stage.length(shot) / stage.FPS, take.with_name(name + "_motion.webp")
-    sp.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{stage.front(shot) / stage.FPS:.3f}", "-t", f"{long:.3f}", "-i", str(take), "-vf", f"fps={12 / long:.4f},scale=480:-1,tile=4x3:padding=4", "-frames:v", "1", str(sheet)], check=True)
-    print(sheet)
 
 
 def seen(name, who, verdict, *words):
@@ -152,8 +142,8 @@ def film(language, music="theme", draft=""):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["missing"]:
         print("without an accepted take:", missing())
-    elif sys.argv[1:2] and sys.argv[1] in ("motion", "seen"):
-        {"motion": motion, "seen": seen}[sys.argv[1]](*sys.argv[2:])
+    elif sys.argv[1:2] == ["seen"]:
+        seen(*sys.argv[2:])
     elif sys.argv[1:2] and sys.argv[1] in ("ru", "en"):
         film(*sys.argv[1:])
     else:
