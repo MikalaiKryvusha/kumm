@@ -1,7 +1,7 @@
 """motion.py <take or path.mp4> [second of the close row]      how a take moves, for the eye and by numbers
 
-  <take>_motion.webp    twelve frames from the first to the last, the sheet both men judge
-  <take>_close.webp     twelve neighbours in a row out of the middle, or from the named second: feet, jerks, flicker
+  <take>_motion.webp, _motion_b.webp    twelve frames from the first to the last, six large ones on a sheet. Nikolai asked on 27 December at 18:53 how anybody sees a detail in many small ones
+  <take>_close.webp, _close_b.webp      twelve neighbours in a row out of the middle, or from the named second: feet, jerks, flicker
   on the screen         the step of the picture between every two frames. A jerk is a step that leaves the steps around it, a pop is a frame that differs from its neighbours far more than they
                         differ from each other: a thing that appears, a light that jumps, a lost frame
 
@@ -58,15 +58,15 @@ def measure(file):
     return jerks, pops, {"frames": len(f), "per cent of the width a second": round(float(np.median(way)) / W * 100 * 60, 2), "change": round(float(np.median(change)), 2), "darkest": round(float(f.mean((1, 2)).min()), 1)}
 
 
-def sheet(file, out, times, names, wide=640):
+def sheet(file, out, times, names, wide=960):
     from PIL import Image, ImageDraw, ImageFont
     import io
-    tall, s = wide * 9 // 16, Image.new("RGB", (wide * 3, wide * 9 // 16 * 4))
+    tall, s = wide * 9 // 16, Image.new("RGB", (wide * 2, wide * 9 // 16 * 3))
     for i, (t, name) in enumerate(zip(times, names)):
         png = sp.run(["ffmpeg", "-v", "error", "-ss", f"{t:.4f}", "-i", str(file), "-frames:v", "1", "-vf", f"scale={wide}:{tall}", "-f", "image2pipe", "-c:v", "png", "-"], stdout=sp.PIPE, check=True).stdout
         im = Image.open(io.BytesIO(png)).convert("RGB")
         ImageDraw.Draw(im).text((8, 4), name, font=ImageFont.truetype("arialbd.ttf", 24), fill="yellow", stroke_width=2, stroke_fill="black")
-        s.paste(im, (i % 3 * wide, i // 3 * tall))
+        s.paste(im, (i % 2 * wide, i // 2 * tall))
     s.save(out, quality=88)
     print(out)
 
@@ -79,10 +79,13 @@ def main(name, second=None):
     print("jerks at", [f"{n} ({n / 60:.2f} s)" for n in jerks[:20]] or "no frame", "· pops at", [f"{n} ({n / 60:.2f} s)" for n in pops[:20]] or "no frame")
     base = str(file.with_suffix(""))
     whole = [(i + .5) * long / 12 for i in range(12)]
-    sheet(file, base + "_motion.webp", whole, [f"{t:.1f} s" for t in whole])
+    parts = ((slice(0, 6), ""), (slice(6, 12), "_b"))
+    for part, tail in parts:
+        sheet(file, base + f"_motion{tail}.webp", whole[part], [f"{t:.1f} s" for t in whole[part]])
     begin = float(second) if second else long / 2
     close = [begin + i / 60 for i in range(12)]
-    sheet(file, base + "_close.webp", close, [f"frame {round(t * 60)}" for t in close])
+    for part, tail in parts:
+        sheet(file, base + f"_close{tail}.webp", close[part], [f"frame {round(t * 60)}" for t in close[part]])
 
 
 if __name__ == "__main__":

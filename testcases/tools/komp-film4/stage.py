@@ -385,7 +385,7 @@ def named(shot, run):
         return shot
     mages, out = json.loads((Path(run) / "mages.json").read_text()), []
     for part, line in shot.get("say", []):
-        for n, ref in enumerate(mages, 1):
+        for n, ref in reversed(list(enumerate(mages, 1))):          # @12 before @1
             line = line.replace(f"@{n}", f'"{ref}"')
         assert "@" not in line, line
         out.append([part, line])

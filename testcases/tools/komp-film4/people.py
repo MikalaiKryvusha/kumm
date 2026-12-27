@@ -2,6 +2,7 @@
 
 put: places everybody named in `people` of the shot, [{"base": "000BE330", "at": [x, y, z], "yaw": 90, "give": ["0002CF9F"]}, ...], at his mark. The hero has to be in that place already,
      `look` or `take` of the same shot brings him there. Their numbers go into <run>/mages.json, where `take` finds them as 1, 2, 3 of `march`.
+     `held`: true keeps a person on his mark until a line of `say` lets him go, the way of the gate of Kvatch in film 3, sources/pace/kvatch.lua.
 where: where everybody of mages.json stands, alive or dead. gone: hides them for the rest of the start, `disable` of a person blocked the channel in run f4f.
 [NOT-TESTED in the game]
 """
@@ -50,6 +51,8 @@ def main(name, what, *rest):
             r.con(f'"{ref}".setpos x {x}', f'"{ref}".setpos y {y}', f'"{ref}".setpos z {z}', f'"{ref}".setangle z {person["yaw"]}')
             for form in person.get("give", []):
                 r.con(f'"{ref}".additem {form} 1', f'"{ref}".equipitem {form} 1')
+            if person.get("held"):              # he stands ready with his mind on, `say` of the shot lets him go: "@3.setrestrained 0", "@3.startcombat player". So the daedra of film 3 came out of the gate
+                r.con(f'"{ref}".setrestrained 1', f'"{ref}".setalert 1')
         note.write_text(json.dumps(refs))
         time.sleep(2)
     if what == "gone":

@@ -112,6 +112,10 @@ Written on 27 December 2026 behind the refusal of film 4, [his nine remarks](../
 
 **An accepted way of an older pack wants its stills first.** The lens of tower4kE went 11 cm over the ground. In pack 0.4.0 that was free, in c5 tall grass stood there and the take pT_01 went black behind the second second, five minutes lost. `look` shows first, middle and last frame in a minute and a half. A step up of a metre changes nothing in the sky: the moon has no parallax, the Tower stands 520 m away.
 
+**The clock of the game counts real seconds, not frames.** A held frame lasts about 0.28 s, so `set timescale` in a `say` runs seventeen times faster than the film. Trial pM_01, run f5b: sunset, stars and the Milky Way behind the Tower in ten seconds, the light without a step in 660 frames. For 47 minutes of the game in 8 s of film the peak is 22.
+
+**A horde comes by its own legs** when it is held by `setrestrained 1` and let go by `setrestrained 0` and `startcombat player`, the hero immortal behind the lens. So the daedra of film 3 came out of the gate, `film3/sources/pace/kvatch.lua`. `held` in `people.py`, not yet seen with the stand of film 4.
+
 The point of the White-Gold Tower lies at about 16800, from the shore of Weye it wants a lens of 90 and a look 3 degrees up. The lanterns of the roads were dark at 19:57 and burned at 20:18, the fires of the bridge burned at 19:30.
 
 ## What the stand can stage
