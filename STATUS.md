@@ -30,7 +30,7 @@
 
 **The working tree is clean** since 13:44. What still lies there on purpose: private answers under `interviews/decisions`, big local pages under `reports`, three files of nobody, and the files of a chat at work. Two chats may write one document at once: `.work/coord20/own.py` stages one's own lines alone. Never `git add -A`.
 
-KNOWLEDGE: servers for his phone end with the chat that started them, EXP-0900 · a local `main` is not the published page, EXP-0901 · the branch of a quick key on the game map · the composer on 0.5.0, plan 189 · ten bugs closed against the published files. The block of this chat stands [in the history](PROJECT_HISTORY.md#27-december-2026--the-block-of-coordinator-20).
+KNOWLEDGE: in a Claude chat `context-window.mjs --measure` says «may close» from 80 % on, that is the level of Kimi, the gate opens at 85 %, AGENT_GUIDE.md · servers for his phone end with the chat that started them, EXP-0900 · a local `main` is not the published page, EXP-0901 · the branch of a quick key on the game map · the composer on 0.5.0, plan 189 · ten bugs closed against the published files. The block of this chat stands [in the history](PROJECT_HISTORY.md#27-december-2026--the-block-of-coordinator-20).
 
 ### Other open work
 
