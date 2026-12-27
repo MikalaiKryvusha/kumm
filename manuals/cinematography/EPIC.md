@@ -11,8 +11,22 @@ The letter to the whole team with all his words of that evening: [NERVE_RU.md](N
 He knows this game by heart, its voices, its Arena, its gates. The film is a declaration of love to it, and only then an advertisement. Before a shot, a line or a sound is shown to him, three questions:
 
 1. Would a man who has loved this game for twenty years recognise it with a shiver? What the game has itself, a voice, a place, a sound, comes before anything of ours.
-2. Does the shot hold beside the names he gives? [AI] Blizzard: one voice speaks of fate. Nolan: the scale is real and the time presses. Zimmer: the silence is part of the music. Ridley Scott: smoke, light out of the depth, a small man before something huge. [/AI]
+2. Apply [the comparison procedure](#direct-comparison) to every shot, cut, sound cue and caption. A personal impression cannot close the review.
 3. Is it true? He sees a pair of stones where a line says a city, his word of 19:12.
+
+## Direct comparison
+
+[OWNER] 27 December 2026 20:21 Minsk · [decision](../../PROJECT_HISTORY.md#promo-facts-2026-12-27). Judge cinematic quality only by direct comparison with widely acclaimed epic work by leading filmmakers and studios. Start with the references Nikolai named in [NERVE_RU.md](NERVE_RU.md). Match the dramatic task of the scene. Watch and listen to the exact passage before choosing the staging. A director's name, a quote about technique or a memory of the scene is insufficient.
+
+Record the reference title, source and time range or unmistakable scene boundaries alongside our take ID and time range. Compare both at playback speed and comparable display size. Inspect subject scale, camera acceleration and stops, eye movement across cuts, action and consequence, sound entry and silence as relevant. Record the observed difference, decision, change and repeated comparison. If a source or playback is missing, mark that comparison open. A score alone cannot approve it.
+
+| Reference passage to inspect | Question to resolve in our cut |
+|---|---|
+| Blizzard, Warcraft III opening, duel through the first shared reaction to the falling fire | At which exact action or sound does the fight cease to matter? Check the Arena crowd cut and the guard's cry. |
+| Christopher Nolan, Interstellar, Miller's planet, first sight of the distant ridge through recognition of the wave | When does the viewer understand the scale? Compare the small defender against the emerging gate, then test the reveal on the phone. |
+| Blizzard, Wrath of the Lich King opening, the father's address through the solitary walk on the ice | Where does the voice change the meaning of what we see? Compare the father's request over the walk along Lake Rumare, including the pause after his last word. |
+
+These are comparison assignments. Record findings only after viewing both passages. Use original game footage and authorised sound. The examples below document earlier production decisions, not acceptance evidence for a new cut. A still with a gallery frame number can establish composition only. It cannot establish camera speed, timing or sound. Use the same comparison log for the director and operator. For film 4 the log is `.work/film4/compare.md`.
 
 ## Lessons and decisions
 
@@ -34,13 +48,13 @@ He knows this game by heart, its voices, its Arena, its gates. The film is a dec
 | Two shots that follow each other differ in size at least by two, or the axis changes. Two like frames of one place read as a jump | the old rule of thirty degrees, held against us by coordinator 20 on s01 and s02, 27 December | s01 becomes the fire in his hand, s02 the city around him. Asked of every pair before it is filmed |
 | Return to the hero inside a battle | Peter Jackson, [AV Club](https://avclub.com/the-hobbit-battle-of-the-five-armies-ends-with-a-45-mi-1798273379), «battle fatigue» (search) | In the Arena every second shot belongs to our mage |
 | Movement on several depths, weather in the frame | On Kurosawa, [Fstoppers](https://fstoppers.com/education/what-we-can-learn-how-kurosawa-used-movement-his-films-189700), [filmmaking.net](https://filmmaking.net/blog/256/Composing-movement,-Kurosawa-style) | Rain, snow, smoke or wind behind the figure, the figure itself, the camera. Never all three at full strength |
-| Two plus two, not four | Andrew Stanton, Pixar, [SlashFilm](https://www.slashfilm.com/2228181/quote-of-the-day-andrew-stanton-audience/) (search) | The picture shows the change, the caption names the theme. No caption explains the picture |
+| Let the viewer infer the story | Andrew Stanton, Pixar, [SlashFilm](https://www.slashfilm.com/2228181/quote-of-the-day-andrew-stanton-audience/) (search) | Let the viewer infer the relationship from the voice and the image. State a verified gameplay benefit in each promotional caption. |
 | The action must not drown the person | Kevin Feige on The Avengers, [Rotten Tomatoes](https://editorial.rottentomatoes.com/article/kevin-feiges-oral-history-of-the-marvel-cinematic-universe) (search) | The hero is recognised by his outline in every chapter: one robe, one hood, one torch |
 | The last picture stays | Ross Evison, Sundance, same page: «The final image is important» | The hero at dawn before the capital, then the logo |
 
 ## The lines on the picture
 
-**The one law and the way of work stand in [PROMO_COPY_RU.md](PROMO_COPY_RU.md),** rewritten on 27 December 2026 at 20:15 by the order of Nikolai. Read it before the first word of a caption. In short: drama or a plain fact, never a fact dressed up as drama · a frame may be silent · first the story, then the words · the film as a whole tells of the pack, not every line · a model shows the degree and not the form · a third person reads the text aloud and grades it, above two of ten a line is thrown away · nothing of the film is asked of him. `tools/promo_lines.py` stops a refused line and a second shout.
+Use [PROMO_COPY_RU.md](PROMO_COPY_RU.md) before writing any promotional copy. Every advertising caption must communicate a verified feature or player benefit. Pair it with game evidence. Preserve story dialogue and silence. Never add a decorative slogan over a fact. Apply [direct comparison](#direct-comparison) before approval.
 
 What stood here, his words of 27 December with their hours and the lessons of the masters, lies word for word [in the history](../../PROJECT_HISTORY.md#27-december-2026--the-lines-of-the-film-his-words-and-the-old-rules). A new remark of his about a line changes the guide itself, it is never one more paragraph below the others.
 

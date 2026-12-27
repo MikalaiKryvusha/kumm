@@ -1,5 +1,31 @@
 # KUMM — Project History (the chronicle)
 
+## 2026-12-27 · Links in RemoteLLM
+
+27 December 2026, Minsk (UTC+03). [House rule 57](HOUSE_RULES_REFERENCE.md#rule-57).
+
+- [OWNER] 20:23:56 · «Когда вы блять уже научитесь нахуй присылать мне ссылки, которые у меня могут в RemoteLMM открыться блять! Заебали!»
+- [OWNER] 20:24:20 · «Исправить нахуй эти правила в проекте!!!»
+
+The relative link to `.work/film4/concept.md` opened a RemoteLLM viewer on the phone
+with the correct filename and an unavailable-file error. The file existed on the PC.
+The replacement at `concept.html` on the private film HTTPS service returned the current
+90-second storyboard with the pier greeting and the last scene. Apply the delivery check
+to every document and media link sent to Nikolai, including links in progress messages.
+
+## Promo facts 2026-12-27
+
+27 December 2026, Minsk (UTC+03). [House rule 35a](HOUSE_RULES.md) · [copy guide](manuals/cinematography/PROMO_COPY_RU.md) · [cinematic comparison](manuals/cinematography/EPIC.md#direct-comparison).
+
+- [OWNER] 20:17:35 · «Какой нахуй знак они дают? Это опять пустые слова»
+- [OWNER] 20:17:52 · «Я говорил блять писать, что сборка привносит, констатация охуенных фактов блять!!!!!!!!»
+- [OWNER] 20:18:50 · «Правь нахуй эту методичку ёбанную!»
+- [OWNER] 20:19:42 · «Я сказал пользоваться знаниями и опытом лучших киношников!»
+- [OWNER] 20:21:17 · «Никаких блять твоих представлений!!! Только строгое сравнение с широко признанными эпиками лучших из индустрии!»
+- [OWNER] 20:21:18 · «Записать это в руководства!!! Сообщи всем коллегам!»
+
+Codex wrote an invented line about a sign from the stars above a fact about progression. The guide had allowed the pack's benefits to be left to the description. The correction requires verified facts in advertising captions and a direct, documented comparison for cinematic quality. The existing approvals of dialogue and the Arena line stand.
+
 ## 27 December 2026 · the lines of the film, his words and the old rules
 
 > Moved out of `manuals/cinematography/EPIC.md` on 27 December 2026 at 20:15 by coordinator 25, word for word. The law in force is [PROMO_COPY_RU.md](manuals/cinematography/PROMO_COPY_RU.md).

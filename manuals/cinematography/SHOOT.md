@@ -2,6 +2,8 @@
 
 Read this sheet before each shoot. A shoot is one capture invocation, which can include a planned sequence of takes. Before starting, write one short shot plan in the working notes or chat. Name the player's discovery, the opening and closing compositions, the reason to move, the intended duration and the rejection condition. Keep internal technical notes in English and address Nikolai in Russian.
 
+Before staging, select a specific passage from a widely acclaimed epic by a leading filmmaker or studio. Follow [direct comparison](EPIC.md#direct-comparison). Name the source, moment and observable feature in the shot plan. For advertising titles use [the copy guide](PROMO_COPY_RU.md).
+
 ## 1. Find the moment
 
 - Walk around the changed place in the real build. List the actual additions and what the player can do or notice. Confirm identities against the active assets, then locate them by eye. A map pin can point inside a house.
@@ -19,6 +21,7 @@ Read this sheet before each shoot. A shoot is one capture invocation, which can 
 
 - Capture real engine views. Follow the project lock, save guard, hidden desktop and world hold. Use the approved camera kit. Keep matching comparisons at the same pose, lens, light and action timing. Verify actual camera and gameplay state. Never substitute a mock, a still-image zoom or a simulated run.
 - Inspect the first, middle and last full frames and watch the entire move at delivery speed. Three stills accept nothing: lay at least ten frames in a row of every take on one sheet and look at feet, falls, jerks, the way of a spell, what the hit ones do afterwards and what the caption covers (EXP-0904). Claude and Codex both watch every take move, a take counts when both say yes to its beauty and its epic size, `master.py seen`, [OWNER] 27 December 2026 18:04 Minsk, his words stand in reports/film4_krinik_review_ru.md. Reject clipping, wall intersections, stutter, drift, UI leaks and long stretches without a visual change. Check the motion of the subject itself. A sprint flag can be true while stationary.
+- Review the reference and the take together. Log both time ranges, the difference, the decision and the recheck. Keep the comparison open if either source is unavailable. Personal taste cannot replace this check.
 - Watch two loops on the target screen without narration. Where does the eye go first? What did it learn? Check the seam, the real duration, the phone layout, load time and file size. If a viewer has to search for the change, shoot again.
 - Retain originals, shot coordinates, build identity, timing and rejected-take reasons in `.work`. Select one clear demonstration for each promise. Angle, light, hour and the choice of takes are decided by the director and the camera together. Nikolai is shown the finished film and never asked to choose frames or sounds, [OWNER] 27 December 2026 19:52 and 20:09 Minsk, his words stand in reports/film4_krinik_review_ru.md. Nothing is called accepted by him before he has said so.
 
