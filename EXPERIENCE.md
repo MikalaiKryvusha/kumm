@@ -9338,3 +9338,11 @@ class: a-question-out-of-an-old-note
 **Result:** ❌ one question was his own order to decide for ourselves, 11:03. The other was a line he had refused at 19:31, put before him again at 20:08. His answer of 20:09 stands in EPIC.md. ✅ The coordinator had both decisions in `STATUS.md` and `EPIC.md` already.
 **Lesson:** what waits for his word is read in that minute from `STATUS.md` and from the file of the matter, never from a memory or a farewell. A question first passes one test: has he already given it to us to decide? About the film the answer is yes.
 **Trigger:** the words «жду твоего слова» in a report → open the source of every point below them.
+
+### EXP-0915 · 2026-12-27 · ❌→✅ · #team #owner #autonomy #hooks
+class: waiting-instead-of-working
+mechanized: `tools/hooks/autonomy-guard.mjs` refuses a pause that waits for a letter, part K of `tools/test-guards.mjs`
+**Context:** coordinator 25 needed two letters before the trial d5 could be composed. Between 20:08 and 20:18 he ended eleven turns with the mark «сборка ждёт письма», and the guard of autonomous work took it for a declared exception.
+**Result:** ❌ Nikolai, 20:21 Minsk · «Работай без остановок!» · 20:22 · «Письма не обязательно ждать, чтобы они пришли, без работы. Письма имеют свойство приходить сами, даже когда ты не стоишь без дела, а продуктивно работаешь. Записать в канон проекта!» ✅ House rule 5, AGENT_GUIDE.md, the guard with four new cases.
+**Lesson:** a letter reaches a working chat between two steps, a standing chat gains nothing by standing. The step that hangs on it is written down, the next independent work begins in the same step.
+**Trigger:** the word «жду» at the end of an answer → open STATUS.md, the plan of the version, the open bugs, and take one.

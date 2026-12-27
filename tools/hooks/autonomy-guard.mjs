@@ -28,16 +28,22 @@ import { readTurn, FAREWELL_MARK, closedEver } from './farewell-capture.mjs';
 const ON = /автономн|автопилот|(работай|работать)\s+сам/i;
 const NOT_ON = /(^|[\s,.!?])не\s+(работай\s+|работать\s+)?(автономн|сам)/i;
 export const OFF = /^\s*(стоп|stop|пауза|хватит|остановись)(?=$|[\s,.!?])/i;   // \b в JS не видит границу кириллицы; the owner's stop word ends an auto-relay run too (.claude/hooks/relay-hook.mjs)
-const PAUSE_MARK = /<!--\s*autonomy-pause:\s*\S/;
+const PAUSE_MARK = /<!--\s*autonomy-pause:\s*(\S[^>]*)/;
+// «Жду письма» is no pause: a letter comes by itself into the middle of the work (the owner, 2026-12-27 20:22, EXP-0915: coordinator 25 stopped eleven times on
+// that excuse and this hook let it pass). A chat that has looked through the whole backlog says «свободен» and passes.
+const WAITS = /жд[уеёи]|ожида|\bwait/i, LETTER = /пис(ь|е)м|сообщени|ответ[а-я]*\s+(от\s+)?(координатор|чат|коллег|помощник)|\bletter|\bmessage/i, FREE = /свобод/i;
+export const waitsForLetter = (reason) => WAITS.test(reason) && LETTER.test(reason) && !FREE.test(reason);
 
 export function decideStop({ on, pct, closed, text }) {
   if (!on) return null;
   if (closed) return { off: true };
-  if (text && PAUSE_MARK.test(text)) return null;
+  const pause = PAUSE_MARK.exec(text || '');
+  if (pause && !waitsForLetter(pause[1])) return null;
   const p = shown(pct);   // вниз до десятой: «окно 80 % < 80 %» на 79.6 % звало закрываться (судья 2026-11-14)
   if (pct >= PCT_FORCE) return { block: `autonomy-guard: автономный режим и окно ${p} % ≥ ${PCT_FORCE} % — закрывай чат срочно: /end-chat-force (короткая передача дел, коммит, пуш, прощание — его запишет хук прощания).` };
   if (pct >= PCT_SOFT) return { block: `autonomy-guard: автономный режим и окно ${p} % ≥ ${PCT_SOFT} % — не останавливайся: доделай текущую работу до среза и закрывай чат мягко: /end-chat-soft целиком (судья, передача дел, коммит, пуш, прощальное сообщение — его запишет хук прощания).` };
   if (pct >= PCT_CUT) return { block: `autonomy-guard: автономный режим и окно ${p} % ≥ ${PCT_CUT} % — доведи текущую работу до логического среза и обнови STATUS.md. Не бери новой тяжёлой задачи по своей инициативе.` };
+  if (pause) return { block: `autonomy-guard: письма не ждут без работы, они приходят сами (владелец, 27.12 20:22, правило 5). Возьми следующее независимое дело: STATUS.md, план, открытые баги. Всё просмотрено и дела нет? Сообщи координатору и напиши в паузе «свободен: что просмотрено».` };
   return { block: `autonomy-guard: владелец велел работать автономно, окно ${p} % < ${PCT_SOFT} % — не останавливайся. Бери следующий пункт беклога (/dayloop: STATUS «Where to continue», план 36) и работай в обычном темпе. Всё оставшееся ждёт владельца — позови голосом (node .kaif/tools/contour/review.mjs --call "<что нужно>") и поставь в последнем сообщении <!-- autonomy-pause: <почему> -->.` };
 }
 

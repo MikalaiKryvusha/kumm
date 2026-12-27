@@ -65,7 +65,7 @@ relies entirely on this document to get to work.
 > **In KUMM the owner's order to work autonomously IS the order to enter `/dayloop` at once — after the tasks of the same message, never instead of
 > the loop.** The order is any phrase of the trigger pattern in `tools/hooks/autonomy-guard.mjs` (Stop + UserPromptSubmit), which refuses a voluntary
 > stop while the order stands. The loop ends only by his stop word or by the context-budget closure. An interrupt (Esc) or
-> a task given mid-loop does not end it: do the task, then go back into the loop in the same turn. `[OWNER]` 2026-10-30 · 2026-10-31 21:26 ·
+> a task given mid-loop does not end it: do the task, then go back into the loop in the same turn. Waiting for the letter of another chat is no reason to stop: letters arrive by themselves in the middle of the work, take the next independent work, [house rule 5](HOUSE_RULES.md). `[OWNER]` 2026-10-30 · 2026-10-31 21:26 ·
 > 2026-11-14 22:29 · chronicle entries 2026-11-10 01:52, 2026-11-14 22:3x; EXP-0379, EXP-0388.
 > In Claude Code, warn at 75 %, finish the current work at 80 %, start soft closure at 85 %, and start forced closure at 92 %. `.claude/hooks/context-budget.mjs` gives these notices and enforces the closing gate. Its `context-window.mjs` registrations use `--observe-only` for hook liveness. In a Claude chat take the percentage of `context-window.mjs --measure` and not its verdict: the levels in `.kaif/kaif.json` are those of Kimi, closing at 80 %, and the closing gate of Claude opens at 85 %.
 > In Codex, follow the current-thread monitor: 75 % ends automatic refresh, 80 % brings work to a cut, 85 % starts soft closure,

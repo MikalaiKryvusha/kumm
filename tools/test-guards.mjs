@@ -610,6 +610,11 @@ try {
   check('at 91.9 % the stop is blocked: still the soft closure', stop(91.9), 'block-close');
   check('at 92.0 % the stop is blocked: close the chat by force', stop(92), 'block-force');
   check('a declared autonomy-pause passes', stop(68, { last_assistant_message: 'Всё ждёт владельца. <!-- autonomy-pause: нужен его вход в Steam -->' }), 'pass');
+  // 2026-12-27 20:22, EXP-0915: the excuse that passed eleven times in one evening, word for word, then its neighbours
+  check('a pause that waits for a letter is refused: work on', stop(18, { last_assistant_message: 'Жду. <!-- autonomy-pause: сборка d5 ждёт письма «игра закрыта» от координатора 26 -->' }), 'block-work');
+  check('…two letters too', stop(18, { last_assistant_message: '<!-- autonomy-pause: сборка d5 ждёт двух писем, от координатора и от modpage23 -->' }), 'block-work');
+  check('a chat without any work left says so and passes', stop(18, { last_assistant_message: '<!-- autonomy-pause: свободен, STATUS.md и баги просмотрены, жду письма координатора -->' }), 'pass');
+  check('a closed chat passes', stop(18, { last_assistant_message: '<!-- autonomy-pause: чат закрыт по слову Николая, работу ведёт координатор 26 -->' }), 'pass');
   check('a refused closure (the gate denied /end-chat-force) keeps the mode on and blocks', stop(86, {}, [
     JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'tu-k-ref', name: 'Skill', input: { skill: 'end-chat-force' } }] } }),
     JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'tu-k-ref', is_error: true, content: 'context-budget: окно 86.0 % — меньше 92 %' }] } })]), 'block-close');
