@@ -32,6 +32,10 @@ The seat `coordinator` belongs to one session, the board names it. All sessions 
 
 Use [house rule 5](HOUSE_RULES.md) for RemoteLLM team launches and regular two-way updates. Match the project and chat ID in `list_chats` before using `send_message`. Messages carry coordination, the results themselves lie in branches and files.
 
+At assignment, agree with each affected peer on file ownership, inputs and expected results. At each milestone, on a change of interface or when blocked, send the affected peers the finding and next step directly. Update the board and keep the coordinator or the assigned liaison informed. Answer a direct question before the next dependent action. A liaison consolidates the group's game requests and status for the coordinator.
+
+[OWNER] 27 December 2026 14:54:27 Minsk · «Регулярно все общайтесь, как коллектив разработчиков».
+
 1. **One message — one matter.** The first line says what it is about, the other side sees only that line at first.
 2. **Assignment form**: what to do, why, when it counts as done, which files are yours, what not to touch, whom to report to. An assignment without a done criterion may be returned. The scope is quoted in the owner's own words, and what the present code does not cover yet is named as open work (EXP-0745).
 3. **Report form**: result first, then branch and commits, how it was checked, what remains.
@@ -44,6 +48,10 @@ Use [house rule 5](HOUSE_RULES.md) for RemoteLLM team launches and regular two-w
 10. 🔴 **An undelivered message is NOT rerouted to a stranger.** Sessions of other projects live on this machine. Note it on your row and go on, the result is in your branch.
 
 ## 3. Escalation to the owner — through the Manager only
+
+For unresolved player-facing decisions, check previous answers, prepare an interview with the consequences of each choice and a recommendation, then verify its delivery under house rules 36 and 57. The coordinator calls Nikolai by voice when the interview is ready. Combine related questions into one call. Keep minor matters, routine progress and technical coordination in writing. Helpers send their questions to the coordinator.
+
+[OWNER] 27 December 2026 14:55:21 Minsk · «Что ждет решения николая - интервью мне готовьте и зовите голосом. По пустякам голосом не зовите».
 
 The coordinator collects the questions, so that Nikolai does not answer the same thing in four windows. Send the question, why it matters and your recommendation. Two exceptions hold here:
 
@@ -114,6 +122,14 @@ Free for all at once: reading, builds, offline stands, documents.
 A work is cut so that one chat can finish it. A seat that notices its context running out says so in one line, commits and leaves the next step in its plan. A fresh window goes on from the branch.
 
 ## 9. Launch and stop
+
+**Coordinator succession on context closure.** At every context-driven closing, the outgoing coordinator alone starts one successor. Helpers continue in their existing chats. Before closing:
+
+1. Save the current handover, active chat IDs, assigned files and branches, game lock, pending interviews and next checks. Look for an existing successor for this shift in RemoteLLM and the handover.
+2. Use a single launch path. When automatic relay owns the handover, verify its result. Otherwise run `node tools/open_chat.mjs <prompt-file> "<next coordinator title>" coordinator` once. The first word of the prompt is `resume`. Use house rule 5 to verify the active mode.
+3. If delivery is uncertain, locate the created chat and resume the same handoff there. Do not start a duplicate. Record the new chat ID, receive its acknowledgement, notify the active team and transfer the coordinator role. The new coordinator repeats this procedure at their own context closure.
+
+[OWNER] 27 December 2026 14:54:12 Minsk · «И регулярно поднимайте новых координаторов по одному, когда старый переполнен и закрывает его чат».
 
 **Launch.** Nikolai opens a window. The session runs `/resume` in full, reads this document and the board, writes to the coordinator, gets a work, joins the board. **Who coordinates:** the session Nikolai names in its own window, his word beats the board. When several windows open at once and he named nobody in yours, first ask the live sessions whether he named one of them. Take the seat `coordinator` only after their answers, and hand out no work before that. On 22 December at 22:02 two windows handed out the same works for two minutes: one had taken the free seat, the other had his words «ТЫ ГЛАВНЫЙ АГЕНТ - КОАРДИНАТОР». The coordinator checks `ListAgents` between his own steps and writes to new sessions first. This document belongs to the re-read core while the team works.
 

@@ -1,6 +1,14 @@
 # KOMP · Импорт героя на вкладке «Облики» не загружает героя, одна попытка зависла
 
-> 🔴 **Open, state of 24 December 2026, 22:20.** Import, export and the native tab are public since pack 0.4.1. Left is one thing Nikolai saw on 20 December: the hint of the key F comes 1.9 s after the footer. The cause is read, [research 199](../../OblivionRemastered/researches/199_native_presets_tab.md), the first repair did not help.
+> **Deferred by the owner on 27 December 2026 at 14:50 Minsk.** The F hint arrives about 1.9 s after the footer. [Research 199](../../OblivionRemastered/researches/199_native_presets_tab.md) records the first failed attempt. Import, export and the native tab are public since pack 0.4.1.
+
+[OWNER] 27 December 2026, 14:50:32–34 Minsk, to delspell · «Это F можно пока забить болт.
+
+Есть много других более важных модов!» · «И из партии, что я одобрил» · «И наше качество предметов, и наш генератор NPC».
+
+No editor change in the pack branch. The unshipped experiment and its Lua fixture are parked in KUMM/.work/delspell (editor_stats.patch, test_stats_key.lua). No game run requested.
+
+27 December, plan 189 row 7. [Cases](../testcases/TC_komp_editor_stats.md). The last proposal below predates runs 39–43. The character creation context is removed at load, so a faster rebuild cannot keep F. Check the actual statistics action on the page context that remains active. Leave controller mappings, text entry and other menus alone. Live confirmation is still pending.
 
 19 декабря 2026, 19:38 Минск · [OWNER] «и игра сегодня не загружала сохраненного героя, и напрочь зависла на одной из попыток» · «наш мод по импорту экспорту внешности. могло быть из-за того, что име не задал?» · «и кнопка E навигации не показана слева от вкладки образы». Мод [KrinikOblivionCharacterSaver](../../OblivionRemastered/github/mods/KrinikOblivionCharacterSaver/README.md), установка Николая Full RU 0.4.0-rc1. Изменение войдёт в 0.5.0 (план 139).
 

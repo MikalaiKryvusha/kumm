@@ -16,6 +16,10 @@ Expect «Удалить это заклинание?» in Full RU and English in
 
 ## Follow-up for Full · visible action in Magic
 
+[OWNER] 27 December 2026, 14:59:34 Minsk · «Там может не просто кнопку на панель магии, а прям мод, который с этой кнопкой нативными стредствами игры работает и удаляет заклинание выделенное, показывает модалку. В случае, если текущий мод удаления нам не подойдет».
+
+27 December, plan 189 row 4, helper delspell. [Source and live selection](../../OblivionRemastered/researches/NEW_magic_footer.md) on the feature branch. The first visible row in Full RU q0a is inventory index 3. Resolve the real item, reject a stale index and check identity again at confirmation. The shipped shortcut alone neither populates the footer nor protects powers. No release change yet.
+
 [OWNER] 21 December 2026 17:53 Minsk · «сможем потом свой вод на удаление заклинаний сдлеать? или найти номальный? у которого кнопка тут есть?» The screenshot places the action in the native bottom row next to R, G and Escape.
 
 - [ ] Compare existing options with a small native integration. Check actual support for this build, both languages, protected entries, gamepad and menu cost. No new dependency selected.
