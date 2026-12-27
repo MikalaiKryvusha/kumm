@@ -155,6 +155,11 @@ Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools 
 | The great moon where the picture needs it | `moon: [azimuth, height]` of a shot, the order of film 3 | works, run f4c |
 | Two or three people walk | `march` of a shot, `walk` pushes them like a player, `glide` carries them, a robe hides the feet | `glide` works, takes s13_02 and s14_02, `walk` is untried |
 
+| The hero cuts a foe down | `hero.arm`, `hero.strike` (parts of the shot), `hero.face` (number of the person), the foe `held` and let go by `say`, his health lowered so that a real blow ends it. Views pX1 to pX3 | tests without the game, 27 December, 20:00, not seen in the game |
+| Two people fight each other and one falls | `"<one>".startcombat <the other>` in both directions, the loser with little health, 0002ACD1 and 0002ACD2 are the yellow and the blue fighter of the Arena. View pF | written, whether the line takes a number instead of `player` is not known |
+| A storm in the sky over Kvatch | `settle: 600` of a view, the clock runs 18 s at that rate under `fw <form> 1`, then the hour is set again, the way of plan 95 | tests without the game |
+| A fire where the picture wants it | `things` of a view, `people.py put` lays them, 0002CF89 FireTorchLarge | not seen in the game |
+
 `visible.py`, `shoot16.py`, `v11.py` and `shots18.py` are kept in `.work/film4/kit`.
 
 **Seen working, from the pages**
