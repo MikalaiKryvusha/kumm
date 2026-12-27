@@ -158,6 +158,12 @@ def judge(shot, rows):
         if a[0] == "A":
             turns.append(max(abs(b[4] - a[4]), abs((b[5] - a[5] + 180) % 360 - 180)) * FPS)
     jerk = max(abs(b - a) for a, b in zip(steps, steps[1:]))
+    walk = shot.get("hero", {}).get("walk")
+    if walk and shot["camera"]["kind"] == "follow":
+        x, y = shot["hero"]["at"][:2]
+        swing = abs((math.degrees(math.atan2(walk[0][0] - x, walk[0][1] - y)) - shot["hero"]["yaw"] + 180) % 360 - 180)
+        if swing > 12:
+            wrong.append(f"he turns {swing:.0f} degrees to his first point and the camera with him")
     if max(steps) > LIMITS["speed"]:
         wrong.append(f"the camera flies {max(steps):.0f} m/s")
     if turns and max(turns) > LIMITS["turn"]:
@@ -287,6 +293,8 @@ OFF = """
  if KompFilmCamera and valid(KompFilmCamera) then KompFilmCamera:K2_DestroyActor() end KompFilmCamera=nil return "the game's own camera"
 """
 FOOT = 90       # the middle of the body over the ground, units of Unreal
+WHERE = 'local l=controller():K2_GetPawn():K2_GetActorLocation() return ("%.0f %.0f %.0f"):format(l.X,l.Y,l.Z)'
+GANG = 'local n=0 for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then local o=p.ActorValuesPairingComponent.ObjectRefComponent if valid(o) and arg:find(("%08x"):format(o.FormIDInstance)) and not p:IsDead() then n=n+1 end end end return tostring(n)'
 # The great moon at a place of the sky, azimuth and height in degrees, the order of film 3, plan 95. Its light does not follow the disc.
 MOON = """
  local a=FindFirstOf("BP_Moon_Masser_C") local m=a.Masser local p=a:K2_GetActorLocation() local t,e,r=math.rad(AZIMUTH-90),math.rad(HEIGHT),25000000
@@ -416,8 +424,21 @@ def dress(name, robe=None):
     return 0
 
 
+def hour(r, target):
+    """The sky did not follow jumps of nine hours and more: run f4c stayed in the night from 6.6 to 12, run f4d in the morning at 20.3. So the hour goes in steps, the last one stands in hour.txt of the run."""
+    note = r.g.run / "hour.txt"
+    now = float(note.read_text()) if note.exists() else target
+    while abs(target - now) > 2.5:
+        now += 2.5 if target > now else -2.5
+        r.con(f"set gamehour to {now}")
+        time.sleep(2.5)
+    r.con(f"set gamehour to {target}")
+    note.write_text(str(target))
+
+
 def ready(r, F, shot, data, here):
     """The hero at his mark, the hour before the weather, the clock running until the weather has come, then still."""
+    r.g.ask(OFF)
     hero = shot["hero"]
     x, y, z = hero["at"]
     if hero.get("unreal"):
@@ -428,12 +449,21 @@ def ready(r, F, shot, data, here):
         r.calm(True)
         r.travel("coc " + shot["cell"] if "cell" in shot else f"player.positionworld {x} {y} {z} {hero['yaw']} {shot['world']}")
         note.write_text(place, "utf-8")
-    if r.g.ask(F.MOVE, f"{x * UNREAL:.0f} {-y * UNREAL:.0f} {z * UNREAL + FOOT:.0f} {hero['yaw'] - 90}") != "true":
+    mark = f"{x * UNREAL:.0f} {-y * UNREAL:.0f} {z * UNREAL + FOOT:.0f} {hero['yaw'] - 90}"
+    if r.g.ask(F.MOVE, mark) != "true":
         print("NOT AT HIS MARK, something stands there:", shot["id"])
+    time.sleep(1.5)
+    off = [abs(float(a) - float(b)) for a, b in zip(r.g.ask(WHERE).split(), mark.split())]
+    if max(off[:2]) > 200 or off[2] > 250:        # a jump inside one world can end under land that is not loaded, REMOTE.md
+        print("HE IS NOT WHERE HE SHOULD BE, off by", off[:3], "a journey instead")
+        assert "cell" not in shot, "no journey back into a cell he is in"
+        r.travel(f"player.positionworld {x} {y} {z} {hero['yaw']} {shot['world']}")
+        r.g.ask(F.MOVE, mark)
     r.con(f"player.{'' if hero.get('torch') else 'un'}equipitem {data['wear']['torch']}")
     if "spell" in hero:
         r.con("player.addspell " + hero["spell"], "SelectPlayerSpell " + hero["spell"])
-    r.con(f"set gamehour to {shot['hour']}", "set timescale to 10", "fw " + data["weather"][shot["weather"]])
+    hour(r, shot["hour"])
+    r.con("set timescale to 10", "fw " + data["weather"][shot["weather"]])
     time.sleep(18)
     r.con("set timescale to 0")
     r.g.ask('FindFirstOf("VAltarHud"):GetPrimaryGameLayout().GameStack:SetRenderOpacity(0) return "clean"')
@@ -463,7 +493,7 @@ def look(name, *ids):
         file = r.g.run / f"look_{shot['id']}.txt"
         for label, view, at in views:
             file.write_text((" ".join(map(str, view)) + "\n") * (at + 1), "ascii")
-            still = dict(shot, hero={k: v for k, v in shot["hero"].items() if k not in ("walk", "cast")})
+            still = {k: v for k, v in shot.items() if k not in ("say", "march")} | {"hero": {k: v for k, v in shot["hero"].items() if k not in ("walk", "cast")}}
             print(shot["id"], label, r.g.ask(lua(still, file) + f' each({at + 1}) return "stands"'))
             time.sleep(2.5)
             r.g.still(f"look_{shot['id']}{mark}_{label}", 1280)
@@ -489,6 +519,8 @@ def take(name, shot_id, label=None):
     assert not target.exists(), target
     shot = named(shot, r.g.run)
     ready(r, F, shot, data, None)
+    if "mages" in shot:
+        assert r.g.ask(GANG, " ".join(shot["mages"])) == str(len(shot["mages"])), "the mages of mages.json are not here alive, mages.py put first"
     file = r.g.run / f"track_{target.stem}.txt"
     write(shot, file)
     try:

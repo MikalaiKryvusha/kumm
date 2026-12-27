@@ -36,7 +36,7 @@ def main(name, label, *views):
     for view in views:
         key, _, value = view.partition("=")
         if key == "hour":
-            r.con(f"set gamehour to {value}")
+            stage.hour(r, float(value))
             time.sleep(3)
         elif key == "weather":
             r.con("set timescale to 10", "fw " + data["weather"][value])

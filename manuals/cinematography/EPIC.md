@@ -74,8 +74,8 @@ Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools 
 | Torch in his hand | `player.equipitem 0002CF9F`. The flame stands before his left shoulder: from straight behind it seems to burn on the hood, the lens has to go a step to the left | works |
 | A light of our own | `BeginDeferredActorSpawnFromClass` with a PointLight. Never touch the sun by `SetIntensity` | idea |
 | Sound of the game | `mix.py` lays single sounds out of the archives of the installed game, no start and no desktop, [SOUND.md](../../testcases/tools/komp-film4/SOUND.md). For a sound they do not have: `komp-audio/game_sound.cpp` on the visible desktop, the hidden one is almost silent | laid, 27 December |
-| The great moon where the picture needs it | `moon: [azimuth, height]` of a shot, the order of film 3 | written, waits for the third window |
-| Two or three people walk | `march` of a shot, `walk` pushes them like a player, `glide` carries them, a robe hides the feet | written, waits for the third window |
+| The great moon where the picture needs it | `moon: [azimuth, height]` of a shot, the order of film 3 | works, run f4c |
+| Two or three people walk | `march` of a shot, `walk` pushes them like a player, `glide` carries them, a robe hides the feet | `glide` works, takes s13_02 and s14_02, `walk` is untried |
 
 `visible.py`, `shoot16.py`, `v11.py` and `shots18.py` are kept in `.work/film4/kit`.
 
@@ -105,5 +105,10 @@ Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools 
 - A row of lamps read from the files is not a street: the line ran through houses. One still from 130 metres above, looking down, shows a district better than any list. `eye.py` takes it.
 - Two scripts beside one game shut its channel, because a held frame answers nobody. A wait with a time limit that has run out is not «done». Since then `stand.py do` refuses the second one, `shut.py` closes a game whose channel is shut.
 - The notice of a new mastery («Повышено мастерство») and the load menu after a death stand over the world and freeze it. `dress` lifts every skill to 100 and makes him immortal, `open_world` closes what is there, a take tells when a window came.
-- A chain of lanterns in a list is not a chain in a picture: from the first planned road the land hid every one of them. `sight.py hills`, `road` and `from` ask the land and the trees of the plugins, EXP-0902. The cells of the old game live two around the hero, `uGridsToLoad=5`, about 150 m: a lantern further away may not be there at all [to be seen in the third window].
+- **The hour freezes for the rest of the start.** The sky followed 21 to 20.2 and 7.6 to 8.6, it did not follow 21 to 6.6 (run f4c) nor 8.6 to 20.3 (run f4d), and after such a jump it did not follow small steps either. No menu, no pause, dilation 1. The dawn is filmed first in a start, the way to the evening goes in steps of 2.5 hours, `hour()` of stage.py. The cause in the game is not known.
+- **A jump inside one world can fail without a word.** `MOVE` answered false beside a fence and left him 190 m away, the still showed the tree of the shot before. `ready` reads his place back and travels when he is not there.
+- The height the game gives for a person is the middle of the body, 63 units over his feet. The deck of the bridge of Weye lies at 1025, not at 1088. The water of Rumare stands at about 140 and not at 0.
+- `sight.py` knows the land and not a rock, a bush or tall grass: three of its five places had something before the lens. A look by daylight from the height of a man decides.
+- Works since run f4c: `glide` of `march`, robes hide the feet · `moon` at any place, even in an arch · two moons may stand in one frame.
+- A chain of lanterns in a list is not a chain in a picture: from the first planned road the land hid every one of them. `sight.py hills`, `road` and `from` ask the land and the trees of the plugins, EXP-0902. The cells of the old game live two around the hero, `uGridsToLoad=5`, about 150 m: lights were alive up to 280 m from him in run f4c.
 - The candles of Little Locations carry no light, only a small flame. The torch of the hero lights such a place.

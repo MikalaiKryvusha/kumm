@@ -138,9 +138,9 @@ function FindAllOf(k) return k=="VPairedPawn" and {pawn(0xff0000aa),pawn(0xff000
             for shot, at, name, level, more in mix.SOUNDS:
                 self.assertIn(mix.named(counters, name), mix.archive(), name)
                 long = stage.seconds(ROWS[shot], music)[1]
-                self.assertTrue(0 <= (float(at) * long if isinstance(at, str) else at) < long, (music, shot, name))
+                self.assertTrue(0 <= (float(at) * stage.length(ROWS[shot]) / 60 if isinstance(at, str) else at) < long, (music, shot, name))
                 self.assertLessEqual(level, 2, name)
-                self.assertFalse(set(more) - {"long", "fade", "fx", "pan", "over"}, name)
+                self.assertFalse(set(more) - {"long", "fade", "fx", "pan", "over", "to"}, name)
         self.assertEqual(set(), set(mix.TRIM) - set(ROWS))
 
     def test_points_are_reached_at_the_cuts(self):

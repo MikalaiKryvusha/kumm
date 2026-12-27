@@ -3,7 +3,7 @@
   master.py missing                        the shots that have no accepted take yet
   master.py <ru | en> <theme | live> [draft]      into F:/ai_sandbox/KUMM_TEMP/film4/master/film4_<language>_<music>.mp4. draft: stand-ins fill the holes, the name says draft
 
-The sound of the game lies in film4/sound/mix_<music>.wav, made to the length of the film. Without that file the music goes alone and the program says so.
+The sound of the game lies in film4/sound/mix_<music>.wav, made to the length of the film. It is laid anew with every cut.
 [TESTED: 27 December 2026 · the draft in Russian on the theme, 4188 frames, -13.4 LUFS, stand-ins in twelve shots] [NOT-TESTED: the English one, the sound of the game]
 """
 from concurrent.futures import ThreadPoolExecutor
@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 import animatic
+import mix as sounds
 import stage
 
 RATE, LOUD = 60, -14            # frames a second, LUFS, what YouTube plays without turning it down
@@ -106,6 +107,7 @@ def film(language, music="theme", draft=""):
         total = sum(n for _, n in plan)
         score = stage.json.loads((stage.HERE / "bars.json").read_text("utf-8"))[music]["file"]
         mix = animatic.F / f"film4/sound/mix_{music}.wav"
+        sounds.write(music)                                 # laid anew every time: an older one was laid for other cuts
         layers = ["-ss", f"{first:.3f}", "-i", score] + (["-i", str(mix)] if mix.exists() else [])
         tail = f"afade=t=out:st={total / RATE - 2.2:.2f}:d=2.2,loudnorm=I={LOUD}:TP=-1.5:LRA=11,aresample=48000"
         sound = f"[1:a][2:a]amix=inputs=2:duration=first:normalize=0,{tail}[a]" if mix.exists() else f"[1:a]{tail}[a]"
