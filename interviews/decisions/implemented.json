@@ -266,5 +266,19 @@
       "at": "2026-12-26T12:48:43+03:00",
       "where": "plans/187_epic186_phase1_trial_run.md and docs/releases/0.5.0.md in the pack"
     }
+  },
+  "interviews/interview_072_komp_combat_curves.md": {
+    "Q1": {
+      "at": "2026-12-27T16:29:55+03:00",
+      "where": "df8321be"
+    },
+    "Q2": {
+      "at": "2026-12-27T16:29:55+03:00",
+      "where": "df8321be"
+    },
+    "Q3": {
+      "at": "2026-12-27T16:29:56+03:00",
+      "where": "df8321be"
+    }
   }
 }
