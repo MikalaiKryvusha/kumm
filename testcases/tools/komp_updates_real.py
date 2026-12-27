@@ -180,8 +180,12 @@ with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_c
         assert whole and free > 50e9, ("a whole release and 50 GB of free space", whole, free)
         here = fixture("clean", new, FULL)
         offers, took = go(here, *FULL[:2], "0.0.0", new["release"], folder, "profile", "cold", FULL[2])
-        fetched = sum((staged / a).stat().st_size for a in set(asked))
-        assert set(asked) <= {p.name for p in staged.iterdir()}, "something was asked of another place"
+        # The server of this stand hears its own requests alone. A piece that came from GitHub, or one that nobody had offered, shows as a sum that differs from the offer.
+        assert set(asked) <= {p.name for p in staged.iterdir()}, "a file was asked for that the release does not hold"
+        # The list and the catalogue come before the question to the player, his number does not hold them.
+        early = {LIST.name} | {f.get("asset") or f["group"] for f in json.loads(LIST.read_bytes())["files"] if f["path"] == "catalog.json"}
+        fetched = sum((staged / a).stat().st_size for a in set(asked) - early)
+        assert fetched == offers[-1], f"{offers[-1]} bytes were offered and {fetched} came from the new release"
         print(f"PASS R5 clean, {EDITION} with {FULL[2]} · {offers[-1]} bytes offered, {fetched} fetched, {len(set(asked))} files of the new release, "
               f"{equal(here, new, FULL)} files equal the catalogue, {took:.0f} s, free space at the end {shutil.disk_usage(work).free / 1e9:.0f} GB", flush=True)
         _, took = go(here, *FULL[:2], "0.0.0", new["release"], folder, "remove")

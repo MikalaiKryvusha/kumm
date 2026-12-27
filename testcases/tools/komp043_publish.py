@@ -16,7 +16,9 @@ import os
 from pathlib import Path
 import subprocess as sp
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 REPO = "MikalaiKryvusha/krinik-oblivion-mod-pack"
 
@@ -44,6 +46,46 @@ def digest(path):
 
 def same(path, asset):
     return asset["state"] == "uploaded" and asset["size"] == path.stat().st_size and asset["digest"] == digest(path)
+
+
+def send(release_id, path, token):
+    """One file by curl over HTTP/1.1, the token goes over its standard input. (stored, what the server said)."""
+    url = f"https://uploads.github.com/repos/{REPO}/releases/{release_id}/assets?name={path.name}"
+    config = f'header = "Authorization: Bearer {token}"\nheader = "Content-Type: application/octet-stream"\nheader = "Expect:"\n'
+    done = sp.run(["curl", "-sS", "--http1.1", "-K", "-", "-X", "POST", "-T", str(path), "-w", "\n%{http_code}", url], input=config, capture_output=True, text=True, encoding="utf-8")
+    body, _, code = done.stdout.rpartition("\n")
+    return code.strip() == "201", f"{code.strip()} curl {done.returncode} {(done.stderr.strip() or body)[:300]}".replace(token, "***")
+
+
+def upload(tag, release_id, files, assets):
+    """Three files at a time, the lists last. `gh release upload` breaks off after five minutes and begins the file again without a word, 27 December 2026, four attempts at 1.4 GB,
+    curl brought the same file up in 303 s. [NOT-TESTED here, its twin .work/coord19/push19.py carries the draft of 0.5.0]"""
+    token = gh("auth", "token").strip()
+    started, sent, lock = time.time(), [0, 0], threading.Lock()
+
+    def one(path):
+        old = assets.get(path.name)
+        for _ in range(4):
+            if old:
+                gh("api", "-X", "DELETE", old["url"].removeprefix("https://api.github.com/"))
+            stored, said = send(release_id, path, token)
+            if stored:
+                break
+            print("again", path.name[:16], said, flush=True)
+            time.sleep(8)
+            old = release(tag)[1].get(path.name)            # a broken upload leaves a piece of that name
+        else:
+            raise RuntimeError(f"{path.name} does not go up")
+        with lock:
+            sent[0] += path.stat().st_size
+            sent[1] += 1
+            print(f"{sent[1]}/{len(files)} {sent[0] / 1e6:.0f} MB, {sent[0] / 1e6 / (time.time() - started):.1f} MB/s", flush=True)
+
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(one, [p for p in files if p.suffix != ".json"]))
+    for path in files:
+        if path.suffix == ".json":
+            one(path)
 
 
 def text(stage):
@@ -87,21 +129,7 @@ def main(version, action, stage):
         for name in assets.keys() - {p.name for p in files}:
             gh("api", "-X", "DELETE", assets[name]["url"].removeprefix("https://api.github.com/"))
             print("left", name)
-        started, sent = time.time(), 0
-        for n, path in enumerate(files, 1):
-            if path.name in assets and same(path, assets[path.name]):
-                continue
-            for attempt in range(4):
-                try:
-                    gh("release", "upload", tag, "-R", REPO, "--clobber", path)
-                    break
-                except RuntimeError as error:
-                    print("again", path.name, error, flush=True)
-                    if attempt == 3:
-                        raise
-                    time.sleep(20)
-            sent += path.stat().st_size
-            print(f"{n}/{len(files)} {sent / 1e6:.0f} MB, {sent / 1e6 / (time.time() - started):.1f} MB/s", flush=True)
+        upload(tag, found["id"], [p for p in files if not (p.name in assets and same(p, assets[p.name]))], assets)
         gh("release", "edit", tag, "-R", REPO, "--title", title, "--notes-file", stage / "patch.notes.md")
         found, assets = release(tag)
     elif action not in ("check", "publish"):

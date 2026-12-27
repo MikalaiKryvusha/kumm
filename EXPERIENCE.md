@@ -19,6 +19,15 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0896 · 2026-12-27 · ❌→✅ · #oblivion #stand #testing #dialogue #quests
+class: many-reds-one-condition
+mechanized: `guild` of `.work/coord19/en19.py` sets the hour to 0.2 before the case
+**Context:** cases R8 and R9 of the Thieves Guild in Full EN, green in Full RU three times.
+**Result:** ❌ ten reds in one run. The English save stands at another hour, Armand waits in the garden from midnight on, so the copy the stand placed was 116 units off and did not offer the topic. The talk that broke off held the world still, and every journal entry behind it was missing. ✅ The same case from 00:12 on passed whole.
+**Lesson:** ten reds with one first red are one fault. Read the first FAIL alone, repair the state it names, run again, and only then say a word about the pack. A case that talks to a person sets the hour of that person itself.
+**Trigger:** a case green in one language and red in the other → compare hour, place and pause of the two saves first.
+**Not for:** a red whose first line is a text, an amount or a file.   → link: testcases/reports/2026-12-27_komp050_english.md
+
 ### EXP-0895 · 2026-12-27 · ❌→✅ · #oblivion #stand #testing #claims
 class: red-from-the-step-before
 mechanized: `window()` of `.work/coord18/shop18.py` refuses to begin while another window is open
