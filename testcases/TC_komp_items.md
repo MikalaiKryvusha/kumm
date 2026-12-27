@@ -8,6 +8,19 @@
 
 **Stand.** A run of `game046l` on a disposable hero, a copy of a save. Chests the save has not opened yet. The module writes one line for each birth into `KrinikOblivionItemManager.log` beside itself: form, holder, level, step. The inventory is read from outside by `komp_items_live.py`: form, count, number.
 
+## Version 0.7.0 decisions, 27 December 2026
+
+[Interview 071](../interviews/interview_071_komp_next_steps.md), answers 4–7, supersedes earlier tentative exclusions. These are future gameplay cases. Measurements on numbered probe items do not satisfy them.
+
+| Case | Action and acceptance | Status |
+|---|---|---|
+| I4 | Roll an ordinary weapon and armour on a creature, in a chest, at a smith, on a rack and as a reward. Each new instance gets one persistent quality. Selling, retrieving and reloading do not reroll. A scripted reference alone does not determine eligibility. | pending |
+| I4S | Load a strictly authored story object. No random quality roll. An approved lore value, good or bad, remains fixed. No invented fixed values if none were approved. Verify quest recognition and the agreed reward upgrades. | pending |
+| I5 | For a level 40 hero draw 50 for the chest, then 0 and 99 for two finds. Expect chest level 25 and item levels 1 and 31. Item quality is independent. A failed transfer and retry must not reroll the chest or a find. | pending |
+| I5L | Record Luck with the observations. No unapproved coefficient or change to the 80/20 mechanic. Agree the Luck interaction and its graphs separately before implementation. | pending owner discussion |
+| I6 | Compare normal steel swords of levels 5 and 30 with equal wear on the same enemy. Damage is equal. Vary quality alone as a positive control. | pending |
+| I7 | Upgrade an accumulated save with an enchanted sword, worn armour and a previously owned item in a chest. All remain normal with their wear, enchantment, weight, damage and location. A failed first load, retry and cold restart cannot convert them into new finds. | pending |
+
 ## The measurement before the module
 
 The probe, not a module. Each row twice, in the second pass in the opposite order. The machine is quiet, the game stands in front, house rule 7.
