@@ -2,6 +2,8 @@
 
   komp_never_asked.py <folder with .utoc files or an installed ~mods> [<archive name part>]
 
+Exit: 0 nothing to look at, 1 LOOK, 2 nothing was read: retoc failed or no archive lies there. The folder of a trial carries its files under numbers, so it has none,
+the installed ~mods has them all.
 One line for each archive with such assets: how many of how many, and whether a neighbour with the same file name stands in the game, that is the sign of a wrong
 folder. LOOK says that a folder of the game was meant, bug 293, or that the game has exactly one asset of this name and it lies elsewhere, bug 294. With a part of a name all of its assets are listed. The number of an asset is a hash of its path, so nothing has to be opened. Reads only, half a minute.
 """
@@ -16,9 +18,15 @@ KNOWN = {"vanillagauntletsleevefix/mankar/bp_bdp_magearch_robe.uasset": "the fou
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Content/Paks/OblivionRemastered-Windows.utoc")
 
 
+class Unread(Exception):
+    """Nothing was read, so nothing can be said."""
+
+
 def assets(utoc):
     """{number of the package: its path or ''}. A line of retoc: archive, chunk, kind, path."""
     done = subprocess.run([RETOC, "list", "--path", str(utoc)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if done.returncode or not done.stdout.strip():
+        raise Unread(f"retoc says nothing about {utoc}: {(done.stderr or '').strip()[:200] or 'exit ' + str(done.returncode)}")
     out = {}
     for line in done.stdout.splitlines():
         cells = line.split()
@@ -35,11 +43,14 @@ def main(folder, only=""):
     for path in game.values():
         names[path.rsplit("/", 1)[-1].lower()].append(path)
     print(len(game), "assets of the game")
+    tables = sorted((p for p in Path(folder).rglob("*.utoc") if only.lower() in p.name.lower()), key=lambda p: p.name.lower())
+    if not game or not tables:
+        raise Unread(f"{len(game)} assets of the game and {len(tables)} archives in {folder}: nothing to compare")
     wrong = 0
-    for utoc in sorted(Path(folder).rglob("*.utoc"), key=lambda p: p.name.lower()):
+    for utoc in tables:
         mine = assets(utoc)
         new = {k: p for k, p in mine.items() if k not in game}
-        if not new or only.lower() not in utoc.name.lower():
+        if not new:
             continue
         twins = {p: names[p.rsplit("/", 1)[-1].lower()] for p in new.values() if p and names.get(p.rsplit("/", 1)[-1].lower())}
         share = len(twins) / len(new)
@@ -52,10 +63,15 @@ def main(folder, only=""):
         if only:
             for p in sorted(new.values()):
                 print("   ", p, "<->", (twins.get(p) or ["-"])[0])
+    print(len(tables), "archives read")
     return wrong
 
 
 if __name__ == "__main__":
     if len(sys.argv) not in (2, 3):
         raise SystemExit(__doc__)
-    raise SystemExit(bool(main(*sys.argv[1:])))
+    try:
+        raise SystemExit(bool(main(*sys.argv[1:])))
+    except Unread as why:
+        print("NOTHING READ:", why)
+        raise SystemExit(2)

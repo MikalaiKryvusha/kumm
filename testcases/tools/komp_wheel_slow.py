@@ -1,12 +1,12 @@
-"""The open shortcut wheel and a kill slow the world together, KrinikOblivionSlowMotion 1.1.0. Cases W1 to W8 of testcases/TC_komp_wheel_slow.md.
+"""The open shortcut wheel and a kill slow the world together, KrinikOblivionSlowMotion 1.1.0. Cases W1 to W9 of testcases/TC_komp_wheel_slow.md.
 
   komp_trials.py open <lock name> <run>         a Full edition with the module of feature/wheel-slowmotion and without SlowMotionShortcutWheel, the game opens and stays open
-  komp_wheel_slow.py step <lock name> <run>     the cases, two minutes. [TESTED: 2026-12-26, t11, testcases/reports/2026-12-26_komp050_t11.md] It ends in a loaded save, so it is the last trial of a game. Exit: 0 green, 1 a red case, 2 no RESULT
+  komp_wheel_slow.py step <lock name> <run>     the cases, two minutes. [TESTED: 2026-12-26, t11, testcases/reports/2026-12-26_komp050_t11.md] It ends in a loaded save, so it is the last trial of a game. Exit: 0 green, 1 a red case, 2 a case nobody could try or no RESULT
   komp_trials.py close <lock name> <run>
-  komp_wheel_slow.py selftest                   no game: the checks of W1 to W5 over a model of our module and over a model of the two mods it replaces, which has to fail
+  komp_wheel_slow.py selftest                   no game: the checks of W1 to W5 and W9 over a model of our module and over a model of the two mods it replaces, which has to fail
 
 The keys are the functions the game itself calls for the wheel, the kill is a command of the console with the hero as the killer. The speed of the world is read in every frame.
-W2 is the control of the kill: when it does not slow the world, the command gives no credit, then W3, W4 and W5 say BLOCKED and a kill by his own hand is needed.
+W2 is the control of the kill: when it does not slow the world, the command gives no credit, then the walks with a kill say BLOCKED, the result is INCOMPLETE and a kill by his own hand is needed.
 """
 from pathlib import Path
 import re
@@ -44,13 +44,16 @@ PLAN = """
  frame() return "begun"
 """
 SAID = 'return tostring(KompSlowEnds).."|"..table.concat(KompSlow or {},"|")'
-# Name, plan, (second, speed of the world). The seconds of the plan, a kill reaches the module up to 0.15 s later.
+# Name, plan, (from second, to second, speed of the world all that time). The seconds of the plan, a kill reaches the module up to 0.15 s later. Between two spans lies what a key
+# and a frame may take. Single seconds stood here until 27 December 2026: a world that ran on for four seconds with the wheel open passed them, judge_old.md of life21 3.
 WALKS = {
-    "W1 the wheel, a tenth while it is open": ("press=0.2 release=5.2 stop=6", ((.1, 1), (.5, .1), (5.1, .1), (5.6, 1))),
-    "W2 a kill, 0.7 s and back": ("kill=0.2 stop=2", ((.1, 1), (.7, .1), (1.3, 1))),
-    "W3 the wheel opens inside a kill and stays": ("kill=0.2 press=0.5 release=2.2 stop=3", ((.7, .1), (1.6, .1), (2.6, 1))),
-    "W4 the wheel closes before the kill is over": ("kill=0.2 press=0.4 release=0.5 stop=2", ((.7, .1), (1.5, 1))),
-    "W5 a kill with the wheel open": ("press=0.2 kill=0.6 release=2.4 stop=3.2", ((.5, .1), (1.9, .1), (2.8, 1))),
+    "W1 the wheel, a tenth while it is open": ("press=0.2 release=5.2 stop=6", ((0, .15, 1), (.4, 5.15, .1), (5.5, 5.9, 1))),
+    "W2 a kill, 0.7 s and back": ("kill=0.2 stop=2", ((0, .15, 1), (.4, .87, .1), (1.2, 1.9, 1))),
+    "W3 the wheel opens inside a kill and stays": ("kill=0.2 press=0.5 release=2.2 stop=3", ((.4, 2.15, .1), (2.5, 2.9, 1))),
+    "W4 the wheel closes before the kill is over": ("kill=0.2 press=0.4 release=0.5 stop=2", ((.4, .87, .1), (1.2, 1.9, 1))),
+    "W5 a kill with the wheel open": ("press=0.2 kill=0.6 release=2.4 stop=3.2", ((.4, 2.35, .1), (2.7, 3.1, 1))),
+    # The walk before cannot see its kill, the wheel alone would do the same. Here the wheel closes first and only the kill can hold the world.
+    "W9 a kill with the wheel open, the wheel closes first": ("press=0.2 kill=0.6 release=0.8 stop=2.4", ((.4, 1.27, .1), (1.6, 2.3, 1))),
 }
 
 
@@ -59,9 +62,25 @@ def near(a, b):
 
 
 def judged(said, wants):
-    """Is the speed right at every named second? said: '<second> <word>' in order, a speed as 'speed 0.100'."""
+    """Is the speed right in every moment of every span? said: '<second> <word>' in order, a speed as 'speed 0.100'."""
     speeds = [(float(t), float(w.split()[1])) for t, w in (x.split(" ", 1) for x in said) if w.startswith("speed")]
-    return all(near([v for at, v in speeds if at <= t][-1], want) for t, want in wants)
+    return all(all(near(v, want) for v in [[v for at, v in speeds if at <= start][-1], *(v for at, v in speeds if start < at <= end)]) for start, end, want in wants)
+
+
+# Walks of a broken world that the single seconds let through: name, what the frames said.
+BROKEN = {
+    "W1": "0.000 speed 1.000|0.200 press|0.200 speed 0.100|0.600 speed 1.000|5.000 speed 0.100|5.200 release|5.200 speed 1.000|6.000 stop",
+    "W2": "0.000 speed 1.000|0.200 kill|0.690 speed 0.100|0.710 speed 1.000|2.000 stop",
+    "W9": "0.000 speed 1.000|0.200 press|0.200 speed 0.100|0.800 release|0.800 speed 1.000|2.400 stop",
+}
+# Those of run t11, 26 December 2026, in the game.
+SEEN = {
+    "W1": "0.000 speed 1.000|0.213 press|0.213 speed 0.100|5.208 release|5.208 speed 1.000|6.013 stop",
+    "W2": "0.000 speed 1.000|0.212 kill|0.229 speed 0.100|0.934 speed 1.000|2.005 stop",
+    "W3": "0.000 speed 1.000|0.214 kill|0.232 speed 0.100|0.512 press|2.215 release|2.215 speed 1.000|3.000 stop",
+    "W4": "0.000 speed 1.000|0.209 kill|0.225 speed 0.100|0.413 press|0.501 release|0.945 speed 1.000|2.015 stop",
+    "W5": "0.000 speed 1.000|0.204 press|0.204 speed 0.100|0.601 kill|2.404 release|2.404 speed 1.000|3.206 stop",
+}
 
 
 def model(plan, pair):
@@ -90,12 +109,26 @@ def model(plan, pair):
     return said
 
 
+def verdict(bad, blocked):
+    """The word of the result and the exit code. What nobody could try is no green, and a red case weighs more."""
+    if bad:
+        return "FAILED: " + "; ".join(bad), 1
+    return ("INCOMPLETE, nobody could try: " + "; ".join(blocked), 2) if blocked else ("nothing failed", 0)
+
+
 def selftest():
     wrong = [f"our module fails {name}" for name, (plan, wants) in WALKS.items() if not judged(model(plan, False), wants)]
     seen = {name[:2] for name, (plan, wants) in WALKS.items() if not judged(model(plan, True), wants)}
-    if seen != {"W3", "W4"}:
-        wrong.append(f"of the two old mods W3 and W4 have to fail, {sorted(seen)} do")
-    print("; ".join(wrong) or "selftest: five walks right for our module, W3 and W4 red for the two mods of 0.4.6")
+    if seen != {"W3", "W4", "W9"}:
+        wrong.append(f"of the two old mods W3, W4 and W9 have to fail, {sorted(seen)} do")
+    for name, (_, wants) in WALKS.items():
+        if name[:2] in BROKEN and judged(BROKEN[name[:2]].split("|"), wants):
+            wrong.append(f"a broken world passes {name}")
+        if name[:2] in SEEN and not judged(SEEN[name[:2]].split("|"), wants):
+            wrong.append(f"what the game said in t11 fails {name}")
+    if verdict([], []) != ("nothing failed", 0) or verdict([], ["W2"])[1] != 2 or verdict(["W1"], ["W2"])[1] != 1:
+        wrong.append("a blocked case is no green one")
+    print("; ".join(wrong) or "selftest: six walks right for our module, W3, W4 and W9 red for the two mods of 0.4.6, three broken worlds red, the five walks of t11 green")
     return bool(wrong)
 
 
@@ -104,6 +137,12 @@ def game():
     import komp_trials as trials
 
     class Wheel(trials.Trials):
+        blocked = ()
+
+        def block(self, name, *facts):
+            self.blocked = (*self.blocked, name)
+            self.say("SEE", name, "BLOCKED: the command gives the hero no credit for the kill", *facts)
+
         def walk(self, plan, victim=""):
             self.g.ask(PLAN, f"{victim};{plan}")
             deadline = time.time() + float(plan.rsplit("=", 1)[1]) + 15
@@ -130,12 +169,12 @@ def game():
             since, credit = len(LOG.read_text("utf8", "replace")), True
             for name, (plan, wants) in WALKS.items():
                 if "kill" in plan and not credit:
-                    self.say("SEE", name, "BLOCKED: the command gives the hero no credit for the kill")
+                    self.block(name)
                     continue
                 said = self.walk(plan, self.person(WOLF) if "kill" in plan else "")
                 if name.startswith("W2") and not any(" speed 0.1" in x for x in said):
                     credit = False
-                    self.say("SEE", name, "BLOCKED: the command gives the hero no credit for the kill", said)
+                    self.block(name, said)
                     continue
                 self.check(name, judged(said, wants), " | ".join(said))
                 if name.startswith("W1"):
@@ -165,7 +204,7 @@ def game():
             after, speed = self.six()
             self.check("W7 he died with the wheel open, after the load the world goes at its own speed", after == own and speed == 1, after, speed)
             said = self.walk("press=0.2 release=1.2 stop=2")
-            self.check("W7 the wheel works after that load", judged(said, ((.7, .1), (1.7, 1))), " | ".join(said))
+            self.check("W7 the wheel works after that load", judged(said, ((.4, 1.15, .1), (1.5, 1.9, 1))), " | ".join(said))
             self.say("SEE", "W8 what it costs:", " ; ".join(x for x in self.told(since) if "count=" in x) or "no minute has passed yet, read the log after the close")
     return trials, Wheel
 
@@ -177,8 +216,9 @@ def main(step="", *rest):
     if step == "inside":
         run = Wheel(trials.WORK / "runs" / rest[0])
         run.case("own_wheel", run.own_wheel)
-        trials.session.say("RESULT", rest[0], "FAILED: " + "; ".join(run.bad) if run.bad else "nothing failed")
-        return 1 if run.bad else 0
+        words, code = verdict(run.bad, run.blocked)
+        trials.session.say("RESULT", rest[0], words)
+        return code
     elif step == "step":
         who, name = rest
         trials.os.environ["KOMP_TRIALS_WHO"] = trials.turn.WHO = who
