@@ -9297,6 +9297,7 @@ none-cheap: the order of the calls inside one answer is seen by no hook of ours
 
 ### EXP-0910 · 2026-12-27 · ❌→✅ · #film #oblivion #voice #claims
 class: subtitle-taken-for-the-spoken-word
+none-cheap: a voice and its subtitle are compared by ear and eye, once for each line that enters a film
 **Context:** three lines of Uriel went into the speech of the film by the text of ru.locres, the note said «checked», no ear had heard them.
 **Result:** ❌ the recording 425700071 says «Найди его и затвори накрепко врата Обливиона», the subtitle of the same line «захлопни пасть Обливиона». Nikolai had been shown the subtitle as the voice. ✅ The recogniser inside ffmpeg wrote down six recordings in half a minute, five agree with their text.
 **Lesson:** the Russian voices of 1C and the Russian text of the game are two translations. A spoken line is quoted by the recording, never by the text file, and no caption stands under it before both are compared.
@@ -9312,6 +9313,7 @@ mechanized: `stage.py` writes a take for the film without loss, `motion.py` name
 
 ### EXP-0911 · 2026-12-27 · ❌ · #team #film #stand #channel
 class: heavy-work-beside-a-held-frame
+mechanized: `machine-lock.mjs status` names the film, `trial060.sh` refuses beside it
 **Context:** the film held the game, its lock named the game alone. The coordinator composed the trial c6 on the same machine, contact sheets were encoded, the operator tried a codec in the same second.
 **Result:** ❌ the answer of the game to a held frame came too late, the channel shut, the game had to be closed, one start and about ten minutes were lost. The takes on the disk stayed whole.
 **Lesson:** a held frame waits for nobody. While a take is written nothing compiles, encodes or unpacks on this machine, whoever does it. The holder of the lock says when a take is over, heavy work goes between two takes or behind the window.
@@ -9320,6 +9322,7 @@ class: heavy-work-beside-a-held-frame
 
 ### EXP-0912 · 2026-12-27 · ❌→✅ · #team #owner
 class: assignment-in-the-last-answer
+none-cheap: an idle seat is seen in `list_chats` alone, house rule 5 makes the seat itself ask since 21:29
 **Context:** the coordinator answered two helpers with their next work in the answer that ends the turn. A stop hook asked for one more line, so another answer stood behind it.
 **Result:** ❌ one seat stood idle from 18:56, another from 18:41, and Nikolai saw it first, 19:05 Minsk · «Там стоят агенты без дела, это плохо». ✅ Both got their work by `send_message` within two minutes.
 **Lesson:** an assignment is a letter of its own, `send_message` with the chat id. The answer that ends a turn may be replaced by the line a hook wants. Behind it `list_chats`: a seat that says «idle» has either finished or never heard.
@@ -9335,6 +9338,7 @@ mechanized: `d5_one.sh guard` asks for the game and ends, nothing is composed be
 
 ### EXP-0914 · 2026-12-27 · ❌→✅ · #team #owner #film #questions
 class: a-question-out-of-an-old-note
+none-cheap: the question of what waits for him is answered by reading STATUS.md in that minute
 **Context:** coordinator 25 had handed over at 19:14 and woke up again at 19:53. His reports to Nikolai named two things as waiting for his word, out of the notes of the handover.
 **Result:** ❌ one question was his own order to decide for ourselves, 11:03. The other was a line he had refused at 19:31, put before him again at 20:08. His answer of 20:09 stands in EPIC.md. ✅ The coordinator had both decisions in `STATUS.md` and `EPIC.md` already.
 **Lesson:** what waits for his word is read in that minute from `STATUS.md` and from the file of the matter, never from a memory or a farewell. A question first passes one test: has he already given it to us to decide? About the film the answer is yes.
