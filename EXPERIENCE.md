@@ -9367,3 +9367,11 @@ mechanized: `Ready` in komp-film4/test_stage.py, no word about the hour under a 
 **Result:** ❌ clear sky over the gate, no error anywhere, 35 tests green. ✅ One question to the game, `ATMSubsystem` with the blend of each weather, named the cause in a minute: a weather is an event of the clock, an hour set back or said once more puts it out. ✅ Stills before the takes caught three such silent faults, the storm, the raised fists, the hood over the eyes, no take was lost to them.
 **Lesson:** tests against stand-ins prove what I say to the game and never what the game makes of it. After a command that sets a state read the state back, and look at a still before every take in a new place.
 **Trigger:** «set», then «set again to be sure» → read it back instead.   → link: testcases/tools/komp-scene/REMOTE.md, the last lines
+
+### EXP-0918 · 2026-12-27 · ✅ · #saves #dataloss #cleanup #oblivion #stand
+class: a-run-folder-is-more-than-its-pictures
+none-cheap: the check is `.work/film4/op/media_saves.py`, a cleaner reads this entry first
+**Context:** «put the pictures in order, delete the copies of closed runs». A run folder of the stand looks like stills and logs.
+**Result:** ✅ each of 303 run folders holds `backup/SaveGames`, the saves of Nikolai as they were before that start. In 268 every save lies byte for byte in the newest backup too. In 35, of 22 and 23 December, seven files lie nowhere in it: two autosaves, a quicksave, settings, lists. Deleted whole, those folders would have taken the last known copies with them. Some hold the only sound recordings and frame times of their cases as well.
+**Lesson:** before a run folder goes, compare its saves by SHA-256 with the newest backup, look for its bare name in both repositories and in the open handovers, and look for wav, csv and mp4. One «no» keeps the folder.
+**Trigger:** `rm-tree.mjs` with a path under `.work/*/runs`.   → link: `.work/coord27/media_order.md`, house rules 15, 47 and 54
