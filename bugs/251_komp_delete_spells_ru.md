@@ -45,3 +45,12 @@ At 17:56 the owner approved the two restoration commands. The game acknowledged 
 - Fixing: build 8 by combat23, both orders of events go into its stand, then a second pair of eyes, then D1 again on a throwaway hero. D2 to D4 wait for a green D1.
 - 🔴 **The key «Del» wants its own frame,** [OWNER] 27 December 2026 19:33 Minsk · «Кнопочку Del нужно же помещать в нативный контейнер, чтобы стиль UI/UX был соблюден». In `D1_button_page.webp` R and Escape stand in frames and Del is glued to the word: `magic.cpp` hands the footer one title «Del  Удалить». The native way, read by life21 2: `modern_footer.BA_Box`, `WBP_Modern_Menu_Player_BoundAction_C`, the key in `KeyboardOverlay` and `InputKey`, the word in `Text_ActionName`. The check `.work/team21/life21/magic_footer.lua` asks for both apart.
 - Build 8, DLL 8f28c1b29474, 19:44: waits for its own window to go, takes the first empty text as «not shown yet», Del in the key of its own. Read by life21 2, `.work/team21/life21/review8/result.md`, 16 mutations refused. Not seen in the game yet.
+
+## Build 8 in the game, 27 December 2026, 21:16 to 21:26, run d527first on the trial d5
+
+- ✅ «Del» stands in the native key frame beside R and Escape, `native_Del_kb8_first.webp`, his word of 19:33.
+- ✅ The question on the screen is whole, «Удалить заклинание «Звездный свет»?», `D1_button_question.webp`.
+- 🔴 «Да» would delete nothing: in the millisecond of the question the module writes «revoked ticket=1 reason=no active message instance». No answer was sent, the hero kept his spells.
+- **Cause, seen in the live game,** `.work/pack15/d527first_dialog_probe_212438.out`: `currentDialog()` climbs the outers of the magic page, and these are `VAltarGameInstance`, `GameEngine`, `Package`. The layout with the `ModalStack` is an outer of the message itself: `WBP_ModernMenu_Message_C`, `WidgetTree`, `WBP_PrimaryGameLayout_C`, `VAltarHud`, `Level`. Its `DisplayedWidget` shows the message at once, so no waiting is needed. `VAltarHud` has no reflected property for the layout, `d527first_hud_probe_212557.out`, and there is one layout in the world.
+- The double of the tests had the chain of the code and not that of the game, so it was green. The stand read the marker of the view model, `KrinikSpellPrompt1`, instead of the text a player sees.
+- Fixing: build 9, life21 3, since 21:27, then D1 to D4 once more.
