@@ -55,3 +55,8 @@ At 17:56 the owner approved the two restoration commands. The game acknowledged 
 - The double of the tests had the chain of the code and not that of the game, so it was green. The stand read the marker of the view model, `KrinikSpellPrompt1`, instead of the text a player sees.
 - Build 9 source and stand prepared by life21 3. The coordinator applied the stand patch on top of D4. Both reads now use the visible rich text under the active modal. The view model still carries the ticket.
 - Offline run at 21:36 Minsk, `python -B -X utf8 testcases/tools/test_komp_magic_delete.py .work/pack15/r24b_komp_magic_delete_181206.out -v`. Eight cases passed, including damaged text, selection change and exact RU and EN. This verifies the stand on doubles. Require the native checks, D1 in the new build and only then D2 to D4.
+
+## Build 9 in the game, 27 December 2026, 23:42 to 23:43, run d628first on the trial d6, catalogue 132a36fb18fb
+
+- ✅ D1 by the button and by the key Del, Full RU, a disposable hero: the question names «Звездный свет», «Да» takes this spell alone from the list on the screen and from the hero, no second question. Eight checks of eight, [report](../testcases/reports/2026-12-27_komp060_d6.md), stills `D1_button_*` and `D1_key_*` of the run.
+- Owed: D2 to D4, Full EN, D5 to D7, D6 with a restart behind the deletion.
