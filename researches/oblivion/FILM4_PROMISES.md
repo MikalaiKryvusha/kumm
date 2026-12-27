@@ -17,6 +17,8 @@
 
 **Placements.** Mods add 1105 people and creatures to the world, 763 of them point to a base with aggression 100 and 629 of those start switched off until a quest wakes them. County Bounties 421, Fighters Guild 157, Mages Guild 101, Knights of the Nine 36, Arena 20, Little Locations 14. Ruins of Sutch adds none, so no enemy may be filmed there as new.
 
+**Seen in the game or only read in the files,** 27 December 19:13. Seen or measured: FPS and stutters, the lamps of the towns and roads. Read in the files alone: the number of places, the 58 enemies, the contracts of the guilds, the endless Arena, the growth of every skill but Alchemy. 🔴 The ruins of Sutch are out: [OWNER] 27 December 2026 19:12 Minsk · «"У форта Сатч поднялись руины ЦЕЛОГО ГОРОДА!" Очень громко заявляешь, а заявление проверил в игре? В игре это пара несчастных камней». The round through the thirteen mods and the next window of the film look at the rest, each gets a still or loses its line.
+
 **For the camera.** The minotaur of the Arena belongs to the 58: ArenaInfinitum.esp, base 005385, reference 005390, he waits in ArenaCombatantsHolding. The two minotaurs in the wild at 85377 47123 1773 and 85155 47352 1774 are new placements of an old base, LittleLocations.esp 0009E2 and 0009E3. The lich of Ceyatatar, «Вассал Арананги», MagesGuildInfinitum.esp 000EFE, comes with his quest. None of them has been seen by the camera yet.
 
 **A film made frame by frame proves neither FPS nor smoothness.** The proof is the table of the flights, never the take.
