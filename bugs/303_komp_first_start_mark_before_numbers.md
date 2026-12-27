@@ -3,7 +3,7 @@
 > **Created:** 2026-12-24 22:48 +03:00 +03:00 Minsk · seat care047b, found by the judge pass over the works of 24 December, [report](../testcases/reports/2026-12-24_judge_outside_046.md), finding 1
 > **Parent:** [bug 301](301_DONE_komp_reset_slider_forgets.md), its case L5 moved here · [plan 182](../../OblivionRemastered/plans/182_komp047.md), pack 0.4.7
 
-**Status:** 🔴 OPEN, for pack 0.4.7. The coordinator main045l decided on 24 December 2026 22:46 that it does not hold 0.4.6
+**Status:** 🔧 the repair is public in pack 0.5.0, the numbers stand beside the mark in `levels.txt` from the first start on. C1 and C2 pass on the published `main.lua` in `komp_first272.lua`, its broken copies are red, 27 December 2026 13:36. **Fixed, not tested in the game:** C3 and C4 are the next step and close it. The coordinator main045l decided on 24 December 2026 22:46 that it does not hold 0.4.6
 **Severity:** S3 by its reach, a wrong picture and no harm to a save, but it stays until the player changes a level of quality
 **Version/build:** KrinikOblivionGraphics build 31 and 32, pack 0.4.6. Packs 0.4.2 to 0.4.5 do not have it, they set the numbers anew at every start, that was bug 301
 **Fixing:** by graphics047b together with L5, branch `feature/transparent-settings`, before 0.4.7
@@ -47,8 +47,8 @@ The design of graphics047 in bug 301, L5, closes both ways: the file keeps the n
 
 ## Cases
 
-- [ ] C1, model `testcases/tools/komp_first272.lua`: first start on Low, the map is dropped before a save, second start. Build 32 is red, the repair green.
-- [ ] C2, the same for a removal and a new installation, way B.
+- [x] C1, model `testcases/tools/komp_first272.lua`: first start on Low, the map is dropped before a save, second start. Build 32 is red, the repair green.
+- [x] C2, the same for a removal and a new installation, way B.
 - [ ] C3, game: levels on Low, no `levels.txt`, start into the world, end the process by its number, start again: the numbers of Low in row, file and engine.
 - [ ] C4, neighbour: R on a slider stays R over two restarts, L2 of bug 301.
 
