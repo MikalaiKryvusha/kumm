@@ -715,6 +715,15 @@ The KUMM [local PostToolUse handler](tools/hooks/philosophy-moment.mjs) adds an 
 52. **Keep the Oblivion internals notebook current.** Before investigating a game mechanism, read [the instance and engine notes](../OblivionRemastered/researches/132_instances.md) and their linked controls. Record the verified call, version, result, failed paths and scope while working. Link new evidence from the project map so the next session can reuse it.
     [OWNER] 2026-12-15 17:07 Minsk · verbatim in commit fe595de5, PROJECT_HISTORY.md, Preserving the game interface and accumulated knowledge.
 
+### Rule 58
+
+**Audio and video review in Codex**
+
+1. Find the available audio and video tools at the start of a media task. Try a short interval of the actual file. A missing desktop player or a failed thumbnail does not establish that Codex cannot hear or inspect the recording. Respect the project's sharing limits when a tool uploads local media.
+2. For audio, listen to the recording and the resulting mix. In Codex, pass a supported audio file or decoded WAV to the audio input. Split long recordings into overlapping intervals if needed. Check words, delivery, pauses, masking and unwanted sounds. Use meters and transcripts to locate problems, then listen again after changes.
+3. For video, use Video Understanding when available. For a local file, call `get_metadata` and reuse its returned `source_ref` in `video_view`. Request frames and audio from the same time window when sound is present. Use an overview to locate events, then inspect adjacent frames at the source frame rate. Follow the action from preparation through consequence. Use small groups of legible frames and full-resolution crops for details.
+4. For a film take, follow [SHOOT.md](manuals/cinematography/SHOOT.md) for full coverage, playback speed and independent verdicts. Check the finished edit again across cuts, including captions and audio sync. Record the file, time range, observations and any checks still open. Distinguish frame-by-frame inspection from real-time playback. If a tool fails, try another supported path and report the precise remaining gap.
+
 ### Rule 57
 
 Use Tailscale Serve for interactive phone pages, including comparisons, selections and forms. [Owner decision](PROJECT_HISTORY.md#26-december-2026--phone-pages-through-tailscale).

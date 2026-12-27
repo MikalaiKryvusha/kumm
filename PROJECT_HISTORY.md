@@ -1,5 +1,14 @@
 # KUMM — Project History (the chronicle)
 
+## Codex audio and video review
+
+27 December 2026, Minsk (UTC+03). Recorded 2026-12-27 19:58 +03:00. [House rule 58](HOUSE_RULES_REFERENCE.md#rule-58).
+
+- [OWNER] 19:53:06 · «ChatGPT Codex должен уметь слышать звуки и видеть видео, пользуйтесь этими его возможностями»
+- [OWNER] 19:56:56 · «Запишите в какон проекта, что важно помнить об этих возможностях и эффективно их использовать»
+
+During film 4 review, Codex listened to the recorded voices and effects, then checked the mix in overlapping audio intervals. Video Understanding opened the silent take `pT_02.mp4` and the rejected `film4_ru.mp4` with sound. At 60 fps the torch was still visible at 63.5167 s and gone at 63.5333 s. Reviewing the surrounding audio exposed the sound that accompanied the disappearance.
+
 ## 27 December 2026 · The head of the handover of coordinator 23, moved by 24
 
 Verbatim, moved out of STATUS.md at 18:3x. The points 3 and 5 of its list are closed or stand anew in the section of 24.
