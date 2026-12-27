@@ -42,7 +42,7 @@ for source,output in [('plan96_comparison.html','compare.html'),('lived_comparis
     generated=(tools/source).read_text('utf8').replace('DATA96',(review/'sheep.json').read_text('utf8'))
     require(generated==(review/output).read_text('utf8'),output)
 spec=load(O/'plans/95_trailer_3_scenes.json')
-tracks=load(K/'.work/komp_research/film3/pace/cut17.json')
+tracks=load(Path('F:/ai_sandbox/KUMM_TEMP/film3/sources/pace/cut17.json'))
 cursor=spec['header']['frames']
 for shot,row in zip(spec['scenes'],tracks,strict=True):
     assert [shot[k] for k in ('take','source_in','frames','captions')]==row

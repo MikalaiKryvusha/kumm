@@ -1,0 +1,74 @@
+# Epic game films: what the craft says and what we do with it
+
+> **Created:** 2026-12-27 11:08 +03:00 · [OWNER] 27 December 2026 11:03 Minsk · «Давай со мной не будем согласовывать, давай на твоё усмотрение» · «Гугли, как Близард делает свои шикарные синематики варкрафта». He asked to study Blizzard's cinematics and the notes of the best directors, writers, stagers and producers, and left the film to the agent's judgment
+> **Parent:** [field sheet](SHOOT.md) · **Applied in:** [plan 188](../../../OblivionRemastered/plans/188_film_4_wow.md)
+> **Status:** read on 27 December through page readers and search. Lines marked (search) rest on a search summary, the page itself was not opened. Not opened at all: Blizzard's «Making the Scene», the full CG Channel interview on Wrath of the Lich King, the transcript of Stanton's talk.
+
+## Lessons and decisions
+
+| Lesson | Who says it | Our decision |
+|---|---|---|
+| The viewer goes through an emotional journey. The feeling is carried by characters, music, edit and camera together | Jeff Chamberlain, Blizzard, [Behind the Cinematic](https://www.behindthecinematic.com/people/jeff-chamberlain/): «at the end you actually feel like you went through an emotional journey watching it» | One hero walks through the whole film, from the dark to the dawn. No tour of features |
+| An object carries the story | Blizzard panel on Legion, the compass, [transcript](https://warcraft.blizzplanet.com/blizzcon-2015-world-of-warcraft-cinematics-the-road-to-legion-panel-transcript/5/): «a story-point item in this entire cinematic is the compass» | Light is the object: torch, lanterns, spell, dawn. Every chapter turns on a light |
+| Music first, an animatic to temporary music, many rounds, then the expensive work | Chamberlain, same page. Koizumi, [Toon Boom](https://www.toonboom.com/meet-the-story-artists-behind-the-wow-factor-at-blizzard-entertainment): «We keep doing that process until the animatic is the best it can be!» | A rough cut of small takes on the real music. 4K starts when the rough cut works |
+| Sound is half of it | Blizzard panel, [transcript](https://warcraft.blizzplanet.com/blizzcon-2015-world-of-warcraft-cinematics-the-road-to-legion-panel-transcript/13/): «sound is half-the-equation at minimum» | Under the music lies the sound of the game: steps, wind, fire, thunder, the crowd. The film of 0.4.0 had music alone |
+| Show the special thing at once | Derek Lieu, [PC Gamer](https://www.pcgamer.com/the-art-of-making-effective-game-trailers/): «showing the game's principal unique feature as soon as possible to capture your interest» | The first change without and with the pack comes at the second bar. The logo stands at the end |
+| Escalate, say a thing once, stop | Ross Evison, [Sundance](https://www.sundance.org/blogs/an-industry-insiders-top-tips-on-cutting-a-trailer-3/): «Escalate, escalate, escalate then stop!» · «Say something once... Move on.» | Each chapter is larger than the last. The three changes use three different means: a hard cut, a column passing the lens, a torch that is raised |
+| The best picture belongs to the biggest peak of the music | Derek Lieu on [Riven](https://www.derek-lieu.com/blog/2024/7/21/riven-remake-launch-trailer): «I always save the best and most kinetic images for the biggest musical peaks» | Bar 28, the loudest one, belongs to the four mages |
+| Clear on a small screen, movement across the whole frame | Derek Lieu, [Capture for the Backseats](https://www.derek-lieu.com/blog/2019/11/25/capture-for-the-backseats): «Clarity is king in a fast cut trailer» | Spells cross the frame from edge to edge. One event in a shot of one bar |
+| It has to work without sound | Noam Kroll in [Jonny Elwyn](https://jonnyelwyn.co.uk/film-and-video-editing/how-to-edit-a-movie-trailer/): «fully watchable, even on mute» | Every rough cut is looked at once without sound and at the width of a phone |
+| People make things big | Greig Fraser on Dune, [Inverse](https://www.inverse.com/entertainment/dune-2-greig-fraser-interview): «The trick is people» | A small figure of the hero stands in every large view |
+| Dusk for night | Fraser, same page: «we actually wanted to do dusk-for-night rather than day-for-night» | Night is filmed at the last light, when roofs and hills still have an edge. The hour is chosen by eye, 20:00 is the first try |
+| What stays dark matters, a lamp in the frame explains the light | John Alton through Roger Deakins, [StudioBinder](https://www.studiobinder.com/blog/roger-deakins-cinematography-tips-techniques/): «It's not what you light, it's what you don't light.» | No raised gamma, no light without a source. The source stands in the frame |
+| Emotion before story, story before rhythm, then the path of the eye | Walter Murch, [StudioBinder](https://www.studiobinder.com/blog/walter-murch-rule-of-six/) (search) | When a cut on the beat hurts the feeling, the beat gives way. The brightest point at the end of a shot is where the next one begins |
+| Return to the hero inside a battle | Peter Jackson, [AV Club](https://avclub.com/the-hobbit-battle-of-the-five-armies-ends-with-a-45-mi-1798273379), «battle fatigue» (search) | In the Arena every second shot belongs to our mage |
+| Movement on several depths, weather in the frame | On Kurosawa, [Fstoppers](https://fstoppers.com/education/what-we-can-learn-how-kurosawa-used-movement-his-films-189700), [filmmaking.net](https://filmmaking.net/blog/256/Composing-movement,-Kurosawa-style) | Rain, snow, smoke or wind behind the figure, the figure itself, the camera. Never all three at full strength |
+| Two plus two, not four | Andrew Stanton, Pixar, [SlashFilm](https://www.slashfilm.com/2228181/quote-of-the-day-andrew-stanton-audience/) (search) | The picture shows the change, the caption names the theme. No caption explains the picture |
+| The action must not drown the person | Kevin Feige on The Avengers, [Rotten Tomatoes](https://editorial.rottentomatoes.com/article/kevin-feiges-oral-history-of-the-marvel-cinematic-universe) (search) | The hero is recognised by his outline in every chapter: one robe, one hood, one torch |
+| The last picture stays | Ross Evison, Sundance, same page: «The final image is important» | The hero at dawn before the capital, then the logo |
+
+## What the stand can stage
+
+Read from [REMOTE.md](../../testcases/tools/komp-scene/REMOTE.md) and the tools on 27 December, with the answer of coordinator 18 at 11:09.
+
+| Task | Way | State |
+|---|---|---|
+| Put a person or a creature | `g.put(<base>, <distance>)` in `komp-texts/texts.py`, `Combat.place` in `komp-combat/cases.py`. The new number is 0xff…, found by `VTESObjectRefComponent.FormIDInstance` | works |
+| Dress, arm, turn him | `"<number>".additem`, `equipitem`, `setav`, `addspell`, `setpos`, `setangle z` in one line with the number | in the code, first check for a person |
+| Hold and release a fight | Build the frame with `tcai` off, then on. `tcai` and `tai` are toggles | works |
+| The hero casts | `player.addspell`, `SelectPlayerSpell <form>`, `press("Combat/IA_Game_Combat_Cast", 3)`, `v11.py` | in the code |
+| Another mage casts at a given frame | No tool. Film the fight with a margin and cut on the flashes | untried by command |
+| The hero walks a path | `WALK` in `komp_film047.py`, the input of the player on every frame, the view turns smoothly | works |
+| Freeze a pose | `hero.Mesh.bPauseAnims`. Poses come last, menus and saves stop behind them, the quick load heals | works |
+| Camera with lens and depth of field | `CAMERA` in `komp_rings.py`, `FRONT` in `shots18.py`: a CameraActor, `SetFieldOfView`, `DepthOfFieldFstop`, `SetViewTargetWithBlend`. Give the view back to `GameCamera()` | works |
+| Orbit, follow, spline | The same camera, its place on every frame from `ExecuteInGameThreadAfterFrames(1, …)`. The points are computed in Python | parts work, the whole untried |
+| Slow the world | `PACE` in `komp_common047.py`. With held frames: film 2 s and compare the way of a projectile | in the code |
+| Weather | `fw <form>`: Clear 00038EEE, Cloudy 00038EF0, Overcast 00038EEC, Fog 00038EEF, Rain 00038EF2, Thunderstorm 00038EF1, Snow 00038EED. The hour first, then the weather, the clock running for 15 to 20 s | clear and cloudy work, the other forms are read from Oblivion.esm |
+| Night and storm in the Arena | ICArena 00037867, ArenaMatchCell 00091B46 and ChorrolArena 0001C60F behave like outdoor cells with the climate 0000015F, so hour and weather should reach them | read from Oblivion.esm, not seen |
+| A light of our own | `BeginDeferredActorSpawnFromClass` with a PointLight. Never touch the sun by `SetIntensity` | idea |
+| Sound of the game | `komp-audio/game_sound.cpp`, built by `build.cmd`, takes the sound of the process of the game alone. On the hidden desktop the game is almost silent, record on the visible one, `visible.py` | works on the visible desktop |
+
+`visible.py`, `shoot16.py`, `v11.py` and `shots18.py` are kept in `.work/film4/kit`.
+
+**Seen working, from the pages**
+
+- Exactly 60 frames for a second of the world, 4K, none lost, on a hidden desktop: `komp-foliage/film.py`, fixed frame rate, every frame held and copied. A Lua function runs on every held frame, so camera and actors can be driven by the number of the frame.
+- The speed of the world by `SetGlobalTimeDilation`.
+- A free camera, `wcam "x y z yaw pitch"`, and a dolly between two points, `komp-mods045/film.py dolly` [NOT-TESTED]. A `CameraActor` as view target that follows the bones of the hero, `CAMERA` in `komp_rings.py`.
+- Curved flights with a changing field of view, `film3` of the December stand, takes and numbers in [plan 95](../../../OblivionRemastered/plans/95_trailer_3_scenes.json).
+- Weather, hour, moon and aurora by command, the same plan.
+- People and creatures placed, turned, held (`tcai`, `tai`), sent into a fight (`"<number>".startcombat`). A squad and a row of daedra stood and walked for the gate of Kvatch.
+- Aim on every frame until the spell has left, `TRACK` in `komp-combat/cases.py`.
+
+**In the engine, untried by us**
+
+- Animation montages on a chosen actor, stop and go on from a frame.
+- Camera shake, Level Sequence and the cine camera through UE4SS.
+- A slow change of the speed of the world inside held frames.
+
+**Traps that cost a run**
+
+- `draw` with empty hands shuts the channel. `addscriptpackage` breaks the exit. A method asked of an empty object ends the game.
+- `coc` to a bare town name ends the game, ask `komp_cells.py` first. After a travel the remote is locked for 45 s.
+- A placed body fades in for 1.5 s. A camera close to the hero shows him transparent, `SOLID` in `komp_rings.py`.
+- Four travels with 4K stills fill the memory. Four or five places for one start.

@@ -35,6 +35,8 @@ Record what the owner saw and which version the verdict applies to. A good still
 - [OWNER] 21:19 Minsk · «Вот теперь дом в бруме сняли красиво». Applies to the stills of the entrance, Kynareth and the reading corner.
 - [OWNER] 21:21 Minsk. The requested sequence was an overall view, statue, then chair and table. At 21:30 he reduced the porch edit to five seconds.
 - [OWNER] 21:32 Minsk · «Только пролет к столику более-менее.» The first two moves failed the owner's creative review. Keep the five-second assembly as a rejected study. Rework the camera paths before offering another cut.
+- [OWNER] 27 December 2026 10:51–10:59 Minsk, on the film of 0.4.0 · «игроков мало интересуют технические вещи, их интересует ВАУ эффект» · «Стоит показывать крупно и эпично». Viewers wrote that it looked like the vanilla game. Show what the pack adds before the eye, aim for a wow effect, leave the technical points out, cut twice as fast and on the bar of the music. Show it large and epic, no single small mod such as the chameleon. The captions keep his big themes, and every theme gets a picture that proves it. His example: four mages flood the Arena with flashes at night while the caption tells of the endless fights and quests. See [plan 188](../../../OblivionRemastered/plans/188_film_4_wow.md).
+- [OWNER] 27 December 2026 11:03 Minsk, on film 4 · «Давай со мной не будем согласовывать, давай на твоё усмотрение». No more approvals with him, the film is left to the judgment of the agent. Study Blizzard's cinematics and the best directors, writers, stagers and producers. The lessons, our decisions and what the stand can stage are in [EPIC.md](EPIC.md).
 
 ## When a client starts filming
 

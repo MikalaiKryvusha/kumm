@@ -18,7 +18,7 @@ Windows, installed Full RU, temporary UE4SS development stand in .work/komp_rese
 | 2 | 2026-12-12 23:18:56 +03:00 | `Send-Bench 'film3 11 16 74700 -63800 6630 23 -12 88100 -37000 1270 -2 -11 3550 -1370 120'` | Island 03. |
 | 3 | 2026-12-12 23:32:33 +03:00 | `Send-Bench 'film3 7 19 62787 83194 5092 286.4 -8.8 57833 88829 2480 250 -6 497 719 -314'` | Well 11. |
 | 4 | 2026-12-12 23:47:37 +03:00 | `powershell -NoProfile -File tools/Run-Benchmark.ps1 -Scenario lanterns -Label lanterns -Pass perf -After keep -Session fresh -Profile own -NoWarmup -Pin -MaxRestarts 0` | From quest_actions with KOMP_PROFILE=full and direct launch. PSO wait 66 s, live rider, collision check. |
-| 5 | 2026-12-12 23:53:49 +03:00 | `python -X utf8 .work/komp_research/film3/render.py master RU EN` | 0. All three outputs decoded. |
+| 5 | 2026-12-12 23:53:49 +03:00 | `python -X utf8 F:/ai_sandbox/KUMM_TEMP/film3/sources/render.py master RU EN` | 0. All three outputs decoded. |
 | 6 | 2026-12-12 23:55:24 +03:00 | `powershell -NoProfile -File .work/komp_research/stoptest.ps1` | Settings and two rolling saves restored. Verified the original Plugins.txt before removing the exact test ESP. |
 
 ## 4. Checks
@@ -39,9 +39,9 @@ Functional run: Launched both test sessions. Read the UMG dialogue and announcer
 
 ## 6. Traces
 
-- `.work/komp_research/film3/` contains the separate captures, render.py, routes.json, stream-wait.ps1, stream.log, captionSample.webp, RUcheck.webp and ENcheck.webp. The camera extension is in `.work/komp_research/quest_actions/mods/ue4ss/OblvBench/Scripts/bench.lua`. Initial copy in film3/before.lua. Render again from KUMM via `python -X utf8 .work/komp_research/film3/render.py captions master RU EN`.
+- `F:/ai_sandbox/KUMM_TEMP/film3/sources/` contains the separate captures, render.py, routes.json, stream-wait.ps1, stream.log, captionSample.webp, RUcheck.webp and ENcheck.webp. The camera extension is in `.work/komp_research/quest_actions/mods/ue4ss/OblvBench/Scripts/bench.lua`. Initial copy in film3/before.lua. Render again from KUMM via `python -X utf8 F:/ai_sandbox/KUMM_TEMP/film3/sources/render.py captions master RU EN`.
 - `.work/komp_research/batch91/` holds 21 downloaded archives. [Decisions](../../../OblivionRemastered/researches/92_mod_report.md). [Screen evidence](../../../OblivionRemastered/releases/0.4.0/comparison/lanterns91/overlap5.webp).
-- `../OblivionRemastered/releases/0.4.0/film/third/` contains the local cuts and previews. Earlier films untouched.
+- `F:/ai_sandbox/KUMM_TEMP/film3/films/third/` contains the local cuts and previews. Earlier films untouched.
 
 ## 7. Verdict
 

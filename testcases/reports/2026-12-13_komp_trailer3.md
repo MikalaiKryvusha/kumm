@@ -8,7 +8,7 @@
 
 ## 2. Contour
 
-Windows, native real-game capture 3840 × 2160 at 24 fps SDR for the editing pass, FSR quality, generation off, game developer remote. Rebuild from KUMM via `python -X utf8 .work/komp_research/film3/pace/cut17.py RU`. Final target 60 fps remains separate.
+Windows, native real-game capture 3840 × 2160 at 24 fps SDR for the editing pass, FSR quality, generation off, game developer remote. Rebuild from KUMM via `python -X utf8 F:/ai_sandbox/KUMM_TEMP/film3/sources/pace/cut17.py RU`. Final target 60 fps remains separate.
 
 ## 3. Runs
 
@@ -16,7 +16,7 @@ Windows, native real-game capture 3840 × 2160 at 24 fps SDR for the editing pas
 
 ## 4. Checks
 
-Hygiene: film 1, film 2, the master and selected material retained. Later cleanup removed exactly 22 superseded outputs, 7,692,110,771 bytes. Paths recorded in .work/komp_research/film3/pace/removed-v7.csv.
+Hygiene: film 1, film 2, the master and selected material retained. Later cleanup removed exactly 22 superseded outputs, 7,692,110,771 bytes. Paths recorded in F:/ai_sandbox/KUMM_TEMP/film3/sources/pace/removed-v7.csv.
 
 Functional run: ffprobe reported H.264 3840 × 2160 × 1680 frames and AAC for 70.000 seconds. Stand restored the configuration and rolling saves. Baseline 647 objects verified. The owner's copy in D drive root was left intact. Project copy matched SHA-256 0fb2406d6978dd797ce2bbbf07a50a1d59dd787fdd2b0106e16da6cc37bbf8a8 at copy time.
 
@@ -26,7 +26,7 @@ Functional run: ffprobe reported H.264 3840 × 2160 × 1680 frames and AAC for 7
 
 ## 6. Traces
 
-The local cut and exact v7 close-up live under OblivionRemastered/releases/0.4.0/film/third. The lower shot spans 201 frames, captions end at 177, last 24 are clear of text. Black transition frames start at 1410, with 18 frames of fade-in from frame 1426 on the quiet phrase.
+The local cut and exact v7 close-up live under F:/ai_sandbox/KUMM_TEMP/film3/films/third. The lower shot spans 201 frames, captions end at 177, last 24 are clear of text. Black transition frames start at 1410, with 18 frames of fade-in from frame 1426 on the quiet phrase.
 
 ## 7. Verdict
 

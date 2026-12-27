@@ -391,6 +391,15 @@ An arrow that has hit something goes at the age of min(age at the hit + `ArrowDu
 
 In Tamriel three `DirectionalLightComponent` stand: the sun, 750 at noon, pitch -56, `DirectionalLight_Moon` and `Thunder`, both 0 at noon. Sun and moon have `bCastCloudShadows` true and a `LightFunctionMaterial` made at run time. The clouds are a `VolumetricCloudComponent` of `BP_VolumetricCloud_Cinematic`. A thing in the open gets another light from second to second: one view of a book, seven shots in twenty seconds, 14.2 to 19.8 in linear light. With `bCastCloudShadows=false` and `SetLightFunctionMaterial(nil)`, which makes the engine build the light anew, seven times 23.63, and it stayed so for 40 s and over `set gamehour`. Which of the two carries the shadow has not been told apart. Used for the shoot of the pictures alone, `EVEN` in `komp_items_shoot.py`. A measurement of light, colour or pictures in the open air wants the same.
 
+### Lamps, weathers and the Arena (27 December 2026, 1.512.105.0, read in Oblivion.esm and in the plugins of f17, not seen in the game yet)
+
+- **A road lantern is an activator.** Lanterns of Cyrodiil and Lumière place the base 000011F9, editor id `AnvilDockLampSound01`, type ACTI. A search for «lantern» or for LIGH records misses 421 of them. The take riderC of film 3 shows one burning in the wood.
+- **Towns are worlds of their own** in the coordinates of Tamriel: ICTalosPlazaDistrict, SkingradWorld, CheydinhalWorld, BrumaWorld. The lamps of Rabbit's mods stand there. Whether they are seen from outside is open.
+- **Weathers for `fw`:** Clear 00038EEE, Cloudy 00038EF0, Overcast 00038EEC, Fog 00038EEF, Rain 00038EF2, Thunderstorm 00038EF1, Snow 00038EED, the storm of the gates 000836D5.
+- **The Arena:** ICArena 00037867, ArenaMatchCell 00091B46 and ChorrolArena 0001C60F are inner cells marked «behaves like outdoor» with the climate 0000015F. ArenaInfinitum.esp has ten fighters, 000ED7 and 000EDC are mages with shock, ice, fire and summoning.
+
+Tools and places: [plan 188](../../../OblivionRemastered/plans/188_film_4_wow.md).
+
 ### Glass of the small things (26 December 2026, Steam 1.512.105.0, read from the archives, not seen in the game)
 
 The bulbs of alembic and retort carry `MIC_apparatusnovice_glass`, the hourglass `MIC_hourglass01_glass`, the crystal ball `MIC_crystalball_ball01`, all below `/Game/Art/Environment/clutter/magesguild/`. All three are children of `/Game/Materials/Template/BaseMaterial/MIC_T_BaseMaterial_Translucent_UseRefraction` and set `Opacity ` (a blank ends the name), `Metallic`, `MetalicMax`, `RoughnessMin`, `Refraction_Index`, `RefractionDepthBias`, `Emissive Adjustment`. The models of the glass are parts of their own, `SM_apparatusalembicnovice_glass`, `SM_apparatusretortnovice_glass`, `SM_hourglass01_glass`, `SM_crystalball_ball01`. Read with `retoc to-legacy -f clutter/magesguild/`, 20 seconds. What he wants of it: [idea 41](../../ideas/oblivion/41_glass_like_on_the_pictures.md).

@@ -142,7 +142,7 @@
     them (checked 2026-11-13 21:1x). The harness's own temp (its scratchpad, background-task output) follows the Windows USER `TEMP` — `F:\Temp` since 2026-11-13
     22:4x (dossier row `TEMP`), never `D:\Temp`. `D:\Temp` is the owner's folder: the agent never writes, reads or deletes there — not even the harness scratchpad
     that lives under it. When a piece of work is done (committed, shipped), delete its heavy working files at once, file by file: unpacks, copies of paks,
-    frames, builds. What a later chat needs goes into a repository (STATUS, `plans/`, `researches/`, the pack), never into `.work\`. A work tree outside
+    frames, builds. What a later chat needs goes into a repository (STATUS, `plans/`, `researches/`, the pack), never into `.work\`. **Heavy video lies on F,** in `F:/ai_sandbox/KUMM_TEMP/<topic>/`, one common folder for all of it, never beside it and never in the root of F, its README.md names what may go. `[OWNER]` 2026-12-27 11:16 to 11:19 +03:00 · PROJECT_HISTORY.md, Film 4 and the place of heavy video. A work tree outside
     `.work\` (`_paksview-*`, `_text-extract-*`) is named in STATUS with its size and the task that needs it; when the task closes, the tree goes.
     Explicit garbage of the agent's own work (a stale stand, a build, an unpack, frames, logs under `KUMM\.work\` or the pack's `_scratch\`) is deleted at once
     without asking, by `node ConanExiles/_config/rm-tree.mjs <dir>`; the auto-mode classifier allows exactly this (`.claude/settings.local.json` → `autoMode.allow`).
