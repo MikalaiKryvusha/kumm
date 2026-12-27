@@ -319,6 +319,30 @@ class Played(unittest.TestCase):
             self.assertAlmostEqual(shot["hero"]["cast"] * stage.length(shot), flies, delta=.51)
             self.assertGreater(log[-1][11], stage.HANDLE)
 
+    def test_the_blow_falls_at_its_part_and_he_faces_his_foe(self):
+        """Two blows, each key held for four frames. The foe stands at 90 degrees of the engine: he turns to him and stays."""
+        shot = copy.deepcopy(ROWS["s27"])
+        shot.pop("say")
+        shot["hero"].update(strike=[.2, .7], face=2)
+        shot["mages"] = ["ff000001", "ff000002"]
+        world = """
+local function pawn(id,x,y) return thing{ActorValuesPairingComponent=thing{ObjectRefComponent=thing{FormIDInstance=id}},K2_GetActorLocation=function() return {X=x,Y=y,Z=590} end} end
+local PAWNS={pawn(0xff000001,9000,2000),pawn(0xff000002,1000,9000)} function FindAllOf(k) return k=="VPairedPawn" and PAWNS or {} end
+local KEY={} local find=StaticFindObject function StaticFindObject(n) if n:find("Combat_Attack") then return KEY end return find(n) end
+local down=false function FindFirstOf() return thing{InjectInputVectorForAction=function(_,a) if a==KEY then down=true end end} end
+"""
+        with folder() as where:
+            way, log = Path(where) / "track.txt", Path(where) / "log.txt"
+            stage.write(shot, way)
+            frames = len(stage.track(shot))
+            lua(FAKE.replace("LOG", (Path(where) / "unused.txt").as_posix()).replace("YAW", "0") + world + stage.lua(shot, way)
+                + f"local out=io.open('{log.as_posix()}','w') for n=1,{frames} do down=false each(n) out:write(('%d %d %.1f\\n'):format(n,down and 1 or 0,R.Yaw)) end out:close()")
+            seen = [list(map(float, line.split())) for line in log.read_text().splitlines()]
+        first = [stage.front(shot) + 1 + round(part * stage.length(shot)) for part in (.2, .7)]
+        self.assertEqual([n + i for n in first for i in range(4)], [int(r[0]) for r in seen if r[1]])
+        self.assertEqual(90, seen[-1][2])
+        self.assertTrue(all(abs(b[2] - a[2]) <= 6.01 for a, b in zip(seen, seen[1:])))
+
     def test_follow_stays_behind_the_walking_hero(self):
         shot = copy.deepcopy(ROWS["s14"])
         shot["hero"]["walk"] = [[4000 / stage.UNREAL, -2000 / stage.UNREAL]]           # straight on from the stand-in's mark, yaw 0

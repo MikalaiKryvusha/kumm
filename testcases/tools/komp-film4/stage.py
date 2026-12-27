@@ -238,6 +238,10 @@ STAGE = """
  local input=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
  local forward=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Movement/IA_Game_Movement_MovementForward.IA_Game_Movement_MovementForward")
  local cast=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/IA_Game_Combat_Cast.IA_Game_Combat_Cast")
+ local attack=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Combat/IA_Game_Combat_Attack.IA_Game_Combat_Attack")
+ local blows,opponent,foe=BLOWS,OPPONENT,nil
+ for _,p in ipairs(opponent and FindAllOf("VPairedPawn") or {}) do if valid(p) and valid(p.ActorValuesPairingComponent) then
+  local o=p.ActorValuesPairingComponent.ObjectRefComponent if valid(o) and ("%08x"):format(o.FormIDInstance)==opponent then foe=p end end end
  if not (KompFilmCamera and valid(KompFilmCamera)) then
   local l=hero:K2_GetActorLocation() local place={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=l.X,Y=l.Y,Z=l.Z+200},Scale3D={X=1,Y=1,Z=1}}
   KompFilmCamera=gs:BeginDeferredActorSpawnFromClass(pc,StaticFindObject("/Script/Engine.CameraActor"),place,1,nil,1)
@@ -263,6 +267,8 @@ STAGE = """
    yaw=turnto(yaw,math.deg(math.atan(to[2]-l.Y,to[1]-l.X)),1.6*speed)
    pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) input:InjectInputVectorForAction(forward,{X=STRIDE,Y=0,Z=0},{},{})
   end
+  if foe and valid(foe) then local t=foe:K2_GetActorLocation() yaw=turnto(yaw,math.deg(math.atan(t.Y-l.Y,t.X-l.X)),6*speed) pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) end
+  for _,b in ipairs(blows) do if n>=b and n<b+4 and valid(input) and valid(attack) then input:InjectInputVectorForAction(attack,{X=1,Y=0,Z=0},{},{}) end end
   if AIM and castat and n<castat+60 then pc:SetControlRotation({Pitch=AIM,Yaw=yaw,Roll=0}) end
   if castat and n>=castat and n<castat+4 and valid(input) and valid(cast) then input:InjectInputVectorForAction(cast,{X=1,Y=0,Z=0},{},{}) end
   local eye,look
@@ -315,6 +321,7 @@ OFF = """
 """
 FOOT = 90       # the middle of the body over the ground, units of Unreal
 WHERE = 'local l=controller():K2_GetPawn():K2_GetActorLocation() return ("%.0f %.0f %.0f"):format(l.X,l.Y,l.Z)'
+DRAWN = "return tostring(controller():K2_GetPawn():IsWeaponDrawn())"
 ALONE = '''local h=controller():K2_GetPawn() local a=h:K2_GetActorLocation() local n=0
  for _,p in ipairs(FindAllOf("VPairedPawn") or {}) do if valid(p) and p:GetFullName()~=h:GetFullName() then local l=p:K2_GetActorLocation()
   if math.sqrt((l.X-a.X)^2+(l.Y-a.Y)^2)<tonumber(arg)*100 then p:SetActorHiddenInGame(true) n=n+1 end end end return n.." hidden"'''
@@ -360,6 +367,9 @@ def lua(shot, trackfile):
     cast = front(shot) + 1 - hero.get("lead", CAST) + round(hero["cast"] * length(shot)) if "cast" in hero else "nil"      # hero.cast: when the spell leaves the hand, a part of the shot
     said = sorted((front(shot) + 1 + round(part * length(shot)), line) for part, line in shot.get("say", []))      # say: [part of the shot, line of the console], @1 @2 @3 are the mages
     says = "{" + ",".join("{%d,%s}" % (n, json.dumps(line)) for n, line in said) + "}"
+    # hero.strike: the parts of the shot at which the key of the blow goes down for four frames. hero.face: the number of the person he keeps his eyes on, 1 is the first of `people`
+    blows = "{" + ",".join(str(front(shot) + 1 + round(part * length(shot))) for part in hero.get("strike", [])) + "}"
+    opponent = json.dumps(shot["mages"][hero["face"] - 1]) if "face" in hero and "mages" in shot else "nil"
     focus = "{%.0f,%.2f}" % (shot["focus"][0] * 100, shot["focus"][1]) if "focus" in shot else "nil"      # focus: [metres to the sharp plane, f-stop]
     lamps = "local wave\n"
     if "wave" in shot:                          # from: the part of the shot at which the hero's own light is lit, speed: metres a second, reach: metres
@@ -376,12 +386,12 @@ def lua(shot, trackfile):
         lamps += "\n" + MARCH.replace("ROWS", ",".join(rows)).replace("FIRST", str(front(shot) + 1)).replace("LONG", str(length(shot))).replace("LEAD", str(front(shot))).replace("NOTE", Path(trackfile).with_name(Path(trackfile).stem + "_people.txt").as_posix())
     else:
         lamps += "\n local march"
-    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("STRIDE", str(hero.get("stride", 1))).replace("AIM", str(hero.get("aim", "nil"))).replace("FOCUS", focus)
+    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("BLOWS", blows).replace("OPPONENT", opponent).replace("STRIDE", str(hero.get("stride", 1))).replace("AIM", str(hero.get("aim", "nil"))).replace("FOCUS", focus)
 
 
 def named(shot, run):
     """@1 @2 @3 in the lines of a shot become the numbers of the mages this run has placed, mages.json."""
-    if "march" not in shot and not any("@" in line for _, line in shot.get("say", [])):
+    if "march" not in shot and "face" not in shot.get("hero", {}) and not any("@" in line for _, line in shot.get("say", [])):
         return shot
     mages, out = json.loads((Path(run) / "mages.json").read_text()), []
     for part, line in shot.get("say", []):
@@ -509,6 +519,13 @@ def ready(r, F, shot, data, here):
         r.con(f"player.unequipitem {data['wear']['torch']}", f"player.additem {data['wear']['torch']} 1", f"player.equipitem {data['wear']['torch']}")
     else:
         r.con(f"player.unequipitem {data['wear']['torch']}")
+    if "arm" in hero:               # the forms of his weapon and shield. He draws before the take: with empty hands the key shuts the channel, so the weapon is asked for first
+        r.con(*(line for form in hero["arm"] for line in (f"player.additem {form} 1", f"player.equipitem {form}")))
+        time.sleep(1.5)
+        if r.g.ask(DRAWN) == "false":
+            r.g.press("Combat/IA_Game_Combat_ReadyItem", 1)
+            time.sleep(2)
+        print("his weapon is drawn:", r.g.ask(DRAWN))
     if "spell" in hero:
         r.con("player.addspell " + hero["spell"], "SelectPlayerSpell " + hero["spell"])
     hour(r, shot["hour"])
@@ -553,7 +570,7 @@ def look(name, *ids):
         file = r.g.run / f"look_{shot['id']}.txt"
         for label, view, at in views:
             file.write_text((" ".join(map(str, view)) + "\n") * (at + 1), "ascii")
-            still = {k: v for k, v in shot.items() if k not in ("say", "march")} | {"hero": {k: v for k, v in shot["hero"].items() if k not in ("walk", "cast")}}
+            still = {k: v for k, v in shot.items() if k not in ("say", "march")} | {"hero": {k: v for k, v in shot["hero"].items() if k not in ("walk", "cast", "strike", "face")}}
             print(shot["id"], label, r.g.ask(lua(still, file) + f' each({at + 1}) return "stands"'))
             time.sleep(2.5)
             r.g.still(f"look_{shot['id']}{mark}_{label}", 1280)

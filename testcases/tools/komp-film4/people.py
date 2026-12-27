@@ -48,7 +48,8 @@ def main(name, what, *rest):
         r.calm(True)
         for n, person in enumerate(stage.choice()[1][rest[0]]["people"]):
             before = set(r.g.ask(cases.NEW).split())
-            r.con(f"player.placeatme {person['base'].lower()} 1 300 {n % 4}")
+            base = person["base"] if isinstance(person["base"], str) else r.form(tuple(person["base"]))        # ["plugin.esp", number inside it]
+            r.con(f"player.placeatme {base.lower()} 1 300 {n % 4}")
             for _ in range(20):
                 time.sleep(.5)
                 fresh = set(r.g.ask(cases.NEW).split()) - before
