@@ -27,7 +27,7 @@ ARCHIVES = ("Oblivion - Sounds.bsa", "DLCShiveringIsles - Sounds.bsa")
 OUT = animatic.F / "film4/sound"
 DEEP, HALL, FAR = "asetrate=48000*.55,aresample=48000", "aecho=.8:.7:90|170|290:.45|.3|.2", "lowpass=f=900"
 BOOM = "asetrate=48000*.5,aresample=48000,bass=g=8:f=70"
-STEPS = (.18, .74, 1.30, 1.86)           # one step in 0.56 s, the same in s05 and s06: the cut lies on a step
+STEPS = (.15, .70, 1.25, 1.80)           # one step in 0.55 s, the same in s05 and s06. The last one still lies inside the shorter bars of the orchestra
 
 SOUNDS = [
     ("s01", 0, "amb_rainstorm_lp", -20, dict(long=4.6, fade=(.3, 1.2), over=True)), ("s01", 0, "amb_thunderdistant_01", -17, dict(long=5, fade=(.1, 2), over=True)),
@@ -49,7 +49,7 @@ SOUNDS = [
     *(("s13", t, "fst_grass_0#", -11, dict(pan=p)) for t, p in ((.25, -.4), (.42, .1), (.6, .5), (.95, -.3), (1.1, .2), (1.3, .5))),
     ("s14", "0.10", "itm_torchheld_equip", -4, {}), ("s14", "0.12", "spl_fireball_cast", -14, dict(fx=DEEP, long=1.4, fade=(.02, .7))), ("s14", "0.14", "itm_torchheld_lp", -15, dict(long=3.6, fade=(.2, .3))),
     *(("s14", t, "itm_torchheld_ext", d, dict(fx=DEEP, pan=p)) for t, d, p in ((.75, -9, -.5), (1.25, -11, -.3), (2.2, -14, -.6), (2.65, -16, 0))), *(("s14", t, "fst_earth_0#", -13, {}) for t in (.4, 1.0, 1.6, 2.2, 2.8, 3.4)),
-    ("s16", 0, "itm_torchheld_lp", -15, dict(long=2.15, fade=(.1, .1))), *(("s16", t, "fst_stone_0#", -9, dict(fx=HALL)) for t in (.15, .75, 1.35, 1.95)), ("s16", 0, "amb_windlight_lp", -20, dict(long=2.2, fade=(.1, .1))),
+    ("s16", 0, "itm_torchheld_lp", -15, dict(long=2.15, fade=(.1, .1))), *(("s16", t, "fst_stone_0#", -9, dict(fx=HALL)) for t in (.1, .67, 1.24, 1.81)), ("s16", 0, "amb_windlight_lp", -20, dict(long=2.2, fade=(.1, .1))),
     ("s17", 0, "amb_water_lake_lp", -13, dict(long=4.3, fade=(.2, .4))), ("s17", 0, "ambr_mountain_windgust_02", -15, dict(long=4.3, fade=(.6, .8))), ("s17", .1, "amb_chimes_hit_04", -20, dict(long=4, fade=(.05, 1.5))),
     ("s19", 0, "amb_windheavy_lp", -13, dict(long=4.25, fade=(2.5, .05))), ("s19", 1.0, "ambr_mountain_windgust_09", -10, dict(long=3.25, fade=(1.4, .05))), ("s19", 2.6, "amb_thunderdistant_03", -12, dict(long=1.65, fade=(.5, .02))),
     ("s21", 0, "amb_thunder_01", -4, dict(long=4, fade=(.005, 1.6))), ("s21", 0, "amb_rainstorm_lp", -20, dict(long=17, fade=(.1, .5), over=True)), ("s21", 0, "amb_arenacrowdcheerloud_lp", -19, dict(long=6.4, fade=(.3, .6), over=True)),

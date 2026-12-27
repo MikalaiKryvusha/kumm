@@ -130,6 +130,19 @@ function FindAllOf(k) return k=="VPairedPawn" and {pawn(0xff0000aa),pawn(0xff000
         for a, b in zip([1, 0, .5, 100 * stage.UNREAL, -200 * stage.UNREAL, 170 * stage.UNREAL, -340 * stage.UNREAL], got[1:4] + got[5:]):
             self.assertAlmostEqual(a, b, delta=.01)
 
+    def test_the_sounds_are_there_and_belong_to_shots(self):
+        """Every name of the mix stands in the archives of the game, and each starts inside its shot in both recordings."""
+        import mix
+        counters = {}
+        for music in ("theme", "live"):
+            for shot, at, name, level, more in mix.SOUNDS:
+                self.assertIn(mix.named(counters, name), mix.archive(), name)
+                long = stage.seconds(ROWS[shot], music)[1]
+                self.assertTrue(0 <= (float(at) * long if isinstance(at, str) else at) < long, (music, shot, name))
+                self.assertLessEqual(level, 2, name)
+                self.assertFalse(set(more) - {"long", "fade", "fx", "pan", "over"}, name)
+        self.assertEqual(set(), set(mix.TRIM) - set(ROWS))
+
     def test_points_are_reached_at_the_cuts(self):
         shot = ROWS["s07"]
         rows, lead = stage.track(shot), stage.front(shot)
