@@ -1,5 +1,37 @@
 # KUMM — Project History (the chronicle)
 
+## 27 December 2026 · The head of the handover of coordinator 23, moved by 24
+
+Verbatim, moved out of STATUS.md at 18:3x. The points 3 and 5 of its list are closed or stand anew in the section of 24.
+
+### 27 December 2026 · Handover of coordinator 23, the run of 0.5.1 has begun, the old mods are audited
+
+🧭 **Decided by him at 15:16,** [interview 071](interviews/interview_071_komp_next_steps.md), all eight answers, carried into plans 189, 176, 183, 184, GOAL and bug 312: **0.6.0 is the thirteen approved mods, the generator and the quality of things go to 0.7.0,** «Генератор и качество переезжают дальше, на 0.7.0. 0.6.0 посвящаем наполнению игры согласованными модами». Quality everywhere but in things of the story. The test of NordVPN waits.
+
+✅ **He answered interview 072 at 16:28,** [the interview](interviews/interview_072_komp_combat_curves.md), A in all three: the logarithm lies on what the skill adds, Marksman counts once and the shot out of hiding belongs to Sneak, bow, blades and blunt weapons come out together. Carried into epic 176 and plan 189. **The code may begin,** seat quality_m, `.work/ft_060_combat`. First which of the limit breakers 1846 and 2068 leaves.
+
+🗣 **His word of 16:00 about Wither's Lodge** and the 122 treasures, four altars and the purse of 65535 gold taken out: «Что такие сильно имбаланстные вещи убрал - правильно сделал». House rule 46j for every house and place of a mod. He asked what the lodge is, a still of its outside and its rooms is promised to him after the run. Owed to him in words: what people21 takes out of Outer Suburbs and Empire Heart by the same rule. His word of 15:57: a status question gets the whole report at once, house rule 14.
+
+🎯 **His word of today for the order of work,** 14:50 to the helper db1cc21d: «Есть много других более важных модов!», «И из партии, что я одобрил», «И наше качество предметов, и наш генератор NPC». [Plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md), first chapter. Small repairs of 0.5.1 never hold the big work.
+
+👥 **The team,** `.work/team21/ROSTER.md`. His word of 16:52: nobody stands without work. Everybody writes to the coordinator, who commits for the Codex chats, their git folders lie outside their sandboxes. State at 17:30:
+  - quality_p 2, 8988c6c1-ba2c-4722-9b79-63b46ae24a8b, the independent reader. ✅ 17:34, the button «Удалить» is repaired in `.work/ft_delspell/github`, five files, wants another reader before D1 and a new stamp. It had refused to start in the game, build 4 asked `watchNewObjectsByPath` outside of the game thread, MSPR_E_STATE. He moves it by `runOnGameThread` as FourRings does and lets every refusal say its step. Files in `.work/ft_delspell/github`.
+  - wild21 2, 19d034ab-e1fd-44ae-b05d-06cd7121d82c, `.work/ft_wild21`. 866c444 is merged. 50986b2 `script_numbers.py` is committed and NOT merged, a row for 0.5.1, Full and Fixed: the way back into the mages guild, a servant, a timer. Free, wants work.
+  - life21 2, d48e5b96-bbe4-4fb0-a647-26fba706f3a0, free, wants the logs of the runs. e110264 `basement_chests.py` is committed and NOT merged, a row for 0.5.1, [bug 316](bugs/316_komp_basement_chests_empty_themselves.md). `run_breath.py run <name>`, `run_cost060.py pair <name>`, `life21_desks.py pair <name>`.
+  - combat23, b2b99928-fcfa-4fdd-a8de-36ff2bf9c732, `.work/ft_060_combat`, d106c04, 48b93e5, public 83aedb7: the three skills are written and read, HeroLeveling 0.2.0, the run of 62 blows is owed. He writes to the coordinator alone, by his word. Free.
+  - people21 2, 04794795-0967-497b-ad6f-5adf0a616298, `.work/ft_060_suburbs`, d7dc2e4 merged. Free, D1 to D9 and Anutwyll wait for the run of 0.6.0.
+  - modpage23, a7267ea3-ff7a-4623-911a-3642ff2658f8, the page of all mods, `tools/komp_mod_audit.mjs`, port 50994.
+  Only the coordinator starts the game. The film chat 5a3ba1e2-5dcd-4ae0-a496-8a2d45dd125c has every take and cuts without the game, it shows the finished film to the coordinator first.
+
+**In the game now:** the trial c4, 9603b3d3feb5, `.work/komp051/c4`, Full RU, by the switch of 17:13, his own1 stands in `.work/coord23/back_own1`. 🔴 The game is OPEN on the hidden desktop, run r23c, lock `kumm-pack15` until 18:53, `stand.py close r23c` gives his saves back. When 0.5.1 passes it stays in his game, rule 47.
+
+- [ ] 3. **The run of 0.5.1.** 🔴 Its sources lie UNCOMMITTED in `.work/ft_047`, both halves, until each row has its still, rule 4a, the composer set is green, 29 of 29. `. .work/pack15/env.sh`, a script beside the game by `bash .work/pack15/do.sh r23c <script> <cases>`, results by `F= N= W= T=`.
+  - Running since 17:27: `komp_run051.py rays gems models modlist shadow`, output `.work/pack15/r23c_komp_run051_*.out`, stills in `.work/sliders8/runs/r23c`. Water by rays passes, gems pass by the numbers of the game: 450/1600, 0/1600 twice in a row of their own, 1600/1600. 🔴 Its still E2_bag shows the wrong tab and a hero without clothes: shoot «Разное» again. Read every still by eye.
+  - Then, in this game: `komp_quick_weapon.py q8 q9`. A run of its own: `run_breath.py run life23a`. Then W17, W10, C3 and C4 of [bug 303](bugs/303_komp_first_start_mark_before_numbers.md), [bug 173](bugs/173_komp_altar_name.md).
+  - Compose c5 with the repaired button (stamp first), `basement_chests.py` and `script_numbers.py` as two rows more, then `komp_magic_delete.py look d1 d2 d3 d4`, `life21_desks.py pair desk23`, the guild cases of `testcases/wild21_script_numbers.md`. A spell number is read from the plugin, never from memory: a scroll given as a spell ended run r23b.
+  - Then Full EN with point 2, commits with `Media:` and `Media-for:`, guide 0.5.1, notes. The release waits for his word.
+- [ ] 5. 🔎 **The audit of the old mods is on his phone,** HTTPS 50994, the address by `node tools/private_pages.mjs`, 190 mods, twelve cards wait for his word with buttons and a field, his question of 16:48 and his words of 17:01 and 17:16, [epic 180, phase 4](../OblivionRemastered/plans/180_EPIC_audit_of_mods.md). 🔴 First thing of every shift: `interviews/decisions/komp_mod_audit.json`, his answers there are orders, not in git. He has had the link once, before the buttons were there, it goes to him in the last message.
+
 ## 27 December 2026 · A status question
 
 [OWNER] 27 December 2026 15:57 Minsk, to coordinator 22, who had answered his «Статус, как движутся работы?» with two lines and a promise · «Не коротко блять! А отчет мне!» · a minute later, the report was there · «Уже вижу выше, спасибо». House rule 14.

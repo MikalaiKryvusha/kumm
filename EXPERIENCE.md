@@ -9289,6 +9289,7 @@ none-cheap: taste, only his word decides
 
 ### EXP-0909 · 2026-12-27 · ❌→✅ · #team #tooling
 class: message-before-the-write-has-landed
+none-cheap: the order of the calls inside one answer is seen by no hook of ours
 **Context:** one answer held the call that writes his model line into the brief and seven messages «read the end of the brief».
 **Result:** ❌ the guard refused the write, the messages went out, seven seats would have read a brief without it. ✅ Noticed in the next step, written within a minute.
 **Lesson:** a message that points to a file goes out in the answer behind the write, never beside it.
