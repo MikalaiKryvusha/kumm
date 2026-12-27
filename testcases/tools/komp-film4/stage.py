@@ -243,6 +243,7 @@ STAGE = """
    yaw=turnto(yaw,math.deg(math.atan(to[2]-l.Y,to[1]-l.X)),1.6*speed)
    pc:SetControlRotation({Pitch=-4,Yaw=yaw,Roll=0}) input:InjectInputVectorForAction(forward,{X=STRIDE,Y=0,Z=0},{},{})
   end
+  if AIM and castat and n<castat+60 then pc:SetControlRotation({Pitch=AIM,Yaw=yaw,Roll=0}) end
   if castat and n>=castat and n<castat+4 and valid(input) and valid(cast) then input:InjectInputVectorForAction(cast,{X=1,Y=0,Z=0},{},{}) end
   local eye,look
   if r[1]=="A" then eye,look={X=r[2],Y=r[3],Z=r[4]},{Pitch=r[5],Yaw=r[6],Roll=0}
@@ -321,6 +322,7 @@ def lua(shot, trackfile):
     """The Lua that stands before the loop of the held frames."""
     hero = shot["hero"]
     way = ",".join("{%.1f,%.1f}" % (x * UNREAL, -y * UNREAL) for x, y in hero.get("walk", []))
+    # hero.aim: the height of his look in degrees until the ball has left, without it the great fire goes into the floor five metres before him, takes s10_01 and s10_02
     cast = front(shot) + 1 - hero.get("lead", CAST) + round(hero["cast"] * length(shot)) if "cast" in hero else "nil"      # hero.cast: when the spell leaves the hand, a part of the shot
     said = sorted((front(shot) + 1 + round(part * length(shot)), line) for part, line in shot.get("say", []))      # say: [part of the shot, line of the console], @1 @2 @3 are the mages
     says = "{" + ",".join("{%d,%s}" % (n, json.dumps(line)) for n, line in said) + "}"
@@ -337,7 +339,7 @@ def lua(shot, trackfile):
         lamps += "\n" + MARCH.replace("ROWS", ",".join(rows)).replace("FIRST", str(front(shot) + 1)).replace("LONG", str(length(shot)))
     else:
         lamps += "\n local march"
-    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("STRIDE", str(hero.get("stride", 1))).replace("FOCUS", focus)
+    return STAGE.replace("LAMPS", lamps).replace("TRACK", Path(trackfile).as_posix()).replace("WAY", "{" + way + "}").replace("CAST", str(cast)).replace("FOOT", str(FOOT)).replace("SAYS", says).replace("STRIDE", str(hero.get("stride", 1))).replace("AIM", str(hero.get("aim", "nil"))).replace("FOCUS", focus)
 
 
 def named(shot, run):

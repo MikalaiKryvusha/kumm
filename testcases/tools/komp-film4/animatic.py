@@ -16,6 +16,7 @@ import tempfile
 
 from PIL import Image, ImageDraw, ImageFont
 
+import plate
 import stage
 
 F = Path("F:/ai_sandbox/KUMM_TEMP")
@@ -35,8 +36,8 @@ STANDINS = {
     "s26": (TAKES / "x2_01.mp4", 4.4, ""), "s27": (TAKES / "x2_01.mp4", 8, ""), "s28": (OLD / "gateLowerO.mp4", 9, "eq=brightness=.12:contrast=1.3"),
     "s29": (OLD / "arena05.mp4", 34, NIGHT), "s30": (OLD / "eastRiver.mp4", 3, "colorbalance=rs=.12:rm=.1:bs=-.08"),
 }
-SERIF, SANS = "C:/Windows/Fonts/constanb.ttf", "C:/Windows/Fonts/segoeui.ttf"
-LETTER = 50                 # 15 pixels at the width of a phone
+SERIF, SANS = "C:/Windows/Fonts/georgia.ttf", "C:/Windows/Fonts/segoeui.ttf"
+LETTER = 42                 # 13 pixels at the width of a phone, 9 in film 3
 
 
 def lines(text, font, wide):
@@ -48,20 +49,15 @@ def lines(text, font, wide):
 
 
 def overlay(shot, working, file, k=1, lang=""):
-    """The caption on a shade at the foot, the name of the game at the upper right, the working title at the upper left. k: 1 for the rough cut, 3 for 4K. lang: "" or "_en"."""
+    """The caption in its frame at the foot, the name of the game at the upper right, the working title at the upper left. k: 1 for the rough cut, 3 for 4K. lang: "" or "_en"."""
     w, h = W * k, H * k
     im = Image.new("RGBA", (w, h))
     d = ImageDraw.Draw(im)
     caption, tag = shot.get("caption" + lang, ""), shot.get("tag" + lang, "")
     if caption:
         font = ImageFont.truetype(SERIF, LETTER * k)
-        rows = lines(caption, font, w * .84)
-        assert max(map(font.getlength, rows)) <= w * .94, shot["id"]
-        top = h - (70 + 58 * len(rows)) * k
-        for y in range(top - 60 * k, h):
-            d.line((0, y, w, y), (0, 0, 0, min(165, int(165 * (y - top + 60 * k) / (110 * k)))))
-        for i, text in enumerate(rows):
-            d.text((w / 2, h - (58 + 58 * (len(rows) - 1 - i)) * k), text, (252, 246, 230), font, "mm", stroke_width=2 * k, stroke_fill=(0, 0, 0, 200))
+        im = plate.caption((w, h), lines(caption, font, w * .74), font, k)
+        d = ImageDraw.Draw(im)
     if tag:
         font = ImageFont.truetype(SERIF, 38 * k)
         long = font.getlength(tag)

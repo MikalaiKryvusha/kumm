@@ -42,9 +42,10 @@ SOUNDS = [
     ("s08", 0, "itm_torchheld_lp", -12, dict(long=2.16, fade=(.2, .1))), ("s08", .1, "itm_torchheld_ext", -14, dict(fx=DEEP)), *(("s08", t, "fst_stone_0#", -9, dict(fx=HALL)) for t in (.3, .86, 1.42)),
     ("s09", 0, "amb_dungeon2d_lp_03", -13, dict(to="s10", fade=(.3, .1))), ("s09", 0, "amb_dungeondrip_lp_02", -14, dict(to="s10", fade=(.1, .3))),
     *(("s09", t, "fst_stone_0#", -9, dict(fx=HALL)) for t in (.2, .8, 1.4)), ("s09", 0, "itm_torchheld_lp", -21, dict(long=2.1, fade=(.1, .1))),
-    ("s10", .1, "spl_fireball_cast", -5, dict(fx=HALL)), ("s10", "0.12", "spl_fireball_travel_lp", -7, dict(long=3.7, fade=(.03, 3.2), fx=HALL)), ("s10", 1.5, "npc_skeleton_aware_01", -13, dict(fx=HALL, pan=-.6)),
-    ("s10", 2.4, "npc_skeleton_idle_02", -15, dict(fx=HALL, pan=.6)), ("s10", "0.12", "amb_caverumble_lp", -14, dict(long=3.7, fade=(1.2, .2))),
-    ("s12", 0, "spl_fireball_travel_lp", -8, dict(long=.75, fade=(.6, .02))), ("s12", .70, "spl_fireball_hit", 0, dict(over=True)), ("s12", .70, "spl_destruction_hit", 1, dict(fx=BOOM, long=2.6, fade=(.01, 1.6), over=True)),
+    ("s10", .1, "spl_fireball_cast", -5, dict(fx=HALL)), ("s10", .42, "spl_fireball_travel_lp", -7, dict(long=.6, fade=(.03, .1), fx=HALL)), ("s10", .92, "spl_fireball_hit", -1, dict(fx=HALL)),
+    ("s10", .92, "spl_destruction_hit", -4, dict(fx=BOOM, long=2.4, fade=(.01, 1.6))), ("s10", 1.3, "amb_welkyndstone_lp", -8, dict(long=2.9, fade=(1.2, .3), fx=HALL)), ("s10", 1.6, "amb_chimes_hit_02", -17, dict(fx=HALL, pan=-.4)),
+    ("s10", 1.4, "amb_caverumble_lp", -13, dict(long=2.8, fade=(.6, .2))), ("s10", 2.9, "npc_skeleton_idle_02", -13, dict(fx=HALL, pan=.6)),
+    ("s12", 0, "spl_fireball_travel_lp", -8, dict(long=.68, fade=(.55, .02))), ("s12", .64, "spl_fireball_hit", 0, dict(over=True)), ("s12", .64, "spl_destruction_hit", 1, dict(fx=BOOM, long=2.6, fade=(.01, 1.6), over=True)),
     ("s13", 0, "amb_obelisk_heart_01", -9, dict(long=2.1, fade=(.05, .3), fx=DEEP)), ("s13", 0, "ambr_forest_windgust_02", -15, dict(long=2.6, fade=(.4, .8), over=True)), ("s13", 0, "ambr_forest_crickets_lp_02", -24, dict(to="s14", fade=(.4, .5))),
     *(("s13", t, "fst_stone_0#", -10, dict(pan=p, fx=HALL)) for t, p in ((.2, .1), (.32, -.5), (.41, .5), (.85, .1), (.97, -.5), (1.06, .5), (1.5, .1), (1.62, -.5))),
     ("s14", "0.10", "itm_torchheld_equip", -4, {}), ("s14", "0.12", "spl_fireball_cast", -14, dict(fx=DEEP, long=1.4, fade=(.02, .7))), ("s14", "0.14", "itm_torchheld_lp", -15, dict(long=3.6, fade=(.2, .3))),
@@ -60,12 +61,13 @@ SOUNDS = [
     ("s26", 0, "spl_fireball_hit", -6, dict(pan=-.6)), ("s26", .5, "amb_thunder_04", -9, dict(long=2.2, fade=(.005, .8), over=True)), *(("s26", t, "fst_stone_0#", -9, {}) for t in (.2, .8, 1.4)), ("s26", 0, "amb_arenacrowdcheerloud_lp", -17, dict(to="s28", fade=(.2, .3))),
     ("s27", .2, "spl_shock_cast", -6, {}), ("s27", .85, "spl_shock_hit", -2, dict(long=1.27, fade=(.005, .1))), ("s27", .2, "spl_conjuration_travel_lp", -13, dict(long=1.6, fade=(.2, .1))),
     ("s28", .14, "spl_fireball_hit", 1, dict(fx=BOOM)), ("s28", .14, "spl_destruction_hit", 2, dict(fx=BOOM, long=3, fade=(.005, 1.6), over=True)), ("s28", .2, "spl_shock_hit", -6, dict(fx=DEEP)),
-    ("s29", .35, "phy_bodyfall_h_01", -3, dict(pan=-.4)), ("s29", .43, "phy_bodyfall_h_02", -3, dict(pan=0)), ("s29", .55, "phy_bodyfall_h_03", -3, dict(pan=.4)), ("s29", .7, "amb_arenacrowdcheerwin", -9, dict(long=3.6, fade=(.5, 2), over=True)),
+    ("s29", .68, "spl_fireball_hit", -2, {}), ("s29", .68, "spl_destruction_hit", -3, dict(fx=BOOM, long=2.6, fade=(.005, 1.8), over=True)), ("s29", 1.0, "phy_bodyfall_h_01", -7, dict(pan=-.4)), ("s29", 1.1, "phy_bodyfall_h_02", -7, dict(pan=0)), ("s29", 1.25, "phy_bodyfall_h_03", -7, dict(pan=.4)), ("s29", 1.0, "amb_arenacrowdcheerwin", -9, dict(long=3.6, fade=(.5, 2), over=True)),
     ("s30", 0, "amb_water_lake_lp", -14, dict(to="s32", fade=(1, 3))), ("s30", .3, "ambr_forest_bird_05", -14, dict(pan=.5)), ("s30", 1.6, "ambr_forest_bird_11", -15, dict(pan=-.5)), ("s30", 0, "amb_forest_birds_day_lp_01", -23, dict(to="s32", fade=(1.4, 3))),
     ("s30", 0, "itm_torchheld_lp", -14, dict(long=2.2, fade=(.3, .2))), ("s30", "0.5", "itm_torchheld_unequip", -6, {}), ("s30", 2.6, "ambr_forest_bird_14", -15, dict(pan=.2, over=True)),
 ]
 
-TRIM = {"s03": 6, "s05": 7, "s06": 3, "s07": 8, "s08": 5, "s09": 6, "s10": 2, "s12": -5, "s14": 3, "s16": 6, "s17": 4, "s19": 6, "s21": 2, "s24": -4, "s26": 2, "s28": -6, "s29": -1, "s30": 3}      # dB for a whole shot, set by `levels`
+QUIETER = {"theme": 0, "live": -7}         # the orchestra was recorded that much lower than the theme of the game
+TRIM = {"s03": 6, "s05": 7, "s06": 3, "s07": 8, "s08": 5, "s09": 6, "s10": -1, "s12": -5, "s13": -2, "s14": 0, "s16": 6, "s17": 4, "s19": 6, "s21": 2, "s24": -4, "s26": 2, "s28": -6, "s29": -4, "s30": 3}      # dB for a whole shot, set by `levels`
 
 
 @lru_cache
@@ -140,7 +142,7 @@ def lay(music):
         s[:, 1] *= np.sqrt((1 + side) / 2) * 1.414
         i = round(begin * RATE)
         s = s[:len(track) - i]
-        track[i:i + len(s)] += s * 10 ** ((level + TRIM.get(shot, 0)) / 20)
+        track[i:i + len(s)] += s * 10 ** ((level + TRIM.get(shot, 0) + QUIETER[music]) / 20)
     return track, spans
 
 

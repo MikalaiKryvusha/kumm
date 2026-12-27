@@ -41,6 +41,14 @@ mechanized: `stand.py do` of the film refuses a second script while one speaks t
 **Lesson:** numbers find candidates, a look from above finds the place, a reference frame finds the lens. In this order each step costs seconds.
 **Trigger:** a place known only from data → a still from above first. A camera to be chosen → two reference frames beside it first.   → link: manuals/cinematography/EPIC.md, Reference frames
 
+### EXP-0903 · 2026-12-27 · ❌→✅ · #oblivion #film #sky #debugging #causes
+class: the-first-difference-taken-for-the-cause
+mechanized: `ready` of `testcases/tools/komp-film4/stage.py` reads the place back and travels for more than 60 m
+**Context:** in three starts the sky stood still in the middle of the work, `set gamehour` changed nothing any more.
+**Result:** ❌ I named two causes before I had put the starts side by side: the moon I had moved, then a step of the hour that was too large. The second one went into EPIC.md and into the code, and cost a whole start. ✅ Three starts in one table had one thing in common: a jump by `MOVE` over hundreds of metres inside one world, in place of a journey. A journey brought the hour back in the same start.
+**Lesson:** a cause is written down when a run has turned the fault off and on by it. Until then it is a guess with a name, in the document too. Two starts with the same fault are laid side by side before the third one is planned.
+**Trigger:** «the only new thing in this run was X» → look whether the runs with the fault have X in common, not whether this one has it.   → link: manuals/cinematography/EPIC.md, traps
+
 ### EXP-0902 · 2026-12-27 · ✅ · #film #oblivion #scouting #data
 class: a-place-planned-from-a-list-and-never-asked-what-it-sees
 mechanized: `testcases/tools/komp-film4/sight.py`
