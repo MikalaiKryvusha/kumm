@@ -92,14 +92,17 @@ KrinikOblivionArrows|tweaks|Выпущенные стрелы можно иск�
 
 def balance(mods, path):
     lookup = {str(m.get('nexus') or k.removeprefix('krinikoblivion')):m for k,m in mods.items()}
-    for line in read(ROOT/path).splitlines():
-        if not line.startswith('| ') or '**' not in line:
+    report=read(ROOT/path)
+    for line in report.splitlines():
+        if not line.startswith('| ') or '**' not in line or line.count('|')!=5:
             continue
         name, numbers, details, advice = map(str.strip,line.strip('|').split('|'))
         for spec in BALANCE.strip().splitlines():
             prefix, ids, finding, *question = spec.split('|')
             if not name.startswith(prefix):
                 continue
+            if prefix=='KrinikOblivionMagicAltars' and '| 50 | 6 100 | 800, +31 | 3 100 | 889 |' in report:
+                finding='При интеллекте 50 зачарование стоит 6100 монет. По расчёту, если надеть кольцо на +31 к интеллекту, следующее такое же зачарование обойдётся в 889 монет. В игре это ещё не проверили.'
             if '{yield100}' in finding:
                 match=re.search(r'25 / 50 / 100 / 200 равно [\d,]+ / [\d,]+ / ([\d,]+)',numbers)
                 finding=finding.format(yield100=match[1]) if match else ''

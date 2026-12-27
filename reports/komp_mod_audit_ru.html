@@ -2,31 +2,108 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Проверка модов · Krinik Oblivion Mod Pack</title>
 <style>
-*{box-sizing:border-box}body{background:#f6f3eb;color:#23372f;font:clamp(16px,1vw,22px)/1.5 system-ui;margin:auto;padding:1.2em;max-width:86em}
-h1,h2{font-family:Georgia,serif;line-height:1.14;margin:.5em 0}h1{font-size:clamp(32px,4vw,70px)}header{color:#855322;letter-spacing:.1em;font-size:.85em;font-weight:650}
-nav,.grid{display:flex;flex-wrap:wrap;gap:.5em;align-items:start}input,button,summary{font:inherit;cursor:pointer}input,button,details{border:1px solid #cecabc;background:#fffef9;color:inherit;border-radius:.65em}
-input,button{padding:.62em .85em;min-height:44px}input{width:100%;margin:1em 0 .6em;cursor:text}button[aria-pressed=true]{background:#205548;color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23em),1fr));gap:.9em}
-details{overflow-wrap:anywhere;padding:0 1em}summary{padding:1em 0}small,a{color:#426558}a{display:inline-block;padding:.5em .8em .5em 0}p{margin:.5em 0}summary small{display:block;margin-top:.4em}
-#pending details{background:#fff5da;border-color:#bc8a45}#pending h2{color:#75440e}h2{margin-top:1.2em}#library{margin-top:1em}#result{margin-top:1em}
-#stats small{display:block;margin:.8em 0}#stats p{margin:.25em 0}
-article{border-top:1px solid #cecabc;padding:1em 0}
-.vote{display:flex;flex-wrap:wrap;gap:.35em;padding:.6em 0;align-items:center}
-.vote button{font-size:.92em;padding:.45em .55em}
-textarea{resize:vertical;font:inherit;width:100%;min-height:3em;border:1px solid #a69e8c;border-radius:.5em;padding:.5em;background:white}
-.vote output{flex:1;min-width:8em;font-size:.88em;color:#205548}
-.vote output.warn{color:#982816}
-.waiting{background:#fff5da;border:1px solid #bc8a45;border-radius:.65em;padding:0 .8em;min-width:0}
-#pending .waiting details{border:0;padding:0}
-#pending .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr))}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:1rem;max-width:45em;background:#faf9f5;color:#1b332f;font:clamp(16px,1vw,23px)/1.45 system-ui}
+h1,h2{line-height:1.2;margin:.35em 0}h1{font: bold 1.8em Georgia,serif}h2{font-size:1.16em}
+p{margin:.5em 0}small,output{color:#46635b}a{color:#095744;display:inline-block;margin:.5em 1em .5em 0}
+nav,.vote,.tools{display:flex;gap:.45em;align-items:center;flex-wrap:wrap}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #b6c4bd;border-radius:.45em;padding:.5em;min-height:44px;min-width:0}
+button,select{cursor:pointer}button[aria-pressed=true]{color:white;background:#155943;border-color:#155943}
+nav{margin:.8em 0;gap:.25em}nav button{flex:1;font-size:.92em;padding:.35em}
+article{border-top:1px solid #bcc9bf;padding:1.2em 0;overflow-wrap:anywhere}
+.vote{margin-top:.85em;display:grid;grid-template-columns:repeat(3,1fr)}
+.vote button{font-size:.94em;padding:.4em .15em}
+textarea{grid-column:span 2;width:100%;height:2.9em;resize:vertical}
+output{grid-column:1/-1;font-size:.86em}.warn{color:#932e12}
+.tools>*{flex:1;width:100%}.tools{margin:.6em 0}input{flex-basis:100%}
+[hidden]{display:none}
 </style>
-<header>KRINIK OBLIVION MOD PACK</header><h1>Проверка модов</h1>
-<div id="stats" role="status">Загружаю отчёты…</div>
-<a href="#pending" id="jump">Перейти к решениям ↓</a>
-<details id="library"><summary>Исходные отчёты</summary></details>
-<input type="search" aria-label="Поиск по названию" placeholder="Название мода или номер Nexus">
-<nav></nav><div id="result" aria-live="polite"></div><section id="pending"></section>
-<section id="excess"></section><section id="broken"></section><section id="rest"></section>
+<!-- ask:begin · the first screen: only what waits for his word, nothing folded, a reason and an advice beside every choice. [OWNER] 27 December 2026 17:39 -->
+<style>
+#ask .q{background:#fff9e3;border:2px solid #b98a3c;border-radius:14px;padding:18px 16px;margin:0 0 26px}
+#ask .q h2{font-size:23px;line-height:1.3;margin:0 0 10px;color:#23382f}
+#ask .q p{margin:0 0 14px;font-size:18px;line-height:1.5}
+#ask .n{color:#8a5a1a;font-weight:700;font-size:15px;margin:0 0 6px}
+#ask button.v{display:block;width:100%;text-align:left;font:inherit;font-size:18px;line-height:1.4;padding:14px 14px;margin:0 0 10px;background:#fff;border:2px solid #c9c4b4;border-radius:12px;color:#23382f;cursor:pointer;white-space:normal}
+#ask button.v b{display:block}
+#ask button.v.on{background:#1f5946;border-color:#1f5946;color:#fff}
+#ask .tip{display:inline-block;margin-top:6px;font-size:15px;font-weight:700;color:#8a5a1a}
+#ask .on .tip{color:#ffe6a8}
+#ask textarea{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border:2px solid #c9c4b4;border-radius:12px;min-height:76px}
+#ask .say{font:inherit;font-size:18px;padding:12px 18px;margin-top:8px;border:2px solid #1f5946;background:#fff;color:#1f5946;border-radius:12px;cursor:pointer}
+#ask .st{display:block;margin-top:10px;font-size:17px;font-weight:700;min-height:24px;color:#1f5946}
+#ask .st.bad{color:#a32717}
+#ask .done{opacity:.8}
+#more{display:block;width:100%;font:inherit;font-size:18px;padding:14px;margin:26px 0;border:2px solid #1f5946;border-radius:12px;background:#fff;color:#1f5946;cursor:pointer}
+</style>
+<section id="ask"><h1>Что решить по модам</h1><p id="left" style="font-size:20px"></p><div id="open"></div><h2 id="dh" hidden>Уже решено</h2><div id="done"></div></section>
+<script>
+(async()=>{
+// c: the word the server keeps, the text of the choice goes into the note. a: our advice.
+const Q=[
+['1895','Камни Варла и Велкинд','Сейчас каждый собранный камень появляется снова через игровые сутки. Камень Варла стоит 1000 монет, в одном Макаментейне их четыре. Получается бесконечный доход.',[
+ ['Исправить','Камни возвращаются вместе с подземельем','Герой приходит за ними снова, когда туда вернулись и враги.',1],
+ ['Оставить','Оставить каждый день',''],['Убрать','Камни не возвращаются','Как в самой игре.']]],
+['krinikoblivionmagicaltars','Кольцо на интеллект и цена зачарования','При интеллекте 50 сильное зачарование стоит 6100 монет. По расчёту герой надевает кольцо на +31 к интеллекту и платит 889. В игре это ещё не проверено.',[
+ ['Исправить','Считать цену по собственному интеллекту героя','Кольца, зелья и заклинания цену не снижают.',1],
+ ['Оставить','Оставить как есть','Подготовиться и сэкономить может любой герой.']]],
+['2225','Находки в маленьких местах, Little Locations','Мод даёт больше сотни новых мест. В некоторых герой навсегда получает до пяти единиц удачи или две единицы интеллекта. Рядом просто так лежат орочья кираса за 940 монет, камень Варла за 1000 и камни душ на 800.',[
+ ['Исправить','Прибавки оставить, даровые сокровища убрать','Так же мы сделали с домиком Уизера.',1],
+ ['Оставить','Оставить всё',''],['Исправить','Убрать и прибавки, и сокровища','Места и их истории останутся.']]],
+['krinikoblivioncombat','Скрытный выстрел в голову','Попадание в голову удваивает урон, выстрел из укрытия при скрытности 100 утраивает. Вместе получается шестикратный урон.',[
+ ['Оставить','Оставить шестикратный','Мастер скрытной стрельбы заслужил сильный первый выстрел.',1],
+ ['Исправить','Сделать четырёхкратный','Две прибавки складываются, а не умножаются.'],['Исправить','Только тройной','Из укрытия голова ничего не добавляет.']]],
+['2195','Насколько далеко слышно бой и преступление','В самой игре тревогу поднимали за 57 метров, сейчас за 14. В подземельях это удобно, а в городе стража почти не слышит преступлений.',[
+ ['Исправить','В подземельях 14 метров, в городах 57','Если окажется, что игра не даёт их разделить, вернёмся к тебе.',1],
+ ['Оставить','Оставить 14 метров везде',''],['Убрать','Вернуть 57 метров везде','']]],
+['shade-s-repair-and-armorer-tweaks-5x-variant','Ремонт и опыт оружейника','Вещи изнашиваются впятеро медленнее, а каждая починка даёт впятеро больше опыта. Чинить приходится реже, поэтому в итоге навык растёт примерно как в самой игре.',[
+ ['Оставить','Оставить','',1],['Исправить','Опыт за починку вернуть к обычному','Навык будет расти впятеро медленнее.'],['Убрать','Убрать мод','Вещи снова изнашиваются быстро.']]],
+['3858','Награда за задания гильдии магов в подземельях','За мага-некроманта платят до 1500 монет. В другой ветке вместе с заданием растёт ещё и навык.',[
+ ['Оставить','Оставить и деньги, и опыт','Ради награды герой проходит целое подземелье.',1],
+ ['Исправить','Оставить что-то одно, деньги или опыт',''],['Убрать','Убрать эти задания','']]],
+['4400','Два сильных зелья в подвале дома в Лейавине','Зелья вместе стоят 583 монеты и лежат в подвале дома, который герой покупает.',[
+ ['Оставить','Оставить','За дом герой уже заплатил.',1],['Исправить','Убрать зелья','Подвал останется.']]],
+['3734','Обмен эссенций в гильдии магов','За три одинаковые эссенции герой навсегда получает единицу характеристики.',[
+ ['Оставить','Оставить без ограничений',''],['Исправить','Не чаще одного раза за уровень героя','',1],['Убрать','Убрать обмен','']]],
+['3264','Плата гильдии бойцов за охоту','На 50 уровне за повторное задание платят 800 или 1600 монет.',[
+ ['Оставить','Оставить','',1],['Исправить','Платить меньше','']]],
+['2727','Велкиндский камень на украшении в Бруме','Камень стоит 60 монет.',[['Оставить','Оставить','',1],['Исправить','Сделать так, чтобы его нельзя было взять','']]],
+['5799','Модуль UE4SS Hook Pad','Он обходил ошибку, которая у нас уже исправлена, и продолжает работать впустую.',[['Убрать','Убрать','Для игрока ничего не изменится.',1],['Оставить','Оставить','']]]]
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+let saved=null
+for(let i=0;i<4&&!saved;i++){try{const r=await fetch('/decision',{signal:AbortSignal.timeout(8000)});if(r.ok)saved=await r.json()}catch{}if(!saved)await wait(1500)}
+const known=saved||{}
+const count=()=>{const n=Q.filter(q=>!known[q[0]]).length;left.textContent=!saved&&n?'Прежние ответы не загрузились, обновите страницу.':n?'Осталось вопросов: '+n+'. Нажмите вариант или напишите своё слово. Ответ сохраняется сразу.':'Все вопросы решены, спасибо.'}
+const left=document.getElementById('left'),open=document.getElementById('open'),done=document.getElementById('done')
+let k=0
+for(const [id,title,now,choices] of Q){
+ const box=E('div','q'),was=known[id];if(!was)k++
+ if(!was)box.append(E('p','n','Вопрос '+k))
+ box.append(E('h2','',title),E('p','',now))
+ const note=E('textarea');note.placeholder='Своё слово';const st=E('span','st'),bs=[]
+ const mark=w=>{if(!w)return;bs.forEach((b,i)=>b.classList.toggle('on',choices[i][0]===w.choice&&(w.note.startsWith(choices[i][1])||!w.note.includes('·')&&choices.findIndex(c=>c[0]===w.choice)===i)));note.value=w.note.includes('·')?w.note.split('·').slice(1).join('·').trim():w.note
+  st.className='st';st.textContent='Записано '+new Date(w.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+ const send=async(choice,label)=>{const item=JSON.stringify({id,choice,note:(label+' · '+note.value.trim()).trim(),request:crypto.randomUUID()})
+  st.className='st';st.textContent='Записываю…'
+  for(let i=0;i<5;i++){try{const r=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:item,signal:AbortSignal.timeout(8000)});if(r.ok){known[id]=await r.json();mark(known[id]);count();return}}catch{}
+   st.className='st bad';st.textContent='Не записано, повторяю…';await wait(2000)}
+  st.textContent='Не записано. Нажмите ещё раз.'}
+ for(const [c,label,why,a] of choices){const b=E('button','v');b.append(E('b','',label));if(why)b.append(E('span','',why));if(a){b.append(E('br'),E('span','tip','Наш совет'))}b.onclick=()=>send(c,label);bs.push(b);box.append(b)}
+ const say=E('button','say','Записать своё слово');say.onclick=()=>{if(!note.value.trim()){note.focus();return}const i=bs.findIndex(b=>b.classList.contains('on'));send(i<0?'':choices[i][0],i<0?'Своё слово':choices[i][1])}
+ box.append(note,say,st);mark(was);(was?done:open).append(box);if(was){box.classList.add('done');document.getElementById('dh').hidden=false}}
+count()
+document.getElementById('more').onclick=e=>{const a=document.getElementById('all');a.hidden=!a.hidden;e.target.textContent=a.hidden?'Показать все моды и отчёты':'Скрыть все моды и отчёты';if(!a.hidden)a.scrollIntoView()}
+})()
+</script>
+<button id="more">Показать все моды и отчёты</button>
+<!-- ask:end -->
+<div id="all" hidden>
+<h1>Проверка модов</h1>
+<nav></nav>
+<div class="tools" hidden><input type="search" placeholder="Поиск по названию или номеру" aria-label="Поиск"><select aria-label="Фильтр"></select></div>
+<p id="stats" role="status">Загружаю…</p>
+<main></main></div><!-- all -->
 <script>
 const $=s=>document.querySelector(s)
 function add(parent,tag,value){
@@ -43,16 +120,16 @@ async function start(){
   const a=add(parent,'a',title)
   a.href=path;a.target='_blank';a.rel='noopener'
  }
- reports.forEach(path=>link($('#library'),path))
- const waiting=mods.filter(m=>m.wait)
+
+ const waiting=mods.filter(m=>m.wait).sort((a,b)=>Number(b.id==='5799')-Number(a.id==='5799'))
+ const remaining=$('#stats')
+ let tab='wait'
+ function countWaiting(){
+  if(tab==='wait')remaining.textContent='Без ответа '+waiting.filter(m=>!saved[m.id]?.choice).length+' из '+waiting.length+'. Нажмите на вариант, чтобы сохранить ответ.'
+ }
  const storage='komp-audit-queue'
  const queue=JSON.parse(localStorage.getItem(storage)||'[]')
  const drafts=new Map(),widgets=new Map()
- function countWaiting(){
-  const left=waiting.filter(m=>!saved[m.id]?.choice)
-  remaining.textContent='Осталось решить '+left.length+' из '+waiting.length+' вопросов.'
-  $('#jump').hidden=!left.length
- }
  let saved={},busy=false,ready=false
  function refresh(id){
   const pending=queue.findLast(x=>x.id===id)
@@ -90,6 +167,8 @@ async function start(){
    const r=await fetch('/decision',{signal:AbortSignal.timeout(8000)})
    if(!r.ok)throw Error(r.status)
    saved=await r.json();ready=true
+   waiting.sort((a,b)=>Number(!!saved[a.id]?.choice)-Number(!!saved[b.id]?.choice))
+   if(tab==='wait'&&!drafts.size&&!queue.length&&scrollY===0)show()
    countWaiting()
    for(const id of widgets.keys())refresh(id)
    flush()
@@ -114,110 +193,82 @@ async function start(){
    b.value=label;b.onclick=()=>save(label)
   }
   const note=add(v,'textarea')
-  note.rows=2;note.maxLength=3000;note.placeholder='Слово Николая'
+  note.rows=2;note.maxLength=3000;note.placeholder='Комментарий по желанию'
   note.setAttribute('aria-label','Слово Николая')
   note.oninput=()=>{drafts.set(id,note.value);refresh(id)}
   add(v,'button','Сохранить').onclick=()=>save(queue.findLast(x=>x.id===id)?.choice??saved[id]?.choice??'')
   add(v,'output')
   refresh(id)
  }
- const stats=$('#stats')
- stats.replaceChildren()
- const count=v=>mods.filter(m=>m.versions.includes(v)).length
- const plural=new Intl.PluralRules('ru')
- const amount=n=>n+' '+({one:'мод',few:'мода',many:'модов'})[plural.select(n)]
- add(stats,'b','В 0.5.1 входит '+amount(count('0.5.1'))+'. В черновике 0.6.0 их '+count('0.6.0')+'.')
- add(stats,'p','Ревизия охватила '+amount(mods.filter(m=>m.verdict).length)+'. В игре проверили как минимум '+amount(mods.filter(m=>m.observed).length)+'.')
- add(stats,'p','27 декабря проверили, как исправили удаление заклинаний, хранение вещей и возврат тотемов.')
- const remaining=add(stats,'b','Вопросов к Николаю '+waiting.length+'. Первый касается удаления Hook Pad.')
- add($('#library'),'p','Состав 0.5.0 взят из выпуска. Для 0.5.1 и 0.6.0 указаны данные черновиков руководства. В число проверенных в игре вошли моды, для которых на странице описаны наблюдения из ревизии. Баланс проверяли отдельно.')
- let active=''
- function risk(parent,item){
-  const a=add(parent,'article')
-  add(a,'b',item.place)
-  add(a,'p',item.found)
-  add(a,'strong','Совет')
-  add(a,'p',item.advice)
-  if(item.source)link(a,item.source)
-  vote(a,'risk/'+item.place)
+
+ const main=$('main'),search=$('input'),filter=$('select')
+ const findings=new Map()
+ for(const m of mods){
+  for(const item of m.risks||[])findings.set('risk/'+item.place,{...item,mod:m.name})
+  for(const item of m.balance||[])findings.set('balance/'+item.group,{...item,place:item.group})
  }
- function group(parent,title,rows){
-  parent.replaceChildren()
-  if(!rows.length)return
-  add(parent,'h2',title)
-  const grid=add(parent,'div');grid.className='grid'
-  for(const m of rows){
-   const holder=m.wait?add(grid,'div'):grid
-   if(m.wait)holder.className='waiting'
-   const d=add(holder,'details'),s=add(d,'summary')
-   add(s,'b',m.question||m.name)
-   if(m.question)add(s,'small',m.name)
-   if(m.effect)add(s,'p',m.effect)
-   if(m.risks)add(s,'small',m.risks.filter(r=>!r.loose).map(r=>r.place).join(' · '))
-   add(s,'small',[m.section,...m.versions,m.removed?'Убрано':m.fixed?'Исправлено':verdicts[m.verdict]].filter(Boolean).join(' · '))
-   if(m.wait&&m.id==='5799'){
-    add(s,'p',m.found)
-    add(s,'b','Решение касается только Hook Pad. Сам загрузчик останется.')
-   }else if(m.scope)add(s,'p',m.scope)
-   else if(m.wait&&m.balance)add(s,'p',m.balance.find(b=>b.advice.includes('Спросить Николая'))?.found)
-   vote(m.wait?holder:d,m.id)
-   for(const issue of m.risks||[])if(!issue.loose)risk(d,issue)
-   const loose=m.risks?.filter(r=>r.loose)||[]
-   if(loose.length){
-    const list=add(d,'details')
-    add(list,'summary','Решить по каждой находке · '+loose.length)
-    add(list,'p','Рядом с названием указаны координаты в Сиродиле. Цена дана до торга.')
-    loose.forEach(item=>risk(list,item))
+ for(const item of extra)findings.set('risk/'+item.place,item)
+ function show(){
+  widgets.clear();main.replaceChildren()
+  const q=search.value.toLowerCase().trim()
+  const match=(...words)=>words.join(' ').toLowerCase().includes(q)
+  $('.tools').hidden=!['mods','findings'].includes(tab)
+  filter.hidden=tab!=='mods'
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.value===tab)
+  if(tab==='wait'){
+   countWaiting()
+   for(const m of waiting){
+    const row=add(main,'article')
+    add(row,'small',m.id==='5799'?'Mainspring · Hook Pad':m.name.split(' · ')[0])
+    add(row,'h2',m.id==='5799'?'Убрать модуль Hook Pad?':m.question)
+    const reason=m.scope||m.balance?.find(b=>b.advice.includes('Спросить Николая'))?.found
+    add(row,'p',m.id==='5799'?'Hook Pad обходил ошибку, которую уже исправили в UE4SS. Предлагаем убрать только этот модуль. Загрузчик и настройки остальных модов останутся.':reason)
+    vote(row,m.id)
    }
-   for(const b of m.balance||[]){
-    const a=add(d,'article')
-    add(a,'small',b.group)
-    add(a,'p',b.found)
-    add(a,'b','Совет по балансу')
-    add(a,'p',b.advice)
-    vote(a,'balance/'+b.group)
+  }else if(tab==='mods'){
+   for(const m of mods){
+    if(filter.value&&!m[filter.value]||!match(m.name,m.id,m.nexus,m.section))continue
+    const row=add(main,'article')
+    add(row,'small',[m.section,...m.versions].filter(Boolean).join(' · '))
+    add(row,'h2',m.name)
+    add(row,'p',m.effect)
+    if(m.verdict)add(row,'p','Вывод ревизии · '+verdicts[m.verdict])
+    for(const [key,label] of Object.entries(fields)){
+     if(m[key]){const p=add(row,'p');add(p,'b',label+' · ');p.append(m[key])}
+    }
+    for(const line of m.history||[])add(row,'p',line)
+    if(m.id==='5799')add(row,'b','Решение касается только Hook Pad.')
+    else if(m.wait)add(row,'b',m.question)
+    vote(row,m.id)
+    if(m.author)add(row,'small',m.author+' · ')
+    if(m.url)link(row,m.url,m.nexus?'Nexus '+m.nexus:'Страница мода')
+    m.links.forEach(path=>link(row,path))
    }
-   if(m.author)add(d,'p','Автор · '+m.author)
-   if(m.places)add(d,'p','В отчёте о добыче проверено мест по этому моду '+m.places+'.')
-   if(m.verdict)add(d,'p','Ревизия работы мода · '+verdicts[m.verdict])
-   for(const [key,label] of Object.entries(fields)){
-    if(m[key]&&!(key==='found'&&m.wait&&m.id==='5799')){add(d,'strong',label);add(d,'p',m[key])}
+   remaining.textContent='Найдено модов '+main.children.length
+  }else if(tab==='findings'){
+   for(const [id,item] of findings){
+    if(!match(item.mod,item.place,item.found,item.advice))continue
+    const row=add(main,'article')
+    if(item.mod)add(row,'small',item.mod)
+    add(row,'h2',item.place)
+    add(row,'p',item.found)
+    if(item.advice!=='Спросить Николая')add(row,'p','Совет · '+item.advice)
+    vote(row,id)
    }
-   if(m.history){
-    add(d,'strong','Что Николай говорил раньше')
-    m.history.forEach(line=>add(d,'p',line))
-   }
-   if(m.url)link(d,m.url,m.nexus?'Nexus '+m.nexus:'Страница мода')
-   else if(m.nexus)add(d,'p','Nexus '+m.nexus)
-   m.links.forEach(path=>link(d,path))
+   remaining.textContent='Найдено '+main.children.length+'. Ответ относится только к этой находке.'
+  }else{
+   remaining.textContent='В руководстве 0.5.1 указан '+mods.filter(m=>m.versions.includes('0.5.1')).length+' мод. В черновике 0.6.0 их '+mods.filter(m=>m.versions.includes('0.6.0')).length+'.'
+   add(main,'p','Ревизия охватила '+mods.filter(m=>m.verdict).length+' модов. Для '+mods.filter(m=>m.observed).length+' модов на странице есть наблюдения из игры.')
+   for(const path of reports)link(add(main,'p'),path)
   }
+  if(!main.children.length)add(main,'p','Ничего не найдено. Измените запрос.')
  }
- function render(){
-  widgets.clear()
-  const q=$('input').value.trim().toLowerCase()
-  const rows=mods.filter(m=>(!active||m[active])&&!(active==='wait'&&saved[m.id]?.choice)&&[m.name,m.question,m.id,m.nexus].filter(Boolean).join(' ').toLowerCase().includes(q))
-  $('#result').textContent=rows.length?'Найдено модов '+rows.length:'Ничего не найдено. Измените запрос или выберите «Все».'
-  const left=new Set(rows)
-  for(const [key,title] of [['wait','Ждут решения Николая'],['excess','Что даёт слишком много'],['broken','Что ломается']]){
-   const subset=[...left].filter(m=>m[key]&&(key!=='wait'||!saved[m.id]?.choice))
-   subset.forEach(m=>left.delete(m))
-   group($(key==='wait'?'#pending':'#'+key),title,subset.sort((a,b)=>Number(b.id==='5799')-Number(a.id==='5799')))
-  }
-  group($('#rest'),'Другие моды',[...left])
-  if((!active||active==='broken')&&!q&&extra.length){
-   const block=add($('#broken'),'details')
-   add(block,'summary','Сама игра и общие исправления сборки')
-   extra.forEach(item=>risk(block,item))
-   link(block,reports.find(path=>path.endsWith('/audit_old_mods.md')))
-  }
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.value===active))
- }
- for(const [key,label] of Object.entries({'':'Все',wait:'Ждёт решения',fixed:'Исправлено',removed:'Убрано',open:'Открыто',new:'Новые в 0.6.0',observed:'Видели в игре',excess:'Что даёт слишком много',broken:'Что ломается'})){
+ for(const [key,label] of Object.entries({'':'Все моды',wait:'Ждут решения',fixed:'Исправлено',removed:'Убрано',open:'Открыто',new:'Новые в 0.6.0',observed:'Видели в игре',excess:'Что даёт слишком много',broken:'Что ломается'}))add(filter,'option',label).value=key
+ for(const [key,label] of Object.entries({wait:'Вопросы',mods:'Моды',findings:'Находки',reports:'Отчёты'})){
   const b=add($('nav'),'button',label)
-  b.value=key;b.onclick=()=>{active=key;render()}
+  b.value=key;b.onclick=()=>{tab=key;search.value='';filter.value='';show()}
  }
- $('#jump').onclick=()=>{active='wait';$('input').value='';render()}
- $('input').oninput=render;render();load()
+ search.oninput=show;filter.onchange=show;show();load()
 }
 start().catch(e=>{$('#stats').textContent='Не удалось загрузить отчёты. Обновите страницу.';console.error(e)})
 </script></html>
