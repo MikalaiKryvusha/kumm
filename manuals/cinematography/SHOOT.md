@@ -1,5 +1,7 @@
 # Directing a game clip
 
+At an ordinary gameplay test, use [house rule 4](../../HOUSE_RULES_REFERENCE.md#rule-4). Inspect the test capture while the scene is still set up. Keep or improve the release view before moving on. Record the choice and preserve the original.
+
 Read this sheet before each shoot. A shoot is one capture invocation, which can include a planned sequence of takes. Before starting, write one short shot plan in the working notes or chat. Name the player's discovery, the opening and closing compositions, the reason to move, the intended duration and the rejection condition. Keep internal technical notes in English and address Nikolai in Russian.
 
 Before staging, select a specific passage from a widely acclaimed epic by a leading filmmaker or studio. Follow [direct comparison](EPIC.md#direct-comparison). Name the source, moment and observable feature in the shot plan. For advertising titles use [the copy guide](PROMO_COPY_RU.md).

@@ -142,6 +142,8 @@ that can re-check it.
 
 ## An executed run produces its report
 
+For game builds, follow [house rule 4](HOUSE_RULES_REFERENCE.md#rule-4). Plan the release view with the player action. Inspect its clarity and composition while the scene is still available. Under Traces record a **Media:** line for each visible change and retain the selected source. Functional status and suitability for publication are independent. A bad picture can be replaced during a successful test. A good picture cannot turn a failed test green.
+
 A run that left no artifact is indistinguishable from a run that never happened. So:
 
 1. **Every executed run leaves a run report** — a live probe, a smoke, a polygon, a functional

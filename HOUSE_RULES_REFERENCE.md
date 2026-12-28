@@ -213,6 +213,17 @@ Read the applicable section before acting. The rule numbers refer to [HOUSE_RULE
 
 ### Rule 4
 
+**Select the release material while the scene is available.** [Owner decision](PROJECT_HISTORY.md#28-december-2026--media-during-testing-and-confirmed-scope). The game operator owns this step. Apply it to ordinary tests, manual play and new wrappers as well as dedicated shoots.
+
+1. Before a relevant run, match the change to a release point. Check existing material and any missing languages. Decide what the viewer should discover. A still can show a place or a label. Motion needs a smooth recording of the action and its result. Prepare it before a one-time event. Follow [SHOOT](manuals/cinematography/SHOOT.md) and its reader for promotional capture.
+2. Keep the original test evidence. Before travel, load, scene reset or ordinary exit, inspect the actual image or play the clip at its intended speed. Does it show the claimed change clearly and beautifully at phone size? Check light, readable text, visible action, a complete subject, foreground obstructions, framing, unwanted HUD, judder and the loop seam. Check the right language and edition. For KOMP confirm the owner's graphics and both live ray flags at 1. Never promote a diagnostic override, a misleading pose or a slow sequence of test frames as a release clip.
+3. If a closer view, better light, a different angle or a clean take would help, take it now while the case is set up. Protect the original observation and disposable branch. Keep cameras and encoders out of measured intervals. Never delay a safe exit or restoration to obtain a picture.
+4. Record one **Media:** line per relevant change in the existing run report under Traces. Give the release point, build/profile/language, exact source and frame or time range, selection and visual reason. Keep the chosen original outside disposable outputs before cleanup. Link it to the draft or hand it to the coordinator. A rejection names the missing view and the next suitable ordinary check. A hidden change gets a specific reason. No second visit solely for publicity when a reviewed source already works. Check the actual draft in both languages and keep rule 4a.
+
+Example: `Media: Anvil shop · Full RU d5 · d527first/anvil_face.webp · rejected, roof hides the entrance · take the street view during the Anvil exit check.`
+
+The [filming hook](tools/hooks/film-manual.mjs) reminds both clients on recognized gameplay commands. It never certifies a frame or blocks ordinary gameplay recovery. [Tests](testcases/TC_filming_manual.md).
+
 **Smoke recordings and playback**
 
 4. **A smoke run of anything new is recorded on video; UI — always.** Clip — `bash SvarogsDream/tools/rec_clip.sh <name> <seconds>

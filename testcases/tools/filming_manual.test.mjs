@@ -69,8 +69,38 @@ for (const client of ['claude','codex']) {
         assert.ok(r.additionalContext.includes(text));
     }
     assert.equal(prompt('Почини установщик'),null);
+    // Exercise gameplay separately from the permission check for a promotional take.
+    const advisory=(cmd,pattern)=>{
+        const reply=pre(cmd);
+        assert.ok(reply?.additionalContext,client+' missing gameplay reminder: '+cmd);
+        assert.equal(reply.hookEventName,'PreToolUse');
+        assert.equal(reply.permissionDecision,undefined);
+        assert.match(reply.additionalContext,pattern);
+        assert.match(reply.additionalContext,/релиз|выпуск/iu);
+    };
+    const start='python -B -u -X utf8 D:/work/ai_sandbox/KUMM/.work/coord33/magic34.py start d1334shift35i';
+    const exitRequest=`jobs=json.loads(r'''[["end",[],""]]''')`;
+    advisory(start,/пункт/iu);
+    advisory('python .work/coord99/next_scout.py start newhero',/пункт/iu);
+    advisory(String.raw`$env:TEMP='D:\scratch'; & python.exe -B ".work\coord33\d1334shift35g.py" start d1334shift35g`,/пункт/iu);
+    advisory('powershell.exe -File testcases/tools/komp_run.ps1 -Name trial -Who kumm-pack15',/пункт/iu);
+    advisory('python .work/pack15/stand.py open d13 trial ru',/пункт/iu);
+    advisory('python testcases/tools/komp_sliders8.py close who name',/кадр/iu);
+    advisory('python testcases/tools/komp-scene/scene.py kcscmd "coc Vilverin"',/кадр/iu);
+    advisory(exitRequest,/кадр/iu);
+    advisory(`jobs=json.loads(r'''[["send",["kcscmd","cow Tamriel 6 8"],"OK submitted"]]''')`,/кадр/iu);
+    advisory(`jobs=json.loads(r'''[["view",[],""]]''')`,/кадр/iu);
+    advisory(`jobs=json.loads(r'''[["lua",["return \\"ok\\"",""],""],["still",[],""]]''')`,/кадр/iu);
+    for (const cmd of ['Get-Content .work/coord33/magic34.py','python unrelated.py start demo',
+        'python .work/coord33/magic34.py cleanup d1334shift35i',start+' --dry-run',
+        'python testcases/tools/komp_hidden.py --join kumm-pack15 log python check.py',
+        'python testcases/tools/test_komp_live.py','git diff -- testcases/tools/komp_run.ps1',
+        'powershell -File testcases/tools/komp_saves_back.ps1 -Run prior -Apply',
+        'python .work/coord33/generate.py', 'python testcases/tools/komp-scene/scene.py status',
+        'echo "python .work/coord33/magic34.py start trial"']) assert.equal(pre(cmd),null,cmd);
     const shoot='$env:TEMP="D:/tmp"; python -B testcases/tools/komp_hidden.py --join who log python -B .work/coord12/cinema.py art12d';
     readGuide(pre(shoot));
+    advisory(start,/пункт/iu);
     assert.equal(pre(shoot,{session_id:'other'}).permissionDecision,'deny');
     assert.equal(pre(shoot,{agent_id:'other'}).permissionDecision,'deny');
     assert.equal(pre(shoot),null);
@@ -93,16 +123,17 @@ for (const client of ['claude','codex']) {
         'python testcases/tools/komp_film047.py list','python tools/komp_showcase.py --help','python .work/coord12/walk.py art12d check',
         'ffmpeg -i take.mp4 -frames:v 1 still.png','ffprobe -show_streams take.mp4','node tools/icon_review.mjs',
         'python session12.py close art12d','ffmpeg -i "D:/clip folder/take.mp4"','python cinema.py --dry-run',
-        'python testcases/tools/komp_sliders8.py close who name']){
+        'python testcases/tools/komp_sliders8.py list']){
         assert.equal(pre(cmd),null,cmd);
     }
     assert.ok(pre('',{tool_name:'Write',tool_input:{file_path:'tools/cinema.py'}}).additionalContext.includes(text));
     assert.equal(pre('',{tool_name:'mcp__camera__record_video'}).permissionDecision,'deny');
     assert.ok(pre(shoot,{session_id:''}).additionalContext.includes(text));
     writeFileSync(join(copy,manual),'');
+    advisory(exitRequest,/кадр/iu);
     assert.equal(pre(shoot).permissionDecision,'deny');
     writeFileSync(join(copy,manual),text);
     readGuide(pre(shoot));
     assert.equal(pre(shoot),null);
-    console.log(client,'registered prompt, reader, capture, isolation, race, stale guide, non-capture, retry passed');
+    console.log(client,'registered prompt, reader, capture, isolation, race, stale guide, gameplay selection, non-capture, retry passed');
 }

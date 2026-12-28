@@ -1,5 +1,92 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Start with the sources of the decisions
+
+[OWNER] 22:03 Minsk · «С неточных ссылок и начнем. Я хочу, чтобы меня ты понимал точно.»
+
+The three warnings at close concerned attribution. Each document already had a link. The linter did not determine whether the words were understood correctly. For the next review, compare each quotation to the actual scope and chronology. Distinguish the requested outcome from an engineering choice, and a hypothesis from a diagnosis. Start with the three cases below, then check older attributions from their original sources before changing them.
+
+|Source|Effective decision|Limits|
+|---|---|---|
+|[Shift](#28-december-2026--end-of-the-working-day), 21:43 and 21:58|Close softly now and end work for the day.|The later instruction superseded waiting for the threshold. No new coordinator tonight.|
+|[Skeletons](#28-december-2026--intact-skeletons-on-the-shore), 21:53–21:57|Find a simple fix. Put the complete bodies on the shore and keep them intact there.|The owner suggested a force pulling them apart. Testing a dry patch, ground contact and the initial pose is the coordinator's proposed experiment. No cause established.|
+|[Release](#28-december-2026--media-during-testing-and-confirmed-scope), 21:40|Defer alarm distance only. Keep the remaining agreed 0.6.0 work.|No destination version was named for the alarm change. The earlier recommendation to defer two more items was not accepted.|
+
+## 28 December 2026 · Working queue before the close of shift 35
+
+Historical snapshot only. The final closure and tomorrow's queue are in [STATUS](STATUS.md).
+
+## 28 December 2026 · Shift 35 active · Full RU 0.6.0 installed
+
+**No automatic successor tonight.** [Owner instruction at 21:43 Minsk](PROJECT_HISTORY.md#28-december-2026--end-of-the-working-day). Finish the media procedure and the active observations, close softly at the context threshold and resume on the owner's word tomorrow. quest35 is closing independently. Do not assign new work. <!-- attribution-ok: verbatim in PROJECT_HISTORY.md, End of the working day, 28 December 2026 21:43 and 21:58 Minsk -->
+
+**Target 29 December.** [Confirmed scope and media decision](PROJECT_HISTORY.md#28-december-2026--media-during-testing-and-confirmed-scope). Only the location-dependent alarm distance leaves 0.6.0. Keep distinct ale and mead pictures, the Rumare skeleton fix and all thirteen world additions. Select release media during each relevant game test under [rule 4](HOUSE_RULES_REFERENCE.md#rule-4). quest35 is matching existing material to the draft and checking release coverage. Reassess after Anvil and Agni. No publication authorized.
+
+Coordinator 35 accepted at 19:59 Minsk. Shift 34 confirmed closure at 20:00. Sole coordinator, autonomous queue mode until the eligible queue is empty, the owner stops it or context requires succession. [Shift procedure](AGENT_GUIDE.md#the-coordinators-shift). [Current checks](testcases/reports/2026-12-28_coord35.md).
+
+**One active helper.** [OWNER] 20:18 Minsk · «Поднимай себе в помощь одного помощника». quest35, RemoteLLM chat 0ba41280-b36d-4ae7-9beb-f20da70b0f4d. Confirmed at 20:21. Offline only in .work/coord35/quest35. First Anvil returns, then quest recipients, Agni and personal requests. Coordinator owns all game work. No additional helpers.
+
+**20:35 Minsk.** [Palace and Vilverin02](testcases/reports/2026-12-28_coord35.md) showed reflections with both menu choices. Keep the difference in highlights open. [W17 passed both launches](testcases/reports/2026-12-28_coord35.md#single-failed-query) including one failed capability query, automatic retry and normal door activation. The instrumentation is out. Verified exit 0, 64 originals, extra preferences, receiver, both receipts, 895 installed hashes, free lease and rays on. Use EXP-0929 for preflight. Check the Waterfront label at Vilverin after ordinary entry when travelling nearby.
+
+**[KRINIK commissioned this build for himself](GOAL.md#who-komp-is-for). His plan, intent and actual working installation come first.** [Current decision](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check). For status use [the approved short table in chat](KAIF_FRAMEWORK.md#customer-status-in-chat), colored emoji and plain labels. Do not send a document instead. The earlier 18:45 report is historical. Keep 0.5.0 feedback in the background. No publication or player replies without his word. No pending owner decision at 19:54.
+
+**His game.** [Shift 34 evidence](testcases/reports/2026-12-28_coord34.md). Full RU SynthVoiceRu 0.6.0, -notimeout. Catalogue .work/komp051/d13 SHA-256 66769662e7435d7de9f1b6facdd554029bf1748259162cbac72998ecb168f4ba. Both receipts cfc5511c3f7164640301a5863bc2dc25f04d0c3ebc0c9d7b72bab6b429c1bf5b. Verified all 895 installed hashes, 64 originals, extra preferences and launcher zero operations. At 19:53 no game, launcher or outstanding lease. Rays on. D had 122.87 GiB free. Preserve 120 GiB and check first. Public pack 0.5.0, launcher 0.6.0.
+
+**Done.** [Russian spell, staff and potion names](bugs/173_DONE_komp_altar_name.md) survived an actual cold launch on one test character. Keep the two completed home transfers closed to further dedicated work by the owner's direction. [Magic](bugs/251_komp_delete_spells_ru.md) now shows Shift + ЛКМ. Posted Delete did nothing. The native button passed No and Yes with the exact selected spell. The Shift-click and View + A callbacks passed controlled tests only. Do not promise physical input, gamepad hint or timing from a hidden run. Preserve HideUI outside Magic.
+
+**Next, by the [0.6.0 plan](../OblivionRemastered/plans/189_EPIC_next_versions.md).**
+
+1. [Sword and bow](testcases/reports/2026-12-28_coord35.md#quick-weapon-through-a-door-and-load) passed eight pairs in Full RU, including the Vilverin round trip, quick load and crouch. Controller stayed the same. Keep replacement, physical input, Q7 potion/spell, English and foreground cost separate. [Graphics](testcases/reports/2026-12-28_coord35.md#first-start-and-a-reset) recovered all ten Low values with the first file retained and the exit save discarded. C4 passed two cold restarts. No deliberate crash. At 21:31 exit 0, 64 originals, personal preferences and 895 installed hashes verified, lease free. Keep his water by rays. Review the residual W10 difference with other graphics checks before claiming visual parity. The Vilverin exit label says Waterfront even after normal re-entry. Actual exterior 00005E1F. Consult .work/coord35/quest35/16_VILVERIN_I.md before attribution.
+2. Anvil exits before quest furniture and both endings of Agni. Read .work/coord31/world31/RISKS325.md and RUNS.md, .work/coord33/release33/route12/RUNS.md. Keep the two original quest recipients separate from five copies. Observe the actual target and return. Use .work/coord35/quest35/01_ANVIL.md, 05_DOOR_READS.md and 17_ANVIL_UI.md. Continue the personal requests including 19_DRINKS.md and 20_RUMARE.md. No new design decisions without KRINIK.
+3. [Release checks](testcases/reports/2026-12-28_coord33.md#installed-guide-update) separately. Both languages, editions, controls, merchant and weapon checks, matched foreground frame times, media and both language buttons. Review release33/01_MATRIX.md through 06_ISSUES.md and kit/MEDIA.md. Do not overlay the archived kit over the new shortcut.
+
+**Run safely.** [Recovery](bugs/324_komp_stand_restore.md). Use .work/coord33/magic34.py with a fresh d1334 label for d13 only. Inspect it, generate.py and protect.py. Under kumm-pack15 verify the exact installation, pending state, guard, overlay and backup. Run prepare, filming reader, start, individual reviewed actions with the current channel identity, end and cleanup. Prior op*.json are examples only. Never replay a blocked operation. Hold still 30 seconds in the loaded world. Use Play on the private desktop. Check exit, settings, receiver and original hashes before releasing. No old stand wrappers. Keep the latest version installed.
+
+**Sources.** Keep .work/coord30 through coord34, .work/pack15, .work/team21/exe and stock, f17 and d6–d13, guide backups and working media. Active pair .work/ft_060_d11 and github, commits 3ee36d8 and b5ff727, depend on local parent .work/ft_060_d6. Do not push to those origins. Preserve all staged and working changes there, including the separate furniture, Agni, altar, guide, README and release text layers. Retain coord34/back_d12, prefs_d12 and earlier rollback copies. Review the source chain before integration. Shared KUMM test ledger still lists 613 inherited entries. No blanket waiver.
+
+KNOWLEDGE: EXP-0928, [Magic and Alchemy evidence](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), [rule 62](HOUSE_RULES.md#kriniks-commission), and [shift 34 record](PROJECT_HISTORY.md#28-december-2026--coordinator-34-closing-time).
+
+## 28 December 2026 · Intact skeletons on the shore
+
+[OWNER] 21:41 Minsk · «Скелеты реально сломаны? Вы воспроизведи это? Подтверждаете баг и что его нужно чинить?»
+
+[OWNER] 21:53 Minsk · «Найди способ простой починки. Там вероятно какая-то глупейшая ошибка с этими скилетами»
+
+[OWNER] 21:56 Minsk · «Вероятно части тела скелета связаны - и это правильно. Но какая-то ошибка приводит к тому, что именно этих скелетов части  физика, или что-то еще пытается раскинуть далеко друг от друга,и это приводит к растягиванию связанных суставов. Тут ошибка в том, что что-то ошибочно действует части скелетов, провоцируя их к разлёту»
+
+[OWNER] 21:57 Minsk · «Нужно положить их полностью туда на берег, и чтобы они там целиком лежали»
+
+[Current evidence](testcases/reports/2026-12-28_coord35.md#rumare-before-contact). The physical separation is real. [AI] Test a dry, level landing for the complete original bodies. Verify all connected parts, normal movement, collision, original loot and the return. The cause remains open. [/AI]
+
+## 28 December 2026 · End of the working day
+
+[OWNER] 21:58 Minsk · «Закрывай твой этот чат по полной процедуре софт закрытия»
+
+This superseded the earlier wait for the soft threshold. The active lake return ended with the final two untouched measurements. No successor.
+
+[OWNER] 21:43 Minsk · «Твоего помощника я отправил закрываться через 10 минут. Ты еще работай до переполнения контекста твоего чата, затем выполняй мягкое закрытие по ритуалу, и на сегодня будет конец работ, продолжим завтра.»
+
+The 21:43 instruction initially set the soft threshold as the stopping point. The 21:58 instruction replaced that timing. The helper had already closed at 21:52. No relay or replacement tonight.
+
+## 28 December 2026 · Media during testing and confirmed scope
+
+[OWNER] 21:39 Minsk · «Давай подправим правила и каноны, чтобы ты НЕ ЗАБЫВАЛ ОДНОВРЕМЕННО С РАБОТОЙ ПО СБОРКЕ зоодно между делом и медиа материалы подбирать для решизноутсов. Это не трудно делать между делом,сильно проще сразу во время тестирования эти материалы снимаешь же для тестирования, и их оценивать на пригодность и красоту для релизноутсов. Это сильно проще, чем потом вторым заходом то же самое повторно делать только для того, чтобы снять рекламное медиа - это нерациональное расходование времени и труда.»
+
+[OWNER] 21:40 Minsk · «Дальность тревоги выносим.
+Все остальное делаем в 0.6.0.»
+
+Only the location-dependent alarm distance moves out of the 0.6.0 work. Retain the current shared value. Separate ale and mead illustrations and the Rumare skeleton remain in 0.6.0. Preserve the existing decisions on the generator, item quality and the deferred F hint. The release target remains 29 December, publication still needs the owner's word. [Plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md). The recommendation below is superseded.
+
+## 28 December 2026 · Target date and media for 0.6.0
+
+[OWNER] 21:34 Minsk · «Я так понял, что по 0.6.0 много работы по тестированию у тебя. Вижу, что сегодня релизом не пахнет. Завтра возможен релиз?»
+
+[OWNER] 21:35 Minsk · «А я бы расчитывал. Как бы так сделать, чтобы ты тоже рассчитывал на релиз завтра?» · «По мере работы над 0.6.0 снимаете фото/видео медиа контент, как канон велит?»
+
+[OWNER] 21:36 Minsk · «Есть что даже не начинали делать, что можно перенести на следующую версию?»
+
+29 December is the working target. The owner has not authorized publication or a scope change. [Plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md) marks rows 1, 2, 3, 5 and 12 mandatory among the repairs. Preserve the thirteen world additions. The coordinator proposed deferring separate ale/mead artwork, location-dependent alarms and the Rumare repair. This is a recommendation, not an accepted decision. Check gameplay, open release risks and accompanying media together. The local draft linked 19 stills and one animation before this pass. Keep diagnostic recordings separate.
+
 ## 28 December 2026 · Coordinator 34 closing time
 
 [OWNER] 19:45:01 Minsk · «И через 10 минут этот твой чат нужно закрывать и передавать работу новому координанатору»

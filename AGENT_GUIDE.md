@@ -140,6 +140,7 @@ The coordinator's context thresholds apply only to the coordinator. Keep each ac
 
 - [ ] **Planning.** Record the goal, prior decisions, constraints, steps, examples and observable acceptance criteria.
 - [ ] **Development.** Follow the planned steps. Exercise the normal path, a boundary, a failure and retry. Check cost and adjacent behavior.
+- [ ] **Release media during play.** For player-visible changes use [house rule 4](HOUSE_RULES_REFERENCE.md#rule-4) before leaving the scene. The operator judges the actual capture, keeps the strongest view and records the selection in the run report. Check this handover before cleanup and before planning any new shoot.
 - [ ] **Documentation.** Compare with the accepted example and actual behavior. Check names, links, language variants and the rendered result.
 - [ ] **Release.** Check the release standard, target, version, artifacts and approval. Verify the published result as a user and record evidence.
 

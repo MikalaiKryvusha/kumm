@@ -1,6 +1,6 @@
 # The noise of a fight goes through passages and doors, not through walls
 
-**Created:** 2026-12-27 17:47 +03:00 · **Parent:** [Dungeon Detection Fix, Nexus 2195](nexus-2195.md) · **Status:** 💡 decided as a direction, the near part belongs to 0.5.1 if it is clean, the far part has no version
+**Created:** 2026-12-27 17:47 +03:00 · **Parent:** [Dungeon Detection Fix, Nexus 2195](nexus-2195.md) · **Status:** deferred beyond 0.6.0 by [the owner's decision](../../PROJECT_HISTORY.md#28-december-2026--media-during-testing-and-confirmed-scope). [OWNER] 28 December 2026 21:40 Minsk · «Дальность тревоги выносим.» No later release assigned.
 **Outbound:** the formula of detection, [GAME_ARCHITECTURE_INTERNAL_MAP.md](../../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · recon by combat23, 27 December 2026
 
 [OWNER] 27 December 2026 17:44 to 17:45 Minsk, on the page of the mods · chosen «В подземельях 14 метров, в городах 57» · «Проработать распространение звука в открытых и замкнутых пространствах через трассировку пути, как это работает в 3Д окружении.»
@@ -11,7 +11,7 @@ Today one number holds for everything, `iCrimeAlarmRecDistance`, 1000 units, 14 
 
 ## The near part
 
-The distance is 1000 inside dungeons and 4000 in towns and in the open. The recon answers where the game reads the number, what counts as a town house, and whether an event of the change of place is enough. If the game does not let them be told apart, the question goes back to him, that was promised on the card.
+The target is 1000 inside dungeons and 4000 in towns. Open terrain outside towns is unresolved. Verify the setting across transitions and a reload. At 40 metres test a guard hearing theft in town and a bandit behind a dungeon wall staying out of the fight. The recon must distinguish town houses from dungeons and identify the correct engine event.
 
 ## The far part, accepted when
 

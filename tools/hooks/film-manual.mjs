@@ -39,6 +39,39 @@ function capture(command) {
     });
 }
 
+// A test can produce a release picture without invoking any filming program.
+// Keep the advice independent of the single-use capture receipt and allow recovery.
+function gameplay(command) {
+    const source = command.replaceAll('\\', '/');
+    // The protected desk takes a JSON list of individual actions from Python stdin.
+    // Inspect only the list, never log it or treat arbitrary file contents as commands.
+    const inline = command.match(/^\s*jobs\s*=\s*json\.loads\(r?'''(\[.*\])'''\)/m);
+    if (inline) {
+        try {
+            const jobs = JSON.parse(inline[1]);
+            for (const job of jobs) {
+                if (!Array.isArray(job)) continue;
+                const [op, args] = job;
+                if (['end', 'view', 'still'].includes(op)) return 'review';
+                if (op === 'send' && Array.isArray(args) &&
+                    /^(?:quit|wcam|quickload|kcscmd (?:coc|cow|player\.(?:moveto|positionworld)))\b/i.test(args.join(' '))) return 'review';
+            }
+        } catch { /* An incomplete command is not evidence that a scene was entered. */ }
+    }
+    for (const part of source.split(/[;\r\n]|\||&&/)) {
+        const line = part.trim().replace(/^&\s*/, '').replaceAll('"', '').replaceAll("'", '');
+        if (!/^(?:(?:\S+\/)?(?:python(?:\d+(?:\.\d+)?)?|py|pwsh|powershell|bash|node)(?:\.exe)?\s|\S+\.(?:py|ps1|sh)\b)/i.test(line)) continue;
+        if (/(?:^|\s)--(?:help|version|dry-run)(?:\s|$)/i.test(line)) continue;
+        if (/(?:^|[\s/])komp_run\.ps1\s+.*-Name\b/i.test(line)) return 'prepare';
+        const call = line.match(/(?:^|[\s/])(?:komp_[\w-]+|stand|\.work\/coord\d+\/[\w-]+|scene)\.(?:py|ps1|sh)\s+(\S+)(.*)$/i);
+        if (!call) continue;
+        if (/^(?:start|open|launch|enter)$/i.test(call[1])) return 'prepare';
+        if (/^(?:end|close|quit|still|view|quickload|wcam)$/i.test(call[1]) ||
+            /^kcscmd$/i.test(call[1]) && /^\s+(?:coc|cow|player\.(?:moveto|positionworld))\b/i.test(call[2])) return 'review';
+    }
+    return 'skip';
+}
+
 function eventKind(ev) {
     if (ev.hook_event_name === 'UserPromptSubmit') return filmWords.test(ev.prompt || '') ? 'plan' : 'skip';
     if (ev.hook_event_name !== 'PreToolUse') return 'skip';
@@ -51,7 +84,8 @@ function eventKind(ev) {
     }
     if (/(?:^|__)(?:record_video|capture_video|record_gameplay|film_scene)$/i.test(ev.tool_name)) return 'capture';
     if (!/^(?:bash|shell|shell_command|powershell|exec_command|terminal|local_shell)$/i.test(ev.tool_name)) return 'skip';
-    return typeof cmd === 'string' && capture(cmd) ? 'capture' : 'skip';
+    if (typeof cmd !== 'string') return 'skip';
+    return capture(cmd) ? 'capture' : gameplay(cmd);
 }
 
 function consume(key, text) {
@@ -67,6 +101,13 @@ function consume(key, text) {
 function answer(ev) {
     const kind = eventKind(ev);
     if (kind === 'skip') return;
+    if (kind === 'prepare' || kind === 'review') {
+        const message = kind === 'prepare'
+            ? 'К какому пункту заметок о выпуске подходит проверка? Заранее выбери ракурс и формат. Движение запиши плавно в этом же прогоне. Проверь настройки Николая и лучи.'
+            : 'Пока сцена доступна, оцени кадр или ролик для заметок о выпуске. Видна ли перемена, красивы ли свет и композиция, читается ли на телефоне? При необходимости поправь ракурс сейчас.';
+        return {hookEventName:ev.hook_event_name, additionalContext:message +
+            ' Правило 4. В отчёте оставь Media: пункт, исходник и выбор или причину отказа и ближайшую подходящую проверку. Аварийный выход и восстановление не задерживай.'};
+    }
     const session = ev.session_id || process.env.CODEX_THREAD_ID || process.env.CLAUDE_CODE_SESSION_ID;
     const key = session && digest(JSON.stringify([session, ev.agent_id || '']));
     const hookEventName = ev.hook_event_name;
