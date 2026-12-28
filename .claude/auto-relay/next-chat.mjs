@@ -37,9 +37,10 @@ async function remote(from, prompt, title, look, role, cwd, engine) {
       return { ok: false, created: false, text: 'Expected a KUMM team role and parent' };
     // engine 'same': the program, the model, the effort and the mode of the chat that closes. Full auto of a Claude chat is its mode «auto»,
     // the switch full-auto below belongs to Codex, for Claude it answers 409. Else a team chat is Codex.
+    if (role === 'helper' && engine === 'same') return { ok: false, created: false, text: 'Helpers use the KUMM profile. Omit same.' };
     if (engine === 'same' && old.permissionMode !== 'auto') return { ok: false, created: false, text: `The closing chat is in mode ${old.permissionMode}, not auto` };
     if (engine !== 'same') Object.assign(h.create, { engineId: 'codex', permissionMode: 'default' });
-    if (engine !== 'same') h.tune = { model: 'gpt-6.3-astra', effort: role === 'helper' ? 'medium' : 'high' };
+    if (engine !== 'same') h.tune = { model: 'gpt-6.3-astra', effort: role === 'helper' ? 'xhigh' : 'high' };
   }
   if (look) return { ok: true, created: false, text: `would copy «${old.title}»: ${JSON.stringify({ ...h.create, ...h.tune, fullAuto: role ? true : undefined })}` };
   let id = '';
@@ -57,8 +58,17 @@ async function remote(from, prompt, title, look, role, cwd, engine) {
         throw new Error('Project Full Auto was not confirmed');
     }
     if (role === 'helper') {
+      const active = (await call('GET', '/api/chats')).find((c) => c.id === id);
+      if (active?.projectId !== h.create.projectId || active.engine !== h.create.engineId ||
+          active.modelChoice !== h.tune.model || active.effort !== h.tune.effort ||
+          active.fullAuto !== true || active.fullAccess !== false || Object.keys(active.nextSettings ?? {}).length)
+        throw new Error('Active helper profile was not confirmed');
       const { registerHelper, rootOf } = await import('../../.kaif/hooks/codex-window-state.mjs');
       const folder = registerHelper(rootOf(cwd || process.cwd()), id);
+      prompt += '\n\nKUMM house rule 5. Your coordinator is {old chat}. Confirm acceptance via RemoteLLM send_message. ' +
+        'Report progress, blockers and next steps to the active coordinator. Work autonomously without stopping between tasks. ' +
+        'Continue independent work while requesting more. Follow the context monitor of this thread. At its soft threshold run ' +
+        '/end-chat-soft in full, report the handover and leave the board. Respect an explicit stop. Do not start a successor.';
       prompt += '\n\nKAIF helper closure only: save STATUS.md and FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md in ' +
         folder + '/. Only these two handover files are added to your assigned scope. Never change the root handover files.';
     }

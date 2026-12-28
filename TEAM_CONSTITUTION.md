@@ -123,6 +123,8 @@ A work is cut so that one chat can finish it. A seat that notices its context ru
 
 ## 9. Launch and stop
 
+For coordinator-launched colleagues use [house rule 5](HOUSE_RULES.md) and `tools/open_chat.mjs`. The coordinator supplies a queue for each seat. Every helper works through its own context window, reports progress and blockers directly, and runs `/end-chat-soft` at its own soft threshold. Send the coordinator the private handover location and outstanding work before leaving. The number of seats follows the current request.
+
 **Coordinator succession on context closure.** At every context-driven closing, the outgoing coordinator alone starts one successor by [the procedure of the shift](AGENT_GUIDE.md#the-coordinators-shift). Helpers continue in their existing chats. When automatic relay owns the handover, verify its result and send no line of your own.
 
 [OWNER] 27 December 2026 14:54:12 Minsk · «И регулярно поднимайте новых координаторов по одному, когда старый переполнен и закрывает его чат».

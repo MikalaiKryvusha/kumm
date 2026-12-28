@@ -1,5 +1,14 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Autonomous helpers
+
+[OWNER] 28 December 2026 10:13 Minsk · «Продолжаем делать сборку 0.6.0. где мы? Статус. И подними трёх помощников, которые будут работать автономно но под твоим руководством и без остановки, но пока у них не переполнится контекстное окно, а там в конце - выполнят процедуру мягкого закрытия чата.
+Фулл авто режим им, очень высокие усилия. Астра 6.3
+
+Запиши в канон проекта то, как я выше описал поднятия коллег. Когда нужно коллег поднимать, то нужно вот так делать, как я описал выше. Автономно, до переполнения контекста, без остановки работать, общаться и отчитываться с координатором, фул авто, очень высокие усилия.»
+
+Three seats for this shift. The operating policy applies to future team launches under house rule 5. Each helper follows its own Codex context monitor and writes its private handover before exhaustion.
+
 ## 28 December 2026 · Shift 29
 
 Historical notes at the time of the runs. The game and locks are now closed. Current installation and outstanding work are in STATUS.md.

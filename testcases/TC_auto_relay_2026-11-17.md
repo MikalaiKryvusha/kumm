@@ -74,6 +74,10 @@ The VS Code route (R7, R8, L0 to L2) is gone together with `open-chat.ps1`: the 
 
 Run the local RemoteLLM fixture. Expect each successor to confirm project Full Auto before delivery even if its parent used a different mode. Reject a deferred change, refusal, wrong chat or Full Access. An unknown parent or offline service must leave the assignment unsent. Check both team roles and the automatic relay without opening a real chat.
 
+### Autonomous helpers, 28 December 2026
+
+Expect a KUMM helper to start on Codex gpt-6.3-astra at xhigh with active project Full Auto. Check the actual chat before delivery. A mismatched model, lower effort, pending change, or conflicting inherited engine must deliver nothing. Verify the assignment includes the coordinator ID, continuous work, reporting, soft closure and isolated handover. A coordinator keeps its own settings. For the live request verify three distinct working chats and their acknowledgements. Assess closure only when each chat reaches its own threshold.
+
 ## 4. Not covered (risks named)
 
 - An archived parent cannot be matched. The opener reports failure.

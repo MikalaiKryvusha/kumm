@@ -23,7 +23,7 @@ Record the answer in the responsible plan and turn it into a test covering anoth
 
 For every mod in KUMM and all game and mod pack projects, protect FPS and frame time, minimize work on the game thread and verify performance under `HOUSE_RULES.md` rule 7.
 
-In KUMM, use at most one concurrent subagent per session. Every subagent uses `gpt-6.3-astra` with `medium` reasoning effort, including independent reviews.
+For KUMM colleagues use separate RemoteLLM chats under [house rule 5](HOUSE_RULES.md), in the number requested by Nikolai. Follow its model, effort, Full Auto, coordinator reporting and context closure requirements. The separate limit of one internal subagent per session still applies to independent reviews.
 
 For system work, the mechanism itself is the deliverable. Apply [the mechanism principle](PHILOSOPHY.md#the-mechanism-is-the-result) before implementation and at review. Require evidence across the intended inputs, failure and retry paths, and cost constraints. A passing example alone cannot close the task.
 

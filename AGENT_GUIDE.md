@@ -85,6 +85,8 @@ relies entirely on this document to get to work.
 
 ## KUMM helper handovers
 
+Launch every colleague through [house rule 5](HOUSE_RULES.md). The launcher verifies the helper settings and supplies the autonomous work, coordinator reporting and soft closure instructions. Include the assignment, its queue and acceptance criteria. [Team procedure](TEAM_CONSTITUTION.md#9-launch-and-stop).
+
 For both Codex closing skills, including expedited closure, a KUMM team helper writes the two handover files in the private folder announced by the launcher and by `node .kaif/hooks/codex-context.mjs --begin-handoff`. The words STATUS and farewell in the closing procedure refer to that pair throughout. Never write the project-root pair for a helper. Keep the assigned work scope and leave shared changes, commits and further chat launches to the coordinator. Run `--handoff` after saving both files. The coordinator uses the existing project-root procedure. See [house rule 5](HOUSE_RULES.md) and [the local correction](bugs/KAIF/47_codex_helper_handoff.md).
 
 ## The coordinator's shift

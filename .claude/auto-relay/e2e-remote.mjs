@@ -25,16 +25,28 @@ const SERVER = `
 import { createServer } from 'node:http'; import { appendFileSync, writeFileSync } from 'node:fs';
 const [cfg, calls, key] = process.argv.slice(2);
 const old = { id: 'old', sessionId: 'run-1', projectId: 'kumm', engine: 'claude', permissionMode: 'acceptEdits', modelChoice: 'opus', effort: 'xhigh', title: 'old chat' };
+let current;
 const s = createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }).on('end', () => {
   const end = (code, o) => { r.writeHead(code, { 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
   if (q.headers.authorization !== 'Bearer ' + key) return end(401, { error: 'token' });
   appendFileSync(calls, JSON.stringify({ m: q.method, p: q.url, b: b ? JSON.parse(b) : null }) + String.fromCharCode(10));
   if (q.method === 'GET') return end(200, [{ id: 'side', sessionId: 'side', permissionMode: 'auto' }, old,
-    { ...old, engine: 'codex', sessionId: 'run-2', id: 'parent', permissionMode: 'default' }]);
-  if (q.method === 'POST' && q.url === '/api/chats') return end(201, { id: ['broken','pending','access','wrong'].find(x=>JSON.parse(b).title.includes(x)) || '11111111-2222-3333-4444-555555555555' });
+    { ...old, engine: 'codex', sessionId: 'run-2', id: 'parent', permissionMode: 'default' }, ...(current ? [current] : [])]);
+  if (q.method === 'POST' && q.url === '/api/chats') {
+    const {title, projectId, engineId} = JSON.parse(b);
+    current = {title, projectId, engine:engineId, id:['broken','pending','access','wrong'].find(x=>title.includes(x)) || '11111111-2222-3333-4444-555555555555'};
+    return end(201, {id:current.id});
+  }
+  if (q.method === 'PATCH') {
+    const {model, effort} = JSON.parse(b);
+    current.modelChoice = current.title === 'mismatch' ? 'other' : model;
+    current.effort = current.title === 'lower' ? 'medium' : effort;
+    if (current.title === 'deferred') current.nextSettings = {effort};
+  }
   if (q.url === '/api/chats/bad/messages') return end(500, { error: 'no message today' });
   if (q.url.endsWith('/full-auto')) {
     const id=q.url.split('/')[3];
+    Object.assign(current, {fullAuto:true,fullAccess:false});
     return end(200, {id:id==='wrong'?'another':id, fullAuto:id!=='broken', fullAccess:id==='access', nextSettings:id==='pending'?{mode:'full-auto'}:{}});
   }
   end(q.method === 'POST' ? 202 : 200, { ok: true }); }); });
@@ -79,19 +91,28 @@ try {
   ok('a stopped run opens nothing', e.code === 0 && e.calls.length === 0 && /was stopped while waiting/.test(e.log), e.log);
   const prompt = join(ROOT, 'task.txt');
   writeFileSync(prompt, 'resume\nTravel');
-  for (const [title, role, effort] of [['broken', '', 'medium'], ['Travel', '', 'medium'], ['Lead', 'coordinator', 'high']]) {
+  for (const [title, role, effort] of [['broken', '', 'xhigh'], ['Travel', '', 'xhigh'], ['Lead', 'coordinator', 'high']]) {
     rmSync(CALLS, {force:true});
     const r = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), ...(role ? ['shift', '28', title] : [prompt, title])],
       {cwd: ROOT, env: env({CODEX_THREAD_ID:'run-2', CLAUDE_CODE_SESSION_ID:''}), encoding:'utf8'}   /* in the copy, or the helper is registered in the real project */);
     const calls = lines(CALLS).map((line) => JSON.parse(line));
-    const [,created,tuned,mode,message] = calls;
+    const [,created,tuned,mode] = calls, message = calls.at(-1);
     ok('team role ' + title, created?.b.engineId === 'codex' && created.b.projectId === 'kumm' &&
       tuned?.b.model === 'gpt-6.3-astra' && tuned.b.effort === effort &&
       mode?.m === 'POST' && mode.p.endsWith('/full-auto') && mode.b.scope === 'full-auto' &&
       mode.b.confirmed === true && mode.b.projectId === 'kumm' && mode.b.engineId === 'codex' &&
       (title === 'broken' ? r.status === 1 && calls.length === 4 :
-        r.status === 0 && calls.length === 5 && message.p === mode.p.replace('full-auto','messages') && (role ? /^resume\n\nТы координатор 28 .*координатор 27, чат parent:/.test(message.b.text) && message.b.text.length < 500 && !message.b.text.includes('{')
-          : message.b.text.startsWith('resume\nTravel')) && message.b.text.includes('KAIF helper closure') === !role), r.stderr);
+        r.status === 0 && calls.length === (role ? 5 : 6) && message.p === mode.p.replace('full-auto','messages') && (role ? /^resume\n\nТы координатор 28 .*координатор 27, чат parent:/.test(message.b.text) && message.b.text.length < 500 && !message.b.text.includes('{')
+          : calls[4].m === 'GET' && message.b.text.startsWith('resume\nTravel') &&
+            ['coordinator is parent','send_message','without stopping','/end-chat-soft','.work/handovers/11111111-'].every(x=>message.b.text.includes(x))) && message.b.text.includes('KAIF helper closure') === !role), r.stderr);
+  }
+  for (const title of ['lower','mismatch','deferred','inherit']) {
+    rmSync(CALLS, {force:true});
+    const r = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), prompt, title, 'helper', ...(title === 'inherit' ? ['same'] : [])],
+      {cwd:ROOT,env:env({CODEX_THREAD_ID:'run-2'}),encoding:'utf8'});
+    const calls = lines(CALLS).map((line) => JSON.parse(line));
+    ok('no helper delivery for '+title, title === 'inherit' ? r.status === 2 && !calls.length :
+      r.status === 1 && calls.length === 5 && calls.at(-1).m === 'GET' && r.stdout.includes('profile was not confirmed'), r.stdout + r.stderr);
   }
   // A letter for a coordinator is what the owner forbade on 27 December 2026: one line, the rest stands in AGENT_GUIDE.md.
   rmSync(CALLS, {force:true});

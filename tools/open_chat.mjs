@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Opens one more chat on RemoteLLM, the owner's chat server on this machine: a helper, or the next coordinator. Only on his word.
-//   node tools/open_chat.mjs <prompt file, UTF-8> "<title>" [helper] [same] [--look]      a helper with its assignment
+//   node tools/open_chat.mjs <prompt file, UTF-8> "<title>" [helper] [--look]      a helper with its assignment
 //   node tools/open_chat.mjs shift <number of the new coordinator> "<title>" [same] [--look]   the next coordinator, this chat gives the shift away
 // same: the program, model and effort of this chat, so a Claude chat opens a Claude one. Without it the new chat is Codex. --look opens nothing.
 // House rule 5 selects project Full Auto before delivery. The prompt of a helper begins with the word
@@ -27,7 +27,7 @@ export function order(words) {
   }
   const [title, role = 'helper', engine = ''] = rest;
   if (role === 'coordinator') throw new Error('A coordinator gets one line and no letter: node tools/open_chat.mjs shift <number> "<title>" [same]. AGENT_GUIDE.md, «The coordinator\'s shift»');
-  if (!first || !title || role !== 'helper' || !['', 'same'].includes(engine)) throw new Error('usage: node tools/open_chat.mjs <prompt file> "<title>" [helper] [same]');
+  if (!first || !title || role !== 'helper' || engine || rest.length > 2) throw new Error('usage: node tools/open_chat.mjs <prompt file> "<title>" [helper]');
   return { role, title, engine, look, file: first };
 }
 
