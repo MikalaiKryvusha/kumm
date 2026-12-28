@@ -1,6 +1,6 @@
 # Oblivion Remastered — Internal Architecture Map
 
-27 December 2026 · [Lake Rumare skeleton at rest](../../../OblivionRemastered/researches/132_instances.md#lake-rumare-skeleton-at-rest) · [run and scope](../../bugs/319_komp_rumare_skeleton.md).
+28 December 2026 · [Lake Rumare skeleton at rest and parent cell identity](../../../OblivionRemastered/researches/132_instances.md#lake-rumare-skeleton-at-rest) · [run and scope](../../bugs/319_komp_rumare_skeleton.md).
 
 For the third-person movement probe see [sprint and camera evidence](../../../OblivionRemastered/researches/132_instances.md#sprint-and-camera-evidence).
 
