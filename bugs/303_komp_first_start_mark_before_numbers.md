@@ -3,7 +3,7 @@
 > **Created:** 2026-12-24 22:48 +03:00 +03:00 Minsk · seat care047b, found by the judge pass over the works of 24 December, [report](../testcases/reports/2026-12-24_judge_outside_046.md), finding 1
 > **Parent:** [bug 301](301_DONE_komp_reset_slider_forgets.md), its case L5 moved here · [plan 182](../../OblivionRemastered/plans/182_komp047.md), pack 0.4.7
 
-**Status:** 🔧 the repair is public in pack 0.5.0, the numbers stand beside the mark in `levels.txt` from the first start on. C1 and C2 pass on the published `main.lua` in `komp_first272.lua`, its broken copies are red, 27 December 2026 13:36. **Fixed, not tested in the game:** C3 and C4 are the next step and close it. The coordinator main045l decided on 24 December 2026 22:46 that it does not hold 0.4.6
+**Status:** 🔧 the repair is public in pack 0.5.0. C1 and C2 pass in the model. [Full RU d13](../testcases/reports/2026-12-28_coord35.md#first-start-and-a-reset) passed the lost exit save scenario and C4 in the game. A real interrupted process was not tested.
 **Severity:** S3 by its reach, a wrong picture and no harm to a save, but it stays until the player changes a level of quality
 **Version/build:** KrinikOblivionGraphics build 31 and 32, pack 0.4.6. Packs 0.4.2 to 0.4.5 do not have it, they set the numbers anew at every start, that was bug 301
 **Fixing:** by graphics047b together with L5, branch `feature/transparent-settings`, before 0.4.7
@@ -50,7 +50,8 @@ The design of graphics047 in bug 301, L5, closes both ways: the file keeps the n
 - [x] C1, model `testcases/tools/komp_first272.lua`: first start on Low, the map is dropped before a save, second start. Build 32 is red, the repair green.
 - [x] C2, the same for a removal and a new installation, way B.
 - [ ] C3, game: levels on Low, no `levels.txt`, start into the world, end the process by its number, start again: the numbers of Low in row, file and engine.
-- [ ] C4, neighbour: R on a slider stays R over two restarts, L2 of bug 301.
+  - [x] C3 alternative: start with no levels file and actual default slider values at Low. Retain the first file before Continue. Discard the exit settings and load the old settings with that file. All ten level-dependent values agreed in the menu, engine and file. Keep the original interruption case separate. Never kill the owner's running game to claim it.
+- [x] C4, neighbour: native reset on a slider stays reset over two restarts, L2 of bug 301. Lamp shadows stayed at 4 under Ultra, including after opening and closing Graphics. See the [run](../testcases/reports/2026-12-28_coord35.md#first-start-and-a-reset). Physical R was not injected.
 
 ## Decisions made without the owner
 
