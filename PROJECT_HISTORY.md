@@ -14,6 +14,8 @@
 
 [OWNER] 18:43–18:44 Minsk · «Статус. Что по 0.6.0 сделано, что по 0.6.0 ещё не сделано. Таблица.» · «Не правильный отчет, не для заказчика написано. Я прошу отчет для заказчика»
 
+[OWNER] 18:49 Minsk · «Неправильный отчет! Отчет заказчику в чат, кратко, тезисно, с графической индикацией цветными эмоджи»
+
 [AI] Applied in GOAL, MASTER_PLAN, the coordinator shift and house rule 14. Nikolai owns the project and sets its priorities. Check actual home storage in the current candidate, keep the limits in the report, and advance to quest progression. Do not schedule more desk runs. No change to release authority or the voice interval.
 
 Decision checks for the next coordinator
