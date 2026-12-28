@@ -91,6 +91,8 @@ For both Codex closing skills, including expedited closure, a KUMM team helper w
 
 ## The coordinator's shift
 
+**Before opening any agent, apply [house rule 5](HOUSE_RULES.md).** Codex requires Astra 6.3, xhigh and full-access Auto. Claude requires Opus 5.6, xhigh and auto. Never dispatch in project-only Auto or at any other effort. Verify the active profile before the first message, including automatic succession. [Owner decision](PROJECT_HISTORY.md#28-december-2026--required-astra-launch-settings).
+
 One session coordinates KUMM. The next one gets a single line, `node tools/open_chat.mjs shift <number> "<title>" [same]` writes and sends it, and a coordinator prompt written by hand is refused. What is constant stands here. What changes within hours stands in the top section of `STATUS.md`. A word of the owner stands in the rule it changes. When a handover seems to need a letter, one of these three has a hole: fill the hole and send the line.
 
 **Taking the shift.**
@@ -110,6 +112,10 @@ One session coordinates KUMM. The next one gets a single line, `node tools/open_
 6. A release, a publication and a letter to a player need his word. The film is shown to him finished, rule 35a.
 
 **Giving the shift away.** The context hook names the moment.
+
+The coordinator's context thresholds apply only to the coordinator. Keep each active helper working in its own chat through the transition. Check its next assignment and carry its chat ID, current work and queue into STATUS. Never request a helper's stop, closure or replacement because the coordinator is closing. The outgoing coordinator starts exactly one successor. The successor contacts the active helpers directly. Each helper follows its own context monitor.
+
+[OWNER] 28 December 2026 14:37–14:38 Minsk · [Independent helper windows](PROJECT_HISTORY.md#28-december-2026--independent-helper-windows). <!-- attribution-ok: verbatim in the linked history entry -->
 
 1. Write the top section of `STATUS.md`: number of the shift, active seats with their chat ids, game, lock and until when, the works in order, what is owed. The section of the shift before goes to `PROJECT_HISTORY.md`. Commit and push.
 2. Send the line once. When the delivery is uncertain, look the chat up in `list_chats` before anything else, a second coordinator is worse than none.

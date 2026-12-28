@@ -2,8 +2,8 @@
 // Opens one more chat on RemoteLLM, the owner's chat server on this machine: a helper, or the next coordinator. Only on his word.
 //   node tools/open_chat.mjs <prompt file, UTF-8> "<title>" [helper] [--look]      a helper with its assignment
 //   node tools/open_chat.mjs shift <number of the new coordinator> "<title>" [same] [--look]   the next coordinator, this chat gives the shift away
-// same: the program, model and effort of this chat, so a Claude chat opens a Claude one. Without it the new chat is Codex. --look opens nothing.
-// House rule 5 selects project Full Auto before delivery. The prompt of a helper begins with the word
+// same selects the parent engine only. Otherwise the new chat is Codex. --look opens nothing.
+// Rule 5 requires xhigh with Astra 6.3 full-access Auto or Opus 5.6 auto. The prompt of a helper begins with the word
 // resume, then the task: who coordinates, the seat on the board, the works in order, what not to touch, whom to report to.
 // A coordinator gets the line written here and never a letter: AGENT_GUIDE.md, «The coordinator's shift». A prompt file for a coordinator is refused.
 // [TESTED: 2026-12-27 · e2e-remote.mjs 15/15 and --look on the real server · testcases/reports/2026-12-27_coordinator_shift.md, the first real successor took the shift by it at 21:33]

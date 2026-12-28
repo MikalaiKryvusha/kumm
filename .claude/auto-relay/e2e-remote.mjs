@@ -33,21 +33,24 @@ const s = createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }).
   if (q.method === 'GET') return end(200, [{ id: 'side', sessionId: 'side', permissionMode: 'auto' }, old,
     { ...old, engine: 'codex', sessionId: 'run-2', id: 'parent', permissionMode: 'default' }, ...(current ? [current] : [])]);
   if (q.method === 'POST' && q.url === '/api/chats') {
-    const {title, projectId, engineId} = JSON.parse(b);
-    current = {title, projectId, engine:engineId, id:['broken','pending','access','wrong'].find(x=>title.includes(x)) || '11111111-2222-3333-4444-555555555555'};
+    const {title, projectId, engineId, permissionMode} = JSON.parse(b);
+    current = {title, projectId, engine:engineId, permissionMode, id:['broken','pending','access','wrong'].find(x=>title.includes(x)) || '11111111-2222-3333-4444-555555555555'};
     return end(201, {id:current.id});
   }
   if (q.method === 'PATCH') {
     const {model, effort} = JSON.parse(b);
     current.modelChoice = current.title === 'mismatch' ? 'other' : model;
-    current.effort = current.title === 'lower' ? 'medium' : effort;
+    current.model = model==='opus' ? (current.title==='older'?'claude-opus-5-5':'claude-opus-5-6') : model;
+    current.effort = current.title === 'lower' ? 'high' : effort;
+    if(current.title==='restricted') current.permissionMode='default';
     if (current.title === 'deferred') current.nextSettings = {effort};
   }
   if (q.url === '/api/chats/bad/messages') return end(500, { error: 'no message today' });
-  if (q.url.endsWith('/full-auto')) {
+  if (q.url.endsWith('/full-access') || q.url.endsWith('/full-auto')) {
     const id=q.url.split('/')[3];
-    Object.assign(current, {fullAuto:true,fullAccess:false});
-    return end(200, {id:id==='wrong'?'another':id, fullAuto:id!=='broken', fullAccess:id==='access', nextSettings:id==='pending'?{mode:'full-auto'}:{}});
+    const full=q.url.endsWith('/full-access') && JSON.parse(b).scope==='full-access';
+    Object.assign(current, {fullAuto:true,fullAccess:full && current.title!=='downgraded'});
+    return end(200, {id:id==='wrong'?'another':id, fullAuto:id!=='broken', fullAccess:full && id!=='access', nextSettings:id==='pending'?{mode:'full-access'}:{}});
   }
   end(q.method === 'POST' ? 202 : 200, { ok: true }); }); });
 s.listen(0, '127.0.0.1', () => writeFileSync(cfg, JSON.stringify({ port: s.address().port, token: key })));`;
@@ -73,14 +76,14 @@ try {
   for (let i = 0; i < 100 && !existsSync(CFG); i++) await new Promise((r) => setTimeout(r, 50));
 
   const a = open({ title: 'Work' });
-  const [list, create, tune, mode, say] = a.calls;
-  ok('automatic successor', a.code===0 && a.calls.length===5 && list.m==='GET' && create.b.projectId==='kumm' && create.b.permissionMode==='default' && create.b.engineId==='codex',a.log);
-  ok('Full Auto before first assignment', mode?.p.endsWith('/full-auto') && mode.b.scope==='full-auto' && mode.b.confirmed===true && say?.p===mode.p.replace('full-auto','messages') && say.b.text==='resume auto-relay continue');
-  ok('coordinator settings',tune?.b.model==='gpt-6.3-astra' && tune.b.effort==='high');
+  const [list, create, tune, mode, active, say] = a.calls;
+  ok('automatic successor', a.code===0 && a.calls.length===6 && list.m==='GET' && create.b.projectId==='kumm' && create.b.permissionMode==='default' && create.b.engineId==='codex',a.log);
+  ok('Auto before first assignment', mode?.p.endsWith('/full-access') && mode.b.scope==='full-access' && mode.b.confirmed===true && active?.m==='GET' && say?.p===mode.p.replace('full-access','messages') && say.b.text==='resume auto-relay continue');
+  ok('coordinator settings',tune?.b.model==='gpt-6.3-astra' && tune.b.effort==='xhigh');
   ok('the key is in no log', !a.log.includes(KEY));
   for (const title of ['broken','pending','access','wrong']) {
     const b=open({title});
-    ok('no delivery for '+title, b.code===1 && b.calls.length===4 && b.calls.at(-1).p.endsWith('/full-auto') && b.log.includes('Full Auto was not confirmed'), b.log);
+    ok('no delivery for '+title, b.code===1 && b.calls.length===4 && b.calls.at(-1).p.endsWith('/full-access') && b.log.includes('Full access was not confirmed'), b.log);
   }
   const c=open({spawnedFrom:'nobody'});
   ok('unknown parent',c.code===1 && c.calls.length===1 && !c.log.includes('claude --bg'),c.log);
@@ -91,7 +94,7 @@ try {
   ok('a stopped run opens nothing', e.code === 0 && e.calls.length === 0 && /was stopped while waiting/.test(e.log), e.log);
   const prompt = join(ROOT, 'task.txt');
   writeFileSync(prompt, 'resume\nTravel');
-  for (const [title, role, effort] of [['broken', '', 'xhigh'], ['Travel', '', 'xhigh'], ['Lead', 'coordinator', 'high']]) {
+  for (const [title, role, effort] of [['broken', '', 'xhigh'], ['Travel', '', 'xhigh'], ['Lead', 'coordinator', 'xhigh']]) {
     rmSync(CALLS, {force:true});
     const r = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), ...(role ? ['shift', '28', title] : [prompt, title])],
       {cwd: ROOT, env: env({CODEX_THREAD_ID:'run-2', CLAUDE_CODE_SESSION_ID:''}), encoding:'utf8'}   /* in the copy, or the helper is registered in the real project */);
@@ -99,20 +102,33 @@ try {
     const [,created,tuned,mode] = calls, message = calls.at(-1);
     ok('team role ' + title, created?.b.engineId === 'codex' && created.b.projectId === 'kumm' &&
       tuned?.b.model === 'gpt-6.3-astra' && tuned.b.effort === effort &&
-      mode?.m === 'POST' && mode.p.endsWith('/full-auto') && mode.b.scope === 'full-auto' &&
+      mode?.m === 'POST' && mode.p.endsWith('/full-access') && mode.b.scope === 'full-access' &&
       mode.b.confirmed === true && mode.b.projectId === 'kumm' && mode.b.engineId === 'codex' &&
       (title === 'broken' ? r.status === 1 && calls.length === 4 :
-        r.status === 0 && calls.length === (role ? 5 : 6) && message.p === mode.p.replace('full-auto','messages') && (role ? /^resume\n\nТы координатор 28 .*координатор 27, чат parent:/.test(message.b.text) && message.b.text.length < 500 && !message.b.text.includes('{')
+        r.status === 0 && calls.length === 6 && calls[4].m === 'GET' && message.p === mode.p.replace('full-access','messages') && (role ? /^resume\n\nТы координатор 28 .*координатор 27, чат parent:/.test(message.b.text) && message.b.text.length < 500 && !message.b.text.includes('{')
           : calls[4].m === 'GET' && message.b.text.startsWith('resume\nTravel') &&
             ['coordinator is parent','send_message','without stopping','/end-chat-soft','.work/handovers/11111111-'].every(x=>message.b.text.includes(x))) && message.b.text.includes('KAIF helper closure') === !role), r.stderr);
   }
-  for (const title of ['lower','mismatch','deferred','inherit']) {
+  for (const title of ['lower','mismatch','deferred','downgraded','inherit']) {
     rmSync(CALLS, {force:true});
     const r = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), prompt, title, 'helper', ...(title === 'inherit' ? ['same'] : [])],
       {cwd:ROOT,env:env({CODEX_THREAD_ID:'run-2'}),encoding:'utf8'});
     const calls = lines(CALLS).map((line) => JSON.parse(line));
     ok('no helper delivery for '+title, title === 'inherit' ? r.status === 2 && !calls.length :
       r.status === 1 && calls.length === 5 && calls.at(-1).m === 'GET' && r.stdout.includes('profile was not confirmed'), r.stdout + r.stderr);
+  }
+  for (const [parent,title,pass] of [['run-2','same-codex',true],['run-2','downgraded',false],['run-2','lower',false],
+      ['run-1','opus',true],['run-1','older',false],['run-1','lower',false],['run-1','restricted',false],['run-1','deferred',false]]) {
+    rmSync(CALLS, {force:true});
+    const result = spawnSync(process.execPath,[join(ROOT,'tools/open_chat.mjs'),'shift','30',title,'same'],
+      {cwd:ROOT,env:env({CODEX_THREAD_ID:parent,CLAUDE_CODE_SESSION_ID:''}),encoding:'utf8'});
+    const calls = lines(CALLS).map(line => JSON.parse(line));
+    const claude = parent==='run-1';
+    ok('same engine '+parent+' '+title, result.status===(pass?0:1) &&
+      calls[1]?.b.engineId===(claude?'claude':'codex') && calls[2]?.b.effort==='xhigh' &&
+      calls[2]?.b.model===(claude?'opus':'gpt-6.3-astra') &&
+      (claude ? calls[1].b.permissionMode==='auto' : calls[3]?.p.endsWith('/full-access')) &&
+      calls.filter(c=>c.p.endsWith('/messages')).length===Number(pass) && !calls.some(c=>c.p.endsWith('/full-auto')),result.stdout);
   }
   // A letter for a coordinator is what the owner forbade on 27 December 2026: one line, the rest stands in AGENT_GUIDE.md.
   rmSync(CALLS, {force:true});

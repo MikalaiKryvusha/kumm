@@ -129,7 +129,7 @@ async function open() {
       if (process.env.AUTO_RELAY_DRY === '1') { log(`open: [dry] would open a new chat in ${ROOT} with «${PROMPT}»`); return 0; }
       const s = readState();
       const r = await openNext({ from: s.spawnedFrom, prompt: PROMPT, title: `${s.title || 'Эстафета'} · чат ${s.chain}`, cwd: ROOT });
-      log(`open${r.ok ? '' : ' FAILED'}: ${r.text}${r.ok ? '' : ` — open a chat and send «${PROMPT}» by hand`}`);
+      log(`open${r.ok ? '' : ' FAILED'}: ${r.text}${r.ok ? '' : ' — check the chat list and rule 5 before retrying. Do not duplicate the chat.'}`);
       return r.ok ? 0 : 1;
     }
     sleep(poll);

@@ -11,7 +11,7 @@ import { join } from 'node:path';
 
 export const remoteSettings = () => process.env.REMOTELLM_CONFIG || join(process.env.LOCALAPPDATA || '', 'RemoteLLM', 'config.json');
 
-/** What the new chat takes over from the old one. The mode is copied, never raised. */
+/** Generic metadata only. KUMM launches always select the owner's explicit profile below. */
 export const heir = (old, title) => ({
   create: { projectId: old.projectId, engineId: old.engine, permissionMode: old.permissionMode, title },
   tune: { ...(old.modelChoice ? { model: old.modelChoice } : {}), ...(old.effort ? { effort: old.effort } : {}) },
@@ -31,38 +31,41 @@ async function remote(from, prompt, title, look, role, cwd, engine) {
     old = (await call('GET', '/api/chats')).find((c) => c.sessionId === from);
   } catch (e) { return { ok: false, created: false, text: `RemoteLLM does not answer: ${e.message}` }; }
   if (!old) return { ok: false, created: false, text: 'RemoteLLM does not know the old chat' };
-  const h = heir(old, title);
-  if (role) {
-    if (old.projectId !== 'kumm' || !['helper', 'coordinator'].includes(role))
-      return { ok: false, created: false, text: 'Expected a KUMM team role and parent' };
-    // engine 'same': the program, the model, the effort and the mode of the chat that closes. Full auto of a Claude chat is its mode «auto»,
-    // the switch full-auto below belongs to Codex, for Claude it answers 409. Else a team chat is Codex.
-    if (role === 'helper' && engine === 'same') return { ok: false, created: false, text: 'Helpers use the KUMM profile. Omit same.' };
-    if (engine === 'same' && old.permissionMode !== 'auto') return { ok: false, created: false, text: `The closing chat is in mode ${old.permissionMode}, not auto` };
-    if (engine !== 'same') Object.assign(h.create, { engineId: 'codex', permissionMode: 'default' });
-    if (engine !== 'same') h.tune = { model: 'gpt-6.3-astra', effort: role === 'helper' ? 'xhigh' : 'high' };
-  }
-  if (look) return { ok: true, created: false, text: `would copy «${old.title}»: ${JSON.stringify({ ...h.create, ...h.tune, fullAuto: role ? true : undefined })}` };
+  if (old.projectId !== 'kumm' || !['helper', 'coordinator'].includes(role))
+    return { ok: false, created: false, text: 'Expected a KUMM team role and parent' };
+  if (engine === 'same' && role === 'helper')
+    return { ok: false, created: false, text: 'Helpers use the KUMM profile. Omit same.' };
+  const engineId = engine === 'same' ? old.engine : 'codex';
+  if (!['', 'same'].includes(engine) || !['codex', 'claude'].includes(engineId))
+    return { ok: false, created: false, text: 'Unsupported KUMM engine' };
+  // Rule 5, 28 December. Only the engine can be inherited. An empty chat has no assignment.
+  const claude = engineId === 'claude';
+  const create = {projectId: old.projectId, engineId, permissionMode: claude ? 'auto' : 'default', title};
+  const tune = {model: claude ? 'opus' : 'gpt-6.3-astra', effort: 'xhigh'};
+  const resolved = claude ? 'claude-opus-5-6' : tune.model;
+  const mode = claude ? 'auto' : 'full-access';
+  if (look) return { ok: true, created: false, text: `would launch: ${JSON.stringify({
+    projectId: create.projectId, engineId, model: resolved, effort: tune.effort, mode,
+    ...(!claude && {fullAuto:true, fullAccess:true})
+  })}` };
   let id = '';
   try {
-    id = (await call('POST', '/api/chats', h.create)).id;
-    if (Object.keys(h.tune).length) await call('PATCH', `/api/chats/${id}`, h.tune);
-    // A team chat must be ready before it can receive an assignment. A deferred change is insufficient.
-    if (role && engine === 'same') {
-      const chat = (await call('GET', '/api/chats')).find((c) => c.id === id);
-      if (chat?.permissionMode !== 'auto') throw new Error('Mode auto was not confirmed');
-    } else if (role) {
-      const { projectId, engineId } = h.create;
-      const chat = await call('POST', `/api/chats/${id}/full-auto`, { projectId, engineId, scope: 'full-auto', confirmed: true });
-      if (chat.id !== id || chat.fullAuto !== true || chat.fullAccess !== false || chat.nextSettings?.mode)
-        throw new Error('Project Full Auto was not confirmed');
+    id = (await call('POST', '/api/chats', create)).id;
+    if (!id || id === old.id || !/^[\w-]+$/.test(id)) throw new Error('Invalid new chat identity');
+    await call('PATCH', `/api/chats/${id}`, tune);
+    if (!claude) {
+      const chat = await call('POST', `/api/chats/${id}/full-access`,
+        { projectId: create.projectId, engineId, scope: 'full-access', confirmed: true });
+      if (chat.id !== id || chat.fullAuto !== true || chat.fullAccess !== true || chat.nextSettings?.mode)
+        throw new Error('Full access was not confirmed');
     }
+    const active = (await call('GET', '/api/chats')).find((c) => c.id === id);
+    if (active?.projectId !== create.projectId || active.engine !== engineId || active.archived ||
+        active.modelChoice !== tune.model || active.model !== resolved || active.effort !== tune.effort ||
+        Object.keys(active.nextSettings ?? {}).length ||
+        (claude ? active.permissionMode !== 'auto' : active.fullAuto !== true || active.fullAccess !== true))
+      throw new Error(`Active ${role} profile was not confirmed`);
     if (role === 'helper') {
-      const active = (await call('GET', '/api/chats')).find((c) => c.id === id);
-      if (active?.projectId !== h.create.projectId || active.engine !== h.create.engineId ||
-          active.modelChoice !== h.tune.model || active.effort !== h.tune.effort ||
-          active.fullAuto !== true || active.fullAccess !== false || Object.keys(active.nextSettings ?? {}).length)
-        throw new Error('Active helper profile was not confirmed');
       const { registerHelper, rootOf } = await import('../../.kaif/hooks/codex-window-state.mjs');
       const folder = registerHelper(rootOf(cwd || process.cwd()), id);
       prompt += '\n\nKUMM house rule 5. Your coordinator is {old chat}. Confirm acceptance via RemoteLLM send_message. ' +
@@ -74,7 +77,7 @@ async function remote(from, prompt, title, look, role, cwd, engine) {
     }
     // A shift of the coordinator names the chat that gives it away, only the server knows its id.
     await call('POST', `/api/chats/${id}/messages`, { text: prompt.replaceAll('{old chat}', old.id) });
-    return { ok: true, created: true, text: `RemoteLLM chat ${id} «${title}», mode ${role ? 'full-auto' : h.create.permissionMode}` };
+    return { ok: true, created: true, text: `RemoteLLM chat ${id} «${title}», ${resolved} ${tune.effort} ${mode}` };
   } catch (e) { return { ok: false, created: !!id, text: `RemoteLLM chat ${id || '(none)'} failed: ${e.message}` }; }
 }
 

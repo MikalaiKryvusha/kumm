@@ -23,7 +23,7 @@ Record the answer in the responsible plan and turn it into a test covering anoth
 
 For every mod in KUMM and all game and mod pack projects, protect FPS and frame time, minimize work on the game thread and verify performance under `HOUSE_RULES.md` rule 7.
 
-For KUMM colleagues use separate RemoteLLM chats under [house rule 5](HOUSE_RULES.md), in the number requested by Nikolai. Follow its model, effort, Full Auto, coordinator reporting and context closure requirements. The separate limit of one internal subagent per session still applies to independent reviews.
+For KUMM colleagues use separate RemoteLLM chats under [house rule 5](HOUSE_RULES.md), in the number requested by Nikolai. Every coordinator, successor, helper and reviewer requires xhigh reasoning and Auto. Codex requires Astra 6.3 with full-access Auto. Claude requires Opus 5.6 with auto. Project-only Auto is forbidden. Verify active settings before dispatch. Follow coordinator reporting and context closure requirements. The separate limit of one internal subagent per session still applies to independent reviews.
 
 For system work, the mechanism itself is the deliverable. Apply [the mechanism principle](PHILOSOPHY.md#the-mechanism-is-the-result) before implementation and at review. Require evidence across the intended inputs, failure and retry paths, and cost constraints. A passing example alone cannot close the task.
 

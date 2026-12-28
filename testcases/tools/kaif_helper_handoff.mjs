@@ -28,9 +28,10 @@ async function fixture(role, used = 96) {
     const path = new URL(url).pathname;
     const body = opts.body && JSON.parse(opts.body);
     let response = {};
-    if (path === '/api/chats' && opts.method === 'GET') response = [{sessionId:parent,projectId:'kumm',engine:'codex'}];
+    if (path === '/api/chats' && opts.method === 'GET') response = [{sessionId:parent,projectId:'kumm',engine:'codex'},
+      {id:chat,projectId:'kumm',engine:'codex',modelChoice:'gpt-6.3-astra',model:'gpt-6.3-astra',effort:'xhigh',fullAuto:true,fullAccess:true}];
     else if (path === '/api/chats') response = {id:chat};
-    else if (path.endsWith('/full-auto')) response = {id:chat,fullAuto:true,fullAccess:false};
+    else if (path.endsWith('/full-access')) response = {id:chat,fullAuto:true,fullAccess:true};
     else if (path.endsWith('/messages')) delivered = body.text;
     return Response.json(response);
   };

@@ -1,5 +1,37 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Required Astra launch settings
+
+[OWNER] 16:05 Minsk · «ЗАПИШИТЕ НАХУЙ В ПРАВИЛА ПРОЕКТА БЛЯТЬ!!! ВСЕГДА КООРДИНАТОРА ПОДНИМАТЬ В РЕЖИМЕ "АВТО" И НИКОГДА СТРОГО НАСТРОГО БЛЯТЬ НЕ В РЕЖИМЕ "АВТО В ПРОЕКТЕ"!!!!»
+
+[OWNER] 16:06 Minsk · «АГЕНТЫ, КОТОРЫЕ ПОДНИМАЮТ В РЕЖИМЕ "АВТО В ПРОЕКТЕ" БУДУТ КАРАТЬСЯ СТРОГОЙ КАРОЙ ЗА НАРУШЕНИЙ ПРАВИЛ ПРОЕКТА!»
+
+[OWNER] 16:06 Minsk · «ВСЕ АГЕНТЫ АСТРА 6.3 ДОЛЖНЫ ВСЕГДА Подниматься ТОЛЬКО  В РОЕЖИМЕ ОЧЕНЬ ВЫСОКО "АВТО" И НИ В КАКИХ БЛЯТЬ ДРУГИХ!!!!»
+
+[OWNER] 16:08 Minsk · «АГЕНТЫ КЛОД ДОЛЖНЫ ПОДНИМАТЬСЯ В ОПУС 5.6 ОЧЕНЬ ВЫСОКО АВТО!!!! И НИ В КАКИХ БЛЯТЬ ДРУГИХ РЕЖИМАХ!!!»
+
+[OWNER] 16:08 Minsk · «ПРОВЕРИТЬ ВСЕХ СЕЙЧАС РАБОТАЮЩИХ АГЕНТОВ И ПРИВЕСТИ НАСТРОЙКИ ИХ АГЕНТОВ В НАЗВАННОЕ МНОЙ ТРЕБОВАНИЕ!» · «ТЕБЕ Я АВТО ВЫДАЛ!»
+
+[OWNER] 16:10 Minsk · «ПЕРЕВОДИ НАХУЙ ВСЕХ НА "АВТО"!!!» · «Да и его блять тоже!»
+
+These instructions supersede the December 26 project-only setting and the lower coordinator effort. [House rule 5](HOUSE_RULES.md) applies to every launch, including automatic successors. The earlier reports describe the earlier settings only. The active-chat check included the separately named Krinik-O-Virus chat. Preserve the instruction to leave the one-off Claude seat closed.
+
+## 28 December 2026 · Independent helper windows
+
+[OWNER] 28 December 2026 14:37 Minsk · «Чего твои помощники остановились? Почему работу им не поручаешь, как в правилах проекта сказано?»
+
+[OWNER] 28 December 2026 14:38 Minsk · «Если твой контекст переполнится, создавай себе новый чат координатора по правилам проекта»
+
+[OWNER] 28 December 2026 14:38 Minsk · «Переполнение твоего контекста НЕ ЗНАЧИТ переполнения контекста чатов помощников и НЕ ЗНАЧИТ, что их нужно останавливать.»
+
+The coordinator requested early closure of migration31 at the coordinator's own warning. The helper still had room to work. At 14:39 three separate queued seats were working again. [Shift procedure](AGENT_GUIDE.md#the-coordinators-shift) and [team procedure](TEAM_CONSTITUTION.md#9-launch-and-stop) keep the active assignments with the same helpers across coordinator succession.
+
+## 28 December 2026 · One Claude helper
+
+[OWNER] 28 December 2026 15:35 Minsk · «Поднял одного агента Клод для разнообразия. Когда его чат переполнится, нового клода не поднимай.»
+
+The owner opened help32. Its context remains independent of the coordinator's context. Receive its private handover when it closes and leave the seat closed. No successor for this Claude chat.
+
 ## 28 December 2026 · Decisions on the fifteen cards
 
 [OWNER] 28 December 2026 12:32 Minsk · «Dynamic Quiver хочу, проверить корректность и оптимальность кода мода. Все проверяем строго. Что у авторов написано плохо, можем сами написать.»

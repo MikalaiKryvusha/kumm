@@ -123,9 +123,13 @@ A work is cut so that one chat can finish it. A seat that notices its context ru
 
 ## 9. Launch and stop
 
+Every launch follows the exclusive profiles of [house rule 5](HOUSE_RULES.md). Confirm Astra 6.3 with xhigh and full-access Auto, or Claude Opus 5.6 with xhigh and auto, before sending a task. Project-only Auto and pending settings fail the check. Apply this to helpers, reviews and both coordinator routes. [Decision](PROJECT_HISTORY.md#28-december-2026--required-astra-launch-settings).
+
 For coordinator-launched colleagues use [house rule 5](HOUSE_RULES.md) and `tools/open_chat.mjs`. The coordinator supplies a queue for each seat. Every helper works through its own context window, reports progress and blockers directly, and runs `/end-chat-soft` at its own soft threshold. Send the coordinator the private handover location and outstanding work before leaving. The number of seats follows the current request.
 
 **Coordinator succession on context closure.** At every context-driven closing, the outgoing coordinator alone starts one successor by [the procedure of the shift](AGENT_GUIDE.md#the-coordinators-shift). Helpers continue in their existing chats. When automatic relay owns the handover, verify its result and send no line of your own.
+
+Before handing over, check each active queue and assign the next independent task where needed. A coordinator warning or closure never triggers a helper stop. Transfer reporting to the successor while the helpers continue. [Owner decision, 28 December](PROJECT_HISTORY.md#28-december-2026--independent-helper-windows).
 
 [OWNER] 27 December 2026 14:54:12 Minsk · «И регулярно поднимайте новых координаторов по одному, когда старый переполнен и закрывает его чат».
 
