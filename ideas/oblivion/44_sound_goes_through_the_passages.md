@@ -15,17 +15,19 @@ The target is 1000 inside dungeons and 4000 in towns. Open terrain outside towns
 
 ## First 3D route experiment
 
-**Required behavior for the next version.** [28 December, 22:08 Minsk](../../PROJECT_HISTORY.md#28-december-2026--alarm-distance-in-the-next-version). Use a matched event and an eligible listener 3 m from the source. Prevent sight, scripted alerts and unrelated combat from triggering the response. Record the actual hearing decision and the listener's resulting alarm. Test both a fight and a crime.
+**Design direction.** [Clarification at 22:18 Minsk](../../PROJECT_HISTORY.md#28-december-2026--alarm-distance-in-the-next-version). Use the actual 3D sound path and account for obstacles. Equal straight-line distances may lead to different reactions. The dimensions in the example illustrate the idea only.
+
+[AI] Proposed checks across varied distances, wall thicknesses and layouts. Keep sight and scripted alerts separate. Record the path and the actual reaction to a fight or crime.
 
 |Case|Expected observation|
 |---|---|
-|3 m, open space|The listener hears the event and raises the alarm.|
-|3 m, two rooms separated by a solid wall 1 m thick, no other audible path|No direct transmission. No alarm from that sound. A finite cost for crossing this wall would violate the rule.|
+|Open space within audible range|A suitable listener can hear the event and raise the alarm.|
+|Same distance, separate rooms with no audible connection|Do not grant hearing through solid geometry based on straight-line distance alone.|
 |Same endpoints, open bypass|Ignore the blocked 3 m shortcut. Evaluate the route through the opening. Close it and repeat with a fresh event. A cached open route must not survive closure.|
 |5 m apart, 60 m detour|Neither of the chosen radii reaches the listener via that detour.|
 |At each range and just beyond it|Log the actual path and stock threshold comparison. Preserve the existing boundary convention. A missing geometry result is inconclusive, never evidence of a blocking wall.|
 
-Use the 3 m open and sealed cases as release acceptance checks. Capture the route and response during the gameplay check under [rule 4](../../HOUSE_RULES_REFERENCE.md#rule-4).
+Capture the route and response during the gameplay check under [rule 4](../../HOUSE_RULES_REFERENCE.md#rule-4). [/AI]
 
 [AI] [Question of 28 December](../../PROJECT_HISTORY.md#28-december-2026--alarm-distance-in-the-next-version). Use the existing NEW_alarm_distance and NEW_sound_routes studies in .work/ft_060_combat/researches. In 1.512.105.0 both the initial candidate search and later distance comparisons matter. A late check cannot recover an omitted listener. Establish the recipient and event at both stages before changing the game. Keep player audio, visual detection, victim reactions and bounty logic separate.
 

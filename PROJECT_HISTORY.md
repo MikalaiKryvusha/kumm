@@ -10,7 +10,9 @@
 
 This assigns the change deferred at 21:40 to the next version after 0.6.0. [Plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md) calls that release 0.7.0. [The earlier choice](ideas/oblivion/44_sound_goes_through_the_passages.md) sets 14 metres in dungeons and 57 in towns. The owner did not change those distances.
 
-The 22:08 instruction makes the equal-distance open and blocked cases required behavior. A radius alone cannot pass them. [The proposed experiment](ideas/oblivion/44_sound_goes_through_the_passages.md#first-3d-route-experiment) separates the AI hearing test from player audio. The choice of algorithm is an engineering proposal.
+[OWNER] 22:18 Minsk · «Про три метра я привел пример, образ,  направления мысли»
+
+The 22:08 example illustrates a general direction. Neither the 3 m separation nor the 1 m wall defines a threshold, a mandatory fixture or a release gate. The relevant distinction is how the surrounding geometry affects the path from the source to the listener. [The proposed experiment](ideas/oblivion/44_sound_goes_through_the_passages.md#first-3d-route-experiment) is an engineering proposal. The separately agreed town and dungeon ranges stand.
 
 ## 28 December 2026 · Start with the sources of the decisions
 
