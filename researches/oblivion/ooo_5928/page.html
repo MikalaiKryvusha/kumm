@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Сиродил по правилам Oscuro · Разведка для Krinik Oblivion</title>
+<style>
+:root{--ink:#1f302c;--paper:#f6f2e7;--light:#fffdf6;--forest:#163931;--rust:#8a4224;--gold:#ffdaa0;--soft:#53635d;--line:#d6d3c3;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif;scroll-padding-top:95px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.58 var(--sans);overflow-wrap:anywhere;-webkit-text-size-adjust:100%}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none}a{color:#246254;text-underline-offset:4px}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #db8631;outline-offset:3px}[hidden]{display:none!important}.wrap{max-width:1136px;margin:auto;padding-inline:clamp(16px,4.2vw,52px)}
+p{margin:0 0 .85em}p:last-child{margin:0}h1,h2,h3,h4{font-family:var(--serif);font-weight:normal;line-height:1.09;letter-spacing:-.03em;margin:0}h1{font-size:clamp(42px,6.8vw,82px);text-wrap:balance}h1 i{color:var(--gold)}h2{font-size:clamp(31px,4vw,47px);text-wrap:balance}h3{font-size:clamp(23px,2.4vw,30px)}h4{font-size:21px}.hero{position:relative;background:#102d26;color:var(--light);isolation:isolate;overflow:hidden}.hero img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 55%;inset:0;z-index:-3}.hero:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(8,27,22,.95),rgba(8,27,22,.67) 41%,rgba(8,27,22,.03) 87%),linear-gradient(0deg,#132e28b5,transparent 68%)}
+.brand,.row,.picbar,.counter,.opt{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{padding-block:21px;border-bottom:1px solid #ffffff47;font-size:12px;letter-spacing:.11em;text-transform:uppercase}.brand b{display:flex;align-items:center;gap:10px;font-weight:650}.mark{width:26px;height:31px;color:var(--gold)}.meta{color:var(--gold);letter-spacing:.05em}.intro{padding-block:clamp(34px,6vw,72px) 34px;max-width:640px}.intro p{max-width:525px;font-size:clamp(16px,1.8vw,20px);line-height:1.48;margin:18px 0 0}.eyebrow,.over{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}.eyebrow{color:var(--gold)}.picbar{font-size:12px;align-items:flex-end;padding:0 0 20px;flex-wrap:wrap;color:#f6efdb}.picbar a,.foot a{color:var(--gold)}.stats{background:var(--forest);color:#fff8e6}.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding-block:21px}.stat{border-left:1px solid #ffffff36;padding:0 8px;display:grid;gap:4px;text-align:center;align-content:start}.stat:first-child{border:0}.stat b{font:normal clamp(27px,3vw,38px)/1.04 var(--serif);color:var(--gold)}.stat span{font-size:14px;line-height:1.24}
+nav{z-index:5;position:sticky;top:0;background:#fffdf6fa;border-bottom:1px solid var(--line);box-shadow:0 2px 6px #1f302c08}.tabs{display:flex;align-items:stretch;justify-content:space-between;gap:5px}.tabs button{font-weight:600;white-space:nowrap;font-size:15px;position:relative;padding:16px 8px;color:#425853}.tabs button[aria-pressed=true]{color:var(--rust);box-shadow:inset 0 -3px var(--rust);background:#f6ecda}.tabs button:hover{background:#f3ecdc}.tabs em{font-style:normal}.tabs button:last-child{color:#854121}
+main{min-height:62vh;padding-block:38px 70px}.lead{max-width:810px;color:var(--soft);font-size:17px;margin:12px 0 24px}.brief{display:grid;grid-template-columns:1.55fr 1fr;gap:30px;align-items:start}.editorial{font:clamp(21px,2.5vw,28px)/1.42 var(--serif);margin:15px 0 26px}.side{background:#e5ebe0;padding:24px;border-top:3px solid #38644f;border-radius:4px}.side h3{margin:0 0 14px}.side p{font-size:15px}.side .tag{color:var(--forest)}.call{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:6px;padding:12px 17px;background:var(--forest);color:white;font-size:15px;font-weight:650;text-align:left}.call:hover{background:#2c5748}.small,figcaption,.source{font-size:14px;line-height:1.47;color:var(--soft)}.source{margin-top:14px}.source a{font-weight:550}.divider{height:1px;background:var(--line);margin:36px 0 28px}.group{margin:26px 0 14px}.group>p{margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.box{background:var(--light);border:1px solid var(--line);border-radius:11px;padding:22px;min-width:0}.box h3{margin:6px 0 13px}.box p{font-size:16px}.tag{color:var(--rust);font-size:12px;letter-spacing:.045em;font-weight:750;text-transform:uppercase}.aside{border-left:3px solid #b9663c;padding:1px 0 1px 16px;margin:18px 0}.aside b{color:#833f25}.labels{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.labels button,.ghost{font-size:14px;padding:8px 13px;border:1px solid #aeb8af;background:var(--light);border-radius:7px;min-height:42px}.labels [aria-pressed=true],.ghost[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}.search,select{background:var(--light);border:1px solid #aab6ab;padding:12px 14px;border-radius:7px;min-width:0;width:100%;font-size:16px}.counter{margin:14px 0 17px;flex-wrap:wrap}.counter span{color:var(--soft);font-size:14px}.bookmark{flex:none;padding:6px;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1}.bookmark[aria-pressed=true]{background:#f4dfb9;color:#7f401b;border-color:#c49b58}.row{align-items:flex-start}.row>h3{flex:1}
+details{border-top:1px solid var(--line);margin-top:14px}summary{cursor:pointer;color:#285547;font-weight:650;line-height:1.34;padding:14px 0 6px}details[open] summary{margin-bottom:8px}summary::marker{color:var(--rust)}.box details p{font-size:15px}.box details b{color:var(--rust)}.box .source{font-size:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.wide-image{margin:24px 0 18px}.wide-image img,.duo img,.gallery img{width:100%;display:block;border-radius:9px;object-fit:cover}.wide-image img{aspect-ratio:2.55;object-position:center 53%}.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.duo figure,figure{margin:0}.duo img{aspect-ratio:1.72}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}.gallery img{aspect-ratio:3/4}figcaption{margin-top:9px}.art{cursor:zoom-in}.jump{display:flex;align-items:center;gap:14px;padding:17px 0;width:100%;border-bottom:1px solid var(--line);text-align:left}.jump span{font:21px var(--serif);color:var(--rust)}.jump i{font-style:normal;margin-left:auto;color:var(--rust)}.jump b{font-weight:600}.strip{padding:18px 22px;background:#ece5d2;border-radius:8px;margin:20px 0}.strip p{margin:5px 0;font-size:15px}.facts{padding:0;list-style:none;margin:0}.facts li{padding:12px 0;border-bottom:1px solid var(--line)}.facts li:last-child{border:0}.facts b{color:var(--forest)}.quest{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}.quest .num{font:italic 24px var(--serif);color:var(--rust)}.quest .name{display:block;color:var(--soft);font-size:14px;margin:2px 0 9px}.quest h3{margin-top:0}.quest summary{font-size:15px}.tabhead{margin-bottom:24px}
+.atlas{margin:15px 0 32px}.atlas summary{padding:16px 4px;font-size:18px}.atlas details{margin:0}.atlas details>p{margin-bottom:17px}.atlas details[open]{background:#fffaf0;padding:0 16px 14px;border-radius:5px}.catalogue{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;list-style:none;padding:0;margin:6px 0}.catalogue li{padding:11px 0;border-bottom:1px dotted #bdbcae;break-inside:avoid}.catalogue a{font-size:15px}.catalogue small{display:block;color:var(--soft);font-size:14px}.gcols{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}.control{padding:20px;background:var(--forest);color:white;border-radius:10px;margin-bottom:20px}.control label{font-size:15px}.control output{color:var(--gold);font:32px var(--serif)}input[type=range]{accent-color:#ffc97f;width:100%;min-height:40px;margin:4px 0}.control select{margin-top:7px;background:#fffdf6;color:#172d26}.barrow{padding:10px 0 13px;border-bottom:1px solid var(--line)}.barrow b{font-weight:650}.barrow span{font-size:14px;line-height:1.4}.barrow .small{margin-top:6px;font-size:13px}.rail{background:#dddcca;height:9px;border-radius:10px;overflow:hidden;margin:6px 0}.rail i{background:#a34320;display:block;height:100%;border-radius:10px}.rail.base i{background:#336554}.risk{font:normal 21px var(--serif);color:#873519;white-space:nowrap}.check{padding:14px 0;border-bottom:1px solid var(--line)}.check b{font-weight:700}.check p{margin:4px 0 0}.foot{background:var(--forest);color:#e6eadc;padding:26px 0 44px;font-size:14px}.foot details{border-color:#ffffff37}.foot summary{color:#fff}.foot .small{color:#d7dfd4}.foot a{display:inline-block;margin:4px 12px 4px 0}.foot p{max-width:900px}dialog{border:none;background:#101b17;padding:0;color:#fff;max-width:96vw;max-height:94vh}dialog::backdrop{background:#080e0be8}dialog img{max-width:94vw;max-height:75vh;display:block;margin:auto}dialog .row{padding:12px 16px;font-size:14px;align-items:center}dialog .ghost{color:var(--forest)}.nothing{text-align:center;background:var(--light);border:1px dashed #b6b7a9;padding:30px 18px;border-radius:10px}.flex{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:870px){.brief,.gcols{grid-template-columns:1fr;gap:16px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0}.tabs button{padding:10px 4px;font-size:14px;min-height:41px}.intro{max-width:550px}.hero:after{background:linear-gradient(90deg,#0d241de8,#0d241d50 78%),linear-gradient(0deg,#0d241d96,transparent)}.grid{gap:12px}.box{padding:18px}.quest{grid-template-columns:1fr;gap:0}.quest .num{font-size:19px;margin-bottom:6px}}
+@media(max-width:680px){main{padding-block:25px 48px}.grid,.split,.catalogue{grid-template-columns:1fr}.stat span{font-size:11px}.stat{padding-inline:3px}.stats .wrap{padding:16px 5px;grid-template-columns:1.25fr .88fr .92fr .87fr 1.15fr}.brand{font-size:10px;letter-spacing:.07em;padding-block:13px}.brand .mark{width:19px;height:25px}.brand b{gap:6px}.intro{padding:40px 0 25px}.intro p{max-width:385px}.hero img{object-position:58% center}.hero:after{background:linear-gradient(90deg,#0b201bbd,#0b201b2b),linear-gradient(0deg,#0b201bdf,transparent 90%)}.lead{font-size:16px}.box{padding:17px}.gallery{gap:7px}.gallery figcaption{font-size:12px}.duo{grid-template-columns:1fr}.wide-image img{aspect-ratio:1.68}.picbar{font-size:11px}.eyebrow{font-size:11px;letter-spacing:.065em}.stat b{font-size:26px}.side{padding:18px}.tabs button{font-size:13px}.labels button{padding:8px 11px}.quest{grid-template-columns:26px minmax(0,1fr);gap:5px}.aside{font-size:15px}.counter{gap:8px}}
+@media(max-width:380px){.brand{font-size:9px}.stat span{font-size:10px}.tabs button{font-size:12px}.intro p{font-size:15px}.intro{padding-top:28px}.gallery{grid-template-columns:1fr 1fr}.gallery figure:last-child{grid-column:span 2}.gallery figure:last-child img{aspect-ratio:1.4;object-position:50% 34%}}
+@media print{.hero,.stats,.foot{background:#fff;color:black}.hero img,.hero:after,nav,.counter,.labels,.call,.jump,.bookmark,.search{display:none!important}.hero *,.stats *,.foot *{color:black!important}.page[hidden],details>*{display:block!important}.box,.check{break-inside:avoid}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="hero"><img data-photo="581" alt="Утро над лагерем Smoke Hole">
+<div class="wrap"><div class="brand"><b><svg class="mark" viewBox="0 0 30 34" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 1 28 9v14L15 33 2 23V9Z"/><path d="m15 4 3 10 7 3-7 2-3 10-3-10-7-2 7-3Z"/><path d="M15 4v25M5 17h20"/></svg>Krinik Oblivion</b><span>Разведка модов &nbsp; / &nbsp; 28.12.2026</span></div>
+<div class="intro"><div class="eyebrow">Oblivion Remastered &nbsp; / &nbsp; FULL &nbsp; / &nbsp; β1</div>
+<h1>Сиродил по правилам <i>Oscuro</i></h1>
+<p>Можно пройти мимо лагеря на рассвете, а через неделю встретить его обитателей у чужих руин. Разбираем, что меняет большой мод devakm и что из этого пригодится нашей сборке.</p></div>
+<div class="picbar"><span>Oscuro’s Oblivion Overhaul Remastered FULL · OOORF</span><a href="https://www.nexusmods.com/oblivionremastered/mods/5928" target="_blank" rel="noopener">Nexus №5928 ↗</a></div>
+</div></header>
+<div class="stats"><div class="wrap">
+<div class="stat"><b>17</b><span>подземелий</span></div><div class="stat"><b>10</b><span>лагерей</span></div><div class="stat"><b>6</b><span>заданий<br>в дневнике</span></div><div class="stat"><b>32</b><span>вида<br>существ</span></div><div class="stat"><b>42</b><span>группы<br>экипировки</span></div>
+</div></div>
+<nav aria-label="Разделы отчёта" id="nav"><div class="wrap tabs">
+<button data-go="start" aria-pressed="true">Главное</button><button data-go="features">Механики</button><button data-go="quests">Задания</button><button data-go="atlas">Атлас</button><button data-go="danger">Опасность</button><button data-go="fit">Наша сборка</button>
+</div></nav>
+<main class="wrap">
+<section class="page" id="start">
+<div class="brief"><div><div class="over">Мой вывод</div>
+<h2>Сначала я бы посмотрел на войну босмеров</h2>
+<p class="editorial">У лесных эльфов есть свои базы, враги и день похода. Герой может пойти с отрядом или наткнуться на бой по дороге. У путешествия появляется сюжет ещё до того, как игрок взял задание.</p>
+<p>У ООО есть и другая сильная сторона. Вы запоминаете, где вас разбили, возвращаетесь с хорошим оружием и видите, насколько вырос герой. У местных противников есть предел роста. Этот принцип я бы разбирал отдельно от общей переделки урона и скорости обучения.</p>
+<div class="flex" style="margin-top:20px"><button class="call" data-go="features">Разобрать по механикам →</button><button class="ghost" data-go="danger">Сравнить уровни</button></div></div>
+<aside class="side"><div class="over">Решение по 0.6.0</div><h3>Сначала отдельная проверка</h3>
+<p>Целиком добавлять ООО в ближайший выпуск я бы не стал. Обе сборки меняют состав встреч, добычу и поведение противников. Из-за порядка загрузки одна правка может вытеснить другую.</p>
+<p><strong>Первыми проверил бы</strong> походы отрядов, магию самоцветов и задания по следам и письмам. Это три разные причины свернуть с дороги.</p>
+<p class="small">Вывод по документации и файлам нашей сборки. ООО не устанавливали. Проверки совместной игры, сохранений и FPS ещё впереди.</p></aside></div>
+<figure class="wide-image"><img data-photo="560" class="art" alt="Большой зал руин Cehani"><figcaption>Большой зал Cehani. К этим руинам ходят рейнджеры из лагеря Smoke Hole. Все снимки в отчёте взяты из галереи автора ООО. Нажмите на снимок, чтобы рассмотреть его.</figcaption></figure>
+<div class="divider"></div>
+<div class="split"><div><div class="over">Путеводитель</div><h3>С чего начать</h3>
+<button class="jump" data-go="features"><span>01</span><b>Что изменится для героя</b><i>→</i></button>
+<button class="jump" data-go="quests"><span>02</span><b>Шесть историй и скрытые задания</b><i>→</i></button>
+<button class="jump" data-go="atlas"><span>03</span><b>Где искать места, существ и снаряжение</b><i>→</i></button>
+<button class="jump" data-go="danger"><span>04</span><b>Куда идти герою на 15-м уровне</b><i>→</i></button>
+<button class="jump" data-go="fit"><span>05</span><b>Что пересекается с Krinik Oblivion</b><i>→</i></button>
+</div><div><div class="over">Что проверено</div><h3>Речь о полной версии для ремастера</h3>
+<p style="margin-top:14px">На Nexus это <b>beta1</b>, основной файл №24809. На GitHub — <b>beta1.1</b>. Автор вынес отладочные инструменты из архива GitHub. Игровое содержимое осталось тем же.</p>
+<p>Полная версия добавляет места, персонажей и задания, меняет правила игры и охватывает Дрожащие острова и дополнения. У отдельной версии Slim упор на баланс. Одновременно их не ставят.</p>
+<p class="source"><a data-ref="index.html">Сводка автора ↗</a> · <a data-ref="changelog.html#beta1.1">Различия версий ↗</a></p></div></div>
+</section>
+<section class="page" id="features" hidden>
+<div class="over">01 &nbsp; / &nbsp; Разбор по функциям</div><h2>Что изменится для героя</h2>
+<p class="lead">В каждой карточке есть пример из игры по описанию автора и моя оценка для Full. Звёздочкой можно пометить интересное для себя. Отметки хранятся в этом браузере, они ничего не устанавливают и никому не отправляются.</p>
+<label for="query" class="small">Поиск по механикам, названиям и пересечениям с нашими модами</label>
+<input id="query" class="search" type="search" placeholder="Например, вампиры, големы, замки или RAX">
+<div class="labels" id="filters"></div><div class="counter"><span id="result" aria-live="polite"></span><div class="flex"><button id="stars" class="ghost" aria-pressed="false">☆ Отмечено · 0</button><button class="ghost" id="clear">Сбросить фильтры</button></div></div>
+<div id="items" class="grid"></div>
+</section>
+<section class="page" id="quests" hidden>
+<div class="over">02 &nbsp; / &nbsp; Приключения</div><h2>Шесть заданий без стрелок на карте</h2>
+<p class="lead">Записи в дневнике есть, указателей цели нет. В городах и у дорог автор расставил 35 объявлений. Часть из них запускает задание, другие только намекают, куда заглянуть. Стартовые подсказки ниже скрыты.</p>
+<div class="duo">
+<figure><img data-photo="598" class="art" alt="Объявление у ворот замка в Анвиле"><figcaption>Анвил. Можно пройти мимо объявления и так и не узнать, что случилось за воротами.</figcaption></figure>
+<figure><img data-photo="627" class="art" alt="Мелус Петилий у могилы Вены"><figcaption>Утренняя привычка Мелуса Петилия даёт подсказку внимательному путнику.</figcaption></figure>
+</div>
+<div class="grid" id="journal"></div>
+<p class="source"><a data-ref="new-stuff.html#journal-quests">Все шесть точек входа у автора ↗</a> · <a data-ref="new-stuff.html#find-quests">Где висят объявления ↗</a></p>
+<div class="divider"></div>
+<div class="over">За пределами дневника</div><h3>Как узнать о приключении, если нет записи</h3>
+<ul class="facts">
+<li><b>Книга открывает магию.</b> Прочитав исследование айлейдской геомантии, герой получает заклинания от самоцветов и драгоценных металлов, которые носит с собой. Камень становится частью снаряжения.</li>
+<li><b>Письма ведут к некромантам.</b> Выходцев из изгнанной группы объединяет «Гнилая рука» (Putrid Hand). По книгам и запискам можно выйти на её главарей.</li>
+<li><b>Охота приносит редкие камни.</b> У древней горгульи среди добычи может оказаться один из девяти древних камней. Для коллекционера это повод вернуться в знакомые места.</li>
+<li><b>У редкой вещи бывает хозяин.</b> Часть снаряжения лежит в тайниках, часть встречается у конкретных персонажей. Игрок может украсть нужную вещь. Полные комплекты приходится собирать по частям.</li>
+<li><b>Библиотека.</b> Больше 80 книг и писем связаны с историей мира и подсказками. Один текст запускает задание, другой объясняет, почему вы встретили в руинах именно этих противников.</li>
+</ul>
+<details class="box"><summary>Спойлер · Что скрывает старое письмо</summary>
+<p>В покоях Очейвы в убежище Чейдинхола лежит письмо Тейнааве и Шраму-на-Хвосте. С него начинается поиск снаряжения Теневых Чешуек. Кинжалы есть у членов Братства, остальные части комплекта встречаются в редких сундуках. Запись в дневнике не появится.</p>
+<p><b>Перед переносом</b> я бы проверил стол, письмо, двери и доступ к комнате на разных этапах Тёмного братства. Нужен также герой, который уже завершил эту линию.</p>
+<a data-ref="new-stuff.html#shadowscale-quest">Описание скрытого задания ↗</a></details>
+<p class="source"><a data-ref="new-stuff.html#non-journal-quests">Занятия без дневника ↗</a> · Русские заголовки поясняют смысл. Английские названия помогут найти задания у автора.</p>
+</section>
+<section class="page" id="atlas" hidden>
+<div class="over">03 &nbsp; / &nbsp; Атлас</div><h2>Куда идти и что там искать</h2>
+<p class="lead">Вместе с названиями из документации указал регионы, обитателей и приметы. Имена в английской версии сохранены для поиска. У двух лагерей нет собственного маркера на карте.</p>
+<div class="atlas">
+<details open><summary>17 подземелий и пещер</summary>
+<p>Семь руин занимают силы Эрэгора. Пять пещер принадлежат аргонианам-контрабандистам. Ещё пять мест связаны с другими обитателями. В счёт входят и новые залы старых руин.</p>
+<ol id="places" class="catalogue"></ol><p class="source"><a data-ref="new-stuff.html#places">Входы и интерьеры на снимках автора ↗</a></p></details>
+<details><summary>10 лагерей и их обитатели</summary>
+<ul class="facts">
+<li><b>3 лагеря босмеров.</b> Smoke Hole, Strid River и West Kvatch. Во время похода части отряда в лагере может не быть. Начать наблюдение проще утром у костра.</li>
+<li><b>4 стоянки северных бандитов.</b> В горах Джерол находятся лагеря кланов Арктических Волков и Ледяного Дракона. Ещё две небольшие стоянки ищут без отметки на карте.</li>
+<li><b>3 лагеря работорговцев.</b> Marsh-Punk, Nayon и Seran. В последнем есть загон с пленниками. Освобождённым персонажам нужно найти дорогу до укрытия и пройти внутрь.</li>
+</ul><p class="source"><a data-ref="new-stuff.html#camps">Виды лагерей ↗</a></p></details>
+</div>
+<h3>Кто встретится на дороге</h3>
+<figure class="wide-image"><img data-photo="485" class="art" alt="Снежный барс на горном склоне"><figcaption>Снежный барс в горах. За основу некоторых существ автор брал знакомую модель и менял её внешний вид.</figcaption></figure>
+<p>В каталоге 32 вида с собственным обликом. Отдельно есть противники на моделях основной игры. Их автор в эти 32 вида не включает.</p>
+<div class="atlas">
+<details open><summary>Сиродил и Обливион · 23 вида</summary><ul class="facts">
+<li><b>Снег · 5.</b> Полярный медведь, морозный титан, снежный барс, снежная пума и тундровый волк. Искать в горах Джерол и Валус.</li>
+<li><b>Леса и болота · 3.</b> Болотный огр, ягуар и теневой волк. Последнего можно встретить и в логове вампиров.</li>
+<li><b>Горгульи · 2.</b> Обычная и древняя. После смерти их глаза каменеют. У древней есть дополнительная добыча.</li>
+<li><b>Големы · 10.</b> Кровавый, эбонитовый, стеклянный, золотой, железный, магмовый, мифриловый, грязевой, серебряный и водяной. Есть стражи в городах и противники в руинах.</li>
+<li><b>Даэдра · 3.</b> Адская гончая, старшая адская гончая и крылатая соблазнительница. Последнюю можно исключить отдельным плагином.</li>
+</ul></details>
+<details><summary>Дрожащие острова · 9 видов</summary>
+<p>В Пасвале ходят ожившие мертвецы. В Деменции встречаются три вида огоньков — Will-o-the-Wisp, Higgs и Vatte-lys. В Мании ещё пять — Eidolon, Baleful Spirit, Blood Cloud, Small God и Vafurlogi.</p>
+<p class="source"><a data-ref="new-stuff.html#Wisps">Восемь видов огоньков ↗</a></p></details>
+</div>
+<div class="gallery">
+<figure><img data-photo="505" class="art" alt="Магмовый голем"><figcaption>Магмовый голем</figcaption></figure>
+<figure><img data-photo="497" class="art" alt="Крылатая горгулья"><figcaption>Горгулья</figcaption></figure>
+<figure><img data-photo="30" class="art" alt="Аргонианин в доспехах Теневых Чешуек"><figcaption>Теневые Чешуйки</figcaption></figure>
+</div>
+<p class="source"><a data-ref="new-stuff.html#creatures">Все существа у автора ↗</a> · <a data-ref="new-stuff.html#npcs">Группировки и персонажи ↗</a></p>
+<div class="divider"></div>
+<h3>42 группы оружия и доспехов</h3>
+<p class="lead">У автора в таблицах 406 записей. Из них 251 относится к доспехам, 155 — к оружию. Четыре записи описывают разные стадии одного меча Light of Dawn. Каждая ссылка ведёт к группе со снимками и перечнем вещей.</p>
+<div class="aside"><b>Разные способы получить снаряжение.</b> Вожди и воины носят вещи своих фракций. Комплект Heaven’s Fury связан с заданием. Доспехи Серого Лиса лежат в тайнике. Некоторые части Ancestral выпадают случайно. У 35 групп лежащие на земле доспехи имеют собственную модель.</div>
+<label class="small" for="gearSearch">Поиск по названию группы или материалу</label>
+<input id="gearSearch" type="search" class="search" placeholder="Например, стекло, гоблины, Obsidian">
+<div class="counter"><span id="gearCount" aria-live="polite"></span><button class="ghost" id="gearReset">Показать все</button></div>
+<ul class="catalogue" id="gear"></ul>
+</section>
+<section class="page" id="danger" hidden>
+<div class="over">04 &nbsp; / &nbsp; Расчёт по таблицам devakm</div>
+<h2>Когда возвращаться в руины</h2>
+<p class="lead">Какова вероятность, что среди всех существ из уровневых списков подземелья окажется хотя бы одно существо сильнее заданного порога? Измените уровень героя или строгость сравнения.</p>
+<div class="gcols"><div>
+<div class="control"><label class="row" for="lvl"><b>Уровень героя</b><output id="lv" for="lvl">15</output></label>
+<input id="lvl" type="range" min="1" max="40" value="15" step="1">
+<div class="row" style="font-size:13px"><span>1</span><span>40</span></div>
+<label for="threshold">Кого считаем сильнее</label>
+<select id="threshold"><option value="0">Выше героя хотя бы на 1 уровень</option><option value="1" selected>Выше хотя бы на 6 уровней</option><option value="2">Выше хотя бы на 11 уровней</option></select></div>
+<div class="flex"><button id="resetDanger" class="ghost">Вернуть пример · 15-й уровень</button></div>
+<div class="strip"><b id="condition"></b><p id="interpret" aria-live="polite"></p></div>
+<p class="small">Терракотовая полоса показывает ООО, зелёная — исходную игру по таблице автора. Для новых мест исходного значения нет. В расчёте нет модов Krinik Oblivion.</p>
+<details><summary>Как получены проценты</summary>
+<p>В каждой точке появления берём из таблицы автора вероятность встречи с существом выше порога. Из единицы вычитаем вероятность того, что ни в одной точке такое существо не появится. Каждая активная точка участвует один раз. Автор исключает отключённые при загрузке точки, которые может включить задание.</p>
+<p>Расчёт сделан для beta1 с включённым RAX и набором дополнений автора. Отдельно поставленные противники, ловушки, качество снаряжения и маршрут игрока в расчёт не входят. Ноль не гарантирует безопасность. Это не шанс погибнуть и не частота встреч, измеренная в игре.</p>
+<p class="source"><a data-ref="spawn-danger.html">Карта и методика автора ↗</a></p></details></div>
+<div><div class="over">Новые места ООО</div><div id="custom"></div></div></div>
+<div class="divider"></div><h3>Шесть знакомых мест для сравнения</h3>
+<p class="lead">Одно и то же название может скрывать разное число точек появления. Внизу каждой строки указаны оба количества.</p><div id="shared" class="grid"></div>
+</section>
+<section class="page" id="fit" hidden>
+<div class="over">05 &nbsp; / &nbsp; Совместимость</div><h2>Что будет с нашей полной сборкой</h2>
+<p class="lead">Я сравнил описание ООО, его таблицы встреч и реальные составы Krinik Oblivion Full 0.5.0 и пробной 0.6.0 d8. Проверены оба языка и обе озвучки. Архив ООО не ставил. Совпадение названий указывает, где искать проблему, но не доказывает конфликт.</p>
+<div class="brief"><section><div class="over">Главный риск</div><h3>Кто решает, кого мы встретим</h3>
+<p style="margin-top:12px">У нас списки встреч уже меняют ORWO, Ghosts and Spirits, Dangerous Waters и собственный менеджер существ. В 0.5.0 с таблицей опасности ООО совпали 4 имени списков. В d8 таких имён 64. У 55 из них расчёт автора отличается от исходной игры. Для двух нет исходного аналога, ещё семь дают прежние числа.</p>
+<p>Простой пример. Герой достиг 15-го уровня. Последняя доступная строка условного списка — 10-го уровня, предыдущая — 6-го. При окне в восемь уровней отсчёт от героя уже исключит шестой уровень, а отсчёт от доступной строки ещё оставит его. Второе правило восстанавливает RAX.</p>
+<p>В Full мы специально расширили выбор существ и предметов, задав обоим ограничениям значение 1000. Надо установить, читает ли RAX фактическое значение или применяет своё. Иначе на высоких уровнях можно потерять разнообразие встреч. Отдельно проверим существ и добычу.</p></section>
+<aside class="side"><div class="over">Масштаб проверки</div><h3>Что меняют наши плагины</h3>
+<table><thead><tr><th>Записи</th><th>0.5.0</th><th>0.6.0</th></tr></thead><tbody>
+<tr><td>Списки существ</td><td>12</td><td>222</td></tr>
+<tr><td>Списки добычи</td><td>134</td><td>167</td></tr>
+<tr><td>Существа</td><td>240</td><td>317</td></tr>
+<tr><td>Персонажи</td><td>2 039</td><td>2 092</td></tr>
+<tr><td>Ячейки мира</td><td>1 607</td><td>1 739</td></tr>
+<tr><td>Сети путей</td><td>3</td><td>39</td></tr></tbody></table>
+<p class="small">Число разных итоговых записей в дополнительных плагинах Full. Записи одной основной игры сюда не входят. Это не число конфликтов с ООО.</p></aside></div>
+<div class="divider"></div>
+<h3>Что нужно проверить на конкретных примерах</h3>
+<div id="checks"></div>
+<div class="divider"></div>
+<div class="over">Устройство мода</div><h3>Почему одного ESP недостаточно</h3>
+<ul class="facts">
+<li><b>Два уровня игры.</b> В ESP записаны персонажи, существа, предметы, фракции, диалоги и задания. Архивы Unreal поставляют новые карты и внешний вид. Автор насчитал 21 карту интерьеров. Одно подземелье может состоять из нескольких карт.</li>
+<li><b>MagicLoader и SyncMap.</b> Первый загружает тексты и настройки карт. Сопоставления SyncMap связывают запись Oblivion с нужной моделью в Unreal. У нас их обрабатывает MSPR. Автор рассчитывает на отдельный TesSyncMapInjector, который мы раньше убрали. Совместимость нашего способа с ООО предстоит доказать.</li>
+<li><b>RAX.</b> Поставляется вместе с ООО. Загружает новые подземелья, исправляет работу уровневых списков и заклинаний, различает существ с одной моделью, помогает персонажам правильно носить и показывать снаряжение. Требует подходящего UE4SS.</li>
+<li><b>Версия UE4SS.</b> Автор проверил сборку 3.0.1-1164 «new» и ветку 4.0.0 с идентификатором 30afe5ff. В наших двух Full найдена вторая. Старый вариант «stable» не поддерживается. Совпадение версии закрывает только одно предварительное условие.</li>
+<li><b>Дополнительные плагины.</b> Предусмотрены отдельные поправки для Deluxe, неофициального патча UORP, одежды магов OOMC и Unlimited Rings Redux. Последняя рассчитана на другой мод колец. Пятый вариант исключает соблазнительниц. Ставить все пять подряд нельзя.</li>
+</ul>
+<div class="aside"><b>Разница между Steam и Game Pass.</b> Для beta1 автор указывает Steam и около 4 ГБ свободного места. Deluxe не обязателен. Для Standard он отдельно предупреждает о вылете при выходе из начального подземелья, если активны записи Deluxe. Поддержка Game Pass не заявлена. Порядок загрузки в установленной сборке мы не меняли.</div>
+<p class="source"><a data-ref="dependencies.html">Требования ↗</a> · <a data-ref="install.html#load-order">Порядок плагинов автора ↗</a> · <a data-ref="changelog.html#alpha93">Изменения RAX ↗</a></p>
+<div class="divider"></div>
+<h3>Что будет со старым героем</h3>
+<p style="margin-top:12px">Автор допускает существующие сохранения. Особая оговорка относится к героям, которые вышли из начального подземелья с ранней альфой ООО. В таком сохранении могут остаться прежние координаты лагерей и входов. Ради всех правок автор рекомендует новую игру. Для героя, который не играл с альфой, этот риск отдельно не подтверждён.</p>
+<p>Автор также сообщает о возможных вылетах в конце первых загрузок. У двух лагерей рейнджеры иногда зависают над подстилками. Удаление файлов описано, но сохранность прохождения после удаления плагина не гарантирована.</p>
+<div class="strip"><b>Как проверять перед решением</b>
+<ol><li>Отдельные копии героя для исходной игры, чистого ООО и нашей Full. Никаких испытаний на единственном сохранении.</li>
+<li>Выйти из темницы, пройти по дороге, зайти в новое подземелье и выйти обратно вместе со спутником. Проверить двери, бой и добычу.</li>
+<li>Оставить снаряжение в мире, начать задание, дважды полностью перезапустить игру. Сверить предметы, записи в дневнике и положение входов.</li>
+<li>Измерить частоту и время кадра в одних и тех же точках. Отдельно проверить лагерь в покое и в день похода. До замера дать миру не менее 30 секунд на прогрев.</li>
+<li>Возвращаться на прежнюю сборку вместе с её исходной копией сохранения. Не сохранять поверх старого героя после отключения ООО.</li></ol></div>
+<p class="source"><a data-ref="install.html#upgrade-beta1">Переход с альфы ↗</a> · <a data-ref="install.html#uninstall">Удаление ↗</a></p>
+<div class="aside"><b>Моя рекомендация.</b> Сначала проверить отдельный профиль ООО. Если интересуют только отдельные механики, для каждой нужна собственная оценка. В документации нет готового переключателя, который оставляет все приключения и возвращает наш баланс. Решение о включении в сборку не принято.</div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><div class="row"><b>Источники и границы проверки</b><button class="ghost" id="top">Наверх ↑</button></div>
+<p style="margin-top:12px">Разбор для Николая от 28 декабря 2026 года. Автор переноса — devakm. Первоисточник идеи — классический Oscuro’s Oblivion Overhaul. В отчёте разобрана версия Remastered FULL. Названия из оригинала помогают найти нужный раздел у автора.</p>
+<p><a data-ref="index.html">Версии</a><a data-ref="overview.html">Обзор</a><a data-ref="new-stuff.html">Каталог и галерея</a><a data-ref="spawn-danger.html">Карта опасности</a><a data-ref="dependencies.html">Зависимости</a><a data-ref="install.html">Установка</a><a data-ref="changelog.html">Журнал изменений</a><a href="https://www.nexusmods.com/oblivionremastered/mods/5928" target="_blank" rel="noopener">Nexus</a></p>
+<details><summary>Как читать результаты и откуда снимки</summary>
+<p>Описание функций опирается на документацию автора. Для анализа нашей сборки проверены каталоги Full 0.5.0 f17 и Full 0.6.0 d8. Сопоставлены названия списков, а не идентификаторы записей из основного архива ООО. Совместимость, фактическое поведение и частоту кадров эта сверка установить не может.</p>
+<p>Скриншоты из раздела New Stuff показывают игру автора. Это не кадры из Krinik Oblivion. Все иллюстрации открываются в исходном размере.</p><div id="credits"></div></details>
+<p class="small" style="margin-top:22px">Страница для личного изучения. Закладки остаются на устройстве. Страница разведчика модов и ваши ответы на ней не изменены.</p>
+</div></footer>
+<dialog id="light"><img alt=""><div class="row"><span id="caption"></span><button class="ghost" id="shut">Закрыть</button></div></dialog>
+<style>table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}td,th{padding:9px 3px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid #bec9bb}td:first-child,th:first-child{text-align:left}.stat span{overflow-wrap:normal}.cell{margin-top:5px}.art:focus-visible{outline-offset:1px}.counter output{font-weight:bold}#shared{column-gap:28px;row-gap:0}</style>
+<script>
+const photos=/*PHOTOS*/,credits=/*CREDITS*/,danger=/*DANGER*/,sets=/*SETS*/;
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const site='https://devakm.github.io/devnull/OOO/OBR/';
+const author=path=>site+path;
+const entry=anchor=>'new-stuff.html#'+anchor;
+const source=(ref,txt='У автора')=>'<a target="_blank" rel="noopener" href="'+author(ref)+'">'+txt+' ↗</a>';
+const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const basic='overview.html#how-it-plays';
+const tech='dependencies.html';
+const checks=[
+['Гоблинские племена','В ООО рыцарь платит за щиты и тотемы. Наши гоблины уносят тотемы в чужие лагеря и пытаются вернуть их. Проверить, останется ли у племени цель для похода после сдачи трофея, и нельзя ли получить награду дважды.'],
+['Подземелье Липсанд-Тарн','Новые залы продолжают два старых этажа. В Full эти залы затрагивают задания гильдий и мод на камни Варла и Велкинд. Пройти к личу и обратно, проверить старые двери, квестовых противников, камни и возврат из сохранения.'],
+['Объявления и журнал','Наш мод умеет показывать цели активных заданий. В ООО часть удовольствия в поиске пути по записке. Проверить, что карта не выдаёт ответ там, где автор не поставил указатель, и что русская запись в дневнике читается целиком.'],
+['Оружие, навыки и сложность','У нас уже меняются урон, навыки выше 100 и поведение противников. Повторить бой с одним противником на трёх уровнях навыка, со щитом и без. Отдельно измерить обычный и скрытый выстрел. Старый результат 62 из 62 относится только к d8 без ООО.'],
+['Пути персонажей','Проверить поход из Smoke Hole к Cehani и возвращение отряда. Сверить переходы рядом с новыми поселениями и дорогами UORP. Сначала пройти самому, затем проследить за спутником и участником отряда.'],
+['Экипировка и перевод','Сверить название одной вещи в инвентаре, у торговца, на земле и после загрузки. Отдельно проверить четыре кольца, эффекты зелий, геомантию, распознавание комплектов и русские названия. У двух вещей с одинаковым названием могут различаться заряд и прочность.']
+];
+const journals=[
+['Борьба за власть','Shadows in a Struggle for Power','Босмеры выходят из лагерей на войну за айлейдские руины. Можно присоединиться к походу и увидеть противников по обе стороны ворот.','Прочтите предупреждение в Анвиле или найдите записки в лагере рейнджеров. В числе наград за эту линию есть призыв снежных зверей.','BosmerProtectors'],
+['Работорговцы и контрабандисты','Slavers and Smugglers','В болотах к востоку от Бравила охотятся на аргониан. Важная часть истории — путь освобождённых пленников из лагеря в укрытие.','Ищите объявление графа в Чейдинхоле или Бравиле. В лагере Seran есть загон. После освобождения пленники идут в Deep Cover Cave.','slavers-quest'],
+['Северные кланы','The Skyrim Bandit Clans','В горах действуют несколько банд. У двух кланов есть узнаваемые лагеря, у двух небольших стоянок нет маркера.','Ищите объявление в Бруме. Приметы северян — меховые доспехи и занесённые снегом палатки.','SkyrimBandits'],
+['Рыцари и семь племён','Knights of the Dragonborne','Личная просьба рыцаря приводит к охоте за шаманами. У каждого из семи племён свой щит, который можно принести за награду.','Подберите кольцо-печатку погибшего рыцаря в Cracked Wood Cave или Fatback Cave и отнесите сэру Алену Уруку в Скинград. Сначала он попросит разыскать брата.','dragonborne-quest'],
+['Железный путь','A Path of Iron','Вместо заказа в таверне — история вдовца, о которой можно узнать, проследив за его утренней прогулкой.','У Brindle Home отыщите могилу Вены. По утрам туда приходит Мелус Петилий. С этой линией связан комплект Heaven’s Fury.','path-of-iron'],
+['Свет во тьме','Light Through the Darkness','Охота на вампиров меняет саму награду. Меч постепенно восстанавливается по мере побед над ними.','Начните с книги о вампирах Тамриэля. Полное восстановление Light of Dawn требует 300 убитых вампиров.','LightOfDawn']
+];
+const places=[
+['Arondar','Золотой берег, рядом святилище Акатоша'],['Barastas','Золотой берег, цель похода из West Kvatch'],['Cehani','Золотой берег, большой зал и налёты рейнджеров'],['Dostares','Золотой берег, цель отряда из West Kvatch'],['Narind','Золотой берег, сюда идут из Strid River'],['Yeleri','Золотой берег, владения лидера босмеров'],['Rosulas','Западный Вельд, бой возможен уже у входа'],
+['Blood Clot Cave','Контрабандисты Чёрного болота'],['Deep Cover Cave','Укрытие для пленников из Seran'],['Drowned Hopes Cave','Пещера контрабандистов на востоке от Бравила'],['Gloom Way Cave','Здесь обитает одна из предводительниц аргониан'],['Red Gill Cave','Ещё одно убежище контрабандистов'],
+['Broken Tooth Cave','Горы Джерол, огры'],['Grave Ground Cave','Великий лес, минотавры'],['Lipsand Tarn Sacred Halls','Коловианское нагорье, новые залы с личом'],['Thundering Steps Cave','Коловианское нагорье, волки и огры'],['Varastal','Горы Джерол, руины с привидениями']
+];
+const cards=[
+['Мир','Походы по расписанию','Дружелюбные босмеры раз в неделю покидают лагеря. Отряд из Smoke Hole идёт к Cehani и Arondar. Можно встретить его в пути и помочь в бою.','Я бы проверил походы первыми. Маршрут должен работать и без героя. На обратном пути отряд не должен удвоиться после загрузки.',entry('BosmerProtectors')],
+['Мир','Лагеря меняют ландшафт','Под палатки выровняли землю, заменили траву почвой и снегом. В лагере Арктических Волков у алхимического стола появился навес со снегом.','Сверить рельеф, дороги и растительность. Даже при совпадении координат палатка может висеть над изменённым склоном.',entry('camps')],
+['Мир','Паломники в дороге','По Сиродилу ходят 30 паломников. В свой день недели каждый проводит у святилища два часа. Семерых в пути сопровождают рыцари.','Хорошая причина оживить дороги. Проследить путь конкретного паломника от лагеря до святилища и обратно. Замерить стоимость большого отряда.',entry('Pilgrims')],
+['Мир','Пленники добираются до укрытия','После освобождения аргониане из лагеря Seran идут к пещере. Чтобы укрыться, им нужно пройти через дверь и добраться до места внутри.','Отличная проверка дверей и навигации. Уйти вперёд, сменить ячейку, вернуться и пересчитать освобождённых.', 'overview.html'],
+['Мир','Руины получают продолжение','У Липсанд-Тарна появилась новая часть с личом. Старое подземелье стало входом в новую историю.','В старых залах уже есть объекты наших модов. Проверить переход в обе стороны, добычу и старые задания.',entry('other-dungeons')],
+['Мир','Дрожащие острова и дополнения','Мод меняет баланс Дрожащих островов, Рыцарей Девяти и Бритвы Мерунеса. В Пасвале ходят ожившие покойники.','Проверить знакомые награды и уже начатые задания. На сохранении до входа на острова и после входа возможны разные результаты.',basic],
+['Развитие','У врагов есть потолок','У разных разбойников предел роста лежит примерно между 15-м и 28-м уровнями. Предводитель некромантов может дорасти до 44-го. С ростом героя прежний противник становится посильным.','Сопоставить с нашей системой роста. Нужны проверки слабого и сильного героя против одного типа врага на одной дороге.',basic],
+['Развитие','Награда за сложный замок','Даже у начинающего героя за очень сложным замком может оказаться ценная добыча. Вскрыть сундук имеет смысл сразу.','Сравнить содержимое нескольких сундуков за простыми и сложными замками. Важно, чтобы ценность награды оправдывала риск и не обесценивала торговцев.',basic],
+['Развитие','Откуда берётся хорошая броня','Повышение уровня героя больше не превращает дорожного разбойника в обладателя стеклянной или даэдрической брони. За хорошими вещами приходится идти дальше.','Сверить реальные комплекты разбойников и цены на их добычу. У нас есть собственные правила для оружия и брони.',basic],
+['Развитие','Навыки растут медленнее','Ориентир автора — около трети обычной скорости. Он предупреждает, что в ремастере часть старых настроек замедления работает иначе.','Особенно важна алхимия. Проверить, сколько действий нужно для следующего уровня, включая навыки выше 100. Умножать наши коэффициенты на треть вслепую нельзя.',basic],
+['Развитие','Учителя и зачарование дорожают','Индивидуальные занятия и создание своих зачарований требуют заметно больше золота. Сильнее ощущается разница между найденной вещью и заказанной.','Сверить стоимость одного занятия и одинакового зачарования на обоих профилях. Для нашей сборки цену на алтаре отдельно решает Николай.',basic],
+['Бой','К противнику приходит помощь','Противники чаще идут на сближение, уклоняются и атакуют. В бой может вступить сразу группа.','Responsive Combat AI уже правит 86 стилей боя. Сравнить бой с одиночкой и с отрядом при одинаковых условиях. Сохранить возможность отступить.',basic],
+['Бой','Тяжёлое оружие бьёт сильнее','По оценке автора, урон двуручного оружия примерно вдвое выше исходного. Ошибка против бойца с молотом обойдётся дорого.','Повторить расчёт меча, молота и лука по отдельности. Для каждого сверить число в инвентаре и здоровье цели. Множитель для d8 пока неизвестен.',basic],
+['Бой','Лечение требует времени','Восстанавливающие зелья действуют несколько секунд. Выпитая в последний момент бутылка может не спасти от следующего удара.','Проверить наложение двух зелий, эффект паузы и ход восстановления при замедлении времени. Сопоставить с нашей алхимией.',basic],
+['Магия','Сильнее атакующие заклинания','За ту же магическую силу герой платит меньше маны. Боевые заклинания наносят больше урона.','Сравнить огненный шар с оружием по одной цели при равных условиях. Отдельно проверить стоимость и опыт за применение.',basic],
+['Магия','Геомантия','После чтения исследования об айлейдской магии камней заклинания зависят от того, какие драгоценные камни и металлы лежат у героя.','Особенно интересная идея для нашей сборки. Проверить, что произойдёт при продаже последнего камня, переносе в сундук и повторной загрузке.',entry('non-journal-quests')],
+['Магия','Призываемые големы','В гильдиях магов Коррола, Скинграда и Брумы продаются заклинания призыва големов. Призвать можно семь разновидностей.','Сверить цены, длительность и правильную модель каждого призыва. Убедиться, что призванный страж не подменяет обычного обитателя руин.',entry('Golems')],
+['Магия','Уровневые заклинания','RAX восстанавливает работу списков заклинаний, которые зависят от уровня. Такие списки участвуют в выборе доступных заклинаний.','Проверить граничные уровни и отсутствие повторов в книге заклинаний. Сверить взаимодействие с удалением заклинаний в Full.',tech],
+['Существа','Северные хищники','В снегах встречаются тундровые волки, барсы и пумы. У некоторых из них есть призываемые варианты, связанные с линией босмеров.','В Full уже есть новые животные ORWO. Сверить частоту встреч, шкуры и поведение, чтобы один набор не вытеснил другой.',entry('SnowLeopard')],
+['Существа','Теневые волки и вампиры','Теневые волки бродят по лесам и вампирским логовам. Некоторые вампиры их призывают. Есть и именные особи.','Развести природные встречи и призыв. Проверить, что за призванного волка нельзя бесконечно получать обычную добычу.',entry('ShadowWolf')],
+['Существа','Древние горгульи','Глаза каменеют после смерти. В добыче есть осколки самоцветов, а дополнительная награда может оказаться одним из девяти древних камней.','Сверить добычу при повторном открытии тела и ценность камней. Это удачная связка внешнего признака, боя и награды.',entry('Gargoyle')],
+['Существа','Стражи в руинах и городах','Десять разновидностей големов обитают в фортах и руинах. Стражей можно встретить и во дворце, и в особняке Умбакано, и в замке Анвила.','Сверить владельца, отношение к герою, проходы и коллизии. Водяные и магмовые эффекты проверить при нескольких существах в кадре.',entry('Golems')],
+['Существа','Дополнительные даэдра','У Кватча и в планах Обливиона появляются огненные гончие. Крылатая противница дерётся вблизи и умеет наложить молчание или обузу.','Для крылатого существа предусмотрен OOO_NoSeducers.esp. Сверить с нашей зависимостью частоты встреч от стадии кризиса.',entry('Seducer')],
+['Существа','Восемь видов огоньков','В Деменции и Мании у огоньков разные облики. В одной части островов их три разновидности, в другой пять.','Проверить, остаются ли они различимыми в тумане и ночью. Отдельно замерить кадр с несколькими эффектами свечения.',entry('Wisps')],
+['Вещи','Меч меняется вместе с героем','У Light of Dawn четыре стадии. Сначала клинок осквернён. После охоты на вампиров он постепенно восстанавливается. Для последней стадии нужны 300 побед.','Сохранить историю конкретного меча. Проверить смену стадии при продаже, ремонте и загрузке. Все 300 побед должны относиться к правильным целям.',entry('LightOfDawn')],
+['Вещи','Щиты семи племён','По щиту можно узнать, из какого племени гоблин. Рыцарь в Скинграде платит за щиты и племенные тотемы.','У нас уже есть войны гоблинов. Проверить, не оборвётся ли поход за украденным тотемом, если герой сдаст его за награду.',entry('GoblinTribalShields')],
+['Вещи','Новая экипировка не только в сундуках','Часть вещей можно снять с врага, часть найти в тайнике или купить. Например, перчатки из Elven Eldar встречаются и у торговцев.','Проверить продавца, ценность комплекта и возврат вещи после загрузки. У редкой награды должно оставаться преимущество перед массовой добычей.',entry('ElvenEldar')],
+['Вещи','Оружие айлейдов','В самой большой группе каталога 122 записи. Разные варианты оружия используют собственные модели и материалы.','Сверить иконки, удержание в руке и карту привязок моделей. Для лука проверить тень, стрелу и смену вида камеры.',entry('Ayleid')],
+['Вещи','Доспехи видны на земле','В 35 группах брошенная броня имеет свою модель. Её можно узнать без подсказки инвентаря.','Выложить два похожих предмета с разной прочностью. Проверить вид, подбор и сохранность каждого после повторной загрузки.', 'overview.html'],
+['Приключения','Следы вместо указателей','В городах и у дорог есть объявления. Герой узнаёт о беде из предупреждения или записки, а маршрут восстанавливает по дневнику.','Полезно сохранить возможность ориентироваться по русскому тексту. В обеих локализациях пройти один маршрут без помощи карты.',entry('find-quests')],
+['Приключения','Охота на изгнанных некромантов','По книгам и письмам можно разыскать предводителей «Гнилой руки». Цель не появляется в списке заданий.','Проверить, не пропадёт ли единственная подсказка при обновлении ячейки. Нужен также путь для игрока, нашедшего главаря раньше письма.',entry('non-journal-quests')],
+['Приключения','Охота за комплектом Теневых Чешуек','Старое письмо открывает поиск снаряжения. Одни предметы можно увидеть у аргониан, другие встречаются в редких контейнерах.','У нас изменены убежища и выдача поручений. Проверить письмо до и после поворотных событий Тёмного братства.',entry('shadowscale-quest')],
+['Движок','Подземелья в Unreal Engine 5','RAX загружает отдельные карты ООО. Часть работы мода — привязать дверь в старом мире к помещению в новом движке.','Проверить вход, выход, быстрое перемещение и повторную загрузку внутри. Простого появления новой двери недостаточно.',tech],
+['Движок','Одна модель, разные существа','По описанию автора, у двух существ с общей моделью могли перепутаться имя, параметры и добыча. RAX разделяет такие экземпляры.','Пересекается с KrinikOblivionNPCManager. Сравнить двух одинаково выглядящих существ разных уровней до и после загрузки.', 'overview.html'],
+['Движок','Как выбираются противники','RAX восстанавливает классический способ отсчёта допустимого диапазона от самой высокой доступной записи. Различие видно, если в таблице есть промежутки между уровнями.','Нужно проверить наши настройки разнообразия существ и вещей. Сравнение на низком уровне не покажет исчезновение слабых противников на высоком.', 'changelog.html#alpha93'],
+['Движок','Дверь, через которую пройдёт спутник','В игре могла возникнуть лишняя копия двери. Игрок проходил через неё, а персонаж застревал снаружи. В ООО менялись двери и пути персонажей.','Проверить освобождённого пленника и отряд на марше. Отдельно проследить, сможет ли спутник выйти обратно вслед за героем.', 'overview.html'],
+['Движок','Правильный доспех в бою','RAX исправляет случаи, когда разбуженный враг забывает надеть кирасу или игра показывает рубашку поверх выбранной брони.','На одном персонаже проверить сон, тревогу, бой и возвращение к обычной одежде. Не потерять внешний вид после загрузки.', 'overview.html'],
+['Движок','Один объект вместо двух','У добавленных предметов с собственной моделью иногда появлялись двойники. Автор приводит в пример заснеженные палатки.','После выхода из лагеря и возврата пересчитать видимые объекты и проверить столкновения. Отдельно проверить поправки MSPR и привязки SyncMap.', 'overview.html']
+];
+const equipment=['Родовые доспехи Амелионов','Древнее мифриловое оружие','Полярный мех','Оружие айлейдов','Элитные доспехи Клинков','Кровавая кожа','Синее стекло','Даэдрический принц','Тёмный малахит','Доспехи семьи Драконис','Орден рыцарей','Закалённое стекло','Ужас','Элита дремора','Прочное железо','Прочная сталь','Мифрил','Эльфийские доспехи','Эльфийская ночь','Эльфийское небо','Щиты племён гоблинов','Золотая бронза','Два комплекта Серого Лиса','Награда за «Железный путь»','Доспехи Имаго Шторма','Мифрил Джефре','Меч против вампиров','Благородные доспехи Амелионов','Обсидиановое стекло','Теневая кольчуга','Теневые Чешуйки','Доспех Медведя','Незавершённые родовые доспехи','Незавершённая сталь','Незавершённая поношенная сталь','Лёгкий и тяжёлый варианты','Поношенные родовые доспехи','Поношенные двемерские доспехи','Поношенный мех','Поношенное железо','Поношенная кожа','Поношенная сталь'];
+
+
+function show(id,scroll=true){
+ if(!$$('.page').some(p=>p.id===id))id='start';
+ $$('.page').forEach(p=>p.hidden=p.id!==id);
+ $$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===id)));
+ if(scroll)window.scrollTo(0,$('#nav').getBoundingClientRect().top+scrollY);
+}
+$$('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);history.replaceState(null,'','#'+b.dataset.go)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('#top').onclick=()=>window.scrollTo(0,0);
+$$('[data-ref]').forEach(a=>{a.href=author(a.dataset.ref);a.target='_blank';a.rel='noopener'});
+const modal=$('#light');
+$$('[data-photo]').forEach(pic=>{
+ pic.src=photos[pic.dataset.photo];pic.decoding='async';
+ const a=document.createElement('a');a.textContent=pic.alt+' ↗';a.href=credits[pic.dataset.photo];a.target='_blank';a.rel='noopener';$('#credits').append(a);
+ if(!pic.classList.contains('art'))return;
+ pic.tabIndex=0;pic.setAttribute('role','button');pic.setAttribute('aria-label','Увеличить. '+pic.alt);
+ pic.onclick=()=>{modal.querySelector('img').src=pic.src;modal.querySelector('img').alt=pic.alt;$('#caption').textContent=pic.alt;modal.showModal()};
+ pic.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pic.click()}};
+});
+$('#shut').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const norm=s=>s.toLowerCase().replaceAll('ё','е').trim();
+let picked=new Set(), filter='Все',only=false;
+try{picked=new Set(JSON.parse(localStorage.getItem('ooo-5928-1')||'[]').filter(i=>Number.isInteger(i)&&cards[i]))}catch{}
+const labels=['Все',...new Set(cards.map(s=>s[0]))];
+$('#filters').innerHTML=labels.map(f=>'<button aria-pressed="false">'+f+'</button>').join('');
+$$('#filters button').forEach(b=>b.onclick=()=>{filter=b.textContent;render()});
+function render(){
+ let count=0;const q=norm($('#query').value);
+ $$('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.textContent)));
+ $('#items').innerHTML=cards.map(([type,title,story,fit,ref],i)=>{
+  if(only&&!picked.has(i)||filter!=='Все'&&type!==filter||!norm(cards[i].join(' ')).includes(q))return '';
+  count++;
+  return '<article class="box"><div class="row"><span class="tag">'+String(i+1).padStart(2,'0')+' · '+type+'</span><button class="bookmark" data-i="'+i+'" aria-label="Отметить. '+title+'" aria-pressed="'+picked.has(i)+'">'+(picked.has(i)?'★':'☆')+'</button></div><h3>'+title+'</h3><p>'+story+'</p><details><summary>Как сочетается с Full</summary><p>'+fit+'</p></details><div class="source">'+source(ref,'Описание автора')+'</div></article>'
+ }).join('')||'<p class="nothing">Подходящих карточек нет. Сбросьте фильтры или отметьте интересную механику звёздочкой.</p>';
+ $('#result').textContent='Показано '+count+' из '+cards.length;
+ $('#stars').setAttribute('aria-pressed',String(only));$('#stars').textContent='★ Отмечено · '+picked.size;
+ $$('.bookmark').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i;
+  if(picked.has(i))picked.delete(i);else picked.add(i);
+  try{localStorage.setItem('ooo-5928-1',JSON.stringify([...picked]))}catch{$('#features .lead').textContent='В этом браузере отметки доступны до закрытия страницы.'}
+  if(only)render();else{b.setAttribute('aria-pressed',String(picked.has(i)));b.textContent=picked.has(i)?'★':'☆';$('#stars').textContent='★ Отмечено · '+picked.size}
+ });
+}
+$('#stars').onclick=()=>{only=!only;render()};
+$('#query').oninput=render;$('#clear').onclick=()=>{filter='Все';only=false;$('#query').value='';render()};
+$('#journal').innerHTML=journals.map(([title,name,story,spoiler,anchor],i)=>'<article class="quest box"><span class="num">0'+(i+1)+'</span><div><h3>'+title+'</h3><span class="name">'+name+'</span><p>'+story+'</p><details><summary>Где начать · спойлер</summary><p>'+spoiler+'</p>'+source(entry(anchor))+'</details></div></article>').join('');
+$('#places').innerHTML=places.map(([name,place],i)=>'<li><b>'+(i+1)+'. '+name+'</b><small>'+place+'</small></li>').join('');
+$('#checks').innerHTML=checks.map(([h,p])=>'<div class="check"><b>'+h+'</b><p>'+p+'</p></div>').join('');
+function gear(){
+ let q=norm($('#gearSearch').value);let n=0;
+ $('#gear').innerHTML=sets.map(([id,name],i)=>{
+ if(!norm(name+' '+equipment[i]+' '+id).includes(q))return '';
+ n++;return '<li>'+source(entry(id),escapeText(name))+'<small>'+equipment[i]+'</small></li>'
+ }).join('');
+ $('#gearCount').textContent='Найдено '+n+' из '+sets.length;
+}
+$('#gearSearch').oninput=gear;$('#gearReset').onclick=()=>{$('#gearSearch').value='';gear()};
+const pct=x=>x===1?'100 %':x===0?'0 %':x<.001?'<0,1 %':x>.999?'>99,9 %':(100*x).toLocaleString('ru-RU',{maximumFractionDigits:1})+' %';
+function simulate(){
+ const l=+$('#lvl').value,t=+$('#threshold').value,limit=l+[1,6,11][t];$('#lv').textContent=l;
+ const read=a=>a[1][t][l-1];
+ const place=([name,ru,o,v])=>{
+ const line=(n,a,c)=>'<div class="row"><span>'+n+'</span><strong class="risk" style="color:'+(c?'#336554':'#873519')+'">'+escapeText(pct(read(a)))+'</strong></div><div class="rail '+c+'"><i style="width:'+100*read(a)+'%"></i></div>';
+ return '<div class="barrow"><b>'+name+'</b><div class="small">'+ru+'</div>'+line('ООО',o,'')+(v?line('Основная игра',v,'base'):'')+'<div class="small">Точек появления в ООО — '+o[0]+(v?', в основной игре — '+v[0]:'. В исходной игре места нет.')+'</div></div>';
+ };
+ $('#condition').textContent='Герой '+l+'-го уровня. Ищем противников уровня '+limit+' и выше.';
+ const value=name=>pct(read(danger.find(d=>d[0]===name)[2]));
+ $('#interpret').textContent='В Deep Cover Cave вероятность такой встречи составляет '+value('Deep Cover Cave')+', в Drowned Hopes Cave — '+value('Drowned Hopes Cave')+', в Rosulas — '+value('Rosulas')+'. Даже при 0 % в подземелье могут быть другие опасности.';
+ $('#custom').innerHTML=danger.filter(r=>!r[3]).map(place).join('');
+ $('#shared').innerHTML=danger.filter(r=>r[3]).map(place).join('');
+}
+$('#lvl').oninput=simulate;$('#threshold').onchange=simulate;$('#resetDanger').onclick=()=>{$('#threshold').value='1';$('#lvl').value='15';simulate()};
+render();gear();simulate();show(location.hash.slice(1),!!location.hash);
+</script>
+</body></html>

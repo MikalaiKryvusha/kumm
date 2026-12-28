@@ -1,5 +1,23 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Decisions on the fifteen cards
+
+[OWNER] 28 December 2026 12:32 Minsk · «Dynamic Quiver хочу, проверить корректность и оптимальность кода мода. Все проверяем строго. Что у авторов написано плохо, можем сами написать.»
+
+The private page recorded its final choice for 2565 at 12:31:55 Minsk. At 12:28 the first check had 14 choices. The subsequent authenticated GET matched the latest entry per versioned ID from all 21 archive events. All 15 cards have a choice. Preserve the archive under .work/coord30/nexus30/answers.json. Three verbatim owner comments from the review follow.
+
+- [OWNER] 28 December 2026 12:24 Minsk, 3894 · «Не понимаю из твоего описания.»
+- [OWNER] 28 December 2026 12:24 Minsk, 1268 · «Покажешь скриншоты с ним и без него, обсуждаем.»
+- [OWNER] 28 December 2026 12:25 Minsk, 2178 · «Сделаем сами лорно и красиво, как делали цветочки для алхимии.»
+
+The [survey record](researches/oblivion/mod_audit/2026-12-28_decisions.md) has the actionable decisions. No vote installs software or approves a public release.
+
+## 28 December 2026 · Separate OOORF survey
+
+[OWNER] 28 December 2026 12:16 Minsk · «Нужно будет сделать отдельно разведку по ООО, что в нём есть из фичей, разложить его анализом по фичам в отдельном хтмл, чтобы я изучил. И дай мне ссылку на хтмл разведчика модов, которого сегодня заказывал»
+
+Investigate the Remastered FULL port raised in public issue 44, Nexus 5928. Keep the independent HTML report separate from the existing 15 decision cards. This request concerns research and delivery. It does not authorize an installation, a public response or a release.
+
 ## 28 December 2026 · Single NordVPN reconnect
 
 [OWNER] 28 December 2026 11:20 Minsk · «Начал сильно интернет лагать на компе. Нужно очень аккуратно автоматически переподключить норд ВПН.»

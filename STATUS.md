@@ -1,15 +1,23 @@
 # KUMM — Current Status
 
-## 28 December 2026 · Coordinator 30 · private 0.6.0 d8
+## 28 December 2026 · Shift 30 handing over to 31 · private 0.6.0 d8
+
+Coordinator 30 is soft-closing at the measured threshold. 31 takes over through the one-line shift command. Preserve .work/coord30 and the two private pages. Game and launcher closed, machine lock FREE as of 12:39 Minsk. Do not start a build over another game session. No release authorization.
+
+1. **Dynamic Quiver is wanted.** [The owner's 12:32 instruction and 15 decisions](PROJECT_HISTORY.md#28-december-2026--decisions-on-the-fifteen-cards) and [code review and cases](researches/oblivion/mod_audit/2026-12-28_decisions.md). All 15 decisions and three notes confirmed by signed-in HTTPS readback. The 14/15 count is obsolete. Start by coordinating with nexus30 on the authentic HideQuiver 1.1.1 file 9500, evaluating existing code, event-driven alternatives and in-game cost. No archive or independent audit of that author implementation yet. Do not silently use the owner's account. Keep the approved feature. The owner permits our own implementation if the upstream code proves poor. Statues 4854 is also wanted. Provide comparable before/after screenshots of 1268 when available. Notes on Mastery 3894 was explained in chat. Do not install the declined 3037 or 2178.
+2. **OOORF survey delivered.** [Sources and verification](researches/oblivion/ooo_5928/README.md). Local standalone HTML .work/coord30/ooo/ooo_5928.html, private phone server 50991 path /ooo_5928.html. The first mod survey remains at port 50999. Use the private links rule. Do not publish, merge OOORF, answer players or close issues on this evidence.
+3. Resume the private 0.6.0 queue below. The helper patches are proposals, not installed. Review combined inputs, especially #325 and the original quest objects, #316 real inventories and approvals, spell focus, 319, 322, W9 and both editions before another candidate. The earlier guard checks and delivery reports remain valid for the named snapshots. Use the new guide from cc5a883. Archived evidence in .work/coord30/{vault30,world30,magic30,nexus30}. Keep the unresolved d8 PDF and scripted furniture gates. The active helper chats run through their own thresholds. Do not wake closed seats.
+
+KNOWLEDGE: house rule 46k, the decisions record and the OOORF source notes record the new directions. Test debt is shared across sessions. 488 entries on the last check including the HTML template, exercised here via the generated private page in Chrome at 320, 390 and 1280 px. No waivers. Check the installed candidate rather than relying on fixture results.
 
 [Owner's request](PROJECT_HISTORY.md#28-december-2026--autonomous-helpers) at 10:13 Minsk. [Team launch](testcases/reports/2026-12-28_helpers30.md). Coordinator 485e0be6-3266-4641-b2a2-53b705dfd597. Each seat confirmed acceptance and has independent work under .work/coord30/<seat>. Check live state before messaging. Only the coordinator controls the game. Film stays parked. No release authorization.
 
 | Seat and RemoteLLM ID | Current work | Next |
 |---|---|---|
 | vault30 · 7bcf404e-605e-4c95-8a10-5bfe984125c1 | Reproducible transfer and retrieval in 316 | Same-house reset controls, failure and recovery |
-| world30 · 484d468c-4c7e-4d14-8d27-bba26b364a79 | Stage changes, 319, 322 and d8 overrides | Compare all stone pairs and settlement checks |
+| world30 · 484d468c-4c7e-4d14-8d27-bba26b364a79 | Closed at the soft threshold, no successor | Read its private handover, world30/README.md, replay.csv and issue43. The separate view from the well remains open. |
 | magic30 · ac868849-8aac-4411-9a75-3f4ef80dffa4 | Closed at the soft threshold, no successor | Private handover verified. See .work/coord30/magic30/Report.md for focus, controller, Q8 and W9. Exclude hide.patch |
-| nexus30 · 6e778e80-44c7-49c9-afe4-2651b7c1369d | [Mod survey](PROJECT_HISTORY.md#28-december-2026--mod-survey) | Check file versions, screen new recommendations and deliver a private review |
+| nexus30 · 6e778e80-44c7-49c9-afe4-2651b7c1369d | [Survey delivered](PROJECT_HISTORY.md#28-december-2026--mod-survey) | Dynamic Quiver audit and offline harness. Keep working until this helper's measured threshold. |
 
 **Closed run.** [Neutral combat](testcases/reports/2026-12-28_komp060_combat30.md) passed 62/62 in one run. Guard and independent checks passed. Lock released. [Offline findings](testcases/reports/2026-12-28_komp060_team30.md). [Recovery and Fixed probe changes](testcases/reports/2026-12-28_stand_recovery.md). Keep .work/coord30. Before a new guarded run verify actual idle state, hashes and free space.
 

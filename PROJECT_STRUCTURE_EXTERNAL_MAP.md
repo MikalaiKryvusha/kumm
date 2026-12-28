@@ -59,6 +59,8 @@ KUMM/
 
 ## Entry points
 
+For private KOMP research see [the versioned mod decisions](researches/oblivion/mod_audit/2026-12-28_decisions.md) and [the OOORF survey](researches/oblivion/ooo_5928/README.md). The survey generator reads the dated author snapshot, calculates encounter probabilities and produces a standalone phone page. The two pages have separate state.
+
 For encounters, [source rules](../OblivionRemastered/tools/pack040/actor_index.py) → [offline catalogue](testcases/tools/komp-scene/actor252/archers.py) → [decisions](../OblivionRemastered/github/mods/KrinikOblivionNPCManager/encounter.hpp) → [MobInit](../OblivionRemastered/github/mods/KrinikOblivionNPCManager/mob_init.hpp) → [numeric conversion](../OblivionRemastered/github/mods/KrinikOblivionNPCManager/numeric_init.hpp). The [live observer](testcases/reports/2026-12-16_komp040_actor262.md) does not enter the release. [Offline engine readers](testcases/tools/komp-scene/actor242/projection.py) and [memory tests](testcases/tools/komp-scene/actor252/sanitize.cmd) do not establish live delivery.
 
 Read in this order: `README.md` (what it does) → `GOAL.md` (why) → `STATUS.md` (where we are) →
