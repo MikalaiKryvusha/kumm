@@ -117,7 +117,7 @@ One session coordinates KUMM. The next one gets a single line, `node tools/open_
 2. The machine is alone with a take of the film and with a run of the game: no build, no packing and no second game beside them, EXP-0911 and EXP-0913.
 3. Commands carry full paths and the folder stays the root of KUMM.
 4. A word of the owner goes into its rule in the same step. `STATUS.md` keeps a link to it.
-5. Give KRINIK the customer status directly in chat, in short points with colored status emojis and a compact table under [house rule 14](HOUSE_RULES.md). The coordinator alone speaks aloud, rule 13. For a requested document use `tools/phone_doc.py`, rule 57. The name of the machine and its address stay out of every repository.
+5. Give KRINIK the customer status directly in chat using [the approved KAIF table](KAIF_FRAMEWORK.md#customer-status-in-chat) and [house rule 14](HOUSE_RULES.md). The coordinator alone speaks aloud, rule 13. For a requested document use `tools/phone_doc.py`, rule 57. The name of the machine and its address stay out of every repository.
 6. A release, a publication and a letter to a player need his word. The film is shown to him finished, rule 35a.
 
 **Giving the shift away.** The context hook names the moment.

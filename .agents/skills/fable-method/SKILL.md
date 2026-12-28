@@ -6,7 +6,7 @@ trigger: /fable-method
 ---
 
 > **Vendored into KAIF from [fable-method](https://github.com/Sahir619/fable-method) v1.4.0 — © Sahir619, MIT.**
-> Kept verbatim except three marked KAIF patches: (1) the domain-adapter references now point to the
+> KUMM also adds the local KAIF customer status format at Step 6. The three upstream KAIF patches follow. (1) The domain-adapter references now point to the
 > project's **KAIF sphere library** (which carries the same binding sections since KAIF 1.5); (2) the
 > on-demand references list reflects what KAIF vendors (`references/failure-modes.md`, `examples.md`,
 > `flowcharts.md`; upstream's `references/domains/` is replaced by KAIF spheres); (3) the **craft
@@ -121,6 +121,8 @@ On failure, route: a mechanical mistake in the change goes back to Step 4; a fai
 If something cannot be verified (no runtime, needs credentials, needs human eyes), say exactly that. Never let an unverified claim pass as a verified one.
 
 ## Step 6 - Report outcome-first
+
+> **Local KAIF rule for customer status in KUMM.** When KRINIK asks for status, follow `KAIF_FRAMEWORK.md#customer-status-in-chat`, including in report mode. Give two short readiness lines, a compact two-column table with a colored emoji and a status word per row (🟢 verified, 🟡 partial or unverified, 🔴 missing or unsafe), then the next priority and any decision needed. Answer in Russian directly in chat. Keep technical evidence in the work record. Respect a different format if explicitly requested.
 
 - The first sentence answers "what happened" or "what did you find". Detail comes after. Never include step numbers, step names, or any method scaffolding in the report; the only method artifacts that belong in a report are the INTENT line when behavior changed, the AUTH line when an outward action was taken, and the PENDING line when a prescribed follow-up was deliberately not taken.
 - Match the reader, not the work: the opening paragraph must be readable by someone who never saw the code or the data. Define jargon at first use and translate numbers into meaning ("about twice as fast", not only "420ms to 210ms"); technical evidence follows the plain paragraph. Binding wherever a domain adapter applies: those reports go to clients, not engineers.

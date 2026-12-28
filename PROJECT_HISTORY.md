@@ -16,6 +16,8 @@
 
 [OWNER] 18:49 Minsk · «Неправильный отчет! Отчет заказчику в чат, кратко, тезисно, с графической индикацией цветными эмоджи»
 
+[OWNER] 18:52 Minsk · «Правильный формат отчета для заккзчика. Закрепи в KAIF» · [Approved shape and example](KAIF_FRAMEWORK.md#customer-status-in-chat).
+
 [AI] Applied in GOAL, MASTER_PLAN, the coordinator shift and house rule 14. Nikolai owns the project and sets its priorities. Check actual home storage in the current candidate, keep the limits in the report, and advance to quest progression. Do not schedule more desk runs. No change to release authority or the voice interval.
 
 Decision checks for the next coordinator

@@ -1,5 +1,31 @@
 # KAIF in KUMM — the framework deployed here
 
+## Customer status in chat
+
+When KRINIK asks for status, follow [house rule 14](HOUSE_RULES.md) and [the approved format](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check). Answer directly in chat in Russian. Keep the report short enough to scan on a phone. An explicit request for another format takes precedence.
+
+1. Name the order or version. Give two short lines covering what KRINIK can use now and whether his order is complete. Distinguish public release readiness where relevant.
+2. Use a two-column table with a colored emoji and a status word in each row. Group outcomes by his requests. Mark an installed change that still needs verification yellow. Use red for a missing or unsafe function and say what to avoid. Omit empty categories.
+3. End with the next priority and what he needs to decide, if anything. Keep diagnostics in the work record. Send a separate page only when requested. Use observed facts without invented percentages.
+
+### Example in the customer's language
+
+The following illustrates the format. Replace every fact for the current order.
+
+**KOMP · Статус для КРИНИКА**
+
+🟢 **Сборка установлена. Можно играть.**
+
+🟡 **Заказ выполнен частично. К выпуску пока не готова.**
+
+| Состояние | Что сделано и что осталось |
+|---|---|
+| 🟢 Готово | Игра запускается и загружает сохранение. |
+| 🟡 Проверяем | Осталось проверить русские названия после перезапуска. |
+| 🔴 Не готово | При удалении подсвечивается другое заклинание. Пока не удаляй заклинания. |
+
+**Сейчас главное** — проверить выбор заклинания. От тебя решений не требуется.
+
 ## Plans and checklists in KUMM
 
 For KOMP, [KRINIK's commission](GOAL.md#who-komp-is-for) sets the priority across all clients and skills. Apply [rule 62](HOUSE_RULES.md#kriniks-commission) to each plan, queue choice and handover. During updates preserve this local instruction in the entry files and canonical skills, then verify the client copies.
