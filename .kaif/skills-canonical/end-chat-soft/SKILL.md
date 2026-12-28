@@ -5,6 +5,8 @@ description: SOFTLY CLOSE this chat with full ceremonies — usually ordered IN 
 
 # /end-chat-soft — the soft closure: finish properly, then say goodbye
 
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Hand over the state of his working build and the next action under his latest direction. Leave superseded orders out of the active queue.
+
 The human wants this chat closed — but closed WELL, not fast. The work continues in OTHER chats
 with OTHER agent sessions that start from an empty context. Two phases: first honor the work,
 then run the full closure ritual. Never rush either phase.

@@ -17,7 +17,9 @@ the open backlog: `bugs/`, `ideas/`, `plans/`, `homeworks/` without the `DONE` t
 `interviews/`.
 
 ### Step 2. Rank by value
-Rank FIRST by the denominator: does the step move the acceptance metric of the main phase
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. His explicit orders determine scope immediately. Measure progress by the agreed features he can use in his working installation. Rank eligible steps by that goal.
+
+Within the current scope, does the step move the acceptance metric of the main phase
 (`MASTER_PLAN.md` → the phase marked as the main one now: its acceptance criteria closed k of n —
 read from the plan, never asked of the owner) or unblock the next
 run of a scarce resource (the owner's live evening, a machine, a device)? Only then order the rest by
@@ -46,8 +48,7 @@ Owner debt: <interview #NNN QN answered, awaiting application · bugs/NN the own
 ```
 Rules of the table: every row carries `moves` (or `—`) and `closes`; a row with `moves: —` and an empty
 `closes` NEVER stands above a row that has at least one — and row 1 in particular moves the metric or
-closes something. A fresh word of the owner earns its rank by the metric, not by its date: until
-`/fix-vision` puts it into GOAL/MASTER_PLAN it sits on the shelf — visible, recorded, NOT ranked. The
+closes something. Keep undecided suggestions on the shelf. Record explicit decisions in the responsible document immediately and apply them to the ranking. Exclude superseded obligations. The
 debt line is always there (count the open bugs, the red ones, the drifted registry pairs). **The owner-debt line comes first in the
 ranking (KAIF 2.8, origin issue #86 — an answered decision waited 11 days behind planned work):** his decisions awaiting application
 (the first section of `node .kaif/tools/contour/review.mjs --queue --list`, named with their age, no date cutoff) and the bugs he

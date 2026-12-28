@@ -1,5 +1,7 @@
 # Agent rules
 
+**KOMP is commissioned by KRINIK for himself. He is the customer and project owner. His plan and intent come first. Prioritize getting a verified working build to him.** Follow [the project goal](GOAL.md#who-komp-is-for) and [house rule 62](HOUSE_RULES.md#kriniks-commission) when choosing, continuing or handing over work.
+
 For every link sent to Nikolai in RemoteLLM, follow [house rule 57](HOUSE_RULES_REFERENCE.md#rule-57). Send a direct HTTPS URL verified against the intended content. Keep local paths out of owner-facing links. If delivery fails, give the essential content in chat.
 
 Before every promotional video, trailer, game fly-through or release GIF, read the [filming field sheet](manuals/cinematography/SHOOT.md) and plan the viewer's discovery. Use the filming hook's reader command before each capture invocation. Apply this rule even to a new wrapper the hook cannot recognize.

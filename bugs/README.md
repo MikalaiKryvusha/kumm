@@ -1,5 +1,7 @@
 # `bugs/` — defects, difficulties, breakages
 
+For KOMP, apply [rule 62](../HOUSE_RULES.md#kriniks-commission). Record how the defect affects KRINIK's build. Reassess priority against his current plan on every handover.
+
 One document per defect: symptom, deterministic reproduction, forensics, root
 cause/hypotheses, fix history, status. The agent's own durable bug backlog — nothing gets lost,
 any bug can be picked up from scratch by a future session. One `NN_<name>.md` per bug.

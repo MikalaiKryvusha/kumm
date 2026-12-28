@@ -1,5 +1,7 @@
 # KOMP · Verify the player's launcher before publishing
 
+First verify [KRINIK's commissioned build](../../GOAL.md#who-komp-is-for) under [rule 62](../../HOUSE_RULES_REFERENCE.md#rule-62). Apply the following public distribution checks separately. A verified download alone provides no evidence of what runs on his machine.
+
 > **Created:** 2026-12-20 · [Decision](KOMP_RELEASE_TRUST_ru.md) · KUMM 0b5e9d62
 > **Parent:** [Hotfix and release plan](../../../OblivionRemastered/plans/139_EPIC_komp050.md)
 > **Status:** Active. [Owner decision, 21 December 2026 16:36 Minsk](../../plans/launcher050_backlog.md#defender-only). This supersedes the original scan selection.

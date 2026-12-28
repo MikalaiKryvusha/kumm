@@ -1,5 +1,7 @@
 # REQUIREMENTS_FRAMEWORK — how the agent writes and checks requirements
 
+For KOMP, trace each requirement to [KRINIK's commission](GOAL.md#who-komp-is-for) and the agreed version plan. State what he can do in his installed game and how to observe it. Treat community suggestions as proposals until he adopts them. Give public distribution its own acceptance criteria.
+
 A requirement written badly is a defect shipped before the first line of code: every plan, test, and
 review downstream inherits its ambiguity. When the agent writes requirements, acceptance criteria, or
 goal statements for itself or for the owner — in a plan, a bug fix's "done when", an idea, an epic —

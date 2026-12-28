@@ -4,6 +4,8 @@ description: Build a release candidate and publish it to GitHub Releases — pre
 
 # /release — publish a release to GitHub
 
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. His working installation comes first. This procedure applies to public distribution, which requires his separate approval.
+
 The human asks to ship a new version. This is an **irreversible external action** (a public tag +
 GitHub Release). Run the routine **in order**; narrate each step in the chat. If a step fails — stop,
 show the error, do NOT continue blindly.

@@ -1,5 +1,7 @@
 # `plans/` — detailed step-by-step plans
 
+For KOMP, start with [KRINIK's commission](../GOAL.md#who-komp-is-for). Put a working build in his hands first. Track publication work separately.
+
 Detailed plans for individual pieces of work: single steps of the master plan, features, ideas, bugs,
 research, procedures. The high-level roadmap is in `MASTER_PLAN.md` (root); here live the zoomed-in
 plans that implement its steps. One `NN_<name>.md` per plan.

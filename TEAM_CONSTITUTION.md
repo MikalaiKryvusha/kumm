@@ -13,7 +13,7 @@ Several agent sessions work on KUMM and its game packs at the same time. Every s
 
 ## Owner
 
-**Nikolai** decides what the product is, what enters a pack, what is released and what looks right. He opens the windows, so he decides how many agents there are.
+**KRINIK (Nikolai) is the customer and owner.** He commissioned KOMP for himself. Follow [his plan and intent](GOAL.md#who-komp-is-for) first. Every seat prioritizes getting a working build to him. He decides what enters a pack, what is released, what looks right and how many agents there are.
 
 ## 1. Team map
 
@@ -138,6 +138,8 @@ Before handing over, check each active queue and assign the next independent tas
 **Stop.** Finish at a clean cut: commit, push, release the lock, close the row with `leave`, report. The coordinator carries the open ends into `STATUS.md` and clears the rows of sessions that are gone.
 
 ## Role contracts
+
+For KOMP the coordinator names the outcome KRINIK needs next. Helpers report what they verified towards it and what prevents him from playing. The release seat tracks the installed build and public artifacts separately. On a handover apply [rule 62](HOUSE_RULES.md#kriniks-commission) to the remaining queue.
 
 **Coordinator.** Actively direct the helpers under [house rule 5](HOUSE_RULES.md). Keep a current task and the next available task for each helper on the board. Check progress in RemoteLLM between steps and during long runs. Review evidence, clear blockers and replenish the queue before it runs out. Integrate verified work on the release branch, maintain the plan and `STATUS.md`, and collect questions for Nikolai. Coordinate the team while taking a task of your own. Keep the agreed scope and publication boundaries.
 

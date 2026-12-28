@@ -1,5 +1,7 @@
 # TESTING_FRAMEWORK — how the agent tests what it creates
 
+For KOMP, test [the build KRINIK ordered](GOAL.md#who-komp-is-for) on his actual launch path first. Apply [rule 62](HOUSE_RULES_REFERENCE.md#rule-62). Define the observation that resolves his current question, then move to the next priority. Keep further release coverage visible separately. Record the limits of each claim.
+
 Raw generated content — code, a document, an analysis, anything — **must not be trusted**: it may *look*
 logical and working and still be broken or fail the owner's actual requirements, and an early defect that
 rides silently to production is the most expensive kind. Testing is a first-class part of ALL work, not a

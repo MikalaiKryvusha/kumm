@@ -2,6 +2,14 @@ KUMM — Krinik Universal Mod Manager — an engine, a framework and a set of to
 
 Nikolai plays Palworld and will later play Oblivion Remastered. KUMM helps to assemble a build of favourite mods into an updated pirated copy of the game automatically, to update the mods, fix their compatibility problems, and optimise the mods and the game engines.
 
+## Who KOMP is for
+
+**KRINIK (Nikolai Kryvusha) is the customer and owner of KOMP. He commissioned this build for himself. His plan and creative intent come first. The priority is to put a working build in his hands.** [His instruction, 28 December 2026](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check).
+
+Choose work by how it brings his game closer to that result. For 0.6.0 this means the additions he approved and the fixes he requested. Verify the current installation through his launcher, load a disposable save, exercise the agreed changes and leave his game ready to play with his saves and preferences intact. Tell him what he can use, what you verified and what remains uncertain.
+
+Track public release readiness separately. Community feedback helps identify defects. Popularity, issue counts and publication materials cannot override his priorities. Only KRINIK authorizes publication.
+
 ## Generation and inheritance in Krinik Oblivion
 
 [OWNER] 15 December 2026, 18:56 Minsk, verbatim in commit 5bc83d4 of OblivionRemastered. [The template and instance decision](../OblivionRemastered/plans/132_EPIC_actor_levels.md). **Guards too:** [OWNER] 23 December 2026 Minsk · 21:12 «если стражник умер - он стирается, а на его место игра генерирует нового с новым броском кости на уровень» · 21:13 «от уровня героя, как и два всех остальных мобов». Only the manager uses the hero's level during generation. Templates do not scale with the hero. An existing creature keeps its generated level and permanent properties for that life. [All initial properties are determined before construction](../OblivionRemastered/plans/134_birth_contract.md).

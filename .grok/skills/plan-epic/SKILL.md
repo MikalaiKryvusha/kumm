@@ -5,6 +5,8 @@ description: Plan a HEAVY task or epic by the full ladder — industry web-recon
 
 # /plan-epic — the full planning ladder for heavy work
 
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Start with the change he wants in his game. Define the evidence that he has a working build. Track public distribution separately.
+
 Nearly everything in this industry has golden standards, best practices, published research — or at
 least documented practitioner lore. An epic planned from memory re-invents solved problems badly,
 and an epic planned all-upfront executes fiction by phase three. The ladder fixes both: research

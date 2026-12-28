@@ -64,7 +64,7 @@ and quote the relevant line. Steps 1–2 below define the full core refresh.
    - 🧹 **If the backlog hasn't been revised in a while** (closed files without the `DONE` tag have piled
      up) — call `/check-backlog`: it tags genuinely-closed files DONE and returns a clean open list.
 
-5. **Pick one task** from the rebuilt backlog (priority: finish what's started > bugs > new ideas) that
+5. For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Recheck the queue against his current plan for a working build. **Pick one task** that
    doesn't need a human decision. An unplanned item gets planned before code: `/plan-task` for an
    ordinary one, `/plan-epic` when the heaviness test says it's heavy. If you're in a loop — continue
    the loop with it. Called by the owner with a question or a task in the same message — they set the scope

@@ -1,5 +1,7 @@
 # Oblivion Remastered — External Structure Map
 
+Verify [KRINIK's working installation](../../GOAL.md#who-komp-is-for) against [current state](../../STATUS.md) under [rule 62](../../HOUSE_RULES_REFERENCE.md#rule-62). Older installation observations below are historical.
+
 2026-12-21 · [Current installation](../../STATUS.md#where-we-are-now). [Immediate poison application](../../testcases/reports/2026-12-21_komp_poison255.md). MoreQuickKeys removed in 0.4.1 and excluded going forward.
 
 2026-12-20 14:42 +03:00 · The historical Full RU development receipt starts with 301d8508050a. [KrinikOblivionSlowMotion](mods/KrinikOblivionSlowMotion.md) replaces KillSlowMotion in both Full languages. Relative to Binaries/Win64 the files are MSPR/mods/KrinikOblivionSlowMotion.dll and MSPR/mods/KrinikOblivionSlowMotion/version.json. Do not use the older single-script installer. [Test evidence and outstanding release checks](../../testcases/reports/2026-12-20_komp_slow_motion.md).

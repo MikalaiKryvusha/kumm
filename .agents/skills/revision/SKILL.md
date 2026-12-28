@@ -6,6 +6,8 @@ description: >-
 
 # /revision — derive the master plan from the vision
 
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Start with the change he wants in his game. Define the evidence that he has a working build. Track public distribution separately.
+
 This skill turns `GOAL.md` (the vision) into `MASTER_PLAN.md` (the phased path from the current state to
 that vision). It is the bridge between *what the owner wants* and *how the project gets there*.
 

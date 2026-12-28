@@ -1,16 +1,16 @@
 # Bug 316 — two desks in the basements of bought houses empty themselves
 
-## 28 December 2026 · Immediate owner priority
+## 28 December 2026 · Earlier instructions, superseded at 18:30 Minsk
 
 [OWNER] 18:10:58 Minsk · «Как вы меня заебали этими вещами в подвале блять!!! Целый день блять их хотите проверить и до сих пор не проверили!»
 
 [OWNER] 18:11:38 Minsk · «Я скоро нахуй разозлюсь и скажу хуй забить на эти вещи, если вы в течение часа не закроете этот вопрос!»
 
-Target by 19:11 Minsk. The owner has not cancelled the check. Shift 34 owns the actual game. Prioritize a real deposit in each purchased study, observe both inventories, return and reset for each home. Keep the f17 migration verdict distinct. Use a disposable test hero only. The first actionable result or an observed blocker goes directly to Nikolai. No further release editing ahead of the live case. Release33 assists with reset evidence.
+[Owner decision](../PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check). Dedicated checks ended on 28 December. [Installed d12 evidence](../testcases/reports/2026-12-28_coord34.md). Both actual deposits remained on reopening. No further dedicated runs requested.
 
-**Status:** 🔴 OPEN · **Severity:** S1, things of a player are lost without a word
+**Status:** Corrected templates in 0.6.0. Live transfer and immediate reopening verified. No observation of an old deposit across upgrade or a natural room reset.
 **Version/build:** House Basements · Krinik Modified in Full, every pack that holds it up to 0.5.0, both languages · **When/context:** 2026-12-27 17:06 +03:00, the audit of the old mods for what they take away, seat life21, [epic 180, phase 4](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md)
-**Fixing:** this session, a row of 0.5.1, `basement_chests.py` by life21
+**Correction:** included in 0.6.0, `basement_chests.py` by life21
 
 **Goal vector.** Maintain: what the hero lays into any store of a house he owns lies there when he comes back. Avoid: a repair that empties the desk of a hero who uses it today.
 **Done when** both desks are of a kind that does not come back, an old save keeps the things in them, and the desks are seen in the game.
@@ -19,7 +19,7 @@ Target by 19:11 Minsk. The owner has not cancelled the check. Shift 34 owns the 
 
 A hero lays things into the desk in the basement of his house in Bruma or Cheydinhal. After the room is reset by the game, some days without him, the desk holds the clutter of a new one, his things are gone.
 
-## Repro, not run yet
+## Original reproduction scenario
 
 1. Buy the house in Bruma, go down into the basement, desk 000F26 at (-476, 255, -879). Cheydinhal: 002D86 at (687, 952, -745).
 2. Lay a named thing into it, leave, wait until the room is reset.
@@ -31,7 +31,7 @@ A hero lays things into the desk in the basement of his house in Bruma or Cheydi
 
 TWINS: the same audit asks every house of the hero in the pack, `.work/team21/life21/audit_treasure.md`. In the mods of 0.6.0 there were 19 more, repaired on 27 December 2026 in d7dc2e4 and never in a player's game.
 
-## 28 December · d8 storage audit
+## 28 December · historical d8 storage audit
 
 The two reset flags are absent from the winning desk templates on d8. The 47 placements comprise 46 references owned by HouseBasements and its override of Oblivion.esm:03CA40. The old Bruma desk 000F26 used 024466 and now uses 00514A. Cheydinhal 002D86 changed from 024458 to 005137. Both preserve the room, purchase parent, initial disabled flag and default contents. See [the independent checks and limits](../testcases/reports/2026-12-28_komp060_team30.md).
 

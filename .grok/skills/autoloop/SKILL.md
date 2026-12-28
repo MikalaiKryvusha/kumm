@@ -30,7 +30,7 @@ Take items the agent can execute and verify with the available harness. Defer a 
 
 ## The cycle (repeat per task)
 
-1. Select the next eligible item and name its acceptance check. Read the relevant plan. For an unplanned heavy item, use `/plan-epic`.
+1. For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Prioritize his working build on each iteration. Select the next eligible item and name its acceptance check. Read the relevant plan. For an unplanned heavy item, use `/plan-epic`.
 2. Work by `/fable-method`. Use `/fable-loop` for one substantive item only when the deployment permits its orchestration. Build with `node --check kumm.mjs` where applicable, run `node kumm.mjs check --json / .\Deploy-ModPack.ps1 -Verify -PackDir <pack>; full table in AGENT_GUIDE.md "Test harness"` through the product's normal entry point and read the outcome.
 3. Run `/fable-judge` before marking the item done. A refuted result goes back to work. A repeatedly blocked item gets a recorded blocker and the next eligible item can proceed.
 4. Save progress and the next action in STATUS. Record knowledge where it lives and say `KNOWLEDGE: <finding and document>` or `KNOWLEDGE: nothing new`. Commit the verified slice with `git add -A && git commit -m "<msg>" && git push`; inspect the exact staged paths. Append a watchdog pulse for completed progress when armed.

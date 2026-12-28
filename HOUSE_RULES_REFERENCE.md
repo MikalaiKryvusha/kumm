@@ -765,6 +765,15 @@ In this example, check the current opening at the pier and the final cut in the 
     4. When a fix of an integration needs a further fix, or a defect returns after a fix, stop patching: name the cause in the base, rebuild the base, and bring the choice to Nikolai when the rebuild changes what the player gets or the release scope (rule 36.5).
     `[OWNER]` 2026-12-19 22:20–22:32 Minsk · `PROJECT_HISTORY.md` entry 2026-12-19 22:20.
 
+### Rule 62
+
+Use [KRINIK's commission](GOAL.md#who-komp-is-for) for KOMP. Before choosing work, read his latest direction and the current build state in [STATUS](STATUS.md).
+
+1. Name the next part of his plan he should be able to use. Check what he already has and identify the gap.
+2. Verify it through Play on the current installation with a disposable hero. Check the actual version, profile, relevant behavior, protected saves and settings. Restore temporary changes. Record the observed result and remaining limitations.
+3. If his build works and only release presentation or distribution remains, leave his build available. Keep public checks in the release queue. If something prevents his use, address it before unrelated improvements.
+4. On handover put the latest owner direction, what he can use, any concrete blocker and the next action first. [Coordinator procedure](AGENT_GUIDE.md#the-coordinators-shift).
+
 ### Machine facts
 
 **Measured values, versions, paths and probe commands**

@@ -5,6 +5,8 @@ description: URGENTLY CLOSE this chat RIGHT NOW, without the long ceremonies —
 
 # /end-chat-force — the urgent closure: save what must not be lost, and go
 
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Hand over the state of his working build and the next action under his latest direction. Leave superseded orders out of the active queue.
+
 The human needs this chat closed NOW. Speed wins over ceremony — but never over the handover: a
 closure that loses the essentials is not fast, it is destructive. Three steps, minutes total.
 

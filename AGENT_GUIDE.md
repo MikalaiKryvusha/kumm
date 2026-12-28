@@ -1,5 +1,7 @@
 # KUMM — AI Agent Guide
 
+**KOMP priority.** [KRINIK commissioned this build for himself](GOAL.md#who-komp-is-for). Follow his plan and intent first. Apply [house rule 62](HOUSE_RULES.md#kriniks-commission) to get a working build to him. This governs every team role, autonomous loop and handover.
+
 This file is read by the AI agent before every task. It is the **canon** of the project: the rules,
 the map, the commands, the conventions. Keep it accurate — a fresh agent session with empty context
 relies entirely on this document to get to work.
@@ -104,6 +106,13 @@ One session coordinates KUMM. The next one gets a single line, `node tools/open_
 
 **During the shift.**
 
+**Keep the work proportional to the release.** [Owner correction and examples](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check).
+
+- [ ] Start with [what KRINIK wants to play](GOAL.md#who-komp-is-for), his latest instructions and the agreed purpose of this version. Before taking or carrying over a task, name the benefit to him and what it displaces. Use [house rule 38](HOUSE_RULES_REFERENCE.md#rule-38) to assess concrete risks within that scope. Audience size and report counts do not set priority.
+- [ ] In the current plan or case, name the smallest observation that decides the next action and what follows it. Walk the player path early. Reuse earlier evidence where the relevant inputs still match. Keep required release and data protection checks.
+- [ ] On a pass, record the scope and move on. Expand only for a specific finding, affected input, unmet requirement or owner request that changes a decision. A failed instrument leaves the player outcome unknown. Try a simpler supported observation. Before another round, compare its value with the next release risk and park lower-value work with a concrete reason to resume.
+- [ ] Keep a verified loss of player data, blocked progression or failure to start in front of affected release work until resolved and retested. A suspected fault needs evidence. Keep severity, verification status and scheduling priority separate.
+
 1. Helpers write one line, ready with the path or stop with the reason. Continue queued work immediately. When free, include a request for the next assignment and send it directly to the active coordinator under [house rule 5](HOUSE_RULES.md). The result lies in a file. Every letter costs both windows.
 2. The machine is alone with a take of the film and with a run of the game: no build, no packing and no second game beside them, EXP-0911 and EXP-0913.
 3. Commands carry full paths and the folder stays the root of KUMM.
@@ -117,7 +126,7 @@ The coordinator's context thresholds apply only to the coordinator. Keep each ac
 
 [OWNER] 28 December 2026 14:37–14:38 Minsk · [Independent helper windows](PROJECT_HISTORY.md#28-december-2026--independent-helper-windows). <!-- attribution-ok: verbatim in the linked history entry -->
 
-1. Write the top section of `STATUS.md`: number of the shift, active seats with their chat ids, game, lock and until when, the works in order, what is owed. The section of the shift before goes to `PROJECT_HISTORY.md`. Commit and push.
+1. Re-rank the queue against the latest owner direction. Write the shift number, active seats and chat ids, game, lock, time limits, outstanding obligations and next outcome for Nikolai at the top of `STATUS.md`. Summarize completed checks once with an evidence link. Move diagnostic branches to their reports and superseded orders to `PROJECT_HISTORY.md`. Read the new top section as the successor and check that its first action still serves his goal. Commit and push.
 2. Send the line once. When the delivery is uncertain, look the chat up in `list_chats` before anything else, a second coordinator is worse than none.
 3. Wait for the one-line answer of the successor, then close by `/end-chat-soft` or `/end-chat-force`.
 
@@ -544,6 +553,8 @@ Before a strategic, brand, identity, architecture, UX or taste decision read the
 Before coding read the applicable style and both engine sources when changing the engine. Write English comments that explain assumptions and testable claims. Preserve deterministic comparisons, path safety and Nexus request limits. Follow house rules 31, 41 and 55–56. [Procedure](AGENT_GUIDE_REFERENCE.md#code-style).
 
 ## Notes from the human
+
+At every KOMP task selection, apply [KRINIK's commission](HOUSE_RULES.md#kriniks-commission) before generic backlog ordering. Recheck that the next action still serves it after a change of direction.
 
 The owner's standing instructions as rules. Each carries one provenance line; his words verbatim live at that address, never here.
 

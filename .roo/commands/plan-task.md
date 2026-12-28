@@ -4,6 +4,8 @@ description: Plan an ORDINARY task, bug or idea into one operational plan — go
 
 # /plan-task — one operational plan for an ordinary task
 
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Start with the change he wants in his game. Define the evidence that he has a working build. Track public distribution separately.
+
 An unplanned task gets executed by improvisation, and improvisation does not survive a
 context-losing session. An ORDINARY task deserves exactly ONE artifact: a short operational plan
 a fresh session can execute and judge the work by. No ladder, no phases — that is `/plan-epic`'s

@@ -17,7 +17,9 @@ grants **authority**.
 
 ## Step 1. Find the resume point — read it, do not reconstruct it
 
-Take the FIRST one that exists, in this order:
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Check that the parked step still advances his plan for a working build. Skip a task he stopped, replaced or moved down the queue.
+
+Take the first applicable entry in this order.
 
 0. **A `PARKED:` line** at the top of `STATUS.md` → "where to continue" — a task an owner's "switch" set aside (`AGENT_GUIDE.md` →
    "The owner's word mid-turn"); it survives compaction, a chat note may not. Once the work that displaced it is done, it is next.

@@ -45,7 +45,9 @@ Run `node .kaif/tools/contour/review.mjs --queue --list` before choosing a direc
 
 ## Step 2. Synthesize — choose the one main thing
 
-Pick a single direction for this session. Priority (descending):
+For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. His current plan and intent come first. Reconcile the handover and open obligations with his latest instructions. Choose what gets a working build to him. Exclude superseded work.
+
+Pick a single direction within that scope. Priority (descending):
 
 0. **The owner's debt** — decisions awaiting application from Step 1b and bugs the owner flagged.
 1. **Open bugs with reproducible symptoms** from `STATUS.md`, using `BUG_FIXING_FRAMEWORK.md`.

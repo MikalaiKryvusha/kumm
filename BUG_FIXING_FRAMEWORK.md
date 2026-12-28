@@ -1,5 +1,7 @@
 # BUG_FIXING_FRAMEWORK — how the agent fixes defects
 
+For KOMP, [KRINIK's current order](GOAL.md#who-komp-is-for) governs scheduling. Separate observed impact on his build from the severity of a hypothetical failure. A broken test tool creates a gap in evidence. Repair the shortest useful test, verify the intended feature and reassess the next task under [rule 62](HOUSE_RULES.md#kriniks-commission).
+
 > Defects arrive here from testing (`TESTING_FRAMEWORK.md`: nothing raw is trusted — `[NOT-TESTED]`
 > content gets verified, and what verification finds broken lands in `bugs/`). Bugs are what is born
 > when testing's checks run against what `REQUIREMENTS_FRAMEWORK.md` demanded — this canon closes
@@ -102,7 +104,7 @@ An owner's answered decision once waited eleven days behind planned work; he fou
 The field owner's words, rendered from Russian (quoted in that issue): "the calendar says September 19; I decided on the 8th — what were you doing
 for 11 days?" The canon ranked WORK by the metric and the plan, and nothing said that DEBT preempts them. Four steps:
 
-1. **A bug the owner flagged and a decision he answered but you have not applied are job number one** — ahead of the plan and the
+1. Within the owner's current scope, **a bug he flagged and an unapplied decision come first**. Honor his later decision to narrow, defer or stop the work. Active owner debt comes ahead of the plan and the
    metric. The task in flight goes to its nearest clean cut (a green commit), then the debt.
 2. **"Apply it together with X" never parks the decision in X's queue** — raise X with it, or apply the decision alone.
 3. **Filing a bug is fixing it in the same move — or writing when:** `Fixing: <this session | after <commit or plan step>>` in the

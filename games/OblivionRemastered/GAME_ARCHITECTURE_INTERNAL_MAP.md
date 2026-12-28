@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+For [KRINIK's KOMP build](../../GOAL.md#who-komp-is-for), use the current runtime and his agreed gameplay as the basis for verification. [Delivery procedure](../../HOUSE_RULES_REFERENCE.md#rule-62).
+
+28 December 2026 · [Basement study gates and container rows](../../../OblivionRemastered/researches/132_instances.md#basement-study-gates-and-container-rows). See [both desks](../../bugs/316_komp_basement_chests_empty_themselves.md).
+
 28 December 2026 · [Direct spell-making slider requests and committed effects](../../../OblivionRemastered/researches/132_instances.md#spell-making-slider-requests-and-committed-effects). Check the committed row, displayed prices and actual debit separately.
 
 28 December 2026 · [Lake Rumare skeleton at rest and parent cell identity](../../../OblivionRemastered/researches/132_instances.md#lake-rumare-skeleton-at-rest) · [run and scope](../../bugs/319_komp_rumare_skeleton.md).

@@ -8,6 +8,8 @@
 
 ## 1. Rules (The owner's standing rules)
 
+**All KOMP work starts with [rule 62](#kriniks-commission).**
+
 Before each operation, open its linked **Details** section by heading. Read only the sections the operation needs. They preserve the instructions, exceptions and decision sources behind the short rules. Keep a rule here and its procedure in the reference. For KOMP game work read 7, 11, 46–49 and 52 as applicable. Rules 6 and 16a apply to Conan, never to the owner’s Oblivion saves.
 
 **Evidence for every project conclusion.** State only observable, verifiable facts as findings. Keep a reproducible check or source. Identify hypotheses and unresolved points explicitly. Resolve conflicts between the instrument and observed behaviour before accepting a result. For visual details use full-resolution crops or a closer capture when the overview is insufficient.
@@ -85,6 +87,10 @@ Before each operation, open its linked **Details** section by heading. Read only
 13. Speak progress for every task, including KOMP, after findings and changes of direction and at least every five minutes. Repeat the spoken update in chat. Read D:/work/_devtools/silero_tts/VOICE_RULES.md and the linked procedure first. Do not go more than five minutes without an update. A film or music of his is no reason to stay silent. [OWNER] 2026-12-23 23:22 Minsk · verbatim in PROJECT_HISTORY.md, Voice during a film. <!-- attribution-ok: his words stand in that entry --> Use only its Silero engine. Every phrase introduces the project once, its name spelled letter by letter as VOICE_RULES.md, rule 2, writes it. Write the phrase file by a call of its own before the one that plays it, the guard reads it in between. [OWNER] 2026-12-27 17:02 Minsk · PROJECT_HISTORY.md, A status question. <!-- attribution-ok: his words stand in that entry --> Save the Cyrillic phrase under voice/, mark the stress in Oblivion, and verify the soft voice output and exit status. [Details](HOUSE_RULES_REFERENCE.md#rule-13).
 
 14. Name the task and what the player sees before any number. Answer status questions with the task first. Give short, concrete points. The first message holds the whole report: done, in work, next, what is wanted of him. Never a notice that a report will follow, commits come after it. His question what a mod or a thing is gets its whole description in the same message: what it is, where it stands, what is inside, who is there, how a player gets it, what we changed, and the stills there are on his phone page. A question is closed by the answer he has read, never by a note in a document, a coordinator who closes hands every unanswered one over. [OWNER] 2026-12-27 16:40 Minsk · verbatim in ideas/oblivion/nexus-1797.md. <!-- attribution-ok: his words stand in that card --> [OWNER] 2026-12-27 15:57 Minsk · PROJECT_HISTORY.md, A status question. <!-- attribution-ok: his words stand in that entry --> [Details](HOUSE_RULES_REFERENCE.md#rule-14).
+
+    **Report at the scale of the work.** At the cadence of rule 13, group routine steps into one outcome for Nikolai, a change to the release outlook or a decision he needs to make. Keep diagnostic steps, retries and inventories in the report. Answer direct questions immediately. When the owner redirects attention, update the active queue and the next report together. [Owner correction](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check).
+
+    For a KOMP status request, report to KRINIK as the customer. Lead with what he has and can do. Use his order as the rows of a table. Separate verified results, changes present but unverified, missing work and publication. Name anything he should avoid. Use [the customer report](reports/komp060_krinik_ru.md) as a format example and refresh the facts. [Owner request](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check).
 
 15. **The agent works only inside its project folder and cleans up after itself.** Working files live in `D:\work\ai_sandbox\KUMM\.work\<topic>\`
     (git-ignored); the processes' temp folder is `.work\tmp`, set in EVERY command that makes temp files (`TEMP='D:\work\ai_sandbox\KUMM\.work\tmp' TMP=… <cmd>`;
@@ -272,6 +278,15 @@ Before each operation, open its linked **Details** section by heading. Read only
 61. **Try an inverse-square variant first whenever KOMP needs an inverse relationship.** Choose the scale and any offset for the mechanic. Check the resulting values at representative inputs and at the limits of the intended range. If the curve misses the intended gameplay, compare alternatives against the same targets.
 
     [OWNER] 28 December 2026 14:35 Minsk · [Inverse relationships in KOMP](PROJECT_HISTORY.md#28-december-2026--inverse-relationships-in-komp). <!-- attribution-ok: verbatim in the linked history entry -->
+
+### KRINIK's commission
+
+62. **Build KOMP for KRINIK, its customer and owner. Put his plan and intent first. Prioritize delivering a working build to him.** [Project goal](GOAL.md#who-komp-is-for).
+    1. Choose the next action by its contribution to his current order. Reassess inherited work on a change of direction. Treat community reports as evidence and keep monitoring in the background.
+    2. Verify his installed build under rules 7, 11, 47 and 48. Protect his data. Keep the latest working version available to him and report its observed state.
+    3. Track remaining publication work separately. Keep the release checks and his exclusive authority to publish. [Procedure](HOUSE_RULES_REFERENCE.md#rule-62).
+
+    [OWNER] 28 December 2026 18:35:58 Minsk · [Original instruction](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check), commit 616e446e. <!-- attribution-ok: verbatim in the linked entry -->
 
 ## 2. Most critical routes
 

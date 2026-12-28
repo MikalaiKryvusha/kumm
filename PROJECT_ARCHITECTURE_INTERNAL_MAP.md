@@ -1,5 +1,7 @@
 # KUMM — Internal architecture map
 
+For [KRINIK's commissioned build](GOAL.md#who-komp-is-for), trace launcher selection through the installed receipt, actual files and live game. Record delivery and publication independently under [rule 62](HOUSE_RULES_REFERENCE.md#rule-62).
+
 ## KrinikOblivionIcons in Full
 
 The [collection front end](tools/icon_collection.mjs) joins all ten review rounds by number. Routes with colliding old keys retain separate writer identities. [Restart, controls and status](testcases/reports/2026-12-26_komp050_collection.md#private-service-restart).

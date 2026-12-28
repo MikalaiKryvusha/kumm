@@ -48,7 +48,7 @@ Relies on the `DONE`-tag-in-filename convention (see `AGENT_GUIDE.md` → "Backl
    - Commit (in a loop, by the usual commit discipline; otherwise batch at the end of the revision).
 
 5. **Produce the summary:**
-   - A short list of OPEN tasks (the backlog) with priority: finish started > bugs > new ideas.
+   - For KOMP, apply KRINIK's commission in `GOAL.md` and `HOUSE_RULES.md` rule 62. Rank open tasks by what gets his agreed build working in his hands. Elsewhere use the project priority order.
    - The list of files tagged `DONE` in this revision.
    - Anything left as "needs verification" (unclear status).
 

@@ -8,6 +8,8 @@
 
 ## The core idea
 
+In KOMP, measure value by [KRINIK's plan and creative intent](GOAL.md#who-komp-is-for). Apply Pareto to the work that gets him a working build. A long investigation, a large audience or many completed checks cannot establish priority. Reassess the work when another step would do more for his game.
+
 ### Say which principle applies when you notice it
 
 When a concrete finding makes a KAIF principle relevant, tell the owner in ordinary chat as soon as you notice it, before the next action that depends on the finding. Keep the explanation short and in the owner's language.

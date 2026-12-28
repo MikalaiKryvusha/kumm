@@ -12,6 +12,17 @@
 
 [OWNER] 18:35:58 Minsk · «Меняй нахуй все руководства!!! КРИНИКА ПЛАН И ЗАДУМКА НА ПЕРВОМ МЕСТЕ! ПОЛУЧЕННАЯ КРИНИКОМ РАБОЧАЯ СБОРКА В ПРИОРИТЕТЕ! ЗАКАЗЧИК И ВЛАДЕЛЕЦ ПРОЕКТА - КРИНИК, СБОРКА ДЕЛАЕТСЯ ДЛЯ НЕГО ПО ЕГО ЗАКАЗУ.»
 
+[OWNER] 18:43–18:44 Minsk · «Статус. Что по 0.6.0 сделано, что по 0.6.0 ещё не сделано. Таблица.» · «Не правильный отчет, не для заказчика написано. Я прошу отчет для заказчика»
+
+[AI] Applied in GOAL, MASTER_PLAN, the coordinator shift and house rule 14. Nikolai owns the project and sets its priorities. Check actual home storage in the current candidate, keep the limits in the report, and advance to quest progression. Do not schedule more desk runs. No change to release authority or the voice interval.
+
+Decision checks for the next coordinator
+
+- Routine case. Both deposits survive reopening on d12 and the shared storage templates retain the correction. Continue with 0.6.0. No automatic transfer of the earlier hour target or extended branches.
+- Instrument failure. The first list reader failed before a transfer. Record the unknown result, use the existing inventory reader and check again. Keep the product severity tied to evidence.
+- Boundary. A reproducible loss of a character save on a supported update would block that release even if only one player reported it. Preserve the affected data, repair the cause and retest recovery before proceeding.
+- New evidence. A player report with an affected save or a changed storage template justifies reassessing the specific scenario.
+
 ## 28 December 2026 · Shift 33 · d10 installed and verified
 
 Shift 32 confirmed handover to the sole coordinator 33. All three helpers acknowledged directly. Follow [the shift procedure](AGENT_GUIDE.md#the-coordinators-shift). Preserve their current work and individual windows. Queue mode, no deadline. The coordinator alone controls integration and protected game runs. At 16:42 Minsk the lock was free, no running game or launcher, 124.71 GiB free on D. Player watch from 16:38 and private pages checked. [Recovery checklist](testcases/TC_quality_m_051.md). No publication or player replies.

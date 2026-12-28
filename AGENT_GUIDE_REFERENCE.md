@@ -6,6 +6,8 @@ These sections retain detailed instructions, examples and exceptions from the lo
 
 ## Document taxonomy
 
+For KOMP the [commission](GOAL.md#who-komp-is-for) governs planning, verification, release work and succession. Apply [rule 62](HOUSE_RULES_REFERENCE.md#rule-62) before ranking work. Record delivery to KRINIK and public distribution separately.
+
 Every document in the project sits in exactly one tier; the tier tells the agent what it owes the
 document — re-read it, know it, follow its regulation, or leave it alone:
 
