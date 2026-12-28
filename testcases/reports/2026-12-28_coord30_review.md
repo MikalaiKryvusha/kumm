@@ -27,3 +27,19 @@ Verified all eight variants of each catalogue. Full d8 uses KrinikOblivionDelete
 ### Live review verification · 11:40 Minsk
 
 The HTTPS response matched the updated HTML byte for byte (SHA-256 prefix d6eb0f8ef17f, report.json b1565d92a293). Compared all 15 decision IDs and their order with the previous response. Chrome at 390 px rendered all six tabs and decoded all 11 images without a failed request or a POST. Searching 2440, 4934 and 5696 returned one correct entry each. Verified 30 local modules and the 166-page, 1,058-file inventory. It separates 83 component matches, 68 source checks, five reuploads, four Full updates, three historical entries, the UE4SS branch, the old link error and the Performance Fix version comparison.
+
+### Infinitum · same version, different installation requirements
+
+The five replacement MAIN archives dated 18 December require ModPort generation. The author's new installation instructions list Magic Loader 2, NL-Tag Remover and TesSyncMapInjector as incompatible. File IDs below distinguish these releases even though their version numbers match.
+
+| Nexus project | Version | Pinned source | Replacement MAIN |
+|---|---|---:|---:|
+| [Dark Brotherhood](https://www.nexusmods.com/oblivionremastered/mods/3170) | 3.0 | 17578 | 24682 |
+| [Fighters Guild](https://www.nexusmods.com/oblivionremastered/mods/3264) | 3.0 | 17683 | 24683 |
+| [Arena](https://www.nexusmods.com/oblivionremastered/mods/3371) | 3.0 | 17790 | 24684 |
+| [Thieves Guild](https://www.nexusmods.com/oblivionremastered/mods/3529) | 3.01 | 22653 | 24685 |
+| [Mages Guild](https://www.nexusmods.com/oblivionremastered/mods/3734) | 3.01 | 22652 | 24686 |
+
+Replayed .work/coord30/nexus30/infinitum.py with a separate output. The evidence matched the helper's JSON. All five older archive hashes match the recipe. In f17 and d8 the four Full variants per build retain the ESP, MagicLoader JSON and SyncMap INI for every series. The 40 JSON comparisons matched the archived sources byte for byte. The ESP and INI can include local changes. All 40 Fixed checks confirmed absence. Full retains Magic Loader 2 and NL-Tag Remover. The standalone injector is absent. The warning for the replacement files does not establish a conflict in the current Full builds.
+
+Keep the pinned archives. Any migration needs an isolated build with compatible loaders and checks for translations, existing quest stages, inventory, saves and rollback. No replacement archive was installed or tested in the game.
