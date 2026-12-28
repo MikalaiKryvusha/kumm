@@ -204,6 +204,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0927 · 2026-12-28 · ❌→✅ · #recovery #testing #action:komp_saves_back.ps1
+class: recovery-of-a-missing-child
+mechanized: [R4](testcases/tools/test_quality_m_051.py) checks both routes including missing children and hidden parents. It changes the backup and destination time after preservation.
+**Context:** A census enumerates existing files. It cannot describe the route to a missing file.
+**Tried / did:** Interrupted a recovery on disposable Windows trees after preservation, with conflicting file types, a fake Count and two names for one file.
+**Result:** [The preflight](testcases/reports/2026-12-28_coord33.md) refused all five review cases. The first 13-case comparison alone missed them.
+**Lesson:** Validate the actual indexed count, every component of each affected route and the evidence again before replacement. Measure write attempts and unchanged neighbours on refusal.
+**Trigger:** Restoring a tree from a list of files.
+
 ### EXP-0926 · 2026-12-28 · ✅ · #testing #handover #recovery
 class: measurement-of-another-state
 mechanized: vault31 portable31.py V3 verifies pinned historical inputs, outputs and the observed file set in a fresh directory.

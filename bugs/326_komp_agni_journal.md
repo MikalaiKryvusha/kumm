@@ -8,6 +8,8 @@ Keep both replies, the key to the Chapel of Arkay and the quest outcome. The com
 
 ## Evidence and cases
 
+The [combined d10 trial](../testcases/reports/2026-12-28_coord33.md) passed the final table comparison for all four Full variants. Only the closing journal row changed across the 11 tables per profile. Both conditioned replies still terminate at 100. The stand refuses d9 as a result. The live checks below remain open.
+
 At stage 50 with one chapel key, take 55E4 on one copy and 55E6 on another. Responses 6A67 and 55E7 both set 004772 to 100. The last CNAM resolves to LOC_LE_KRAC1AD526A6B5480250 in all four Full profiles. The d9 English and Russian journal rows both describe Agni learning of the death. This contradicts the reassuring reply. No live play claim.
 
 - [x] Both responses target the same stage and key. The initial paired comparison failed with the old bilingual text. The composed English and Russian tables now use the shared result.

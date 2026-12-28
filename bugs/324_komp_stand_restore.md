@@ -4,6 +4,19 @@
 
 ## Reproduction and expected behavior
 
+### 28 December · Recovery destinations, shift 33
+
+INTENT: the PowerShell reader compares known hashes but misses unlisted and hidden files. R4 requires a complete comparison and refusal before displacing ambiguous player data. The rule applies to existing files and missing destinations.
+
+- [x] On a disposable 50-file run with a changed save, an extra save and a missing Config/Windows/private/missing.ini, the reviewed 24+25 proposal wrote into a hidden parent and reported success. With a directory at missing.ini it replaced another slot before reporting an incomplete set. It also accepted a digest wrapped in a one-element array. The Windows file listing and the missing-file loop used different checks.
+- [x] Rebuilt the proposed inventory check and preflighted every destination on isolated trees. The normal missing-file restore, dry run and read-only retry passed. Unchanged guard and pack15 pins. See [R4](../testcases/TC_quality_m_051.md).
+
+**Independent review, 17:04 Minsk.** Reproduced on disposable trees with PowerShell 8d943dbd46c5. A single JSON object with a Count property of 50 left one file out of 51 and reported verified 50. Replacing a hard-linked save changed its unrelated sibling. A hidden Saved root passed. Corrupting the source after preservation copied damaged bytes before refusal. A newer timestamp with the same bytes did not stop the write. No player data affected. Require a real array of unique rows, plain inputs, rejection before writing and fresh evidence after preparing copies.
+
+TWINS: the PowerShell inventory pattern also occurs twice in the pinned komp_run.ps1 and twice in the private slow060/guard.ps1. Both call Unlock-Game before restoring the guarded trees. The legacy Python manual entry trusts a subset of the list. Hold those separate paths for a protected integration, including pre-overlay measurement and exact exit evidence.
+
+The manual PowerShell reader now requires a real array, compares both inventories, refuses linked entries and hidden changes, rechecks times and bytes after preservation and publishes verified copies on the same volume. The receipt is exclusive. [Review and retest](../testcases/reports/2026-12-28_coord33.md). A failure during publication may leave intermediate state. Preserve the evidence and inspect it before proceeding. No live recovery is claimed.
+
 ### 28 December · Temporary plugin ownership
 
 INTENT: the old altar and soul stands remove named DLLs after any returned stop. The staves stand removes two files and restores a shared load order. Each run may retire only its own temporary additions. A packaged plugin and its log must survive a stale or unrelated stop. Use the existing machine lease and the real session checks as separate requirements.

@@ -1,5 +1,11 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Current development installation
+
+[OWNER] 17:08 Minsk · «Ну поднимай себе помощника, работайте над подготовкой 0.6.0 к релизу. Почему на мою игру 0.6.0 не ставите? Я же говорил, всегда мне ставить текущую наработку и на ней тестировать вам»
+
+[House rule 47](HOUSE_RULES.md) applies as soon as the update and rollback have been verified. A separate live-run preparation need not delay the update. Keep the current work installed and test that installation. Shift 33 opened one Codex helper for release preparation and [updated the main installation](testcases/reports/2026-12-28_coord33.md) from d8 to d10. The old three helpers closed on their own context thresholds. Release authorization is separate.
+
 ## 28 December 2026 · Shift 32 · d9 built, d8 installed
 
 **16:05–16:10 Minsk. [Required launch settings](PROJECT_HISTORY.md#28-december-2026--required-astra-launch-settings).** [House rule 5](HOUSE_RULES.md) requires Astra 6.3 with xhigh and full-access Auto, or Claude Opus 5.6 with xhigh and auto. No project-only mode or fallback. [Audit and tests](testcases/reports/2026-12-28_team_modes.md). help32 has finished and left a private handover. Do not restart or replace that Claude chat.

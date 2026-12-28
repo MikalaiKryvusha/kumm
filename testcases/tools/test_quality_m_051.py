@@ -59,9 +59,11 @@ class Recovery(Scratch):
         self.end.write_text("exit 0\n", encoding="utf-16")
 
     def invoke(self, apply=True):
+        # Windows PowerShell must load its own Get-FileHash even under a pwsh parent.
+        env = {k: v for k, v in os.environ.items() if k.lower() != "psmodulepath"}
         return subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-File", self.script,
                                "-Run", self.run_dir, *(["-Apply"] if apply else [])], cwd=self.root,
-                              capture_output=True, timeout=45)
+                              env=env, capture_output=True, timeout=45)
 
     def rejected(self):
         result = self.invoke()
@@ -114,6 +116,181 @@ class Recovery(Scratch):
             self.assertNotEqual(self.invoke(False).returncode, 0)
         flag.write_text("verified 50 by komp_saves_back.py\n", encoding="utf-8")
         self.assertEqual(self.invoke(False).returncode, 0)
+
+    def hidden(self, p, on):
+        import ctypes
+        attr = ctypes.windll.kernel32.GetFileAttributesW(str(p))
+        self.assertNotEqual(attr, -1)
+        self.assertTrue(ctypes.windll.kernel32.SetFileAttributesW(str(p), attr | 2 if on else attr & ~2))
+
+    def snapshot(self):
+        return {p.relative_to(self.root): (p.read_bytes(), p.stat().st_mtime_ns) if p.is_file() else None
+                for p in self.root.rglob("*")}
+
+    def refused_before_writes(self):
+        before = self.snapshot()
+        for apply in (False, True):
+            result = self.invoke(apply)
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(self.snapshot(), before)
+
+    def missing_setting(self):
+        name = Path("Config/Windows/private/nested/missing.ini")
+        backup = self.run_dir / "backup"
+        (backup / name).parent.mkdir(parents=True)
+        (backup / "SaveGames/2.sav").rename(backup / name)
+        (self.saved / "SaveGames/2.sav").unlink()
+        manifest = self.run_dir / "hashes.json"
+        rows = json.loads(manifest.read_text("utf-8-sig"))
+        rows[2]["name"] = str(name)
+        manifest.write_text(json.dumps(rows), "utf-8-sig")
+        self.end.write_text("exit 0\n", "utf-16")
+        return self.saved / name
+
+    def test_missing_below_hidden_parent(self):
+        setting = self.missing_setting()
+        folder = setting.parent.parent
+        folder.mkdir()
+        self.hidden(folder, True)
+        try:
+            self.refused_before_writes()
+        finally:
+            self.hidden(folder, False)
+        self.assertEqual(self.invoke().returncode, 0)
+        self.assertEqual(setting.read_bytes(), b"2")
+        before = self.snapshot()
+        self.assertEqual(self.invoke().returncode, 0)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_directory_at_file(self):
+        self.missing_setting().mkdir(parents=True)
+        self.refused_before_writes()
+
+    def test_hidden_source_for_missing_target(self):
+        target = self.missing_setting()
+        source = self.run_dir / "backup" / target.relative_to(self.saved)
+        for item in (source, source.parent.parent):
+            self.hidden(item, True)
+            try:
+                self.refused_before_writes()
+            finally:
+                self.hidden(item, False)
+        self.assertEqual(self.invoke().returncode, 0)
+        self.assertEqual(target.read_bytes(), b"2")
+        # A read-only comparison still permits identical hidden contents.
+        self.hidden(source, True)
+        try:
+            before = self.snapshot()
+            self.assertEqual(self.invoke().returncode, 0)
+            self.assertEqual(before, self.snapshot())
+        finally:
+            self.hidden(source, False)
+
+    def test_file_at_parent(self):
+        self.missing_setting().parent.parent.write_bytes(b"occupied")
+        self.end.write_text("exit 0\n", "utf-16")
+        self.refused_before_writes()
+
+    def test_digest_must_be_scalar(self):
+        manifest = self.run_dir / "hashes.json"
+        rows = json.loads(manifest.read_text("utf-8-sig"))
+        rows[2]["hash"] = [rows[2]["hash"]]
+        manifest.write_text(json.dumps(rows), "utf-8-sig")
+        self.end.write_text("exit 0\n", "utf-16")
+        self.refused_before_writes()
+
+    def test_single_row_cannot_supply_a_count(self):
+        manifest = self.run_dir / "hashes.json"
+        row = json.loads(manifest.read_text("utf-8-sig"))[0]
+        for i in range(1, 50):
+            (self.run_dir / f"backup/SaveGames/{i}.sav").unlink()
+        manifest.write_text(json.dumps(dict(row, Count=50)), "utf-8-sig")
+        self.end.write_text("exit 0\n", "utf-16")
+        self.refused_before_writes()
+
+    def test_hard_link_to_unrelated_file(self):
+        sibling = self.saved / "Config/other.txt"
+        os.link(self.slot, sibling)
+        self.end.write_text("exit 0\n", "utf-16")
+        self.refused_before_writes()
+        self.assertEqual(sibling.read_bytes(), b"trial")
+
+    def test_hidden_root(self):
+        self.hidden(self.saved, True)
+        try:
+            self.refused_before_writes()
+        finally:
+            self.hidden(self.saved, False)
+
+    def after_preservation(self, action):
+        # Inject a real filesystem change after the final archive copy. No
+        # control logic or PowerShell file command is replaced by this probe.
+        original = self.script.read_text("utf-8-sig")
+        edge = "\nAssert-GameClosed\nAssert-RecoveryPlan\n"
+        self.assertEqual(original.count(edge), 1)
+        self.script.write_text(original.replace(edge, "\n" + action + edge), "utf-8-sig")
+        result = self.invoke()
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(self.slot.read_bytes(), b"trial")
+        self.assertEqual(self.extra.read_bytes(), b"extra")
+        self.assertFalse((self.run_dir / "verified.txt").exists())
+        self.assertEqual(self.previous.read_bytes(), b"earlier")
+        self.assertEqual(len(list((self.run_dir / "after").rglob("*.sav"))), 3)
+
+    def test_backup_changes_after_preservation(self):
+        self.after_preservation('Set-Content -LiteralPath "$t/backup/SaveGames/0.sav" -Value damaged')
+
+    def test_newer_identical_slot_after_preservation(self):
+        self.after_preservation('(Get-Item "$saved/SaveGames/0.sav").LastWriteTimeUtc = [DateTime]::UtcNow.AddMinutes(2)')
+
+    def test_extra_guarded_files(self):
+        hidden = self.hidden
+        # No receipt: a regular file beneath a hidden directory must also
+        # stop before preservation begins, even with a valid exit record.
+        branch = self.saved / "Config/Windows/private"
+        branch.mkdir()
+        (branch / "unknown.ini").write_bytes(b"untouched")
+        hidden(branch, True)
+        try:
+            self.end.write_text("exit 0\n", encoding="utf-16")
+            self.rejected()
+            self.assertEqual(list((self.run_dir / "after").rglob("*.*")), [self.previous])
+            self.assertEqual((branch / "unknown.ini").read_bytes(), b"untouched")
+        finally:
+            hidden(branch, False)
+            (branch / "unknown.ini").unlink()
+        # An invalid backup must stop before any outgoing file or receipt is written.
+        extra = self.run_dir / "backup/SaveGames/unknown.sav"
+        extra.write_bytes(b"unknown")
+        hidden(extra, True)
+        try:
+            self.rejected()
+            self.assertEqual(list((self.run_dir / "after").rglob("*.sav")), [self.previous])
+        finally:
+            hidden(extra, False)
+            extra.unlink()
+        self.assertEqual(self.invoke().returncode, 0)
+        receipt = self.run_dir / "verified.txt"
+        before = receipt.read_bytes()
+        for root in (self.saved, self.run_dir / "backup"):
+            for branch in ("SaveGames", "Config/Windows"):
+                folder = root / branch / "nested"
+                folder.mkdir()
+                probe = folder / "foreign.dat"
+                probe.write_bytes(b"stay")
+                for mark in (None, probe, folder):
+                    if mark:
+                        hidden(mark, True)
+                    try:
+                        self.assertNotEqual(self.invoke().returncode, 0)
+                        self.assertEqual(probe.read_bytes(), b"stay")
+                        self.assertEqual(receipt.read_bytes(), before)
+                    finally:
+                        if mark:
+                            hidden(mark, False)
+                probe.unlink()
+        (self.saved / "Config/other.txt").write_bytes(b"outside")
+        self.assertEqual(self.invoke().returncode, 0)
 
     def test_same_boot_later_play(self):
         late = time.time() + 180

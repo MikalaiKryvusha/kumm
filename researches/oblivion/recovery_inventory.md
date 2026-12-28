@@ -1,0 +1,9 @@
+# Interrupted stand recovery on Windows
+
+28 December 2026 · [Recovery cases](../../testcases/TC_quality_m_051.md) · [Open risks](../../bugs/324_komp_stand_restore.md)
+
+Windows PowerShell 5.1 [Get-ChildItem](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1) shows hidden entries with Force. [FileAttributes](https://learn.microsoft.com/en-us/dotnet/api/system.io.fileattributes) distinguishes Hidden and ReparsePoint. On copies, a visible file in a hidden folder has its own attributes. A missing file has no attributes and no directory entry at all. Walk the destination components separately before changing any member of the plan. Refuse a file where a parent is required and a directory where a file is required.
+
+The two pinned guard producers enumerate SaveGames and Config/Windows without Force. Compare independently before overlay and after exit. A verified receipt alone proves neither process ownership nor a clean exit. The current Python and PowerShell paths have separate authority and lock contracts. Neither may be run against the installed profile as a test.
+
+On 28 December 2026 Windows PowerShell 5.1 returned Object[] for a JSON array with one record. An object can supply its own Count property. Require the array type before reading its size. Both names of a hard-linked fixture returned HardLink via LinkType. See [NTFS link semantics](https://learn.microsoft.com/en-us/windows/win32/fileio/hard-links-and-junctions) and [File.Replace](https://learn.microsoft.com/en-us/dotnet/api/system.io.file.replace?view=netframework-4.8.1). Never overwrite a hard-linked save in place. Prepare a new file on the same volume, check its bytes and recheck source and destination before publishing it. A per-file operation does not guarantee a transaction across unrelated paths.

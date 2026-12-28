@@ -8,6 +8,12 @@ No change to the phone servers. No production recovery, remote release or live d
 - R4. Run both dry and apply against 50 synthetic backup entries. One file changed and one extra.
   A completed run can restore and preserve both, previous copies survive. A missing end, a newer
   player file or an invalid backup stops before any file moves. A verified retry is a no-op.
+  - [x] On first recovery, reject unexpected backup files, changed hidden data and missing targets under hidden directories before preservation. Check the source of each replacement as well. A regular absent file under a visible directory can return. An occupied directory at a file destination blocks the entire operation.
+  - [x] Repeat on an exact set using either supported receipt, with extra, missing or changed data in either tree and each protected leaf. Include hidden files and directories. Check bytes and modification times, plus an unrelated sibling.
+  - [x] Compare the two incremental PowerShell proposals and the independent Python reader on 64 synthetic entries. Keep exit status, receiver identity and file recovery separate.
+  - [x] Rebuild the historical vault checks from the V3 zip separately from the current tools. Keep old pins and the pack15 launch chain unchanged.
+  - [x] Refuse a single JSON object claiming 50 rows, hidden Saved root, hard links to unrelated files, backup drift during preservation and a later write time with identical content. Neither an archive nor an error message authorizes a partial write.
+  - Cost is confined to explicit offline recovery. Index the manifest once, inspect both mutable trees per decision and copy only changed files. Measure elapsed time at 50 and 64 entries. No per-frame work.
 - R5. Fake all gh, curl, timing and release requests. A matching asset after reply loss needs
   no second upload. A public release or a changed release ID cannot be deleted from or edited.
   Validate both obsolete and replaced assets, retries and optimized Python. A valid draft still completes.
@@ -18,6 +24,8 @@ No change to the phone servers. No production recovery, remote release or live d
   path with matching sections. No network access.
 
 Use the commands and observations at the end of this note. Owner files and online GitHub remain outside scope.
+
+[28 December review, retests and limits](reports/2026-12-28_coord33.md).
 
 ## Stand and run report
 
