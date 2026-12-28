@@ -1,5 +1,41 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Coordinator 34 closing time
+
+[OWNER] 19:45:01 Minsk · «И через 10 минут этот твой чат нужно закрывать и передавать работу новому координанатору»
+
+The order applies to coordinator 34. Start the soft closure at 19:55:01 Minsk and transfer to the sole successor, 35. The successor continues in queue mode.
+
+Release33 closed independently. Its private handover is .work/handovers/0adf0d3e-0d1e-42d0-aaed-8f1d02dcab09/STATUS.md. The remaining personal tasks and their source checks are in .work/coord33/release33/07_KRINIK.md and 08_EVIDENCE.md. The following earlier working snapshot is superseded by [the final report](testcases/reports/2026-12-28_coord34.md).
+
+## 28 December 2026 · Shift 34 active · d13 installed
+
+**Current installation.** [Magic update](testcases/reports/2026-12-28_coord34.md#magic-shortcut). The new Shift + left click hint is live. Delete no longer prompted. Footer cancellation and removal passed. Physical keyboard, mouse and controller combination tests remain open. The hidden desktop cannot prove real modifier state.
+
+**Completed for KRINIK.** [Custom Russian names](testcases/reports/2026-12-28_coord34.md#cyrillic-names) survived a full restart of d13 on the same disposable hero. The normal water-ray state was on in both processes. Check the [remaining mandatory cases](../OblivionRemastered/plans/189_EPIC_next_versions.md) for graphics and weapon controls. W10 water, floor and metal first. Keep Anvil and Agni in the gameplay queue.
+
+**First priority.** [KRINIK commissioned KOMP for himself](GOAL.md#who-komp-is-for). Follow his plan and intent. Get a working 0.6.0 build to him. His installed Full RU build starts and loads. Verify the remaining agreed gameplay and leave his game ready to play. [Delivery checks](HOUSE_RULES_REFERENCE.md#rule-62).
+
+Shift 34 accepted from 33 at 18:12 Minsk. Queue mode, no deadline. [Current priorities](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check). [Both home transfers](testcases/reports/2026-12-28_coord34.md) passed reopening in the installed game. The owner ended dedicated desk work. Continue with quest progression in 0.6.0.
+
+The [owner requires the newest development build on the main installation](PROJECT_HISTORY.md#28-december-2026--current-development-installation). Test there with disposable heroes. No publication or player replies without Nikolai. No open owner decisions at the last queue check. He asked about release today. No commitment was given.
+
+**No active helpers.** Release33 closed at its own threshold. Private handover under .work/handovers/0adf0d3e-0d1e-42d0-aaed-8f1d02dcab09. Check the names procedure, 07_KRINIK.md and route12/RUNS.md. No replacement requested.
+
+**Installed.** Full RU SynthVoiceRu 0.6.0 with -notimeout. Active catalogue .work/komp051/d13 SHA-256 66769662e7435d7de9f1b6facdd554029bf1748259162cbac72998ecb168f4ba. Both receipts cfc5511c3f7164640301a5863bc2dc25f04d0c3ebc0c9d7b72bab6b429c1bf5b. All 895 payloads, 64 originals and separate preferences verified. Launcher inspection showed installed, zero operations. Lease free, no running game after 19:09 Minsk. Preserve 120 GiB free. Use .work/coord33/magic34.py with a fresh name and exact verified pins. Keep .work/coord34/back_d12 and prefs_d12. The two local source commits are b5ff727 and 3ee36d8 in .work/ft_060_d11/github and its parent. Keep their uncommitted release text and guide, including updated Magic labels. The historical release33 kit would overwrite the new shortcuts. Do not push to these local origins. Public pack 0.5.0 and public launcher 0.6.0 are unchanged.
+
+**Order of work**
+
+Use [stand recovery](bugs/324_komp_stand_restore.md) and [the protected Play route](testcases/reports/2026-12-28_coord34.md). Check reserve and processes, lease kumm-pack15, verified installed receipts, separate test heroes, guarded restore, receiver identity and new run labels. Read the filming sheet before capture. Hold still for at least 30 seconds in the loaded world. Stop on unknown input. Never replay a blocked operation or use legacy start and stop.
+
+1. [Quest recipients](bugs/325_komp_settlement_quest_containers.md). Use world31/RISKS325.md and RUNS.md, confirm the two Anvil exterior returns and re-entries and match each actual aim and separate before event, including started.hex(). No activation in a combined inspection. Test two original outcomes and five separate copies on independent branches. [Agni](bugs/326_komp_agni_journal.md) needs both replies and the retained key in play. Keep [stones](bugs/322_komp_stone_models_and_placements.md), lights, the Fixed champion axe, rumare and natural wildlife branches separate.
+2. [Both altar payments](testcases/reports/2026-12-28_coord33.md#installed-spell-altar) passed on installed Full RU. Check cold persistence, bonuses, merchant and weapon controls, then physical Magic selection, controller, keys, wheel, other voices, both editions and languages and matched frame timing. See magic31/followup/Sequence.md. No timing credit for hidden runs. Use testcases/tools/komp-souls/ring_view.py for selected captions, preserving the original V3 pins. For the two private phone pages see .work/coord33/runs/d1033spell1/price.md and d1033ringb1/ring.md. Verify exact HTTPS destinations before resending.
+3. [Release work](testcases/reports/2026-12-28_coord33.md#installed-guide-update). Review release33/01_MATRIX.md, 03_EDITIONS.md, 04_INTEGRATION.md, 05_PROMISES.md, 06_ISSUES.md, kit/MEDIA.md and kit/LAUNCHER.md. The new guide warns before updating and removing. The published launcher cannot enforce that warning. Coverage remains incomplete, 18 RU and 23 EN missing illustration placements. No public assets or issues changed. Preserve 0.5.0 links, language buttons and pending media. Review the seven private and six public source commits, both pending layers and all local work before any integration. The second notes patch only changes the release text to 90ffbd388b19.
+
+**Private dependencies.** Keep .work/coord30 through coord33, .work/team21/exe and stock, f17 and d6–d12, old bundles and media, .work/pack15. The active source pair is .work/ft_060_d11 and its github subdirectory. Both are shared local clones depending on .work/ft_060_d6. Do not remove the parents or push to these origins. Preserve staged furniture and working Agni fixes, normal altar inclusion, MagicAltars 0.4.0, the isolated stone option and the reviewed guide. Private fallback is coord33/source_d11.zip with the base changes plus release33/release33-kit.zip, review-one PDF and notes2. Retain the still-relevant before_update, prefs_d10 and back_d8/back_d10 snapshots. The engine notebook in the sibling 0.5.0 worktree has an uncommitted observation at the top amid earlier unrelated changes. Do not stage unrelated work.
+
+KNOWLEDGE: EXP-0927, [menu roles](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), [shift history](PROJECT_HISTORY.md#28-december-2026--shift-33--d10-installed-and-verified). The shared test ledger listed 613 entries including inherited work and indirect calls verified in the report. No waiver. Recheck tests with the actual modules on the next change. Public release verification remains open.
+
 ## 28 December 2026 · Scope of the storage check
 
 [OWNER] 18:28 Minsk · «Как вы меня этими столами заебали сегодня! Какая-то блять пустяковая мелочь, а возведена вами блять в статус какой-то вселенской проблемы и трагедии нахуй!» · «Типа более важных и ценных вещей нихуя нет по сборке, чем блять эти два стола ебанных»

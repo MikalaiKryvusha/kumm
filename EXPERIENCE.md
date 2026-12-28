@@ -185,6 +185,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > | `claim-before-evidence` | a claim written wider than the observation behind it |
 > | `owner-decision-not-applied` | a decision the owner gave is recorded and not carried into the artifact |
 > | `text-in-agents-world` | text written for the agent's own world instead of the owner's |
+> | `superseded-priority-inherited` | a handover preserves a task after the owner has changed its scope |
 > | `etalon-from-dirty-tree` | a reference/etalon captured from a tree that was not clean |
 > | `shell-lied` | the shell or the tool swallowed/rewrote what was passed to it |
 > | `escaping-layer` | one escaping level lost between the tool and the file |
@@ -203,6 +204,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0928 · 2026-12-28 · ❌→✅ · #owner #handover #team
+class: superseded-priority-inherited
+none-cheap: only the current instructions and observed product state establish whether more work changes delivery.
+**Context:** Detailed investigation and progress messages on one small issue displaced KRINIK's order.
+**Tried / did:** Checked both actual deposits and returned to the installed build. Replaced the stale ordering in the plan, entry and continuation skills.
+**Result:** The next required gameplay check confirmed three Russian names after a process restart. The owner accepted a compact colored table in chat. [OWNER] 28 December 2026 18:52 Minsk · verbatim in commit 3c23533c, PROJECT_HISTORY.md.
+**Lesson:** Start from [KRINIK's commission](GOAL.md#who-komp-is-for), name the smallest useful observation, record its limits and move on. Keep public release work separate.
+**Trigger:** Rebuilding the queue after a correction or handover. Use [the accepted report](KAIF_FRAMEWORK.md#customer-status-in-chat).
 
 ### EXP-0927 · 2026-12-28 · ❌→✅ · #recovery #testing #action:komp_saves_back.ps1
 class: recovery-of-a-missing-child
