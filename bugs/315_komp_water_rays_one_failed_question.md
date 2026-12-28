@@ -1,6 +1,6 @@
 # Bug 315 · Ray-traced water: one failed question to the game counts as «no ray tracing», and the start then saves «off»
 
-**Status:** 🔧 repaired in build 40, branch `feature/bug-315` of both pack repositories, public d7f78ac, private 949d67a, waits for the next version and one start in the game
+**Status:** 🔧 repaired in build 40, branch `feature/bug-315` of both pack repositories, public d7f78ac, private 949d67a. [Installed build 42](../testcases/reports/2026-12-28_coord35.md) passed normal start. First query failure remains open in the game.
 **Severity:** S3, nobody has seen it in the game
 **Version/build:** KrinikOblivionGraphics build 39, composition f17 of 0.5.0, catalogue b27f6a4bcaab · **When/context:** 2026-12-27, found by the independent reader of the release, [findings 12 to 14](../reports/komp050_review_2026_12_27.md)
 
@@ -38,7 +38,7 @@ Points 1 to 3 and the header are done on 27 December 2026, 13:34. Case W10 waits
 - Twins: the pattern «asked and answer» was searched in all twenty modules, `pcall` with its answer in one value stands nowhere else.
 
 Hygiene: `test_water_rays.lua` 22 of 22 and `test_water_page.lua` 13 of 13, the two new cases of the start are red on build 39.
-Functional run: NONE, fixed and not tested in the game. Smoke for the next version: case W17 of [the cases](../testcases/TC_komp_water_rays.md).
+Functional run: the [28 December normal start](../testcases/reports/2026-12-28_coord35.md) kept the choice on. The underground pool and marble still show highlights. The left edge of the marble differs at fixed exposure. Keep the failed query separate in [W17](../testcases/TC_komp_water_rays.md).
 
 ## Decisions made without the owner
 

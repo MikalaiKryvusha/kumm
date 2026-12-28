@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+28 December 2026 · [Interior water for reflection checks](../../../OblivionRemastered/researches/132_instances.md#interior-water-for-reflection-checks), 1.512.105.0. Use the actual water level in Vilverin02 or FloodedMine.
+
 28 December 2026 · [Alchemy name input, flag and text key](../../../OblivionRemastered/researches/132_instances.md#alchemy-name-input), version 1.512.105.0.
 
 28 December 2026 · [Magic focus, equipped row and confirmation](../../researches/oblivion/magic_selection.md#installed-full-ru-d13). Full RU, 1.512.105.0.

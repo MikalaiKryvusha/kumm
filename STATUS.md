@@ -1,8 +1,12 @@
 # KUMM — Current Status
 
-## 28 December 2026 · Shift 34 to 35 · Full RU 0.6.0 installed
+## 28 December 2026 · Shift 35 active · Full RU 0.6.0 installed
 
-Confirm acceptance once to coordinator 34, chat a6b6e70d-fa02-4ce1-aa0c-f4041d142524. Follow [the shift procedure](AGENT_GUIDE.md#the-coordinators-shift). The 19:55 Minsk instruction closed shift 34 only. Continue autonomously in queue mode. No active helpers. Release33 has completed its own closure. Do not start a helper without Nikolai's order.
+Coordinator 35 accepted at 19:59 Minsk. Shift 34 confirmed closure at 20:00. Sole coordinator, autonomous queue mode until the eligible queue is empty, the owner stops it or context requires succession. [Shift procedure](AGENT_GUIDE.md#the-coordinators-shift). [Current checks](testcases/reports/2026-12-28_coord35.md).
+
+**One active helper.** [OWNER] 20:18 Minsk · «Поднимай себе в помощь одного помощника». quest35, RemoteLLM chat 0ba41280-b36d-4ae7-9beb-f20da70b0f4d. Confirmed at 20:21. Offline only in .work/coord35/quest35. First Anvil returns, then quest recipients, Agni and personal requests. Coordinator owns all game work. No additional helpers.
+
+**20:22 Minsk.** [Palace and Vilverin02](testcases/reports/2026-12-28_coord35.md) showed reflections with both menu choices. Keep the difference in highlights open. W17 normal start passed. The stand rejected a subsequent malformed probe. Never reuse that request. Verified exit 0, 64 originals, extra preferences, receiver, both receipts, 895 installed hashes, free lease and rays on. Use EXP-0929 for preflight.
 
 **[KRINIK commissioned this build for himself](GOAL.md#who-komp-is-for). His plan, intent and actual working installation come first.** [Current decision](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check). For status use [the approved short table in chat](KAIF_FRAMEWORK.md#customer-status-in-chat), colored emoji and plain labels. Do not send a document instead. The earlier 18:45 report is historical. Keep 0.5.0 feedback in the background. No publication or player replies without his word. No pending owner decision at 19:54.
 
@@ -12,7 +16,7 @@ Confirm acceptance once to coordinator 34, chat a6b6e70d-fa02-4ce1-aa0c-f4041d14
 
 **Next, by the [0.6.0 plan](../OblivionRemastered/plans/189_EPIC_next_versions.md).**
 
-1. [Reflections](testcases/reports/2026-12-28_coord34.md#w10-reflection-comparisons). Inspect .work/coord34/region45.webp and region49.webp and .work/coord33/runs/d1334rays/op045.webp and op049.webp. The marble highlight is weaker with rays. Verify the same scene and exposure before assigning a cause. Check an actual underground pool. Vilverin op074/078 only show wet stone and metal. Compare the effective roughness and screen traces. Keep his water by rays. Complete W17 failed query, graphics first-start and reset C3/C4 on disposable settings, and sword/bow hotkey through door and load. The [helper handover](PROJECT_HISTORY.md#28-december-2026--coordinator-34-closing-time) points to the exact paths.
+1. Complete W17 failed query, graphics first-start and reset C3/C4 on disposable settings, and sword/bow hotkey through door and load. The [helper handover](PROJECT_HISTORY.md#28-december-2026--coordinator-34-closing-time) points to the exact paths. Keep his water by rays. Review the residual W10 difference with other graphics checks before claiming visual parity.
 2. Anvil exits before quest furniture and both endings of Agni. Read .work/coord31/world31/RISKS325.md and RUNS.md, .work/coord33/release33/route12/RUNS.md. Keep the two original quest recipients separate from five copies. Observe the actual target and return. Continue the personal requests in release33/07_KRINIK.md and 08_EVIDENCE.md, including the missing 14/57 metre alarm change, ale/mead art and Rumare. No new design decisions without KRINIK.
 3. [Release checks](testcases/reports/2026-12-28_coord33.md#installed-guide-update) separately. Both languages, editions, controls, merchant and weapon checks, matched foreground frame times, media and both language buttons. Review release33/01_MATRIX.md through 06_ISSUES.md and kit/MEDIA.md. Do not overlay the archived kit over the new shortcut.
 

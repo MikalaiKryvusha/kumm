@@ -156,7 +156,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -186,6 +186,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > | `owner-decision-not-applied` | a decision the owner gave is recorded and not carried into the artifact |
 > | `text-in-agents-world` | text written for the agent's own world instead of the owner's |
 > | `superseded-priority-inherited` | a handover preserves a task after the owner has changed its scope |
+> | `remote-probe-name-collision` | a non-code value can replace a remote action before dispatch |
 > | `etalon-from-dirty-tree` | a reference/etalon captured from a tree that was not clean |
 > | `shell-lied` | the shell or the tool swallowed/rewrote what was passed to it |
 > | `escaping-layer` | one escaping level lost between the tool and the file |
@@ -204,6 +205,11 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0929 · 2026-12-28 · ❌→✅ · #testing #remote #recovery
+class: remote-probe-name-collision
+mechanized: coordinator 35 private sender uses separate voice keys, known probe names only and `luac -p -` before publishing a job. [Run and recovery](testcases/reports/2026-12-28_coord35.md#exit-and-recovery).
+**Repro:** Parse the payload inside a Lua function before any action file write. A path in place of a probe failed on line 3. The known pose probe passed. Never replay a rejected request. For process identity use the same GetProcessTimes conversion as channel_guard.py. psutil differed by three floating-point steps on this launch.
 
 ### EXP-0928 · 2026-12-28 · ❌→✅ · #owner #handover #team
 class: superseded-priority-inherited
