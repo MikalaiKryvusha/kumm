@@ -3,7 +3,8 @@
 The launcher refuses a lower release number by design, so a candidate 0.4.2 cannot be switched back to a development
 build that is numbered 0.4.1. This script copies the differing files from the pack folder, removes the files that only
 the current installation owns, writes the saved receipt with fresh file times and hashes everything. The game must be
-closed. Any failure puts the backup back. [TESTED: 2026-12-22 · testcases/reports/2026-12-22_komp042_game.md]
+closed. On failure roll back from the backup. A second failure requires inspection
+of the reported files and the preserved backup before any new installation.
 """
 import hashlib
 import json
@@ -12,6 +13,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered")
 RECEIPT = GAME / ".komp/installation.json"
@@ -23,14 +25,81 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def put(source, target):
+def staging(target):
+    return target.with_suffix(".restore") if target == RECEIPT else target.with_name(target.name + ".restore")
+
+
+def put(source, target, *, rollback=False):
     target.parent.mkdir(parents=True, exist_ok=True)
-    fresh = target.with_name(target.name + ".restore")
-    shutil.copyfile(source, fresh)
-    os.replace(fresh, target)
+    # Claim the name exclusively. Rollback must also work if another writer owns that name.
+    if rollback:
+        folder = Path(tempfile.mkdtemp(dir=target.parent))
+    else:
+        folder = staging(target)
+        folder.mkdir()
+    fresh = folder / "data"
+    try:
+        stream = fresh.open("xb")
+        try:
+            with stream:
+                if isinstance(source, bytes):
+                    stream.write(source)
+                else:
+                    with source.open("rb") as src:
+                        shutil.copyfileobj(src, stream)
+            os.replace(fresh, target)
+        except BaseException:
+            fresh.unlink(missing_ok=True)
+            raise
+    finally:
+        folder.rmdir()
+
+
+def recover(backup, have, want, changed, kept):
+    """Try every independent repair. Only a verified payload can take the previous receipt."""
+    failures = []
+    for p in changed:
+        target = GAME / p
+        if p in have or not target.exists():
+            continue
+        try:
+            if digest(target) != want[p]["sha256"]:
+                raise FileExistsError(f"Unrecognized new file: {target}")
+            target.unlink()
+        except OSError as exc:
+            failures.append(exc)
+    for p in kept:
+        try:
+            put(backup / "files" / p, GAME / p, rollback=True)
+        except OSError as exc:
+            exc.add_note(f"Restoring {p}")
+            failures.append(exc)
+    verified = True
+    for p, item in have.items():
+        try:
+            if digest(GAME / p) != item["sha256"]:
+                raise OSError(f"Original hash mismatch: {p}")
+        except OSError as exc:
+            verified = False
+            failures.append(exc)
+    for p in changed:
+        if p not in have and os.path.lexists(GAME / p):
+            verified = False
+            failures.append(OSError(f"Unexpected file after recovery: {p}"))
+    if verified:
+        try:
+            put(backup / "installation.json", RECEIPT, rollback=True)
+            if digest(RECEIPT) != digest(backup / "installation.json"):
+                raise OSError("Original receipt mismatch")
+        except OSError as exc:
+            failures.append(exc)
+    if failures:
+        raise ExceptionGroup(f"Check recovery against {backup} before retry", failures)
 
 
 def main(pack, saved, backup):
+    if not __debug__:
+        raise RuntimeError("Restore requires enabled assertions")
     running = subprocess.run(["tasklist"], capture_output=True).stdout.lower()
     assert b"oblivionremastered" not in running and b"krinikoblivionlauncher" not in running, "close the game and the launcher"
     now, old = json.loads(RECEIPT.read_bytes()), json.loads(saved.read_bytes())
@@ -43,12 +112,23 @@ def main(pack, saved, backup):
     assert not any((want.get(p) or have[p]).get("original") for p in changed + gone if p not in same), "a stock original is involved"
     for p in changed:
         assert digest(pack / "payload" / want[p]["sha256"]) == want[p]["sha256"], p
-        assert p in have or not (GAME / p).exists(), "foreign file " + p
+        assert p in have or not os.path.lexists(GAME / p), "foreign file " + p
+
+    def check_staging():
+        for target in [RECEIPT, *(GAME / p for p in changed + gone)]:
+            if os.path.lexists(staging(target)):
+                raise FileExistsError(staging(target))
+
+    check_staging()
+    for p, item in have.items():
+        if digest(GAME / p) != item["sha256"]:
+            raise OSError(f"Installed file differs from the current receipt: {p}")
     backup.mkdir(parents=True)
     kept = [p for p in changed + gone if p in have]
     for p in kept:
-        assert digest(GAME / p) == have[p]["sha256"], p
         put(GAME / p, backup / "files" / p)
+        if digest(backup / "files" / p) != have[p]["sha256"]:
+            raise OSError(f"Backup mismatch: {p}")
     shutil.copyfile(RECEIPT, backup / "installation.json")
     try:
         for p in changed:
@@ -59,16 +139,13 @@ def main(pack, saved, backup):
             (GAME / p).unlink()
         for p, f in want.items():
             assert digest(GAME / p) == f["sha256"], p
-        fresh = RECEIPT.with_suffix(".restore")
-        fresh.write_bytes(json.dumps(old, ensure_ascii=False, separators=(",", ":")).encode())
-        os.replace(fresh, RECEIPT)
-    except BaseException:
-        for p in changed:
-            if p not in have and (GAME / p).exists():
-                (GAME / p).unlink()
-        for p in kept:
-            put(backup / "files" / p, GAME / p)
-        shutil.copyfile(backup / "installation.json", RECEIPT)
+        put(json.dumps(old, ensure_ascii=False, separators=(",", ":")).encode(), RECEIPT)
+        check_staging()
+    except BaseException as original:
+        try:
+            recover(backup, have, want, changed, kept)
+        except ExceptionGroup as failures:
+            raise failures from original
         raise
     print("restored", old["version"], old["recipeId"][:12], "files", len(want), "written", len(changed), "removed", len(gone))
 

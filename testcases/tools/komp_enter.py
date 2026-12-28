@@ -56,13 +56,30 @@ def wait(text, tries=60):
 
 
 def in_world(folder):
-    """KrinikStatus, whose line tells the load, is a mod of Full. In Fixed Vanilla a hero with health in a world that is not the main menu is the sign.
-    Run f1b of 24 December 2026 had waited 90 s for that line while the hero stood in his cell."""
-    try:
-        Live(folder).ready()
-        return "MainMenu" not in Live(folder).lua("return controller():K2_GetPawn():GetFullName()")
-    except (AssertionError, SystemExit, RuntimeError):
-        return False
+    """Fixed lacks the Full status line. Check the same pawn, health and pause state in one read."""
+    state = Live(folder).lua("""
+ local pc
+ for _,p in ipairs(FindAllOf("PlayerController") or {}) do
+   if valid(p) and p:IsLocalPlayerController() then
+     if pc then return "ambiguous controller" end
+     pc=p
+   end
+ end
+ if not pc then return "loading" end
+ local pawn=pc:K2_GetPawn()
+ if not valid(pawn) or pawn:GetFullName():find("MainMenu",1,true) then return "loading" end
+ local values=pawn.ActorValuesPairingComponent
+ local freeze=FindFirstOf("VFreezeInMenuSubsystem")
+ if not valid(values) or not valid(freeze) then return "loading" end
+ local held=freeze:IsFreezing()
+ local hp=values:GetIntModifiedActorValue(8)
+ if type(held)~="boolean" or type(hp)~="number" then return "bad world state" end
+ if hp>0 and not held then return "ready" end
+ return "loading"
+""")
+    if state not in ("OK loading", "OK ready"):
+        raise RuntimeError("Fixed world check failed: " + repr(state))
+    return state == "OK ready"
 
 
 def boot(log):
