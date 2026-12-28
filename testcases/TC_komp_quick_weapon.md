@@ -2,7 +2,7 @@
 
 > **Created:** 2026-12-27 14:16 +03:00 · coordinator 21
 > **Parent:** [bug 206](../bugs/206_komp_quickkey_weapon_stow.md) · [plan 189](../../OblivionRemastered/plans/189_EPIC_next_versions.md), row 3
-> **Status:** Q0 to Q7 and Q10 to Q13 pass in Full RU, 27 December 2026, [run](reports/2026-12-27_komp051_quick_key.md). Q8, Q9 and English are open
+> **Status:** Q0 to Q6, empty Q7 and Q10 to Q13 passed in Full RU on 27 December 2026, [run](reports/2026-12-27_komp051_quick_key.md). [Full RU d13 build 8](reports/2026-12-28_coord35.md#quick-weapon-through-a-door-and-load) passed Q8 and Q9 on 28 December. Q7 spell and potion, controller replacement and English remain open.
 > **Outbound:** runner [komp_quick_weapon.py](tools/komp_quick_weapon.py), beside an open game: `stand.py do <run> testcases/tools/komp_quick_weapon.py <case> …`
 
 **Basis.** [OWNER] 20 December 2026 15:13 Minsk · «есть баг в уборе оружия через ккив кнопки 1.2.3 - оно просто исчезает из рук. Это плохо! Я ожидаю действие, аналогичное F - зачехлению оржия». Row 3 of plan 189: sword and bow go to the back with the movement, a second press draws them.
@@ -21,8 +21,8 @@
 | Q5 | neighbour | Sword in the hand, the key of the bow. Then the key of the bow again | The bow comes into the hand as in 0.5.0, then it goes to the back | pass, [run](reports/2026-12-27_komp051_quick_key.md) |
 | Q6 | neighbour | The keys of a worn ring, torch and arrows | They come off and the game says so, as in 0.5.0 | pass, [run](reports/2026-12-27_komp051_quick_key.md) |
 | Q7 | neighbour | A spell, a potion, an empty key | Chosen, drunk, nothing. The weapon does not move | pass for the empty key, spell and potion are open |
-| Q8 | state | Through a door, then a quick load, then Q1 | The same as Q1, the controller of the new world is found | open |
-| Q9 | | Q1 crouching, and in the first person | The same | open, the first person is filmed |
+| Q8 | state | Through a door, then a quick load, then Q1 | The same as Q1, the controller of the new world is found | [pass](reports/2026-12-28_coord35.md#quick-weapon-through-a-door-and-load) for sword and bow. World changed at the door, same controller address. |
+| Q9 | | Q1 crouching, and in the first person | The same | [pass](reports/2026-12-28_coord35.md#quick-weapon-through-a-door-and-load), both weapons standing and crouched in first person |
 | Q10 | boundary | The key in the middle of a stroke | What F does there. The weapon stays worn | pass, [run](reports/2026-12-27_komp051_quick_key.md) |
 | Q11 | neighbour | The worn sword is taken off in the bag | It goes off, nothing hangs on the hero | pass, [run](reports/2026-12-27_komp051_quick_key.md) |
 | Q12 | text | The screen after Q1 | No sentence that something was taken off | pass, [run](reports/2026-12-27_komp051_quick_key.md) |

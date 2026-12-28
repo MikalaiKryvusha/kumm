@@ -1,6 +1,6 @@
 # Bug 206 · A quick key makes the equipped weapon disappear instead of sheathing it
 
-> 🔧 **Repaired and seen in the game, 27 December 2026, 14:56 to 14:58,** sword and bow, [report](../testcases/reports/2026-12-27_komp051_quick_key.md). Open: Q8, Q9, English. Build 5 of KrinikOblivionCombat, branch `0.5.1`, private ca47a19, public 4bf24d3. The cases stand in [the set](../testcases/TC_komp_quick_weapon.md).
+> 🔧 **Repaired and seen in the game, 27 December 2026, 14:56 to 14:58,** sword and bow, [build 5](../testcases/reports/2026-12-27_komp051_quick_key.md), branch `0.5.1`, private ca47a19, public 4bf24d3. [Build 8 in Full RU](../testcases/reports/2026-12-28_coord35.md#quick-weapon-through-a-door-and-load) passed Q8 and Q9 after travel and quick load, plus crouch. Controller replacement, English and Q7 spell and potion remain separate. [Cases](../testcases/TC_komp_quick_weapon.md).
 
 **Status:** OPEN · Severity: S2 · KOMP development Full RU · 2026-12-20 15:13 +03:00
 **Source:** [OWNER] «есть баг в уборе оружия через ккив кнопки 1.2.3 - оно просто исчезает из рук. Это плохо! Я ожидаю действие, аналогичное F - зачехлению оржия».

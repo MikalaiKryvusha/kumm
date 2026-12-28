@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+28 December 2026 · [Current quick-key wheel and unbound templates](../../../OblivionRemastered/researches/132_instances.md#quick-keys-in-the-active-world), 1.512.105.0.
+
 28 December 2026 · [First start on Low and an existing shadow distance](../../../OblivionRemastered/researches/132_instances.md#low-settings-and-custom-shadow-distance), 1.512.105.0, Graphics build 42.
 
 28 December 2026 · [Interior water for reflection checks](../../../OblivionRemastered/researches/132_instances.md#interior-water-for-reflection-checks), 1.512.105.0. Use the actual water level in Vilverin02 or FloodedMine.
