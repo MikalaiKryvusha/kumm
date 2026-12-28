@@ -136,7 +136,7 @@ local w=widget("bound")
 w.Text_ActionName=widget(title)
 w.KeyboardOverlay=widget("overlay")
 w.InputKey=widget("key")
-w.InputKey.text_block=widget("Del")
+w.InputKey.text_block=widget("Shift + ЛКМ")
 w.InputActionWidget={EnhancedInputAction=widget("InputAction_1")}
 function w:BP_OnClicked() count=count+1 end
 local footer=widget("footer")
@@ -154,7 +154,9 @@ local function FindAllOf(name)
  return rows
 end
 """
-        for change, expected in [("", 1), ('title="Delete" w.Text_ActionName=widget(title)', 1),
+        for change, expected in [("", 1), ('title="Delete" w.Text_ActionName=widget(title) w.InputKey.text_block=widget("Shift + LMB")', 1),
+                                 ('w.InputKey.text_block=widget("Del")', 0),
+                                 ('w.InputKey.text_block=widget("Shift + LMB")', 0),
                                  ('layout.ModalStack.DisplayedWidget=m', 0),
                                  ('m.CurrentHoveredItem=view', 0),
                                  ('function view:BP_GetSelectedItem() return nil end', 0),

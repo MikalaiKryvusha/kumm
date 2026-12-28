@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+28 December 2026 · [Magic focus, equipped row and confirmation](../../researches/oblivion/magic_selection.md#installed-full-ru-d13). Full RU, 1.512.105.0.
+
 For [KRINIK's KOMP build](../../GOAL.md#who-komp-is-for), use the current runtime and his agreed gameplay as the basis for verification. [Delivery procedure](../../HOUSE_RULES_REFERENCE.md#rule-62).
 
 28 December 2026 · [Basement study gates and container rows](../../../OblivionRemastered/researches/132_instances.md#basement-study-gates-and-container-rows). See [both desks](../../bugs/316_komp_basement_chests_empty_themselves.md).

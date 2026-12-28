@@ -83,6 +83,7 @@ LIGHT = TARGET + CLEAR + MOVE
 READY = TARGET + CLEAR + MATCH + ' return "ready"'
 FOOTER = """
  local function visible(x) return valid(x) and x:IsVisible() and x:GetRenderOpacity()>0 end
+ local shortcut=arg=="Удалить" and "Shift + ЛКМ" or "Shift + LMB"
  local hit=nil
  for _,footer in ipairs(FindAllOf("WBP_Modern_Menu_Player_Footer_C") or {}) do
   local box=visible(footer) and footer.BA_Box
@@ -91,7 +92,7 @@ FOOTER = """
     local w=box:GetChildAt(i)
     if visible(w) and visible(w.Text_ActionName) and w.Text_ActionName:GetText():ToString()==arg
       and visible(w.KeyboardOverlay) and visible(w.InputKey) and visible(w.InputKey.text_block)
-      and w.InputKey.text_block:GetText():ToString()=="Del" and valid(w.InputActionWidget) then
+      and w.InputKey.text_block:GetText():ToString()==shortcut and valid(w.InputActionWidget) then
      local action=w.InputActionWidget.EnhancedInputAction
      if valid(action) and not action:GetFName():ToString():lower():find("saveload",1,true) then
       if hit then return "duplicate button" end
@@ -207,7 +208,7 @@ class Magic:
         print("button:", result)
 
     def ask(self, how):
-        """The question after the button or the key. "" when none came in three seconds."""
+        """Only the button may open a question here. Delete is a negative control."""
         if how == "button":
             self.press()
         elif how == "key":
@@ -262,12 +263,17 @@ class Magic:
 
     def d1(self):
         water = self.new(WATER)
-        for how in ("button", "key"):
+        for how in ("key", "button"):
             self.fresh()
             before = self.names()
             self.light(water)
             self.g.still(f"D1_{how}_page", 3840)
             said = self.ask(how)
+            if how == "key":
+                if said or self.ready() != "ready" or self.names() != before:
+                    raise SystemExit("Delete must leave the selected spell and list untouched")
+                self.r.check("D1 Delete no longer requests removal", True, "unchanged", "unchanged")
+                continue
             self.g.still(f"D1_{how}_question", 3840)
             self.r.check(f"D1 {how}: one question with the name of the spell", water in said, said, water)
             self.confirm(said, water)
@@ -291,7 +297,7 @@ class Magic:
             known = sorted(x["name"] for x in self.page())
             self.r.check(f"D2 {way}: nothing is lost", known == before, sorted(set(before) ^ set(known)), [])
         self.light(water)
-        said = self.ask("key")
+        said = self.ask("button")
         self.confirm(said, water)
         known = sorted(x["name"] for x in self.page())
         self.r.check("D2 a request after three refusals works", known == sorted(x for x in before if x != water), sorted(set(before) ^ set(known)), [water])

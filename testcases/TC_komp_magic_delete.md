@@ -2,13 +2,14 @@
 
 Created 27 December 2026. Parent [visible action in Magic](../bugs/251_komp_delete_spells_ru.md). Partial [RU and EN game checks](reports/2026-12-28_komp060_live29.md). Physical navigation and the complete case matrix remain open.
 
-Goal: the footer, Delete, Shift-click and controller combination request deletion of exactly the indicated ordinary spell. No other preset or equipment changes. Source: 1.512.105.0 Full f17, q0a and plan 189 row 4. The legacy plugin is excluded from a candidate that exercises this module. No changes to Fixed.
+Goal: Shift + left click on the row, the footer and View + A request deletion of exactly the indicated ordinary spell. Delete must have no effect on the spell list. No other preset or equipment changes. Source: [owner decision of 28 December](../bugs/251_komp_delete_spells_ru.md), 1.512.105.0 Full and plan 189 row 4. The legacy plugin stays excluded. No changes to Fixed.
 
 Stand controls for D1–D4, [selection evidence](../researches/oblivion/magic_selection.md). Navigate once. Before a request and again at Yes, require the expected row, inventory index, highlighted list item, hover and selected object to agree. Reject a duplicate name, a wrong row with the same hover, a missing selection, an unrelated modal or a quick wheel. A delayed match may settle without another movement. In D3 check the second target against the original question. In D4 stop on the first unexpected modal without answering. Check fresh valid input after refusals. Physical appearance and actual deletion still require the protected run.
 
 | Case | Expected observation |
 |---|---|
-| D1 smoke | Full RU, disposable hero. Select a non-starting spell such as Water Breathing. The new native footer button opens exactly one question with that name. Yes removes just that ID, the visible list and the detail panel update, no duplicate confirmation. Repeat via Delete in Full EN. |
+| D1 smoke | Full RU and EN, disposable heroes. Use Shift + left click over an ordinary spell. Require one named confirmation. Yes removes only that ID. Repeat through the footer on a new spell. Check the visible list and detail panel. |
+| D1a | Press and repeat Delete in Magic. Expect no question, deletion or input subscription. Keep the gameplay HideUI binding. On keyboard the footer reads Shift + ЛКМ or Shift + LMB. Check active controller hints separately. |
 | D2 | No, Escape and closing Magic while waiting preserve the entire set. Verify dismissal before any cleanup. A prompt still visible before a fallback No leaves that method unproven and the run non-green. Never answer a changed prompt. Try a new valid request after each. A delayed or duplicate reply cannot remove a second spell. |
 | D3 | Change sort, page, chosen item or the inventory while confirmation is pending. A mismatched identity cancels. Sort by cost and repeat with two same-name spells of different IDs. |
 | D4 | Heal Minor Wounds, Flare, innate powers, lesser powers, scroll, disease, active effects, empty list, hidden menu and an open quick wheel cannot be deleted. Try an ordinary spell after each. |

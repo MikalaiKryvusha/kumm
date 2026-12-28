@@ -60,3 +60,11 @@ At 17:56 the owner approved the two restoration commands. The game acknowledged 
 
 - ✅ D1 by the button and by the key Del, Full RU, a disposable hero: the question names «Звездный свет», «Да» takes this spell alone from the list on the screen and from the hero, no second question. Eight checks of eight, [report](../testcases/reports/2026-12-27_komp060_d6.md), stills `D1_button_*` and `D1_key_*` of the run.
 - Owed: D2 to D4, Full EN, D5 to D7, D6 with a restart behind the deletion.
+## 28 December 2026 · New input contract
+
+[Installed build 10](../testcases/reports/2026-12-28_coord34.md#magic-shortcut) passed the negative Delete case and native button confirmation and cancellation in Full RU. Input combinations passed controlled callbacks. Physical input remains unverified.
+
+[OWNER] 18:53–18:55 Minsk · «Можем удаление заклинаний вернуть на Shift + ЛКМ по заклинанию? Так проще?» · «Сможем такую комбинацию писани внизу на панели кнопок?» · «Для геймпада это как будет сделано?» · «Убираем Del, переделываем на более простой вариант Shift + ЛКМ»
+
+INTENT: build 9 registers a global Delete key watcher despite an existing item click action. The owner wants Shift + left click on the spell, with an accurate footer. Keep the native button and View + A, exact identity checks, confirmation and cancellation. The gameplay HideUI key is unrelated. [Input cases](../testcases/TC_komp_magic_delete.md).
+

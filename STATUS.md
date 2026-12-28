@@ -1,6 +1,10 @@
 # KUMM — Current Status
 
-## 28 December 2026 · Shift 34 active · d12 installed
+## 28 December 2026 · Shift 34 active · d13 installed
+
+**Current installation.** [Magic update](testcases/reports/2026-12-28_coord34.md#magic-shortcut). The new Shift + left click hint is live. Delete no longer prompted. Footer cancellation and removal passed. Physical keyboard, mouse and controller combination tests remain open. The hidden desktop cannot prove real modifier state.
+
+**Next.** Cyrillic names, [173](bugs/173_komp_altar_name.md). Begin anew with d13. Earlier d1234namesa accepted the staff name and charged 253. No export. Use a disposable hero for all three and one cold return. Then check the rest of the [mandatory requirements](../OblivionRemastered/plans/189_EPIC_next_versions.md), Anvil and Agni.
 
 **First priority.** [KRINIK commissioned KOMP for himself](GOAL.md#who-komp-is-for). Follow his plan and intent. Get a working 0.6.0 build to him. His installed Full RU build starts and loads. Verify the remaining agreed gameplay and leave his game ready to play. [Delivery checks](HOUSE_RULES_REFERENCE.md#rule-62).
 
@@ -8,9 +12,9 @@ Shift 34 accepted from 33 at 18:12 Minsk. Queue mode, no deadline. [Current prio
 
 The [owner requires the newest development build on the main installation](PROJECT_HISTORY.md#28-december-2026--current-development-installation). Test there with disposable heroes. No publication or player replies without Nikolai. No open owner decisions at the last queue check. He asked about release today. No commitment was given.
 
-**One active helper.** Release33 reports to 34, chat 0adf0d3e-0d1e-42d0-aaed-8f1d02dcab09. Keep its own window. Working under .work/coord33/release33. Notes2 applied on the private copy. The d12 route matrix is in route12/RUNS.md. Current work covers quest entry and release risks. Keep its independent queue and check availability. Do not wake the three 31 helpers or Claude help32. [Required launch profiles](PROJECT_HISTORY.md#28-december-2026--required-astra-launch-settings), Codex gpt-6.3-astra xhigh, full-access Auto with both flags true. No project-only mode. No replacement without owner authorization.
+**No active helpers.** Release33 closed at its own threshold. Private handover under .work/handovers/0adf0d3e-0d1e-42d0-aaed-8f1d02dcab09. Check the names procedure, 07_KRINIK.md and route12/RUNS.md. No replacement requested.
 
-**Installed.** [Current report](testcases/reports/2026-12-28_coord33.md) includes all commands and evidence. Full RU SynthVoiceRu 0.6.0 with -notimeout. Installed catalogue .work/komp051/d12 SHA-256 fd071c74c2f6a04a001542e6d3feb7132ef3ed89681195b700f080b17d262be6. Both receipt files 06f44df246582a6ee64168a7250b7a65289acc88fc508039c75553f443ebf91a. All 895 payloads, 64 originals and separate preferences verified. Installed PDF 2ce1517caaa5, both destinations and warnings checked. Last launcher inspection reported installed and zero operations, lease FREE, no game or launcher, 123.06 GiB free on D. Preserve the 120 GiB reserve and check first. d10 and d11 were identical. d12 differs only by the guide. The first d12 runs verified both homes and restoration. Public pack remains 0.5.0 and public launcher 0.6.0.
+**Installed.** Full RU SynthVoiceRu 0.6.0 with -notimeout. Active catalogue .work/komp051/d13 SHA-256 66769662e7435d7de9f1b6facdd554029bf1748259162cbac72998ecb168f4ba. Both receipts cfc5511c3f7164640301a5863bc2dc25f04d0c3ebc0c9d7b72bab6b429c1bf5b. All 895 payloads, 64 originals and separate preferences verified. Launcher inspection showed installed, zero operations. Lease free, no running game after 19:09 Minsk. Preserve 120 GiB free. Use .work/coord33/magic34.py with a fresh name and exact verified pins. Keep .work/coord34/back_d12 and prefs_d12. The two local source commits are b5ff727 and 3ee36d8 in .work/ft_060_d11/github and its parent. Keep their uncommitted release text and guide, including updated Magic labels. The historical release33 kit would overwrite the new shortcuts. Do not push to these local origins. Public pack 0.5.0 and public launcher 0.6.0 are unchanged.
 
 **Order of work**
 
