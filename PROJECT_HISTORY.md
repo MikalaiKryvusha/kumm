@@ -1,5 +1,14 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Mod survey
+
+[OWNER] 28 December 2026 11:03 Minsk · «Отправь одного агента нового на разведку модов в нексус. По нашим: есть ли новые версии.
+В остальном искать то, что до этого мне не показывали, хорошие полезные популярные моды которые подходят по духу к нашей сборке - расширяют мир, углубляют механики, приносят QoL фичи. Сверстать мне отчет по модам на отсмотр, по аналогии, как раньше верстали.»
+
+[OWNER] 28 December 2026 11:04 Minsk · «И может в мастерскую Стим, если там есть моды».
+
+Coordinator 30 assigned one additional RemoteLLM colleague, nexus30. Check the installed candidate and published edition separately. Keep the vote history separate from previous pages. The [Steam hub](https://steamcommunity.com/app/2623190/) has no Workshop tab. Its app workshop route redirected to the general Steam Workshop. Steam appdetails confirmed 2623190 and no Workshop category. No account or package download involved.
+
 ## 28 December 2026 · Autonomous helpers
 
 [OWNER] 28 December 2026 10:13 Minsk · «Продолжаем делать сборку 0.6.0. где мы? Статус. И подними трёх помощников, которые будут работать автономно но под твоим руководством и без остановки, но пока у них не переполнится контекстное окно, а там в конце - выполнят процедуру мягкого закрытия чата.

@@ -1,6 +1,6 @@
 # Bug 323 · Unexplained health loss in a neutral sword trial
 
-**Status:** stand corrected, full matrix open. Full RU d8, Steam 1.512.105.0. No confirmed player defect. 28 December 2026 01:06 Minsk. [First 30 contacts and controls](../testcases/reports/2026-12-28_komp060_combat29.md).
+**Status:** stand corrected, [full matrix passed in one run](../testcases/reports/2026-12-28_komp060_combat30.md). Full RU d8, Steam 1.512.105.0. No confirmed player defect. 28 December 2026 01:06 Minsk. [First 30 contacts and controls](../testcases/reports/2026-12-28_komp060_combat29.md).
 
 ## Evidence
 
@@ -10,7 +10,7 @@ Protected d829hits, ordinary steel longsword against a fresh brown bear at Stren
 
 - [x] Observe HP timing on new targets. The diagnostic 99 hit on ff0009a9 dropped from 140 to 127.33135223 at 0.713 s and stayed there. At skill 100, ff0009ab dropped from 140 to 127.09985352 at 0.734 s, followed by 41 more decreases through 119.59985352 at 1.483 s. Loss rate after contact 10.01 HP/s. At the final read 102.09985352 remained. See HitTrace in the run's UE4SS.log. The first 99 trial was not instrumented. Its cause is still an inference. Exit 0, 64/64 originals and separate preferences restored.
 - [x] Used independent timed samples to detect sustained post-contact loss on an eligible light blade hit. NEW_combat_skills.md, Ranks, secondary effects and costs, identifies a chance of damage over three seconds at floor(skill / 10) per second starting at rank 75. Log these extra trials separately. Only an observed sustained loss can trigger a bounded new trial on a fresh target. Never retry a plain mismatch, an unrelated loss profile, a loadout or transport failure. Keep the 0.002 and 0.02 checks unchanged.
-- [ ] Require both difficulty tables, exact loadout, real inventory rows, combat log and per-hit losses before accepting any new series. Verify guard restoration.
+- [x] Require both difficulty tables, exact loadout, real inventory rows, combat log and per-hit losses before accepting any new series. Verify guard restoration.
 
 ## d829blades, 28 December 01:19–01:28 Minsk
 
