@@ -1,5 +1,11 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Single NordVPN reconnect
+
+[OWNER] 28 December 2026 11:20 Minsk · «Начал сильно интернет лагать на компе. Нужно очень аккуратно автоматически переподключить норд ВПН.»
+
+The request authorized this one reconnect. The game was closed and the guard had already verified 64 files. After an attempted fallback script was rejected, the coordinator used one direct connection request to a different online server in the same country. The provider logged disconnect at 11:23:03.235 and connection at 11:23:04.789. Provider protection, the mesh, two independent HTTPS services and the existing owner page returned. Ten out of ten echo requests answered, 29.4 ms mean. The small transfer showed no sustained improvement on a later check. No recurring watcher, service restart or startup change. Preserve the earlier remote-access lesson in EXPERIENCE.md.
+
 ## 28 December 2026 · Mod survey
 
 [OWNER] 28 December 2026 11:03 Minsk · «Отправь одного агента нового на разведку модов в нексус. По нашим: есть ли новые версии.
