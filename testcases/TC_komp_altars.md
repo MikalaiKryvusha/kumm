@@ -7,6 +7,8 @@
 
 ## Current price checks · 28 December 2026
 
+[Live observations](reports/2026-12-28_coord33.md#installed-spell-altar). The final fire spell row, not the input offsets, identifies the job. The 60 and 2 requests yielded 63 points for 3 s. Controls for the ring must check ItemToEnchant_Text even before the player names the ring. On a new name, check the selected item separately from the editor, prices, wallet and selected gem. Reject conflicting labels, another root, missing item caption, duplicate paths and mismatched totals before paying.
+
 [Decision 075](../interviews/interview_075_altar_power.md). The previous A and B price expectations describe the old module. Keep their spell limits, gem and merchant controls.
 
 | Case | Action | Expected result |
