@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Scope of the storage check
+
+[OWNER] 18:28 Minsk · «Как вы меня этими столами заебали сегодня! Какая-то блять пустяковая мелочь, а возведена вами блять в статус какой-то вселенской проблемы и трагедии нахуй!» · «Типа более важных и ценных вещей нихуя нет по сборке, чем блять эти два стола ебанных»
+
+[OWNER] 18:30 Minsk · «Делай так, чтобы в контейнерах в домах вещи не пропадали и все, забить нахуй хуй на эти столы. Вещи в них не пропадают - сделал это, это проверил, и пошел дальше работать над 0.6.0 к релизу!»
+
+[OWNER] 18:32 Minsk · «Ты понял, что эти два стола - ебанная мелочь в масштабе того, что мы делаем в KOMP?» · «Как планируешь исправить твои руководства, чтобы это не повторилось впредь такое твое поведение?»
+
+[OWNER] 18:34 Minsk · «Какого хуя у тебя в приоритете какие-то там игроки, а не ценности КРИНИКА?» · «ТЫ БЛЯТЬ ДЛЯ КОГО ДЕЛАЕШЬ СБОРКУ? КТО ЗАКАЗЧИК И ВЛАДЕЛЕЦ ПРОЕКТА?!»
+
+[OWNER] 18:35:58 Minsk · «Меняй нахуй все руководства!!! КРИНИКА ПЛАН И ЗАДУМКА НА ПЕРВОМ МЕСТЕ! ПОЛУЧЕННАЯ КРИНИКОМ РАБОЧАЯ СБОРКА В ПРИОРИТЕТЕ! ЗАКАЗЧИК И ВЛАДЕЛЕЦ ПРОЕКТА - КРИНИК, СБОРКА ДЕЛАЕТСЯ ДЛЯ НЕГО ПО ЕГО ЗАКАЗУ.»
+
 ## 28 December 2026 · Shift 33 · d10 installed and verified
 
 Shift 32 confirmed handover to the sole coordinator 33. All three helpers acknowledged directly. Follow [the shift procedure](AGENT_GUIDE.md#the-coordinators-shift). Preserve their current work and individual windows. Queue mode, no deadline. The coordinator alone controls integration and protected game runs. At 16:42 Minsk the lock was free, no running game or launcher, 124.71 GiB free on D. Player watch from 16:38 and private pages checked. [Recovery checklist](testcases/TC_quality_m_051.md). No publication or player replies.
