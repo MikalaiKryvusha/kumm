@@ -42,4 +42,4 @@ The rows a broken file has lost take the quality levels and not the defaults: th
 
 ## Links
 
-[Bug 301](301_DONE_komp_reset_slider_forgets.md) · [bug 303](303_komp_first_start_mark_before_numbers.md) · [bug 315](315_komp_water_rays_one_failed_question.md)
+[Bug 301](301_DONE_komp_reset_slider_forgets.md) · [bug 303](303_komp_first_start_mark_before_numbers.md) · [bug 315](315_DONE_komp_water_rays_one_failed_question.md)

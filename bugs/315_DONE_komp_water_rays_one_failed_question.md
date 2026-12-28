@@ -1,6 +1,6 @@
 # Bug 315 · Ray-traced water: one failed question to the game counts as «no ray tracing», and the start then saves «off»
 
-**Status:** 🔧 repaired in build 40, branch `feature/bug-315` of both pack repositories, public d7f78ac, private 949d67a. [Installed build 42](../testcases/reports/2026-12-28_coord35.md) passed normal start. First query failure remains open in the game.
+**Status:** ✅ DONE. Repaired in build 40, branch `feature/bug-315` of both pack repositories, public d7f78ac, private 949d67a. [Build 42](../testcases/reports/2026-12-28_coord35.md#single-failed-query) passed both W17 starts.
 **Severity:** S3, nobody has seen it in the game
 **Version/build:** KrinikOblivionGraphics build 39, composition f17 of 0.5.0, catalogue b27f6a4bcaab · **When/context:** 2026-12-27, found by the independent reader of the release, [findings 12 to 14](../reports/komp050_review_2026_12_27.md)
 
@@ -38,7 +38,7 @@ Points 1 to 3 and the header are done on 27 December 2026, 13:34. Case W10 waits
 - Twins: the pattern «asked and answer» was searched in all twenty modules, `pcall` with its answer in one value stands nowhere else.
 
 Hygiene: `test_water_rays.lua` 22 of 22 and `test_water_page.lua` 13 of 13, the two new cases of the start are red on build 39.
-Functional run: the [28 December normal start](../testcases/reports/2026-12-28_coord35.md) kept the choice on. The underground pool and marble still show highlights. The left edge of the marble differs at fixed exposure. Keep the failed query separate in [W17](../testcases/TC_komp_water_rays.md).
+Functional run: the [28 December normal start and controlled failure](../testcases/reports/2026-12-28_coord35.md) kept the choice on. W10 highlight differences remain separate.
 
 ## Decisions made without the owner
 
@@ -47,3 +47,9 @@ Functional run: the [28 December normal start](../testcases/reports/2026-12-28_c
 ## Links
 
 [Plan 187](../../OblivionRemastered/plans/187_epic186_phase1_trial_run.md) · [bug 301](301_DONE_komp_reset_slider_forgets.md)
+
+## ✅ STATUS: DONE (28 December 2026 20:36 Minsk)
+
+Hygiene: build 42 from d13 passed 22 module and 14 page cases. Local negative control rejected the original as a failure fixture.
+
+Functional run: [W17](../testcases/reports/2026-12-28_coord35.md#single-failed-query). Exactly one controlled query exception. The game retried at world entry. Saved On, hardware and reflection flags survived the Vilverin exit. Verified the installed original after testing.
