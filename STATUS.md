@@ -4,7 +4,7 @@
 
 **Current installation.** [Magic update](testcases/reports/2026-12-28_coord34.md#magic-shortcut). The new Shift + left click hint is live. Delete no longer prompted. Footer cancellation and removal passed. Physical keyboard, mouse and controller combination tests remain open. The hidden desktop cannot prove real modifier state.
 
-**Next.** Cyrillic names, [173](bugs/173_komp_altar_name.md). Begin anew with d13. Earlier d1234namesa accepted the staff name and charged 253. No export. Use a disposable hero for all three and one cold return. Then check the rest of the [mandatory requirements](../OblivionRemastered/plans/189_EPIC_next_versions.md), Anvil and Agni.
+**Completed for KRINIK.** [Custom Russian names](testcases/reports/2026-12-28_coord34.md#cyrillic-names) survived a full restart of d13 on the same disposable hero. The normal water-ray state was on in both processes. Check the [remaining mandatory cases](../OblivionRemastered/plans/189_EPIC_next_versions.md) for graphics and weapon controls. W10 water, floor and metal first. Keep Anvil and Agni in the gameplay queue.
 
 **First priority.** [KRINIK commissioned KOMP for himself](GOAL.md#who-komp-is-for). Follow his plan and intent. Get a working 0.6.0 build to him. His installed Full RU build starts and loads. Verify the remaining agreed gameplay and leave his game ready to play. [Delivery checks](HOUSE_RULES_REFERENCE.md#rule-62).
 

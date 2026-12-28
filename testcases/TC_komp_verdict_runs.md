@@ -62,6 +62,6 @@ No row can be closed by reading any more: records, files and code of all 156 mod
 
 ## G. Beside the verdicts, three bugs that need one look each
 
-- [bug 173](../bugs/173_komp_altar_name.md): a spell and a staff with a Russian name, save, restart, look again, then a potion.
+- [bug 173](../bugs/173_DONE_komp_altar_name.md): a spell and a staff with a Russian name, save, restart, look again, then a potion.
 - [bug 254](../bugs/254_komp_skill_descriptions.md): the class editor, the four texts.
 - [bug 199](../bugs/199_komp_character_import.md): the hint F at the opening of the editor, a film of 60 frames, only when somebody repairs it.
