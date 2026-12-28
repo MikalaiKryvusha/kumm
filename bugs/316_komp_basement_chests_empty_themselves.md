@@ -23,6 +23,12 @@ A hero lays things into the desk in the basement of his house in Bruma or Cheydi
 
 TWINS: the same audit asks every house of the hero in the pack, `.work/team21/life21/audit_treasure.md`. In the mods of 0.6.0 there were 19 more, repaired on 27 December 2026 in d7dc2e4 and never in a player's game.
 
+## 28 December · d8 storage audit
+
+The two reset flags are absent from the winning desk templates on d8. The 47 placements comprise 46 references owned by HouseBasements and its override of Oblivion.esm:03CA40. The old Bruma desk 000F26 used 024466 and now uses 00514A. Cheydinhal 002D86 changed from 024458 to 005137. Both preserve the room, purchase parent, initial disabled flag and default contents. See [the independent checks and limits](../testcases/reports/2026-12-28_komp060_team30.md).
+
+The old probe creates arrows at the destination. It cannot verify a debit from the player, retrieval or a cell reset. Check both inventories through a real transfer and return, two protected cold loads, independent 24 and 73 hour branches and a same-house witness. Keep the migration case open.
+
 ## Links
 
 [Game map](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), «What a mod of places and nature can break without a word» · EXP-0906

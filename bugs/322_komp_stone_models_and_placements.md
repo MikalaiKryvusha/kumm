@@ -21,6 +21,10 @@ The [d7 check](../testcases/reports/2026-12-28_komp060_d7.md) reports both ACTI 
 
 AltarESPMain.esp also moves 05DAC3 and 0A05E0 slightly in height before the stone plugin disables them. Check the actual winning stock transforms in the clean control.
 
+## 28 December · Full d8 and the winning placements
+
+The table above compares against Oblivion.esm alone. The [d8 audit](../testcases/reports/2026-12-28_komp060_team30.md) found 193 AltarESPMain overrides. In Belda02 the distance from 0252E2 to 000F02 changes from zero to 6.0015. The remaining distance from 025354 is 2.5408. The nearest original for 000F02 has therefore changed. Preserve both identities for the live comparison. In Piukanda the nearest replacement for 0A05E0 lies 512.006 units away and already matches 0A05BF. The five unpaired positions are geometric evidence only. Do not infer the number of lost pickups.
+
 ## Acceptance
 
 - [ ] Compare clean and Full with a fresh protected slot. Inspect meshes, collision, visible activation prompt, placement and the number of distinct usable stones before activating. Stop on missing targets. Start with Anutwyll and Piukanda.

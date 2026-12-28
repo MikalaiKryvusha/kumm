@@ -1,14 +1,26 @@
 # KUMM — Current Status
 
-## 28 December 2026 · Coordinator 29 · closed for the night
+## 28 December 2026 · Coordinator 30 · private 0.6.0 d8
 
-[Owner's instructions](PROJECT_HISTORY.md#28-december-2026--shift-29) at 00:24 and 01:31 Minsk. Soft closure began at 01:46:23. No successor tonight. Director 2 left a [private handover](.work/handovers/bc06255c-465c-4eea-aab0-1d653cf8ac38/STATUS.md). No other seat active. The owner will resume work. The film stays parked.
+[Owner's request](PROJECT_HISTORY.md#28-december-2026--autonomous-helpers) at 10:13 Minsk. [Team launch](testcases/reports/2026-12-28_helpers30.md). Coordinator 485e0be6-3266-4641-b2a2-53b705dfd597. Each seat confirmed acceptance and has independent work under .work/coord30/<seat>. Check live state before messaging. Only the coordinator controls the game. Film stays parked. No release authorization.
+
+| Seat and RemoteLLM ID | Current work | Next |
+|---|---|---|
+| vault30 · 7bcf404e-605e-4c95-8a10-5bfe984125c1 | Reproducible transfer and retrieval in 316 | Same-house reset controls, failure and recovery |
+| world30 · 484d468c-4c7e-4d14-8d27-bba26b364a79 | Stage changes, 319, 322 and d8 overrides | Compare all stone pairs and settlement checks |
+| magic30 · ac868849-8aac-4411-9a75-3f4ef80dffa4 | Prompt dismissal and real focus, 317 | Nonstandard spells, input and variants. Notify this seat when the game closes for its offline C++ tests |
+
+**Active run.** d830combat opened on the separate hero. Machine lock kumm-pack15 expires at 12:00:28 Minsk. Check the actual process, lock, guard and channel before any action. No other launch. Verified d8 895/895 before boot. Temporary receiver cf77b8a23330, unchanged actions, backed up 64 originals. On completion check the full CSV, close with the pack15 guard, rehash the originals, restore .work/coord30/prefs_combat and .work/coord30/before_main.lua, check d8 and release the lock. No retry of a blocked request. The work queue below continues.
+
+### Baseline from the close of shift 29
+
+[Previous instructions](PROJECT_HISTORY.md#28-december-2026--shift-29). Director 2 left a [private handover](.work/handovers/bc06255c-465c-4eea-aab0-1d653cf8ac38/STATUS.md).
 
 **Installed.** [Private 0.6.0 d8](testcases/reports/2026-12-28_komp060_d8.md), Full RU SynthVoiceRu, ec4a9a828555. Launcher 0.6.0 preserved -notimeout. All 895 installed hashes match. No game, launcher or shared lock. After the last run, verified all 64 originals, extra preferences and developer receiver c4d5b6811467. Public GitHub has [pack 0.5.0 and launcher 0.6.0 only](testcases/reports/2026-12-28_komp050_retire.md). Both README downloads checked. No publication without Nikolai.
 
 **Sources.** Use .work/ft_060_d6 and github, private 9b79d1b (d8 at 3286aea plus tests), public 6cb5391. Never push to those worktree origins. Keep both pairs. Incremental bundles in order: .work/coord28/d6/private.bundle and public.bundle, .work/coord29/private.bundle and public.bundle, private_d8.bundle and private_combat.bundle. [Prerequisites](PROJECT_HISTORY.md#27-december-2026--shift-28-at-handover). Reconcile both real repositories and review before release. Keep D above 120 GiB and retain .work/trial047/f17, .work/komp051/d6 through d8, .work/pack15, coord21, coord28 and coord29.
 
-**Start here after the owner's return.**
+**Work queue**
 
 1. Check shared lock and running processes first. Read [guard and module paths](testcases/reports/2026-12-28_komp060_live29.md). Use the protected run plan .work/coord28/run_d6_upgrade.md with PACK=d8 and no initial switch. Check receipt with .work/coord27/go.sh check. Use a fresh name and fresh snapshot of extra preferences via .work/coord28/prefs.py. Use the reviewed single-thread receiver only for a protected boot, keep the private actions, restore and rehash after. Never retry a blocked request. Never reuse a previous run folder.
 2. Finish [neutral combat](testcases/reports/2026-12-28_komp060_combat29.md) on a fresh hero from .work/save276/overlay_clean. Run the full .work/ft_060_d6/testcases/tools/komp_combat_skills.py on the stand, including the 150 block and two hidden shots. Require 62 cases in one run and both neutral tables. No use of the old session-specific diagnostic wrappers. [Bug 323](bugs/323_komp_neutral_hit.md). Observe frame cost separately.
