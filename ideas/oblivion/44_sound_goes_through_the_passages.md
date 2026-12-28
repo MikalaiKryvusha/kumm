@@ -1,6 +1,6 @@
 # The noise of a fight goes through passages and doors, not through walls
 
-**Created:** 2026-12-27 17:47 +03:00 · **Parent:** [Dungeon Detection Fix, Nexus 2195](nexus-2195.md) · **Status:** deferred beyond 0.6.0 by [the owner's decision](../../PROJECT_HISTORY.md#28-december-2026--media-during-testing-and-confirmed-scope). [OWNER] 28 December 2026 21:40 Minsk · «Дальность тревоги выносим.» No later release assigned.
+**Created:** 2026-12-27 17:47 +03:00 · **Parent:** [Dungeon Detection Fix, Nexus 2195](nexus-2195.md) · **Status:** location-dependent distance scheduled for [the next version after 0.6.0](../../PROJECT_HISTORY.md#28-december-2026--alarm-distance-in-the-next-version), currently 0.7.0. [OWNER] 28 December 2026 22:06 Minsk · «В следующей версии дальность тревоги и делаем»
 **Outbound:** the formula of detection, [GAME_ARCHITECTURE_INTERNAL_MAP.md](../../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) · recon by combat23, 27 December 2026
 
 [OWNER] 27 December 2026 17:44 to 17:45 Minsk, on the page of the mods · chosen «В подземельях 14 метров, в городах 57» · «Проработать распространение звука в открытых и замкнутых пространствах через трассировку пути, как это работает в 3Д окружении.»
@@ -12,6 +12,26 @@ Today one number holds for everything, `iCrimeAlarmRecDistance`, 1000 units, 14 
 ## The near part
 
 The target is 1000 inside dungeons and 4000 in towns. Open terrain outside towns is unresolved. Verify the setting across transitions and a reload. At 40 metres test a guard hearing theft in town and a bandit behind a dungeon wall staying out of the fight. The recon must distinguish town houses from dungeons and identify the correct engine event.
+
+## First 3D route experiment
+
+**Required behavior for the next version.** [28 December, 22:08 Minsk](../../PROJECT_HISTORY.md#28-december-2026--alarm-distance-in-the-next-version). Use a matched event and an eligible listener 3 m from the source. Prevent sight, scripted alerts and unrelated combat from triggering the response. Record the actual hearing decision and the listener's resulting alarm. Test both a fight and a crime.
+
+|Case|Expected observation|
+|---|---|
+|3 m, open space|The listener hears the event and raises the alarm.|
+|3 m, two rooms separated by a solid wall 1 m thick, no other audible path|No direct transmission. No alarm from that sound. A finite cost for crossing this wall would violate the rule.|
+|Same endpoints, open bypass|Ignore the blocked 3 m shortcut. Evaluate the route through the opening. Close it and repeat with a fresh event. A cached open route must not survive closure.|
+|5 m apart, 60 m detour|Neither of the chosen radii reaches the listener via that detour.|
+|At each range and just beyond it|Log the actual path and stock threshold comparison. Preserve the existing boundary convention. A missing geometry result is inconclusive, never evidence of a blocking wall.|
+
+Use the 3 m open and sealed cases as release acceptance checks. Capture the route and response during the gameplay check under [rule 4](../../HOUSE_RULES_REFERENCE.md#rule-4).
+
+[AI] [Question of 28 December](../../PROJECT_HISTORY.md#28-december-2026--alarm-distance-in-the-next-version). Use the existing NEW_alarm_distance and NEW_sound_routes studies in .work/ft_060_combat/researches. In 1.512.105.0 both the initial candidate search and later distance comparisons matter. A late check cannot recover an omitted listener. Establish the recipient and event at both stages before changing the game. Keep player audio, visual detection, victim reactions and bounty logic separate.
+
+- Bake the final 3D geometry for one street, one house and a multi-room dungeon. Link actual apertures, windows and stairs, keeping floors distinct. A travel link alone proves no acoustic opening. Use direct 3D segments when clear. Test actual door states and invalidate affected routes on changes.
+- For the first comparison use one bounded Dijkstra traversal per event shared by the listeners. Cost is travelled distance plus measured nonnegative penalties for bends and barriers. Propagate from the actual sound position. Do not equate the paths an actor can walk with the paths sound can take. No per-frame pathfinding. Reject stale results after load, keep the stock decision on missing evidence and count such fallbacks separately from an observed sealed space.
+- Run alongside the game without changing recipients first. Compare actual routes and listeners for open and closed doors, a direct view, a long detour and rooms above each other. Check the existing frame budget before enabling any behavior change. No penalty or outdoor range was agreed in the question. [/AI]
 
 ## The far part, accepted when
 

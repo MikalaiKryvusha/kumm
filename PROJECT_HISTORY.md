@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Alarm distance in the next version
+
+[OWNER] 22:06 Minsk · «В следующей версии дальность тревоги и делаем»
+
+[OWNER] 22:07 Minsk · «Понятно, как сделать трассировку пути звука по 3д пространству окружения мира?»
+
+[OWNER] 22:08 Minsk · «Чтобы через метровую стену за три метра из помещения в помещение звук не передавался насквозь через стену, но в трех метрах открытого пространства чтобы звук передавался и поднимал тревогу»
+
+This assigns the change deferred at 21:40 to the next version after 0.6.0. [Plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md) calls that release 0.7.0. [The earlier choice](ideas/oblivion/44_sound_goes_through_the_passages.md) sets 14 metres in dungeons and 57 in towns. The owner did not change those distances.
+
+The 22:08 instruction makes the equal-distance open and blocked cases required behavior. A radius alone cannot pass them. [The proposed experiment](ideas/oblivion/44_sound_goes_through_the_passages.md#first-3d-route-experiment) separates the AI hearing test from player audio. The choice of algorithm is an engineering proposal.
+
 ## 28 December 2026 · Start with the sources of the decisions
 
 [OWNER] 22:03 Minsk · «С неточных ссылок и начнем. Я хочу, чтобы меня ты понимал точно.»
@@ -10,7 +22,7 @@ The three warnings at close concerned attribution. Each document already had a l
 |---|---|---|
 |[Shift](#28-december-2026--end-of-the-working-day), 21:43 and 21:58|Close softly now and end work for the day.|The later instruction superseded waiting for the threshold. No new coordinator tonight.|
 |[Skeletons](#28-december-2026--intact-skeletons-on-the-shore), 21:53–21:57|Find a simple fix. Put the complete bodies on the shore and keep them intact there.|The owner suggested a force pulling them apart. Testing a dry patch, ground contact and the initial pose is the coordinator's proposed experiment. No cause established.|
-|[Release](#28-december-2026--media-during-testing-and-confirmed-scope), 21:40|Defer alarm distance only. Keep the remaining agreed 0.6.0 work.|No destination version was named for the alarm change. The earlier recommendation to defer two more items was not accepted.|
+|[Release](#28-december-2026--media-during-testing-and-confirmed-scope), 21:40|Defer alarm distance only. Keep the remaining agreed 0.6.0 work.|[At 22:06](#28-december-2026--alarm-distance-in-the-next-version) the owner assigned the alarm change to the next version. The earlier recommendation to defer two more items was not accepted.|
 
 ## 28 December 2026 · Working queue before the close of shift 35
 
