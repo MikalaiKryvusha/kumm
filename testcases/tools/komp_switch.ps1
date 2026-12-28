@@ -22,6 +22,7 @@ $ErrorActionPreference='Stop'
 $game=(Resolve-Path 'D:/Games/Oblivion/Oblivion_Remastered').Path
 $folder=(Resolve-Path $Pack).Path
 $receipt="$game/.komp/installation.json"
+if(Test-Path -LiteralPath "$game/.komp/restore.pending.json"){throw 'Unresolved restore. Inspect the transaction before switching.'}
 if(Get-Process 'Oblivion*','KrinikOblivionLauncher*' -ErrorAction SilentlyContinue | Where-Object {$Beside -notcontains $_.Id}){throw 'The game or the launcher is running'}
 if($Apply -and !$Backup){throw 'Name a new -Backup folder'}
 if($Backup -and (Test-Path $Backup)){throw 'The backup folder already exists'}
@@ -86,6 +87,7 @@ $new=@($want.Keys | Where-Object {!$have.ContainsKey($_)})
 foreach($p in ($replace | Sort-Object)){ $(if($want.ContainsKey($p)){'  ~ '}else{'  - '})+$p }
 foreach($p in ($new | Sort-Object)){"  + $p"}
 if(!$Apply){return}
+if(Test-Path -LiteralPath "$game/.komp/restore.pending.json"){throw 'Restore began during planning. No switch.'}
 
 New-Item -ItemType Directory -Path $Backup | Out-Null
 Copy-Item -LiteralPath $receipt -Destination "$Backup/installation.json"
@@ -114,12 +116,19 @@ for($i=0;$i -lt $after.files.Count;$i++){
     if($want[$f.path] -ne $f.sha256){throw "Unexpected receipt entry $($f.path)"}
     if($stands[$i] -ne $f.sha256){throw "Wrong installed file $($f.path)"}
 }
-# A replaced file of the game itself comes back with its own hash. Every other file must be gone.
-$stock=@{}; foreach($f in $state0.files){if($f.original){$stock[$f.path]=$f.original}}
+# Mirror KompInstalledFile.RestoreHash. A file already on disk can differ from stock.
+$stock=@{}
+foreach($f in $state0.files){
+    $prior=if($null -ne $f.preinstalled){$f.preinstalled}else{$f.original}
+    if($null -ne $prior){
+        if($prior -notmatch '^[0-9a-f]{64}$'){throw "Invalid prior digest for $($f.path)"}
+        $stock[$f.path]=$prior
+    }
+}
 foreach($p in ($replace | Where-Object {!$want.ContainsKey($_)})){
     $there=Test-Path -LiteralPath "$game/$p"
     if(!$stock.ContainsKey($p)){if($there){throw "Not removed: $p"}}
-    elseif(!$there -or (Get-FileHash -LiteralPath "$game/$p").Hash -ne $stock[$p]){throw "The game's own file did not come back: $p"}
+    elseif(!$there -or (Get-FileHash -LiteralPath "$game/$p").Hash -ne $stock[$p]){throw "The pre-installation file did not come back: $p"}
     else{"original back: $p"}
 }
 "after: $($after.version) $($after.profile) $($after.language) $($after.voice) files $($after.files.Count) recipe $($recipe.Substring(0,12)) verified"

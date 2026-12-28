@@ -47,11 +47,15 @@ with tempfile.TemporaryDirectory() as folder:
     (folder / "runs").mkdir()
     # the wheel
     bad = []
-    stand = types.SimpleNamespace(own_wheel=None, case=lambda name, body: None, bad=bad)
+    stand = types.SimpleNamespace(own_wheel=None, case=lambda name, body: None, bad=bad, blocked=())
     trials = types.SimpleNamespace(WORK=folder, os=types.SimpleNamespace(environ={}), turn=types.SimpleNamespace(WHO="", mine=lambda: None), session=types.SimpleNamespace(say=print))
     wheel.game = lambda: (trials, lambda _: stand)
     ask("wheel, inside, every case green", 0, lambda: wheel.main("inside", "x"))
+    stand.blocked = ("W2",)
+    ask("wheel, inside, missing kill credit", 2, lambda: wheel.main("inside", "x"))
     bad.append("W1 the wheel")
+    ask("wheel, inside, failure outranks incomplete", 1, lambda: wheel.main("inside", "x"))
+    stand.blocked = ()
     ask("wheel, inside, a red case", 1, lambda: wheel.main("inside", "x"))
     for what, text, code, want in (("green", GREEN, 0, 0), ("a red case", RED, 1, 1), ("no RESULT and code 0", BROKEN, 0, 2), ("no RESULT and code 1", BROKEN, 1, 2)):
         wheel.subprocess = second(text, code)

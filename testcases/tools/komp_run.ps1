@@ -17,6 +17,7 @@ param(
     [string]$Out='D:/work/ai_sandbox/KUMM/.work/komp042/_work/runs'
 )
 $ErrorActionPreference='Stop'
+if(Test-Path -LiteralPath 'D:/Games/Oblivion/Oblivion_Remastered/.komp/restore.pending.json'){throw 'Unresolved restore. Inspect it before starting a game.'}
 Set-Location 'D:/work/ai_sandbox/KUMM'
 $t="$Out/$Name"
 if(Test-Path $t){throw 'This run name is taken'}

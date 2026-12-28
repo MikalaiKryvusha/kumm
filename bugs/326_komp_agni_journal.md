@@ -1,0 +1,17 @@
+# 326 · The Missing Alchemist journal assumes the honest reply
+
+28 December 2026 · Full d9 · S3 · Fixing this shift. [Run record](../testcases/reports/2026-12-28_coord32.md)
+
+## Expected outcome
+
+Keep both replies, the key to the Chapel of Arkay and the quest outcome. The common journal entry must be true after either answer. Preserve the English source check and all other translations. The original honest and reassuring dialogue must remain distinct.
+
+## Evidence and cases
+
+At stage 50 with one chapel key, take 55E4 on one copy and 55E6 on another. Responses 6A67 and 55E7 both set 004772 to 100. The last CNAM resolves to LOC_LE_KRAC1AD526A6B5480250 in all four Full profiles. The d9 English and Russian journal rows both describe Agni learning of the death. This contradicts the reassuring reply. No live play claim.
+
+- [x] Both responses target the same stage and key. The initial paired comparison failed with the old bilingual text. The composed English and Russian tables now use the shared result.
+- [x] Updated the single bilingual result after source verification. Both replies, four distinct response keys, quest target, key condition and stage 100 passed. Missing, foreign, switched, and already revised inputs were refused without mutation. Fresh composition reproduced the output.
+- [ ] Check both spoken lines, journal, retained key, door 423B and reloads in English and Russian with a disposable hero. Before taking the key, neither reply should finish the quest.
+
+The private composer now replaces the single verified result after the typed field pass. Both versions retain the key and Reman's help to the Waterfront. No stage, voice file, condition or reward changed. The original source translation remains an input to verification. The existing d9 and standalone altar trial still contain the original wording.

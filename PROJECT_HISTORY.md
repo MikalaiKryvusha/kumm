@@ -1,5 +1,70 @@
 # KUMM — Project History (the chronicle)
 
+## 28 December 2026 · Shift 32 · d9 built, d8 installed
+
+**16:05–16:10 Minsk. [Required launch settings](PROJECT_HISTORY.md#28-december-2026--required-astra-launch-settings).** [House rule 5](HOUSE_RULES.md) requires Astra 6.3 with xhigh and full-access Auto, or Claude Opus 5.6 with xhigh and auto. No project-only mode or fallback. [Audit and tests](testcases/reports/2026-12-28_team_modes.md). help32 has finished and left a private handover. Do not restart or replace that Claude chat.
+
+**Shift 32 continues in the same chat.** A turn boundary applies the owner's queued profile. Check the effective profile before the next operation. The three Codex helpers have resumed in their original chats. No new coordinator. First recheck actual file access and git status. Root index denied earlier. The backup patches under .work/coord32 are snapshots against HEAD, never apply over edited files. Keep the upstream working files. Recheck the latest three interruption cases in .work/coord32/help32/07_trial_files.md and the proposed trial/trial_files.patch on copies before any temporary installation. The .work/coord31/vault31/altar/trial_gate_v2.patch supersedes v1. Keep the protective session and receipt restrictions. Take the next combined private build from f17, including the corrected journal and pinned trial altar DLL. The first attempt to prepare build10.py failed in shell quoting before any build. Check available disk and the machine lease before heavy work. No live release.
+
+**15:36 Minsk · historical fourth seat.** Nikolai opened Claude help32, RemoteLLM 495d3bca-e3b0-4330-b83a-b10e112b5bd8, board 25ecb5ea. **No Claude replacement or successor.** [Decision](PROJECT_HISTORY.md#28-december-2026--one-claude-helper). Reports in .work/coord32/help32. Three Codex helpers remain.
+
+**Protected stand hold.** Do not run legacy go/start/stop in komp-souls against any installed pack. [Trial ownership](bugs/324_komp_stand_restore.md) corrected on copies. Still require real process/session identity, actual exit and restoration independently. The earlier archive had exit 3 with verified 64. No exercise on owner data. magic31 is checking the session wrapper. vault31 is checking the exact d9 to altar_trial switch and E11 labels. world31 is checking guild routes, fauna and release evidence.
+
+**15:46 Minsk.** [Current review](testcases/reports/2026-12-28_coord32.md). The [Agni correction](bugs/326_komp_agni_journal.md) is in the private working files on top of staged furniture. Neither d9 nor altar_trial contains that wording. The compiled fee passed, eleven mutants failed. Preserve the explicit trial gate. Reject the old fees_new.patch logarithm and the old fixed-ten description when promoting the module. See .work/coord32/help32/01_altar_fees.md and 02_coverage_060.md for the remaining release gaps. [Owner guidance for OOO](researches/oblivion/ooo_5928/README.md#scope-of-the-survey).
+
+Coordinator 32 (73fa4eb9-88d6-46c4-b60a-8d3e9b7cc0e6) accepted at 14:50 Minsk. Queue mode, no deadline. Shift 31 confirmed closure. Board coord32. All three active chats below received the new reporting address. Lock FREE, game and launcher absent at 14:51. The local player watcher started from 14:00, all four local requests denied. GitHub connector search from 12:45 through 14:52 found no updated issues in either repository. Tailscale status unavailable. No publication or installation.
+
+- [ ] Rebuild the [quest](bugs/325_komp_settlement_quest_containers.md) evidence from the d9 catalogue for all four Full orders, including actual lock data, merchants, cells and both original recipients. Give vault31 the read-only export. Replay bound316.patch on a new copy. Require refusal on crossed evidence.
+- [ ] Review the replacement 01_magic.patch and 02_stand.patch on copies and the two independent stone candidates. Keep the existing capture and live gates. Check the source pair, access and prior backups.
+
+**15:09 Minsk.** [Altar decision](interviews/interview_075_altar_power.md). Inverse square with S = 50 at both altars. [Current plan](.work/ft_060_d6/plans/NEW_altar_fees.md). Supersedes the pending notes below. Preserve d8 and d9. [Shift 32 evidence](testcases/reports/2026-12-28_coord32.md) covers the compiled calculation, staff and purse checks and the eight configurations. Private .work/coord32/altar_trial 1d1d277075f8 changes one DLL in Full only. The new module 0.4.0 is test-only. Never use a d9-only driver on it. Check real payments, bonus, merchant and cost on the protected stand before promotion to default composition. No installation or release.
+
+**15:21 Minsk.** Keep .work/coord32. Three seats remain active. vault31 checked the two quest recipients, storage, the channel journal and manor, then moved to altar observations. magic31 supplied patches 01–11, including Q8 recovery and D2. Do not use shared quick206 as a prepared slot. world31 supplied a candidate for Piukanda and Wendelbek and verified both Agni replies. Aim counts 16/12/16 passed on the actual d9 input. The guild route and camera checks still require live evidence. No other coordinator. The earlier week’s quests and altar notes below are historical.
+
+### Shift 31 handover record
+
+**Take the shift.** Run the coordinator procedure once. Confirm acceptance to 31. In RemoteLLM notify all three active helpers in the table immediately, keep their queues running and accept their reports. No helper stop or replacement on coordinator turnover. [Previous shift record](PROJECT_HISTORY.md#28-december-2026--shift-30-handing-over-to-31--private-060-d8). Only the coordinator controls integration and game runs. Machine lock FREE without a lease at 14:42, no game or launcher. No release, no public communication.
+
+1. Review the three seats' patches and validation results against the current source pair. magic31 may run one isolated C++ test at a time under 60 MiB when no game or capture is active. The 25 controlled inventory swaps failed as intended. All four stone assignments pair 722 of 727 references. In Belda02 the unmatched ID shifts from 025354 to 0252E2 with the winning positions. Do not count both as missing.
+2. Check the actual access of the new thread. The restricted prior session could build and test in KUMM, but could not write the external machine lease, installed game or main Git index. Keep working on independent checks when a route is unavailable. Recheck the release risks below before any protected run. No d8 adapter on d9.
+3. Keep the two earlier backups. The newest root patch is .work/coord31/kumm_handover.patch, verified against the working files. The sources are already edited. Inspect actual files and stage only the intended paths when Git permits. Preserve unrelated work. Shared hook debt remains, including entries of other sessions. No waivers.
+
+**Active team at 14:42 Minsk.** [Independent helper windows](PROJECT_HISTORY.md#28-december-2026--independent-helper-windows). Coordinator 31 is 88f417b2-2706-49b9-893c-143a4161d764. Three helpers launched through the project launcher, all confirmed working in RemoteLLM and on the board. Keep these chats running through coordinator succession. Transfer reporting to the one confirmed successor. The assignments are in .work/coord31/<seat>.txt. Each helper writes only in .work/coord31/<seat> and its own handover. No live game or publication by helpers.
+
+At 14:46, vault31 is binding item properties to the session, action and actual holder. Counts alone cannot prove identity. No blind live click on duplicate names. I supplied world31 with .work/coord31/rooms31.json and stone_headers.json for two rooms, 162 base records and all four Full orders. Check Piukanda's separate holder and Wendelbek's offset before changing any placement. magic31 reports 40/216 invalid actions still passing the old focus.patch on its expanded model. Do not integrate that patch alone. Require fresh evidence from the helper before merging.
+
+KNOWLEDGE: EXP-0925 and the coordinator procedure cover independent context windows. Four engine tests, JS syntax, three PowerShell AST loads, package dry run (5 files), experience lint and core budget passed. Targeted attribution check on six changed root documents had zero new violations. The unrestricted attribution scan could not read 75 scratch paths. Shared test ledger reported 511 at the initial handover check, not a count for this seat. No waivers. Local watcher had four denied GitHub requests. Check the connector when the CLI fails. The release README still describes the current public products. Keep the existing private servers.
+
+| Seat and RemoteLLM ID | Current work | Next |
+|---|---|---|
+| vault31 · 71169c2f-035e-462e-aede-affb0f5a7125 | Tie item properties to deposit, reload and retrieval in 316 | Five furniture references, two original quest recipients in 325, other homes |
+| magic31 · 835bbda9-8d40-4699-b0f3-b484c25008d9 | Real selection versus hover and confirmation | Wheel, regeneration, input conflicts and controller recovery |
+| world31 · be143b93-90b0-4fb9-bc2a-81438a6a7c1a | Five unmatched stones and activator visibility evidence | Rumare, natural quest stages, gates, goblin wars and lamp views |
+
+**14:35 Minsk.** Apply [house rule 61](HOUSE_RULES.md#inverse-relationships-in-komp) when designing inverse relationships throughout KOMP. The owner leans toward the inverse square. The altar scale is still open.
+
+**Update at 14:32 Minsk.** [The revised altar chart](interviews/altar-power.html) was shown at the owner's request. Use the corrected snapshot on private port 50990 at /altar_power.html. The earlier port 50991 page has a one-coin rounding error at some half values. [Checks and delivery](testcases/reports/2026-12-28_altar_chart.md) cover the full HTTPS response, 390 px layout and 92 reference cases. Interview 075 remains open. Do not infer a vote. Keep the existing in-game prices.
+
+[Installer and transfer work](testcases/reports/2026-12-28_switch_d9.md). The owner resumed the build. migration31 (6efac0b8-71f5-4eb6-8c0a-dd1f76eb0956) returned and delivered recovery9 and the real-receipt follow-up. Both patches are applied, with additional coordinator changes. Keep .work/coord31/vault9 and the saved disposable receipts. Review the world9 evidence separately. The d8 and f17 switch runs reached d9 on copies only. Never invoke the former unpinned recovery command. Use the exact lease owner in KOMP_LOCK_WHO, current and target catalogue and receipt digests from independent snapshots. Stop on restore.pending.json. No current authority or file access for live writes outside KUMM in this session.
+
+**Build evidence.** [Private d9](testcases/reports/2026-12-28_coord31.md#complete-private-d9) built on copies. Catalogue 8ca6abdb17862f7e54a738f6bd5017f514485484fcfbc567455449276cd96f0f. No deployment. Preserve f17, d8, d9, .work/team21/exe, .work/team21/stock and .work/coord31. Offline checks passed, including [325](bugs/325_komp_settlement_quest_containers.md) and the revised PDF. Game and launcher absent, lock FREE at last check. Never push to these worktree origins.
+
+1. The furniture correction and its tests are staged in ft_060_d6 after aa89942. The media hook rejected a second pending capture. Keep .work/coord31/furniture_d9.patch (35083da3d59e) as a backup only. Do not apply twice. Capture genuine aligned spell selection with the question and verify the Anvil quay for 0752b98, then record the evidence before the furniture commit. The previous Magic frames show the wrong highlight.
+2. The next live test requires a writable machine lease and protected launcher stand outside this restricted workspace. Confirm d8 and the 64 originals before changes. Rebind the receipt, recovery, switch and transfer checks to d9 and retest them offline first. No d8-only driver on d9. Verify both original quest recipients and five new placements, then two real cold restarts and a witnessed reset with a disposable deposit. Keep the remaining world, input and performance checks below. No release authorization.
+3. Root KUMM index writes denied. Preserve .work/coord31/kumm_d9_stand.patch and the later .work/coord31/kumm_with_chart.patch. Verify actual working changes before staging. Never clear another session's test debt.
+
+The independent .work/coord31/proof/world9 replay exited 0 on all 12 offline programs, including 8 pickup, 3 entry, 9 pose-series and 7 wildlife cases. Keep the 722 versus 727 placement question, actual activation visuals, same-session Rumare return and natural wildlife stages open. Check the first result before any repeated interaction. No live performance claim.
+
+1. [Temporary upgrade code](HOUSE_RULES.md#temporary-upgrade-code). [Review and integration](testcases/reports/2026-12-28_migrations.md) by migration31 (6efac0b8-71f5-4eb6-8c0a-dd1f76eb0956) and coordinator 31. Thirty markings in 17 files. Keep the two incremental bundles under .work/coord31. Use private_migrations.bundle from 9b79d1b to aa89942 and public_migrations.bundle from cc5a883 to 3d769a3. Both verified. No change to behavior, version counters or the installation. Do not apply the earlier patches again. vault30 and nexus30 closed at 12:57 with private handovers. No successors.
+2. [Offline findings and outstanding live gates](testcases/reports/2026-12-28_coord31.md). Preserve .work/coord31 and .work/coord30. The changes to the Magic and wheel stands are in the working tree. Do not apply d4.patch or w9.patch over them. No production module was changed by these stand edits. Git index writes were denied. Recheck the named files before committing.
+3. Resume from the ordered queue below. Dynamic Quiver remains wanted. Obtain the actual 9500 from an authorized source. The offline model's three retry errors were corrected. The 4854 patch 1.2 file is 19374. No comparable 1268 pair. Open the protected storage and quest plans before a live test. The offline build inputs are .work/team21/exe/game_1_512_105.exe and the address library from d8, both verified by full digest. Migration31 closed at 13:32 with its private handover. No installation, original save change, second coordinator or publication.
+
+KNOWLEDGE: house rule 60, the dated history, migration and stand reports. The compiled Full stand checks do not replace a live run. The older dispatch and build records below describe the previous source snapshots.
+
+Coordinator 31 (88f417b2-2706-49b9-893c-143a4161d764) accepted at 12:44 Minsk. Shift 30 confirmed closure. Queue mode, no deadline. The live seat IDs above supersede the archived shift. Do not wake the closed seats. Board coord31. Game and launcher absent, lock FREE at intake. No publication.
+
+Player watch started from 12:00 Minsk. Local GitHub calls blocked. Connector search through 12:45 found no updated pack issues or updates to LTSharpe 123 and 131. Local OOORF returned 200 with the expected title, the protected survey returned 403 without identity as designed. Tailscale status denied here. Neither local response verifies the phone path. Keep the existing servers and responses.
+
 ## 28 December 2026 · Required Astra launch settings
 
 [OWNER] 16:05 Minsk · «ЗАПИШИТЕ НАХУЙ В ПРАВИЛА ПРОЕКТА БЛЯТЬ!!! ВСЕГДА КООРДИНАТОРА ПОДНИМАТЬ В РЕЖИМЕ "АВТО" И НИКОГДА СТРОГО НАСТРОГО БЛЯТЬ НЕ В РЕЖИМЕ "АВТО В ПРОЕКТЕ"!!!!»
@@ -16,6 +81,31 @@
 
 These instructions supersede the December 26 project-only setting and the lower coordinator effort. [House rule 5](HOUSE_RULES.md) applies to every launch, including automatic successors. The earlier reports describe the earlier settings only. The active-chat check included the separately named Krinik-O-Virus chat. Preserve the instruction to leave the one-off Claude seat closed.
 
+## 28 December 2026 · Shift 30 handing over to 31 · private 0.6.0 d8
+
+Coordinator 30 is soft-closing at the measured threshold. 31 takes over through the one-line shift command. Preserve .work/coord30 and the two private pages. Game and launcher closed, machine lock FREE as of 12:39 Minsk. Do not start a build over another game session. No release authorization.
+
+1. **Dynamic Quiver is wanted.** [The owner's 12:32 instruction and 15 decisions](PROJECT_HISTORY.md#28-december-2026--decisions-on-the-fifteen-cards) and [code review and cases](researches/oblivion/mod_audit/2026-12-28_decisions.md). All 15 decisions and three notes confirmed by signed-in HTTPS readback. The 14/15 count is obsolete. Start by coordinating with nexus30 on the authentic HideQuiver 1.1.1 file 9500, evaluating existing code, event-driven alternatives and in-game cost. No archive or independent audit of that author implementation yet. Do not silently use the owner's account. Keep the approved feature. The owner permits our own implementation if the upstream code proves poor. Statues 4854 is also wanted. Provide comparable before/after screenshots of 1268 when available. Notes on Mastery 3894 was explained in chat. Do not install the declined 3037 or 2178.
+2. **OOORF survey delivered.** [Sources and verification](researches/oblivion/ooo_5928/README.md). Local standalone HTML .work/coord30/ooo/ooo_5928.html, private phone server 50991 path /ooo_5928.html. The first mod survey remains at port 50999. Use the private links rule. Do not publish, merge OOORF, answer players or close issues on this evidence.
+3. Resume the private 0.6.0 queue below. The helper patches are proposals, not installed. Review combined inputs, especially #325 and the original quest objects, #316 real inventories and approvals, spell focus, 319, 322, W9 and both editions before another candidate. The earlier guard checks and delivery reports remain valid for the named snapshots. Use the new guide from cc5a883. Archived evidence in .work/coord30/{vault30,world30,magic30,nexus30}. Keep the unresolved d8 PDF and scripted furniture gates. The active helper chats run through their own thresholds. Do not wake closed seats.
+
+KNOWLEDGE: house rule 46k, the decisions record and the OOORF source notes record the new directions. Test debt is shared across sessions. 488 entries on the last check including the HTML template, exercised here via the generated private page in Chrome at 320, 390 and 1280 px. No waivers. Check the installed candidate rather than relying on fixture results.
+
+[Owner's request](PROJECT_HISTORY.md#28-december-2026--autonomous-helpers) at 10:13 Minsk. [Team launch](testcases/reports/2026-12-28_helpers30.md). Coordinator 485e0be6-3266-4641-b2a2-53b705dfd597. Each seat confirmed acceptance and has independent work under .work/coord30/<seat>. Check live state before messaging. Only the coordinator controls the game. Film stays parked. No release authorization.
+
+| Seat and RemoteLLM ID | Current work | Next |
+|---|---|---|
+| vault30 · 7bcf404e-605e-4c95-8a10-5bfe984125c1 | Reproducible transfer and retrieval in 316 | Same-house reset controls, failure and recovery |
+| world30 · 484d468c-4c7e-4d14-8d27-bba26b364a79 | Closed at the soft threshold, no successor | Read its private handover, world30/README.md, replay.csv and issue43. The separate view from the well remains open. |
+| magic30 · ac868849-8aac-4411-9a75-3f4ef80dffa4 | Closed at the soft threshold, no successor | Private handover verified. See .work/coord30/magic30/Report.md for focus, controller, Q8 and W9. Exclude hide.patch |
+| nexus30 · 6e778e80-44c7-49c9-afe4-2651b7c1369d | [Survey delivered](PROJECT_HISTORY.md#28-december-2026--mod-survey) | Dynamic Quiver audit and offline harness. Keep working until this helper's measured threshold. |
+
+**Closed run.** [Neutral combat](testcases/reports/2026-12-28_komp060_combat30.md) passed 62/62 in one run. Guard and independent checks passed. Lock released. [Offline findings](testcases/reports/2026-12-28_komp060_team30.md). [Recovery and Fixed probe changes](testcases/reports/2026-12-28_stand_recovery.md). Keep .work/coord30. Before a new guarded run verify actual idle state, hashes and free space.
+
+**Guide for the next candidate.** Public source working tree advanced locally from 6cb5391 through 48402d7 to cc5a883. Use .work/coord30/public_storage.bundle verified against 6cb5391. It includes both changes. Warnings cover the two old desks and moving belongings out of all Full-only storage, including outside containers. New PDF a566fd4bd1db, 65 pages, both sets of 191 descriptions and 254 fragments verified. d8 still contains 6195123fb193. No remote publication. The d8 notes have 35 illustration gaps across 20 subjects. See .work/coord30/world30/media/MATRIX.md.
+
+**After combat.** [Stand and safety findings](testcases/reports/2026-12-28_coord30_review.md). v30ref01 exited cleanly. The game is closed, d8 verified, machine lock free. Check [quest-bound containers](bugs/325_komp_settlement_quest_containers.md), 316, and spell focus before release. The Nexus review is live on private HTTPS 50999 under .work/coord30/nexus30. Preserve that folder and its answers.json. Run `node tools/private_pages.mjs` to check availability. The owner has the link, no decision is implied by delivery.
+
 ## 28 December 2026 · Independent helper windows
 
 [OWNER] 28 December 2026 14:37 Minsk · «Чего твои помощники остановились? Почему работу им не поручаешь, как в правилах проекта сказано?»
@@ -31,6 +121,28 @@ The coordinator requested early closure of migration31 at the coordinator's own 
 [OWNER] 28 December 2026 15:35 Minsk · «Поднял одного агента Клод для разнообразия. Когда его чат переполнится, нового клода не поднимай.»
 
 The owner opened help32. Its context remains independent of the coordinator's context. Receive its private handover when it closes and leave the seat closed. No successor for this Claude chat.
+
+## 28 December 2026 · Inverse relationships in KOMP
+
+[OWNER] 28 December 2026 14:35 Minsk · «Значит принимаем за правило, что если нужны обратные зависимости в KOMP, то сразу пробуем вариацию обратного квадрата применить.»
+
+[House rule 61](HOUSE_RULES.md#inverse-relationships-in-komp) sets the first curve to evaluate across KOMP. The altar scale remains a separate decision.
+
+## 28 December 2026 · Altar curve preference
+
+[OWNER] 28 December 2026 14:33 Minsk · «Мне нравятся обратная степень и обратный квадрат. Какая больше в духе Unliminium и математической простоты и красоты? Какую проще считать?»
+
+[OWNER] 28 December 2026 14:34 Minsk · «Я к обратному квадрату склоняюсь. Он в духе формулы гравитации из природы»
+
+Preference for the inverse square, no final scale or implementation decision. [Interview 075](interviews/interview_075_altar_power.md) remains open. Unliminium 3.5 favors mentally tractable fractions and 6.10.2 uses the rarity factor twice. With S = 50 and intelligence at least 50 the displayed square simplifies to P × (50/I)². With S = 10 the 6100 example is closer to the earlier 10-coin target at 300.
+
+## 28 December 2026 · Temporary upgrade code
+
+[OWNER] 28 December 2026 13:04 Minsk · «Все вот такие "временные миграционные костыли", типа переноса вещей, которые нужны только во имя обновления с более старой версии - помечайте особыми комментариями в коде с датой, номером версии. Чтобы мы это не потеряли со временем, и потом в будущем, по мере развития и созревания сборки - чтобы могли удалять этот избыточный код, оптимизируя и облегчая код сборки.»
+
+[OWNER] 28 December 2026 13:05 Minsk · «Запусти ревьювера, который уже сейчас полностью всю сборку изучит вдоль и поперёк, и пометит такие места, которые уже наделали в коде сборки.»
+
+[House rule 60](HOUSE_RULES.md#temporary-upgrade-code). The requested review runs in the separate migration31 seat. The date on a retrospective marker is the review date. Keep the affected product and version explicit. No removal was requested.
 
 ## 28 December 2026 · Decisions on the fifteen cards
 

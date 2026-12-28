@@ -13,7 +13,6 @@ script ends and the game stays open for a look: go on with trap, line and stop, 
 """
 import hashlib
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import time
@@ -22,6 +21,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 ROOT = TOOLS.parents[1]
 sys.path[:0] = [str(TOOLS), str(TOOLS / "komp-combat")]
 import komp_session as session  # noqa: E402
+import trial_files  # noqa: E402
 
 say, running = session.say, session.running
 NAME, WHO = "KrinikOblivionSmartSoulGems", "kumm-souls"
@@ -78,21 +78,12 @@ def digest(path):
 
 
 def start(run, dll, saves=None):
-    if running() or DLL.exists() or LOG.exists():
-        raise SystemExit("the game runs or a plugin of that name is there")
-    shutil.copy(Path(dll) / (NAME + ".dll"), DLL)
-    say("plugin in", digest(DLL)[:12])
-    session.start(RUNS / run, WHO, saves)
+    trial_files.start_plugins(session, RUNS, run, WHO, PLUGINS, (NAME,), (dll,), saves)
     Souls(run).line()
 
 
 def stop(run):
-    session.stop(RUNS / run)
-    if LOG.exists():
-        shutil.copy(LOG, RUNS / run / "logs" / LOG.name)
-    for path in (DLL, LOG):
-        path.unlink(missing_ok=True)
-    say("plugin out")
+    trial_files.stop_plugins(session, RUNS, run, WHO, PLUGINS, (NAME,), log_subdir="logs")
 
 
 class Souls:

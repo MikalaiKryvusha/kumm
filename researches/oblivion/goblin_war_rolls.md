@@ -1,0 +1,9 @@
+# Goblin war selection in Full
+
+28 December 2026 · [Integration checks](../../testcases/reports/2026-12-28_coord32.md) · [Open] Remastered 1.512.105.0. No gameplay change.
+
+The four private d9 Full variants resolve EnhancedGoblinWarFreq.esp 0015A6 to quest script 001C7A. The compiled script SHA-256 is 3b3d79d5759872c2c133466865afe58723d438a2f9add9e6f896002c6e37daf3 in all four. Day counter slot 15 compares to 1. Local short slots 4 and 5 each receive the postfix expression `0 GetRandomPercent 6 * 100 / +`. The two assignments precede the equal-tribe return. The three-day comment does not specify the compiled condition. An equality can leave the counter at 1 for another evaluation. Avoid inferring a fixed number of wars per day.
+
+The classic Construction Set references disagree. [GetRandomPercent](https://cs.uesp.net/wiki/GetRandomPercent) gives an inclusive integer draw from 0 to 99. [Set](https://cs.uesp.net/wiki/Set) and [Ceiling and Floor](https://cs.uesp.net/wiki/Ceiling_and_Floor) describe truncation in arithmetic or assignment. [Variables](https://cs.uesp.net/wiki/Category%3AVariables) describes nearest rounding. [Globals](https://cs.uesp.net/wiki/Globals) distinguishes a quest variable from a global. Retrieved 28 December. None independently establishes the conversion of this expression in Remastered.
+
+For each input r in 0 through 99, compare floor(6r/100) with floor((6r+50)/100). The distributions for indices 0 through 6 are 17/17/16/17/17/16/0 and 9/16/17/17/16/17/8. At 91 both models give 5. At 92 and 99 they diverge. The full set of 42 directed branches alone cannot prove Jim participates. Require an engine observation of the arithmetic and assignment, or a witnessed natural selection of index 6 with its operands. Distinguish the existing state loaded from a save, an actual new selection and a forced move. Preserve the rate and all seven home and enemy markers.

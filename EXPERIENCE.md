@@ -204,6 +204,28 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0926 · 2026-12-28 · ✅ · #testing #handover #recovery
+class: measurement-of-another-state
+mechanized: vault31 portable31.py V3 verifies pinned historical inputs, outputs and the observed file set in a fresh directory.
+**Context:** A recovery replay depended on a live stand file about to change. Replacing the pin would have changed which implementation the historical report describes.
+**Tried / did:** Preserved the reviewed bytes before editing. Rebuilt in a new directory with spaces and an empty Python cache. Removed a required patch, then changed one byte, then restored the input.
+**Result:** Both faults stopped before execution. The same 99 core and seven additional offline cases passed before and after the stand changed. The 49 core results matched.
+**Lesson:** Pin a historical baseline separately from the active implementation. Verify it by moving the kit and running it after a real source change.
+**Repro:** Extract the V3 zip inside KUMM, run `python -B -I -X utf8 portable31.py --check` and `python -B -I -X utf8 portable31.py --joint`.
+**Trigger:** Replacing a shared fixture used by an earlier report → freeze its input, then exercise the old and new paths separately.
+**Not for:** Certifying the new version or a live action. → link: testcases/reports/2026-12-28_coord32.md
+
+### EXP-0925 · 2026-12-28 · ❌→✅ · #team #handover #owner
+class: coordinator-window-applied-to-helpers
+none-cheap: the coordinator cannot infer a peer's context percentage from the shared board or its own monitor.
+**Context:** Coordinator 31 asked an active helper to close at the coordinator's own warning.
+**Tried / did:** Checked each RemoteLLM chat, restored the three requested seats with distinct queues and wrote the succession check into the guide.
+**Result:** All three acknowledged their assignments and joined the board. The windows remain independent.
+**Lesson:** Transfer reporting to the next coordinator while active seats keep their tasks. Use each helper's own measurement for its context closure.
+**Repro:** Run `node tools/team-board.mjs show`, match each active ID with RemoteLLM list_chats and confirm the same IDs after succession.
+**Trigger:** Preparing a coordinator handover → check the current and next task for each active seat.
+**Not for:** A direct owner stop or a helper's own closing threshold. → link: AGENT_GUIDE.md, The coordinator's shift
+
 ### EXP-0924 · 2026-12-28 · ❌→✅ · #oblivion #skills #combat
 class: requested-skill-exceeds-the-base-field
 mechanized: private pack testcases/tools/komp_combat_skills.py, set_weapon_skill

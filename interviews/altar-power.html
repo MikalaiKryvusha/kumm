@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цена работы на алтаре</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:20px 14px 36px;max-width:820px;background:#11171f;color:#f5f2ea;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font:600 clamp(26px,5vw,36px) Georgia,serif;margin:6px 0 10px}p{margin:8px 0 14px;color:#c5cfdb}small{color:#d7b87d;letter-spacing:1.6px}button,input{font:inherit;color:inherit;accent-color:#e3ba73}button{background:#1b2633;border:1px solid #435263;border-radius:8px;min-height:44px;padding:6px 10px;cursor:pointer}button[aria-pressed=true]{color:#11171f;background:#e6c58e;border-color:#e6c58e}
+nav,.cards{display:flex;gap:6px;margin:12px 0}nav button,.cards div{flex:1}nav button{font-size:14px}label{display:flex;align-items:center;justify-content:space-between;gap:6px}input[type=number]{background:#1b2633;border:1px solid #536376;border-radius:6px;padding:7px;width:108px}input[type=range]{width:100%;height:34px;margin:0}
+.cards div{border-top:3px solid currentColor;background:#1a232f;padding:8px 5px;border-radius:4px;font-size:13px;overflow-wrap:anywhere}b{font-weight:650}.cards strong{display:block;font-size:clamp(16px,5vw,23px)}
+.a{color:#f3be65}.b{color:#68dfc2}.c{color:#bbafff}svg{display:block;width:100%;touch-action:pan-y}svg text{fill:#c5cfdb;font:12px system-ui}
+section{padding:10px 0;border-top:1px solid #384451}section p{font-size:15px;margin:5px 0}code{font:15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}h2{font-size:20px;margin-top:24px}#hint{font-size:14px}output{color:#f3d9ae;font-weight:700}
+</style>
+<small>KRINIK OBLIVION · АЛТАРИ · 03</small>
+<h1>Цена кольца без перегиба</h1>
+<p>Одна формула от 50 до любого интеллекта. При 300 ничего не переключается. Все три кривые убывают всё медленнее.</p>
+<label>Цена при интеллекте 50 <input type="number" id="base" value="6100" min="1" max="9999999" step="1"></label>
+<nav><button data-range="0" aria-pressed="true">50–500</button><button data-range="1" aria-pressed="false">50–1000</button><button data-range="2" aria-pressed="false">200–400</button></nav>
+<div class="cards" aria-live="polite"><div class="a">А · Гипербола<strong></strong></div><div class="b">Б · Степень φ<strong></strong></div><div class="c">В · Квадрат<strong></strong></div></div>
+<svg id="plot" role="img" aria-label="Цена в монетах и интеллект героя. Обычная шкала на обеих осях."></svg>
+<label for="mind">Интеллект героя <output id="score">300</output></label>
+<input type="range" id="mind" min="50" max="500" value="300">
+<label for="bend">Масштаб скидки S <output id="bendval">125</output></label>
+<input type="range" id="bend" min="1" max="500" step="1" value="125">
+<p>Двигай второй ползунок вправо для более пологого спуска. Через S пунктов после 50 цена по гиперболе уменьшится вдвое, по обратному квадрату — вчетверо.</p>
+<p id="stat"></p>
+<section><b>Доля исходной цены</b><p>I — интеллект героя. P — цена выбранной работы при 50. До 50 остаётся исходная цена. Для всех I от 50 и выше действует одна зависимость.</p><code>r = S / (S + I − 50)</code></section>
+<section><b class="a">А · Гипербола</b><p>Дольше всего сохраняет высокую цену сложных чар.</p><code>Цена = P · r</code></section>
+<section><b class="b">Б · Обратная степень</b><p>Показатель равен золотому сечению.</p><code>φ = (1 + √5) / 2 ≈ 1,618<br>Цена = P · r<sup>φ</sup></code></section>
+<section><b class="c">В · Обратный квадрат</b><p>Даёт самую большую скидку при том же масштабе.</p><code>Цена = P · r²</code></section>
+<p>У кривых нет общей цели при 300. Для сравнения попробуй S = 10. У обратного квадрата кольцо тогда стоит 9 монет при 300, но уже при 100 цена упадёт до 169.</p>
+<p>Линии показывают расчёт до округления, числа над графиком — цену в целых монетах. Минимум за платную работу — одна монета. Идея отдельной доли цены взята из правил торговли Unliminium, разделы 6.10.2 и 6.10.3.</p>
+<p>Для выбора пришли букву и S. Можно назвать желаемые цены при двух значениях интеллекта.</p>
+<script>
+function prices(i,p=6100,s=125){
+ if(p===0)return [0,0,0];
+ const d=s+Math.max(0,i-50),phi=(1+Math.sqrt(5))/2;
+ // Exact half-up rounding for the two rational prices. All integer products
+ // stay below 2^53 throughout the input ranges, including the square.
+ const coins=(num,den)=>Math.max(1,Math.floor((2*num+den)/(2*den)));
+ return [coins(p*s,d),Math.max(1,Math.round(p*(s/d)**phi)),coins(p*s*s,d*d)];
+}
+function quote(i,p){return prices(i,p,+el('bend').value)}
+const el=id=>document.getElementById(id),plot=el('plot'),mind=el('mind'),base=el('base');
+const fmt=x=>x.toLocaleString('ru-RU'),colors=['#f3be65','#68dfc2','#bbafff'];
+let mode=0,lo=50,hi=500,W;
+function render(){
+ const p=Math.min(9999999,Math.max(1,Math.round(Number(base.value)||1))),i=Number(mind.value);
+ const ticks=[[50,125,200,300,400,500],[50,150,300,500,700,1000],[200,250,300,350,400]][mode];
+ const peak=Math.max(1,p*(+el("bend").value/(+el("bend").value+lo-50))),log=false;
+ W=Math.max(300,Math.round(plot.clientWidth));const H=mode===0?308:266,left=58,right=W-21,bot=H-34,top=27;
+ plot.setAttribute('viewBox','0 0 '+W+' '+H);
+ const x=v=>left+(right-left)*(v-lo)/(hi-lo),y=v=>bot-(bot-top)*(log?Math.log(v)/Math.log(Math.max(2,peak)):v/peak);
+ let ys=log?[1,3,10,30,100,300,1000,3000,10000,30000,100000,300000,1000000,3000000].filter(v=>v<peak/1.65):[0,1,2,3].map(n=>Math.round(peak*n/4));
+ ys=[...new Set([...ys,Math.round(peak)])];let s='<text x="0" y="13">Монеты</text>';
+ for(const a of ys)s+='<path stroke="#394551" d="M'+left+' '+y(a)+'H'+right+'"/><text x="'+(left-6)+'" y="'+(y(a)+4)+'" text-anchor="end">'+fmt(a)+'</text>';
+ for(const t of ticks)s+='<text x="'+x(t)+'" y="'+(bot+21)+'" text-anchor="middle">'+t+'</text>';
+ s+='<path stroke="#eee3ca" stroke-dasharray="3 4" d="M'+x(i)+' '+top+'V'+bot+'"/>';
+ for(let j=0;j<3;j++){
+   let d='';for(let n=lo;n<=hi;n++)d+=(n===lo?'M':'L')+x(n).toFixed(2)+' '+y(p*(+el("bend").value/(+el("bend").value+n-50))**[1,(1+Math.sqrt(5))/2,2][j]).toFixed(2);
+   const v=quote(i,p)[j];document.querySelectorAll('strong')[j].textContent=fmt(v);
+   s+='<path fill="none" stroke="'+colors[j]+'" stroke-width="'+(j===1?3.5:2.5)+'" stroke-dasharray="'+(j===2?'5 5':'none')+'" d="'+d+'"/><circle fill="'+colors[j]+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(j===2?3:5)+'"/>';
+ }
+ plot.innerHTML=s;el('score').value=i;
+ el('bendval').value=el('bend').value.replace('.',',');
+ const k=[0,0,0];let prev=quote(50,p);for(let n=51;n<=1000;n++){const cur=quote(n,p);cur.forEach((v,j)=>k[j]=Math.max(k[j],prev[j]-v));prev=cur}
+ el('stat').textContent='Самая большая скидка за один пункт до 1 000 в монетах. А — '+k[0]+', Б — '+k[1]+', В — '+k[2]+'.';
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.range;[lo,hi]=[[50,500],[50,1000],[200,400]][mode];mind.min=lo;mind.max=hi;mind.value=[300,300,300][mode];document.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));render()});
+function pick(e){mind.value=lo+Math.round((hi-lo)*((e.clientX-plot.getBoundingClientRect().left)*W/plot.clientWidth-58)/(W-79));render()}
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);pick(e)};plot.onpointermove=e=>{if(e.buttons)pick(e)};
+el('bend').oninput=base.oninput=mind.oninput=window.onresize=render;base.onchange=()=>{base.value=Math.min(9999999,Math.max(1,Math.round(+base.value||1)));render()};render();
+</script></html>

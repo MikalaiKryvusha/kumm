@@ -1,5 +1,5 @@
-"""Both altars in the running game, TC_komp_altars B1 to B9 and TC_komp_souls101 E10 to E12. [TESTED in part: 2026-12-23 · testcases/reports/2026-12-23_komp050_altars.md: B1, B2, B4,
-B7, B8. The changes after that run, for B3, B5, B6, B9, E10 and E12, are NOT-TESTED. E11 has never worked]
+"""Gameplay checks for interview 075 and both altars. [NOT-TESTED] in game on this revision.
+Historical cases B1 to B9 and E10 to E12 remain controls, not evidence for the new prices.
 
   altars.py go <run> <folder with KrinikOblivionMagicAltars.dll> <folder with KrinikOblivionSmartSoulGems.dll>   everything in one go: lock,
                                  both plugins in, first game, cold start, both out, saves back. Start it behind komp_hidden.py
@@ -19,17 +19,19 @@ import math
 import os
 from pathlib import Path
 import re
-import shutil
 import struct
 import subprocess
 import sys
 import time
+import uuid
 
 HERE = Path(__file__).resolve().parent
 TOOLS = HERE.parent
 ROOT = TOOLS.parents[1]
 sys.path[:0] = [str(HERE), str(TOOLS), str(TOOLS / "komp-combat"), str(TOOLS / "komp-texts")]
 import komp_session as session  # noqa: E402
+import trial_files  # noqa: E402
+import ring75  # noqa: E402
 from komp_forms import Forms  # noqa: E402
 import cases  # noqa: E402
 from texts import FACE, Texts  # noqa: E402
@@ -87,7 +89,62 @@ def digest(path):
 
 
 def numbers(text):
-    return {k: int(v) for k, v in re.findall(r"(cast|fee|purse|cost|of|uses|power) (-?\d+)", text)}
+    pairs = re.findall(r"\b(cast|fee|purse|cost|of|uses|power) (-?\d+)\b", text)
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("Ambiguous prices or costs")
+    return {k: int(v) for k, v in pairs}
+
+
+def fee75(stock, mind):
+    """Integer oracle for a complete stock job. No reconstruction from displayed magicka."""
+    if type(stock) is not int or stock < 0 or type(mind) is not int:
+        raise ValueError("Unmeasured stock fee or Intelligence")
+    if stock == 0:
+        return 0
+    denominator = max(50, mind) ** 2
+    return max(1, (stock * 5000 + denominator) // (2 * denominator))
+
+
+def same_job(stock, page, mind):
+    if not stock["job"] or stock["job"] != page["job"] or stock["mind"] != 50 or page["mind"] != mind:
+        raise ValueError("Different recipe or effective Intelligence")
+    if stock["fee"] <= 0 or page["fee"] != fee75(stock["fee"], mind):
+        raise ValueError(f"Bad complete price at {mind}: {stock} -> {page}")
+
+
+def receipt75(page, wallet, left, before, after, outcome):
+    if any(type(n) is not int or n < 0 for n in (wallet, left, page["purse"], page["fee"])):
+        raise ValueError("Unmeasured price or wallet")
+    price = page["fee"]
+    if not price or page["purse"] != wallet or outcome not in ("short", "buy", "cancel"):
+        raise ValueError("Wrong displayed balance or outcome")
+    if outcome == "buy":
+        if wallet != price or left != 0 or not before < after or len(after - before) != 1:
+            raise ValueError("Purchase did not consume the exact price and create one form")
+        return next(iter(after - before))
+    if (outcome == "short" and wallet != price - 1) or left != wallet or before != after:
+        raise ValueError("Declined job changed the purse or created a form")
+    return None
+
+
+def fresh_name(kind):
+    return "K" + kind + uuid.uuid4().hex[:10]
+
+
+def visible75(rows, page):
+    """Two equal values need two text widgets. Retain the paths for independent caption review."""
+    values = {}
+    for row in rows.splitlines():
+        path, sep, text = row.partition("\t")
+        if not sep or not re.fullmatch(r"[0-9]+(?:[ ,\u00a0\u202f][0-9]{3})*", text.strip()):
+            continue
+        if not path or path in values:
+            raise ValueError("Duplicate or unknown displayed amount")
+        values[path] = int(re.sub(r"\D", "", text))
+    if not any(k != n and price == page["fee"] and balance == page["purse"]
+               for k, price in values.items() for n, balance in values.items()):
+        raise ValueError("Missing distinct visible price and wallet. Inspect the captured frame")
+    return values
 
 
 class Altars(Texts):
@@ -140,12 +197,38 @@ class Altars(Texts):
     def gold(self):
         """The purse of the hero in memory. The list of the inventory exists only while the menu of the player is open."""
         forms = Forms(self.pid)
-        return dict(forms.holds(forms.form(0x14))).get(0xf, 0)
+        rows = forms.holds(forms.form(0x14))
+        amounts = [n for k, n in rows if k == 15]
+        if len(rows) >= 200 or len(amounts) > 1 or any(type(n) is not int or n < 0 for n in amounts):
+            raise ValueError("Ambiguous purse")
+        return amounts[0] if amounts else 0
 
     def purse(self, gold):
+        if type(gold) is not int or gold < 0:
+            raise ValueError("Bad setup balance")
         self.console(f"player.removeitem {GOLD} 9999999")
         if gold:
             self.console(f"player.additem {GOLD} {gold}")
+        if self.gold() != gold:
+            raise ValueError("Unconfirmed starting balance")
+
+    def current_mind(self):
+        return int(self.ask("return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(1))"))
+
+    def visible_amounts(self):
+        menu = "SpellMakingMenu" if self.state["altar"] == SPELLS else "EnchantmentMenu"
+        return self.ask('return actions.widgets(arg)', "WBP_ModernMenu_" + menu)
+
+    def quote(self, text, mind, wallet, label):
+        """Read the actual model twice and retain a frame for the displayed number."""
+        page = numbers(text)
+        rows = self.visible_amounts()
+        self.still(label, 1920)
+        second = numbers(self.ask(COST) if self.state["altar"] == SPELLS else self.table())
+        if self.current_mind() != mind or self.gold() != wallet or page != second or page["purse"] != wallet or page["fee"] <= 0:
+            raise ValueError(f"Unsettled quote at {mind} with {wallet} gold: {page}, {second}")
+        say("QUOTE", label, mind, page, "visible candidates", visible75(rows, page))
+        return page
 
     def use_altar(self, base, model):
         """The altar is placed once. It sinks into the ground after a while, so the game's own command uses it, not the crosshair."""
@@ -233,20 +316,25 @@ class Altars(Texts):
         self.leave()
         return top, numbers(page)
 
-    def buy(self, mind, gold, name):
-        """The strongest fire spell for that purse. Answers (what the page asks, purse before, purse after, message)."""
-        self.spells(int(mind), int(gold))
+    def buy(self, mind, gold, name, expected=None):
+        """Refuse a changed quote before the single Create action."""
+        top, preview = self.spells(int(mind), int(gold))
         self.okay()
-        asked = self.ask(COST)
-        self.still("spell_" + name, 1920)
+        page = self.quote(self.ask(COST), int(mind), int(gold), "spell_" + name)
+        if top["mind"] != int(mind) or numbers(preview)["fee"] != page["fee"] or (expected is not None and page != expected):
+            raise ValueError("Effect preview, final fee or wallet changed")
         self.ask('FindFirstOf("VSpellMakingMenuViewModel"):RegisterSendClickedCreate(FText(arg)) return "create"', name)
         time.sleep(1.8)
         said = self.ask(MESSAGE)
         self.still("bought_" + name, 1920)
+        if int(gold) < page["fee"]:
+            messages = self.ask('return actions.widgets(arg)', said.strip()[:24]) if said.strip() else ""
+            if not any(row.partition("\t")[2].strip() == said.strip() for row in messages.splitlines()):
+                raise ValueError("Unseen refusal")
         self.leave()
         after = self.gold()
-        say("buy", asked, "purse after", after, "«" + said + "»")
-        return numbers(asked), after, said
+        say("buy", page, "purse after", after, "«" + said + "»")
+        return page, after, said
 
     def made(self, kind=SPELL_KIND):
         """Forms of this kind made in this playthrough, read from outside."""
@@ -290,13 +378,18 @@ class Altars(Texts):
         self.use_altar(ENCHANTING, "VEnchantmentMenuViewModel")
         rows = self.items()
         say("altar", [(r["index"], r["name"], r["soul"], r["kind"]) for r in rows if r["list"] == "ItemsList"][:14])
-        self.click(next(r for r in rows if r["list"] == "ItemsList" and any(w in r["name"].lower() for w in thing)))
+        choices = [r for r in rows if r["list"] == "ItemsList" and any(w in r["name"].lower() for w in thing)]
+        if thing == ("кольц", "ring") and len(choices) != 1:
+            raise ValueError("Ambiguous ring row")
+        self.ring_label = choices[0]["name"]
+        self.click(choices[0])
         return self.put_gem(charge)
 
     def put_gem(self, charge):
         rows = self.items()
         gem = [r for r in rows if re.search(rf"(?<!\d){charge}/", r["soul"])]
         assert gem, f"no gem with {charge}: {[(r['name'], r['soul']) for r in rows if r['soul']]}"
+        self.gem_label = gem[0]["name"]
         self.click(gem[0])
         page = self.table()
         say("gem", charge, gem[0]["name"], gem[0]["soul"], "·", page)
@@ -350,31 +443,53 @@ class Altars(Texts):
         self.scroll(2, low)
         return f"{top} for {low} s", numbers(self.ask(PAGE))["cast"]
 
-    def finish(self, name):
+    def ring_reading(self, page, title=None):
+        return ring75.snapshot(self.ask(ring75.PROBE), title or self.ring_label, self.gem_label, page)
+
+    def finish(self, name, expected=None, roles=None):
         from komp_live import scene
         self.say(scene.send("altarname", name))
         time.sleep(.6)
-        self.say(scene.send("altarcreate", name))
+        if expected is not None:
+            current = numbers(self.table())
+            if current != expected or self.gold() != current["purse"] or self.current_mind() != 100:
+                raise ValueError("Enchantment price changed while entering the name")
+        if roles is not None:
+            current_view = self.ring_reading(expected, name)
+            ring75.verify(roles, current_view)
+            if current_view["view"] != self.paid_view:
+                raise ValueError("Different menu after naming")
+        result = scene.send("altarcreate", name)
+        self.say(result)
+        if expected is not None and result != f"OK gold={expected['purse']} price={expected['fee']}":
+            raise ValueError(f"Unconfirmed dispatch price: {result}")
         time.sleep(2)
 
-    def ring(self, mind, *charges):
-        """The fee of Fortify Attribute on a ring for each gem. Every gem needs the effect laid anew, a change of the gem takes it off."""
+    def ring(self, mind, *charges, readings=None, wallet=9000):
+        """One constant effect per gem. Read the actual gem and compare the effect and total."""
         for charge in charges:
             self.console(f"player.additem {GEMS[charge]} 1")
         self.console(f"player.additem {RING} 1")
         self.skill("intelligence", mind)
-        self.purse(9000)
+        self.purse(wallet)
         self.lay(("кольц", "ring"), charges[0])
         out = {}
         for charge in charges:
             if out:
                 self.put_gem(charge)
-            self.choose(("характ", "атриб", "attrib"))
+            effect = self.choose(("характ", "атриб", "attrib"))
+            preview = numbers(self.ask(PAGE))
             self.okay()
-            out[charge] = numbers(self.table())["fee"]
-            say("ring", mind, charge, self.table())
-        self.still(f"ring_{mind}", 1920)
+            table = self.quote(self.table(), mind, wallet, fresh_name("ring"))
+            if readings is not None:
+                readings.append(self.ring_reading(table))
+            if table["power"] != charge or table["fee"] != preview["fee"]:
+                raise ValueError(f"Wrong gem or changed ring preview: {preview}, {table}")
+            out[charge] = table["fee"]
+            say("ring", mind, effect, charge, table)
         self.leave()
+        if self.gold() != wallet:
+            raise ValueError("Ring preview charged gold")
         return out
 
     def guard(self, case, step, *arguments):
@@ -392,30 +507,43 @@ class Altars(Texts):
     # -- the cases ---------------------------------------------------------------------------------------------------------
     def b1(self):
         top, page = self.limits(100, "B1")
-        self.note("B1", (top["magnitude"], top["area"], top["duration"], page["fee"]) == (200, 200, 240, 10), top, page)
+        self.note("B1", (top["mind"], top["magnitude"], top["area"], top["duration"]) == (100, 200, 200, 240)
+                  and page["fee"] > 0 and page["purse"] == 1000, top, page)
 
     def b2(self):
-        for mind in (30, 50, 150):
+        for mind in (30, 50, 51, 150):
             top, page = self.limits(mind, f"B2_{mind}")
             want = [round(slider(mind)), round(slider(mind)), round(slider(mind) * 1.2)]
-            full = int(page["cast"] * struct.unpack("<f", Forms(self.pid).read(Forms(self.pid).base + MULT, 4))[0])
-            fee = 10 if top["mind"] >= 100 else max(10, full)  # below 100 a part of the way down
             got = [top["magnitude"], top["area"], top["duration"]]
-            self.note(f"B2 at {mind}", all(abs(a - b) <= 1 for a, b in zip(got, want)) and abs(page["fee"] - fee) <= 1, got, "wanted", want, "fee", page["fee"], "the game's", full)
+            self.note(f"B2 at {mind}", top["mind"] == mind and all(abs(a - b) <= 1 for a, b in zip(got, want))
+                      and page["fee"] > 0 and page["purse"] == 1000, got, "wanted", want, "preview", page)
+
+    def fire_purchase(self, outcome):
+        before = set(self.made())
+        top, preview = self.spells(100, 9000)
+        self.okay()
+        first = self.quote(self.ask(COST), 100, 9000, fresh_name("preview"))
+        self.leave()
+        receipt75(first, 9000, self.gold(), before, set(self.made()), "cancel")
+        if top["mind"] != 100 or top["magnitude"] != 200 or numbers(preview)["fee"] != first["fee"]:
+            raise ValueError("Wrong fire spell or effect preview")
+        wallet = first["fee"] - int(outcome == "short")
+        page, left, said = self.buy(100, wallet, fresh_name("fire"), dict(first, purse=wallet))
+        created = receipt75(page, wallet, left, before, set(self.made()), outcome)
+        if outcome == "short" and not any(word in said.casefold() for word in ("недостаточно золота", "not enough gold", "do not have enough gold")):
+            raise ValueError("Missing or unrelated refusal: " + said)
+        return page, left, said, created
 
     def b4(self):
-        before = self.made()
-        asked, after, said = self.buy(100, 9, "Komp nine")
-        self.note("B4", after == 9 and self.made() == before, "the page asks", asked["fee"], "purse after", after, "«" + said + "»")
+        page, left, said, _ = self.fire_purchase("short")
+        self.note("B4", left == page["fee"] - 1, page, "after", left, said)
 
     def b3(self):
-        before = set(self.made())
-        asked, after, said = self.buy(100, 10, "Komp fire")
-        new = sorted(set(self.made()) - before)
-        assert len(new) == 1, f"new spells {new}, purse {after}, «{said}»"
-        self.facts["spell"] = new[0]
-        seventy, ours = self.cast(new[0])
-        self.note("B3", asked["fee"] == 10 and after == 0 and abs(ours / max(seventy, 1) - 200 / 70) < .15, "fee", asked["fee"], "purse after", after, "spell", new[0], "damage", ours, "beside", seventy, "for 70")
+        page, left, _, spell = self.fire_purchase("buy")
+        self.facts["spell"] = spell
+        seventy, ours = self.cast(spell)
+        self.note("B3", seventy > 0 and abs(ours / seventy - 200 / 70) < .15,
+                  page, "after", left, "spell", spell, "damage", ours, "beside", seventy, "for 70")
 
     def b7(self):
         """The shop itself is not opened here: its three places and the setting they read are compared with the game file."""
@@ -425,14 +553,80 @@ class Altars(Texts):
             same = [forms.read(forms.base + at, 8) == image.get_data(at, 8) for at in SHOP]
             self.note("B7", all(same), "the three places of the shop as in the game file:", same, "setting", struct.unpack("<f", forms.read(forms.base + MULT, 4))[0])
 
+    def spell_sample(self, mind, effects, bonus=False, pay=None):
+        """Use the same settings on both sides of 50. Never reconstruct a price from cast cost."""
+        if not bonus:
+            self.skill("intelligence", mind)
+        before = set(self.made())
+        wallet = 9000 if pay is None else pay["fee"]
+        self.purse(wallet)
+        self.use_altar(SPELLS, "VSpellMakingMenuViewModel")
+        recipe = []
+        for words in effects:
+            name = self.effect(words)
+            target = self.far()
+            self.scroll(0, 60)
+            self.scroll(2, 2)
+            effect = numbers(self.ask(PAGE))
+            self.okay()
+            subtotal = numbers(self.ask(COST))
+            if recipe and (subtotal["cast"] <= recipe[-1][-1] or name in [x[0] for x in recipe]):
+                raise ValueError("Second effect did not enter the job")
+            if not recipe and effect["fee"] != subtotal["fee"]:
+                raise ValueError("Spell preview differs from the quote")
+            recipe.append((name, target, 60, 2, subtotal["cast"]))
+        page = self.quote(self.ask(COST), mind, wallet, fresh_name("job"))
+        result = dict(mind=mind, fee=page["fee"], job=recipe)
+        if pay is not None:
+            if result != pay:
+                raise ValueError("The exact-price job differs from the accepted preview")
+            self.ask('FindFirstOf("VSpellMakingMenuViewModel"):RegisterSendClickedCreate(FText(arg)) return "create"', fresh_name("mix"))
+            time.sleep(1.8)
+        self.leave()
+        receipt75(page, wallet, self.gold(), before, set(self.made()), "buy" if pay is not None else "cancel")
+        return result
+
+    def paired(self):
+        # The shock spell is the control used by komp-souls/souls.py.
+        self.console("player.addspell 000C48A7")
+        shock = ("электр", "молн", "shock")
+        recipes = ((FIRES,), (shock,), (FIRES, shock))
+        baseline = [self.spell_sample(50, recipe) for recipe in recipes]
+        observations = []
+        for mind in (100, 100):
+            for stock, recipe in zip(baseline, recipes):
+                page = self.spell_sample(mind, recipe)
+                same_job(stock, page, mind)
+                observations.append(page)
+        # Find a case in which separately rounding the two prices produces a different answer.
+        a, b, whole = (x["fee"] for x in baseline)
+        if whole <= max(a, b):
+            raise ValueError("Combined fee not independently established")
+        witness = next((i for i in range(51, 151) if fee75(a, i) + fee75(b, i) != fee75(whole, i)), None)
+        if witness is None:
+            raise ValueError("No discriminating mixed-effect case")
+        mixed = self.spell_sample(witness, recipes[-1])
+        same_job(baseline[-1], mixed, witness)
+        if observations[:3] != observations[3:]:
+            raise ValueError("Repeated previews differ")
+        self.spell_sample(witness, recipes[-1], pay=mixed)
+        self.note("B mixed", mixed["fee"] != fee75(a, witness) + fee75(b, witness), baseline, observations, mixed,
+                  "separate", fee75(a, witness) + fee75(b, witness))
+
     def b8(self):
+        stock = self.spell_sample(50, (FIRES,))
         self.skill("intelligence", 100)
         self.console(f"player.additem {BREW} 1")
         self.console(f"player.equipitem {BREW}")
         time.sleep(1.5)
-        mind = int(self.ask("return tostring(controller():K2_GetPawn().ActorValuesPairingComponent:GetIntModifiedActorValue(1))"))
+        mind = self.current_mind()
+        if mind <= 100:
+            raise ValueError("Missing current Intelligence bonus")
+        active = self.spell_sample(mind, (FIRES,), bonus=True)
+        same_job(stock, active, mind)
         top, page = self.limits(0, "B8")
-        self.note("B8", mind > 100 and abs(top["magnitude"] - slider(mind)) <= 1, "Intelligence", mind, top, "wanted", round(slider(mind)))
+        self.note("B8", top["mind"] == mind and abs(top["magnitude"] - slider(mind)) <= 1,
+                  "Intelligence", mind, top, "wanted", round(slider(mind)), stock, active)
 
     def e10(self):
         for mind in (100, 50, 150):
@@ -441,31 +635,88 @@ class Altars(Texts):
             self.note(f"E10 at {mind}", all(abs(got[c] - want[c]) <= 1 for c in got), got, "wanted", {c: round(v) for c, v in want.items()})
         self.skill("intelligence", 100)
 
-    def b5(self):
-        self.purse(10)
-        before = set(self.made(WEAPON))
+    def weapon_page(self, wallet, mind, strong):
+        self.skill("intelligence", mind)
+        self.purse(wallet)
         self.console(f"player.additem {GEMS[1600]} 1")
         self.lay(SWORDS, 1600)
         name = self.choose(FIRES)
-        points, cost = self.strong(limit(1600, 100))
+        if strong:
+            points, cost = self.strong(limit(1600, mind))
+        else:
+            self.scroll(0, 60)
+            self.scroll(2, 2)
+            points, cost = "60 for 2 s", numbers(self.ask(PAGE))["cast"]
+        preview = numbers(self.ask(PAGE))
         self.okay()
-        table = numbers(self.table())
-        self.still("B5_table", 1920)
-        self.finish("Komp sword")
+        text = self.table()
+        table = self.quote(text, mind, wallet, fresh_name("sword"))
+        if ("over false" not in text or table["power"] != 1600 or table["fee"] != preview["fee"]
+                or table["cost"] != cost or abs(table["of"] - limit(1600, mind)) > 1):
+            raise ValueError(f"Wrong weapon, gem, preview or capacity: {preview}, {table}")
+        return dict(mind=mind, job=(name, points, cost, table["power"]), fee=table["fee"], table=table)
+
+    def weapon_cancel(self, mind, strong=False, wallet=9000):
+        before = set(self.made(WEAPON))
+        job = self.weapon_page(wallet, mind, strong)
+        self.leave()
+        receipt75(job["table"], wallet, self.gold(), before, set(self.made(WEAPON)), "cancel")
+        return job
+
+    def b5(self):
+        stock = self.weapon_cancel(50)
+        same_job(stock, self.weapon_cancel(100), 100)
+        preview = self.weapon_cancel(100, True)
+        price = preview["fee"]
+        # The private remote refuses a low purse before dispatch. This measures a preview only.
+        short = self.weapon_cancel(100, True, price - 1)
+        if short["job"] != preview["job"] or short["fee"] != price:
+            raise ValueError("Weapon quote depends on wallet")
+        before = set(self.made(WEAPON))
+        paid = self.weapon_page(price, 100, True)
+        if paid["job"] != preview["job"] or paid["fee"] != price:
+            raise ValueError("Changed weapon before consent")
+        self.finish(fresh_name("sword"), paid["table"])
         self.still("B5_made", 1920)
         self.leave()
-        purse, new = self.gold(), sorted(set(self.made(WEAPON)) - before)
-        there = len(new) == 1
-        self.facts["sword"] = new[0] if there else ""
-        seconds = int(re.search(r"for (\d+) s", points)[1])  # the time grows by whole seconds: one more would be too much
-        self.note("B5", table["of"] == 800 and table["cost"] <= 800 < table["cost"] * (seconds + 1) / seconds and table["fee"] == 10 and purse == 0 and there, name, points, "cost", table["cost"], "page", cost, "of", table["of"], "fee", table["fee"], "purse after", purse, "made", there)
+        self.facts["sword"] = receipt75(paid["table"], price, self.gold(), before, set(self.made(WEAPON)), "buy")
+        seconds = int(re.search(r"for (\d+) s", paid["job"][1])[1])
+        table = paid["table"]
+        self.note("B5", table["of"] == 800 and table["cost"] <= 800 < table["cost"] * (seconds + 1) / seconds,
+                  stock, paid, "one short, cancelled preview only", short, "after", self.gold())
 
     def e11(self):
-        """The game asks 100 gold for a point of Fortify Attribute, at 50 this is the fee, at 100 the whole work costs 10."""
-        game = self.ring(50, 1600, 800, 150)
-        self.note("E11", game == {1600: 6100, 800: 3100, 150: 600}, game, "gold at 50, wanted 6100, 3100 and 600 for +61, +31 and +6")
-        ours = self.ring(100, 1600, 150)
-        self.note("E11 fee", set(ours.values()) == {10}, ours, "gold at 100, wanted 10")
+        groups = [[], [], []]
+        stock = self.ring(50, 1600, 800, 150, readings=groups[0])
+        if stock != {1600: 6100, 800: 3100, 150: 600}:
+            raise ValueError(f"Unexpected constant-effect baseline: {stock}")
+        want = {charge: fee75(price, 100) for charge, price in stock.items()}
+        first = self.ring(100, 1600, 800, 150, readings=groups[1], wallet=8301)
+        repeat = self.ring(100, 150, 800, 1600, readings=groups[2], wallet=7311)
+        roles = ring75.calibrate(groups)
+        say("E11 visible price and wallet fields", roles)
+        self.note("E11", first == repeat == want, "stock", stock, "expected", want, first, repeat)
+        if first != want or repeat != want:
+            raise ValueError("Wrong or unstable ring price")
+        self.purse(want[1600])
+        self.console(f"player.additem {GEMS[1600]} 1")
+        self.console(f"player.additem {RING} 1")
+        before = set(self.made(0x16))
+        self.lay(("кольц", "ring"), 1600)
+        self.choose(("характ", "атриб", "attrib"))
+        self.okay()
+        paid = self.quote(self.table(), 100, want[1600], fresh_name("ring"))
+        if paid["fee"] != want[1600] or paid["power"] != 1600:
+            raise ValueError("Wrong ring or changed price")
+        reading = self.ring_reading(paid)
+        ring75.verify(roles, reading)
+        if reading["ring"] != groups[0][0]["ring"] or reading["gem"] != groups[0][0]["gem"]:
+            raise ValueError("Final ring or gem differs from the preview")
+        self.paid_view = reading["view"]
+        self.finish(fresh_name("ring"), paid, roles)
+        self.leave()
+        created = receipt75(paid, want[1600], self.gold(), before, set(self.made(0x16)), "buy")
+        self.note("E11 debit", bool(created), paid, "ring", created, "after", self.gold())
 
     def e12(self):
         """A weapon whose cost is above the limit of its gem, and below the one of a grand gem."""
@@ -484,7 +735,8 @@ class Altars(Texts):
 
     def first(self):
         self.dress()
-        for case, step in (("B1", self.b1), ("B2", self.b2), ("B4", self.b4), ("B3", self.b3), ("B7", self.b7), ("B8", self.b8), ("E10", self.e10), ("B5", self.b5),
+        for case, step in (("B1", self.b1), ("B2", self.b2), ("B mixed", self.paired), ("B4", self.b4),
+                           ("B3", self.b3), ("B7", self.b7), ("B8", self.b8), ("E10", self.e10), ("B5", self.b5),
                            ("E11", self.e11), ("E12", self.e12)):
             self.guard(case, step)
         self.note("B6", self.facts["cases"].get("E10 at 100", [False])[0], "a gem of 800 at Intelligence 100, see E10")
@@ -507,32 +759,12 @@ class Altars(Texts):
         say("RESULT", sum(ok for ok, _ in cases.values()), "of", len(cases), "failed:", [n for n, (ok, _) in cases.items() if not ok])
 
 
-def install(folders):
-    for name, folder in zip(NAMES, folders):
-        dll, log = PLUGINS / (name + ".dll"), PLUGINS / (name + ".log")
-        if dll.exists():
-            raise SystemExit(f"{dll.name} is there already")
-        shutil.copy(Path(folder) / dll.name, dll)
-        log.unlink(missing_ok=True)
-        say("plugin in", name, digest(dll)[:12])
-
-
 def start(run, altars, gems, saves=None):
-    if session.running() or (RUNS / run).exists():
-        raise SystemExit("the game runs or the run name is taken")
-    install((altars, gems))
-    session.start(RUNS / run, WHO, saves)
+    trial_files.start_plugins(session, RUNS, run, WHO, PLUGINS, NAMES, (altars, gems), saves)
 
 
-def stop(run):
-    session.stop(RUNS / run)
-    for name in NAMES:
-        for suffix in (".dll", ".log"):
-            path = PLUGINS / (name + suffix)
-            if suffix == ".log" and path.exists():
-                shutil.copy(path, RUNS / run / path.name)
-            path.unlink(missing_ok=True)
-    say("plugins out")
+def stop(run, *, bare=False):
+    trial_files.stop_plugins(session, RUNS, run, WHO, PLUGINS, NAMES, bare=bare)
 
 
 def go(run, altars, gems):

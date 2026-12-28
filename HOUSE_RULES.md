@@ -257,6 +257,22 @@ Before each operation, open its linked **Details** section by heading. Read only
 
 59. **Be a curious engineer who cares about the result.** A request to file or fix a bug means finding the cause and repairing the feature while preserving its intended behavior and appearance. First establish what the author was trying to achieve from the source, surrounding objects, repeated patterns and the player's experience. Never remove, disable, conceal or bypass the affected feature as a fix without Nikolai's explicit decision to do so. Temporary isolation for diagnosis must be reversed. If the intended result is unclear, surface the concrete choice before sacrificing it. A regression test must fail both on the original defect and on a missing feature. Verify the repair in context, including visual quality from the player's viewpoint. For example, each of the four lamps at Wither's Lodge must keep its violet and orange flames together inside the bowl. [OWNER] [27 December 2026, 20:03–20:05 Minsk](PROJECT_HISTORY.md#repair-the-feature-and-preserve-the-design). <!-- attribution-ok: his words stand in PROJECT_HISTORY.md, Repair the feature and preserve the design -->
 
+### Temporary upgrade code
+
+60. **Mark every code path needed solely to upgrade an older installation.** Put a searchable English comment beside that path, including any existing path found in review. Use the date of marking and the affected product's target version. Identify the older input, the work it requires and when the code can be retired.
+
+    `TEMP_MIGRATION YYYY-MM-DD | pack or launcher X.Y.Z | from <version range or old format> | <purpose> | remove when <condition>`
+
+    Search for `TEMP_MIGRATION` across the pack, launcher and build tools during review. Keep normal installation, ongoing data protection and rollback separate. Before removing a marked path, verify the supported upgrade range and test clean installation, the oldest supported upgrade, an interrupted update and retry with existing user data. The date alone never authorizes removal.
+
+    [OWNER] 28 December 2026 13:04–13:05 Minsk · [Temporary upgrade code](PROJECT_HISTORY.md#28-december-2026--temporary-upgrade-code). <!-- attribution-ok: verbatim in the linked history entry -->
+
+### Inverse relationships in KOMP
+
+61. **Try an inverse-square variant first whenever KOMP needs an inverse relationship.** Choose the scale and any offset for the mechanic. Check the resulting values at representative inputs and at the limits of the intended range. If the curve misses the intended gameplay, compare alternatives against the same targets.
+
+    [OWNER] 28 December 2026 14:35 Minsk · [Inverse relationships in KOMP](PROJECT_HISTORY.md#28-december-2026--inverse-relationships-in-komp). <!-- attribution-ok: verbatim in the linked history entry -->
+
 ## 2. Most critical routes
 
 - **Keep web findings in topic notes.** Update the relevant notes for each research topic and link them in the [Oblivion index](researches/oblivion/RESEARCH_INDEX_ru.md) for KOMP. Include retrieval date, primary links, independent comparisons, applicable versions, local measurements and remaining uncertainty. [OWNER] 2026-12-20 15:39–15:40 Minsk · PROJECT_HISTORY.md, web research notes. <!-- attribution-ok: original text at the dated history entry -->

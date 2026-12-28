@@ -9,7 +9,8 @@ function Assert-GameClosed {
     if(Get-Process 'Oblivion*' -ErrorAction SilentlyContinue){throw 'The game is running'}
 }
 Assert-GameClosed
-if(Test-Path -LiteralPath "$t/verified.txt"){"this run has put everything back already: $(Get-Content -LiteralPath "$t/verified.txt")";exit 0}
+# An existing receipt is a request to check, never permission to replay recovery.
+$receipt=Test-Path -LiteralPath "$t/verified.txt"
 $manifest=Get-Item -LiteralPath "$t/hashes.json"
 $list=Get-Content -LiteralPath $manifest.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
 if($list.Count -lt 50){throw 'incomplete backup'}
@@ -55,6 +56,18 @@ foreach($n in $known.Keys){
         if(!$boundary){$uncertain+=$n}
     }
 }
+if($receipt){
+    Assert-GameClosed
+    $mark=Get-Content -LiteralPath "$t/verified.txt" -Raw
+    if(!$mark -or $mark -cnotmatch ("\Averified "+$list.Count+"( by komp_saves_back\.py)?(\r?\n)?\z")){
+        throw 'Invalid recovery receipt. Nothing changed.'
+    }
+    if($changes.Count){
+        throw 'Existing receipt no longer describes the saved files. Nothing changed.'
+    }
+    "verified $($list.Count) by repeat comparison"
+    exit 0
+}
 if($uncertain.Count){
     foreach($n in $uncertain){"uncertain: $n"}
     throw 'Missing exit evidence or newer player files. Nothing changed. Inspect the named paths first.'
@@ -83,6 +96,13 @@ foreach($n in $changes.Keys){
         Copy-Item -LiteralPath "$t/backup/$n" -Destination $target -Force
     }else{
         Remove-Item -LiteralPath "$saved/$n"
+    }
+}
+Assert-GameClosed
+foreach($leaf in 'SaveGames','Config/Windows'){
+    foreach($file in Get-ChildItem -LiteralPath "$saved/$leaf" -File -Recurse){
+        $n=$file.FullName.Substring($saved.Length+1)
+        if(!$known.ContainsKey($n)){throw "unexpected file after recovery: $n"}
     }
 }
 foreach($n in $known.Keys){

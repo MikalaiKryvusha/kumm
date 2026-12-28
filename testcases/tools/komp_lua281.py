@@ -465,18 +465,43 @@ def fits(pack):
 
 def take(pack):
     fits(pack)
-    assert (PACK / "catalog.json").exists(), "the trial pack is not built"
+    if not __debug__:
+        raise RuntimeError("The guarded turn requires assertions")
+    # Pin both catalogues and the untouched receipt before the first switch.
+    pins = dict(target=turn.sha(turn.HIS / "catalog.json"), trial=turn.sha(PACK / "catalog.json"),
+                receipt=turn.sha(turn.RECEIPT))
+    if pins["target"] != turn.recipe():
+        raise RuntimeError("Wrong baseline catalogue")
     turn.take()
+    if turn.sha(turn.KEEP / "installation.json") != pins["receipt"]:
+        raise RuntimeError("The installation changed during capture")
+    with (turn.KEEP / "before.json").open("x", encoding="utf8") as file:
+        json.dump(pins, file)
 
 
 def install(language):
     turn.mine()
+    before = turn.KEEP / "before.json"
+    if before.exists():
+        pins = json.loads(before.read_text("utf8"))
+        if turn.sha(PACK / "catalog.json") != pins["trial"]:
+            raise RuntimeError("Trial catalogue changed")
     launcher = max(GAME.glob("KrinikOblivionLauncher_*.exe"), key=lambda p: [int(x) for x in re.findall(r"\d+", p.stem)])
     done = subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "komp_switch.ps1"), "-Pack", str(PACK), "-Expect", turn.recipe()[:12],
                            "-Edition", "full", "-Lang", language, "-Voice", "SynthVoiceRu" if language == "ru" else "original", "-Launcher", str(launcher),
                            "-Backup", str(WORK / f"back_{language}_{time.strftime('%H%M%S')}"), "-Apply"], capture_output=True, text=True, encoding="utf8", errors="replace")
     print("\n".join(done.stdout.splitlines()[-4:]), done.stderr[-600:])
-    assert done.returncode == 0 and turn.recipe() == turn.sha(PACK / "catalog.json"), "the trial pack is not installed"
+    if done.returncode or turn.recipe() != turn.sha(PACK / "catalog.json"):
+        raise RuntimeError("The trial pack is not installed")
+    if before.exists():
+        # A guest owns no backup. For our turn pin the receipt only after a verified switch.
+        current = turn.sha(turn.RECEIPT)
+        if turn.recipe() != pins["trial"] or turn.sha(turn.RECEIPT.with_name("installation.copy.json")) != current:
+            raise RuntimeError("Trial receipt or mirror drift")
+        temp = turn.KEEP / "installed.new"
+        with temp.open("x", encoding="ascii") as file:
+            file.write(current)
+        temp.replace(turn.KEEP / "installed.sha256")
 
 
 def cases(language, name):
@@ -488,11 +513,13 @@ def cases(language, name):
 
 
 def back(pack):
-    # The receipt that was kept names the build. The installed recipe is the trial pack now.
     turn.HIS = Path(pack).resolve()
-    kept = json.loads((turn.KEEP / "installation.json").read_text("utf-8-sig"))["recipeId"]
-    assert turn.sha(turn.HIS / "catalog.json") == kept, "another pack than the one he had"
-    turn.back()
+    pins = json.loads((turn.KEEP / "before.json").read_text("utf8"))
+    current = (turn.KEEP / "installed.sha256").read_text("ascii")
+    if (turn.sha(turn.HIS / "catalog.json") != pins["target"] or turn.sha(PACK / "catalog.json") != pins["trial"]
+            or turn.sha(turn.KEEP / "installation.json") != pins["receipt"] or turn.sha(turn.RECEIPT) != current):
+        raise RuntimeError("Restore inputs changed after capture")
+    turn.back(str(PACK.resolve()), pins["trial"], pins["target"], current, pins["receipt"])
 
 
 def runs():

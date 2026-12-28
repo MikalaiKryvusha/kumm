@@ -16,7 +16,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import struct
 import subprocess
 import sys
@@ -356,25 +355,28 @@ class Staves(A.Altars):
         self.result_()
 
 
+def temporary_staves():
+    return A.trial_files.Trial(KEEP / "active", A.WHO, tuple(OURS.values()), ORDER)
+
+
 def put(folder):
-    KEEP.mkdir(parents=True, exist_ok=True)
-    if any(p.exists() for p in OURS.values()):
-        raise SystemExit("the plugin of the staves is there already")
-    shutil.copyfile(ORDER, KEEP / ORDER.name)
-    for end, path in OURS.items():
-        shutil.copyfile(Path(folder) / (NAME + end), path)
+    trial = temporary_staves()
+    trial.check()
     text = ORDER.read_bytes()
     line = b"\r\n" if b"\r\n" in text else b"\n"
-    ORDER.write_bytes(text.rstrip(b"\r\n") + line + NAME.encode() + b".esp" + line)
+    if NAME.lower().encode() + b".esp" in text.lower():
+        raise ValueError("Staves already listed")
+    trial.stage({p: (Path(folder) / p.name).read_bytes() for p in OURS.values()},
+                text.rstrip(b"\r\n") + line + NAME.encode() + b".esp" + line)
     say("plugin in, number", f"{loaded():02X}")
 
 
 def back():
-    for path in OURS.values():
-        path.unlink(missing_ok=True)
-    if (KEEP / ORDER.name).exists():
-        shutil.copyfile(KEEP / ORDER.name, ORDER)
-    say("plugin out, Plugins.txt as it was", ORDER.read_bytes() == (KEEP / ORDER.name).read_bytes())
+    from uuid import uuid4
+    trial = temporary_staves()
+    trial.retire()
+    trial.folder.rename(KEEP / ("retired_" + uuid4().hex))
+    say("plugin out, Plugins.txt restored")
 
 
 def step(*args):
@@ -419,11 +421,14 @@ if __name__ == "__main__":
     if action in ("go", "on"):
         dict(go=go, on=on)[action](*rest)
     elif action == "start":
+        temporary_staves().ready()
         A.start(rest[0], rest[1], rest[2], A.STAND)
     elif action == "bare":
-        session.start(A.RUNS / rest[0], A.WHO, A.RUNS / rest[1] / "after/SaveGames")
+        temporary_staves().ready()
+        previous = A.trial_files.run_path(A.RUNS, rest[1])
+        A.trial_files.start_bare(session, A.RUNS, rest[0], A.WHO, A.PLUGINS, A.NAMES, previous / "after/SaveGames")
     elif action == "stop":
-        A.stop(rest[0])
+        A.stop(rest[0], bare=rest[0].endswith("b"))
     elif action == "back":
         back()
     elif action in ("first", "second"):

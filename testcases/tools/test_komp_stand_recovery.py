@@ -22,7 +22,7 @@ def snapshot(folder):
 
 class Recovery(unittest.TestCase):
     def setUp(self):
-        scratch = HERE.parents[1] / ".work"
+        scratch = HERE / "recovery9"
         scratch.mkdir(exist_ok=True)
         tmp = tempfile.TemporaryDirectory(dir=scratch)
         self.addCleanup(tmp.cleanup)
@@ -32,8 +32,9 @@ class Recovery(unittest.TestCase):
         self.receipt.parent.mkdir(parents=True)
         self.pack = self.root / "pack"
         (self.pack / "payload").mkdir(parents=True)
-        catalog = self.pack / "catalog.json"
-        catalog.write_bytes(b"{}")
+        self.current = self.root / "current"
+        self.current.mkdir()
+        catalogues, hashes = [], []
         for folder, receipt, entries in (
             (self.game, self.receipt, {"shared": b"old", "removed": b"removed"}),
             (self.pack, self.root / "saved.json", {"shared": b"new", "added": b"added"}),
@@ -43,18 +44,29 @@ class Recovery(unittest.TestCase):
                 source = folder / name
                 source.write_bytes(data)
                 digest = restore.digest(source)
-                files.append(dict(path=name, sha256=digest))
+                files.append(dict(path=name, sha256=digest, bytes=len(data), original=None, writeTime=639000000000000000))
                 if folder == self.pack:
                     source.rename(folder / "payload" / digest)
-            receipt.write_text(json.dumps(dict(version="test", recipeId=restore.digest(catalog), files=files)))
-        proc = SimpleNamespace(run=lambda *a, **k: SimpleNamespace(stdout=b""))
-        changes = patch.multiple(restore, GAME=self.game, RECEIPT=self.receipt, subprocess=proc)
+            catalog = (self.pack if folder == self.pack else self.current) / "catalog.json"
+            profile = dict(id="full", language="ru", voice="original", artifacts=list(entries))
+            artifacts = {f["path"]: dict(f, source="payload/" + f["sha256"], size=f["bytes"]) for f in files}
+            catalog.write_text(json.dumps(dict(release="test", profiles=[profile], artifacts=artifacts,
+                                               gameVersion="test", executableSha256="a"*64)))
+            catalogues.append(restore.digest(catalog))
+            launch = dict(entry="OblivionRemastered.exe", fingerprint="a"*64, launchArguments=[],
+                          shippingSize=100, shippingWriteTime=639000000000000000)
+            receipt.write_text(json.dumps(dict(version="test", recipeId=catalogues[-1], files=files, profile="full",
+                                               language="ru", voice="original", launch=launch, targetGame="test")))
+            hashes.append(restore.digest(receipt))
+        self.pins = restore.Pins(self.current, *catalogues, *hashes)
+        proc = SimpleNamespace(run=lambda *a, **k: SimpleNamespace(stdout=b"System"))
+        changes = patch.multiple(restore, GAME=self.game, RECEIPT=self.receipt, subprocess=proc, lease=lambda: None)
         changes.start()
         self.addCleanup(changes.stop)
 
     def change(self, backup):
         with redirect_stdout(StringIO()):
-            restore.main(self.pack, self.root / "saved.json", self.root / backup)
+            restore.main(self.pack, self.root / "saved.json", self.root / backup, self.pins)
 
     def test_foreign_staging(self):
         for slot in (self.game / "shared.restore", self.game / "removed.restore",
@@ -121,6 +133,13 @@ class Recovery(unittest.TestCase):
         with self.assertRaises((AssertionError, OSError)):
             self.change("blocked")
         restore.put(self.root / "prior/files/shared", self.game / "shared", rollback=True)
+        with self.assertRaises(FileExistsError):
+            self.change("still_blocked")
+        marker = self.receipt.with_name("restore.pending.json")
+        self.assertEqual(Path(json.loads(marker.read_bytes())["backup"]), self.root / "prior")
+        # Simulate explicit operator reconciliation. Validate every original byte first.
+        self.assertEqual({k:v for k,v in snapshot(self.game).items() if k != marker.relative_to(self.game)}, before)
+        marker.unlink()
         self.assertEqual(snapshot(self.game), before)
         self.change("clean")
 

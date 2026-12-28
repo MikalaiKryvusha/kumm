@@ -2,6 +2,10 @@
 
 [Request](../../../PROJECT_HISTORY.md#28-december-2026--separate-ooorf-survey) · [Nexus 5928](https://www.nexusmods.com/oblivionremastered/mods/5928) · [author tracker](https://devakm.github.io/devnull/OOO/OBR/index.html) · [release history](https://devakm.github.io/devnull/OOO/OBR/changelog.html#beta1.1).
 
+## Scope of the survey
+
+[Owner reply to issue 44](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/44#issuecomment-8144888621), 28 December 2026 11:54 Minsk, confirmed in chat at 15:22. Treat specific mechanics as individual proposals. Check what each one adds to the world, lore fit, implementation cost and conflicts with existing systems. The survey is not approval to include the overhaul or any particular feature. Preserve the player's feedback and the owner's reply in the original thread.
+
 ## Reproduce the private report
 
 Run `python -B -X utf8 researches/oblivion/ooo_5928/build.py` from KUMM, using Python with BeautifulSoup and Pillow. The input snapshot is in .work/coord30/ooo. Preserve it and the resulting ooo_5928.html. The HTML template contains markers for data and images. Distribute only the assembled page through the existing private phone server under house rule 57, with the same filename. The earlier interactive decision page is independent.

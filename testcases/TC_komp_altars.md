@@ -5,6 +5,22 @@
 > **Status:** section A passes without the game. Section B was in the game on 23 December 2026, 21:45 to 22:03, [run](reports/2026-12-23_komp050_altars.md): B1, B2, B4, B7 and B8 pass, B3 and B5 in part, B6 and B9 wait for the repeat, `komp-souls/altars.py go`
 > **Outbound:** [stand](tools/komp_altars.py) · [broken versions](tools/komp_altars_mutants.py) · [stand of the gems](tools/komp_souls101.py)
 
+## Current price checks · 28 December 2026
+
+[Decision 075](../interviews/interview_075_altar_power.md). The previous A and B price expectations describe the old module. Keep their spell limits, gem and merchant controls.
+
+| Case | Action | Expected result |
+|---|---|---|
+| C1 smoke | Enchant the 6100 ring at current Intelligence 49, 50, 51, 100, 200, 300, 400 | 6100, 6100, 5863, 1525, 381, 169, 95 |
+| C2 | Make a 1010 spell at 100. Repeat a 1000 job at 100 and 200 | 253, 250 and 63 including both half-coin ties |
+| C3 | Empty job, cheap positive job, late progression and boosted Intelligence | Zero, at least one coin, no fixed ten-coin plateau. Reverting the boost restores the earlier quote |
+| C4 | Repeat each paid case with one coin short and then exact funds. Cancel and reopen first | No debit on refusal or cancellation. One debit for one completed job, including combined constant effects rounded once |
+| C5 | Check a merchant, staff, gem, spell limits, save and cold restart, and matched frame times | No merchant discount or changed capacities. The created item survives and there is no new polling or frame regression |
+| C6 | Stock and Intelligence pairs (6451,51), (5668,53), (19315,54) | 6200, 5044, 16559. Converting to single precision before rounding would overcharge by one in each case |
+| C7 | Change the ring or soul gem after preview, then switch back | The visible label and whole fee follow the current selection. The initial quote returns without a debit |
+
+## Historical checks through 0.3.0
+
 **Basis.** His words of 13 December in plan 96 of the pack: 200, 200 and 240 at Intelligence 100, an ever flatter curve above, «условно 10 золотых на интеллекте 100, а после этого сохраняется этот минимальный ценник», the natural logarithm, 800 for the grand gem. <!-- attribution-ok: his words stand in ../../OblivionRemastered/plans/96_mod_queue.md, lines 43 and 56 --> Interview 061 Q2, B: below 50 the formula goes on down. His line of 23 December 16:07: 1600 is twice as strong as 800.
 
 Modules: KrinikOblivionMagicAltars 0.1.0 for the sliders and the fee, KrinikOblivionSmartSoulGems 0.5.0 for the limit of an enchantment.

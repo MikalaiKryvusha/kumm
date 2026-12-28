@@ -4,10 +4,12 @@
   install <full|fixed> <ru|en>  the candidate over what is installed, komp_switch.ps1
   cases <run name> [again]      run.py on a hidden desktop, Full RU, `again` is the second set
   load <run name> <full|fixed> <ru|en>  start, Continue, 32 s in the world, a still, the logs, quit
-  back                          the build he had, the compass files, every digest compared
+  back <current-pack> <current-catalogue-sha> <target-catalogue-sha> <current-receipt-sha> <target-receipt-sha>
+                                restore with four independently retained SHA-256 values
   give                          the lock, only when `back` has said PASS
 """
 import hashlib
+import os
 import json
 from pathlib import Path
 import shutil
@@ -39,8 +41,11 @@ def recipe():
 
 
 def mine():
-    state = subprocess.run([*LOCK, "status"], capture_output=True, text=True, encoding="utf8").stdout.strip()
-    assert state.startswith(f"BUSY {WHO} "), "the lock is not mine: " + state
+    result = subprocess.run([*LOCK, "status"], capture_output=True, text=True, encoding="utf8")
+    if result.returncode != 3 or not result.stdout.startswith(f"BUSY {WHO} "):
+        raise RuntimeError("The machine lease is not mine")
+    if os.path.lexists(RECEIPT.with_name("restore.pending.json")):
+        raise RuntimeError("Unresolved restore. Inspect the transaction before another action.")
 
 
 def hidden(output, *command):
@@ -49,6 +54,8 @@ def hidden(output, *command):
 
 
 def take():
+    if not __debug__ or os.path.lexists(RECEIPT.with_name("restore.pending.json")):
+        raise RuntimeError("Cannot start a turn with disabled assertions or an unresolved restore")
     take_lock(WHO, "the candidate of 0.4.5, four editions", 60)
     assert not KEEP.exists(), "an earlier turn has not been brought back"
     KEEP.mkdir(parents=True)
@@ -95,12 +102,17 @@ def inside(name, edition, language):
             session.stop(folder)
 
 
-def back():
+def back(current_pack, current_catalogue, target_catalogue, current_receipt, target_receipt):
     mine()
-    done = subprocess.run([sys.executable, "-B", "-X", "utf8", str(TOOLS / "komp_restore.py"), str(HIS), str(KEEP / "installation.json"), str(WORK / f"back_last_{time.strftime('%H%M%S')}")],
-                          capture_output=True, text=True, encoding="utf8", errors="replace")
+    done = subprocess.run([sys.executable, "-B", "-X", "utf8", str(TOOLS / "komp_restore.py"), str(HIS), str(KEEP / "installation.json"), str(WORK / f"back_last_{time.strftime('%H%M%S')}"),
+                           "--current-pack", current_pack, "--current-catalogue", current_catalogue,
+                           "--target-catalogue", target_catalogue, "--current-receipt", current_receipt,
+                           "--target-receipt", target_receipt],
+                          capture_output=True, text=True, encoding="utf8", errors="replace",
+                          env=dict(os.environ,KOMP_LOCK_WHO=WHO))
     print("\n".join(done.stdout.splitlines()[-6:]), done.stderr[-600:])
-    assert done.returncode == 0, "his build is NOT back"
+    if done.returncode != 0:
+        raise RuntimeError("his build is NOT back")
     for name in COMPASS:
         assert not (PAKS / name).exists(), name + " is there already"
         shutil.copy2(KEEP / name, PAKS / name)

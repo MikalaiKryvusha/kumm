@@ -27,7 +27,7 @@ class Remote:
         self.clicks = 0
 
     def ask(self, body, arg=""):
-        assert body in (test.ASKED, test.YES, test.YES_CHANGED, test.CANCEL)
+        assert body in (test.ASKED, test.YES, test.CANCEL, test.LIGHT, test.READY, test.CHANGE, test.CHANGED)
         visible = PATH+self.reread if body == test.ASKED else self.visible
         # Use the same Lua byte comparison and actual input chunk as the running stand.
         lua = """
@@ -42,7 +42,9 @@ function w:IsVisible() return true end
 function w:GetClass() return self end
 function w:GetFName() return self end
 function w:ToString() return "WBP_ModernMenu_Message_C" end
-local layout={ModalStack={DisplayedWidget=w}}
+local player={IsActivated=function() return true end, GetViewModelRef=function(self) return self end,
+              GetCurrentPage=function() return 2 end}
+local layout={ModalStack={DisplayedWidget=w},GameMenuStack={DisplayedWidget=player}}
 local function controller() return {MyHUD={GetPrimaryGameLayout=function() return layout end}} end
 function vm:GetFullName() return "WBP_ModernMenu_Message_C /Game/Transient.Menu_23" end
 function vm:IsVisible() return true end
@@ -51,19 +53,24 @@ function vm:ToString() return text end
 function vm:RegisterSendClickedButton(i) assert(i==%d) count=count+1 end
 local function FindFirstOf() return vm end
 local selected={GetInventoryIndex=function() return 7 end,GetAddress=function() return %d end}
-local entry={get=function() return {GetAddress=function() return 101 end} end}
-local view={GetListItems=function() return {[2]=entry} end}
-local function FindAllOf()
-  return {{IsVisible=function() return true end,Magic_Spell_List={ListView=view},CurrentHoveredItem=selected}}
-end
+local row={GetAddress=function() return 101 end,GetInventoryIndex=function() return 7 end}
+local view={BP_GetSelectedItem=function() return row end, GetAddress=function() return 88 end}
+local list={ListView=view,GetListView=function() return view end,GetSize=function() return 2 end,
+  GetCurrentElementIndex=function() return 1 end,GetItemAt=function(_,n) if n==1 then return row end end}
+function list:NavigateToIndex(n) assert(n==1) end
+local page={IsVisible=function() return true end,Magic_Spell_List=list,CurrentHoveredItem=selected,
+            IsActivated=function() return true end,IsQuickWheelOpen=false}
+local function FindAllOf(name) if name=="WBP_ModernMenu_MagicMenu_C" then return {page} end end
 local function valid(x) return x~=nil end
+%s
 local function submit()
 %s
 end
 local answer=submit()
 print(answer)
 print(count)
-""" % (arg, visible, 0 if body == test.CANCEL else 1, getattr(self, "selection", 101), body)
+""" % (arg, visible, 0 if body == test.CANCEL else 1, getattr(self, "selection", 101),
+       getattr(self, "change", ""), body)
         response = subprocess.run(["lua", "-"], input=lua.encode(), capture_output=True, check=True)
         answer, clicks = response.stdout.decode().splitlines()
         self.clicks += int(clicks)
@@ -104,7 +111,7 @@ class Confirmation(unittest.TestCase):
 
     def test_native_footer(self):
         setup = """
-local arg="Удалить"
+local title="Удалить"
 local count=0
 local function valid(w) return w~=nil end
 local function widget(text)
@@ -113,9 +120,20 @@ local function widget(text)
     GetText=function() return {ToString=function() return text end} end}
 end
 local m=widget("magic")
-m.Magic_Spell_List={ListView={}}
+local item={GetAddress=function() return 7 end,GetInventoryIndex=function() return 7 end}
+local view={BP_GetSelectedItem=function() return item end,GetAddress=function() return 88 end}
+m.Magic_Spell_List={ListView=view,GetListView=function() return view end,
+ GetCurrentElementIndex=function() return 0 end,GetSize=function() return 1 end,
+ GetItemAt=function() return item end}
+m.IsQuickWheelOpen=false
+m.CurrentHoveredItem=item
+function m:IsActivated() return true end
+function m:GetViewModelRef() return self end
+function m:GetCurrentPage() return 2 end
+local layout={ModalStack={},GameMenuStack={DisplayedWidget=m}}
+local function controller() return {MyHUD={GetPrimaryGameLayout=function() return layout end}} end
 local w=widget("bound")
-w.Text_ActionName=widget(arg)
+w.Text_ActionName=widget(title)
 w.KeyboardOverlay=widget("overlay")
 w.InputKey=widget("key")
 w.InputKey.text_block=widget("Del")
@@ -131,17 +149,22 @@ local empty=widget("empty")
 local rows={hidden,empty,footer}
 local function FindAllOf(name)
  if name=="WBP_ModernMenu_MagicMenu_C" then return {m} end
+ if name=="WBP_ModernMenu_Message_C" then return {} end
  assert(name=="WBP_Modern_Menu_Player_Footer_C")
  return rows
 end
 """
-        for change, expected in [("", 1), ('arg="Delete" w.Text_ActionName=widget(arg)', 1),
+        for change, expected in [("", 1), ('title="Delete" w.Text_ActionName=widget(title)', 1),
+                                 ('layout.ModalStack.DisplayedWidget=m', 0),
+                                 ('m.CurrentHoveredItem=view', 0),
+                                 ('function view:BP_GetSelectedItem() return nil end', 0),
+                                 ('function m.Magic_Spell_List:GetCurrentElementIndex() return 1 end', 0),
                                  ('w.Text_ActionName=widget("Del  Удалить")', 0),
                                  ('w.InputActionWidget.EnhancedInputAction=widget("IA_SaveLoad_Delete")', 0),
                                  ('w.KeyboardOverlay.IsVisible=function() return false end', 0),
                                  ('w.InputKey.text_block=widget("")', 0),
                                  ('rows={footer,footer}', 0)]:
-            lua = setup+change+"\nlocal function press()\n"+test.PRESS+"\nend\npress() print(count)"
+            lua = setup+change+'\nlocal arg="0 7 "..title\nlocal function press()\n'+test.CHECKED_PRESS+"\nend\npress() print(count)"
             run = subprocess.run(["lua", "-"], input=lua.encode(), capture_output=True, check=True)
             self.assertEqual(int(run.stdout), expected, change)
 
@@ -151,6 +174,7 @@ end
         failures = []
         stand = test.Magic.__new__(test.Magic)
         stand.g = remote
+        stand.target = (name, "1 7 ")
         stand.r = SimpleNamespace(language=language, check=lambda *args: failures.append(args))
         with patch.object(test.time, "sleep"), patch("builtins.print"):
             if ok:
@@ -192,20 +216,22 @@ end
 
     def test_d3_requires_proof_before_yes(self):
         for result, current, at_click, expected in (
-                ("NOT LIT", "7", 101, 0), ("no menu", "7", 101, 0),
-                ("lit by the list", "3", 101, 0), ("lit by the list", "7", 102, 0),
-                ("lit by the event of the pointer", "7", 101, 1)):
+                ("NOT LIT", "ready", 101, 0), ("no menu", "ready", 101, 0),
+                ("requested", "unsettled", 101, 0), ("requested", "ready", 102, 0),
+                ("lit by the event of the pointer", "ready", 101, 0),
+                ("requested", "ready", 101, 1)):
             remote = Remote(RU, RU, PATH+RU)
             remote.selection = at_click
             submit = remote.ask
-            remote.ask = lambda body, arg="": (result if body == test.LIGHT else current
-                                               if body == test.HOVERED else submit(body, arg))
+            remote.ask = lambda body, arg="": (result if body == test.CHANGE else current
+                                               if body == test.CHANGED else submit(body, arg))
             stand = test.Magic.__new__(test.Magic)
             stand.g = remote
             stand.r = SimpleNamespace(language="ru", check=lambda *a: None)
             stand.fresh = lambda: None
             stand.new = lambda form: NAME if form == test.WATER else "Other"
-            stand.light = lambda name: None
+            navigate = stand.light
+            stand.light = lambda name, *args: navigate(name, *args) if args else None
             stand.names = lambda: [NAME, "Other"]
             stand.rows = lambda: [{"row": "0", "index": "3", "name": NAME},
                                   {"row": "1", "index": "7", "name": "Other"}]
@@ -214,6 +240,55 @@ end
             with patch.object(test.time, "sleep"), patch("builtins.print"), self.assertRaises(SystemExit):
                 stand.d3()
             self.assertEqual(remote.clicks, expected, (result, current, at_click))
+
+    def test_selection_before_and_during_consent(self):
+        remote = Remote(RU, RU, PATH + RU)
+        clear = "layout.ModalStack.DisplayedWidget=nil "
+        target = "1 7 "
+        reply = target + RU.encode().hex()
+        for change in ("function list:GetCurrentElementIndex() return 0 end",
+                       "function view:BP_GetSelectedItem() return nil end",
+                       "function view:BP_GetSelectedItem() return view end",
+                       "function list:GetListView() return row end",
+                       "function list:GetSize() return 1 end",
+                       "function row:GetInventoryIndex() return 8 end",
+                       "page.IsQuickWheelOpen=true", "page.CurrentHoveredItem=view",
+                       "function FindAllOf() return {page,page} end"):
+            remote.change = clear + change
+            self.assertNotEqual(remote.ask(test.READY, target+"-"), "ready", change)
+            remote.change = change
+            self.assertNotEqual(remote.ask(test.YES, reply), "answered 1", change)
+        self.assertEqual(remote.clicks, 0)
+        remote.change = clear
+        self.assertEqual(remote.ask(test.LIGHT, target+"-"), "requested")
+        self.assertEqual(remote.ask(test.READY, target+"-"), "ready")
+        remote.change = ""
+        self.assertEqual(remote.ask(test.READY, target+"-"), "unexpected modal")
+        self.assertEqual(remote.ask(test.CHANGE, reply), "requested")
+        self.assertEqual(remote.ask(test.CHANGED, reply), "ready")
+        self.assertEqual(remote.ask(test.YES, reply), "answered 1")
+        self.assertEqual(remote.clicks, 1)
+
+    def test_navigation_settles_without_second_move(self):
+        stand = test.Magic.__new__(test.Magic)
+        calls = []
+        replies = iter(["requested", "unsettled", "ready", "unexpected modal"])
+        def ask(body, arg):
+            calls.append(body)
+            return next(replies)
+        stand.g = SimpleNamespace(ask=ask, pid=1)
+        rows = [{"row": "1", "index": "7", "name": NAME}]
+        stand.rows = lambda: rows
+        with patch.object(test.time, "sleep"), patch.object(test.k, "post_key") as key:
+            stand.light(NAME)
+            with self.assertRaises(SystemExit):
+                stand.ask("key")
+            key.assert_not_called()
+            rows.append(dict(rows[0], row="0"))
+            with self.assertRaises(SystemExit):
+                stand.light(NAME)
+            self.assertIsNone(stand.target)
+        self.assertEqual(calls, [test.LIGHT, test.READY, test.READY, test.READY])
 
     def test_r24b(self):
         if REPLAY is None:
@@ -239,6 +314,21 @@ end
                     stand.rows = lambda: bad
                     with self.assertRaises(SystemExit):
                         stand.all_rows()
+
+    def test_d4_stops_at_first_modal_without_answer(self):
+        stand = test.Magic.__new__(test.Magic)
+        seen = []
+        def ask(body, arg):
+            seen.append(body)
+            return {test.CHECKED_PRESS: "pressed button", test.READY: "unexpected modal"}[body]
+        stand.g = SimpleNamespace(ask=ask)
+        stand.r = SimpleNamespace(language="en", until=lambda read, *_: read())
+        stand.fresh = lambda *args: None
+        stand.all_rows = lambda: [{"name": n} for n in test.PROTECTED["en"]]
+        stand.light = lambda name: setattr(stand, "target", (name, "0 7 "))
+        with patch("builtins.print"), self.assertRaisesRegex(SystemExit, "unexpected dialog"):
+            stand.d4()
+        self.assertEqual(seen, [test.CHECKED_PRESS, test.READY])
 
 
 if __name__ == "__main__":

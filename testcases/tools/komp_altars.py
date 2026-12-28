@@ -5,9 +5,10 @@ Unicorn together with the plugin's own machine code. Mocks: the hero's attribute
 that hand a number to the menu. Oracle: limit() and fee() below, written from the words of Nikolai and the table he agreed to.
 What this stand cannot say: whether the page of the game accepts the longer sliders. The trial of 14 December did.
 
-Usage: PYTHONPATH=.work/poison255/python python komp_altars.py <folder with the plugin and fixture.dll>
+Usage: PYTHONPATH=.work/team21/pylib python komp_altars.py <folder with the plugin and fixture.dll> [pinned executable copy]
 """
 import ctypes as ct
+import hashlib
 import math
 from pathlib import Path
 import random
@@ -20,7 +21,9 @@ from unicorn import x86_const as X
 
 NAME = "KrinikOblivionMagicAltars"
 work = Path(sys.argv[1]).resolve()
-exe = Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe")
+exe = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("D:/Games/Oblivion/Oblivion_Remastered/OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe")
+with exe.open("rb") as stream:
+    assert hashlib.file_digest(stream, "sha256").hexdigest() == "bb14a12bc70888904c026126efa143b97411f064e04577157a13c12e4110b8a0"
 pe = pefile.PE(str(exe), fast_load=True)
 BASE, SIZE = pe.OPTIONAL_HEADER.ImageBase, pe.OPTIONAL_HEADER.SizeOfImage
 CODE = [(0x67a6000, 0x67aa000), (0x67bb000, 0x67c7000), (0x678c000, 0x678e000), (0x6881000, 0x6882000), (0x6937000, 0x6938000), (0x6617000, 0x6618000), (0x6820000, 0x6821000)]
@@ -43,11 +46,13 @@ def limit(setting, mind):
 
 
 def fee(cost, setting, mind):
-    """«условно 10 золотых на интеллекте 100, а после этого сохраняется этот минимальный ценник». Whole gold."""
+    """Interview 075. Check the half-coin boundary independently with integer remainders."""
     if cost <= 0:
         return 0
-    k = min(1, max(0, (100 - mind) / 50))
-    return 10 + math.floor(max(0, math.floor(single(cost * setting)) - 10) * k * k + .5)
+    stock = math.floor(single(cost * setting))
+    divisor = max(50, mind) ** 2
+    coins, remainder = divmod(stock * 2500, divisor)
+    return max(1, coins + (2 * remainder >= divisor))
 
 
 def single(x):
@@ -69,15 +74,22 @@ fixture.testLimit.argtypes, fixture.testLimit.restype = [ct.c_float, ct.c_int], 
 fixture.testFee.argtypes, fixture.testFee.restype = [ct.c_float, ct.c_int], ct.c_float
 assert not hasattr(ct.CDLL(str(work / (NAME + ".dll"))), "testCopy"), "test entry in the shipped DLL"
 
-agreed = {30: (60, 72, 1010), 50: (100, 120, 1010), 75: (150, 180, 260), 100: (200, 240, 10), 125: (241, 289, 10), 150: (269, 323, 10), 200: (310, 372, 10),
-          250: (339, 406, 10), 300: (361, 433, 10)}  # the table of research 99, its fee for a work of 1010 gold. 30 by interview 061
+agreed = {30: (60, 72, 1010), 50: (100, 120, 1010), 75: (150, 180, 449), 100: (200, 240, 253), 125: (241, 289, 162), 150: (269, 323, 112), 200: (310, 372, 63),
+          250: (339, 406, 40), 300: (361, 433, 28)}
+for mind, expected in ((49,6100),(50,6100),(51,5863),(100,1525),(200,381),(300,169),(400,95),(2**31-1,1)):
+    got = fixture.testFee(6100, mind)
+    assert got == expected, ("ring", mind, got, expected)
+# Just below a half coin. Early float rounding would turn each of these into a tie.
+for stock, mind, expected in ((6451,51,6200), (5668,53,5044), (19315,54,16559)):
+    assert fee(stock, 1, mind) == expected
+    assert fixture.testFee(stock, mind) == expected, ("premature rounding", stock, mind)
 for mind, (power, seconds, gold) in agreed.items():
     got = fixture.testLimit(100, mind), fixture.testLimit(120, mind), fixture.testFee(1010, mind)
     assert got == (power, seconds, gold), (mind, got)
 last = None
 for mind in range(0, 1001):
     now = [fixture.testLimit(v, mind) for v in (100, 120)] + [fixture.testFee(p, mind) for p in (0, 3, 10, 11, 210, 1010, 250000)]
-    assert now == [limit(100, mind), limit(120, mind)] + [fee(p or 1e-9, 1, mind) for p in (0, 3, 10, 11, 210, 1010, 250000)], (mind, now)
+    assert now == [limit(100, mind), limit(120, mind)] + [fee(p, 1, mind) for p in (0, 3, 10, 11, 210, 1010, 250000)], (mind, now)
     assert not last or all(a >= b for a, b in zip(now[:2], last[:2])) and all(a <= b for a, b in zip(now[2:], last[2:])), "a step in the wrong direction"
     last = now
 print("rules: the agreed table and 1001 values of Intelligence, limits never fall, fees never rise")
@@ -253,7 +265,7 @@ for mind in (20, 50, 75, 99, 100, 250):
             refusal = u.reg_read(X.UC_X86_REG_RIP) == BASE + 0x67bcd13
             assert refusal == (gold < price), (mind, cost, gold, price)
             bought += 1
-print(f"purchase of a spell: {bought} cases, 9 gold are refused and 10 are enough at 100")
+print(f"purchase of a spell: {bought} cases including one short, exact and one over")
 
 # --- The altar of enchanting keeps the fee it takes: 67A8809 to 67A8829 ------------------------------------------------------
 for mind in (30, 50, 80, 100, 400):
@@ -295,7 +307,7 @@ for mind in (None, 0, 30, 50, 80, 99, 100, 101, 400):
         assert u.reg_read(X.UC_X86_REG_EDI) == want and low(u.reg_read(XMM[6])) == (single(points * price) if mind is None else want), (mind, points, price, u.reg_read(X.UC_X86_REG_EDI), want)
         assert all(u.reg_read(r) == v for r, v in kept.items()) and u.reg_read(XMM[8]) == 0x1234 and u.reg_read(SP) == STACK
         told += 1
-    for golds in ((6100,), (6100, 3100), (4, 3), (0,)):
+    for golds in ((6100,), (6100, 3100), (4, 3), (2, 2), (0,)):
         g = Game(NOW, mind)
         u = g.cpu
         menu, nodes = HEAP + 0x3000, HEAP + 0x3800
@@ -313,7 +325,7 @@ for mind in (None, 0, 30, 50, 80, 99, 100, 101, 400):
         want = whole if mind is None else fee_of_points(whole, mind)
         assert struct.unpack("<i", u.mem_read(menu + 0x70, 4))[0] == want and u.reg_read(SP) == STACK, (mind, golds, struct.unpack("<i", u.mem_read(menu + 0x70, 4))[0], want)
         told += 1
-print(f"constant effects: {told} cases, page and altar, 6100 gold become 10 at 100, two effects are one work")
+print(f"constant effects: {told} cases, page and altar, 6100 gold become 1525 at 100, two effects are one work")
 
 # --- The slider of the strength: 67C00B8 to 67C0169, what the menu is told ----------------------------------------------------
 for mind in (10, 50, 100, 150):

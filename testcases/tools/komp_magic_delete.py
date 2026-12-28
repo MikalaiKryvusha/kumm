@@ -25,7 +25,12 @@ PROTECTED = {
     "en": ("Flare", "Heal Minor Wounds"),
 }
 MENU = """
- local m for _,w in ipairs(FindAllOf("WBP_ModernMenu_MagicMenu_C") or {}) do if valid(w) and w:IsVisible() then m=w end end
+ local m for _,w in ipairs(FindAllOf("WBP_ModernMenu_MagicMenu_C") or {}) do
+  if valid(w) and w:IsVisible() then
+   if m then return "multiple menus" end
+   m=w
+  end
+ end
  if not m then return "no menu" end
  local list=m.Magic_Spell_List local view=valid(list) and list.ListView
  if not valid(view) then return "no list" end
@@ -41,16 +46,42 @@ ROWS = MENU + """
   out[#out+1]=("%d|%d|%d|%d|%s"):format(i-1,p.InventoryIndex,p.Category,p.Type,p.Name:ToString()) end
  return table.concat(out,"\\n")
 """
-# The light of the list as a gamepad moves it. When the list keeps it to itself, the menu gets the event it gets from the pointer.
-LIGHT = MENU + """
- local item=view:GetListItems()[tonumber(arg)+1] if not item then return "no row" end item=item:get()
- view:NavigateToIndex(tonumber(arg))
- local function lit() local h=m.CurrentHoveredItem return valid(h) and h:GetAddress()==item:GetAddress() end
- if lit() then return "lit by the list" end
- m["BndEvt__WBP_ModernMenu_MagicMenu_Magic_Spell_List_K2Node_ComponentBoundEvent_7_OnItemHovered__DelegateSignature"](m,item)
- return lit() and "lit by the event of the pointer" or "NOT LIT"
+# The outer list owns navigation. A synthetic hover can change the card alone.
+# [NOT-TESTED] in game. Compare addresses only within this game-thread call.
+TARGET = MENU + """
+ local row,index,rest=arg:match("^(%d+) (%d+) (.*)$")
+ row,index=tonumber(row),tonumber(index)
+ if not row or index<=0 or index>65535 or row>=list:GetSize() then return "invalid row" end
+ local item=list:GetItemAt(row)
+ if not valid(item) or item:GetInventoryIndex()~=index then return "row changed" end
+ if not m:IsActivated() or m.IsQuickWheelOpen~=false then return "inactive" end
+ local pc=controller()
+ local hud=valid(pc) and pc.MyHUD
+ local layout=valid(hud) and hud:GetPrimaryGameLayout()
+ if not valid(layout) or not valid(layout.ModalStack) then return "no stack" end
+ local player=valid(layout.GameMenuStack) and layout.GameMenuStack.DisplayedWidget
+ if not valid(player) or not player:IsActivated() or player:GetViewModelRef():GetCurrentPage()~=2 then
+  return "not Magic"
+ end
+ local modal=layout.ModalStack.DisplayedWidget
+ arg=rest
 """
-PRESS = MENU + """
+CLEAR = """
+ if valid(modal) then return "unexpected modal" end
+ for _,w in ipairs(FindAllOf("WBP_ModernMenu_Message_C") or {}) do
+  if valid(w) and w:IsVisible() then return "visible message" end
+ end
+"""
+MATCH = """
+ local function same(a,b) return valid(a) and valid(b) and a:GetAddress()==b:GetAddress() end
+ if not same(list:GetListView(),view) then return "view changed" end
+ if list:GetCurrentElementIndex()~=row or not same(item,m.CurrentHoveredItem)
+    or not same(item,view:BP_GetSelectedItem()) then return "unsettled" end
+"""
+MOVE = ' list:NavigateToIndex(row) return "requested"'
+LIGHT = TARGET + CLEAR + MOVE
+READY = TARGET + CLEAR + MATCH + ' return "ready"'
+FOOTER = """
  local function visible(x) return valid(x) and x:IsVisible() and x:GetRenderOpacity()>0 end
  local hit=nil
  for _,footer in ipairs(FindAllOf("WBP_Modern_Menu_Player_Footer_C") or {}) do
@@ -104,18 +135,7 @@ VISIBLE_QUESTION = r"""
  end
 """
 ASKED = VISIBLE_QUESTION + "return question()"
-NO = """
- local vm=FindFirstOf("VMessageMenuViewModel") if not valid(vm) then return "no message" end
- vm:RegisterSendClickedButton(0) return "answered 0"
-"""
-# Compare and click in one game-thread call. Send no player text as Lua source.
-HOVERED = MENU + """
- local i=tonumber(arg)
- local e=view:GetListItems()[i+1]
- local h=m.CurrentHoveredItem
- if not e or not valid(h) or h:GetAddress()~=e:get():GetAddress() then return "NOT LIT" end
- return tostring(h:GetInventoryIndex())
-"""
+CHECKED_PRESS = TARGET + CLEAR + MATCH + FOOTER
 VERIFIED_PROMPT = VISIBLE_QUESTION + r"""
  local vm=FindFirstOf("VMessageMenuViewModel")
  if not valid(vm) then return "gone" end
@@ -123,26 +143,21 @@ VERIFIED_PROMPT = VISIBLE_QUESTION + r"""
  local hex=s:gsub(".",function(c) return ("%02x"):format(c:byte()) end)
  if hex~=arg or hex=="" then return "changed" end
 """
-YES = VERIFIED_PROMPT + ' vm:RegisterSendClickedButton(1) return "answered 1"\n'
+YES = TARGET + MATCH + VERIFIED_PROMPT + ' vm:RegisterSendClickedButton(1) return "answered 1"\n'
 CANCEL = VERIFIED_PROMPT + ' vm:RegisterSendClickedButton(0) return "answered 0"\n'
-# D3 must still be on the second row in the very call that sends the answer.
-YES_CHANGED = r"""
- local row,index,question=arg:match("^(%d+) (%d+) (%x+)$")
- if not row then return "bad selection" end
- local function current(arg)
-""" + HOVERED + """
- end
- if current(row)~=index then return "selection changed" end
- arg=question
-""" + YES
+# Only D3 navigates behind a specific, verified question.
+CHANGE = TARGET + VERIFIED_PROMPT + MOVE
+CHANGED = TARGET + MATCH + VERIFIED_PROMPT + ' return "ready"'
 
 
 class Magic:
     def __init__(self, name):
         self.r = c.stand(name)
         self.g = self.r.g
+        self.target = None
 
     def page(self):
+        self.target = None
         self.r.close()
         self.r.open("Magic")
         time.sleep(1)
@@ -156,38 +171,60 @@ class Magic:
     def names(self):
         return sorted(x["name"] for x in self.rows())
 
-    def light(self, name):
-        row = next(x for x in self.rows() if x["name"] == name)
-        said = self.g.ask(LIGHT, row["row"])
-        assert "NOT" not in said and "no " not in said, said
-        time.sleep(.6)
-        return said
+    def light(self, name, question=None):
+        self.target = None
+        targets = [x for x in self.rows() if x["name"] == name]
+        if not name or len(targets) != 1:
+            raise SystemExit("Missing or ambiguous Magic target")
+        row = targets[0]
+        target = f"{row['row']} {row['index']} "
+        arg = target + (question.encode("utf8").hex() if question else "-")
+        result = self.g.ask(CHANGE if question else LIGHT, arg)
+        if result != "requested":
+            raise SystemExit(f"Magic navigation refused: {result}")
+        for _ in range(10):
+            time.sleep(.15)
+            state = self.g.ask(CHANGED if question else READY, arg)
+            if state == "ready":
+                self.target = (name, target)
+                return state
+            if state != "unsettled":
+                break
+        raise SystemExit(f"Magic selection refused: {state}")
+
+    def ready(self):
+        if not self.target or self.g.ask(READY, self.target[1] + "-") != "ready":
+            raise SystemExit("Magic selection lost or unexpected dialog")
+        return "ready"
+
+    def press(self):
+        title = {"ru": "Удалить", "en": "Delete"}[self.r.language]
+        if not self.target:
+            raise SystemExit("No verified Magic selection")
+        result = self.g.ask(CHECKED_PRESS, self.target[1] + title)
+        if not result.startswith("pressed "):
+            raise SystemExit(f"Magic button refused: {result}")
+        print("button:", result)
 
     def ask(self, how):
         """The question after the button or the key. "" when none came in three seconds."""
         if how == "button":
-            result = self.g.ask(PRESS, {"ru": "Удалить", "en": "Delete"}[self.r.language])
-            print("button:", result)
-            if not result.startswith("pressed "):
-                raise SystemExit("No delete button was pressed")
-        else:
+            self.press()
+        elif how == "key":
+            self.ready()
             k.post_key(self.g.pid, DELETE)
+        else:
+            raise ValueError(how)
         said, _ = self.r.until(lambda: self.g.ask(ASKED) != "", True, 3)
         return self.g.ask(ASKED) if said else ""
-
-    def decline(self):
-        print(self.g.ask(NO))
-        time.sleep(1.2)
 
     def confirm(self, said, name, changed=None):
         wanted = {"ru": f"Удалить заклинание «{name}»?", "en": f"Delete the spell “{name}”?"}.get(self.r.language)
         reply = "unverified"
-        if wanted and name and said.strip() == wanted and self.g.ask(ASKED).strip() == wanted:
-            encoded = wanted.encode("utf8").hex()
-            if changed is None:
-                reply = self.g.ask(YES, encoded)
-            else:
-                reply = self.g.ask(YES_CHANGED, f"{changed['row']} {changed['index']} {encoded}")
+        target, self.target = self.target, None
+        if (target and target[0] == (changed or name) and wanted and name
+                and said.strip() == wanted and self.g.ask(ASKED).strip() == wanted):
+            reply = self.g.ask(YES, target[1] + wanted.encode("utf8").hex())
         if reply != "answered 1":
             self.r.check("Magic confirmation refused", False, (said, reply), wanted)
             raise SystemExit("Unsafe Magic prompt. Stopping before Yes.")
@@ -293,21 +330,12 @@ class Magic:
         before = self.names()
         self.light(water)
         said = self.ask("button")
-        targets = [x for x in self.rows() if x["name"] == night]
-        if len(targets) != 1 or night == water:
-            raise SystemExit("D3 needs two distinct unambiguous rows")
-        target = targets[0]
-        result = self.g.ask(LIGHT, target["row"])
-        if result not in ("lit by the list", "lit by the event of the pointer"):
-            raise SystemExit(f"D3 cannot move selection: {result}")
-        for _ in range(10):
-            time.sleep(.15)
-            if self.g.ask(HOVERED, target["row"]) == target["index"]:
-                break
-        else:
-            raise SystemExit("D3 did not observe the new hover")
+        expected = {"ru": f"Удалить заклинание «{water}»?", "en": f"Delete the spell “{water}”?"}[self.r.language]
+        if night == water or said.strip() != expected:
+            raise SystemExit("D3 needs distinct spells and the original question")
+        self.light(night, expected)
         self.r.check("D3 the question names the first", water in said, said, water)
-        self.confirm(said, water, changed=target)
+        self.confirm(said, water, changed=night)
         known = sorted(x["name"] for x in self.page())
         self.r.check("D3 nothing is deleted, neither the one nor the other", known == before, sorted(set(before) ^ set(known)), [])
         self.light(night)
@@ -339,10 +367,10 @@ class Magic:
                   (x["category"] != "4" or x["kind"] == "8")][:3]
         for name in (*first, *others):
             self.light(name)
-            said = self.ask("button")
-            self.r.check(f"D4 no question for «{name}»", said == "", said, "none")
-            if said:
-                self.decline()
+            self.press()
+            # Observe the whole interval. Any modal stops this case without answering.
+            last, _ = self.r.until(self.ready, None, 3)
+            self.r.check(f"D4 no question for «{name}»", last == "ready", last, "ready")
         self.page()
         known = sorted(x["name"] for x in self.all_rows())
         self.r.check("D4 nothing is lost", before == known, known, before)

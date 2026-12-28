@@ -86,6 +86,35 @@ class Recovery(Scratch):
         self.assertCountEqual(kept, [b"earlier", b"trial", b"extra"])
         self.assertEqual(self.invoke().returncode, 0)
 
+    def test_existing_receipt_is_never_permission_to_replace(self):
+        flag = self.run_dir / "verified.txt"
+        for text in ("", "verified 50", "verified 99", "not verified 50", "verified 50\nexit 0"):
+            flag.write_text(text, encoding="utf-16")
+            result = self.invoke()
+            self.assertNotEqual(result.returncode, 0, text)
+            self.assertEqual(self.slot.read_bytes(), b"trial")
+            self.assertEqual(self.extra.read_bytes(), b"extra")
+            self.assertEqual(self.previous.read_bytes(), b"earlier")
+
+    def test_repeat_checks_current_and_backup(self):
+        self.assertEqual(self.invoke().returncode, 0)
+        self.slot.write_bytes(b"later game")
+        self.assertNotEqual(self.invoke().returncode, 0)
+        self.assertEqual(self.slot.read_bytes(), b"later game")
+        self.slot.write_bytes(b"0")
+        (self.run_dir / "backup/SaveGames/2.sav").write_bytes(b"damaged")
+        self.assertNotEqual(self.invoke().returncode, 0)
+        self.assertEqual(self.slot.read_bytes(), b"0")
+
+    def test_repeat_checks_text_on_clean_files(self):
+        self.assertEqual(self.invoke().returncode, 0)
+        flag = self.run_dir / "verified.txt"
+        for text in ("", "verified 5", "verified 50 extra", "verified 50\nexit 0"):
+            flag.write_text(text, encoding="utf-16")
+            self.assertNotEqual(self.invoke(False).returncode, 0)
+        flag.write_text("verified 50 by komp_saves_back.py\n", encoding="utf-8")
+        self.assertEqual(self.invoke(False).returncode, 0)
+
     def test_same_boot_later_play(self):
         late = time.time() + 180
         os.utime(self.slot, (late, late))

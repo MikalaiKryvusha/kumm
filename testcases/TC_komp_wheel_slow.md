@@ -23,6 +23,8 @@
 | W7 a death with the wheel open | the hero dies with the wheel held, the save is loaded from the menu of the death | the speed is 1 at once, the six numbers of regeneration are the ones of before, the wheel works again | the released script of 1201 kept a tenth, bug 296 | [NOT-TESTED] |
 | W8 the cost | the lines `UE`, `TES` and `regeneration` of the log after a minute of play | the worst call of each far below the 1 ms of all mods together | wheel closed: no line `regeneration` | [NOT-TESTED] |
 
+**Trace controls, 28 December.** Compare every recorded action with the plan. Refuse missing, duplicated, reordered, premature or collapsed actions, a speed change before its cause, incomplete spans and a missing final return. W4 and W9 must stay slow after the actual release until at least 670 ms after the recorded kill request, with the original 30 ms allowance. A command marker alone cannot prove kill credit. Require the independent W2 control and the actual kill evidence for gameplay acceptance.
+
 **Neighbours.** A kill without the wheel, W2 · the wheel itself: a potion and a weapon chosen from it · the slider menu over the living world of KrinikOblivionGraphics opened after the wheel · the camera on the wheel of the mouse, its case K10 · an update from 0.4.6 by the launcher: the folder of the old mod is gone, ours is one build newer.
 
 **Left out on purpose.** The key of a gamepad: the module hears the function of the game, not the key. A kill by an arrow and by a spell with the wheel open: the credit of a kill is the code of 0.4.6 and has not changed.

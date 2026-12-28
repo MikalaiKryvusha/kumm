@@ -4,6 +4,22 @@
 
 ## Reproduction and expected behavior
 
+### 28 December · Temporary plugin ownership
+
+INTENT: the old altar and soul stands remove named DLLs after any returned stop. The staves stand removes two files and restores a shared load order. Each run may retire only its own temporary additions. A packaged plugin and its log must survive a stale or unrelated stop. Use the existing machine lease and the real session checks as separate requirements.
+
+- [x] Reproduced on disposable paths with a returned session double. Two pre-existing DLLs became zero on the earlier altar stop.
+- [x] Isolated the temporary files, preflighted the set and checked the lease, file identity, immutable content and load order before cleanup. On the separate bare staff run a new receipt represents an empty set.
+- [x] Nine groups on copies, including an unrelated run, wrong lease, a same-byte replacement, a changed DLL, an interruption after unlink, a new file during retry, a late collision, a pre-existing log, log archival and the bare control. [Report](../testcases/reports/2026-12-28_coord32.md). Live process and restoration remain open.
+
+TWINS: searched unlink and plugin placement in komp-souls. Two additional drivers, souls.py and staves_run.py, now share trial_files.py. The independent sentence.py also uses the souls start and stop. Keep the tests on one volume. Hard-link support, exclusive lease and a closed game are required. No package should use these legacy install routines. Never treat a file rollback as proof that the game exited cleanly or that saves were restored.
+
+**Shift 32 follow-up.** A refused launch before run creation used to strand the temporary DLLs. A death between links or an error after load order replacement could prevent recovery. Reproduced on disposable paths. The current stand now distinguishes staged files from an incomplete attempt, requires an exact readiness receipt, and restores the original order before removing temporary links. Sixteen interruption tests passed. Inspect an interrupted staging directory before another attempt. The PowerShell recovery still needs independent verification of extra backup files and hidden directories before use. The Python recovery change and the late-session guards remain isolated proposals.
+
+### 28 December · Frozen d8 and d9 inputs
+
+At 14:03 Minsk, `python -B -I -X utf8 .work/coord31/migration31/recovery9/baseline.py` reproduced a false success on an isolated Fixed EN replica. The target receipt named the 125-file voice variant, but its file list contained the 53 original-voice files. The primary receipt claimed d9 while the backup still identified d8. Keep the unmodified stand away from player data. Validate the selected catalogue, file inventory, launch information and both receipts. Refuse uncertain compensation until inspected. The separate desk stand also accepted a stale mirror before the 14:05 check. See .work/coord31/transfer9_plan.md.
+
 Use an isolated installation, one changed file, one removal, one addition and a saved receipt. Place a foreign file at the receipt or payload staging path. Restoration must refuse before modifying the installation or that file. Interrupt replacement before and after the write. Expect the original bytes and receipt with no staging residue. Retry with a fresh backup and verify the full resulting tree. Repeat on the f17 and d8 payload differences.
 
 For Fixed, inject a lost channel response in the world readiness check. The original loop catches the stop as if the world were still loading. The client guard blocks the next delivery. Require immediate propagation, even when the error derives from RuntimeError. A valid loading response may be sampled again. The same read must show a live pawn outside the main menu and an unfrozen world before success. Keep the 32 second hold.

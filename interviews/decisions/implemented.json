@@ -280,5 +280,27 @@
       "at": "2026-12-27T16:29:56+03:00",
       "where": "df8321be"
     }
+  },
+  "interviews/interview_073_altar_prices.md": {
+    "Q1": {
+      "at": "2026-12-27T21:54:47+03:00",
+      "where": "withdrawn — All three rejected by Nikolai at 21:53, steep transitions",
+      "withdrawn": true,
+      "why": "All three rejected by Nikolai at 21:53, steep transitions"
+    }
+  },
+  "interviews/interview_074_altar_fractions.md": {
+    "Q1": {
+      "at": "2026-12-27T22:03:06+03:00",
+      "where": "withdrawn — The joined curve at 300 was rejected at 22:00",
+      "withdrawn": true,
+      "why": "The joined curve at 300 was rejected at 22:00"
+    }
+  },
+  "interviews/interview_075_altar_power.md": {
+    "Q1": {
+      "at": "2026-12-28T15:24:22+03:00",
+      "where": "testcases/reports/2026-12-28_coord32.md"
+    }
   }
 }

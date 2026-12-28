@@ -61,10 +61,60 @@ def near(a, b):
     return abs(a - b) < .005
 
 
-def judged(said, wants):
-    """Is the speed right in every moment of every span? said: '<second> <word>' in order, a speed as 'speed 0.100'."""
-    speeds = [(float(t), float(w.split()[1])) for t, w in (x.split(" ", 1) for x in said) if w.startswith("speed")]
-    return all(all(near(v, want) for v in [[v for at, v in speeds if at <= start][-1], *(v for at, v in speeds if start < at <= end)]) for start, end, want in wants)
+def judged(said, wants, plan):
+    """Check the trace, not kill credit. [NOT-TESTED] live W9."""
+    expected = [(name, float(t)) for name, t in re.findall(r"(\w+)=([\d.]+)", plan)]
+    if not expected or not wants or not said:
+        return False
+    events, speeds = [], []
+    last = -1.
+    for entry in said:
+        match = re.fullmatch(r"(\d+\.\d{3}) (press|release|kill|stop|speed (\d+\.\d{3}))", entry)
+        if not match:
+            return False
+        t = float(match[1])
+        if t < last:
+            return False
+        last = t
+        if match[3] is None:
+            events.append((match[2], t))
+        else:
+            speed = float(match[3])
+            # The observer writes the action before its effect, even at equal timestamps.
+            if not events and not near(speed, 1):
+                return False
+            speeds.append((t, speed))
+    if len(events) != len(expected) or not said[-1].endswith(" stop") or last < max(z for _, z, _ in wants):
+        return False
+    if not speeds or not near(speeds[0][1], 1) or speeds[0][0] > events[0][1]:
+        return False
+    # The observer notes a key on the first frame at or after its deadline. A key
+    # deferred to the next action loses the intended overlap and cannot prove it.
+    for i, ((key, due), (seen, t)) in enumerate(zip(expected, events)):
+        if key != seen or t + .001 < due or (i and t <= events[i-1][1]):
+            return False
+        if i+1 < len(expected) and t >= expected[i+1][1]:
+            return False
+    times = dict(events)
+    if "release" in times and not any(near(v, .1) and t < times["release"] for t, v in speeds):
+        return False
+    if "kill" in times and "release" in times:
+        desired = dict(expected)
+        if desired["release"] < desired["kill"] + .7:
+            # Release must precede expiry. Keep the 30 ms allowance of W4 and W9
+            # relative to the actual kill marker, even when a frame arrived late.
+            if times["release"] >= times["kill"] + .67:
+                return False
+            wants = (*wants, (times["release"], times["kill"] + .67, .1))
+    if not near(speeds[-1][1], 1):
+        return False
+    for start, end, want in wants:
+        previous = [speed for t, speed in speeds if t <= start]
+        if not previous or not near(previous[-1], want):
+            return False
+        if any(not near(v, want) for t, v in speeds if start < t <= end):
+            return False
+    return True
 
 
 # Walks of a broken world that the single seconds let through: name, what the frames said.
@@ -117,15 +167,33 @@ def verdict(bad, blocked):
 
 
 def selftest():
-    wrong = [f"our module fails {name}" for name, (plan, wants) in WALKS.items() if not judged(model(plan, False), wants)]
-    seen = {name[:2] for name, (plan, wants) in WALKS.items() if not judged(model(plan, True), wants)}
+    wrong = [f"our module fails {name}" for name, (plan, wants) in WALKS.items() if not judged(model(plan, False), wants, plan)]
+    seen = {name[:2] for name, (plan, wants) in WALKS.items() if not judged(model(plan, True), wants, plan)}
     if seen != {"W3", "W4", "W9"}:
         wrong.append(f"of the two old mods W3, W4 and W9 have to fail, {sorted(seen)} do")
-    for name, (_, wants) in WALKS.items():
-        if name[:2] in BROKEN and judged(BROKEN[name[:2]].split("|"), wants):
+    for name, (plan, wants) in WALKS.items():
+        if name[:2] in BROKEN and judged(BROKEN[name[:2]].split("|"), wants, plan):
             wrong.append(f"a broken world passes {name}")
-        if name[:2] in SEEN and not judged(SEEN[name[:2]].split("|"), wants):
+        if name[:2] in SEEN and not judged(SEEN[name[:2]].split("|"), wants, plan):
             wrong.append(f"what the game said in t11 fails {name}")
+    for name, (plan, wants) in WALKS.items():
+        trace = model(plan, False)
+        for i, row in enumerate(trace):
+            if judged(trace[:i] + trace[i+1:], wants, plan):
+                wrong.append(f"missing {row} accepted in {name}")
+            if " speed " not in row and judged(trace[:i] + [row] + trace[i:], wants, plan):
+                wrong.append(f"duplicate {row} accepted in {name}")
+        if name.startswith("W9"):
+            late = ["1.300 release" if row.endswith(" release") else row for row in trace]
+            if judged(late, wants, plan):
+                wrong.append("W9 wheel alone can cover a late release")
+            for at in ("0.150", "0.200"):
+                early = [trace[0], at + " speed 0.100", trace[1], *trace[3:]]
+                if judged(early, wants, plan):
+                    wrong.append("W9 slowdown before press accepted")
+            shifted = ["0.790 kill" if row.endswith(" kill") else row for row in trace]
+            if judged(shifted, wants, plan):
+                wrong.append("W9 speed restored before the observed kill interval ended")
     if verdict([], []) != ("nothing failed", 0) or verdict([], ["W2"])[1] != 2 or verdict(["W1"], ["W2"])[1] != 1:
         wrong.append("a blocked case is no green one")
     print("; ".join(wrong) or "selftest: six walks right for our module, W3, W4 and W9 red for the two mods of 0.4.6, three broken worlds red, the five walks of t11 green")
@@ -172,11 +240,13 @@ def game():
                     self.block(name)
                     continue
                 said = self.walk(plan, self.person(WOLF) if "kill" in plan else "")
-                if name.startswith("W2") and not any(" speed 0.1" in x for x in said):
+                passed = judged(said, wants, plan)
+                if name.startswith("W2") and not passed:
                     credit = False
-                    self.block(name, said)
-                    continue
-                self.check(name, judged(said, wants), " | ".join(said))
+                    if not any(" speed 0.1" in x for x in said):
+                        self.block(name, said)
+                        continue
+                self.check(name, passed, " | ".join(said))
                 if name.startswith("W1"):
                     counted = re.search(r"wheel open ([\d.]+) s, health of the hero counted ([\d.]+) s", "\n".join(self.told(since)))
                     self.check("W6 the game counts the regeneration by its own clock, the tenth is ours", bool(counted) and float(counted[2]) > .6 * float(counted[1]), self.told(since))
@@ -200,11 +270,14 @@ def game():
             self.scene.send("message", trials.SURE[trials.json.loads(trials.turn.RECEIPT.read_text("utf-8-sig"))["language"]])
             time.sleep(25)
             self.g.ready()
-            time.sleep(5)
+            # The load screen cannot count towards the stationary in-world hold.
+            time.sleep(32)
+            self.g.ready()
             after, speed = self.six()
             self.check("W7 he died with the wheel open, after the load the world goes at its own speed", after == own and speed == 1, after, speed)
-            said = self.walk("press=0.2 release=1.2 stop=2")
-            self.check("W7 the wheel works after that load", judged(said, ((.4, 1.15, .1), (1.5, 1.9, 1))), " | ".join(said))
+            plan = "press=0.2 release=1.2 stop=2"
+            said = self.walk(plan)
+            self.check("W7 the wheel works after that load", judged(said, ((.4, 1.15, .1), (1.5, 1.9, 1)), plan), " | ".join(said))
             self.say("SEE", "W8 what it costs:", " ; ".join(x for x in self.told(since) if "count=" in x) or "no minute has passed yet, read the log after the close")
     return trials, Wheel
 

@@ -148,7 +148,8 @@ if broken then
         {"the wrong way round", "local more=SHARPER*(1-n)", "local more=SHARPER*(n-1)"},
         {"written every time", "        if math.abs(k:GetConsoleVariableFloatValue(name)-x)>0.002 then k:", "        if true then k:"},
         {"a command without a player", "    if not player or not player:IsValid() then return end", "    if false then return end"},
-        {"a change of the scaling is not heard", "        again()\n    end)\nend\nlocal function levelChanged", "    end)\nend\nlocal function levelChanged"},
+        -- Remove the retry at the end of followSoon, independent of the next declaration.
+        {"a change of the scaling is not heard", "        again()\n    end)\nend\n", "    end)\nend\n"},
         {"the page is left and nobody asks", "    ExecuteInGameThreadAfterFrames(2,again)\n", ""},
         {"asked before FSR3 has written", "    ExecuteInGameThreadAfterFrames(2,again)\n", "    again()\n"},
         {"a world and nobody asks the textures", "    plants.enter()\n    again()\n", "    plants.enter()\n"},
