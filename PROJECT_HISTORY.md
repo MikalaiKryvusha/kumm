@@ -13,6 +13,10 @@ Used the extension to prepare the [second door and HUD controls](testcases/repor
 
 Start soft closure at 22:24:25 +03:00. No automatic successor tonight. For the next session check the latest Codex token_count event's rate_limits for the active thread. A 10080 minute window is weekly. Context use is separate. Check again before putting the game under a guard.
 
+[OWNER] 22:43:17 Minsk · «У тебя еще 2 процента. Работаем, пожалуйста»
+
+The same coordinator resumed after the earlier closure. Verify the installed change on a guarded scout. Keep the two helpers closed and do not arrange automatic succession tonight.
+
 ## Handover received by coordinator 43
 
 Outgoing coord42 8638d14b-dd8d-41b7-b723-c4a49eb5b98c. [Take the shift](AGENT_GUIDE.md#the-coordinators-shift). Autonomous queue, no deadline. **[Nikolai ordered both helpers closed at 21:50](PROJECT_HISTORY.md#29-december-2026--close-the-two-helpers-now). Both confirmed leave and both chats are idle. Work alone. Do not send them anything or open helpers or reviewers.** Set KUMM_TEAM_SESSION to REMOTELLM_CHAT_ID, run `node tools/team-board.mjs directions`, then join coord43 with --work "[komp_integration] Integrate the Full changes". Start the feedback watch from 2026-12-28T21:00:00+03:00 and check the phone pages. No network changes, player replies or release. The owner asked whether 30 December is plausible, not to publish.

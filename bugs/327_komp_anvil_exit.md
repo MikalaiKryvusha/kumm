@@ -1,6 +1,6 @@
 # 327 · The Anvil inn exit puts the player underwater
 
-**Status:** Open. S2, high priority. [Installed d17](../testcases/reports/2026-12-29_coord43.md#play) passed startup and one manual load. The only observed dry return and 1.05 m walk are from [temporary trial 2](../testcases/reports/2026-12-29_coord42.md#dock-placement-trial). Fixing: verify d17 in play before the [quest furniture](325_komp_settlement_quest_containers.md).
+**Status:** Open, partial. S2. [Installed d17 A-out](../testcases/reports/2026-12-29_coord43.md#installed-door-run) passed with a dry 1.29 m walk. Opening the inn from the pier after this walk remains untested because the visible prompt lost its destination. B and foreground cost remain open. Fixing: isolate the door label refresh before re-entry and the [quest furniture](325_komp_settlement_quest_containers.md).
 
 **Build:** KOMP 0.6.0 Full RU SynthVoiceRu d15, catalogue c8651adc14d1.
 **Environment:** Windows, 1.512.105.0, private desktop Play and disposable scout.
@@ -41,9 +41,13 @@ Stopped the branch before furniture or a second entrance. No changes to the inst
 
 ## Repair the landing
 
-### Installed candidate · 29 December 2026
+### Installed A return · 29 December 2026 22:58 Minsk
 
-The Full component now checks the full TES FormID using the current OuterSuburbs_AIO.esp index. The earlier trial masked the index. Keep the existing dry markers, identity and contact checks. Rerun on the actual installed candidate. The owner redirected the shift to reports before exterior travel. The earlier d1642ruowner 028 focus was 6E004D2A and showed the inn destination in the model. 029 returned no matching visible text. The archived screen shows only “Дверь” and “Открыть”. In a [193 s replay](../testcases/reports/2026-12-29_coord43.md#offline-replay-after-the-pause-order), none of the 139 sampled prompts recovered the long title. Test release and reacquisition of focus before another attempt. Never act on the model alone.
+d1743rupier. 6E004E85 led to A4, standing in AC26 on 6E004C2B, then walking to the correct 6E004D2A. Read the [run report](../testcases/reports/2026-12-29_coord43.md#installed-door-run) for first setup, contact evidence, placement decision and limits. Operations 032, 034 and 037 distinguish actual target, destination getter, stored widget text and what the player sees. With the aim turned away from the door the screen cleared, but the strings were unchanged. On reacquisition the visible generic label persisted. No conclusion yet about which binding missed an update. Read the HUD update path before another live run. Keep both linked entrances.
+
+### Earlier installed candidate · 29 December 2026
+
+The Full component now checks the full TES FormID using the current OuterSuburbs_AIO.esp index. The earlier trial masked the index. Keep the existing dry markers, identity and contact checks. The first d17 run ended before exterior travel when the owner redirected work to reports. The earlier d1642ruowner 028 focus was 6E004D2A and showed the inn destination in the model. 029 returned no matching visible text. The archived screen shows only “Дверь” and “Открыть”. In a [193 s replay](../testcases/reports/2026-12-29_coord43.md#offline-replay-after-the-pause-order), none of the 139 sampled prompts recovered the long title. The installed run above tested release and reacquisition of focus. Never act on the model alone.
 
 TWINS-MECH: A local identifier can occur in multiple loaded files. Verify its origin as well as its number.
 TWINS: searched both source trees for KrinikAnvilDock, 0x497e050 and the masked support comparison. Only the preserved private trial used that comparison. Production covers both 4C2B and 4C56. The third exterior entrance has no measured equivalent failure.
