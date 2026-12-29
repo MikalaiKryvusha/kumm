@@ -36,3 +36,19 @@ One observed exit. The ordinary action on 6E004E85 led to Tamriel, then the unde
 ## Decisions made without the owner
 
 Stopped the branch before furniture or a second entrance. No changes to the installation.
+
+## Physical support at Anvil Bay
+
+29 December 14:35–14:36 Minsk. Stock d15, manual scout d153738pierc. See [measurements](../testcases/reports/2026-12-29_coord38.md). The starting marker A0 is only 50 cm from the origin of the door. A vertical line hit the deck. A sweep with the player's actual 30 cm radius and 90 cm half-height hit the door at distance zero, depth 2.371 cm. With a 20 cm test radius the first contact was the deck 18.889 cm below. There was no change to the player. A2, A4 and B0 had positive distances and zero depth at both radii. The returned initial-overlap flag was true throughout, even on the dry control. Do not rely on that flag alone.
+
+INTENT: the A return marker gives the character insufficient clearance from the exterior leaf. The expected safe path is the same door onto the same quay. Trial A2 halfway toward the measured dry approach. Change only the three marker coordinates in the built OuterSuburbs_AIO.esp, retain the original orientation and link. The existing compatibility plugin loads 13 positions earlier across all four Full profiles. No order changes. Test the trial before attributing the underwater landing to this overlap.
+
+## A2 failed · 29 December 14:55 Minsk
+
+The measured overlap is real. Moving only the XYZ destination to clear it did not prevent drowning. Reject A2 for integration. [Trial and restoration](../testcases/reports/2026-12-29_coord38.md). On the original and the trial, an ordinary exit from the room led underwater. Two different starting saves, exterior staging and quiet AI on both. No first-frame XYZ. No player controls or camera moves during the return. The standard auto-generated save was never loaded.
+
+**Next discriminator.** Compare an ordinary return with B on the unmodified d15 and inspect what geometry is present in the two runtime layers. Use a protected scout with water survival for safety. Never count survival as successful placement. Compare both exterior approaches and the destination grid. A late position cannot decide where the player first appeared. Avoid further XYZ-only guesses. Keep the two open doors, both locked neighbors and full inn behavior.
+
+## Knowledge base — raw search data
+
+29 December 2026. A [player report on the standalone predecessor](https://www.nexusmods.com/oblivionremastered/mods/4140?tab=posts) says «under the house in the water». A second report mentions the dagger shop. The author discussed spawner work. The separate [combined edition discussion](https://www.nexusmods.com/oblivionremastered/mods/4497?tab=posts) does not establish a correction to this specific pair. In [Barron Castle](https://www.nexusmods.com/oblivionremastered/mods/4348?tab=posts) the author considered early placement and later reported problems despite delay and collision changes. These are leads only. Neither those reports nor a collision survey after streaming identifies the cause here.

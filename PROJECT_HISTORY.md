@@ -1,5 +1,23 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Two concurrent logic stands
+
+[OWNER] 15:10 Minsk · «Ну как с двумя стендами, не получилось или получилось?»
+
+[OWNER] 15:11:20 Minsk · «А чего ждете? Работа же может быстрее пойти, если получится на двух стендах одновременно тестировать»
+
+[OWNER] 15:11:54 Minsk · «Давай сделаем, чтобы лаунчер в дебаг режиме не блокировал второй запуск»
+
+[OWNER] 15:12:34 Minsk · «Давай попробуем 720p с самыми минимальными настройками графики, особенно размер текстур»
+
+[OWNER] 15:13:12 Minsk · «Понятно что это экстремальный режим исключительно для тестирования логики сборки и модов»
+
+[OWNER] 15:13:51 Minsk · «Такой режим никогда для игры использоваться не будет, только для тестирования, когда нужно много логики тестировать и один стенд - мало для команды»
+
+Confine this profile to logic tests. Keep normal player graphics and launch rules. Exclude these runs from release media, fidelity and gameplay performance claims.
+
+Prioritize the actual [parallel logic test](testcases/reports/2026-12-29_logic_memory.md) now. Keep this experiment distinct from player launches. Measure useful throughput and preserve the original installation, full manual saves and settings.
+
 ## 29 December 2026 · Test save selection
 
 Relayed by lake36 after the first Anvil launch. Source in the helper's private handover, 13:55 and 13:56 Minsk, recorded here by coord38.

@@ -207,6 +207,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0931 · 2026-12-29 · ✅ · #oblivion #launcher #stand #process
+class: existing-window-completes-second-start
+**Context:** A second logic test starts from the same directory as a running game.
+**Tried / did:** Bound the first process at Play under the operation lock. Excluded it from the new launch observer and cancellation only.
+**Result:** On the real debug launcher B waited for its own synthetic UnrealWindow. Cancelling B left A with the same PID and HWND. [Evidence](testcases/reports/2026-12-29_logic_memory.md).
+**Lesson:** A live window proves only its own process. Even a player pawn can exist at the title before any save loaded. [Manual selector](bugs/328_komp_manual_entry.md).
+**Repro:** Run `python -B -I -X utf8 testcases/tools/komp_debug_pair.py --tree .work/ft_logic_stands --work .work/coord38` on a free launcher session.
+**Trigger:** Multi-process Play or cancellation changes.
+**Not for:** Evidence of engine concurrency or throughput.
+mechanized: testcases/tools/komp_debug_pair.py
+
 ### EXP-0930 · 2026-12-29 · ❌→✅ · #oblivion #physics #testing
 class: baked-pose-overrides-placement
 **Context:** A dead actor ignored a placement change in the final scene.
