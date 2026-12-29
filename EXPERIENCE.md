@@ -207,6 +207,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0934 · 2026-12-29 · ❌→✅ · #team #parallel #dispatch
+class: duplicate-work-before-registration
+**Context:** A busy roster still allowed repeated investigation while other approved mods waited.
+**Tried / did:** Put stable areas on the same board. Reserve before launch and hand the claim to the exact helper chat.
+**Result:** Two concurrent requests for one area reached one sender. A real pair of developers worked on NPC creation and equipment in separate worktrees.
+**Lesson:** Compare intended outcomes as well as availability. Two different labels can still mean the same work.
+**Repro:** Run `node tools/test_coordinator_work.mjs` and `node .claude/auto-relay/e2e-remote.mjs`. [Record](testcases/reports/2026-12-29_team_areas.md).
+**Trigger:** Before dispatch or handover, run `node tools/team-board.mjs directions` and compare with active chats.
+**Not for:** An independent review of a completed batch or a handoff after release of a seat.
+mechanized: tools/team-board.mjs, tools/hooks/team-dispatch.mjs and tools/hooks/coordinator-work.mjs
+
 ### EXP-0933 · 2026-12-29 · ❌→✅ · #oblivion #placement #testing
 class: late-position-is-not-arrival
 **Context:** A stationary player appeared underwater after exterior loading.

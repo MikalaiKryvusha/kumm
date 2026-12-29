@@ -1,5 +1,19 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Shift 41 handover
+
+The [installed d16 change](testcases/reports/2026-12-29_coord41.md#installed-landing-change) supersedes d13–d15. The [team changes](testcases/reports/2026-12-29_team_areas.md) carry two separate 0.7.0 development worktrees forward. Earlier shift 35 instructions retained below for historical use only.
+
+**First on 29 December, checked.** [Source comparison](testcases/reports/2026-12-29_coord36.md#ten-earlier-attributions). No automatic waivers.
+
+**End of day.** [The owner closed the shift](PROJECT_HISTORY.md#28-december-2026--end-of-the-working-day). No automatic relay or new helper. quest35 closed separately at 21:52 Minsk. Its private handover is .work/handovers/0ba41280-b36d-4ae7-9beb-f20da70b0f4d/STATUS.md. The operator owns the only game stand.
+
+**Ready for him.** Full RU SynthVoiceRu 0.6.0 d13, -notimeout, water rays On. Catalogue SHA-256 66769662e7435d7de9f1b6facdd554029bf1748259162cbac72998ecb168f4ba, both receipts cfc5511c3f7164640301a5863bc2dc25f04d0c3ebc0c9d7b72bab6b429c1bf5b. Last exit 0. At 22:00 game and launcher closed, lease free, receiver, extra preferences, 64 originals and 895 installed hashes verified. Recheck reserve before starting. Keep at least 120 GiB free. Public pack 0.5.0 and launcher 0.6.0 unchanged.
+
+1. [Rumare](bugs/319_komp_rumare_skeleton.md) is the next gameplay task. [Requested outcome](PROJECT_HISTORY.md#28-december-2026--intact-skeletons-on-the-shore). The whole bodies must lie intact on the shore. Reproduced on current d13 without contact, before and after the return. No fix installed. The placement experiment is in the bug record. Private d1334shift35lake ops 007–012, 029, 036–038 and 042–043. Read .work/coord35/quest35/20_RUMARE.md and use the passive reader .work/coord31/world31/world9/skeleton/sample.lua. At the inn match the live numbered stream and pawns as in 036 and 038. Never replay refused 035.
+
+**Run safely.** [Recovery](bugs/324_komp_stand_restore.md). Use .work/coord33/magic34.py with a fresh d1334 label for d13 only. Inspect it, generate.py and protect.py. Under kumm-pack15 verify the exact installation, pending state, guard, overlay and backup. Run prepare, filming reader, start, individual reviewed actions with the current channel identity, end and cleanup. Prior op*.json are examples only. Never replay a blocked operation. Hold still 30 seconds in the loaded world. Use Play on the private desktop. Check exit, settings, receiver and original hashes before releasing. No old stand wrappers. Keep the latest version installed.
+
 ## 29 December 2026 · Parallel development of different mods
 
 [OWNER] 19:42–19:43 Minsk · «Ваша работа должна быть организована согласно руководствам KAIF о команде агентов которые работают сообща параллельно согласованно по разным направлениям проекта, ускоряя его разработку» · «Открывай, читай, внедряй!!!» · «Пиши скилы, хуки регистрируй которые это будут регулировать, контролировать, реализовывать, корректировать!»
