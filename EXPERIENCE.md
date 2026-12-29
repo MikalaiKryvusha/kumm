@@ -187,6 +187,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > | `text-in-agents-world` | text written for the agent's own world instead of the owner's |
 > | `superseded-priority-inherited` | a handover preserves a task after the owner has changed its scope |
 > | `remote-probe-name-collision` | a non-code value can replace a remote action before dispatch |
+> | `baked-pose-overrides-placement` | the engine restores per-instance physical transforms after initial placement |
 > | `etalon-from-dirty-tree` | a reference/etalon captured from a tree that was not clean |
 > | `shell-lied` | the shell or the tool swallowed/rewrote what was passed to it |
 > | `escaping-layer` | one escaping level lost between the tool and the file |
@@ -205,6 +206,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0930 · 2026-12-29 · ❌→✅ · #oblivion #physics #testing
+class: baked-pose-overrides-placement
+**Context:** A dead actor ignored a placement change in the final scene.
+**Tried / did:** Compared pairing, entry and exit of DoRagdoll and the matching stock physics table row.
+**Result:** The actor reached the new site before physics. Its later location came from the per-instance table.
+**Lesson:** Look up the restored state before moving a spawn. Recheck all anatomical connections on screen, including the pelvis, after a fresh load. [Evidence](bugs/319_komp_rumare_skeleton.md).
+**Repro:** Compare both origins in d1334c37pair and d1334c37pose op009 with the corresponding VAltarDeadBodiesTransformTable row.
+**Trigger:** A static body returns to its former site during simulation setup.
+**Not for:** A fresh combat death without a precomputed pose.
+mechanized: The pack builder skeletons.py checks the stock table, both authorized rows and the exact cooked result.
 
 ### EXP-0929 · 2026-12-28 · ❌→✅ · #testing #remote #recovery
 class: remote-probe-name-collision

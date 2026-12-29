@@ -1,5 +1,11 @@
 # Oblivion Remastered — Internal Architecture Map
 
+29 December 2026 · [The effective stock corpse pose, return and loot interaction](../../../OblivionRemastered/researches/132_instances.md#rumare-physics-on-the-current-build). Use the interaction query for the Ragdoll profile and retain the independent obstruction check. [Game evidence](../../testcases/reports/2026-12-29_coord37.md#trial-c--native-pose-table).
+
+29 December 2026 · [Rumare position changed during DoRagdoll](../../../OblivionRemastered/researches/132_instances.md#rumare-physics-on-the-current-build), Full RU d13 test overlay 1.512.105.0. Distinguish the position change from later torso separation.
+
+29 December 2026 · [First placement study](../../testcases/reports/2026-12-29_coord37.md), Full RU d13, 1.512.105.0. [UE4SS RegisterHook](https://docs.ue4ss.com/lua-api/global-functions/registerhook.html) on an existing native /Script/ function provides entry and optional exit callbacks. The previous encounters.lua observes VActorValuesPairingComponent on InitializeFeaturePairing. probes56.lua observes DoRagdoll for combat. Neither establishes the order for an already dead placement. [Position-only trial](../../testcases/reports/2026-12-29_coord36.md#5-found) failed.
+
 28 December 2026 · [Rumare physics, both visits](../../../OblivionRemastered/researches/132_instances.md#rumare-physics-on-the-current-build), 1.512.105.0. [Open defect and acceptance](../../bugs/319_komp_rumare_skeleton.md).
 
 28 December 2026 · [Current quick-key wheel and unbound templates](../../../OblivionRemastered/researches/132_instances.md#quick-keys-in-the-active-world), 1.512.105.0.

@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Team for the working build
+
+[OWNER] 10:54 Minsk · «Продолжаем делать сборку 0.6.0.
+
+Поднимай себе в помощь трёх помощников, регулярно все между собой списывайтесь, обсуждайте. Ты за главного, ты координатор.»
+
+The request was made in a different project by mistake. The coordinating session there used three dedicated KUMM chats during shift 36. [Source review and protected runs](testcases/reports/2026-12-29_coord36.md).
+
+[OWNER] 11:40–11:42 Minsk · «Ой, я не в том проекте начал. Закрывай чат» · «Ты же не обливиона разработчик, а ремоут ллм» · «Вычисти из ремоут ллм все упоминания об обливионе» · «Передавай работу в проект KOMP, подними там координатора чат по правилам, как там описано».
+
+The last instruction explicitly authorizes one new KOMP coordinator. No release authorization. The current coordinator must be in KUMM. The launcher accepts only an in-project parent, so one existing KUMM seat relays the standard shift command and its receipt.
+
 ## 28 December 2026 · Alarm distance in the next version
 
 [OWNER] 22:06 Minsk · «В следующей версии дальность тревоги и делаем»
@@ -62,7 +74,7 @@ KNOWLEDGE: EXP-0928, [Magic and Alchemy evidence](games/OblivionRemastered/GAME_
 
 ## 28 December 2026 · Intact skeletons on the shore
 
-[OWNER] 21:41 Minsk · «Скелеты реально сломаны? Вы воспроизведи это? Подтверждаете баг и что его нужно чинить?»
+[OWNER] 21:40:48 Minsk · «Скелеты реально сломаны? Вы воспроизведи это? Подтверждаете баг и что его нужно чинить?»
 
 [OWNER] 21:53 Minsk · «Найди способ простой починки. Там вероятно какая-то глупейшая ошибка с этими скилетами»
 

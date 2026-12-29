@@ -19,7 +19,7 @@
 - **Adaptation and text.** No text.
 - **Quality.** The repair itself is good: the form `DeadSkeleton` (277 in the world) gets a blueprint with other physics. 🔴 The second form, `DeadSkeleton2`, gets a scale of 0.01 instead of 1. It stands 124 times in the world and carries loot, among it a ring (LL0LootRing25). The page does not say so.
 
-**Open.** Our own: the same blueprint for both forms, the scale stays 1. Does the scale in the form count or that of the record, see one of them in the game, reference 0A631A.
+**29 December 2026, 12:07 Minsk.** The owner asked whether the Nexus fix could explain the cause. The local 1.1 archive in the private library is available. SHA-256 b77cac2bcbc9b00c68ec210127feaf933e22fbd3e3c8dc1210d67eed63f1b563. Inspection found three assets, DeadSkeleton, DeadSkeleton2 and BP_Skeleton_Dark1. The two forms name the new blueprint. BaseScale is 1 and 0.01 respectively. The blueprint has a PhysicsAssetOverride. No replacement for DT_CorpseDefaultPhysicPose. Do not infer the final in-game scale from the stored field alone. [The offending stock data and our repair](../../bugs/319_komp_rumare_skeleton.md#root-cause--hypotheses) supersede the earlier shared blueprint proposal. Keep normal size and searchability. No Nexus assets used.
 
 ## Read on 25 December 2026, 14:00 to 14:07, by mods-own: the cause is not in the files, 0.4.9
 
@@ -34,4 +34,4 @@ What can stretch at all is the spine: 9232 triangles lie over two bodies, all be
 
 27 December, 14:50 Minsk. The coordinator has a read-only probe in KUMM/.work/ft_delspell_probe/spines.lua, instructions beside it in spines.md. It adds reference identity, all three scale axes, socket presence checks and per-bone simulation to the earlier BONES reader in testcases/tools/komp_common047.py. Offline Lua fixtures covered no target, known distances, a missing joint and long output. No live result yet. A missing joint or the wrong reference cannot establish a clean measurement. Do not change loot or scale.
 
-[OWNER] 27 December 2026 19:11 Minsk · «По мертвым скелетам: вы вообще баг воспроизвели в игре, подтверждаете, что он есть и чинить нужно?» **No.** Nobody of us has seen a stretched skeleton, the only source is the page of the author of 5672. The first run of 0.6.0 looks at 000A631A and at 000C49BA by the lake Rumare, `.work/ft_delspell_probe/spines.lua` and a close still of each. When nothing stretches, issue 25 is closed.
+[OWNER] 27 December 2026 19:11 Minsk · «По мертвым скелетам: вы вообще баг воспроизвели в игре, подтверждаете, что он есть и чинить нужно?» **Yes, reproduced at 21:36 Minsk.** The shore of Lake Rumare shows the stretched skeleton 000C49BA before any push. [Bug 319](../../bugs/319_komp_rumare_skeleton.md) records the stills, two readings and two neighbours. Issue 25 remains open.
