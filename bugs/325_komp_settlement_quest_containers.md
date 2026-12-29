@@ -1,5 +1,7 @@
 # 325 · Settlement furniture inherits Thieves Guild actions
 
+29 December · [d17 preflight and current scope](../testcases/reports/2026-12-29_coord43.md#quest-preflight). Keep D1 and B1 behind their own safe inn routes. D0, B0, D2, B2 and B3 have independent approaches. Each needs its own protected branch and the checks for that location. The historical d8 result below is the control.
+
 **Status** Open, high release risk. Full d8, all four language and voice variants. Static data, no confirmed live activation.
 
 29 December · [d16 source and catalogue comparison](../testcases/reports/2026-12-29_coord42.md#independent-review-and-neighbouring-controls). Both original script owners and five isolated copies retained across all four Full variants. The Anvil exit change affects only four other records. Keep the two Anvil interactions on hold pending safe access. Original recipients and other copies still require play.

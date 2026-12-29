@@ -1,5 +1,25 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Coordinator 43 closure
+
+[OWNER] 23:48:36 Minsk · «Чат закрывай по ритуалу полному»
+
+The installed build stays on d17. The current [quest preflight](testcases/reports/2026-12-29_coord43.md#quest-preflight) supersedes the older scheduling instruction below. Its access checks still apply to the two inn cases. The other five cases and Agni can proceed independently. No successor started.
+
+### Superseded scheduling instruction
+
+1. [Anvil exits](bugs/325_komp_settlement_quest_containers.md) before the two original quest recipients and five copies. Two fresh scouts. Read .work/coord35/quest35/01_ANVIL.md, 05_DOOR_READS.md, 17_ANVIL_UI.md, coord31/world31/RISKS325.md and RUNS.md. Separate focus, actual hit and before. [Agni](bugs/326_komp_agni_journal.md) both choices, journal and retained key. Use 02_GUILD.md and 03_AGNI.md. Live bindings still need verification. Check 19_DRINKS.md for ale/mead and the gallery. Preserve beer and neighboring records.
+
+### Earlier controls and retained materials
+
+Prior trial: EXP-0935, [map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), [issue 37](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/37#issuecomment-8196358454). Shared ledger showed 1,049 paths including historical and other-session entries and actually run local scripts. No blanket waiver. Keep the original media, .work/coord42, .work/coord40/doors40, .work/coord40/drinks40, all historical control inputs referenced below and the retained settings ZIPs.
+
+**Verified paired logic trial on 29 December 16:45 Minsk.** [Owner order](PROJECT_HISTORY.md#29-december-2026--two-concurrent-logic-stands) and [measured comparison](testcases/reports/2026-12-29_logic_memory.md#two-measured-worlds--d1539f). In the same prison cell 30 checks took 11.224 s on one stand, 60 took 11.679 s on two (1.922×). One earlier paired attempt stalled. This is a short comparison of independent read-only work. No FPS, exterior, freeform multi-user operation or endurance claim. No normal graphics change. Preserve private .work/coord39, .work/coord38/world38, .work/coord37/ports37, .work/coord38/manual_seed, .work/ft_logic_stands feature/logic_stands cc1a809, original guards and archived d1539a–f. Closed art37, world38, ports37, quest36, pack36 and lake36 have private handovers. Do not use the test package in ordinary play.
+
+Historical d16 control, Full RU SynthVoiceRu 0.6.0. Catalogue 5b9db5ef1bd87b2fd686f0b0939a6602414228ece37f0ee0d54623718db48a1f. Both receipts ce8790b44392203e7db6b0fb6bdaafda837c87b477e62bbac8071f3ac6a546e3. Preserve the active d11 working tree, its github, .work/coord37/back_d13, back_d14, prefs_d13, prefs_d14, earlier backups and original media. Keep .work/coord36/from_remotellm private.
+
+KNOWLEDGE: EXP-0932, [launcher and game tests](testcases/reports/2026-12-29_logic_memory.md), [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md). Test ledger showed 845 paths at 17:09 including other sessions. No blanket waiver. Keep the two retained ZIPs under .work/owner_settings/OblivionRemastered, outside any cleanup. The two test extraction folders were left there after automatic policy blocked cleanup. Recheck disk reserve. Private .work/coord39/f_original is the exact 64-source f snapshot. For a later logic session use the corrected working files only. See [329](bugs/329_komp_two_stands.md) and guard39/sources_f_revised.sha256. The recovery fix after f passed scratch interruption tests, awaiting a later live run. Two distinct agents driving independent workloads have not been tested. The player launcher remains 0.6.0 with no debug functions.
+
 ## 29 December 2026 · Pause after coordinator 43
 
 [OWNER] 22:14:25 Minsk · «Через 10 минут твой чат нужно будет начинать закрывать. Продолжим завтра. Видишь недельные лимиты Кодекс?»
