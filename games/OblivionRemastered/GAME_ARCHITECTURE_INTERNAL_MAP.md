@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+29 December 2026 · [Anvil door HUD and focus](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). A text match in actions.widgets can outlive an actionable prompt. [Second exterior approach](../../testcases/reports/2026-12-29_coord41.md#second-exterior-approach).
+
+29 December 2026 · [Fire and trap targets](../../../OblivionRemastered/researches/132_instances.md#fire-and-trap-targets). Check the winning scripts independently of the Nexus project ID, which covers both files.
+
 29 December 2026 · [Early reported actor positions](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [operator record](../../testcases/reports/2026-12-29_coord40.md#first-observed-position). Exterior staging reached the expected XY before displacement on a wet attempt. Do not extrapolate to the door without an ordinary crossing.
 
 29 December 2026 · [Two identical wet staging coordinates](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) before the inn. A second approach must start from a verified dry state.

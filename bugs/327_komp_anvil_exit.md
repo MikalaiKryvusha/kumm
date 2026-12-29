@@ -28,6 +28,8 @@ One observed exit. The ordinary action on 6E004E85 led to Tamriel, then the unde
 
 ## Investigation and acceptance
 
+- [x] [Second dry approach](../testcases/reports/2026-12-29_coord41.md#second-exterior-approach) on original d15. No activation, B remains untested. The next fresh operator must check actual prompt visibility separately from retained text, interaction focus and first contact. The observation failed before a bounded approach could be evaluated. Preserve the refusal and the full activation checks.
+
 - [x] Distinguish the working exit from the locked neighbor. The crosshair and first blocking actor matched the reciprocal 6E004E85 directly and at an angle. The separate 6E004F48 was present. No lock or crime prompt.
 - [ ] Compare the winning XTEL, physical deck height and landing geometry with the live dry approach. Check other exits of the same addition, including 6E004E86. No measured landing XYZ yet. A streaming or placement error is a hypothesis.
 - [ ] Reproduce with a known manual slot. Compare with a control and correct the responsible data only. Retain the original author and the intended approach, links, ownership, access and nearby scenery. Test refusal on missing or changed records and a safe retry.
