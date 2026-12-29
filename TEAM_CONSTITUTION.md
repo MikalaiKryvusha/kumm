@@ -30,6 +30,15 @@ The seat `coordinator` belongs to one session, the board names it. All sessions 
 
 ## 2. Communication regimen
 
+### Independent assignments
+
+The purpose of the team is to deliver more of KRINIK's order per unit of time by developing distinct parts concurrently. [Owner decision](PROJECT_HISTORY.md#29-december-2026--parallel-development-of-different-mods). Apply the KAIF team-deployment guidance and use the KUMM skills /team-assign and /team-rebalance.
+
+1. Split the approved queue by independently usable outcomes. Give each active implementer, including the coordinator, one different mod or work area, its own files and worktree, one observable result and the next change. Share interfaces, evidence and acceptance criteria. One implementation owner per area. Keep an independent review separate from implementation.
+2. Before dispatch run `node tools/team-board.mjs directions`. Use the same stable area key for a mod across versions and shifts. Record it in the Work cell with `--work "[npc_generation] Create distinct actors"`. Record current and next work in the Doing cell. Keep a blocked area's owner until a handoff. Release it explicitly on reassignment, free or leave. Never split the same investigation into several labels to occupy people.
+3. Keep the single game operator and let other seats implement unrelated approved changes in their own worktrees. If the current version lacks independent work, use the next approved plan in isolation. Keep release scope and approvals unchanged. If no independent result remains, record availability. Never create duplicate work.
+4. On an alert, compare the live chats with the board. Preserve the existing owner and their changes. Redirect the other seat to the first unclaimed deliverable via RemoteLLM. Confirm delivery and the corrected board before resuming. Report working changes, integration and remaining gaps. Minimize repetitive messages and checks.
+
 Use [house rule 5](HOUSE_RULES.md) for RemoteLLM team launches and regular two-way updates. Match the project and chat ID in `list_chats` before using `send_message`. Messages carry coordination, the results themselves lie in branches and files.
 
 At assignment, agree with each affected peer on file ownership, inputs and expected results. At each milestone, on a change of interface or when blocked, send the affected peers the finding and next step directly. Update the board and keep the coordinator or the assigned liaison informed. Answer a direct question before the next dependent action. A liaison consolidates the group's game requests and status for the coordinator.
@@ -63,12 +72,12 @@ The coordinator collects the questions, so that Nikolai does not answer the same
 One board in the KUMM root for all, changed only through the tool:
 
 ```
-node D:/work/ai_sandbox/KUMM/tools/team-board.mjs join <seat> --session "<window name [ref]>" --work "<work>" --branch "<branch>"
+node D:/work/ai_sandbox/KUMM/tools/team-board.mjs join <seat> --session "<window name [ref]>" --work "[area] <outcome>" --branch "<branch>"
 ... set --busy --doing "<one short line>"
 ... set --blocked --waiting "<seat>: <what>"
 ... set --free --asking "<works you could take>"
 ... leave
-... show | audit-waiting
+... show | directions [area] | audit-waiting
 ```
 
 Update your row when you take a work, start to wait, become free and close the chat. Short lines, rows are rewritten and the document does not grow. The state of the game lock is printed by `show`. Board outside git: yes, no opt-out. The handover between days stays in `STATUS.md`.

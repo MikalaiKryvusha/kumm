@@ -32,7 +32,7 @@ const server = createServer((req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 try {
     for(const path of ['tools/hooks/philosophy-moment.mjs','tools/hooks/coordinator-work.mjs',
-            'tools/team-board.mjs','.claude/auto-relay/next-chat.mjs']){
+            'tools/team-board.mjs','tools/hooks/team-dispatch.mjs','tools/open_chat.mjs','.claude/auto-relay/next-chat.mjs']){
         if(existsSync(join(root,path)))put(path,readFileSync(join(root,path)));
     }
     put('.kaif/kaif.json','{}');
@@ -45,8 +45,71 @@ try {
             row('quest36',peers[1],'🟢 свободен'),row('pack36',peers[2],'🟡 ждёт')].join('\n'));
     }
     board();
+    // Exercise the real CLI and its exclusive board lock. A refused assignment
+    // must not take another seat's work or leave an incomplete row behind.
+    const cli = (args, who, input='') => new Promise((resolve,reject) => {
+        const p=spawn(process.execPath,args,{cwd:work,windowsHide:true,env:{...process.env,
+            KUMM_TEAM_SESSION:who.id, CLAUDE_CODE_SESSION_ID:'', CODEX_THREAD_ID:who.sessionId,
+            REMOTELLM_CONFIG:join(work,'config.json')}});
+        let out='';
+        p.stdout.on('data',v=>out+=v);
+        p.stderr.on('data',v=>out+=v);
+        p.on('error',reject);
+        p.on('close',code=>resolve({code,out}));
+        p.stdin.end(input);
+    });
+    const task = (who,...args) => cli(['tools/team-board.mjs',...args],who);
+    const claim = (who,key) => task(who,'set','--busy','--work','['+key+'] '+who.id.slice(0,4));
+    const copy = () => readFileSync(join(work,'TEAM_STATUS.md'),'utf8');
+    assert.equal((await claim(chief,'anvil')).code,0);
+    const clash=await Promise.all([claim(peers[0],'item_quality'),claim(peers[1],'ITEM-QUALITY')]);
+    assert.deepEqual(clash.map(x=>x.code).sort(),[0,1]);
+    const a=clash.findIndex(x=>x.code===0), b=1-a;
+    const owner=peers[a], other=peers[b];
+    assert.equal((await task(owner,'set','--blocked','--waiting','coord37: interface')).code,0);
+    const prior=copy();
+    assert.equal((await claim(other,'item_quality')).code,1);
+    const newSeat=helper();
+    assert.match((await task(newSeat,'join','spare','--work','[anvil] different description')).out,/coord37/);
+    assert.match((await task(newSeat,'join','spare','--work','no area')).out,/team-assign/);
+    assert.match((await task(newSeat,'join','spare','--work','[alone]')).out,/team-assign/);
+    assert.equal(copy(),prior);
+    assert.equal((await task(newSeat,'join','spare','--work','[tools] CLI')).code,0);
+    assert.equal((await task(newSeat,'leave')).code,0);
+    assert.equal((await task(chief,'directions','tools')).code,0);
+    assert.equal((await task(chief,'directions','item_quality')).code,1);
+    assert.equal((await task(owner,'set','--free','--asking','another area')).code,0);
+    assert.equal((await claim(other,'item_quality')).code,0);
+    assert.equal((await claim(owner,'npc_generation')).code,0);
+    assert.equal((await task(chief,'directions')).code,0);
+    put('job.txt','resume\n--work "[anvil] another build"');
+    const open = ['tools/open_chat.mjs','job.txt','assignment','helper','--look'];
+    assert.match((await cli(open,chief)).out,/team-rebalance/);
+    assert.equal(seen,0,'duplicate opening reached RemoteLLM');
+    put('job.txt','resume\n--work "[new_area] independent"');
+    assert.equal((await cli(open,chief)).code,0);
+    console.log('Concurrent ownership, refusal, blocked handoff, retry and launch preflight passed');
     for(const file of ['.codex/hooks.json','.claude/settings.json']){
+        board();
         const config=JSON.parse(readFileSync(join(root,file),'utf8'));
+        const pre=config.hooks.PreToolUse.find(h=>h.hooks.some(x=>JSON.stringify(x).includes('team-dispatch.mjs')));
+        const tool='mcp__remotellm__send_message';
+        assert.ok(new RegExp(pre.matcher).test(tool));
+        const route=pre.hooks.find(x=>JSON.stringify(x).includes('team-dispatch.mjs'));
+        const preArgs=route.args?.map(v=>v.replace('${CLAUDE_PROJECT_DIR}',work)) ??
+            route.command.split(' ').slice(1);
+        const prepare=async (chat,message)=>{
+            const r=await cli(preArgs,chief,JSON.stringify({hook_event_name:'PreToolUse',tool_name:tool,
+                tool_input:{chat,message}}));
+            assert.equal(r.code,0,r.out);
+            return r.out && JSON.parse(r.out).hookSpecificOutput.permissionDecision;
+        };
+        assert.equal((await claim(peers[0],'anvil')).code,0);
+        assert.equal(await prepare(peers[1].id,'[anvil] another task'),'deny');
+        assert.equal(await prepare(peers[0].id,'[anvil] continue'),'');
+        assert.equal(await prepare(peers[1].id,'[quality] other task'),'');
+        assert.equal(await prepare(peers[1].id,'Stop work on Anvil'),'');
+        board();
         const run=async (event='PostToolUse',who=chief,extra={})=>{
             const route=config.hooks[event].flatMap(h=>h.hooks).find(h=>JSON.stringify(h).includes('philosophy-moment.mjs'));
             const args=route.args?.map(a=>a.replace('${CLAUDE_PROJECT_DIR}',work)) ??
@@ -83,6 +146,13 @@ try {
         chats.pop();
         peers[0].status='working';peers[1].archived=true;peers[2].projectId='elsewhere';
         assert.doesNotMatch(await run('UserPromptSubmit'),/send_message/);
+        assert.match(await run('UserPromptSubmit'),/team-assign/);
+        // A legacy or manually merged board may already contain an overlap.
+        put('TEAM_STATUS.md',copy().replaceAll(' | code |',' | [anvil] code |'));
+        assert.match(await run('UserPromptSubmit'),/дублируется.*coord37.*lake36/);
+        assert.equal((await claim(peers[0],'item_quality')).code,0);
+        assert.doesNotMatch(await run('UserPromptSubmit'),/дублируется|team-assign/);
+        board();
         peers[0].status='idle';peers[0].context.percentage=81;
         assert.match(await run('UserPromptSubmit'),/передач/i);
         const closedFile = '.kaif/codex-runtime/'+peers[0].sessionId+'/closed';

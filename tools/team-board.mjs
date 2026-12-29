@@ -14,12 +14,13 @@
 //
 // Usage (from any folder):
 //   node D:/work/ai_sandbox/KUMM/tools/team-board.mjs show
-//   ... join <seat> --session "<window name [ref]>" --work "<work>" --branch "<branch>"
+//   ... join <seat> --session "<window name [ref]>" --work "[area] <outcome>" --branch "<branch>"
 //   ... set [--busy|--blocked] [--doing "..."] [--waiting "<seat>: what"] [--work "..."] [--branch "..."]
 //   ... set --free --asking "<works you could take>"
 //   ... leave                         close your row at the end of the chat
 //   ... clear <seat>                  coordinator only: a row of a session that is gone
 //   ... audit-waiting                 exit 1 when somebody waits for a seat that is not busy or not named
+//   ... directions [area]            list active owners, or check an area before assigning it
 //   ... --selftest
 import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, renameSync, rmdirSync, statSync, unlinkSync,
   utimesSync, writeFileSync } from 'node:fs';
@@ -39,6 +40,33 @@ const FIELDS = ['seat', 'session', 'work', 'branch', 'state', 'doing', 'waiting'
 /** A cell must stay one cell: a pipe or a line break in it would shift the table. */
 const cell = (v) => String(v ?? '').replace(/[\r\n]+/g, ' ').replaceAll('|', '/').trim() || '—';
 const render = (row) => `| ${FIELDS.map((f) => cell(row[f])).join(' | ')} |`;
+
+// [TESTED: 2026-12-29 · testcases/reports/2026-12-29_team_areas.md] Exclusive work areas.
+// The first token of Work is stable while Doing changes. A blocked owner keeps the file set.
+export function areaOf(work) {
+  const key = /^\[([a-z][a-z0-9_-]{0,62})\](?:\s|$)/i.exec(cell(work))?.[1];
+  return key?.toLowerCase().replaceAll('-', '_') || '';
+}
+
+export function ownersOf(rows) {
+  const owners = new Map();
+  for (const row of rows) {
+    if (![STATE.busy, STATE.blocked].includes(row.state)) continue;
+    const key = areaOf(row.work);
+    if (!key) continue;
+    if (!owners.has(key)) owners.set(key, []);
+    owners.get(key).push(row.seat);
+  }
+  return owners;
+}
+
+// Called inside the same file lock as publication. Two concurrent joins cannot both win.
+function reserve(rows, row) {
+  const key = areaOf(row.work);
+  if (!key || [STATE.free, STATE.gone].includes(row.state)) return;
+  const taken = (ownersOf(rows).get(key) || []).filter(s => s !== row.seat);
+  if (taken.length) throw new Error(`[${key}] already belongs to ${taken.join(', ')}. Use /team-rebalance.`);
+}
 
 export function rowsOf(text) {
   const lines = text.split('\n');
@@ -62,7 +90,11 @@ export function edit(text, seat, caller, patch, stamp) {
   if (row.id !== caller && !(patch.state === STATE.gone && chief?.id === caller)) {
     throw new Error(`the row "${seat}" belongs to another session`);
   }
-  lines[row.line] = render({ ...row, ...patch, updated: stamp });
+  const next = { ...row, ...patch, updated: stamp };
+  if (areaOf(row.work) && !areaOf(next.work) && next.state !== STATE.gone)
+    throw new Error('Keep [area] in --work. Use --doing for progress.');
+  reserve(rows, next);
+  lines[row.line] = render(next);
   return lines.join('\n');
 }
 
@@ -74,6 +106,9 @@ export function join_(text, row, stamp) {
   if (mine && mine.seat !== row.seat) throw new Error(`this session already holds "${mine.seat}"`);
   const old = rows.find((r) => r.seat === row.seat);
   if (old && old.id !== row.id && old.state !== STATE.gone) throw new Error(`"${row.seat}" is taken by ${old.session}`);
+  if (old && old.state !== STATE.gone && areaOf(old.work) && !areaOf(row.work))
+    throw new Error('Keep [area] in --work when rejoining.');
+  reserve(rows, row);
   const line = render({ state: STATE.busy, ...row, updated: stamp });
   if (old) lines[old.line] = line;
   else lines.splice(first + rows.length, 0, line);
@@ -159,6 +194,19 @@ const now = () => {
 async function main(argv) {
   const [cmd = 'show', ...rest] = argv;
   if (cmd === '--selftest') return selftest();
+  if (cmd === 'directions') {
+    const rows = rowsOf(readFileSync(BOARD, 'utf8')).rows;
+    const owners = ownersOf(rows);
+    if (rest.length) {
+      const key = areaOf(`[${rest[0]}]`);
+      if (!key || rest.length !== 1) throw new Error('Use directions <area>');
+      const claimed = owners.get(key);
+      console.log(claimed ? `[${key}] ${claimed.join(', ')} · /team-rebalance` : `[${key}] available`);
+      return claimed ? 1 : 0;
+    }
+    for (const [area,seats] of owners) console.log(`[${area}] ${seats.join(', ')}`);
+    return [...owners.values()].some(list => list.length > 1) ? 1 : 0;
+  }
   if (cmd === 'show') {
     console.log(readFileSync(BOARD, 'utf8'));
     const lock = spawnSync(process.execPath, [MACHINE_LOCK, 'status'], { encoding: 'utf8' });
@@ -180,7 +228,10 @@ async function main(argv) {
   };
   if (cmd === 'join') {
     const [seat, ...o] = rest;
-    await locked(BOARD, (t) => join_(t, { seat, id, ...patchOf(options(o)) }, now()));
+    const details = patchOf(options(o));
+    if (!areaOf(details.work) || !/^\[[^\]]+\]\s+\S/.test(cell(details.work)))
+      throw new Error('Use --work "[area] deliverable" and /team-assign.');
+    await locked(BOARD, (t) => join_(t, { seat, id, ...details }, now()));
   } else if (cmd === 'set') {
     const patch = patchOf(options(rest));
     await locked(BOARD, (t) => edit(t, seatOfCaller(t), id, patch, now()));

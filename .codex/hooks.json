@@ -85,6 +85,17 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "^(mcp__)?remotellm__send_message$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node tools/hooks/team-dispatch.mjs",
+            "timeout": 5,
+            "statusMessage": "KUMM: team assignments"
+          }
+        ]
+      },
+      {
         "matcher": "Write|Edit|MultiEdit",
         "hooks": [
           {

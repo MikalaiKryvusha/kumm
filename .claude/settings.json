@@ -5,6 +5,17 @@
   "hooks": {
     "PreToolUse": [
       {
+        "matcher": "^(mcp__)?remotellm__send_message$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hooks/team-dispatch.mjs"],
+            "timeout": 5
+          }
+        ]
+      },
+      {
         "matcher": "*",
         "hooks": [
           {

@@ -3,7 +3,7 @@
 // The shared dispatcher calls this on both clients. Never persist chat contents or credentials.
 import {existsSync, mkdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {rowsOf} from '../team-board.mjs';
+import {areaOf, ownersOf, rowsOf} from '../team-board.mjs';
 import {remoteSettings} from '../../.claude/auto-relay/next-chat.mjs';
 
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -23,18 +23,31 @@ export function inspect(rows, chats, own, session, registered) {
     const team = chats.filter(c => c.projectId === me.projectId && !c.archived && uuid.test(c.id));
     const leaders = rows.filter(r => coordinator.test(r.seat) && !r.state.startsWith('⚫') && matches(r,me));
     if (leaders.length !== 1) return '';
-    const idle = [], finishing = [], ambiguous = [];
+    const idle = [], finishing = [], ambiguous = [], active = [...leaders];
     for (const r of rows) {
         if (coordinator.test(r.seat) || r.state.startsWith('⚫')) continue;
         const hits = team.filter(c => c.id !== me.id && matches(r,c));
         if (hits.length > 1) { ambiguous.push(r.seat); continue; }
         const c = hits[0];
-        if (!c || !registered(c.id,c.sessionId) || c.status !== 'idle') continue;
+        if (!c || !registered(c.id,c.sessionId)) continue;
         const pct = c.context?.percentage;
-        if (Number.isFinite(pct) && pct >= 80) finishing.push(r.seat);
-        else idle.push(r.seat);
+        if (Number.isFinite(pct) && pct >= 80) {
+            if (c.status === 'idle') finishing.push(r.seat);
+            continue;
+        }
+        if (c.status === 'idle') idle.push(r.seat);
+        else if (c.status === 'working') active.push(r);
     }
     const notes = [];
+    if (active.length > 1) {
+        const missing = active.filter(r => !areaOf(r.work) || r.state.startsWith('🟢'));
+        if (missing.length) notes.push('Не указано отдельное направление у ' +
+            missing.map(r => r.seat).join(', ') + '. Назначь самостоятельный результат через /team-assign.');
+        for (const [area, seats] of ownersOf(active)) {
+            if (seats.length > 1) notes.push(`Работа дублируется [${area}] у ${seats.join(', ')}. ` +
+                'Оставь одного исполнителя. Перераспредели остальных через /team-rebalance и сверь доску.');
+        }
+    }
     if (idle.length) notes.push('Без работы: ' + idle.join(', ') +
         '. Сейчас проверь list_chats и окно каждого. При открытой очереди сразу выдай через send_message конкретную задачу по программированию и следующую за ней, файлы и критерий проверки. Проверь доставку. Если препятствие осталось, дай независимую работу. Не жди завершения своего шага.');
     if (finishing.length) notes.push('Проверь передачу работы у ' + finishing.join(', ') +

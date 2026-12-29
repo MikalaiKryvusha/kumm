@@ -59,6 +59,8 @@ KUMM/
 
 ## Entry points
 
+For team allocation use the [constitution](TEAM_CONSTITUTION.md#independent-assignments), [assignment skill](.kaif/skills-canonical/team-assign/SKILL.md) and [correction skill](.kaif/skills-canonical/team-rebalance/SKILL.md). The [board](tools/team-board.mjs) owns area keys. [Launch and message checks](tools/hooks/team-dispatch.mjs) share the same lookup with the [coordinator monitor](tools/hooks/coordinator-work.mjs).
+
 For KOMP delivery to [KRINIK](GOAL.md#who-komp-is-for), start with [the current installation](STATUS.md) and [the verification route](HOUSE_RULES_REFERENCE.md#rule-62). The public repository records a separate release state.
 
 For private KOMP research see [the versioned mod decisions](researches/oblivion/mod_audit/2026-12-28_decisions.md) and [the OOORF survey](researches/oblivion/ooo_5928/README.md). The survey generator reads the dated author snapshot, calculates encounter probabilities and produces a standalone phone page. The two pages have separate state.

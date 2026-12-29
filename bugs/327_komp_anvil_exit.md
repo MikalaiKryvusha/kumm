@@ -39,6 +39,14 @@ One observed exit. The ordinary action on 6E004E85 led to Tamriel, then the unde
 
 Stopped the branch before furniture or a second entrance. No changes to the installation.
 
+## Repair the landing
+
+[KRINIK's instruction](../PROJECT_HISTORY.md#29-december-2026--fix-the-anvil-landing-now). INTENT: the original inn exit intersects a door at A0. Both physical supports are temporary AC26 placements while the doors are persistent Tamriel references. The hero needs unobstructed space for the whole capsule over solid boards at arrival. [Measured exit](../testcases/reports/2026-12-29_coord41.md#original-door-exit).
+
+- [x] Use the two existing dock sections as persistent references in the same world group as the entrances. Keep the reference IDs, transforms, visual assets and physical scale. Do not duplicate objects or add a runtime relocation.
+- [x] Use the clear standing point A4 and the measured B0 standing height. Store foot positions, not capsule centers. Keep each destination, orientation, lock and original interior intact. [Built and installed d16](../testcases/reports/2026-12-29_coord41.md#installed-landing-change) for Full in both languages and both voice variants. Fixed unchanged. No gameplay pass claimed.
+- [ ] When gameplay verification resumes, require a dry arrival, movement and re-entry. Keep the repair unverified in play until then.
+
 ## Physical support at Anvil Bay
 
 29 December 14:35–14:36 Minsk. Stock d15, manual scout d153738pierc. See [measurements](../testcases/reports/2026-12-29_coord38.md). The starting marker A0 is only 50 cm from the origin of the door. A vertical line hit the deck. A sweep with the player's actual 30 cm radius and 90 cm half-height hit the door at distance zero, depth 2.371 cm. With a 20 cm test radius the first contact was the deck 18.889 cm below. There was no change to the player. A2, A4 and B0 had positive distances and zero depth at both radii. The returned initial-overlap flag was true throughout, even on the dry control. Do not rely on that flag alone.

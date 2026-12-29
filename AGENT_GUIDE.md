@@ -106,6 +106,8 @@ One session coordinates KUMM. The next one gets a single line, `node tools/open_
 
 **During the shift.**
 
+Use [independent assignments](TEAM_CONSTITUTION.md#independent-assignments) at entry and when allocating work. Run /team-assign before dispatch and /team-rebalance on collisions, blocked work or idle notices. Include your own area in the comparison. Track progress by separate changes delivered to KRINIK. [Owner decision](PROJECT_HISTORY.md#29-december-2026--parallel-development-of-different-mods).
+
 At shift entry join the board as coord<number> with the RemoteLLM chat ID in KUMM_TEAM_SESSION. Check actual availability and queue a second programming task for every active helper. Act on [the coordinator hook](testcases/TC_coordinator_work.md) before resuming the current operation. Recheck delivery in list_chats, including at the end of the quiet window. [House rule 5](HOUSE_RULES.md) and [the owner's correction](PROJECT_HISTORY.md#29-december-2026--coordinator-assignments) apply.
 
 **Keep the work proportional to the release.** [Owner correction and examples](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check).

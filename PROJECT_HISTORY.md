@@ -1,5 +1,19 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Parallel development of different mods
+
+[OWNER] 19:42–19:43 Minsk · «Ваша работа должна быть организована согласно руководствам KAIF о команде агентов которые работают сообща параллельно согласованно по разным направлениям проекта, ускоряя его разработку» · «Открывай, читай, внедряй!!!» · «Пиши скилы, хуки регистрируй которые это будут регулировать, контролировать, реализовывать, корректировать!»
+
+[OWNER] 19:38–19:42 Minsk · «Чем другие агенты заняты? Паралельно ведете развитие разных модов сборки?» · «Ну так может разделите работы? Чтобы не 5 агентов одно и то же дрочили, расходуя попусту мои токены» · «Я же вас понимаю командой, чтобы расспаралелить работы и делать большой объем в единицу времени за счёт параллельной работы команды в разных направлениях! Запиши это в канон и хук!» · «Я думал, блять, что вы сутками командой работаете, и уже там мне и качество оружия сделали, и генерацию NPC сделали»
+
+Apply [independent assignments](TEAM_CONSTITUTION.md#independent-assignments) through the existing coordinator hook. The coordinator keeps Anvil. Use separate existing feature worktrees for NPC generation and item quality. This allocation does not change the agreed release order in plan 189. Do not duplicate the investigation of one door.
+
+## 29 December 2026 · Fix the Anvil landing now
+
+[OWNER] 19:34–19:36 Minsk · «Какой-то ужас с этой водой и дверями. Чего вы целый день возитесь и починить никак не можете!» · «Это что такая блять нерешаемая проблема: починить спавн точку героя после перехода в локацию, чтобы он не падал в воду?! Рокет саенс?» · «Можно не проверять? А поченить локацию и точку спавна героя?» · «Чтобы герой ставился на твердую поверхность так, чтобы его тело не конфликтовало с миром, и чтобы движок и 3Д объекты не выталкивали героя в воду?»
+
+[Repair scope](bugs/327_komp_anvil_exit.md#repair-the-landing) · Use the existing measurements and change the actual location and arrival data now. No new game run requested. Preserve entrances, locks and quests.
+
 ## 29 December 2026 · Lighter Gear withdrawn
 
 [OWNER] 18:42:09 Minsk · «Lighter Gear не нудно, мне он больше не нравится. У нас герой сможет бесконечно прокачиваться, качать по желанию Силу и таким образом - мочь носить больше»

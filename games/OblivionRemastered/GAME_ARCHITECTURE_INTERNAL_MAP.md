@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+29 December 2026 · [Measured original door exit and the two dock references](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). The first returned pawn center matched the door marker plus half the capsule height. [Timed record](../../testcases/reports/2026-12-29_coord41.md#original-door-exit).
+
 29 December 2026 · [Anvil door HUD and focus](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). A text match in actions.widgets can outlive an actionable prompt. [Second exterior approach](../../testcases/reports/2026-12-29_coord41.md#second-exterior-approach).
 
 29 December 2026 · [Fire and trap targets](../../../OblivionRemastered/researches/132_instances.md#fire-and-trap-targets). Check the winning scripts independently of the Nexus project ID, which covers both files.
