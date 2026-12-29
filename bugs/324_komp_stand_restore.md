@@ -4,6 +4,15 @@
 
 ## Reproduction and expected behavior
 
+### Single-stand overlay after the seal · 29 December 17:30 Minsk
+
+INTENT: the old private guard copies over saved metadata even if a separate writer changed it after verification. A stand must preserve all versions and refuse the launch on a conflict. The actual d153738pier39a returned 64 matching files. The race was exposed only by a synthetic writer in guard39/test_early39.py.
+
+- [x] Before Play check both manual inputs and compare each destination with the sealed list. For the one existing target retain the displaced file through the swap and verify its bytes. Create the absent slot without replacement. Keep the ordinary full guard and both retained ZIPs.
+- [x] Check the two-file operation in isolation with late and unexpected input and retry on a new tree. No frame work. Check the actual run and restoration separately. Historical and paired guards remain outside this private replacement.
+
+At 17:38:22 Minsk [high40a](../testcases/reports/2026-12-29_coord40.md) passed admission across the two volumes. The private manual40 adapter used a random staging name on the destination volume and retained the displaced metadata with the backup on the work volume. Both digests matched 94944e06. No staging files remained. Only the operator writes the private seed and the game profile. Keep that isolation. The inner PowerShell fragment alone does not detect a renamed slot with unchanged bytes or a writer deliberately occupying its generated backup name. The driver validates the exact slot and metadata before starting and before selecting. No broader protection claim.
+
 ### 28 December · Recovery destinations, shift 33
 
 INTENT: the PowerShell reader compares known hashes but misses unlisted and hidden files. R4 requires a complete comparison and refusal before displacing ambiguous player data. The rule applies to existing files and missing destinations.

@@ -63,3 +63,30 @@ The exterior A marker at Z 225.21 cm is 0.89 cm above the observed top of the pl
 The [standalone release file notes](https://www.nexusmods.com/oblivionremastered/mods/4140?tab=files) include “adjustments to door spawners” for unintended spawns. The [standalone discussion](https://www.nexusmods.com/oblivionremastered/mods/4140?tab=posts) mentions a similar exit. Both retrieved from indexed excerpts on 29 December. The direct page returned a browser challenge, so these excerpts are corroboration only. No author statement identifies this exact combined-edition record.
 
 Plan: test the original door from an explicit fru1 entry, preserve the dry control, arm passive events indoors, observe the first reported water and support events, and measure again only after at least 30 s loaded and still. A protected scout's survival does not prove a dry landing.
+
+## Separate staging failure · 29 December 17:27 Minsk
+
+[d153738pier39a op005](../testcases/reports/2026-12-29_coord40.md) reached water before touching either door. The same staging in d153738walkb reached the dry approach. This widens the investigation to placement in the exterior world. It does not show why a player leaving the inn reached water. Distinguish evidence about the first event from a late position or a loaded collider. Do not count this as an exit or repeat a submitted command.
+
+- [ ] Fresh process and exact slot. Verify the starting place again. If the result is wet, inspect support after streaming and stage only the exterior approach on verified boards in a separate case. Recheck the dry control after a new hold. Preserve an unassisted return as the actual test.
+
+## Height only · 29 December 17:31 Minsk
+
+[OWNER] «Может точку появления героя можно выше поставить? Чтобы ноги на поверхность ставились»
+
+INTENT: the original A marker is 0.894 cm above the observed deck. The player should stand with both feet on the boards. [Measured height and trial](../researches/oblivion/anvil_height.md). Use one temporary copy. Change only XTEL Z at 02004E85. Do not mask a falling or underwater arrival with a second move.
+
+- [x] Check the original and trial against all 140 links, exact bytes outside Z, rejected drift and fresh retry. Restore original on exit.
+- [ ] From a verified dry exterior, observe the same ordinary crossing, water and landing events, visible fall, settled height and ability to walk. The second door is a separate control. A blocked staging step says nothing about height.
+
+**Failed from a confirmed dry start.** [High marker run](../testcases/reports/2026-12-29_coord40.md). At 17:54:44 Minsk one ordinary exit led to swimming. Only the marker Z changed, +91.255 cm. Do not integrate 9d23571d. The center was 872.380 cm below boards directly overhead after the hold. There was neither an enter-water nor a landing notification. The deck object was created before the world-ready line, which does not mean the collider was already live at placement. No player step or re-entry was attempted in the water. Retain the original for further research. Two distinct coordinate changes now failed.
+
+## What the transition records establish · 29 December 18:02 Minsk
+
+Retrieved 29 December. The [UE4SS notification](https://docs.ue4ss.com/lua-api/global-functions/notifyonnewobject.html) reports an object “constructed via `StaticConstructObject_Internal`”. Epic describes [Landed](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/ACharacter/Landed) as “Called upon landing when falling”. [Movement mode changes](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/ACharacter/K2_OnMovementModeChanged?application_version=5.5) carry the previous and new modes. These are candidate diagnostics. The docs are for other engine releases. The first two registered on this build. Whether the third is invoked and observable remains open. See [the editor references](../researches/oblivion/anvil_height.md) and the indexed [standalone predecessor discussion](https://www.nexusmods.com/oblivionremastered/mods/4140?tab=posts), where direct access still failed.
+
+Trace on the actual 1.512.105.0 build. The output and journal match the deployed Z-only file. The focused return, blocking actor and single Activate agree. The map changes through the transition world. The intended dock's object creation falls in the second before the ready log. SDK 39 msprsdk.h lines 214–247 and msprsdk_scene.h lines 284–315 describe a world phase and a repeated notification for the persistent pawn, neither carrying a transform. The observed runtime reports API 40. The world change alone cannot date the player's first placement. The pack's KrinikOblivionBreath/Scripts/main.lua also reads the paired swimming flag at load even when the surface event did not arrive. The retained .work/coord39/route39/signals39.lua callback saw no matching player event. The character remained in the same exterior grid as the target, facing the expected direction. Its late position was beneath another section of the same dock. Late floor geometry cannot establish early availability.
+
+Two candidates remain. The game might resolve a placement on the underwater terrain before the added dock provides support. Alternatively the door or another blocker could displace a character initially near the deck. A2 removed the overlap yet still failed, so it cannot be the only cause. The dry and wet exterior staging controls show similar times between world and pawn notifications. No delay threshold follows.
+
+Next: inspect actual movement or placement event arguments via the private operator. Compare a clean dry control with independent B on the original d15. Keep the 30 s loaded hold, allow only previously armed passive event data during transfer. If the first trustworthy position is already under the dock, follow the transfer into placement. If it is on the deck, trace the first subsequent correction. If there is no position, keep it unknown. No forced post-exit teleport, delayed rescue, repeated activation or another blind coordinate edit. No owner decision is needed for this discrimination.
