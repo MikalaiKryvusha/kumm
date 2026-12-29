@@ -2,6 +2,8 @@
 
 **Status** Open, high release risk. Full d8, all four language and voice variants. Static data, no confirmed live activation.
 
+29 December · [d16 source and catalogue comparison](../testcases/reports/2026-12-29_coord42.md#independent-review-and-neighbouring-controls). Both original script owners and five isolated copies retained across all four Full variants. The Anvil exit change affects only four other records. Keep the two Anvil interactions on hold pending safe access. Original recipients and other copies still require play.
+
 ## Evidence
 
 Five new references use original quest containers. The activation script refers to an original quest object even when it runs on another placed copy. The stock and AltarESPMain extracts include the winning script and its form references. The full audit used 13 master extracts, 954 container IDs and 18,624 placed or merchant IDs with their overrides.

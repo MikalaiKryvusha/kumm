@@ -2,6 +2,8 @@
 
 28 December 2026 · Full d9 · S3 · Fixing this shift. [Run record](../testcases/reports/2026-12-28_coord32.md)
 
+29 December · [d16 data comparison](../testcases/reports/2026-12-29_coord42.md#independent-review-and-neighbouring-controls). The d15 bilingual captions and journal passed on the unchanged Heart and localized inputs. Stage 100 describes keeping the chapel key regardless of the choice. This does not establish voice playback, the runtime inventory or the door after a reload.
+
 ## Expected outcome
 
 Keep both replies, the key to the Chapel of Arkay and the quest outcome. The common journal entry must be true after either answer. Preserve the English source check and all other translations. The original honest and reassuring dialogue must remain distinct.

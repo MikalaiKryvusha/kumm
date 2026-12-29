@@ -41,6 +41,8 @@ Stopped the branch before furniture or a second entrance. No changes to the inst
 
 ## Repair the landing
 
+29 December · [d16 normal composition](../testcases/reports/2026-12-29_coord42.md). Private branch 0.6.0 at 48fc751 reproduces the installed plugin from f17. The new case rejects the old plugin, missing boards, broken links and a second application. The earlier unresolved measurements below describe the historical trials. No new in-game attempt.
+
 [KRINIK's instruction](../PROJECT_HISTORY.md#29-december-2026--fix-the-anvil-landing-now). INTENT: the original inn exit intersects a door at A0. Both physical supports are temporary AC26 placements while the doors are persistent Tamriel references. The hero needs unobstructed space for the whole capsule over solid boards at arrival. [Measured exit](../testcases/reports/2026-12-29_coord41.md#original-door-exit).
 
 - [x] Use the two existing dock sections as persistent references in the same world group as the entrances. Keep the reference IDs, transforms, visual assets and physical scale. Do not duplicate objects or add a runtime relocation.
