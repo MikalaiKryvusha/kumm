@@ -1,6 +1,6 @@
 # 327 · The Anvil inn exit puts the player underwater
 
-**Status:** Open, partial. S2. [Installed d17 A-out](../testcases/reports/2026-12-29_coord43.md#installed-door-run) passed with a dry 1.29 m walk. Opening the inn from the pier after this walk remains untested because the visible prompt lost its destination. B and foreground cost remain open. Fixing: isolate the door label refresh before re-entry and the [quest furniture](325_komp_settlement_quest_containers.md).
+**Status:** Open, partial. S2. [Installed d17 A-out](../testcases/reports/2026-12-29_coord43.md#installed-door-run) passed with a dry 1.29 m walk. Opening the inn from the pier after this walk remains untested because the visible prompt lost its destination. B and foreground cost remain open. Fixing: recheck the door title on the next inn visit. Only the two inn copies require that route. Continue [independent quest furniture](325_komp_settlement_quest_containers.md) now.
 
 **Build:** KOMP 0.6.0 Full RU SynthVoiceRu d15, catalogue c8651adc14d1.
 **Environment:** Windows, 1.512.105.0, private desktop Play and disposable scout.
@@ -38,6 +38,14 @@ One observed exit. The ordinary action on 6E004E85 led to Tamriel, then the unde
 ## Decisions made without the owner
 
 Stopped the branch before furniture or a second entrance. No changes to the installation.
+
+## Title update after A-out
+
+Goal: preserve the visible localized destination across two distinct doors sharing the same inn. Keep interaction, ownership and hit checks intact. Use the [installed observations](../testcases/reports/2026-12-29_coord43.md#installed-door-run) as the test basis.
+
+- [x] [Both HUD bindings and the two writers](../researches/oblivion/anvil_door_title.md) match in stock and the d17 Outlined widget. The live notification order remains unknown. Park the caption while checking the independent quests.
+- [ ] Replay target changes with the same and different destinations, empty focus and the real-world refusal. Distinguish an inferred cause from a verified cause.
+- [ ] Verify on the installed path before accepting any correction. Check the first approach, the wooden door and the return to A, the second entrance, an ordinary item and a locked door.
 
 ## Repair the landing
 

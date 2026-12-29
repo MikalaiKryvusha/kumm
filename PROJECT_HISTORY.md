@@ -17,6 +17,16 @@ Start soft closure at 22:24:25 +03:00. No automatic successor tonight. For the n
 
 The same coordinator resumed after the earlier closure. Verify the installed change on a guarded scout. Keep the two helpers closed and do not arrange automatic succession tonight.
 
+[OWNER] 23:24:30 Minsk · «Еще поработай, есть процент»
+
+Continued in the same chat with offline inspection of the Anvil HUD title using d17 and the original game archive. Keep the installation available.
+
+[OWNER] 23:29:04 Minsk · «Чё-то меня просто в шок приводит, как ты зациклился на дверях сегодня.
+
+Там правда много проблем с ними?»
+
+Coordinator response: two distinct observations at the inn. The installed hearth exit and a dry walk passed. The visible title is incomplete. There is no evidence that the second door or re-entry is broken. Move independent quest checks ahead of further title research. Retain the safe access checks for affected branches.
+
 ## Handover received by coordinator 43
 
 Outgoing coord42 8638d14b-dd8d-41b7-b723-c4a49eb5b98c. [Take the shift](AGENT_GUIDE.md#the-coordinators-shift). Autonomous queue, no deadline. **[Nikolai ordered both helpers closed at 21:50](PROJECT_HISTORY.md#29-december-2026--close-the-two-helpers-now). Both confirmed leave and both chats are idle. Work alone. Do not send them anything or open helpers or reviewers.** Set KUMM_TEAM_SESSION to REMOTELLM_CHAT_ID, run `node tools/team-board.mjs directions`, then join coord43 with --work "[komp_integration] Integrate the Full changes". Start the feedback watch from 2026-12-28T21:00:00+03:00 and check the phone pages. No network changes, player replies or release. The owner asked whether 30 December is plausible, not to publish.

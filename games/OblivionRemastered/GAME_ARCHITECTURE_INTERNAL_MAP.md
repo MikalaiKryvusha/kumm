@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+29 December 2026 · [Compiled label writers](../../researches/oblivion/anvil_door_title.md) in stock and Outlined. Distinct immediate name and destination bindings share InfoText. Their actual runtime order remains unobserved.
+
 29 December 2026 · [Installed d17](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) passed an ordinary dry hearth-room exit and walk. Empty focus can coexist with both a cached HUD destination and hidden generic text. Reacquisition alone did not restore the title. [Operations 032–037](../../testcases/reports/2026-12-29_coord43.md#installed-door-run).
 
 29 December 2026 · [Anvil placement trial 2, the dock actor and first dry walk](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). The physical sweep and navigation result refer to different support. The trial is outside the installed catalogue.
