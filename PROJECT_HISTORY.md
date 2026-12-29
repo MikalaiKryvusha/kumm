@@ -1,5 +1,11 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Coordinator assignments
+
+[OWNER] 13:20:46 Minsk · «Помощники твои без дела стоят, это очень и очень плохо. У нас много работы по программированию есть, а ты им не даёшь работу. Ошибка. Исправляем это в поведении координатора, фиксируем хуком проектным!»
+
+The three current KUMM helpers were idle in RemoteLLM at 13:20. The coordinator had given them short text checks without keeping a next implementation task ready. Maintain actual programming queues. See [house rule 5](HOUSE_RULES.md).
+
 ## 29 December 2026 · Team for the working build
 
 [OWNER] 10:54 Minsk · «Продолжаем делать сборку 0.6.0.

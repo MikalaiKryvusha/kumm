@@ -106,6 +106,8 @@ One session coordinates KUMM. The next one gets a single line, `node tools/open_
 
 **During the shift.**
 
+At shift entry join the board as coord<number> with the RemoteLLM chat ID in KUMM_TEAM_SESSION. Check actual availability and queue a second programming task for every active helper. Act on [the coordinator hook](testcases/TC_coordinator_work.md) before resuming the current operation. Recheck delivery in list_chats, including at the end of the quiet window. [House rule 5](HOUSE_RULES.md) and [the owner's correction](PROJECT_HISTORY.md#29-december-2026--coordinator-assignments) apply.
+
 **Keep the work proportional to the release.** [Owner correction and examples](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check).
 
 - [ ] Start with [what KRINIK wants to play](GOAL.md#who-komp-is-for), his latest instructions and the agreed purpose of this version. Before taking or carrying over a task, name the benefit to him and what it displaces. Use [house rule 38](HOUSE_RULES_REFERENCE.md#rule-38) to assess concrete risks within that scope. Audience size and report counts do not set priority.

@@ -25,7 +25,7 @@ function engineNote(event) {
 const interval = 10 * 60 * 1000;
 const instruction = 'KAIF · PHILOSOPHY.md. When a finding calls for a principle, say so in ordinary chat immediately, before the next dependent action. State the observation, name the principle, explain the connection and the adjustment. Apply it, verify the result and report it. Skip principle commentary for routine results. Do not wait for this reminder.';
 
-function remind(event) {
+async function remind(event) {
     const name = event?.hook_event_name;
     if (name !== 'UserPromptSubmit' && name !== 'PostToolUse') return;
     // A main session started with --agent can also have agent_type.
@@ -37,7 +37,9 @@ function remind(event) {
     const config = JSON.parse(readFileSync(join(root, '.kaif', 'kaif.json'), 'utf8').replace(/^\uFEFF/, ''));
     if (config.hooks === 'off') return;
 
-    const line = engineNote(event);
+    // Sample the helper roster independently of the ten-minute philosophy reminder.
+    const {checkCoordinator} = await import('./coordinator-work.mjs');
+    const line = [engineNote(event), await checkCoordinator(root,event)].filter(Boolean).join('\n');
     const emit = text => {
         if (text) process.stdout.write(JSON.stringify({
             hookSpecificOutput: { hookEventName: name, additionalContext: text }
@@ -59,7 +61,7 @@ function remind(event) {
 }
 
 try {
-    remind(JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '')));
+    await remind(JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '')));
 } catch {
     // Concurrent winner, malformed input or unavailable storage. Never block work.
 }
