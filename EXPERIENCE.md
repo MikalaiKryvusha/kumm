@@ -207,6 +207,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0935 · 2026-12-29 · ❌→✅ · #oblivion #placement #debugging #anvil
+class: post-load-placement-overrides-marker
+**Context:** A dock arrival started on the correct boards and ended in water. The second relocation was between position getters.
+**Tried / did:** Verified the physical capsule and root coordinates, then watched the position stores with CDB after rehearsing the debugger on a disposable process.
+**Result:** The second call copied a submerged point returned by the navigation solver. Matching the actual support actor and preserving the dry point allowed a normal exit and a 1.05 m walk.
+**Lesson:** A late overlap test cannot identify who moved a character. Compare the incoming and proposed points at the writer with the physical result. Pass the hit actor to the scene API for a TES identity. [Trial and limits](testcases/reports/2026-12-29_coord42.md#dock-placement-trial).
+**Repro:** Inspect the two pairs from `python -B -X utf8 .work/coord42/read_watch.py .work/coord42/hearth42.txt` and compare the proposed value with the d1642ruowner log.
+**Trigger:** A correct arrival changes without player input.
+**Not for:** Claims about all engine builds, every transfer, first-frame collision, or performance under a debugger.
+subject-lesson
+
 ### EXP-0934 · 2026-12-29 · ❌→✅ · #team #parallel #dispatch
 class: duplicate-work-before-registration
 **Context:** A busy roster still allowed repeated investigation while other approved mods waited.

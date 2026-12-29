@@ -1,5 +1,31 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Close the two helpers now
+
+[OWNER] 21:50 Minsk · «Закрывай твоих помощников. Оставайся один»
+
+This supersedes waiting for the two individual thresholds. Coordinator 42 delivered the stop directly to both active chats. Continue 0.6.0 with one coordinator, no helper replacements.
+
+## 29 December 2026 · No new helpers today
+
+[OWNER] 20:56 Minsk · «Больше помощников сегодня не поднимай. Эти пусть до переполнения их контекстов работаю, а дальше координаторы будут сегодня в одиночку работать над 0.6.0, вести её к релизу»
+
+Through 29 December Minsk, keep only the current two helpers until their individual context closures. No replacements, new helpers or extra reviewers. Continue with a single coordinator at a time toward 0.6.0. No publication authorization.
+
+## 29 December 2026 · Verify the changed Anvil exit in play
+
+[OWNER] 20:51:58 Minsk · «Дверь в Анвиле изменил и не протестил? Ты охуел не тестировать то, что ты делаешь???»
+
+The earlier instruction was to repair the location promptly. It did not waive in-game verification of the change. Verify the installed d16 crossing now. Keep the two exits, locks and the ordinary player action. [Case and evidence](bugs/327_komp_anvil_exit.md).
+
+[OWNER] 21:09 Minsk · «Можешь понять, КАКОЙ ПРЕДМЕТ именно двигает героя? С чем тело героя конфликтует?» Identify the actual contact or other cause of displacement. The original door overlap alone cannot explain the d16 failure.
+
+## 29 December 2026 · Keep the completed desk checks closed
+
+[OWNER] 20:51 Minsk · «Заебал ты меня с этими письменными столами, помнишь?»
+
+The [decision of 28 December](#28-december-2026--scope-of-the-storage-check) stands. The coordinator incorrectly listed the desks as a risk in the 30 December outlook. The owner already closed this work. Do not schedule it again, count it as a release obstacle or fold it into general upgrade verification. Keep the two separate Thieves Guild activation scripts distinct from personal storage. Asking about the chance of a release tomorrow is not publication approval.
+
 ## 29 December 2026 · Shift 41 handover
 
 The [installed d16 change](testcases/reports/2026-12-29_coord41.md#installed-landing-change) supersedes d13–d15. The [team changes](testcases/reports/2026-12-29_team_areas.md) carry two separate 0.7.0 development worktrees forward. Earlier shift 35 instructions retained below for historical use only.

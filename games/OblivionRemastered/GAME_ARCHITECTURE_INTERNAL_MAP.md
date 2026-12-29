@@ -1,5 +1,13 @@
 # Oblivion Remastered — Internal Architecture Map
 
+29 December 2026 · [Anvil placement trial 2, the dock actor and first dry walk](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). The physical sweep and navigation result refer to different support. The trial is outside the installed catalogue.
+
+29 December 2026 · [Post-load navigation relocation on the Anvil quay](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [live call sites and controls](../../bugs/327_komp_anvil_exit.md#the-second-position-write). For the exact Steam build distinguish initial XTEL placement, the subsequent game placement call and final movement in water.
+
+29 December 2026 · [The revised Anvil exit failed in play](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). Full d16 reached the same underwater endpoint as separate d15 exterior staging. The first state and the settled position require independent evidence.
+
+29 December 2026 · [Standing on a streamed castle mesh at Rumare](../../../OblivionRemastered/researches/132_instances.md#rumare-ground-at-the-capture-site). Check the current walkable floor, movement base and contacts on the loaded scene. A terrain-only survey misses this support.
+
 29 December 2026 · [Measured original door exit and the two dock references](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). The first returned pawn center matched the door marker plus half the capsule height. [Timed record](../../testcases/reports/2026-12-29_coord41.md#original-door-exit).
 
 29 December 2026 · [Anvil door HUD and focus](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). A text match in actions.widgets can outlive an actionable prompt. [Second exterior approach](../../testcases/reports/2026-12-29_coord41.md#second-exterior-approach).

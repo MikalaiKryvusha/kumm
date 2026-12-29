@@ -1,6 +1,6 @@
 # 327 · The Anvil inn exit puts the player underwater
 
-**Status:** Open. S2, high priority. Fixing: this session, before the [quest furniture](325_komp_settlement_quest_containers.md).
+**Status:** Open. S2, high priority. The installed d16 change failed in play. [Trial 2](../testcases/reports/2026-12-29_coord42.md#dock-placement-trial) retained the dry point and allowed a 1.05 m walk. Temporary mod only. Fixing: continue this adaptation before the [quest furniture](325_komp_settlement_quest_containers.md).
 
 **Build:** KOMP 0.6.0 Full RU SynthVoiceRu d15, catalogue c8651adc14d1.
 **Environment:** Windows, 1.512.105.0, private desktop Play and disposable scout.
@@ -41,13 +41,39 @@ Stopped the branch before furniture or a second entrance. No changes to the inst
 
 ## Repair the landing
 
+### First dry return
+
+On 29 December 21:46, the game again proposed the underwater destination at the same second call. The private library in .work/coord42/landing verified the live 6E004C2B support by its hit actor and kept the unobstructed A4 point in the original call. Before the fix a mesh was incorrectly passed to scene.objectOf. The returned actor and the reflected return offset worked together on the second build. After a successful dry walk, the ordinary door HUD lost the inn destination even though focus reported the correct destination. Compare d1642ruowner 007–008 with 028–029. Do not waive identity or hit checks. Inspect the caption lifecycle after turning and independently test re-entry. No handoff of the trial as an installed fix.
+
+### The second position write
+
+29 December 2026 · Full RU SynthVoiceRu d16 · [CDB session](../testcases/reports/2026-12-29_coord42.md#identify-the-writer). Matched Steam 1.512.105.0 executable bb14a12b. The engine first wrote (−286596.46875, 49324.8046875, 316.471008301), the correct marker plus capsule half-height. A separate call supplied (−286837.939905, 49098.862623, −443.643769802). No intermediate high-word position writes between these two placements. X and Y are stored together before Z. The subsequent settled position differs slightly and is not the first underwater point.
+
+The second call stack reached the store through the game executable at return RVAs 487826F → 489A078 → 4868E41 → 2DC828C → 303CDE4. The stripped binary's nearest export names are misleading. Use its unwind entries and call instructions. At 4868D70 the current root translation is copied to the local at RSP + 30. At 4868E24 it passes that address as the in/out third argument of 497E050. That routine requires VPhysicsControllable, RecastNavMesh and NavMeshLandmarkMetaClustersSubsystem (class getters 46C4A20, 41BE440, 45CCD70), considers navigation projections and contacts and writes the selected vector at 497EF64 and 497EF67. The caller passes the same local at 4868E3C to 2DC81E0 with sweep false and teleport type 1. In the actual third stop the caller's local held the exact second XYZ, and the movement delta was (−241.471, −225.942, −760.115). No late rescue or input. This identifies the immediate mover. The particular criterion that rejected the dry spot is not yet isolated. No object is established as having pushed the character.
+
+Independent capsule probes after the transfer found the original A0 overlap of 2.366 cm with BP_BravilLoadDoorLower01. Both updated destinations had zero penetration, normal Z 1 and positive floor gaps (2.150 and 2.144 cm). A straight sweep from A4 toward the final position struck the deck after 2.363 cm. These are settled controls, not simultaneous contact claims.
+
+INTENT: the navigation calculation replaces an authored above-water dock position with a submerged one. Preserve the two authored arrivals if the normal result is underwater and the exact player has confirmed unobstructed physical support on the intended dock. Keep the original algorithm and its side effects for every request. No global setting, repeated movement or delayed rescue. Test both supported inputs, unrelated actor and world, changed build, no support, rejected marker, valid dry correction and the real door. Require one decision at load, no per-frame work.
+
+### d16 failed · 29 December 21:02 Minsk
+
+[Live run](../testcases/reports/2026-12-29_coord42.md#anvil-after-the-d16-change) from an inspected fru1 copy through the player launcher. Correct plugin 252925c7, both revised supports, both links. Entering from the dry deck reached the hearth interior. One ordinary return action landed the stationary hero in water again. This time the late position reproduces the separate unmodified exterior staging failure within 0.004 cm on each axis. That is a shared endpoint, not proof of a shared call. Do not retry A2, a Z lift or moving docks to persistent children as sufficient repairs. A second entrance has not been accepted. Keep the existing support, quest isolation, locks and door pairing.
+
+**Knowledge base — raw search data, 29 December.** In Epic's [FindFloor](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UCharacterMovementComponent/FindFloor?lang=en-US) the operation “Sweeps a vertical trace to find the floor for the capsule at the given location.” [FindTeleportSpot](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UWorld/FindTeleportSpot) takes an in/out location and seeks an acceptable non-overlapping spot. These are current generic engine contracts. Neither establishes that the 1.512.105.0 game uses that operation here.
+
+**Trace.** The private composer finishes the town plugin by applying the two XTEL and persistent reference changes. The selected Full variant loads the expected record and the correct physical actor receives Activate. A0 and A4 both have dry boards during settled surveys. A0 overlapped the door and A2 did not. A2, the higher marker and now A4 all failed. The exterior staging control does not use a teleport door. A late state with both traces in VWaterVolume and no movement base cannot establish the initial state. The earlier capture found the intended marker before a large displacement. There is no evidence for a claim that the marker was simply ignored.
+
+**Next discriminator.** Test the alternative explanations of a native correction after load or an unloaded physical support. Locate the transition between the dry and wet coordinates, including the engine's intended actor location and the first collision status. Compare a working stock port exit and look for the actual solid surface in both worlds. Reject another speculative coordinate, repeated warping after load or disabling the door. No change of design authorized.
+
+**Current priority at 20:51:58.** [Verify in play](../PROJECT_HISTORY.md#29-december-2026--verify-the-changed-anvil-exit-in-play). Start Full RU d16 in a fresh copy. At A check the real focus, target, paired identity, physical hit and last instant before each ordinary action. Walk out from the hearth room without further movement until the exterior has settled. Require dry support under the player, movement and safe re-entry. Keep the other doorway separate. A failed transfer remains a defect.
+
 29 December · [d16 normal composition](../testcases/reports/2026-12-29_coord42.md). Private branch 0.6.0 at 48fc751 reproduces the installed plugin from f17. The new case rejects the old plugin, missing boards, broken links and a second application. The earlier unresolved measurements below describe the historical trials. No new in-game attempt.
 
 [KRINIK's instruction](../PROJECT_HISTORY.md#29-december-2026--fix-the-anvil-landing-now). INTENT: the original inn exit intersects a door at A0. Both physical supports are temporary AC26 placements while the doors are persistent Tamriel references. The hero needs unobstructed space for the whole capsule over solid boards at arrival. [Measured exit](../testcases/reports/2026-12-29_coord41.md#original-door-exit).
 
 - [x] Use the two existing dock sections as persistent references in the same world group as the entrances. Keep the reference IDs, transforms, visual assets and physical scale. Do not duplicate objects or add a runtime relocation.
 - [x] Use the clear standing point A4 and the measured B0 standing height. Store foot positions, not capsule centers. Keep each destination, orientation, lock and original interior intact. [Built and installed d16](../testcases/reports/2026-12-29_coord41.md#installed-landing-change) for Full in both languages and both voice variants. Fixed unchanged. No gameplay pass claimed.
-- [ ] When gameplay verification resumes, require a dry arrival, movement and re-entry. Keep the repair unverified in play until then.
+- [ ] Require a dry arrival, movement and re-entry. The d16 attempt failed before movement.
 
 ## Physical support at Anvil Bay
 
