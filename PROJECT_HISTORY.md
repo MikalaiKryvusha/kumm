@@ -1,5 +1,15 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Test save selection
+
+Relayed by lake36 after the first Anvil launch. Source in the helper's private handover, 13:55 and 13:56 Minsk, recorded here by coord38.
+
+[OWNER] 13:55 Minsk · «Ну и пусть пишут автосейвы куда хотят. Ты просто не пользуйся ими, а пользуйся полноценными сохранениями, которые ты будешь гарантированно знать, где и при каких условиях ты сохранил, и что внутри сейва. И плевать на автосейвы вообще».
+
+[OWNER] 13:56 Minsk · «Автосейвы можно вообще отключить на стендах, чтобы они не писались».
+
+See the [stand plan](testcases/reports/2026-12-29_logic_memory.md#save-selection). This changes the input for later launches. No new permission for concurrent instances is inferred.
+
 ## 29 December 2026 · Coordinator assignments
 
 [OWNER] 13:20:46 Minsk · «Помощники твои без дела стоят, это очень и очень плохо. У нас много работы по программированию есть, а ты им не даёшь работу. Ошибка. Исправляем это в поведении координатора, фиксируем хуком проектным!»

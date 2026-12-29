@@ -6,6 +6,12 @@
 
 Assess memory for logic tests. Keep the existing single-instance guard, do not launch a second process. First check an installed process with a disposable hero. Compare available RAM, charge, dedicated and shared graphics memory. Working set includes shared pages. A second process may share some of them.
 
+### Save selection
+
+Apply the [29 December clarification](../../PROJECT_HISTORY.md#29-december-2026--test-save-selection) from 13:55 Minsk. Explicitly load a known full manual slot on subsequent tests. Preserve the file, hash, hero, version, place, conditions and expected state with its test. Check the loaded state. Refuse an autosave, quicksave, latest slot, Continue, duplicate, stale or partial match. Never confirm a different selection on retry.
+
+Test sessions may suppress autosaves temporarily. Verify restoration of the original preferences and saves on exit. Shared autosave output alone does not decide whether two instances are feasible. Any future paired test would need distinct manual output slots and verified isolation. Keep the single-instance policy in effect.
+
 ## 2. Contour
 
 Windows 1.512.105.0 Full RU d15, guarded hidden Play, normal load then transient 1920x1080, requested low scalability and 30 FPS cap. One static exterior, no performance claim. Verify actual size and flags after at least 30 s.

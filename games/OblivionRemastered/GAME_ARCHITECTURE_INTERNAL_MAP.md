@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+29 December 2026 · [Anvil door pairing and unsafe return](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [327](../../bugs/327_komp_anvil_exit.md). Input ownership and a reciprocal link do not establish safe ground at the destination.
+
 29 December 2026 · [The effective stock corpse pose, return and loot interaction](../../../OblivionRemastered/researches/132_instances.md#rumare-physics-on-the-current-build). Use the interaction query for the Ragdoll profile and retain the independent obstruction check. [Game evidence](../../testcases/reports/2026-12-29_coord37.md#trial-c--native-pose-table).
 
 29 December 2026 · [Rumare position changed during DoRagdoll](../../../OblivionRemastered/researches/132_instances.md#rumare-physics-on-the-current-build), Full RU d13 test overlay 1.512.105.0. Distinguish the position change from later torso separation.
