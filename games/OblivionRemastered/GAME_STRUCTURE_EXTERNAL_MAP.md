@@ -1,5 +1,7 @@
 # Oblivion Remastered — External Structure Map
 
+29 December 2026 · [Full d17](../../testcases/reports/2026-12-29_coord43.md#build-and-installation). In Win64 the Outer Suburbs 4497 companion is MSPR/mods/KrinikAnvilDock.dll plus MSPR/mods/KrinikAnvilDock/version.json. Neither belongs to Fixed. Keep these installed during cleanup. The earlier coord42 standalone library is a different binary. The verified startup ended at the prison on a protected manual slot.
+
 Verify [KRINIK's working installation](../../GOAL.md#who-komp-is-for) against [current state](../../STATUS.md) under [rule 62](../../HOUSE_RULES_REFERENCE.md#rule-62). Older installation observations below are historical.
 
 2026-12-21 · [Current installation](../../STATUS.md#where-we-are-now). [Immediate poison application](../../testcases/reports/2026-12-21_komp_poison255.md). MoreQuickKeys removed in 0.4.1 and excluded going forward.

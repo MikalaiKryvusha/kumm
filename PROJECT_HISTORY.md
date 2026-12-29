@@ -1,5 +1,30 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Pause after coordinator 43
+
+[OWNER] 22:14:25 Minsk · «Через 10 минут твой чат нужно будет начинать закрывать. Продолжим завтра. Видишь недельные лимиты Кодекс?»
+22:14:43 · «Когда они закончатся - ты аварийно остановишься, а это плохо.»
+22:14:51 · «Отдаёт, так работает ремоутллм»
+22:15:40 · «Пиши отчеты, планы на завтра. Такой бухгалтерией больше позанимайся в оставшиеся токенв»
+
+[OWNER] 22:28:25 Minsk · «2 процента есть. Можешь еще поработать»
+
+Used the extension to prepare the [second door and HUD controls](testcases/reports/2026-12-29_coord43.md#offline-replay-after-the-pause-order) without reopening the game.
+
+Start soft closure at 22:24:25 +03:00. No automatic successor tonight. For the next session check the latest Codex token_count event's rate_limits for the active thread. A 10080 minute window is weekly. Context use is separate. Check again before putting the game under a guard.
+
+## Handover received by coordinator 43
+
+Outgoing coord42 8638d14b-dd8d-41b7-b723-c4a49eb5b98c. [Take the shift](AGENT_GUIDE.md#the-coordinators-shift). Autonomous queue, no deadline. **[Nikolai ordered both helpers closed at 21:50](PROJECT_HISTORY.md#29-december-2026--close-the-two-helpers-now). Both confirmed leave and both chats are idle. Work alone. Do not send them anything or open helpers or reviewers.** Set KUMM_TEAM_SESSION to REMOTELLM_CHAT_ID, run `node tools/team-board.mjs directions`, then join coord43 with --work "[komp_integration] Integrate the Full changes". Start the feedback watch from 2026-12-28T21:00:00+03:00 and check the phone pages. No network changes, player replies or release. The owner asked whether 30 December is plausible, not to publish.
+
+**First, get the successful Anvil change into his game.** [The dry exit and 1.05 m walk](testcases/reports/2026-12-29_coord42.md#dock-placement-trial) passed in the temporary build 2 only. The installed Full RU SynthVoiceRu d16 alone still puts the player under water after leaving the hearth room. Do not call it safe. Game closed, guard restored 64 originals, 51 settings matched, seven absences retained, 899 installed hashes and both receipts verified. Temporary DLL removed. Lease FREE. Check reserve before Play (122 GiB at start, never below 120). Last run closed at 21:53 Minsk.
+
+1. [Why the hero moved](bugs/327_komp_anvil_exit.md#the-second-position-write). CDB caught the game replacing a correct A4 arrival with the underwater result from its navmesh search. It is not a shove by the door at A4. Keep both doors, the d16 foot markers and dock references. Do not change global navigation or warp the player after loading. [Owner instruction and actual gameplay check](PROJECT_HISTORY.md#29-december-2026--verify-the-changed-anvil-exit-in-play). He has been told the observed result.
+2. [Source pair](testcases/reports/2026-12-29_coord42.md#contour) in .work/ft_060_d16 and its github. Remote 0.6.0 tips 76e2d2f private and cb66ab4 public. Local feature/060-integration matches each. Private sparse tools/plans/testcases, public omits old PDF guides. Use the private plan 189 and testcases/tools/anvil_dock. Exact build 2 DLL 6b493c11 and source under .work/coord42/output and landing. The private source rebuilt identically at 21:55. [Operator notes](testcases/reports/2026-12-29_coord42.md#repeat-the-door-test). Adaptation belongs with 4497 in Full only. Check both locales and voices, negative cases, cost, re-entry and B. Use the rebuilt 68-page guide in the next composition. Do not push to scratch origins. Preserve d11 including its two-layer index, d15 and d16 copies, .work/coord41/back_d15, prefs_d15 and compose.py.
+3. On the first dry return, turning and walking back acquired the right actor but the HUD said only Door. Review 028–029. Do not assume either a bad door or a bad reader. Check the actual visible prompt separately and keep the physical hit, owning actor, base, lock, owner, destination and action checks. Read [325](bugs/325_komp_settlement_quest_containers.md) and [326](bugs/326_komp_agni_journal.md) after the safe doorway. Their data checks passed, gameplay is open. [Personal storage stays closed](PROJECT_HISTORY.md#29-december-2026--keep-the-completed-desk-checks-closed). Never count it again as a release obstacle.
+4. Resume drink pictures after Anvil. d1642ruamber stopped before export on the same sky changing 0.800 → 1.000 at op026. Preserve pending evidence, inspect timing before another attempt. Current d16 RU tools .work/coord42/bind.py, desk.py and photos.py, .work/coord36/pack36/capture42.py and pair42.py, .work/coord37/art37/gallery42.py. English manual entry still needs rebinding. Keep the 446 existing images. Rumare passed on d15, included in the new guide. Add it to the draft release text in both languages.
+5. The general 0.5.0 upgrade, both editions, languages, voices, performance and release checklist remain open. No release without KRINIK. [June audit](testcases/reports/2026-12-29_coord41.md#june-inventory), [withdrawn weights change](PROJECT_HISTORY.md#29-december-2026--lighter-gear-withdrawn). Keep weights unchanged. Preserve sibling plan 104 and engine notebook edits. Future 4854 and 2565 still need work.
+
 ## 29 December 2026 · Close the two helpers now
 
 [OWNER] 21:50 Minsk · «Закрывай твоих помощников. Оставайся один»

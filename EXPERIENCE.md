@@ -156,7 +156,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -195,6 +195,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > | `nonreproducible-asset-order` | unchanged content was serialized in a different order |
 > | `shared-archive-amplifies-update` | a tiny change invalidates a large mixed archive |
 > | `settings-change-reapplied` | a migration overwrites a player's later choice |
+> | `unchanged-name-stale-payload` | a same-version rebuild keeps outdated bytes under a stable name |
 > | `field-dropped-in-rebuild` | a field or section silently lost when an artifact was regenerated |
 > | `requested-skill-exceeds-the-base-field` | setup truncates a value before a gameplay test |
 > | `secondary-effect-counted-as-one-contact` | a later sample combines direct and sustained damage |
@@ -206,6 +207,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0936 · 2026-12-29 · ❌→✅ · #oblivion #composer #guide
+class: unchanged-name-stale-payload
+**Context:** d16 and the newly rendered 68-page guide carried the same release filename.
+**Tried / did:** Compared the selected payload with the source, then refreshed the same path by digest.
+**Result:** d16 failed the comparison. Two compositions and all eight d17 profiles matched. The launcher replaced one existing file.
+**Lesson:** Compare content across same-version updates. A name check alone misses a stale guide. [Evidence](testcases/reports/2026-12-29_coord43.md#build-and-installation).
+**Repro:** `python -B -I -X utf8 .work/ft_060_d16/tools/pack050/test_anvil_dock.py .work/komp051/d17`
+**Trigger:** Rebuilding a pack after revising a guide for the same version.
+**Not for:** A partial trial intentionally keeping the base release or a later revision of the PDF.
+mechanized: Same-version payload check in the private composer. See testcases/reports/2026-12-29_coord43.md
 
 ### EXP-0935 · 2026-12-29 · ❌→✅ · #oblivion #placement #debugging #anvil
 class: post-load-placement-overrides-marker
