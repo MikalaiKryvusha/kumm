@@ -156,7 +156,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -206,6 +206,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0932 · 2026-12-29 · ❌→✅ · #oblivion #launcher #stand #parallel
+class: two-stands-one-machine
+**Context:** Two real debug clients from one installation and two hidden desktops.
+**Tried / did:** Verified the second launcher, game-side startup, independent receivers, matching explicit loads and actual settings separately. Used one lease and one restore after both exits.
+**Result:** A process and even an engine window did not establish completed work. [d1539f](testcases/reports/2026-12-29_logic_memory.md#two-measured-worlds--d1539f) confirmed 90 actions and a 1.922× rate in one short paired comparison.
+**Lesson:** Count accepted replies over the outer parallel interval. Keep the pre-launch and loaded checks separate. Configure quality groups through GameUserSettings once. Inspect both the screen and effective runtime settings.
+**Repro:** Run `python -B -I -X utf8 .work/coord39/guard39/speed39.py d1539f` on the closed records. Compare e's unaccepted reply with f's full completion.
+**Trigger:** Reusing the paired stand for an independent batch.
+**Not for:** Normal play, FPS, heavy travel, shared logs or concurrent writes.
+mechanized: .work/coord39/guard39/speed39.py
 
 ### EXP-0931 · 2026-12-29 · ✅ · #oblivion #launcher #stand #process
 class: existing-window-completes-second-start

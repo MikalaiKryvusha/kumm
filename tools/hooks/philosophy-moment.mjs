@@ -7,6 +7,29 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
+// Local, advisory only. The agent verifies materiality and reads the actual
+// issue history. Never infer a repository from a local bug number or echo input.
+function issueProgress(event) {
+    const result = event.tool_response;
+    if (result?.isError || result?.is_error || result?.success === false ||
+        Number(result?.exit_code ?? result?.exitCode ?? 0) !== 0) return '';
+    const input = event.tool_input ?? {};
+    const command = String(input.command ?? input.cmd ?? input.code ?? '');
+    const edit = /(?:apply_patch|write|edit|multiedit)$/i.test(event.tool_name ?? '');
+    const text = event.hook_event_name === 'UserPromptSubmit' ? event.prompt :
+        edit ? (typeof input === 'string' ? input : JSON.stringify(input)) : '';
+    const linked = /github\.com\/[^/\s]+\/[^/\s]+\/issues\b|\bissues?\b|ишью|(?:^|[\s(])#\d+\b/i.test(text);
+    const record = /(?:^|[/"'\s])(?:bugs\/|testcases\/reports\/|STATUS\.md\b)/i;
+    const checkpoint = /\bgit(?:\.exe)?\s+(?:(?:-C|--git-dir)\s+(?:"[^"]+"|'[^']+'|\S+)\s+)*(?:commit|push)\b|--begin-handoff\b/i.test(command);
+    const write = /\b(?:Set-Content|Add-Content|Out-File|WriteAllText|AppendAllText)\b/i.test(command);
+    if (!linked && !checkpoint && !(edit && record.test(text.replaceAll('\\','/'))) &&
+        !(write && record.test(command.replaceAll('\\','/')))) return '';
+    return 'KUMM · GitHub issue progress (HOUSE_RULES.md). Match this work to the correct repository and issue. ' +
+        'Read the full issue and all comments first. If there is material new verified progress or a blocker, ' +
+        'post a concise update with scope, release status and remaining work. Avoid duplicates. Read back the comment. ' +
+        'If the read fails, retry before posting. In a team only the coordinator posts, helpers report to them. ' +
+        'No private details, promises, player replies or issue closure.';
+}
 function engineNote(event) {
     if (event.hook_event_name !== 'PostToolUse') return '';
     const result = event.tool_response;
@@ -39,7 +62,7 @@ async function remind(event) {
 
     // Sample the helper roster independently of the ten-minute philosophy reminder.
     const {checkCoordinator} = await import('./coordinator-work.mjs');
-    const line = [engineNote(event), await checkCoordinator(root,event)].filter(Boolean).join('\n');
+    const line = [engineNote(event), issueProgress(event), await checkCoordinator(root,event)].filter(Boolean).join('\n');
     const emit = text => {
         if (text) process.stdout.write(JSON.stringify({
             hookSpecificOutput: { hookEventName: name, additionalContext: text }

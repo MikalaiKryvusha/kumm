@@ -52,3 +52,14 @@ The measured overlap is real. Moving only the XYZ destination to clear it did no
 ## Knowledge base — raw search data
 
 29 December 2026. A [player report on the standalone predecessor](https://www.nexusmods.com/oblivionremastered/mods/4140?tab=posts) says «under the house in the water». A second report mentions the dagger shop. The author discussed spawner work. The separate [combined edition discussion](https://www.nexusmods.com/oblivionremastered/mods/4497?tab=posts) does not establish a correction to this specific pair. In [Barron Castle](https://www.nexusmods.com/oblivionremastered/mods/4348?tab=posts) the author considered early placement and later reported problems despite delay and collision changes. These are leads only. Neither those reports nor a collision survey after streaming identifies the cause here.
+
+
+## Is the submerged exit intentional?
+
+[OWNER] 29 December 2026 16:52 Minsk · «Может так дверь специально сделана, с выходом под воду? Анвил всё же водный город. Или все же баг?»
+
+The exterior A marker at Z 225.21 cm is 0.89 cm above the observed top of the planks at Z 224.32 cm in d153738pierc op005. The control standing pawn is centered about 92 cm above those planks. The marker is not a pawn center. Both reciprocal links refer to the normal entrance, and both recorded returns already show the breath bar at the first visible frame. The location name alone cannot establish intentional submersion. Keep treating this as a defect. The hypothesis concerns the designed destination. First-frame placement and deck availability remain separate, open questions.
+
+The [standalone release file notes](https://www.nexusmods.com/oblivionremastered/mods/4140?tab=files) include “adjustments to door spawners” for unintended spawns. The [standalone discussion](https://www.nexusmods.com/oblivionremastered/mods/4140?tab=posts) mentions a similar exit. Both retrieved from indexed excerpts on 29 December. The direct page returned a browser challenge, so these excerpts are corroboration only. No author statement identifies this exact combined-edition record.
+
+Plan: test the original door from an explicit fru1 entry, preserve the dry control, arm passive events indoors, observe the first reported water and support events, and measure again only after at least 30 s loaded and still. A protected scout's survival does not prove a dry landing.

@@ -116,11 +116,11 @@ At shift entry join the board as coord<number> with the RemoteLLM chat ID in KUM
 - [ ] Keep a verified loss of player data, blocked progression or failure to start in front of affected release work until resolved and retested. A suspected fault needs evidence. Keep severity, verification status and scheduling priority separate.
 
 1. Helpers write one line, ready with the path or stop with the reason. Continue queued work immediately. When free, include a request for the next assignment and send it directly to the active coordinator under [house rule 5](HOUSE_RULES.md). The result lies in a file. Every letter costs both windows.
-2. The machine is alone with a take of the film and with a run of the game: no build, no packing and no second game beside them, EXP-0911 and EXP-0913.
+2. [Preserve settings before any stand changes](HOUSE_RULES.md#retained-settings-backups). Keep a take or game run isolated from builds, packing and other games, EXP-0911 and EXP-0913. The [paired logic trial](PROJECT_HISTORY.md#29-december-2026--two-concurrent-logic-stands) uses one owner and one restore for both.
 3. Commands carry full paths and the folder stays the root of KUMM.
 4. A word of the owner goes into its rule in the same step. `STATUS.md` keeps a link to it.
 5. Give KRINIK the customer status directly in chat using [the approved KAIF table](KAIF_FRAMEWORK.md#customer-status-in-chat) and [house rule 14](HOUSE_RULES.md). The coordinator alone speaks aloud, rule 13. For a requested document use `tools/phone_doc.py`, rule 57. The name of the machine and its address stay out of every repository.
-6. A release, a publication and a letter to a player need his word. The film is shown to him finished, rule 35a.
+6. Apply [GitHub issue progress](HOUSE_RULES.md#github-issue-progress) at each material milestone. The owner authorizes these factual progress comments. A release, other publication and a letter to a player need his word. The film is shown to him finished, rule 35a.
 
 **Giving the shift away.** The context hook names the moment.
 

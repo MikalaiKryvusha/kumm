@@ -1,5 +1,33 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Team for coordinator 40
+
+[OWNER] 17:10:44 Minsk · «Да, закрывай этот чат, поднимай нового координатора и новых работников ему»
+
+[OWNER] 17:11:01 Minsk · «Старым дай доработать до переполнения их контекстов»
+
+[OWNER] 17:11:23 Minsk · «Так что, дверь в Анвиле будем чинить?»
+
+All three existing workers confirmed the cancellation of an early close. Keep them through their own thresholds. Three new workers joined for Anvil, wildlife and drinks. [Anvil first](bugs/327_komp_anvil_exit.md).
+
+## 29 December 2026 · Preserve settings before every stand
+
+[OWNER] 17:00:37 Minsk · «Ну, когда вот тесты не требовательные к графике и производительности, где нужно какую-то логику проверить - тут  ускоримся, сможем на двух стендах работать.
+
+А когда важно тестировать графику, производительность, загрузку CPU, GPU - тут будем возвращаться к одному стенду с моими боевыми настройками.»
+
+[OWNER] 16:58:46 Minsk · «Настроек моей игровой сборки должны делаться бекапы, чтобы всегда был один... два свежих бекапа настроек. Когда бекап сделан, тогда можно игру превращать в стенд. Если даже что-то сломается в работе стенда - настройки мои можно будет вернуть из бекапа. Вводим это в правила работы со стендами.»
+
+The retained copies survive cleanup of a run. [Stand rule](HOUSE_RULES.md#retained-settings-backups).
+
+## 29 December 2026 · GitHub issue progress
+
+[OWNER] 16:50:41 Minsk · «Тут почему-то третий день ничего не закрывается. Вы ничего по этому списку не делаете третий день что ли?» [Public list](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues).
+
+[OWNER] 16:55:59 Minsk · «Давай запишем в правила проекта, что если есть issues в гитахабе, и по ней работаем, и есть подвижки важные для того, чтобы записать это в историю issues , то нужен хук, который подсказывает агента прочесть issues и его коментарии, и если есть новый прогресс по нему - то дописать это в комментарий в issue в гитхабе.»
+
+This authorizes factual progress comments on existing issues we work on. Keep replies to players, new commitments, publication and closure separate. [Procedure](HOUSE_RULES.md#github-issue-progress).
+
 ## 29 December 2026 · Two concurrent logic stands
 
 [OWNER] 15:10 Minsk · «Ну как с двумя стендами, не получилось или получилось?»
