@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {existsSync, readFileSync, mkdirSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {join, dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawn} from 'node:child_process';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const tmp = join(root, '.work', 'tmp');
@@ -89,6 +89,32 @@ try {
     put('job.txt','resume\n--work "[new_area] independent"');
     assert.equal((await cli(open,chief)).code,0);
     console.log('Concurrent ownership, refusal, blocked handoff, retry and launch preflight passed');
+    // Both attempts start before either developer has a board row. Only one
+    // reaches the provider. No live chat is ever created by this fixture.
+    const {launchArea}=await import(pathToFileURL(join(work,'tools/team-board.mjs')));
+    const arriving=helper();
+    let calls=0;
+    const start=async()=>{calls++;return {ok:true,created:true,chatId:arriving.id};};
+    const results=await Promise.allSettled([launchArea('docks',start),launchArea('docks',start)]);
+    assert.equal(calls,1);
+    assert.equal(results.filter(r=>r.status==='rejected').length,1);
+    assert.equal((await task(chief,'directions','docks')).code,1);
+    const alias={...arriving,id:arriving.id.slice(0,8)+randomUUID().slice(8)};
+    assert.equal((await task(alias,'join','pier','--work','[docks] Build support')).code,1);
+    assert.equal((await task(arriving,'join','pier','--work','[other] drift')).code,1);
+    assert.equal((await task(arriving,'join','pier','--work','[docks] Build support')).code,0);
+    assert.doesNotMatch(copy(),/launch_docks/);
+    assert.equal((await task(chief,'cancel-launch','docks',arriving.id.slice(0,8))).code,1);
+    await launchArea('river',async()=>({ok:false,created:false}));
+    assert.equal((await task(chief,'directions','river')).code,0);
+    const uncertain=helper();
+    await launchArea('river',async()=>({ok:false,created:true,chatId:uncertain.id}));
+    assert.equal((await task(chief,'directions','river')).code,1);
+    assert.equal((await task(arriving,'cancel-launch','river',uncertain.id.slice(0,8))).code,1);
+    assert.equal((await task(chief,'cancel-launch','river','wrong')).code,1);
+    assert.equal((await task(chief,'cancel-launch','river',uncertain.id.slice(0,8))).code,0);
+    assert.equal((await task(chief,'directions','river')).code,0);
+    console.log('One send before join, verified ownership, failed launch, uncertain delivery and release passed');
     for(const file of ['.codex/hooks.json','.claude/settings.json']){
         board();
         const config=JSON.parse(readFileSync(join(root,file),'utf8'));

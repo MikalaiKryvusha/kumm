@@ -34,7 +34,8 @@ const s = createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }).
     { ...old, engine: 'codex', sessionId: 'run-2', id: 'parent', permissionMode: 'default' }, ...(current ? [current] : [])]);
   if (q.method === 'POST' && q.url === '/api/chats') {
     const {title, projectId, engineId, permissionMode} = JSON.parse(b);
-    current = {title, projectId, engine:engineId, permissionMode, id:['broken','pending','access','wrong'].find(x=>title.includes(x)) || '11111111-2222-3333-4444-555555555555'};
+    current = {title, projectId, engine:engineId, permissionMode, id:['broken','pending','access','wrong'].find(x=>title.includes(x)) ||
+      (title==='Population' ? 'aaaaaaaa-2222-3333-4444-555555555555' : '11111111-2222-3333-4444-555555555555')};
     return end(201, {id:current.id});
   }
   if (q.method === 'PATCH') {
@@ -134,6 +135,26 @@ try {
   rmSync(CALLS, {force:true});
   const letter = spawnSync(process.execPath, [join(ROOT,'tools/open_chat.mjs'), prompt, 'Lead', 'coordinator'], {cwd: ROOT, env: env({CODEX_THREAD_ID:'run-2', CLAUDE_CODE_SESSION_ID:''}), encoding:'utf8'});
   ok('a letter for a coordinator is refused', letter.status === 2 && !lines(CALLS).length && letter.stderr.includes('shift <number>'), letter.stderr);
+  // The actual launcher with an existing board. The new chat has not finished
+  // its entry ritual yet when the second launch reaches the same board.
+  mkdirSync(join(ROOT,'tools/hooks'),{recursive:true});
+  for (const f of ['tools/team-board.mjs','tools/hooks/team-dispatch.mjs'])
+    copyFileSync(join(SRC,f),join(ROOT,f));
+  const header = readFileSync(join(ROOT,'tools/team-board.mjs'),'utf8').match(/const HEAD = '([^']+)'/)[1];
+  const board = join(ROOT,'TEAM_STATUS.md');
+  writeFileSync(board,header+'\n|---|\n');
+  writeFileSync(prompt,'resume\n--work "[population] Create a group"');
+  const launch = () => spawnSync(process.execPath,[join(ROOT,'tools/open_chat.mjs'),prompt,'Population'],
+    {cwd:ROOT,env:env({CODEX_THREAD_ID:'run-2',CLAUDE_CODE_SESSION_ID:''}),encoding:'utf8'});
+  const first = launch(), count = lines(CALLS).length, second = launch();
+  ok('launch holds one area through resume', first.status===0 && count===6 && second.status===2 &&
+    lines(CALLS).length===count && readFileSync(board,'utf8').includes('launch_population'),
+    JSON.stringify([first.status,second.status,count,lines(CALLS).length,first.stderr,second.stderr]));
+  const arrived = spawnSync(process.execPath,[join(ROOT,'tools/team-board.mjs'),'join','npc','--work','[population] Create a group'],
+    {cwd:ROOT,env:env({CLAUDE_CODE_SESSION_ID:'',KUMM_TEAM_SESSION:'aaaaaaaa-2222-3333-4444-555555555555'}),encoding:'utf8'});
+  const table=readFileSync(board,'utf8');
+  ok('the verified helper alone inherits the claim',arrived.status===0 && !table.includes('launch_population') &&
+    table.includes('| npc |') && table.split('[population]').length===2,arrived.stderr);
 } catch (e) { ok(`crashed: ${e.message}`, false); }
 server.kill();
 for (const [n, c, x] of results) console.log(`${c ? '✓' : '✗'} ${n}${x && !c ? ' · ' + x : ''}`);

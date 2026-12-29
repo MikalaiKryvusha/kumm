@@ -4,6 +4,8 @@
 
 [Run and limits](reports/2026-12-29_team_areas.md). Re-run with `node tools/test_coordinator_work.mjs`.
 
+Run `node .claude/auto-relay/e2e-remote.mjs` with its disposable board and local server. During the first helper's entry ritual, a second launch for its area must make zero HTTP requests. Require an exact chat ID at handoff. Fail on a same-prefix impostor, a different area or a foreign cancellation. On a confirmed pre-creation failure release the area. Keep it on uncertain delivery until reconciliation.
+
 [Owner order](../PROJECT_HISTORY.md#29-december-2026--parallel-development-of-different-mods). Expect a single owner per work area even for two concurrent joins. Exercise the real CLI and Codex and Claude hook registrations. Check a helper against the coordinator, two helpers with different descriptions for one mod, case variants, blocked ownership, missing area, an independent queue, explicit release and retry. A correction clears the alert. Ignore closed, retired, unrelated and nested sessions. Team work must never depend on a public service or send an automatic message. Inspect the active assignments and worktrees as a separate live case.
 
 Created 29 December 2026. Parent [team rules](../TEAM_CONSTITUTION.md). [Owner correction](../PROJECT_HISTORY.md#29-december-2026--coordinator-assignments). [Report](reports/2026-12-29_coordinator_work.md).

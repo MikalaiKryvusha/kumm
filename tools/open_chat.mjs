@@ -37,11 +37,14 @@ if (process.argv[1]?.replaceAll('\\', '/').endsWith('/open_chat.mjs')) {
     const from = process.env.CODEX_THREAD_ID || process.env.CLAUDE_CODE_SESSION_ID;
     if (!from) throw new Error('Expected a parent session');
     const prompt = o.prompt ?? readFileSync(file, 'utf8');
+    const send = () => openNext({ from, cwd: process.cwd(), way: 'remote', ...o, prompt });
+    let r;
     if (o.role === 'helper' && existsSync(new URL('../TEAM_STATUS.md',import.meta.url))) {
-      const {preflight} = await import('./hooks/team-dispatch.mjs');
+      const {preflight,assignmentArea} = await import('./hooks/team-dispatch.mjs');
       preflight(prompt);
-    }
-    const r = await openNext({ from, cwd: process.cwd(), way: 'remote', ...o, prompt });
+      const {launchArea} = await import('./team-board.mjs');
+      r = o.look ? await send() : await launchArea(assignmentArea(prompt),send);
+    } else r = await send();
     if (o.look && o.prompt) console.log(o.prompt);
     console.log(r.ok ? 'ok' : 'FAILED', r.text);
     process.exitCode = r.ok ? 0 : 1;

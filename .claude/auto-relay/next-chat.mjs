@@ -77,8 +77,8 @@ async function remote(from, prompt, title, look, role, cwd, engine) {
     }
     // A shift of the coordinator names the chat that gives it away, only the server knows its id.
     await call('POST', `/api/chats/${id}/messages`, { text: prompt.replaceAll('{old chat}', old.id) });
-    return { ok: true, created: true, text: `RemoteLLM chat ${id} «${title}», ${resolved} ${tune.effort} ${mode}` };
-  } catch (e) { return { ok: false, created: !!id, text: `RemoteLLM chat ${id || '(none)'} failed: ${e.message}` }; }
+    return { ok: true, created: true, chatId:id, text: `RemoteLLM chat ${id} «${title}», ${resolved} ${tune.effort} ${mode}` };
+  } catch (e) { return { ok: false, created: !!id, chatId:id, text: `RemoteLLM chat ${id || '(none)'} failed: ${e.message}` }; }
 }
 
 export async function openNext({ from, prompt, title, cwd, way = '', look = false, role = 'coordinator', engine = '' }) {

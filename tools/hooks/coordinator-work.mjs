@@ -23,9 +23,14 @@ export function inspect(rows, chats, own, session, registered) {
     const team = chats.filter(c => c.projectId === me.projectId && !c.archived && uuid.test(c.id));
     const leaders = rows.filter(r => coordinator.test(r.seat) && !r.state.startsWith('⚫') && matches(r,me));
     if (leaders.length !== 1) return '';
-    const idle = [], finishing = [], ambiguous = [], active = [...leaders];
+    const idle = [], finishing = [], ambiguous = [], pending = [], active = [...leaders];
     for (const r of rows) {
         if (coordinator.test(r.seat) || r.state.startsWith('⚫')) continue;
+        if (r.seat.startsWith('launch_') && r.branch === 'pending') {
+            if (r.doing === 'Check delivery before retry' ||
+                team.some(c => c.id === r.session && c.status === 'idle')) pending.push(r.seat);
+            continue;
+        }
         const hits = team.filter(c => c.id !== me.id && matches(r,c));
         if (hits.length > 1) { ambiguous.push(r.seat); continue; }
         const c = hits[0];
@@ -39,6 +44,8 @@ export function inspect(rows, chats, own, session, registered) {
         else if (c.status === 'working') active.push(r);
     }
     const notes = [];
+    if (pending.length) notes.push('Сверь доставку в list_chats для ' + pending.join(', ') +
+        '. До подтверждения не запускай второй чат. Следуй /team-rebalance.');
     if (active.length > 1) {
         const missing = active.filter(r => !areaOf(r.work) || r.state.startsWith('🟢'));
         if (missing.length) notes.push('Не указано отдельное направление у ' +

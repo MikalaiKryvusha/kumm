@@ -25,6 +25,7 @@
 import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, renameSync, rmdirSync, statSync, unlinkSync,
   utimesSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -103,6 +104,13 @@ export function join_(text, row, stamp) {
   if (!/^[a-z][a-z0-9_]*$/.test(row.seat ?? '')) throw new Error('a seat name is small Latin letters, digits and _');
   const { lines, first, rows } = rowsOf(text);
   const mine = rows.find((r) => r.id === row.id && r.state !== STATE.gone);
+  // A verified helper converts its own launch reservation in the same locked write.
+  if (mine && mine.seat.startsWith('launch_') && mine.branch === 'pending') {
+    if (row.chat !== mine.session) throw new Error('Pending area belongs to a different chat.');
+    if (areaOf(mine.work) !== areaOf(row.work)) throw new Error('Join the assigned area first.');
+    lines.splice(mine.line, 1);
+    return join_(lines.join('\n'), row, stamp);
+  }
   if (mine && mine.seat !== row.seat) throw new Error(`this session already holds "${mine.seat}"`);
   const old = rows.find((r) => r.seat === row.seat);
   if (old && old.id !== row.id && old.state !== STATE.gone) throw new Error(`"${row.seat}" is taken by ${old.session}`);
@@ -191,6 +199,30 @@ const now = () => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 };
 
+// Hold the area across RemoteLLM startup without holding the board's file lock.
+// No timer can release a possibly delivered assignment. The real join replaces it.
+export async function launchArea(area, send) {
+  const token = randomUUID();
+  const seat = 'launch_' + area;
+  await locked(BOARD, text => join_(text, {seat, id:token, session:'starting', branch:'pending',
+    work:`[${area}] Launching`, doing:'Awaiting registration'}, now()));
+  const result = await send();
+  await locked(BOARD, text => {
+    const {lines, rows} = rowsOf(text);
+    const pending = rows.find(r => r.seat === seat && r.id === token && r.branch === 'pending');
+    if (!pending) throw new Error('Launch reservation changed. Check list_chats before retry.');
+    if (!result.created) lines.splice(pending.line,1);
+    else {
+      if (!/^[a-f0-9]{8}-[a-f0-9-]{27}$/i.test(result.chatId || ''))
+        throw new Error('Uncertain launch. Check list_chats before retry.');
+      lines[pending.line] = render({...pending, id:result.chatId.slice(0,8), session:result.chatId,
+        doing:result.ok ? 'Awaiting join' : 'Check delivery before retry', updated:now()});
+    }
+    return lines.join('\n');
+  });
+  return result;
+}
+
 async function main(argv) {
   const [cmd = 'show', ...rest] = argv;
   if (cmd === '--selftest') return selftest();
@@ -219,7 +251,8 @@ async function main(argv) {
     if (!alarms.length) console.log('no alarms');
     return alarms.length ? 1 : 0;
   }
-  const id = (process.env.CLAUDE_CODE_SESSION_ID || process.env.KUMM_TEAM_SESSION || '').slice(0, 8);
+  const chat = process.env.KUMM_TEAM_SESSION || process.env.CLAUDE_CODE_SESSION_ID || '';
+  const id = chat.slice(0, 8);
   if (!id) throw new Error('no session id: set KUMM_TEAM_SESSION outside Claude Code');
   const seatOfCaller = (text) => {
     const row = rowsOf(text).rows.find((r) => r.id === id && r.state !== STATE.gone);
@@ -228,10 +261,20 @@ async function main(argv) {
   };
   if (cmd === 'join') {
     const [seat, ...o] = rest;
+    if (seat?.startsWith('launch_')) throw new Error('Reserved for pending launches.');
     const details = patchOf(options(o));
     if (!areaOf(details.work) || !/^\[[^\]]+\]\s+\S/.test(cell(details.work)))
       throw new Error('Use --work "[area] deliverable" and /team-assign.');
-    await locked(BOARD, (t) => join_(t, { seat, id, ...details }, now()));
+    await locked(BOARD, (t) => join_(t, { seat, id, chat, ...details }, now()));
+  } else if (cmd === 'cancel-launch') {
+    await locked(BOARD, text => {
+      const {lines, rows} = rowsOf(text);
+      if (!/^coord(?:inator)?\d*$/.test(seatOfCaller(text))) throw new Error('Coordinator only.');
+      const row = rows.find(r => r.seat === 'launch_'+rest[0] && r.branch === 'pending' && r.id === rest[1]);
+      if (!row) throw new Error('Use cancel-launch <area> <reservation id> after checking list_chats.');
+      lines.splice(row.line,1);
+      return lines.join('\n');
+    });
   } else if (cmd === 'set') {
     const patch = patchOf(options(rest));
     await locked(BOARD, (t) => edit(t, seatOfCaller(t), id, patch, now()));

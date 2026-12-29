@@ -30,6 +30,8 @@ KUMM is a multi-mod game project with several isolated feature worktrees and one
 
 ## 4. Checks
 
+At 20:02 Minsk the live launcher command against the isolated RemoteLLM fixture passed 30/30. The first helper reserved the area before the server created the chat. The second launch during entry made zero server requests. The verified chat replaced the reservation in one board write. The original fixture recycled a chat ID, so the existing registration guard stopped it before delivery. A unique fixture ID preserved the guard. The separate concurrency case also rejects a different full ID sharing its first eight characters.
+
 Hygiene: simulated simultaneous claims, unknown key, denied duplicate, blocked owner, explicit release, takeover, retry, retired peers, competing work labels and both registered client commands passed. Eight concurrent writers preserved all ten board rows, existing launcher suite 28/28.
 
 Functional run: actual board, worktree inspection and RemoteLLM confirmed coord41 on Anvil, npc41 on actor creation and quality41 on weapon and armor quality. The real launcher rejected the duplicate preflight. The developer chats agreed to pass an existing level without another draw. Actor factory and item quality source files changed in separate worktrees. Neither future feature was installed.
@@ -37,7 +39,7 @@ Functional run: actual board, worktree inspection and RemoteLLM confirmed coord4
 ## 5. Found
 
 - The previous coordinator reminder could remain silent on duplicated active work. A check of availability alone was insufficient.
-- The launch check reads committed claims on the board. Wait for the first claim before opening another helper. Two independent processes racing to register an area get one board owner. A topic spelled with unrelated keys requires human or coordinator judgment.
+- The original launch check could miss a second request during the new developer's entry ritual. At 20:00 Minsk `node tools/test_coordinator_work.mjs` reproduced simultaneous requests on the isolated board. Only one reached the provider double. A pre-creation failure released the area. Uncertain delivery kept the claim, another developer could not clear it, and the active coordinator could release it by exact ID. A topic spelled with unrelated keys requires human or coordinator judgment.
 
 ## 6. Traces
 
