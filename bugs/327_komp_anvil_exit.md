@@ -66,6 +66,8 @@ Plan: test the original door from an explicit fru1 entry, preserve the dry contr
 
 ## Separate staging failure · 29 December 17:27 Minsk
 
+Update 18:31. [d153738pier40a](../testcases/reports/2026-12-29_coord40.md#first-observed-position) saw the expected approach position through READY, then a different position in the water. Three wet staging cameras agree to 0.1 cm. The first returned Z matches the authored A4 feet plus the half-height, within the recorded precision. Identify the subsequent change of position and blocking state. This is a staged exterior control. The equivalent observation of the original door is still required.
+
 [d153738pier39a op005](../testcases/reports/2026-12-29_coord40.md) reached water before touching either door. The same staging in d153738walkb reached the dry approach. This widens the investigation to placement in the exterior world. It does not show why a player leaving the inn reached water. Distinguish evidence about the first event from a late position or a loaded collider. Do not count this as an exit or repeat a submitted command.
 
 - [ ] Fresh process and exact slot. Verify the starting place again. If the result is wet, inspect support after streaming and stage only the exterior approach on verified boards in a separate case. Recheck the dry control after a new hold. Preserve an unassisted return as the actual test.

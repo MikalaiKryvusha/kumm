@@ -207,6 +207,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0933 · 2026-12-29 · ❌→✅ · #oblivion #placement #testing
+class: late-position-is-not-arrival
+**Context:** A stationary player appeared underwater after exterior loading.
+**Tried / did:** Captured existing player position returns through the SDK on one disposable run. Matched player and world transitions before reading the bounded buffer.
+**Result:** Fourteen samples placed the center at the dock XY before a later displacement. A late swimming camera would have omitted the earlier state. [Report](testcases/reports/2026-12-29_coord40.md#first-observed-position).
+**Lesson:** Preserve event order, distinguish the first reported state from the actual spawn, and separate external staging from a door transition.
+**Repro:** Inspect host_freeze.json under the private d153738pier40a evidence, events 6, 21, 22 and 55.
+**Trigger:** Comparing entry and later placement across a load.
+**Not for:** Inferring collision readiness, frame cost or the unseen motion between returns.
+mechanized: first40.hpp and the single-use control.py store world order and report overflow separately.
+
 ### EXP-0932 · 2026-12-29 · ❌→✅ · #oblivion #launcher #stand #parallel
 class: two-stands-one-machine
 **Context:** Two real debug clients from one installation and two hidden desktops.

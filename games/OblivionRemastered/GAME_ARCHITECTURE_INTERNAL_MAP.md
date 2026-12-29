@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+29 December 2026 · [Early reported actor positions](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [operator record](../../testcases/reports/2026-12-29_coord40.md#first-observed-position). Exterior staging reached the expected XY before displacement on a wet attempt. Do not extrapolate to the door without an ordinary crossing.
+
+29 December 2026 · [Two identical wet staging coordinates](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) before the inn. A second approach must start from a verified dry state.
+
 29 December 2026 · [The measured dock component and the high marker](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). Match the physical component to the TES placement within the current world. A loaded surface does not prove its availability during transfer.
 
 29 December 2026 · [Anvil door pairing and unsafe return](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [327](../../bugs/327_komp_anvil_exit.md). Input ownership and a reciprocal link do not establish safe ground at the destination. [A manual prison load and exterior staging](../../testcases/reports/2026-12-29_coord40.md) can reach water before any door interaction. Verify a dry control in each new process.

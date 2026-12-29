@@ -1,5 +1,49 @@
 # KUMM — Project History (the chronicle)
 
+## 29 December 2026 · Lighter Gear withdrawn
+
+[OWNER] 18:42:09 Minsk · «Lighter Gear не нудно, мне он больше не нравится. У нас герой сможет бесконечно прокачиваться, качать по желанию Силу и таким образом - мочь носить больше»
+
+This supersedes the lower-weight instruction in plan 104. Keep the existing weights. The 410 differences recorded below are historical comparisons only. Do not install Nexus 508, apply its minimums or count it as missing. Capacity should grow through Strength. No new formula or cap was chosen. The two workers received the cancellation before any deployment.
+
+## 29 December 2026 · Sole coordinator 40 · KOMP 0.6.0
+
+Shift accepted 17:16 Minsk. coord40 61837e04-6a37-4a32-8b66-d311533bf874 owns the autonomous queue without deadline. [Current checks and next action](testcases/reports/2026-12-29_coord40.md). All six helpers contacted. One operator owns game and profile. Original d15, settings, saves and lease FREE verified at 18:15. [KRINIK's height suggestion](bugs/327_komp_anvil_exit.md#height-only--29-december-1731-minsk) tested. The player still returned under the dock. [Issue 37 progress verified](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/37#issuecomment-8189771957).
+
+Before converting the installation into any test stand follow [retained settings backups](HOUSE_RULES.md#retained-settings-backups), including private wrappers. Preserve the retained copies through cleanup.
+
+Apply the [owner's GitHub progress rule](HOUSE_RULES.md#github-issue-progress) on every issue in active work. Read the full thread, post only significant new evidence and verify delivery. Public release and player replies remain separate.
+
+[Owner order](PROJECT_HISTORY.md#29-december-2026--team-for-coordinator-40): three new workers plus three continuing until their own thresholds. All six confirmed Astra xhigh full-access Auto at entry. Use KUMM_TEAM_SESSION equal to REMOTELLM_CHAT_ID. No second coordinator. [Previous results and issue updates](testcases/reports/2026-12-29_coord39.md).
+
+- doors40 0a98c528-f085-45b6-b425-ded7a9c21169 · Anvil A operator sequence, site39.bind, step and pair, failure and retry cases. Work with route39. First priority.
+- wild40 e17ea142-7f73-4fcd-b5c9-127bd216c073 · wildlife and drops, then gates and goblin totems, issues 28–34.
+- drinks40 6efb4f31-171a-4e4a-b05d-d0320e21178e · ale and mead pictures and localization, then neighbor checks and merchant observations. New workers own .work/coord40/<seat>/WORK.md.
+
+- Closed guard39 1f818016-7259-4d74-8732-2abbbd794706 · private handover under .work/handovers. [Single guard](bugs/324_komp_stand_restore.md). Do not wake.
+- Closed cold39 115c763e-2081-44e4-9eeb-07700be07dc2 · .work/coord39/cold39/DUAL.md and TIMING.md. Do not wake.
+- route39 d5bb0831-ec13-4fdc-b336-f0301f087621 · A/B operator scripts and #325, #326, #37, now #41 storage and #43 viewpoints. All three use separate folders under .work/coord39.
+
+**First. Restore the dry exit from the Anvil inn.** Avoid leaving the room with the stone hearth. [327](bugs/327_komp_anvil_exit.md) drowned the player twice. Trial 95da67df failed and was restored. Do not ship. Run one fresh manual scout in the original Full RU d15 with normal graphics and one protected operator. Review the [earlier evidence](testcases/reports/2026-12-29_coord38.md), .work/coord39/route39/DUAL.md (Shortest discriminating run), .work/coord38/{manual,check,site}.py and .work/coord33/{shore37,protect,generate}.py. The game logs cannot identify two copies. Preserve both doors, verify real support and water contact before and after the crossing and check both A and B. Use only a newly bound full manual slot with an inspected load dialog. Never Continue, auto, quick or latest.
+
+1. Spent d153738pier39a and d153738pier39b (both swimming at 005 before any door) and d153738high40a (swimming at 037 after the exit). Reject both coordinate trials. Keep .work/coord40, including restore_angle.py, and coord39/route39. Review [the cause hypotheses](bugs/327_komp_anvil_exit.md#what-the-transition-records-establish--29-december-1802-minsk). Next capture the first available placement event with doors40. B still needs a new, independently verified dry approach using doors39b.py and DUAL.md. Only a fresh operator process under kumm-pack15. Use .work/coord40/manual40.py prepare/start/cleanup with the separate retained settings capture before prepare, verify before start and after cleanup. Keep the 30 s loaded holds, full manual fru1 dialog inspection and individual approvals. No step after a refused path. Use the proven angle with an actual prompt. No post-exit rescue.
+
+## 29 December 2026 · Speed, accuracy and the complete order
+
+[OWNER] 18:35:57–18:38:16 Minsk · «Из моей старой ручной сборки что осталось вне нашей сборки (из того, что достойно того, чтобы быть взятым в сборку)? Или моя старая сборка полностью уже проработана и взята в сборку KOMP?» · «Список моей старой сборки сохранился? У меня там была таблица в текстовом документе либре офис» · «Пора твой чат закрывать по процедуре и передавать работу следующему координатору»
+
+The [owner's preserved June 2025 tables](../OblivionRemastered/_config/modlist-2025-06.md) are the comparison source. The project records a transcription on 15 August 2026 of the 15 June 2025 document. No ODT at its recorded address on 29 December. The 7 November 2026 cleanup instruction included the old mod library. That instruction does not prove that no second copy exists. Check later decisions before recommending any omission. The version list and approval interview alone do not describe the original hand-built setup.
+
+KUMM commit b3a13633 records deletion of the old library. The earlier c21a1ce in the private pack preserved the table. On 29 December 18:40 Minsk the coordinator repeated `python -B -X utf8 .work/coord40/drinks40/weight40.py` against four Full orders. Of 466 records, 410 still exceed the minimum from [plan 104](../OblivionRemastered/plans/104_after_review.md), including 237 weapons, 157 armor items and 16 ammunition records. The other 44 were lighter and 12 matched. This is a static comparison. No changes were made to these records.
+
+[OWNER] 18:29–18:30 Minsk · «Все моды из мною одобренных уже будут в сборке после 0.6.0?» · «А которые не только в 0.6.0, а которые за все время существования проекта заказывал?»
+
+[OWNER] 18:31–18:33 Minsk · «Что-то медленно идет разработка в последнее время. 0.6.0 идет очень туго, и я не понимаю, на что уходит ваше время и усилия.» · «Что нас тормозит? Раньше версии собирались быстрее.» · «20 минут, чтобы к двери подойти? Ты серьезно???» · «Как можем устранить ошибки? Чем вызваны ошибки?»
+
+[OWNER] 18:34:42 Minsk · «Нужно работать качественнее, старательнее, быстрее, делать меньше ошибочных действий, делать больше правильных точных дейтсвий.»
+
+[Measured waits and audit](testcases/reports/2026-12-29_coord40.md#time-and-scope). [Coordinator practice](AGENT_GUIDE.md#the-coordinators-shift). Use the actual observed costs and current owner decisions when prioritizing work. No authorization to drop content, bypass safety or publish.
+
 ## 29 December 2026 · Team for coordinator 40
 
 [OWNER] 17:10:44 Minsk · «Да, закрывай этот чат, поднимай нового координатора и новых работников ему»
