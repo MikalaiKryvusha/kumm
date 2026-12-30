@@ -169,6 +169,9 @@ def reader(s, copies, sha):
 
     def observe(gate):
         current()
+        # A prompt may wait for minutes. Recheck the independent pair even on
+        # the final approval read, including aliases and a changed installation.
+        s.installed(copies, sha)
         host.i.active(s.archive)
         who = host.i.identity(s.archive)
         held = menu.Held(host.i.token(who))

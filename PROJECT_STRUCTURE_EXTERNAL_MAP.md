@@ -59,6 +59,8 @@ KUMM/
 
 ## Entry points
 
+For d20 title and load checks use the [edition procedure](testcases/tools/komp-scene/ROUTE_FIXED.md). [route_fixed.py](testcases/tools/komp-scene/route_fixed.py) binds Fixed to the current catalog and uses the existing load and exit reviews. Keep [route_stand.py](testcases/tools/komp-scene/route_stand.py) for Full.
+
 The [static icon exporter](tools/public_icon_gallery.py) and [browser-only template](tools/public_icon_gallery.html) build the bilingual inventory gallery from a review page and a pinned pack. [Test](testcases/tools/test_public_icon_gallery.py) · [language selection](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · [current evidence](testcases/reports/2026-12-30_coord46.md#static-gallery).
 
 A KOMP case in the game is a list of lines in [plays](testcases/tools/komp-scene/plays), run by [play.py](testcases/tools/komp-scene/play.py). It asks [screen.lua](testcases/tools/komp-scene/screen.lua) for the whole screen or one action, reads stages and counts by komp_forms.py and keeps a pass in [komp_evidence.py](testcases/tools/komp_evidence.py) with the digests of its files. The older clients game_route.py and route_agni_*.py stay for the archive readers and the start of a run.

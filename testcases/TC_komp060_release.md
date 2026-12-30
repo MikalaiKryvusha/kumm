@@ -12,23 +12,23 @@ This is the first coordinator consolidation at 17:05, not a pre-existing count. 
 
 [Release method](../PROJECT_HISTORY.md#release-method) · [White box first](../PROJECT_HISTORY.md#white-box-first) · [Static audit](reports/2026-12-30_coord48.md#static-audit). The installed candidate stays d20. Rebuild only for the faults in house rule 63. Keep #49 and its isolated candidate outside this release. A new play case is a short list for the shared player. Read the model for words and actions, images for appearance. Preserve independent review of the title, exact save and consequential owner actions.
 
-**15 remaining grouped checks before publication.** Eight mod visits, one item-transfer control, three additional edition and language starts, one matched performance comparison and two release checks. The two public checks follow authorization and publication. Reopen a satisfied check on changed evidence or a demonstrated player risk. Never count grouped outcomes as additional cases in the detailed register.
+**7 remaining grouped checks before publication at 18:36 Minsk.** One item-transfer control, three additional edition and language starts, one matched performance comparison and two release checks. The two public checks follow authorization and publication. Reopen a satisfied check on changed evidence or a demonstrated player risk. Never count grouped outcomes as additional cases in the detailed register.
 
 | ID | Blocks release | Main acceptance observation | Basis or remaining work |
 |---|---|---|---|
-| M28 | Yes | Wildlife. Identify a new animal in game | A vanilla draw at 006655 does not show the new model |
-| M29 | Yes | Ghosts. See one actual new spirit and its equipment | Fort Magia drew ordinary enemies. The six required models resolve |
-| M30 | Yes | Dangerous Waters. See a new aquatic creature in water and retain control | Check the actual model and stability. Quest references are a file check |
+| M28 | No | Wildlife. Identify a new animal in game | [Snow wolf and boar](reports/2026-12-30_coord49.md#visual-checks). The earlier ordinary wolf was insufficient |
+| M29 | No | Ghosts. See one actual new spirit and its equipment | [Revenant in armor](reports/2026-12-30_coord49.md#visual-checks). No claim about random drops |
+| M30 | No | Dangerous Waters. See a new aquatic creature in water and retain control | [Old mudcrab in the shallows](reports/2026-12-30_coord49.md#visual-checks). Control retained |
 | M31 | No | Animal behavior. Both scripts are bound and the actors loaded | [Wildlife record](reports/2026-12-30_coord48.md#thirteen-full-additions). AI response variations remain unproven and monitored |
 | M32 | No | Daedra. Distant encounter and working stage adapter | [Sighting](reports/2026-12-27_komp060_d5.md) and [42 lists](reports/2026-12-30_coord48.md#load-order-and-wildlife). No frequency claim |
 | M33 | No | Random gates. Live controller, site and counter plus checked independent cooldown predicates | [File and site evidence](reports/2026-12-30_coord48.md#static-audit). No week-long wait |
 | M34 | No | Goblins. Jim and totems seen, home binding and scripts checked | Daily theft and return stay in extended observation |
-| M36 | Yes | Empire Heart. Take the key and verify the quest can be completed and the chapel entered | One positive path. The alternatives, journal and key conditions passed static review and the no-key control passed in game |
-| M37 | Yes | Outer Suburbs. Door B and a representative property purchase at Hillridge | A-in and A-out passed. Check actual passage, single payment, key and ownership |
-| M38 | Yes | Pell's Gate. One visit to complete the visible farm, dock and cemetery check | Farm and dock seen. Visit the cemetery |
-| M40 | Yes | Elven Gardens. Observe the evening effect | Prior daylight view already available |
+| M36 | No | Empire Heart. Take the key and verify the quest can be completed and the chapel entered | [Key taken, stage 100 and chapel entered](reports/2026-12-30_coord061.md#checks). Second ending and reload outside this gate |
+| M37 | No | Outer Suburbs. Door B and a representative property purchase at Hillridge | [Both B crossings and Hillridge](reports/2026-12-30_coord49.md#hillridge). Payment and key in play, ownership in records |
+| M38 | No | Pell's Gate. One visit to complete the visible farm, dock and cemetery check | [Cemetery](reports/2026-12-30_coord49.md#visual-checks) completes the earlier farm and dock check |
+| M40 | No | Elven Gardens. Observe the evening effect | [Night view and moving lights](reports/2026-12-30_coord49.md#visual-checks) |
 | M41 | No | Wither's Lodge. Entry, merchant and four corrected bowls seen | [Owner-confirmed repair](reports/2026-12-28_komp060_issues.md). Do not repeat the flames |
-| M42 | Yes | Unmarked Locations. Reach a new location without an extra marker | Compare map and compass at one site |
+| M42 | No | Unmarked Locations. Reach a new location without an extra marker | [Altar, map and compass](reports/2026-12-30_coord49.md#visual-checks) |
 | D0 | Yes | One original quest transfer to check inventory behavior | Independent disposable seed. Confirm legitimate access and both inventories |
 | D2 | No | New chest keeps its own scriptless identity | Static winner and owner control plus d20 separate chest and crate focus |
 | B0 | No | The original bust recipient keeps its own quest program | Static recipient and script checks. Transfer is not a live pass |
@@ -42,13 +42,25 @@ This is the first coordinator consolidation at 17:05, not a pre-existing count. 
 | PUBLIC-PAGE | After | Open the published page, both languages, media and download links | Only after owner authorization and publication |
 | PUBLIC-INSTALL | After | Download and install as a player from the actual publication | Only after owner authorization and publication |
 
+### Edition guard
+
+Integration, 30 December 18:13 Minsk. Maintain the protected operator path for the three outstanding starts. Only coord061 changes the installation. These checks do not add release groups.
+
+- [x] Match d20 catalog and last private RU pair with the [installed evidence](reports/2026-12-30_coord48.md). Fixed EN original / SynthVoiceRu 53 / 125, RU 64 / 136. Full EN original / SynthVoiceRu 806 / 878.
+- [x] Run inert templates and protected driver dry checks, including a different voice. Verify the selector, the two distinct reviews, the 30 s hold and the System exit bindings. Never reuse a previous boot.
+- [x] Reject wrong catalog, Full on Fixed, wrong voice or language, stale copy, changed file, lost or busy lease, missing original, failed settings capture and duplicate selection. Verify recovery with fresh inputs.
+- [x] Refuse an expiring lease before setup or Play. Recheck both private receipts at each load approval, including a change between approval reads. Preserve a safe exit for an active game.
+- [ ] Hand off the commands. Only an observed launch, language and safe exit pass the corresponding Play row. Check every installed hash, both receipts, 64 originals including 18 saves and both settings backups. Restore Full RU SynthVoiceRu after the series.
+
+The operator triggers binding for one catalog, run, variant and independent receipt pair. Pin static inputs, recheck mutable evidence at each authority boundary. Hash all installed files before Play and after recovery, never per menu or gameplay frame. Time the preparation separately from the required world hold. There is no mod or frame handler change.
+
 ### Extended observation
 
 The detailed register below preserves earlier coverage, including cases already attempted. A row outside the active table is no longer an additional condition for release. Keep repeated region and loot samples, encounter frequencies, full daily raids, week-long waits, extended AI variations, extra furniture copies and duplicate branches there. No separate walk for a file-proven condition. A real fault affecting player progress, safety, launch or performance takes priority. The tally below measures detailed evidence, not the remaining release gates.
 
 ## Execution
 
-- Coord060 owns the game and machine lease. Coord48 owns integration, acceptance tracking and the release candidate. Play60 supplies scenarios to coord060. Only the operator runs the installed game and release transactions.
+- Coord061 owns the game and machine lease. Coord49 owns integration, acceptance tracking and the release candidate. Play60 supplies scenarios to coord061. Only the operator runs the installed game and release transactions.
 - Begin with the installed profile and matching hashes. Follow [protected setup](tools/komp-scene/ROUTE_STAND.md), [title decisions](tools/komp-scene/ROUTE_LOAD.md) and [exit](tools/komp-scene/ROUTE_EXIT.md). Require both settings archives, the save guard, matching process, control and 30 s at rest after each load or reposition. Stop on mismatch. Use a fresh copy for independent branches. Confirm restoration and record media before leaving.
 - Run the main action first. Then vary actor, language, permission, item count, boundary, cancellation and reload as specified. Keep timing and load tests separate. Compare the same foreground route on 0.5.0 and the candidate. Keep launch failure, data loss and blocked progression first. Investigate confirmed defects before affected release steps. Review remaining risks against the release checklist. The number of cases is not the number of blockers.
 - Update a status only against a dated report and matching observation. A failed observer leaves the case unresolved. Keep prior runs for comparison. Recompute the table from the case cells below and record scope changes. After approval check both languages, downloads and public installation.
@@ -58,10 +70,10 @@ The detailed register below preserves earlier coverage, including cases already 
 | Area | Planned | Passed | Open | Partial | No full evidence | Failed | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Fix | 69 | 29 | 40 | 22 | 17 | 0 | 1 |
-| Full | 49 | 10 | 39 | 14 | 25 | 0 | 0 |
+| Full | 49 | 14 | 35 | 18 | 17 | 0 | 0 |
 | Install | 20 | 12 | 8 | 2 | 5 | 1 | 0 |
 | Release | 15 | 3 | 12 | 7 | 5 | 0 | 0 |
-| total | 153 | 54 | 99 | 45 | 52 | 1 | 1 |
+| total | 153 | 58 | 95 | 49 | 44 | 1 | 1 |
 
 The open column is the sum of the four columns after it. Two open checks are post-publication. D8 checks the offline harness only. Q0 is the old negative control. Catalog is an offline artifact check. The first count at 17:05 had 40 passed and 113 open. Crediting the recorded Rumare return brought that to 41 and 112. Scope and evidence include earlier builds. The total is not a d20 pass count.
 
@@ -85,13 +97,13 @@ Suffixes: `+` passed within the stated scope, `~` some evidence, `?` no complete
 | Fix | 189/17,19 | stone24? stone73? feeding? guards? | Check absence at 24 h, reset with enemies and chest at 73 h, midnight feeding and guard inventory | [Cases](../STATUS.md) | [Run](reports/2026-12-29_coord41.md) |
 | Fix | Altar | C1~ C2~ C3~ C4~ C5~ C6? C7~ | Use only current prices and exact debits. Earlier prices are obsolete | [Cases](TC_komp_altars.md) | [Run](reports/2026-12-28_coord33.md) |
 | Fix | Combat | damage+ training? combat-cost? | Compare bow, blade and blunt damage. Verify training and cost separately | [Cases](reports/2026-12-28_komp060_combat30.md) | [Run](reports/2026-12-28_komp060_combat30.md) |
-| Full | 28,29,30,31 | forest~ hunt? spirit~ deep~ shore~ SQ09? behavior~ | Identify lists in three biomes and actual hunting drops. Compare spirits, fish at depth, crabs in shallows, quest fish and live AI behavior | [Cases](../STATUS.md) | [Run](reports/2026-12-29_coord41.md) |
+| Full | 28,29,30,31 | forest~ hunt? spirit~ deep~ shore~ SQ09? behavior~ | Identify lists in three biomes and actual hunting drops. Compare spirits, fish at depth, crabs in shallows, quest fish and live AI behavior | [Cases](../STATUS.md) | [Run](reports/2026-12-29_coord49.md#visual-checks) |
 | Full | 32,33,34 | daedra~ gates~ tribes~ | Natural quest transitions, gate timer and story control, goblin raid and staff return | [Cases](../STATUS.md) | [Run](reports/2026-12-29_coord41.md) |
-| Full | 36 | accept+ retry+ diary? body-focus+ inspect+ no-key+ transfer? truth? comfort? chapel? tavern-exit+ | First and renewed offer, diary and cave, actual HUD, inspect without transfer, conversation without key, real pickup, two endings with journal and cold reload, chapel round trip, System exit | [Cases](../bugs/326_komp_agni_journal.md) | [Run](reports/2026-12-30_coord48.md) |
-| Full | 37 | A-in+ A-out+ A-back~ B-in? B-out? B-back? | Check the actual door, title, dry deck, movement and return for both links | [Cases](../bugs/327_komp_anvil_exit.md) | [Run](reports/2026-12-29_coord43.md) |
-| Full | 37 sales | manor-cancel? manor-short? manor-buy? tower-cancel? tower-short? tower-buy? | For each property try cancellation, one coin short and payment. Require single key, ownership and retained storage | [Cases](../STATUS.md) | [Run](reports/2026-12-29_coord41.md) |
+| Full | 36 | accept+ retry+ diary? body-focus+ inspect+ no-key+ transfer+ truth~ comfort? chapel~ tavern-exit+ | First and renewed offer, diary and cave, actual HUD, inspect without transfer, conversation without key, real pickup, two endings with journal and cold reload, chapel round trip, System exit | [Cases](../bugs/326_komp_agni_journal.md) | [Run](reports/2026-12-30_coord061.md) |
+| Full | 37 | A-in+ A-out+ A-back~ B-in+ B-out+ B-back? | Check the actual door, title, dry deck, movement and return for both links | [Cases](../bugs/327_komp_anvil_exit.md) | [Run](reports/2026-12-30_coord49.md#hillridge) |
+| Full | 37 sales | manor-cancel? manor-short? manor-buy~ tower-cancel? tower-short? tower-buy? | For each property try cancellation, one coin short and payment. Require single key, ownership and retained storage | [Cases](../STATUS.md) | [Run](reports/2026-12-30_coord49.md#hillridge) |
 | Full | 36,37 guild | D2-focus+ D0~ D1? D2~ B0? B1? B2? B3? | Resolve chest and crate separately. Test the actual seven interactions from independent seeds with exact recipient and counts | [Cases](../bugs/325_komp_settlement_quest_containers.md) | [Run](reports/2026-12-30_coord47.md) |
-| Full | 38,40,41,42 | grave? lights? fireflies? bowls+ lodge~ trade~ unmarked~ boards? | Read the correct slab, light cycle, insects, four bowls, lodge stay and purchase, no extra map marker and board event | [Cases](../STATUS.md) | [Run](reports/2026-12-30_coord45.md) |
+| Full | 38,40,41,42 | grave~ lights? fireflies+ bowls+ lodge~ trade~ unmarked~ boards? | Read the correct slab, light cycle, insects, four bowls, lodge stay and purchase, no extra map marker and board event | [Cases](../STATUS.md) | [Run](reports/2026-12-30_coord49.md#visual-checks) |
 | Install | Launcher | R0? R1-full+ R1-fixed+ R2-full+ R2-fixed+ R3+ R4-full+ R4-fixed+ R5? | Old clean control, upgrades, repairs, clean EN Fixed, removal and clean RU Full. D20 passed both installed RU variants and clean Fixed EN original on the local stand | [Cases](tools/komp_updates_real.py) | [Run](reports/2026-12-30_coord48.md) |
 | Install | Profiles | catalog+ parity~ hashes-RU+ saves+ settings+ | Compare all eight variants and shared components. Verify installed Full RU files, originals and settings after exit | [Cases](../HOUSE_RULES.md) | [Run](reports/2026-12-30_coord48.md) |
 | Install | Play | Full-RU+ Full-EN~ Fixed-RU? Fixed-EN? original-voice? Cyrillic-EN- | Check four current title screens, load a disposable save, speech and both alphabets. D19 EN blank Cyrillic group headings in issue 49 | [Cases](../researches/oblivion/KOMP_RELEASE_NOTES.md) | [Run](reports/2026-12-30_coord48.md) |

@@ -90,6 +90,7 @@ try {
         const visual='& $cv -B -I testcases/tools/komp-scene/test_visual_parts.py';
         const edit={tool_name:'apply_patch',tool_input:'*** Update File: testcases/tools/komp-scene/target_state.lua'};
         for(const command of [route,visual,route.replaceAll('/','\\'),'python .work/coord45/npc45/release/compare325.py read run',
+            'python route_fixed.py reserve run', 'python test_route_fixed.py start run',
             'python route_stand.py bind run', 'python test_visual_evidence.py', 'python visual_catalog.py build',
             'python guild_route.py', 'python route_timing.py log','python route_agni.py state',
             'python route_load.py labels', 'python feedback_archive.py input.zip',
@@ -104,7 +105,7 @@ try {
         }
         assert(denied('',edit));
         for(const command of ['python .work/coord39/pair.py cleanup run','python .work/coord45/drinks45/stack19.py post run',
-            'python route_stand.py post run','python route_exit.py exit run','python launch20.py cleanup run',
+            'python route_fixed.py exit run', 'python route_stand.py post run','python route_exit.py exit run','python launch20.py cleanup run',
             'python -B -I -X utf8 "$p/launch20.py" cleanup $run',
             'python -B -I "$src/route_exit.py" exit $run ru', 'python "$src/route_stand.py" post $run',
             'python testcases/tools/komp-scene/scene.py quit','Get-Content testcases/tools/komp-scene/game_route.py']) {
