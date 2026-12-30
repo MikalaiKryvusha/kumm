@@ -210,6 +210,24 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0952 · 2026-12-30 · ❌→✅ · #oblivion #testing #compiler
+class: evidence-of-something-else
+mechanized: testcases/tools/obscript/test_obscript.py checks all seven stock scripts with local references.
+**Context:** Seven accepted scripts appeared to differ after adding gate commands.
+**Tried / did:** Compared the reference operands against both SCRV and SCRO in their original order.
+**Result:** All 175 supported scripts matched. Supplying only identifiers present in each text reduced three checks from 44.019 s to 3.152 s.
+**Lesson:** A local reference takes a slot in the same list as a form. For a different order verify every resolved operand, not just the list length.
+**Repro:** Run test_gate_compiler_local_references in [the compiler suite](testcases/tools/obscript/test_obscript.py). [Scope](testcases/reports/2026-12-30_coord50.md#gate-compiler).
+
+### EXP-0951 · 2026-12-30 · ❌→✅ · #oblivion #settings #stand
+class: evidence-of-something-else
+mechanized: testcases/tools/test_komp_settings_backup.py tests a recipe-only change and retention on retry.
+**Context:** Before Play on d21 the d20 settings archive failed comparison.
+**Tried / did:** Compared contents, missing paths, ownership and recipe separately. The operator preserved both old archives before the verified capture.
+**Result:** All 51 files and seven absences matched. Only the recipe differed. The next protected launch passed.
+**Lesson:** A recipe mismatch invalidates the combined comparison. Never treat a real content difference as a recipe change.
+**Repro:** `python -B -I -X utf8 testcases/tools/test_komp_settings_backup.py -v`. [Live switch](testcases/reports/2026-12-30_coord50.md#d21-stand).
+
 ### EXP-0950 · 2026-12-30 · ❌→✅ · #oblivion #tools #scripts #compiler
 class: a-program-of-windows-is-a-library-too
 mechanized: testcases/tools/obscript/cs_compile.py, `game` and `plugin`.
