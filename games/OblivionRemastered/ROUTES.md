@@ -1,5 +1,13 @@
 # Oblivion Remastered · start here before a game operation
 
+The [d24 starting gate](../../testcases/reports/2026-12-30_coord51.md#d24-starting-site) counted 10 → 9 → 10 but 188742 still used Broken_A. Do not extrapolate 18884F to the ten MQ03 sites.
+
+D23 automatically restored 18884F on the first successful visit. Entry reached L_OblivionRD007 and closure returned to Tamriel. [Automatic return and passage](../../testcases/reports/2026-12-30_coord51.md#d23-trial). Use GATE_1 through GATE_4 with the current receipt and exact active reference.
+
+D23 Full keeps Kvatch and Bruma scripts separate. MQ03 seeds ten ordinary sites on parent 014F01. [Story isolation](../../researches/oblivion/krinik_gates.md#story-isolation). Treat the two opening paths separately.
+
+D22 Reset3DState left 18884F broken. Switching 188850 off and on restored the mesh but focus still named rock 1812BD. [D22 gate control](../../testcases/reports/2026-12-30_coord51.md#d22-world). Verify the engine mesh and current focus before entering.
+
 Stock 18884F has inverse rock children 1812F1 and 1812BD. After a diagnostic parent toggle both carried a stale gate prompt. [Stock hierarchy and d21 identity check](../../researches/oblivion/krinik_gates.md#parent-graph). Do not activate from text alone.
 
 The gate compiler matches the stock 981-byte gate only with SCRV and SCRO kept in their shared order. [Gate extension and controls](../../testcases/reports/2026-12-30_coord50.md#gate-compiler). Keep local refs distinct from external form IDs.

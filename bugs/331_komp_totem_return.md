@@ -30,10 +30,20 @@ In all four Full payloads the head script 02D59B first runs home correction agai
 
 - [x] Reproduce stale home selection on d20. Compare the disabled home predicate as a diagnostic only.
 - [x] Evaluate the pending location update before the home block in the common Full transformation. Keep the executable and source in sync. Check each of 42 directed pairs, normal delivery, 500-unit boundary, invalid input and retry. [Offline scope and remaining race](../testcases/reports/2026-12-30_coord50.md#totem-order).
-- [ ] Verify the actual packaged script, neighbouring records, startup and the in-game quest. Preserve the frozen candidate and protected saves.
+- [x] Verify the actual packaged script, neighbouring records, startup and the in-game quest. Preserve the frozen candidate and protected saves.
 
 The builder transforms one script once per input. The seven static marker pairs stay in the plugin. Only the existing event reads live location and distance. Keep the same instruction count and no additional frame callbacks. Check the combined 1 ms frame budget separately in the gameplay performance run.
 
 ## Decisions made without the owner
 
 Investigate the order within the original mechanism. No change to probability, loot, ownership or the released version.
+
+## D21 result and daily trigger
+
+[Coord063's M34 result](../testcases/reports/2026-12-30_coord063.md#totems) covers a lasting theft and a return. The selected still documents the stolen staffs. A distinct trigger problem remains in quest script 001C7A. The Frequent variant checks only dayCount == 1. A tied pair returns before clearing the counter. If a day change intervenes, every subsequent day misses the comparison. The run saw 11, then resumed after a diagnostic reset. It did not capture the actual roll that led to 11.
+
+INTENT: the script stops scheduling when the counter exceeds one. Frequent must continue raids after tied draws. [The accepted variant](../ideas/oblivion/nexus-2973.md) keeps the existing frequency and tribe choices.
+
+- [x] Recompile the localized quest from text. Match the old bytecode, variables, all 15 references and the message before accepting a new predicate. Reject changed inputs.
+- [x] Test day counts 0, 1, 2 and 11, a tie before midnight, another tribe after midnight and a same-day repeat. Preserve all 42 transfers, the head repair and both localized tables. Compare the direct and d20 upgrade paths.
+- [x] Confirm on the [d22 protected run](../testcases/reports/2026-12-30_coord51.md#d22-world) without clearing the counter. Keep the original expedition scoped to d21.

@@ -31,8 +31,8 @@ def instructions(b):
     while pos<len(b):
         tag=u16(b,pos)
         if tag==0x1c:
-            assert b[pos:pos+8]==bytes.fromhex("1c00010021100000")
-            ops.append(("enable",b""))
+            assert b[pos:pos+4]==bytes.fromhex("1c000100") and b[pos+6:pos+8]==bytes(2)
+            ops.append(({0x1021:"enable",0x1022:"disable"}[u16(b,pos+4)],b""))
             pos+=8
             continue
         length=u16(b,pos+2)
@@ -58,6 +58,9 @@ class State:
         self.local=defaultdict(int)
         self.draws=0
         self.forming=0
+        self.resets=0
+        self.off=0
+        self.elapsed=0.25
         self.stage_refs={2: "story"}
 
     def expression(self,b,ctrl):
@@ -76,6 +79,7 @@ class State:
                         assert ref in self.stage_refs
                         v=getattr(self,self.stage_refs[ref])
                 elif cmd==0x1023:v=int(self.disabled)
+                elif cmd==0x100c:v=self.elapsed
                 elif cmd==0x10cb:v=int(self.destroyed)
                 elif cmd==0x104d:
                     self.draws+=1
@@ -116,12 +120,21 @@ class State:
                 assert self.local[3]==0xabcd
                 self.disabled=False
                 self.n+=1
+            elif tag=="disable":
+                assert self.local[3]==0xabcd and self.local[12]>0
+                assert not self.destroyed and not self.local[6]
+                self.disabled=True
+                self.off+=1
             elif tag==0x1165:
                 self.forced+=1
                 self.destroyed=True
             elif tag==0x10cc:
                 assert arg==bytes.fromhex("01006e00000000")
                 self.destroyed=False
+            elif tag==0x1146:
+                # Reset only the newly live door after clearing both flags.
+                assert not arg and not self.disabled and not self.destroyed and not self.local[6]
+                self.resets+=1
             elif tag==0x1013:
                 # Only the stock PlayGroup Equip 1 form is valid here.
                 assert arg==bytes.fromhex("020011006e01000000")

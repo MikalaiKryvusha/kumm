@@ -1,4 +1,6 @@
-"""TES4 object-script extensions for KrinikOblivionGates. [NOT-TESTED] live.
+"""TES4 script extensions for gates and the daily raid quest.
+
+[TESTED: 2026-12-30 · editor comparison, d22 quest and d23 portal · testcases/reports/2026-12-30_coord51.md]
 
 Use the common compiler's expression parser, block assembly and diagnostics.
 Load its command registry privately so importing this module never changes
@@ -17,7 +19,7 @@ core["FUNCTIONS"].update({
     "getself": (0x10CE, ()), "getparentref": (0x1113, ()),
     "getsecondspassed": (0x100C, ()), "isactionref": (0x1069, ("ref",)),
     "isanimplaying": (0x1128, ()), "getiscurrentweather": (0x1095, ("ref",)),
-    "enable": (0x1021, ()), "disable": (0x1022, ()),
+    "enable": (0x1021, ()), "disable": (0x1022, ()), "moveto": (0x109E, ("ref",)),
     "enablelinkedpathpoints": (0x112A, ()), "disablelinkedpathpoints": (0x112B, ()),
     "forcecloseobliviongate": (0x1165, ()), "activate": (0x100D, ()),
     "setweather": (0x1104, ("ref", "int")), "forceweather": (0x112D, ("ref", "int")),
@@ -92,6 +94,16 @@ class GateCompiler(core["Compiler"]):
 
     def line(self, words, block, branches):
         name = words[0].lower()
+        # Only the no-argument reset and one localized message
+        # literal are supported. Neither command can be used as a value.
+        if name == "reset3dstate" and block is not None:
+            need(len(words) == 1, "unexpected reset argument")
+            return self.emit_command(block, 0x1146)
+        if name == "message" and block is not None:
+            need(len(words) == 2 and words[1].startswith('"LOC_SC_') and words[1].endswith('"'),
+                 "expected a quoted localization key")
+            key = words[1][1:-1].encode("ascii")
+            return self.emit_command(block, 0x1059, pack("<HH", 1, len(key)) + key + bytes(6))
         if name == "ref" and block is None:
             need(len(words) == 2, "malformed reference")
             self.ref_vars.add(words[1].lower())
@@ -121,6 +133,10 @@ class GateCompiler(core["Compiler"]):
             self.code.append([0x1C, owner])
             return self.line(words[2:], block, branches)
         return super().line(words, block, branches)
+
+    def emit_command(self, block, opcode, data=b""):
+        self.emit(opcode, data)
+        return block
 
 
 def compile_script(text, refs, numbers=None, order=(), *, fields=None, globals_=()):

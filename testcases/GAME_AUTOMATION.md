@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+PowerShell 7 through Git Bash can hide Get-FileHash from Windows PowerShell. Clear PSModulePath only for the trial subprocess. [D22 protected retry](reports/2026-12-30_coord51.md#d22-protected-retry). Keep the launcher's digest check.
+
 D20 Fixed uses the bootstrap and the live pawn check with one submitted fru1 confirmation. Full uses the loader and SDK events. [Fixed EN original and RU SynthVoiceRu both passed title, load, one spoken line and System exit](reports/2026-12-30_coord49.md#fixed-editions) · [operator commands](tools/komp-scene/ROUTE_FIXED.md). Retain the known blank Cyrillic group headings in the English menu as issue 49.
 
 **A trial build in four commands,** [trial.sh](tools/komp-scene/trial.sh) accept, start, play, home. route_load.py words answers the menu without a picture, trial.sh runs a trial build in four commands, a second travel within 45 s or an answer with ERROR ends a run. Facts of d21rugate63b and the tools of 30 December stand in the notes, testcases/reports/2026-12-30_coord063.md. The menu and the load question are answered by their words, `route_load.py words`, nobody opens a picture of them. A gate without a named destination is entered with the fourth word `gate`. Two travels need 45 s between them and an answer with ERROR ends a run, so a new Lua read is proven on paper first. [Runs d21rugate63a and 63b](reports/2026-12-30_coord063.md).

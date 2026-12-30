@@ -106,13 +106,15 @@ One primary session coordinates KUMM integration. Preserve the [owner-appointed 
 
 **During the shift.**
 
+Assign [one owner per observation](TEAM_CONSTITUTION.md#one-owner-per-observation). Both coordinators have equal standing. The gameplay coordinator owns the run and media review. The integration coordinator checks delivery from the shared verdict and selected file.
+
 Use [independent assignments](TEAM_CONSTITUTION.md#independent-assignments) at entry and when allocating work. Run /team-assign before dispatch and /team-rebalance on collisions, blocked work or idle notices. Include your own area in the comparison. Track progress by separate changes delivered to KRINIK. [Owner decision](PROJECT_HISTORY.md#29-december-2026--parallel-development-of-different-mods).
 
 At shift entry join the board as coord<number> with the RemoteLLM chat ID in KUMM_TEAM_SESSION. Check actual availability and queue a second programming task for every active helper. Act on [the coordinator hook](testcases/TC_coordinator_work.md) before resuming the current operation. Recheck delivery in list_chats, including at the end of the quiet window. [House rule 5](HOUSE_RULES.md) and [the owner's correction](PROJECT_HISTORY.md#29-december-2026--coordinator-assignments) apply.
 
 **Keep the work proportional to the release.** [Owner correction and examples](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check).
 
-**Make each run count.** [Owner correction](PROJECT_HISTORY.md#29-december-2026--speed-accuracy-and-the-complete-order). Before repeating a route, replay the last accepted and refused records and check what new observation can change the next action. Run deterministic comparisons together. Preserve each identity, safety check and stop condition. The operator inspects the actual save dialog, judges visible results and confirms consequential actions. Stop on a mismatch. Measure elapsed time at the player action and at closure, including time lost to separate acknowledgments. Report the outcome, the decision it changes and the remaining blocker. When asked for all approved mods, reconcile the entire order with later reversals, replacements and actual files.
+**Make each run count.** [Owner correction](PROJECT_HISTORY.md#29-december-2026--speed-accuracy-and-the-complete-order). Before repeating a route, replay the last accepted and refused records and check what new observation can change the next action. Run deterministic comparisons together. Preserve each identity, safety check and stop condition. The gameplay coordinator inspects the actual save dialog, judges visible results and confirms consequential actions. Stop on a mismatch. Measure elapsed time at the player action and at closure, including time lost to separate acknowledgments. Report the outcome, the decision it changes and the remaining blocker. When asked for all approved mods, reconcile the entire order with later reversals, replacements and actual files.
 
 [OWNER] 29 December 2026 18:34 Minsk · [Speed and accuracy](PROJECT_HISTORY.md#29-december-2026--speed-accuracy-and-the-complete-order). <!-- attribution-ok: verbatim in the linked entry -->
 
@@ -151,7 +153,7 @@ For game test automation use /game-automation alongside /game-knowledge. Read th
 - [ ] **Planning.** Record the goal, prior decisions, constraints, steps, examples and observable acceptance criteria.
 - [ ] **Development.** Follow the planned steps. Exercise the normal path, a boundary, a failure and retry. Check cost and adjacent behavior.
 - [ ] **Test setup.** Before each test task reread the applicable house rules, including [rule 48](HOUSE_RULES.md#1-rules-the-owners-standing-rules) for KOMP. Name the action being tested. Use the simplest, fastest supported way to prepare everything else. [Owner decision](PROJECT_HISTORY.md#30-december-2026--release-day).
-- [ ] **Release media during play.** For player-visible changes use [house rule 4](HOUSE_RULES_REFERENCE.md#rule-4) before leaving the scene. The operator judges the actual capture, keeps the strongest view and records the selection in the run report. Check this handover before cleanup and before planning any new shoot.
+- [ ] **Release media during play.** For player-visible changes use [house rule 4](HOUSE_RULES_REFERENCE.md#rule-4) before leaving the scene. The person running the test judges the actual capture, keeps the strongest view and records the selection in the run report. Check this handover before cleanup and before planning any new shoot.
 - [ ] **Documentation.** Compare with the accepted example and actual behavior. Check names, links, language variants and the rendered result.
 - [ ] **Release.** Check the release standard, target, version, artifacts and approval. Verify the published result as a user and record evidence.
 

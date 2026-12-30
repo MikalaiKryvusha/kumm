@@ -1,0 +1,5 @@
+# Only after the door identity, kLife and entry prompt at the starting site match.
+enter Oblivion:188742 | Врата Обливиона | Открыть | gate
+window world
+go closecurrentobliviongate
+window world

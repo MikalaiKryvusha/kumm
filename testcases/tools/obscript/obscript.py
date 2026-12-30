@@ -20,7 +20,7 @@ FUNCTIONS = {
 SHORT = {"getav": "getactorvalue", "modav": "modactorvalue", "setav": "setactorvalue", "getbaseav": "getbaseactorvalue"}
 VALUES = {"health": 8, "aggression": 33, "confidence": 34, "energy": 35, "responsibility": 36}
 RANK = {"||": 1, "&&": 2, "==": 3, "!=": 3, ">": 3, "<": 3, ">=": 3, "<=": 3, "+": 4, "-": 4, "*": 5, "/": 5}
-TOKEN = re.compile(r"\s*(\|\||&&|==|!=|>=|<=|[()+\-*/<>.,]|[A-Za-z_][A-Za-z0-9_]*|\d+\.?\d*|\.\d+)")
+TOKEN = re.compile(r'\s*(\|\||&&|==|!=|>=|<=|[()+\-*/<>.,]|"LOC_SC_[A-Z0-9]+"|[A-Za-z_][A-Za-z0-9_]*|\d+\.?\d*|\.\d+)')
 
 
 class ScriptError(ValueError):

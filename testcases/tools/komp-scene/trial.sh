@@ -4,9 +4,11 @@
 #   trial.sh play RUN N FILE.play ...     plays one after another, ends at the first stop
 #   trial.sh home RUN dNN "WORDS"         after the run: recovery when it did not end by itself, dNN verified, d20 back and verified, the lease free
 # RUN is dNNru and two to twenty small letters or digits, a new name every time. End a run by route_end.py.
-# [NOT-TESTED] as one file. Its steps ran one by one in d21rugate63a and d21rugate63b, the refusals of accept and start ran from here, the menu by its words
-# only in test_route_load.py. The first start tomorrow is its test. testcases/reports/2026-12-30_coord063.md
+# [TESTED: 2026-12-30 · d22 accept, protected Play, words, travel, exit and verified d20 restoration · testcases/reports/2026-12-30_coord51.md]
 export KUMM_ROOT=D:/work/ai_sandbox/KUMM TEMP=D:/work/ai_sandbox/KUMM/.work/tmp TMP=D:/work/ai_sandbox/KUMM/.work/tmp
+# Windows PowerShell must load its own Utility module when Git Bash was
+# launched by PowerShell 7. Limit this to the trial and its children.
+unset PSModulePath PSMODULEPATH
 R=$KUMM_ROOT T=testcases/tools/komp-scene/trial O=.work/${SEAT:-coord063} S=testcases/tools/komp-scene
 LOCK=D:/work/ai_sandbox/_tools/machine-lock.mjs GAME=D:/Games/Oblivion/Oblivion_Remastered/.komp
 D20=db5d91377e27c16f8265782e8609668e6c3c73daacceb7511b25dcbc67287bcb
@@ -40,6 +42,7 @@ start)
   python -B -X utf8 $cand/stand19.py dry > $O/$run.dry 2>&1 & b=$!
   wait $a || stop digest; wait $b || stop dry
   python -B -X utf8 $cand/stand19.py prepare $run | tail -1
+  [ ${PIPESTATUS[0]} = 0 ] || stop prepare
   ( powershell.exe -NoProfile -NonInteractive -File $cand/start19.ps1 > $O/${run}_start.log 2>&1; echo $? > $O/${run}_start.code ) &
   # The wait lives only as long as the start itself, a refusal ends both at once.
   over() { [ -e "$O/${run}_start.code" ] && { tail -12 $O/${run}_start.log; stop "the start ended with $(cat $O/${run}_start.code)"; }; }
@@ -47,7 +50,8 @@ start)
   python -B -I -X utf8 $S/route_load.py words $run ru --copies $R/$pair --sha $sha --wait 120 || stop menu
   for i in $(seq 1 240); do over; [ -e $side/world19.json ] && break; sleep .5; done
   [ -e $side/world19.json ] && echo "world $(date '+%T'), the run lives 35 minutes" || stop "no world"
-  wait ;;
+  wait
+  [ "$(cat "$O/${run}_start.code")" = 0 ] || stop "abnormal exit" ;;
 play)
   n=$3; shift 3
   for file in "$@"; do
@@ -55,7 +59,7 @@ play)
     python -B -u -X utf8 $S/play.py $run "$file" --from $n --name $name --copies $R/$O/pair_$run > $O/$name.log 2>&1; code=$?
     echo "== $(date '+%T') $name exit $code"; tail -25 $O/$name.log | cut -c1-230
     n=$(sed -n 's/^next //p' $O/$name.log)
-    [ $code = 0 ] || break
+    [ $code = 0 ] || exit "$code"
   done ;;
 home)
   build=$3

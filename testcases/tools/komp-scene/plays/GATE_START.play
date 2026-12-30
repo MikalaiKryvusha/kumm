@@ -1,0 +1,13 @@
+# Fresh disposable RU trial only. MQ03's own stage sets openGates=10.
+# Inspect the count and starting parent before approaching a door.
+stage Oblivion:1E725 0
+stage Oblivion:2A38F 0
+disabled Oblivion:14F01
+rays
+cmd tai
+cmd tcai
+cmd tgm
+cmd tdetect
+cmd setstage MQ03 100
+stage Oblivion:1E725 100
+window world

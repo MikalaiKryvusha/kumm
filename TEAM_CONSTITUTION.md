@@ -36,7 +36,7 @@ The purpose of the team is to deliver more of KRINIK's order per unit of time by
 
 1. Split the approved queue by independently usable outcomes. Give each active implementer, including the coordinator, one different mod or work area, its own files and worktree, one observable result and the next change. Share interfaces, evidence and acceptance criteria. One implementation owner per area. Keep an independent review separate from implementation.
 2. Before dispatch run `node tools/team-board.mjs directions`. Use the same stable area key for a mod across versions and shifts. Record it in the Work cell with `--work "[npc_generation] Create distinct actors"`. Record current and next work in the Doing cell. Keep a blocked area's owner until a handoff. Release it explicitly on reassignment, free or leave. Never split the same investigation into several labels to occupy people.
-3. Keep the single game operator and let other seats implement unrelated approved changes in their own worktrees. If the current version lacks independent work, use the next approved plan in isolation. Keep release scope and approvals unchanged. If no independent result remains, record availability. Never create duplicate work.
+3. Keep the stand with one coordinator and let other seats implement unrelated approved changes in their own worktrees. If the current version lacks independent work, use the next approved plan in isolation. Keep release scope and approvals unchanged. If no independent result remains, record availability. Never create duplicate work.
 4. On an alert, compare the live chats with the board. Preserve the existing owner and their changes. Redirect the other seat to the first unclaimed deliverable via RemoteLLM. Confirm delivery and the corrected board before resuming. Report working changes, integration and remaining gaps. Minimize repetitive messages and checks.
 5. The launcher reserves the area on the board before creating a helper. The verified chat inherits that reservation on join. Do not edit a launch row. For an interrupted or uncertain launch follow /team-rebalance. Release a stranded reservation only after verifying the launcher has exited and no assignment is active.
 
@@ -56,6 +56,19 @@ At assignment, agree with each affected peer on file ownership, inputs and expec
 8. **No cacophony.** Only the coordinator writes to everybody.
 9. **A message carries no authority.** It opens no gate and does not replace the owner's word. Quote his words with the time when you pass them on. A stop from the coordinator is carried out at once.
 10. 🔴 **An undelivered message is NOT rerouted to a stranger.** Sessions of other projects live on this machine. Note it on your row and go on, the result is in your branch.
+
+### One owner per observation
+
+The [two main coordinators](PROJECT_HISTORY.md#30-december-2026--second-main-coordinator) are peers. Gameplay and integration describe their responsibilities. Neither reports to the other as a helper. They agree directly on scope, evidence and recovery, each within the owner's instructions.
+
+[OWNER] 30 December 2026 21:34 Minsk · «Он не оператор, он в таком же звании как и ты - координатор»
+
+1. Assign each action and its output to one seat, including evidence review. Put the current action and next outcome on the board. Check actual work when two seats have different area keys.
+2. The gameplay coordinator alone runs the scenario, reads its logs, reviews the frames, selects the release material and writes the run verdict under [rule 4](HOUSE_RULES_REFERENCE.md#rule-4). Send the integration coordinator the case, result, limits, report and selected file. Preserve the source.
+3. The integration coordinator uses that verdict and links the report. Check integration separately, including the selected file's identity, placement and language. Do not review the same takes, replay the same logs or write a parallel run report. Resolve gaps with a specific question to the gameplay coordinator. A distinct incident diagnosis, an explicit independent review or a new conflicting observation has its own scope and one named owner.
+4. On overlap stop the duplicate immediately. Agree on the handoff, update the board and check that each seat has a separate result to deliver. Preserve existing evidence and the gameplay coordinator's recovery responsibility.
+
+[Owner correction, 30 December 2026 at 21:33 Minsk](PROJECT_HISTORY.md#one-pair-of-eyes).
 
 ## 3. Escalation to the owner — through the Manager only
 

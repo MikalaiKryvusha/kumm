@@ -1,5 +1,13 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[Automatic return and passage](../../../OblivionRemastered/researches/132_instances.md#gate-enable-links) · d23 Full RU, first successful reopening at 18884F.
+
+[Story isolation](../../../OblivionRemastered/researches/132_instances.md#story-gate-ownership) · distinguish the quest's ten initially open random gates from mission-specific doors.
+
+[D22 gate control](../../../OblivionRemastered/researches/132_instances.md#gate-enable-links) · Reset3DState did not change the mesh in the first eligible visit.
+
+[Gate enable links](../../../OblivionRemastered/researches/132_instances.md#gate-enable-links) · [Stock hierarchy and d21 identity check](../../researches/oblivion/krinik_gates.md#parent-graph). A restored mesh does not prove a usable door.
+
 [Gate script reference indices](../../../OblivionRemastered/researches/132_instances.md#gate-compiler-input) · [Compiler checks](../../testcases/reports/2026-12-30_coord50.md#gate-compiler). Use the stock text as a compilation control before testing the new door script.
 
 [Random gate, controlled return](../../../OblivionRemastered/researches/132_instances.md#random-site-18884f) · [D20 day 10](../../testcases/reports/2026-12-30_coord50.md#random-gate). Check the actual state on the visit after the minimum wait.

@@ -101,6 +101,20 @@ def compared(name="Oblivion.esm", compiler=obscript):
 
 
 class Tests(unittest.TestCase):
+    def test_gate_statements(self):
+        import obscript_gates as g
+        def script(line):
+            return g.compile_script("scn Trial\nbegin OnLoad\n"+line+"\nend", {})[1]
+        # Neither an extra parameter nor a free-form/empty message is in
+        # the supported quest grammar. A rejection must not poison a retry.
+        reset = script("reset3dstate")
+        for line in ("Reset3DState 1", "Message", 'Message "LOC_SC_OK" 0', "Message LOC_SC_OK",
+                     "Message 0", "moveto UnknownForm", "if Reset3DState\nendif"):
+            with self.assertRaises(g.ScriptError, msg=line):
+                script(line)
+        self.assertEqual(script("Reset3DState"), reset)
+        self.assertIn(b"LOC_SC_TEST", script('Message "LOC_SC_TEST"'))
+
     def test_gate_compiler_local_references(self):
         import obscript_gates
         same, different, refused = compared(compiler=obscript_gates)

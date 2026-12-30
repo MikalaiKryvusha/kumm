@@ -1,0 +1,8 @@
+# Minimize nearby draws. Zero can still win, so compare counts at the door.
+# Visit the normal door below 18877A and the quest's 014F01.
+cmd set MQ00.randomGateChance to 0
+cmd set gamehour to 11
+go player.positionworld -54925 63707 10830 269 Tamriel
+turn Oblivion:188742
+walk 1.2
+window world

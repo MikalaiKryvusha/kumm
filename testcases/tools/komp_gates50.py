@@ -2,10 +2,11 @@
 
 Usage: python -B -I -X utf8 testcases/tools/komp_gates50.py PACK_SOURCE STOCK_ROOT
 THREAT: the game reopens a site while the destroyed arch stays visible.
-PROVED-AGAINST: d20 omits the native Equip event on reopening.
+PROVED-AGAINST: d21 Equip and d22 Reset3DState both leave a broken mesh on the first successful visit.
 GAP: an event request does not prove a rendered mesh, passage or sound.
-ON-REAL-PATH: [NOT-TESTED] live. Use the protected operator run.
+ON-REAL-PATH: [TESTED: 2026-12-30 · d23 first eligible opening and both crossings, testcases/reports/2026-12-30_coord51.md]
 """
+import copy
 import hashlib
 from pathlib import Path
 import re
@@ -27,7 +28,7 @@ def compare(stock):
     assert code == dict(stock[k.SCRIPT])[b"SCDA"] and used == order
     print("Stock gate", len(code), "bytes and six reference positions match")
     # Validate special cases not exercised in the vanilla gate script.
-    for form, line in ((0x9492B, "disable"), (0x8D304, "playgroup equip 1")):
+    for form, line in ((0x9492B, "disable"), (0x8D304, "playgroup equip 1"), (0x7DC00, "reset3dstate")):
         rows = dict(stock[form])
         assert re.search(r"(?im)^\s*" + line + r"\s*$", rows[b"SCTX"].decode("cp1252"))
         sample = c.compile_script("scn sample\nbegin gamemode\n"+line+"\nend", {})[1]
@@ -74,6 +75,31 @@ def state(final=99):
     return s
 
 
+def starting_gates(load, close):
+    """MQ03 already enabled and counted ten ordinary gates, outside the local roll."""
+    for handler in (close, load):
+        s = state()
+        s.disabled = False
+        s.mq[17] = 10
+        s.run(load)
+        s.run(load)
+        assert not s.draws and s.mq[17] == 10 and not s.off
+        s.destroyed = True
+        s.run(handler)
+        s.run(close)
+        assert s.mq[17] == 9 and s.mq[20] == 1, "MQ03 external opening not counted on closure"
+        s.globals[7] += 7
+        s.run(load)
+        s.run(load)
+        assert s.draws == 1 and s.mq[17] == 10 and not s.disabled
+        assert s.n == s.off == 1
+    before = state()
+    before.disabled, before.kvatch = False, 0
+    before.mq[17] = 0
+    before.run(load)
+    assert not before.draws and not before.local[10] and not before.mq[17]
+
+
 def check(load, close):
     early = state()
     early.kvatch = 0
@@ -90,7 +116,7 @@ def check(load, close):
                 s.rolled = roll
                 s.run(load)
                 assert s.draws == int(count < cap) and s.mq[18] == cap
-                assert s.mq[17] == count + s.n and not s.forming
+                assert s.mq[17] == count + s.n and not (s.forming or s.resets or s.off)
                 if s.n:
                     hits.append(roll)
                     s.run(load)
@@ -113,10 +139,39 @@ def check(load, close):
                 a.globals[7], a.globals[8] = divmod(23.75 + elapsed, 24)
                 a.run(load)
                 hit = int(elapsed >= 168)
-                assert a.draws == a.n == a.mq[17] == 1+hit
-                assert a.forming == hit and a.destroyed == (not hit)
+                assert a.draws == a.mq[17] == 1+hit and a.n == 1
+                assert a.off == hit and a.disabled == bool(hit) and a.destroyed == (not hit)
+                assert not (a.resets or a.forming)
+                if hit:
+                    for frames in (0, 1, 3):
+                        interrupted = copy.deepcopy(a)
+                        for _ in range(frames):
+                            interrupted.run(close)
+                        assert interrupted.disabled and interrupted.local[12] > 0
+                        interrupted.run(load)
+                        interrupted.run(close)
+                        assert not interrupted.disabled and interrupted.local[12] == 0
+                        assert interrupted.n == interrupted.draws == interrupted.mq[17] == 2
+                    for _ in range(5):
+                        a.run(close)
+                    assert not a.disabled and a.local[12] == 0 and a.n == 2
                 a.run(load)
-                assert a.forming == hit and a.mq[17] == 1+hit
+                assert a.off == hit and a.n == a.mq[17] == a.draws == 1+hit
+        retry = state(final)
+        retry.mq[17] = 0
+        retry.run(load)
+        retry.destroyed = True
+        retry.run(close)
+        retry.globals[7] += 7
+        retry.rolled = 99
+        retry.run(load)
+        assert retry.destroyed and retry.off == 0 and retry.mq[17] == 0
+        retry.rolled = 0
+        retry.run(load)
+        assert not retry.destroyed and retry.off == retry.mq[17] == 1
+        retry.elapsed = 1.25
+        retry.run(close)
+        assert not retry.disabled and retry.n == 2 and retry.local[12] == 0
     legacy = state(100)
     legacy.disabled = False
     legacy.run(load)
@@ -129,5 +184,7 @@ stock = k.scripts(game, w.W)
 compare(stock)
 plugin = k.build(game, w.W)
 assert plugin == k.build(game, w.W)
-check(*events(plugin, stock[k.SCRIPT]))
+handlers = events(plugin, stock[k.SCRIPT])
+check(*handlers)
+starting_gates(*handlers)
 print(k.NAME, len(plugin), hashlib.sha256(plugin).hexdigest())
