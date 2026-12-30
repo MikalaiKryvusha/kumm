@@ -15,6 +15,74 @@
   "language": "ru",
   "canonArtifacts": [],
   "projectName": "KUMM",
+  "workAreas": {
+    "oblivion": {
+      "notes": "games/OblivionRemastered/ROUTES.md",
+      "operations": [
+        {
+          "tool": "Bash",
+          "input": "(?:\\b(?:[Pp]ython(?:3|[.]exe)?|[Pp]y|[Nn]ode|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)(?:[.]exe)?\\b[^\\r\\n;|]{0,230}?(?:komp[-_](?!(?:saves_back|settings_backup|restore|recover|exit)\\b)[\\w./-]+\\.(?:py|ps1|cjs|mjs)|(?:\\.work/coord\\d+[a-z]?/(?:[\\w.-]+/)*start\\.ps1|(?:stand|desk|manual|capture|start)(?:_[a-z]+)?\\d+[a-z]?\\.(?:py|ps1))|tools/pack\\d+/(?:build|compose)\\.py|[Oo]blivion[Rr]emastered/[^ ;|]+[.](?:py|ps1|sh))|\\b(?:[Ss]tart-[Pp]rocess|[&])\\s+[^\\r\\n;|]{0,160}?(?:[Oo]blivion[Rr]emastered|KrinikOblivionLauncher)|\\b(?:KompScene|KOMP_HIDDEN)\\b[^\\r\\n;]{0,60}\\b(?:send|start|inside)\\b)(?![^;|\\r\\n]{0,65}\\b(?:cleanup|recover|restore|back|post|menu_exit|quit)\\b)"
+        },
+        {
+          "tool": "PowerShell",
+          "input": "(?:\\b(?:[Pp]ython(?:3|[.]exe)?|[Pp]y|[Nn]ode|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)(?:[.]exe)?\\b[^\\r\\n;|]{0,230}?(?:komp[-_](?!(?:saves_back|settings_backup|restore|recover|exit)\\b)[\\w./-]+\\.(?:py|ps1|cjs|mjs)|(?:\\.work/coord\\d+[a-z]?/(?:[\\w.-]+/)*start\\.ps1|(?:stand|desk|manual|capture|start)(?:_[a-z]+)?\\d+[a-z]?\\.(?:py|ps1))|tools/pack\\d+/(?:build|compose)\\.py|[Oo]blivion[Rr]emastered/[^ ;|]+[.](?:py|ps1|sh))|\\b(?:[Ss]tart-[Pp]rocess|[&])\\s+[^\\r\\n;|]{0,160}?(?:[Oo]blivion[Rr]emastered|KrinikOblivionLauncher)|\\b(?:KompScene|KOMP_HIDDEN)\\b[^\\r\\n;]{0,60}\\b(?:send|start|inside)\\b)(?![^;|\\r\\n]{0,65}\\b(?:cleanup|recover|restore|back|post|menu_exit|quit)\\b)"
+        },
+        {
+          "tool": "exec_command",
+          "input": "(?:\\b(?:[Pp]ython(?:3|[.]exe)?|[Pp]y|[Nn]ode|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)(?:[.]exe)?\\b[^\\r\\n;|]{0,230}?(?:komp[-_](?!(?:saves_back|settings_backup|restore|recover|exit)\\b)[\\w./-]+\\.(?:py|ps1|cjs|mjs)|(?:\\.work/coord\\d+[a-z]?/(?:[\\w.-]+/)*start\\.ps1|(?:stand|desk|manual|capture|start)(?:_[a-z]+)?\\d+[a-z]?\\.(?:py|ps1))|tools/pack\\d+/(?:build|compose)\\.py|[Oo]blivion[Rr]emastered/[^ ;|]+[.](?:py|ps1|sh))|\\b(?:[Ss]tart-[Pp]rocess|[&])\\s+[^\\r\\n;|]{0,160}?(?:[Oo]blivion[Rr]emastered|KrinikOblivionLauncher)|\\b(?:KompScene|KOMP_HIDDEN)\\b[^\\r\\n;]{0,60}\\b(?:send|start|inside)\\b)(?![^;|\\r\\n]{0,65}\\b(?:cleanup|recover|restore|back|post|menu_exit|quit)\\b)"
+        },
+        {
+          "tool": "shell_command",
+          "input": "(?:\\b(?:[Pp]ython(?:3|[.]exe)?|[Pp]y|[Nn]ode|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)(?:[.]exe)?\\b[^\\r\\n;|]{0,230}?(?:komp[-_](?!(?:saves_back|settings_backup|restore|recover|exit)\\b)[\\w./-]+\\.(?:py|ps1|cjs|mjs)|(?:\\.work/coord\\d+[a-z]?/(?:[\\w.-]+/)*start\\.ps1|(?:stand|desk|manual|capture|start)(?:_[a-z]+)?\\d+[a-z]?\\.(?:py|ps1))|tools/pack\\d+/(?:build|compose)\\.py|[Oo]blivion[Rr]emastered/[^ ;|]+[.](?:py|ps1|sh))|\\b(?:[Ss]tart-[Pp]rocess|[&])\\s+[^\\r\\n;|]{0,160}?(?:[Oo]blivion[Rr]emastered|KrinikOblivionLauncher)|\\b(?:KompScene|KOMP_HIDDEN)\\b[^\\r\\n;]{0,60}\\b(?:send|start|inside)\\b)(?![^;|\\r\\n]{0,65}\\b(?:cleanup|recover|restore|back|post|menu_exit|quit)\\b)"
+        },
+        {
+          "tool": "Write",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,240}?(?:[Oo]blivion[Rr]emastered/(?:github/mods|tools)/|testcases/tools/komp[-_]|tools/komp[_-]|github/mods/KrinikOblivion)[^\"\\r\\n ]+\\.(?:py|cpp|hpp|lua|ps1|mjs|cjs)\\b"
+        },
+        {
+          "tool": "Edit",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,240}?(?:[Oo]blivion[Rr]emastered/(?:github/mods|tools)/|testcases/tools/komp[-_]|tools/komp[_-]|github/mods/KrinikOblivion)[^\"\\r\\n ]+\\.(?:py|cpp|hpp|lua|ps1|mjs|cjs)\\b"
+        },
+        {
+          "tool": "MultiEdit",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,240}?(?:[Oo]blivion[Rr]emastered/(?:github/mods|tools)/|testcases/tools/komp[-_]|tools/komp[_-]|github/mods/KrinikOblivion)[^\"\\r\\n ]+\\.(?:py|cpp|hpp|lua|ps1|mjs|cjs)\\b"
+        }
+      ]
+    },
+    "games": {
+      "notes": "games/ROUTES.md",
+      "operations": [
+        {
+          "tool": "Bash",
+          "input": "\\b(?:[Pp]ython3?|[Pp]y|[Nn]ode|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)(?:[.]exe)?\\b[^\\r\\n;|]{0,180}?(?:ConanExiles|SvarogsDream|FarCry3|DungeonSiege2|Vivisector|MedievalDynasty|Cyberpunk2077|Mafia2|Palworld|GTASanAndreas)/(?:_config|tools)/(?!(?:save-restore|restore|cleanup|exit|stop|recovery)\\b)[\\w./-]+[.](?:sh|py|ps1|mjs)(?![^;|\\r\\n]{0,60}\\b(?:cleanup|recover|restore|back|quit|exit|stop)\\b)"
+        },
+        {
+          "tool": "PowerShell",
+          "input": "\\b(?:[Pp]ython3?|[Pp]y|[Nn]ode|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)(?:[.]exe)?\\b[^\\r\\n;|]{0,180}?(?:ConanExiles|SvarogsDream|FarCry3|DungeonSiege2|Vivisector|MedievalDynasty|Cyberpunk2077|Mafia2|Palworld|GTASanAndreas)/(?:_config|tools)/(?!(?:save-restore|restore|cleanup|exit|stop|recovery)\\b)[\\w./-]+[.](?:sh|py|ps1|mjs)(?![^;|\\r\\n]{0,60}\\b(?:cleanup|recover|restore|back|quit|exit|stop)\\b)"
+        },
+        {
+          "tool": "exec_command",
+          "input": "\\b(?:[Pp]ython3?|[Pp]y|[Nn]ode|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)(?:[.]exe)?\\b[^\\r\\n;|]{0,180}?(?:ConanExiles|SvarogsDream|FarCry3|DungeonSiege2|Vivisector|MedievalDynasty|Cyberpunk2077|Mafia2|Palworld|GTASanAndreas)/(?:_config|tools)/(?!(?:save-restore|restore|cleanup|exit|stop|recovery)\\b)[\\w./-]+[.](?:sh|py|ps1|mjs)(?![^;|\\r\\n]{0,60}\\b(?:cleanup|recover|restore|back|quit|exit|stop)\\b)"
+        },
+        {
+          "tool": "shell_command",
+          "input": "\\b(?:[Pp]ython3?|[Pp]y|[Nn]ode|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)(?:[.]exe)?\\b[^\\r\\n;|]{0,180}?(?:ConanExiles|SvarogsDream|FarCry3|DungeonSiege2|Vivisector|MedievalDynasty|Cyberpunk2077|Mafia2|Palworld|GTASanAndreas)/(?:_config|tools)/(?!(?:save-restore|restore|cleanup|exit|stop|recovery)\\b)[\\w./-]+[.](?:sh|py|ps1|mjs)(?![^;|\\r\\n]{0,60}\\b(?:cleanup|recover|restore|back|quit|exit|stop)\\b)"
+        },
+        {
+          "tool": "Write",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,180}?(?:ConanExiles|SvarogsDream|FarCry3|DungeonSiege2|Vivisector|MedievalDynasty|Cyberpunk2077|Mafia2|Palworld|GTASanAndreas)/(?:_config|tools|mods)/[^\"\\r\\n ]+\\.(?:sh|py|cpp|hpp|lua|ps1|mjs|cjs)\\b"
+        },
+        {
+          "tool": "Edit",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,180}?(?:ConanExiles|SvarogsDream|FarCry3|DungeonSiege2|Vivisector|MedievalDynasty|Cyberpunk2077|Mafia2|Palworld|GTASanAndreas)/(?:_config|tools|mods)/[^\"\\r\\n ]+\\.(?:sh|py|cpp|hpp|lua|ps1|mjs|cjs)\\b"
+        },
+        {
+          "tool": "MultiEdit",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,180}?(?:ConanExiles|SvarogsDream|FarCry3|DungeonSiege2|Vivisector|MedievalDynasty|Cyberpunk2077|Mafia2|Palworld|GTASanAndreas)/(?:_config|tools|mods)/[^\"\\r\\n ]+\\.(?:sh|py|cpp|hpp|lua|ps1|mjs|cjs)\\b"
+        }
+      ]
+    }
+  },
   "contour": {
     "callName": "Николай",
     "spokenProjectName": "Кей Ю Эм Эм",

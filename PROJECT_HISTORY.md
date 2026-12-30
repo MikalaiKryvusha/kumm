@@ -1,5 +1,56 @@
 # KUMM — Project History (the chronicle)
 
+## 30 December 2026 · Use and extend game knowledge
+
+[OWNER] 12:47:48 Minsk · «Записывайте ваши знания! Документируйте на будущее! Делайте пути, карты!!
+
+А то вы блять сегодня словно впервые игру видите с которой вы уже месяц работаете!!!
+
+Пишите и регистируйте ХУКИ, СКИЛЫ которые будут вам напоминать и требовать от вас прочтения уже задокументированных знаний, путей, карт, инструментов игры, и документирования того нового, что узнаете по мере работы с игрой, чего еще не задукоментировано было раньше!!!»
+
+[AI] [Acceptance cases](testcases/TC_game_knowledge.md). The first English title check rejected the engine culture before checking actual localized words. Reuse the shipped work-area gate. Require a current reading of the route, then evidence for a new finding or an explanation that the result is already documented. Keep emergency recovery independent of documentation. [/AI]
+
+## 30 December 2026 · Release day
+
+[OWNER] 12:58:51 Minsk · «По тому, что не сделано - issues заведи в гитхаб?» 12:59:05 · «По тому что сделано и протестировано - issues закрыли в гитхаб?» 12:59:32 · «Работаем над этим всем!»
+
+[OWNER] 13:00:11 Minsk · «Огни уже сделали и протестировали!!!! Зачем ты повторно делаешь одно и то же! Ты нарушаешь принципы!»
+
+[AI] [Issue 43](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/43) closed using the original evidence. No new flame run. The separate house feature stays tracked in 41. Created and verified issues 45–49. [/AI]
+
+[OWNER] 13:01:29 Minsk · «И готовься передавать работу следующему координатору. Все моды, что берем в 0.6.0 новые, нужно доделать, дотестить, дочинить!»
+
+[OWNER] 12:38:28 Minsk · «То что моды нужно проверять и чинить - да, верно!
+Но вы БЕЗУМНО МЕДЛЕННО ДОЛГО С ЭТИМ ВОЗИТЕСЬ!!! СЛОВНО У ВАС ТРУДНОСТИ КАК У МОЛОЧНЫХ КОТЯТ!! ВЫ ЖЕ ПРОФЕССИОНАЛЬНЫ УМНЫЕ! Я РАССЧИТЫВАЛ НА ВАШУ БЫСТРУЮ И ТОЧНУЮ РАБОТУ И ПО ТЕСТИРОВАНИЮ И ПО ПОИСКУ НЕИСПРАВНОСТЕЙ И ПО ПОЧИНКАМ И ПО РАБОТЕ С ИГРОЙ!»
+
+[AI] Apply the [shift procedure](AGENT_GUIDE.md#the-coordinators-shift). Group deterministic work between actual visual decisions. Require a new discriminating observation for each repeated route. Label failed instrumentation separately from a player defect. [/AI]
+
+[OWNER] 12:33:18 Minsk · «Понятно как работать над 0.6.0, чтобы релиз был сегодня?
+
+Таблицей дай ваш план работ!»
+
+[AI] At 12:34 coord45 assigned release composition and installer checks to two helpers, in isolated scratch directories. Their development branches remain outside the pack. Drinks45 handles the image pipeline. Coord45 operates the installed game and integrates. [/AI]
+
+[OWNER] 12:34:48–12:35:43 Minsk · «Что за квесты Агни, Анвил я не понимаю!!!! Вы три дня какие-то блять сундуки, квесты, двери тестируете!!! Какого хуя это вдруг стало проблемой такой??? Откуда это к нам пришло???» · «А что сломано?» · «Outer Suburbs сломан и вы его три дня чините?»
+
+[AI] Corrected the initial attribution in chat. Agni and her journal belong to Lived In – Empire Heart 4405. The Anvil exit belongs to Outer Suburbs 4497. The earlier desk deposits are closed. Report distinct impacts. Focus play on actual loss, passage and shutdown risks. Incomplete investigation of a generic prompt or a localized journal ending does not establish a progression failure. No feature or mod was withdrawn. [/AI]
+
+[OWNER] 12:31:52 Minsk in coord45, for the two drink portraits · «Снимки мне не нужно будет давать на одобрение. Добейтесь вида как в русских снимках, и берем их»
+
+[AI] Use the verified Russian originals as the reference and compare the English pair directly. Record the operator's selection with evidence. No owner vote required or implied. [/AI]
+
+[OWNER] 12:30:49 Minsk, relayed by drinks45 · «ДУМАЙТЕ, КАК ВЫ БУДЕТЕ РАБОТАТЬ, ЧТО ТЕСТИРОВАТЬ, ЧТОБЫ РЕЛИЗ БЫЛ СЕГОДНЯ С НАДЕЖНЫМ КАЧЕСТВОМ СБОРКИ!»
+
+[OWNER] 12:29:31 Minsk, relayed by drinks45 from its owner conversation · «Релиз должен быть СЕГОДНЯ! ЗАЕБАЛИ ВЫ ДЕЛАТЬ 0.6.0 УЖЕ ЧЕТВЕРТЫЙ ДЕНЬ! ЭТО ВОЗМУТИТЕЛЬНАЯ СКОРОСТЬ РАБОТЫ!»
+
+[AI] [Plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md) now targets release on 30 December. Reuse verified RU assets. Put EN and the common release checks first. Keep 0.7.0 work off the release path. [/AI]
+
+## 30 December 2026 · Renew the helper team
+
+[OWNER] 12:21 Minsk · «Поднимай помощников»
+
+[AI] Coordinator 45 continues the [three Astra assignments](#30-december-2026--resume-release-preparation-with-three-astra-helpers) with new RemoteLLM helpers on the existing independent branches. Keep 0.6.0 and the two 0.7.0 worktrees separate. [Run evidence](testcases/reports/2026-12-30_coord45.md). [/AI]
+
 ## 30 December 2026 · Coordinator 44 · Full 0.6.0
 
 **[11:33 · Exit through the menu passed](testcases/reports/2026-12-30_coord44.md#menu-exit-verification)** on d17 RU from the Imperial Prison. The live desktop confirmation, process exit and guard all passed. No new crash folder. The earlier Wwise worker crash remains unresolved. No manual dialog approval by direct copy. Publish the exact reviewed bytes atomically under a fresh name as in d1743ruroute44b. Game closed, guard restored 64, verified settings, 901 files and paired receipts. Lease FREE. Keep the four generated route siblings, route44b and the previous incidents. [Disk cleanup](PROJECT_HISTORY.md#30-december-2026--temporary-working-files-on-d).

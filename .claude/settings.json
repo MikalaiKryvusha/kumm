@@ -91,6 +91,16 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.kaif/hooks/work-area-knowledge.mjs"],
+            "timeout": 15
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -103,6 +113,17 @@
             "args": [
               "${CLAUDE_PROJECT_DIR}/.kaif/hooks/session-start-refresh.mjs"
             ],
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.kaif/hooks/work-area-knowledge.mjs"],
             "timeout": 15
           }
         ]
@@ -209,6 +230,16 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.kaif/hooks/work-area-knowledge.mjs"],
+            "timeout": 15
+          }
+        ]
       }
     ],
     "Stop": [
@@ -252,6 +283,16 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.kaif/hooks/work-area-knowledge.mjs"],
+            "timeout": 15
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -289,6 +330,16 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.kaif/hooks/work-area-knowledge.mjs"],
+            "timeout": 15
+          }
+        ]
       }
     ],
     "PostToolUseFailure": [
@@ -316,6 +367,18 @@
               "${CLAUDE_PROJECT_DIR}/tools/hooks/ui-manual.mjs"
             ],
             "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.kaif/hooks/work-area-knowledge.mjs"],
+            "timeout": 15
           }
         ]
       }

@@ -208,6 +208,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0939 · 2026-12-30 · ❌→✅ · #oblivion #maps #localization #action:game-knowledge
+class: culture-vs-rendered-text
+mechanized: [game routes](games/OblivionRemastered/ROUTES.md), work-area-knowledge.mjs and the d17 EN title reader in drinks45.
+**Context:** The Full EN title was in English on a host with Russian engine culture.
+**Tried / did:** Compared current process language by Steal, installation identity, visible Load and New captions, and the actual question.
+**Result:** 45c rejected before loading. 45d passed the protected manual load, the full batch and desktop exit.
+**Lesson:** Bind automation to the displayed game words and their actual owner. Keep engine culture as diagnostic data. [Evidence](testcases/reports/2026-12-30_coord45.md#english-45c).
+**Repro:** Run `node .kaif/hooks/work-area-knowledge.mjs read oblivion` and compare the title and MSPR language lines of the active process.
+**Trigger:** Before binding any game entry, read the current game route.
+**Not for:** Guessing a language from a single matching substring or reusing an old process.
+
 ### EXP-0938 · 2026-12-30 · ❌→✅ · #oblivion #launcher #updates #action:make_manifest.py
 class: full-release-mixed-zip
 mechanized: testcases/tools/komp_candidate.py stage_release and komp_update_weight.py --check-reuse

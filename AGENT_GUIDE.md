@@ -592,6 +592,8 @@ The owner's standing instructions as rules. Each carries one provenance line; hi
 
 **Every game we mod has two maps, like KAIF's own pair.**
 
+Use /game-knowledge before a game task, including a new wrapper. Read the applicable registered route and follow its linked map sections and tools. Save new evidence there before the next dependent action. Check pending entries before handover. [Owner decision](PROJECT_HISTORY.md#30-december-2026--use-and-extend-game-knowledge).
+
 1. In the game's dossier `games/<Game>/` keep `GAME_STRUCTURE_EXTERNAL_MAP.md` (install tree, saves, registry, logs, our mods and tools — where
    things live) and `GAME_ARCHITECTURE_INTERNAL_MAP.md` (classes by area, mechanics with numbers and `File:line`, where our mods hook in). Model:
    `games/SvarogsDream/`.

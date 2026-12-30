@@ -1,6 +1,6 @@
 // A reminder for the main agent. Judgment and the public message belong to the agent.
 // One local dispatcher for both clients. Inspect operation names only, never
-// the transcript or game data. The engine reminder has no timer or Stop gate.
+// the transcript or game data. The separate KAIF work-area hook owns the evidence check.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -43,7 +43,9 @@ function engineNote(event) {
     if (!other && !/\b(?:python(?:3|\.exe)?|lua|rg|Get-Content|retoc(?:\.exe)?|dxc(?:\.exe)?)\b/i.test(command)) return '';
     const target = oblivion ? '../OblivionRemastered/researches/132_instances.md and games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md' : 'the game notebook and GAME_ARCHITECTURE_INTERNAL_MAP.md';
     return 'KUMM · Engine observation. New or corrected fact? Record it now in ' + target +
-        ' (one source and a link), with the version, evidence and limits. Skip duplicates. Keep hypotheses separate.';
+        ' (one source and a link), with the version, evidence and limits. Skip duplicates. Keep hypotheses separate. ' +
+        'Use /game-knowledge for the route. Check node .kaif/hooks/work-area-knowledge.mjs pending --current. ' +
+        'Declare new facts with found before editing, record the evidence, or give the existing source with repeat.';
 }
 const interval = 10 * 60 * 1000;
 const instruction = 'KAIF · PHILOSOPHY.md. When a finding calls for a principle, say so in ordinary chat immediately, before the next dependent action. State the observation, name the principle, explain the connection and the adjustment. Apply it, verify the result and report it. Skip principle commentary for routine results. Do not wait for this reminder.';

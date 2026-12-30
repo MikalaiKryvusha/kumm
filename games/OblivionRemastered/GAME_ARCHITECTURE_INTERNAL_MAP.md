@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+30 December 2026 · [English text and Russian culture can coexist](../../../OblivionRemastered/researches/132_instances.md#english-gameplay-with-russian-engine-culture). Verify the actual localized words. Full EN d17 uses New and Load.
+
+30 December 2026 · [Read-only TGM observation](../../../OblivionRemastered/researches/132_instances.md#observing-the-tgm-command) for a disposable hero. The command submission response alone cannot establish the toggle state. [D17 bank route](../../testcases/reports/2026-12-30_coord45.md).
+
 30 December 2026 · [Pause menu exit](../../../OblivionRemastered/researches/132_instances.md#desktop-exit-from-the-player-menu). The installed RU desktop confirmation includes a loss warning and uses the settings popup. Verify the entire question, both labels and the original process separately. [Single successful run](../../testcases/reports/2026-12-30_coord44.md#menu-exit-verification).
 
 30 December 2026 · [Direct body and world contact](../../testcases/reports/2026-12-30_coord44.md#third-entry) can differ for a focused actor. The [Agni probe](../../testcases/tools/komp_agni_target.lua) reads both on one segment. Keep a nearer obstacle blocking. Verify the actual speaker and the response text again in the live menu. Option ID 101 was reused for distinct choices as the conversation advanced.

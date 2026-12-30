@@ -11,6 +11,17 @@
             "statusMessage": "KAIF: session-start-refresh"
           }
         ]
+      },
+      {
+        "matcher": "compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'.kaif/hooks/work-area-knowledge.mjs')).href).then(m=>m.runHook(d))\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: work-area knowledge"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -81,6 +92,16 @@
             "statusMessage": "KUMM: philosophy-moment"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'.kaif/hooks/work-area-knowledge.mjs')).href).then(m=>m.runHook(d))\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: work-area knowledge"
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -135,6 +156,16 @@
             "statusMessage": "KUMM: UI manual"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'.kaif/hooks/work-area-knowledge.mjs')).href).then(m=>m.runHook(d))\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: work-area knowledge"
+          }
+        ]
       }
     ],
     "SubagentStart": [
@@ -181,6 +212,16 @@
             "statusMessage": "KUMM: philosophy-moment"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'.kaif/hooks/work-area-knowledge.mjs')).href).then(m=>m.runHook(d))\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: work-area knowledge"
+          }
+        ]
       }
     ],
     "Stop": [
@@ -209,6 +250,16 @@
             "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'.kaif/hooks/codex-context.mjs')).href)\"",
             "timeout": 15,
             "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'.kaif/hooks/work-area-knowledge.mjs')).href).then(m=>m.runHook(d))\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: work-area knowledge"
           }
         ]
       }
@@ -244,6 +295,30 @@
             "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'tools/hooks/ui-manual.mjs')).href)\"",
             "timeout": 5,
             "statusMessage": "KUMM: UI manual"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'.kaif/hooks/work-area-knowledge.mjs')).href).then(m=>m.runHook(d))\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: work-area knowledge"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'.kaif/hooks/work-area-knowledge.mjs')).href).then(m=>m.runHook(d))\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: work-area knowledge"
           }
         ]
       }
