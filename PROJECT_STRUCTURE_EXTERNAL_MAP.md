@@ -61,6 +61,8 @@ KUMM/
 
 The [static icon exporter](tools/public_icon_gallery.py) and [browser-only template](tools/public_icon_gallery.html) build the bilingual inventory gallery from a review page and a pinned pack. [Test](testcases/tools/test_public_icon_gallery.py) · [language selection](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · [current evidence](testcases/reports/2026-12-30_coord46.md#static-gallery).
 
+A KOMP case in the game is a list of lines in [plays](testcases/tools/komp-scene/plays), run by [play.py](testcases/tools/komp-scene/play.py). It asks [screen.lua](testcases/tools/komp-scene/screen.lua) for the whole screen or one action, reads stages and counts by komp_forms.py and keeps a pass in [komp_evidence.py](testcases/tools/komp_evidence.py) with the digests of its files. The older clients game_route.py and route_agni_*.py stay for the archive readers and the start of a run.
+
 Game operations start at the [Oblivion route](games/OblivionRemastered/ROUTES.md) or [other game routes](games/ROUTES.md). Use [game-knowledge](.kaif/skills-canonical/game-knowledge/SKILL.md) and the operation registry in .kaif/kaif.json. [Registered hook checks](testcases/TC_game_knowledge.md).
 
 For team allocation use the [constitution](TEAM_CONSTITUTION.md#independent-assignments), [assignment skill](.kaif/skills-canonical/team-assign/SKILL.md) and [correction skill](.kaif/skills-canonical/team-rebalance/SKILL.md). The [board](tools/team-board.mjs) owns area keys. [Launch and message checks](tools/hooks/team-dispatch.mjs) share the same lookup with the [coordinator monitor](tools/hooks/coordinator-work.mjs).

@@ -28,6 +28,8 @@ At 17:41 Minsk the [running tally](testcases/TC_komp060_release.md) credits the 
 6. Then the starts: Full EN, Fixed RU, Fixed EN. fixed_d21.py of routes47 is bound to d21, coord48 prepares the mode for d20. One measurement of frames, memory and save size against 0.5.0 on one normal client. #49, the empty Cyrillic headings in English, waits for the next version.
 7. When the 12 checks that hold the release (D0 M28 M29 M30 M36 M37 M38 M40 M42 PACKAGE PAGE PERF, read at 17:59) are done or named, coord48 brings the page to KRINIK for his decision on the publication. Nobody publishes before it.
 
+**Media debt.** 0bfef07f, the Wool-Watcher chest beside the yarn crate, has no picture yet. Film it in the next run with his graphics, `go coc IWWoolWatcherHouse`, `near LI_EmpireHeart:2138`, `view chest`, and close it with `Media-for: 0bfef07f <file>` in the private repository.
+
 KNOWLEDGE: the layers of the quest update above the loot in [the automation notes](testcases/GAME_AUTOMATION.md), the method in rules 63 and 64 and EXP-0943, chests keep their rows at +58 in play.py. A place of the same world gives no load event, use jump and not go. **Owed:** the one independent review of this batch, see the report. The other uncommitted files of the tree are older work of others.
 
 ## 30 December 2026 · Coordinator 47 to 48
