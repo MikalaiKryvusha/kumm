@@ -58,6 +58,8 @@ step 2).
 
 ## 6. Tools of this project
 
+KOMP d20 edition checks. [Fixed and Full procedure](testcases/tools/komp-scene/ROUTE_FIXED.md) · [Fixed operator](testcases/tools/komp-scene/route_fixed.py) · [offline checks](testcases/tools/komp-scene/test_route_fixed.py). Check lease headroom before Play, never while recovering. Keep two independent load reviews.
+
 KOMP artwork review. [Build and launch](plans/komp050_icons.md#full-gallery-review-25-december-2026) · [isolated browser checks](testcases/tools/test_icon_review.cjs). Save new rounds to separate decision files. No local review data belongs in the gallery export.
 
 Combined private inventory gallery. [Deployment, writer ownership and rollback](testcases/reports/2026-12-26_komp050_gallery.md#private-phone-route). Use tools/icon_gallery.mjs with tools/icon_round.mjs. Test with testcases/tools/test_icon_gallery.cjs. Start the two original writers first. Run only one gallery over the four earlier files.

@@ -1,5 +1,13 @@
 # KUMM — Current Status
 
+## 30 December 2026 · Coordinator 49
+
+At 18:09 Minsk coord49 (327c6b6c-55f9-4b8e-9782-a8cb297a4e42) accepted integration from coord48 in queue mode through the authorized work or context handover. Coord061 alone owns the game, stand, basic actions and play60. Both confirmed. Player watch from 28 December 21:00 restarted, no new messages at entry. Phone checks passed. Follow the [release decision](testcases/TC_komp060_release.md#release-decision) and keep the frozen d20 inputs below.
+
+- [x] [Edition bindings](testcases/reports/2026-12-30_coord49.md) delivered. Operator accepted, live launches outstanding. See the [actual observations](testcases/reports/2026-12-30_coord49.md#visual-checks).
+- [x] All eight mod visits accepted by 18:36. [Seven groups](testcases/TC_komp060_release.md#release-decision) remain. Keep D0 open after the red locked prompt. The operator terminated d20ru61a after the System precheck failed. The guard restored 64. Use a fresh copy for the transfer. Private 0.6.0 now 7ad4be7 with the verified chest picture only. D20 remains frozen.
+- [ ] Operator switched to the Full EN window. Review the bilingual draft in .work/coord49/media and the next actual launch results. Keep the original media, previous patches and rehearsal untouched. No release without the owner.
+
 ## 30 December 2026 · Coordinator 48 to 49
 
 **Release 0.6.0 today.** [Owner decisions](PROJECT_HISTORY.md#release-method), [rules 63 and 64](HOUSE_RULES.md#the-release-gate-stays-short), [current decision table](testcases/TC_komp060_release.md#release-decision). **15 groups open at 18:01 Minsk.** The previous count of 12 omitted the three edition/language launches. The old 99 counted detailed variants, not release blockers. D20 is frozen. Only crashes, lost data or items, blocked quests and failure to start justify another build. Leave cosmetic #49 for the next version. No publication, player reply, new helper or network change without KRINIK's decision.
