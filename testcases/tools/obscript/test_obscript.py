@@ -4,6 +4,7 @@
   python -B -I -X utf8 test_obscript.py why      the most frequent reasons for a script it does not read, and the first differences"""
 from collections import Counter
 from pathlib import Path
+import re
 import struct
 import sys
 import unittest
@@ -67,9 +68,10 @@ def editors(name):
     return out
 
 
-def compared(name="Oblivion.esm"):
+def compared(name="Oblivion.esm", compiler=obscript):
     same, different, refused = [], [], Counter()
     everything = editors("Oblivion.esm") | (editors(name) if name != "Oblivion.esm" else {})
+    everything["player"] = 0x14
     for key, fields in records(name, (b"SCPT",)):
         d = dict(fields)
         if b"SCTX" not in d or b"SCDA" not in d:
@@ -81,11 +83,17 @@ def compared(name="Oblivion.esm"):
                 last = struct.unpack_from("<I", value)[0]
             elif tag == b"SCVR":
                 numbers[value[:-1].decode("cp1252").lower()] = last
-        forms = [struct.unpack("<I", v)[0] for t, v in fields if t == b"SCRO"]
-        names = everything | {"player": 0x14}
+        # A local ref occupies a slot too. Dropping SCRV shifts every subsequent SCRO.
+        forms = [(("local", number) if t == b"SCRV" else number)
+                 for t, v in fields if t in (b"SCRO", b"SCRV")
+                 for number in [struct.unpack("<I", v)[0]]]
+        # Feed the compiler just the identifiers this script can name.
+        # The complete editor table has tens of thousands of unrelated names.
+        symbols = set(re.findall(r"[a-z_][a-z0-9_]*", text.lower()))
+        names = {word: everything[word] for word in symbols if word in everything}
         try:
-            _, code, _, _, used = obscript.compile_script(text, names, numbers, forms)
-        except (obscript.ScriptError, UnicodeEncodeError, ValueError, KeyError, IndexError) as why:
+            _, code, _, _, used = compiler.compile_script(text, names, numbers, forms)
+        except (compiler.ScriptError, UnicodeEncodeError, ValueError, KeyError, IndexError) as why:
             refused[str(why).split(": ", 1)[-1][:46]] += 1
             continue
         (same if code == d[b"SCDA"] and used == forms else different).append((key, d.get(b"EDID", b"")[:-1].decode("cp1252"), code, d[b"SCDA"], used, forms))
@@ -93,6 +101,14 @@ def compared(name="Oblivion.esm"):
 
 
 class Tests(unittest.TestCase):
+    def test_gate_compiler_local_references(self):
+        import obscript_gates
+        same, different, refused = compared(compiler=obscript_gates)
+        print(f"Gate extension: same {len(same)}, different {len(different)}, unsupported {sum(refused.values())}")
+        self.assertEqual([row[1] for row in different], [])
+        self.assertTrue({0x47C09, 0x3910C, 0x25E31, 0x24F27, 0x1631A, 0x1FE91, 0x1FCB0}
+                        <= {row[0] for row in same})
+
     def test_the_scripts_of_the_game(self):
         same, different, refused = compared()
         print(f"same {len(same)}, different {len(different)}, not read {sum(refused.values())}")

@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+The gate compiler matches the stock 981-byte gate only with SCRV and SCRO kept in their shared order. [Gate extension and controls](../../testcases/reports/2026-12-30_coord50.md#gate-compiler). Keep local refs distinct from external form IDs.
+
 Full RU d20 random gate 18884F was ruined on days 7 to 9 and visibly open again on day 10. [Recorded returns](../../testcases/reports/2026-12-30_coord50.md#random-gate). The file named gate_reopened_4k shows ruins.
 
 D20 GoblinHeadScript checks home before forceUpdateLocation in all four Full variants. [Evidence](../../testcases/reports/2026-12-30_coord50.md#totem-order). Check theft, pursuit and delivery separately.

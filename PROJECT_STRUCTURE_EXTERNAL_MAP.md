@@ -59,6 +59,8 @@ KUMM/
 
 ## Entry points
 
+For Oblivion script compilation use [the compiler](testcases/tools/obscript/obscript.py), [the gate extension](testcases/tools/obscript/obscript_gates.py), [stock comparison](testcases/tools/obscript/test_obscript.py) and [the editor control](testcases/tools/obscript/cs_compile.py). Run [the emitted gate checks](testcases/tools/komp_gates50.py) with the private pack source and stock game root. See [gate evidence](testcases/reports/2026-12-30_coord50.md#gate-compiler) for the limits of script tests.
+
 For d20 title and load checks use the [edition procedure](testcases/tools/komp-scene/ROUTE_FIXED.md). [route_fixed.py](testcases/tools/komp-scene/route_fixed.py) binds Fixed to the current catalog and uses the existing load and exit reviews. Keep [route_stand.py](testcases/tools/komp-scene/route_stand.py) for Full.
 
 The [static icon exporter](tools/public_icon_gallery.py) and [browser-only template](tools/public_icon_gallery.html) build the bilingual inventory gallery from a review page and a pinned pack. [Test](testcases/tools/test_public_icon_gallery.py) · [language selection](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · [current evidence](testcases/reports/2026-12-30_coord46.md#static-gallery).

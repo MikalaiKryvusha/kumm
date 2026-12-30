@@ -57,6 +57,8 @@ class State:
         self.forced=0
         self.local=defaultdict(int)
         self.draws=0
+        self.forming=0
+        self.stage_refs={2: "story"}
 
     def expression(self,b,ctrl):
         args=b[1:].split(b' ')
@@ -67,8 +69,12 @@ class State:
                 if cmd==0x103a:
                     assert u16(t,3)==5 and t[5:8]==b'\x01\x00r'
                     ref=u16(t,8)
-                    assert ref in ((1,3) if ctrl else (2,))
-                    v=self.kvatch if ctrl and ref==1 else self.story
+                    if ctrl:
+                        assert ref in (1,3)
+                        v=self.kvatch if ref==1 else self.story
+                    else:
+                        assert ref in self.stage_refs
+                        v=getattr(self,self.stage_refs[ref])
                 elif cmd==0x1023:v=int(self.disabled)
                 elif cmd==0x10cb:v=int(self.destroyed)
                 elif cmd==0x104d:
@@ -116,6 +122,11 @@ class State:
             elif tag==0x10cc:
                 assert arg==bytes.fromhex("01006e00000000")
                 self.destroyed=False
+            elif tag==0x1013:
+                # Only the stock PlayGroup Equip 1 form is valid here.
+                assert arg==bytes.fromhex("020011006e01000000")
+                assert not self.destroyed and not self.disabled
+                self.forming+=1
             elif tag not in (0x19,0x112a,0x112b,0x1059):
                 raise AssertionError(tag)
 
