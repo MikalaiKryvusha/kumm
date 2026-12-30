@@ -48,6 +48,24 @@ class Cases(unittest.TestCase):
             e.store("M36", self.old, "r.md", ["Hart"], self.ledger)
         self.assertFalse(self.ledger.exists())
 
+    def test_a_picture_waits_for_an_eye(self):
+        e.store("M30", self.old, "r.md", ["Water"], self.ledger, ["crab.webp"])
+        self.assertEqual(e.state("M30", self.old, self.ledger), ("look", "nobody has looked at crab.webp"))
+        with self.assertRaises(ValueError):
+            e.seen("M30", "ok", self.ledger)
+        e.seen("M30", "a crab at the shore", self.ledger)
+        self.assertEqual(e.state("M30", self.old, self.ledger)[0], "holds")
+        self.assertEqual(e.state("M30", pack(self.tmp.name, "d2", Water_esp="c"), self.ledger)[0], "changed")
+
+    def test_the_player_hands_its_pictures_over(self):
+        import play
+        p = play.Player(type("Cam", (), dict(desk=type("D", (), dict(n=1))))(), None, [], travel=None, log=lambda row: None,
+                        pack=self.old, ledger=self.ledger, folder=Path(self.tmp.name))
+        p.do_view = lambda rest: p.look.append(rest + ".webp")
+        self.assertTrue(p.play(play.parse("case M30 Water\nview crab\ncase M36 Heart\nnote words only")))
+        self.assertEqual(e.state("M30", self.old, self.ledger)[0], "look")
+        self.assertEqual(e.state("M36", self.old, self.ledger)[0], "holds")
+
     def test_the_player_refuses_a_proven_case(self):
         import play
         e.store("M36", self.old, "r.md", ["Heart"], self.ledger)

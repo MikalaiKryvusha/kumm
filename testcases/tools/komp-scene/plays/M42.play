@@ -1,0 +1,14 @@
+case M42 ULPCityIsle
+# ISLE_LODGE.md and MATRIX13.md. Control and altar share Tamriel CELL 005F0E.
+go cow Tamriel 3 13
+cell Oblivion:5F0E
+dry
+markers before
+
+# Previously observed d4 foot position, looking at altar 0F18 and chest 1D5F. Never open either.
+go player.positionworld 13180 57110 992 30 Tamriel
+cell Oblivion:5F0E
+dry
+# d20 ULPCityIsle 0F18 at (13463,57339,984). The check covers a 600-unit horizontal radius.
+markers 13463 57339 600
+window world

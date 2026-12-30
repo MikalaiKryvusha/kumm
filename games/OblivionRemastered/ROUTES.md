@@ -40,4 +40,6 @@ After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alon
 
 17. A console move inside Tamriel gives no KrinikStatus after load line, d20ru60a op056 waited 120 s for it. play.py go knows this and holds 45 s. [Run](../../testcases/reports/2026-12-30_coord060.md).
 
+18. Full RU d20: E on a door that needs a key opens the message with the name of the key used, WBP_ModernMenu_Message_C with a trailing space, and only its button starts the load, no second E. The load event came 13 s after the button. play.py enter with the word key does all of it. [Run d20ru61a, op060 to op063](../../testcases/reports/2026-12-30_coord061.md)
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.

@@ -125,6 +125,54 @@ end
 if verb == "read" then return reply("ok", s) end
 local function no(why) s.why = why return reply("refused", s) end
 
+-- Observe HUD and world map separately. Open and close are single, identity-bound actions.
+if verb == "markers" then
+    local owner = table.concat({pc:GetAddress(), hero:GetAddress(), hero:GetWorld():GetAddress()}, ".")
+    s.owner = owner
+    local menu = open("WBP_ModernMenu_Player_C")
+    if one == "hud" or one == "open" then
+        if not s.free or menu or s.world ~= "L_Tamriel" then return no("not in Tamriel") end
+        if one == "open" then
+            if two ~= owner then return no("changed hero") end
+            local path = "/Game/Dev/Input/GamePlay/InputActions/Default/IA_Game_Default_OpenMapMenu.IA_Game_Default_OpenMapMenu"
+            local action = StaticFindObject(path)
+            assert(valid(action), "map input")
+            single("EnhancedInputLocalPlayerSubsystem"):InjectInputVectorForAction(action,{X=1,Y=0,Z=0},{},{})
+            return reply("sent", s)
+        end
+        local vm = assert(single("VHUDMainViewModel"), "missing HUD model")
+        s.compass = {}
+        vm.CompassIconMarkers:ForEach(function(_, e)
+            local r = e:get()
+            if not r.bIsThePlayerMarker and not r.bIsAQuestTarget then
+                s.compass[#s.compass+1] = {r.Type, r.LocalisedName:ToString(), r.Distance}
+            end
+        end)
+        return reply("ok", s)
+    end
+    if root or valid(layout.ModalStack:GetActiveWidget()) then return no("intervening menu") end
+    if one == "map" and two == owner and (not menu or not menu:IsActivated())
+        and (s.window == "world" or s.window == "other WBP_ModernMenu_Player_C") then return reply("ok", s) end
+    if not menu or not menu:IsActivated() or menu:GetViewModelRef():GetCurrentPage() ~= 3 then return no("wrong tab") end
+    local vm = assert(single("VMapMenuViewModel"), "map model")
+    if vm:GetCurrentPage() ~= 1 then return no("not world map") end
+    local page = vm:GetWorldMapMenuViewModel()
+    s.menu = owner .. "." .. menu:GetAddress() .. "." .. page:GetAddress()
+    if one == "close" and two == s.menu then
+        menu:GetViewModelRef():RegisterCloseMenuHandler()
+        return reply("sent", s)
+    end
+    if one ~= "map" or two ~= owner then return no("map changed") end
+    local map = menu.MapQuestMenu.WorldMapPage.MapWidget
+    if not shown(map) then return reply("ok", s) end
+    s.zoom = map:GetCurrentZoomValue()
+    s.map = {}
+    page.MapIcons:ForEach(function(_, e)
+        local r = e:get()
+        s.map[#s.map+1] = {r.Type, r.Name:ToString(), r.position.X, r.position.Y}
+    end)
+    return reply("ok", s)
+end
 if verb == "who" then
     s.people = {}
     for _, a in each("VPairedPawn") do
@@ -165,7 +213,8 @@ if verb == "near" or verb == "aim" then
     if verb == "aim" then s.range = math.floor(look()) return reply("ok", s) end
     local r, h = hero.CapsuleComponent:GetScaledCapsuleRadius(), hero.CapsuleComponent:GetScaledCapsuleHalfHeight()
     local function floor(x, y)
-        local hit = trace({X=x,Y=y,Z=c.Z+130}, {X=x,Y=y,Z=c.Z-e.Z-150})
+        -- From 150 cm above the foot of the thing. From higher up the roof over a door was taken for its floor, d20ru61a op144.
+        local hit = trace({X=x,Y=y,Z=c.Z-e.Z+150}, {X=x,Y=y,Z=c.Z-e.Z-150})
         return hit and hit.ImpactNormal.Z >= 0.8 and hit.ImpactPoint.Z
     end
     local heading, tried = math.atan(at.Y-c.Y, at.X-c.X), 0

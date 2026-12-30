@@ -79,6 +79,11 @@ KNOWLEDGE: EXP-0941 and 0942, house rules 37 and 48, game and automation routes,
 
 [AI] Claude chat 34878f1f-9a93-4179-a7b3-750ffbc7baf4 joined the board as coord060. The operator of the game and the stand is coord060 from the moment coord48 finishes the running launcher rounds, restores everything and frees the lock. coord48 keeps integration, pair47, routes47, the top of STATUS and the shift. No successor, no new helper and no publication by coord060. [/AI]
 
+<a id="basic-actions"></a>
+[OWNER] 18:05 Minsk, to coord061, on the report that talk, taking things and doors of the general player had not run yet · «Научитесь это все быстро и эффективно делать в игре. Это инструментарий базовых действий, которые постоянно в игре будут использоваться для тестов многих модов. Этот инструментарий должен у нас быть отлажен, чтобы мы через него быстро и умело работали.»
+
+[AI] The order stands in house rule 48 and as phase 2a of epic 88. The live acceptance of each basic action began in d20ru61a the same minute. [/AI]
+
 ## 30 December 2026 · Release objective
 
 [OWNER] 17:23:01 Minsk · «А все моды новые в 0.6.0 протестировали и пофиксили уже?» 17:23:29 · «Что ты собрался интеграцию уже делать и план выпуска тогда»

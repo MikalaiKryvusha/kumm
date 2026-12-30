@@ -5,7 +5,8 @@ RUN is a protected run whose loaded world is checked, .work/coord33/runs/RUN/wor
 rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
 
   case ID NAME ...    the case and the files it depends on, a pass is kept in komp_evidence.json, the next case line ends it
-  turn THING          look towards it from any distance   disabled THING
+                      with pictures it stays open until «komp_evidence.py seen ID WORDS»
+  turn THING          look towards it from any distance   face RECORD   towards the nearest creature of it   disabled THING
   cmd LINE            a console line                      go LINE             a travel, 45 s and 30 s from the load, inside Tamriel 45 s without a load
   jump LINE           the same without waiting for a load, for another world than Tamriel
   near THING          stand beside it and look at it      aim THING    only look      enter THING | CAPTION | VERB   a door with a load
@@ -15,9 +16,9 @@ rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
   say WORDS           a reply, waits for the answer       offer A | B         exactly these replies     heard WORDS   was said since
   take NAME [n]       from the container                  put NAME [n]        into it, moves the whole row, n is its count
   continue QUEST      close the quest popup               continue? QUEST     if one comes within 3 s
-  message WORDS [| BUTTON]    toast WORDS                 close  close?       the loot or the talk, the world comes back
+  message WORDS [| BUTTON [| load]]    load when the button leads to another cell    toast WORDS                close  close?       the loot or the talk, the world comes back
   window NAME   cell THING   stage QUEST n   running QUEST 0|1   have player|THING ITEM n   dry   walk SECONDS
-  sites route|places46 ARGS   view NAME   note WORDS
+  sites route|places46 ARGS   view NAME   the film, no operation   shot NAME   one 4K picture   note WORDS
 
 The step after an action begins with the first reply of the game that fits. A refusal, another window, a wrong count or a lost
 answer ends the play, nothing is sent twice. Everything read goes to .work/plays/RUN/NAME.jsonl, pictures are looked at afterwards.
@@ -82,7 +83,7 @@ class Player:
         self.cam, self.forms, self.order = cam, forms, [Path(p).stem.lower() for p in order]
         self.travel, self.log, self.clock, self.sleep = travel, log, clock, sleep
         self.folder, self.run, self.boot, self.film = folder, run, boot, FILM/run
-        self.said, self.last, self.after = [], None, ""
+        self.said, self.last, self.after, self.look = [], None, "", []
         self.pack, self.ledger, self.again, self.case = pack, ledger or komp_evidence.LEDGER, again, None
 
     # What the game says.
@@ -104,17 +105,21 @@ class Player:
         return self.last
 
     def act(self, verb, one="", two=""):
+        start = self.clock()
         seen = self.ask(verb, one, two)
         check(seen["state"] in ("ok", "sent"), f"{verb} {one}: {seen.get('why')}, window {seen['window']}")
+        check(self.clock() - start <= 15, f"{verb} {one}: the answer came after {self.clock() - start:.0f} s, look before anything else")
         return seen
 
     def until(self, fits, words, seconds=10):
+        """The first reading that fits. An answer behind the deadline decides nothing, however well it fits."""
         end = self.clock() + seconds
         while True:
             seen = self.ask("read")
-            if fits(seen):
+            late = self.clock() > end
+            if fits(seen) and not late:
                 return seen
-            check(self.clock() < end, f"{words}, window {seen['window']}")
+            check(not late, f"{words}, window {seen['window']}")
             self.sleep(0.15)
 
     def count(self, holder, item):
@@ -143,14 +148,66 @@ class Player:
         check(how != "holds" or self.again, f"{name} is proven on the same files: {words}. A repeat needs --again and a reason")
         komp_evidence.files(self.pack, files)
         self.keep()
-        self.case = name, files
+        self.case, self.look = (name, files), []
         return self.again or words
 
     def keep(self):
         """The end of a case: everything since its line has passed."""
         if self.case and self.folder:
-            komp_evidence.store(self.case[0], self.pack, f".work/plays/{self.run}", self.case[1], self.ledger)
-            print(self.case[0], "is proven for these files", flush=True)
+            komp_evidence.store(self.case[0], self.pack, f".work/plays/{self.run}", self.case[1], self.ledger, self.look)
+            print(self.case[0], "is proven for these files" + (f", now look at {', '.join(self.look)}" if self.look else ""), flush=True)
+
+    def do_markers(self, rest):
+        """Compare world-map places and check the compass around a site, in Tamriel units."""
+        import math
+
+        before = rest == "before"
+        if not before:
+            x, y, radius = map(float, rest.split())
+            prior = getattr(self, "_marker_start", None)
+            self._marker_start = None
+            check(prior and radius > 0, "missing reference for markers")
+        hud = self.act("markers", "hud")
+        check(hud["free"] and hud["world"] == "L_Tamriel" and hud["compass"], "no compass control")
+        check(all(0 <= k <= 12 and math.isfinite(d) and d >= 0 for k, _, d in hud["compass"]), "bad compass")
+        self.act("markers", "open", hud["owner"])
+        end = self.clock() + 8
+        while True:
+            page = self.act("markers", "map", hud["owner"])
+            if page.get("map"):
+                break
+            check(self.clock() < end, "no world map")
+            self.sleep(0.2)
+        self.act("markers", "close", page["menu"])
+        self.until(lambda s: s["free"], "map did not close")
+        check(all(0 <= k <= 15 and math.isfinite(u) and math.isfinite(v)
+                  for k, _, u, v in page["map"]), "bad map")
+        places = sorted(row for row in page["map"] if 1 <= row[0] <= 12)
+        hero = [row[2:] for row in page["map"] if row[0] == 14]
+        check(places and len(hero) == 1 and page["zoom"] > 0, "incomplete map controls")
+        check(page["at"] == hud["at"], "movement during map read")
+        # UE cm to Tamriel coordinates, as in komp_common047.to_world.
+        at = [hud["at"][0] / 1.42875, -hud["at"][1] / 1.42875]
+        snapshot = (hud["owner"], page["zoom"], places, hero[0], at)
+        if before:
+            self._marker_start = snapshot
+        else:
+            check(snapshot[:2] == prior[:2], "different player, world or zoom")
+            check(places == prior[2], "world map places changed")
+            check(math.dist(at, (x, y)) <= radius, "not at the site")
+            # Calibrate each map axis against the two readings of the player icon.
+            scale = []
+            for i in range(2):
+                step = at[i] - prior[4][i]
+                delta = hero[0][i] - prior[3][i]
+                check(abs(step) > 50 and abs(delta) > 1e-8, "map calibration failed")
+                scale.append(step / delta)
+            for _, name, u, v in places:
+                pos = [at[i] + (p - hero[0][i]) * scale[i] for i, p in enumerate((u, v))]
+                check(math.dist(pos, (x, y)) > radius, "map marker at site " + name)
+            for _, name, distance in hud["compass"]:
+                check(distance > radius + math.dist(at, (x, y)), "compass marker near site " + name)
+        return dict(map=len(places), compass=len(hud["compass"]), zoom=page["zoom"], position=at)
 
     def do_turn(self, rest):
         """Look towards it, near or far, nothing is asked of the caption."""
@@ -211,8 +268,17 @@ class Player:
         """A door with a load behind it: the same press, then the holds of a travel."""
         ref, words, focus = self.words(rest)
         fits = words[1:2] and words[1] in focus["words"] and not focus["steal"]
-        check(fits and (words[2:] == ["key"] or not LOCKS & set(focus["words"])), f"closed: {focus}")
-        timing = self.travel(self.cam.desk, lambda: self.act("use", ref))
+        locked = bool(LOCKS & set(focus["words"]))
+        check(fits and (words[2:] == ["key"] or not locked), f"closed: {focus}")
+
+        def press():
+            self.act("use", ref)
+            if locked:
+                # The game names the key it has used and waits for the button. d20ru61a op060, frame 0794.
+                seen = self.until(lambda s: s["window"] == "message", "no word about the key", 8)
+                self.log(dict(key=seen["labels"]))
+                self.act("press", "")
+        timing = self.travel(self.cam.desk, press)
         self.until(lambda s: s["free"], "no control behind the door")
         return timing
 
@@ -234,6 +300,13 @@ class Player:
         wanted = {f"{self.thing(x):08X}" for x in wanted.split(",") if x.strip()}
         check(not wanted or wanted <= {p["record"] for p in near}, f"only {near}")
         return near
+
+    def do_face(self, rest):
+        """Look at the nearest creature of this record. One made by a command has no name of its own to turn to."""
+        near = [p for p in self.do_who("40") if int(p["record"], 16) == self.thing(rest) and not p["hidden"]]
+        check(near, f"nobody of {rest} within 40 m")
+        one = min(near, key=lambda p: p["away"])
+        return f"{one['ref']} at {self.act('aim', one['ref'])['range']} cm, {'dead' if one['dead'] else 'alive'}"
 
     def do_gold(self, rest):
         change = int(rest) - self.count("player", "Oblivion:F")
@@ -288,7 +361,10 @@ class Player:
         seen = self.until(lambda s: s["window"] != "loot" or rows(s, own) == 0, f"{name} does not move", 6)
         if seen["window"] == "loot":
             check(rows(seen, other) == rows(before, other) + int(n or 1), f"{name} is not on the other side")
-        return seen["window"]
+            return f"{name} moved, both sides counted"
+        # A quest popup may cover the list. Then only the native count of the next line can tell where the thing is.
+        check(seen["window"] == "quest" and self.after == "have", f"{name}: the list is gone uncounted, window {seen['window']}")
+        return f"not counted here, window {seen['window']}"
 
     def do_take(self, rest):
         return self.move("take", rest)
@@ -311,11 +387,16 @@ class Player:
         return "no popup"
 
     def do_message(self, rest):
-        words, _, button = (p.strip() for p in rest.partition("|"))
+        words, button, load = ([p.strip() for p in rest.split("|")] + ["", ""])[:3]
         seen = self.until(lambda s: s["window"] == "message", "no message")
-        check(words in seen["labels"], f"another message {seen['labels']}")
+        check(words in [x.strip() for x in seen["labels"]], f"another message {seen['labels']}")  # the game leaves a space behind
+        if load:
+            check(load == "load", "only the word load may stand there")
+            timing = self.travel(self.cam.desk, lambda: self.act("press", button))
+            self.until(lambda s: s["free"], "no control after the load")
+            return timing
         self.act("press", button)
-        self.until(lambda s: s["window"] != "message" or words not in s["labels"], "the message stays", 6)
+        self.until(lambda s: s["window"] != "message" or words not in [x.strip() for x in s["labels"]], "the message stays", 6)
 
     def do_toast(self, rest):
         end = self.clock() + 4
@@ -380,10 +461,30 @@ class Player:
 
     def do_view(self, rest):
         """The stand records the hidden desktop all the time, so a picture is the newest frame of it. No operation is spent."""
+        since = time.time()
         time.sleep(1.2)
-        frame = max((p for p in self.film.glob("*.webp")), key=lambda p: p.stat().st_mtime)
-        shutil.copyfile(frame, self.folder/f"{rest}.webp")
-        return frame.name
+        # The newest file may still be written, 1294.webp of d20ru61a was copied empty. A whole one names its own length.
+        for frame in sorted(self.film.glob("*.webp"), key=lambda p: p.stat().st_mtime, reverse=True)[:6]:
+            raw = frame.read_bytes()
+            if frame.stat().st_mtime >= since and raw[:4] == b"RIFF" and len(raw) == int.from_bytes(raw[4:8], "little") + 8:
+                (self.folder/f"{rest}.webp").write_bytes(raw)
+                self.look.append(rest + ".webp")
+                return frame.name
+        raise Stop("no whole picture since the line began")
+
+    def do_shot(self, rest):
+        """One 4K picture for the notes or the gallery, the host makes it. It costs an operation."""
+        desk = self.cam.desk
+        made = desk.run/f"op{desk.n:03}.webp"
+        try:
+            desk.call("view", [])
+        except Exception as why:
+            # The host answers «captured» to a picture, the client lets only «OK …» pass. Identity and intent it has checked before that.
+            check(str(why) == "refused operation captured" and made.is_file() and made.stat().st_size, f"no picture: {why}")
+            desk.n, desk.blocked = desk.n + 1, False
+        shutil.copyfile(made, self.folder/f"{rest}.webp")
+        self.look.append(rest + ".webp")
+        return f"{made.name}, {made.stat().st_size >> 10} KiB"
 
     def do_sites(self, rest):
         what, *args = self.fill(rest).split()
@@ -400,7 +501,7 @@ class Player:
             start, first = self.clock(), self.cam.desk.n
             try:
                 seen = getattr(self, "do_" + verb.replace("?", "_maybe"))(rest)
-            except Stop as why:
+            except (Stop, TimeoutError) as why:
                 self.log(dict(line=number, step=f"{verb} {rest}", stopped=str(why), next=self.cam.desk.n))
                 print(f"{number:3} STOP {verb} {rest}\n    {why}", flush=True)
                 return False
@@ -411,6 +512,20 @@ class Player:
         return True
 
 
+def quick(cam):
+    """Camera.lua gives the same script to luac before every request, 128 ms each. Once for each script is enough."""
+    known, plain = set(), cam.lua
+
+    def lua(body, arg=""):
+        if body not in known:
+            known.add(body)
+            return plain(body, arg)
+        return cam.desk.call("lua", ["local function photo(arg)\n" + body + "\nend\n"
+                             "local ok,res=pcall(photo,arg) if not ok then return 'ERROR '..tostring(res) end return res", arg])
+    cam.lua = lua
+    return cam
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("run")
@@ -419,7 +534,7 @@ def main():
     cli.add_argument("--name")
     cli.add_argument("--case", help="only this case of the file")
     cli.add_argument("--again", default="", help="why a proven case is played once more")
-    cli.add_argument("--copies", type=Path, default=Path(".work/coord47/pair20"))
+    cli.add_argument("--copies", type=Path, help="the protected receipt pair, coord47/pair20 of .work by default")
     cli.add_argument("--voice", default="SynthVoiceRu")
     cli.add_argument("--catalog-sha")
     a = cli.parse_args()
@@ -436,9 +551,9 @@ def main():
     if shutil.disk_usage(WORK).free <= 120 << 30:
         raise SystemExit("less than 120 GiB on the drive")
     world = json.loads((WORK/"coord33/runs"/a.run/"world19.json").read_text("utf8"))
-    copies = a.copies.absolute()
+    copies = (a.copies or WORK/"coord47/pair20").absolute()
     stand = Stand(a.run, a.run[3:5], a.voice, catalog_sha=a.catalog_sha)
-    cam = stand.camera(copies, digest((copies/"installation.json").read_bytes()), world["session"], world["pid"], world["started"], a.n)
+    cam = quick(stand.camera(copies, digest((copies/"installation.json").read_bytes()), world["session"], world["pid"], world["started"], a.n))
     order = pre.variants(pre.pinned(stand.pack/"catalog.json", stand.recipe))["full", stand.lang, stand.voice]["plugins"]
     folder = WORK/"plays"/a.run
     folder.mkdir(parents=True, exist_ok=True)

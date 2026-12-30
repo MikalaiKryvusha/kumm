@@ -1,4 +1,100 @@
 {
+ "M28": {
+  "names": [
+   "ORWOUnleveled",
+   "KrinikOblivionNPCManagerAnimals",
+   "KrinikWorldCompatibility"
+  ],
+  "digest": "ab50f8ff400dbc51a8c7e994af5dff30508e8ff0bd8ed53a1c76c44a8cb25be3",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/KrinikOblivionNPCManagerAnimals.esp|c25b7e32436f5023",
+   "OblivionRemastered/Content/Dev/ObvData/Data/KrinikWorldCompatibility.esp|7b0a081422de9501",
+   "OblivionRemastered/Content/Dev/ObvData/Data/ORWOUnleveled.esp|ac37033870b4d4df",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/ORWOUnleveled.ini|6f19c4c132479eb5"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:21",
+  "seen": "2026-12-30 18:23 coord061: snow_wolf.webp and boar.webp, Снежный волк by name, big and white beside a common wolf, the trophy boar beside him, both stand on the ground"
+ },
+ "M29": {
+  "names": [
+   "Spirits.esp",
+   "Spirits.ini",
+   "KrinikWorldCompatibility"
+  ],
+  "digest": "b0978164ba1396c8de6ca01dabc2a679e482088c1c6c11de7abc265a07f2dab7",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/KrinikWorldCompatibility.esp|7b0a081422de9501",
+   "OblivionRemastered/Content/Dev/ObvData/Data/ORWO - Ghosts and Spirits.esp|33e1a2d44742cbdb",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/ORWO - Ghosts and Spirits.ini|21718f5e5ce144b4"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:15",
+  "seen": "2026-12-30 18:23 coord061: revenant.webp and mudcrab.webp, Скверна восставшего by name, glowing armour and helmet, health bar 20/20"
+ },
+ "M30": {
+  "names": [
+   "Waters.esp",
+   "Waters.ini",
+   "KrinikWorldCompatibility"
+  ],
+  "digest": "e55270a564d9c79d6254e24b581de9ceba742f784a64ed3a329cd6e0bc9648ff",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/Dangerous Waters.esp|23000793273830fa",
+   "OblivionRemastered/Content/Dev/ObvData/Data/KrinikWorldCompatibility.esp|7b0a081422de9501",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/Dangerous Waters.ini|31b518ba8d9f6cce"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:22",
+  "seen": "2026-12-30 18:23 coord061: crab.webp, Старый грязевой краб by name, huge, at the shallows between the reeds, a common crab behind it"
+ },
+ "M36": {
+  "names": [
+   "LI_EmpireHeart"
+  ],
+  "digest": "7d3bd9185a52f0b8738346897203332f68a6501b2c96dc6ca51df70927a02bcb",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart.esp|391276ee3e5f72ac",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_Lumiere_Patch.esp|885b3982554c3966",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_RabbitsIC_Patch.esp|899669efc49540fa",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/LI_EmpireHeart.ini|c1e115309e89dffb"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:13"
+ },
+ "M38": {
+  "names": [
+   "pellsgatemonkey",
+   "MagicLoader_P.ucas"
+  ],
+  "digest": "bd30de5eaac02ee29f428923cff07bc30fe8e617a87ff7df2a4826b701e5c5b0",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/pellsgatemonkey.esp|4ff50ff6cf500698",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|5d763c63cdf76f83",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|860a8d6b0654c8e6",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:20",
+  "seen": "2026-12-30 18:23 coord061: cemetery.webp, broken slabs on their bases in the grass with flowers, nothing hangs in the air"
+ },
+ "M42": {
+  "names": [
+   "ULPCityIsle"
+  ],
+  "digest": "2e8c08dae8cfc6d565cec83a3f93fd02d443421bc867eac667e26ce3930c4ae5",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/ULPCityIsle.esp|dcb9ebb077b17edf"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:24"
+ },
  "static48_full13": {
   "names": [
    ".esp",

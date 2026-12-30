@@ -1,0 +1,45 @@
+case M37B OuterSuburbs_AIO KrinikAnvilDock
+# d20 Full RU. DOOR327.md B. d153738batch40b op004 loads the port, op008 is the dry B approach.
+# Only this initial approach may place the hero. The exterior door's persistent parent is not the player CELL.
+go cow Tamriel -49 -9
+near OuterSuburbs_AIO:4D2C
+cell Oblivion:AC25
+dry
+# d20 sTargetTypeOpenDoor, LOC_FN_KR46605F36A0B4FC7C21. Require the complete HUD caption (d1743rupier op011).
+enter OuterSuburbs_AIO:4D2C | Дверь: Постоялый двор Анвила | Открыть
+cell Oblivion:308C9
+dry
+
+# d1743rupier op020 has four doors. 4F13 is the locked neighbour. Only 4E86 links back to 4D2C.
+aim OuterSuburbs_AIO:4E86
+# LOC_FN_AnvilCoastline, d1743rupier op022. A bare Дверь fails even if the model has the destination.
+enter OuterSuburbs_AIO:4E86 | Дверь: Абесинское море | Открыть
+cell Oblivion:AC25
+dry
+# No relocation after exit. Turn from the landing, walk toward the same door and check support again.
+turn OuterSuburbs_AIO:4D2C
+walk 0.3
+dry
+window world
+
+case M37H OuterSuburbs_AIO MagicLoader_P.ucas
+# SALE37.md manor. d20 ACTI 7738, script 6DD2. Set only the difference from the current wallet.
+go cow Tamriel -46 -4
+near OuterSuburbs_AIO:496E
+cell Oblivion:AB89
+gold 40000
+have player OuterSuburbs_AIO:6DD0 0
+have player OuterSuburbs_AIO:4B2E 0
+# LOC_FN_KR83F9EEF62EC8A3D709, sTargetTypeActivate. Refuse a different caption or verb.
+use OuterSuburbs_AIO:496E | Продаётся | Активировать
+# MessageBox KR5B531269CE97FB6BEF. Button 0 KR91E745339D56949CB6, button 1 KRA94324ED432AB21F7A.
+window message
+have player Oblivion:F 40000
+message Продаётся поместье «Хиллридж». Цена 40 000 золотых. | Купить
+# Message KR986370BBCCEB14C996. The key must belong to Hillridge, never to the lighthouse.
+toast Вы купили поместье «Хиллридж».
+have player Oblivion:F 0
+have player OuterSuburbs_AIO:6DD0 1
+have player OuterSuburbs_AIO:4B2E 0
+disabled OuterSuburbs_AIO:496E
+window world

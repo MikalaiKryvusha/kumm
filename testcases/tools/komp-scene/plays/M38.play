@@ -1,0 +1,9 @@
+# The small cemetery beside the farm of Pell's Gate. The farm and the dock were seen in d4, the slabs have no name and so no caption.
+case M38 pellsgatemonkey MagicLoader_P.ucas
+go cow Tamriel 4 6
+cell Oblivion:5FE8
+near pellsgatemonkey:2BBD
+dry
+view cemetery
+shot cemetery4k
+window world

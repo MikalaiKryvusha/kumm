@@ -1,0 +1,10 @@
+case M40 Miauras
+# SHORT46.md, group flies. No activation on static scenery. Use the d4 foot position, not the firefly coordinates.
+cmd set gamehour to 21
+go cow ICElvenGardensDistrict 6 17
+jump player.positionworld 26500 71600 3605 55 ICElvenGardensDistrict
+cell Oblivion:1BCF4
+dry
+view fireflies
+shot fireflies4k
+window world

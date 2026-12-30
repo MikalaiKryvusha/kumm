@@ -9,7 +9,8 @@ import re
 import sys
 import time
 
-WORK = Path.cwd().resolve() / ".work"
+# The stand lies in the .work of the main KUMM folder. A shell that stands elsewhere names that folder in KUMM_ROOT.
+WORK = Path(os.environ.get("KUMM_ROOT") or Path.cwd()).resolve() / ".work"
 ARCHIVE = WORK / "coord45/drinks45"
 OUTPUT = WORK / "coord47/routes47/candidates"
 GAME = Path("D:/Games/Oblivion/Oblivion_Remastered")
@@ -63,6 +64,26 @@ def _pair(folder):
     a, b = [p.read_bytes() for p in paths]
     need(a == b, "receipt pair differs")
     return a
+
+
+def kept_sha(sha):
+    """The digest of a file, read again only when its size, write time or identity has changed.
+
+    A request to the game was checked six times over, and every check hashed the launcher of 22 MB, the catalogue and both receipts.
+    600 of 964 ms of a request went there, the game itself needed 28, d20ru61a op066 to op099."""
+    known = {}
+
+    def kept(path):
+        s = os.stat(path)
+        now = s.st_size, s.st_mtime_ns, s.st_ino, s.st_dev
+        if known.get(path, (None,))[0] != now:
+            found = sha(path)
+            # Two writes within one tick of the clock leave the same time. A file as fresh as that is read every time.
+            if time.time() - s.st_mtime < 2:
+                return found
+            known[path] = now, found
+        return known[path][1]
+    return kept
 
 
 def _lease_check(path, run, status):
@@ -182,13 +203,14 @@ class Stand:
         sys.path.insert(0, str(WORK / "coord33"))
         import shore_route44 as host
         # Keep the host checks and immutable bindings private to this instance.
+        kept = kept_sha(host.sha)
         current = desk.functions(code, ["current"], vars(host) | dict(
-            name=self.run, RECEIPT=sha, PACK=self.pack, CAT=self.recipe,
+            sha=kept, name=self.run, RECEIPT=sha, PACK=self.pack, CAT=self.recipe,
             lease=_lease_check(LOCK, self.run, host.lease()))).current
 
         def witness():
             current()
-            need(host.i.identity(run) == who and host.sha(host.MAIN) == host.NEW and
+            need(host.i.identity(run) == who and kept(host.MAIN) == host.NEW and
                  all((folder/k).read_bytes() == v for k, v in files.items()) and
                  digest(_pair(Path(copies).absolute())) == sha, "changed desk, receiver or copies")
             need(api.o.identity(run, pid, started, boot, time.time()) == who, "stale session")

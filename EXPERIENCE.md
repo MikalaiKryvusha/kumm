@@ -210,6 +210,26 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0946 · 2026-12-30 · ❌→✅ · #oblivion #stand #performance #tools
+class: the-guard-costs-more-than-the-work
+mechanized: route_stand.py `kept_sha`, prove_fast.py of .work/coord061 is red on a file changed within one tick of the clock.
+**Context:** KRINIK wanted the basic actions of the game remote fast. A short line of play.py took 3 to 5 s, everybody blamed the game.
+**Tried / did:** Split 34 requests of d20ru61a into four parts from the times of the files and the log of the game.
+**Result:** ❌ of 964 ms the script in the game needed 28, picking it up 168, and 600 ms went into our own checks: the launcher of 22 MB, the catalogue and two receipts hashed about six times per request, Node started for the lock each time, luac for the same script each time. ✅ a digest is kept while size, write time and identity of the file stay, 103 ms became 0.2 with the same answers. The first version missed a file rewritten within the same tick of the Windows clock, so a file younger than two seconds is always read, the rule of Git for its index.
+**Lesson:** Measure where a slow step spends its time before touching the slow-looking part. A check belongs to a change, not to a call. A cache is proven by the case it could miss.
+**Repro:** `python -I -X utf8 .work/coord061/parts.py d20ru61a 66 100` · [run](testcases/reports/2026-12-30_coord061.md).
+**Trigger:** a tool that feels slow, a guard inside a loop, a cache keyed by the write time.
+
+### EXP-0945 · 2026-12-30 · ❌→✅ · #oblivion #testing #evidence #media
+class: proven-by-the-model-seen-by-nobody
+mechanized: komp_evidence.py keeps a case with pictures under «look» until `seen CASE WORDS`, test_a_picture_waits_for_an_eye.
+**Context:** The tour of d20ru61a stored M28 and M30 as passed. The people list of the game named a wolf and a crab within 8 m.
+**Tried / did:** Opened the pictures. Coordinator 49 and the independent reviewer found the same from the ledger.
+**Result:** ❌ the wolf was a beast of the old game and no new one, the crab was a strip of shell at the lower edge, the picture of the wolf was an empty file, copied while it was written. ✅ both played again with `face`, Снежный волк and Старый грязевой краб stand on the pictures by name.
+**Lesson:** The model proves that a thing is there, only an eye proves how it looks. Ask first which record is new before calling a sighting a pass of the mod.
+**Repro:** `python -I -X utf8 testcases/tools/test_komp_evidence.py` · [run](testcases/reports/2026-12-30_coord061.md).
+**Trigger:** a visual case that ends green without anybody naming what is on the picture.
+
 ### EXP-0944 · 2026-12-30 · ❌→✅ · #oblivion #release #testing #evidence
 class: expected-label-from-own-fixture
 mechanized: testcases/tools/komp-scene/test_route_agni.py replays the archived prompt and refuses the old verb even with an explicit override. The d20 static check is pinned in testcases/komp_evidence.json.

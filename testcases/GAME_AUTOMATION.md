@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+D20 Fixed uses the bootstrap and the live pawn check with one submitted fru1 confirmation. Full uses the loader and SDK events. [Offline binding and limits](reports/2026-12-30_coord49.md#checks) · [operator commands](tools/komp-scene/ROUTE_FIXED.md). Live Fixed acceptance remains open.
+
 **Words come from the model, not from a frame.** A whole branch runs as one script on a disposable copy by [play.py](tools/komp-scene/play.py), a case is a list of lines in [plays](tools/komp-scene/plays). In d20ru60a 59 of 64 s of a conversation were the operator reading frames. [Rule 48](../HOUSE_RULES.md) · [run](reports/2026-12-30_coord060.md).
 
 Opening Reman's body shows the quest update above the loot list: GameMenuStack holds the Container, ModalStack the QuestSkillPopup. Close it with continue_quest(over_list=True), the same list has to come back. d20ru60a op017 to op021.
@@ -26,3 +28,5 @@ The registered work area covers the reusable scenario tools. For a new wrapper a
 Full RU d19: use visual_parts.py for prompt and exit evidence only. Load buttons score 0.978, require both warning lines and question. [Visual controls](tools/komp-scene/VISUAL_PARTS.md) · [independent replay](reports/2026-12-30_coord47.md#opencv).
 
 Full d19: two blank EN group captions coexist with visible Latin controls. The centered red reticle occurs on both prompt rows. [Red reticle and caption checks](tools/komp-scene/VISUAL_EVIDENCE.md). Missing red pixels never prove permission. [Rule 37](../HOUSE_RULES.md) requires lossless WebP for pixel measurements. Keep one copy per unique sample. A region and a semantic key suffice for routine lookups.
+
+D20ru61a: a run lives 2100 s from the file `active` and 500 requests, the host then closes the game by itself. After a jump the words of the prompt can still belong to the thing looked at before, op032 to op033, so the reference and the caption are compared after the caption has changed. [Review](../.work/coord060/review.md), findings 6 and 13 · [run](reports/2026-12-30_coord061.md).

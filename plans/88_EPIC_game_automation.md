@@ -32,6 +32,16 @@ Exit. Reproduce the baseline, run the real readers against archived evidence and
 
 Enter each route with a checked implementation, matching recipe and verified recovery. Verify [case 325](../bugs/325_komp_settlement_quest_containers.md) first, with the corrected D2 placement and independent D0 control. Compare the player's view, actual quest stages, inventory and elapsed times. Compare independent branches on two clients only after the current guard qualifies. Exit with a verified improvement, complete restore and recorded remaining release risks. A rehearsal never counts as gameplay.
 
+### 2a · The kit of basic actions
+
+[KRINIK's order, 30 December 18:05](../PROJECT_HISTORY.md#basic-actions). Goal: any mod is walked through by a short list of lines, at the speed of the game. Tool: [play.py](../testcases/tools/komp-scene/play.py) with [screen.lua](../testcases/tools/komp-scene/screen.lua), rule 48.
+
+- [ ] Every command has one live pass on d20 with its seconds: near, use, enter, say, offer, take, put, continue, message, toast, close, walk, gold, jump, hold, turn, disabled.
+- [ ] Every command refuses once in the game where it has to: a wrong caption, a red prompt, a lock, a reply that is not offered.
+- [ ] An offline suite with a fake game goes red on a double press, a lost answer, a wrong count and another window.
+- [ ] One acceptance play of all commands on one loaded world, run by one line, with a table of seconds and the limit for each. Target: no step waits longer than the game does, apart from the 45 s and 30 s of a travel.
+- [ ] Two people, two containers and two doors of different mods pass without a change of the tool.
+
 ### 3 · Replace the slower path
 
 Use the observations from phase 2 to promote the validated routes. Reuse the components for another 0.6.0 case. Check a fresh session can start without rediscovery and demonstrate the same refusals. Retire only superseded instructions and preserve the original evidence. The operational plan for each later phase follows the previous review.
