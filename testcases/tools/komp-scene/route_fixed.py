@@ -1,4 +1,4 @@
-"""[NOT-TESTED live] Operator only. Fixed d20 lease, settings, fru1 selection and protected System exit."""
+"""[TESTED: 2026-12-30 · both Fixed loads, System exits and restoration · testcases/reports/2026-12-30_coord49.md#fixed-editions] Operator only. Fixed d20 lease, settings, fru1 selection and protected System exit."""
 
 import argparse
 import hashlib
@@ -271,7 +271,7 @@ def main():
     lease(s.run)
     if a.op in route_exit.PHASES:
         need(a.boot and a.pid and a.started,"original session, PID and start required")
-        a.phase = a.op
+        a.phase = vars(a).pop("op")  # route_exit names its own op for every step
         print(json.dumps(route_exit.run(s,a),ensure_ascii=False))
         return
     read = route_load.reader(s,a.copies,a.sha)

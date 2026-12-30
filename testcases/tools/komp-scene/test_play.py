@@ -163,7 +163,13 @@ class PlayerChecks(unittest.TestCase):
 
     def test_second_late_read(self):
         cam = Camera(chest(), chest(), LOOT, late="read")
+        send = cam.lua
+        def at_most_two(body, selector):
+            self.assertLessEqual(cam.desk.n, 2, "repeated late reads")
+            return send(body, selector)
+        cam.lua = Mock(side_effect=at_most_two)
         self.verify(cam, USE, False, [])
+        self.assertEqual(cam.lua.call_count, 2)
         self.assertEqual(cam.desk.n, 3)
 
     def test_slow_logged(self):
@@ -382,6 +388,32 @@ class PlayerChecks(unittest.TestCase):
             self.assertEqual(cam.desk.n, n)
         p.deadline, cam.desk.n = 100, 489
         p.fit_case(play.parse("go coc FortMagia02"))
+
+    def test_kit_offer_and_running(self):
+        source = ROOT/".work/coord33/runs/d19ru46b"
+        ru = json.loads((source/"op026.out").read_bytes()).split("\t")[-1].partition("=")[2]
+        reply = json.loads((source/"op031.out").read_bytes()).split("\t")[3]
+        en = ROOT/".work/plays/d20enfull61a/WATERFRONT_EN_22.jsonl"
+        state = [json.loads(row).get("screen", {}) for row in en.read_text("utf8").splitlines()]
+        initial = next(row for row in state if row.get("window") == "dialogue" and not row["speaking"] and row["options"])
+        for file, choices in (("KIT", initial["options"]), ("KIT_RU", [ru])):
+            script = play.parse((HERE/"plays"/(file+".play")).read_text("utf8"))
+            commands = {v: arg for _, v, arg in script}
+            self.assertEqual(commands["running"], "LI_EmpireHeart:4772 1")
+            self.assertEqual(commands["stage"], "LI_EmpireHeart:4772 10")
+            self.assertIn(commands["say"].split(" | ")[1], choices)
+            if file == "KIT_RU":
+                self.assertIn(commands["heard"], reply)
+            talk = dict(window="dialogue", speaking=False, options=choices)
+            self.verify(Camera(talk), "offer "+commands["offer"], True, [])
+            self.verify(Camera(dict(talk, options=choices+["Extra"])), "offer "+commands["offer"], False, [])
+            p = client(Camera())
+            p.order.append("li_empireheart")
+            p.forms.form = lambda n: 5000 if n == 0x01004772 else 0
+            p.do_running(commands["running"])
+            p.forms.read = lambda a, size: bytes([4])
+            with self.assertRaises(play.Stop):
+                p.do_running(commands["running"])
 
     def test_say(self):
         talk = dict(window="dialogue", speaker="Alice", speaking=False, line="Hi", options=["Yes", "No"])

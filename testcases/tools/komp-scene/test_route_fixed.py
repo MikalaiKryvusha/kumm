@@ -1,6 +1,7 @@
 """Offline Fixed launcher checks. Never take a lease, change settings, publish or start."""
 
 from contextlib import ExitStack
+from types import SimpleNamespace
 from pathlib import Path
 import ast
 import json
@@ -12,6 +13,8 @@ import unittest
 from unittest.mock import patch, Mock
 
 HERE = Path(__file__).resolve().parent
+if not (HERE/"route_fixed.py").is_file():
+    HERE = (Path.cwd()/"testcases/tools/komp-scene").resolve()
 sys.path.insert(0,str(HERE))
 import route_fixed as f
 import test_stand19 as old
@@ -31,6 +34,27 @@ def host(files):
 
 
 class Tests(unittest.TestCase):
+    def test_exit_cli_hands_only_phase_to_route_exit(self):
+        # d20enfixed62a. route_exit.run adds its own op when constructing each desk job.
+        def dispatch(stand, args):
+            job = SimpleNamespace(**vars(args), op="menu_world", index=args.start, history_sha=PIN)
+            self.assertEqual((job.phase, job.op, job.index), (phase, "menu_world", 11))
+            self.assertIs(stand, factory.return_value)
+            return {"phase": job.phase}
+
+        for phase in ("page", "question", "exit", "review-page", "review-question"):
+            argv = ["route_fixed.py", phase, "d20enfixed62a", "en", "--copies", "unused", "--sha", PIN,
+                    "--boot", "1234567890abcdef", "--pid", "1234", "--started", "0x1.0p+30", "--start", "11"]
+            with self.subTest(phase=phase), patch.object(sys, "argv", argv), \
+                    patch.object(f, "Fixed") as factory, patch.object(f, "lease") as lease, \
+                    patch.object(f.route_exit, "run", side_effect=dispatch) as run, patch("builtins.print"):
+                factory.return_value.run = argv[2]
+                f.main()
+                factory.assert_called_once_with("d20enfixed62a", "en", "original")
+                lease.assert_called_once_with("d20enfixed62a")
+                run.assert_called_once()
+                self.assertNotIn("op", vars(run.call_args.args[1]))
+
     def test_receipt_replaced_between_approval_reads(self):
         from test_route_load import Prompt
         sys.path.insert(0,str(f.WORK/"coord33"))
