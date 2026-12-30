@@ -1,4 +1,4 @@
-case M37B OuterSuburbs_AIO KrinikAnvilDock
+case M37B OuterSuburbs_AIO KrinikAnvilDock MagicLoader_P. ML_LocRes_P.
 # d20 Full RU. DOOR327.md B. d153738batch40b op004 loads the port, op008 is the dry B approach.
 # Only this initial approach may place the hero. The exterior door's persistent parent is not the player CELL.
 go cow Tamriel -49 -9
@@ -22,7 +22,7 @@ walk 0.3
 dry
 window world
 
-case M37H OuterSuburbs_AIO MagicLoader_P.ucas
+case M37H OuterSuburbs_AIO MagicLoader_P. ML_LocRes_P.
 # SALE37.md manor. d20 ACTI 7738, script 6DD2. Set only the difference from the current wallet.
 go cow Tamriel -46 -4
 near OuterSuburbs_AIO:496E
@@ -31,7 +31,7 @@ gold 40000
 have player OuterSuburbs_AIO:6DD0 0
 have player OuterSuburbs_AIO:4B2E 0
 # LOC_FN_KR83F9EEF62EC8A3D709, sTargetTypeActivate. Refuse a different caption or verb.
-use OuterSuburbs_AIO:496E | Продаётся | Активировать
+use OuterSuburbs_AIO:496E | Продаётся | Активировать | message
 # MessageBox KR5B531269CE97FB6BEF. Button 0 KR91E745339D56949CB6, button 1 KRA94324ED432AB21F7A.
 window message
 have player Oblivion:F 40000

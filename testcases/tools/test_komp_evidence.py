@@ -66,14 +66,79 @@ class Cases(unittest.TestCase):
         self.assertEqual(e.state("M30", self.old, self.ledger)[0], "look")
         self.assertEqual(e.state("M36", self.old, self.ledger)[0], "holds")
 
-    def test_the_player_refuses_a_proven_case(self):
+    def test_skip_middle_and_keep_prior(self):
         import play
-        e.store("M36", self.old, "r.md", ["Heart"], self.ledger)
-        rows = play.parse("case M36 Heart\nnote after")
-        for again, done in (("", False), ("another language", True)):
-            p = play.Player(type("Cam", (), dict(desk=type("D", (), dict(n=1))))(), None, [], travel=None, log=lambda row: None,
-                            pack=self.old, ledger=self.ledger, again=again)
-            self.assertIs(p.play(rows), done)
+        e.store("B", self.old, "r.md", ["Heart"], self.ledger)
+        rows = play.parse("case A Heart\nnote a\ncase B Heart\nnote b\ncase C Water\nnote c")
+        calls = []
+        p = play.Player(type("Cam", (), dict(desk=type("D", (), dict(n=1))))(), None, [], travel=None,
+                        log=lambda row: None, pack=self.old, ledger=self.ledger, folder=Path(self.tmp.name))
+        p.do_note = calls.append
+        self.assertTrue(p.play(rows))
+        self.assertEqual(calls, ["a", "c"])
+        self.assertEqual(set(e.load(self.ledger)), {"A", "B", "C"})
+        self.assertEqual(e.load(self.ledger)["B"]["report"], "r.md")
+        p.again = "independent negative test"
+        self.assertTrue(p.play(rows))
+        self.assertEqual(calls[-3:], ["a", "b", "c"])
+
+    def test_variants(self):
+        ru = ("full", "ru", "SynthVoiceRu")
+        en = ("full", "en", "SynthVoiceRu")
+        path = self.old/"catalog.json"
+        data = json.loads(path.read_bytes())
+        data["profiles"] = [dict(id="full", language=lang, voice=ru[2], artifacts=["0"]) for lang in ("ru", "en")]
+        path.write_text(json.dumps(data))
+        e.store("A", self.old, "ru.md", ["Heart"], self.ledger, profile=ru)
+        for other in (en, ("fixed", *ru[1:]), (*ru[:2], "original")):
+            self.assertEqual(e.state("A", self.old, self.ledger, other)[0], "open")
+        e.store("A", self.old, "en.md", ["Heart"], self.ledger, profile=en)
+        self.assertIn("ru.md", e.state("A", self.old, self.ledger, ru)[1])
+        self.assertIn("en.md", e.state("A", self.old, self.ledger, en)[1])
+
+    def test_publication_interrupted(self):
+        from unittest.mock import patch
+        e.store("A", self.old, "r", ["Heart"], self.ledger)
+        prior = self.ledger.read_bytes()
+        with patch.object(e.os, "replace", side_effect=OSError("disk")), self.assertRaises(OSError):
+            e.store("B", self.old, "r", ["Water"], self.ledger)
+        self.assertEqual(self.ledger.read_bytes(), prior)
+        e.store("B", self.old, "r", ["Water"], self.ledger)
+        self.assertEqual(set(e.load(self.ledger)), {"A", "B"})
+
+    def test_two_writers(self):
+        import subprocess
+        code = ("from pathlib import Path\nimport sys\nsys.path.insert(0,sys.argv[1])\n"
+                "import komp_evidence as e\nfor i in range(40):\n"
+                " e.store(sys.argv[4]+str(i),Path(sys.argv[2]),'r',['Heart'],Path(sys.argv[3]))")
+        children = [subprocess.Popen([sys.executable, "-B", "-I", "-c", code, str(HERE),
+                                     str(self.old), str(self.ledger), who]) for who in ("A", "B")]
+        self.assertEqual([p.wait(timeout=20) for p in children], [0, 0])
+        self.assertEqual(len(e.load(self.ledger)), 80)
+
+    def test_removed(self):
+        e.store("M36", self.old, "r", ["Heart"], self.ledger)
+        new = pack(self.tmp.name, "d2", Water_esp="b")
+        self.assertEqual(e.state("M36", new, self.ledger)[0], "changed")
+
+    def test_missing_files_or_steps(self):
+        import play
+        with self.assertRaises(ValueError):
+            e.store("A", self.old, "r", [], self.ledger)
+        for data in ("case A", "case A Heart", "case A Heart\ncase B Water\nnote b"):
+            p = play.Player(type("Cam", (), dict(desk=type("D", (), dict(n=1))))(), None, [], travel=None,
+                            log=lambda row: None, pack=self.old, ledger=self.ledger, folder=Path(self.tmp.name))
+            self.assertFalse(p.play(play.parse(data)))
+            self.assertFalse(self.ledger.exists())
+
+    def test_text_inputs(self):
+        paths = list((HERE/"komp-scene/plays").glob("*.play"))
+        self.assertTrue(paths)
+        for path in paths:
+            for line in path.read_text("utf8").splitlines():
+                if line.startswith("case "):
+                    self.assertIn("MagicLoader_P.", line.split(), path.name)
+                    self.assertIn("ML_LocRes_P.", line.split(), path.name)
 
 
 if __name__ == "__main__":

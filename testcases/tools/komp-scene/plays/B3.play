@@ -1,0 +1,44 @@
+case B3 LI_EmpireHeart.esp LI_EmpireHeart.ini MagicLoader_P. ML_LocRes_P.
+# Full d20 RU SynthVoiceRu, fresh fru1. GUILD325.md, MATRIX13.md B0 and B3.
+# Script 008036. OnAdd during an active quest would start a different branch.
+stage Oblivion:34EA2 0
+running Oblivion:34EA2 0
+have player Oblivion:8032 0
+have player Oblivion:355ED 0
+have Oblivion:92A3 Oblivion:8032 0
+have LI_EmpireHeart:30BC Oblivion:8032 0
+cmd player.additem 00008032 1
+have player Oblivion:8032 1
+stage Oblivion:34EA2 0
+running Oblivion:34EA2 0
+
+# TG03Elven. Verify the running predicate separately. Never set 60.
+cmd StartQuest 00034EA2
+running Oblivion:34EA2 1
+stage Oblivion:34EA2 0
+cmd SetStage 00034EA2 50
+continue Эльфийская девица
+go coc IWMaroseHouse
+cell LI_EmpireHeart:3086
+near LI_EmpireHeart:30BC
+
+# LOC_FN_TG03MyvrynasCupboard, native 6F00B4F9. Stop on lock or red prompt.
+running Oblivion:34EA2 1
+stage Oblivion:34EA2 50
+have player Oblivion:8032 1
+have player Oblivion:355ED 0
+have Oblivion:92A3 Oblivion:8032 0
+have LI_EmpireHeart:30BC Oblivion:8032 0
+use LI_EmpireHeart:30BC | Буфет Миврины | Открыть | loot
+
+# No 12F6D8 script on this copy. Preserve the active quest and the bust.
+continue? Эльфийская девица
+window loot
+close
+window world
+running Oblivion:34EA2 1
+stage Oblivion:34EA2 50
+have player Oblivion:8032 1
+have player Oblivion:355ED 0
+have Oblivion:92A3 Oblivion:8032 0
+have LI_EmpireHeart:30BC Oblivion:8032 0

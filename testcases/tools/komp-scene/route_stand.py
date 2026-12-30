@@ -31,6 +31,11 @@ PINS = {
 }
 
 
+# The request play.py toast sends, wrapped by Camera.lua.
+SEARCH = ("local function photo(arg)\nreturn actions.widgets(arg)\nend\n"
+          "local ok,res=pcall(photo,arg) if not ok then return 'ERROR '..tostring(res) end return res")
+
+
 def need(ok, message):
     if not ok:
         raise ValueError(message)
@@ -104,6 +109,42 @@ def _lease_check(path, run, status):
     return check
 
 
+# The loop of the host around every request, put into the generated manual19.py. The checks stay the same, a file is hashed again only
+# when its size, write time or identity has changed, Node is asked again only when the bytes of the lock have changed.
+FAST = """
+import datetime as _dt
+_plain,_known,_ask,_held=sha,{},lease,[None,None]
+def sha(path):
+    s=os.stat(path)
+    now=s.st_size,s.st_mtime_ns,s.st_ino,s.st_dev
+    if _known.get(path,(None,))[0]!=now:
+        found=_plain(path)
+        if time.time()-s.st_mtime<2:return found
+        _known[path]=now,found
+    return _known[path][1]
+def lease():
+    raw=(ROOT.parent/'_tools/machine-lock.json').read_bytes()
+    if _held[0]!=raw:_held[:]=raw,_ask()
+    check(time.time()<_dt.datetime.fromisoformat(json.loads(raw)['until']).timestamp(),'expired lease')
+    return _held[1]
+"""
+
+
+def faster(files):
+    """Take a generated stand, give its host the kept digests and a shorter look for the next request."""
+    old = files["manual19.py"]
+    text = old.decode("utf8")
+    end = '    return code.replace("d1743[a-z0-9]+",'
+    need(text.count(end) == 1, "another generated host")
+    text = text.replace(end, "    assert code.count('def current():')==code.count('time.sleep(.15)')==1\n"
+                        "    code=code.replace('def current():'," + repr(FAST + "def current():") + ").replace('time.sleep(.15)','time.sleep(.02)')\n" + end)
+    new = text.encode("utf8")
+    compile(new, "manual19.py", "exec")
+    stand = files["stand19.py"].decode("utf8")
+    need(stand.count(digest(old)) == 1, "the host is not pinned once")
+    return files | {"manual19.py": new, "stand19.py": stand.replace(digest(old), digest(new)).encode("utf8")}
+
+
 class Stand:
     """One build, run and profile. Reuse the reviewed fru1 entry, menu and guard code."""
 
@@ -142,12 +183,14 @@ class Stand:
         base = desk.functions(text, ["profile", "installed", "derive"], vars(stack.base) | pins)
         self.render = desk.functions(source("stack19.py"), ["scripts"], vars(stack) | {"base": base})
         post = source("post19.py").replace("'d19'+lang", repr(self.build) + "+lang")
-        self.post = desk.functions(post, ["clients", "main"],
-                                   vars(stack.post19) | pins | {"bound": self._post_bound})
+        # «Is this text on the screen» may be answered with nothing, d20ru61a op183. Any other empty reply stays a refusal.
+        post = stack.one(post, "need(value.strip() and not value", "need((value.strip() or op=='lua' and request['arg'][0]==SEARCH) and not value")
+        self.post = desk.functions(post, ["history", "clients", "main"],
+                                   vars(stack.post19) | pins | {"bound": self._post_bound, "SEARCH": SEARCH})
 
     def template(self):
         """Generate inert bytes in memory, without accepting or creating a receipt."""
-        return self.render.scripts(self.run, self.lang, self.voice)
+        return faster(self.render.scripts(self.run, self.lang, self.voice))
 
     def installed(self, copies, sha):
         """Bind only the actual installation plus independent byte copies."""
@@ -171,7 +214,7 @@ class Stand:
 
     def bound(self, copies, sha, stage=False):
         private = self.installed(copies, sha)
-        files = self.render.scripts(self.run, self.lang, self.voice, Path(copies), sha)
+        files = faster(self.render.scripts(self.run, self.lang, self.voice, Path(copies), sha))
         need(self.folder.resolve() == self.folder and self.folder.parents[3] == WORK, "bad stand folder")
         if stage:
             places = [WORK / "coord33" / p for p in (self.run, "runs/" + self.run, "control/" + self.run,

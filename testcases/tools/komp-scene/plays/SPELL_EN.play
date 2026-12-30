@@ -1,0 +1,9 @@
+case SPELL_EN KrinikOblivionDeleteSpells MagicLoader_P. ML_LocRes_P.
+# Disposable English hero. StandardLight1Novice, as in komp_magic_delete.py.
+window world
+cmd player.addspell 000A9825
+menu Magic
+pick Starlight
+delete Starlight | No
+back
+window world

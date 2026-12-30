@@ -1,4 +1,4 @@
-case M40 Miauras
+case M40 Miauras MagicLoader_P. ML_LocRes_P.
 # SHORT46.md, group flies. No activation on static scenery. Use the d4 foot position, not the firefly coordinates.
 cmd set gamehour to 21
 go cow ICElvenGardensDistrict 6 17

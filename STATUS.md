@@ -8,6 +8,16 @@ At 18:09 Minsk coord49 (327c6b6c-55f9-4b8e-9782-a8cb297a4e42) accepted integrati
 - [x] All eight mod visits accepted by 18:36. [Seven groups](testcases/TC_komp060_release.md#release-decision) remain. Keep D0 open after the red locked prompt. The operator terminated d20ru61a after the System precheck failed. The guard restored 64. Use a fresh copy for the transfer. Private 0.6.0 now 7ad4be7 with the verified chest picture only. D20 remains frozen.
 - [ ] Operator switched to the Full EN window. Review the bilingual draft in .work/coord49/media and the next actual launch results. Keep the original media, previous patches and rehearsal untouched. No release without the owner.
 
+### Game, stand and kit · coord061, state of 18:50
+
+Chat of the Claude seat coord061, areas [gameplay]. [Report](testcases/reports/2026-12-30_coord061.md), passes in testcases/komp_evidence.json by edition, language and voice.
+
+1. **Done on d20:** M28, M29, M30, M36, M37, M38, M40, M42, D0 and the start of Full EN. No defect of the pack found.
+2. **Now:** Full EN original is installed, 806 files, run d20enfull61a. The Russian files lie in F:/ai_sandbox/KUMM_TEMP/coord061/back_d20enfull61a. End it by `KUMM_ROOT=D:/work/ai_sandbox/KUMM python -B -X utf8 testcases/tools/komp-scene/route_end.py RUN NEXT --voice original --copies .work/coord061/pair_RUN`.
+3. **Next, in this order:** Fixed EN original, Fixed RU SynthVoiceRu by [ROUTE_FIXED](testcases/tools/komp-scene/ROUTE_FIXED.md) · back to Full RU SynthVoiceRu, 901 files, his build · PERF by .work/ft_play60/testcases/tools/komp-scene/plays/PERF.md, A1 and B1 first, A2 and B2 only on a difference above 5 %. It needs the game in front of his screen, tell him before.
+4. **How a run goes now:** `.work/coord061/prep.sh RUN LANG VOICE` after lease, settings copy and switch, start19.ps1 in the background, two looks by route_load.py, then `.work/coord061/chain.sh RUN N FILE.play ...` with EXTRA="--voice V --copies PAIR". A run lives 2100 s. Never open a page of the hero before the System exit.
+5. **KRINIK's order of 18:05, [epic 88, phase 2a](plans/88_EPIC_game_automation.md):** play60, c90cf7c6-2e1e-4eb9-a207-e68f89c381bb, owns play.py, screen.lua, komp_evidence.py and their tests, he hands patches over, the operator applies them between runs. Open: `put`, then KIT.play as the acceptance of all commands.
+
 ## 30 December 2026 · Coordinator 48 to 49
 
 **Release 0.6.0 today.** [Owner decisions](PROJECT_HISTORY.md#release-method), [rules 63 and 64](HOUSE_RULES.md#the-release-gate-stays-short), [current decision table](testcases/TC_komp060_release.md#release-decision). **15 groups open at 18:01 Minsk.** The previous count of 12 omitted the three edition/language launches. The old 99 counted detailed variants, not release blockers. D20 is frozen. Only crashes, lost data or items, blocked quests and failure to start justify another build. Leave cosmetic #49 for the next version. No publication, player reply, new helper or network change without KRINIK's decision.
@@ -24,7 +34,7 @@ KNOWLEDGE: EXP-0943 and EXP-0944, the [static evidence](testcases/reports/2026-1
 
 ## 29 December 2026 · After coordinator 43 · Full 0.6.0
 
-**[Priority after the owner's question at 23:29](PROJECT_HISTORY.md#29-december-2026--pause-after-coordinator-43). Start with independent quest work.** [Closed on 29 December at the owner's request](PROJECT_HISTORY.md#29-december-2026--coordinator-43-closure). No successor. Weekly Codex meter reached 100% at 23:29 Minsk. Check availability before another protected run. No helpers or reviewers, player replies, release or network changes.
+**[Priority after the owner's question at 23:29](PROJECT_HISTORY.md#29-december-2026--pause-after-coordinator-43). Start with independent quest work.** [Closed on 29 December at the owner's request](PROJECT_HISTORY.md#29-december-2026--coordinator-43-closure). No successor. Weekly Codex meter reached 100% at 23:29 Minsk. Check availability before another protected run. [One independent review of shift 43 authorized on 30 December](PROJECT_HISTORY.md#30-december-2026--independent-review-of-shift-43). No other helpers, player replies, release or network changes.
 
 **Installed d17 Full RU SynthVoiceRu passed the ordinary hearth-room exit and a dry 1.29 m walk.** [Exact evidence](testcases/reports/2026-12-29_coord43.md#installed-door-run). The initial developer travel reached water before entry. The one setup move to the verified deck was before A-in only. A-out worked without a rescue. After a step back to A, the game knew the destination but the screen said only Дверь. Reacquiring focus did not restore the title. No activation on a mismatch. Game closed and the automatic guard verified all 64 originals, 51 settings with seven absences, 901 files and paired receipts. Lease FREE. Keep d17 installed. No added trial library.
 

@@ -1,0 +1,13 @@
+case WATERFRONT_EN LI_EmpireHeart MagicLoader_P. ML_LocRes_P.
+# The Broken Barrel in English: Agni asks for help, the picture waterfront_en.webp of the notes. Full EN, any fresh fru1.
+# The talk stops at the first offer, nothing of the end of the quest is on the picture. Words from dialogue.csv, 4EA0 and 4EA1.
+go coc TheBrokenBarrel
+near LI_EmpireHeart:20DC
+shot waterfront_en_before
+use LI_EmpireHeart:20DC | Agni Strong-Arm | Talk | dialogue
+shot waterfront_en_greeting
+say Agni Strong-Arm | Do you need help with anything?
+heard Reman Caprenius
+shot waterfront_en
+close
+window world

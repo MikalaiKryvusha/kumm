@@ -1,0 +1,27 @@
+case KIT_EN MagicLoader_P. ML_LocRes_P.
+# The basic actions the tour did not reach, Full EN, any world of a fresh fru1. Refusals first, nothing may be pressed by them.
+# The chest of Methredhel is the hero's own here, unlocked by the remote. 0000000A is the lockpick.
+go coc TheBrokenBarrel
+near LI_EmpireHeart:20DC
+reject use LI_EmpireHeart:20DC | Agni Weak-Arm | Talk | dialogue => wrong caption
+use LI_EmpireHeart:20DC | Agni Strong-Arm | Talk | dialogue
+reject say Agni Strong-Arm | This is no reply. => not offered
+close
+have player Oblivion:A 0
+cmd player.additem 0000000A 1
+have player Oblivion:A 1
+go coc ICWaterfrontMethredhelsHouse
+near Oblivion:3566E
+reject use Oblivion:3566E | Methredhel's Chest | Open | loot => red
+cmd "{Oblivion:3566E}".unlock
+cmd "{Oblivion:3566E}".setownership
+near Oblivion:3566E
+use Oblivion:3566E | Methredhel's Chest | Open | loot
+put Lockpick
+have player Oblivion:A 0
+have Oblivion:3566E Oblivion:A 1
+take Lockpick
+have player Oblivion:A 1
+close
+walk 0.3
+window world

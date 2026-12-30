@@ -1,7 +1,7 @@
+case M28 ORWOUnleveled KrinikOblivionNPCManagerAnimals KrinikWorldCompatibility MagicLoader_P. ML_LocRes_P.
 # The new creatures by eye, any world, any order. Records of d20, read by play60 on 30 December 2026.
 # Mod 2207 makes no records of its own, it turns 35 of the game into new beasts: 1E904 was TestJuanBoar, 37669 was TestCreaturesDogSkeleton.
 # The picture decides about the look, the lines before it only that the beast is there.
-case M28 ORWOUnleveled KrinikOblivionNPCManagerAnimals KrinikWorldCompatibility
 cmd set gamehour to 12
 go cow Tamriel 10 -11
 cell Oblivion:6655
@@ -14,7 +14,7 @@ face Oblivion:37669
 view snow_wolf
 shot snow_wolf4k
 
-case M30 Waters.esp Waters.ini KrinikWorldCompatibility
+case M30 Waters.esp Waters.ini KrinikWorldCompatibility MagicLoader_P. ML_LocRes_P.
 # The shallows of the same cell, placement 06DE6D at 43308 -41680 94. Its list draws the crabs of the mod.
 jump player.positionworld 43308 -41680 150 90 Tamriel
 cmd player.placeatme {Dangerous Waters:801} 1

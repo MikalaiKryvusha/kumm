@@ -1,0 +1,33 @@
+case D0 LI_EmpireHeart.esp LI_EmpireHeart.ini MagicLoader_P. ML_LocRes_P.
+# Full d20 RU SynthVoiceRu, fresh fru1. GUILD325.md, MATRIX13.md D0 and D2.
+# TG01BestThief 0355E1. Counts for both items exclude accidental substitution.
+stage Oblivion:355E1 0
+have player Oblivion:355ED 0
+have player Oblivion:8032 0
+have Oblivion:3566E Oblivion:355ED 0
+have LI_EmpireHeart:2138 Oblivion:355ED 0
+
+# d20ru47a op004-007. OnAdd sets 40. Never force the stage or issue a second diary.
+cmd player.additem 000355ED 1
+continue Победит лучший вор
+go coc ICWaterfrontMethredhelsHouse
+cell Oblivion:3563D
+near Oblivion:3566E
+
+# CELL 03563D, native 01E116, mounted 159835. d19ru47a op009 was locked.
+# Stop on red, lock, other hit or another menu even with the right caption.
+stage Oblivion:355E1 40
+have player Oblivion:355ED 1
+have player Oblivion:8032 0
+have Oblivion:3566E Oblivion:355ED 0
+have LI_EmpireHeart:2138 Oblivion:355ED 0
+use Oblivion:3566E | Сундук Метредель | Открыть | toast
+
+# 01E111 transfers to 03566E. LOC_SC_MethredhelsChestScript_LINE7.
+toast Вы положили дневник Амантия Аллекта в сундук.
+window world
+stage Oblivion:355E1 40
+have player Oblivion:355ED 0
+have player Oblivion:8032 0
+have Oblivion:3566E Oblivion:355ED 1
+have LI_EmpireHeart:2138 Oblivion:355ED 0

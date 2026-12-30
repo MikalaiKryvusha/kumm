@@ -1,4 +1,26 @@
 {
+ "D0@full/en/original": {
+  "names": [
+   "LI_EmpireHeart",
+   "MagicLoader_P"
+  ],
+  "digest": "8a1d7f20bcd23ac7010656a5e29eb8691c81694934763c99b7fa6cc1909feb85",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart.esp|391276ee3e5f72ac",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_Lumiere_Patch.esp|885b3982554c3966",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_RabbitsIC_Patch.esp|899669efc49540fa",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/LI_EmpireHeart.ini|c1e115309e89dffb",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|860a8d6b0654c8e6",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|2c6b6a88e204de3f"
+  ],
+  "report": ".work/plays/d20enfull61a",
+  "build": "d20",
+  "at": "2026-12-30 18:45",
+  "edition": "full",
+  "language": "en",
+  "voice": "original"
+ },
  "M28": {
   "names": [
    "ORWOUnleveled",
@@ -66,6 +88,39 @@
   "build": "d20",
   "at": "2026-12-30 18:13"
  },
+ "M37B": {
+  "names": [
+   "OuterSuburbs_AIO",
+   "KrinikAnvilDock"
+  ],
+  "digest": "fe00db78eee161b5f3fe57bf0aa7159a93f3baa1573b6fe9beaa96b3ef4e3577",
+  "files": [
+   "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikAnvilDock.dll|4725f9952271c446",
+   "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikAnvilDock/version.json|df8ba7a8d4ff675a",
+   "OblivionRemastered/Content/Dev/ObvData/Data/OuterSuburbs_AIO.esp|252925c7e58d0a91",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/OuterSuburbs_AIO.ini|550890b8f8d81621"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:27"
+ },
+ "M37H": {
+  "names": [
+   "OuterSuburbs_AIO",
+   "MagicLoader_P.ucas"
+  ],
+  "digest": "73352e61d91e3832a7f6edfc76442cec0b8d2735e16a4ce15b8a8f1e8a064dd1",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/OuterSuburbs_AIO.esp|252925c7e58d0a91",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/OuterSuburbs_AIO.ini|550890b8f8d81621",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|5d763c63cdf76f83",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|860a8d6b0654c8e6",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:30"
+ },
  "M38": {
   "names": [
    "pellsgatemonkey",
@@ -83,6 +138,23 @@
   "at": "2026-12-30 18:20",
   "seen": "2026-12-30 18:23 coord061: cemetery.webp, broken slabs on their bases in the grass with flowers, nothing hangs in the air"
  },
+ "M40": {
+  "names": [
+   "Miauras"
+  ],
+  "digest": "fded93b13db433bafb809c0af6858369bdedbbab62aee88c0a83ae69820e3f1c",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/Miauras Elven Gardens.esp|4f83dd8700950533"
+  ],
+  "report": ".work/plays/d20ru61a",
+  "build": "d20",
+  "at": "2026-12-30 18:32",
+  "look": [
+   "fireflies.webp",
+   "fireflies4k.webp"
+  ],
+  "seen": "2026-12-30 18:33 coord061: fireflies4k.webp and film frames 3148 to 3180, a firefly with wings and a yellow green light over the stone, three to four lights drift from frame to frame at 21:45, windows lit, purple flowers"
+ },
  "M42": {
   "names": [
    "ULPCityIsle"
@@ -94,6 +166,89 @@
   "report": ".work/plays/d20ru61a",
   "build": "d20",
   "at": "2026-12-30 18:24"
+ },
+ "MENUS_EN@full/en/original": {
+  "names": [
+   "KrinikOblivionDeleteSpells",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "ad168ce8912dbd17ce3e5ad4a4612b01f7ade9d17463efa142737e1a3de36d99",
+  "files": [
+   "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikOblivionDeleteSpells.dll|51868bb147a50739",
+   "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikOblivionDeleteSpells/version.json|b343635addfaf209",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|860a8d6b0654c8e6",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|2c6b6a88e204de3f",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|fb541ae6760db1fc"
+  ],
+  "report": ".work/plays/d20enfull61a",
+  "build": "d20",
+  "at": "2026-12-30 18:46",
+  "edition": "full",
+  "language": "en",
+  "voice": "original",
+  "look": [
+   "magic_key_en.webp",
+   "inventory_en.webp"
+  ],
+  "seen": "2026-12-30 18:47 coord061: magic_key_en.webp, page Magic in English with the footer Shift + LMB Delete, inventory_en.webp, page Inventory in English, both 4K"
+ },
+ "SPELL_EN@full/en/original": {
+  "names": [
+   "KrinikOblivionDeleteSpells",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "ad168ce8912dbd17ce3e5ad4a4612b01f7ade9d17463efa142737e1a3de36d99",
+  "files": [
+   "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikOblivionDeleteSpells.dll|51868bb147a50739",
+   "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikOblivionDeleteSpells/version.json|b343635addfaf209",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|860a8d6b0654c8e6",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|2c6b6a88e204de3f",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|fb541ae6760db1fc"
+  ],
+  "report": ".work/plays/d20enfull61a",
+  "build": "d20",
+  "at": "2026-12-30 18:49",
+  "edition": "full",
+  "language": "en",
+  "voice": "original",
+  "look": [
+   "magic_delete_en.webp"
+  ],
+  "seen": "2026-12-30 18:49 coord061: magic_delete_en.webp, 4K, the question Delete the spell Starlight with No in front, the footer Shift + LMB Delete below"
+ },
+ "WATERFRONT_EN@full/en/original": {
+  "names": [
+   "LI_EmpireHeart",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "d3f3ee29dbff601bb51c2bbaad7f2cbffc9832766d2171b9ed54a393de5ce833",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart.esp|391276ee3e5f72ac",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_Lumiere_Patch.esp|885b3982554c3966",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_RabbitsIC_Patch.esp|899669efc49540fa",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/LI_EmpireHeart.ini|c1e115309e89dffb",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|860a8d6b0654c8e6",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|2c6b6a88e204de3f",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|fb541ae6760db1fc"
+  ],
+  "report": ".work/plays/d20enfull61a",
+  "build": "d20",
+  "at": "2026-12-30 18:46",
+  "edition": "full",
+  "language": "en",
+  "voice": "original",
+  "look": [
+   "waterfront_en_before.webp",
+   "waterfront_en_greeting.webp",
+   "waterfront_en.webp"
+  ],
+  "seen": "2026-12-30 18:47 coord061: waterfront_en.webp, Agni Strong-Arm behind the counter of The Broken Barrel by candle light, the reply Tell me about Reman"
  },
  "static48_full13": {
   "names": [

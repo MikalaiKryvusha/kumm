@@ -1,0 +1,51 @@
+case M29_EN Spirits.esp Spirits.ini KrinikWorldCompatibility MagicLoader_P. ML_LocRes_P.
+# SHORT46.md. d20ru61a checked 042151, 042150 and 042163 together in this room.
+go coc FortMagia02
+cell Oblivion:3CD76
+dry
+# d20 NPC_ 082E, LOC_FN_KR87726B34D7FA5F3679. Demonstration only, not a random encounter.
+cmd player.placeatme {ORWO - Ghosts and Spirits:82E} 1
+who 8 | ORWO - Ghosts and Spirits:82E
+face ORWO - Ghosts and Spirits:82E
+view revenant
+
+case M30_EN Waters.esp Waters.ini KrinikWorldCompatibility MagicLoader_P. ML_LocRes_P.
+# Same loaded room. d20 CREA 0801, LOC_FN_KRF44F8978E85A346104. Reject Large Mudcrab 091FC4 and 000B7F.
+cell Oblivion:3CD76
+cmd player.placeatme {Dangerous Waters:801} 1
+who 8 | Dangerous Waters:801
+face Dangerous Waters:801
+view mudcrab
+
+case M28_EN ORWOUnleveled KrinikOblivionNPCManagerAnimals KrinikWorldCompatibility MagicLoader_P. ML_LocRes_P.
+# SHORT46.md. RU route precedent d20ru60a op050–054. 0672D7 forest and 06DE6D shallows share a cell.
+cmd set gamehour to 12
+go cow Tamriel 10 -11
+cell Oblivion:6655
+# d20 ORWO override of TestJuanBoar, LOC_FN_KR8A778A569FD1C79D27. Distinct from Wild Boar 097A17.
+cmd player.placeatme {Oblivion:1E904} 1
+who 8 | Oblivion:1E904
+face Oblivion:1E904
+view trophy_boar
+
+case M38_EN pellsgatemonkey MagicLoader_P. ML_LocRes_P.
+# SHORT46.md, group grave. Same Tamriel world. Only 2BBD has script 0256EA.
+go cow Tamriel 4 6
+cell Oblivion:5FE8
+near pellsgatemonkey:2BBD
+dry
+view cemetery
+# d20ru61a op088. No visible verb on 026305. Review the site without activating the slab.
+shot cemetery4k
+window world
+
+case M40_EN Miauras MagicLoader_P. ML_LocRes_P.
+# SHORT46.md, group flies. No activation on static scenery. Use the d4 foot position, not the firefly coordinates.
+cmd set gamehour to 21
+go cow ICElvenGardensDistrict 6 17
+jump player.positionworld 26500 71600 3605 55 ICElvenGardensDistrict
+cell Oblivion:1BCF4
+dry
+view fireflies
+shot fireflies4k
+window world

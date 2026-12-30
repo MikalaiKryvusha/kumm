@@ -6,14 +6,18 @@ rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
 
   case ID NAME ...    the case and the files it depends on, a pass is kept in komp_evidence.json, the next case line ends it
                       with pictures it stays open until «komp_evidence.py seen ID WORDS»
+  reject use|enter|say ... => REASON   require that exact pre-input refusal
+  rays                require both reflection switches before a 4K shot
   turn THING          look towards it from any distance   face RECORD   towards the nearest creature of it   disabled THING
   cmd LINE            a console line                      go LINE             a travel, 45 s and 30 s from the load, inside Tamriel 45 s without a load
   jump LINE           the same without waiting for a load, for another world than Tamriel
   near THING          stand beside it and look at it      aim THING    only look      enter THING | CAPTION | VERB   a door with a load
   who [METRES] [| THING, THING]    who is around, these records have to be      gold N       the purse holds exactly N
-                                                          use THING | CAPTION | VERB    press E on it, the words have to fit
+                                                          use THING | CAPTION | VERB | loot|dialogue|message|quest|gone|toast
   hold THING | CAPTION | steal|lock     it is seen and it is not to be touched
-  say WORDS           a reply, waits for the answer       offer A | B         exactly these replies     heard WORDS   was said since
+  menu Inventory|Magic|Map|Journal   pick EXACT NAME    back    window hero
+  delete NAME | No     photograph the English Magic question and cancel, never confirm
+  say [SPEAKER |] WORDS           a reply, waits for the answer       offer A | B         exactly these replies     heard WORDS   was said since
   take NAME [n]       from the container                  put NAME [n]        into it, moves the whole row, n is its count
   continue QUEST      close the quest popup               continue? QUEST     if one comes within 3 s
   message WORDS [| BUTTON [| load]]    load when the button leads to another cell    toast WORDS                close  close?       the loot or the talk, the world comes back
@@ -22,9 +26,7 @@ rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
 
 The step after an action begins with the first reply of the game that fits. A refusal, another window, a wrong count or a lost
 answer ends the play, nothing is sent twice. Everything read goes to .work/plays/RUN/NAME.jsonl, pictures are looked at afterwards.
-[TESTED: 2026-12-30 · d20ru60a op047 to op056: cell, dry, view, sites, who, cmd, go · testcases/reports/2026-12-30_coord060.md]
-[NOT-TESTED] in the game as commands of this file: near, use, enter, say, take, put, continue, message, toast, close, walk, gold, jump. Their
-handlers were used by the clients of the same day in d20ru60a, the first play decides.
+[NOT-TESTED] Changes since d20ru61a need a fresh live check. Archive evidence covers only the observed steps.
 """
 import argparse
 import json
@@ -79,11 +81,14 @@ def parse(text):
 
 class Player:
     def __init__(self, cam, forms, order, *, travel, log=print, clock=time.monotonic, sleep=time.sleep, folder=None, run="", boot="",
-                 pack=None, ledger=None, again=""):
+                 pack=None, ledger=None, again="", profile=None, deadline=None):
         self.cam, self.forms, self.order = cam, forms, [Path(p).stem.lower() for p in order]
         self.travel, self.log, self.clock, self.sleep = travel, log, clock, sleep
         self.folder, self.run, self.boot, self.film = folder, run, boot, FILM/run
         self.said, self.last, self.after, self.look = [], None, "", []
+        self.profile, self.deadline = profile, deadline
+        self.speaker = self.conversation = self.heard_in = None
+        self.skip, self.rejecting, self.checked_rays = False, False, False
         self.pack, self.ledger, self.again, self.case = pack, ledger or komp_evidence.LEDGER, again, None
 
     # What the game says.
@@ -96,6 +101,9 @@ class Player:
         return re.sub(r"\{([^}]+)\}", lambda m: f"{self.thing(m[1]):08X}", text)
 
     def ask(self, verb, one="", two=""):
+        if self.rejecting and verb != "read":
+            raise ValueError("reject would issue " + verb)
+        self.reserve(1, 1)
         ticket = uuid.uuid4().hex
         raw = self.cam.lua(SCREEN, " ".join([ticket, verb, one.encode().hex() or "-", two.encode().hex() or "-"]))
         parts = raw.split("\t")
@@ -129,8 +137,12 @@ class Player:
         check(at, holder + " is not loaded")
         base, number = f.u64(at + 0x50), self.thing(item)
         # A chest keeps the rows of its record at +58, a person at +88. Read live in d19ru47a, instance notebook, Guild furniture.
-        rows = f.rows(base + 0x58, 0, 8) if f.kind(base) == 0x17 else f.container(base) if f.kind(base) in (0x23, 0x24) else []
-        return sum(n for k, n in rows + f.holds(at) if k == number)
+        kind = f.kind(base)
+        check(kind in (0x17, 0x23, 0x24), "unsupported inventory holder")
+        rows = f.rows(base + 0x58, 0, 8) if kind == 0x17 else f.container(base)
+        changes = f.holds(at)
+        check(len(rows) < 200 and len(changes) < 200, "possibly truncated inventory")
+        return sum(n for k, n in rows + changes if k == number)
 
     def quest(self, name):
         at = self.forms.form(self.thing(name))
@@ -141,21 +153,76 @@ class Player:
     def do_note(self, rest):
         return rest
 
+    def reserve(self, seconds, operations):
+        if self.deadline is None:
+            return
+        left = self.deadline - self.clock()
+        remaining = 501 - self.cam.desk.n
+        check(left >= seconds + 45 and remaining >= operations + 6,
+              f"host budget: {left:.0f}s/{remaining} ops left, need {seconds}s/{operations} plus exit")
+
+    def fit_case(self, rows):
+        # Admission estimates based on the d20 desk. Keep six exit slots and one travel guard.
+        costs = {"enter": (65, 12), "go": (55, 6), "jump": (50, 5), "say": (55, 35),
+                 "sites": (40, 0), "markers": (20, 12), "near": (10, 7), "reject": (16, 12),
+                 "have": (3, 0), "stage": (5, 0), "cell": (1, 0), "note": (0, 0), "view": (2, 0)}
+        seconds = operations = 0
+        for _, verb, arg in rows:
+            if verb == "case":
+                break
+            t, n = costs["enter"] if verb == "message" and arg.endswith("| load") else costs.get(verb, (10, 6))
+            seconds += t
+            operations += n
+        self.reserve(seconds, operations)
+
     def do_case(self, rest):
-        """A proven case is not played again while its files are the same. House rule 63."""
-        name, *files = rest.split()
-        how, words = komp_evidence.state(name, self.pack, self.ledger)
-        check(how != "holds" or self.again, f"{name} is proven on the same files: {words}. A repeat needs --again and a reason")
-        komp_evidence.files(self.pack, files)
         self.keep()
+        name, *files = rest.split()
+        how, words = komp_evidence.state(name, self.pack, self.ledger, self.profile, files)
+        self.skip = how in ("holds", "look") and not self.again
+        if self.skip:
+            return "skip " + how + " " + words
+        komp_evidence.files(self.pack, files, self.profile)
         self.case, self.look = (name, files), []
         return self.again or words
 
     def keep(self):
-        """The end of a case: everything since its line has passed."""
         if self.case and self.folder:
-            komp_evidence.store(self.case[0], self.pack, f".work/plays/{self.run}", self.case[1], self.ledger, self.look)
-            print(self.case[0], "is proven for these files" + (f", now look at {', '.join(self.look)}" if self.look else ""), flush=True)
+            komp_evidence.store(self.case[0], self.pack, f".work/plays/{self.run}", self.case[1],
+                                self.ledger, self.look, self.profile)
+            print(self.case[0], "awaits review" if self.look else "passed", flush=True)
+        self.case = None
+
+    def do_rays(self, rest):
+        values = self.act("rays")["rays"]
+        check(values == [1, 1], "reflection settings: " + repr(values))
+        self.checked_rays = True
+        return values
+
+    def do_reject(self, rest):
+        line, sep, expected = rest.rpartition(" => ")
+        verb, _, args = line.partition(" ")
+        check(sep and expected.strip() and verb in ("use", "enter", "say"), "reject syntax")
+        self.rejecting = True
+        self.last = None
+        try:
+            getattr(self, "do_" + verb)(args)
+        except Stop as exc:
+            screen = self.last or {}
+            if verb == "say":
+                ready = (screen.get("window") == "dialogue" and not screen.get("speaking")
+                         and screen.get("options") and args not in screen["options"])
+            else:
+                focus = screen.get("focus") or {}
+                ready = (screen.get("free") and focus.get("fresh") and focus.get("known")
+                         and focus.get("ref") == f"{self.thing(args.partition('|')[0]):08X}")
+            check(ready and expected in str(exc), f"wrong refusal: {exc}")
+            return str(exc)
+        except ValueError as exc:
+            raise Stop(str(exc)) from exc
+        finally:
+            self.rejecting = False
+        raise Stop("command was not refused")
 
     def do_markers(self, rest):
         """Compare world-map places and check the compass around a site, in Tamriel units."""
@@ -233,10 +300,11 @@ class Player:
     def do_jump(self, rest):
         """A console line to a place of the same world. The game tells no load, so the ground gets 45 s, as long as the
         remote refuses the next travel anyway."""
-        self.until(lambda s: s["free"], "the hero is not free")
+        old = self.until(lambda s: s["free"], "the hero is not free")
         self.do_cmd(rest)
         self.sleep(45)
-        self.until(lambda s: s["free"], "no control after the jump", 30)
+        new = self.until(lambda s: s["free"], "no control after the jump", 30)
+        check(new["world"] == old["world"] and new["at"] != old["at"], "jump did not move in this world")
         return "same world, no load"
 
     def do_near(self, rest):
@@ -249,35 +317,69 @@ class Player:
     def words(self, rest):
         thing, *words = [p.strip() for p in rest.split("|")]
         ref = f"{self.thing(thing):08X}"
-        seen = self.until(lambda s: s.get("focus", {}).get("ref") == ref and set(words[:1]) <= set(s["focus"]["words"] + [s["focus"]["door"]]),
-                          f"not «{' '.join(words)}» on {thing}: {(self.last or {}).get('focus')}", 5)
+        def matches(s):
+            focus = s.get("focus") or {}
+            return (s["window"] == "world" and s["free"] and focus.get("ref") == ref
+                    and focus.get("fresh") is True
+                    and focus.get("known") is True and focus["words"].count(words[0]) == 1)
+        check(len(words) in (2, 3) and all(words), "expected caption and action")
+        seen = self.until(matches, f"wrong caption or target: {words[0]}", 5)
         return ref, words, seen["focus"]
 
     def do_use(self, rest):
         ref, words, focus = self.words(rest)
-        check(len(words) == 2 and words[1] in focus["words"], f"another action {focus['words']}")
+        check(len(words) == 3 and words[2] in ("loot", "dialogue", "quest", "message", "gone", "toast"),
+              "use requires an expected result")
+        title, action, desired = words
+        check(focus["words"].count(action) == 1, f"another action {focus['words']}")
         check(not focus["steal"], "the caption is red")
         check(not LOCKS & set(focus["words"]), "it is locked")
-        self.act("use", ref)
-        if self.after == "toast":
-            return "sent"
-        seen = self.until(lambda s: not s["free"] or s.get("focus", {}).get("ref") != ref, "nothing happened after E", 8)
+        check(set(focus["words"]) == {"E", title, action}, "unexpected HUD text")
+        check(desired != "toast" or self.after == "toast", "name the following toast")
+        self.act("use", ref, "\t".join(sorted(focus["words"])))
+        self.speaker = self.conversation = self.heard_in = None
+        if desired == "toast":
+            return "waiting for toast"
+
+        def arrived(s):
+            check(not s.get("dead"), "hero died after use")
+            window = s["window"]
+            if desired == "gone":
+                obj = self.forms.form(int(ref, 16))
+                return bool(s["free"] and obj and self.forms.u32(obj+12) & 0x820)
+            if window == desired:
+                if desired == "dialogue":
+                    check(s["speaker"] == title, "different speaker")
+                return desired != "loot" or s["active"]
+            if (window == "quest" and desired == "loot" and self.after == "continue?"
+                    and s.get("overLoot")):
+                return True
+            check(window == "world" or (desired == "quest" and window == "loot"), "unexpected window " + window)
+            return False
+
+        seen = self.until(arrived, "expected " + desired, 8)
+        if desired == "dialogue":
+            self.speaker, self.conversation = title, seen.get("conversation")
         return seen["window"]
 
     def do_enter(self, rest):
         """A door with a load behind it: the same press, then the holds of a travel."""
         ref, words, focus = self.words(rest)
-        fits = words[1:2] and words[1] in focus["words"] and not focus["steal"]
+        check(focus["door"] and words[0].endswith(": " + focus["door"]), "different door destination")
+        fits = (words[2:] in ([], ["key"]) and focus["words"].count(words[1]) == 1 and not focus["steal"]
+                and not (set(focus["words"]) - {"E", *words[:2]} - LOCKS))
         locked = bool(LOCKS & set(focus["words"]))
         check(fits and (words[2:] == ["key"] or not locked), f"closed: {focus}")
 
         def press():
-            self.act("use", ref)
+            self.act("use", ref, "\t".join(sorted(focus["words"])))
             if locked:
                 # The game names the key it has used and waits for the button. d20ru61a op060, frame 0794.
                 seen = self.until(lambda s: s["window"] == "message", "no word about the key", 8)
                 self.log(dict(key=seen["labels"]))
                 self.act("press", "")
+        if self.rejecting:
+            raise ValueError("door would open")
         timing = self.travel(self.cam.desk, press)
         self.until(lambda s: s["free"], "no control behind the door")
         return timing
@@ -298,7 +400,7 @@ class Player:
                 # base is the model Unreal shows, record is the person of the plugin. They may differ, EXP-0921.
                 near.append(dict(p, record=f"{f.u32(f.u64(at + 0x50) + 0x10):08X}"))
         wanted = {f"{self.thing(x):08X}" for x in wanted.split(",") if x.strip()}
-        check(not wanted or wanted <= {p["record"] for p in near}, f"only {near}")
+        check(not wanted or wanted <= {p["record"] for p in near if not p["hidden"]}, f"only {near}")
         return near
 
     def do_face(self, rest):
@@ -324,17 +426,33 @@ class Player:
         """Collect the lines until the person is silent again. The talk may end by itself."""
         def silent(s):
             if s["window"] != "dialogue":
+                check(s["window"] in ("world", "quest") and self.said, "no spoken answer or another window")
                 return True
+            check(s["speaker"] == self.speaker and s.get("conversation") == self.conversation, "speaker changed")
             if s["line"] and s["line"] != before and s["line"] not in self.said:
                 self.said.append(s["line"])
             return not s["speaking"] and bool(self.said) and bool(s["options"])
         return self.until(silent, "the answer does not end", seconds)
 
     def do_say(self, rest):
-        seen = self.until(lambda s: s["window"] == "dialogue" and not s["speaking"] and rest in s["options"], f"«{rest}» is not offered", 15)
+        name, sep, answer = rest.partition("|")
+        speaker = name.strip() if sep else self.speaker
+        line = answer.strip() if sep else rest
+        check(speaker and line, "name the expected speaker")
+
+        def offered(s):
+            if s["window"] != "dialogue":
+                return False
+            check(s["speaker"] == speaker, "different speaker")
+            if self.conversation is not None:
+                check(self.conversation == s.get("conversation"), "different conversation")
+            return not s["speaking"] and s["options"].count(line) == 1
+        seen = self.until(offered, f"«{line}» is not offered", 15)
+        self.speaker, self.conversation = speaker, seen.get("conversation")
         self.said = []
-        self.act("say", rest)
+        self.act("say", line, speaker)
         self.settled(seen["line"])
+        self.heard_in = self.conversation
         return self.said
 
     def do_offer(self, rest):
@@ -343,7 +461,10 @@ class Player:
         check(sorted(seen["options"]) == wanted, f"offered {seen['options']}")
 
     def do_heard(self, rest):
-        check(any(rest in line for line in self.said), f"heard {self.said}")
+        now = self.ask("read")
+        check(now["window"] == "dialogue" and now["speaker"] == self.speaker
+              and now.get("conversation") == self.heard_in, "different talk")
+        check(rest and any(rest in line for line in self.said), f"heard {self.said}")
 
     def move(self, verb, rest):
         name, n = (re.fullmatch(r"(.+?)(?:\s+(\d+))?", rest).groups())
@@ -392,17 +513,19 @@ class Player:
         check(words in [x.strip() for x in seen["labels"]], f"another message {seen['labels']}")  # the game leaves a space behind
         if load:
             check(load == "load", "only the word load may stand there")
-            timing = self.travel(self.cam.desk, lambda: self.act("press", button))
+            timing = self.travel(self.cam.desk, lambda: self.act("press", button, words))
             self.until(lambda s: s["free"], "no control after the load")
             return timing
-        self.act("press", button)
+        self.act("press", button, words)
         self.until(lambda s: s["window"] != "message" or words not in [x.strip() for x in s["labels"]], "the message stays", 6)
 
     def do_toast(self, rest):
-        end = self.clock() + 4
+        # d20ru61a: money, key, then the script notice seven seconds after purchase.
+        end = self.clock() + 12
         while self.clock() < end:
-            found = self.cam.lua("return actions.widgets(arg)", rest)
-            if any(line.endswith("\t" + rest) for line in found.splitlines()):
+            self.reserve(1, 1)
+            found = self.cam.lua('local t=actions.widgets(arg) return t ~= "" and t or "none"', rest)
+            if self.clock() <= end and any(line.endswith("\t" + rest) for line in found.splitlines()):
                 return found[:300]
             self.sleep(0.1)
         raise Stop("not shown: " + rest)
@@ -410,11 +533,67 @@ class Player:
     def do_close(self, rest):
         self.until(lambda s: s["window"] in ("loot", "dialogue") and not s.get("speaking"), "nothing to close")
         self.act("close")
+        self.speaker = self.conversation = self.heard_in = None
         self.until(lambda s: s["free"], "the world does not come back", 8)
 
     def do_close_maybe(self, rest):
         if self.ask("read")["window"] != "world":
             self.do_close(rest)
+
+    def do_menu(self, rest):
+        check(rest in ("Inventory", "Magic", "Map", "Journal"), "unknown menu")
+        self.act("menu", rest)
+        return self.until(lambda s: s["window"] == "hero" and s["page"] == rest,
+                          "wrong hero page")["page"]
+
+    def do_pick(self, rest):
+        seen = self.ask("read")
+        check(seen["window"] == "hero" and seen["page"] in ("Inventory", "Magic") and rest, "no item list")
+        end = self.clock() + 15
+        page, menu = seen["page"], seen["menu"]
+        # Search the current filter first. Magic has All, Inventory has six tabs.
+        for i in range(2 if page == "Magic" else 6):
+            row = self.act("pick", rest, menu)
+            if row["state"] == "sent":
+                while self.clock() < end:
+                    current = self.act("picked", rest, menu)
+                    check(current.get("item") == row["item"] and current["page"] == page, "changed item")
+                    if current.get("selected"):
+                        return current["row"]
+                    self.sleep(.15)
+                raise Stop("no selection feedback")
+            if i < (1 if page == "Magic" else 5):
+                self.act("filter", "", menu)
+                self.sleep(.15)
+        raise Stop("missing row: " + rest)
+
+    def do_delete(self, rest):
+        """Use the verified Delete footer for a highlighted spell and cancel its question."""
+        name, sep, answer = (x.strip() for x in rest.partition("|"))
+        check(sep and answer == "No" and name, "only No is allowed")
+        screen = self.ask("read")
+        check(screen["window"] == "hero" and screen["page"] == "Magic", "open Magic first")
+        menu = screen["menu"]
+        if not self.checked_rays:
+            self.do_rays("")
+        press = self.act("delete", name, menu)
+        check(press["state"] == "sent", "not selected")
+        prompt = f"Delete the spell “{name}”?"
+        question = self.until(lambda s: s["window"] == "message", "no delete question")
+        labels = [word.strip() for word in question["labels"]]
+        check(labels.count(prompt) == labels.count("No") == 1, "wrong deletion question")
+        self.do_shot("magic_delete_en")
+        self.act("cancel", prompt, "No")
+        self.until(lambda s: s["window"] == "hero" and s["page"] == "Magic"
+                   and s["menu"] == menu, "Magic did not resume")
+        check(self.act("picked", name, menu).get("item") == press["item"], "spell missing after No")
+        return prompt
+
+    def do_back(self, rest):
+        seen = self.ask("read")
+        check(seen["window"] == "hero", "not a hero menu")
+        self.act("back", seen["page"], seen["menu"])
+        self.until(lambda s: s["free"] and s["window"] == "world", "hero menu stays open")
 
     def do_window(self, rest):
         self.until(lambda s: s["window"] == rest, "not " + rest, 5)
@@ -451,13 +630,20 @@ class Player:
         check(self.footing()[1], "no ground under the hero or water")
 
     def do_walk(self, rest):
-        before, _ = self.footing()
+        before, ground = self.footing()
+        check(ground and 0 < float(rest) <= 10, "unsafe walk")
         check(self.cam.lua(STEP, str(int(float(rest) * 30))) == "walking", "no step")
         self.sleep(float(rest) + 0.5)
         after, dry = self.footing()
         way = sum((a - b) ** 2 for a, b in zip(before[:2], after[:2])) ** 0.5
+        check(dry, "no ground after the step")
         check(way > 20, f"the hero moved {way:.0f} cm")
         return f"{way:.0f} cm, {'dry' if dry else 'NOT DRY'}"
+
+    @staticmethod
+    def whole(raw):
+        return (raw[:4] == b"RIFF" and raw[8:12] == b"WEBP" and len(raw) >= 20
+                and len(raw) == int.from_bytes(raw[4:8], "little") + 8)
 
     def do_view(self, rest):
         """The stand records the hidden desktop all the time, so a picture is the newest frame of it. No operation is spent."""
@@ -466,7 +652,7 @@ class Player:
         # The newest file may still be written, 1294.webp of d20ru61a was copied empty. A whole one names its own length.
         for frame in sorted(self.film.glob("*.webp"), key=lambda p: p.stat().st_mtime, reverse=True)[:6]:
             raw = frame.read_bytes()
-            if frame.stat().st_mtime >= since and raw[:4] == b"RIFF" and len(raw) == int.from_bytes(raw[4:8], "little") + 8:
+            if frame.stat().st_mtime >= since and self.whole(raw):
                 (self.folder/f"{rest}.webp").write_bytes(raw)
                 self.look.append(rest + ".webp")
                 return frame.name
@@ -474,15 +660,24 @@ class Player:
 
     def do_shot(self, rest):
         """One 4K picture for the notes or the gallery, the host makes it. It costs an operation."""
+        if not self.checked_rays:
+            self.do_rays("")
         desk = self.cam.desk
         made = desk.run/f"op{desk.n:03}.webp"
+        check(not made.exists(), "stale picture")
+        captured = False
         try:
             desk.call("view", [])
         except Exception as why:
             # The host answers «captured» to a picture, the client lets only «OK …» pass. Identity and intent it has checked before that.
-            check(str(why) == "refused operation captured" and made.is_file() and made.stat().st_size, f"no picture: {why}")
+            check(str(why) == "refused operation captured", f"no picture: {why}")
+            captured = True
+        check(made.is_file(), "missing picture")
+        raw = made.read_bytes()
+        check(self.whole(raw), "partial picture")
+        if captured:
             desk.n, desk.blocked = desk.n + 1, False
-        shutil.copyfile(made, self.folder/f"{rest}.webp")
+        (self.folder/f"{rest}.webp").write_bytes(raw)
         self.look.append(rest + ".webp")
         return f"{made.name}, {made.stat().st_size >> 10} KiB"
 
@@ -496,12 +691,22 @@ class Player:
         return out.read_text("utf8")[-1500:]
 
     def play(self, rows):
+        for at, (_, verb, rest) in enumerate(rows):
+            if verb == "case" and (len(rest.split()) < 2 or at + 1 == len(rows) or rows[at+1][1] == "case"):
+                self.log(dict(step="case " + rest, line=rows[at][0], stopped="missing files or steps", next=self.cam.desk.n))
+                return False
         for at, (number, verb, rest) in enumerate(rows):
+            if self.skip and verb != "case":
+                continue
             self.after = rows[at + 1][1] if at + 1 < len(rows) else ""
             start, first = self.clock(), self.cam.desk.n
             try:
+                if at == 0 and verb != "case":
+                    self.fit_case(rows)
                 seen = getattr(self, "do_" + verb.replace("?", "_maybe"))(rest)
-            except (Stop, TimeoutError) as why:
+                if verb == "case" and not self.skip:
+                    self.fit_case(rows[at+1:])
+            except (Stop, ValueError, RuntimeError, OSError, subprocess.SubprocessError, AssertionError, KeyError) as why:
                 self.log(dict(line=number, step=f"{verb} {rest}", stopped=str(why), next=self.cam.desk.n))
                 print(f"{number:3} STOP {verb} {rest}\n    {why}", flush=True)
                 return False
@@ -550,7 +755,12 @@ def main():
     from komp_forms import Forms
     if shutil.disk_usage(WORK).free <= 120 << 30:
         raise SystemExit("less than 120 GiB on the drive")
-    world = json.loads((WORK/"coord33/runs"/a.run/"world19.json").read_text("utf8"))
+    world_file = WORK/"coord33/runs"/a.run/"world19.json"
+    world = json.loads(world_file.read_text("utf8"))
+    start = min(world_file.stat().st_mtime, world_file.with_name("active").stat().st_mtime)
+    age = time.time() - start
+    check(0 <= age < 2100 and 1 <= a.n <= 400, "outside the desk start budget")
+    deadline = time.monotonic() + 2100 - age
     copies = (a.copies or WORK/"coord47/pair20").absolute()
     stand = Stand(a.run, a.run[3:5], a.voice, catalog_sha=a.catalog_sha)
     cam = quick(stand.camera(copies, digest((copies/"installation.json").read_bytes()), world["session"], world["pid"], world["started"], a.n))
@@ -562,7 +772,7 @@ def main():
             out.write(json.dumps(dict(row, at=time.strftime("%H:%M:%S")), ensure_ascii=False) + "\n")
             out.flush()
         player = Player(cam, Forms(world["pid"]), order, travel=travel, log=log, folder=folder, run=a.run, boot=world["session"],
-                        pack=stand.pack, again=a.again)
+                        pack=stand.pack, again=a.again, profile=("full", stand.lang, stand.voice), deadline=deadline)
         done = player.play(rows)
     print("next", cam.desk.n)
     raise SystemExit(0 if done else 1)

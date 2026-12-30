@@ -1,13 +1,13 @@
+case M36 LI_EmpireHeart MagicLoader_P. ML_LocRes_P.
 # The Missing Alchemist to its end with the true key, then the chapel it opens. Full RU, a fresh fru1.
 # The stages 10 and 30 and the travels are the setup of the remote. Texts: d20 tables, agni_setup_text.json, dialogue.csv.
-case M36 LI_EmpireHeart
 cmd SetStage {LI_EmpireHeart:4772} 10
 continue Пропавший алхимик
 cmd SetStage {LI_EmpireHeart:4772} 30
 continue Пропавший алхимик
 go coc DzonotCave02
 near LI_EmpireHeart:4775
-use LI_EmpireHeart:4775 | Реман Капрений | Осмотреть
+use LI_EmpireHeart:4775 | Реман Капрений | Осмотреть | quest
 continue Пропавший алхимик
 stage LI_EmpireHeart:4772 50
 take Ключ от часовни Аркея
@@ -15,9 +15,9 @@ have player LI_EmpireHeart:4773 1
 close
 go coc TheBrokenBarrel
 near LI_EmpireHeart:20DC
-use LI_EmpireHeart:20DC | Агни Крепкая Рука | Поговорить
-say Насчёт Ремана…
-say Его убили бандиты.
+use LI_EmpireHeart:20DC | Агни Крепкая Рука | Поговорить | dialogue
+say Агни Крепкая Рука | Насчёт Ремана…
+say Агни Крепкая Рука | Его убили бандиты.
 continue? Пропавший алхимик
 stage LI_EmpireHeart:4772 100
 have player LI_EmpireHeart:4773 1
@@ -26,6 +26,6 @@ close?
 go cow Tamriel 4 10
 near LI_EmpireHeart:423B
 view chapel_door
-enter LI_EmpireHeart:423B | Часовня Аркея | Открыть | key
+enter LI_EmpireHeart:423B | Дверь: Часовня Аркея | Открыть | key
 cell LI_EmpireHeart:423F
 view chapel

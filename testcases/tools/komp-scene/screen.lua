@@ -75,12 +75,41 @@ end
 s.free = s.window == "world" and not FindFirstOf("VFreezeInMenuSubsystem"):IsFreezing() and not pc.bShowMouseCursor
     and not pc:IsMoveInputIgnored() and not pc:IsLookInputIgnored() and not s.dead
 
-local function labels(w)
-    local rows, path = {}, assert(w:GetFullName():match("^%S+ (.+)$")) .. "."
-    for line in actions.widgets(path):gmatch("[^\n]+") do
-        local name, words = line:match("^%S+ (.-)\t(.+)$")
-        if name and name:sub(1, #path) == path then rows[#rows+1] = words end
+local player = open("WBP_ModernMenu_Player_C")
+local pages = {"Inventory","Magic","Map","Journal"}
+if player and not root and player:IsActivated() and not valid(layout.ModalStack:GetActiveWidget())
+    and not valid(layout.LoadingScreenStack:GetActiveWidget()) and not valid(layout.FadeWidgetStack:GetActiveWidget()) then
+    local active = layout.GameMenuStack:GetActiveWidget()
+    if valid(active) and active:GetAddress() == player:GetAddress() then
+        s.window, s.free = "hero", false
+        s.page = pages[player:GetViewModelRef():GetCurrentPage()] or "other"
+        s.menu = tostring(player:GetAddress())
     end
+end
+
+-- Limit traversal to a visible subtree. Nested user widgets own separate widget trees.
+local panel = StaticFindObject("/Script/UMG.PanelWidget")
+local textClass = StaticFindObject("/Script/UMG.TextBlock")
+local richClass = StaticFindObject("/Script/UMG.RichTextBlock")
+local function walk(w, visit, depth)
+    if not valid(w) or not w:IsVisible() or w:GetRenderOpacity() <= 0 then return end
+    assert(depth < 64, "widget depth")
+    visit(w)
+    if w:IsA(user) then
+        local tree = w.WidgetTree
+        if valid(tree) then walk(tree.RootWidget, visit, depth+1) end
+    elseif w:IsA(panel) then
+        for i=0,w:GetChildrenCount()-1 do walk(w:GetChildAt(i), visit, depth+1) end
+    end
+end
+local function labels(w)
+    local rows = {}
+    walk(w, function(v)
+        if v:IsA(textClass) or v:IsA(richClass) then
+            local value = v:GetText():ToString():gsub("[\r\n\t]", " ")
+            if value ~= "" then rows[#rows+1] = value end
+        end
+    end, 0)
     return rows
 end
 local function goods(list)
@@ -96,6 +125,7 @@ end
 local model
 if s.window == "dialogue" then
     model = assert(single("VDialogueMenuViewModel"), "no dialogue model")
+    s.conversation = tostring(root:GetAddress()).."."..tostring(model:GetAddress())
     s.speaker, s.speaking = model.SpeakerName:ToString(), model.bSubtitleVisibility == true
     s.line, s.options = model.Subtitle:ToString():gsub("[\r\n\t]+", " "), {}
     s.line = tostring(s.line)
@@ -106,6 +136,7 @@ elseif s.window == "loot" then
     s.menu, s.inside, s.mine, s.labels = model:GetMenuType(), goods(model:GetContainerItems()), goods(model:GetInventory()), labels(root)
 elseif root then
     s.labels = labels(root)
+    if s.window == "quest" then s.overLoot = valid(open("WBP_ModernMenu_Container_C")) end
 end
 
 -- What the hero looks at, with the words of the game about it.
@@ -113,14 +144,28 @@ local seen
 if s.window == "world" then
     seen = hero:GetLastHitObjectRefComponent()
     if valid(seen) and valid(seen.TESForm) then
-        local rows = {}
-        for line in actions.widgets("WBP_ModernHud_Info"):gmatch("[^\n]+") do rows[#rows+1] = line:match("\t(.+)$") end
+        local activeInfo = open("WBP_ModernHud_Info_C")
+        local rows = labels(activeInfo)
+        table.sort(rows)
+        local reticle = single("VHUDReticleViewModel")
         local red
-        for _, r in each("VHUDReticleViewModel") do if valid(r) then red = r:GetIsStealing() end end
-        local door = single("VHUDInfoViewModel")
-        s.focus = {ref=id(seen.FormIDInstance), base=id(seen.TESForm.m_formID), words=rows, steal=red == true, known=red ~= nil,
-                   door=door and door:GetTargetedDoorDestinationName():ToString() or ""}
+        if valid(reticle) then red = reticle:GetIsStealing() end
+        local vm = single("VHUDInfoViewModel")
+        local door = vm and vm:GetTargetedDoorDestinationName():ToString() or ""
+        local label = vm and vm:GetTargetedItemName():ToString() or ""
+        local fresh = false
+        for _, word in ipairs(rows) do
+            if (label ~= "" and word == label) or (door ~= "" and word:sub(-#door) == door) then fresh = true end
+        end
+        s.focus = {ref=id(seen.FormIDInstance), base=id(seen.TESForm.m_formID), words=rows, steal=red == true,
+                   known=type(red) == "boolean", door=door, label=label, fresh=fresh}
     end
+end
+if verb == "rays" then
+    local lib = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+    s.rays = {lib:GetConsoleVariableFloatValue("r.Lumen.Reflections.Allow"),
+              lib:GetConsoleVariableFloatValue("r.Lumen.HardwareRayTracing")}
+    return reply("ok", s)
 end
 if verb == "read" then return reply("ok", s) end
 local function no(why) s.why = why return reply("refused", s) end
@@ -173,6 +218,92 @@ if verb == "markers" then
     end)
     return reply("ok", s)
 end
+if verb == "menu" then
+    if not s.free or player then return no("hero menu already open or controls unavailable") end
+    local actionsByPage = {Inventory="Inventory", Magic="Magic", Map="Map", Journal="Journal"}
+    local page = assert(actionsByPage[one], "unknown page")
+    local function input(name)
+        local token = "IA_Game_Default_Open"..name.."Menu"
+        return StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Default/"..token.."."..token)
+    end
+    local action = input(page)
+    if page == "Journal" and not valid(action) then action = input("Quest") end
+    if not valid(action) then return no("missing input for "..page) end
+    single("EnhancedInputLocalPlayerSubsystem"):InjectInputVectorForAction(action,{X=1,Y=0,Z=0},{},{})
+    return reply("sent", s)
+end
+if verb == "back" or verb == "delete" or verb == "pick" or verb == "picked" or verb == "filter" then
+    if s.window ~= "hero" or s.menu ~= two then return no("changed hero menu") end
+    if verb == "back" then
+        if one ~= s.page then return no("changed page") end
+        player:GetViewModelRef():RegisterCloseMenuHandler()
+        return reply("sent", s)
+    end
+    local list
+    if s.page == "Inventory" then
+        local pane = open("WBP_ModernMenu_ContainerInventory_MainContent_C")
+        if valid(pane) then list = pane.inv_cont_listview end
+    elseif s.page == "Magic" then
+        local pane = open("WBP_ModernMenu_MagicMenu_C")
+        if valid(pane) then list = pane.Magic_Spell_List end
+    end
+    if not shown(list) or not shown(list.ListView) then return no("no active item list") end
+    if verb == "filter" then
+        if s.page == "Magic" then
+            local magic = open("WBP_ModernMenu_MagicMenu_C")
+            magic["BndEvt__WBP_ModernMenu_MagicMenu_MagicTabs_K2Node_ComponentBoundEvent_13_OnAllTabClicked__DelegateSignature"](magic)
+        else
+            open("WBP_OriginalMenu_Inventory_C"):ChangeTab(true)
+        end
+        return reply("sent", s)
+    end
+    local count = list:GetSize()
+    assert(count >= 0 and count < 400, "incomplete list")
+    local pos, item
+    for i=0,count-1 do
+        local obj = list:GetItemAt(i)
+        if obj:GetProperties().Name:ToString() == one then
+            if pos then return no("ambiguous row") end
+            pos, item = i, obj
+        end
+    end
+    if pos == nil then return reply("ok", s) end
+    s.index, s.item, s.row = pos, tostring(item:GetAddress()), one
+    if verb == "pick" then
+        list:NavigateToIndex(pos)
+        return reply("sent", s)
+    end
+    local selected = list.ListView:BP_GetSelectedItem()
+    s.selected = list:GetCurrentElementIndex() == pos and valid(selected) and selected:GetAddress() == item:GetAddress()
+    if verb == "delete" then
+        local m = open("WBP_ModernMenu_MagicMenu_C")
+        if s.page ~= "Magic" or not s.selected or not valid(m) or not valid(m.CurrentHoveredItem)
+            or m.CurrentHoveredItem:GetAddress() ~= item:GetAddress() or m.IsQuickWheelOpen ~= false then
+            return no("not the selected spell")
+        end
+        local footer = open("WBP_Modern_Menu_Player_Footer_C")
+        local box = footer and footer.BA_Box
+        if not shown(box) then return no("no footer") end
+        local button
+        for i=0,box:GetChildrenCount()-1 do
+            local w=box:GetChildAt(i)
+            if shown(w) and shown(w.Text_ActionName) and w.Text_ActionName:GetText():ToString()=="Delete"
+                and shown(w.KeyboardOverlay) and shown(w.InputKey) and shown(w.InputKey.text_block)
+                and w.InputKey.text_block:GetText():ToString()=="Shift + LMB" and valid(w.InputActionWidget) then
+                local action=w.InputActionWidget.EnhancedInputAction
+                if valid(action) and not action:GetFName():ToString():lower():find("saveload",1,true) then
+                    if button then return no("duplicate Delete") end
+                    button=w
+                end
+            end
+        end
+        if not button then return no("missing Delete shortcut") end
+        button:BP_OnClicked()
+        return reply("sent", s)
+    end
+    return reply("ok", s)
+end
+
 if verb == "who" then
     s.people = {}
     for _, a in each("VPairedPawn") do
@@ -247,15 +378,17 @@ end
 if verb == "use" then
     if not s.free then return no("the hero is not free") end
     if not s.focus or s.focus.ref ~= one then return no("the hero looks at something else") end
+    if not s.focus.fresh then return no("stale HUD") end
     if not s.focus.known then return no("the colour of the caption is unknown") end
-    if s.focus.steal and two ~= "steal" then return no("steal") end
+    if s.focus.steal then return no("steal") end
+    if two == "" or table.concat(s.focus.words, "\t") ~= two then return no("prompt changed") end
     local ia = StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Actions/IA_Game_Actions_Activate.IA_Game_Actions_Activate")
     assert(valid(ia), "no action")
     single("EnhancedInputLocalPlayerSubsystem"):InjectInputVectorForAction(ia, {X=1,Y=0,Z=0}, {}, {})
     return reply("sent", s)
 end
 if verb == "say" then
-    if s.window ~= "dialogue" or s.speaking then return no("no reply is asked for") end
+    if s.speaker ~= two or s.window ~= "dialogue" or s.speaking then return no("no reply is asked for") end
     local index
     for i, words in ipairs(s.options) do
         if words == one then if index then return no("two such replies") end index = i-1 end
@@ -283,18 +416,49 @@ if verb == "take" or verb == "put" then
     s.moved = row.n
     return reply("sent", s)
 end
+if verb == "cancel" then
+    -- The mod replaces the visible message but leaves a ticket in GetMessage.
+    if s.window ~= "message" or two ~= "No" or not one:match("^Delete the spell “.+”%?$") then
+        return no("not a cancel request")
+    end
+    local vm = single("VMessageMenuViewModel")
+    local count, cancel, options = 0, 0, {}
+    for _, label in ipairs(s.labels) do
+        local words = label:match("^%s*(.-)%s*$")
+        if words == one then count=count+1 end
+        if words == two then cancel=cancel+1 end
+    end
+    vm.ButtonsText:ForEach(function(_, e)
+        local x=e:get()
+        options[#options+1] = type(x)=="string" and x or x:ToString()
+    end)
+    if count ~= 1 or cancel ~= 1 or #options ~= 2 or options[1] ~= "No" or options[2] ~= "Yes" then
+        return no("cancel not bound")
+    end
+    vm:RegisterSendClickedButton(0)
+    return reply("sent", s)
+end
 if verb == "press" then
     if s.window ~= "message" then return no("no message") end
-    local button
-    for _, class in ipairs({"CommonButtonBase", "VAltarButtonBase"}) do
-        for _, b in each(class) do
-            if not button and shown(b) and b:GetFullName():find(root:GetFullName():match("^%S+ (.+)$"), 1, true) then
-                for _, words in ipairs(labels(b)) do if one == "" or words == one then button = b end end
-            end
+    local vm = single("VMessageMenuViewModel")
+    if not valid(vm) then return no("no message model") end
+    local function trim(x) return (type(x) == "string" and x or x:ToString()):match("^%s*(.-)%s*$") end
+    if two ~= "" and trim(vm:GetMessage()) ~= two then return no("message changed") end
+    local options = {}
+    vm.ButtonsText:ForEach(function(_, e) options[#options+1] = trim(e:get()) end)
+    if one == "" and #options ~= 1 then return no("name a unique button") end
+    local index
+    for i,name in ipairs(options) do
+        if name == one or one == "" then
+            if index then return no("duplicate button") end
+            local visible = 0
+            for _, word in ipairs(s.labels) do if trim(word) == name then visible = visible+1 end end
+            if visible ~= 1 then return no("button not unique on screen") end
+            index = i-1
         end
     end
-    if not button then return no("no such button") end
-    button:HandleButtonClicked()
+    if not index then return no("no such button") end
+    vm:RegisterSendClickedButton(index)
     return reply("sent", s)
 end
 if verb == "continue" then

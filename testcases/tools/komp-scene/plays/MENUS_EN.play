@@ -1,0 +1,15 @@
+case MENUS_EN KrinikOblivionDeleteSpells MagicLoader_P. ML_LocRes_P.
+# The pages of the hero in English, the first live walk of menu, pick and back. Full EN, any world.
+# The footer of Magic names the shortcut Shift + left click, the picture magic_key_en.webp of the notes. The click itself needs real keys.
+window world
+menu Magic
+shot magic_key_en
+back
+menu Inventory
+shot inventory_en
+back
+menu Journal
+back
+menu Map
+back
+window world
