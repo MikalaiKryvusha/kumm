@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+Stock 18884F has inverse rock children 1812F1 and 1812BD. After a diagnostic parent toggle both carried a stale gate prompt. [Stock hierarchy and d21 identity check](../../researches/oblivion/krinik_gates.md#parent-graph). Do not activate from text alone.
+
 The gate compiler matches the stock 981-byte gate only with SCRV and SCRO kept in their shared order. [Gate extension and controls](../../testcases/reports/2026-12-30_coord50.md#gate-compiler). Keep local refs distinct from external form IDs.
 
 Full RU d20 random gate 18884F was ruined on days 7 to 9 and visibly open again on day 10. [Recorded returns](../../testcases/reports/2026-12-30_coord50.md#random-gate). The file named gate_reopened_4k shows ruins.
@@ -59,5 +61,9 @@ After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alon
 21. The stand sends tcai and tai at entry, nobody walks, fights or raids until both are sent once more. `begin OnLoad` of a reference comes only when its place was out of memory, `pcb` in an interior unloads the outside. Goblins far away walk in real time, about 100 units a second, a fast clock does not move them. [Run d20rumech62a](../../testcases/reports/2026-12-30_coord062.md)
 
 22. The launcher links a file of 64 MB and more to the payload on the same drive, KrinikOblivionInstall.cs MayShare. Such a file takes no room on D and gives none back, count copies and links apart before a switch. [Evidence](../../testcases/reports/2026-12-30_coord49.md#fixed-editions)
+
+23. D21 RU, site 18884F: a random gate that reopens after seven days shows the broken arch, SM_obliviongate_Broken_A, while kLife, the prompt «Открыть» and the door say open. Never take the text of the prompt for the look, ask the actor by trial/gate_state.lua. `"00188850".disable` and `.enable`, its parent marker, bring SM_OblivionGate and the portal, a repeated playgroup equip does not. The front of a gate lies where its heading points, 18884F is entered from 5150 -6170 and closed behind it by closecurrentobliviongate. [Run d21rugate63b](../../testcases/reports/2026-12-30_coord063.md#gates)
+
+24. D21 RU goblins: a stolen totem lies at the enemy marker, a delivered one stands at home at any hour, a theft comes at midnight alone. AutoGoblinWar stops for good when a draw of two equal tribes meets midnight, read dayCount of 0015A6 before calling the wars dead. [Totems](../../testcases/reports/2026-12-30_coord063.md#totems)
 
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.

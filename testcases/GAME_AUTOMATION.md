@@ -2,6 +2,8 @@
 
 D20 Fixed uses the bootstrap and the live pawn check with one submitted fru1 confirmation. Full uses the loader and SDK events. [Fixed EN original and RU SynthVoiceRu both passed title, load, one spoken line and System exit](reports/2026-12-30_coord49.md#fixed-editions) · [operator commands](tools/komp-scene/ROUTE_FIXED.md). Retain the known blank Cyrillic group headings in the English menu as issue 49.
 
+**A trial build in four commands,** [trial.sh](tools/komp-scene/trial.sh) accept, start, play, home. The menu and the load question are answered by their words, `route_load.py words`, nobody opens a picture of them. A gate without a named destination is entered with the fourth word `gate`. Two travels need 45 s between them and an answer with ERROR ends a run, so a new Lua read is proven on paper first. [Runs d21rugate63a and 63b](reports/2026-12-30_coord063.md).
+
 **Days of the game pass in seconds.** play.py `clock DAY HOUR` runs the real clock at 20000 and gives the speed back, one day takes about 5 s, every midnight happens. Send `cmd tai` and `cmd tcai` once each first, the stand has switched both off. Read variables of quests and references with live_qvar.py, no operation of the desk. [Run d20rumech62a](reports/2026-12-30_coord062.md).
 
 **Words come from the model, not from a frame.** A whole branch runs as one script on a disposable copy by [play.py](tools/komp-scene/play.py), a case is a list of lines in [plays](tools/komp-scene/plays). In d20ru60a 59 of 64 s of a conversation were the operator reading frames. [Rule 48](../HOUSE_RULES.md) · [run](reports/2026-12-30_coord060.md).

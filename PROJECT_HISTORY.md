@@ -195,6 +195,9 @@ KNOWLEDGE: EXP-0941 and 0942, house rules 37 and 48, game and automation routes,
 <a id="release-1-january"></a>
 [OWNER] 21:28 Minsk · «Шансы на релиз 0.6.0 31-го декабря?» 21:31, on the question whether 0.6.0 goes out without the animals or the daedra when they fail their check by the evening of the 31st · «Придется работать дальше, и переносить на 1-е января план релиза»
 
+<a id="animals-hear-a-sneaking-hero"></a>
+[OWNER] 21:44 Minsk, on the table of distances of the animals · «Подходят, но на счет "крадется" нужно учитывать навык скрытности героя и шум его обуви. Может оказаться, что исскустного стелса они не должны слышать»
+
 <a id="gates-tonight"></a>
 [OWNER] 21:39 Minsk, to coord063 · «Передай по вратам кодексу. Пусть сегодня исправит и тестирует исправление»
 
