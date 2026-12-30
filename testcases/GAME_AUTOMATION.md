@@ -1,5 +1,9 @@
 # Game automation · operator entry
 
+d19ru46b op028 and op040 are bounded by stable dialogue replies. Agni replay also matched 0625 and 0690. See [Agni frames](tools/komp-scene/AGNI_FRAMES.md).
+
+D20 pair setup took 340.182 s before 1.879 s of overlapping jobs. Reuse an eligible loaded world for several independent observations. [Pair timing and restoration](reports/2026-12-30_coord47.md#passive-pair). Keep cold and clean-state branches separate.
+
 After recovery visual_series.py selected 12 d19ru47a phases from 24 candidates and four named screenshots. Three references read separately. [One-command frame selection](tools/komp-scene/VISUAL_SERIES.md). Prioritize elapsed minutes per verified player route. [Installed d20](reports/2026-12-30_coord47.md#installed-d20) confirms the short QuestAdded and target path.
 
 Use /game-automation and /game-knowledge. [Orders](../PROJECT_HISTORY.md#30-december-2026--game-automation-by-response) · [procedures and examples](tools/komp-scene/AUTOMATION.md) · [first measured run](reports/2026-12-30_coord47.md#automation).

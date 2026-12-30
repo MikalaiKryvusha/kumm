@@ -1,0 +1,22 @@
+{
+  "ru": {
+    "artifacts": [
+      "8736a46bb3ab7e74cc08b91e604d237edf4d8686284347c9a359e82b744a1fc7",
+      "9784e8ff30f97742739f3b29bc3ea6f9c025ea353a0f4dcb52ecb7c838f69a5b"
+    ],
+    "title": "Пропавший алхимик",
+    "chapel": "Часовня Аркея",
+    "10": "По словам Агни Крепкой Руки, пропал Реман Капрений, талантливый алхимик, лечивший больных и раненых в Портовом районе. Агни посоветовала осмотреть окрестности заброшенной часовни Аркея, где жил Реман. Возможно, там найдётся какая-нибудь зацепка.",
+    "30": "Мне попался дневник Ремана Капрения. Алхимик собирался искать дымчатые говорушки в пещере у моста Талоса. Нужно найти эту пещеру и убедиться, что с Реманом всё в порядке."
+  },
+  "en": {
+    "artifacts": [
+      "2c6b6a88e204de3f25cb76d1b987ffb465ee2274835c7ac9ad296bc4a28c95c7",
+      "860a8d6b0654c8e6186f2abdb51eadc5af6844aebe4b202acced32c4aabd8ff6"
+    ],
+    "title": "The Missing Alchemist",
+    "chapel": "Chapel of Arkay",
+    "10": "Agni Strong-Arm has told me that Reman Caprenius - a gifted alchemist who would heal the sick and injured of the Waterfront - has gone missing. She suggested I check around the abandoned Chapel of Arkay in the Waterfront where Reman was living for any possible clues of his where-abouts.",
+    "30": "I have found Reman Caprenius' journal where he writes that he was intending to head to a cave near the Talos Bridge in search of Clouded Funnel Cap mushrooms for his alchemy. I should find the cave to see if Reman is okay."
+  }
+}

@@ -15,13 +15,17 @@ BRANCHES = {"inspect": ("open", "leave"), "take": ("open", "take", "finish")}
 FINAL = {"inspect": "untaken", "take": "taken"}
 
 
-def script(stand):
+def world_reader(stand):
     """Reuse the actual stack-aware gameplay predicate without any System actions."""
     world, delimiter, _ = stack.body(stand.template()["menu19.py"]).partition(
         'local menu=unique("WBP_Modern_SettingsMenu_C"')
     need(delimiter and 'return "world|"..actor' in world and stack.STACK.rstrip() in world, "world guard")
+    return "local function check_world(arg)\n" + world + "\nend\n"
+
+
+def script(stand):
     gate = (ag.HERE/"agni_visit.lua").read_text("utf8")
-    return ("local function check_world(arg)\n" + world + "\nend\n"
+    return (world_reader(stand) +
             "local function observe(arg)\n" + ag.BODY + "\nend\n" + gate)
 
 

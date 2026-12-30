@@ -13,10 +13,11 @@ import time
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 import quest47
-from replay import SLOT_SHA, WORLD, decode, need
+import profile47
+from replay import Archive, SLOT_SHA, WORLD, decode, need
 from routes import site
 
-BUILD = decode((HERE/"d20.json").read_bytes())
+
 ARRIVAL = (HERE/"arrive47.lua").read_text("utf8")
 ADD = "player.additem 00008032 1"
 START = "StartQuest 00034EA2"
@@ -50,7 +51,7 @@ def settle(cam, guard, key, clock):
     raise TimeoutError("arrival not confirmed")
 
 
-def prepare(cam, forms, case, order, guard, location, guild, state_body, *, clock=time):
+def prepare(cam, forms, case, order, guard, location, guild, state_body, *, clock=time, exe_sha=quest47.PIN):
     """Stop at a measured active quest and one bust. No target interaction is allowed."""
     need(case in ("B0","B3") and order[0]=="Oblivion.esm" and order[0x6F]=="LI_EmpireHeart.esp",
          "unknown room or plugin order")
@@ -67,7 +68,7 @@ def prepare(cam, forms, case, order, guard, location, guild, state_body, *, cloc
         guard()
 
     def query():
-        return quest47.state(forms,guard,exe_sha=BUILD["game_sha"])
+        return quest47.state(forms,guard,exe_sha=exe_sha)
 
     def submit(command):
         guard()
@@ -135,13 +136,14 @@ def prepare(cam, forms, case, order, guard, location, guild, state_body, *, cloc
 
 def operator(run,case):
     need(__debug__ and sys.flags.isolated and sys.flags.dont_write_bytecode,"use -B -I")
-    need(re.fullmatch("d20ru[a-z0-9]{2,20}",run) and run!="d20ru47a","use a fresh protected d20 RU run")
+    build = profile47.inputs(run,"solo")
+    need(run!="d20ru47a","use a fresh protected RU run")
     root = Path.cwd().resolve()
     work = root/".work"
     tools = root/"testcases/tools"
     sys.path[:0] = [str(d) for d in (tools/"komp-scene",tools,work/"coord45/npc45/release",
                                      work/"coord35/quest35",work/"coord38/world38")]
-    for path,pin in [(tools/"komp_forms.py",BUILD["tools"]["komp_forms.py"]),
+    for path,pin in [(tools/"komp_forms.py",build["tools"]["komp_forms.py"]),
                      (work/"coord38/world38/pid_start38.py",
                       "9202cacfdee4408242caf6096b83ca39c0696cc38e038e3206b333127fdb77bd"),
                      (work/"coord35/quest35/read35.py",
@@ -154,8 +156,9 @@ def operator(run,case):
     import compare325 as guild
     import read35
     from pid_start38 import Images
-    stand = Stand(run,"ru")
-    need(stand.recipe==BUILD["catalog"] and stand.slot==BUILD["slot"],"catalogue")
+    order = profile47.inspect(Archive(work),build)
+    stand = Stand(run,"ru",catalog_sha=build["catalog"])
+    need(stand.recipe==build["catalog"] and stand.slot==build["slot"],"catalogue")
     need(not any((work/"komp_remote"/k/"active.txt").exists() for k in "AB"),"paired receiver present")
     archive = stand.archive
     world = decode((archive/"world19.json").read_bytes())
@@ -164,21 +167,19 @@ def operator(run,case):
     pid, started, boot = [world[k] for k in ("pid","started","session")]
     game = GAME/"OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe"
     with game.open("rb") as f:
-        need(hashlib.file_digest(f,"sha256").hexdigest()==BUILD["game_sha"]==quest47.PIN,"wrong executable")
+        need(hashlib.file_digest(f,"sha256").hexdigest()==build["game_sha"]==quest47.PIN,"wrong executable")
     images = Images(str(game))
     bound = one_instance(images,pid,started)
-    cam = stand.camera(work/BUILD["receipts"],BUILD["receipt"],boot,pid,started,1)
+    cam = stand.camera(work/build["receipts"],build["receipt"],boot,pid,started,1)
     def guard():
         cam.desk.ready()
         need(not any((work/"komp_remote"/k/"active.txt").exists() for k in "AB")
              and one_instance(images,pid,started)==bound and shutil.disk_usage(work).free>120<<30,
              "process or disk reserve")
-    catalog = decode((stand.pack/"catalog.json").read_bytes())
-    order, = [v["plugins"] for v in catalog["profiles"] if v["id"]=="full" and v["language"]=="ru"]
     guard()
     forms = Forms(pid)
     try:
-        result = prepare(cam,forms,case,order,guard,read35.location,guild,desk.client.STATE)
+        result = prepare(cam,forms,case,order,guard,read35.location,guild,desk.client.STATE,exe_sha=build['game_sha'])
         return dict(result,run=run,pid=pid,session=boot,started=started)
     finally:
         forms.kernel.CloseHandle.argtypes=[ctypes.c_void_p]

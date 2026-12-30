@@ -321,7 +321,7 @@ class GameRoute:
         """Read only. Include the displayed labels and the Continue button separately."""
         return self._exchange("quest", _QUEST, "read", time.monotonic() + self.timeout, _quest_reply)
 
-    def continue_quest(self, *, title, body, language="ru"):
+    def continue_quest(self, *, title, body, language="ru", allow_update=False):
         """Read a fresh QuestAdded, submit at most once, then require a fresh HUD."""
         heading, button = {"ru": ("Задание добавлено", "Продолжить"),
                            "en": ("Quest Added", "Continue")}[language]
@@ -338,7 +338,11 @@ class GameRoute:
         text = Counter(view["text"])
         if len(view["button"]) > 1 or any(n > 1 for n in text.values()):
             return dict(view, state="ambiguous", reason="duplicate popup text")
-        if view["button"] != [button] or not all(text[s] == 1 for s in (heading, title, body)):
+        headings = [heading]
+        if allow_update:
+            headings.append({"ru": "Задание обновлено", "en": "Quest Updated"}[language])
+        if (view["button"] != [button] or sum(text[s] for s in headings) != 1
+                or not all(text[s] == 1 for s in (title, body))):
             return dict(view, state="changed", reason="unexpected popup text")
         signature = view["signature"]
         if signature in self._submitted:

@@ -16,13 +16,15 @@ Deliver KRINIK's working KOMP build faster. Eliminate manual delays on repeated 
 
 ### 1 · Instrument and implement the current routes
 
+30 December 2026 · [Combined review and real measurements](../testcases/reports/2026-12-30_coord47.md#tool-verification). The scripts, timing checks and operator guide are integrated. The d20 pair demonstrated stationary observations. Keep the unmatched full-route benchmark and independent room visits visible in plans 89 and 92.
+
 Entry. Six archived runs, the d19 recipe, the paired d15 experiment and the five GitHub issues. These work packages can proceed independently on recordings. Each is a phase-one operational plan.
 
 - [ ] **Measure the gaps and compare equivalent routes.** [89](89_epic88_1_timing.md) · [#1](https://github.com/MikalaiKryvusha/kumm/issues/1) · coordinator.
-- [ ] **Drive the next step from the active game response.** [90](90_epic88_1_routes.md) · [#2](https://github.com/MikalaiKryvusha/kumm/issues/2) · routes47.
-- [ ] **Find visual primitives on independent frames.** [91](91_epic88_1_vision.md) · [#3](https://github.com/MikalaiKryvusha/kumm/issues/3) · vision47.
+- [x] **Drive the next step from the active game response.** [90](90_epic88_1_routes.md) · [#2](https://github.com/MikalaiKryvusha/kumm/issues/2) · routes47.
+- [x] **Find visual primitives on independent frames.** [91](91_epic88_1_vision.md) · [#3](https://github.com/MikalaiKryvusha/kumm/issues/3) · vision47.
 - [ ] **Prove isolation before running two clients.** [92](92_epic88_1_pair.md) · [#4](https://github.com/MikalaiKryvusha/kumm/issues/4) · pair47.
-- [ ] **Keep the fastest verified method discoverable.** [93](93_epic88_1_knowledge.md) · [#5](https://github.com/MikalaiKryvusha/kumm/issues/5) · coordinator.
+- [x] **Keep the fastest verified method discoverable.** [93](93_epic88_1_knowledge.md) · [#5](https://github.com/MikalaiKryvusha/kumm/issues/5) · coordinator.
 
 Exit. Reproduce the baseline, run the real readers against archived evidence and exercise adverse inputs. Reconcile all five reports and remaining live-only questions. Check the hook from both client registrations. Review the combined change once and apply the project judge. A blocked pair never prevents an independently safe single-client test.
 

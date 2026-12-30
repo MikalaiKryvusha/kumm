@@ -87,6 +87,47 @@ if mode == "target" then
     function model:GetTargetedItemName()
         return {ToString=function() return label .. (fault == "stale" and "!" or "") end}
     end
+    if selector:find(" chapel47 ", 1, true) then
+        model.GetTargetedDoorDestinationName = model.GetTargetedItemName
+        pc.HostileAIs, pc.bShowMouseCursor = {}, false
+        pc.MyHUD = obj(100)
+        local sub = obj(101)
+        local layout = widget(102, "Layout /Example")
+        local hud = widget(103, "WBP_ModernHud_PrimaryLayout_C /Example.HUD", nil, layout)
+        function sub:GetPrimaryGameLayout() return layout end
+        pc.MyHUD.GetPrimaryGameLayout = sub.GetPrimaryGameLayout
+        sub.IsMenuVisible = no
+        for i,k in ipairs({"GameStack","MenuStack","GameMenuStack","ModalStack","FadeWidgetStack","LoadingScreenStack"}) do
+            local stack = obj(i+110)
+            layout[k] = stack
+            function stack:GetActiveWidget() if k == "GameStack" then return hud end end
+        end
+        function FindFirstOf(k)
+            if k == "VFreezeInMenuSubsystem" then return clock end
+            if k == "VAltarUISubsystem" then return sub end
+            if k == "EnhancedInputLocalPlayerSubsystem" then return pc end
+            error(k)
+        end
+        for _, name in ipairs({"WBP_ModernMenu_Player_C","WBP_OriginalMenu_Inventory_C",
+                    "WBP_ModernMenu_Message_C","WBP_ModernMenu_Quantity_C","WBP_Modern_SettingsMenu_C",
+                    "WBP_ModernMenu_Container_C","WBP_ModernMenu_SaveLoad_C"}) do classes[name] = {} end
+        local input = obj(99)
+        objects["/Game/Dev/Input/GamePlay/InputActions/Actions/IA_Game_Actions_Activate.IA_Game_Actions_Activate"] = input
+        function pc:InjectInputVectorForAction(ia,v)
+            assert(ia == input and v.X == 1)
+            clicks = clicks + 1
+        end
+        function pc:SetControlRotation(rot) assert(rot.Pitch and rot.Yaw) end
+        function hero:GetVelocity() return {X=0,Y=0,Z=fault == "fall" and 10 or 0} end
+        hero.BasedMovement = {MovementBase=hud}
+        hero.OblivionActorStatePairingComponent = {bIsSwimming=false}
+        hero.CharacterMovement = {MovementMode=1, CurrentFloor={bWalkableFloor=true,
+            HitResult={Component={Get=function() return hud end}}}}
+        local door = target:GetOwner()
+        function door:GetActorBounds(_, p)
+            p.X,p.Y,p.Z = 2990,-3790,8410
+        end
+    end
     local function add(word, tree)
         local i = #classes.TextBlock+1
         local path = ("VAltarTextBlock /Game/Layout.WBP_ModernHud_Info.WidgetTree_%d.Field%d"):format(tree or 7, i)
@@ -143,7 +184,7 @@ elseif mode == "quest" then
         classes.TextBlock[n] = widget(100+n, name, text, owner)
     end
     local en = fault == "en"
-    add(en and "Quest Added" or "Задание добавлено", popup)
+    add(fault == "updated" and "Задание обновлено" or en and "Quest Added" or "Задание добавлено", popup)
     add(title, popup)
     add(body..(fault == "newText" and "!" or ""), popup)
     add("Морндас, 04:20 до полудня, 27й день, Последнее зерно, 3Э 433", popup)

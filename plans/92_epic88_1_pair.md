@@ -15,6 +15,8 @@ Prepare independent B0 and B3 logic tests on a checked recipe. pair47 owns testc
 
 ## Risk
 
+30 December. [Two passive jobs on d20](../testcases/reports/2026-12-30_coord47.md#passive-pair) passed on the actual protected pair. The initial reading is 0 for each client. The transition to running with exactly one bust and the two independent trips are still live checks. Follow the single-client branch in PAIR.md.
+
 The older throughput sample excludes loading and does not guarantee capacity. If either binding fails, keep both original inputs untouched and record the block.
 
 [30 December evidence and limits](../testcases/reports/2026-12-30_coord47.md#tool-verification).

@@ -14,6 +14,7 @@ import replay
 from replay import HERE, need, digest, decode
 from routes import binding
 import stage20
+import profile47
 
 WORK = Path.cwd().resolve()/".work"
 PY = [sys.executable,"-B","-I","-u","-X","utf8"]
@@ -42,44 +43,23 @@ sys.stdout.buffer.write(native.compose(p.preferences.digest()).encode('utf-8-sig
 """
 
 
-def candidate(a):
+def candidate(a,run='d20pair47trial'):
     old = decode((HERE/"d19.json").read_bytes())
-    b = decode((HERE/"d20.json").read_bytes())
+    b = profile47.inputs(run,"pair")
     for name,pin in b["tools"].items():
         need(digest((a.work.parent/"testcases/tools"/name).read_bytes())==pin,"tool "+name)
     speed = replay.sources(a)
     _, personal = replay.profile(a,old)
     replay.single(a,old,personal)
     replay.paired(a,old,personal,speed)
-    cat = a.obj(b["pack"]+"/catalog.json",b["catalog"])
-    names = ("installation.json","installation.copy.json")
-    paths = [a.work/b["receipts"]/name for name in names]
-    need(not paths[0].samefile(paths[1]), "aliased receipt copies")
-    doc, twin = [a.obj(b["receipts"]+"/"+k,b["receipt"]) for k in names]
-    need(doc==twin and (doc["recipeId"],doc["version"],doc["profile"],doc["language"],doc["voice"],
-         doc["targetGame"]) == (b["catalog"],old["release"],"full","ru","SynthVoiceRu",old["game"])
-         and cat["executableSha256"]==old["game_sha"]==b["game_sha"], "wrong target")
-    p, = [v for v in cat["profiles"] if (v["id"],v["language"],v["voice"])==("full","ru","SynthVoiceRu")]
-    items = [cat["artifacts"][k] for k in p["artifacts"]]
-    expected = replay.unique((item["path"].casefold(),(item["sha256"],item["size"])) for item in items)
-    actual = replay.unique((item["path"].casefold(),(item["sha256"],item["bytes"])) for item in doc["files"])
-    need(expected==actual and len(expected)==b["files"] and p["plugins"][0]=="Oblivion.esm" and
-         p["plugins"].index("LI_EmpireHeart.esp")==b["slot"] and
-         p["plugins"].index("OuterSuburbs_AIO.esp")==0x6E,"wrong profile inventory")
-    for filename,pin in (("plugins.txt",old["order"]),("li_empireheart.esp",b["heart"]),
-                         ("outersuburbs_aio.esp",b["outer"])):
-        entry, = [h for k,h in expected.items() if k.endswith("/"+filename)]
-        need(entry[0]==pin,filename)
-        payload = a.raw(b["pack"]+"/payload/"+pin,pin)
-        need(len(payload)==entry[1],filename+" size")
-        if filename=="plugins.txt":
-            need(payload.decode("utf-8-sig").splitlines()==p["plugins"],"order")
+    order = profile47.inspect(a,b)
+    payload = a.raw(b['pack']+'/payload/'+b['outer'],b['outer'])
     # d15's Outer pin is obsolete. Recheck all six actual transitions against the new plugin.
     folder = "coord45/npc45/release"
     a.raw(folder+"/door327.py","e7bc2a7126a99bfafa695cd0b57673f4d93e3ffed7833274dd93d2c020e5011a")
     sys.path.insert(0,str(a.work/folder))
     import door327
-    door327.structure(p["plugins"],payload)
+    door327.structure(order,payload)
     personal = dict(personal,recipe=b["catalog"])
     zips = replay.settings(a,b,personal)
     for role,boot in (("A","a4a8839061873a9b"),("B","bd6b426d4d3811e6")):
@@ -134,12 +114,12 @@ assert check39.p.load("profile20",settings39.PROFILE,settings39.COLD_SHA).ENGINE
 
 
 def prepare(a, target, run, args):
-    build, common = candidate(a)
+    build, common = candidate(a,run)
     specs = {k:job_spec(target,getattr(args,k)) for k in "AB"}
     files = stage20.render(a,build,run,specs,common)
     stage20.materialize(target,files)
     guard = inspect(target,run)
-    print("OFFLINE d20 Full RU",build["receipt"],"901 rows, two ZIPs, 64 originals, 2 exits replayed")
+    print("OFFLINE",build["pack"],"Full RU",build["receipt"],build["files"],"rows, two ZIPs, 64 originals, 2 exits replayed")
     print("private guard",guard,"job names",[v["name"] for v in specs.values()],flush=True)
     return files,guard
 
@@ -158,7 +138,7 @@ def main():
     args = parser.parse_args()
     need(__debug__ and sys.flags.isolated and sys.flags.dont_write_bytecode,"use python -B -I")
     run = args.run
-    need(re.fullmatch("d20pair47[a-z0-9]{1,14}",run),"new d20 pair label")
+    profile47.inputs(run,"pair")
     t = time.perf_counter()
     a = replay.Archive(WORK)
     if args.mode=="check":
@@ -166,7 +146,7 @@ def main():
             prepare(a,Path(tmp)/"stage",run,args)
         print(f"checked offline in {time.perf_counter()-t:.3f}s. No live authorization.")
         return
-    need(run!="d20pair47trial","operator must choose a fresh name")
+    need(not run.endswith("pair47trial"),"operator must choose a fresh name")
     stage = WORK/"coord47"/("dual_"+run)
     side = stage/run
     if args.mode=="launch":
@@ -207,6 +187,7 @@ def closed(a,run,stage,expected):
          and set(pair["expected"])==set(pair["actual"])=={"A","B"}, "unresolved attempt")
     results = decode((stage/run/"result.json").read_bytes())
     need(set(results)=={"A","B"},"two job results required")
+    refused = []
     for role, p in pair["expected"].items():
         row = a.obj(root+"/"+role+"/exited.json")
         need(re.fullmatch(role.lower()+"[a-f0-9]{15}",p["boot"]) and row==pair["actual"][role]
@@ -230,19 +211,27 @@ def closed(a,run,stage,expected):
             need(result.get("pid")==p["pid"] and result.get("kind")=="passive"
                  and result.get("hero")=="00000014" and result.get("activation_allowed") is False
                  and re.fullmatch(p["boot"]+"[a-f0-9]{16}",result.get("ticket",""))
-                 and type(state.get("stage")) is int and 0<=state["stage"]<=255 and state==
-                 dict(quest="00034EA2",stage=state["stage"],source="native Eval equivalent",
-                      **quest47.predicate(state.get("raw_flags"))),
+                 and re.fullmatch(p["boot"]+"[a-f0-9]{16}",result.get("uid","")),
                  "incomplete passive receipt")
+            if "refusal" in result:
+                need("quest" not in result and result["refusal"]=="quest changed during observation",
+                     "unknown passive refusal")
+                refused.append(role)
+            else:
+                need(type(state.get("stage")) is int and 0<=state["stage"]<=255 and state==
+                     dict(quest="00034EA2",stage=state["stage"],source="native Eval equivalent",
+                          **quest47.predicate(state.get("raw_flags"))),"invalid passive result")
     need(a.raw(root+"/verified.txt").decode("utf-16").strip()=="verified 64"
          and a.raw(root+"/exit.txt").decode("utf-16").strip()=="exit 0" and
          (stage/run/"patch.applied").read_bytes()==(stage/run/"patch.removed").read_bytes(),
          "incomplete restoration")
-    print("Both workers exited, guard restored 64. Inspect individual job outcomes.")
+    print("Both workers exited, guard restored 64. Inspect individual job outcomes.",flush=True)
+    if refused:
+        raise ValueError("READ REFUSED after verified recovery: "+",".join(refused))
 
 
 def retained(a,stage,run,args):
-    b, common = candidate(a)
+    b, common = candidate(a,run)
     specs = {k:job_spec(stage,getattr(args,k)) for k in "AB"}
     files = stage20.render(a,b,run,specs,common)
     for key,data in files.items():

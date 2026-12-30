@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[D20 passive pair](../../testcases/reports/2026-12-30_coord47.md#passive-pair) · Both measured inactive TG03 state on the same initial hero in separate processes. Minima for available RAM and commit headroom measure different resources. The D page file is part of the latter. No simultaneous travel was tested.
+
 [Quest state and installed furniture](../../../OblivionRemastered/researches/132_instances.md#guild-furniture-base-rows) · [Native running predicate](../../testcases/tools/komp-pair47/PAIR.md#native-getquestrunning) and [two separate targets on d20](../../testcases/reports/2026-12-30_coord47.md#installed-d20). Keep running, completion and a submitted console command distinct.
 
 [Guild furniture base rows](../../../OblivionRemastered/researches/132_instances.md#guild-furniture-base-rows) · Check the base type before reading contents. The actor layout fails for a chest or cupboard. [Full RU d19](../../testcases/reports/2026-12-30_coord47.md).

@@ -1,5 +1,7 @@
 # 325 · Settlement furniture inherits Thieves Guild actions
 
+30 December · [Installed d20](../testcases/reports/2026-12-30_coord47.md#installed-d20) separates the D2 crate and chest in the game. Both focus and first contact agreed. TG01 stayed at 40 and the hero retained one diary through observation only. The passive pair confirmed inactive TG03 for both initial heroes. Keep the actual transfer and activation checks open.
+
 30 December · [Live d19 D0 and overlapping D2](../testcases/reports/2026-12-30_coord47.md#d2-obstruction). D2 selects the crate on three approaches. A temporary UE preview gave two separate targets. The private d20 composition moves the chest only. Recheck on the installed build. Neither red prompt was activated. The controlled grant established stage 40 and one diary, not the result of opening furniture. [Public issue](https://github.com/MikalaiKryvusha/kumm/issues/2) tracks the observation method. [Pack issue](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/45) tracks gameplay.
 
 29 December · [d17 preflight and current scope](../testcases/reports/2026-12-29_coord43.md#quest-preflight). Keep D1 and B1 behind their own safe inn routes. D0, B0, D2, B2 and B3 have independent approaches. Each needs its own protected branch and the checks for that location. The historical d8 result below is the control.

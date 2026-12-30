@@ -44,6 +44,10 @@ class Timing(unittest.TestCase):
                      restored=2*10**18,retired=2*10**18)
         with self.assertRaisesRegex(ValueError,"did not overlap"):
             t.measure(self.a.obj("coord33/runs/d1539f/pair.json"),spans,marks)
+        # Preserve positive duration on A. The recorded start skew was only 11.6 microseconds.
+        spans["B"]["start_ns"]+=1_000_000
+        gap = t.measure(self.a.obj("coord33/runs/d1539f/pair.json"),spans,marks,require_overlap=False)
+        self.assertEqual((gap["overlap"],gap["between_jobs"]),(0,.001))
 
 
 if __name__=="__main__":

@@ -45,7 +45,32 @@ classes.VTESObjectRefComponent = {r}
 if fault == "duplicate" then classes.VTESObjectRefComponent[2] = r end
 local sys = {}
 local start, finish
+local prep = selector:match("^(%a+) %x+$")
+if prep then
+    local pos = {X=0,Y=0,Z=0}
+    function actor:GetActorBounds(_, centre, extent)
+        centre.X, centre.Y, centre.Z = fault == "near" and 280 or 820, -219, -130
+        extent.X, extent.Y, extent.Z = 30, 70, 32
+    end
+    function pc:SetControlRotation(rot)
+        assert(rot.Pitch < 0 and rot.Yaw == 0)
+        io.stderr:write("aim\n")
+    end
+    hero.CapsuleComponent = {GetScaledCapsuleRadius=function() return 30 end,
+                             GetScaledCapsuleHalfHeight=function() return 88 end}
+    function hero:K2_TeleportTo(dest)
+        io.stderr:write("place\n")
+        pos = dest
+        return fault ~= "collision"
+    end
+    function hero:K2_GetActorRotation() return {} end
+    function hero:K2_GetActorLocation() return pos end
+end
 function sys:LineTraceSingle(_, eye, dest, _, _, _, _, hit)
+    if prep then
+        hit.ImpactNormal, hit.ImpactPoint = {Z=1},{Z=-154}
+        return fault ~= "void"
+    end
     start, finish = eye, dest
     hit.Distance = fault == "equal" and tonumber(depth) or fault == "closer" and 50 or tonumber(wall)
     hit.HitObjectHandle = {ReferenceObject={Get=function() return other end}}

@@ -11,7 +11,9 @@ def swap(text, old, new):
 
 def render(a, b, run, specs, binding):
     """Reuse the reviewed seed, shared protection and watcher. Keep the roots explicit."""
-    need(re.fullmatch("d20pair47[a-z0-9]{1,14}",run), "fresh dual run required")
+    label = b["pack"].split("/")[-1]
+    need(re.fullmatch("d[1-9][0-9]+",label) and re.fullmatch(label+"pair47[a-z0-9]{1,14}",run),
+         "fresh matching dual run required")
     root = repr(str(a.work))
     out = {}
 
@@ -70,6 +72,14 @@ def render(a, b, run, specs, binding):
     put("manual.py",manual)
     # Override only the post-load phase. Original connect, guard, load, quit and error handling stay.
     jobs = """
+        def quit(self,reason,proof=None):
+            passive=getattr(self,'passive_proof',None)
+            if passive is not None:
+                assert proof is None
+                passive.validate()
+                proof=passive
+            return super().quit(reason,proof)
+
         def command(self,phase):
             if phase!='parallel':
                 return super().command(phase)

@@ -83,6 +83,7 @@ class Jobs(unittest.TestCase):
         w = object.__new__(watched)
         w.identity = lane.process
         w.ch = SimpleNamespace(stand=role,cfg=lane.process,process=lambda:lane.process)
+        configure(w.ch,lane.root,lane.process)
         w.root,w.log,w.run = lane.root,lane.root/"worker.jsonl",lane.run
         w.timeout,w.guard,w.clock = 3,self.guard,time
         return w
@@ -101,6 +102,7 @@ class Jobs(unittest.TestCase):
                 need("LOGIC37" in body and side==role and boot==self.workers[role]["boot"]
                      and kind=="hero","unexpected input")
                 self.sent.append(role)
+                exchange(folder,boot,"normal")
                 return "OK LOGIC37 "+arg+" 111 222 333 811 77 -55 80 80"
             return SimpleNamespace(pid=self.workers[role]["pid"],lua=lua)
 
@@ -178,13 +180,20 @@ class Jobs(unittest.TestCase):
             key = "komp_remote/"+role+"/"+p["boot"]+"/worker.jobs.json"
             results[role] = dict(process=p,run=name,binding=self.config.BINDING,job=self.config.JOBS[role],
                 event="jobs",stand=role,boot=p["boot"],result=dict(pid=p["pid"],kind="passive",
-                hero="00000014",ticket=p["boot"]+"c"*16,activation_allowed=False,
+                hero="00000014",ticket=p["boot"]+"c"*16,uid=p["boot"]+"d"*16,activation_allowed=False,
                 quest=dict(quest="00034EA2",stage=0,source="native Eval equivalent",raw_flags=4,
                            running=False,completed=False)))
             a.copies[key] = json.dumps(results[role]).encode()
         (folder/"result.json").write_text(json.dumps(results),encoding="utf8")
         expected = dict(run=name,jobs=self.config.JOBS,binding=self.config.BINDING)
         launch.closed(a,name,folder.parent,expected)
+        refused = dict(results["B"],result=dict(results["B"]["result"]))
+        refused["result"].pop("quest")
+        refused["result"]["refusal"] = "quest changed during observation"
+        a.copies[key] = json.dumps(refused).encode()
+        (folder/"result.json").write_text(json.dumps(dict(results,B=refused)),encoding="utf8")
+        with self.assertRaisesRegex(ValueError,"READ REFUSED after verified recovery: B"):
+            launch.closed(a,name,folder.parent,expected)
         # Two copies of the same incomplete receipt cannot validate one another.
         original = results["B"]
         for field in ("job","event","result","binding"):
@@ -269,6 +278,25 @@ class Jobs(unittest.TestCase):
             cam.lua("passive")
         with self.assertRaisesRegex(ValueError,"blocked"):
             cam.lua("another")
+
+
+def configure(ch,root,p):
+    ch.bound=(p["pid"],float.fromhex(p["started"]),p["boot"])
+    ch.current=lambda:ch.bound
+    ch.state=lambda boot,kind:root/(boot+"."+kind)
+    ch.lock_path=lambda *args:root/"pending"
+    ch.timeout=10
+    ch.state(p["boot"],"checked").write_text("OK selftest "+p["boot"],"ascii")
+    exchange(root,p["boot"],"initial")
+
+
+def exchange(folder,boot,mode):
+    uid=boot+("e" if mode=="initial" else "d")*16
+    row=dict(session=boot,action="tempmenu",id=uid,at=time.time())
+    with (folder/(boot+".jsonl")).open("a",encoding="utf8") as stream:
+        print(json.dumps(dict(row,stage="dispatch")),file=stream)
+        if mode!="noack":
+            print(json.dumps(dict(row,stage="reply",status="OK",denials=0,late=mode=="late")),file=stream)
 
 
 if __name__=="__main__":

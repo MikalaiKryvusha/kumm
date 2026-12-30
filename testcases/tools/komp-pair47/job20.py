@@ -13,6 +13,48 @@ def need(ok, reason):
         raise ValueError(reason)
 
 
+class PassiveProof:
+    """One-use authorization, checked again by Channel.ticket under its pending lock."""
+
+    def __init__(self, worker):
+        import recovery37
+        self.worker = worker
+        self.ch = worker.ch
+        self.identity = worker.identity.copy()
+        self.bound = self.ch.current()
+        recovery37._idle(self.ch,self.bound)
+        need(self.bound==(self.identity["pid"],float.fromhex(self.identity["started"]),
+                          self.identity["boot"]) and self.ch.process()==self.identity,"wrong channel")
+        self.log = self.ch.state(self.bound[2],"jsonl")
+        self.before = self.log.read_bytes()
+        self.used = False
+
+    def finish(self):
+        import recovery37
+        from snapshot37 import q
+        recovery37._idle(self.ch,self.bound)
+        self.history = self.log.read_bytes()
+        uid = q.receipt(self.before,self.history,self.bound[2])
+        sent,ack = map(q.load,self.history.splitlines()[-2:])
+        need(uid.startswith(self.bound[2]) and ack.get("denials")==0 and
+             ack["at"]-sent["at"] < self.ch.timeout,"denied, foreign or late passive ACK")
+        self.uid = uid
+        self.validate()
+
+    def validate(self):
+        self.worker.guard()
+        need(self.worker.ch is self.ch and self.ch.bound==self.bound==self.ch.current()
+             and self.ch.process()==self.identity==self.worker.identity and
+             self.ch.state(self.bound[2],"jsonl")==self.log and self.log.read_bytes()==self.history
+             and self.ch.state(self.bound[2],"checked").read_text("ascii")=="OK selftest "+self.bound[2],
+             "changed receiver, client, selftest or intervening action")
+
+    def unchanged(self):
+        need(not self.used,"passive proof already used")
+        self.used = True
+        self.validate()
+
+
 class Camera:
     """One per worker process. Keep the Desk convention of stripping the OK prefix."""
 
@@ -47,7 +89,14 @@ def passive(cam, forms, process, guard):
     selector = " ".join((process["stand"],process["boot"],ticket,"hero"))
     result = cam.lua(logic37.LUA,selector)
     logic37.parse("OK "+result,process,ticket,"hero")
-    quest = quest47.state(forms,guard,exe_sha=BUILD["game_sha"])
+    try:
+        quest = quest47.state(forms,guard,exe_sha=BUILD["game_sha"])
+    except quest47.ReadMismatch as fault:
+        # A local rejection after a parsed, ticket-bound hero reply. No new game call here.
+        need(forms.form(0x14)==player,"changed player on refused sample")
+        guard()
+        return dict(kind="passive",pid=process["pid"],ticket=ticket,hero="00000014",
+                    refusal=str(fault),activation_allowed=False)
     need(forms.form(0x14) == player, "player changed")
     guard()
     return dict(kind="passive", pid=process["pid"], ticket=ticket, hero="00000014",
@@ -82,9 +131,14 @@ def invoke(worker, folder, spec, binding):
     forms = Forms(p["pid"])
     try:
         guard()
+        proof = PassiveProof(worker) if job is passive else None
         result = job(cam,forms,p.copy(),guard)
         guard()
         need(not cam.blocked and isinstance(result,dict) and result, "unconfirmed job")
+        if proof is not None:
+            proof.finish()
+            result["uid"] = proof.uid
+            worker.passive_proof = proof
         json.dumps(result,allow_nan=False)
         return dict(job=spec, binding=binding, result=result)
     finally:

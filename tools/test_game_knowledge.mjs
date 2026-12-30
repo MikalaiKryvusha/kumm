@@ -98,7 +98,8 @@ try {
             "python 'testcases/tools/komp-pair47/launch20.py' approve run A",
             'python -B -I "$p/launch20.py" second $run $reviewedDigest',
             'python -B -I "$p/solo47.py" --operator $run B3',
-            'python -B -I "$src/route_stand.py" bind run ru']) {
+            'python -B -I "$src/route_stand.py" bind run ru', 'python route_agni_start.py run',
+            'python route_chapel.py state run', 'python agni_frames.py opening ru', 'python watch47.py --operator run']) {
             assert(denied(command),command);
         }
         assert(denied('',edit));

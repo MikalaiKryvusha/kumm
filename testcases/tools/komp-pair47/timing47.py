@@ -1,7 +1,6 @@
 """Report guarded elapsed time separately from the concurrent work windows."""
 from pathlib import Path
 import argparse
-import re
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -9,7 +8,7 @@ import replay
 from replay import Archive, HERE, NS, EPOCH, decode, need, digest
 
 
-def measure(pair, spans, markers):
+def measure(pair, spans, markers, *, require_overlap=True):
     need(pair["planned"] == 2 and pair["aborted"] is False
          and set(pair["expected"]) == set(pair["actual"]) == set(spans) == {"A","B"},
          "two complete workers required")
@@ -32,11 +31,12 @@ def measure(pair, spans, markers):
     starts = [s["start_ns"] for s in spans.values()]
     ends = [s["end_ns"] for s in spans.values()]
     overlap = min(ends)-max(starts)
-    need(overlap>0,"jobs did not overlap")
+    need(overlap>0 or not require_overlap,"jobs did not overlap")
     elapsed = dict(guard_to_restore=markers["restored"]-markers["guard"],
                    first_play_to_restore=markers["restored"]-markers["A"],
                    protected_before_jobs=min(starts)-markers["guard"],
-                   jobs_only=max(ends)-min(starts),overlap=overlap,
+                   jobs_only=max(ends)-min(starts),overlap=max(0,overlap),
+                   between_jobs=max(0,-overlap),
                    after_jobs_to_restore=markers["restored"]-max(ends),
                    guard_to_retirement=markers["retired"]-markers["guard"],**times)
     return {k:round(v/NS,6) for k,v in elapsed.items()}
@@ -52,11 +52,11 @@ def report(a, name):
         spans = {w["process"]["stand"]:w for w in results["windows"] if w["mode"]=="parallel"}
     else:
         import launch20
-        need(re.fullmatch("d20pair47[a-z0-9]{1,14}",name),"unknown run")
+        b = launch20.profile47.inputs(name,"pair")
         stage = "coord47/dual_"+name
         expected = a.obj(stage+"/expected.json")
-        need(expected["binding"]["receipt"]==decode((HERE/"d20.json").read_bytes())["receipt"],
-             "wrong d20 receipt")
+        need(expected["binding"]["receipt"]==b["receipt"],
+             "wrong closed receipt")
         launch20.closed(a,name,a.work/stage,expected)
         spans = {}
         for role, end in a.obj(stage+"/"+name+"/result.json").items():
@@ -83,7 +83,7 @@ def report(a, name):
                   retired=stamp(side+"/patch.removed"))
     for role in "AB":
         stamps[role] = stamp(desk+"/"+role+"/play.intent")
-    return measure(a.obj(desk+"/pair.json"),spans,stamps)
+    return measure(a.obj(desk+"/pair.json"),spans,stamps,require_overlap=name==replay.OLD)
 
 
 if __name__=="__main__":

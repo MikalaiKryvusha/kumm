@@ -60,6 +60,10 @@ def archive(path=EXE):
     return base,blocks
 
 
+class ReadMismatch(ValueError):
+    """Only two complete local samples of the same QUST may reject this way."""
+
+
 def state(forms, guard, *, exe_sha, quest=TG03):
     """Use a guard bound to this worker and an independently hashed installed executable."""
     need(exe_sha==PIN and type(quest) is int and quest>0, "unsupported executable or quest")
@@ -73,8 +77,11 @@ def state(forms, guard, *, exe_sha, quest=TG03):
         need(len(flags)==len(stage)==1 and forms.form(quest)==q,"short or stale quest read")
         return q,dict(quest=f"{quest:08X}",stage=stage[0],source="native Eval equivalent",**predicate(flags[0]))
     first = sample()
-    need(first==sample(),"quest changed during observation")
+    second = sample()
     guard()
+    need(first[0]==second[0],"quest pointer changed")
+    if first[1]!=second[1]:
+        raise ReadMismatch("quest changed during observation")
     return first[1]
 
 

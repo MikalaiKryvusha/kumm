@@ -156,7 +156,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: fast-sample-slow-route, counting-module-mentions-as-loads, unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -190,6 +190,8 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > | `baked-pose-overrides-placement` | the engine restores per-instance physical transforms after initial placement |
 > | `etalon-from-dirty-tree` | a reference/etalon captured from a tree that was not clean |
 > | `shell-lied` | the shell or the tool swallowed/rewrote what was passed to it |
+> | `fast-sample-slow-route` | a fast primitive concealed long delays before and between actual operations |
+> | `counting-module-mentions-as-loads` | log mentions got confused with modules present in a specific process |
 > | `escaping-layer` | one escaping level lost between the tool and the file |
 > | `twins-missed` | one of two layers/copies moved and the twin stayed behind |
 > | `nonreproducible-asset-order` | unchanged content was serialized in a different order |
@@ -207,6 +209,26 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0942 · 2026-12-30 · ❌→✅ · #oblivion #remote #stand #timing
+class: fast-sample-slow-route
+mechanized: route_timing.py rejects incomplete exchanges, test_route_d20.py checks the real actions, and the work-area hook requires current routing notes.
+**Context:** Short checks looked fast while repeated operator decisions and a failed furniture reader occupied minutes.
+**Tried / did:** Read six closed histories. Combined target, prompt and collision and used verified widget responses. Measured each side of the same menu decisions.
+**Result:** ✅ Three gaps without decisions fell from 22.586 s to 1.387 s. The room script took 11.555 s. The paired test spent 340.182 s before its 1.879 s jobs. [Evidence](testcases/reports/2026-12-30_coord47.md#passive-pair).
+**Lesson:** Compare like-for-like player tasks with setup and restoration. Batch independent compatible observations. Report time before the game is ready separately from the active method. Windows commitment includes the D page file. Probe actual values before predicting capacity.
+**Repro:** `python -B -I -X utf8 testcases/tools/komp-scene/route_timing.py .work/coord33/runs/d19ru47a .work/coord33/runs/d20ru47a`.
+**Trigger:** Before repeating a manual test or forecasting a release from short measurements.
+
+### EXP-0941 · 2026-12-30 · ❌→✅ · #oblivion #feedback #diagnostics
+class: counting-module-mentions-as-loads
+mechanized: feedback_archive.py separates the per-process inventory from mentions and validates directory and filename.
+**Context:** A diagnostic ZIP contained detailed and short records from different writers. A naive library count included system files.
+**Tried / did:** Associate only confirmed event identities, compare the selected profile and count actual OBSE and MSPR rows by process.
+**Result:** ✅ One duplicated fault matched and the independent archive count agreed. A missing module inventory stays unknown. No causal inference.
+**Lesson:** Read feedback.txt first. Preserve the archive privately. Never blame an installed module solely because it appeared in the log.
+**Repro:** `python -B -I -X utf8 testcases/tools/komp-scene/test_feedback_archive.py`.
+**Trigger:** A player supplies KOMP Feedback without a cover note.
 
 ### EXP-0940 · 2026-12-30 · ❌→✅ · #oblivion #inventory #art
 class: inventory-icon-versus-preview

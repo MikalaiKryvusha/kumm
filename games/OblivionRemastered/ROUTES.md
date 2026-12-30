@@ -30,4 +30,6 @@ After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alon
 
 15. Steam 1.512.105.0: the checked GetQuestRunning Eval tests bit 0 of QUST +0x78. Verify the executable, descriptor, identity and stable reads. This is a predicate, not a received command response. [Read-only checks](../../testcases/tools/komp-pair47/PAIR.md#native-getquestrunning).
 
+16. D20 RU two-client passive check: both TG03 predicates returned false at stage 0, flags 4. Both processes exited 0 and one guard restored 64 originals. [Pair and memory](../../testcases/reports/2026-12-30_coord47.md#passive-pair). No parallel travel or joint save test.
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.

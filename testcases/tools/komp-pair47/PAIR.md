@@ -1,6 +1,6 @@
 # Two protected logic clients · KUMM #4
 
-**Review hold, 30 December 16:19 Minsk.** Use check only until the external worker loop demonstrates a verified exit after a completed passive read with a failed predicate. A transport with an uncertain result must still hold. See [the review](../../reports/2026-12-30_coord47.md#tool-verification).
+[Live passive run](../../reports/2026-12-30_coord47.md#passive-pair) · The operator used 7d42bd44 on d20 with two passive jobs and separate decisions. Both clients returned, stopped and recovered. The shared profile and decision watcher were added after the live run. Keep trips between rooms on isolated single-client branches.
 
 ## Contract before the run
 
@@ -78,6 +78,46 @@ A size response is a capability probe only. To establish a numeric response use 
 
 ## d20 operator candidate
 
+### Observed paired run d20pair47a
+
+[TESTED by the coordinator in game, independently replayed offline] Full RU SynthVoiceRu 0.6.0 on Steam 1.512.105.0. Use the actual archived evidence from 30 December. This run used the passive jobs, without travel, activation or TG03 mutation. Each stand returned the correct hero and the same TG03 stage 0, flags 4, Eval false and completed false. This establishes a live negative check. An in-game 0 → 1 transition remains open.
+
+Run one command from KUMM after both exits and recovery.
+
+~~~powershell
+python -B -I -X utf8 "$p/review47.py" d20pair47a
+~~~
+
+| From guard.log creation | A | B |
+|---|---:|---:|
+| PID | 7720 | 14468 |
+| Load requested, s | 85.547 | 275.562 |
+| Review and approval gap, s | 21.115 | 13.729 |
+| Approval to fade, s | 11.963 | 13.863 |
+| Still interval, s | 34.860 | 34.912 |
+| Loaded, s | 155.081 | 339.661 |
+| First passive dispatch, s | 340.768 | 340.795 |
+| Channel response, ms | 173.487 | 333.543 |
+| Quit ACK to process exit, s | 21.044 | 10.184 |
+| Process exit, s | 364.551 | 353.531 |
+| Return code | 0 | 0 |
+
+The separate decision to admit B appeared at +167.081 s and took 34.781 s. The three gaps totaled 69.625 s. Preserve all three decisions and the still intervals. The two jobs spanned 1.879 s, overlapping for 1.626 s. Time to the first job was 340.182 s and time from the final job to guard completion was 28.620 s. The guard interval was 370.681 s, including 359.002 s from A's Play intent. The outer dual.log spanned 408.088 s, starting 20.960 s before guard.log and ending 16.447 s after it. The optional outer interval is shown only while that separate log still matches c4a5b191. The shared protection verified 64 files once. Patch retirement was at +371.902 s. The retained prefs_after copy contained changes to camera_distance.txt and levels.txt. These timestamps do not measure time to release the lease.
+
+The two memory streams sampled system-wide available RAM, so their values cannot be added. In 657 A samples the minimum was 0.353 GiB at +315.443 s during B's hold. In 274 B samples the minimum was 0.380 GiB at +337.553 s. Minimum remaining commit was 8.010 GiB. Keep heavy tasks away from the session and use separate single-client runs for travel. The old 1.921996 ratio does not describe this run.
+
+The reader checks the actual pair, job receipts, private logs, clocks, exits and memory identities. test_review47.py rejects exchanged memory PIDs and altered answers on each side, missing ACKs, foreign sessions, absent approval and false idle. The unsuccessful d1539e returned both zero process codes and a verified restoration. Its attempt code 125 remains RECOVERY_ONLY.
+
+### Shared build inputs
+
+profile47.py is the single build selector for the solo and paired entry points. A label selects a reviewed dNN.json beside this tool. A missing file never falls back to another release. Both paths verify two distinct receipt files, catalogue, version, Full RU SynthVoiceRu inventory, plugin order, native indices and the two relevant plugin payloads. The standalone reader also accepts d19 for historical checks. It does not open a game channel.
+
+The supported family keeps the reviewed 0.6.0 game build, executable, slot, plugin order and original personal inventory. For a compatible next build add its independently reviewed catalogue, receipts, hashes, row count, archives and tool pins to one new data file, using d20.json as the schema. Preserve the old file. A new order, executable, slot, changed personal inventory or controller code requires separate review and test evidence. A copied d20 receipt or a hand-edited catalogue cannot serve as new evidence.
+
+Continue using the same launch20.py and solo47.py entry points with a fresh label. For the pair the label is the build prefix, pair47 and a fresh suffix. The solo operator uses the build prefix and ru suffix on the matching guarded single session. The revised original supervisor is still derived afresh per run for custody and source pinning. This does not require maintaining a copy of the controller per catalogue. Do not mix tool versions within a single run.
+
+[TESTED offline] Run profile47.py d19 d20 for both archived profiles and test_profile47.py for invalid prefixes, wrong job family, mixed receipts, missing future inputs, order and payload refusal. Both actual profiles had 901 files and 114 plugins. The shared selector is tested on archives. The later controller refactor and the interactive watcher still need an operator session of their own.
+
 [TESTED offline on copies, NOT-TESTED live] Only the active coordinator may choose a live operation. The default check creates a throwaway private source tree under this tool, imports the actual derived controller and settings guard separately, renders PowerShell without running it, verifies the stage and discards it. It reads no game or personal profile. A missing input, changed source, invalid ZIP or stale receipt stops it. From KUMM use one command.
 
 ```powershell
@@ -102,6 +142,12 @@ The check uses .work/coord47/pair20, both ca0c8237 receipts, the reviewed d20.js
 **Independent source review.** Four risks were found and corrected. Both clients check a shared abort marker, channel retirement and queued quit before operations. A guard cannot interrupt an already submitted action. A closed sibling is compared and published once without replacement for load approval. An occupied decision is rejected. Before recovery the preferences must match the independent ZIP. Changed and newly created files are separately retained in prefs_after_* before calling the reviewed prefs.back. A damaged backup failed before the test copy was touched. Two matching incomplete job documents no longer prove completion. The test removes the job, event, result and binding in turn. The actual operator path captures and verifies the settings under the lease before conversion. Any changed ZIP pin stops the attempt.
 
 ## Time from protection to restoration
+
+### A rejected passive reading and an unresolved exchange
+
+The original worker set safe to false before running the job. A rejected observation then escaped the worker loop, leaving no worker to request an ordinary exit. A passive run now distinguishes two complete local samples of the same QUST that disagree from a missing response. Only the former yields ReadMismatch. The worker must first parse the exact private hero ticket, confirm one appended, timely, successful tempmenu dispatch and reply, and recheck the same process, channel, self-test and idle state. It records the refusal without a fabricated quest value. The checked quit validates the unchanged transcript again under the channel's pending lock. Both exits and a full restoration are required before the controller reports READ REFUSED. That outcome fails the job.
+
+The real outer Worker.run_loop on each side, including the original quit method, was exercised by test_guard20.py with a simulated channel, local Forms and real inert child handles. The mismatch case issued two checked quits, observed both exits and verified one recovery of 64 files. Missing acknowledgment, late acknowledgment or intervening input gave no quit on the uncertain side and no recovery. Any other unresolved error keeps the hold, including a changed process or a failed transport. Do not retry a command to clear it. The fixture ends its own inert children after a refusal without reporting an exit receipt. No live game or remote shutdown was attempted.
 
 The full protection fixture is independent of the timing reader. Run `python -B -I -X utf8 "$p/test_guard20.py"` on a free machine. It uses only an isolated temporary directory under this tool, the generated fixture branch of the PowerShell guard, 64 synthetic files and inert hidden Python children. Both exit orders AB and BA verified one recovery and byte equality of the original set, backup and restored set. A changed creation FILETIME, missing B and damaged backup retained the fixture lock and refused recovery. The first test run rejected an accidentally imported d15 entry. Loading the local d20 entry before the process observer in the fixture fixed the import. The live guard still requires the d20 entry and retains its exact run checks. This test never executes the live branch.
 
@@ -135,3 +181,24 @@ The preflight checks the receipt, game build, current process and birth, boot, f
 After a confirmed room and empty state, one player.additem 00008032 1 must leave TG03 inactive at stage 0 with exactly one bust on the hero. Only then issue one StartQuest 00034EA2. Observe the transition 0 → 1 through native Eval and require stage 0, no completion and unchanged distribution. Sample immediately, then only passive reads for up to five seconds if the effect is pending. Print observations, times and next Desk number. No synthetic terminal stage, cupboard activation, menu close, save or retry is provided. If the run stops, preserve the intent, read the Desk history and use the operator's recovery path.
 
 Use `python -B -I -X utf8 "$p/test_solo47.py"` for the four offline groups. Both rooms use the actual d20 order, archived command ACK, compare325.observe and verified condition code on test Forms. The tests cover loss of arrival or acknowledgment, delayed or absent quest response, wrong client, second process, dirty quest, recipient contamination, wrong CELL and unexpected completion. The actual Lua marker runs against a simulated callback clock including duplicate fades. A second identical input is never submitted.
+
+## Follow both manual loads in one terminal
+
+The read-only whole-run summary uses review47.py after both clients have exited, common recovery has finished and the coordinator reports the machine free. Supply the actual closed pair name. With no arguments it uses d1539f. It compares all three operator decisions, manual entry and hold per worker, the private request and reply IDs, both exit files and the guard timeline. A pair of jobs without temporal overlap is reported with the gap explicitly. The historic synchronized benchmark still requires actual overlap. The watch command remains separate from this report.
+
+```powershell
+python -B -I -X utf8 "$p/review47.py" d1539f
+python -B -I -X utf8 "$p/test_review47.py"
+```
+
+[TESTED on d1539f] The three decision gaps total 32.814 s. They include review, not only idle time. The verified 34.786 and 34.672 s world holds are mandatory. From the confirmed exit reply to actual termination the two clients took 19.090 and 10.136 s respectively. Tests reject a missing or foreign acknowledgment, unconfirmed idle or lost B approval.
+
+[TESTED offline] For a fresh, default passive run, use the same source directory as the launcher. Begin this in a separate interactive terminal from the KUMM root before approving A. The launcher remains the only writer of approvals. The watcher does not start the game.
+
+```powershell
+python -B -I -X utf8 "$p/watch47.py" --operator $run
+```
+
+The watcher waits for A's dialog, the separate operator decision on starting B and then B's own dialog. Inspect the real row and question on the corresponding desktop. For the middle decision review the A baseline and current memory pressure. Enter only the exact short code shown for the current gate after review. Entering nothing, a generic yes, a stale answer or a wrong code stops the watcher. No confirmation is inferred from silence or elapsed time. The watcher rejects an existing decision or a session change while reviewing. It does not resume a partially approved run. Use the original separate operator commands for custom jobs, noninteractive sessions or an already approved earlier gate. Never issue the same decision twice.
+
+`python -B -I -X utf8 "$p/watch47.py"` reads only the archive. From the creation of d1539f guard.log the recorded requests were A +77.195 s, B admission +147.911 s and B load +250.359 s. Gaps to publication were 10.478, 11.751 and 10.585 s. They include operator review and are not automatic delays. The watcher checks a ready file immediately and otherwise polls metadata at 50 ms. Six cases in test_watch47.py cover those timestamps, immediate handling of a ready marker, refusal of previously answered requests, exact short decisions, altered dialogs and seal, and PID, FILETIME, desktop or boot substitution on each side including A during the B review. No operator response has been sent to an actual game by these tests.
