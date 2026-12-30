@@ -55,6 +55,27 @@ class Backups(unittest.TestCase):
         self.assertEqual(b.values(self.a), self.read())
         self.assertEqual(b.values(self.b), state)
 
+    def test_new_recipe_requires_verified_capture_even_if_settings_match(self):
+        """A recipe transition must preserve the matching pre-switch archive."""
+        self.capture()
+        before = b.values(self.a)
+        path = self.game / ".komp/installation.json"
+        receipt = json.loads(path.read_bytes())
+        receipt["recipeId"] = "b" * 64
+        path.write_text(json.dumps(receipt), "utf8")
+        after = self.read()
+        self.assertEqual(before[1], after[1])
+        self.assertEqual({**before[0], "recipe": receipt["recipeId"]}, after[0])
+        with self.assertRaisesRegex(ValueError, "current settings differ from backup"):
+            b.retain(self.store, self.read, self.guard, False)
+        self.assertEqual(b.values(self.a), before)
+        self.assertEqual(b.values(self.b), before)
+        self.capture()
+        b.retain(self.store, self.read, self.guard, False)
+        self.capture()
+        self.assertEqual(b.values(self.a), after)
+        self.assertEqual(b.values(self.b), before)
+
     def test_cut(self):
         self.capture()
         previous = self.read()

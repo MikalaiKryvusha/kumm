@@ -2,6 +2,8 @@
 
 ## 30 December 2026 · Coordinator 50
 
+**D21 update.** [Stand and source safety copies](testcases/reports/2026-12-30_coord50.md#d21-stand). First start refused a d20 settings manifest after switching to d21. Coord063 has the exclusive game lease. Do not change settings or recover from a parallel chat. Reserve d22 for the combined build. Keep the 13 staged private files on feature/060-integration and the three guide edits on the public source worktree. Recovery copies .work/coord50/private_50.patch and guide_50.patch were replayed on scratch. No publication.
+
 [OWNER] 20:33–20:34 Minsk · «В твоем этом чате работай до упора, остановиться нужно будет тебе на 94% заполнения контекста чата. К этому моменту ты должен будешь выполнить успешно мягкое закрытие чата, которое начинать нужно будет на 90% контекста чата» · «Просто следи за ними». Monitor this thread only. Begin soft closure at 90%, finish by 94%. Keep the project settings intact.
 
 **Last two chats today. No automatic successor, helper or reviewer.** [OWNER] 20:32 Minsk, to coord50 · «Твой чат на кодексе тоже будет сегодня финальным». This follows [the last Opus instruction](PROJECT_HISTORY.md#last-on-opus). Coord063 acknowledged at 20:32. Keep the two current roles and save the handover locally at closure. Do not start a relay.
