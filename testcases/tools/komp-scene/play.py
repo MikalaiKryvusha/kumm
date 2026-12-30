@@ -23,6 +23,7 @@ rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
   continue QUEST      close the quest popup               continue? QUEST     if one comes within 3 s
   message WORDS [| BUTTON [| load]]    load when the button leads to another cell    toast WORDS                close  close?       the loot or the talk, the world comes back
   window NAME   cell THING   stage QUEST n   running QUEST 0|1   have player|THING ITEM n   dry   walk SECONDS
+  camera X Y Z HEADING PITCH | stop    a view without hero and interface, before a shot
   sites route|places46 ARGS   view NAME   the film, no operation   shot NAME   one 4K picture   note WORDS
 
 The step after an action begins with the first reply of the game that fits. A refusal, another window, a wrong count or a lost
@@ -51,12 +52,15 @@ LOCKS = {"Очень легкий", "Очень лёгкий", "Легкий", "
 WALK = """local pc=controller() local h=pc:K2_GetPawn() local m=h.CharacterMovement local p=h:K2_GetActorLocation()
 local s=h.OblivionActorStatePairingComponent
 return ("%.1f %.1f %.1f %d %s %s"):format(p.X,p.Y,p.Z,m.MovementMode,tostring(m.CurrentFloor.bWalkableFloor),tostring(s.bIsSwimming))"""
-STEP = """local n=tonumber(arg) local pc=controller() local h=pc:K2_GetPawn()
+# An injected value lives for one frame. Sent every 33 ms it gave 162 cm in a heavy scene and 6 to 15 cm at 75 frames a second, d20ru61a and
+# d20rufull62a. So it is sent every frame until the time is over, as komp-camera/run.py does it.
+STEP = """local till=os.clock()+tonumber(arg) local pc=controller()
 local sub=FindFirstOf("EnhancedInputLocalPlayerSubsystem")
 local ia=StaticFindObject("/Game/Dev/Input/GamePlay/InputActions/Movement/IA_Game_Movement_MovementForward.IA_Game_Movement_MovementForward")
 assert(valid(sub) and valid(ia) and not pc:IsMoveInputIgnored(),"no movement")
-local left=n LoopAsync(33,function() ExecuteInGameThread(function() if left>0 and valid(sub) then
- sub:InjectInputVectorForAction(ia,{X=1,Y=0,Z=0},{},{}) end end) left=left-1 return left<=0 end) return "walking" """
+local h h=LoopInGameThreadAfterFrames(1,function() local on=valid(sub) and valid(ia)
+ if on then sub:InjectInputVectorForAction(ia,{X=1,Y=0,Z=0},{},{}) end if not on or os.clock()>=till then CancelDelayedAction(h) end end)
+return "walking" """
 
 
 class Stop(Exception):
@@ -673,7 +677,7 @@ class Player:
     def do_walk(self, rest):
         before, ground = self.footing()
         check(ground and 0 < float(rest) <= 10, "unsafe walk")
-        check(self.cam.lua(STEP, str(int(float(rest) * 30))) == "walking", "no step")
+        check(self.cam.lua(STEP, str(float(rest))) == "walking", "no step")
         self.sleep(float(rest) + 0.5)
         after, dry = self.footing()
         way = sum((a - b) ** 2 for a, b in zip(before[:2], after[:2])) ** 0.5
@@ -685,6 +689,19 @@ class Player:
     def whole(raw):
         return (raw[:4] == b"RIFF" and raw[8:12] == b"WEBP" and len(raw) >= 20
                 and len(raw) == int.from_bytes(raw[4:8], "little") + 8)
+
+    def do_camera(self, rest):
+        """A camera without hero and interface for a picture, REMOTE.md wcam. Numbers of the game: x y z, heading, pitch. «camera stop» gives the view back."""
+        said = "stop"
+        if rest != "stop":
+            x, y, z, heading, pitch = (float(v) for v in rest.split())
+            check(all(map(math.isfinite, (x, y, z, heading, pitch))) and abs(pitch) <= 89, "bad camera")
+            said = f"{x*1.42875:.0f} {-y*1.42875:.0f} {z*1.42875:.0f} {heading-90:.1f} {pitch:.1f}"
+        answer = self.cam.lua("return actions.wcam(arg)", said)
+        check(rest == "stop" or "moved" in str(answer), f"camera: {answer}")
+        self.cam.lua('for _,c in ipairs(FindAllOf("PlayerCameraManager") or {}) do if valid(c) then pcall(function() c:StopAllCameraShakes(true) end) end end return "still"', "")
+        self.sleep(3)
+        return answer
 
     def do_view(self, rest):
         """The stand records the hidden desktop all the time, so a picture is the newest frame of it. No operation is spent."""

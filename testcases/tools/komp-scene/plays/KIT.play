@@ -58,11 +58,12 @@ aim LI_EmpireHeart:20FE
 enter LI_EmpireHeart:20FE | Door to The Broken Barrel | Open
 cell LI_EmpireHeart:2011
 dry
+# Along the carpet, the hero comes in looking that way. Agni herself stands behind the counter.
+walk 0.5
 
 # Vendor 20DC, actor record 11E4. The English offer and line are from WATERFRONT_EN_22.
 who 20 | LI_EmpireHeart:11E4
 face LI_EmpireHeart:11E4
-walk 0.3
 near LI_EmpireHeart:20DC
 reject use LI_EmpireHeart:20DC | Agni Weak-Arm | Talk | dialogue => wrong caption
 use LI_EmpireHeart:20DC | Agni Strong-Arm | Talk | dialogue

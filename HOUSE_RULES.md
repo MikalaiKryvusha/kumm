@@ -327,13 +327,14 @@ For every KUMM project, keep the history of the relevant GitHub issue current du
 
 63. **A release is held only by what can spoil the game of a player.** [The verdict on 0.6.0](PROJECT_HISTORY.md#release-method).
     1. Freeze the candidate when all its mods are in. A new build is made for a crash, a lost thing or save, a blocked quest or an edition that does not start. Everything smaller waits for the next version.
-    2. One main check for each mod: it is there and works, seen in the game. Add a check only for a quest thing or a save that could be lost. Variants, frequencies and rare events are watched after the release, the notes follow rule 42a.
+    2. One main check for each mod: it is there and works, seen in the game. Add a check only for a quest thing or a save that could be lost. The notes follow rule 42a. [AI] An agent, coord060, added at 17:58 that variants, frequencies and rare events wait until after the release. KRINIK never said this and asked on 30 December at 19:36 where it came from. Never quote it as his rule. Whether such a case waits is his decision, put to him case by case. [/AI]
     2a. **The files are read before the game is opened.** One static pass over every record of every new mod: references, doors and keys, quest stages and their texts in both languages, models, lists, overwritten repairs, things placed inside one another. What the files prove is not played again. The game is asked for crashes, the look and smoothness. Every case has its risk and the plan has its exit, exhaustive testing is not a goal.
     3. Start both editions in both languages. Measure frames, memory and save size once against the released version. Check the page and the download.
     4. Count the holding checks before the first run and name the number to KRINIK. A list longer than two checks for each new mod is cut before anybody works on it.
     5. One general player drives every person, chest and door, [play.py](testcases/tools/komp-scene/play.py). A case is a short list of lines. No client, wrapper or binding of its own for a case.
     5a. **What is proven is not proven again.** A pass is stored with the digests of the files it depends on, [komp_evidence.py](testcases/tools/komp_evidence.py), and play.py refuses to repeat it while they are the same. A new build opens only the cases whose files changed: `komp_evidence.py status <pack>`. A repeat needs a named reason.
     6. A new shift cuts the inherited list first and says what it dropped.
+    7. **The pack is made for playing with the pack.** Removing it is possible and stays so, the files of the game come back. A save that was played with the pack is not supported after the removal: no test, no repair, no open point of a review and nothing that holds a release. [OWNER] 30 December 2026 19:39 Minsk · [His words](PROJECT_HISTORY.md#after-uninstall). <!-- attribution-ok: his words stand in the linked entry -->
 
     [OWNER] 30 December 2026 17:43–17:47 Minsk · [The verdict on 0.6.0](PROJECT_HISTORY.md#release-method). <!-- attribution-ok: his words stand in the linked entry -->
 

@@ -230,6 +230,14 @@ class PlayerChecks(unittest.TestCase):
         with self.assertRaises(play.Stop):
             p.do_who("8 | Oblivion:1")
 
+    def test_walk_sends_seconds_and_every_frame(self):
+        cam = Camera()
+        cam.lua = Mock(side_effect=["0 0 0 1 true false", "walking", "50 0 0 1 true false"])
+        self.verify(cam, "walk 0.3", True, [])
+        self.assertEqual(cam.lua.call_args_list[1].args, (play.STEP, "0.3"))
+        self.assertIn("LoopInGameThreadAfterFrames(1,", play.STEP)
+        self.assertNotIn("LoopAsync", play.STEP)
+
     def test_wet_walk(self):
         cam = Camera()
         cam.lua = Mock(side_effect=["0 0 0 1 true false", "walking", "50 0 0 4 false true"])
@@ -518,6 +526,17 @@ class PictureChecks(unittest.TestCase):
     def test_shot_partial(self):
         with self.assertRaises(play.Stop):
             self.shot(self.frame[:-1], "refused operation captured")
+
+    def test_camera_turns_the_numbers(self):
+        cam = Camera()
+        cam.lua = Mock(side_effect=["moved", "still", "invalid"])
+        cam.desk.call = Mock()  # The journal of the stand reads only console lines among the sends, d20rufull62a op138.
+        p = client(cam)
+        p.do_camera("100 -200 10 180 -5")
+        self.assertEqual(cam.lua.call_args_list[0].args, ("return actions.wcam(arg)", "143 286 14 90.0 -5.0"))
+        cam.desk.call.assert_not_called()
+        with self.assertRaises(play.Stop):
+            p.do_camera("1 2 3 0 0")
 
     def test_shot_requires_rays(self):
         self.p.checked_rays = False
