@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[Tamriel 006655 near the border](../../../OblivionRemastered/researches/132_instances.md#tamriel-006655-near-the-border) · d20 and 0.5.0 Full RU share the cell, its five regions and the border polygon. [Comparison](../../testcases/reports/2026-12-30_coord49.md#shore-notice).
+
 [Ghost equipment in d20](../../../OblivionRemastered/researches/132_instances.md#ghost-equipment-in-d20) · Observe a deviant and a separate corruption actor. Their inventory templates request different lists.
 
 [Wildlife travel at phase zero](../../../OblivionRemastered/researches/132_instances.md#wildlife-at-phase-zero) · Match both load-order records to the catalog, including the comma in Bashed Patch, 0.esp. No encounter-rate evidence follows from one unchanged phase.

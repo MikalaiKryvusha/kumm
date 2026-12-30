@@ -1,6 +1,8 @@
 # D20 · protected edition starts
 
-30 December 2026 · [Release decisions](../../TC_komp060_release.md#edition-guard) · [Offline results](../../reports/2026-12-30_coord49.md). [NOT-TESTED live] Only the current game operator switches, starts and decides. This is the existing fru1 title and load path for d20. It never uses Continue. Never run a Full driver on Fixed.
+30 December 2026 · [Release decisions](../../TC_komp060_release.md#edition-guard) · [Fixed evidence](../../reports/2026-12-30_coord49.md#fixed-editions). [TESTED: 2026-12-30 · both d20 Fixed starts, speech, named loads and System exits · testcases/reports/2026-12-30_coord49.md#fixed-editions] Only the current game operator switches, starts and decides. This is the existing fru1 title and load path for d20. It never uses Continue. Never run a Full driver on Fixed.
+
+Spent identities include d20enfixed62a, d20rufixed62a and d20enfull61a. Keep the two Fixed System checks independent of the hero menu. In Full, opening a hero page can leave a stale visibility flag. See [the verified exit routes](ROUTE_EXIT.md) before choosing the terminal action.
 
 ## Before each switch
 

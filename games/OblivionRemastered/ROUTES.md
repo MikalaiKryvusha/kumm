@@ -1,5 +1,9 @@
 # Oblivion Remastered · start here before a game operation
 
+For d20 Fixed EN to Fixed RU on one volume, 21 shared payloads account for 10.43 GiB and 65 copies account for 0.92 GiB before original backups. [Scope and temporary space](../../testcases/reports/2026-12-30_coord49.md#fixed-editions). Budget staged originals separately.
+
+Full RU d20 and 0.5.0 have identical region data at Tamriel 006655, including CyrodiilBorderRegion 06EF2F. [Comparison and limits](../../testcases/reports/2026-12-30_coord49.md#shore-notice). Do not use the op114 shot with the boundary warning as a release image.
+
 D20 Ghosts list 000806 has a level-zero null outside the modeled picks from level one. List 000811 is a separate optional sword. [Inputs and limits](../../testcases/reports/2026-12-30_coord48.md#ghost-weapon-lists).
 
 D20 RU loaded all 18 plugins for the 13 additions and reported 42 unchanged phase-zero encounter selectors after cave travel. [Two runtime lists](../../testcases/reports/2026-12-30_coord48.md#load-order-and-wildlife).

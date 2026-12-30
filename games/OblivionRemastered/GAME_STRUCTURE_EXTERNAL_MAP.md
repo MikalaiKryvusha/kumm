@@ -1,5 +1,7 @@
 # Oblivion Remastered — External Structure Map
 
+30 December 2026 · [Fixed d20 switch](../../testcases/reports/2026-12-30_coord49.md#fixed-editions). The 0.6.0 launcher can share a payload of at least 64 MiB if it has no original and its path excludes _MagicLoader/. Check the volumes and actual hard-link support. Count retained originals and temporary copies separately. A failed link falls back to copying. Keep 120 GiB free during a switch and more than 122 GiB before Play.
+
 30 December 2026 · [Operational map](ROUTES.md) and [d19 installed run](../../testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru). After the d19 EN check the developer test main returned to d19 RU SynthVoiceRu. A language switch rewrote timestamps in both receipt copies. Read fresh copies and compare the payload and settings independently.
 
 29 December 2026 · [Full d17](../../testcases/reports/2026-12-29_coord43.md#build-and-installation). In Win64 the Outer Suburbs 4497 companion is MSPR/mods/KrinikAnvilDock.dll plus MSPR/mods/KrinikAnvilDock/version.json. Neither belongs to Fixed. Keep these installed during cleanup. The earlier coord42 standalone library is a different binary. The [subsequent protected run](../../testcases/reports/2026-12-29_coord43.md#installed-door-run) passed the hearth exit and a dry walk. Re-entry and the second door are open.

@@ -12,7 +12,7 @@ This is the first coordinator consolidation at 17:05, not a pre-existing count. 
 
 [Release method](../PROJECT_HISTORY.md#release-method) · [White box first](../PROJECT_HISTORY.md#white-box-first) · [Static audit](reports/2026-12-30_coord48.md#static-audit). The installed candidate stays d20. Rebuild only for the faults in house rule 63. Keep #49 and its isolated candidate outside this release. A new play case is a short list for the shared player. Read the model for words and actions, images for appearance. Preserve independent review of the title, exact save and consequential owner actions.
 
-**4 remaining grouped checks before publication at 19:00 Minsk.** Two Fixed language starts, one matched performance comparison and one release page check. The two public checks follow authorization and publication. Reopen a satisfied check on changed evidence or a demonstrated player risk. Never count grouped outcomes as additional cases in the detailed register.
+**2 remaining grouped checks before publication at 19:21 Minsk.** One matched performance comparison and one release page check. The two public checks follow authorization and publication. Reopen a satisfied check on changed evidence or a demonstrated player risk. Never count grouped outcomes as additional cases in the detailed register.
 
 | ID | Blocks release | Main acceptance observation | Basis or remaining work |
 |---|---|---|---|
@@ -34,8 +34,8 @@ This is the first coordinator consolidation at 17:05, not a pre-existing count. 
 | B0 | No | The original bust recipient keeps its own quest program | Static recipient and script checks. Transfer is not a live pass |
 | B3 | No | The copied cupboard has no quest script | Static final record, lock and ownership checks |
 | Full-EN | No | Full English launches with the correct menu and language | [Version, Feedback, one load and English prompts](reports/2026-12-30_coord49.md#full-english) |
-| Fixed-RU | Yes | Fixed Russian launches with the correct menu and language | Use Fixed route, never the Full-only guard |
-| Fixed-EN | Yes | Fixed English launches with the correct menu and language | Include original speech and compare menus |
+| Fixed-RU | No | Fixed Russian launches with the correct menu and language | [Title, Russian speech, exact load and System exit](reports/2026-12-30_coord49.md#fixed-editions) |
+| Fixed-EN | No | Fixed English launches with the correct menu and language | [Title, English speech, exact load and System exit](reports/2026-12-30_coord49.md#fixed-editions) |
 | PERF | Yes | Frame time, FPS, memory and save growth versus 0.5.0 | One matched foreground comparison series, required holds and controls |
 | PAGE | Yes | Actual bilingual release page, guide, README and required media | Check localized controls, content, visuals, links and release review. Reuse checked files |
 | PACKAGE | No | Download links, final identities, installation and repair | [161 hashes and launch links](reports/2026-12-30_coord49.md#delivery-verification), [d20 R1–R4](reports/2026-12-30_coord48.md#delivery-on-the-isolated-launcher). Check the public download after release |
@@ -71,9 +71,9 @@ The detailed register below preserves earlier coverage, including cases already 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Fix | 69 | 29 | 40 | 22 | 17 | 0 | 1 |
 | Full | 49 | 15 | 34 | 17 | 17 | 0 | 0 |
-| Install | 20 | 13 | 7 | 1 | 5 | 1 | 0 |
+| Install | 20 | 16 | 4 | 1 | 2 | 1 | 0 |
 | Release | 15 | 5 | 10 | 5 | 5 | 0 | 0 |
-| total | 153 | 62 | 91 | 45 | 44 | 1 | 1 |
+| total | 153 | 65 | 88 | 45 | 41 | 1 | 1 |
 
 The open column is the sum of the four columns after it. Two open checks are post-publication. D8 checks the offline harness only. Q0 is the old negative control. Catalog is an offline artifact check. The first count at 17:05 had 40 passed and 113 open. Crediting the recorded Rumare return brought that to 41 and 112. Scope and evidence include earlier builds. The total is not a d20 pass count.
 
@@ -106,7 +106,7 @@ Suffixes: `+` passed within the stated scope, `~` some evidence, `?` no complete
 | Full | 38,40,41,42 | grave~ lights? fireflies+ bowls+ lodge~ trade~ unmarked~ boards? | Read the correct slab, light cycle, insects, four bowls, lodge stay and purchase, no extra map marker and board event | [Cases](../STATUS.md) | [Run](reports/2026-12-30_coord49.md#visual-checks) |
 | Install | Launcher | R0? R1-full+ R1-fixed+ R2-full+ R2-fixed+ R3+ R4-full+ R4-fixed+ R5? | Old clean control, upgrades, repairs, clean EN Fixed, removal and clean RU Full. D20 passed both installed RU variants and clean Fixed EN original on the local stand | [Cases](tools/komp_updates_real.py) | [Run](reports/2026-12-30_coord48.md) |
 | Install | Profiles | catalog+ parity~ hashes-RU+ saves+ settings+ | Compare all eight variants and shared components. Verify installed Full RU files, originals and settings after exit | [Cases](../HOUSE_RULES.md) | [Run](reports/2026-12-30_coord48.md) |
-| Install | Play | Full-RU+ Full-EN+ Fixed-RU? Fixed-EN? original-voice? Cyrillic-EN- | Check four current title screens, load a disposable save, speech and both alphabets. D19 and d20 EN blank Cyrillic group headings in issue 49 | [Cases](../researches/oblivion/KOMP_RELEASE_NOTES.md) | [Run](reports/2026-12-30_coord49.md#full-english) |
+| Install | Play | Full-RU+ Full-EN+ Fixed-RU+ Fixed-EN+ original-voice+ Cyrillic-EN- | Check four current title screens, load a disposable save, speech and both alphabets. D20 EN blank Cyrillic group headings in both editions, issue 49 | [Cases](../researches/oblivion/KOMP_RELEASE_NOTES.md) | [Run](reports/2026-12-30_coord49.md#full-english) |
 | Release | Performance | world96~ frames? memory? save-size? | Revisit the affected route. Compare equivalent foreground runs with 0.5.0 for frame times, memory and save growth | [Cases](../HOUSE_RULES.md) | [Run](reports/2026-12-29_coord41.md) |
 | Release | Before publish | manifest+ reuse+ changes~ notes~ buttons+ media~ readme~ guide+ download+ | Check final asset sizes and digests, reuse, change coverage, bilingual text, both language controls, every media item, README, guide and download links with Defender report | [Cases](../researches/oblivion/KOMP_RELEASE_NOTES.md) | [Run](reports/2026-12-30_coord49.md#delivery-verification) |
 | Release | After approval | published? download-install? | Open the public page and check the delivered download and player installation after authorization | [Cases](../researches/oblivion/KOMP_RELEASE_NOTES.md) | [Run](reports/2026-12-30_coord48.md) |
