@@ -1,5 +1,9 @@
 # Game automation · operator entry
 
+**Words come from the model, not from a frame.** A whole branch runs as one script on a disposable copy by [play.py](tools/komp-scene/play.py), a case is a list of lines in [plays](tools/komp-scene/plays). In d20ru60a 59 of 64 s of a conversation were the operator reading frames. [Rule 48](../HOUSE_RULES.md) · [run](reports/2026-12-30_coord060.md).
+
+Opening Reman's body shows the quest update above the loot list: GameMenuStack holds the Container, ModalStack the QuestSkillPopup. Close it with continue_quest(over_list=True), the same list has to come back. d20ru60a op017 to op021.
+
 The d20 route, places and Wildlife readers must use the current catalog and not the original d19 receipt. [Operator entry and proof](reports/2026-12-30_coord48.md#field-readers).
 
 D20 RU op014 refused the predicted Обыскать before activation. Require the exact Осмотреть prompt. [Live input](reports/2026-12-30_coord48.md#first-contact).

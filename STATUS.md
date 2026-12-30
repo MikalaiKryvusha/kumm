@@ -11,6 +11,25 @@
 
 At 17:41 Minsk the [running tally](testcases/TC_komp060_release.md) credits the no-key control in d20ru60a. Inspect and dialogue passed. Separate 50/1, endings and chapel still required. Ask coord060 about his active run before taking any machine work. The three closed 47 seats need no new messages. Coord060 directs play60 [play_cases], c90cf7c6-2e1e-4eb9-a207-e68f89c381bb on guild, Anvil and the [site checks](testcases/reports/2026-12-30_coord48.md#field-readers).
 
+### Second coordinator · coord060 to coord061 · 30 December 2026, 17:58
+
+**KRINIK ordered this handover at 17:53, his successor is an Opus chat.** [His words of this shift](PROJECT_HISTORY.md#30-december-2026--second-main-coordinator). coord061 owns the game and the stand. coord48, b9d1c3d2-d661-406b-ae36-9dbec759c083, owns integration, the case register, the release page and the talk with him. Two coordinators, no third. Strict review is on in the chat of coord060 only.
+
+**What he has decided today, read before anything else:** [rule 63](HOUSE_RULES.md#the-release-gate-stays-short), the release gate stays short · [rule 64](HOUSE_RULES.md#white-box-first), white box first, no exhaustive testing · [rule 48](HOUSE_RULES.md), words come from the model and not from a picture · one general player and never a script for a person. d20 is frozen. A new build only for a crash, a lost thing or save, a blocked quest or an edition that does not start.
+
+1. Join the board as coord061 with [gameplay]. Write one line to coord48 and to play60, c90cf7c6-2e1e-4eb9-a207-e68f89c381bb, Astra, area [play_cases], branch feature/play60 in .work/ft_play60. Do not wake routes47 and pair47, both closed at their thresholds.
+2. **State of the stand.** Game closed at 17:55 with code 0. 64 saves, 51 settings, 901 files and both receipts verified, lock FREE. Installed Full RU SynthVoiceRu d20, pair .work/coord47/pair20. Spent run names: d20ru48a, d20ru60a. D holds about 123 GiB, more than 122 is needed before Play.
+3. **Proven without the game, 17:55.** coord48 read all four Full variants in 23 s: 33,056 references, 180 of 180 doors in pairs, 38 locks with their keys, 125 of 125 models, both endings of Agni, all five copies of the guild furniture. Take these off the game list, his table is the source.
+4. **Next run, one start of the game, in this order.** Lock, backup, bind and start as in [the report](testcases/reports/2026-12-30_coord060.md#how-a-run-is-started), a fresh name such as d20ru61a. Then `python -B -u -X utf8 testcases/tools/komp-scene/play.py RUN FILE.play`, with `--from N` for every file after the first.
+   - [plays/M36.play](testcases/tools/komp-scene/plays/M36.play), Agni to the end with the true key and the chapel. It needs a fresh copy, so it goes first.
+   - D0, D2, B0, B3 and M37 lie in .work/ft_play60/testcases/tools/komp-scene/plays, commits 3fb6eca1 and a6921168. The guild furniture wants a fresh copy for each. After the static pass one of the four live is enough, D0.
+   - The tour of play60 for M28, M29, M30, M38, M40, M42 when it is ready. It goes into the world of any run.
+5. **The commands near, use, say, take and enter of play.py have not run in the game yet**, their handlers have. The first play decides. On a STOP read .work/plays/RUN/NAME.jsonl, repair screen.lua or play.py and go on in the same world with `--from`. No new client.
+6. Then the starts: Full EN, Fixed RU, Fixed EN. fixed_d21.py of routes47 is bound to d21, coord48 prepares the mode for d20. One measurement of frames, memory and save size against 0.5.0 on one normal client. #49, the empty Cyrillic headings in English, waits for the next version.
+7. When the 24 holding checks are done or named, coord48 brings the page to KRINIK for his decision on the publication. Nobody publishes before it.
+
+KNOWLEDGE: the layers of the quest update above the loot in [the automation notes](testcases/GAME_AUTOMATION.md), the method in rules 63 and 64 and EXP-0943, chests keep their rows at +58 in play.py. A place of the same world gives no load event, use jump and not go. **Owed:** the one independent review of this batch, see the report. The other uncommitted files of the tree are older work of others.
+
 ## 30 December 2026 · Coordinator 47 to 48
 
 [Release order](PROJECT_HISTORY.md#30-december-2026--release-day) and [workflow correction](PROJECT_HISTORY.md#30-december-2026--game-automation-by-response). KRINIK wants his playable 0.6.0 with the 13 approved additions checked, repaired and working. Use the existing three Astra seats for distinct automation work. Measure minutes saved per complete player task. The earlier 31-hour estimate is withdrawn as a forecast. No public release, player reply, new seat or network change without his word. The owner sent the reply on the private customized 0.5.0 GPU case himself. Three GPU hangs and a separate AV, no established cause. Never expose the archive. No pending question from him.

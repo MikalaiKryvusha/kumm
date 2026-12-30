@@ -44,19 +44,19 @@ local function gate()
         assert(expected == "-", "control is read only")
         return reply("control", check_world("world"))
     end
-    assert(verb == "open" or verb == "take" or verb == "leave" or verb == "finish", "action")
+    assert(verb == "open" or verb == "talk" or verb == "take" or verb == "leave" or verb == "finish", "action")
     if visible("WBP_ModernMenu_QuestAdded_C") or visible("WBP_ModernMenu_Message_C") or
         visible("WBP_ModernMenu_Quantity_C") or visible("WBP_ModernMenu_Dialog_C") then
         return reply("refused", "intervening window")
     end
-    local mode = verb == "open" and "body" or "inventory"
-    local raw, context = observe(ticket.." "..mode.." "..wanted.." 0003B302")
+    local mode = verb == "open" and "body" or verb == "talk" and "speaker" or "inventory"
+    local raw, context = observe(ticket.." "..mode.." "..wanted..(verb == "talk" and " 000234B7" or " 0003B302"))
     if not context then return reply("refused", "actor or window") end
     local c = context
     local origin = addr(c.pc).."."..addr(c.hero).."."..addr(c.hero:GetWorld())
     local actor = addr(c.actor).."."..addr(c.ref)
     local window, item, value, send = "-", "-", nil, nil
-    if mode == "body" then
+    if mode ~= "inventory" then
         assert(check_world("world") == "world|"..origin, "wrong world")
         assert(not visible("WBP_ModernMenu_Container_C"), "pre-existing loot")
         local reticle = one("VHUDReticleViewModel")

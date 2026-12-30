@@ -221,6 +221,7 @@ Before each operation, open its linked **Details** section by heading. Read only
 48. Maintain and use the in-game KOMP developer remote. Drive scenes through engine methods. Verify live widgets, game state and the actual interaction.
     For visual searches use OpenCV outside the game thread. Extract small identifying elements from real frames, search the relevant region and reject ambiguous matches. Maintain the reusable test tools, document the route and record timing and failure cases. [Owner instructions](PROJECT_HISTORY.md#30-december-2026--game-automation-by-response).
     Script each repeatable route using engine methods, the live widget tree and view models. On the first confirmed game response, take the matching next step immediately. Combine related reads. Keep decisions, irreversible actions and uncertain replies separate. Measure game response and time between actions separately. Improve the longest part of the complete route first and retire slower methods after equivalent checks. Preserve the world settling and performance requirements of rule 7. [Owner decision and source projects](PROJECT_HISTORY.md#30-december-2026--game-automation-by-response).
+    **Read words from the model, never from a picture.** Dialogue, menus, items, quest stages and windows are read and driven through the view model and the widget tree, without a stop for a screenshot. On a disposable copy the script passes its own complete check on as the decision: speaker, exact text, stage, counts. It stops on a mismatch only. A picture is looked at where the question is the look itself: light, model, icon, layout, a frame for the notes. Look at those together after the run. The title and load question of a run and a purchase or save of the owner keep their review. [Owner correction](PROJECT_HISTORY.md#dialogue-by-the-model).
     Start each case with the quickest supported setup that preserves the action under test. Prepare prerequisites directly through the developer remote and verify the resulting state. For example, give the disposable hero the items for an inventory test. Visit the merchant when testing trade. [Owner decision](PROJECT_HISTORY.md#30-december-2026--release-day).
     For inventory artwork inspect a tight crop of the actual list icon from a 4K frame. Keep the original and use nearest-neighbor enlargement to review the pixels. Record the separate 3D preview as model evidence. [Owner clarification](PROJECT_HISTORY.md#30-december-2026--release-day).
     48c. Set the state a case or a frame needs directly through the remote. A missing skill, item, place or hour of the hero is never a reason for a missing result. [OWNER] 2026-12-22 18:45 Minsk · verbatim in testcases/reports/2026-12-22_komp042_round2.md, section 5. <!-- attribution-ok: his words stand in that report, section 5 -->
@@ -320,6 +321,29 @@ For every KUMM project, keep the history of the relevant GitHub issue current du
     3. Track remaining publication work separately. Keep the release checks and his exclusive authority to publish. [Procedure](HOUSE_RULES_REFERENCE.md#rule-62).
 
     [OWNER] 28 December 2026 18:35:58 Minsk · [Original instruction](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check), commit 616e446e. <!-- attribution-ok: verbatim in the linked entry -->
+
+### The release gate stays short
+
+63. **A release is held only by what can spoil the game of a player.** [The verdict on 0.6.0](PROJECT_HISTORY.md#release-method).
+    1. Freeze the candidate when all its mods are in. A new build is made for a crash, a lost thing or save, a blocked quest or an edition that does not start. Everything smaller waits for the next version.
+    2. One main check for each mod: it is there and works, seen in the game. Add a check only for a quest thing or a save that could be lost. Variants, frequencies and rare events are watched after the release, the notes follow rule 42a.
+    2a. **The files are read before the game is opened.** One static pass over every record of every new mod: references, doors and keys, quest stages and their texts in both languages, models, lists, overwritten repairs, things placed inside one another. What the files prove is not played again. The game is asked for crashes, the look and smoothness. Every case has its risk and the plan has its exit, exhaustive testing is not a goal.
+    3. Start both editions in both languages. Measure frames, memory and save size once against the released version. Check the page and the download.
+    4. Count the holding checks before the first run and name the number to KRINIK. A list longer than two checks for each new mod is cut before anybody works on it.
+    5. One general player drives every person, chest and door, [play.py](testcases/tools/komp-scene/play.py). A case is a short list of lines. No client, wrapper or binding of its own for a case.
+    5a. **What is proven is not proven again.** A pass is stored with the digests of the files it depends on, [komp_evidence.py](testcases/tools/komp_evidence.py), and play.py refuses to repeat it while they are the same. A new build opens only the cases whose files changed: `komp_evidence.py status <pack>`. A repeat needs a named reason.
+    6. A new shift cuts the inherited list first and says what it dropped.
+
+    [OWNER] 30 December 2026 17:43–17:47 Minsk · [The verdict on 0.6.0](PROJECT_HISTORY.md#release-method). <!-- attribution-ok: his words stand in the linked entry -->
+
+### White box first
+
+64. **What the files of a KOMP mod can show is tested by static analysis first, as a white box.** [The order](PROJECT_HISTORY.md#white-box-first).
+    1. Unpack the mod and read every record by a program: references, scripts and stages, conditions, doors, keys, lists, models, texts in both languages, overwritten records, placement. A pass there is a passed test and counts in the plan.
+    2. Go into the game for what no file shows: a crash, the look, the sound, the smoothness, the behaviour of the engine. One sample for one mechanism.
+    3. Exhaustive testing is impossible and not needed, principle 2 of ISTQB. Choose cases by risk, likelihood and damage, write the exit of the plan before the first run and stop there. Never list all branches of a quest as cases.
+
+    [OWNER] 30 December 2026 17:51 Minsk · [White box first](PROJECT_HISTORY.md#white-box-first). <!-- attribution-ok: his words stand in the linked entry -->
 
 ## 2. Most critical routes
 

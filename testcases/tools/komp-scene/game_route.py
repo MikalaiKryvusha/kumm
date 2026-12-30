@@ -107,6 +107,37 @@ popup[event](popup, button)
 return reply("submitted", binding)
 """
 
+def _over_container(body):
+    """The same popup above an open loot list. The list, not the HUD, has to come back.
+
+    Seen in Full RU d20ru60a op018: GameMenuStack holds the Container, ModalStack the QuestSkillPopup.
+    _QUEST itself stays byte for byte, the archive readers compare it with recorded requests.
+    """
+    head, hud, tail = body.partition("if not popup then\n")
+    _, close, tail = tail.partition('    return reply("absent", binding)\nend\n')
+    head, stacks, layers = head.partition("local wrapper\n")
+    active = "    if valid(active) then\n"
+    if not (hud and close and stacks) or layers.count(active) != 1:
+        raise ValueError("review changed popup reader")
+    return head + "local wrapper, below\n" + layers.replace(active, """\
+    if key == "GameMenuStack" and valid(active)
+        and active:GetFullName():match("^WBP_ModernMenu_Container_C ") then
+        below = active
+    elseif valid(active) then
+""") + """\
+if not below then return reply("changed", "list not open") end
+binding = binding .. "," .. addr(below)
+if not popup then
+    if wrapper or not shown(below) or not below:IsActivated() then
+        return reply("changed", "list not restored")
+    end
+    return reply("absent", binding)
+end
+""" + tail
+
+
+_QUEST_OVER_LIST = _over_container(_QUEST)
+
 _LOCKS = frozenset(("Очень легкий", "Очень лёгкий", "Легкий", "Лёгкий", "Средний",
                     "Тяжелый", "Тяжёлый", "Сложный", "Очень тяжелый", "Очень тяжёлый",
                     "Очень сложный", "Нужен ключ", "Very Easy", "Easy", "Average", "Hard",
@@ -203,7 +234,7 @@ def _sample(fields):
                 hit=hit, label=label, hud=hud, stealing=warning, lock=locks[0] if len(locks) == 1 else None)
 
 
-def _quest_reply(fields, *, sending=False, binding=None):
+def _quest_reply(fields, *, sending=False, binding=None, links=4):
     _check(len(fields) == 2, "invalid popup reply")
     state, value = fields
     if state in ("changed", "ambiguous"):
@@ -239,7 +270,7 @@ def _quest_reply(fields, *, sending=False, binding=None):
         binding = value
         result = dict(state=state)
     ids = list(map(_address, binding.split(",")))
-    _check(len(ids) == len(set(ids)) == 4, "invalid layout")
+    _check(len(ids) == len(set(ids)) == links, "invalid layout")  # player, pawn, world, layout and the list below
     return dict(result, binding=binding)
 
 
@@ -321,16 +352,22 @@ class GameRoute:
         """Read only. Include the displayed labels and the Continue button separately."""
         return self._exchange("quest", _QUEST, "read", time.monotonic() + self.timeout, _quest_reply)
 
-    def continue_quest(self, *, title, body, language="ru", allow_update=False):
-        """Read a fresh QuestAdded, submit at most once, then require a fresh HUD."""
+    def continue_quest(self, *, title, body, language="ru", allow_update=False, over_list=False):
+        """Read a fresh QuestAdded, submit at most once, then require a fresh HUD.
+
+        With over_list the popup lies above an open loot list, and that same list has to come back.
+        """
         heading, button = {"ru": ("Задание добавлено", "Продолжить"),
                            "en": ("Quest Added", "Continue")}[language]
         _check(all(isinstance(s, str) and s.strip() for s in (title, body)) and
                len({heading, title, body, button}) == 4, "distinct title and journal text required")
         deadline = time.monotonic() + self.timeout
 
-        def step(selector, parse=_quest_reply):
-            return self._exchange("quest", _QUEST, selector, deadline, parse)
+        script, links = (_QUEST_OVER_LIST, 5) if over_list else (_QUEST, 4)
+
+        def step(selector, **expect):
+            return self._exchange("quest", script, selector, deadline,
+                                  lambda fields: _quest_reply(fields, links=links, **expect))
 
         view = step("read")
         if view["state"] != "visible":
@@ -348,8 +385,7 @@ class GameRoute:
         if signature in self._submitted:
             return dict(state="changed", reason="already submitted")
         self._submitted.add(signature)
-        ack = step("continue " + signature,
-                   lambda fields: _quest_reply(fields, sending=True, binding=view["binding"]))
+        ack = step("continue " + signature, sending=True, binding=view["binding"])
         if ack["state"] in ("changed", "ambiguous", "absent"):
             return ack
         after = step("verify")

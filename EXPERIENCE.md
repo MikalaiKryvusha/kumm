@@ -210,6 +210,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0943 · 2026-12-30 · ❌→✅ · #oblivion #release #testing #process
+class: proof-in-circles
+mechanized: komp_evidence.py keeps a pass while its files are the same, play.py refuses the repeat, test_komp_evidence.py is red on a changed file.
+**Context:** The thirteen mods of 0.6.0 stood together eight hours after 0.5.0. Three days later nothing was out: 17 builds, 78 run folders, 28 coordinators, 99 open cases.
+**Tried / did:** Every branch of every quest was to be shown in play, each case had its own client with manual approvals, and every small repair made a new build that reopened everything.
+**Result:** ❌ then ✅ 24 holding checks in the place of 99, one general player for every person and chest, one static pass over the files, passes that outlive a build.
+**Lesson:** Set the exit of the plan by risk before the first run. Read the files before the game. A pass belongs to files, not to a build number. One tool with data, never a script for a person.
+**Repro:** `python -B -I -X utf8 testcases/tools/komp_evidence.py status .work/komp051/d20`.
+**Trigger:** At the start of a release and whenever a list of checks grows.
+
 ### EXP-0942 · 2026-12-30 · ❌→✅ · #oblivion #remote #stand #timing
 class: fast-sample-slow-route
 mechanized: route_timing.py rejects incomplete exchanges, test_route_d20.py checks the real actions, and the work-area hook requires current routing notes.

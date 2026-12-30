@@ -11,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import route_agni as ag
 from route_stand import Stand, WORK, digest, need, pre, stack
 
-BRANCHES = {"inspect": ("open", "leave"), "take": ("open", "take", "finish")}
+TEXT = pre.decode((ag.HERE/"agni_setup_text.json").read_bytes())
+BRANCHES = {"inspect": ("open", "leave"), "take": ("open", "take", "finish"), "talk": ("talk",)}
 FINAL = {"inspect": "untaken", "take": "taken"}
 
 
@@ -36,14 +37,21 @@ def _identity(text, count):
     return text
 
 
+def target(probe, verb):
+    """Agni for the start of a conversation, Reman for everything else."""
+    return f"{probe.prefix | (0x20DC if verb == 'talk' else 0x4775):08X}"
+
+
 def _check_review(probe, verb, fields):
     need(fields[0] == "review", "refused review: " + repr(fields))
     _, origin, actor, window, item, mark, *data = fields
     _identity(origin, 3)
     _identity(actor, 2)
-    if verb == "open":
+    aimed = verb in ("open", "talk")
+    if aimed:
         name, action, depth, wall, obstacle = data
-        need(window == item == "-" and name == probe.reman and action == probe.search, "wrong actor or action")
+        expected = (probe.reman, probe.search) if verb == "open" else (probe.agni, probe.talk)
+        need(window == item == "-" and (name, action) == expected, "wrong actor or action")
         need(0 < float(depth) < 600 and 0 < float(wall) <= 600 and
              (obstacle == actor.split(".")[0] or float(depth) < float(wall)), "blocked")
         details = dict(name=name, action=action, contact_cm=float(depth), blocking_cm=float(wall))
@@ -58,9 +66,9 @@ def _check_review(probe, verb, fields):
             need(keys == [[item, "1", probe.key]] and words[probe.key] == 1, "wrong key or row")
         details = dict(owner=probe.reman, key=probe.key, index=item)
     mark_fields = bytes.fromhex(mark).decode().split("\t")
-    need(mark_fields[:6] == [verb, f"{probe.prefix|0x4775:08X}", origin, actor, window, item],
+    need(mark_fields[:6] == [verb, target(probe, verb), origin, actor, window, item],
          "unbound review")
-    if verb == "open":
+    if aimed:
         need(mark_fields[6:9] == [name, action, obstacle] and len(mark_fields) == 10, "different aim")
     else:
         need(mark_fields[6:] == data, "different menu")
@@ -74,6 +82,7 @@ class AgniVisit:
         need(branch in BRANCHES, "branch")
         self.probe = ag.AgniRoute(cam, forms, stand)
         self.desk = cam.desk
+        self.lang = stand.lang
         self.branch = branch
         self.sequence = iter(BRANCHES[branch])
         self.body = script(stand)
@@ -83,7 +92,7 @@ class AgniVisit:
 
     def _call(self, verb, mark, parse):
         route = self.probe.route
-        selector = f"agni47 {verb} {self.probe.prefix|0x4775:08X} {self.probe.key.encode().hex()} {mark}"
+        selector = f"agni47 {verb} {target(self.probe, verb)} {self.probe.key.encode().hex()} {mark}"
         return route._exchange("visit", self.body, selector, time.monotonic() + route.timeout, parse)
 
     def start(self):
@@ -93,22 +102,24 @@ class AgniVisit:
         for path in self.desk.run.glob("op*.intent"):
             previous = pre.decode(path.read_bytes())
             if previous["op"] == "lua":
-                need(" agni47 " not in previous["arg"][1], "prior visit, require an independent copy")
-        return self._review("open")
+                # A visit of the body and one conversation fit into the same run, two of a kind do not.
+                need(f" agni47 {BRANCHES[self.branch][0]} " not in previous["arg"][1],
+                     "prior visit, require an independent copy")
+        return self._review(BRANCHES[self.branch][0])
 
     def _review(self, expected):
         verb = next(self.sequence)
         need(verb == expected, "branch order")
         native = self.probe.state()
         phases = {"open": ("direct", "before"), "take": ("untaken",),
-                  "leave": ("untaken",), "finish": ("taken",)}
+                  "leave": ("untaken",), "finish": ("taken",), "talk": ("nokey", "choice")}
         need(native["phase"] in phases[verb], "unexpected inventory or stage")
         sample = self._call(verb, "-", lambda data: _check_review(self.probe, verb, data))
         need(self.probe.state() == native, "drift during review")
         if self.origin is None:
             self.origin, self.actor = sample["origin"], sample["actor"]
         need((sample["origin"], sample["actor"]) == (self.origin, self.actor), "actor changed")
-        if verb != "open":
+        if verb not in ("open", "talk"):
             if self.window is None:
                 self.window = sample["window"]
             need(self.window == sample["window"], "replaced window")
@@ -118,6 +129,23 @@ class AgniVisit:
         self.pending = (verb, self.desk.n, dict(native), sample, decision)
         return dict(state="review", branch=self.branch, action=verb, native=native,
                     detail=sample["details"], next=self.desk.n, decision=decision)
+
+    def opened(self, reads=6):
+        """After the single open, close the quest update of stage 50 above the list, then review the list.
+
+        The game shows the update over the loot, seen in d20ru60a op017 and op018. Until the popup is
+        there only a passive read is repeated. Its Continue is submitted once by continue_quest.
+        """
+        words = TEXT[self.lang]
+        for _ in range(reads):
+            ui = self.probe.route.continue_quest(title=words["title"], body=words["50"], language=self.lang,
+                                                 allow_update=True, over_list=True)
+            if ui["state"] == "closed":
+                return self._review("take" if self.branch == "take" else "leave")
+            need(ui["state"] == "absent" or ui.get("reason") == "list not open",
+                 "unexpected window after open: " + repr(ui))
+            time.sleep(0.5)
+        raise ValueError("no quest update of stage 50 above the list")
 
     def confirm(self, decision):
         need(self.pending is not None, "no pending decision")
@@ -133,9 +161,12 @@ class AgniVisit:
 
         self._call(verb, view["mark"], accepted)
         if verb == "open":
-            return self._review("take" if self.branch == "take" else "leave")
+            return self.opened()
         if verb == "take":
             return self._review("finish")
+        if verb == "talk":
+            # The dialogue itself is proven by the first read of route_agni_talk.py, never by this receipt.
+            return dict(state="submitted", branch=self.branch, native=before, next=self.desk.n)
 
         def control(fields):
             need(fields == ["control", "world|" + self.origin], "unexpected control state")

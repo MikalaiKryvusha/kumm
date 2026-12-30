@@ -74,9 +74,9 @@ class Camera:
 
 
 class QuestCamera(Camera):
-    def __init__(self, faults=("", "", "absent"), quest=QUEST, lose=None):
+    def __init__(self, faults=("", "", "absent"), quest=QUEST, lose=None, over_list=False):
         super().__init__()
-        self.data = ["quest", CASES["5"], CASES["event"], quest["title"], quest["body"]]
+        self.data = ["questlist" if over_list else "quest", CASES["5"], CASES["event"], quest["title"], quest["body"]]
         self.faults, self.lose = iter(faults), lose
 
     def lua(self, body, arg):
@@ -150,6 +150,45 @@ class QuestTests(unittest.TestCase):
                 route.continue_quest(**QUEST)
             self.assertEqual((len(cam.calls), cam.clicks), (lost, int(lost >= 2)))
         self.assertEqual(GameRoute(QuestCamera()).continue_quest(**QUEST)["state"], "closed")
+
+    def test_update_above_an_open_list(self):
+        """The layers of Full RU d20ru60a op018: the loot list below, the quest update above it."""
+        over = dict(QUEST, over_list=True)
+        cam = QuestCamera(over_list=True)
+        self.assertEqual(GameRoute(cam).continue_quest(**over)["state"], "closed")
+        self.assertEqual((len(cam.calls), cam.clicks), (3, 1))
+        # The reader for the open world refuses these layers, as it did live before this case existed.
+        cam = QuestCamera([""], over_list=True)
+        self.assertEqual(GameRoute(cam).continue_quest(**QUEST), dict(state="ambiguous", reason="another menu"))
+        self.assertEqual(cam.clicks, 0)
+        # No list below, or a second menu beside it: nothing is submitted.
+        for fault, lies in (("", False), ("listGone", True), ("overlay", True), ("absent", True)):
+            cam = QuestCamera([fault], over_list=lies)
+            self.assertIn(GameRoute(cam).continue_quest(**over)["state"], ("changed", "ambiguous", "absent"))
+            self.assertEqual((len(cam.calls), cam.clicks), (1, 0), fault)
+        # Another list at the moment of the press.
+        cam = QuestCamera(["", "listOther"], over_list=True)
+        self.assertEqual(GameRoute(cam).continue_quest(**over)["state"], "changed")
+        self.assertEqual(cam.clicks, 0)
+
+    def test_the_same_list_has_to_come_back(self):
+        class Last(QuestCamera):
+            """The popup is gone in the third reply, and the list has the given fault."""
+            def lua(self, body, arg):
+                if len(self.calls) == 2:
+                    body = body.replace('FindAllOf("WBP_ModernMenu_QuestAdded_C")', "{}")
+                    body = body.replace('"ModalStack",', "")
+                return super().lua(body, arg)
+
+        over = dict(QUEST, over_list=True)
+        self.assertEqual(GameRoute(Last(["", "", ""], over_list=True)).continue_quest(**over)["state"], "closed")
+        for fault in ("listAsleep", "listOther", "listGone"):
+            cam = Last(["", "", fault], over_list=True)
+            route = GameRoute(cam)
+            self.assertEqual(route.continue_quest(**over)["state"], "unconfirmed", fault)
+            with self.assertRaises(RuntimeError):
+                route.continue_quest(**over)
+            self.assertEqual(cam.clicks, 1)
 
 
 class TargetTests(unittest.TestCase):

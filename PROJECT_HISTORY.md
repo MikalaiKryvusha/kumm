@@ -1,5 +1,34 @@
 # KUMM — Project History (the chronicle)
 
+## 30 December 2026 · Second main coordinator
+
+[OWNER] 17:18 Minsk · «Ты второй главный координатор разработки сборки KOMP. Ведешь 0.6.0 разработку к релизу. Помогаешь развивать рабочие процессы и инструменты проекта KOMP и KUMM.» · «Спишишь с рабочими и координатором. Сейчас рабоют кодексы.»
+
+[OWNER] 17:20 Minsk · «Забирай себе игру и стенд.»
+
+[OWNER] 17:21 Minsk · «Включай режим строгого ревью в своём чате» · in force for the chat of coord060 until he ends it, one independent reviewer once per large completed batch, house rule 31.
+
+[OWNER] 17:39 Minsk · «Подними вам в помощь одного нового работника Астра 6.3 АВТО ОЧЕНЬ ВЫСОКИЕ УСИЛИЯ» · opened as play60, chat c90cf7c6-2e1e-4eb9-a207-e68f89c381bb, area [play_cases]: ready game scenarios for the thirteen mods, in the place of routes47 that closed at its own threshold.
+
+<a id="dialogue-by-the-model"></a>
+[OWNER] 17:42 Minsk · «Ты не можешь автоматизацией через DOM модель экрана вести диалог?» · 17:43 «Снятие скриншотов и каждый раз твое чтение скриншота - разве самый быстрый простой и оптимальный способ ведение отладочного диалога?»
+
+[AI] In d20ru60a the conversation took 63.8 s, the replies of the game 4.8 s of them. The rest was the operator reading a frame before each answer. Rule 48 now says it: words, items, stages and windows are read from the model, a picture is for what is judged by eye. [/AI]
+
+<a id="release-method"></a>
+[OWNER] 17:43 Minsk · «Для каждого NPC в игре будешь свой скрипт писать? Ты ебнулся?» · 17:46 «99 проверок из-за одного взятого в игру мода????» · 17:47 «Почему мы раньше брали моды десятками сразу, и за пару дней выпускали релиз, а в 0.6.0 из-за одного мода уже 4 дня не можем релиз выпустить? У нас что-то в методологии работы по пизде не пошло в 0.6.0?»
+
+[OWNER] 17:49 Minsk · «Нахуя доказывать каждую ветку каждого задания? Это по каким критериям ISTQB такое тестовое планирование было составлено???» · «Почему бы блять статическим анализом распакованных модов не проверить их на корректность?»
+
+[OWNER] 17:49 Minsk · «"проверки шли по кругу." Это вопиющая методологическая ошибка. Исправить, чтобы впредь не повторилось.»
+
+<a id="white-box-first"></a>
+[OWNER] 17:51 Minsk · «Записываем в правила проекта KOMP - что можно и правильнее тестировать статистическим анализом по методу "белого ящика" - то в первую очередь нужно так тестировать. ISTQB гласит, что ИСЧЕРПЫВАЮЩЕЕ ТЕСТИРОВАНИЕ НЕВОЗМОЖНО и не нужно.»
+
+[AI] The facts read at 17:47. 0.4.5 with 19 mods went out on 24 December at 03:41, seven and a half hours after 0.4.4. The thirteen mods of 0.6.0 stood together in d5 on 27 December at 20:29. Since then 17 builds d4 to d20, 78 run folders, 62 reports, 242 commits in KUMM with 167 of docs, coordinators 20 to 48. The 99 were the open cases of the whole release, 39 of them of the thirteen mods. The method of 0.4.5 is restored, house rule 63. [/AI]
+
+[AI] Claude chat 34878f1f-9a93-4179-a7b3-750ffbc7baf4 joined the board as coord060. The operator of the game and the stand is coord060 from the moment coord48 finishes the running launcher rounds, restores everything and frees the lock. coord48 keeps integration, pair47, routes47, the top of STATUS and the shift. No successor, no new helper and no publication by coord060. [/AI]
+
 ## 30 December 2026 · Release objective
 
 [OWNER] 17:23:01 Minsk · «А все моды новые в 0.6.0 протестировали и пофиксили уже?» 17:23:29 · «Что ты собрался интеграцию уже делать и план выпуска тогда»

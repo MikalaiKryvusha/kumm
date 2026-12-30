@@ -88,6 +88,46 @@ def setup_state(probe, stage):
     return loc
 
 
+def face(cam, probe, native, *, reposition=False):
+    """Stand near the known actor of this cell, aim, and require the clear contact and the exact caption."""
+    wanted = native["reference"]
+    positioned = None
+    if reposition:
+        result = cam.lua(APPROACH, "place " + wanted)
+        need(re.fullmatch(r"(near|placed) "+wanted+" [1-9][0-9]*", result), "unsafe approach: "+result)
+        positioned = result.split()[-1]
+        if result.startswith("placed "):
+            time.sleep(30)
+        need(probe.state() == native, "changed during approach")
+    aim = cam.lua(APPROACH, "aim " + wanted)
+    need(re.fullmatch(r"aim "+wanted+" [1-9][0-9]*", aim), "no safe aim: "+aim)
+    need(positioned is None or positioned == aim.split()[-1], "replaced actor")
+    focus = probe.focus()
+    need(focus["native"] == native and focus["state"] == "ready" and
+         str(focus["actor"]) == aim.split()[-1], "unconfirmed contact: " + repr(focus))
+    return focus
+
+
+def meet(cam, probe, line="coc TheBrokenBarrel"):
+    """From the body to Agni: one travel with both holds, the same hero and key count, then the contact.
+
+    No conversation starts here. The remote moves the hero, so this never proves the walk of a player.
+    """
+    before = probe.state()
+    need(before["phase"] in ("untaken", "taken"), "not at the body after stage 50")
+    need(cam.lua(desk.client.STATE) == "ready", "not settled")
+
+    def send():
+        need(cam.desk.call("send", ["kcscmd", line]) == "submitted", "command not confirmed")
+
+    timing = travel(cam.desk, send)
+    need(cam.lua(desk.client.STATE) == "ready", "unsettled destination")
+    native = probe.state()
+    need(native["phase"] == {0: "nokey", 1: "choice"}[before["carried"]] and
+         (native["player"], native["carried"]) == (before["player"], before["carried"]), "wrong inn, hero or key")
+    return dict(guard=timing, focus=face(cam, probe, native, reposition=True), next=cam.desk.n)
+
+
 class Preparation:
     def __init__(self, cam, forms, stand):
         self.probe = ag.AgniRoute(cam, forms, stand)
@@ -121,21 +161,7 @@ class Preparation:
         native = p.state()
         need(native["phase"] in ("direct","before") and native["player"] == loc["player"],
              "wrong cave, body or key")
-        wanted = native["reference"]
-        positioned = None
-        if reposition:
-            result = self.cam.lua(APPROACH, "place " + wanted)
-            need(re.fullmatch(r"(near|placed) "+wanted+" [1-9][0-9]*", result), "unsafe approach: "+result)
-            positioned = result.split()[-1]
-            if result.startswith("placed "):
-                time.sleep(30)
-            need(p.state() == native, "changed during approach")
-        aim = self.cam.lua(APPROACH, "aim " + wanted)
-        need(re.fullmatch(r"aim "+wanted+" [1-9][0-9]*", aim), "no safe aim: "+aim)
-        need(positioned is None or positioned == aim.split()[-1], "replaced actor")
-        focus = p.focus()
-        need(focus["native"] == native and focus["state"] == "ready" and
-             str(focus["actor"]) == aim.split()[-1], "unconfirmed contact: " + repr(focus))
+        focus = face(self.cam, p, native, reposition=reposition)
         return dict(stages=history, guard=timing, focus=focus, next=self.desk.n)
 
 

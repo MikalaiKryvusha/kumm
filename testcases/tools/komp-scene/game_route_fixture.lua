@@ -154,7 +154,7 @@ if mode == "target" then
         out.HitObjectHandle = fault == "old" and {Actor=handle} or {ReferenceObject=handle}
         return true
     end
-elseif mode == "quest" then
+elseif mode == "quest" or mode == "questlist" then
     local original, event, title, body = io.read("l", "l", "l", "l")
     local anchor = assert(original:match("^(.-%.WBP_PrimaryGameLayout_C_%d+)%."))
     local root = assert(original:match("^(.-%.WBP_ModernMenu_QuestAdded_C_%d+)%."))
@@ -175,6 +175,12 @@ elseif mode == "quest" then
     local wrapper = widget(82, "WBP_ModernMenu_QuestSkillPopup_C "..root:match("^(.-%.WBP_ModernMenu_QuestSkillPopup_C_%d+)%."))
     local active = {GameStack=hud, ModalStack=visible and wrapper or nil}
     if fault == "overlay" then active.MenuStack = other end
+    if mode == "questlist" and fault ~= "listGone" then
+        local list = widget(fault == "listOther" and 91 or 90,
+            "WBP_ModernMenu_Container_C "..anchor..".WidgetTree_1.WBP_ModernMenu_Container_C_7", nil, layout)
+        function list:IsActivated() return fault ~= "listAsleep" end
+        active.GameMenuStack = list
+    end
     for _, key in ipairs({"GameStack","MenuStack","GameMenuStack","ModalStack","FadeWidgetStack","LoadingScreenStack"}) do
         layout[key] = {GetActiveWidget=function() return active[key] end}
     end
@@ -183,8 +189,8 @@ elseif mode == "quest" then
         local name = "TextBlock "..(owner == button and quit or root)..".WidgetTree_2147474639.text_"..n
         classes.TextBlock[n] = widget(100+n, name, text, owner)
     end
-    local en = fault == "en"
-    add(fault == "updated" and "Задание обновлено" or en and "Quest Added" or "Задание добавлено", popup)
+    local en = fault == "en" or fault == "updatedEn"
+    add(fault == "updated" and "Задание обновлено" or fault == "updatedEn" and "Quest Updated" or en and "Quest Added" or "Задание добавлено", popup)
     add(title, popup)
     add(body..(fault == "newText" and "!" or ""), popup)
     add("Морндас, 04:20 до полудня, 27й день, Последнее зерно, 3Э 433", popup)

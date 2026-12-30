@@ -7,7 +7,8 @@
     "title": "Пропавший алхимик",
     "chapel": "Часовня Аркея",
     "10": "По словам Агни Крепкой Руки, пропал Реман Капрений, талантливый алхимик, лечивший больных и раненых в Портовом районе. Агни посоветовала осмотреть окрестности заброшенной часовни Аркея, где жил Реман. Возможно, там найдётся какая-нибудь зацепка.",
-    "30": "Мне попался дневник Ремана Капрения. Алхимик собирался искать дымчатые говорушки в пещере у моста Талоса. Нужно найти эту пещеру и убедиться, что с Реманом всё в порядке."
+    "30": "Мне попался дневник Ремана Капрения. Алхимик собирался искать дымчатые говорушки в пещере у моста Талоса. Нужно найти эту пещеру и убедиться, что с Реманом всё в порядке.",
+    "50": "В пещере лежит тело Ремана Капрения. Похоже, он успел найти нужные грибы, но погиб от рук бандитов. Мне следует вернуть Агни Крепкой Руке ключ от его дома и рассказать ей о судьбе Ремана."
   },
   "en": {
     "artifacts": [
@@ -17,6 +18,7 @@
     "title": "The Missing Alchemist",
     "chapel": "Chapel of Arkay",
     "10": "Agni Strong-Arm has told me that Reman Caprenius - a gifted alchemist who would heal the sick and injured of the Waterfront - has gone missing. She suggested I check around the abandoned Chapel of Arkay in the Waterfront where Reman was living for any possible clues of his where-abouts.",
-    "30": "I have found Reman Caprenius' journal where he writes that he was intending to head to a cave near the Talos Bridge in search of Clouded Funnel Cap mushrooms for his alchemy. I should find the cave to see if Reman is okay."
+    "30": "I have found Reman Caprenius' journal where he writes that he was intending to head to a cave near the Talos Bridge in search of Clouded Funnel Cap mushrooms for his alchemy. I should find the cave to see if Reman is okay.",
+    "50": "I have found the body of Reman Caprenius in the cave system. It looks like he located the mushrooms he was searching for but was cut down by bandits. I should bring the key to his place of residence back to Agni Strong-Arm and let her know of Reman's fate."
   }
 }

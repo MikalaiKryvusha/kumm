@@ -79,7 +79,7 @@ class AgniRoute:
                      (50, 1): "taken"}.get((stage, carried))
         elif loc["interior"] and loc["cell"] == h | 0x2011:
             phase = {(10, 0): "accepted", (30, 0): "enabled", (50, 0): "nokey",
-                     (50, 1): "choice"}.get((stage, carried))
+                     (50, 1): "choice", (100, 1): "end"}.get((stage, carried))
         else:
             phase = "enabled" if (stage, carried) == (30, 0) else None
         need(phase, "unexpected stage, location or key")

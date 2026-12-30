@@ -69,6 +69,7 @@ end
 function sys:LineTraceSingle(_, eye, dest, _, _, _, _, hit)
     if prep then
         hit.ImpactNormal, hit.ImpactPoint = {Z=1},{Z=-154}
+        hit.Distance = fault == "hidden" and 20 or 500
         return fault ~= "void"
     end
     start, finish = eye, dest
@@ -100,7 +101,7 @@ local mode = selector:match("^%x+ (%a+)")
 local command = selector:match("^%x+ agni47 (%a+)")
 local transferred = command == "finish"
 if command then
-    mode = (command == "open" or command == "control") and "body" or "inventory"
+    mode = (command == "open" or command == "control") and "body" or command == "talk" and "speaker" or "inventory"
 end
 if mode == "inventory" then
     local box = window("WBP_ModernMenu_Container_C")
@@ -169,8 +170,8 @@ if command then
     classes.VHUDReticleViewModel = fault == "unknown" and {} or {reticle}
     classes.EnhancedInputLocalPlayerSubsystem = {input}
     function input:InjectInputVectorForAction(key, vector)
-        assert(command == "open" and key == ia and vector.X == 1)
-        io.stderr:write("open\n")
+        assert((command == "open" or command == "talk") and key == ia and vector.X == 1)
+        io.stderr:write(command, "\n")
     end
     function FindFirstOf(k) return ({VAltarUISubsystem=sub,VFreezeInMenuSubsystem=clock})[k] end
     function StaticFindObject(k)

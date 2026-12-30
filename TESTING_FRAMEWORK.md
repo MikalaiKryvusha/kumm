@@ -2,6 +2,8 @@
 
 For KOMP, test [the build KRINIK ordered](GOAL.md#who-komp-is-for) on his actual launch path first. Apply [rule 62](HOUSE_RULES_REFERENCE.md#rule-62). Define the observation that resolves his current question, then move to the next priority. Keep further release coverage visible separately. Record the limits of each claim.
 
+**KOMP, white box first.** For the data and scripts of a mod a static check of every record is a test of its own, [house rule 64](HOUSE_RULES.md#white-box-first). The sentence below that hygiene is not a test speaks of lint and unit tests of our tools. The game is asked for what the files cannot show, by risk, with a written exit.
+
 Raw generated content — code, a document, an analysis, anything — **must not be trusted**: it may *look*
 logical and working and still be broken or fail the owner's actual requirements, and an early defect that
 rides silently to production is the most expensive kind. Testing is a first-class part of ALL work, not a
