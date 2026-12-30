@@ -237,7 +237,7 @@ def main():
     a = cli.parse_args()
     a.voice = a.voice or ("original" if a.lang == "en" else "SynthVoiceRu")
     if a.op == "window":
-        need(re.fullmatch("d20"+a.lang+"[a-z0-9]{2,20}", a.run), "wrong d20 name")
+        need(re.fullmatch("d(2[0-9]|[3-9][0-9])"+a.lang+"[a-z0-9]{2,20}", a.run), "wrong run name")
         launch_window(a.run)
         print("lease checked for", a.run)
         return

@@ -155,6 +155,16 @@ def publish(folder, gate, decision, read):
     need(dest.read_bytes() == raw, "uncertain publication")
 
 
+def by_words(folder, read, seconds, waiting=None):
+    """Both decisions by the words of the game, no picture. inspect has compared the two buttons, the exact name of the test save, the exact question,
+    the process and the receipt, that is the whole decision. Each approval is still published once. [OWNER] 30 December 2026 21:16."""
+    for gate in ("labels", "dialog"):
+        (waiting or wait)(folder, gate, seconds)
+        report = read(gate)[0]
+        publish(folder, gate, report["decision"], lambda requested=gate: read(requested))
+        print(gate, report["prompt"], flush=True)
+
+
 def reader(s, copies, sha):
     """The host owns the hidden desktop. Verify the process without window input."""
     folder, files = s.bound(copies, sha)
@@ -188,7 +198,7 @@ def reader(s, copies, sha):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    cli.add_argument("action", choices=("labels", "dialog", "approve-labels", "approve-dialog"))
+    cli.add_argument("action", choices=("words", "labels", "dialog", "approve-labels", "approve-dialog"))
     cli.add_argument("run")
     cli.add_argument("lang", choices=("ru", "en"))
     cli.add_argument("--copies", type=Path, required=True)
@@ -203,6 +213,9 @@ def main():
     need(approval == (a.decision is not None), "explicit decision required only on approval")
     s = stand.Stand(a.run, a.lang, a.voice, catalog_sha=a.catalog_sha)
     read = reader(s, a.copies, a.sha)
+    if a.action == "words":
+        by_words(s.archive, read, a.wait)
+        return
     gate = a.action.removeprefix("approve-")
     if approval:
         publish(s.archive, gate, a.decision, lambda requested=gate: read(requested))

@@ -145,6 +145,13 @@ def faster(files):
     return files | {"manual19.py": new, "stand19.py": stand.replace(digest(old), digest(new)).encode("utf8")}
 
 
+def accepted(build):
+    """The digest written beside a build when it was accepted, komp051/dNN/accepted.sha256."""
+    path = WORK / "komp051" / build / "accepted.sha256"
+    need(path.is_file(), f"{build} has no accepted digest, name --catalog-sha")
+    return path.read_text("ascii").strip()
+
+
 class Stand:
     """One build, run and profile. Reuse the reviewed fru1 entry, menu and guard code."""
 
@@ -156,6 +163,9 @@ class Stand:
         if self.build == "d20":
             need(catalog_sha in (None, D20), "d20 pin mismatch")
             catalog_sha = D20
+        elif catalog_sha is None:
+            # A later build is accepted once, with the digest its composer has named. Every step of a run then reads the same pin.
+            catalog_sha = accepted(self.build)
         self.recipe = pre.pin(catalog_sha)
         need(self.recipe != stack.base.D19 and (self.build == "d20" or self.recipe != D20), "old build")
         self.pack = WORK / "komp051" / self.build

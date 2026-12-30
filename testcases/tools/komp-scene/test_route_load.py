@@ -79,6 +79,28 @@ class Tests(unittest.TestCase):
             else:
                 self.assertTrue(raw.endswith(b" "))
 
+    def test_by_words_alone(self):
+        """Both steps without a person, and a stop before the approval as soon as one word is another."""
+        def waiting(folder, gate, seconds):
+            if gate == "dialog":
+                self.prompt.advance()
+            load.wait(folder, gate, 0)
+        load.by_words(self.folder, self.prompt.read, 0, waiting)
+        for request, _, dest in load.GATES.values():
+            self.assertEqual((self.folder/dest).read_bytes(), (self.folder/request).read_bytes())
+
+    def test_by_words_refuses_another_save(self):
+        def waiting(folder, gate, seconds):
+            if gate == "dialog":
+                self.prompt.advance()
+                name, = [p for p in folder.glob("manual_*_select.txt")]
+                kept = name.stat()
+                name.write_bytes(name.read_bytes().replace(b"komp044 1", b"quicksave"))
+                os.utime(name, ns=(kept.st_atime_ns, kept.st_mtime_ns))
+        with self.assertRaisesRegex(ValueError, "wrong step"):
+            load.by_words(self.folder, self.prompt.read, 0, waiting)
+        self.assertFalse((self.folder/load.GATES["dialog"][2]).exists())
+
     def test_wrong_input_and_expiry(self):
         p = self.prompt
         for key in ("boot", "receipt", "observed", "voice", "slot", "slot_sha"):

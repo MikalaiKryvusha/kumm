@@ -82,6 +82,14 @@ class StandTests(unittest.TestCase):
             self.assertEqual(stand.post.clients("ru", stand.voice, None).recipe, stand.recipe)
             with self.assertRaisesRegex(ValueError, "changed catalog"):
                 r.Stand("d21ru47test", "ru", catalog_sha="12"*32)
+            # The digest beside an accepted build stands for the argument. Without it, or with another one, the build is refused.
+            with self.assertRaisesRegex(ValueError, "no accepted digest"):
+                r.Stand("d21ru47test", "ru")
+            (pack/"accepted.sha256").write_text("12"*32, "ascii")
+            with self.assertRaisesRegex(ValueError, "changed catalog"):
+                r.Stand("d21ru47test", "ru")
+            (pack/"accepted.sha256").write_text(r.digest(raw) + chr(10), "ascii")
+            self.assertEqual(r.Stand("d21ru47test", "ru").recipe, r.digest(raw))
 
     def test_new_and_obsolete_real_receipts(self):
         copies = r.WORK/"coord47/pair20"
@@ -95,7 +103,7 @@ class StandTests(unittest.TestCase):
 
     def test_wrong_recipe_and_spent_names(self):
         for name, recipe in (("d19ru47a", None), ("d20en47a", None), ("d20ru../xx", None),
-                             ("d20ru47demo", r.stack.base.D19), ("d21ru47test", None),
+                             ("d20ru47demo", r.stack.base.D19), ("d99ru47test", None),
                              ("d21ru47test", r.D20)):
             with self.assertRaises(ValueError):
                 r.Stand(name, "ru", catalog_sha=recipe)

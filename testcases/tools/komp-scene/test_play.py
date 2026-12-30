@@ -565,5 +565,14 @@ class PictureChecks(unittest.TestCase):
         self.desk.call.assert_not_called()
 
 
+class Travel(unittest.TestCase):
+    def test_a_travel_is_never_a_plain_line(self):
+        """d21rugate63a op029 and op031: two of them within two seconds ended the host while the game stood."""
+        for line in ("player.positionworld 1 2 3 4 Tamriel", "player.moveto 1234", "player.setpos x 5", "coc TestHall", "COW Tamriel 1 2"):
+            with self.assertRaisesRegex(ValueError, "line 2: a travel goes by go or jump"):
+                play.parse("rays\ncmd " + line)
+        self.assertEqual(len(play.parse("go coc TestHall\njump player.positionworld 1 2 3 4 Tamriel\ncmd set cost to 1\ncmd player.getpos x")), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

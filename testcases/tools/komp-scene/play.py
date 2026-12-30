@@ -12,7 +12,7 @@ rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
   turn THING          look towards it from any distance   face RECORD   towards the nearest creature of it   disabled THING
   cmd LINE            a console line                      go LINE             a travel, 45 s and 30 s from the load, inside Tamriel 45 s without a load
   jump LINE           the same without waiting for a load, for another world than Tamriel
-  near THING          stand beside it and look at it      aim THING    only look      enter THING | CAPTION | VERB   a door with a load
+  near THING          stand beside it and look at it      aim THING    only look      enter THING | CAPTION | VERB [| key | gate]   a door with a load
   who [METRES] [| THING, THING]    who is around, these records have to be      gold N       the purse holds exactly N
                                                           use THING | CAPTION | VERB | loot|dialogue|message|quest|gone|toast
   hold THING | CAPTION | steal|lock     it is seen and it is not to be touched
@@ -65,6 +65,10 @@ local h h=LoopInGameThreadAfterFrames(1,function() local on=valid(sub) and valid
 return "walking" """
 
 
+# The remote refuses a second travel within 45 s of the first and the host ends on the refusal, d21rugate63a op031.
+TRAVEL = re.compile(r"(?i)(?:player\.(?:positionworld|positioncell|moveto|setpos)|coc|cow|centeronexterior|centeronworld)\b")
+
+
 class Stop(Exception):
     """The play ends here. What was seen stands in the message."""
 
@@ -83,6 +87,8 @@ def parse(text):
             verb, _, rest = line.partition(" ")
             if not hasattr(Player, "do_" + verb.replace("?", "_maybe")):
                 raise ValueError(f"line {number}: no command {verb}")
+            if verb == "cmd" and TRAVEL.match(rest.strip()):
+                raise ValueError(f"line {number}: a travel goes by go or jump, they wait for the ground")
             rows.append((number, verb, rest.strip()))
     return rows
 
@@ -400,8 +406,11 @@ class Player:
     def do_enter(self, rest):
         """A door with a load behind it: the same press, then the holds of a travel."""
         ref, words, focus = self.words(rest)
-        check(focus["door"] and words[0].endswith((": " + focus["door"], " to " + focus["door"])), "different door destination")
-        fits = (words[2:] in ([], ["key"]) and focus["words"].count(words[1]) == 1 and not focus["steal"]
+        if words[2:] == ["gate"]:       # a random gate of Oblivion leads to no named place, d21rugate63b op017
+            check(focus["door"] == "" and focus["label"] == words[0], f"no gate without a destination: {focus}")
+        else:
+            check(focus["door"] and words[0].endswith((": " + focus["door"], " to " + focus["door"])), "different door destination")
+        fits = (words[2:] in ([], ["key"], ["gate"]) and focus["words"].count(words[1]) == 1 and not focus["steal"]
                 and not (set(focus["words"]) - {"E", *words[:2]} - LOCKS))
         locked = bool(LOCKS & set(focus["words"]))
         check(fits and (words[2:] == ["key"] or not locked), f"closed: {focus}")
