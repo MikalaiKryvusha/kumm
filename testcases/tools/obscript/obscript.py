@@ -80,7 +80,9 @@ class Compiler:
             else:
                 sign = -1 if word == "-" else 1
                 word = words.pop(0) if word == "-" else word
-                data += b"z" + struct.pack("<d", sign * float(word)) if kind == "float" else b"n" + struct.pack("<i", sign * int(word))
+                # setav and modav take whole numbers or a variable. The Construction Set refuses a fraction there, «Unknown variable '5.5'».
+                need("." not in word, f"{name}: {word} is a fraction, the Construction Set takes a whole number or a variable here")
+                data += b"n" + struct.pack("<i", sign * int(word))
         return opcode, data
 
     def variable(self, name):

@@ -236,6 +236,7 @@ mechanized: testcases/tools/obscript/cs_compile.py, `game` and `plugin`.
 **Result:** 88 scripts of the game in eleven seconds, all equal to ours. The first use found that two of our scripts keep their references in another order than the set, and proved the same day that the meaning is equal.
 **Lesson:** Before clicking through an old program look for an extension with public source, it names the function to call. Whatever a foreign program may write in the owner's documents is copied before its first start, this one deleted a file there.
 **Repro:** `python -B -I -X utf8 testcases/tools/obscript/cs_compile.py game 88`. [Report](testcases/reports/2026-12-30_coord063.md).
+**The same evening:** 88 of 88 said nothing about `setav aggression 5`, no script of the game among them has a bare number there. A twenty-line text with the words the next mod needs found it in seconds, ours had written the number as a fraction. Compile the words of a new script by both before its first line is relied on.
 
 ### EXP-0949 · 2026-12-30 · ❌→✅ · #oblivion #testing #release #process
 class: agent-words-as-owner-rule

@@ -131,6 +131,15 @@ class Tests(unittest.TestCase):
                          "isincombat", "isrunning", "issneaking", "forceflee"):
                 self.assertIn(struct.pack("<H", obscript.FUNCTIONS[name][0]), code, name)
 
+    def test_whole_and_broken_numbers(self):
+        """What the Construction Set made of a number behind setav and modav on 30 December 2026: these bytes for a whole one, a refusal for a fraction."""
+        def data(number):
+            return obscript.compile_script(f"scn a\nbegin onload\nsetav aggression {number}\nend", {})[1]
+        self.assertIn(b"\x0f\x10\x09\x00\x02\x00\x21\x00n\x05\x00\x00\x00", data("5"))
+        self.assertIn(b"\x0f\x10\x09\x00\x02\x00\x21\x00n\xfb\xff\xff\xff", data("-5"))
+        with self.assertRaisesRegex(obscript.ScriptError, "is a fraction"):
+            data("5.5")
+
     def test_refusals(self):
         for text in ("scn a\nbegin gamemode\nif 1\nend", "scn a\nbegin gamemode\nfoo 1\nend", "scn a\nset x to 1",
                      "scn a\nfloat x\nbegin gamemode\nset x to (1 + 2\nend", "scn a\nfloat x\nbegin gamemode\nset x to nobody\nend",
