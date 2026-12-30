@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -75,6 +76,32 @@ def probe(phase, fault="", lang="ru", voice="SynthVoiceRu"):
 
 
 class Tests(unittest.TestCase):
+    def test_recorded_reman_verb(self):
+        root = ag.WORK/"coord33/runs/d20ru48a"
+        request = (root/"op014.json").read_bytes()
+        self.assertEqual(request,(root/"op014.intent").read_bytes())
+        job = json.loads(request)
+        self.assertEqual(job["identity"],json.loads((root/"channel-identity.json").read_bytes()))
+        captured = json.loads((root/"op014.out").read_bytes())
+        self.assertTrue(captured.startswith("OK agni\t"))
+        self.assertIn("\tРеман Капрений\tОсмотреть\t",captured)
+        self.assertEqual(ag.WORDS["ru"][2], "Ключ от часовни Аркея")
+        ticket = job["arg"][1].split()[0]
+        for verb, override, state in (("Осмотреть", None, "ready"), ("Обыскать", None, "changed"),
+                                      ("Обыскать", "Обыскать", "changed")):
+            session = probe("direct")
+            def replay(body, arg):
+                self.assertEqual(arg, job["arg"][1])
+                self.assertIn(body,job["arg"][0])
+                return captured[3:].replace("Осмотреть",verb)
+            session.route.cam.lua = replay
+            with patch("game_route.uuid.uuid4") as nonce:
+                nonce.return_value.hex = ticket
+                result = session.focus(action=override)
+            self.assertEqual(result["state"],state)
+            self.assertEqual(result["actor"],1480243364944)
+            self.assertFalse(result["activation_allowed"])
+
     def test_sites_and_actor_contact(self):
         for phase in ("direct", "before", "untaken", "taken", "accepted", "nokey", "choice"):
             with self.subTest(phase=phase):

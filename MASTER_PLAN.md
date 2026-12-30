@@ -16,7 +16,7 @@ One command assembles, updates and repairs a modded game build — for any game,
 
 **30 December 2026 · Game verification.** [Epic 88](plans/88_EPIC_game_automation.md) supports the current KOMP release. Measure the slow steps, build reusable game and visual checks, then validate them on protected player paths before retiring slower procedures. Use two isolated clients for eligible logic checks and one normal client for performance. [Owner decision](PROJECT_HISTORY.md#30-december-2026--game-automation-by-response).
 
-**Main KOMP phase.** Get the working 0.6.0 build to [KRINIK, its customer and owner](GOAL.md#who-komp-is-for), following his plan and intent. Measure progress by which agreed changes he can use in his installation. Verify the launch, actual gameplay and preservation of his data. Keep the public release checklist separate.
+**Main KOMP phase.** [Release KOMP 0.6.0 on 30 December](PROJECT_HISTORY.md#30-december-2026--release-objective). The installed build is one acceptance step. Track the release checklist and actual player risks together. Allocate independent work on both editions, the installer, language support and release materials. Use automation where it shortens the remaining work. KRINIK decides publication.
 
 Krinik Oblivion Mod Pack is the flagship. Launcher and pack versions are independent. See [current state and release evidence](STATUS.md). **Pack 0.5.0 is public since 27 December 2026 and launcher 0.6.0 since 26 December,** [plan 182](../OblivionRemastered/plans/182_komp047.md). Fixed Vanilla and Full go in step since [pack 0.4.4](bugs/279_komp_fixed_ru_voices.md).
 

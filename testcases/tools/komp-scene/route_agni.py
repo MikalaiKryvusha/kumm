@@ -23,7 +23,7 @@ import agni326
 import read35
 
 BODY = (HERE/"agni_state.lua").read_text("utf8")
-WORDS = {"ru": ("Реман Капрений", "Обыскать", "Ключ от часовни Аркея", "Агни Крепкая Рука", "Поговорить"),
+WORDS = {"ru": ("Реман Капрений", "Осмотреть", "Ключ от часовни Аркея", "Агни Крепкая Рука", "Поговорить"),
          "en": ("Reman Caprenius", "Search", "Chapel of Arkay Key", "Agni Strong-Arm", "Talk")}
 CAVE = 0x17608
 MESHES = {"body": 0x3B302, "speaker": 0x234B7}
@@ -123,7 +123,7 @@ class AgniRoute:
             depth, obstacle = float(contact), float(distance)
             need(0 < depth < 600 and 0 < obstacle <= 600 and int(blocker) >= 0, "invalid contact")
             need(int(blocker) == owner or depth < obstacle, "nearer obstruction")
-            matched = (title, verb) == (expected, action if action is not None else default)
+            matched = (title, verb) == (expected, default) and action in (None, default)
             return dict(state="ready" if matched else "changed", title=title, action=verb,
                         depth=depth, obstacle=obstacle, blocker=int(blocker))
         return self._sample("focus", {"direct","before","untaken","taken","nokey","choice","accepted"}, inspect)

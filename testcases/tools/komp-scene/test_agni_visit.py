@@ -37,6 +37,16 @@ def simulation(branch, phase="direct", *, lang="ru", lost=None, unchanged=None, 
 
 
 class Tests(unittest.TestCase):
+    def test_old_verb_cannot_authorize_open(self):
+        visit, cam = simulation("inspect")
+        from unittest.mock import patch
+        import route_agni as ag
+        words = list(ag.WORDS["ru"])
+        words[1] = "Обыскать"
+        with patch.dict(ag.WORDS, {"ru":tuple(words)}), self.assertRaisesRegex(ValueError, "wrong actor or action"):
+            visit.start()
+        self.assertFalse(cam.inputs)
+
     def test_two_branches(self):
         for phase in ("direct", "before"):
             for branch in ("inspect", "take"):

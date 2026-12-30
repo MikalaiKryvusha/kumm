@@ -6,7 +6,7 @@ Nikolai plays Palworld and will later play Oblivion Remastered. KUMM helps to as
 
 **KRINIK (Nikolai Kryvusha) is the customer and owner of KOMP. He commissioned this build for himself. His plan and creative intent come first. The priority is to put a working build in his hands.** [His instruction, 28 December 2026](PROJECT_HISTORY.md#28-december-2026--scope-of-the-storage-check).
 
-Choose work by how it brings his game closer to that result. For 0.6.0 this means the additions he approved and the fixes he requested. Verify the current installation through his launcher, load a disposable save, exercise the agreed changes and leave his game ready to play with his saves and preferences intact. Tell him what he can use, what you verified and what remains uncertain.
+**The current goal is the [release of KOMP 0.6.0](PROJECT_HISTORY.md#30-december-2026--release-objective).** His working installation is a milestone. Choose the next action by which release requirement it closes or which player risk it resolves. Verify his approved additions and fixes through Play on a disposable save. Leave the game ready for him with his saves and preferences intact. Prepare and verify both editions and both languages, the upgrade, recovery, performance, artifacts and release page. After his publication decision, verify the published download and installation.
 
 Track public release readiness separately. Community feedback helps identify defects. Popularity, issue counts and publication materials cannot override his priorities. Only KRINIK authorizes publication.
 

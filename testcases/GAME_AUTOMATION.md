@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+D20 RU op014 refused the predicted Обыскать before activation. Require the exact Осмотреть prompt. [Live input](reports/2026-12-30_coord48.md#first-contact).
+
 d19ru46b op028 and op040 are bounded by stable dialogue replies. Agni replay also matched 0625 and 0690. See [Agni frames](tools/komp-scene/AGNI_FRAMES.md).
 
 D20 pair setup took 340.182 s before 1.879 s of overlapping jobs. Reuse an eligible loaded world for several independent observations. [Pair timing and restoration](reports/2026-12-30_coord47.md#passive-pair). Keep cold and clean-state branches separate.

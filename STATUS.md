@@ -1,5 +1,14 @@
 # KUMM — Current Status
 
+## 30 December 2026 · Coordinator 48
+
+**[KRINIK's order at 17:00](PROJECT_HISTORY.md#30-december-2026--release-objective). Release 0.6.0 today.** [Release work](testcases/reports/2026-12-30_coord48.md) takes precedence over the earlier queue. Track conditions for publication through the [KOMP checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). His authorization to publish remains separate. Current ownership as of 17:01 follows.
+
+- coord48 [gameplay] installed launches, critical player cases, performance and integration. d20ru48a closed normally. RU HUD says Осмотреть. No activation yet. Keep the 50/0 and 50/1 cases.
+- pair47 [release_install] standalone d20 and actual launcher updates from 0.5.0. Do not run game alongside packing or transactions.
+- routes47 [load_names] English menu #49 and isolated correction.
+- vision47 [release_media] draft, media, both languages and button checks.
+
 ## 30 December 2026 · Coordinator 47 to 48
 
 [Release order](PROJECT_HISTORY.md#30-december-2026--release-day) and [workflow correction](PROJECT_HISTORY.md#30-december-2026--game-automation-by-response). KRINIK wants his playable 0.6.0 with the 13 approved additions checked, repaired and working. Use the existing three Astra seats for distinct automation work. Measure minutes saved per complete player task. The earlier 31-hour estimate is withdrawn as a forecast. No public release, player reply, new seat or network change without his word. The owner sent the reply on the private customized 0.5.0 GPU case himself. Three GPU hangs and a separate AV, no established cause. Never expose the archive. No pending question from him.

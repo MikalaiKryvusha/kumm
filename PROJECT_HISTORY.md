@@ -1,5 +1,13 @@
 # KUMM — Project History (the chronicle)
 
+## 30 December 2026 · Release objective
+
+[OWNER] 17:00:05 Minsk · «У нас цель - релиз 0.6.0.
+
+Вектор цели?» · 17:00:45 «Вектор управляющего воздействия»
+
+[AI] At 17:01 coordinator 48 redirected the three existing seats to d20 delivery and upgrade checks, English save headings and the bilingual release page. [Plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md) and the [release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска) govern selection. Preserve the [30 December target](#30-december-2026--release-day) and explicit publication decision. [/AI]
+
 ## 30 December 2026 · Coordinator 47
 
 16:11 Minsk · Feedback on customized 0.5.0 received privately. Three GPU hangs and a separate access violation. The archive alone does not establish cause. Nikolai sent the reply himself. No player contact or release action by the coordinator. Keep the report and attachments private. Prioritize whole-route time over individual millisecond changes.

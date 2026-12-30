@@ -1,5 +1,7 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[Reman at stage 30](../../../OblivionRemastered/researches/132_instances.md#reman-at-stage-30) · [D20 RU contact](../../testcases/reports/2026-12-30_coord48.md#first-contact). Check the verb independently of the caption and native counts.
+
 [D20 passive pair](../../testcases/reports/2026-12-30_coord47.md#passive-pair) · Both measured inactive TG03 state on the same initial hero in separate processes. Minima for available RAM and commit headroom measure different resources. The D page file is part of the latter. No simultaneous travel was tested.
 
 [Quest state and installed furniture](../../../OblivionRemastered/researches/132_instances.md#guild-furniture-base-rows) · [Native running predicate](../../testcases/tools/komp-pair47/PAIR.md#native-getquestrunning) and [two separate targets on d20](../../testcases/reports/2026-12-30_coord47.md#installed-d20). Keep running, completion and a submitted console command distinct.
