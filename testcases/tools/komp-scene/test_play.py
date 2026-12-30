@@ -72,7 +72,7 @@ class Forms:
 USE = "use Oblivion:3566E | Сундук Метредель | Открыть | loot"
 WORLD = dict(window="world", free=True, world="L_Tamriel", at=[0, 0, 0])
 KEY = dict(name="Key", n=1, i=4, worn=False)
-LOOT = dict(window="loot", free=False, active=True, tab="container", inside=[KEY], mine=[])
+LOOT = dict(window="loot", free=False, active=True, box="7.8", expanded=False, tab="container", inside=[KEY], mine=[])
 
 
 def chest(label="Сундук Метредель", ref="0003566E", red=False, lock=None):
@@ -122,7 +122,7 @@ def client(camera, cls=None):
 class PlayerChecks(unittest.TestCase):
     def test_screen_lua(self):
         for variant in ("clean", "roof", "body", "red", "stale", "faded", "ambiguous", "buy", "unnamed", "single",
-                        "magic", "inventory", "duplicate", "back"):
+                        "magic", "inventory", "duplicate", "back", "transfer"):
             with self.subTest(variant=variant):
                 result = subprocess.run(["lua", str(HERE/"test_screen_play.lua"), str(SCENE/"screen.lua"), variant],
                                         capture_output=True, timeout=4)
@@ -149,6 +149,33 @@ class PlayerChecks(unittest.TestCase):
     def test_late_prompt(self):
         self.verify(Camera(chest(), LOOT, late="read"), USE, False, [])
 
+    def test_one_late_observation(self):
+        for second, allowed in ((chest(), True), (chest(red=True), False)):
+            cam = Camera(chest(), second, LOOT)
+            send = cam.lua
+            def slow_first(body, selector):
+                if cam.desk.n == 1:
+                    cam.now += 8.498
+                return send(body, selector)
+            cam.lua = slow_first
+            self.verify(cam, USE, allowed, [("use", "0003566E")] if allowed else [])
+            self.assertEqual(cam.desk.n, 5 if allowed else 3)
+
+    def test_second_late_read(self):
+        cam = Camera(chest(), chest(), LOOT, late="read")
+        self.verify(cam, USE, False, [])
+        self.assertEqual(cam.desk.n, 3)
+
+    def test_slow_logged(self):
+        cam, log = Camera(WORLD), []
+        p = client(cam)
+        p.log = log.append
+        out = StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(p.play(play.parse("limits window=0.005\nwindow world")))
+        self.assertIn("SLOW", out.getvalue())
+        self.assertEqual((log[-1]["timing"], log[-1]["limit_s"]), ("SLOW", 0.005))
+
     def test_late_action(self):
         self.verify(Camera(chest(), LOOT, late="use"), USE, False, [("use", "0003566E")])
 
@@ -159,6 +186,10 @@ class PlayerChecks(unittest.TestCase):
         self.verify(Camera(chest(ref="6F00303A")), USE, False, [])
 
     def test_door_without_destination(self):
+        inn = chest("Door to The Broken Barrel")
+        inn["focus"]["door"] = "The Broken Barrel"
+        self.verify(Camera(inn, WORLD), "enter Oblivion:3566E | Door to The Broken Barrel | Открыть", True,
+                    [("use", "0003566E")])
         half = chest("Дверь")
         half["focus"]["door"] = "Дом"
         self.verify(Camera(half, WORLD), "enter Oblivion:3566E | Дом | Открыть", False, [])
@@ -276,6 +307,32 @@ class PlayerChecks(unittest.TestCase):
     def test_closed_instead_of_transfer(self):
         self.verify(Camera(LOOT, WORLD), "take Key", False, [("take", "Key")])
 
+    def test_transfer_panels(self):
+        closed = dict(LOOT, inside=[], mine=[KEY])
+        opened = dict(closed, expanded=True)
+        hero = dict(opened, tab="hero")
+        moved = dict(LOOT, expanded=True, tab="hero")
+        self.verify(Camera(closed, closed, opened, hero, moved), "put Key", True,
+                    [("expand", "hero"), ("tab", "hero"), ("put", "Key")])
+        self.verify(Camera(moved, dict(moved, tab="container"), opened), "take Key", True,
+                    [("tab", "container"), ("take", "Key")])
+        self.verify(Camera(closed, closed), "put Key", False, [("expand", "hero")])
+        self.verify(Camera(closed, dict(opened, box="7.9")), "put Key", False, [("expand", "hero")])
+        self.verify(Camera(closed, hero, moved), "put Key", True, [("expand", "hero"), ("put", "Key")])
+
+    def test_transfer_actions(self):
+        script = play.SCREEN
+        self.assertNotIn("RegisterSendButtonSwitchToInventoryHandler", script)
+        for n in (40, 46):
+            root = ROOT/".work/coord33/runs/d1234desk2"
+            command = json.loads((root/f"op{n:03}.json").read_bytes())["arg"][0]
+            result = json.loads((root/f"op{n:03}.out").read_bytes())
+            prefix = "/Game/Dev/Input/UserInterface/InputActions/Specific/ContainerMenu/"
+            action = result.removeprefix("OK ")
+            self.assertIn(prefix+"IA_UI_Specific_ContainerMenu_"+action, command)
+            self.assertIn(prefix, script)
+            self.assertIn('"'+action+'"', script)
+
     def test_closed_with_unrelated_count(self):
         self.verify(Camera(LOOT, WORLD), "take Key\nhave player Oblivion:F 100", False, [("take", "Key")])
 
@@ -306,6 +363,8 @@ class PlayerChecks(unittest.TestCase):
 
     def test_reject(self):
         self.verify(Camera(chest(red=True)), "reject "+USE+" => red", True, [])
+        self.verify(Camera(chest(red=True, lock="Easy")), "reject "+USE+" => locked", True, [])
+        self.verify(Camera(chest(red=True, lock="Easy")), "reject "+USE+" => red", True, [])
         self.verify(Camera(chest(lock="Easy")), "reject "+USE+" => red", False, [])
         self.verify(Camera(chest()), "reject "+USE+" => red", False, [])
         self.verify(Camera(chest(label="Other")), "reject "+USE+" => wrong caption", True, [])

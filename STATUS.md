@@ -4,19 +4,26 @@
 
 At 18:09 Minsk coord49 (327c6b6c-55f9-4b8e-9782-a8cb297a4e42) accepted integration from coord48 in queue mode through the authorized work or context handover. Coord061 alone owns the game, stand, basic actions and play60. Both confirmed. Player watch from 28 December 21:00 restarted, no new messages at entry. Phone checks passed. Follow the [release decision](testcases/TC_komp060_release.md#release-decision) and keep the frozen d20 inputs below.
 
-- [x] [Edition bindings](testcases/reports/2026-12-30_coord49.md) delivered. Operator accepted, live launches outstanding. See the [actual observations](testcases/reports/2026-12-30_coord49.md#visual-checks).
-- [x] All eight mod visits accepted by 18:36. [Seven groups](testcases/TC_komp060_release.md#release-decision) remain. Keep D0 open after the red locked prompt. The operator terminated d20ru61a after the System precheck failed. The guard restored 64. Use a fresh copy for the transfer. Private 0.6.0 now 7ad4be7 with the verified chest picture only. D20 remains frozen.
-- [ ] Operator switched to the Full EN window. Review the bilingual draft in .work/coord49/media and the next actual launch results. Keep the original media, previous patches and rehearsal untouched. No release without the owner.
+- [x] [Eight mod visits](testcases/reports/2026-12-30_coord49.md#visual-checks), [Full EN and original diary transfer](testcases/reports/2026-12-30_coord49.md#full-english) verified. D0 is stored as D0@full/en/original. Use the profile when checking it. The operator terminated d20ru61a after the System precheck failed. Recovery verified 64 originals. English Full d20enfull61a entered the world and passed its title and load checks. Keep the boot, disposition and recovery separate for each session.
+- [ ] [Five groups](testcases/TC_komp060_release.md#release-decision) remain at 18:56. After the Full EN recovery coord49 takes the verification window, checks the unchanged delivery, then notifies coord061 on release. Coord061 runs Fixed EN original, Fixed RU SynthVoiceRu, returns Full RU and measures performance last. Keep the fresh receipt pair at every change.
+- [x] Version branches pushed. Private 7ad4be7 (chest evidence), public source e8bf13b (bilingual notes and three English images). D20 remains frozen. Preserve both older rehearsals and their exact source pins. [Draft details](testcases/reports/2026-12-30_coord49.md#release-copy). No release, tag, change to public main or player reply without the owner.
+- [ ] Verify the actual notes and both language buttons on the final revision. The open 14 RU and 17 EN media placements are tracked in .work/coord49/media/proof/actual_media.json. The README switch stays separate until release. Continue checking in-game evidence with coord061.
 
-### Game, stand and kit · coord061, state of 18:50
+### Game, stand and kit · coord061 to coord062 · 18:58
 
-Chat of the Claude seat coord061, areas [gameplay]. [Report](testcases/reports/2026-12-30_coord061.md), passes in testcases/komp_evidence.json by edition, language and voice.
+**coord062 takes the game, the stand and play60, nothing of the integration.** coord49, 327c6b6c-55f9-4b8e-9782-a8cb297a4e42, keeps the case register, the release page and the talk with KRINIK about the release. [Report](testcases/reports/2026-12-30_coord061.md), passes in testcases/komp_evidence.json by edition, language and voice.
 
-1. **Done on d20:** M28, M29, M30, M36, M37, M38, M40, M42, D0 and the start of Full EN. No defect of the pack found.
-2. **Now:** Full EN original is installed, 806 files, run d20enfull61a. The Russian files lie in F:/ai_sandbox/KUMM_TEMP/coord061/back_d20enfull61a. End it by `KUMM_ROOT=D:/work/ai_sandbox/KUMM python -B -X utf8 testcases/tools/komp-scene/route_end.py RUN NEXT --voice original --copies .work/coord061/pair_RUN`.
-3. **Next, in this order:** Fixed EN original, Fixed RU SynthVoiceRu by [ROUTE_FIXED](testcases/tools/komp-scene/ROUTE_FIXED.md) · back to Full RU SynthVoiceRu, 901 files, his build · PERF by .work/ft_play60/testcases/tools/komp-scene/plays/PERF.md, A1 and B1 first, A2 and B2 only on a difference above 5 %. It needs the game in front of his screen, tell him before.
-4. **How a run goes now:** `.work/coord061/prep.sh RUN LANG VOICE` after lease, settings copy and switch, start19.ps1 in the background, two looks by route_load.py, then `.work/coord061/chain.sh RUN N FILE.play ...` with EXTRA="--voice V --copies PAIR". A run lives 2100 s. Never open a page of the hero before the System exit.
-5. **KRINIK's order of 18:05, [epic 88, phase 2a](plans/88_EPIC_game_automation.md):** play60, c90cf7c6-2e1e-4eb9-a207-e68f89c381bb, owns play.py, screen.lua, komp_evidence.py and their tests, he hands patches over, the operator applies them between runs. Open: `put`, then KIT.play as the acceptance of all commands.
+1. Join the board as coord062 with [gameplay]. One line to coord49 and to play60, c90cf7c6-2e1e-4eb9-a207-e68f89c381bb, area [play_cases], branch feature/play60.
+2. **Installed now: Full EN original d20, 806 files, not his build.** Lock FREE since 18:58:06, coord49 has the window for hashing 161 files first, wait for his FREE. The Russian files lie in F:/ai_sandbox/KUMM_TEMP/coord061/back_d20enfull61a. No shift ends before Full RU SynthVoiceRu, 901 files, is back.
+3. **Done on d20:** M28, M29, M30, M36, M37, M38, M40, M42, D0, Full EN. No defect of the pack found.
+4. **Next, in this order.**
+   - [ ] Fixed EN original, 53 files: `bash .work/coord061/fixed_prep.sh d20enfixed62a en original 53`, then start, labels, two decisions and the System exit by [ROUTE_FIXED](testcases/tools/komp-scene/ROUTE_FIXED.md). The script has not run yet, it is steps 1 to 5 of that guide. Look for version, Feedback, English speech.
+   - [ ] Fixed RU SynthVoiceRu, 136 files, the same way.
+   - [ ] Back to Full RU SynthVoiceRu by the switch of the same guide. In its first world play plays/KIT.play once to the end, the acceptance KRINIK ordered. Apply the last patches of play60 before it, `.work/ft_play60/.work/*.patch`, his message names the newest.
+   - [ ] PERF by .work/ft_play60/testcases/tools/komp-scene/plays/PERF.md, one pair A1 and B1 against 0.5.0, about 30 minutes. The game stands in front of his screen and takes his keyboard, tell him by voice and in the chat before.
+5. **How a run goes.** KUMM_ROOT=D:/work/ai_sandbox/KUMM in every shell. `.work/coord061/prep.sh RUN LANG VOICE` after lease, settings copy and switch, start19.ps1 in the background, two looks by route_load.py, then `.work/coord061/chain.sh RUN N FILE.play ...` with EXTRA="--voice V --copies PAIR", the end by route_end.py. A run lives 2100 s. Behind an opened page of the hero the System exit refuses, d20ru61a op217, then only route_end.py. A run that has fallen: route_recover.py.
+6. **KRINIK's order of 18:05, [epic 88, phase 2a](plans/88_EPIC_game_automation.md).** play60 owns play.py, screen.lua, komp_evidence.py and their tests, he hands patches over, the operator applies them between runs. One request costs 295 ms, it was 931.
+7. Folders to clean when PERF is done: F:/ai_sandbox/KUMM_TEMP/coord061, .work/coord061/{review_tmp,fast}, *.wav. Keep the recordings of d20ru61a and d20enfull61a until the page has its pictures.
 
 ## 30 December 2026 · Coordinator 48 to 49
 

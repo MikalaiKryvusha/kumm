@@ -42,4 +42,6 @@ After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alon
 
 18. Full RU d20: E on a door that needs a key opens the message with the name of the key used, WBP_ModernMenu_Message_C with a trailing space, and only its button starts the load, no second E. The load event came 13 s after the button. play.py enter with the word key does all of it. [Run d20ru61a, op060 to op063](../../testcases/reports/2026-12-30_coord061.md)
 
+19. Full EN d20: a console line for one object needs its number in quotes, "0003566E".setownership. An owned chest shows neither the red prompt nor its lock word, the hero opens his own chest without a key. The side of the hero in a container opens by IA_UI_Specific_ContainerMenu_Search, then FocusInventory, the handler of the view model does nothing. [Run d20enfull61a](../../testcases/reports/2026-12-30_coord061.md#found)
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.

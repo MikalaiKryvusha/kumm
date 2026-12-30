@@ -108,6 +108,40 @@ if message then
     end
     arg=("a"):rep(32).." press "..(scenario=="buy" and hex("Cancel") or "-").." -"
 end
+if scenario=="transfer" then
+    local root=tree("WBP_ModernMenu_Container_C",{})
+    local vm=obj(30)
+    classes.VContainerMenuViewModel={vm}
+    root.cont_take_maincontent=obj(31)
+    local desk=true
+    function vm:GetMenuType() return 1 end
+    function vm:IsContainerTab() return desk end
+    function vm:GetInventory() return {} end
+    function vm:GetContainerItems() return {} end
+    local inputNames={}
+    function StaticFindObject(k)
+        if k:find("IA_UI_Specific_ContainerMenu_") then
+            local action=obj(32)
+            action.name=k:match("%.IA_UI_Specific_ContainerMenu_(%a+)$")
+            return action
+        end
+        return k
+    end
+    function input:InjectInputVectorForAction(ia) inputNames[#inputNames+1]=ia.name end
+    local function step(verb,side)
+        arg=("a"):rep(32).." "..verb.." "..hex(side).." "..hex("400.30")
+        return assert(loadfile(source))()
+    end
+    assert(step("tab","hero"):find('"state":"refused"'))
+    assert(step("expand","hero"):find('"state":"sent"'))
+    root.cont_give_maincontent=obj(33)
+    assert(step("expand","hero"):find('"state":"ok"'))
+    assert(step("tab","hero"):find('"state":"sent"'))
+    desk=false
+    assert(step("tab","container"):find('"state":"sent"'))
+    assert(table.concat(inputNames,",")=="Search,FocusInventory,FocusContainer")
+    return
+end
 local menus = scenario=="magic" or scenario=="inventory" or scenario=="duplicate" or scenario=="back"
 if menus then
     local menu, magic, list, selected, book = obj(50), obj(51), obj(52), obj(53), obj(54)

@@ -4,6 +4,7 @@ RUN is a protected run whose loaded world is checked, .work/coord33/runs/RUN/wor
 `#` begins a comment. Things are named PLUGIN:NUMBER, LI_EmpireHeart:4775 or Oblivion:F, the order of the installed pack gives the
 rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
 
+  limits VERB=SECONDS ...   report SLOW above the limit, without changing deadlines
   case ID NAME ...    the case and the files it depends on, a pass is kept in komp_evidence.json, the next case line ends it
                       with pictures it stays open until «komp_evidence.py seen ID WORDS»
   reject use|enter|say ... => REASON   require that exact pre-input refusal
@@ -30,6 +31,7 @@ answer ends the play, nothing is sent twice. Everything read goes to .work/plays
 """
 import argparse
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -87,6 +89,7 @@ class Player:
         self.folder, self.run, self.boot, self.film = folder, run, boot, FILM/run
         self.said, self.last, self.after, self.look = [], None, "", []
         self.profile, self.deadline = profile, deadline
+        self.limits = {}
         self.speaker = self.conversation = self.heard_in = None
         self.skip, self.rejecting, self.checked_rays = False, False, False
         self.pack, self.ledger, self.again, self.case = pack, ledger or komp_evidence.LEDGER, again, None
@@ -120,14 +123,22 @@ class Player:
         return seen
 
     def until(self, fits, words, seconds=10):
-        """The first reading that fits. An answer behind the deadline decides nothing, however well it fits."""
+        """Ignore one late initial observation, never replay the action that preceded it."""
         end = self.clock() + seconds
+        first = True
         while True:
             seen = self.ask("read")
-            late = self.clock() > end
-            if fits(seen) and not late:
+            now = self.clock()
+            if now > end and first:
+                # d20enfull61a op195 took 8.5 s, including 8.1 s on the return path.
+                self.log(dict(late_read_s=round(now - end + seconds, 3), next=self.cam.desk.n))
+                first = False
+                end = now + seconds
+                continue
+            check(now <= end, f"late read ({now-end:.2f}s past {seconds}s): {words}, window {seen['window']}")
+            first = False
+            if fits(seen):
                 return seen
-            check(not late, f"{words}, window {seen['window']}")
             self.sleep(0.15)
 
     def count(self, holder, item):
@@ -150,6 +161,15 @@ class Player:
         return at
 
     # The commands.
+    def do_limits(self, rest):
+        """Per-command reporting thresholds in seconds. Never change a response deadline."""
+        for pair in rest.split():
+            verb, _, value = pair.partition("=")
+            threshold = float(value)
+            check(hasattr(self, "do_" + verb.replace("?", "_maybe")) and math.isfinite(threshold)
+                  and threshold > 0, "invalid limit " + pair)
+            self.limits[verb] = threshold
+
     def do_note(self, rest):
         return rest
 
@@ -164,7 +184,10 @@ class Player:
     def fit_case(self, rows):
         # Admission estimates based on the d20 desk. Keep six exit slots and one travel guard.
         costs = {"enter": (65, 12), "go": (55, 6), "jump": (50, 5), "say": (55, 35),
-                 "sites": (40, 0), "markers": (20, 12), "near": (10, 7), "reject": (16, 12),
+                 "aim": (5, 3), "turn": (2, 1), "dry": (2, 1), "window": (3, 2), "hold": (5, 2),
+                 "walk": (5, 3), "cmd": (2, 1), "disabled": (1, 0), "who": (2, 1), "face": (4, 2),
+                 "rays": (2, 1), "running": (1, 0), "shot": (4, 2), "gold": (5, 1), "heard": (2, 1),
+                 "limits": (0, 0), "sites": (40, 0), "markers": (20, 12), "near": (10, 7), "reject": (8, 4),
                  "have": (3, 0), "stage": (5, 0), "cell": (1, 0), "note": (0, 0), "view": (2, 0)}
         seconds = operations = 0
         for _, verb, arg in rows:
@@ -216,7 +239,7 @@ class Player:
                 focus = screen.get("focus") or {}
                 ready = (screen.get("free") and focus.get("fresh") and focus.get("known")
                          and focus.get("ref") == f"{self.thing(args.partition('|')[0]):08X}")
-            check(ready and expected in str(exc), f"wrong refusal: {exc}")
+            check(ready and not str(exc).startswith("late read") and expected in str(exc), f"wrong refusal: {exc}")
             return str(exc)
         except ValueError as exc:
             raise Stop(str(exc)) from exc
@@ -319,6 +342,8 @@ class Player:
         ref = f"{self.thing(thing):08X}"
         def matches(s):
             focus = s.get("focus") or {}
+            if self.rejecting and s["free"] and focus.get("ref") == ref and focus.get("fresh") and focus.get("known"):
+                check(words[0] in focus["words"], "wrong caption")
             return (s["window"] == "world" and s["free"] and focus.get("ref") == ref
                     and focus.get("fresh") is True
                     and focus.get("known") is True and focus["words"].count(words[0]) == 1)
@@ -332,8 +357,12 @@ class Player:
               "use requires an expected result")
         title, action, desired = words
         check(focus["words"].count(action) == 1, f"another action {focus['words']}")
-        check(not focus["steal"], "the caption is red")
-        check(not LOCKS & set(focus["words"]), "it is locked")
+        unsafe = []
+        if focus["steal"]:
+            unsafe.append("red")
+        if LOCKS & set(focus["words"]):
+            unsafe.append("locked")
+        check(not unsafe, " and ".join(unsafe))
         check(set(focus["words"]) == {"E", title, action}, "unexpected HUD text")
         check(desired != "toast" or self.after == "toast", "name the following toast")
         self.act("use", ref, "\t".join(sorted(focus["words"])))
@@ -365,7 +394,7 @@ class Player:
     def do_enter(self, rest):
         """A door with a load behind it: the same press, then the holds of a travel."""
         ref, words, focus = self.words(rest)
-        check(focus["door"] and words[0].endswith(": " + focus["door"]), "different door destination")
+        check(focus["door"] and words[0].endswith((": " + focus["door"], " to " + focus["door"])), "different door destination")
         fits = (words[2:] in ([], ["key"]) and focus["words"].count(words[1]) == 1 and not focus["steal"]
                 and not (set(focus["words"]) - {"E", *words[:2]} - LOCKS))
         locked = bool(LOCKS & set(focus["words"]))
@@ -446,6 +475,8 @@ class Player:
             check(s["speaker"] == speaker, "different speaker")
             if self.conversation is not None:
                 check(self.conversation == s.get("conversation"), "different conversation")
+            if self.rejecting and not s["speaking"] and s["options"]:
+                check(line in s["options"], "not offered")
             return not s["speaking"] and s["options"].count(line) == 1
         seen = self.until(offered, f"«{line}» is not offered", 15)
         self.speaker, self.conversation = speaker, seen.get("conversation")
@@ -470,17 +501,27 @@ class Player:
         name, n = (re.fullmatch(r"(.+?)(?:\s+(\d+))?", rest).groups())
         side, own = ("container", "inside") if verb == "take" else ("hero", "mine")
         self.until(lambda s: s["window"] == "loot" and s["active"], "no open container")
+        box = self.last["box"]
+
+        def panel(s):
+            check(s["window"] == "loot" and s["box"] == box, "changed container")
+            return s["active"] and s["expanded"]
+
+        if self.last["tab"] != side and not self.last["expanded"]:
+            self.act("expand", side, box)
+            self.until(panel, "transfer panels did not open", 5)
         if self.last["tab"] != side:
-            self.act("tab", side)
-            self.until(lambda s: s["window"] == "loot" and s["tab"] == side, "the side does not change", 5)
+            self.act("tab", side, box)
+            self.until(lambda s: panel(s) and s["tab"] == side, "the side does not change", 5)
         def rows(s, key):
             return sum(r["n"] for r in s[key] if r["name"] == name)
         before = self.last
         check(rows(before, own) == int(n or 1), f"{name}: {rows(before, own)} there")
-        self.act(verb, name)
+        self.act(verb, name, box)
         other = "mine" if own == "inside" else "inside"
         seen = self.until(lambda s: s["window"] != "loot" or rows(s, own) == 0, f"{name} does not move", 6)
         if seen["window"] == "loot":
+            check(seen["box"] == box, "different list after transfer")
             check(rows(seen, other) == rows(before, other) + int(n or 1), f"{name} is not on the other side")
             return f"{name} moved, both sides counted"
         # A quest popup may cover the list. Then only the native count of the next line can tell where the thing is.
@@ -710,9 +751,12 @@ class Player:
                 self.log(dict(line=number, step=f"{verb} {rest}", stopped=str(why), next=self.cam.desk.n))
                 print(f"{number:3} STOP {verb} {rest}\n    {why}", flush=True)
                 return False
-            took = round(self.clock() - start, 1)
-            self.log(dict(line=number, step=f"{verb} {rest}", seen=seen, seconds=took, ops=[first, self.cam.desk.n]))
-            print(f"{number:3} ok {took:5.1f} s  {verb} {rest}" + (f"  → {str(seen)[:160]}" if seen else ""), flush=True)
+            elapsed = self.clock() - start
+            took, limit = round(elapsed, 2), self.limits.get(verb)
+            mark = "SLOW" if limit is not None and elapsed > limit else "ok"
+            self.log(dict(line=number, step=f"{verb} {rest}", seen=seen, seconds=took,
+                          ops=[first, self.cam.desk.n], timing=mark, limit_s=limit))
+            print(f"{number:3} {mark} {elapsed:5.2f} s  {verb} {rest}" + (f"  → {str(seen)[:160]}" if seen else ""), flush=True)
         self.keep()
         return True
 

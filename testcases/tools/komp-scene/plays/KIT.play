@@ -1,0 +1,80 @@
+case KIT LI_EmpireHeart OuterSuburbs_AIO MagicLoader_P. ML_LocRes_P.
+# Full EN d20, disposable fru1, prepared before Agni accepts the search. No earlier visit to the Wool-Watcher chest.
+# d20enfull61a. Seconds per command, rounded up from observed times. SLOW records a miss without resending.
+limits window=0.8 rays=0.6 have=0.1 cmd=0.6 menu=1.5 pick=4 back=1.5 go=48 cell=0.2
+limits near=4 hold=1 reject=2 aim=2 use=2.5 put=3.5 take=3 close=1.5 gold=1 message=2
+limits toast=9 disabled=0.2 jump=48 dry=0.6 turn=0.6 enter=49 who=0.8 face=1.5 walk=2.5
+limits offer=3 say=9 heard=0.6 view=1.6 shot=1.8 continue=3 stage=0.4 running=0.2
+window world
+rays
+# A fresh lockpick has no matching default stack. An apple was already present in d20enfull61a.
+have player Oblivion:A 0
+cmd player.additem 0000000A 1
+have player Oblivion:A 1
+menu Inventory
+window hero
+pick Lockpick
+back
+
+# D2 has no diary script. Check access refusals before setting up neutral storage.
+go coc IWWoolWatcherHouse
+cell LI_EmpireHeart:2102
+near LI_EmpireHeart:2138
+hold LI_EmpireHeart:2138 | Methredhel's Chest | steal
+reject use LI_EmpireHeart:2138 | Methredhel's Chest | Open | loot => red
+hold LI_EmpireHeart:2138 | Methredhel's Chest | lock
+reject use LI_EmpireHeart:2138 | Methredhel's Chest | Open | loot => locked
+# KIT_167 in d20enfull61a lost both the red prompt and Easy after this one command.
+cmd "{LI_EmpireHeart:2138}".setownership
+aim LI_EmpireHeart:2138
+have LI_EmpireHeart:2138 Oblivion:A 0
+use LI_EmpireHeart:2138 | Methredhel's Chest | Open | loot
+put Lockpick
+have player Oblivion:A 0
+have LI_EmpireHeart:2138 Oblivion:A 1
+take Lockpick
+have player Oblivion:A 1
+have LI_EmpireHeart:2138 Oblivion:A 0
+close
+
+# SALE37. Only the sign and wallet, no door or repeat payment.
+go cow Tamriel -46 -4
+near OuterSuburbs_AIO:496E
+cell Oblivion:AB89
+gold 40000
+have player OuterSuburbs_AIO:6DD0 0
+use OuterSuburbs_AIO:496E | For Sale | Activate | message
+message Hillridge Manor For Sale - 40,000 Gold | Buy
+toast You have purchased Hillridge Manor.
+have player Oblivion:F 0
+have player OuterSuburbs_AIO:6DD0 1
+disabled OuterSuburbs_AIO:496E
+
+# d1743ruagni44 op012, op018–025. Same world to the Waterfront, then one real door.
+jump player.positionworld 15400 43805 303 0 Tamriel
+dry
+turn LI_EmpireHeart:20FE
+aim LI_EmpireHeart:20FE
+enter LI_EmpireHeart:20FE | Door to The Broken Barrel | Open
+cell LI_EmpireHeart:2011
+dry
+
+# Vendor 20DC, actor record 11E4. The English offer and line are from WATERFRONT_EN_22.
+who 20 | LI_EmpireHeart:11E4
+face LI_EmpireHeart:11E4
+walk 0.3
+near LI_EmpireHeart:20DC
+reject use LI_EmpireHeart:20DC | Agni Weak-Arm | Talk | dialogue => wrong caption
+use LI_EmpireHeart:20DC | Agni Strong-Arm | Talk | dialogue
+offer Do you need help with anything?
+reject say Agni Strong-Arm | This is no reply. => not offered
+say Agni Strong-Arm | Do you need help with anything?
+heard Reman Caprenius
+view kit_agni
+shot kit_agni4k
+close
+cmd SetStage {LI_EmpireHeart:4772} 10
+continue The Missing Alchemist
+stage LI_EmpireHeart:4772 10
+running LI_EmpireHeart:4772 1
+window world

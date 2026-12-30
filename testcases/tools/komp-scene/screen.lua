@@ -133,6 +133,8 @@ if s.window == "dialogue" then
 elseif s.window == "loot" then
     model = assert(single("VContainerMenuViewModel"), "no container model")
     s.active, s.tab = root:IsActivated(), model:IsContainerTab() and "container" or "hero"
+    s.box = tostring(root:GetAddress()).."."..tostring(model:GetAddress())
+    s.expanded = shown(root.cont_give_maincontent) and shown(root.cont_take_maincontent)
     s.menu, s.inside, s.mine, s.labels = model:GetMenuType(), goods(model:GetContainerItems()), goods(model:GetInventory()), labels(root)
 elseif root then
     s.labels = labels(root)
@@ -397,15 +399,22 @@ if verb == "say" then
     model:RegisterSendClickedResponse(index)
     return reply("sent", s)
 end
-if verb == "tab" then
-    if s.window ~= "loot" or not s.active then return no("no open container") end
-    if s.tab ~= one then
-        if one == "hero" then model:RegisterSendButtonSwitchToInventoryHandler(true) else model:RegisterSendButtonSwitchToContainerHandler(true) end
-    end
+if verb == "expand" or verb == "tab" then
+    -- d1234desk2 op040/046. Search exposes both lists, only then can one take focus.
+    if s.window ~= "loot" or not s.active or s.box ~= two then return no("changed container") end
+    if one ~= "hero" and one ~= "container" then return no("unknown side") end
+    if s.tab == one then return reply("ok", s) end
+    if verb == "expand" and s.expanded then return reply("ok", s) end
+    if verb == "tab" and not s.expanded then return no("missing transfer panel") end
+    local suffix = verb == "expand" and "Search" or one == "hero" and "FocusInventory" or "FocusContainer"
+    local name = "IA_UI_Specific_ContainerMenu_"..suffix
+    local ia = StaticFindObject("/Game/Dev/Input/UserInterface/InputActions/Specific/ContainerMenu/"..name.."."..name)
+    if not valid(ia) then return no("no "..suffix) end
+    single("EnhancedInputLocalPlayerSubsystem"):InjectInputVectorForAction(ia,{X=1,Y=0,Z=0},{},{})
     return reply("sent", s)
 end
 if verb == "take" or verb == "put" then
-    if s.window ~= "loot" or not s.active then return no("no open container") end
+    if s.window ~= "loot" or not s.active or s.box ~= two then return no("no open container") end
     if s.tab ~= (verb == "take" and "container" or "hero") then return no("the other side is open") end
     local row
     for _, x in ipairs(verb == "take" and s.inside or s.mine) do
