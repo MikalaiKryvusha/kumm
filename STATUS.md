@@ -1,5 +1,11 @@
 # KUMM — Current Status
 
+## 30 December 2026 · Coordinator 46
+
+**Active sole coordinator, queue mode until the approved queue is exhausted, stopped or handed over.** [Owner correction about test setup](PROJECT_HISTORY.md#30-december-2026--release-day). [Installed d19 Full RU SynthVoiceRu](testcases/reports/2026-12-30_coord46.md), recipe c233b69b7ffeaddb37c66d0dfadd29448fde06adb5175a0b8a89eae331ef1288, paired receipt 2b02b0698538700c9fd72263e6d16909d6240f3c46615092619ee8e32c12a798. Protected Play and inventory passed for the three drinks, including reopen. End 039 and guard exited 0, launcher and camera restored, 64 originals, 51 settings plus seven absences and 901 files verified. Game closed. Keep coord46/back_d17, prefs_d17, paired, run and logs. Avoid repeating these checks on unchanged inputs.
+
+The global menu flag after closing Inventory disagreed with the active stacks. Preserve the original bindings. Review drinks45's separate stack19 candidate before using it. Continue #314 newspaper and English gallery, EN cards, trade, quests, Anvil and exit from the tavern separately. [Current order](PROJECT_HISTORY.md#30-december-2026--release-day) covers all 13 additions. All three live helpers below acknowledged, feedback watch restarted and phone pages checked. The standalone d19 rehearsal started on F at 13:45:31. No publication.
+
 ## 30 December 2026 · Coordinator 45 to 46
 
 **[KRINIK's order](PROJECT_HISTORY.md#30-december-2026--release-day). Finish, test and repair ALL 13 new mods for release today, 30 December.** Do not discard any. Run the independent work concurrently. Answer questions and keep working. No new review of the flames, private desks or RU pictures. No external publication via a helper. Keep publication decisions with KRINIK. No player replies or VPN changes.

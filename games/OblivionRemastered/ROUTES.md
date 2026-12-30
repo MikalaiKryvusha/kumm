@@ -10,4 +10,8 @@ Read this route with `node .kaif/hooks/work-area-knowledge.mjs read oblivion`. U
 
 6. Use the built catalogue directory for komp_perffix_latest.py, not a source worktree. [D19 and installation](../../testcases/reports/2026-12-30_coord45.md#english-45d-and-d19).
 
+7. [Inventory](../../testcases/reports/2026-12-30_coord46.md) · prepare ordinary items through the remote on the disposable hero and verify counts. [Full d19 RU inventory H uses IA_UI_Specific_Keyboard_InventoryContainerMenu_HideShowDetails. Match the highlighted form to inv_item_details and resolve list positions separately from InventoryIndex.](../../../OblivionRemastered/researches/132_instances.md#inventory-details-in-full)
+
+After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alone. See operations 024 to 038. [Evidence](../../testcases/reports/2026-12-30_coord46.md).
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.

@@ -219,6 +219,7 @@ Before each operation, open its linked **Details** section by heading. Read only
 47. KOMP uses the owner’s main Windows account and installed game through the real launcher, without a visible console. Preserve player saves. Use named test saves. Check actual files and receipt. Keep development changes installed. Back up touched files and verify restoration for destructive test cases. [Details](HOUSE_RULES_REFERENCE.md#rule-47).
 
 48. Maintain and use the in-game KOMP developer remote. Drive scenes through engine methods. Verify live widgets, game state and the actual interaction.
+    Start each case with the quickest supported setup that preserves the action under test. Prepare prerequisites directly through the developer remote and verify the resulting state. For example, give the disposable hero the items for an inventory test. Visit the merchant when testing trade. [Owner decision](PROJECT_HISTORY.md#30-december-2026--release-day).
     48c. Set the state a case or a frame needs directly through the remote. A missing skill, item, place or hour of the hero is never a reason for a missing result. [OWNER] 2026-12-22 18:45 Minsk · verbatim in testcases/reports/2026-12-22_komp042_round2.md, section 5. <!-- attribution-ok: his words stand in that report, section 5 -->
     48a. Follow Oblivion’s native menu style.
     48b. Use live reload when supported. Keep repeated checks on one command per case set. [Details](HOUSE_RULES_REFERENCE.md#rule-48).

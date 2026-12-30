@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[After closing Inventory](../../../OblivionRemastered/researches/132_instances.md#inventory-closure-and-the-menu-flag) IsMenuVisible alone did not identify an active menu on Full RU d19. [Observed stacks](../../testcases/reports/2026-12-30_coord46.md).
+
+30 December 2026 · [Direct inventory and H details](../../../OblivionRemastered/researches/132_instances.md#inventory-details-in-full). Match the visible list position, InventoryIndex and the actual hovered form before judging a picture. [Full RU d19](../../testcases/reports/2026-12-30_coord46.md).
+
 30 December 2026 · [English text and Russian culture can coexist](../../../OblivionRemastered/researches/132_instances.md#english-gameplay-with-russian-engine-culture). Verify the actual localized words. Full EN d17 uses New and Load.
 
 30 December 2026 · [Read-only TGM observation](../../../OblivionRemastered/researches/132_instances.md#observing-the-tgm-command) for a disposable hero. The command submission response alone cannot establish the toggle state. [D17 bank route](../../testcases/reports/2026-12-30_coord45.md).

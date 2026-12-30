@@ -12,6 +12,14 @@
 
 ## 30 December 2026 · Release day
 
+[OWNER] 13:21:15 Minsk · «Ищи быстрые и простые способы!!!! А не сложные!!!! Ты разработчик!!! Твоя обязанность быстро и эффективно готовить себе тестовое окружение!»
+
+[OWNER] 13:21:40 Minsk · «Запиши это в правила проекта! И всегда их перечитывай как велит канон KAIF!»
+
+[OWNER] 13:20:28 Minsk · «Карточки напитков ты можешь быстро увидеть у себя в инвентаре положив их быстро туда девпультом!!!!!»
+
+[AI] For the first d19 picture check give a disposable hero standard ale, mead and beer through the developer remote. Inspect the inventory directly. Keep ordinary merchant interaction and the tavern exit as separate tests. [/AI]
+
 [OWNER] 12:58:51 Minsk · «По тому, что не сделано - issues заведи в гитхаб?» 12:59:05 · «По тому что сделано и протестировано - issues закрыли в гитхаб?» 12:59:32 · «Работаем над этим всем!»
 
 [OWNER] 13:00:11 Minsk · «Огни уже сделали и протестировали!!!! Зачем ты повторно делаешь одно и то же! Ты нарушаешь принципы!»
