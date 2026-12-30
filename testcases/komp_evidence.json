@@ -63,7 +63,12 @@
   "at": "2026-12-30 19:03",
   "edition": "full",
   "language": "ru",
-  "voice": "SynthVoiceRu"
+  "voice": "SynthVoiceRu",
+  "look": [
+   "snow_wolf.webp",
+   "boar.webp"
+  ],
+  "seen": "2026-12-30 19:03 coord061: snow_wolf.webp and boar.webp, Снежный волк by name, big and white beside a common wolf, the trophy boar beside him, both stand on the ground"
  },
  "M29": {
   "names": [
@@ -82,6 +87,35 @@
   "at": "2026-12-30 18:15",
   "seen": "2026-12-30 18:23 coord061: revenant.webp and mudcrab.webp, Скверна восставшего by name, glowing armour and helmet, health bar 20/20"
  },
+ "M29@full/ru/SynthVoiceRu": {
+  "names": [
+   "Spirits.esp",
+   "Spirits.ini",
+   "KrinikWorldCompatibility",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "47a10a2e5a0618e4d6d523f95c9ea9ef14e00841b711d051c02ce36a642e5249",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/KrinikWorldCompatibility.esp|7b0a081422de9501",
+   "OblivionRemastered/Content/Dev/ObvData/Data/ORWO - Ghosts and Spirits.esp|33e1a2d44742cbdb",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/ORWO - Ghosts and Spirits.ini|21718f5e5ce144b4",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:15",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu",
+  "look": [
+   "revenant.webp"
+  ],
+  "seen": "2026-12-30 19:03 coord061: revenant.webp and mudcrab.webp, Скверна восставшего by name, glowing armour and helmet, health bar 20/20"
+ },
  "M30": {
   "names": [
    "Waters.esp",
@@ -99,6 +133,35 @@
   "at": "2026-12-30 18:22",
   "seen": "2026-12-30 18:23 coord061: crab.webp, Старый грязевой краб by name, huge, at the shallows between the reeds, a common crab behind it"
  },
+ "M30@full/ru/SynthVoiceRu": {
+  "names": [
+   "Waters.esp",
+   "Waters.ini",
+   "KrinikWorldCompatibility",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "89c0043e42821f5977b160d5fd1fe87e09bc85361691fe46b5db16664243f30c",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/Dangerous Waters.esp|23000793273830fa",
+   "OblivionRemastered/Content/Dev/ObvData/Data/KrinikWorldCompatibility.esp|7b0a081422de9501",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/Dangerous Waters.ini|31b518ba8d9f6cce",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:22",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu",
+  "look": [
+   "crab.webp"
+  ],
+  "seen": "2026-12-30 19:03 coord061: crab.webp, Старый грязевой краб by name, huge, at the shallows between the reeds, a common crab behind it"
+ },
  "M36": {
   "names": [
    "LI_EmpireHeart"
@@ -113,6 +176,30 @@
   "report": ".work/plays/d20ru61a",
   "build": "d20",
   "at": "2026-12-30 18:13"
+ },
+ "M36@full/ru/SynthVoiceRu": {
+  "names": [
+   "LI_EmpireHeart",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "a7057d84291ab7473df5949c15a4b841f00a04b8b2d18009f4c9e46ed3ec7239",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart.esp|391276ee3e5f72ac",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_Lumiere_Patch.esp|885b3982554c3966",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_RabbitsIC_Patch.esp|899669efc49540fa",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/LI_EmpireHeart.ini|c1e115309e89dffb",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:13",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu"
  },
  "M37B": {
   "names": [
@@ -129,6 +216,31 @@
   "report": ".work/plays/d20ru61a",
   "build": "d20",
   "at": "2026-12-30 18:27"
+ },
+ "M37B@full/ru/SynthVoiceRu": {
+  "names": [
+   "OuterSuburbs_AIO",
+   "KrinikAnvilDock",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "32ace27ced766c1955dfef6607bd7c8efe86218665edde8dbf85f0661af05b0d",
+  "files": [
+   "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikAnvilDock.dll|4725f9952271c446",
+   "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikAnvilDock/version.json|df8ba7a8d4ff675a",
+   "OblivionRemastered/Content/Dev/ObvData/Data/OuterSuburbs_AIO.esp|252925c7e58d0a91",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/OuterSuburbs_AIO.ini|550890b8f8d81621",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:27",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu"
  },
  "M37H": {
   "names": [
@@ -147,6 +259,28 @@
   "build": "d20",
   "at": "2026-12-30 18:30"
  },
+ "M37H@full/ru/SynthVoiceRu": {
+  "names": [
+   "OuterSuburbs_AIO",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "41f9bbd3f0d97a82a3578ff52551105f3199205785ca12da3869159d897c1c4f",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/OuterSuburbs_AIO.esp|252925c7e58d0a91",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/OuterSuburbs_AIO.ini|550890b8f8d81621",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:30",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu"
+ },
  "M38": {
   "names": [
    "pellsgatemonkey",
@@ -163,6 +297,31 @@
   "build": "d20",
   "at": "2026-12-30 18:20",
   "seen": "2026-12-30 18:23 coord061: cemetery.webp, broken slabs on their bases in the grass with flowers, nothing hangs in the air"
+ },
+ "M38@full/ru/SynthVoiceRu": {
+  "names": [
+   "pellsgatemonkey",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "0537bc9518f7182013bf3deb37f451338f2264b1eead65d2a604cf4e0004c373",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/pellsgatemonkey.esp|4ff50ff6cf500698",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:20",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu",
+  "look": [
+   "cemetery.webp"
+  ],
+  "seen": "2026-12-30 19:03 coord061: cemetery.webp, broken slabs on their bases in the grass with flowers, nothing hangs in the air"
  },
  "M40": {
   "names": [
@@ -181,6 +340,31 @@
   ],
   "seen": "2026-12-30 18:33 coord061: fireflies4k.webp and film frames 3148 to 3180, a firefly with wings and a yellow green light over the stone, three to four lights drift from frame to frame at 21:45, windows lit, purple flowers"
  },
+ "M40@full/ru/SynthVoiceRu": {
+  "names": [
+   "Miauras",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "76a97b253fe007e38fa634ec4d012b1975d52d9258d4b7814279287060ac312f",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/Miauras Elven Gardens.esp|4f83dd8700950533",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:32",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu",
+  "look": [
+   "fireflies4k.webp"
+  ],
+  "seen": "2026-12-30 19:03 coord061: fireflies4k.webp and film frames 3148 to 3180, a firefly with wings and a yellow green light over the stone, three to four lights drift from frame to frame at 21:45, windows lit, purple flowers"
+ },
  "M42": {
   "names": [
    "ULPCityIsle"
@@ -192,6 +376,27 @@
   "report": ".work/plays/d20ru61a",
   "build": "d20",
   "at": "2026-12-30 18:24"
+ },
+ "M42@full/ru/SynthVoiceRu": {
+  "names": [
+   "ULPCityIsle",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "e0fd04d2aaf6ffe681df6b150da52e1f8f4529761fc7504705dea86ddf42b817",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/ULPCityIsle.esp|dcb9ebb077b17edf",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:24",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu"
  },
  "MENUS_EN@full/en/original": {
   "names": [
