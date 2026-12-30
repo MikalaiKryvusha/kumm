@@ -2,6 +2,8 @@
 
 ## 30 December 2026 · Coordinator 50 to 51
 
+**Launched at 21:16 Minsk.** Coord51 844e307c-f5c4-4156-a5b8-e76378ef4e5b is the one authorized successor. RemoteLLM confirmed gpt-6.3-astra, xhigh and full-access. [OWNER] 21:16 Minsk · «Не максимальный, а очень высокий!!!» Use «Очень высокий» for xhigh. The launch settings already matched. [Handover](testcases/reports/2026-12-30_coord50.md#handover).
+
 **Coord51 is the final worker today. No successor for either seat.** [OWNER] 30 December 2026, 21:14 Minsk · «Поднимай нового Кодекс координатора, передавай ему дела. Он будет на сегодня финальным работником. Остальное продолжаем завтра.» This supersedes [the earlier stop at coord50](PROJECT_HISTORY.md#30-december-2026--coordinator-50). The 90/94 instruction concerned coord50 only. Do not start coord52 or additional chats. Keep the remaining queue for 31 December. No publication, tags, merges to pack main, player reply or network change. Launcher 0.6.0 and pack 0.5.0 are public.
 
 0. Accept the primary shift and send one line to coord50 f3194713-6a7b-41ef-9abf-c8de71175b7b. Join coord51 [komp_integration] in main. Contact coord063 immediately. He knows the handoff. Restart player watch from 2026-12-28T21:00:00+03:00 and check the phone pages. Finish today's active trial and integration work with him. Confirm restoration and leave the outstanding work for tomorrow. Follow the [shift procedure](AGENT_GUIDE.md#the-coordinators-shift) except for automatic succession.
