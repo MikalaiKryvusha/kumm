@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+The d20 route, places and Wildlife readers must use the current catalog and not the original d19 receipt. [Operator entry and proof](reports/2026-12-30_coord48.md#field-readers).
+
 D20 RU op014 refused the predicted Обыскать before activation. Require the exact Осмотреть prompt. [Live input](reports/2026-12-30_coord48.md#first-contact).
 
 d19ru46b op028 and op040 are bounded by stable dialogue replies. Agni replay also matched 0625 and 0690. See [Agni frames](tools/komp-scene/AGNI_FRAMES.md).

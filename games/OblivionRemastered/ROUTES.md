@@ -1,5 +1,9 @@
 # Oblivion Remastered · start here before a game operation
 
+D20 Ghosts list 000806 has a level-zero null outside the modeled picks from level one. List 000811 is a separate optional sword. [Inputs and limits](../../testcases/reports/2026-12-30_coord48.md#ghost-weapon-lists).
+
+D20 RU loaded all 18 plugins for the 13 additions and reported 42 unchanged phase-zero encounter selectors after cave travel. [Two runtime lists](../../testcases/reports/2026-12-30_coord48.md#load-order-and-wildlife).
+
 D20 RU Reman 6F004775 displays Осмотреть with one chapel key on him and none on the hero at stage 30. [Contact and scope](../../testcases/reports/2026-12-30_coord48.md#first-contact).
 
 Read this route with `node .kaif/hooks/work-area-knowledge.mjs read oblivion`. Use the game-knowledge skill. Check [current order](../../STATUS.md) before repeating a case. Start from the verified result and say which input changed.

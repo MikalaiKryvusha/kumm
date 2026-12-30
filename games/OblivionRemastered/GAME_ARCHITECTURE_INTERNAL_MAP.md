@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[Ghost equipment in d20](../../../OblivionRemastered/researches/132_instances.md#ghost-equipment-in-d20) · Observe a deviant and a separate corruption actor. Their inventory templates request different lists.
+
+[Wildlife travel at phase zero](../../../OblivionRemastered/researches/132_instances.md#wildlife-at-phase-zero) · Match both load-order records to the catalog, including the comma in Bashed Patch, 0.esp. No encounter-rate evidence follows from one unchanged phase.
+
 [Reman at stage 30](../../../OblivionRemastered/researches/132_instances.md#reman-at-stage-30) · [D20 RU contact](../../testcases/reports/2026-12-30_coord48.md#first-contact). Check the verb independently of the caption and native counts.
 
 [D20 passive pair](../../testcases/reports/2026-12-30_coord47.md#passive-pair) · Both measured inactive TG03 state on the same initial hero in separate processes. Minima for available RAM and commit headroom measure different resources. The D page file is part of the latter. No simultaneous travel was tested.

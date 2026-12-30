@@ -2,6 +2,14 @@
 
 ## 30 December 2026 · Release objective
 
+[OWNER] 17:23:01 Minsk · «А все моды новые в 0.6.0 протестировали и пофиксили уже?» 17:23:29 · «Что ты собрался интеграцию уже делать и план выпуска тогда»
+
+[AI] At 17:23 coord48 finished both isolated installer rounds and gave the machine to coord060. The installer result does not establish that the thirteen additions work. Record each [player observation and next check](testcases/reports/2026-12-30_coord48.md#thirteen-full-additions). Only schedule builds that address a concrete issue or enable the required test. [/AI]
+
+[OWNER] 17:01:56–17:02:57 Minsk · «Сколько тест кейсов в плане?» «Сколько пройдено? Сколько еще предстоит пройти?» «У тебя плана что ли нет?!?!??» «А как ты тестами занимаешься без тест плана и тестовых кейсов?»
+
+[AI] Consolidated the existing separate case sets in the [0.6.0 release test plan](testcases/TC_komp060_release.md). Keep a single count by named scenario, separate evidence for older builds, and update it from each observed outcome. [/AI]
+
 [OWNER] 17:00:05 Minsk · «У нас цель - релиз 0.6.0.
 
 Вектор цели?» · 17:00:45 «Вектор управляющего воздействия»

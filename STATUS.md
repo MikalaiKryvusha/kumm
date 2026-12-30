@@ -2,12 +2,14 @@
 
 ## 30 December 2026 · Coordinator 48
 
-**[KRINIK's order at 17:00](PROJECT_HISTORY.md#30-december-2026--release-objective). Release 0.6.0 today.** [Release work](testcases/reports/2026-12-30_coord48.md) takes precedence over the earlier queue. Track conditions for publication through the [KOMP checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). His authorization to publish remains separate. Current ownership as of 17:01 follows.
+**[KRINIK's order at 17:00](PROJECT_HISTORY.md#30-december-2026--release-objective). Release 0.6.0 today.** His [questions at 17:23](PROJECT_HISTORY.md#30-december-2026--release-objective) call for actual gameplay and repairs across [all thirteen additions](testcases/reports/2026-12-30_coord48.md#thirteen-full-additions). Use the [case register](testcases/TC_komp060_release.md) and [KOMP checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). His authorization to publish remains separate.
 
-- coord48 [gameplay] installed launches, critical player cases, performance and integration. d20ru48a closed normally. RU HUD says Осмотреть. No activation yet. Keep the 50/0 and 50/1 cases.
-- pair47 [release_install] standalone d20 and actual launcher updates from 0.5.0. Do not run game alongside packing or transactions.
-- routes47 [load_names] English menu #49 and isolated correction.
-- vision47 [release_media] draft, media, both languages and button checks.
+- coord48 [komp_integration] tests, fixes and integration. [d20ru48a](testcases/reports/2026-12-30_coord48.md) closed normally. Both launcher rounds and independent receipts passed. Retain the current d20 RU pair, all previous controls and F:/ai_sandbox/KUMM_TEMP/stand48_d20_hx4jyc3s/rounds_wzfsiyy4. Verified settings archives, 64 originals, 18 saves and 901 installed files before releasing the machine at 17:23. The game lease belongs to coord060. Coordinate a free window with him before any build or installer run.
+- pair47 completed, local feature/pair47 at 80e36850. Use .work/ft_pair47/testcases/tools/komp-pair47/PAIR.md. The new shared EN correction requires mode 46i. Keep earlier proofs unchanged.
+- routes47 completed, local feature/routes47 at 11b3b9af. Issue 49. Only .work/coord48/names/next48.patch for both English editions from d20. Catalog 4087f741 is projected only. See .work/ft_routes47/testcases/tools/komp-scene/SAVE_HEADING49.md and FIXED_D21.md. No launch with the Full wrapper for Fixed. Keep the newer shared game_route.py, route_agni_visit.py and agni_setup_text.json.
+- vision47 completed, local feature/vision47 at 9ffc1ade. See .work/coord48/media/{REPORT,GUIDE,COVERAGE,ISSUE49}.md. Keep the release and README patches separate, the 33 missing placements open and the private source images. No publication.
+
+At 17:41 Minsk the [running tally](testcases/TC_komp060_release.md) credits the no-key control in d20ru60a. Inspect and dialogue passed. Separate 50/1, endings and chapel still required. Ask coord060 about his active run before taking any machine work. The three closed 47 seats need no new messages. Coord060 directs play60 [play_cases], c90cf7c6-2e1e-4eb9-a207-e68f89c381bb on guild, Anvil and the [site checks](testcases/reports/2026-12-30_coord48.md#field-readers).
 
 ## 30 December 2026 · Coordinator 47 to 48
 
