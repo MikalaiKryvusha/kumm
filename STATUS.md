@@ -2,7 +2,7 @@
 
 ## 30 December 2026 · Coordinator 46 to 47
 
-**[KRINIK's order](PROJECT_HISTORY.md#30-december-2026--release-day)** · Finish, check and repair all thirteen approved additions for 0.6.0 today. Work autonomously with the three existing seats. Focus on his playable build. No publication, replies to players, VPN changes or new seats without his word. He accepted the [actual list thumbnails](testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru) at 14:43, then ordered the handover. Do not repeat the icons, private desks, four flames, initial Agni agreement or normal tavern exit on unchanged inputs.
+**[KRINIK's order](PROJECT_HISTORY.md#30-december-2026--release-day)** · Finish, check and repair all thirteen approved additions for 0.6.0 today. Work autonomously with the remaining seats. Focus on his playable build. No publication, replies to players, VPN changes or new seats without his word. He accepted the [actual list thumbnails](testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru) at 14:43, then ordered the handover. Do not repeat the icons, private desks, four flames, initial Agni agreement or normal tavern exit on unchanged inputs.
 
 1. Take the shift per AGENT_GUIDE.md, join as coord47 with [gameplay], contact the active seats only, read /game-knowledge and the complete route including continuations. Restart the feedback watch from 2026-12-28T21:00:00+03:00. No new reports at 14:46. Check phone pages. No quiet window or active game. Machine FREE.
 2. **Ready for KRINIK** · Full d19 RU SynthVoiceRu, 901 files verified after EN and back. Catalogue c233b69b7ffeaddb37c66d0dfadd29448fde06adb5175a0b8a89eae331ef1288, NEW paired receipt 8383df477df948835b9bbf08af5b806d9f2bb5779fc5574654c36869956f073f in .work/coord45/quality45/release/switch314/lang46c-back. Earlier 2b02, 3f04 and d17 pins are spent. Preserve 64 originals, 18 save files, both settings ZIPs, 51 files plus seven absences. Keep D above 122 GiB before Play and 120 throughout. Current free ~124 GiB. Keep coord46/back_d17, prefs_d17, paired, both coord46_lang46c_from_* backups on F, all three d19 runs and prior source chains.
@@ -13,7 +13,7 @@
 Active RemoteLLM seats. Check list_chats and the board at entry. Independent cutoffs, no duplicate seats.
 
 - npc45 · 3d3e3705-7544-4f0c-8252-d59778243f09 · [release_mods] .work/coord45/npc45/release, MATRIX13.md and #37 purchase controls, then live evidence review.
-- drinks45 · 2399acff-8ccd-48b8-9302-055eb4a8e290 · [drinks] HANDOVER47.md and NERUSSA46.md. English and Russian journal checks complete. Last purchase controls and own handover.
+- CLOSED at 14:50, do not wake drinks45 · 2399acff-8ccd-48b8-9302-055eb4a8e290 · [drinks] HANDOVER47.md and NERUSSA46.md in .work/coord45/drinks45. Journal and purchase controls complete offline. Live trade remains open.
 - quality45 · 28fce08b-dbe3-40fc-a9e5-f77ee4182377 · [release_install] .work/coord45/quality45/release/NEXT.md, HEADING49.md, accept49.py. Finish blank Cyrillic group checks and font diagnosis. English text and the selected slot are intact. No established culprit.
 
 Separate from 0.6.0: [plan 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md#discussion-preferences--30-december-2026). npc44 closed, do not wake. .work/handovers/b86fc36c-0249-481f-a4c9-20b5307e27db/STATUS.md. Take positive hammer risk and RU/EN perk texts to the next suitable skill window. No agreed coefficients. Preserve own and others' 0.7.0 work separately.
