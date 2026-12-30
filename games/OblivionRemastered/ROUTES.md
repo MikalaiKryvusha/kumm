@@ -44,4 +44,6 @@ After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alon
 
 19. Full EN d20: a console line for one object needs its number in quotes, "0003566E".setownership. An owned chest shows neither the red prompt nor its lock word, the hero opens his own chest without a key. The side of the hero in a container opens by IA_UI_Specific_ContainerMenu_Search, then FocusInventory, the handler of the view model does nothing. [Run d20enfull61a](../../testcases/reports/2026-12-30_coord061.md#found)
 
+20. Behind an opened page of the hero, the map of markers or a menu, the System exit refuses with «no independent closed-inventory evidence» and blocks the session. End such a run by route_end.py, a fallen one goes back by route_recover.py. [Runs d20ru61a op217 and d20enfull61a op250](../../testcases/reports/2026-12-30_coord061.md#runs)
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.
