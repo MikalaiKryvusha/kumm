@@ -208,6 +208,28 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0938 · 2026-12-30 · ❌→✅ · #oblivion #launcher #updates #action:make_manifest.py
+class: full-release-mixed-zip
+mechanized: testcases/tools/komp_candidate.py stage_release and komp_update_weight.py --check-reuse
+**Context:** The player has a full previous release and the new release must contain everything.
+**Tried / did:** Compared two complete d18 payload sets on the published launcher. Used the previous inventory to group ZIP members only.
+**Result:** Four mixed groups disappeared. Full RU requested 47,112,411 payload bytes instead of 107,927,359. Both installed and repaired without a previous release in the feed.
+**Lesson:** Separate files the player already has from new members when packing a standalone release. Keep transfer estimates separate from the bytes used to find the catalog.
+**Repro:** Run `python -B -I -X utf8 testcases/tools/test_komp_candidate.py` and [R1](testcases/reports/2026-12-30_coord44.md#upgrade-rehearsal).
+**Trigger:** Preparing a standalone series root with a previous published catalog.
+**Not for:** Patch releases with explicit external sources.
+
+### EXP-0937 · 2026-12-30 · ❌→✅ · #oblivion #windows #stand #action:manual_route44.py
+class: visible-before-close
+**Context:** The operator and the reader share a one-time decision file.
+**Tried / did:** File.Copy directly to the watched name allowed an existence check while the file was locked. On a new boot copied to a fresh sibling, closed, compared digests and used File.Move without replacement.
+**Result:** One confirmation, a verified load and a clean menu exit. The old attempt stopped before submitting the confirmation.
+**Lesson:** Publish only closed bytes. Never replay a decision after an uncertain game response.
+**Repro:** [The two route44 attempts](testcases/reports/2026-12-30_coord44.md#menu-exit-verification). Check the fresh manual slot, token and actual dialog before publication.
+**Trigger:** Approving a reviewed load on a fresh protected session.
+**Not for:** Automatic acceptance or retry of game input.
+mechanized: The coordinator uses a create-only same-directory rename. Negative controls in .work/coord44/drinks44/entry_review/test_choice.py.
+
 ### EXP-0936 · 2026-12-29 · ❌→✅ · #oblivion #composer #guide
 class: unchanged-name-stale-payload
 **Context:** d16 and the newly rendered 68-page guide carried the same release filename.

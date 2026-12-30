@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 30 December 2026 · Coordinator 44 · Full 0.6.0
+
+**[11:33 · Exit through the menu passed](testcases/reports/2026-12-30_coord44.md#menu-exit-verification)** on d17 RU from the Imperial Prison. The live desktop confirmation, process exit and guard all passed. No new crash folder. The earlier Wwise worker crash remains unresolved. No manual dialog approval by direct copy. Publish the exact reviewed bytes atomically under a fresh name as in d1743ruroute44b. Game closed, guard restored 64, verified settings, 901 files and paired receipts. Lease FREE. Keep the four generated route siblings, route44b and the previous incidents. [Disk cleanup](PROJECT_HISTORY.md#30-december-2026--temporary-working-files-on-d).
+
+**[d18 launcher rehearsal](testcases/reports/2026-12-30_coord44.md#upgrade-rehearsal)** passed both RU upgrades from 0.5.0, repairs, removals and a clean Fixed EN installation. Use make_manifest with the verified previous manifest, then cumulative without a base. The smaller Full RU transfer including metadata was 47,988,523 bytes. No launch or installation of d18 on the owner's game. The archived menus and the new guide are distinct observations. Continue with the separate RU and EN drink images using .work/coord44/drinks44/photos/RU44.md and route/ROUTE44.md, the quest and city checks, then the remaining release gates. Preserve decisions and the old beer.
+
+[Release preparation resumed with three Astra helpers](PROJECT_HISTORY.md#30-december-2026--resume-release-preparation-with-three-astra-helpers). [Run and pending checks](testcases/reports/2026-12-30_coord44.md). Coord44 operates d17. Drinks44 owns 0.6.0 ale and mead. Npc44 and quality44 continue the separate future branches and compare skill curves for discussion. Keep both out of 0.6.0. No publication or player replies.
+
+**[Exit crash 330](bugs/330_komp_shutdown_worker.md) remains open.** Three protected Full RU tavern entries on d17. Refusal and acceptance after refusal worked. A worker crashed on shutdown on the third visit. Exact recovery verified, installed d17 unchanged, game closed and lease FREE. Keep the failed markers, settings archives and three run directories. Diagnose from logs per rule 46c. [Candidate d18](testcases/reports/2026-12-30_coord44.md#candidate-and-release-materials) replaces only the bilingual PDF. Not installed. Both 0.6.0 source tips now 4ecc100 and 259ea00. Russian Agni media integrated. No live upgrade, English, ending or performance claims.
+
+Use one client for travel, visuals, crashes and measurements. [The paired result](testcases/reports/2026-12-29_logic_memory.md) was 1.922× for short indoor checks on d15 only. See .work/coord44/drinks44/PAIR44.md. Next investigate exit, finish Agni and [guild cases](bugs/325_komp_settlement_quest_containers.md), then the release gates below. Check the live board and the three private handovers first.
+
 ## 30 December 2026 · Temporary working files on D
 
 [OWNER] 11:22 Minsk · «Почисти мусор на диске D, если там вновь место закончилось.
