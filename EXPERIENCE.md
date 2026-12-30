@@ -156,7 +156,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: fast-sample-slow-route, counting-module-mentions-as-loads, unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: expected-label-from-own-fixture, proof-in-circles, fast-sample-slow-route, counting-module-mentions-as-loads, unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,

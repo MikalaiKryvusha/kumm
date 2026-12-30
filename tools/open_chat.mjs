@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { openNext } from '../.claude/auto-relay/next-chat.mjs';
 
 /** The whole handover. {old chat} is filled in by next-chat.mjs, only the server knows the id. */
-export const shiftLine = (n) => `resume\n\nТы координатор ${n} проекта KUMM, единственный. Работай автономно. ` +
+export const shiftLine = (n) => `resume\n\nТы координатор ${n} проекта KUMM. Работай автономно. Веди основную смену, сохрани распределение ролей из STATUS.md. ` +
   `Смену сдаёт координатор ${n - 1}, чат {old chat}: ответь ему одной строкой, что принял. ` +
   `Как принять и вести смену, написано в AGENT_GUIDE.md, раздел «The coordinator's shift». Дела по порядку стоят в верхнем разделе STATUS.md.`;
 

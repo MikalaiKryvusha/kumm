@@ -8,9 +8,47 @@ Release the approved Full features and the matching Fixed Vanilla update in Russ
 
 This is the first coordinator consolidation at 17:05, not a pre-existing count. One case is one named acceptance scenario, including all inputs required by its source. Use area plus ID. Do not count repetitions, recordings, each assertion or a helper's synthetic fixtures as additional player cases. A suite with multiple cases keeps its individual IDs. Grouped world paths retain their named variants and require all of them to pass. Rows 7 and 18 of plan 189 are deferred. Historical production evidence is scoped to the tested inputs. Check changed inputs before carrying evidence to a final build. R0 and C3-interrupt are controls, not orders to damage a session or change the feed.
 
+## Release decision
+
+[Release method](../PROJECT_HISTORY.md#release-method) · [White box first](../PROJECT_HISTORY.md#white-box-first) · [Static audit](reports/2026-12-30_coord48.md#static-audit). The installed candidate stays d20. Rebuild only for the faults in house rule 63. Keep #49 and its isolated candidate outside this release. A new play case is a short list for the shared player. Read the model for words and actions, images for appearance. Preserve independent review of the title, exact save and consequential owner actions.
+
+**15 remaining grouped checks before publication.** Eight mod visits, one item-transfer control, three additional edition and language starts, one matched performance comparison and two release checks. The two public checks follow authorization and publication. Reopen a satisfied check on changed evidence or a demonstrated player risk. Never count grouped outcomes as additional cases in the detailed register.
+
+| ID | Blocks release | Main acceptance observation | Basis or remaining work |
+|---|---|---|---|
+| M28 | Yes | Wildlife. Identify a new animal in game | A vanilla draw at 006655 does not show the new model |
+| M29 | Yes | Ghosts. See one actual new spirit and its equipment | Fort Magia drew ordinary enemies. The six required models resolve |
+| M30 | Yes | Dangerous Waters. See a new aquatic creature in water and retain control | Check the actual model and stability. Quest references are a file check |
+| M31 | No | Animal behavior. Both scripts are bound and the actors loaded | [Wildlife record](reports/2026-12-30_coord48.md#thirteen-full-additions). AI response variations remain unproven and monitored |
+| M32 | No | Daedra. Distant encounter and working stage adapter | [Sighting](reports/2026-12-27_komp060_d5.md) and [42 lists](reports/2026-12-30_coord48.md#load-order-and-wildlife). No frequency claim |
+| M33 | No | Random gates. Live controller, site and counter plus checked independent cooldown predicates | [File and site evidence](reports/2026-12-30_coord48.md#static-audit). No week-long wait |
+| M34 | No | Goblins. Jim and totems seen, home binding and scripts checked | Daily theft and return stay in extended observation |
+| M36 | Yes | Empire Heart. Take the key and verify the quest can be completed and the chapel entered | One positive path. The alternatives, journal and key conditions passed static review and the no-key control passed in game |
+| M37 | Yes | Outer Suburbs. Door B and a representative property purchase at Hillridge | A-in and A-out passed. Check actual passage, single payment, key and ownership |
+| M38 | Yes | Pell's Gate. One visit to complete the visible farm, dock and cemetery check | Farm and dock seen. Visit the cemetery |
+| M40 | Yes | Elven Gardens. Observe the evening effect | Prior daylight view already available |
+| M41 | No | Wither's Lodge. Entry, merchant and four corrected bowls seen | [Owner-confirmed repair](reports/2026-12-28_komp060_issues.md). Do not repeat the flames |
+| M42 | Yes | Unmarked Locations. Reach a new location without an extra marker | Compare map and compass at one site |
+| D0 | Yes | One original quest transfer to check inventory behavior | Independent disposable seed. Confirm legitimate access and both inventories |
+| D2 | No | New chest keeps its own scriptless identity | Static winner and owner control plus d20 separate chest and crate focus |
+| B0 | No | The original bust recipient keeps its own quest program | Static recipient and script checks. Transfer is not a live pass |
+| B3 | No | The copied cupboard has no quest script | Static final record, lock and ownership checks |
+| Full-EN | Yes | Full English launches with the correct menu and language | Compare version and Feedback |
+| Fixed-RU | Yes | Fixed Russian launches with the correct menu and language | Use Fixed route, never the Full-only guard |
+| Fixed-EN | Yes | Fixed English launches with the correct menu and language | Include original speech and compare menus |
+| PERF | Yes | Frame time, FPS, memory and save growth versus 0.5.0 | One matched foreground comparison series, required holds and controls |
+| PAGE | Yes | Actual bilingual release page, guide, README and required media | Check localized controls, content, visuals, links and release review. Reuse checked files |
+| PACKAGE | Yes | Download links, final identities, installation and repair | d20 R1–R4 passed. Verify the final page, links, exact assets and Defender report |
+| PUBLIC-PAGE | After | Open the published page, both languages, media and download links | Only after owner authorization and publication |
+| PUBLIC-INSTALL | After | Download and install as a player from the actual publication | Only after owner authorization and publication |
+
+### Extended observation
+
+The detailed register below preserves earlier coverage, including cases already attempted. A row outside the active table is no longer an additional condition for release. Keep repeated region and loot samples, encounter frequencies, full daily raids, week-long waits, extended AI variations, extra furniture copies and duplicate branches there. No separate walk for a file-proven condition. A real fault affecting player progress, safety, launch or performance takes priority. The tally below measures detailed evidence, not the remaining release gates.
+
 ## Execution
 
-- Coord060 owns the game and machine lease. Coord48 owns integration, acceptance tracking and the release candidate. Pair47 prepares the installer checks, routes47 handles issue 49, vision47 checks the bilingual release page. Only the operator runs the installed game and release transactions.
+- Coord060 owns the game and machine lease. Coord48 owns integration, acceptance tracking and the release candidate. Play60 supplies scenarios to coord060. Only the operator runs the installed game and release transactions.
 - Begin with the installed profile and matching hashes. Follow [protected setup](tools/komp-scene/ROUTE_STAND.md), [title decisions](tools/komp-scene/ROUTE_LOAD.md) and [exit](tools/komp-scene/ROUTE_EXIT.md). Require both settings archives, the save guard, matching process, control and 30 s at rest after each load or reposition. Stop on mismatch. Use a fresh copy for independent branches. Confirm restoration and record media before leaving.
 - Run the main action first. Then vary actor, language, permission, item count, boundary, cancellation and reload as specified. Keep timing and load tests separate. Compare the same foreground route on 0.5.0 and the candidate. Keep launch failure, data loss and blocked progression first. Investigate confirmed defects before affected release steps. Review remaining risks against the release checklist. The number of cases is not the number of blockers.
 - Update a status only against a dated report and matching observation. A failed observer leaves the case unresolved. Keep prior runs for comparison. Recompute the table from the case cells below and record scope changes. After approval check both languages, downloads and public installation.
