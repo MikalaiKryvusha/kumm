@@ -10,7 +10,48 @@
 
 [AI] [Acceptance cases](testcases/TC_game_knowledge.md). The first English title check rejected the engine culture before checking actual localized words. Reuse the shipped work-area gate. Require a current reading of the route, then evidence for a new finding or an explanation that the result is already documented. Keep emergency recovery independent of documentation. [/AI]
 
+## Archived entry states of shifts 46 and 45
+
+## 30 December 2026 · Coordinator 46
+
+Separate skills queue. [Plan 176](../OblivionRemastered/plans/176_EPIC_skills_without_end.md#discussion-preferences--30-december-2026). At 14:26 npc44 reported a positive repair hammer risk and RU/EN perk descriptions, no settled coefficients. The helper is closing without a branch. Preserve its private handover. Keep this outside 0.6.0.
+
+**Active sole coordinator, queue mode until the approved queue is exhausted, stopped or handed over.** [Owner correction about test setup](PROJECT_HISTORY.md#30-december-2026--release-day). [Installed d19 Full RU SynthVoiceRu](testcases/reports/2026-12-30_coord46.md), recipe c233b69b7ffeaddb37c66d0dfadd29448fde06adb5175a0b8a89eae331ef1288, paired receipt 2b02b0698538700c9fd72263e6d16909d6240f3c46615092619ee8e32c12a798. Protected Play and inventory passed for the three drinks, including reopen. End 039 and guard exited 0, launcher and camera restored, 64 originals, 51 settings plus seven absences and 901 files verified. Game closed. Keep coord46/back_d17, prefs_d17, paired, run and logs. Avoid repeating these checks on unchanged inputs.
+
+The global menu flag after closing Inventory disagreed with the active stacks. Preserve the original bindings. The separate stack19 candidate checks the actual HUD and stack evidence as well. Continue #314 newspaper and English gallery, EN cards, trade, quests, Anvil and exit from the tavern separately. [Current order](PROJECT_HISTORY.md#30-december-2026--release-day) covers all 13 additions. All three live helpers below acknowledged, feedback watch restarted and phone pages checked.
+
+**Both RU upgrades passed**, with repair, removal and clean Fixed EN on a disposable stand. [D19 report and retained standalone files](testcases/reports/2026-12-30_coord46.md#runs). Do not repackage unchanged inputs. Sources on both 0.6.0 remotes at b764a59 and 0b4e8f5. The latter includes the folded sheet after the staged text. Keep the two 0.5.0 download badges. No public release.
+
+## 30 December 2026 · Coordinator 45 to 46
+
+**[KRINIK's order](PROJECT_HISTORY.md#30-december-2026--release-day). Finish, test and repair ALL 13 new mods for release today, 30 December.** Do not discard any. Run the independent work concurrently. Answer questions and keep working. No new review of the flames, private desks or RU pictures. No external publication via a helper. Keep publication decisions with KRINIK. No player replies or VPN changes.
+
+1. Take the shift per AGENT_GUIDE.md, read [game-knowledge](.kaif/skills-canonical/game-knowledge/SKILL.md) and run `node .kaif/hooks/work-area-knowledge.mjs read oblivion`. Confirm that the new registration is live. Restart feedback from 2026-12-28T21:00:00+03:00. No new messages on the last watch. Check phone pages. No quiet window now. Game closed and lease FREE.
+2. **The build for the next run is d19.** [Exact checks, source and recovery](testcases/reports/2026-12-30_coord45.md#english-45d-and-d19). .work/komp051/d19 catalogue c233b69b7ffeaddb37c66d0dfadd29448fde06adb5175a0b8a89eae331ef1288. Full RU SynthVoiceRu d17 remains installed for Nikolai, all 901 verified. Fresh paired receipt bebb07d1eca84f48604b06fafd91f8cf600796f3c5d754e537613581c1078071, NOT c02025eb. D free about 125 GiB, require >122 before Play and >120 throughout. Back up, verify and preview the d17 to d19 switch under a new lease using testcases/tools/komp_switch.ps1. Check both new receipts and hashes before binding d19. Do not reuse the d17 session or authority.
+3. **Game first.** [13-row live matrix](.work/coord45/npc45/release/MATRIX13.md), CHECKS.md, RESULTS.md and d19_final.log separate confirmed actions from gaps. All 13 present in four Full, absent in four Fixed, 125/125 models and 57 overlaps checked. This is file evidence. Prioritize a combined tavern visit for the new art, normal talk/trade and menu exit. Use .work/coord45/drinks45/SHOP.md and ask drinks45 for the fresh d19 entry adapter. Check the actual quest item risks, both physical inn transitions and remaining player paths in that matrix. Do not rerun accepted cases without changed input. Keep time and memory measurements on matched foreground routes, English and RU, both editions and voices in the release checklist. [Plan 189](../OblivionRemastered/plans/189_EPIC_next_versions.md).
+4. Four operator-selected images at −5 are integrated. No owner votes. Private integration tree .work/ft_060_d16 at 3ac6bc9, nested github 259ea00. Only d5b4b19 and 3ac6bc9 added. Keep both active source layers, coord45/stock links, coord45/en/back_ru, back_en, prefs_ru, guard evidence, d17–19 and original sources. Use the actual GitHub remotes, no pushes to old local origins. Do not mix 0.7.0 work into 0.6.0.
+5. GitHub 43 closed from the already completed four-bowl test. 45 furniture, 46 inn prompt, 47 shutdown, 48 drinks and 49 Cyrillic heading filed and verified. Preserve 25, 36 and 37, keep the 14 feature tickets until Full ships. Reconcile open items at release. Real distribution still requires the final export, --previous, both launcher upgrade tests, links and both language buttons. Review patches before use. Keep the 0.5.0 download badges until publication.
+
+All three RemoteLLM helpers active. Contact them at entry. Use their own thresholds. Do not duplicate seats.
+- drinks45 · 2399acff-8ccd-48b8-9302-055eb4a8e290 · [drinks] feature/060-drinks. D19 art checked, prepares d19 bilingual operator and inventory/trade controls in .work/coord45/drinks45.
+- quality45 · 28fce08b-dbe3-40fc-a9e5-f77ee4182377 · [release_install] .work/coord45/quality45/release. Start with HANDOFF46.md. Review notes_and_media46.patch a91696adfc18 on 259ea00 instead of the earlier two patches. AT_RELEASE_ONLY_45.patch only at publication. From KUMM, preview deliver46.py then use python -B -I -X utf8 .work/coord45/quality45/release/deliver46.py --run with closed game and FREE to stage on F with --previous, check eight variants and exercise real launcher updates. Nothing packaged yet. Keep the 0.7.0 changes separate.
+- npc45 · 3d3e3705-7544-4f0c-8252-d59778243f09 · [release_mods] .work/coord45/npc45/release. Matrix and controls ready. Read-only weights for 32, then 33. Preserve separate creature-generator work.
+
+KNOWLEDGE: [Game routes](games/OblivionRemastered/ROUTES.md), EXP-0939, [hook results](testcases/reports/2026-12-30_game_knowledge.md). Original worktree differences include the independent review note in STATUS and history, plan 104 and other engine research. Preserve them. The shared ledger listed 1145 entries, including unrelated sessions. No blanket waiver. Current queue above supersedes all previous shifts.
+
 ## 30 December 2026 · Release day
+
+[OWNER] 14:43:30 Minsk · «Да, на миниатюрах иконок вижу, что всё корректно» · 14:43:32 «Передавай работу следующему координатору»
+
+[AI] At 14:29:50 KRINIK asked about the skill discussion. Coordinator 46 confirmed receipt and recorded the complete [plan 176 choices](../OblivionRemastered/plans/176_EPIC_skills_without_end.md#discussion-preferences--30-december-2026). This remains separate from 0.6.0. [/AI]
+
+[OWNER] 14:41:46 Minsk · «Ну если мука загрузилась, значит все ок и остальные будут работать, если сделано в коде однотипно их загрузка»
+
+[AI] Count a representative live observation per common loading mechanism with file and route checks. D19 has the shared flour, beer and newspaper overlay and the separate ale and mead ItemArt route. Both were observed. No additional inventory runs for identical inputs. [/AI]
+
+[OWNER] 14:37:04 Minsk · «Наверное, чтобы иконки рассмотреть, тебе нужно снимать в 4К и сильно кропать именно иконку» 14:37:36 · «Крупная модель справа - это 3Д модель. Это не иконка»
+
+[AI] For inventory evidence crop the left list icons from native 3840 × 2160 captures. Preserve the pixel grid when enlarging. Check the right-side 3D preview separately. [/AI]
 
 [OWNER] 13:21:15 Minsk · «Ищи быстрые и простые способы!!!! А не сложные!!!! Ты разработчик!!! Твоя обязанность быстро и эффективно готовить себе тестовое окружение!»
 

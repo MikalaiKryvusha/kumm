@@ -220,6 +220,7 @@ Before each operation, open its linked **Details** section by heading. Read only
 
 48. Maintain and use the in-game KOMP developer remote. Drive scenes through engine methods. Verify live widgets, game state and the actual interaction.
     Start each case with the quickest supported setup that preserves the action under test. Prepare prerequisites directly through the developer remote and verify the resulting state. For example, give the disposable hero the items for an inventory test. Visit the merchant when testing trade. [Owner decision](PROJECT_HISTORY.md#30-december-2026--release-day).
+    For inventory artwork inspect a tight crop of the actual list icon from a 4K frame. Keep the original and use nearest-neighbor enlargement to review the pixels. Record the separate 3D preview as model evidence. [Owner clarification](PROJECT_HISTORY.md#30-december-2026--release-day).
     48c. Set the state a case or a frame needs directly through the remote. A missing skill, item, place or hour of the hero is never a reason for a missing result. [OWNER] 2026-12-22 18:45 Minsk · verbatim in testcases/reports/2026-12-22_komp042_round2.md, section 5. <!-- attribution-ok: his words stand in that report, section 5 -->
     48a. Follow Oblivion’s native menu style.
     48b. Use live reload when supported. Keep repeated checks on one command per case set. [Details](HOUSE_RULES_REFERENCE.md#rule-48).

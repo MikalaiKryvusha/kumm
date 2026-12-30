@@ -14,4 +14,8 @@ Read this route with `node .kaif/hooks/work-area-knowledge.mjs read oblivion`. U
 
 After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alone. See operations 024 to 038. [Evidence](../../testcases/reports/2026-12-30_coord46.md).
 
+8. Full RU d19 accepted Agni's first offer at stage 10 without the key. System Exit Game from the tavern returned 0. [First acceptance](../../testcases/reports/2026-12-30_coord46.md#first-acceptance). Keep the earlier shutdown incident distinct.
+
+9. Full d19 EN Inventory uses Miscellaneous for the newspaper. Left icons and right 3D models require separate evidence. [Verified and accepted thumbnails](../../testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru). Do not repeat this path for identical inputs.
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.

@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[English inventory icons and models](../../../OblivionRemastered/researches/132_instances.md#english-inventory-icons-and-models) · [D19 RU and EN](../../testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru). Use a left-list 4K crop, then compare the resolved texture and item. The right 3D model is separate.
+
+[First acceptance at the Broken Barrel](../../../OblivionRemastered/researches/132_instances.md#first-acceptance-at-the-broken-barrel) · [Full d19](../../testcases/reports/2026-12-30_coord46.md#first-acceptance) stage 10 without a prior refusal. No key. Normal desktop exit succeeded.
+
 [After closing Inventory](../../../OblivionRemastered/researches/132_instances.md#inventory-closure-and-the-menu-flag) IsMenuVisible alone did not identify an active menu on Full RU d19. [Observed stacks](../../testcases/reports/2026-12-30_coord46.md).
 
 30 December 2026 · [Direct inventory and H details](../../../OblivionRemastered/researches/132_instances.md#inventory-details-in-full). Match the visible list position, InventoryIndex and the actual hovered form before judging a picture. [Full RU d19](../../testcases/reports/2026-12-30_coord46.md).

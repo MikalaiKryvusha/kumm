@@ -59,6 +59,8 @@ KUMM/
 
 ## Entry points
 
+The [static icon exporter](tools/public_icon_gallery.py) and [browser-only template](tools/public_icon_gallery.html) build the bilingual inventory gallery from a review page and a pinned pack. [Test](testcases/tools/test_public_icon_gallery.py) · [language selection](PROJECT_ARCHITECTURE_INTERNAL_MAP.md) · [current evidence](testcases/reports/2026-12-30_coord46.md#static-gallery).
+
 Game operations start at the [Oblivion route](games/OblivionRemastered/ROUTES.md) or [other game routes](games/ROUTES.md). Use [game-knowledge](.kaif/skills-canonical/game-knowledge/SKILL.md) and the operation registry in .kaif/kaif.json. [Registered hook checks](testcases/TC_game_knowledge.md).
 
 For team allocation use the [constitution](TEAM_CONSTITUTION.md#independent-assignments), [assignment skill](.kaif/skills-canonical/team-assign/SKILL.md) and [correction skill](.kaif/skills-canonical/team-rebalance/SKILL.md). The [board](tools/team-board.mjs) owns area keys. [Launch and message checks](tools/hooks/team-dispatch.mjs) share the same lookup with the [coordinator monitor](tools/hooks/coordinator-work.mjs).

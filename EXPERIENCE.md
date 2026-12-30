@@ -208,6 +208,17 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0940 · 2026-12-30 · ❌→✅ · #oblivion #inventory #art
+class: inventory-icon-versus-preview
+**Context:** The player sees a flat icon and a separate model in the same inventory view.
+**Tried / did:** Gave the disposable hero the standard items, checked native counts, list indices and resolved paths, then cropped the actual left rows at 4K.
+**Result:** Both language sets worked. The newspaper is under Miscellaneous. Its tiny title cannot be read reliably even after enlargement. [Owner decision, 14:43](PROJECT_HISTORY.md#30-december-2026--release-day).
+**Lesson:** A clear model caption cannot establish icon readability. Use one live example per common loading mechanism with file evidence. [D19](testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru).
+**Repro:** Inspect a 100 × 104 crop at x=334 and y=632+108 times the zero-based row on the retained 3840 × 2160 views. Enlarge by nearest neighbor.
+**Trigger:** Checking an inventory thumbnail or a translated label.
+**Not for:** Other layouts or fixed coordinates at other resolutions.
+mechanized: testcases/tools/test_public_icon_gallery.py verifies actual WebP bytes independently of each texture ID.
+
 ### EXP-0939 · 2026-12-30 · ❌→✅ · #oblivion #maps #localization #action:game-knowledge
 class: culture-vs-rendered-text
 mechanized: [game routes](games/OblivionRemastered/ROUTES.md), work-area-knowledge.mjs and the d17 EN title reader in drinks45.

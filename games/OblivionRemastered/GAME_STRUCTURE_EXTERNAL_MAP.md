@@ -1,6 +1,6 @@
 # Oblivion Remastered — External Structure Map
 
-30 December 2026 · [Read the operational map](ROUTES.md) and [45d and d19](../../testcases/reports/2026-12-30_coord45.md#english-45d-and-d19). The developer test main returned to d17 RU. A language switch rewrote timestamps in both receipt copies. Read fresh copies and compare the payload and settings independently. The d19 catalogue and its payload are a separate build.
+30 December 2026 · [Operational map](ROUTES.md) and [d19 installed run](../../testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru). After the d19 EN check the developer test main returned to d19 RU SynthVoiceRu. A language switch rewrote timestamps in both receipt copies. Read fresh copies and compare the payload and settings independently.
 
 29 December 2026 · [Full d17](../../testcases/reports/2026-12-29_coord43.md#build-and-installation). In Win64 the Outer Suburbs 4497 companion is MSPR/mods/KrinikAnvilDock.dll plus MSPR/mods/KrinikAnvilDock/version.json. Neither belongs to Fixed. Keep these installed during cleanup. The earlier coord42 standalone library is a different binary. The [subsequent protected run](../../testcases/reports/2026-12-29_coord43.md#installed-door-run) passed the hearth exit and a dry walk. Re-entry and the second door are open.
 

@@ -1,6 +1,14 @@
 # Bug 314 — The English edition shows Russian words on inventory pictures
 
-**Status:** 🟡 repaired in the last composition f17, private 704d1de and d864576. Seen in the English bag on 27 December 2026 05:37: FLOUR on the sack, BeeR on the bottle. Open: the newspaper in the bag, the English gallery on GitHub · found by Nikolai, 2026-12-26 21:41 Minsk
+## Static gallery correction · 30 December
+
+INTENT: the existing export selects one set of pictures before translating the captions. English text requires the English art at either voice setting. [The static gallery contract](../plans/komp050_icons.md#full-gallery-review-25-december-2026) keeps decisions in the browser. The current private template also fails the old public export with "Public build still includes a network save path".
+
+- [x] Both voices checked from files, both languages exercised on the installed game with SynthVoiceRu. The [English newspaper](../testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru) is a Note under Miscellaneous. The owner approved the list thumbnails. Do not repeat.
+- [x] [Static export and review fixes](../testcases/reports/2026-12-30_coord46.md#static-gallery). The former path reused the same image set in both languages and read an outdated input by default. TWINS: searched the generator, its private source and both language outputs for shared image selection and localStorage keys. Both languages use the new static template. The private review path remains separate.
+- [ ] Publish only under the owner's authority. The corrected exports are local. Verify the actual hosted gallery after deployment.
+
+**Status:** 🟡 In-game thumbnails accepted. Public gallery deployment remains open. See the 30 December update above. The original f17 record follows.
 **Severity:** S2, player-visible in every English Full of 0.5.0, not published yet
 **Version/build:** Full 0.5.0, candidate b1866ce84ae0, private 53ff86b
 **When/context:** [OWNER] 26 December 2026 21:41 Minsk · «Иконки Мука и Пиво в англ и в ру версию разные станут?»
