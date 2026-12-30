@@ -114,6 +114,7 @@ Before each operation, open its linked **Details** section by heading. Read only
     `[OWNER]` 2026-11-13 18:57 · verbatim in `PROJECT_HISTORY.md` entry 2026-11-13 18:57 · 2026-11-18 19:19–19:20 (entry 2026-11-18 19:2x) · 2026-11-20 16:50–16:51 (entry 2026-11-20 16:50).
 
 16. Use the last requested foreground or background route and check for a running copy before launching. Follow 16a for Conan and 47 for KOMP. [Details](HOUSE_RULES_REFERENCE.md#rule-16).
+    **Until 7 January 2027 the main screen and the whole computer are ours.** KRINIK is away from it. Games and editors stand in front without a warning to him, the machine lock and the protection of his data stay. From 7 January on the usual order holds again. [OWNER] 30 December 2026 20:45 Minsk · [His words](PROJECT_HISTORY.md#screen-until-7-january). <!-- attribution-ok: his words stand in the linked entry -->
 
 17. Verify UI by eye at 720p, 1080p, 2K and 4K. Check readability, scaling and controls against the approved design. [Details](HOUSE_RULES_REFERENCE.md#rule-17).
 

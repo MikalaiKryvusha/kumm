@@ -210,6 +210,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0950 · 2026-12-30 · ❌→✅ · #oblivion #tools #scripts #compiler
+class: a-program-of-windows-is-a-library-too
+mechanized: testcases/tools/obscript/cs_compile.py, `game` and `plugin`.
+**Context:** KRINIK ordered the Construction Set as the reference of our small compiler. It is an editor of 2006 with windows and no command line.
+**Tried / did:** Unpacked the setup with a ready tool, never ran it. Looked in the public source of the Extender for the call behind its button, then made the same call from outside, into the running set. Three falls at the start, each read from its log or in the debugger before the next change.
+**Result:** 88 scripts of the game in eleven seconds, all equal to ours. The first use found that two of our scripts keep their references in another order than the set, and proved the same day that the meaning is equal.
+**Lesson:** Before clicking through an old program look for an extension with public source, it names the function to call. Whatever a foreign program may write in the owner's documents is copied before its first start, this one deleted a file there.
+**Repro:** `python -B -I -X utf8 testcases/tools/obscript/cs_compile.py game 88`. [Report](testcases/reports/2026-12-30_coord063.md).
+
 ### EXP-0949 · 2026-12-30 · ❌→✅ · #oblivion #testing #release #process
 class: agent-words-as-owner-rule
 mechanized: no. The guard would have to know who wrote a sentence. Rule 63.2 now carries his words, the check is a search of PROJECT_HISTORY.md for the quotation before «your rule» is said to him.

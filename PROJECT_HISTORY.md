@@ -148,6 +148,9 @@ KNOWLEDGE: EXP-0941 and 0942, house rules 37 and 48, game and automation routes,
 <a id="last-on-opus"></a>
 [OWNER] 20:31 Minsk, to coord062, on the successor coord063 · «Он будет финальным работником на опусе сегодня. Остальных поднимайте на астра 6.3»
 
+<a id="screen-until-7-january"></a>
+[OWNER] 20:45 Minsk, to coord063, on hearing that the Construction Set was kept off his screen · «Можно выводить на экран, компьютер полностью в вашем с кодексом распоряжении» · «Меня не будет за компьютером до 7-го января. До этого времени основной экран можете использовать смело»
+
 <a id="basic-actions"></a>
 [OWNER] 18:05 Minsk, to coord061, on the report that talk, taking things and doors of the general player had not run yet · «Научитесь это все быстро и эффективно делать в игре. Это инструментарий базовых действий, которые постоянно в игре будут использоваться для тестов многих модов. Этот инструментарий должен у нас быть отлажен, чтобы мы через него быстро и умело работали.»
 
