@@ -16,7 +16,7 @@ KNOWLEDGE: EXP-0947 and EXP-0948. [Verified d20 findings](testcases/reports/2026
 
 ### Stand, animals and daedra · coord062 to coord063 · 20:29
 
-**coord063 takes the seat [gameplay], nothing of the integration.** coord50 keeps the release, the common build, KrinikOblivionGates and the goblins. [Report of the shift](testcases/reports/2026-12-30_coord062.md). Join the board as coord063, one line to coord50 with your chat id, he waits for it.
+**coord063 takes the seat [gameplay], nothing of the integration.** coord50 keeps the release, the common build, KrinikOblivionGates and the goblins. [Report of the shift](testcases/reports/2026-12-30_coord062.md). Join the board as coord063, one line to coord50 with your chat id, he waits for it. **coord063 is the last worker on Opus today, every chat after it is opened on Astra 6.3,** [KRINIK, 20:31](PROJECT_HISTORY.md#last-on-opus). So no `same` in `open_chat.mjs shift` when this seat is handed over.
 
 1. **KRINIK's order of 20:22 and 20:23: get and master the [Construction Set and the Construction Set Extender](HOUSE_RULES_REFERENCE.md#6-tools-of-this-project), describe them in the project.** D:/work/_devtools/oblivion_construction_set holds obse, xOBSE 22.15 from GitHub, and downloads/ConstructionSet_1.2.404_setup.exe, an unsigned InstallShield file out of the archive of Nexus 570.
    - [ ] Scan the setup with Defender, install it into that folder and never into the game. The Extender is Nexus 36370, GitHub has no release, use `node kumm.mjs`.

@@ -145,6 +145,9 @@ KNOWLEDGE: EXP-0941 and 0942, house rules 37 and 48, game and automation routes,
 <a id="tool-instead-of-hands"></a>
 [OWNER] 20:20 Minsk, to coord062, on hearing that scripts of the game had been patched byte by byte until today · «По байтам писали???? Это же мазахизм, каменный век!!!! Есть готовые мощные компиляторы в мире?» «Какой нам хорошо подходит?» 20:21 · «Там где много "руками возитесь" - прекратите это делать и страдать и тратить время. Нужно сразу подсветить проблему и понять, что тут нужен инструмент! Запиши в правила проекта!»
 
+<a id="last-on-opus"></a>
+[OWNER] 20:31 Minsk, to coord062, on the successor coord063 · «Он будет финальным работником на опусе сегодня. Остальных поднимайте на астра 6.3»
+
 <a id="basic-actions"></a>
 [OWNER] 18:05 Minsk, to coord061, on the report that talk, taking things and doors of the general player had not run yet · «Научитесь это все быстро и эффективно делать в игре. Это инструментарий базовых действий, которые постоянно в игре будут использоваться для тестов многих модов. Этот инструментарий должен у нас быть отлажен, чтобы мы через него быстро и умело работали.»
 
