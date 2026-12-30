@@ -42,6 +42,8 @@ Enter each route with a checked implementation, matching recipe and verified rec
 - [ ] One acceptance play of all commands on one loaded world, run by one line, with a table of seconds and the limit for each. Target: no step waits longer than the game does, apart from the 45 s and 30 s of a travel.
 - [x] Reman and Agni, three chests, six doors. Two people, two containers and two doors of different mods pass without a change of the tool.
 
+- [ ] The scripts of a run lie outside of Git, .work/coord061: prep.sh, fixed_prep.sh, chain.sh, parts.py, sheet.py, readnotes.sh. Move them beside play.py when the series of coord062 is over, and name them in ROUTE_STAND.md.
+
 ### 3 · Replace the slower path
 
 Use the observations from phase 2 to promote the validated routes. Reuse the components for another 0.6.0 case. Check a fresh session can start without rediscovery and demonstrate the same refusals. Retire only superseded instructions and preserve the original evidence. The operational plan for each later phase follows the previous review.

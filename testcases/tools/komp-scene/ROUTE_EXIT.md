@@ -1,5 +1,7 @@
 # System exit in three operator decisions
 
+**Before the first step:** this route refuses once a page of the hero, the map of the command markers or a menu has been open in the run, «no independent closed-inventory evidence», and the refusal blocks the session, d20ru61a op217. End such a run, and every run whose question is not the exit, by [route_end.py](route_end.py), d20enfull61a op250, code 0. A run that has fallen goes back by [route_recover.py](route_recover.py). [Runs](../../reports/2026-12-30_coord061.md#runs).
+
 [TESTED: 2026-12-30 · Full RU d20, testcases/reports/2026-12-30_coord47.md](../../reports/2026-12-30_coord47.md#installed-d20). In d20ru47a 013–018 the three deterministic file gaps measured 0.376, 0.345 and 0.666 s, totalling 1.387 s against the prior 22.586 s. Two independent visual decisions accounted for separate gaps of 18.148 and 12.484 s. Verified the complete terminal intent, original PID and birth, ACK, code 0, guard 0 and 64 restored. Run test_route_d20.py to replay the closed transcript.
 
 The original host and post19 publisher perform the six existing steps. The operator chooses to leave a verified gameplay scene, checks the System page, then checks the desktop warning. No client approves its own picture.
