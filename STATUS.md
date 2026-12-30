@@ -1,5 +1,21 @@
 # KUMM — Current Status
 
+## 30 December 2026 · Coordinator 47
+
+16:11 Minsk · Feedback on customized 0.5.0 received privately. Three GPU hangs and a separate access violation. The archive alone does not establish cause. Nikolai sent the reply himself. No player contact or release action by the coordinator. Keep the report and attachments private. Prioritize whole-route time over individual millisecond changes.
+
+15:49:59 Minsk · Full RU SynthVoiceRu d20 installed through the launcher with a single replacement. Source 0bfef07 in feature/060-integration. Recipe db5d91377e27c16f8265782e8609668e6c3c73daacceb7511b25dcbc67287bcb. Both receipts ca0c82373de1be77af9b3bf7b1e08bc9d2baaaa00aec7a371087a5f067d7c825 in .work/coord47/pair20. Keep pre20 and prefs19. [Installed d20](testcases/reports/2026-12-30_coord47.md#installed-d20). D2 chest and crate separately targeted, no activation. Game closed at 16:05, restored 64, verified both settings archives, 901 hashes and both receipts, FREE. Do not reuse d20ru47a.
+
+[OWNER] 15:15 Minsk · «У тебя есть два стенда». Use both for independent logic branches, one for visuals and performance. [Trial limits](testcases/reports/2026-12-29_logic_memory.md) and [retained settings](HOUSE_RULES.md#retained-settings-backups). The earlier d15 paired test does not bind d19. [AI] Current planning range 23–41 working hours, central estimate 31, excluding publication approval. Reassess after the first paired quest cases. [/AI]
+
+Sole operator coord47 took over from 46 at 14:53 Minsk. Same release-day order and remaining queue below. npc45 completed the Anvil, seven furniture and repeat payment controls offline. All seats from shift 45 closed, do not wake. d19ru47a closed at 15:21, all files and settings verified. [Owner order](PROJECT_HISTORY.md#30-december-2026--game-automation-by-response) · distribute test automation work and replace slow methods with verified improvements. [Epic 88](plans/88_EPIC_game_automation.md), plans 89–93. Prioritize minutes on the complete path.
+
+Three active Astra helpers from 15:28. Keep the game and integration with coord47. Worktrees .work/ft_<seat>, branches feature/<seat>. Check live availability on entry.
+
+- vision47 · 0934cd8f-f209-4da3-981e-d2f58d32cb5b · [visual_checks] OpenCV lock and action, then exit dialog controls.
+- routes47 · 377594a4-0f22-4a33-aed4-4c90ccad6ffd · [ui_routes] one focus response, then QuestAdded route.
+- pair47 · 0a4d70b0-ddfc-4ef9-b80f-18dd50cc8f35 · [dual_stand] d19 protected paired logic trial, then B0 and B3.
+
 ## 30 December 2026 · Coordinator 46 to 47
 
 **[KRINIK's order](PROJECT_HISTORY.md#30-december-2026--release-day)** · Finish, check and repair all thirteen approved additions for 0.6.0 today. Work autonomously with the remaining seats. Focus on his playable build. No publication, replies to players, VPN changes or new seats without his word. He accepted the [actual list thumbnails](testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru) at 14:43, then ordered the handover. Do not repeat the icons, private desks, four flames, initial Agni agreement or normal tavern exit on unchanged inputs.

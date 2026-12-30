@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game test automation"
+  short_description: "Drive game tests by confirmed UI and engine signals"
+  default_prompt: "Use $game-automation to build and measure a game test route in KUMM."

@@ -1,0 +1,25 @@
+{
+  "pack": "komp051/d20",
+  "catalog": "db5d91377e27c16f8265782e8609668e6c3c73daacceb7511b25dcbc67287bcb",
+  "receipts": "coord47/pair20",
+  "receipt": "ca0c82373de1be77af9b3bf7b1e08bc9d2baaaa00aec7a371087a5f067d7c825",
+  "heart": "391276ee3e5f72acfe4ea4b57b931d4e40cd32917359965b78c56ce3c93b87ac",
+  "outer": "252925c7e58d0a910d128634826f61b3c9d910be36853444deca32ae1782485a",
+  "archives": "owner_settings/OblivionRemastered",
+  "previous_recipe": "c233b69b7ffeaddb37c66d0dfadd29448fde06adb5175a0b8a89eae331ef1288",
+  "files": 901,
+  "slot": 111,
+  "game_sha": "bb14a12bc70888904c026126efa143b97411f064e04577157a13c12e4110b8a0",
+  "tools": {
+    "komp_hidden.py": "e8ddee6dc2d03631eef8397306235840c77cb3a729656b6428dfdfc26722f29b",
+    "komp_hidden_still.py": "fc10cdd5897f0dcfbdfb30b9a4e5418d6c250e3ed0e49d4ed7b86553de6effaf",
+    "komp_enter.py": "dd6da6ffc417b557707781c7eecac8e4f765364f96e15cb17b799a9855fc43e0",
+    "komp_live.py": "8f8a299a4579a743b010e49fa0fbeed39031ea8b1fd12850f4dd5833a68c3ae7",
+    "komp_forms.py": "1f9b8277c14117f174c4799a9c7b6658a4f2daf6be6c000a8208ce84a3539f50",
+    "komp_saves_back.ps1": "1de1af54686cfaac2d3f3ed156002b23ab504b82549369365ca6b66fcb43984c",
+    "komp-scene/channel_guard.py": "754a5a192825a0e13b9ba991b15d50737f76013d0e86138a9159c0760a427c0b",
+    "komp-scene/scene.py": "6d3b71c8080abefe0fd11b0a46a2e1e5abe6faf8ee8fcda017df365f8b94ea4c",
+    "komp_live_read.lua": "f9424bd18a4495cbb95c8e943fad637be117b1b0644b96c16e32082780759757",
+    "komp_settings_backup.py": "5fd5d3e41c79554aada90a5f2378b7741cb1cb9a50aac4e3414ede1d99cc997f"
+  }
+}

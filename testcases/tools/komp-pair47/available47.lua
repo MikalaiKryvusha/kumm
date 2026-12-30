@@ -1,0 +1,1 @@
+local ok,n=pcall(function() local pc=controller() local v=pc.Player.ViewportClient local c=v.ViewportConsole if not valid(c) or not c.ScrollbackText then return nil end return #c.ScrollbackText end) if ok and type(n)=="number" and n>=0 and n<=4096 then return "CONSOLE47 size="..n end return "CONSOLE47 unavailable"

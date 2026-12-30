@@ -8,11 +8,14 @@ Identify a lock, an action and a genuine exit question without any input. vision
 
 ## Steps
 
-- [ ] “Find visual primitives on independent frames.” Use the private OpenCV environment and keep pixels out of git. Record resolutions, regions, score cutoffs and duplicate rejection. Use frame 1111 for the lock and E glyph, reserve 2266 for validation.
-- [ ] “Find visual primitives on independent frames.” Check 1421, 1563, 1667 and 2375 show the adjacent crate without a lock. Reject 0882, 2160, 2449, blank, duplicate and wrong-scale cases.
-- [ ] “Find visual primitives on independent frames.” Use the previous RU confirmation for a reference and test on an independent run. Reject the load question, menu and transition. A match never authorizes confirmation.
-- [ ] “Find visual primitives on independent frames.” Time decoding separately from matching. Compare the same primitives on cropped and full frames. Report false positives, misses and a repeatable command.
+- [x] “Find visual primitives on independent frames.” Use the private OpenCV environment and keep pixels out of git. Record resolutions, regions, score cutoffs and duplicate rejection. Use frame 1111 for the lock and E glyph, reserve 2266 for validation.
+- [x] “Find visual primitives on independent frames.” Check 1421, 1563, 1667 and 2375 show the adjacent crate without a lock. Reject 0882, 2160, 2449, blank, duplicate and wrong-scale cases.
+- [x] “Find visual primitives on independent frames.” Use the previous RU confirmation for a reference and test on an independent run. Reject the load question, menu and transition. A match never authorizes confirmation.
+- [x] “Find visual primitives on independent frames.” Time decoding separately from matching. Compare the same primitives on cropped and full frames. Report false positives, misses and a repeatable command.
+- [x] “Find visual primitives on independent frames.” Add a per-game JSON catalogue and generated UTF-8 TSV with one searchable Russian line per key. Keep identical samples once as lossless WebP. Check a round trip, duplicate, damaged sample, unsupported variant, natural-language query and a region-only read without a full-frame dependency.
 
 ## Risk
 
 A different language or scale can invalidate a template. Require explicit evidence before extending coverage.
+
+[30 December evidence and limits](../testcases/reports/2026-12-30_coord47.md#tool-verification).

@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[Quest state and installed furniture](../../../OblivionRemastered/researches/132_instances.md#guild-furniture-base-rows) · [Native running predicate](../../testcases/tools/komp-pair47/PAIR.md#native-getquestrunning) and [two separate targets on d20](../../testcases/reports/2026-12-30_coord47.md#installed-d20). Keep running, completion and a submitted console command distinct.
+
+[Guild furniture base rows](../../../OblivionRemastered/researches/132_instances.md#guild-furniture-base-rows) · Check the base type before reading contents. The actor layout fails for a chest or cupboard. [Full RU d19](../../testcases/reports/2026-12-30_coord47.md).
+
 [English inventory icons and models](../../../OblivionRemastered/researches/132_instances.md#english-inventory-icons-and-models) · [D19 RU and EN](../../testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru). Use a left-list 4K crop, then compare the resolved texture and item. The right 3D model is separate.
 
 [First acceptance at the Broken Barrel](../../../OblivionRemastered/researches/132_instances.md#first-acceptance-at-the-broken-barrel) · [Full d19](../../testcases/reports/2026-12-30_coord46.md#first-acceptance) stage 10 without a prior refusal. No key. Normal desktop exit succeeded.

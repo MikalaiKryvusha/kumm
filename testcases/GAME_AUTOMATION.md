@@ -1,0 +1,16 @@
+# Game automation · operator entry
+
+After recovery visual_series.py selected 12 d19ru47a phases from 24 candidates and four named screenshots. Three references read separately. [One-command frame selection](tools/komp-scene/VISUAL_SERIES.md). Prioritize elapsed minutes per verified player route. [Installed d20](reports/2026-12-30_coord47.md#installed-d20) confirms the short QuestAdded and target path.
+
+Use /game-automation and /game-knowledge. [Orders](../PROJECT_HISTORY.md#30-december-2026--game-automation-by-response) · [procedures and examples](tools/komp-scene/AUTOMATION.md) · [first measured run](reports/2026-12-30_coord47.md#automation).
+
+1. Verify the last result on the relevant build. Choose the next player-visible observation. Reuse the game's supported setup. Keep isolated logic branches on two stands when supported and performance on one. [Restore and concurrency limits](reports/2026-12-29_logic_memory.md). Confirm guard and both backups before any launch.
+2. Use a method for each screen or component. Match the live player, native object, mounted appearance, active widget text and collision. KOMP has separate native and mounted bases. Check both. Let the first confirmed reply choose the next branch, with a deadline. An action acknowledgment alone proves submission. Stop on uncertainty. Do not retry an uncertain input.
+3. Use OpenCV only for visual evidence, with small regions, independent positive and negative captures and an ambiguity check. Keep control decisions separate. Never poll all widgets every frame. Preserve 30 seconds in the loaded world for UE5 and the travel guard. A fresh prompt after a camera turn needs the correct live response.
+4. Run the checks in the linked guide. Report elapsed time in the game, response time and gaps separately. Save the largest avoidable gap, its cause if known, a failing example and the measured improvement. Keep a compact link here. For a repeated result cite its scope and previous report. Recovery always comes first.
+
+The registered work area covers the reusable scenario tools. For a new wrapper add its actual invocation to the registry and test both clients. Read these notes even when using variables or an unrecognized wrapper.
+
+Full RU d19: use visual_parts.py for prompt and exit evidence only. Load buttons score 0.978, require both warning lines and question. [Visual controls](tools/komp-scene/VISUAL_PARTS.md) · [independent replay](reports/2026-12-30_coord47.md#opencv).
+
+Full d19: two blank EN group captions coexist with visible Latin controls. The centered red reticle occurs on both prompt rows. [Red reticle and caption checks](tools/komp-scene/VISUAL_EVIDENCE.md). Missing red pixels never prove permission. [Rule 37](../HOUSE_RULES.md) requires lossless WebP for pixel measurements. Keep one copy per unique sample. A region and a semantic key suffice for routine lookups.

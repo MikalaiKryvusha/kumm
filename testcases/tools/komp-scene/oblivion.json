@@ -1,0 +1,685 @@
+{
+  "version": 1,
+  "method": "TM_CCOEFF_NORMED",
+  "duplicate_radius": 2,
+  "sources": {
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\1111.webp": "439f064dfe8737ebb083491bb6c61892cef9051eb6aa758329627bab49ca5e5e",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2266.webp": "664c9a8caeeae3fec87e746d73e1e681728f17c57f68fa14beeee1db5a595ce6",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2375.webp": "648a34fb164a646c068eef6ad30277e55cb261d116058fccfa1275f95354c165",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2160.webp": "965ffa614d830092e452067005fdb037cacf82ec103b01a3cc67552bf83ddecd",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2199.webp": "ee604cb46a6b73647a6358f0ce32f2ab638163ef7083f886b24e05906cbf3d96",
+    ".work\\coord33\\runs\\d19ru46b\\menu44_confirm.webp": "c0ee2ae365f4cd5a8d92924227dfba5390297bb211e1916d0c589a81e0c2c716",
+    ".work\\coord33\\runs\\d19ru47a\\menu44_confirm.webp": "e120d42a62eb3cc1b4c921377e836defc6cbcd4c89700b0451f6d95e98dc0e8e",
+    ".work\\coord33\\runs\\d19ru47a\\choice.webp": "d2cfe8fe353f6f7164437e2b7d62d86ac493bba998926b7f3888d4a46388bdd5",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru46b\\0970.webp": "7a4b5139b9f88ab6b228100e311d46c7ac3480f55bc6da15d33f3d8ea1d56397",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2479.webp": "87ac1573237389757d627ebefe253ee98f3232f4205adee89b544b68c8aafc00",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2478.webp": "960eb5f604b66fb7964e5098afcf3c42e860c22050fceee2a790409d544cee17",
+    ".work\\coord33\\runs\\d1743ruroute45b\\rows_open_0.webp": "ee3d7a7fdbc1bc266b62cbff9eb594468252f2168ccb4b10b1721811e1417a15",
+    ".work\\coord33\\runs\\d19ru47a\\rows_open_0.webp": "45e731778c2a8ece23be165aa64b727c3926492fde2a2d8fd60d5156271662d4",
+    ".work\\coord33\\runs\\d19ru47a\\rows_expand_1.webp": "e7708b553fda366353749fb1408c23efbc766954f5de212c8377c2e9e0cb870b",
+    ".work\\coord33\\runs\\d19en46c\\rows_open_0.webp": "0cc9142820061bd60c490bb25ee76405d79d58b052b84e15c524dd6edd9e664d",
+    ".work\\coord33\\runs\\d19en46c\\rows_expand_1.webp": "1a8bf2b6234639d04ab19cc005246cac66f71eda993033a9b93e0b721a9b30f8",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0225.webp": "5374f5b0446e1420c4c0efd5afaf0cf79a0579ee84f53220ab1c5ed042e628db",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0230.webp": "e692eb1368087f33f37b49288a52924c6b4c9114d0945a9d5e4da42f53f61420",
+    "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0220.webp": "439d3712e3c5743ca3c70d535c7ccae0604d196622dda09ea2040d162024e217",
+    ".work\\coord33\\runs\\d20ru47a\\menu44_confirm.webp": "7a1f578c78a8061d4575347eb1bbdb7940c7c340c838a45279951595285cadba",
+    ".work\\coord33\\runs\\d20ru47a\\choice.webp": "88f57574a44aa08c30bfddf32b93131b19ef77683f5b4a3bbbd72cc692cbbf5f",
+    ".work\\coord33\\runs\\d20ru47a\\rows_open_0.webp": "eb4366e6816c73a6a0c9d00d04c365fd057033b788ad5ebc1788d752e5056944",
+    ".work\\coord33\\runs\\d20ru47a\\rows_expand_1.webp": "c606f811bda005e03bfc8417d5c0e6afd3ca49f1d73b8879aefa64021b53fe6c"
+  },
+  "items": {
+    "container.lock": {
+      "screen": "HUD",
+      "description": "Маленький светлый замок под названием сундука, рядом с уровнем сложности. Показывает, что сундук заперт. Красный значок у прицела отдельно предупреждает о краже.",
+      "variants": [
+        {
+          "box": [
+            607,
+            464,
+            15,
+            17
+          ],
+          "region": [
+            511,
+            420,
+            207,
+            105
+          ],
+          "threshold": 0.83,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 32,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\1111.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2266.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2375.webp"
+            ],
+            "d20/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0225.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0230.webp"
+            ]
+          },
+          "sha256": "fbe3890e9a3d3f5813e864b12a29735671a9884417b41d5c0e53a70202214b3c"
+        }
+      ]
+    },
+    "container.key": {
+      "screen": "HUD",
+      "description": "Буква E в рамке слева от слова «Открыть». Подсказывает, какой клавишей открыть ёмкость. О праве забрать вещи по ней судить нельзя.",
+      "variants": [
+        {
+          "box": [
+            600,
+            506,
+            17,
+            22
+          ],
+          "region": [
+            504,
+            462,
+            209,
+            110
+          ],
+          "threshold": 0.83,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              -20
+            ]
+          ],
+          "max_error": 32,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\1111.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2266.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2160.webp"
+            ],
+            "d20/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0230.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0220.webp"
+            ]
+          },
+          "sha256": "4c1f28381817423c1c7a156d7b6e1d501560b38a3673f8d053bdeaf98dc2b6cd"
+        }
+      ]
+    },
+    "container.open": {
+      "screen": "HUD",
+      "description": "Слово «Открыть» справа от клавиши E под названием предмета. Оно подсказывает действие. Брать чужие вещи игра может запретить.",
+      "variants": [
+        {
+          "box": [
+            621,
+            509,
+            63,
+            18
+          ],
+          "region": [
+            525,
+            465,
+            255,
+            106
+          ],
+          "threshold": 0.83,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              -20
+            ]
+          ],
+          "max_error": 32,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\1111.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2266.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2160.webp"
+            ],
+            "d20/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0230.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0220.webp"
+            ]
+          },
+          "sha256": "468841e7f7223ec0374cfdd3a98fb75dcd644425e2715cf72506a78acb9c899f"
+        }
+      ]
+    },
+    "reticle.theft": {
+      "screen": "HUD",
+      "description": "Красный значок в центре прицела предупреждает о краже. Он виден и над ящиком без замка. Красная надпись под прицелом обозначает сам предмет.",
+      "variants": [
+        {
+          "box": [
+            632,
+            352,
+            16,
+            16
+          ],
+          "region": [
+            604,
+            324,
+            72,
+            72
+          ],
+          "threshold": 0.9,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 10,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\1111.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2375.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2199.webp"
+            ],
+            "d20/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0230.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d20ru47a\\0220.webp"
+            ]
+          },
+          "sha256": "b9700e06579d0a9d232885c81088b436d38900bebb12e13efc92ed5c0fecf811"
+        }
+      ]
+    },
+    "exit.question": {
+      "screen": "Выход из игры",
+      "description": "Первая строка вопроса о выходе в центре экрана. В ней есть слово «выйти». Вопрос о загрузке начинается похоже.",
+      "variants": [
+        {
+          "box": [
+            633,
+            362,
+            334,
+            25
+          ],
+          "region": [
+            537,
+            318,
+            526,
+            113
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": ".work\\coord33\\runs\\d19ru46b\\menu44_confirm.webp",
+          "checked": {
+            "d19/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d19ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d19ru47a\\choice.webp"
+            ],
+            "d20/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d20ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d20ru47a\\choice.webp"
+            ]
+          },
+          "sha256": "a6a16938d129a962d10685ccd534f64590eb75e42db1b7d6e4f072835d67a890"
+        },
+        {
+          "box": [
+            506,
+            290,
+            268,
+            20
+          ],
+          "region": [
+            410,
+            246,
+            460,
+            108
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru46b\\0970.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2479.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2478.webp"
+            ]
+          },
+          "sha256": "67dcf5993becc733ca713cfac9760769e618f5f2b222b03481db6fcf77f36a4b"
+        }
+      ]
+    },
+    "exit.game": {
+      "screen": "Выход из игры",
+      "description": "Слово «игры?» во второй строке завершает вопрос о выходе. Под ним отдельно выделено предупреждение о потере изменений.",
+      "variants": [
+        {
+          "box": [
+            769,
+            391,
+            62,
+            24
+          ],
+          "region": [
+            673,
+            347,
+            254,
+            112
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": ".work\\coord33\\runs\\d19ru46b\\menu44_confirm.webp",
+          "checked": {
+            "d19/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d19ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d19ru47a\\choice.webp"
+            ],
+            "d20/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d20ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d20ru47a\\choice.webp"
+            ]
+          },
+          "sha256": "b23601fc45ca0aa84eef0402016960f4560d14b303188b1db2b1a5986428c9ee"
+        },
+        {
+          "box": [
+            615,
+            312,
+            50,
+            20
+          ],
+          "region": [
+            519,
+            268,
+            242,
+            108
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru46b\\0970.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2479.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2478.webp"
+            ]
+          },
+          "sha256": "dde6c5f727d092d8efd7ab106b1396ebfccbe39c23224e2851b9056267573130"
+        }
+      ]
+    },
+    "exit.warning": {
+      "screen": "Выход из игры",
+      "description": "Жирная строка «Все несохраненные изменения» под вопросом о выходе. Она предупреждает о потере данных. В вопросе о загрузке этой строки нет.",
+      "variants": [
+        {
+          "box": [
+            633,
+            419,
+            334,
+            25
+          ],
+          "region": [
+            537,
+            375,
+            526,
+            113
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": ".work\\coord33\\runs\\d19ru46b\\menu44_confirm.webp",
+          "checked": {
+            "d19/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d19ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d19ru47a\\choice.webp"
+            ],
+            "d20/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d20ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d20ru47a\\choice.webp"
+            ]
+          },
+          "sha256": "0f3ba1cadf6737d12ab9dae867ab13e61f5aed2abfaf13192672218ce2848b12"
+        },
+        {
+          "box": [
+            506,
+            335,
+            268,
+            20
+          ],
+          "region": [
+            410,
+            291,
+            460,
+            108
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru46b\\0970.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2479.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2478.webp"
+            ]
+          },
+          "sha256": "00cc22b7a3e8b4c500e4f7ac22a866d4df998b3f5ab8ca9a5fd9f46ccf9ae55e"
+        }
+      ]
+    },
+    "exit.lost": {
+      "screen": "Выход из игры",
+      "description": "Слова «будут потеряны.» над кнопками выхода завершают предупреждение. В окне загрузки над кнопками только вопрос.",
+      "variants": [
+        {
+          "box": [
+            709,
+            446,
+            182,
+            26
+          ],
+          "region": [
+            613,
+            402,
+            374,
+            114
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": ".work\\coord33\\runs\\d19ru46b\\menu44_confirm.webp",
+          "checked": {
+            "d19/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d19ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d19ru47a\\choice.webp"
+            ],
+            "d20/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d20ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d20ru47a\\choice.webp"
+            ]
+          },
+          "sha256": "36eda02f1ce5cbaaaaeb3941234f3ad7fb289396ca37bfcca936d3efc686a67f"
+        },
+        {
+          "box": [
+            565,
+            357,
+            150,
+            20
+          ],
+          "region": [
+            469,
+            313,
+            342,
+            108
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru46b\\0970.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2479.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2478.webp"
+            ]
+          },
+          "sha256": "4352cc6811d1fe656216a11496e5e89ad1733cb368717632e68e7cd9ff04457a"
+        }
+      ]
+    },
+    "exit.yes": {
+      "screen": "Выход из игры",
+      "description": "Кнопка «Да» внизу слева подтверждает выход из игры. Такая же подпись есть в окне загрузки. Сначала проверьте весь вопрос.",
+      "variants": [
+        {
+          "box": [
+            669,
+            506,
+            38,
+            31
+          ],
+          "region": [
+            573,
+            462,
+            230,
+            119
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": ".work\\coord33\\runs\\d19ru46b\\menu44_confirm.webp",
+          "checked": {
+            "d19/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d19ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d19ru47a\\choice.webp"
+            ],
+            "d20/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d20ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d20ru47a\\choice.webp"
+            ]
+          },
+          "sha256": "38944f591de7c2a3640039c1737a09ab0f8923ba55dbe043203e2c2f817bd03c"
+        },
+        {
+          "box": [
+            533,
+            405,
+            32,
+            25
+          ],
+          "region": [
+            437,
+            361,
+            224,
+            113
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru46b\\0970.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2479.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2478.webp"
+            ]
+          },
+          "sha256": "6fbe9cba4ee02c780fc67086798bdcbf2ce69e22a05a1e43adaed3cbd9d1b1cd"
+        }
+      ]
+    },
+    "exit.no": {
+      "screen": "Выход из игры",
+      "description": "Кнопка «Нет» внизу справа отменяет выход. Её подпись повторяется в окне загрузки. Различить окна помогает предупреждение над кнопками.",
+      "variants": [
+        {
+          "box": [
+            889,
+            506,
+            48,
+            31
+          ],
+          "region": [
+            793,
+            462,
+            240,
+            119
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": ".work\\coord33\\runs\\d19ru46b\\menu44_confirm.webp",
+          "checked": {
+            "d19/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d19ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d19ru47a\\choice.webp"
+            ],
+            "d20/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d20ru47a\\menu44_confirm.webp",
+              ".work\\coord33\\runs\\d20ru47a\\choice.webp"
+            ]
+          },
+          "sha256": "a9438178a606e3a9c012328f1905503ada6d691e42a157c2b7a84e70bc6dfa69"
+        },
+        {
+          "box": [
+            711,
+            405,
+            39,
+            25
+          ],
+          "region": [
+            615,
+            361,
+            231,
+            113
+          ],
+          "threshold": 0.95,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "max_error": 12,
+          "source": "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru46b\\0970.webp",
+          "checked": {
+            "d19/ru/1280x720/default/keyboard": [
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2479.webp",
+              "F:\\ai_sandbox\\KUMM_TEMP\\coord34\\d19ru47a\\2478.webp"
+            ]
+          },
+          "sha256": "f0297e8db65f7c7d51357e40374c78f3d7c7f3c59eb4f14a757b6055fdbbf3cc"
+        }
+      ]
+    },
+    "load.folded": {
+      "screen": "Загрузка игры",
+      "description": "Стрелка вправо слева от первой группы сохранений означает, что группа свёрнута. У раскрытой группы стрелка смотрит вниз.",
+      "variants": [
+        {
+          "box": [
+            354,
+            189,
+            24,
+            25
+          ],
+          "region": [
+            310,
+            185,
+            112,
+            33
+          ],
+          "threshold": 0.82,
+          "tolerance": 2,
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ],
+          "max_error": 18,
+          "source": ".work\\coord33\\runs\\d1743ruroute45b\\rows_open_0.webp",
+          "checked": {
+            "d19/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d19ru47a\\rows_open_0.webp",
+              ".work\\coord33\\runs\\d19ru47a\\rows_expand_1.webp"
+            ],
+            "d19/en/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d19en46c\\rows_open_0.webp",
+              ".work\\coord33\\runs\\d19en46c\\rows_expand_1.webp"
+            ],
+            "d20/ru/1600x900/default/keyboard": [
+              ".work\\coord33\\runs\\d20ru47a\\rows_open_0.webp",
+              ".work\\coord33\\runs\\d20ru47a\\rows_expand_1.webp"
+            ]
+          },
+          "sha256": "d902b94ce1f151228fa7c5c2df30c18348f2c5a69ecff74c5ca147bcaa5fa37c"
+        }
+      ]
+    }
+  }
+}

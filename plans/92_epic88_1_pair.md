@@ -8,11 +8,13 @@ Prepare independent B0 and B3 logic tests on a checked recipe. pair47 owns testc
 
 ## Steps
 
-- [ ] “Prove isolation before running two clients.” Replay the [d15 pair](../testcases/reports/2026-12-29_logic_memory.md), then demonstrate the old guard refuses d19. Bind recipe changes explicitly and retain every previous source and settings backup.
-- [ ] “Prove isolation before running two clients.” Reject a second copy of the same process, swapped reply, stale guard, early restore and a lost worker. Verify both exits must precede a single restoration.
+- [x] “Prove isolation before running two clients.” Replay the [d15 pair](../testcases/reports/2026-12-29_logic_memory.md), then demonstrate the old guard refuses d19. Bind recipe changes explicitly and retain every previous source and settings backup.
+- [x] “Prove isolation before running two clients.” Reject a second copy of the same process, swapped reply, stale guard, early restore and a lost worker. Verify both exits must precede a single restoration.
 - [ ] “Prove isolation before running two clients.” Prepare two independent branches and prove the observed running flag, stage, exact recipient and count are required. Refuse submitted alone, completion alone, a manual award or an unknown outcome.
 - [ ] “Prove isolation before running two clients.” Deliver the exact launch and cleanup instructions and offline evidence. Reserve the actual paired launch for the coordinator after confirming the supported build and free memory.
 
 ## Risk
 
 The older throughput sample excludes loading and does not guarantee capacity. If either binding fails, keep both original inputs untouched and record the block.
+
+[30 December evidence and limits](../testcases/reports/2026-12-30_coord47.md#tool-verification).

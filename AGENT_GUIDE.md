@@ -142,6 +142,8 @@ The coordinator's context thresholds apply only to the coordinator. Keep each ac
 
 ## Before every task — checklist
 
+For game test automation use /game-automation alongside /game-knowledge. Read the [working routes](testcases/GAME_AUTOMATION.md) before writing or running a scenario. Reuse the last verified method, measure the largest gap, improve the tool and preserve the regression case. [Owner decision](PROJECT_HISTORY.md#30-december-2026--game-automation-by-response).
+
 - [ ] Before sending any link to Nikolai, apply [house rule 57](HOUSE_RULES_REFERENCE.md#rule-57). Open the exact HTTPS URL and verify the requested content. When unavailable, give the essential content directly in chat.
 
 **Use a plan and a checklist for every task.** Open the relevant standard, method and accepted example before starting. Reuse the existing plan. For a small change, add a few checkboxes to the working note. Review this list when the scope changes and before reporting results.

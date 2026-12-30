@@ -18,4 +18,16 @@ After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alon
 
 9. Full d19 EN Inventory uses Miscellaneous for the newspaper. Left icons and right 3D models require separate evidence. [Verified and accepted thumbnails](../../testcases/reports/2026-12-30_coord46.md#english-text-with-synthvoiceru). Do not repeat this path for identical inputs.
 
+10. [Guild furniture](../../../OblivionRemastered/researches/132_instances.md#guild-furniture-base-rows) · Steam 1.512.105.0 Full RU d19: CONT 0x17 base rows at +0x58, actor +0x88 invalid for furniture. Verified six bases against guild exports. [Run](../../testcases/reports/2026-12-30_coord47.md).
+
+11. D19 RU D0: 0003566E uses native base 0001E116 and UE CGChest01 00159835 with a red Easy prompt. [D0 access](../../testcases/reports/2026-12-30_coord47.md#d0-access).
+
+12. Full RU d19 Wool-Watcher: chest 6F002138 overlaps crate 6F00303A. Both have visible meshes and collision. [D2 obstruction](../../testcases/reports/2026-12-30_coord47.md#d2-obstruction).
+
+13. D19 RU UE preview at (3239.4, -3829.9, 8284.2) gave independent aim and contact on chest and crate. [Preview only](../../testcases/reports/2026-12-30_coord47.md#placement-preview).
+
+14. D20 RU: GameRoute closed the diary popup and resolved chest and crate independently. Both had stealing=true, only the chest had a lock. [Installed test](../../testcases/reports/2026-12-30_coord47.md#installed-d20). Use this route for the two focus checks. The gameplay action and transfer remain open.
+
+15. Steam 1.512.105.0: the checked GetQuestRunning Eval tests bit 0 of QUST +0x78. Verify the executable, descriptor, identity and stable reads. This is a predicate, not a received command response. [Read-only checks](../../testcases/tools/komp-pair47/PAIR.md#native-getquestrunning).
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.

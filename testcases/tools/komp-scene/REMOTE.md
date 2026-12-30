@@ -1,5 +1,7 @@
 # KompScene · startup and transport
 
+For repeatable checks start with [response-driven scenarios, image evidence and timing](AUTOMATION.md). Reuse the active operator channel. Review the [closed d20 case](../../reports/2026-12-30_coord47.md#installed-d20) before revisiting either container.
+
 [Bug 320](../../../bugs/320_komp_scene_arena_crash.md) · The developer receiver uses the game-thread timer and defers the action by one frame. Check the installed receiver digest before a cold launch. Keep private actions and probes intact. A new receiver requires a fresh process. For one request ID, read received, loading, queueing, entered, initializing, checking, started, then returned or action-error. An explicit rejection can precede started. A missing reply still blocks the session regardless of the last stage. Do not retry an uncertain action.
 
 ## KrinikOblivionDevTools · Direct3D 12

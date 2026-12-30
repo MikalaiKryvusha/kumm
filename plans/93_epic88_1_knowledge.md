@@ -8,11 +8,13 @@ Make a fresh session retrieve and improve the current method. The coordinator ow
 
 ## Steps
 
-- [ ] “Keep the fastest verified method discoverable.” Validate the canonical skill and its client copies. A prompt about game automation should name the route. An unrelated prompt must stay quiet.
-- [ ] “Keep the fastest verified method discoverable.” Exercise the two real hook registrations in isolated sessions. Refuse an unread operation, accept it after the current read, invalidate on note change and compaction, and permit cleanup.
-- [ ] “Keep the fastest verified method discoverable.” Check a known recurrence, a new observation without a reference and the same observation with evidence. Stop must catch outstanding knowledge and release a completed handover.
-- [ ] “Keep the fastest verified method discoverable.” Link the fastest verified method to its prior evidence, scope, command and replacement criterion. Keep older results reproducible. Verify the registration after a fresh load.
+- [x] “Keep the fastest verified method discoverable.” Validate the canonical skill and its client copies. A prompt about game automation should name the route. An unrelated prompt must stay quiet.
+- [x] “Keep the fastest verified method discoverable.” Exercise the two real hook registrations in isolated sessions. Refuse an unread operation, accept it after the current read, invalidate on note change and compaction, and permit cleanup.
+- [x] “Keep the fastest verified method discoverable.” Check a known recurrence, a new observation without a reference and the same observation with evidence. Stop must catch outstanding knowledge and release a completed handover.
+- [x] “Keep the fastest verified method discoverable.” Link the fastest verified method to its prior evidence, scope, command and replacement criterion. Keep older results reproducible. Verify the registration after a fresh load.
 
 ## Risk
 
 A broad operation matcher can obstruct recovery. Exercise recovery first. Keep emergency exits independent of documentation and reminders.
+
+[30 December evidence and limits](../testcases/reports/2026-12-30_coord47.md#tool-verification).

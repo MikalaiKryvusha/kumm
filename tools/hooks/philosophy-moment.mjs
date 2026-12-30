@@ -47,6 +47,13 @@ function engineNote(event) {
         'Use /game-knowledge for the route. Check node .kaif/hooks/work-area-knowledge.mjs pending --current. ' +
         'Declare new facts with found before editing, record the evidence, or give the existing source with repeat.';
 }
+function automationNote(event) {
+    if (event.hook_event_name !== 'UserPromptSubmit' || /^\[RemoteLLM\]/.test(event.prompt)) return '';
+    if (!/game-automation|opencv|selenium|simplemmo|пут[ьи][ -]скрипт|(?:автоматизац|автотест|автоматик|тестов\S* (?:инструмент|фреймворк))|(?:провер|тестир|прогон|пульт)[^.\n]{0,60}(?:в игре|игр[ыуе]|стенд)|(?:game|komp) (?:test|automation|remote)|^resume\s+[\s\S]{0,60}координатор/i.test(event.prompt)) return '';
+    return 'KUMM · Use /game-automation and /game-knowledge. Read node .kaif/hooks/work-area-knowledge.mjs read automation. ' +
+        'Reuse the last tested route. Advance on engine and widget replies. For visual searches use small OpenCV regions. ' +
+        'Measure the largest gap, test the improvement and record the evidence before handover.';
+}
 const interval = 10 * 60 * 1000;
 const instruction = 'KAIF · PHILOSOPHY.md. When a finding calls for a principle, say so in ordinary chat immediately, before the next dependent action. State the observation, name the principle, explain the connection and the adjustment. Apply it, verify the result and report it. Skip principle commentary for routine results. Do not wait for this reminder.';
 
@@ -64,7 +71,7 @@ async function remind(event) {
 
     // Sample the helper roster independently of the ten-minute philosophy reminder.
     const {checkCoordinator} = await import('./coordinator-work.mjs');
-    const line = [engineNote(event), issueProgress(event), await checkCoordinator(root,event)].filter(Boolean).join('\n');
+    const line = [automationNote(event), engineNote(event), issueProgress(event), await checkCoordinator(root,event)].filter(Boolean).join('\n');
     const emit = text => {
         if (text) process.stdout.write(JSON.stringify({
             hookSpecificOutput: { hookEventName: name, additionalContext: text }

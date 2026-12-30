@@ -1,0 +1,11 @@
+{
+  "13": "focus 6F00303A 00029D73 BP_CrateClutterMiddleSame06_C /Game/Maps/VerticalSlice/L_PersistentDungeon.L_PersistentDungeon:PersistentLevel.BP_CrateClutterMiddleSame06_C_2147473894 TESObjectCONT /Game/Forms/worldobjects/container/CrateClutterMiddleSame06.CrateClutterMiddleSame06 label Ящик E | Открыть | Ящик",
+  "25": "focus 6F002138 0001E116 BP_TG01MethredhelsChest_C /Game/Maps/VerticalSlice/L_PersistentDungeon.L_PersistentDungeon:PersistentLevel.BP_TG01MethredhelsChest_C_2147473899 TESObjectCONT /Game/Forms/worldobjects/container/TG01MethredhelsChest.TG01MethredhelsChest label Сундук Метредель E | Открыть | Сундук Метредель | Легкий",
+  "26": "first 3217.8 -3832.0 8319.8 BP_TG01MethredhelsChest_C",
+  "29": "focus 6F00303A 00029D73 BP_CrateClutterMiddleSame06_C /Game/Maps/VerticalSlice/L_PersistentDungeon.L_PersistentDungeon:PersistentLevel.BP_CrateClutterMiddleSame06_C_2147473894 TESObjectCONT /Game/Forms/worldobjects/container/CrateClutterMiddleSame06.CrateClutterMiddleSame06 label Ящик E | Открыть | Ящик",
+  "30": "first 2842.7 -3795.5 8349.8 BP_CrateClutterMiddleSame06_C",
+  "5": "/Game/Maps/VerticalSlice/L_PersistentDungeon.L_PersistentDungeon:PersistentLevel.VAltarHud_2147482299.WBP_PrimaryGameLayout_C_2147482235.WidgetTree_2147482234.WBP_ModernMenu_QuestSkillPopup_C_2147474645.WidgetTree_2147474644.WBP_ModernMenu_QuestAdded_C_2147474640.WidgetTree_2147474639.qadd_button_quit.WidgetTree_2147474600.CanvasPanel",
+  "6": "continue",
+  "9": "focus 0003566E 00159835 BP_CGChest01_C /Game/Maps/Interiors/Methredhels_House/L_ICWaterfrontMethredhelsHouse_LevelInstance_6.L_ICWaterfrontMethredhelsHouse:PersistentLevel.BP_TG01MethredhelsChest_C_1 TESObjectCONT /Game/Forms/worldobjects/container/CGChest01.CGChest01 label Сундук Метредель E | Открыть | Сундук Метредель | Легкий",
+  "event": "BndEvt__WBP_ModernMenu_QuestAdded_qadd_button_quit_K2Node_ComponentBoundEvent_2_CommonButtonBaseClicked__DelegateSignature"
+}

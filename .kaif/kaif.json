@@ -49,6 +49,39 @@
         }
       ]
     },
+    "automation": {
+      "notes": "testcases/GAME_AUTOMATION.md",
+      "operations": [
+        {
+          "tool": "Bash",
+          "input": "(?:\\b(?:[Pp]ython(?:3|[.]exe)?|[Pp]y|[Ll]ua(?:[.]exe)?|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)\\b|\\$cv\\b)[^\\r\\n;|]{0,230}?(?:(?:test_)?(?:game_route|visual_parts|visual_catalog|visual_evidence|visual_series|feedback_archive|release_frames|route_timing|route_load|route_agni(?:_visit)?|solo47|guild_route|komp_guild_rows)\\.py|target_state\\.lua|(?:komp-scene/)?scene\\.py\\s+(?:tempmenu|widgets|kcscmd)|(?:compare325|agni326|door327|sale37|steps46|manual19|stand19|route_stand|launch20|pair)\\.py(?:\\\\?[\"'])?\\s+(?:read|bind|check|launch|approve|second|start|inside|inspect|run|prepare)|(?:start19|start47)\\.ps1)\\b(?![^;\\r\\n|]{0,65}\\b(?:cleanup|recover|restore|back|post|menu_exit|quit)\\b)"
+        },
+        {
+          "tool": "PowerShell",
+          "input": "(?:\\b(?:[Pp]ython(?:3|[.]exe)?|[Pp]y|[Ll]ua(?:[.]exe)?|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)\\b|\\$cv\\b)[^\\r\\n;|]{0,230}?(?:(?:test_)?(?:game_route|visual_parts|visual_catalog|visual_evidence|visual_series|feedback_archive|release_frames|route_timing|route_load|route_agni(?:_visit)?|solo47|guild_route|komp_guild_rows)\\.py|target_state\\.lua|(?:komp-scene/)?scene\\.py\\s+(?:tempmenu|widgets|kcscmd)|(?:compare325|agni326|door327|sale37|steps46|manual19|stand19|route_stand|launch20|pair)\\.py(?:\\\\?[\"'])?\\s+(?:read|bind|check|launch|approve|second|start|inside|inspect|run|prepare)|(?:start19|start47)\\.ps1)\\b(?![^;\\r\\n|]{0,65}\\b(?:cleanup|recover|restore|back|post|menu_exit|quit)\\b)"
+        },
+        {
+          "tool": "exec_command",
+          "input": "(?:\\b(?:[Pp]ython(?:3|[.]exe)?|[Pp]y|[Ll]ua(?:[.]exe)?|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)\\b|\\$cv\\b)[^\\r\\n;|]{0,230}?(?:(?:test_)?(?:game_route|visual_parts|visual_catalog|visual_evidence|visual_series|feedback_archive|release_frames|route_timing|route_load|route_agni(?:_visit)?|solo47|guild_route|komp_guild_rows)\\.py|target_state\\.lua|(?:komp-scene/)?scene\\.py\\s+(?:tempmenu|widgets|kcscmd)|(?:compare325|agni326|door327|sale37|steps46|manual19|stand19|route_stand|launch20|pair)\\.py(?:\\\\?[\"'])?\\s+(?:read|bind|check|launch|approve|second|start|inside|inspect|run|prepare)|(?:start19|start47)\\.ps1)\\b(?![^;\\r\\n|]{0,65}\\b(?:cleanup|recover|restore|back|post|menu_exit|quit)\\b)"
+        },
+        {
+          "tool": "shell_command",
+          "input": "(?:\\b(?:[Pp]ython(?:3|[.]exe)?|[Pp]y|[Ll]ua(?:[.]exe)?|[Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash)\\b|\\$cv\\b)[^\\r\\n;|]{0,230}?(?:(?:test_)?(?:game_route|visual_parts|visual_catalog|visual_evidence|visual_series|feedback_archive|release_frames|route_timing|route_load|route_agni(?:_visit)?|solo47|guild_route|komp_guild_rows)\\.py|target_state\\.lua|(?:komp-scene/)?scene\\.py\\s+(?:tempmenu|widgets|kcscmd)|(?:compare325|agni326|door327|sale37|steps46|manual19|stand19|route_stand|launch20|pair)\\.py(?:\\\\?[\"'])?\\s+(?:read|bind|check|launch|approve|second|start|inside|inspect|run|prepare)|(?:start19|start47)\\.ps1)\\b(?![^;\\r\\n|]{0,65}\\b(?:cleanup|recover|restore|back|post|menu_exit|quit)\\b)"
+        },
+        {
+          "tool": "Write",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,240}?(?:testcases/tools/(?:komp-scene/(?:test_)?(?:game_route|visual_parts|visual_catalog|visual_evidence|visual_series|feedback_archive|release_frames|route_timing|route_load|route_agni(?:_visit)?|solo47|guild_route|target_state|route_stand|route_exit|quest_ui|actions|scene|temp_action)|komp_guild_rows)|\\.work/coord\\d+[a-z]?/(?:[\\w.-]+/)*(?:compare325|agni326|door327|sale37|steps46|manual19|stand19|route_stand|launch20|pair))\\.(?:py|lua)\\b"
+        },
+        {
+          "tool": "Edit",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,240}?(?:testcases/tools/(?:komp-scene/(?:test_)?(?:game_route|visual_parts|visual_catalog|visual_evidence|visual_series|feedback_archive|release_frames|route_timing|route_load|route_agni(?:_visit)?|solo47|guild_route|target_state|route_stand|route_exit|quest_ui|actions|scene|temp_action)|komp_guild_rows)|\\.work/coord\\d+[a-z]?/(?:[\\w.-]+/)*(?:compare325|agni326|door327|sale37|steps46|manual19|stand19|route_stand|launch20|pair))\\.(?:py|lua)\\b"
+        },
+        {
+          "tool": "MultiEdit",
+          "input": "(?:\\*\\*\\* (?:Add|Update|Delete) File: |\"file_path\"\\s*:\\s*\")[^\"\\r\\n]{0,240}?(?:testcases/tools/(?:komp-scene/(?:test_)?(?:game_route|visual_parts|visual_catalog|visual_evidence|visual_series|feedback_archive|release_frames|route_timing|route_load|route_agni(?:_visit)?|solo47|guild_route|target_state|route_stand|route_exit|quest_ui|actions|scene|temp_action)|komp_guild_rows)|\\.work/coord\\d+[a-z]?/(?:[\\w.-]+/)*(?:compare325|agni326|door327|sale37|steps46|manual19|stand19|route_stand|launch20|pair))\\.(?:py|lua)\\b"
+        }
+      ]
+    },
     "games": {
       "notes": "games/ROUTES.md",
       "operations": [

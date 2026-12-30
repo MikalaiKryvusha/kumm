@@ -1,5 +1,45 @@
 # KUMM — Project History (the chronicle)
 
+## 30 December 2026 · Game automation by response
+
+[OWNER] 15:48 Minsk · «Можно ускорять то, что занимало десятки минут до десятков секунд? Вместо того, чтобы десятки миллисекунд уменьшать до единиц миллисекунд?»
+
+[AI] Optimize complete player checks first. Compare the time from the first eligible state to the last verified outcome and separately from launch to restoration. An isolated image search or a mock response cannot establish the savings. [/AI]
+
+[OWNER] 15:44–15:45 Minsk · «Где-то будешь хранить метаинформацию примитивов?» «Понятное описание примитива естественным языком будешь хранить?» «Греп дружелюбным индекс-справочник будешь делать?»
+
+[AI] [Plan 91](plans/91_epic88_1_vision.md) uses one metadata source per game, searchable descriptions and a generated one-line index. The earlier filename visual_catalog.json was provisional. Use oblivion.json and oblivion.tsv. [/AI]
+
+[OWNER] 15:29 Minsk · «Твоя работа в последние 4 дня над версией 0.6.0 совершенно неудовретворительна по скорости и качеству работы. Это бесит меня и показывает фундаментальный пробел в твоей самоорганизации рабочих процессов»
+
+[OWNER] 15:29–15:30 Minsk · «Планируй эпик.» «Запускай ревизию твоих рабочих процессов» «Пиши операционные планы» «Заводи issues на улучшения твоих рабочих процессов. Планируй это в работу. Реализуй»
+
+[OWNER] 15:41–15:43 Minsk · «Откуда ты взял, что в этом проекте разрешены PNG?» «Зачем тебе полные кадры?» «Я хранил примитивно и не оптимально. Понимаешь, как организтовать это совершенно просто и оптимально у тебя в KUMM?»
+
+[AI] [Epic 88](plans/88_EPIC_game_automation.md) applies rule 37 to the visual library. Use a short semantic reference, reuse the same pixels across supported variants and read the area required for a match. Keep the original run evidence separate. [/AI]
+
+[OWNER] 15:21 Minsk · «Вся автоматика у тебя должна работать МГНОВЕННО! ЧИТАЙ МОЙ ПРОЕКТ автоматизации Силениума и SimpleMMO RPG»
+
+[OWNER] 15:22 Minsk · «Учись строить пути-скрипты, завязанные на методы и DOM модели UI игры, привязывай автоматику к ответам игры под копотом»
+
+[OWNER] 15:23 Minsk · «Что требует визуального поиска - ставь и используй OpenCV, режь экраны на примитивы, которые твои скрипты будут быстро искать через OpenCV»
+
+[OWNER] 15:23 Minsk · «Учись лучшим практикам автоматизированного тестирования»
+
+[OWNER] 15:23 Minsk · «Развивай тестовые инструменты и фреймворки. Документируй знания, пути, приемы.»
+
+[OWNER] 15:25 Minsk · «Заведи хуки и скилы, которые будут запоминать для тебя и твоих последующих чатов это на будущее, чтобы не изучать это в  каждом новом чате снуля, а помнить из тобою же написанной документации, уметь это СКИЛАМИ, получать проактивные подсказки, напоминания и требования через ХУКИ»
+
+[OWNER] 15:25 Minsk · «Превращай себя в умного самостоятельного проактивного самообучающегося и самосовершенствовующегося инженера-разработчика-тестировщика»
+
+[OWNER] 15:27 Minsk · «Нарезай эту организационную работу твоим коллегам. Не делая тебя умнее в рабочих процессах и навыках мы погрязнем в твоем медленном неумелом ручном колупании с игрой - это недопустимо!»
+
+[OWNER] 15:28 Minsk · «Ты должен самосовершенствоватьсяи ускоряться, обучаться по мере работы с игрой, а не стоять на месте как каменный человек.
+
+Должен осваивать и применять более совершенные методы приёмы, и отказываться от устаревших, менее совершенных методов и приёмов»
+
+[AI] [Rule 48](HOUSE_RULES.md) and [measured baseline](testcases/reports/2026-12-30_coord47.md#automation). See the owner's Selenium page objects and SimpleMMO scenarios. The first matching state should advance the script immediately. [/AI]
+
 ## 30 December 2026 · Use and extend game knowledge
 
 [OWNER] 12:47:48 Minsk · «Записывайте ваши знания! Документируйте на будущее! Делайте пути, карты!!

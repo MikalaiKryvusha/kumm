@@ -1,0 +1,30 @@
+{
+  "pack": "komp051/d19",
+  "archives": "coord47/prefs19",
+  "catalog": "c233b69b7ffeaddb37c66d0dfadd29448fde06adb5175a0b8a89eae331ef1288",
+  "receipts": "coord45/quality45/release/switch314/lang46c-back",
+  "receipt": "8383df477df948835b9bbf08af5b806d9f2bb5779fc5574654c36869956f073f",
+  "evidence": "9ccf0a7569caff119a4b954883d4f334ab8a3a94539a214c5b81eb9b5abfdd27",
+  "previous_recipe": "07954cc705873cf64c4ddc43ed8e0374d5f3b8dd6b864c5cc29b18091dfde772",
+  "files": 901,
+  "game": "1.512.105.0",
+  "release": "0.6.0",
+  "game_sha": "bb14a12bc70888904c026126efa143b97411f064e04577157a13c12e4110b8a0",
+  "order": "d6daa21417af7f94e5bb7d77f9712e96ae0b4036170a358d3e4a4b10f2268426",
+  "heart": "61bbd15d17015188b857e18e6b5cce0f89ddf605630c000a03d0e276bee03d46",
+  "launcher": "d81083c0b9c33f13a0dda4a8bd2ff2ceb9ba503fa7c7bb5c0e87bdc994e1baf6",
+  "originals": "f1728ca8cd60412bbc6d14ae2a987a6173d9b87e9742a7a68ded293da5597959",
+  "single": "d19ru47a",
+  "guard": "247b988b90a816df82a5545761763467760b93f7c06c994f8be02c8829ad3b9a",
+  "seal": "69befee6b65a3f3100e5bc56b89c81925068815ef819b8bcb16c5e82dd66a034",
+  "stack": "coord45/drinks45/candidates/d19ru47a",
+  "sources": {
+    "base19.py": "79c60eeb173b10c8bd4021b054e0fee8d29b0b69513d417c12b37d4801696efb",
+    "entry19.lua": "787c81dc012802e77aecf6780b70ed23e51ad2707376a51e8b27bfdeeb2beb78",
+    "entry19.py": "19c2c5fcbefe8e5f8568d79761b52630adf44ad954e1b09ab6c239fbba869a17",
+    "manual19.py": "7879d5243ca96b3ffe1e200699911f3a36d53e85d0e64dd836a67aed2fbbf74c",
+    "menu19.py": "784069bd0bd07d522e12b29b46edfec6334ab8e6741c8d95f154b4790996b493",
+    "stand19.py": "6ac15fff5a9ae6efa0eb997389dac9e324739f5178c6c5505380f0391cc86e67",
+    "start19.ps1": "47d49115f685c5ab3180c43097b5c13604f1a5e13bf8fa3b7c8c326471ec4fe5"
+  }
+}
