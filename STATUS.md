@@ -23,7 +23,11 @@ At 18:09 Minsk coord49 (327c6b6c-55f9-4b8e-9782-a8cb297a4e42) accepted integrati
    - [ ] PERF by .work/ft_play60/testcases/tools/komp-scene/plays/PERF.md, one pair A1 and B1 against 0.5.0, about 30 minutes. The game stands in front of his screen and takes his keyboard, tell him by voice and in the chat before.
 5. **How a run goes.** KUMM_ROOT=D:/work/ai_sandbox/KUMM in every shell. `.work/coord061/prep.sh RUN LANG VOICE` after lease, settings copy and switch, start19.ps1 in the background, two looks by route_load.py, then `.work/coord061/chain.sh RUN N FILE.play ...` with EXTRA="--voice V --copies PAIR", the end by route_end.py. A run lives 2100 s. Behind an opened page of the hero the System exit refuses, d20ru61a op217, then only route_end.py. A run that has fallen: route_recover.py.
 6. **KRINIK's order of 18:05, [epic 88, phase 2a](plans/88_EPIC_game_automation.md).** play60 owns play.py, screen.lua, komp_evidence.py and their tests, he hands patches over, the operator applies them between runs. One request costs 295 ms, it was 931.
-7. Folders to clean when PERF is done: F:/ai_sandbox/KUMM_TEMP/coord061, .work/coord061/{review_tmp,fast}, *.wav. Keep the recordings of d20ru61a and d20enfull61a until the page has its pictures.
+7. **Open observation:** the notice of the game to turn back, «Вы не можете идти в эту сторону. Вернитесь назад.», at the shore of cell 006655, once, op114 of d20ru61a. coord49 reads the border regions in the files against 0.5.0 first. A border added by a mod would hold the release. [Found](testcases/reports/2026-12-30_coord061.md#found).
+8. **Owed:** one independent review of the kit as a whole, commits 8ed35adc to c3288df7, once, when KIT.play has passed to its end, house rule 31. The review of fa296995 is done, .work/coord060/review.md.
+9. Folders to clean when PERF is done: F:/ai_sandbox/KUMM_TEMP/coord061, .work/coord061/{review_tmp,fast}, *.wav. Keep the recordings of d20ru61a and d20enfull61a until the page has its pictures.
+
+KNOWLEDGE: EXP-0945 and EXP-0946, lines 18 to 20 of [the Oblivion route](games/OblivionRemastered/ROUTES.md), the first paragraph of [ROUTE_EXIT](testcases/tools/komp-scene/ROUTE_EXIT.md), the run chain in PROJECT_ARCHITECTURE_INTERNAL_MAP.md, rule 48 on the kit of basic actions.
 
 ## 30 December 2026 · Coordinator 48 to 49
 
