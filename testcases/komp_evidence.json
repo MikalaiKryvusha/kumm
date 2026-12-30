@@ -39,6 +39,32 @@
   "at": "2026-12-30 18:21",
   "seen": "2026-12-30 18:23 coord061: snow_wolf.webp and boar.webp, Снежный волк by name, big and white beside a common wolf, the trophy boar beside him, both stand on the ground"
  },
+ "M28@full/ru/SynthVoiceRu": {
+  "names": [
+   "ORWOUnleveled",
+   "KrinikOblivionNPCManagerAnimals",
+   "KrinikWorldCompatibility",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "ee0a8b688151118c3b9e2a202dda1ee0d16b0788dcc3d091cac515afe771d11f",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/KrinikOblivionNPCManagerAnimals.esp|c25b7e32436f5023",
+   "OblivionRemastered/Content/Dev/ObvData/Data/KrinikWorldCompatibility.esp|7b0a081422de9501",
+   "OblivionRemastered/Content/Dev/ObvData/Data/ORWOUnleveled.esp|ac37033870b4d4df",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/ORWOUnleveled.ini|6f19c4c132479eb5",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|9784e8ff30f97742",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|8736a46bb3ab7e74",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d20ru61a, played 2026-12-30 18:21",
+  "build": "d20",
+  "at": "2026-12-30 19:03",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu"
+ },
  "M29": {
   "names": [
    "Spirits.esp",
