@@ -327,7 +327,7 @@ For every KUMM project, keep the history of the relevant GitHub issue current du
 
 63. **A release is held only by what can spoil the game of a player.** [The verdict on 0.6.0](PROJECT_HISTORY.md#release-method).
     1. Freeze the candidate when all its mods are in. A new build is made for a crash, a lost thing or save, a blocked quest or an edition that does not start. Everything smaller waits for the next version.
-    2. One main check for each mod: it is there and works, seen in the game. Add a check only for a quest thing or a save that could be lost. The notes follow rule 42a. [AI] An agent, coord060, added at 17:58 that variants, frequencies and rare events wait until after the release. KRINIK never said this and asked on 30 December at 19:36 where it came from. Never quote it as his rule. Whether such a case waits is his decision, put to him case by case. [/AI]
+    2. One main check for each mod: it is there and works, seen in the game. Add a check only for a quest thing or a save that could be lost. The notes follow rule 42a. **The main mechanic of every mod is tested in the game before the release and never put off until after it.** What takes days in the game is tested with the clock of the game sped up, on the disposable save. A frequency is counted from the lists in the files. [OWNER] 30 December 2026 19:40 and 19:41 Minsk · [His words](PROJECT_HISTORY.md#mechanics-before-release). <!-- attribution-ok: his words stand in the linked entry -->
     2a. **The files are read before the game is opened.** One static pass over every record of every new mod: references, doors and keys, quest stages and their texts in both languages, models, lists, overwritten repairs, things placed inside one another. What the files prove is not played again. The game is asked for crashes, the look and smoothness. Every case has its risk and the plan has its exit, exhaustive testing is not a goal.
     3. Start both editions in both languages. Measure frames, memory and save size once against the released version. Check the page and the download.
     4. Count the holding checks before the first run and name the number to KRINIK. A list longer than two checks for each new mod is cut before anybody works on it.
@@ -346,6 +346,16 @@ For every KUMM project, keep the history of the relevant GitHub issue current du
     3. Exhaustive testing is impossible and not needed, principle 2 of ISTQB. Choose cases by risk, likelihood and damage, write the exit of the plan before the first run and stop there. Never list all branches of a quest as cases.
 
     [OWNER] 30 December 2026 17:51 Minsk · [White box first](PROJECT_HISTORY.md#white-box-first). <!-- attribution-ok: his words stand in the linked entry -->
+
+### A tool instead of hands
+
+65. **Much work by hand is a sign that a tool is missing. Stop, say so to KRINIK at once, get the tool.** [His words](PROJECT_HISTORY.md#tool-instead-of-hands).
+    1. The sign: the same step by hand for the second time, bytes or offsets counted by a person, a long list of small edits, a look at a picture for what a program could read. At the first sign name it in the chat in one line: what is done by hand, what it costs, which tool would do it.
+    2. Look for a finished tool first, in our own index and in the world. None fits: write a small one, prove it on known results, for example the scripts of the game compiled byte for byte.
+    3. The tool goes to the shared place with its row in the index the same day. The next one who meets the step uses the tool.
+    4. Scripts of Oblivion are written as text and compiled. Nobody edits compiled bytes any more.
+
+    [OWNER] 30 December 2026 20:20 and 20:21 Minsk · [His words](PROJECT_HISTORY.md#tool-instead-of-hands). <!-- attribution-ok: his words stand in the linked entry -->
 
 ## 2. Most critical routes
 

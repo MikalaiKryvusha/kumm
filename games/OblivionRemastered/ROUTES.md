@@ -54,4 +54,8 @@ After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alon
 
 20. Behind an opened page of the hero, the map of markers or a menu, the System exit refuses with «no independent closed-inventory evidence» and blocks the session. End such a run by route_end.py, a fallen one goes back by route_recover.py. [Runs d20ru61a op217 and d20enfull61a op250](../../testcases/reports/2026-12-30_coord061.md#runs)
 
+21. The stand sends tcai and tai at entry, nobody walks, fights or raids until both are sent once more. `begin OnLoad` of a reference comes only when its place was out of memory, `pcb` in an interior unloads the outside. Goblins far away walk in real time, about 100 units a second, a fast clock does not move them. [Run d20rumech62a](../../testcases/reports/2026-12-30_coord062.md)
+
+22. The launcher links a file of 64 MB and more to the payload on the same drive, KrinikOblivionInstall.cs MayShare. Such a file takes no room on D and gives none back, count copies and links apart before a switch. [Evidence](../../testcases/reports/2026-12-30_coord49.md#fixed-editions)
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.

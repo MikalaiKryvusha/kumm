@@ -128,6 +128,23 @@ KNOWLEDGE: EXP-0941 and 0942, house rules 37 and 48, game and automation routes,
 
 [OWNER] 19:36 Minsk, to coord062, who had called the wait for frequencies, raids and gates his rule · «По какому моему правилу коротких проверок??? Перескажи правило, как оно и где у тебя записано?» [AI] He had never given it. Coord060 had added the sentence to rule 63 at 17:58 as a reading of the words above. Rule 63 says so now. Whether the goblin raid and the reopening of a random gate are checked before the release is asked and open. [/AI]
 
+<a id="mechanics-before-release"></a>
+[OWNER] 19:40 Minsk, to coord062, on the proposal to test the goblin raid and the reopening of a random gate before the release · «Да "Игровое время на стенде можно ускорить." И проверить это можно за 10 минут быстренько, и это ценная проверка.» 19:41 · «А выпустить сборку без тестов механики, с отмашкой "наблюдения проверим после релиза" - это безответственно. Я потому и спросил, откуда это правило, так как меня возмутили твои слова.»
+
+[AI] Four mods had their main mechanic unproven in play and hold the release until it is seen: M31 the behaviour of animals, M32 daedra far from the gates, M33 a random gate that opens again, M34 the theft and the return of a goblin totem. [/AI]
+
+<a id="own-gates-daedra-animals"></a>
+[OWNER] 20:09 Minsk, to coord062, after the live checks of the gates, the goblins and the animals · «Можно отказаться от этих модов нексуса, и написать самим? Или те моды многое нам дают?» 20:10 · «Первые три из твоего списка пишем сами полностью, отказывается от исходников Нексуса» 20:12, the names · «KrinikOblivionGates» · «KrinikOblivionDaedraEncounters» · «KrinikOblivionAI».
+
+[AI] The first three of the list are the gates, Max Possible Oblivion Gates by Yofigi, 4040, the daedra in the wilds, Better Oblivion Crisis: Daedra Roam Wilderness by Arx Vallium, 309, and the animals, Dynamic AI Behavior: Animals, 2228. No file, record or text of theirs stays in the pack. His numbers stay: a site rests seven days of the game, the limit is 90 and 30 after the finale, the chance of daedra is 1, 4, 8, 4 and 2 % by stage. [/AI] 20:13 · «Эти три мода давай для 0.6.0 напишем, а то уже хотелось их брать в 0.6.0, а тут вот выяснилось, что их бы переписать самим по-хорошему. Хорошо, что выяснили» [AI] Coord062 writes KrinikOblivionAI and KrinikOblivionDaedraEncounters, coord050 writes KrinikOblivionGates, repairs the goblins and builds the pack. Enhanced Goblin Wars, 2973, stays and is repaired. [/AI]
+
+20:15 · «KrinikOblivionDaedraEncounters - я правильно говорю, что это отдельный мод? Он не часть генератора NPC?» 20:16 · «Погоди. Может наоборот просто идею про даэдра включить в KrinikOblivionNPCManager? Или оставить KrinikOblivionNPCManager - как ядро логики, а отдельное изменение по даэдра как опциональный самостоятельный мод KrinikOblivionDaedraEncounters?» 20:17, on the recommendation of the second · «Окей, второй вариант. Согласовали.»
+
+[AI] What he agreed to. KrinikOblivionNPCManager is the core, it alone owns the lists of encounters and throws the dice. It has one common entry, «add these creatures with this chance». KrinikOblivionDaedraEncounters names the daedra, the chance for every stage of the story and the size of the group. It writes to no list, does not work without the core and can be switched off alone. For 0.6.0 the entry grows out of KrinikWildlifeStages, the whole generator comes in 0.7.0 at the same place. [/AI]
+
+<a id="tool-instead-of-hands"></a>
+[OWNER] 20:20 Minsk, to coord062, on hearing that scripts of the game had been patched byte by byte until today · «По байтам писали???? Это же мазахизм, каменный век!!!! Есть готовые мощные компиляторы в мире?» «Какой нам хорошо подходит?» 20:21 · «Там где много "руками возитесь" - прекратите это делать и страдать и тратить время. Нужно сразу подсветить проблему и понять, что тут нужен инструмент! Запиши в правила проекта!»
+
 <a id="basic-actions"></a>
 [OWNER] 18:05 Minsk, to coord061, on the report that talk, taking things and doors of the general player had not run yet · «Научитесь это все быстро и эффективно делать в игре. Это инструментарий базовых действий, которые постоянно в игре будут использоваться для тестов многих модов. Этот инструментарий должен у нас быть отлажен, чтобы мы через него быстро и умело работали.»
 

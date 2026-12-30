@@ -58,6 +58,10 @@ step 2).
 
 ## 6. Tools of this project
 
+**Scripts of Oblivion are compiled from text,** [rule 65](HOUSE_RULES.md#a-tool-instead-of-hands). [obscript.py](testcases/tools/obscript/obscript.py) makes the fields of a SCPT record, `compile_script(text, refs)`. [Its test](testcases/tools/obscript/test_obscript.py) compiles the scripts of the game and wants every byte, 88 of 88 on 30 December 2026, what it does not know it refuses. Read a script of any plugin with plugin_scripts.py `PLUGIN WORD`, the place of a reference with plugin_where.py `PLUGIN NUMBER`. The reference to compare with is the Construction Set 1.2.404 of Bethesda with the Construction Set Extender, D:/work/_devtools/oblivion_construction_set, ordered by KRINIK on 30 December 2026. There so far: xOBSE 22.15 unpacked in obse, and the setup of the Construction Set from Nexus 570, an unsigned InstallShield file, SHA-256 34fd2cfb. Not installed and not run yet. The Extender has no release on GitHub, it comes from Nexus 36370.
+
+**The running game is read natively, without an operation of the desk.** In testcases/tools/komp-scene: live_qvar.py `RUN FORM [N]` prints the variables of a quest or a reference by their numbers, live_peek.py flags and place, live_clock.py day and hour, live_watch.py every change of place of the seven goblin totems, live_tribe.py goblins that left their caves. play.py has `clock DAY HOUR`, a real run of the clock through every midnight, and `camera X Y Z HEADING PITCH`.
+
 KOMP d20 edition checks. [Fixed and Full procedure](testcases/tools/komp-scene/ROUTE_FIXED.md) · [Fixed operator](testcases/tools/komp-scene/route_fixed.py) · [offline checks](testcases/tools/komp-scene/test_route_fixed.py). Check lease headroom before Play, never while recovering. Keep two independent load reviews.
 
 KOMP artwork review. [Build and launch](plans/komp050_icons.md#full-gallery-review-25-december-2026) · [isolated browser checks](testcases/tools/test_icon_review.cjs). Save new rounds to separate decision files. No local review data belongs in the gallery export.

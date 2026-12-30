@@ -527,6 +527,23 @@ class PictureChecks(unittest.TestCase):
         with self.assertRaises(play.Stop):
             self.shot(self.frame[:-1], "refused operation captured")
 
+    def test_clock_arrives_and_gives_the_speed_back(self):
+        p = client(Camera())
+        state = dict(at=1*24+11.8, speed=30.0, tick=0.0)
+        p.clock_now = lambda: (state["at"], state["speed"])
+        lines = []
+        def cmd(line):
+            lines.append(line)
+            state["speed"] = float(line.split()[-1])
+        def sleep(seconds):
+            state["tick"] += seconds
+            state["at"] += seconds * state["speed"] / 3600
+        p.do_cmd, p.sleep, p.clock = cmd, sleep, lambda: state["tick"]
+        self.assertTrue(p.do_clock("7 2").startswith("day 7, 2"))
+        self.assertEqual(lines, ["set timescale to 20000", "set timescale to 3000", "set timescale to 30"])
+        with self.assertRaises(play.Stop):
+            p.do_clock("6 0")
+
     def test_camera_turns_the_numbers(self):
         cam = Camera()
         cam.lua = Mock(side_effect=["moved", "still", "invalid"])

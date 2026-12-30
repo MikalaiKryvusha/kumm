@@ -210,6 +210,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0949 · 2026-12-30 · ❌→✅ · #oblivion #testing #release #process
+class: agent-words-as-owner-rule
+mechanized: no. The guard would have to know who wrote a sentence. Rule 63.2 now carries his words, the check is a search of PROJECT_HISTORY.md for the quotation before «your rule» is said to him.
+**Context:** I told KRINIK that frequencies, raids and gates are watched after the release by his rule. He asked where he had said it. An agent had written the sentence into rule 63 that afternoon.
+**Tried / did:** Searched his words, named the author, corrected the rule, then tested the mechanics with the clock of the game sped up.
+**Result:** Half an hour in one world found three faults no file check had shown: a theft of a totem undone within a millisecond, an open gate that looks like a ruin, animals that fight before they fear.
+**Lesson:** Quote him or say that an agent wrote it. A mechanic is proven by playing it, and what takes a week in the game takes a minute with `clock`. Look at what the stand switches off first, tcai and tai hold every creature.
+**Repro:** plays GATE1 to GATE6, GOB1 to GOB12, ANIM1 to ANIM4 of d20rumech62a. [Report](testcases/reports/2026-12-30_coord062.md).
+
 ### EXP-0948 · 2026-12-30 · ❌→✅ · #oblivion #testing #evidence
 class: evidence-of-something-else
 mechanized: testcases/tools/komp_evidence.py status lists full keys and ask takes --profile.

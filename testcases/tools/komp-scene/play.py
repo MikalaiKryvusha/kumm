@@ -23,6 +23,7 @@ rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
   continue QUEST      close the quest popup               continue? QUEST     if one comes within 3 s
   message WORDS [| BUTTON [| load]]    load when the button leads to another cell    toast WORDS                close  close?       the loot or the talk, the world comes back
   window NAME   cell THING   stage QUEST n   running QUEST 0|1   have player|THING ITEM n   dry   walk SECONDS
+  clock DAY HOUR      the clock of the game runs fast to it, GameDaysPassed counts the days
   camera X Y Z HEADING PITCH | stop    a view without hero and interface, before a shot
   sites route|places46 ARGS   view NAME   the film, no operation   shot NAME   one 4K picture   note WORDS
 
@@ -35,6 +36,7 @@ import json
 import math
 from pathlib import Path
 import re
+import struct
 import shutil
 import subprocess
 import sys
@@ -689,6 +691,34 @@ class Player:
     def whole(raw):
         return (raw[:4] == b"RIFF" and raw[8:12] == b"WEBP" and len(raw) >= 20
                 and len(raw) == int.from_bytes(raw[4:8], "little") + 8)
+
+    def clock_now(self):
+        """(day, hour, speed) out of the globals 39, 38 and 3A, value at +44. Days and hours as one number of hours in front."""
+        hour, day, speed = (struct.unpack("<f", self.forms.read(self.forms.form(n) + 0x44, 4))[0] for n in (0x38, 0x39, 0x3A))
+        return day * 24 + hour, speed
+
+    def do_clock(self, rest):
+        """The clock of the game runs fast to DAY HOUR and has its own speed again. Never backwards, every midnight on the way is a real one."""
+        day, hour = (float(v) for v in rest.split())
+        now, own = self.clock_now()
+        target = day * 24 + hour
+        check(0 < target - now <= 24 * 40 and 0 <= hour < 24 and 0 < own <= 60, f"clock at {now/24:.2f} days, speed {own}")
+        end, speed = self.clock() + 120, 0
+        try:
+            while now < target:
+                check(self.clock() < end, "the clock does not arrive")
+                want = 20000 if target - now > 8 else 3000
+                if want != speed:
+                    self.do_cmd(f"set timescale to {want}")
+                    speed = want
+                self.sleep(0.1)
+                now = self.clock_now()[0]
+        finally:
+            self.do_cmd(f"set timescale to {own:g}")
+        self.sleep(0.5)
+        now, speed = self.clock_now()
+        check(speed == own, f"the speed stands at {speed}")
+        return f"day {int(now // 24)}, {now % 24:.2f} h"
 
     def do_camera(self, rest):
         """A camera without hero and interface for a picture, REMOTE.md wcam. Numbers of the game: x y z, heading, pitch. «camera stop» gives the view back."""
