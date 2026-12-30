@@ -38,4 +38,6 @@ After closing Inventory in d19ru46a, IsMenuVisible stayed true with the HUD alon
 
 16. D20 RU two-client passive check: both TG03 predicates returned false at stage 0, flags 4. Both processes exited 0 and one guard restored 64 originals. [Pair and memory](../../testcases/reports/2026-12-30_coord47.md#passive-pair). No parallel travel or joint save test.
 
+17. A console move inside Tamriel gives no KrinikStatus after load line, d20ru60a op056 waited 120 s for it. play.py go knows this and holds 45 s. [Run](../../testcases/reports/2026-12-30_coord060.md).
+
 Record a new fact here with its evidence link. Put details in the responsible map or notebook. Run the work-area record command. For unchanged results use a reasoned repeat.
