@@ -1,5 +1,9 @@
 # Oblivion Remastered · start here before a game operation
 
+Full RU d20 random gate 18884F was ruined on days 7 to 9 and visibly open again on day 10. [Recorded returns](../../testcases/reports/2026-12-30_coord50.md#random-gate). The file named gate_reopened_4k shows ruins.
+
+D20 GoblinHeadScript checks home before forceUpdateLocation in all four Full variants. [Evidence](../../testcases/reports/2026-12-30_coord50.md#totem-order). Check theft, pursuit and delivery separately.
+
 For d20 Fixed EN to Fixed RU on one volume, 21 shared payloads account for 10.43 GiB and 65 copies account for 0.92 GiB before original backups. [Scope and temporary space](../../testcases/reports/2026-12-30_coord49.md#fixed-editions). Budget staged originals separately.
 
 Full RU d20 and 0.5.0 have identical region data at Tamriel 006655, including CyrodiilBorderRegion 06EF2F. [Comparison and limits](../../testcases/reports/2026-12-30_coord49.md#shore-notice). Do not use the op114 shot with the boundary warning as a release image.

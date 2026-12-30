@@ -10,19 +10,19 @@ This is the first coordinator consolidation at 17:05, not a pre-existing count. 
 
 ## Release decision
 
-[Release method](../PROJECT_HISTORY.md#release-method) · [White box first](../PROJECT_HISTORY.md#white-box-first) · [Static audit](reports/2026-12-30_coord48.md#static-audit). The installed candidate stays d20. Rebuild only for the faults in house rule 63. Keep #49 and its isolated candidate outside this release. A new play case is a short list for the shared player. Read the model for words and actions, images for appearance. Preserve independent review of the title, exact save and consequential owner actions.
+[Release method](../PROJECT_HISTORY.md#release-method) · [White box first](../PROJECT_HISTORY.md#white-box-first) · [Static audit](reports/2026-12-30_coord48.md#static-audit). D20 is the pre-replacement baseline. Keep #49 and its isolated candidate outside this release. A new play case is a short list for the shared player. Read the model for words and actions, images for appearance. Preserve independent review of the title, exact save and consequential owner actions.
 
-**Six open groups at 19:43 Minsk.** [KRINIK requires the main mechanic of each mod to be seen in play before release](../PROJECT_HISTORY.md#mechanics-before-release). M31–M34, the matched performance comparison and release page remain open. Use accelerated game time on disposable data for the gate and totem cycles. The two public checks follow release approval and publication.
+**D20 baseline only, 20:12 Minsk.** [Three original implementations ordered](../PROJECT_HISTORY.md#own-gates-daedra-animals). Six groups require work now (M31–34, PERF, PAGE). Reassess package identity, affected editions and dependency keys on the new candidate. Recheck delivery and upgrade with the new catalog. The two public checks follow release approval and publication.
 
 | ID | Blocks release | Main acceptance observation | Basis or remaining work |
 |---|---|---|---|
 | M28 | No | Wildlife. Identify a new animal in game | [Snow wolf and boar](reports/2026-12-30_coord49.md#visual-checks). The earlier ordinary wolf was insufficient |
 | M29 | No | Ghosts. See one actual new spirit and its equipment | [Revenant in armor](reports/2026-12-30_coord49.md#visual-checks). No claim about random drops |
 | M30 | No | Dangerous Waters. See a new aquatic creature in water and retain control | [Old mudcrab in the shallows](reports/2026-12-30_coord49.md#visual-checks). Control retained |
-| M31 | Yes | Observe the animal reaction to the player in game | [Bound scripts and loaded actors](reports/2026-12-30_coord48.md#thirteen-full-additions) do not prove the actual response |
-| M32 | Yes | Verify a mod-specific Daedra encounter away from the gates | The [earlier sighting](reports/2026-12-27_komp060_d5.md) and [42 lists](reports/2026-12-30_coord48.md#load-order-and-wildlife) do not establish the live mechanism |
-| M33 | Yes | Random gates. Live controller, site and counter plus checked independent cooldown predicates | [File and site evidence](reports/2026-12-30_coord48.md#static-audit). Actual reopening unverified |
-| M34 | Yes | Goblins. Jim and totems seen, home binding and scripts checked | Actual raid and return of the totem unverified |
+| M31 | Yes | KrinikOblivionAI. Observe the response before combat and the transition to combat | [D20 boar readings](reports/2026-12-30_coord50.md#return-to-the-player). Recheck the new mod |
+| M32 | Yes | KrinikOblivionDaedraEncounters supplies group and weights to NPCManager. Verify the independent switch and a real encounter away from gates | [Owner decision](../PROJECT_HISTORY.md#own-gates-daedra-animals). Preserve other encounter list content |
+| M33 | Yes | KrinikOblivionGates must show fire and allow passage on the first successful opening visit | [D20 day 9 ruins, day 10 fire](reports/2026-12-30_coord50.md#random-gate). Check the new implementation |
+| M34 | Yes | Observe theft, pursuit and the party returning a totem | [Premature placement](../bugs/331_komp_totem_return.md). The in-memory correction needs live verification |
 | M36 | No | Empire Heart. Take the key and verify the quest can be completed and the chapel entered | [Key taken, stage 100 and chapel entered](reports/2026-12-30_coord061.md#checks). Second ending and reload outside this gate |
 | M37 | No | Outer Suburbs. Door B and a representative property purchase at Hillridge | [Both B crossings and Hillridge](reports/2026-12-30_coord49.md#hillridge). Payment and key in play, ownership in records |
 | M38 | No | Pell's Gate. One visit to complete the visible farm, dock and cemetery check | [Cemetery](reports/2026-12-30_coord49.md#visual-checks) completes the earlier farm and dock check |

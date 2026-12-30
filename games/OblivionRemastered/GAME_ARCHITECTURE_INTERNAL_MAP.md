@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[Random gate, controlled return](../../../OblivionRemastered/researches/132_instances.md#random-site-18884f) · [D20 day 10](../../testcases/reports/2026-12-30_coord50.md#random-gate). Check the actual state on the visit after the minimum wait.
+
+[Goblin totem event order](../../../OblivionRemastered/researches/132_instances.md#goblin-totem-event-order) · [D20 script offsets and scope](../../testcases/reports/2026-12-30_coord50.md#totem-order). A position change alone does not establish a raid.
+
 [Tamriel 006655 near the border](../../../OblivionRemastered/researches/132_instances.md#tamriel-006655-near-the-border) · d20 and 0.5.0 Full RU share the cell, its five regions and the border polygon. [Comparison](../../testcases/reports/2026-12-30_coord49.md#shore-notice).
 
 [Ghost equipment in d20](../../../OblivionRemastered/researches/132_instances.md#ghost-equipment-in-d20) · Observe a deviant and a separate corruption actor. Their inventory templates request different lists.

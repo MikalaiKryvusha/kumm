@@ -1,6 +1,6 @@
 # Game automation · operator entry
 
-D20 Fixed uses the bootstrap and the live pawn check with one submitted fru1 confirmation. Full uses the loader and SDK events. [Offline binding and limits](reports/2026-12-30_coord49.md#checks) · [operator commands](tools/komp-scene/ROUTE_FIXED.md). Live Fixed acceptance remains open.
+D20 Fixed uses the bootstrap and the live pawn check with one submitted fru1 confirmation. Full uses the loader and SDK events. [Fixed EN original and RU SynthVoiceRu both passed title, load, one spoken line and System exit](reports/2026-12-30_coord49.md#fixed-editions) · [operator commands](tools/komp-scene/ROUTE_FIXED.md). Retain the known blank Cyrillic group headings in the English menu as issue 49.
 
 **Words come from the model, not from a frame.** A whole branch runs as one script on a disposable copy by [play.py](tools/komp-scene/play.py), a case is a list of lines in [plays](tools/komp-scene/plays). In d20ru60a 59 of 64 s of a conversation were the operator reading frames. [Rule 48](../HOUSE_RULES.md) · [run](reports/2026-12-30_coord060.md).
 
