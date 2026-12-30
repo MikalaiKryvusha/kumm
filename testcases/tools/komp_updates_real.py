@@ -237,6 +237,18 @@ with contextlib.suppress(Enough), tempfile.TemporaryDirectory(dir=work, ignore_c
     looks = [line for log in root.rglob("KrinikOblivionLauncher.log") for line in log.read_text("utf-8-sig", errors="replace").splitlines() if "look before" in line]
     print("     " + (max(looks) if looks else "no look before the download in the log"), flush=True)
     assert set(asked) <= {p.name for p in staged.iterdir()}
+    if whole:
+        # A standalone release can still serve cached files in a mixed ZIP.
+        # Count every local GET, including repeats, separately from the proposal.
+        manifest = json.loads(LIST.read_bytes())
+        catalog_row, = (r for r in manifest["files"] if r["path"] == "catalog.json")
+        early = {LIST.name, catalog_row.get("asset") or catalog_row["group"]}
+        assert early <= set(asked), ("missing release metadata", asked)
+        requests = [p for p in asked if p not in early]
+        payload_bytes = sum((staged / p).stat().st_size for p in requests)
+        metadata_bytes = sum((staged / p).stat().st_size for p in asked if p in early)
+        print(f"     R1 GETs: {len(requests)} payload requests, {payload_bytes} bytes plus {metadata_bytes} metadata bytes", flush=True)
+        assert payload_bytes == offers[-1], ("offered vs requested", offers, payload_bytes, requests)
     print(f"PASS R1 {old['release']} to {new['release']}, {EDITION} · {offers[-1]} bytes offered, {len(set(asked))} files of the new release, "
           f"{count} files equal the catalogue, {took:.0f} s", flush=True)
 

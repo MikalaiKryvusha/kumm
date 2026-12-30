@@ -1,5 +1,19 @@
 # KUMM — Project History (the chronicle)
 
+## 30 December 2026 · Temporary working files on D
+
+[OWNER] 11:22 Minsk · «Почисти мусор на диске D, если там вновь место закончилось.
+
+Разрешаю удалить временные рабочие мусорные файлы»
+
+[AI] Between 11:25:23 and 11:28:32 free bytes increased from 131,479,437,312 to 136,164,569,088. Removed disposable compiler and test products, working voice renderings, the reproduced BSA extraction and the obsolete town trial. Preserved original archives, source trees, saves, release inputs and rollback folders. After verifying both trees against the manifests, relocated the mods045/runs, komp040/film and sliders8/runs archives to F:/ai_sandbox/KUMM_TEMP/runs44. Junctions preserve the original access paths. Never clean those targets as unused scratch. Access to rename coord12/private was denied. Left it and levels106 unchanged. [/AI]
+
+## 30 December 2026 · Coordinator continued work
+
+[OWNER] 10:51 Minsk · «Чего стоишь без дела? Нарушаешь хук?»
+
+[AI] The coordinator had answered the release timing question and then handled helper messages without continuing the independent release checks. Rule 5 applies between messages. The project Codex Stop registrations did not include the local Claude autonomy guard. Continued with the launcher upgrade rehearsal. [/AI]
+
 ## 30 December 2026 · Resume release preparation with three Astra helpers
 
 [OWNER] 09:43 Minsk · «Продолжаем готовить сборку 0.6.0 к релизу»

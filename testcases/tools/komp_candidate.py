@@ -33,12 +33,12 @@ GAME = Path("D:/Games/Oblivion/Oblivion_Remastered")
 P050 = WORK / "trial047/f17"
 # version: (the private half, `github` in it is the public one, the base of the composer, the packs before, mod list check)
 VERSIONS = {
-    "0.6.0": (WORK / "ft_060_places", P050, [P050], True),
+    "0.6.0": (WORK / "ft_060_d16", P050, [P050], True),
 }
 # The published launchers and the sources the stands are built with.
 # The archives of the authors the nature of 0.6.0 is made of, tools/pack050/wildlife.py.
 WILDLIFE = KUMM.parent / "OblivionRemastered/source"
-LAUNCHERS, LAUNCHER_TREE = WORK / "updates/exe", WORK / "launcher056"
+LAUNCHERS, LAUNCHER_TREE = WORK / "updates/exe", WORK / "launcher057"
 PY = [sys.executable, "-B", "-X", "utf8"]
 STARTED = time.time()
 
@@ -104,6 +104,54 @@ def guide(v):
     return v.public / f"docs/guide/Krinik_Oblivion_Mod_Pack_{v.number}_guide.pdf"
 
 
+def whole_release(number):
+    return number.split(".")[-1] == "0"
+
+
+def previous_manifest(v, feed=None, cache=None):
+    """Use only the published list that actually describes the comparison pack."""
+    catalog = v.before[0] / "catalog.json"
+    previous = json.loads(catalog.read_bytes())["release"]
+    tag = "v" + previous
+    tools = runpy.run_path(str(v.public / "pack/pieces.py"))
+    shelves = tools["Shelves"](feed, cache or v.out / "cache")
+    key, = (name for name in tools["LISTS"] if name in shelves.files[tag])
+    raw = shelves.bytes_of(tag, key)
+    doc = json.loads(raw)
+    entry, = (row for row in doc["files"] if row["path"] == "catalog.json")
+    if doc["tag"] != tag or doc["version"] != previous or entry["sha256"] != tools["sha256_file"](str(catalog)):
+        raise ValueError("The published inventory and the comparison pack differ")
+    path = v.out / "previous.json"
+    path.write_bytes(raw)
+    return path
+
+
+def stage_release(v, checks, feed=None, cache=None):
+    """Package a complete series root or a patch, then measure each upgrade."""
+    tools, stage = v.public / "pack", v.out / "stage"
+    notes = v.public / f"docs/releases/{v.number}.md"
+    python = [*PY[:2], "-I", *PY[2:]]
+    whole = whole_release(v.number)
+    if whole:
+        # The previous inventory separates old ZIP members from new ones.
+        # It is never a download dependency of a standalone X.Y.0.
+        full = v.out / "transport"
+        previous = previous_manifest(v, feed, cache)
+        if not checks.ask("manifest", *python, tools / "make_manifest.py", v.pack, "--out", full,
+                          "--tag", "v" + v.number, "--version", v.number, "--previous", previous):
+            return
+        command = [tools / "cumulative.py", full, stage, "--notes", notes]
+    else:
+        command = [tools / "pieces.py", "stage", v.pack, stage, "--version", v.number, "--notes", notes]
+    if not checks.ask("stage", *python, *command, last=4):
+        return
+    for index, old in enumerate(v.before):
+        short = old.name[-5:].replace("_", "")[1:]
+        flags = ["--check-reuse"] if whole and index == 0 else []
+        checks.ask(f"weight{short}", *PY, TOOLS / "komp_update_weight.py", old, v.pack, stage,
+                   v.out / f"weight{short}.json", *flags)
+
+
 def mod_list(v, write=False):
     # Older release trees have only readme_builds. A missing checker in a
     # version that ships it must fail before the candidate directory is made.
@@ -148,15 +196,8 @@ def make(number, name):
     say("recipe", recipe, v.pack)
     finished = {"PACK": str(v.pack)}
 
-    def github():
-        if checks.ask("stage", *PY[:2], "-I", *PY[2:], v.public / "pack/pieces.py", "stage", v.pack, v.out / "stage", "--version", number, "--notes",
-                      v.public / f"docs/releases/{number}.md", last=4):
-            for old in v.before:
-                short = old.name[-5:].replace("_", "")[1:]
-                checks.ask(f"weight{short}", *PY, TOOLS / "komp_update_weight.py", old, v.pack, v.out / "stage", v.out / f"weight{short}.json")
-
     checks.side_by_side(
-        github,
+        lambda: stage_release(v, checks),
         lambda: checks.ask("perffix", *PY, TOOLS / "komp_perffix_latest.py", v.pack),
         lambda: checks.ask("archive_order", *PY, "tools/archive_order.py", v.pack),
         lambda: checks.ask("owners", *PY, "tools/pack050/owners.py", "list", v.pack),
@@ -196,7 +237,8 @@ def updates(number, name, *words):
 
 def run_updates(number, name, how):
     v = Version(number, name)
-    if not (v.out / "stage/cumulative.json").is_file():
+    whole = whole_release(number)
+    if not (v.out / "stage" / ("manifest.json" if whole else "cumulative.json")).is_file():
         raise SystemExit(f"{name} has no stage, make it first")
     if game_runs():
         raise SystemExit("the game is open, a launcher refuses to work beside it, nothing was started")
@@ -222,8 +264,12 @@ def run_updates(number, name, how):
     newest, *older = v.before
     label = lambda pack: pack.name[-5:].replace("_", "")[1:]  # noqa: E731
     staged = (v.out / "stage", v.pack)
+    reader = "komp_updates_whole.py" if whole else "komp_updates_live.py"
+    clients = sorted(LAUNCHERS.glob("*/KrinikOblivionLauncher_*.exe" if whole else "0.5.*/KrinikOblivionLauncher_*.exe"))
+    if not clients:
+        raise SystemExit("No launcher binaries for the update checks")
     jobs = [stand(f"upd{label(newest)}", "komp_updates_real.py", newest, *staged, *(["--short"] if how else []), last=5),
-            stand("live", "komp_updates_live.py", *staged, *sorted(LAUNCHERS.glob("0.5.*/*.exe")), last=1)]
+            stand("live", reader, *staged, *clients, last=1)]
     if not how:
         jobs += [stand(f"upd{label(p)}", "komp_updates_real.py", p, *staged, last=5) for p in older]
         jobs += [stand(f"upd{label(newest)}f", "komp_updates_real.py", newest, *staged, "--fixed", last=5)]

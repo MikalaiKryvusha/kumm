@@ -1,5 +1,7 @@
 # 330 · Background worker crash during exit from The Broken Barrel
 
+30 December 11:33 · [Ordinary settings exit](../testcases/reports/2026-12-30_coord44.md#menu-exit-verification) passed from the Imperial Prison on installed d17. The recorded button event was acknowledged, the original process and guard exited with code 0 and no new crash folder appeared. No remote quit followed. This differs in location, dialogue history and exit method. No conclusion about a specific mod or the original crash. Keep open through further ordinary gameplay.
+
 30 December 2026 · Open · Severity: S2 · Fixing: diagnose from existing crash data before release. [Run and recovery](../testcases/reports/2026-12-30_coord44.md#third-entry).
 
 ## Description
