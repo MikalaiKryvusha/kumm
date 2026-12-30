@@ -1,5 +1,9 @@
 # 326 · The Missing Alchemist journal assumes the honest reply
 
+[Third visit](../testcases/reports/2026-12-30_coord44.md#third-entry) · The direct skeletal contact was closer than the building hit. Two ordinary talks opened with Agni. Declining left 0/0, asking again and accepting reached 10/0. Keep fresh acceptance and all later checks open. No clean exit on this visit, see [330](330_komp_shutdown_worker.md).
+
+30 December · [Installed d17](../testcases/reports/2026-12-30_coord44.md#second-entry). Entered the Broken Barrel through 6F0020FE, checked 6F002011, 6F0020CC, standing control, stage 0 and no player key. Reached Agni by normal movement, read her full Russian name and Talk action. Compare the native base to 6F0011E4 and [the visual mapping](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) to Emfrid separately. The original passive instrument failed first on mixed object types, then on a visibility hit with an unknown owner. Neither refusal demonstrates a player defect. Endings and reloads remain open.
+
 29 December · [d17](../testcases/reports/2026-12-29_coord43.md#quest-preflight). The comparison preserved the d16 quest data. Begin on the Waterfront independently of the Anvil scout. Both live outcomes and reloads remain open.
 
 28 December 2026 · Full d9 · S3 · Fixing this shift. [Run record](../testcases/reports/2026-12-28_coord32.md)

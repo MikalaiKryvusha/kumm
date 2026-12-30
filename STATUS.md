@@ -1,5 +1,13 @@
 # KUMM — Current Status
 
+## 30 December 2026 · Coordinator 44 · Full 0.6.0
+
+[Release preparation resumed with three Astra helpers](PROJECT_HISTORY.md#30-december-2026--resume-release-preparation-with-three-astra-helpers). [Run and pending checks](testcases/reports/2026-12-30_coord44.md). Coord44 operates d17. Drinks44 owns 0.6.0 ale and mead. Npc44 and quality44 continue the separate future branches and compare skill curves for discussion. Keep both out of 0.6.0. No publication or player replies.
+
+**[Exit crash 330](bugs/330_komp_shutdown_worker.md) remains open.** Three protected Full RU tavern entries on d17. Refusal and acceptance after refusal worked. A worker crashed on shutdown on the third visit. Exact recovery verified, installed d17 unchanged, game closed and lease FREE. Keep the failed markers, settings archives and three run directories. Diagnose from logs per rule 46c. [Candidate d18](testcases/reports/2026-12-30_coord44.md#candidate-and-release-materials) replaces only the bilingual PDF. Not installed. Both 0.6.0 source tips now 4ecc100 and 259ea00. Russian Agni media integrated. No live upgrade, English, ending or performance claims.
+
+Use one client for travel, visuals, crashes and measurements. [The paired result](testcases/reports/2026-12-29_logic_memory.md) was 1.922× for short indoor checks on d15 only. See .work/coord44/drinks44/PAIR44.md. Next investigate exit, finish Agni and [guild cases](bugs/325_komp_settlement_quest_containers.md), then the release gates below. Check the live board and the three private handovers first.
+
 ## 29 December 2026 · After coordinator 43 · Full 0.6.0
 
 **[Priority after the owner's question at 23:29](PROJECT_HISTORY.md#29-december-2026--pause-after-coordinator-43). Start with independent quest work.** [Closed on 29 December at the owner's request](PROJECT_HISTORY.md#29-december-2026--coordinator-43-closure). No successor. Weekly Codex meter reached 100% at 23:29 Minsk. Check availability before another protected run. No helpers or reviewers, player replies, release or network changes.

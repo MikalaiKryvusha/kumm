@@ -1,5 +1,13 @@
 # KUMM — Project History (the chronicle)
 
+## 30 December 2026 · Resume release preparation with three Astra helpers
+
+[OWNER] 09:43 Minsk · «Продолжаем готовить сборку 0.6.0 к релизу»
+
+[OWNER] 09:45 Minsk · «Поднимая трех помощников АСТРА. Один продолжает по 0.6.0. два других делают генератор npc и качество оружия и прорабатывают кривые скилов следующих для бесконечного роста»
+
+[AI] Coord44 owns installed gameplay. The three new RemoteLLM seats own different changes. Drinks44 takes the distinct ale and mead pictures for 0.6.0. Npc44 and quality44 inherit the separate NPC and item work for the later version. Hand to Hand and Block are initial proposals for comparing uncapped benefits. No new skill mechanics or release approved. See [the run](testcases/reports/2026-12-30_coord44.md). [/AI]
+
 ## 29 December 2026 · Coordinator 43 closure
 
 [OWNER] 23:48:36 Minsk · «Чат закрывай по ритуалу полному»

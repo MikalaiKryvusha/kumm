@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+30 December 2026 · [Direct body and world contact](../../testcases/reports/2026-12-30_coord44.md#third-entry) can differ for a focused actor. The [Agni probe](../../testcases/tools/komp_agni_target.lua) reads both on one segment. Keep a nearer obstacle blocking. Verify the actual speaker and the response text again in the live menu. Option ID 101 was reused for distinct choices as the conversation advanced.
+
+30 December 2026 · [Agni and the mounted appearance](../../../OblivionRemastered/researches/132_instances.md#agni-and-the-mounted-appearance). Check the placed actor, native NPC and SyncMap asset independently. [Installed evidence](../../testcases/reports/2026-12-30_coord44.md#second-entry).
+
 29 December 2026 · [Compiled label writers](../../researches/oblivion/anvil_door_title.md) in stock and Outlined. Distinct immediate name and destination bindings share InfoText. Their actual runtime order remains unobserved.
 
 29 December 2026 · [Installed d17](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) passed an ordinary dry hearth-room exit and walk. Empty focus can coexist with both a cached HUD destination and hidden generic text. Reacquisition alone did not restore the title. [Operations 032–037](../../testcases/reports/2026-12-29_coord43.md#installed-door-run).
