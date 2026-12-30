@@ -12,17 +12,17 @@ This is the first coordinator consolidation at 17:05, not a pre-existing count. 
 
 [Release method](../PROJECT_HISTORY.md#release-method) · [White box first](../PROJECT_HISTORY.md#white-box-first) · [Static audit](reports/2026-12-30_coord48.md#static-audit). The installed candidate stays d20. Rebuild only for the faults in house rule 63. Keep #49 and its isolated candidate outside this release. A new play case is a short list for the shared player. Read the model for words and actions, images for appearance. Preserve independent review of the title, exact save and consequential owner actions.
 
-**2 remaining grouped checks before publication at 19:21 Minsk.** One matched performance comparison and one release page check. The two public checks follow authorization and publication. Reopen a satisfied check on changed evidence or a demonstrated player risk. Never count grouped outcomes as additional cases in the detailed register.
+**Six open groups at 19:43 Minsk.** [KRINIK requires the main mechanic of each mod to be seen in play before release](../PROJECT_HISTORY.md#mechanics-before-release). M31–M34, the matched performance comparison and release page remain open. Use accelerated game time on disposable data for the gate and totem cycles. The two public checks follow release approval and publication.
 
 | ID | Blocks release | Main acceptance observation | Basis or remaining work |
 |---|---|---|---|
 | M28 | No | Wildlife. Identify a new animal in game | [Snow wolf and boar](reports/2026-12-30_coord49.md#visual-checks). The earlier ordinary wolf was insufficient |
 | M29 | No | Ghosts. See one actual new spirit and its equipment | [Revenant in armor](reports/2026-12-30_coord49.md#visual-checks). No claim about random drops |
 | M30 | No | Dangerous Waters. See a new aquatic creature in water and retain control | [Old mudcrab in the shallows](reports/2026-12-30_coord49.md#visual-checks). Control retained |
-| M31 | No | Animal behavior. Both scripts are bound and the actors loaded | [Wildlife record](reports/2026-12-30_coord48.md#thirteen-full-additions). AI response variations remain unproven and monitored |
-| M32 | No | Daedra. Distant encounter and working stage adapter | [Sighting](reports/2026-12-27_komp060_d5.md) and [42 lists](reports/2026-12-30_coord48.md#load-order-and-wildlife). No frequency claim |
-| M33 | No | Random gates. Live controller, site and counter plus checked independent cooldown predicates | [File and site evidence](reports/2026-12-30_coord48.md#static-audit). No week-long wait |
-| M34 | No | Goblins. Jim and totems seen, home binding and scripts checked | Daily theft and return stay in extended observation |
+| M31 | Yes | Observe the animal reaction to the player in game | [Bound scripts and loaded actors](reports/2026-12-30_coord48.md#thirteen-full-additions) do not prove the actual response |
+| M32 | Yes | Verify a mod-specific Daedra encounter away from the gates | The [earlier sighting](reports/2026-12-27_komp060_d5.md) and [42 lists](reports/2026-12-30_coord48.md#load-order-and-wildlife) do not establish the live mechanism |
+| M33 | Yes | Random gates. Live controller, site and counter plus checked independent cooldown predicates | [File and site evidence](reports/2026-12-30_coord48.md#static-audit). Actual reopening unverified |
+| M34 | Yes | Goblins. Jim and totems seen, home binding and scripts checked | Actual raid and return of the totem unverified |
 | M36 | No | Empire Heart. Take the key and verify the quest can be completed and the chapel entered | [Key taken, stage 100 and chapel entered](reports/2026-12-30_coord061.md#checks). Second ending and reload outside this gate |
 | M37 | No | Outer Suburbs. Door B and a representative property purchase at Hillridge | [Both B crossings and Hillridge](reports/2026-12-30_coord49.md#hillridge). Payment and key in play, ownership in records |
 | M38 | No | Pell's Gate. One visit to complete the visible farm, dock and cemetery check | [Cemetery](reports/2026-12-30_coord49.md#visual-checks) completes the earlier farm and dock check |
@@ -54,9 +54,11 @@ Integration, 30 December 18:13 Minsk. Maintain the protected operator path for t
 
 The operator triggers binding for one catalog, run, variant and independent receipt pair. Pin static inputs, recheck mutable evidence at each authority boundary. Hash all installed files before Play and after recovery, never per menu or gameplay frame. Time the preparation separately from the required world hold. There is no mod or frame handler change.
 
-### Extended observation
+### Scope of the evidence
 
-The detailed register below preserves earlier coverage, including cases already attempted. A row outside the active table is no longer an additional condition for release. Keep repeated region and loot samples, encounter frequencies, full daily raids, week-long waits, extended AI variations, extra furniture copies and duplicate branches there. No separate walk for a file-proven condition. A real fault affecting player progress, safety, launch or performance takes priority. The tally below measures detailed evidence, not the remaining release gates.
+H6 closed by the [19:39 owner decision](../PROJECT_HISTORY.md#after-uninstall). Keep removal and integrity checks. Do not test or promise continued play on an existing pack save after removing the pack. In-pack quests and save protection remain in scope.
+
+The detailed register preserves earlier attempts and coverage. The earlier recommendation to defer frequencies, variants and rare events came from an agent. KRINIK did not give that instruction. On 30 December at 19:40 Minsk he explicitly selected M33 and M34 for the current release checks. At 19:41 he required in-game checks of the primary mechanics. That also puts M31 and M32 back on the live list. Verify actual behavior, the encounter, reopening and totem return. Do not infer the timing of other observations from the table. [House rule 63](../HOUSE_RULES.md#the-release-gate-stays-short). [M4 findings and H6 decision](reports/2026-12-30_coord49.md#review-follow-up).
 
 ## Execution
 

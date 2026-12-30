@@ -177,7 +177,9 @@ The copied sources and the merged ones matched after normalizing CRLF.
 
 ### H6 · Story and AI state after uninstall
 
-**Open live risk.** wild21_steps.py lines 230–235 and wildlife.py lines 99–114,
+30 December 2026, 19:39 Minsk · **Closed by [owner decision](../../../PROJECT_HISTORY.md#after-uninstall), rule 63.7.** The pack supports removal. Continuing a playthrough made with the pack after its removal is outside support, verification and repair. Keep the launcher removal and file integrity checks. The earlier recommendation below is superseded for off-pack saves. [d20 evidence](../../../testcases/reports/2026-12-30_coord49.md#review-follow-up).
+
+**Historical review, 27 December.** wild21_steps.py lines 230–235 and wildlife.py lines 99–114,
 244–253 and the generated records in d3. The gate quests MQ03, MQ06, MQ15 have no
 new overriding QUST here. The original OblivionGateRandomScript 084B06 variable
 IDs 1, 4, 3, 5, 6, 7 remain, followed by new IDs 8–11. That protects old variables
@@ -199,6 +201,8 @@ must establish what happens if one is already held.
 ## Medium · winning data and product documentation
 
 ### M4 · Ghosts replaces protected data beyond its new actors
+
+30 December 2026 · [Source correction](review_060_quality_p_2.md) and [all four d20 Full variants](../../../testcases/reports/2026-12-30_coord49.md#review-follow-up). The two UORP losses documented below for d3 no longer occur in these d20 records. The original list has ten level-one entries. The separate sword remains a changed record. No live drop or recharge claim.
 
 **Open decision, raised with wild21 and coordinator 23.** ac11c37 wildlife.py lines
 265–268, wild21_steps.py lines 249–254, researches/NEW_wild21.md lines 73–79.

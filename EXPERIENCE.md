@@ -156,7 +156,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: expected-label-from-own-fixture, proof-in-circles, fast-sample-slow-route, counting-module-mentions-as-loads, unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: evidence-of-something-else, expected-label-from-own-fixture, proof-in-circles, fast-sample-slow-route, counting-module-mentions-as-loads, unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -209,6 +209,24 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0948 · 2026-12-30 · ❌→✅ · #oblivion #testing #evidence
+class: evidence-of-something-else
+mechanized: testcases/tools/komp_evidence.py status lists full keys and ask takes --profile.
+**Context:** A bare D0 lookup reported open after the diary transfer had passed on Full EN original.
+**Tried / did:** Compared the complete ledger with the session and selected the exact profile.
+**Result:** D0@full/en/original held. The original, duplicate and player counts agreed.
+**Lesson:** Look up the edition, text and voice before concluding that a pass is missing. Never replay a transfer to fill an unqualified key.
+**Repro:** `python -B -I -X utf8 testcases/tools/komp_evidence.py ask D0 .work/komp051/d20 --profile full/en/original`. [Result](testcases/reports/2026-12-30_coord49.md#full-english).
+
+### EXP-0947 · 2026-12-30 · ❌→✅ · #oblivion #launcher #installation
+class: wrong-model-of-the-cost
+mechanized: .work/coord062/plan_check.py checks the link operation and separates copies, shared files and temporary original backups.
+**Context:** A full-copy estimate for the English to Russian Fixed switch predicted too little space.
+**Tried / did:** Read MayShare and Stage, tested link creation on the same volume and compared transaction readings.
+**Result:** 10.43 GiB could share payloads. Of 124.544 GiB before the switch, 123.629 GiB remained. A reading during the transaction was 120.513 GiB.
+**Lesson:** Budget peak staging and final occupancy separately. A failed link falls back to copying. Inspect only project inputs and the affected volume's free space. Never scan an entire drive.
+**Repro:** Compare both profile inventories and the [actual switch](testcases/reports/2026-12-30_coord49.md#fixed-editions) with KrinikOblivionInstall.cs and KrinikOblivionDelta.cs.
 
 ### EXP-0946 · 2026-12-30 · ❌→✅ · #oblivion #stand #performance #tools
 class: the-guard-costs-more-than-the-work
