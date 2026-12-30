@@ -1,0 +1,8 @@
+# Two hours before the seven days are over, the site has to stay as it is.
+go coc PlunderedMine
+cmd pcb
+clock 8 10
+go player.positionworld 5150 -6170 5850 84 Tamriel
+turn Oblivion:18884F
+walk 1.2
+window world

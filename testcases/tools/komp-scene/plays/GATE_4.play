@@ -1,0 +1,9 @@
+# The look, the only question for a picture. Before it trial/lua_once.py RUN N trial/gate_state.lua has to say SM_OblivionGate.
+rays
+camera 4650 -6230 5900 84 5
+shot gate_front_4k
+camera stop
+camera 6900 -7100 5950 314 4
+shot gate_side_4k
+camera stop
+window world

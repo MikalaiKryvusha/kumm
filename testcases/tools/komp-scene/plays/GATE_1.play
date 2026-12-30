@@ -1,0 +1,17 @@
+# M33, a random gate reopens and is seen whole on that visit. Four parts, each ends in the world. Between them read live_qvar.py RUN 18884F 10.
+# Part 1, day 1: the front of site 18884F, in by its prompt, closed behind it by the game's own line.
+rays
+cmd tai
+cmd tcai
+cmd tgm
+cmd tdetect
+cmd set MQ00.randomGateChance to 100
+cmd set MQ00.maxOpenGates to 90
+cmd set MQ00.allowGatesToReopen to 1
+cmd set gamehour to 11
+go player.positionworld 5150 -6170 5850 84 Tamriel
+turn Oblivion:18884F
+walk 1.2
+enter Oblivion:18884F | Врата Обливиона | Открыть | gate
+go closecurrentobliviongate
+window world
