@@ -210,6 +210,11 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0958 · 2027-01-01 · ❌→✅ · #oblivion #performance #owner
+class: a-count-is-not-a-cost
+mechanized: testcases/tools/komp-scene/trial/cost_frames.lua and cost_census.lua, twenty of a kind made in the running game and timed
+Empire Heart puts 3064 things round the city and the hitches lie exactly there, a lap without the mod has 10 instead of 91. From the count I told KRINIK that the many barrels are made at a price of two hundred a cell, and he gave them up. Twenty barrels made at once cost nothing, twenty sheep 117 ms, the lap without 280 barrels went from 91 to 70. The mod was proven guilty, the part of it was a guess in the tone of a fact. Time one of each kind before the owner is asked what may leave. [Table](testcases/reports/2026-12-31_coord55.md#what-may-leave).
+
 ### EXP-0957 · 2027-01-01 · ❌→✅ · #oblivion #performance #stand
 class: measured-behind-another-window
 mechanized: testcases/tools/komp_front.ps1, started beside every measured flight

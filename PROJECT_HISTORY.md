@@ -17,6 +17,14 @@
 
 [OWNER] 00:35, on the containers full of clutter that belongs to somebody · «Можно бочки убиратт» [AI] The barrels go. Crates, plants, animals and statics wait for his word. [/AI]
 
+[OWNER] 00:36 · «Да, сундучки уникальные индивидуальные, какую-то загадку и лут несущие давай оставим»
+
+[OWNER] 00:40 · «Ой, мне кажется и с едой можно было бы бочки убирать... Чего там еще много? Ящики?» «В процентах сможешь померить сколько мс что из этого мода процессор кушает?» [AI] The 51 barrels with food go too. [/AI]
+
+[OWNER] 00:50 · «Через 5 минут софт закрытие, переходим в новый чат» 00:57 · «Нужно понять, какие еще предметы можно было бы убрать» · «117 мс на овец????????!!!!! Сколько их там????» [AI] The twenty sheep were made for the measurement, the mod has three. He was shown the list of [what may leave](testcases/reports/2026-12-31_coord55.md#what-may-leave), nothing on it is decided but the barrels. [/AI]
+
+[OWNER] 01:03 · «LTSharpe никак не оптимизировал загрузки предметов и NPC в мир?» · «Может если лететь медленно, со скоростью движения героя, то фризов не будет и игра будет справляться?»
+
 ### The section of STATUS.md for coordinator 55, moved by him on 1 January 2027
 
 **Picture owed, media gate:** private 8f4582f98e858d4c42ca07a1a1848735caee73f5 «feat(komp): add our own daedra encounters and a common entry of the core for 0.6.0». Film the first group of daedra in the run d31rudaedra54a, rays on, and close it with a commit that says `Media-for: 8f4582f98e858d4c42ca07a1a1848735caee73f5 <file>`.
