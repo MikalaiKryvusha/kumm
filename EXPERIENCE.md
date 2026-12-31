@@ -210,6 +210,12 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0954 · 2026-12-31 · ✅ · #oblivion #ai #scripts #testing
+Before a script for animals was written, its four orders were tried by console lines on creatures of placeatme in a run that was open anyway, five minutes. Three of the four ways the Construction Set wiki describes work differently in the Remaster: courage 0 does not make an animal run, ForceFlee alone does nothing, StartCombat with ForceFlee in one frame runs without a fight. Try the orders of the engine first, then write the text. Readers: trial/beasts.lua, trial/sneak.lua. Mechanization: komp_ai53.py plays the compiled bytes. [Run](testcases/reports/2026-12-31_coord53.md#the-orders-of-the-engine-to-an-animal).
+
+### EXP-0953 · 2026-12-31 · ❌→✅ · #oblivion #gates #enable-parent
+Three trials changed the script of the gate while the engine refused its order: Disable and Enable are ignored for a reference with an enable parent. Reading the flag 0x800 before and after one order showed it in a minute. When an order has no effect, ask first whether it arrived. Mechanization: komp_gates50.py refuses a gate whose marker has a parent. [Table](testcases/reports/2026-12-31_coord53.md#the-marker-with-a-parent).
+
 ### EXP-0952 · 2026-12-30 · ❌→✅ · #oblivion #testing #compiler
 class: evidence-of-something-else
 mechanized: testcases/tools/obscript/test_obscript.py checks all seven stock scripts with local references.

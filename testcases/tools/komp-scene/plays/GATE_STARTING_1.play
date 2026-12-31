@@ -1,0 +1,23 @@
+# M33, one of the ten gates the main quest opens. Part 1, fresh disposable RU trial from d25 on: into the crisis, to the site, up to the prompt.
+# MQ03's own stage counts ten gates. The markers have no common parent any more, the first gate that loads switches them on.
+# Behind this part read live_qvar.py RUN 188742 10: number 4, the roll, has to be 0, 10 kLife 1. And 1E722: 17, the open gates, 10.
+stage Oblivion:1E725 0
+stage Oblivion:2A38F 0
+disabled Oblivion:14F01
+disabled Oblivion:18877A
+rays
+cmd tai
+cmd tcai
+cmd tgm
+cmd tdetect
+cmd setstage MQ03 100
+stage Oblivion:1E725 100
+cmd set gamehour to 11
+go player.positionworld -54925 63707 10830 269 Tamriel
+turn Oblivion:188742
+walk 1.2
+turn Oblivion:188742
+walk 0.8
+turn Oblivion:188742
+walk 0.3
+window world

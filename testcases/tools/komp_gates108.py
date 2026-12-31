@@ -31,8 +31,10 @@ def instructions(b):
     while pos<len(b):
         tag=u16(b,pos)
         if tag==0x1c:
-            assert b[pos:pos+4]==bytes.fromhex("1c000100") and b[pos+6:pos+8]==bytes(2)
-            ops.append(({0x1021:"enable",0x1022:"disable"}[u16(b,pos+4)],b""))
+            # Reference 1 is the marker of the gate itself, a higher number names one of the starting markers and may only be switched on.
+            owner,op=u16(b,pos+2),{0x1021:"enable",0x1022:"disable"}[u16(b,pos+4)]
+            assert b[pos+6:pos+8]==bytes(2) and (owner==1 or op=="enable")
+            ops.append((op,b"") if owner==1 else ("seed",owner))
             pos+=8
             continue
         length=u16(b,pos+2)
@@ -61,7 +63,9 @@ class State:
         self.resets=0
         self.off=0
         self.elapsed=0.25
+        self.distance=9000  # of the hero, on foot a site loads two cells away
         self.stage_refs={2: "story"}
+        self.seeded,self.own=[],None  # the starting markers switched on, and the number of the one this gate hangs on
 
     def expression(self,b,ctrl):
         args=b[1:].split(b' ')
@@ -80,6 +84,7 @@ class State:
                         v=getattr(self,self.stage_refs[ref])
                 elif cmd==0x1023:v=int(self.disabled)
                 elif cmd==0x100c:v=self.elapsed
+                elif cmd==0x1001:v=self.distance
                 elif cmd==0x10cb:v=int(self.destroyed)
                 elif cmd==0x104d:
                     self.draws+=1
@@ -120,6 +125,10 @@ class State:
                 assert self.local[3]==0xabcd
                 self.disabled=False
                 self.n+=1
+            elif tag=="seed":
+                self.seeded.append(arg)
+                if arg==self.own:
+                    self.disabled=False
             elif tag=="disable":
                 assert self.local[3]==0xabcd and self.local[12]>0
                 assert not self.destroyed and not self.local[6]

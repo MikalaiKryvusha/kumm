@@ -1,0 +1,12 @@
+# M33, starting gate, part 3: onto the ground of the reopened site, no OnLoad comes again, in by its prompt once more and out.
+go player.positionworld -54925 63707 10830 269 Tamriel
+turn Oblivion:188742
+walk 1.2
+turn Oblivion:188742
+walk 0.8
+turn Oblivion:188742
+walk 0.3
+enter Oblivion:188742 | Врата Обливиона | Открыть | gate
+window world
+go closecurrentobliviongate
+window world

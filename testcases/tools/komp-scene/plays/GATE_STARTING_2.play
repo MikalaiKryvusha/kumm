@@ -1,0 +1,13 @@
+# M33, starting gate, part 2: in by its prompt, closed behind the hero by the game's own line, a week in the mine, back on the first visit after it.
+# The hero comes back two cells to the east: from d27 on a site does not rise with the hero nearer than one cell, 4096 units, its ground
+# is gone for a second. Behind this part ask trial/gate_state.lua: SM_OblivionGate, without any command to a marker. Then part 3.
+enter Oblivion:188742 | Врата Обливиона | Открыть | gate
+window world
+go closecurrentobliviongate
+window world
+go coc PlunderedMine
+cmd pcb
+cmd set MQ00.randomGateChance to 100
+clock 8 16
+go cow Tamriel -12 15
+window world

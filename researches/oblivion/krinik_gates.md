@@ -32,6 +32,8 @@ Op074, after the extra Equip, still had SM_obliviongate_Broken_A on the actor 18
 
 The [Construction Set reference](https://cs.uesp.net/wiki/Reference) describes normal and inverse enable links. [Disable](https://cs.uesp.net/wiki/Disable) documents the parent restriction and continued script processing in the original game. [Terminology](https://cs.uesp.net/wiki/Modding_Terminology) explicitly identifies gate chains. Retrieved 30 December 2026. Verify timing and effect on this Remaster. The d21 OblivionPerfFix.ini has GateParentStateFix=1. Preserve it.
 
+**The rule behind it, 31 December:** the engine ignores Disable and Enable for a reference with an enable parent. The ten starting markers have one, so d24 never gave their arch an event. [Table](../../testcases/reports/2026-12-31_coord53.md#the-marker-with-a-parent). Off and on in one frame changes nothing either, the pause of a second stays. The plugin carries the ten markers without the parent since d25.
+
 ### Parent graph
 
 Read stock REFR, ACRE and ACHR records by NAME and XESP, including compressed records. All 90 random gates have a different persistent XMarker parent. Eighty markers are roots. Ten have the same ancestor 014F01. Never cycle that ancestor. The marker of 18A833 also controls a map marker. Directly below the doors there are 2423 links, 7 to 76 per site, including 95 creature list entries. The counts apply to the stock master. Check winning records again on the final candidate.

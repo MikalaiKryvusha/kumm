@@ -1,6 +1,15 @@
 # Bug 332 · A reopened random gate offers entry through an empty arch
 
-**Status:** Open · **Severity:** S2 · **Fixing:** investigate on d21 now, repeat [M33](../testcases/TC_komp060_release.md#release-decision) on the corrected candidate before release.
+**Status:** 🔧 repaired in the trial builds d25 to d27, closes with the release candidate · **Severity:** S2 · [Proof](../testcases/reports/2026-12-31_coord53.md#m33-a-starting-gate-on-d25)
+
+## Starting site control · 31 December
+
+INTENT: the successful roll must restore the whole portal and its interaction for this site alone. Preserve the 80 root markers, MQ03 accounting, all mission doors and the native spawn and activation handlers.
+
+- [x] The control on d24: Disable is ignored for 18877A because it has an enable parent, 188850 without one answers at once. [Table](../testcases/reports/2026-12-31_coord53.md#the-marker-with-a-parent).
+- [x] The repair: KrinikOblivionGates carries the ten markers without their parent 014F01 and switches them on once in the crisis. No quest record is changed. All 90 random gates now hang on a root marker, komp_gates50.py asks for it and refuses the plugin of d24.
+- [x] In the game on d25: whole arch on the first eligible visit, count 10 → 9 → 10, both passages.
+- [x] Found on the way: the ground of a site is gone while its marker is off, a hero standing there fell through it. A destroyed site does not rise nearer than 4096 units to the hero.
 
 **Goal and acceptance.** Restore the complete burning portal at the first successful reopening of each random gate. The same visit must offer the normal interaction and support passage. Preserve the seven-day minimum, story conditions, counts, shutdown and subsequent returns. No forced closure or visual substitute.
 
@@ -35,7 +44,7 @@ Keep the trial out of release. The [approved gate mechanic](../PROJECT_HISTORY.m
 
 ## Starting gates in the main quest
 
-**Still open.** [D24 starting site](../testcases/reports/2026-12-30_coord51.md#d24-starting-site) proves the corrected count but refutes a universal mesh repair. The independent d23 site passed. Investigate the nested enable parent before another change.
+**Repaired on 31 December, see the top.** [D24 starting site](../testcases/reports/2026-12-30_coord51.md#d24-starting-site) proves the corrected count but refutes a universal mesh repair. The independent d23 site passed. Investigate the nested enable parent before another change.
 
 [OWNER] 30 December 2026 22:00 Minsk · «Сюжетные врата это не затронет/не сломает?»
 

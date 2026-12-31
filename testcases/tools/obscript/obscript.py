@@ -16,7 +16,10 @@ FUNCTIONS = {
     "modactorvalue": (0x1010, ("actorvalue", "float")), "setactorvalue": (0x100F, ("actorvalue", "float")),
     "getdead": (0x102E, ()), "isincombat": (0x1121, ()), "isrunning": (0x111F, ()), "issneaking": (0x111E, ()),
     "forceflee": (0x10F5, ()), "getrandompercent": (0x104D, ()), "getdisabled": (0x1023, ()), "getstage": (0x103A, ("ref",)),
+    "startcombat": (0x1016, ("ref",)), "stopcombat": (0x1017, ()), "moddisposition": (0x1053, ("ref", "int")),
 }
+# A command without any parameter has the length 0. ForceFlee may name a cell and a thing, it stores the count of them, 0 without one.
+PLAIN = {"stopcombat"}
 SHORT = {"getav": "getactorvalue", "modav": "modactorvalue", "setav": "setactorvalue", "getbaseav": "getbaseactorvalue"}
 VALUES = {"health": 8, "aggression": 33, "confidence": 34, "energy": 35, "responsibility": 36}
 RANK = {"||": 1, "&&": 2, "==": 3, "!=": 3, ">": 3, "<": 3, ">=": 3, "<=": 3, "+": 4, "-": 4, "*": 5, "/": 5}
@@ -145,6 +148,8 @@ class Compiler:
         return len(self.code) - 1
 
     def patch(self, start, count):
+        # An owner and the call for it are one statement in this count, seen in 18AE7F of the game.
+        count -= sum(opcode == 0x1C for opcode, _ in self.code[start + 1:])
         self.code[start][1] = struct.pack("<H", count) + self.code[start][1][2:]
 
     def run(self, text):
@@ -177,8 +182,11 @@ class Compiler:
             self.variables[low] = ({"float": b"f", "short": b"s", "long": b"s", "ref": b"r"}[head], index)
             need(head != "ref", "variables of the kind ref are not supported")
         elif head == "begin":
-            need(block is None and len(words) == 2 and words[1].lower() in BLOCKS, "unknown block")
+            need(block is None and len(words) in (2, 3) and words[1].lower() in BLOCKS, "unknown block")
             number, tail = BLOCKS[words[1].lower()]
+            if len(words) == 3:     # «begin OnHit Player», the count 1 and the number of the reference
+                need(tail == bytes(2), "this block names nobody")
+                tail = struct.pack("<HcH", 1, b"r", self.reference(words[2]))
             return self.emit(0x10, struct.pack("<HI", number, 0) + tail)
         elif head == "end":
             need(block is not None and not branches, "end without its begin")
@@ -212,11 +220,12 @@ class Compiler:
             if len(words) > 2 and words[1] == ".":
                 owner = self.reference(words.pop(0))
                 words.pop(0)
+            plain = words[0].lower() in PLAIN
             opcode, data = self.call(words)
             need(not words, "words are left over")
             if owner is not None:
                 self.code.append([0x1C, owner])     # no length here, the number of the reference stands in its place
-            self.emit(opcode, data or bytes(2))
+            self.emit(opcode, data or (b"" if plain else bytes(2)))
         return block
 
 

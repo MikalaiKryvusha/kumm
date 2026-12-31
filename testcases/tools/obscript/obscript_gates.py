@@ -87,11 +87,6 @@ class GateCompiler(core["Compiler"]):
             return core["FUNCTIONS"]["playgroup"][0], pack("<HHci", 2, GROUPS[group], b"n", int(words.pop(0)))
         return super().call(words)
 
-    def patch(self, start, count):
-        # An owner prefix and its call are one statement for IF skip counts.
-        count -= sum(op == 0x1C for op, _ in self.code[start+1:])
-        super().patch(start, count)
-
     def line(self, words, block, branches):
         name = words[0].lower()
         # Only the no-argument reset and one localized message

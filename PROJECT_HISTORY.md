@@ -1,5 +1,16 @@
 # KUMM — Project History (the chronicle)
 
+## 31 December 2026 · Coordinators 52 and 53
+
+[OWNER] 09:30 Minsk, to a Codex chat, and 09:44, to a Claude chat · «Ты новый ведущий разработчик и координатор KOMP. Продолжаем делать версию 0.6.0 и готовить её к релизу.» 09:44 · «Найди последней чат Кодекс. Он начал работать, но упёрся в лимиты токенов» [AI] The Codex chat had worked eight minutes as coord52, its limit returns on 6 January at 09:43. Coord53 is the Claude chat 256cab0a. [/AI]
+
+<a id="animals-may-attack-first"></a>
+[OWNER] 10:08 Minsk, on the plan to let the boar and the rat run like the deer · «Кабанов и крыс смелость обнулить хочешь?» 10:09, on the question whether a boar or a rat sometimes attacks first · «Конечно должны. Проверь, как это в ванильной игре сделано.» «А как мод делает?»
+
+10:13 · «И кабан, и крыса, и краб  и может собака - мелкие хищные должны иногда напасть сами. Особенно если герой подошёл или подбежал к ним слишком близко»
+
+[AI] This changes the table of 30 December, where the timid ones fought only when they were hit. The facts of the game and of the mod and the law made from his words stand in [the design](researches/oblivion/krinik_ai.md#who-attacks-first). He was shown the numbers at 10:14. [/AI]
+
 ## 30 December 2026 · Coordinator 50
 
 **21:10 Minsk · D21 retry.** The first gate was burning. The remote refused a second move during world loading. Coord063 closed the still running game by PID, with exit -1. Guard verified 64. Operator reported 900 files, both receipts, 51 settings, receiver and camera restored. Lease FREE at 21:10:52. No crash observed. Coord063 plans a second run. Inspect [the operator's current report](testcases/reports/2026-12-30_coord063.md) and live state before further action. No successful reopening or totem return on d21 yet. Only coord063 owns the stand.
@@ -453,6 +464,12 @@ Use one client for travel, visuals, crashes and measurements. [The paired result
 [OWNER] 09:45 Minsk · «Поднимая трех помощников АСТРА. Один продолжает по 0.6.0. два других делают генератор npc и качество оружия и прорабатывают кривые скилов следующих для бесконечного роста»
 
 [AI] Coord44 owns installed gameplay. The three new RemoteLLM seats own different changes. Drinks44 takes the distinct ale and mead pictures for 0.6.0. Npc44 and quality44 inherit the separate NPC and item work for the later version. Hand to Hand and Block are initial proposals for comparing uncapped benefits. No new skill mechanics or release approved. See [the run](testcases/reports/2026-12-30_coord44.md). [/AI]
+
+## 30 December 2026 · Independent review of shift 43
+
+[OWNER] 00:04:20 Minsk · «Запусти, пусть посудит»
+
+After asking about independent code review, KRINIK authorized one judge of the completed shift 43 batch under house rule 31. This supersedes the earlier reviewer hold for this review only. The two closed helper chats stay closed. No successor, publication, or new development shift.
 
 ## 29 December 2026 · Coordinator 43 closure
 
