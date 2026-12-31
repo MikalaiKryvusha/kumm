@@ -506,6 +506,25 @@ The tools `eyes.py` and `face.py` lie in `.work/film4/kit`. Stills: `.work/film4
 
 An arrow that has hit something goes at the age of min(age at the hit + `ArrowDurationAfterCollideForEnv` or `ForPawns`, `fArrowAgeMax`), all three 90 s in the game, 666B2B0. The first two belong to Unreal, `Default__VOblivionRuntimeSettings`, the third is a setting of the old engine. With all three at 600 ten of ten lay at 100 s and seven of seven stuck in a body. **The clock is that of the old engine, real seconds:** in a world ten times faster nine arrows lay at 626 s of the world, 220 s of the machine. `VAmmunition.OblivionArrowAge` stands at 0.0, the age of the actor is `GetGameTimeSinceCreation()`. An arrow that was picked up stays in the list of actors for a while.
 
+<a id="the-queue-of-a-cell"></a>
+### The queue of a cell, and why things of plugins make hitches (1 January 2027, Steam 1.512.105.0, stacks of one flight on d32 and the executable)
+
+The old engine tells Altar about every reference by commands in queues. There are two kinds, both run by the same function exe+4591010, RunSession.
+
+| Queue | Who runs it | What it holds | Limit for a frame |
+|---|---|---|---|
+| the main one, key -1 | exe+4899B50 before the actors tick | creates of people, creatures and single things | none of the game, NpcCreationPacing of OblivionPerfFix |
+| one for each cell, a «flow» | exe+4881920 after the actors tick, once the level of the cell has loaded | the adoption exe+472EFB0 of everything that stands in the cell | 3 ms, **switched off by the caller** |
+
+- The adoption looks for an actor that lies ready in the level. A reference of the game has one. A reference of a plugin has none, so the adoption spawns it, exe+47364C0 on to UWorld::SpawnActor exe+2DBBBF4, and loads its asset on the spot, FSoftObjectPath::TryLoad, exe+10F8A90.
+- The step of the cell queue, exe+4590E60, returns 3 when the time since the start of the run is over [session+80] milliseconds and the byte exe+92CE740 is 1. The constructor exe+458E2A0 gets 3 from its only caller, exe+458F435. After a 3 the runner does nothing, exe+487DED0, and goes on in the next frame.
+- The runner calls vtable+98 of the manager with 0 before each run and with 1 after it, exe+4881C3D and exe+4881E5C, `xor edx,edx`. That byte turns the limit off for exactly these runs. So a cell is made in one frame.
+- Read in the sources of OblivionPerfFix 2.1.0, npc_pacing.cpp: its pacing takes the main queue alone and knows that the limit is off round the flows.
+
+Measured on the lap round the Imperial City, sampled 500 times a second: from second 18 to 50 there were 78 frames of 45 ms and more, 33.5 % of their time inside the adoption against 1.6 % in the calm frames. Of the adoption 59 % is SpawnActor, 21 % the loading of assets while everything waits. A lap has 2069 adoptions on 0.5.0, 6509 on d32, 4429 without the statics of Empire Heart, 2304 without the mod. 
+
+With the limit left on, two times two bytes changed in the memory of the running game, the same things were made over more frames and nothing broke in two flights. Each cell has a limit of its own and the runner comes twice a frame, so several cells still add up. KrinikOblivionCellPacing gives them one allowance together. Behind a loading screen s.LevelStreamingActorsUpdateTimeLimit, float at exe+8E41670, stands at 10000 and not at a few ms, that tells play from loading. One thing can still take 40 to 60 ms, it waits for its asset. Doors, chests and fast travel under the limit are not played yet. [Report](../../testcases/reports/2027-01-01_coord56.md).
+
 ### The sun and the shadow of the clouds (26 December 2026, Steam 1.512.105.0, read and changed in the running game, run bk8)
 
 In Tamriel three `DirectionalLightComponent` stand: the sun, 750 at noon, pitch -56, `DirectionalLight_Moon` and `Thunder`, both 0 at noon. Sun and moon have `bCastCloudShadows` true and a `LightFunctionMaterial` made at run time. The clouds are a `VolumetricCloudComponent` of `BP_VolumetricCloud_Cinematic`. A thing in the open gets another light from second to second: one view of a book, seven shots in twenty seconds, 14.2 to 19.8 in linear light. With `bCastCloudShadows=false` and `SetLightFunctionMaterial(nil)`, which makes the engine build the light anew, seven times 23.63, and it stayed so for 40 s and over `set gamehour`. Which of the two carries the shadow has not been told apart. Used for the shoot of the pictures alone, `EVEN` in `komp_items_shoot.py`. A measurement of light, colour or pictures in the open air wants the same. **The clock and the lamps,** pack c5, runs f5a and f5b, 27 December 2026: `timescale` counts real seconds. With frames held for about 0.28 s and a world step of 1/60 s the hour ran some seventeen times faster than the world on the film, from 19:33 deep into the night in 660 frames, the sky without a step. The lanterns of the roads near Weye were dark at 19:57 and burned at 20:18, the exact hour is not known, the fires on the bridge burned at 19:30 already. [Run](../../testcases/reports/2026-12-27_film4_window1.md).

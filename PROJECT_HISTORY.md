@@ -25,6 +25,18 @@
 
 [OWNER] 01:03 · «LTSharpe никак не оптимизировал загрузки предметов и NPC в мир?» · «Может если лететь медленно, со скоростью движения героя, то фризов не будет и игра будет справляться?»
 
+<a id="what-eats-the-frames"></a>
+[OWNER] 01:09, to coordinator 56 · «Там мод много фпс скушал. Нужно понять,что жрёт фпс, что можно будет оптимизировать» [AI] Beside taking things out he asks what can be made cheaper. The answer owed to him is a table of causes with the frames each one gives back. [/AI]
+
+[OWNER] 01:13 · «Да, нужно изучить, чем занят процессор. Performance Fix исправляет рывки. Не понятно, почему они опять вылезли» [AI] Both builds carry Performance Fix 2.1.0. Why it does not catch these hitches is answered by a profiler flight, not by reasoning. [/AI]
+
+[OWNER] 01:13 · «Предварительно: есть вероятность, что придётся исключать мод из сборки, если не сможем оптимизировать.» [AI] Preliminary, no order to take Empire Heart out. First comes the attempt to make it cheaper, then he chooses between thinning and leaving it out. [/AI]
+
+<a id="improvement-for-ltsharpe"></a>
+[OWNER] 01:15 · «Сильно сложно сделать растяжение создание вещей?» 01:18 · «Может можем завести импрувмент LTSharpe. Он как раз этим в Performance Fix занимается. Он мог не видеть таких нагрузок, которые дают вот такие моды. Мы может нашли необычной способ загрузить игру. Ему можем мод предоставить, и ему может быть интересно поработать над оптимизацией в его перфоманс фиксе для дальнейшей оптимизации движка игры (с запасом на будущее и для мододелов)» [AI] The word for one improvement request to LTSharpe about things that plugins place. The mod goes to him as the link of its author on Nexus, the file is not ours. 0.6.0 does not wait for his answer. [/AI]
+
+[OWNER] 01:22 · «Мост к Unreal??? Что это за модуль?» 01:23 · «Почему Performance Fix это не исправляет? Мод предметов вмешивается в работу игры?» [AI] Answered in the chat: Altar is the part of the game between the old engine and Unreal, the mod is a list of things. The things of a cell go through the queue of that cell, whose limit of 3 ms a frame the game switches off, [the finding](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md#the-queue-of-a-cell). [/AI]
+
 <a id="open-the-new-chat-yourself"></a>
 [OWNER] 01:06 · «Можно удалить резервные копии» 01:07, after a farewell that asked him to open the next chat · «Ты открывай новый чат, я ж просил» [AI] Coordinator 56 was opened at once, Claude, chat 6eb5b348. [/AI]
 

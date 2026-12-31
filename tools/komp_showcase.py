@@ -10,6 +10,7 @@ import time
 
 MIN_HOLD = 30
 NAME = 'komp_showcase'
+PACE = 'komp_pace'
 ROUTE = 'rumare-loop-flight'
 
 
@@ -39,6 +40,22 @@ def prepare(kit):
     print(f'{target.name}: {ROUTE}, stationary hold {scene["settle"]} s', flush=True)
 
 
+def pace(kit, speed, first, last):
+    """A piece of the flight at another speed, a hero runs about 340 units a second. The scene keeps its id, so every judge of a flight reads it."""
+    directory = kit / 'bench/scenarios'
+    data = json.loads((directory / (NAME + '.json')).read_text('utf-8-sig'))
+    scene = data['scenes'][0]
+    path = [[*p[:4], speed] for p in scene['path'][first:last + 1]]
+    if scene['id'] != ROUTE or len(path) < 2 or not 100 <= speed <= 3000:
+        raise ValueError('No such piece of the flight')
+    scene.update(path=path, speed=speed)
+    data.update(name=PACE, description=f'{ROUTE}, points {first} to {last} at {speed} units a second')
+    data.pop('music', None)
+    (directory / (PACE + '.json')).write_text(json.dumps(data, ensure_ascii=True, indent=2), encoding='ascii')
+    length = sum(math.dist(a[:3], b[:3]) for a, b in zip(path, path[1:]))
+    print(f'{PACE}.json: {length:.0f} units, {length / speed:.0f} s', flush=True)
+
+
 def check(log):
     """Use the game clock and the camera positions, not the runner's shader wait."""
     text = log.read_text('utf-8-sig', errors='replace')
@@ -64,8 +81,12 @@ def main():
     mode.add_argument('--prepare', action='store_true')
     mode.add_argument('--check', type=Path)
     mode.add_argument('--run', metavar='LABEL')
+    mode.add_argument('--pace', nargs=3, type=int, metavar=('SPEED', 'FIRST', 'LAST'))
     args = parser.parse_args()
     kit = args.kit.resolve()
+    if args.pace:
+        pace(kit, *args.pace)
+        return
     if args.check:
         check(args.check)
         return

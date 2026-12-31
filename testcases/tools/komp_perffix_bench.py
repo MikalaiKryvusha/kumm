@@ -2,6 +2,7 @@
 
   komp_perffix_bench.py patch <kit>                                       four local changes of the kit, once for every new version of it
   komp_perffix_bench.py fly <kit> <lock name> <fixed|full> <label> [--sides stock,before,now] [--rounds 2] [--settings <Save_Settings.sav>] [--hidden]
+                              [--scenario komp_pace] [--stacks GameThread]
   komp_perffix_bench.py report <kit> <label>                              every flight judged once more by its result.json, then the reports, no game
   komp_perffix_bench.py restore <kit>                                     the settings of the player back out of the copy a broken run has left
 
@@ -11,6 +12,8 @@ Sides: stock  = every switch of the mod at 0 but FrameRateLimitAtStart, the same
 The order turns with every round, so no side has the same place twice. A flight is a fresh start of the game, 30 s still in the world, 111 s of flight.
 The game is in front and muted, --hidden puts it off the screen. The caller holds the machine lock, the game is closed, the edition is installed.
 KOMP_TRIAL names a folder that is laid over the Lua mods of the pack inside the UE4SS of the kit, for a change of ours that is not installed.
+--scenario takes another route of the kit with the same scene, komp_showcase.py --pace makes one at the speed of a hero. --stacks samples what the
+named threads do. The profiler comes from the sources of the kit into <kit>/tools, Sample-Timeline.ps1 and FastSampler.cs, and disturbs the times a little.
 A round counts when all its sides are kept. A round with a flight that is left out is flown again as a whole, two more rounds at most.
 The settings of the player lie in <kit>/../his_settings.sav from the first write to the last, `fly` refuses while that copy is there.
 
@@ -218,13 +221,13 @@ def report(kit, out):
             print("comparison with", base, "exit", code)
 
 
-def fly(kit, who, edition, label, sides, rounds, settings, hidden):
+def fly(kit, who, edition, label, sides, rounds, settings, hidden, scenario=komp_showcase.NAME, stacks=None):
     receipt = ready(kit, who, edition)
     assert re.fullmatch("[a-z0-9]+", label), "letters and digits only"
     out, off = kit.parent / label, keys(kit)
     out.mkdir()  # a label is used once
     first, broken = state(), True
-    made = {"edition": edition, "language": receipt["language"], "recipe": receipt["recipeId"], "trial": {p.relative_to(os.environ["KOMP_TRIAL"]).as_posix(): digest(p) for p in Path(os.environ["KOMP_TRIAL"]).rglob("*") if p.is_file()} if os.environ.get("KOMP_TRIAL") else None, "sides": sides, "hidden": hidden, "flights": [],
+    made = {"edition": edition, "language": receipt["language"], "recipe": receipt["recipeId"], "trial": {p.relative_to(os.environ["KOMP_TRIAL"]).as_posix(): digest(p) for p in Path(os.environ["KOMP_TRIAL"]).rglob("*") if p.is_file()} if os.environ.get("KOMP_TRIAL") else None, "sides": sides, "hidden": hidden, "scenario": scenario, "stacks": stacks, "flights": [],
             "settings": hashlib.sha256(Path(settings).read_bytes()).hexdigest() if settings else digest(SETTINGS),
             "gpu": subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,power.limit", "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()}
     env = environment(edition)
@@ -239,8 +242,9 @@ def fly(kit, who, edition, label, sides, rounds, settings, hidden):
                 SETTINGS.write_bytes(Path(settings).read_bytes())
             for side in sides[r % len(sides):] + sides[:r % len(sides)]:
                 name, began = f"{label}-{side}-r{r + 1}", time.time()
-                command = f"& '{kit}\\tools\\Run-Benchmark.ps1' -Scenario {komp_showcase.NAME} -Profile own -Pass perf -Session fresh -MenuPsoWait -Label '{name}'"
+                command = f"& '{kit}\\tools\\Run-Benchmark.ps1' -Scenario {scenario} -Profile own -Pass perf -Session fresh -MenuPsoWait -Label '{name}'"
                 command += "" if hidden else " -Visible"
+                command += f" -Stacks {stacks} -StackSampler fast" if stacks else ""
                 if off[side]:
                     command += " -FixIni @{ " + "; ".join(f"{k} = 0" for k in sorted(off[side])) + " }"
                 print(time.strftime("%H:%M:%S"), name, flush=True)
@@ -300,6 +304,8 @@ if __name__ == "__main__":
     two.add_argument("--rounds", type=int, default=2)
     two.add_argument("--settings")
     two.add_argument("--hidden", action="store_true")
+    two.add_argument("--scenario", default=komp_showcase.NAME)
+    two.add_argument("--stacks")
     three = step.add_parser("report")
     three.add_argument("kit", type=Path)
     three.add_argument("label")
@@ -314,4 +320,4 @@ if __name__ == "__main__":
         report(where, where.parent / a.label)
     else:
         assert a.edition in ("fixed", "full") and set(a.sides) <= {"stock", "before", "now"}
-        fly(where, a.who, a.edition, a.label, a.sides, a.rounds, a.settings, a.hidden)
+        fly(where, a.who, a.edition, a.label, a.sides, a.rounds, a.settings, a.hidden, a.scenario, a.stacks)

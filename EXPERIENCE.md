@@ -210,6 +210,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0959 · 2027-01-01 · ✅ · #oblivion #performance #profiler #research
+class: cause-named-by-switching-off-instead-of-by-looking
+none-cheap: one flight with the profiler before the second list of what may leave
+**Context:** Empire Heart cost 70 hitches a lap. Six laps with groups of its things taken out had shown which group is dear, and the only answer on the table was what to throw away.
+**Result:** ✅ One flight with stacks named the function in ten minutes, one look at its caller showed that the game has a limit of 3 ms for exactly this work and turns it off. Four changed bytes in the running game halved the hitches, with every thing still there.
+**Lesson:** laps without a group say what is dear, never why. Ask the profiler why before a list of losses goes to KRINIK. Then look for the switch the engine already has.
+**Trigger:** «which of the 1300 things is it» → sample the thread first.   → link: games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md, The queue of a cell
+
 ### EXP-0958 · 2027-01-01 · ❌→✅ · #oblivion #performance #owner
 class: a-count-is-not-a-cost
 mechanized: testcases/tools/komp-scene/trial/cost_frames.lua and cost_census.lua, twenty of a kind made in the running game and timed
