@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+D30 and D31 RU, 31 December, not yet played. The core of encounters in the wilds has 28 choices of a hundred ordinary places from d30 on, the guests come from Data/KrinikEncounters, and the [Wildlife] lines of UE4SS.log say encounters=1 first and then stage, rate and selectors=28. In full `[Wildlife] encounters=1 refused=0 …` once and then `stage= rate= selectors=28 changed= code=0` after a load, a travel and a rest. The old 42 selectors belong to d20 to d27. [What to expect](../../testcases/reports/2026-12-31_coord54.md#the-run-of-m32).
+
 D25 RU, 31 December. StartCombat and ForceFlee in one frame make a quiet animal run without a fight, ForceFlee alone does nothing and courage 0 does not make it run. ModDisposition Player 100 keeps it quiet beside the hero. [The orders of the engine to an animal](../../testcases/reports/2026-12-31_coord53.md#the-orders-of-the-engine-to-an-animal).
 
 D24 RU, 31 December. Disable and Enable are ignored for a reference that has an enable parent. 18877A under 014F01 kept its flag, root marker 188850 changed at once. This is why the d24 reopening left 188742 broken. Ask `getparentref` first and switch the topmost parent. [Table of the flags](../../testcases/reports/2026-12-31_coord53.md#the-marker-with-a-parent)

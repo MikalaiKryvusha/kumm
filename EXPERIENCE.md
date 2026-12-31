@@ -210,6 +210,11 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0955 · 2026-12-31 · ❌→✅ · #oblivion #build #testing
+class: only-the-short-road-is-driven
+mechanized: test_wild21_crisis.py, test_all_seven composes every row of nature from the published 0.5.0
+Every trial of two days was composed on d20 by the rows gates_update and ai_update. The row «gates» of wildlife.py, the way from 0.5.0, had been broken since a1d90ba by one new argument, and nothing told us. A change of a shared builder runs the long road too, 70 s. In the same hour a number I had guessed for a test, 25, was red: it was counted anew from the old core, 16, and not bent to the answer. [Report](testcases/reports/2026-12-31_coord54.md#found).
+
 ### EXP-0954 · 2026-12-31 · ✅ · #oblivion #ai #scripts #testing
 Before a script for animals was written, its four orders were tried by console lines on creatures of placeatme in a run that was open anyway, five minutes. Three of the four ways the Construction Set wiki describes work differently in the Remaster: courage 0 does not make an animal run, ForceFlee alone does nothing, StartCombat with ForceFlee in one frame runs without a fight. Try the orders of the engine first, then write the text. Readers: trial/beasts.lua, trial/sneak.lua. Mechanization: komp_ai53.py plays the compiled bytes. [Run](testcases/reports/2026-12-31_coord53.md#the-orders-of-the-engine-to-an-animal).
 
