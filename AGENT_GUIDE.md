@@ -137,7 +137,7 @@ The coordinator's context thresholds apply only to the coordinator. Keep each ac
 [OWNER] 28 December 2026 14:37–14:38 Minsk · [Independent helper windows](PROJECT_HISTORY.md#28-december-2026--independent-helper-windows). <!-- attribution-ok: verbatim in the linked history entry -->
 
 1. Re-rank the queue against the latest owner direction. Write the shift number, active seats and chat ids, game, lock, time limits, outstanding obligations and next outcome for Nikolai at the top of `STATUS.md`. Summarize completed checks once with an evidence link. Move diagnostic branches to their reports and superseded orders to `PROJECT_HISTORY.md`. Read the new top section as the successor and check that its first action still serves his goal. Commit and push.
-2. Send the line once. When the delivery is uncertain, look the chat up in `list_chats` before anything else, a second coordinator is worse than none.
+2. Send the line once. **When KRINIK says that the work moves to a new chat, the outgoing coordinator opens it himself,** he is never asked to do it. [OWNER] 1 January 2027 01:07 Minsk · [His words](PROJECT_HISTORY.md#open-the-new-chat-yourself). <!-- attribution-ok: his words stand in the linked entry --> When the delivery is uncertain, look the chat up in `list_chats` before anything else, a second coordinator is worse than none.
 3. Wait for the one-line answer of the successor, then close by `/end-chat-soft` or `/end-chat-force`.
 
 [OWNER] 27 December 2026 20:26 Minsk · PROJECT_HISTORY.md, The handover of a coordinator is one line. <!-- attribution-ok: his words stand in that entry -->
