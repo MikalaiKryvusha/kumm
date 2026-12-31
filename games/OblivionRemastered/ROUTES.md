@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+D25 RU, 31 December. StartCombat and ForceFlee in one frame make a quiet animal run without a fight, ForceFlee alone does nothing and courage 0 does not make it run. ModDisposition Player 100 keeps it quiet beside the hero. [The orders of the engine to an animal](../../testcases/reports/2026-12-31_coord53.md#the-orders-of-the-engine-to-an-animal).
+
 D24 RU, 31 December. Disable and Enable are ignored for a reference that has an enable parent. 18877A under 014F01 kept its flag, root marker 188850 changed at once. This is why the d24 reopening left 188742 broken. Ask `getparentref` first and switch the topmost parent. [Table of the flags](../../testcases/reports/2026-12-31_coord53.md#the-marker-with-a-parent)
 
 The [d24 starting gate](../../testcases/reports/2026-12-30_coord51.md#d24-starting-site) counted 10 → 9 → 10 but 188742 still used Broken_A. Do not extrapolate 18884F to the ten MQ03 sites. Its walk of 1.2 s may pass the prompt, then `turn` and `walk 0.3` bring it back, d24rucontrol52a op038 to op043.
