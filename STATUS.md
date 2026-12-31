@@ -8,7 +8,7 @@
 2. ✅ M33, the ten starting gates, and ✅ M31, KrinikOblivionAI, are written, proven offline and seen in the game. What is left of them for the candidate stands in [the plan](testcases/TC_komp060_release.md#release-decision).
 3. **Next: M32, KrinikOblivionDaedraEncounters.** [The design in four steps](testcases/reports/2026-12-31_coord53.md#the-design-of-m32-no-code-yet), the files are tools/pack050/wild21_crisis.py, wild21_stage.cpp and wild21_stage.lua of the private pack. Its row goes beside gates_update.py and ai_update.py, `.work/coord53/build_trial.py NAME gates_update ai_update …` composes on d20.
 4. Then one candidate with all three, its look for M31 and M33, PERF against 0.5.0 and PAGE. Chosen new pictures: the lighthouse and the chapel, Traces of the report. The roster, the guide and owners.json still name Nexus 2228 and 309.
-5. **Sources.** Private worktree .work/ft_060_d16, HEAD and its staged and unstaged layers belong together: the gates, the totem and the animals. The section below names the older layers. Player watch from 2026-12-28T21:00:00+03:00.
+5. **Sources.** Private worktree .work/ft_060_d16 at d2bc804, pushed to the branch 0.6.0: the gates, the totem and the animals are commits now. What the section below says of 13 staged and seven unstaged files is over, its patches are not applied again. Player watch from 2026-12-28T21:00:00+03:00.
 
 KNOWLEDGE: EXP-0953, EXP-0954, [the animals](researches/oblivion/krinik_ai.md), [the gates](researches/oblivion/krinik_gates.md), first lines of the [routes](games/OblivionRemastered/ROUTES.md).
 

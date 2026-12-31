@@ -1,5 +1,5 @@
 -- Every creature within arg metres of the hero (80 without a number): its number, record, distance, health, aggression, confidence, combat state, speed.
--- Text only, one walk over the pawns of the scene for one question. With «names» as arg the reflected fields about combat are listed instead. [NOT-TESTED]
+-- Text only, one walk over the pawns of the scene for one question. With «names» as arg the reflected fields about combat are listed instead. [TESTED: 2026-12-31 · d25 to d27, wolves, boars, rats · testcases/reports/2026-12-31_coord53.md]
 local pc = controller()
 local hero = pc:K2_GetPawn()
 local at = hero:K2_GetActorLocation()

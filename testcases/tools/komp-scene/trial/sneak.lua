@@ -1,5 +1,5 @@
 -- arg «names»: the input actions about sneaking. arg «press»: presses the sneak action of the game once. Always answers whether the hero sneaks now.
--- One key press on request, nothing stays behind. [NOT-TESTED]
+-- One key press on request, nothing stays behind. [TESTED: 2026-12-31 · d26rubeast53a, down and up again · testcases/reports/2026-12-31_coord53.md]
 local pc = controller()
 local h = pc:K2_GetPawn()
 local out, action = {}, nil
