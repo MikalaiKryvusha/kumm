@@ -2,6 +2,8 @@
 
 D30 and D31 RU, 31 December, played. After a start, a load, an entry or an exit UE4SS.log says `[Wildlife] encounters=1 refused=0 …` once and then `stage= rate= selectors=28 changed= code=0`. The chance is 1, 4, 8, 4 and 2 of a hundred, all five seen. A jump of the console inside Tamriel is no load and changes nothing, go through an interior, `go coc TestIst4`. MQ15 at 100 opens the popup «Зажечь Драконьи огни», close it by `continue`. Daedra, animals, a bear and an arrow of the hero by trial/beasts.lua. An animal of placeatme can land inside a slope and stand there in combat, `moveto player -600 -300 60` frees it. [Runs d31rudaedra54a and d30rucand55a](../../testcases/reports/2026-12-31_coord55.md).
 
+Full RU d30 and d32: the statics Empire Heart places round the Imperial City make 51 of 70 hitches of the measured lap, barrels and plants cost nothing when made, an animal 6 ms. [Six laps and the probes](../../testcases/reports/2026-12-31_coord55.md#what-may-leave).
+
 D25 RU, 31 December. StartCombat and ForceFlee in one frame make a quiet animal run without a fight, ForceFlee alone does nothing and courage 0 does not make it run. ModDisposition Player 100 keeps it quiet beside the hero. [The orders of the engine to an animal](../../testcases/reports/2026-12-31_coord53.md#the-orders-of-the-engine-to-an-animal).
 
 D24 RU, 31 December. Disable and Enable are ignored for a reference that has an enable parent. 18877A under 014F01 kept its flag, root marker 188850 changed at once. This is why the d24 reopening left 188742 broken. Ask `getparentref` first and switch the topmost parent. [Table of the flags](../../testcases/reports/2026-12-31_coord53.md#the-marker-with-a-parent)
