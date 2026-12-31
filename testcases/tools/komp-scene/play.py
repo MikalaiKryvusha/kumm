@@ -12,7 +12,7 @@ rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
   turn THING          look towards it from any distance   face RECORD   towards the nearest creature of it   disabled THING
   cmd LINE            a console line                      go LINE             a travel, 45 s and 30 s from the load, inside Tamriel 45 s without a load
   jump LINE           the same without waiting for a load, for another world than Tamriel
-  near THING          stand beside it and look at it      aim THING    only look      enter THING | CAPTION | VERB [| key | gate]   a door with a load
+  near THING          stand beside it and look at it      aim THING    only look      enter THING | CAPTION | VERB [| key | gate | short]   a door with a load
   who [METRES] [| THING, THING]    who is around, these records have to be      gold N       the purse holds exactly N
                                                           use THING | CAPTION | VERB | loot|dialogue|message|quest|gone|toast
   hold THING | CAPTION | steal|lock     it is seen and it is not to be touched
@@ -408,9 +408,11 @@ class Player:
         ref, words, focus = self.words(rest)
         if words[2:] == ["gate"]:       # a random gate of Oblivion leads to no named place, d21rugate63b op017
             check(focus["door"] == "" and focus["label"] == words[0], f"no gate without a destination: {focus}")
+        elif words[2:] == ["short"]:    # the title lost its destination, the model still names one, d31rudaedra54a op198. The cell behind it is asked next.
+            check(focus["door"] and focus["label"] == words[0], f"no short title: {focus}")
         else:
             check(focus["door"] and words[0].endswith((": " + focus["door"], " to " + focus["door"])), "different door destination")
-        fits = (words[2:] in ([], ["key"], ["gate"]) and focus["words"].count(words[1]) == 1 and not focus["steal"]
+        fits = (words[2:] in ([], ["key"], ["gate"], ["short"]) and focus["words"].count(words[1]) == 1 and not focus["steal"]
                 and not (set(focus["words"]) - {"E", *words[:2]} - LOCKS))
         locked = bool(LOCKS & set(focus["words"]))
         check(fits and (words[2:] == ["key"] or not locked), f"closed: {focus}")

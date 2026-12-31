@@ -22,7 +22,7 @@ No number of Nexus 2228 stands here. The distances are a first choice of ours, n
 ## What the game has shown
 
 - The old scripts asked for the hero while the animal came near. A boar with aggression 35 had decided to fight beyond 1200 units, 17 metres, before anybody asked, d20rumech62a.
-- Calm is a liking of 100 for the hero, `ModDisposition Player 100` once in `begin OnLoad`. The aggression stays the animal's own, so a wolf should go on hunting deer, the hunt itself has not been seen in the game yet. The first plan, aggression 0, would have taken the hunt from it.
+- Calm is a liking of 100 for the hero, `ModDisposition Player 100` once in `begin OnLoad`. The aggression stays the animal's own and the mod touches nothing between animals. [A wolf ordered onto a deer](../../testcases/reports/2026-12-31_coord55.md#animals-among-themselves) ran it down and killed it on d31, our script did not break the fight. By itself the common wolf let the deer be, 25 s at two to five metres on d31. The unmodified Oblivion.esm has the same numbers: both stand in CreatureFaction 000013, which likes itself by 100 and Prey 05D556 by -50, against an aggression of 60. No run of the unmodified game was made for it. The first plan, aggression 0, would have taken every fight from the animals.
 - Fear is `StartCombat Player` and `ForceFlee` in one frame, without a fight. `ForceFlee` alone does nothing, courage 0 does not make a rat run. [The orders as the engine takes them](../../testcases/reports/2026-12-31_coord53.md#the-orders-of-the-engine-to-an-animal).
 - Functions we need and can compile: GetDistance, IsSneaking, IsRunning, GetActorValue, SetActorValue, GetBaseActorValue, ForceFlee, GetDead. All were compared with the Construction Set.
 

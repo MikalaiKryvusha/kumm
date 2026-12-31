@@ -200,6 +200,13 @@ class PlayerChecks(unittest.TestCase):
         half["focus"]["door"] = "Дом"
         self.verify(Camera(half, WORLD), "enter Oblivion:3566E | Дом | Открыть", False, [])
         self.verify(Camera(half, WORLD), "enter Oblivion:3566E | Дверь: Дом | Открыть", False, [])
+        # d31rudaedra54a op198: the title lost the inn, the model kept it. Only the word short lets it through, and never without a destination.
+        half["focus"]["label"] = "Дверь"
+        self.verify(Camera(half, WORLD), "enter Oblivion:3566E | Дверь | Открыть", False, [])
+        self.verify(Camera(half, WORLD), "enter Oblivion:3566E | Дверь | Открыть | short", True, [("use", "0003566E")])
+        nowhere = chest("Дверь")
+        nowhere["focus"].update(label="Дверь", door="")
+        self.verify(Camera(nowhere, WORLD), "enter Oblivion:3566E | Дверь | Открыть | short", False, [])
         wrong = chest("Дверь: Дом")
         wrong["focus"]["door"] = "Other"
         self.verify(Camera(wrong, WORLD), "enter Oblivion:3566E | Дверь: Дом | Открыть", False, [])
