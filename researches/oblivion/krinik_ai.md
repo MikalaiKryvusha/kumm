@@ -22,7 +22,7 @@ No number of Nexus 2228 stands here. The distances are a first choice of ours, n
 ## What the game has shown
 
 - The old scripts asked for the hero while the animal came near. A boar with aggression 35 had decided to fight beyond 1200 units, 17 metres, before anybody asked, d20rumech62a.
-- Calm is a liking of 100 for the hero, `ModDisposition Player 100` once in `begin OnLoad`. The aggression stays the animal's own, so a wolf goes on hunting deer. The first plan, aggression 0, would have taken the hunt from it.
+- Calm is a liking of 100 for the hero, `ModDisposition Player 100` once in `begin OnLoad`. The aggression stays the animal's own, so a wolf should go on hunting deer, the hunt itself has not been seen in the game yet. The first plan, aggression 0, would have taken the hunt from it.
 - Fear is `StartCombat Player` and `ForceFlee` in one frame, without a fight. `ForceFlee` alone does nothing, courage 0 does not make a rat run. [The orders as the engine takes them](../../testcases/reports/2026-12-31_coord53.md#the-orders-of-the-engine-to-an-animal).
 - Functions we need and can compile: GetDistance, IsSneaking, IsRunning, GetActorValue, SetActorValue, GetBaseActorValue, ForceFlee, GetDead. All were compared with the Construction Set.
 
