@@ -2,6 +2,8 @@
 
 ## 31 December 2026 · Start here after coordinator 54
 
+**Picture owed, media gate:** private 8f4582f98e858d4c42ca07a1a1848735caee73f5 «feat(komp): add our own daedra encounters and a common entry of the core for 0.6.0». Film the first group of daedra in the run d31rudaedra54a, rays on, and close it with a commit that says `Media-for: 8f4582f98e858d4c42ca07a1a1848735caee73f5 <file>`.
+
 [OWNER] 31 December 2026, 11:01 Minsk · «Через 10 минут начинай мягкое закрытие твоего чата. Продолжим позже ❤️🎄✨» [The day](PROJECT_HISTORY.md#coordinator-54). No successor was started, no seat is active, the lease is free, no game was started in this shift. His order of 09:44 stands: prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 31 December or 1 January. The Codex of coord52 stands still until 6 January 09:43.
 
 1. **First: the run of M32 in the game,** [six steps with the expected lines](testcases/reports/2026-12-31_coord54.md#the-run-of-m32). `SEAT=coord54 bash testcases/tools/komp-scene/trial.sh start d31rudaedra54a d27 d31`. KrinikOblivionDaedraEncounters and the new core are written and proven without the game, nobody has seen them in it. d31 is the candidate with one number changed for the trial, daedra at a hundred of a hundred before the crisis. Issue 32 gets its progress comment after this run, its last comment of 30 December still holds.
