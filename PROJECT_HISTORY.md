@@ -10,6 +10,28 @@
 
 [OWNER] 23:25, on the inn of Anvil · «Это быстрый тест, я думаю. Можно сделать.»
 
+<a id="empire-heart-costs-frames"></a>
+[OWNER] 1 January 2027, 00:20 Minsk, on 48 frames round the Imperial City against 56 in 0.5.0 · «Ого, что-то сломалось в производительности. Нужно выяснить, что жрет ресурсы и фиксить» [AI] The release waits for it. [The pair](testcases/reports/2026-12-31_coord55.md#the-pair-against-050). [/AI]
+
+[OWNER] 00:22 · «Можно будет предметы проредить? Сохранить интересные места , но количество предметов и сундуков сократить?» «Только самостоятельно не принимай решение, обсудим, согласуем» [AI] What leaves Empire Heart is agreed with him on a table of measured groups before any change of the pack. [/AI]
+
+[OWNER] 00:35, on the containers full of clutter that belongs to somebody · «Можно бочки убиратт» [AI] The barrels go. Crates, plants, animals and statics wait for his word. [/AI]
+
+### The section of STATUS.md for coordinator 55, moved by him on 1 January 2027
+
+**Picture owed, media gate:** private 8f4582f98e858d4c42ca07a1a1848735caee73f5 «feat(komp): add our own daedra encounters and a common entry of the core for 0.6.0». Film the first group of daedra in the run d31rudaedra54a, rays on, and close it with a commit that says `Media-for: 8f4582f98e858d4c42ca07a1a1848735caee73f5 <file>`.
+
+[OWNER] 31 December 2026, 11:01 Minsk · «Через 10 минут начинай мягкое закрытие твоего чата. Продолжим позже ❤️🎄✨» [The day](PROJECT_HISTORY.md#coordinator-54). No successor was started, no seat is active, the lease is free, no game was started in this shift. His order of 09:44 stands: prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 31 December or 1 January. The Codex of coord52 stands still until 6 January 09:43.
+
+1. **First: the run of M32 in the game,** [six steps with the expected lines](testcases/reports/2026-12-31_coord54.md#the-run-of-m32). `SEAT=coord54 bash testcases/tools/komp-scene/trial.sh start d31rudaedra54a d27 d31`. KrinikOblivionDaedraEncounters and the new core are written and proven without the game, nobody has seen them in it. d31 is the candidate with one number changed for the trial, daedra at a hundred of a hundred before the crisis. Issue 32 gets its progress comment after this run, its last comment of 30 December still holds.
+2. **d30, b4028e08, is the candidate with all four works:** gates, totem, animals, daedra. After the run of M32 it is installed, `trial.sh` FROM d31 TO d30. Installed now is d27, 9d6eee1e, Full RU SynthVoiceRu. d20 stays the recovery point.
+3. In the same start: a quiet wolf beside a deer, the answer of an animal to a blow of the hero, a bear. Then the look of M33 on the candidate, [the plan](testcases/TC_komp060_release.md#release-decision).
+4. PERF against 0.5.0 by .work/coord062/perf.ps1, then PAGE. New pictures chosen: the lighthouse and the chapel, Traces of [the report of coord53](testcases/reports/2026-12-31_coord53.md#traces). Wanted: the first group of daedra. The roster, the guide and owners.json still name Nexus 2228 and 309, KrinikOblivionDaedraEncounters is in none of them.
+5. **Sources.** Private worktree .work/ft_060_d16 at 8f4582f, pushed to the branch 0.6.0, its one picture debt is the first group of daedra, `Media-for: 8f4582f`. github beside it at 7cef409 with three guide edits that are not committed. A trial is composed by `.work/coord54/build_trial.py NAME gates_update ai_update daedra_update`, with KOMP_WILDLIFE_SOURCE=D:/work/ai_sandbox/OblivionRemastered/source.
+6. Player watch from 2026-12-28T21:00:00+03:00, nothing new by 11:14 of 31 December. The phone pages answered at 10:57.
+
+KNOWLEDGE: EXP-0955, [lists inside lists](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), [the common entry of encounters](testcases/reports/2026-12-31_coord54.md#work), earlier EXP-0953 and EXP-0954, [the animals](researches/oblivion/krinik_ai.md), [the gates](researches/oblivion/krinik_gates.md).
+
 <a id="coordinator-54"></a>
 ## 31 December 2026 · Coordinator 54
 

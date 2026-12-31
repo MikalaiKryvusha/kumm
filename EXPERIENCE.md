@@ -210,6 +210,16 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0957 · 2027-01-01 · ❌→✅ · #oblivion #performance #stand
+class: measured-behind-another-window
+mechanized: testcases/tools/komp_front.ps1, started beside every measured flight
+The first flight of the pair against 0.5.0 took seven minutes and was thrown away, the Start menu stood open on the desktop and the game was not in front for one frame. Nobody had looked at the screen, the kit said it only at the end. Before a long measurement ask the one condition that makes it void, here the front window, in its first minute. [Report](testcases/reports/2026-12-31_coord55.md#the-pair-against-050).
+
+### EXP-0956 · 2026-12-31 · ❌→✅ · #oblivion #testing #scripts
+class: evidence-of-something-else
+mechanized: ROUTES.md, first line
+The chance of the daedra did not move after a stage of the main quest. The mod was right: it reads the stage behind a load, and a jump of the console inside Tamriel is none. Before a red counts ask whether the event it waits for has happened at all, here one search for its line in the log. In the same hour a wolf that stood still in combat looked like a fault of our script, moved to the other side of the hero it attacked at once, the slope had held it. [Report](testcases/reports/2026-12-31_coord55.md#the-daedra-in-the-wilds).
+
 ### EXP-0955 · 2026-12-31 · ❌→✅ · #oblivion #build #testing
 class: only-the-short-road-is-driven
 mechanized: test_wild21_crisis.py, test_all_seven composes every row of nature from the published 0.5.0

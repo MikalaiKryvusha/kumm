@@ -14,7 +14,7 @@ from route_stand import Stand, WORK, digest
 run, n, script = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3])
 world = json.loads((WORK/"coord33/runs"/run/"world19.json").read_text("utf8"))
 copies = WORK/os.environ.get("SEAT", "coord063")/("pair_" + run)
-stand = Stand(run, run[3:5], "SynthVoiceRu")
+stand = Stand(run, run[3:5], os.environ.get("TRIAL_VOICE", "SynthVoiceRu"))
 cam = quick(stand.camera(copies, digest((copies/"installation.json").read_bytes()), world["session"], world["pid"], world["started"], n))
 print(time.strftime("%H:%M:%S"), cam.lua(script.read_text("utf8"), sys.argv[4] if len(sys.argv) > 4 else ""))
 print("next", cam.desk.n)
