@@ -24,7 +24,8 @@ The hero stands at the inn of Empire Heart, a quick save, then one quick load af
 | d47ruloads67g, 21:15 | the breath out as a mod and the same code run inside the remote | none, 15 passed, then ended by me |
 | d47ruloads67h, 21:22 | the breath in, MToCloseMap taken out by UninstallMod | none, 15 passed, then ended by me |
 | d47ruloads67i, 21:32 | the breath off on the disk before the start, no UninstallMod | none, 25 of 25 passed |
-| d47ruloads67j, 21:32– | the control again, every mod in | .work/coord67/d47ruloads67j.loads |
+| d47ruloads67j, 21:32 | the control again, every mod in | **18**, exe+47341AF |
+| d47ruloads68a, 21:42 | every mod in, 5 s between two loads in place of 12 | **16**, exe+47341AF |
 
 ## Forensics
 
@@ -38,7 +39,7 @@ The hero stands at the inn of Empire Heart, a quick save, then one quick load af
 
 Two of three broken pointers carry 3F800000 in their lower half, the number 1.0 as a float. That speaks for somebody who writes 1.0 into memory that is no longer his. It is a hypothesis until the writer is caught.
 
-**How much a clean series says.** Series j, every mod in, had passed 10 loads at 21:37. Four falls in 26 loads and those 10 make about one fall in nine loads. 25 clean loads come by chance in one series of eighteen, 15 in one of six. Count loads, two series of 25 at the least for a verdict.
+**How much a clean series says.** With every mod in six falls in 60 loads, on 9, 5, 7, 5, 18 and 16, so about one in ten. 25 clean loads come by chance in one series of eighteen, 15 in one of six. Count loads, two series of 25 at the least for a verdict.
 
 ## Turned down
 
