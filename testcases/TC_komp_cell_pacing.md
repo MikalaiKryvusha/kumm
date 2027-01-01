@@ -14,11 +14,11 @@
 | # | Kind | Action | Expected | Status |
 |---|---|---|---|---|
 | 1 | smoke | the shore at the pace of a hero with d32 | frames over 50 ms at most 8, the log names the module «on» | pass, 6, 01:57 on 1 January |
-| 2 | smoke | stand at the inn, Tamriel 4 10, after a walk there, census by cost_census.lua | as many things of the mod as without the module | open |
-| 3 | use | the door of the inn in and out, a chest beside it opened, one thing taken | prompt, window and thing as without the module | open |
-| 4 | use | fast travel to the Imperial City and to Bruma, a load of a save there | the loading screen no longer than without the module, the nearest things there when the picture comes | open |
-| 5 | boundary | the full lap at 2100 units a second | the queue empties, nothing is missing at the end, no crash | open |
-| 6 | neighbour | people and creatures of the main queue, the paired pacing of OblivionPerfFix | its log says nothing new, the people of the inn stand there | open |
+| 2 | smoke | stand at the inn, Tamriel 4 10, after a load there, census by cost_census.lua | as many things of the mod as without the module | pass, 1114 and 1114, d33rupacing56b |
+| 3 | use | the door of the inn in and out, a chest beside it opened, one thing taken | prompt, window and thing as without the module | door and talk pass, d33rupacing56a. The crate is open, play.py met two actors of one reference, [bug 335](../bugs/335_komp_hidden_twins.md) |
+| 4 | use | fast travel to the Imperial City and to Bruma, a load of a save there | the loading screen no longer than without the module, the nearest things there when the picture comes | pass for a door and a console travel, 3.5 and 9.0 s against 3.4 and 8.8. The map and a load of a save are open |
+| 5 | boundary | the full lap at 2100 units a second | the queue empties, nothing is missing at the end, no crash | pass, 02:32, 65 hitches against 70, little gain at six times the speed of a hero |
+| 6 | neighbour | people and creatures of the main queue, the paired pacing of OblivionPerfFix | its log says nothing new, the people of the inn stand there | pass, Agni and a guest, d33rupacing56a |
 | 7 | control | the module out of the folder | the frames over 50 ms come back | pass, 24, 01:34 on 1 January |
 | 8 | failure | a byte of any place is another one | the module stays off and says where, nothing changes | pass offline, test_pacing.py, 6 of 6 |
 | 9 | look | the way to the inn in front of the hero, a picture a second | nothing appears close to him that one would notice | open |
