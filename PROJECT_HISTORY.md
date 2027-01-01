@@ -12,6 +12,9 @@
 <a id="gem-gap"></a>
 [OWNER] 17:55 · «Можем два пробела сделать между названиями камней и их зарядами в UI?» [AI] Done in d45, tools/pack050/gem_update.py of the private pack, one row of the table of texts, seen in both languages. It goes into 0.6.0. [/AI]
 
+<a id="strict-audit-060"></a>
+[OWNER] 18:12 · «Запусти строгого аудитора, еще раз проревьювим сборку 0.6.0 перед релизом» 18:18 · «У тебя в навыке строго ревью написано нового агента полноценного создавать? Или субагента?» [AI] The skill says one subagent. Coordinator 65 had opened a chat without reading the skill, stopped it and started the subagent. [/AI]
+
 <a id="coord60-queue"></a>
 ## 1 January 2027 · Coordinator 60
 

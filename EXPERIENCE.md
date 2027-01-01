@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0974 · 2027-01-01 · ❌→✅ · #review #skills #owner
+
+**What happened.** KRINIK asked for a strict auditor. Coordinator 65 remembered house rule 5, helpers are chats, and opened a chat. The skill strict-code-review was in the list and says one independent subagent. Four minutes of a foreign window were lost, he had to ask.
+
+**Lesson.** His words that name a kind of work are looked up in the list of skills first, «строгое ревью», «строгий аудитор», and the skill is opened before the first tool runs. Rule 5 speaks of helpers who work, rule 31 and the skill of the one who reviews. <!-- verbatim-ok: two triggers -->
+
+**Mechanization.** None, the triggers of the skill could name the word auditor.
+
 ### EXP-0973 · 2027-01-01 · ❌→✅ · #release #testing #guard #publication
 
 **What happened.** release65.sh refuses to merge before its step readme. To see that refusal coordinator 65 called the real step merge. With a fault in the guard the call would have pushed the branch to main and set the tag before the word of KRINIK. The check of auto mode stopped the command.

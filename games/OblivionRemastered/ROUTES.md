@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+Full d45: the row of a soul gem is joined by the table sentence LOC_AS_KrinikGemCharge, «{0}  {1}», UMG keeps both spaces, and pick of play.py wants both, seen in both languages, the table is ST_AltarStaticTexts: `pick Великий камень душ  450/1600`. A gem of 450 by three rats in one command: .work/coord65/gems65.py RUN N, then ChangeTab(false) twice. [Runs](../../testcases/reports/2027-01-01_coord65.md#gem-gap)
+
 The protected stand runs on the visible desktop with KOMP_FRONT=1, 4K at 60 frames by gfxcapture; InstancedStaticMeshComponent from Lua dresses a spawned spruce; foliage answers no ray but the trunk. Both in short below.
 
 The window of a book takes its text as lines: VBookMenuViewModel.Properties.FormatedBookText goes through WBP_Modern_Menu_Book UpdateBookOrScrollText into the native VLegacyBookMenu SplitTextIntoTextLines, AllTextLines holds one WBP_Legacy_MenuBookLine for a line with SetRichText(FText) and GetRichText. Read from the files, no game run. [Evidence](GAME_ARCHITECTURE_INTERNAL_MAP.md#book-window)

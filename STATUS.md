@@ -8,7 +8,7 @@
 
 🎯 **His aim, 16:10, 16:17 and 17:32 on 1 January: 0.6.0 comes out today,** until about 21:00. The word «публикуй» is still his alone. Until it: no tag, no answer to players, no merge to main of the two pack repositories.
 
-⚖️ **The release waits for a strict audit,** his order of 18:12 on 1 January: «Запусти строгого аудитора, еще раз проревьювим сборку 0.6.0 перед релизом». audit65, Codex, chat a882749a-9702-405c-a3ca-e02c8f7f120d, since 18:14, its orders .work/coord65/audit_prompt.md, its report .work/audit65/audit.md and audit_ru.md. S1 and a confirmed S2 are repaired first, then «публикуй» is asked again.
+⚖️ **The release waits for a strict audit,** his order of 18:12 on 1 January: «Запусти строгого аудитора, еще раз проревьювим сборку 0.6.0 перед релизом». By the skill strict-code-review one subagent of coordinator 65 does it since 18:19, its report .work/audit65/audit.md. A chat of its own, audit65, was opened against the skill and stopped at 18:19 without a finding. S1 and a confirmed S2 are repaired first, then «публикуй» is asked again.
 
 🔗 **A link reaches him only as the last message of a turn.** One answer is open, «публикуй».
 

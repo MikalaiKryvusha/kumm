@@ -1,5 +1,5 @@
 ---
-description: Enable strict independent review of completed large batches in this chat. Assign one independent subagent per large batch. The primary agent verifies corrections. Triggers include «строгое независимое ревью» and «строгое ревью кода».
+description: Enable strict independent review of completed large batches in this chat. Assign one independent subagent per large batch. The primary agent verifies corrections. Triggers include «строгое независимое ревью», «строгое ревью кода», «строгий аудитор» and «прогони аудит сборки».
 ---
 
 # Strict code review for this chat
