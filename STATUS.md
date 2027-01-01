@@ -2,21 +2,23 @@
 
 ## 1 January 2027 · Start here, shift 64
 
+**Media debt:** private 6cc4338, the chest, the letter and the sign, and public 01d34fa, the presents off the steps of the people. Both wait for the run d44rutree64d, a commit with «Media-for: SHA FILE» closes each.
+
 **Primary shift.** Coordinator 64 (chat 458e902d-92a2-4fcd-ab25-9f45366bae32) works since 16:02 on 1 January. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
 🎯 **His aim, 16:10 and 16:17 on 1 January: 0.6.0 comes out today,** three to five hours from then. The word «публикуй» is still his alone. Preparation only until it: no tag, no answer to players, no merge to main of the two pack repositories.
 
 🤝 **One helper,** gen64, Codex, chat 4b175ef9-e904-4d81-bce4-aeb87afa5f31. He has [tree_guests], [tree_ways], [release_docs] and behind the release 0.7.0 by the handover of gen63, .work/handovers/c28ab7ab-425e-4e5a-bf92-bfc8bbc7af6d/STATUS.md. He waits for three runs after the release: the observer of gen63, the alarm, and 1000 swords by .work/ft_quality/tools/quality_run/D40.md. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy.
 
-**Installation** · Full RU d42 f8af30606503 SynthVoiceRu, recovered and verified at 17:06, 909 files. The home step of trial.sh switches to d20, for a recovery only. Between runs the game holds the newest build.
+**Installation** · d42 in English after run 3, the run on d44 switches to Full RU d44 by the launcher. Without that run `trial.sh lang d44` brings the Russian edition. The home step of trial.sh switches to d20, for a recovery only. Between runs the game holds the newest build.
 
 🔴 **KRINIK writes often and sees every picture you read.** Say «наша сборка», never «ваша». A run takes no operation above 400 and none after 30 minutes, the host closes the game by itself after 35. The word «failed» in an answer of a script locks a run.
 
 🎄 **1. The Christmas tree,** [the plan with every decision of his](ideas/oblivion/47_christmas_tree.md), [the runs of today](testcases/reports/2027-01-01_coord64.md). Done and seen: the gift, the letter, the lot, the star to the gate, the guests, an old save, his things in the chest. Next, in this order:
-   1. The presents at the chapel, by gen64. Then `bash .work/coord64/compose.sh d43 d43`, it makes the build with the printed guide and accepts it.
-   2. One run on d43: the walked cells at the three places, 29 December and 8 January given to the mod (.work/coord64/trial_dec29.lua, trial_jan8.lua, make them again with mod_trial.py), the evening for the notes as docs/releases/media/0.6.0/tree_evening.webp with the hero out of sight, [the sign of the lighthouse](bugs/339_komp_lighthouse_sign.md) by day.
-   3. The English edition once: its letter in English, German, Polish, Japanese and Chinese by letter.lua `tongue`, the chest, the exit by route_end.py with --voice original. Then trial.sh lang.
-   4. The files of the release as rel40.py made them, the rounds of the launcher on them, the page. Issue [52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52) is the one of the tree.
+   1. d44 is d43 9f589eb72728 with the guide for build 4 of the module, composed by `bash .work/coord64/compose.sh d44 d44`, its digest in .work/komp051/d44/accepted.sha256. It is the candidate of the release. The run d44rutree64d on it is the last one: the walked cells at the chapel and the window with the moved presents (walkers.lua, walked.py with the main.lua of d44), the evening for the notes as docs/releases/media/0.6.0/tree_evening.webp with the hero out of sight.
+   2. English edition, its letter in five languages, 29 December, 8 January and the sign of the lighthouse: ✅ run 3 of [the report](testcases/reports/2027-01-01_coord64.md).
+   3. The files of the release by gen64, [release_files], F:/ai_sandbox/KUMM_TEMP/coord64/rel44 out of d44, then the rounds of the launcher on them, update from 0.5.0, repair, removal, clean Fixed, and the page out of komp_release_body.py. Issue [52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52) is the one of the tree.
+   4. Push both sources to 0.6.0, `git push origin HEAD:0.6.0` in .work/ft_060_d16 and its github. Neither is pushed since 16:00.
 
 📊 **The lap through Bruma,** his word of 15:19: 47.9 FPS without the tree, 48.5 with it, the spread of two equal laps is two to three frames. [Table](testcases/reports/2027-01-01_coord63.md#lap). Told to him.
 
