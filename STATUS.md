@@ -1,32 +1,32 @@
 # KUMM — Current Status
 
-## 1 January 2027 · Start here after coordinator 64
+## 1 January 2027 · Start here, coordinator 65
 
 **Media debt:** none.
 
-**Primary shift.** Coordinator 64 (chat 458e902d-92a2-4fcd-ab25-9f45366bae32) worked from 16:02 to 17:35 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+**Primary shift.** Coordinator 65, chat 7982f321-6313-44fa-af39-9d79762dc260, from 17:31 on 1 January. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
-🎯 **His aim, 16:10 and 16:17 on 1 January: 0.6.0 comes out today,** until about 21:00. The word «публикуй» is still his alone. Until it: no tag, no answer to players, no merge to main of the two pack repositories.
+🎯 **His aim, 16:10, 16:17 and 17:32 on 1 January: 0.6.0 comes out today,** until about 21:00. The word «публикуй» is still his alone. Until it: no tag, no answer to players, no merge to main of the two pack repositories.
 
-🔗 **A link reaches him only as the last message of a turn.** He asked for par.html three times today. Two answers are open: does he like the breath, https on port 50991, par.html, and «публикуй».
+🔗 **A link reaches him only as the last message of a turn.** One answer is open, «публикуй».
 
-🤝 **One helper,** gen64, Codex, chat 4b175ef9-e904-4d81-bce4-aeb87afa5f31, fast and exact. Now [release_files], the files of d44 in F:/ai_sandbox/KUMM_TEMP/coord64/rel44, then page_body, then 0.7.0 by .work/handovers/c28ab7ab-425e-4e5a-bf92-bfc8bbc7af6d/STATUS.md. Tell him in one line who coordinates. After the release he waits for three runs: the observer of gen63, the alarm, 1000 swords by .work/ft_quality/tools/quality_run/D40.md. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy.
+🤝 **One helper,** gen64, Codex, chat 4b175ef9-e904-4d81-bce4-aeb87afa5f31, fast and exact. The release files are done. Now [wild_life], the research for [the animals among themselves](ideas/oblivion/46_wild_life_among_itself.md). After the release he waits for three runs on d44, all prepared offline: the observer, .work/ft_creature_generator/testcases/reports/2027-01-01_gen64.md, the alarm, M1 and 1000 swords by .work/ft_quality/tools/quality_run/D40.md, part D44. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy.
 
-**Installation** · Full RU d44 ff3f2a6ac6df SynthVoiceRu, the candidate of the release, played at 17:20 to 17:28, exit 0, 64 saves compared, lease FREE. The home step of trial.sh switches to d20, for a recovery only.
+**Installation** · Full RU d44 ff3f2a6ac6df SynthVoiceRu, the candidate of the release, 64 saves compared at 17:28, lease FREE. The home step of trial.sh switches to d20, for a recovery only. The game stays closed until the download is tested behind the publication.
 
-🎄 **1. The Christmas tree is done,** [the plan](ideas/oblivion/47_christmas_tree.md), [four runs](testcases/reports/2027-01-01_coord64.md). Seen in both languages: gift, letter, lot, star, guests, dates, the sign of the lighthouse. Small and open, no reason to hold the release: two touches of a box at the chapel in 100 s. Notes, guide of 71 pages and README have it, pictures tree_gate and tree_evening are in the public branch 0.6.0, a7472a8, private ad3dcdc. [Issue 52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52). He was told that a letter keeps its year in itself and the plugin has 20 of them.
+🎄 **1. The Christmas tree is done,** [the plan](ideas/oblivion/47_christmas_tree.md), [four runs](testcases/reports/2027-01-01_coord64.md). Small and open, no reason to hold the release: two touches of presents at the chapel in 100 s. Notes, guide of 71 pages and README have it, public branch 0.6.0 a7472a8, private ad3dcdc. [Issue 52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52).
 
-📦 **2. What is left before his word,** in this order:
-   1. The files of gen64: 863 objects of d44, digests, weight of the update from 0.5.0, delivery.notes.md, page_body.md. A changed note wants cumulative.py again.
-   2. The rounds of the launcher on these files: update from 0.5.0, repair, removal, clean Fixed, [as for d40](testcases/reports/2027-01-01_coord60.md#release-files). Both editions start once, Fixed RU and Fixed EN differ from d40 in the guide alone.
-   3. Show him the draft of the page, then wait for «публикуй». The day of the release stands below, its numbers d40 and d62c5e8 are old, take d44 and a7472a8.
-   4. Clear .work/coord64/d4*_trial and *_full, .work/coord60 and older when the release is out.
+📦 **2. The release stands ready for his word,** [the report](testcases/reports/2027-01-01_coord65.md):
+   1. ✅ The files of d44, 161 assets, 14,571,413,271 bytes, manifest afec04fd7122. ✅ The launcher on them: update, repair, removal, clean Fixed, both editions. ✅ The page, on the phone as https port 50991, vypusk060.html, and as GitHub renders the draft.
+   2. The private draft v0.6.0, release 506569659, is filled since 17:45 by `komp043_publish.py 0.6.0 sync F:/ai_sandbox/KUMM_TEMP/coord65/stage`, log .work/coord65/sync.log, 6 to 7 MB/s, the end about 18:25. Broken off: run the same command again.
+   3. **After «публикуй», one step behind the other:** `bash .work/coord65/release65.sh ready`, `readme`, `merge`, `publish`, `after`. Then `python -B -X utf8 .work/coord65/public65.py clean` and `… update`, the download out of GitHub, the game closed. Then `python -B -X utf8 .work/coord65/close_issues.py close`, twenty issues, 46 stays open. The step merge was never tried, auto mode refused the trial, so read its output.
+   4. Behind it: the release report, the table of komp_cards.py, DONE in the names of the plans, and the folders to clear, .work/coord64/d4*_trial and *_full, .work/coord60 and older, F:/ai_sandbox/KUMM_TEMP/coord60/rel40 and the older trial builds.
 
 📊 **The lap through Bruma,** his word of 15:19: 47.9 FPS without the tree, 48.5 with it, the spread of two equal laps is two to three frames. [Table](testcases/reports/2027-01-01_coord63.md#lap). Told to him.
 
-🌬 **2. The breath of build 5** is in d41 and later, [bug 336](bugs/336_komp_breath_black_squares.md). He asked for the video at 16:10 and has it, par.html of port 50991, his verdict is awaited.
+🌬 **2. The breath of build 5** is in d41 and later, [bug 336](bugs/336_komp_breath_black_squares.md). **KRINIK likes it,** his word of 17:32 on 1 January, so the breath is closed for 0.6.0.
 
-❓ **Open to him:** does he like the breath, and «публикуй». He has been told all decisions of the night, 51 frames against 56 of 0.5.0 on the full lap with 14 long ones against 1.
+❓ **Open to him:** «публикуй». He has been told all decisions of the night, 51 frames against 56 of 0.5.0 on the full lap with 14 long ones against 1.
 
 🟢 **0.6.0 waits for the tree and for build 5 of the breath, then for his word.** Issue 27 has its progress line about build 5 since 13:14, the tree wants an issue of its own. One thing was tried twice and not measured, what a cloud of breath costs at its first appearance in front. Known is 23 to 38 ms once in the first minute of a scene, on the hidden desk. By rule 63 it holds nothing up.
 

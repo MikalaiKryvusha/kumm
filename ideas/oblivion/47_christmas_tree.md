@@ -30,7 +30,7 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - The candles, 14:57 to 15:26: every foot hidden in the needles, in the middle of a branch and not at its side, each looked at by eye from below and from the side.
 - Presents and benches stand in nothing, 14:46, a present lies flat on the ground as it leans, 14:50.
 - This tree alone does not move in the wind, 15:37.
-- In the evening citizens come to the tree and admire it, 16:16, and that walk is a part of the mod, 16:20. The game knows no point of interest, so six people have it in their schedule while the tree stands, three from 18 and three from 20, tree_guests.
+- In the evening citizens come to the tree and admire it, 16:16, and that walk is a part of the mod, 16:20. The game knows no point of interest, so six people have it in their schedule while the tree stands, three from 18 and three from 20, tree_guests. They need not face the tree, standing beside it and talking is enough, his word of 17:41 on 1 January. So the wandering of the game stays and no order to look is added. A talk between them was not caught on a picture.
 - The frames of Bruma are measured with the tree and without it on his lap, 15:19, the script stays in the project.
 
 <a id="gift"></a>

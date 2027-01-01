@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0973 · 2027-01-01 · ❌→✅ · #release #testing #guard #publication
+
+**What happened.** release65.sh refuses to merge before its step readme. To see that refusal coordinator 65 called the real step merge. With a fault in the guard the call would have pushed the branch to main and set the tag before the word of KRINIK. The check of auto mode stopped the command.
+
+**Lesson.** A negative control of an outward step must not be able to succeed. Try the guard on a copy without a remote or ask it in a mode that ends before the push. The live step runs once, on the word.
+
+**Mechanization.** None, the step `ready` of a release script sends nothing and is the one to try.
+
 ### EXP-0971 · 2027-01-01 · ❌→✅ · #oblivion #pathgrid #tree #measure
 
 **What happened.** The presents under the tree kept 50 cm to every line of the path grid and the point below the tree was switched off. The count said free, the people of Bruma walked through the presents: 9 of 126 cells of 20 cm they stood in lay on a box.
