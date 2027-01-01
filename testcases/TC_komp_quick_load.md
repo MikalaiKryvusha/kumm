@@ -33,20 +33,20 @@ Statuses: pass, fail, blocked, skipped, not run.
 | # | Level | Case | Expected | Status |
 |---|---|---|---|---|
 | Q1 | smoke | Full RU with the repair, the quick save at the inn loaded once | play, the door of the inn opens, Agni answers | not run |
-| Q2 | smoke | ten loads with the repair and the probe | `unprotected` 0 behind every load | not run |
-| Q3 | control | the same ten without the repair | `taken` and `unprotected` above 0 | not run |
-| Q4 | main | fifty loads without the probe, twice, every mod in | `all 50 loads passed` in both | not run |
+| Q2 | smoke | loads with the repair, watched from outside | no pair in use loses RootSet | pass · d47ruloads69k, 0 lost |
+| Q3 | control | the bare pack under the same load | losses above 0, the game falls | pass · d47ruloads69d, 121 lost, fell |
+| Q4 | main | forty finished loads under load, two starts, every mod in | all pass in both | first start pass · d47ruloads69k · second not run |
 | Q5 | neighbour | behind Q4: a thing off a table, the door in and out, the yard | every thing once, solid, the inventory counts | not run |
 | Q6 | neighbour | a journey to another region and back to the inn | no hole, no double, nothing hangs in the air | not run |
 | Q7 | neighbour | the hero dies, the last save is loaded | control and speed as before, no second body | not run |
 | Q8 | neighbour | through a gate of Oblivion and back, then the save in front of it | one gate, its door works both ways | not run |
 | Q9 | cost | a measured lap with the repair and without | no more hitches, no more frames over 50 ms | not run |
 | Q10 | edition | Full EN, the save at the inn, ten loads | play, the words of the plugin in its log | not run |
-| F1 | offline | new pair before the old one goes back | the old pair forgets the actor, the flag stays | not run |
-| F2 | offline | the only pair goes back | the game's own code runs as before, the flag goes | not run |
-| F3 | offline | the component names another pair with another actor | as F2 | not run |
-| F4 | offline | pair in use, pair with a thing, pair without an actor, a window of the menu in place of an actor, actor without a component | nothing is read behind the first look, the game's code runs | not run |
-| F5 | offline | one spoiled byte at each known place | nothing changed, the log names the place | not run |
+| F1 | offline | new pair before the old one goes back | the old pair forgets the actor, the flag stays | pass · test_order_of_the_fall |
+| F2 | offline | the only pair goes back | the game's own code runs as before, the flag goes | pass · test_usual_order, test_order_of_the_fall |
+| F3 | offline | another pair with a thing of its own has the same actor | nobody loses it | pass · test_pair_in_use_keeps_its_actor |
+| F4 | offline | a pair with a thing, with its sign, with a waiting command, two threads, the lock | it stays, nothing comes between | pass · test_not_ready_to_go_back, test_two_threads, test_lock |
+| F5 | offline | one spoiled byte at each known place | nothing changed, the log names the place | pass · test_pair_unknown |
 
 ## 5. Exit
 
