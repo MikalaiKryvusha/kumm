@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0981 · 2027-01-02 · ❌→✅ · #oblivion #tree #paths #pictures #method #stand
+class: the-plan-of-a-way-told-as-the-way
+mechanized: `testcases/tools/komp-tree/crown_walk.py` counts the walked cells inside the crown, `walkers.lua paths R` names who came near and from where
+**Context:** the ways of the citizens round the tree at the chapel, row 10 of his list. Three shifts had moved presents and points of the grid, each with its own count: lines 377 cm from the trunk, no present walked on.
+**Result:** ❌ In the game people went through the lower branches, one of them 54 cm from the trunk. The count of shift 64 asked for presents and trunk alone, and the sheet of small pictures hid it: a woman stood between the branches in the picture I had just called the best one, seen at full size only. ✅ The track of each walker showed the rule in one look, straight from point to point wherever nothing stands in the way. A wall for everybody who walks, two components, keeps them 255 cm away. Two tricks that should have let the hero alone through were measured, did nothing and went again, the simple wall is the better tree: he stands at the tips of the branches.
+**Lesson:** a grid, a schedule or a route in a file is a wish of the designer, the track in the running game is the fact. Ask for the track of one person before the third correction of the plan. What the eye shall not see gets its own count, here the crown and not the trunk. A picture for him is looked at in full size before it is called good. A probe that creates a thing prints the thing it has created, the first wall had no mesh and its watch looked like a refutation.
+**Trigger:** «the plan is right and the picture is not» → whose track have I read, and in which size have I looked?   → link: testcases/reports/2027-01-02_coord70.md#crown, games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md#how-people-walk
+
 ### EXP-0980 · 2027-01-01 · ✅ · #oblivion #crash #threads #race #method #stand
 class: a-count-from-healthy-runs-refutes-nothing
 none-cheap: which condition a fault needs is found by comparing its falls, no tool knows the list
