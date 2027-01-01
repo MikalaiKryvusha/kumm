@@ -2,13 +2,18 @@
 
 ## 1 January 2027 · Start here after coordinator 60
 
-**Primary shift.** Coord60 (f57b448a-838f-4eb9-a621-0e18a0bcbd37) worked from 10:08 to the end of the order at noon, one coordinator, no helpers. The order of the night named chats until 12:00, so no successor was opened. The next one starts with his word. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+**Primary shift.** Coord60 (f57b448a-838f-4eb9-a621-0e18a0bcbd37) worked from 10:08 to the end of the order at noon, one coordinator, no helpers. Its window is full, coordinator 61 was opened for the new work of 12:05. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
 [OWNER] 31 December 2026, 23:13 Minsk · «Комп и монитор основной полностью твои» [The night](PROJECT_HISTORY.md#coordinator-55). Prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 1 January. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy, the tool lets nobody else close it.
 
 🔴 [OWNER] 03:43 · [The order of this night](PROJECT_HISTORY.md#relay-until-noon), until 12:00 Minsk, fulfilled. First everything for 0.6.0, then wait for him and meanwhile take the backlog, curves of skills, generator of creatures and people, quality of things. Mechanics and numbers of a skill are still talked over with him first.
 
 **Installation** · Full RU d40 02073423492f SynthVoiceRu, composed on 1 January at 10:38. Against d39 the [stones of the ruins](bugs/322_komp_stone_models_and_placements.md) came back, [KrinikOblivionCellPacing 0.1.1](bugs/338_komp_pacing_freed_queue.md) and a new print of the guide. Fixed differs in the guide alone. Game closed, lease FREE, no trial plugin in the game. [Report](testcases/reports/2027-01-01_coord60.md). The home step of trial.sh switches to d20, for a recovery only.
+
+🎄 **First work of coordinator 61, ordered by KRINIK on 1 January at 12:05:** [a picture of a Christmas tree for the notes of 0.6.0 with «С Рождеством и Новым Годом!»](PROJECT_HISTORY.md#christmas-tree).
+- Searched in Oblivion.esm, all plugins of d40 and the names of the Unreal files: no Christmas tree, no garland, no feast. There are snowy conifers: TreeWhitePineSnow 03CEDB, TreeScotchPineForestSnow 03CEDA, TreeEastHemlockSnow 03CED8, drawn by Art/Foliage/Tree/FT_Tree_Spruce_01_Hero and its kin.
+- Offered to him: a tall snowy spruce near Bruma at dusk, dressed on a disposable save with things of the game, Welkynd and Varla stones, lanterns, candles, the hero or a horse beside it with breath. The stones are the repair of this version, and the same pictures show him the breath he has not seen, open answer 1.
+- It is a card and no feature: the words under it promise no tree in the game. Both languages, 4K, his graphics with rays, several variants, he chooses on the phone. Put it at the top of docs/releases/0.6.0.md, then cumulative.py and komp_release_body.py again.
 
 ❓ **Three answers of KRINIK are open,** asked at 12:04 on 1 January in chat f57b448a, he is there. Until his yes nothing goes out.
 1. Does he like the breath in Bruma. Its look, size and place were chosen by us, [bug 336](bugs/336_komp_breath_black_squares.md), he has not seen it. My advice to him: look first, then publish.

@@ -5,6 +5,11 @@
 
 10:08 to noon, one coordinator, one reviewer. Found that 722 stones of the ruins did not exist for the hero, repaired them and two faults of the pacing mod, composed and installed d40, flew it, built the release files and ran the launcher over them, [report](testcases/reports/2027-01-01_coord60.md).
 
+<a id="christmas-tree"></a>
+[OWNER] 12:05 · «В игре Обливион где-нибудь есть рождественская Ель? Чтобы снять для релиз ноутсов её и написать с Рождеством и Новым Годом!»
+
+[OWNER] 12:00 · «Ты оформляешь релиз 0.60?» 12:02 · «Что мне нужно знать? Какие решения были приняты по сборке ночью без меня?» [AI] Both answered in the chat, three answers of his are open, STATUS.md. [/AI]
+
 ### The section of STATUS.md for coordinator 60, moved by him on 1 January 2027
 
 **Primary shift.** Coord59 (67a2f572-9184-417a-b92c-d1e1d41dd395) hands over at the scheduled 85% threshold. One coordinator, no helpers. [Owner decision](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh for the next shift. Preserve it until the owner's time boundary. A preference never closes a window early.
