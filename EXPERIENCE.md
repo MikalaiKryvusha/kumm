@@ -19,6 +19,22 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0976 · 2027-01-01 · ❌ · #tree #design #table #owner
+
+**What happened.** KRINIK had asked for a letter with the figure of the year put in when the tree appears. Twenty finished letters were made, 2027 to 2046, in the plugin, in both tables of text and in the model map. The audit called the end in 2046 harmless, coordinator 65 first let it be and then made the list longer, 73 years.
+
+**Lesson.** A list with an end is the sign that a rule was replaced by its examples. Ask at the design: what does this do in the hundredth case? When the answer is «nothing prepared», the mechanism is missing. Lengthening the list repairs nothing. <!-- verbatim-ok: an answer in quotes -->
+
+**Mechanization.** House rule 41.
+
+### EXP-0975 · 2027-01-01 · ❌→✅ · #release #review #order #owner
+
+**What happened.** Coordinator 65 uploaded 14.6 GB into the draft, then sent five changed files, and the review came after it. The review brought six findings, all of them change the files. KRINIK had to stop a second upload.
+
+**Lesson.** The order of a release is review, repair, test, review again until a round is clean, then files, upload and the question to him. A private draft is part of the upload. Work that saves time by running ahead of the review is thrown away with the first finding.
+
+**Mechanization.** The step `ready` of a release script asks for the verdict of the last round, a line «CLEAN <digest of the catalogue>» in the report of the review.
+
 ### EXP-0974 · 2027-01-01 · ❌→✅ · #review #skills #owner
 
 **What happened.** KRINIK asked for a strict auditor. Coordinator 65 remembered house rule 5, helpers are chats, and opened a chat. The skill strict-code-review was in the list and says one independent subagent. Four minutes of a foreign window were lost, he had to ask.

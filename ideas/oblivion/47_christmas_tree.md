@@ -30,7 +30,7 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - The candles, 14:57 to 15:26: every foot hidden in the needles, in the middle of a branch and not at its side, each looked at by eye from below and from the side.
 - Presents and benches stand in nothing, 14:46, a present lies flat on the ground as it leans, 14:50.
 - This tree alone does not move in the wind, 15:37.
-- In the evening citizens come to the tree and admire it, 16:16, and that walk is a part of the mod, 16:20. The game knows no point of interest, so six people have it in their schedule while the tree stands, three from 18 and three from 20, tree_guests. They need not face the tree, standing beside it and talking is enough, his word of 17:41 on 1 January. So the wandering of the game stays and no order to look is added. A talk between them was not caught on a picture.
+- In the evening citizens come to the tree and admire it, 16:16, and that walk is a part of the mod, 16:20. The game knows no point of interest, so six people have it in their schedule while the tree stands, three from 18 and three from 20, tree_guests. 🔴 **The letter is one record and its year is written by code,** [his order of 18:57](../../PROJECT_HISTORY.md#letter-by-code). The twenty prepared letters, their texts and their twenty lines in the stage go. See [the letter by code](#letter). They need not face the tree, standing beside it and talking is enough, his word of 17:41 on 1 January. So the wandering of the game stays and no order to look is added. A talk between them was not caught on a picture.
 - The frames of Bruma are measured with the tree and without it on his lap, 15:19, the script stays in the project.
 
 <a id="gift"></a>
@@ -101,3 +101,18 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - [x] The gift: the chest is full at the first sight, its things are free to take, a load and a second visit bring no second gift, another year does. The letter opens in Russian and in English, the hand stands at the lower right.
 - [ ] The ways: with the tree the citizens walk round it for a day of the clock, after 7 January they walk as before.
 - [ ] Notes, guide and README in both languages, the row of mod_builds.json, the picture.
+
+<a id="letter"></a>
+## The letter by code, open for coordinator 66
+
+**Goal.** Achieve: one letter, one text with a place for the year, one AddItem. The year is written once, when the chest gets its gift. Avoid: a list of years anywhere, in the plugin, the tables of text or the model map.
+
+**What stands.** main.lua counts the year of the clock and writes KrinikTreeYear. The stage gives the gift when KrinikTreeYear > KrinikTreeGiven, both lie in the save, so a clock that is set back brings nothing twice, krinik_tree.py, changed on 1 January 19:00, its offline test passes. The Lua function letter() already writes the lines of the opened window from the words of its language with %d.
+
+**The open question, research first.** Where does the single letter keep its own year, so that a letter of 2027 still says 2027 when the one of 2028 lies beside it, and how does the window learn it? Ways seen so far, none tried:
+
+1. ExtraTimeLeft on the item itself, the way KrinikOblivionSmartSoulGems keeps the charge of a gem: the game copies, compares, saves and loads it for any item. The same library shows the number in the name through the sentence LOC_AS_KrinikGemCharge, so «Рождественское письмо 2027» can be made the same way out of one name. main.cpp, inventoryName, timeOf.
+2. An object script on the book with a variable of its own, set once while it is 0. The engine saves it for each item. How the window in Unreal reads it is unknown.
+3. The year of the last gift alone, KrinikTreeGiven: then every letter in the bag says the last year. Shorter, and a flaw to be named to KRINIK before it is taken.
+
+**Acceptance.** Two letters, of 2027 and 2028, show each its year in the bag and in the window, before and after a save and a load. The year 2150 works without a change of any file. 24 December, 8 January, a clock set forward and back: one gift for a year, none twice. Russian, English and the other languages of the window as before. No table of years is found by a search for 2028 in the plugin, the texts and the model map.

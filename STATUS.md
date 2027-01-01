@@ -1,30 +1,44 @@
 # KUMM — Current Status
 
-## 1 January 2027 · Start here, coordinator 65
+## 1 January 2027 · Start here after coordinator 65
 
 **Media debt:** none.
 
-**Primary shift.** Coordinator 65, chat 7982f321-6313-44fa-af39-9d79762dc260, from 17:31 on 1 January. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+**Primary shift.** Coordinator 65 (chat 7982f321-6313-44fa-af39-9d79762dc260) worked from 17:31 to 19:15 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
-🎯 **His aim, 16:10, 16:17 and 17:32 on 1 January: 0.6.0 comes out today,** until about 21:00. The word «публикуй» is still his alone. Until it: no tag, no answer to players, no merge to main of the two pack repositories.
+🛑 **Nothing is uploaded and nothing published before a clean round of the review,** his words of 18:54 and 18:55, [house rule 63](HOUSE_RULES.md#the-release-gate-stays-short), point 0. Repair every finding in 0.6.0, play it, give it to a fresh subagent by the skill strict-code-review, round after round. Only then files, upload, «публикуй». **The hour of 21:00 does not bind any more,** 18:59: done properly comes first. He is angry about the order of the work and about the list of letters, both are faults of coordinator 65. No tag, no answer to players, no merge to main.
 
-⚖️ **The release waits for a strict audit,** his order of 18:12 on 1 January: «Запусти строгого аудитора, еще раз проревьювим сборку 0.6.0 перед релизом». By the skill strict-code-review one subagent of coordinator 65 does it since 18:19, its report .work/audit65/audit.md. A chat of its own, audit65, was opened against the skill and stopped at 18:19 without a finding. S1 and a confirmed S2 are repaired first, then «публикуй» is asked again.
+✉️ **1. The letter of the tree by code, first work.** [His order](PROJECT_HISTORY.md#letter-by-code), [what stands, the open question and the acceptance](ideas/oblivion/47_christmas_tree.md#letter). One record, one text, a short code that writes the year once. Research first where an item keeps its year, then the code. Tell him the design in three lines before building it.
 
-🔗 **A link reaches him only as the last message of a turn.** One answer is open, «публикуй».
+🔧 **2. The findings of the first round,** .work/audit65/audit.md, six S3, no S1, no S2. Repaired in the sources and composed as .work/coord65/d46b_trial, f31f05496b18, read back by `.work/coord65/check46.py <pack>`, **not played yet and without the printed guide:**
+   1. ✅ The eleven containers of the Forgotten Chapel and the watchtower keep, home_update.py.
+   2. ✅ The champion skeletons get the flag 80, home_update.py.
+   3. ✅ The brown bear carries the pelt of the game, krinik_ai.py.
+   4. ✅ The spell question is English in every other language, DeleteSpells build 12, its offline test passes. Commits of this batch, local and not pushed: public 267724f, private be16d04.
+   5. ✅ The gift wants a later year than the last one. ❌ The letters, work 1.
+   6. ❌ The steps `readme` and `publish` of .work/coord65/release65.sh, komp043_publish.py and close_issues.py have to bear a second run, finding 5 of the audit. `ready` has to ask for the verdict of a clean round.
 
-💎 **Two spaces before the charge of a soul gem,** [his wish of 17:55](PROJECT_HISTORY.md#gem-gap), are in d45 and seen in both languages, [the runs](testcases/reports/2027-01-01_coord65.md#gem-gap). d45 is d44 with one row of the table of texts.
+   Compose: `KOMP_WILDLIFE_SOURCE=D:/work/ai_sandbox/OblivionRemastered/source python -B -X utf8 .work/coord65/build_trial.py NAME`, the folder of the Visual Studio Installer on PATH, 60 s. Then the printed guide comes in as for d44, [coord60](testcases/reports/2027-01-01_coord60.md), run 4, `build.py … --only ""`. A source that changed a library wants `pack041/mod_versions.py stamp NAME`.
 
-🤝 **No helper is open.** gen64 closed at 18:32 on the word of KRINIK, handover .work/handovers/4b175ef9-e904-4d81-bce4-aeb87afa5f31/STATUS.md, its first lines name the command that binds the inputs of 0.7.0 to d45. His check of the files of d45 is clean, .work/coord65/check45.json. [The animals among themselves](ideas/oblivion/46_wild_life_among_itself.md): the research is done, researches/oblivion/wild_life_among_itself.md, and the page for him, reports/komp_wild_life_ru.md, is to be shown after the release, the table is his to decide. Three runs for 0.7.0 wait behind the release, all prepared offline: the observer, .work/ft_creature_generator/testcases/reports/2027-01-01_gen64.md, the alarm, M1 and 1000 swords by .work/ft_quality/tools/quality_run/D40.md, part D44. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy.
+🎮 **3. To be played on the new build,** `SEAT=coord66 KOMP_FRONT=1 trial.sh start RUN d45 dNN`: the letter and the gift, a thing in a crate of the chapel over more than three days, `player.placeatme 01E5EA` with a hero of 20, the spell question after SetCurrentLanguage de, and the three questions of the audit: Goblin Trouble MS46 with the totem 02FEC4, ten quick loads in a row at the Broken Barrel with memory and frame time, bug 335.
 
-**Installation** · Full RU d45 7e1f084423b4 SynthVoiceRu, the candidate of the release, 64 saves compared at 18:13, 909 files verified, lease FREE. The home step of trial.sh switches to d20, for a recovery only. The game stays closed until the download is tested behind the publication.
+⚖️ **4. Then the second round of the review,** a fresh subagent, the prompt of the first one in this chat, its scope: everything, the repairs first. Let it send confirmed findings while it works, he asked for that at 18:53. Its text tables of round one, .work/audit65/claude/raw_*, 50 MB, may go.
 
-🎄 **1. The Christmas tree is done,** [the plan](ideas/oblivion/47_christmas_tree.md), [four runs](testcases/reports/2027-01-01_coord64.md). Small and open, no reason to hold the release: two touches of presents at the chapel in 100 s. Notes, guide of 71 pages and README have it, public branch 0.6.0 6fce83a, private b6a07a9. [Issue 52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52).
+💎 **Two spaces before the charge of a soul gem,** [his wish of 17:55](PROJECT_HISTORY.md#gem-gap), done and seen in both languages, in d45 and later.
 
-📦 **2. The release stands ready for his word,** [the report](testcases/reports/2027-01-01_coord65.md):
-   1. The files of d45 are made by `rel45.py stage` into F:/ai_sandbox/KUMM_TEMP/coord65/rel45, log .work/coord65/stage45.log. Manifest 42c95d955b8f, 863 objects and 160 files compared, five small files and the list differ from d44, an update costs 85 and 74 MB. ✅ The files of d44, 161 assets, 14,571,413,271 bytes, manifest afec04fd7122. ✅ The launcher on them: update, repair, removal, clean Fixed, both editions. ✅ The page, on the phone as https port 50991, vypusk060.html, and as GitHub renders the draft.
-   2. The private draft v0.6.0, release 506569659, is filled since 17:45 with the files of d44 by `komp043_publish.py 0.6.0 sync F:/ai_sandbox/KUMM_TEMP/coord65/stage`, log .work/coord65/sync.log, 5 MB/s, the end about 18:35. Then the same command with stage45, its folder patch linked to rel45/delivery and patch.notes.md made from page_body.md of 6fce83a, sends the few that differ. Never both at once.
-   3. **After «публикуй», one step behind the other:** `bash .work/coord65/release65.sh ready`, `readme`, `merge`, `publish`, `after`. Then `python -B -X utf8 .work/coord65/public65.py clean` and `… update`, the download out of GitHub, the game closed. Then `python -B -X utf8 .work/coord65/close_issues.py close`, twenty issues, 46 stays open. The step merge was never tried, auto mode refused the trial, so read its output.
-   4. Behind it: the release report, the table of komp_cards.py, DONE in the names of the plans, and the folders to clear, .work/coord64/d4*_trial and *_full, .work/coord60 and older, F:/ai_sandbox/KUMM_TEMP/coord60/rel40 and the older trial builds.
+🤝 **No helper is open.** gen64 closed at 18:32, handover .work/handovers/4b175ef9-e904-4d81-bce4-aeb87afa5f31/STATUS.md. Three runs for 0.7.0 wait behind the release: the observer, .work/ft_creature_generator/testcases/reports/2027-01-01_gen64.md, the alarm, M1 and 1000 swords by .work/ft_quality/tools/quality_run/D40.md, part D44. [The animals among themselves](ideas/oblivion/46_wild_life_among_itself.md): the page for him, reports/komp_wild_life_ru.md, is to be shown after the release. The Codex of coord52 stands still until 6 January 09:43.
+
+🔗 **A link reaches him only as the last message of a turn.** The page of the release stands on https port 50991, vypusk060.html.
+
+**Installation** · Full RU d45 7e1f084423b4 SynthVoiceRu, 64 saves compared at 18:13, lease FREE. The home step of trial.sh switches to d20, for a recovery only.
+
+📦 **5. After the clean round,** [what was checked for d45](testcases/reports/2027-01-01_coord65.md):
+   1. Files: .work/coord65/rel45.py export and stage with the name of the new build, 17 minutes. An update from 0.5.0 costs 85 MB for Full and 74 for Fixed. The launcher on them: komp_updates_real.py.
+   2. The private draft v0.6.0, release 506569659, holds the files of d45, equal to the stage. `komp043_publish.py 0.6.0 sync <stage>` sends what differs.
+   3. Ask him for «публикуй». Then release65.sh `ready`, `readme`, `merge`, `publish`, `after`, its pins of commits and digest brought to the new build, public65.py `clean` and `update`, close_issues.py `close`. The step merge was never tried.
+   4. Behind it: the release report, komp_cards.py, DONE in the names of the plans, the folders to clear, .work/coord64/d4*_trial and *_full, .work/coord65/d4*_trial, .work/coord60 and older, F:/ai_sandbox/KUMM_TEMP/coord60/rel40, coord64/rel44 and coord65/stage.
+
+🎄 **The Christmas tree** stands in every other respect, [the plan](ideas/oblivion/47_christmas_tree.md), [four runs](testcases/reports/2027-01-01_coord64.md). [Issue 52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52).
 
 📊 **The lap through Bruma,** his word of 15:19: 47.9 FPS without the tree, 48.5 with it, the spread of two equal laps is two to three frames. [Table](testcases/reports/2027-01-01_coord63.md#lap). Told to him.
 

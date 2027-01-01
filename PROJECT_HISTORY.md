@@ -15,6 +15,12 @@
 <a id="strict-audit-060"></a>
 [OWNER] 18:12 · «Запусти строгого аудитора, еще раз проревьювим сборку 0.6.0 перед релизом» 18:18 · «У тебя в навыке строго ревью написано нового агента полноценного создавать? Или субагента?» [AI] The skill says one subagent. Coordinator 65 had opened a chat without reading the skill, stopped it and started the subagent. [/AI]
 
+<a id="review-before-upload"></a>
+[OWNER] 18:53 · «Может уже есть что править, пока ревью идет. Необязательно же стоять и ждать его конца. Уже находки есть?» 18:54 · «Всенаходки чиним в 0.6.0, тестируем, ревьювим заново» 18:55 · «Не перезаливаем, пока … ревью не будет чистым! Только затем заливаем! Ты нарушил рабочие процессы наши начав заливку не сделав ревью и не отполировав сборку по находкам ревью до чистого круга.» [AI] The draft of 0.6.0 had been filled from 17:45 to 18:40, before the review. It stays private and untouched until a clean round. House rule 63, point 0. [/AI]
+
+<a id="letter-by-code"></a>
+[OWNER] 18:57, on the answer that the letters are made up to 2046 · «Я сказал сделать КОД, который динамически генерирует елку и письмо текущего года! А в сейве есть номер последнего сгенерированого года, значит модно построить защиту от перевода времени! Чтобы не было повторных генерации й подарка в рундуке!» 18:58 · «Мне не нравится СТАТИКА И ТАБЛИЦЫ … С 200 СГЕНЕРИРОВАННЫМИ ПИСЬМАМИ! МНЕ НРАВИТСЯ КОД, КОРОТКИЙ УНИВЕРСАЛЬНЫЙ И ЛОКАНИЧНЫЙ, КОТОРЫЙ ЭТО САМ ДЕЛАЕТ КОГДА НУЖНО ОДИН РАЗ!» 18:59, on the hour of the release · «… Переделываем … нормально! Из-за тебя релиз запаздывает!» [AI] One letter and a short code that writes the year once, no list of years. The hour of 21:00 no longer binds. [/AI]
+
 <a id="coord60-queue"></a>
 ## 1 January 2027 · Coordinator 60
 
