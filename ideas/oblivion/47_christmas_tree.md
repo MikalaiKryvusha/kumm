@@ -25,7 +25,7 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 
 - His own six samples, 13:54, .work/coord62/krinik. What they share: balls lead and hang a ball apart from the floor to the star, three sizes mixed at every height, gold ties two or three colours together, long pendants are accents, small warm lights, a golden star of moderate size, branches down to the floor, a heap of presents at their edge.
 
-- The places, 14:36: all three he left, and every player gets one of them by lot for a year. By the attic window nearer to the house, 14:45, but out of it, 14:31. A fourth, by the porch, is on the page since 14:55 and not decided.
+- The places, 14:36: all three he left, and every player gets one of them by lot for a year. By the attic window nearer to the house, 14:45, but out of it, 14:31. The porch of the large house is better than the place at the steps of the chapel, 16:04, so the three are the window, the porch and the campfire. The chapel comes back as a fourth if he says so.
 - The candles, 14:57 to 15:26: every foot hidden in the needles, in the middle of a branch and not at its side, each looked at by eye from below and from the side.
 - Presents and benches stand in nothing, 14:46, a present lies flat on the ground as it leans, 14:50.
 - This tree alone does not move in the wind, 15:37.
