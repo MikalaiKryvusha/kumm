@@ -27,6 +27,9 @@
 <a id="wishes-as-backlog"></a>
 [OWNER] 21:23, on the long comparison of all his words on 0.6.0 · «Большая сверка - беклог идей на будущее. Будете иногда приносить и спрашивать "может это сделать?"» [AI] It lies in ideas/oblivion/48_wishes_from_his_words.md. A coordinator brings him one unfinished wish of it now and then, when nothing urgent is open, with one sentence on what a player gets, and asks. His yes moves it into a plan. [/AI]
 
+<a id="yellow-is-not-done"></a>
+[OWNER] 21:29, on the line that the way at the chapel touches presents in two places · «… Проёб в том, что вы это не сделали до сих пор, хотя это состав 0.6.0» [AI] What belongs to the version is done and not reported as yellow. The presents were moved in the same minutes, 3d1aaaa. The other yellow lines go the same way before the review. [/AI]
+
 <a id="coord66-words"></a>
 ## 1 January 2027 · Coordinator 66
 
