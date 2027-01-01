@@ -36,6 +36,9 @@
 <a id="close-67"></a>
 [OWNER] 21:34 · «Закрывай твой чат, открывай нового координатора» [AI] Coordinator 68 takes the shift. [/AI]
 
+<a id="nothing-runs-behind-a-closed-chat"></a>
+[OWNER] 21:41, to coordinator 67 behind his farewell · «И что и зачем у тебя в фоне осталось работать? Я третий раз за один день это замечаю. … Ты закрыл чат.» [AI] Left were the watch of the players, the waiting halves of the stand of four series and one hung check, 33 processes, all stopped by their ids at 21:42. House rule 54, point 6. [/AI]
+
 <a id="coord66-words"></a>
 ## 1 January 2027 · Coordinator 66
 
