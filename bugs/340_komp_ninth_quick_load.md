@@ -19,6 +19,7 @@ The hero stands at the inn of Empire Heart, a quick save, then one quick load af
 | d47ruloads67b, 20:32 | fresh, KrinikOblivionCellPacing off | 7 |
 | d47ruloads67c, 20:44 | fresh, 24 Lua mods taken out of the running game, all but the remote | **none, 25 of 25 passed** |
 | d47ruloads67d, 20:54 | fresh, begun with the save at the inn, KrinikOblivionBreath, KrinikOblivionChristmasTree and KrinikWildlifeStages out | none, 25 of 25 passed |
+| d47ruloads67e, 20:58 | the control: begun with the save at the inn, every mod in | **5** |
 
 ## Forensics
 

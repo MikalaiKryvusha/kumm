@@ -15,6 +15,9 @@
 <a id="if-confirmed"></a>
 [OWNER] 20:29, on the line that our module of 0.6.0 is the first suspect of the crash · «Если подтвердится - аудит кода и чините.» 20:30, on an answer that read like a fact · «Не "раз" … а "если"» [AI] Not confirmed: with KrinikOblivionCellPacing switched off the same loads fell on the seventh, [bug 340](bugs/340_komp_ninth_quick_load.md). A suspicion is told to him as a suspicion. [/AI]
 
+<a id="new-codex-helper"></a>
+[OWNER] 20:41, on the turn of release66 that the filter of OpenAI had ended · he asks what the helper did to be flagged. 20:49 · «… Разбирать падения игры - это не киберпреступление!!! Тут нет ничего незаконного!» 20:56 · «Поднимай нового кодекс помощника себе» [AI] help67, chat 92491100-9c5a-443c-98fd-37657dcb2bf7, opened at 20:57. Reading the code of the game stays with the coordinator, who has no such filter, the helper gets sources and documents. [/AI]
+
 <a id="coord66-words"></a>
 ## 1 January 2027 · Coordinator 66
 

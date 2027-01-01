@@ -109,3 +109,13 @@ Coordinator 67 wrote this section out of his letters, he carries the reading on 
 - **Fall 66** came out of the forced garbage pass of UWorld::Tick, 332FB82, 37D8A20, 37D8AA8, behind the actors of that tick.
 - **Fall b, exe+67CC183**, thread of the old core, 83 ms before the game is let go again: a NiNode, child 15 of the array at +138, the pointer 0000022E3F800000. The game had raised the count at +8 and cleared the parent at +38 of that address before it fell.
 - OblivionPerfFix by its own PDB: OPF+A7766 in fall 66 is loading_redraw::Collect, OPF+18F058 in fall b npc_pacing::RunSessionHook, both only pass the call on. NpcFadeInNoRebuild writes a float into component+318 and proxy+80, render/npc_fade_in.cpp 96 to 112, the game gives the value. KrinikOblivionSlowMotion writes its 1.0 through GameplayStatics and a weak world, and only when the game was slowed. RemasteredCrashFixes has three direct 1.0, all on the stack, ShieldArmorWearFix none.
+
+## The control of 20:58 and what it shows, coordinator 67
+
+Run d47ruloads67e, every mod in, begun with the save at the inn: fell on load 5, game thread, exe+47341AF, called by the command 482ACD0 of the same queue as fall a, 4899E17. The command takes the actor of its entry by D890E0 and asks whether it is an AActor, 2DBF8C0. The memory at the actor, 272E18D9700, held no table and no class any more, it held floats: 235.8, 0.1, 503.0, 0.2, 800.5. So the actor had been destroyed, its memory belonged to somebody else, and the entry of the pairing still named it. Falls a and e are the same fault at two commands.
+
+With that the two numbers 1.0 of falls 66 and b lose their weight as the sign of one writer: memory that has gone to somebody else can hold any number. What is common to the four is a thing that is used behind its end, at a load.
+
+**The series tell who is needed for it.** With KrinikOblivionBreath, KrinikOblivionChristmasTree and KrinikWildlifeStages out the same 25 loads hold, with them in four of four series fell by load 9.
+
+**Hooks of Lua take no lock,** read in LuaMod.cpp of UE4SS 30afe5ff, lua_unreal_script_function_hook_pre and _post: a hook on a native function calls Lua on the thread that called the function, without m_thread_actions_mutex and without a look at the thread. Hooks of blueprint functions take the lock, script_hook. The documents of UE4SS say so too, [GetGameThreadId](https://github.com/ue4ss-re/re-ue4ss/blob/main/docs/lua-api/global-functions/getgamethreadid.md). Which functions our mods listen to are called away from the game thread is asked by .work/coord67/thread.lua, not run yet.
