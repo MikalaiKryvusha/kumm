@@ -1,6 +1,6 @@
 # Bug 339 — the sign at the lighthouse of Leyawiin carries a proverb in place of «For Sale»
 
-**Status:** 🔴 OPEN, the cause is read in the files, the repair is not tried in the game yet
+**Status:** 🔧 repaired in d41 and later by sign_update.py, seen in the game on 1 January 2027 at 17:17, [run 3](../testcases/reports/2027-01-01_coord64.md), closes with the release of 0.6.0
 **Severity:** S3 by effect, the house is sold as it should be · **Fixing:** the version after 0.6.0 by [house rule 63](../HOUSE_RULES.md#the-release-gate-stays-short), sooner on a word of KRINIK
 **Version/build:** Full d39 and d40, Outer Suburbs, OuterSuburbs_AIO.esp · **When/context:** 1 January 2027, seen by coordinator 59 in the 4K picture of the sign, asked by KRINIK at 12:07, [his words](../PROJECT_HISTORY.md#lighthouse-sign)
 
