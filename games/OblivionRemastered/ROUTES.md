@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+Full RU d47, 1 January 2027, run d47ruletter66b: a console line for one reference wants its number in quotes, `cmd "{OuterSuburbs_AIO:5922}".additem 00000C0C 1`, without them nothing happens and nothing is said. A chest refills only when the hero has left its cell while the days run, so a control chest in the cave he waits in proves nothing. What the game itself has made is named `made:80E` in play.py, FF00080E. Another date goes to the tree module alone, mod_trial.py with a changed `os.date`, never to the clock of the machine. Nine quick loads in a row at the Broken Barrel ended the game, [bug 340](../../bugs/340_komp_ninth_quick_load.md). [Evidence](../../testcases/reports/2027-01-01_coord66.md)
+
 Full d45: the row of a soul gem is joined by the table sentence LOC_AS_KrinikGemCharge, «{0}  {1}», UMG keeps both spaces, and pick of play.py wants both, seen in both languages, the table is ST_AltarStaticTexts: `pick Великий камень душ  450/1600`. A gem of 450 by three rats in one command: .work/coord65/gems65.py RUN N, then ChangeTab(false) twice. [Runs](../../testcases/reports/2027-01-01_coord65.md#gem-gap)
 
 The protected stand runs on the visible desktop with KOMP_FRONT=1, 4K at 60 frames by gfxcapture; InstancedStaticMeshComponent from Lua dresses a spawned spruce; foliage answers no ray but the trunk. Both in short below.
