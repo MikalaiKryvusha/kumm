@@ -24,6 +24,9 @@
 <a id="remarks-of-two-days"></a>
 [OWNER] 21:22, on a list of 141 of his remarks on 0.6.0 · «… какой … 141 пункт.... Я имел в виду сегодняшние-вчерашние замечания по 0.6.0» [AI] The list he agrees to behind a clean round holds his words of 31 December and 1 January alone, one page on the phone, reports/komp060_remarks_ru.md. The long comparison stays a note of ours. House rule 63, point 0, says so now. [/AI]
 
+<a id="wishes-as-backlog"></a>
+[OWNER] 21:23, on the long comparison of all his words on 0.6.0 · «Большая сверка - беклог идей на будущее. Будете иногда приносить и спрашивать "может это сделать?"» [AI] It lies in ideas/oblivion/48_wishes_from_his_words.md. A coordinator brings him one unfinished wish of it now and then, when nothing urgent is open, with one sentence on what a player gets, and asks. His yes moves it into a plan. [/AI]
+
 <a id="coord66-words"></a>
 ## 1 January 2027 · Coordinator 66
 
