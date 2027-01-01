@@ -16,6 +16,9 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - It goes into 0.6.0 when it can be done, [12:14](../../PROJECT_HISTORY.md#tree-place-and-days). That means a new composition and new files of the release, and the [sign of the lighthouse](../../bugs/339_komp_lighthouse_sign.md) goes along.
 - It stands from 24 December to 7 January by the clock of the player, both days included, every year.
 
+- On the tree: the spirals of light, the Star of Azura and the candles are beautiful and stay, his words of 13:03. Coloured balls alone, the Orb of Vaermina, Savilla's Stone and the sigil stone, no clear crystal ball. More blue and dark soul gems than now.
+- Presents under the tree out of models of the game, his word of 13:08.
+
 ## Open, his
 
 - The place. He chooses it out of several near Bruma, each in 4K by day and at dusk, seen from the road.
@@ -35,7 +38,19 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - AddComponentByClass with InstancedStaticMeshComponent and AddInstance work from Lua. 65 ornaments and 21 flames of NS_Static_Candle_01: 181 ms the first time with the loading of the models, 4 ms the second time.
 - Velkynd, Varla and soul gems shine by themselves. The Star of Azura is a dark metal, with the material MIC_arvarlastone01a it shines white and is the finest thing at night.
 - Places looked at: the road by the city gate, the hill beside the stable, the square under the castle with a large boulder, the castle yard with the statue, two braziers and a spruce of the game.
-- More sigil stones are wanted, his word of 12:40.
+- Run d40rutree61b: 76 ornaments, 66 candles with flames, a garland of 250 glowing pearls, 8 lights and the star take 14 ms, 234 ms with the loading of new models. The signs of the standing stones glow in four colours by four materials, their names stand in dress.lua.
+- He wants more sigil stones, coloured glyphs, something that shines and glitters, and more candles, [12:40 and 12:41](../../PROJECT_HISTORY.md#tree-place-and-days).
+- The page of the places was sent after that, mesto.html of port 50991: А the city gate, Б the hill by the stable, В the castle yard, Г the square under the castle. The advice was А. His letter is awaited.
+
+## Next, for the coordinator who goes on
+
+- [ ] His letter of the place. The page is mesto.html with buttons for the views, А to Д. Advice: Д, the square behind the city gate. Trial place UE 37350 -209150 36871 stands on the pavement, move it onto the snow and leave the way free, look at the path of the citizens.
+- [ ] More views of Д, by day too, from the chapel, from the castle stairs and from the hall. Dressed trees for В and Г, they show the bare place now.
+- [ ] More soul gems, blue SM_soulgemlesser01 and dark SM_soulgemblack, in SHARE of dress_make.py.
+- [ ] Presents: seen in the files SM_middlechest01 and 02, SM_upperchest01, SM_lowerclasschest01 and 02, baskets SM_lowerthatchbasket01 and 02, sacks SM_sack01 and 02, folded cloth SM_foldedcloth01 to 05 in five colours. No ribbon found. show.lua puts them in a row. Models alone, nothing opens.
+- [ ] How beautiful trees are dressed, a short search at 13:04: large things first and deeper, small ones at the ends, lights inside for depth, few colours, the topper decides from afar. [HGTV](https://www.hgtv.com/lifestyle/entertaining/create-a-designer-christmas-tree), [Ace](https://www.acehardware.com/tips/holiday/lights/how-to-decorate-a-christmas-tree/), [Home Depot](https://www.homedepot.com/c/How_To_Decorate_Christmas_Tree). City trees are still to be looked up.
+- [ ] The mod itself, KrinikOblivionChristmasTree, by the events of KrinikOblivionBreath, with the world of Bruma or Tamriel by the place, the days, one dress for a world, an end of sight for flames and lights. 66 flames of Niagara are to be measured. Tools and table: [komp-tree](../../testcases/tools/komp-tree/README.md).
+- [ ] The issue on GitHub as an approved idea, `enhancement`, `mod pack`.
 
 ## Acceptance
 

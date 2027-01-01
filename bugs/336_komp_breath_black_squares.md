@@ -53,6 +53,15 @@ Two: a wrapper taken for an actor, and an effect chosen by its name and never lo
 - [Lake exit](../testcases/reports/2027-01-01_coord58.md#lake-and-quest) and rain stop each produced one wet event, zero faults. The hand was visible after rain. The swim evidence is the timed component read. The first minute in each scene had a slowest setup of 23–38 ms on the hidden desktop. At the stable the following minute peaked at 5 ms. Separate first load from repeated setup in a matched foreground check.
 - Hygiene: life21_build.py and its 11 rejected mutations. Functional run: Full RU d38, 6745e8147f57, logged build 4, both ray flags 1, 64 saves and settings verified after exit. Images on the bilingual draft.
 
+## The end of a puff is a cut, KRINIK saw it in the film of 1 January
+
+- [OWNER] 1 January 2027 12:52 Minsk · «Облачки пара резко исчезают. Ты видел?» <!-- attribution-ok: his words to coordinator 61 --> Coordinator 61 had not seen it, the takes were looked at by sixteen frames each.
+- Measured on the 4K takes, .work/coord61/puff_curve.py: in one single frame 38 to 63 % of the highest light of the cloud goes at the hero, 55 to 67 % at the guard, 55 to 68 % at the horse. Two frames later the ground is bare. The beginning is a jump too.
+- Cause: LIFE = 2750 destroys the component while its particles still show four fifths of their light. EMIT = 450 only ends their birth. The warm start of 20 steps makes the jump at the beginning.
+- A second cause seen in the trials: the system holds a still veil that comes and goes with the component, half of the light. Born with alpha 0 it never shows. Puffs keep the colour of their birth, so a fade of the colour at the end does nothing.
+- 🔧 Build 5, private f2b284a and 46aa137: LIFE 3900, a breath every 4 s, the colour swells in eight steps of 50 ms, the rates nearly doubled for the same density. On the guard at 4K the worst frame loses 3 %, breath8_a. life21_build.py passes, 14 broken versions refused.
+- Open: build 5 is in no pack yet. Film the hero, the horse and the first person with it after d41, KRINIK judges the page par.html.
+
 ## Decisions made without the owner
 
 Particle settings, socket selection, the longer offset below the first-person crosshair and the choice of release still. No change to the agreed weather, subjects or range.

@@ -1,8 +1,8 @@
 # KUMM — Current Status
 
-## 1 January 2027 · Start here after coordinator 60
+## 1 January 2027 · Start here after coordinator 61
 
-**Primary shift.** Coordinator 61 since 12:07 on 1 January (7d7790fc in RemoteLLM, session 1819f40d), one coordinator, no helpers. Coord60 (f57b448a) has closed. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+**Primary shift.** Coordinator 61 (7d7790fc in RemoteLLM) worked from 12:07 to 13:12 on 1 January and hands over with a full window, one coordinator, no helpers. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
 [OWNER] 31 December 2026, 23:13 Minsk · «Комп и монитор основной полностью твои» [The night](PROJECT_HISTORY.md#coordinator-55). Prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 1 January. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy, the tool lets nobody else close it.
 
@@ -10,16 +10,18 @@
 
 **Installation** · Full RU d40 02073423492f SynthVoiceRu, composed on 1 January at 10:38. Against d39 the [stones of the ruins](bugs/322_komp_stone_models_and_placements.md) came back, [KrinikOblivionCellPacing 0.1.1](bugs/338_komp_pacing_freed_queue.md) and a new print of the guide. Fixed differs in the guide alone. Game closed, lease FREE, no trial plugin in the game. [Report](testcases/reports/2027-01-01_coord60.md). The home step of trial.sh switches to d20, for a recovery only.
 
-🎄 **First work of coordinator 61, ordered by KRINIK on 1 January at 12:05:** [a picture of a Christmas tree for the notes of 0.6.0 with «С Рождеством и Новым Годом!»](PROJECT_HISTORY.md#christmas-tree).
-- Searched in Oblivion.esm, all plugins of d40 and the names of the Unreal files: no Christmas tree, no garland, no feast. There are snowy conifers: TreeWhitePineSnow 03CEDB, TreeScotchPineForestSnow 03CEDA, TreeEastHemlockSnow 03CED8, drawn by Art/Foliage/Tree/FT_Tree_Spruce_01_Hero and its kin.
-- [Approved by him at 12:10](PROJECT_HISTORY.md#tree-scene): a beautiful snowy spruce near Bruma, soul gems, Varla stones, dark stones, sigil stones and glyph stones hang on it, candles stand on it, the Star of Azura shines on its top. A disposable save, 4K, his graphics with rays, dusk, the hero or a horse beside it with breath.
-- 🎄 [At 12:11 the tree became a mod of ours](PROJECT_HISTORY.md#tree-mod), KrinikOblivionChristmasTree, [the plan](ideas/oblivion/47_christmas_tree.md): models alone, nothing can be picked up. [He decided at 12:14](PROJECT_HISTORY.md#tree-place-and-days): it goes into 0.6.0 when it can be done, it stands from 24 December to 7 January by the clock of the player, both days included, and he chooses the place himself out of several, by day and at dusk, seen from the road. So d41 and new files of the release, and the sign of the lighthouse goes along.
-- The card shows the same tree. Both languages, 4K, his graphics with rays, several variants, he chooses on the phone. Put it at the top of docs/releases/0.6.0.md, then cumulative.py and komp_release_body.py again.
+🔴 **Start here, coordinator 62.** KRINIK is in the chat of coordinator 61 and decides quickly, his newest words: [the tree](PROJECT_HISTORY.md#tree-place-and-days). The game is closed, the lease free, d40 is installed and verified. HDR of the desktop was switched off for the films, `hdr.ps1 on` of SvarogsDream/tools gives it back when no film is planned.
+
+🎄 **1. The Christmas tree, a mod of ours for 0.6.0,** KrinikOblivionChristmasTree, [the plan with his decisions and the next steps](ideas/oblivion/47_christmas_tree.md). Trial dress in the game is done and he likes it: spirals, star, candles. Wanted now: more soul gems blue and dark, coloured balls alone, presents under the tree, more views on the page of the places, his letter for the place. Then the mod, its tests, the card for the notes «С Рождеством и Новым Годом!» in both languages.
+
+🌬 **2. The breath ended in one frame,** he saw it at 12:52. Build 5 swells and melts, [bug 336](bugs/336_komp_breath_black_squares.md), pushed to 0.6.0, in no pack yet. He has the video, par.html of port 50991.
+
+📦 **3. d41** out of both, with [the sign of the lighthouse](bugs/339_komp_lighthouse_sign.md): build_trial.py and rel40.py of .work/coord60 show the way, then the new files of the release, the notes, the guide and the README with the tree, both editions, the launcher rounds again on the new files.
 
 ❓ **Two answers of KRINIK are open,** asked at 12:04 on 1 January. Until his yes nothing goes out. The third, issue 51, is [answered at 12:08](PROJECT_HISTORY.md#issue-51-stays): the milestone 0.6.0 and the sentence about 0.5.0 stay.
 🎬 [Show him the breath as video on a page](PROJECT_HISTORY.md#breath-video-page): ✅ filmed on d40 in run d40rubreath61a and sent at 12:42, page par.html of port 50991, the hero, a guard, the horse, his own view. His answer is awaited.
-1. Does he like the breath in Bruma. Its look, size and place were chosen by us, [bug 336](bugs/336_komp_breath_black_squares.md), he has not seen it. My advice to him: look first, then publish.
-2. Shall 0.6.0 be published. On his yes coordinator 61 does it by point 1 below.
+1. Does he like the breath of build 5, and the place of the tree, his letter.
+2. Shall 0.6.0 be published, after the tree.
 He has been told all decisions of the night, the three cosmetic things left for the next version, 51 frames against 56 of 0.5.0 on the full lap with 14 long ones against 1, and my mistake behind the English run.
 
 🟢 **Nothing known holds 0.6.0 back but his word.** One thing was tried twice and not measured, what a cloud of breath costs at its first appearance in front. Known is 23 to 38 ms once in the first minute of a scene, on the hidden desk. By rule 63 it holds nothing up.
