@@ -4,7 +4,7 @@
 
 **Media debt:** none.
 
-**Primary shift.** Coordinator 65 (chat 7982f321-6313-44fa-af39-9d79762dc260) worked from 17:31 to 19:15 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+**Primary shift.** Coordinator 65 (chat 7982f321-6313-44fa-af39-9d79762dc260) worked from 17:31 to 19:06 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
 🛑 **Nothing is uploaded and nothing published before a clean round of the review,** his words of 18:54 and 18:55, [house rule 63](HOUSE_RULES.md#the-release-gate-stays-short), point 0. Repair every finding in 0.6.0, play it, give it to a fresh subagent by the skill strict-code-review, round after round. Only then files, upload, «публикуй». **The hour of 21:00 does not bind any more,** 18:59: done properly comes first. He is angry about the order of the work and about the list of letters, both are faults of coordinator 65. No tag, no answer to players, no merge to main.
 
