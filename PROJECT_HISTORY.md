@@ -1,5 +1,8 @@
 # KUMM — Project History (the chronicle)
 
+<a id="one-time-jobs"></a>
+[OWNER] 1 January 2027, 21:44 to 21:46 Minsk, to coordinator 66, on the watch of the players every coordinator had to start · «Где и … записано вести такие наблюдения?» «… отменить это и убрать из руководств. То была разовая работа тогда. Уже бог знает сколько времени прошло с тех пор, а это … осталось в проекте и портит работу агента в каждом чате - очень дурная практика так делать.» [AI] Taken out of AGENT_GUIDE.md, HOUSE_RULES.md, its reference, STATUS.md and MASTER_PLAN.md, no chat starts it any more. House rule 3a. [/AI]
+
 <a id="coord67-words"></a>
 ## 1 January 2027 · Coordinator 67
 

@@ -101,7 +101,7 @@ One primary session coordinates KUMM integration. Preserve the [owner-appointed 
 
 1. Run `/resume` in full, then read [the team constitution](TEAM_CONSTITUTION.md). Answer the outgoing coordinator in one line. The id for `send_message` comes from `list_chats` and is not the session id.
 2. Tell the active seats named in the top section of `STATUS.md` in one line who coordinates now. A closed seat is not woken.
-3. Start your own watch of the players in the background, `node testcases/tools/komp_player_watch.mjs --since <the hour the last shift ended>`, and ask the pages of the owner's phone, `node tools/private_pages.mjs`.
+3. Ask the pages of the owner's phone, `node tools/private_pages.mjs`.
 4. Look at the machine lock and at the running game, then take the works in the order of the top section of `STATUS.md`.
 
 **During the shift.**
