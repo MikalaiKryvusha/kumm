@@ -1,5 +1,20 @@
 # KUMM — Project History (the chronicle)
 
+<a id="coord67-words"></a>
+## 1 January 2027 · Coordinator 67
+
+<a id="version-named-to-him"></a>
+[OWNER] 20:12, to coordinator 66, on the line «Внесено в исходники, появится в следующей сборке» about the name of the letter · «ПОЯВИТСЯ В 0.6.0» [AI] The name «Новогоднее поздравление YYYY» is a part of 0.6.0. An answer to him names the version he gets, never a trial build. House rule 14. [/AI]
+
+<a id="crash-to-the-helper"></a>
+[OWNER] 20:12, to coordinator 66 · «Быстро дай поручение помощнику исследовать причину падения» [AI] release66 reads the crash without the game, researches/oblivion/quick_load_crash_340.md. The runs in the game are of coordinator 67. [/AI]
+
+<a id="clock-guard"></a>
+[OWNER] 20:13, to coordinator 66 · «Да, защиту от перевода часов добавлять в 0.6.0, в версию мода 1.0.0» [AI] What he was told: every load writes the number of the start of Windows and the date of that start into the save. The same number with a date more than a day away means that the clock was moved, the chest stays without a gift. The way round it by a restart of the computer was named to him. [The plan](ideas/oblivion/47_christmas_tree.md#clock-guard). [/AI]
+
+<a id="if-confirmed"></a>
+[OWNER] 20:29, on the line that our module of 0.6.0 is the first suspect of the crash · «Если подтвердится - аудит кода и чините.» 20:30, on an answer that read like a fact · «Не "раз" … а "если"» [AI] Not confirmed: with KrinikOblivionCellPacing switched off the same loads fell on the seventh, [bug 340](bugs/340_komp_ninth_quick_load.md). A suspicion is told to him as a suspicion. [/AI]
+
 <a id="coord66-words"></a>
 ## 1 January 2027 · Coordinator 66
 

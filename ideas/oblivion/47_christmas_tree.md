@@ -128,3 +128,18 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - [ ] A clock set back gives nothing, the year 2150 works without a change of any file.
 - [ ] English edition, and German there.
 - [x] No year stands in the plugin, the texts and the model map, tree_plugin_test.py.
+
+<a id="clock-guard"></a>
+## A clock set forward brings no gift
+
+[His word of 20:13](../../PROJECT_HISTORY.md#clock-guard): into 0.6.0, the mod stays 1.0.0.
+
+**Goal.** Avoid: a second gift by moving the clock of the computer a year on. Maintain: an honest player gets his gift every year, whatever he does with sleep, fast start and time zones.
+
+**Draft of coordinator 66, to be checked against the sources before any code, house rule 56.**
+
+1. The number of the start of Windows is KUSER_SHARED_DATA.BootId, its offset 2C4 was named from memory. The date of the start is the time in UTC less the time the machine has been up. To be checked: does that counter go on in sleep and over a fast start of Windows.
+2. Two more globals of the plugin beside KrinikTreeYear and KrinikTreeGiven. The pair is compared before the gift is decided, and a pair that was found moved is not overwritten until the clock is back.
+3. Its limit: a move shows only when the save has written a pair in the same start of Windows. A clock moved before the first load after switching on is not seen. To be told to him in one sentence.
+
+**Cases,** the module gets another date, the clock of the machine is never touched: an honest year later in another start, an old save, a move forward and back in one start, the clock put right again, sleep, another time zone.
