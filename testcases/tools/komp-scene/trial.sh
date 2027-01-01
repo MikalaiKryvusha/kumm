@@ -77,6 +77,9 @@ home)
   node $LOCK release --who kumm-pack15 && echo "home $(date '+%T')" ;;
 lang)
   # The build in $2 stays, TRIAL_LANG and TRIAL_VOICE are put into the game of KRINIK, Russian without them. After every English run.
+  # The same seat may take its own lease again and renames it by that. Under an open run its guard then finds another lease and leaves the
+  # saves where they are, d40enfull60e. So the run ends first, route_end.py wants --voice original for an English one.
+  node $LOCK status | grep -q FREE || stop "a run holds the lease, end it first"
   node $LOCK take --who kumm-pack15 --what "KOMP_lang_$2" --minutes 20 || stop lease
   { saved capture && saved verify; } || stop settings
   mkdir -p F:/ai_sandbox/KUMM_TEMP/${SEAT:-coord063}

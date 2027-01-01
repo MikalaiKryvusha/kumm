@@ -210,6 +210,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0966 · 2027-01-01 · ❌→✅ · #oblivion #stand #lease #saves
+class: a-chained-step-runs-after-a-refused-one
+mechanized: trial.sh lang refuses while anybody holds the lease
+**Context:** the end of the English run and the switch back to Russian stood in one command line, joined by a semicolon.
+**Result:** ❌ route_end.py refused, it wants `--voice original` for an English run. The next step took the lease of the open run again under another name, and the guard of the saves compares the lease word for word. At the exit it left the saves of the run in place and stopped. ✅ machine-lock gave the lease its sealed name and term back, komp_saves_back.ps1 looked and then returned three files, 64 verified, route_recover.py did the rest. Nothing was lost.
+**Lesson:** a step that changes the installation never stands behind another one with a semicolon. Ask for the end first, `code 0` in the log of the start and FREE of the lease. And a guard that stops is right: read what it compares before anything is moved.
+**Trigger:** an English run ends → `route_end.py RUN N --voice original --copies …`, then look, then `trial.sh lang dNN`.   → [report](testcases/reports/2027-01-01_coord60.md#the-english-d40-and-its-recovery)
+
 ### EXP-0965 · 2027-01-01 · ❌→✅ · #oblivion #mods #syncmap #testing #review
 class: inherited-remark-hides-a-missing-thing
 mechanized: play STONES.play and STONES_TAKE.play, the row stone_models of the composer refuses another plugin
