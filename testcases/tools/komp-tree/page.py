@@ -16,7 +16,7 @@ VIEWS = [("nebo_vostok", "издалека, сверху, со стороны в
          ("ot_vorot", "от городских ворот"), ("s_verhney", "с верхней площади"), ("ot_chasovni", "со ступеней часовни"), ("s_severa", "с северной улицы"), ("s_yuga", "с южной улицы"),
          ("sprava", "ближе, справа"), ("sleva", "ближе, слева"), ("blizko", "вблизи"), ("podarki", "подарки")]
 HOURS = [("noch", "ночь"), ("den", "день")]
-DROP = {"1": {"nebo_zapad", "s_severa", "s_yuga"}, "2": {"s_severa", "sprava"}, "4": {"s_yuga", "sleva"}, "5": {"s_severa", "s_yuga"}, "6": {"s_severa", "blizko"}}
+DROP = {"1": {"nebo_zapad", "s_severa", "s_yuga"}, "2": {"s_severa", "sprava"}, "4": {"s_yuga", "sleva"}, "5": {"s_severa", "s_yuga"}, "6": {"s_severa", "blizko"}, "7": {"nebo_sever", "s_severa", "s_yuga"}}
 PLACES = [
     ("1", "У большого костра", "Справа от ворот, на снегу между костром и домом. Ветви касаются крыши дома."),
     ("2", "Посреди нижней площади", "Прямо перед воротами. Ель встречает каждого, кто входит в город."),
