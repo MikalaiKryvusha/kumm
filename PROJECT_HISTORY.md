@@ -1,5 +1,34 @@
 # KUMM — Project History (the chronicle)
 
+<a id="coord59-queue"></a>
+## 1 January 2027 · Queue before closing coordinator 59
+
+## 1 January 2027 · Coordinator 59
+
+08:44 Minsk · [Game agent tools](PROJECT_HISTORY.md#1-january-2027--game-agent-tools). Trial littleRabbit94/ue4ss-bridge, 4piu/UE4SS-mcp and check GameDriver MCP and AltTester. Compare fresh state, speed, false acceptance, ability to diagnose failures and game-thread cost. Keep all tools outside release files. Continue the protected 0.6.0 checks below.
+
+07:58 Minsk · Coord59 (67a2f572-9184-417a-b92c-d1e1d41dd395) accepted the primary shift from coord58. One operator, no helpers, timed relay until 2027-01-01T12:00:00+03:00. [Current checks](testcases/reports/2027-01-01_coord59.md). <!-- claim-ok: owner-set deadline for soft closure -->
+
+08:35 Minsk · [Keep this window](PROJECT_HISTORY.md#1-january-2027--shift-engine) until its normal context boundary. No early launch. For the next scheduled handover before noon use `node tools/open_chat.mjs shift 60 "<title>" claude` after preview. Require Opus 5.6, auto, xhigh. Preserve these settings through subsequent handovers.
+
+[OWNER] 31 December 2026, 23:13 Minsk · «Комп и монитор основной полностью твои» [The night](PROJECT_HISTORY.md#coordinator-55). Prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 1 January. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy, the tool lets nobody else close it.
+
+🔴 [OWNER] 03:43 · [The order of this night](PROJECT_HISTORY.md#relay-until-noon): work on your own, close a full chat softly and open the next one yourself, until 12:00 Minsk. First everything for 0.6.0, then wait for him and meanwhile take the backlog, curves of skills, generator of creatures and people, quality of things. Mechanics and numbers of a skill are still talked over with him first. No voice between 00:00 and 08:00 when he has not written for an hour, VOICE_RULES.md.
+
+**One coordinator, no helpers.** d39 c0e5b461fc0f Full RU SynthVoiceRu installed. Last clean exit 09:07:36, 903 files, both receipts, 64 originals and settings verified. d20 remains the recovery point. [Shift 58](testcases/reports/2027-01-01_coord58.md) · [all 20 milestone issues and the D1–D9 cut](testcases/reports/2027-01-01_coord58_issues.md).
+
+**Time-based tool trial** · [Bridge report](testcases/reports/2027-01-01_agent_tools.md). UE4SS-mcp started at 08:48:12, UEBridge at 08:57:40. Exclude idle intervals and require several kinds of work under rule 66. First UEBridge interval ended 09:27:41 with an intervening game restart, about 28 minutes of trials. Temporary files removed and d39 verified 09:28:30, lease FREE. Keep both environments and the isolated stage in .work/agent_tools for the remaining trial. Never package either tool.
+
+1. [B3 control on a new save](testcases/reports/2027-01-01_coord59.md#copy) passed. Red prompt refused, then tested with access granted. The bust stayed on the player and TG03 stayed active at 50. [Original](testcases/reports/2027-01-01_coord58.md#bust) transferred it and reached 60. Keep these results. Next take point 2. Use route_end.py with the next operation and the pair folder. Wait for exit 0, settings and receipts verified and FREE. Normal successful trial exits retain d39. The home step switches to d20 and is for recovery only.
+2. **Property and inventory risks.** [Both keys and all five transfers](testcases/reports/2027-01-01_coord59.md#paid-homes) passed after more than eleven days and a quick load. Hillridge merchant marker gone, no independent lighthouse reset witness. [Wither's Lodge drawer and ship key](testcases/reports/2027-01-01_agent_tools.md#storage-across-load) passed. Keep the safe route through AnvilTheFocsle. Next check drinks trade and reload in issue 48, and verify the four Anutwyll models against the inherited SyncMap gaps. [Bug 337](bugs/337_DONE_komp_stock_master_slots.md) corrected 64 false alarms. Full scan still lists 39 inherited omissions, zero invalid. The 0.5.0 → d39 comparison is clean in every Full profile. owners.py list passed.
+3. **Performance.** [Breath 336](bugs/336_komp_breath_black_squares.md) works on player, guard, horse, after rain and swimming. Verify the cold load and repeated setup on a matched foreground scene. Hidden desktop diagnostics show 23–38 ms worst in first minute, 5 ms next at stable. Reuse [pacing laps](testcases/reports/2027-01-01_coord57.md). Save comparison done: +29,233 bytes against +22,020 in 0.5.0. No repeated flight for the PDF.
+4. **Before release.** English and Russian KIT evidence holds. Two midnights and dayCount 11 passed. Guide, 193 mods per language, 71 pages, and all 78 note entries checked. d39 differs from d38 by this guide only. Do not reprint without a source change. Prepare the final update artifacts and verify installation, recovery and both language buttons per [release checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#чек-лист-выпуска). Do the remaining review, including rule 31 for the completed batch. On release day only run tools/pack050/readme_release.py 0.5.0 0.6.0 0.7.0 write. The roadmap text is in .work/coord50/media/README-at-release.patch. No publication, replies to players, issue closures, tags or main merge without KRINIK.
+5. **LTSharpe has three reports of us,** [136](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/136), [137](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/137), [138](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/138). An answer of his is told to KRINIK first. The player watch asks all of them, start it from 2026-12-28T21:00:00+03:00, nothing new until 07:53.
+6. **Sources.** Private worktree .work/ft_060_d16 and its github, local branch feature/060-integration, pushed to 0.6.0 by `git push origin HEAD:0.6.0`, private 168c50d, public 9dbfa16. Named to him: the title over the first door of the Anvil inn loses its name, cosmetic. [A mod of our own about wild life among itself](ideas/oblivion/46_wild_life_among_itself.md), later than 0.6.0.
+7. **Next version:** the parts that tick on things that stand still, 2.1 ms at the inn, offered to him and not decided. [Bug 334](bugs/334_komp_garbage_pass_freeze.md) and [bug 335](bugs/335_komp_hidden_twins.md).
+
+KNOWLEDGE: EXP-0962, [camera, water and game routes](games/OblivionRemastered/ROUTES.md), [automation](testcases/GAME_AUTOMATION.md), [the d39 report](testcases/reports/2027-01-01_coord58.md). Shared code ledger 1288 pre-existing entries. No blanket waiver. Keep the unrelated edits in KUMM and all active evidence.
+
 ## 1 January 2027 · Game agent tools
 
 [OWNER] 08:41 Minsk · «Ты слишком буквально воспринял моё слово "учит".» · «Я имел в виду в целом харнесы, инструментв, обвязки с которвми ИИ агенту легче и лучше работать с видеоигрой.»
