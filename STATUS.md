@@ -14,7 +14,8 @@
    1. His number. The places and their numbers stand in [the report](testcases/reports/2027-01-01_coord62.md#square).
    2. In a run `gifts.lua` at that place gives the heights, then `mod_make.py MAIN.lua X Y Z FACE "HEIGHTS"`, [the tools](testcases/tools/komp-tree/README.md). Stamp it.
    3. His question of 14:06, do the citizens know of the tree: no, the lines of the path grid stand in the plugin of the game and know nothing of it. So the trunk stands a metre off every line and the presents have to keep off the lines too, `gifts_make.py` with the lines of `paths.py`, then a day of the town is played with the clock and nobody may stick. Do the presents stand in the way of citizens? `bodies.lua` reads the kinds of the capsules, SOLID of the module says whether they hold.
-   4. d41 with it, then the acceptance of the plan: smoke through Play, no prompt, a load, a journey, an interior, the save, the cost with cost_frames.lua with and without the tree, 84 flames of Niagara are the suspect.
+      The cost beside the tree is 1.5 ms a frame, ten lamps are 0.9 of it, [the numbers](testcases/reports/2027-01-01_coord62.md#cost). A shorter reach of the lamps is untried. He has been told.
+   4. d41 with it, then the acceptance of the plan: smoke through Play, no prompt, a load, a journey, an interior, the save, the cost with cost_frames.lua with and without the tree, the flames cost next to nothing.
    5. The card for the notes «С Рождеством и Новым Годом!» in both languages, the notes, guide and README, the issue on GitHub as an approved idea.
 
 🌬 **2. The breath of build 5** swells and melts, [bug 336](bugs/336_komp_breath_black_squares.md), pushed to 0.6.0, stamped, in no pack yet. He has the video, par.html of port 50991, his verdict is awaited.
