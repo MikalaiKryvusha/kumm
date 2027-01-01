@@ -10,6 +10,8 @@
 
 **Installation** · Full RU d40 02073423492f SynthVoiceRu, composed on 1 January at 10:38. Against d39 the [stones of the ruins](bugs/322_komp_stone_models_and_placements.md) came back, [KrinikOblivionCellPacing 0.1.1](bugs/338_komp_pacing_freed_queue.md) and a new print of the guide. Fixed differs in the guide alone. Game closed, lease FREE, no trial plugin in the game. [Report](testcases/reports/2027-01-01_coord60.md). The home step of trial.sh switches to d20, for a recovery only.
 
+❓ **Asked at 12:01 on 1 January in chat f57b448a:** shall 0.6.0 be published. Until his yes nothing goes out. He wrote at 12:00 and asked whether the release is being made and what the two trigger zones are, both answered.
+
 🟢 **Nothing known holds 0.6.0 back but his word.** One thing was tried twice and not measured, what a cloud of breath costs at its first appearance in front. Known is 23 to 38 ms once in the first minute of a scene, on the hidden desk. By rule 63 it holds nothing up.
 
 **Ready and not to be done again on d40.** The stones, seen, taken, kept over a load and back after five days. The laps, 11 hitches at the pace of a hero and 46 on the full lap. The one independent review of the batch, .work/coord60/review.md, both S2 repaired. Guide, 71 pages, and notes, 78 items, in both languages. The release files, 161 assets, 14,571,308,578 bytes, and the rounds of the launcher on them, update, repair, removal, clean Fixed, both editions. English d40 started and played. An update from 0.5.0 costs 85 MB for Full and 74 for Fixed.
