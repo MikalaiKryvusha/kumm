@@ -116,7 +116,7 @@ Run d47ruloads67e, every mod in, begun with the save at the inn: fell on load 5,
 
 With that the two numbers 1.0 of falls 66 and b lose their weight as the sign of one writer: memory that has gone to somebody else can hold any number. What is common to the four is a thing that is used behind its end, at a load.
 
-**The series tell who is needed for it.** With KrinikOblivionBreath, KrinikOblivionChristmasTree and KrinikWildlifeStages out the same 25 loads hold, with them in four of four series fell by load 9.
+**The series tell who is needed for it.** With KrinikOblivionBreath, KrinikOblivionChristmasTree and KrinikWildlifeStages out the same 25 loads hold, with them in four of four series fell by load 9. *Taken back on 1 January at 22:14: 87 loads held with every mod in and nothing but a counter beside the game, so a small delay hides the fault and no such series names a mod.*
 
 **Hooks of Lua take no lock,** read in LuaMod.cpp of UE4SS 30afe5ff, lua_unreal_script_function_hook_pre and _post: a hook on a native function calls Lua on the thread that called the function, without m_thread_actions_mutex and without a look at the thread. Hooks of blueprint functions take the lock, script_hook. The documents of UE4SS say so too, [GetGameThreadId](https://github.com/ue4ss-re/re-ue4ss/blob/main/docs/lua-api/global-functions/getgamethreadid.md). Which functions our mods listen to are called away from the game thread is asked by .work/coord67/thread.lua, not run yet.
 
@@ -135,7 +135,7 @@ Read in the executable of Steam 1.512.105.0 with .work/coord68/re/handlers.py, r
 | exe+4829C10 | the end of a placed actor: the record of the level forgets the actor, Reverse_Altar_Ref_Loaded_State goes to the old engine. The pair keeps its pointer, which is harmless as long as RootSet stands |
 | 188 tables of VHandlerClass with a pair in front | every command of the old engine to Unreal, slot 1 runs it. 8616B08 with 482ACD0 runs Detach()_Disable_Actor, body 4734180, 8613400 with 4590DA0 runs Unpair_Pre_Placed_Actor, body 47370D0. Five tables lead into OblivionPerfFix in a running game |
 
-**None of the three places that clear the flag asks whether another pair holds the actor.** So two pairs on one actor, the new one made before the old one has gone back, leave the actor without protection while the new pair uses it.
+**None of the three places that clear the flag asks whether another pair holds the actor.** So two pairs on one actor, the new one made before the old one has gone back, leave the actor without protection while the new pair uses it. *Possible by the code and not seen: in d47ruloads68i 12,658 pairs went back over 12 loads, none of them while the component of its actor named another pair, and none of 622,592 commands met an actor without RootSet.*
 
 **The counter hides the fault.** With KrinikPairProbe beside the plugins 75 loads held, d47ruloads68f and 68g, against six falls in 60 without it. It counted 4096 commands and more a load and none for an actor that had ended or whose memory was gone.
 

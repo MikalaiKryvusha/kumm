@@ -523,6 +523,16 @@ The tools `eyes.py` and `face.py` lie in `.work/film4/kit`. Stills: `.work/film4
 
 An arrow that has hit something goes at the age of min(age at the hit + `ArrowDurationAfterCollideForEnv` or `ForPawns`, `fArrowAgeMax`), all three 90 s in the game, 666B2B0. The first two belong to Unreal, `Default__VOblivionRuntimeSettings`, the third is a setting of the old engine. With all three at 600 ten of ten lay at 100 s and seven of seven stuck in a body. **The clock is that of the old engine, real seconds:** in a world ten times faster nine arrows lay at 626 s of the world, 220 s of the machine. `VAmmunition.OblivionArrowAge` stands at 0.0, the age of the actor is `GetGameTimeSinceCreation()`. An arrow that was picked up stays in the list of actors for a while.
 
+<a id="the-pair-of-a-thing"></a>
+### The pair of a thing and its actor (1 January 2027, Steam 1.512.105.0, read in the executable, the crash of bug 340)
+
+A thing lives in the old engine and as an object of Unreal, a pair of 0x18 bytes holds both: +0 the thing, +8 the actor or a window of the menu, +10 paired, +11 destroy the actor at the end, +12 cancelled, no command runs, +14 users. The actor keeps its pair in the component VTESObjectRefComponent, +120, with the GUID at +BC and the name of the level at +D0.
+
+- Making a pair, exe+4597470, puts RootSet, bit 30 of the row in GUObjectArray, on the actor. So the garbage pass never takes an actor that has a pair.
+- The store takes a pair back at exe+458F6D0 when +0, +10 and +14 are empty, and takes RootSet off. It does not ask whether another pair holds the same actor. [The places and the fault](../../researches/oblivion/quick_load_crash_340.md#the-protection-of-a-paired-actor).
+- A command of the old engine is a VHandlerClass with the name at +8, the pair at +10, the body at +18, slot 1 of its table runs it. 188 tables take a pair first. When a cell leaves, every placed thing that is loaded gets TESObjectCELL::Detach()_Disable_Actor and Unpair_Pre_Placed_Actor, exe+6587490, one without an actor gets its pair cancelled and Remove_PrePlaced_From_TMap.
+- An object of a pair is not always an actor. Ask its class before its component, a probe of ours fell on a window of the main menu.
+
 <a id="the-queue-of-a-cell"></a>
 ### The queue of a cell, and why things of plugins make hitches (1 January 2027, Steam 1.512.105.0, stacks of one flight on d32 and the executable)
 
