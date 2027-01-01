@@ -38,6 +38,7 @@ Two: a wrapper taken for an actor, and an effect chosen by its name and never lo
 - `faults=0`, 13 pulses, the guard and the citizen pass every check of the module, why.lua. No black block in 258 frames but the two fades of the travels.
 - 40 steps, size 0.8: nothing to be seen at the mouth of the guard. 90 steps, size 1 or 2, 1.1 s: a white wisp, half a metre high, gone after a second.
 - The axes of the bone `head` mislead. {0, 12, -3} is the mouth, {0, 24, -32} stands behind the ear. A wisp of 90 steps has risen 40 cm already, so it has to begin below the mouth in the world: take the place of the socket, go 15 cm along the forward vector of the person and 30 cm down, spawn there with the attachment rule that keeps the world place (5th argument 1).
+- A probe with the source placed in the world was refused at 06:08 by the permission check, without a reason given, and was not run in another way. KRINIK was told.
 - Next: that place, WARM 90, SIZE 1, EMIT 900, LIFE 2400 in github/mods/KrinikOblivionBreath, `mod_versions.py stamp`, `build_trial.py d37 gates_update ai_update daedra_update heart_update pacing_update breath_update`, `trial.sh accept`, `start RUN d36 d37`, Q1.play of .work/coord57, portrait.lua "100 -60 64 62", frames.py for a sheet, black.py for the film. Then the hero in first person, a horse at the stable of Bruma, `player.moveto 0009DE86`, and the drops after a swim. The picture for the page comes out of the same run.
 
 ## Decisions made without the owner
