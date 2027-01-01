@@ -1,6 +1,6 @@
 -- A whole Christmas tree in the open game, the trial of the mod's own way. table.lua stands in the place of the line TABLE, join.py puts it there.
 -- arg: X Y Z or g, TURN, and words: noflames nolights bare top=HEIGHT of the rays s=SIZE sink=CM of the trunk below the ground,
--- glow=MATERIAL R G B STRENGTH of the small lights, single: every thing a component of its own. «clear» takes the tree away. Keeps the actor in KompTree.
+-- glow=R G B STRENGTH of the small lights, single: every thing a component of its own. «clear» takes the tree away. Keeps the actor in KompTree.
 -- Trigger: once for a world. Everything is made once, nothing runs afterwards.
 --TABLE--
 if KompTree and valid(KompTree) then KompTree:K2_DestroyActor() end
@@ -102,11 +102,11 @@ for _, p in ipairs(CANDLES) do
   end
 end
 local glow = E .. "dungeons/ayleidruins/Interior/MIC_arvarlastone01a"
-local path, r, g, b, strength = WORDS:match("glow=(%S+) (%S+) (%S+) (%S+) (%S+)")
-if path then
-  local m = lib:CreateDynamicMaterialInstance(pc, get(path == "varla" and glow or path), FName("None"), 0)
-  m:SetVectorParameterValue(FName("EmissiveColor"), {R = tonumber(r), G = tonumber(g), B = tonumber(b), A = 1})
-  m:SetScalarParameterValue(FName("Emissive_Intensity"), tonumber(strength))
+local r, g, b, strength = WORDS:match("glow=(%S+) (%S+) (%S+) (%S+)")
+if r then      -- M_Prop_Crystal shines by the colours of its two layers and of its edge
+  local m = lib:CreateDynamicMaterialInstance(pc, get(glow), FName("None"), 0)
+  for _, name in ipairs({"Silhouette_Color", "FirstLayer_ColorB", "SecondLayer_ColorB"}) do m:SetVectorParameterValue(FName(name), {R = tonumber(r), G = tonumber(g), B = tonumber(b), A = 0}) end
+  m:SetScalarParameterValue(FName("EmissiveLayers_Intensity"), tonumber(strength))
   glow = m
 else glow = get(glow) end
 local pearl = get(E .. "clutter/Gems/SM_pearlflawless")

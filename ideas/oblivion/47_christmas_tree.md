@@ -1,6 +1,6 @@
 # A Christmas tree stands near Bruma: KrinikOblivionChristmasTree
 
-**Created:** 2027-01-01 12:13 +03:00 · **Parent:** [the order of 1 January](../../PROJECT_HISTORY.md#tree-scene) · **Status:** ordered and in work with coordinator 61
+**Created:** 2027-01-01 12:13 +03:00 · **Parent:** [the order of 1 January](../../PROJECT_HISTORY.md#tree-scene) · **Status:** in work, the look is approved on 1 January 14:00, the place is his
 **Outbound:** [the breath, the nearest sister in code](nexus-5868.md) · [trees near Bruma by the files](../../.work/coord61/trees.py)
 
 His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTORY.md#christmas-tree), [the scene](../../PROJECT_HISTORY.md#tree-scene), [the mod](../../PROJECT_HISTORY.md#tree-mod).
@@ -48,15 +48,15 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - He wants more sigil stones, coloured glyphs, something that shines and glitters, and more candles, [12:40 and 12:41](../../PROJECT_HISTORY.md#tree-place-and-days).
 - The page of the places was sent after that, mesto.html of port 50991: А the city gate, Б the hill by the stable, В the castle yard, Г the square under the castle. The advice was А. His letter is awaited.
 
-## Next, for the coordinator who goes on
+## Next
 
-- [ ] His letter of the place. The page is mesto.html with buttons for the views, А to Д. Advice: Д, the square behind the city gate. Trial place UE 37350 -209150 36871 stands on the pavement, move it onto the snow and leave the way free, look at the path of the citizens.
-- [ ] More views of Д, by day too, from the chapel, from the castle stairs and from the hall. Dressed trees for В and Г, they show the bare place now.
-- [ ] More soul gems, blue SM_soulgemlesser01 and dark SM_soulgemblack, in SHARE of dress_make.py.
-- [ ] Presents: seen in the files SM_middlechest01 and 02, SM_upperchest01, SM_lowerclasschest01 and 02, baskets SM_lowerthatchbasket01 and 02, sacks SM_sack01 and 02, folded cloth SM_foldedcloth01 to 05 in five colours. No ribbon found. show.lua puts them in a row. Models alone, nothing opens.
-- [ ] How beautiful trees are dressed, a short search at 13:04: large things first and deeper, small ones at the ends, lights inside for depth, few colours, the topper decides from afar. [HGTV](https://www.hgtv.com/lifestyle/entertaining/create-a-designer-christmas-tree), [Ace](https://www.acehardware.com/tips/holiday/lights/how-to-decorate-a-christmas-tree/), [Home Depot](https://www.homedepot.com/c/How_To_Decorate_Christmas_Tree). City trees are still to be looked up.
-- [ ] The mod itself, KrinikOblivionChristmasTree, by the events of KrinikOblivionBreath, with the world of Bruma or Tamriel by the place, the days, one dress for a world, an end of sight for flames and lights. 66 flames of Niagara are to be measured. Tools and table: [komp-tree](../../testcases/tools/komp-tree/README.md).
-- [ ] The issue on GitHub as an approved idea, `enhancement`, `mod pack`.
+The order stands at the top of [STATUS.md](../../STATUS.md). What is made on 1 January by shift 62:
+
+- [x] The even dress by his samples, `dress_make.py`, 406 things, 84 candles, 700 small lights, the garland. He likes it, 14:00.
+- [x] The presents, `gifts_make.py`, 39 boxes in cloths of the game with ribbons and bows, 4 chests.
+- [x] Six places on the main square, night and day, twelve views each.
+- [x] The module and its test outside the game.
+- [ ] The place, his number. Then the heights of the presents, d41 and the acceptance below.
 
 ## How a tree is dressed, what the guides and the photographs say
 

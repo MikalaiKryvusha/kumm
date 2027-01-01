@@ -1,4 +1,4 @@
--- The star of KompTree: WAY FACE LIGHT REACH [A B C D ...]. WAY own | gold | torch | varla, the numbers go into the emissive colour or its strength.
+-- The star of KompTree: WAY FACE LIGHT REACH [A B C D ...]. WAY own | gold | coin | varla, the numbers go into the emissive colour or its strength.
 -- Made anew at every call, the last one goes. KRINIK, 1 January 2027, 13:51: warm gold and not drowned in light.
 local way, face, power, reach, rest = arg:match("(%S+) (%S+) (%S+) (%S+)(.*)")
 face, power, reach = tonumber(face), tonumber(power), tonumber(reach)
@@ -22,13 +22,13 @@ c:SetMobility(2)
 c:SetCollisionEnabled(0)
 c:SetStaticMesh(get("Environment/clutter/SM_daazurasstar"))
 KompStar[1] = c
-local from = {gold = "Environment/clutter/Gems/MIC_goldnugget_0", coin = "Environment/clutter/MIC_goldcoin01", torch = "Environment/clutter/MIC_Torch02", varla = "Environment/dungeons/ayleidruins/Interior/MIC_arvarlastone01a"}
+local from = {gold = "Environment/clutter/Gems/MIC_goldnugget_0", coin = "Environment/clutter/MIC_goldcoin01", varla = "Environment/dungeons/ayleidruins/Interior/MIC_arvarlastone01a"}
 if from[way] then
   local m = c:CreateDynamicMaterialInstance(0, get(from[way]), FName("None"))
   if way == "gold" then m:SetVectorParameterValue(FName("UVParameters"), {R = n[1] or 1, G = n[1] or 1, B = .1, A = .5}) end
-  if way == "varla" or way == "torch" then
-    m:SetVectorParameterValue(FName("EmissiveColor"), {R = n[1] or 1, G = n[2] or .6, B = n[3] or .2, A = 1})
-    if n[4] then m:SetScalarParameterValue(FName("Emissive_Intensity"), n[4]) end
+  if way == "varla" then
+    for _, name in ipairs({"Silhouette_Color", "FirstLayer_ColorB", "SecondLayer_ColorB"}) do m:SetVectorParameterValue(FName(name), {R = n[1] or 1, G = n[2] or .6, B = n[3] or .2, A = 0}) end
+    if n[4] then m:SetScalarParameterValue(FName("EmissiveLayers_Intensity"), n[4]) end
   end
 end
 if power > 0 then

@@ -19,8 +19,8 @@ TRUNK = np.array([-5.0, -3.0, 0])
 SHARE = [19, 17, 16, 22, 10, 9, 4, 3]
 SIZES = [(60, 23), (150, 16), (330, 10.5)]      # how many at most, the half of a ball in centimetres
 GAP = 1.75                                      # the room of a thing in its own halves
-CANDLES, SPARKS = 90, 700
-NEIGHBOURS = 6
+CANDLES, SPARKS = 84, 700
+NEIGHBOURS, SECOND = 6, 14      # a like thing among the nearest is forbidden, among the next ones unwelcome, they can meet at the edge of the outline
 ALIKE = {(2, 5): .35, (1, 4): .2, (4, 7): .3, (6, 7): .3}      # how much two kinds look alike, 1 is the same
 LOW, HIGH = 268, 1216
 # The outline of the needles by height, measured on m2_den_ot_vorot of run d40rutree62a against the sky.
@@ -66,15 +66,18 @@ def colours(pts):
     kinds += [3]*(n-len(kinds))
     rnd.shuffle(kinds)
     far = np.linalg.norm(pts[:, None]-pts[None], axis=2)
-    close = [set(np.argsort(far[i])[1:NEIGHBOURS+1].tolist()) for i in range(n)]
+    order = np.argsort(far, axis=1)[:, 1:SECOND+1]
+    close = [{} for _ in range(n)]
     for i in range(n):
-        for j in list(close[i]):
-            close[j].add(i)
+        for rank, j in enumerate(order[i].tolist()):
+            w = 1.0 if rank < NEIGHBOURS else .22
+            close[i][j] = max(w, close[i].get(j, 0))
+            close[j][i] = max(w, close[j].get(i, 0))
     look = [[1.0 if a == b else ALIKE.get((min(a, b), max(a, b)), 0) for b in range(len(SHARE))] for a in range(len(SHARE))]
 
     def cost(i, k):
-        return sum(look[k][kinds[j]] for j in close[i])
-    steps = 260000
+        return sum(w*look[k][kinds[j]] for j, w in close[i].items())
+    steps = 420000
     for step in range(steps):
         i, j = rnd.randrange(n), rnd.randrange(n)
         a, b = kinds[i], kinds[j]
@@ -84,7 +87,8 @@ def colours(pts):
         kinds[i], kinds[j] = b, a
         if cost(i, b)+cost(j, a) > before+max(0, .5*(1-step/(steps*.8))*rnd.random()):
             kinds[i], kinds[j] = a, b
-    return kinds, sum(kinds[i] == kinds[j] for i in range(n) for j in close[i])//2
+    same = [w for i in range(n) for j, w in close[i].items() if j < i and kinds[i] == kinds[j]]
+    return kinds, (sum(w == 1 for w in same), len(same))
 
 
 kind, pairs = colours(things)
@@ -99,7 +103,12 @@ def spiral(count, low, high, shift, depth):
     return on(z, a, np.resize(depth, count))
 
 
-candles = spiral(CANDLES, LOW+25, HIGH-60, 68, (.90, .78))
+# A candle stands free: of many places the ones that keep away from every thing and from each other.
+candles = np.zeros((0, 3))
+for room in (30, 24, 18):
+    for p in spiral(2600, LOW+25, HIGH-60, 68, (.93, .84)):
+        if len(candles) < CANDLES and (np.linalg.norm(things-p, axis=1) > half+room*.5).all() and (np.linalg.norm(candles-p, axis=1) > 105).all():
+            candles = np.vstack([candles, p])
 sparks = spiral(SPARKS, LOW-15, HIGH, 29, (.95, .72, .88, .64, 1.0, .80))
 garland, turns, count = [], 8, 340      # a line down the cone with a little sag between two branches
 for n in range(count):
@@ -120,5 +129,5 @@ open(sys.argv[2], "w", encoding="utf8", newline="\n").write("\n".join(rows)+"\n"
 band = np.histogram(things[:, 2], np.arange(250, 1251, 100))[0]
 area = np.array([2*math.pi*reach(h+50)*1.05 for h in range(250, 1250, 100)])/100
 quarter = np.bincount(((np.degrees(np.arctan2(things[:, 1], things[:, 0]))+360) % 360//90).astype(int), minlength=4)
-print(len(things), "things, sizes", [int((np.abs(half-s) < 2.4).sum()) for _, s in SIZES], "kinds", np.bincount(kind).tolist(), "like neighbours", pairs,
-      "a square metre by height", (band/area).round(1).tolist(), "quarters", quarter.tolist(), "bytes", sum(map(len, rows)))
+print(len(things), "things, sizes", [int((np.abs(half-s) < 2.4).sum()) for _, s in SIZES], "kinds", np.bincount(kind).tolist(), "like among the nearest, among all near", pairs,
+      "a square metre by height", (band/area).round(1).tolist(), "quarters", quarter.tolist(), "candles", len(candles), "bytes", sum(map(len, rows)))
