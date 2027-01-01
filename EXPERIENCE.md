@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0967 · 2027-01-01 · ❌→✅ · #oblivion #film #effects #review
+class: a-cut-of-one-frame-hides-between-the-pictures-of-a-sheet
+mechanized: testcases/tools/komp-tree/puff_curve.py, the case «cut off before the last puff has melted» in life21_breath.lua
+**Context:** the breath was filmed in 4K for KRINIK, four takes looked at by sixteen frames each, called good and sent.
+**Result:** ❌ he saw at once that the clouds vanish in one frame. ✅ The light of the cloud frame by frame showed it, 38 to 68 % gone in a single frame, and led to both causes: the component was destroyed too early, and the effect holds a still veil that comes and goes with it.
+**Lesson:** a sheet shows what stands, never what jumps. An effect that appears and goes is measured frame by frame before anybody calls it good.
+**Trigger:** a film of an effect, a fade, a spawn or an end → puff_curve.py on its part of the picture, no frame over 6 % of the highest light.   → [bug 336](bugs/336_komp_breath_black_squares.md)
+
 ### EXP-0904 · 2026-12-27 · ❌ · #film #oblivion #review #claims
 class: a-moving-thing-judged-by-its-stills
 none-cheap: ten frames in a row out of every take, on one sheet, before the word «accepted»
