@@ -1,31 +1,36 @@
 --- a/tools/pack050/readme_release.py
 +++ b/tools/pack050/readme_release.py
-@@ -5,5 +5,7 @@
- It takes the place of a patch that went stale with every new row of the README. Nothing is changed before the word of KRINIK to publish. Pictures keep the folder
- of the version they were made for. [NOT-TESTED] with write, only the dry way was run.
+@@ -7,3 +7,5 @@
  """
 +import os
  import sys
 +from datetime import date
  from pathlib import Path
-@@ -26,6 +28,20 @@
-     raise SystemExit("\n".join(faults))
- for a, b in (*PLACES, GUIDE):
+@@ -28,2 +30,22 @@
      text = text.replace(a, b)
-+# Use the coordinator's fixed Minsk release date on every retry.
++# The history entry stays hidden until the public README changes. Use
++# the coordinator's fixed Minsk date, even if a retry crosses midnight.
++history = README.parent / "docs/VERSION_HISTORY.md"
 +if new == "0.6.0":
-+    released = date.fromisoformat(os.environ["KOMP_RELEASE_DATE"]).isoformat()
-+    history = "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/blob/main/docs/releases/"
-+    highlights = {
-+        "english": "In Bruma, townsfolk gather around the Christmas tree in the evening, and a present awaits your character.",
-+        "русский": "Вечером горожане собираются у рождественской ели в Бруме, а под ёлкой героя ждёт подарок.",
-+    }
-+    for language, summary in highlights.items():
-+        anchor = f"| [{old}]({history}{old}.md#{language}) |"
-+        row = f"| [{new}]({history}{new}.md#{language}) | {released} | {summary} |"
-+        if text.count(anchor) != 1 or f"| [{new}]({history}{new}.md#{language}) |" in text:
-+            raise SystemExit(f"check the pack history for {language}")
-+        text = text.replace(anchor, row + ("\r\n" if "\r\n" in text else "\n") + anchor)
++    day = date.fromisoformat(os.environ["KOMP_RELEASE_DATE"])
++    ru = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
++    en = "January February March April May June July August September October November December".split()
++    dates = {"ru": f"{day.day} {ru[day.month-1]} {day.year}", "en": f"{en[day.month-1]} {day.day}, {day.year}"}
++    timeline = history.read_text("utf8")
++    for language, released in dates.items():
++        marker = f"<!-- release {new} {language}\n"
++        if timeline.count(marker) != 1:
++            raise SystemExit(f"check the pending history entry for {language}")
++        before, pending = timeline.split(marker)
++        entry, end, after = pending.partition("\n-->")
++        anchor = "русский" if language == "ru" else "english"
++        link = f"(releases/{new}.md#{anchor})"
++        if not end or entry.count("@RELEASE_DATE@") != 1 or link not in entry or timeline.count(link) != 1:
++            raise SystemExit(f"incomplete history entry for {language}")
++        timeline = before + entry.replace("@RELEASE_DATE@", released) + after
  left = [n for n, line in enumerate(text.splitlines(), 1) if old in line and f"/media/{old}/" not in line]
- print(f"{len(PLACES) + 2} places, {old} still stands in the lines", left)
- if not (README.parent / f"docs/releases/roadmap-{later}.md").exists():
+@@ -33,2 +55,4 @@
+ if sys.argv[4:] == ["write"]:
++    if new == "0.6.0":
++        history.write_text(timeline, encoding="utf8", newline="\n")
+     README.write_bytes(text.encode("utf8"))

@@ -28,6 +28,7 @@ SITE = "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack"
 BRANCH = "feature/060-integration"
 NOTES = "docs/releases/0.6.0.md"
 ROAD = "docs/releases/roadmap-0.7.0.md"
+HISTORY = "docs/VERSION_HISTORY.md"
 WRITER = "tools/pack050/readme_release.py"
 SOURCE = ROOT / ".work/ft_060_d16"
 REFS = ["refs/heads/main", "refs/heads/0.6.0", "refs/tags/" + TAG]
@@ -200,8 +201,9 @@ class Rehearsal(Breaks):
         put(self.t / WRITER, (SOURCE / WRITER).read_bytes())
         put(self.g / NOTES, "notes\n")
         # Use the actual eight places checked by the 0.6 writer, even after the working README advances.
-        put(self.g / "README.md", sp.check_output(["git", "-C", SOURCE / "github", "show",
-                                                   "cf50c95b0b9fbd639ec69aa5a47215d8896ff0da:README.md"]))
+        for doc in ("README.md", HISTORY):
+            put(self.g / doc, sp.check_output(["git", "-C", SOURCE / "github", "show",
+                                              "846acd2d7baac0a48a42f942a285d4ab05f228c2:" + doc]))
         for repo, remote in self.remotes.items():
             git(self.root, "init", "-q", "--bare", remote)
             git(repo, "init", "-q", "-b", BRANCH)
@@ -284,7 +286,7 @@ class Rehearsal(Breaks):
             need(str(args[-2]).startswith(SITE), args)
             self.event(args[-1].name)
         else:
-            need(args[-3:] == ["README.md", NOTES, ROAD], args)
+            need(args[-4:] == ["README.md", NOTES, ROAD, HISTORY], args)
             self.event("links")
 
     def step(self, step):
@@ -344,9 +346,11 @@ class Rehearsal(Breaks):
         need(old.read_bytes() == b"local edit", "lost unrelated README edit")
         put(old, original.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
         r = lambda: self.step("readme")
-        self.replay(r, ["README.md", Path(ROAD).name, "add public", "commit public"])
+        self.replay(r, ["README.md", Path(HISTORY).name, Path(ROAD).name, "add public", "commit public"])
         need(git(self.g, "rev-parse", "HEAD^") == self.inputs["PUBLIC"], "more than one README commit")
-        need((self.g / "README.md").read_bytes().count(b"| 2027-01-02 |") == 2, "wrong publication date")
+        timeline = (self.g / HISTORY).read_text("utf8")
+        need(all(timeline.count(s)==1 for s in ("Сборка 0.6.0 · 2 января 2027", "Mod pack 0.6.0 · January 2, 2027")),
+             "wrong publication date")
         need(b"Plans after 0.6.0" in (self.g / "README.md").read_bytes() and
              (self.g / ROAD).is_file() and not git(self.g, "status", "--porcelain"), "wrong docs")
         m = lambda: self.step("merge")

@@ -7,6 +7,7 @@ Dependencies: Markdown, BeautifulSoup and Pillow. No GitHub commands.
 """
 import argparse
 from datetime import date
+import json
 from pathlib import Path
 import posixpath
 import re
@@ -26,8 +27,8 @@ NOTES = "docs/releases/"
 VERSION = r"(?:launcher-)?\d+\.\d+\.\d+"
 LANGUAGES = {"english": ("Version history", "Mod pack", "Launcher"),
              "русский": ("История версий", "Сборка", "Лаунчер")}
-# These entries have no surviving release tag. Keep them if tags are pruned.
-UNTAGGED = {"0.1.0", "0.2.0", "0.4.7", "launcher-0.2.0"}
+# Historical context stays in notes only. None of these was a public release.
+ARCHIVE_ONLY = {"0.1.0", "0.2.0", "0.4.7", "launcher-0.2.0"}
 DEFAULT = Path("F:/ai_sandbox/KUMM_TEMP/version_history")
 
 
@@ -40,38 +41,85 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", root, *args])
 
 
-def key(name):
-    return tuple(map(int, name.removeprefix("launcher-").split(".")))
+HISTORY = "docs/VERSION_HISTORY.md"
+MONTHS = {
+    "русский": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
+    "english": "January February March April May June July August September October November December".split(),
+}
 
 
-def histories(readme, versions):
-    """Check both tables in each language against the independent inventory."""
-    dates = {}
-    sections = []
-    for language, (title, *headings) in LANGUAGES.items():
+def read_date(value, language):
+    parts = value.replace(",", "").split()
+    require(len(parts) == 3, "bad date " + value)
+    month, day, year = parts if language == "english" else (parts[1], parts[0], parts[2])
+    stamp = date(int(year), MONTHS[language].index(month) + 1, int(day))
+    expected = f"{month} {stamp.day}, {year}" if language == "english" else f"{stamp.day} {month} {year}"
+    require(value == expected, "wrong date format " + value)
+    return stamp
+
+
+def histories(readme, source, versions, pending, guide):
+    """Match the two chronologies, published notes, guide headings and preview."""
+    for lang in ("ru", "en"):
+        if pending:
+            marker = f"<!-- release {pending} {lang}\n"
+            require(source.count(marker) == 1, "missing pending entry " + lang)
+            head, rest = source.split(marker)
+            draft, end, tail = rest.partition("\n-->")
+            require(end and draft.count("@RELEASE_DATE@") == 1, "missing date slot")
+            source = head + draft.replace("@RELEASE_DATE@", "In development" if lang == "en" else "В работе") + tail
+    require("@RELEASE_DATE@" not in source, "pending block without --pending")
+    first = None
+    for language, (title, pack, launcher) in LANGUAGES.items():
+        lang = "en" if language == "english" else "ru"
         marker = "## " + title + "\n"
         require(readme.count(marker) == 1, title)
-        body = readme.split(marker)[1].split("\n## ", 1)[0].strip()
+        brief = readme.split(marker)[1].split("\n## ", 1)[0].strip()
         require(f'href="#{title.lower().replace(" ", "-")}"' in readme, "missing navigation to " + title)
-        sections.append(marker + "\n" + body)
-        for prefix, heading in zip(("", "launcher-"), headings):
-            mark = "### " + heading + "\n"
-            require(body.count(mark) == 1, heading)
-            table = body.split(mark)[1].split("\n### ", 1)[0].strip().splitlines()
-            expected = sorted((v for v in versions if v.startswith("launcher-") == bool(prefix)), key=key, reverse=True)
-            require(expected and len(table) == len(expected) + 2, heading + " row count")
-            previous = date.max
-            for line, name in zip(table[2:], expected, strict=True):
-                cells = [c.strip() for c in line.split("|")]
-                require(len(cells) == 5 and not cells[0] and not cells[-1] and cells[3], line)
-                version = name.removeprefix(prefix)
-                link = f"[{version}]({SITE}/blob/main/{NOTES}{name}.md#{language})"
-                require(cells[1] == link or (name in UNTAGGED and cells[1].startswith(link + " (")
-                                            and cells[1].endswith(")")), "wrong history link for " + name)
-                day = date.fromisoformat(cells[2])
-                require(day <= previous and dates.setdefault(name, day) == day, "wrong date for " + name)
-                previous = day
-    return "\n\n".join(reversed(sections))
+        require(brief.count(f"({HISTORY}#{language})") == 1 and len(brief.splitlines()) <= 3 and
+                not re.search(r"!\[|<img|\|", brief, re.I), "check README history link " + title)
+        heading = "## " + ("English" if lang == "en" else "Русский") + "\n"
+        require(source.count(heading) == 1 and
+                f'href="#{language}"><img src="media/language-{lang}.svg"' in source.split("\n## ", 1)[0],
+                "missing language button or section " + language)
+        sections = source.split(heading)[1].split("\n## ", 1)[0].split("\n### ")[1:]
+        require(len(sections) == len(versions), "wrong history entry count " + language)
+        chapter, = [c for c in guide[lang]["chapters"] if c["title"] == title]
+        require(len(chapter["sections"]) == len(sections), "guide entry count")
+        previous, order, launcher_pictures = date.max, {}, 0
+        for slot, section in enumerate(sections):
+            header, _, body = section.partition("\n")
+            product, _, shown = header.partition(" · ")
+            label, _, version = product.rpartition(" ")
+            name = ("launcher-" if label == launcher else "") + version
+            require(label in (pack, launcher) and name in versions and name not in order, "bad heading " + header)
+            require(body.count(f"(releases/{name}.md#{language})") == 1, "wrong history link for " + name)
+            require(1 <= len(re.findall(r"^- \S", body, re.M)) <= 3, "check bullets " + name)
+            images = re.findall(r'<img src="media/history/([^"]+)" width="840" alt="[^"]+">', body)
+            if label == launcher:
+                launcher_pictures += len(images)
+                require(all(s == f"launcher-{lang}.webp" for s in images), "wrong launcher preview")
+            else:
+                require(len(images) == 1 and images[0] in (f"pack-{name}.webp", f"pack-{name}-{lang}.webp"),
+                        "missing or wrong history picture " + name)
+            if name == pending:
+                require(slot == 0 and shown in ("В работе", "In development"), "misplaced draft")
+                day = previous
+            else:
+                day = read_date(shown, language)
+                require(day <= previous, "wrong date order " + name)
+            order[name] = previous = day
+            printed = chapter["sections"][slot]
+            require(set(printed) == {"title", "items"} and printed["title"] in
+                    ([header, product] if name in (pending, "0.6.0") else [header]) and
+                    (1 if label == launcher else 3) <= len(printed["items"]) <= 7 and
+                    all(item.strip() and "![" not in item and "<img" not in item for item in printed["items"]),
+                    "guide differs for " + name)
+        require(1 <= launcher_pictures <= 2, "check launcher pictures")
+        if first is not None:
+            require(list(order.items()) == first, "history date or order differs across languages")
+        first = list(order.items())
+    return source
 
 
 def render(text):
@@ -144,7 +192,7 @@ def page(name, html):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'">
 <title>Krinik Oblivion Mod Pack · {title}</title><style>{STYLE}</style></head>
 <body><nav><strong>Krinik Oblivion Mod Pack</strong>
-<a href="{index}#история-версий">История версий</a><a href="{index}#version-history">Version history</a></nav>
+<a href="{index}#русский">История версий</a><a href="{index}#english">Version history</a></nav>
 <main>{html}</main></body></html>""".encode()
 
 
@@ -156,18 +204,15 @@ def archive(root, out, pending=None, check=False, sources_only=False):
     tags = {t.replace("v", "", 1) for t in tags if re.fullmatch(r"(?:launcher-)?v\d+\.\d+\.\d+", t)}
     files = sorted((root / NOTES).glob("*.md"))
     versions = {f.stem for f in files if re.fullmatch(VERSION, f.stem)}
-    require(tags | UNTAGGED <= versions, "missing notes " + str((tags | UNTAGGED) - versions))
+    require(tags | ARCHIVE_ONLY <= versions, "missing notes " + str((tags | ARCHIVE_ONLY) - versions))
     if pending:
-        require(pending in versions and pending not in tags | UNTAGGED, "unexpected pending release")
-    listed = versions - {pending}
-    readme = (root / "README.md").read_text("utf8")
-    index = histories(readme, listed)
-    if pending:
-        index += (f"\n\n### В работе · In development\n\n"
-                  f"[{pending} · Русский]({NOTES}{pending}.md#русский) · "
-                  f"[{pending} · English]({NOTES}{pending}.md#english)")
-    pages = {"README.md": render(index)}
-    sources = {"README.md": (root / "README.md").read_bytes()}
+        require(pending in versions and pending not in tags | ARCHIVE_ONLY, "unexpected pending release")
+    listed = versions - ARCHIVE_ONLY
+    require(HISTORY in tracked, "track version history")
+    sources = {path: (root / path).read_bytes() for path in ("README.md", HISTORY)}
+    guide = json.loads((root / "docs/guide/chapters.json").read_bytes())
+    index = histories((root / "README.md").read_text("utf8"), (root / HISTORY).read_text("utf8"), listed, pending, guide)
+    pages = {HISTORY: render(index)}
     for f in files:
         name = f.relative_to(root).as_posix()
         require(name in tracked, "untracked note " + name)
@@ -188,6 +233,7 @@ def archive(root, out, pending=None, check=False, sources_only=False):
 
     images, assets, guides = set(), set(), set()
     for source, doc in pages.items():
+        relative = "." if source == HISTORY else posixpath.dirname(source)
         for img in doc.find_all("img"):
             address = img.get("src", "")
             path = local(address, source)
@@ -196,7 +242,7 @@ def archive(root, out, pending=None, check=False, sources_only=False):
             if path not in images:
                 verify_image(root / path)
                 images.add(path)
-            img["src"] = posixpath.relpath(path, posixpath.dirname(source) or ".")
+            img["src"] = posixpath.relpath(path, relative)
         for a in doc.find_all("a", href=True):
             address = a["href"]
             anchor = unquote(urlsplit(address).fragment)
@@ -216,15 +262,15 @@ def archive(root, out, pending=None, check=False, sources_only=False):
                 a.unwrap()
                 continue
             elif path == "README.md":
-                path, anchor = "index.html", "version-history" if anchor == "english" else "история-версий"
+                path, anchor = "index.html", "english" if anchor == "english" else "русский"
             elif path in pages:
                 require(not anchor or pages[path].find(id=anchor), f"{source} missing {address}")
-                path = path[:-3] + ".html"
+                path = "index.html" if path == HISTORY else path[:-3] + ".html"
             else:
                 require(path in tracked and path.startswith(("docs/", "art/")) and (root / path).is_file(),
                         f"{source} missing linked file {address}")
                 assets.add(path)
-            a["href"] = posixpath.relpath(path, posixpath.dirname(source) or ".") + ("#" + anchor if anchor else "")
+            a["href"] = posixpath.relpath(path, relative) + ("#" + anchor if anchor else "")
     print(len(versions), "versions,", len(listed), "listed per language,", len(files), "documents,",
           len(images), "images,", len(guides), "archived guides")
     if sources_only:
@@ -254,9 +300,9 @@ def archive(root, out, pending=None, check=False, sources_only=False):
     for path, data in sources.items():
         keep(path, data)
     for path, doc in pages.items():
-        if path != "README.md":
+        if path != HISTORY:
             keep(path[:-3] + ".html", page(Path(path).stem, doc))
-    keep("index.html", page("", pages["README.md"]))
+    keep("index.html", page("", pages[HISTORY]))
     print("verified", count, "files including", out / "index.html")
 
 

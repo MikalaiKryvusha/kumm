@@ -29,6 +29,7 @@ SITE = "https://github.com/" + REPO
 ORIGINS = {T: "https://github.com/MikalaiKryvusha/oblivion-remastered-modpack.git", G: SITE + ".git"}
 ROAD = "docs/releases/roadmap-0.7.0.md"
 NOTES = "docs/releases/0.6.0.md"
+HISTORY = "docs/VERSION_HISTORY.md"
 TAG = "refs/tags/v" + V
 REFS = ("refs/heads/main", "refs/heads/" + V, TAG)
 PYTHON = (sys.executable, "-B", "-X", "utf8")
@@ -125,13 +126,16 @@ def expected_docs(public):
         # TEMP may live below another worktree. Give git apply its own root.
         git(docs, "init", "-q")
         (docs / "README.md").write_bytes(blob(public + ":README.md"))
+        (docs / HISTORY).parent.mkdir()
+        (docs / HISTORY).write_bytes(blob(public + ":" + HISTORY))
         git(docs, "apply", "--no-index", "--include=" + ROAD, K / ".work/coord50/media/README-at-release.patch")
         sp.run([*PYTHON, root / tool, "0.5.0", V, "0.7.0", "write"], check=True, stdout=sp.PIPE)
-        readme = document(docs / "README.md")
+        timeline = document(docs / HISTORY)
+        require(b"@RELEASE_DATE@" not in timeline, "history is still pending")
         for language in ("english", "русский"):
-            row = f"| [{V}]({SITE}/blob/main/{NOTES}#{language}) | {os.environ['KOMP_RELEASE_DATE']} | "
-            require(readme.count(row.encode()) == 1, "check README version history and writer patch")
-        return {"README.md": readme, ROAD: (docs / ROAD).read_bytes().replace(b"\r\n", b"\n")}
+            require(timeline.count(f"(releases/{V}.md#{language})".encode()) == 1, "check history link")
+        return {"README.md": document(docs / "README.md"), HISTORY: timeline,
+                ROAD: (docs / ROAD).read_bytes().replace(b"\r\n", b"\n")}
 
 
 def heads(private, public, step):
@@ -148,7 +152,7 @@ def heads(private, public, step):
         pending = []
         for name, new in expected.items():
             dest = G / name
-            old = blob(public + ":README.md") if name == "README.md" else None
+            old = blob(public + ":" + name) if name != ROAD else None
             require(not dest.is_symlink() and document(dest) in (old, new),
                     "unrelated edit to " + name)
             indexed = blob(":" + name) if git(G, "ls-files", "--", name) else None
@@ -171,7 +175,7 @@ def heads(private, public, step):
         require(step in ("local", "ready"), "run readme first")
     else:
         require(git(G, "show", "-s", "--format=%P", head) == public and
-                set(git(G, "diff", "--name-only", public, head).splitlines()) == {"README.md", ROAD},
+                set(git(G, "diff", "--name-only", public, head).splitlines()) == {"README.md", HISTORY, ROAD},
                 "unexpected public commit")
         for name, new in expected_docs(public).items():
             require(document(G / name) == new and blob(head + ":" + name) == new, "wrong committed " + name)
@@ -227,7 +231,7 @@ def run(step):
         look = TOOLS / "komp_page_look.cjs"
         commands = [["node", look, SITE + "/blob/main/" + NOTES, HERE / "look_main"],
                     ["node", look, SITE + "/releases/tag/v" + V, HERE / "look_release"],
-                    [*PYTHON, TOOLS / "komp_page_links.py", "README.md", NOTES, ROAD]]
+                    [*PYTHON, TOOLS / "komp_page_links.py", "README.md", NOTES, ROAD, HISTORY]]
         with ThreadPoolExecutor(3) as pool:
             list(pool.map(sp.check_call, commands))
     print(step, "done", commits[G])
