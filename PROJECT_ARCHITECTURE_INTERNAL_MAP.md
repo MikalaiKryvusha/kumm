@@ -1,5 +1,7 @@
 # KUMM — Internal architecture map
 
+[Coordinator succession](AGENT_GUIDE.md#the-coordinators-shift) · tools/open_chat.mjs accepts same, claude or codex for a shift. It and the automatic relay use .claude/auto-relay/next-chat.mjs to select the parent engine by default, apply the exact profile and check active settings before one message. Helper launches retain their own policy. [Cases](testcases/TC_auto_relay_2026-11-17.md#shift-engine).
+
 For [KRINIK's commissioned build](GOAL.md#who-komp-is-for), trace launcher selection through the installed receipt, actual files and live game. Record delivery and publication independently under [rule 62](HOUSE_RULES_REFERENCE.md#rule-62).
 
 ## KrinikOblivionIcons in Full

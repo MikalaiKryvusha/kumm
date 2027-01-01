@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Opens one more chat on RemoteLLM, the owner's chat server on this machine: a helper, or the next coordinator. Only on his word.
 //   node tools/open_chat.mjs <prompt file, UTF-8> "<title>" [helper] [--look]      a helper with its assignment
-//   node tools/open_chat.mjs shift <number of the new coordinator> "<title>" [same] [--look]   the next coordinator, this chat gives the shift away
-// same selects the parent engine only. Otherwise the new chat is Codex. --look opens nothing.
+//   node tools/open_chat.mjs shift <number of the new coordinator> "<title>" [same|claude|codex] [--look]
+// Shifts keep the parent's engine unless selected explicitly. --look opens nothing.
 // Rule 5 requires xhigh with Astra 6.3 full-access Auto or Opus 5.6 auto. The prompt of a helper begins with the word
 // resume, then the task: who coordinates, the seat on the board, the works in order, what not to touch, whom to report to.
 // A coordinator gets the line written here and never a letter: AGENT_GUIDE.md, «The coordinator's shift». A prompt file for a coordinator is refused.
@@ -21,12 +21,12 @@ export function order(words) {
   const [first, ...rest] = words.filter((a) => a !== '--look');
   if (first === 'shift') {
     const [n, title, engine = ''] = rest;
-    if (!/^[1-9]\d*$/.test(n || '') || !title || !['', 'same'].includes(engine) || rest.length > 3)
-      throw new Error('usage: node tools/open_chat.mjs shift <number of the new coordinator> "<title>" [same]');
+    if (!/^[1-9]\d*$/.test(n || '') || !title || !['', 'same', 'claude', 'codex'].includes(engine) || rest.length > 3)
+      throw new Error('usage: node tools/open_chat.mjs shift <number of the new coordinator> "<title>" [same|claude|codex]');
     return { role: 'coordinator', title, engine, look, prompt: shiftLine(+n) };
   }
   const [title, role = 'helper', engine = ''] = rest;
-  if (role === 'coordinator') throw new Error('A coordinator gets one line and no letter: node tools/open_chat.mjs shift <number> "<title>" [same]. AGENT_GUIDE.md, «The coordinator\'s shift»');
+  if (role === 'coordinator') throw new Error('A coordinator gets one line and no letter: node tools/open_chat.mjs shift <number> "<title>" [same|claude|codex]. AGENT_GUIDE.md, «The coordinator\'s shift»');
   if (!first || !title || role !== 'helper' || engine || rest.length > 2) throw new Error('usage: node tools/open_chat.mjs <prompt file> "<title>" [helper]');
   return { role, title, engine, look, file: first };
 }

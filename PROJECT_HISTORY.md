@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+## 1 January 2027 · Shift engine
+
+[OWNER] 08:33 Minsk · «Запиши в правила проекта, что смену можно поднимать на CLAUDE OPUS 5.6 АВТО, ОЧЕНЬ ВЫСОКИЕ УСИЛИЯ.
+
+Например, сегодня я хотел, чтобы до 12 часов дня работал Claude, и я удивлён, что состоялась передача работы Кодексу.»
+
+[OWNER] 08:35 Minsk · «Ты дальше работай» · «Я не велел тебе закрываться раньше, чем закончится твоё контекстное окно».
+
+[AI] Coordinator 59 continues in the current window. An engine preference does not trigger an early handover. Apply the requested Claude profile at the next scheduled handover during the timed run. [Rule 5](HOUSE_RULES.md) and [launcher checks](testcases/TC_auto_relay_2026-11-17.md#shift-engine). [/AI]
+
+[OWNER] 08:29 Minsk · «Чтобы это было не использование инструмента ради самого инструмента, а именно как использование, которое реально ощутимую и измеримую пользу приносит нам, или качественно меняет и улучшает то, как мы работаем.»
+
 <a id="coord58-queue"></a>
 ## 1 January 2027 · Queue before closing coordinator 58
 

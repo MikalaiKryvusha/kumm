@@ -76,14 +76,20 @@ const server = spawn(process.execPath, [join(ROOT, 'server.mjs'), CFG, CALLS, KE
 try {
   for (let i = 0; i < 100 && !existsSync(CFG); i++) await new Promise((r) => setTimeout(r, 50));
 
-  const a = open({ title: 'Work' });
+  const carried = open({title:'Opus continuation'});
+  const [parentRead,opusCreate,opusTune,opusRead,opusSend] = carried.calls;
+  ok('automatic Claude continuation', carried.code===0 && carried.calls.length===5 &&
+    parentRead.m==='GET' && opusCreate.b.engineId==='claude' && opusCreate.b.permissionMode==='auto' &&
+    opusTune.b.model==='opus' && opusTune.b.effort==='xhigh' && opusRead.m==='GET' &&
+    opusSend.p.endsWith('/messages') && opusSend.b.text==='resume auto-relay continue', carried.log);
+  const a = open({ title: 'Work', spawnedFrom: 'run-2' });
   const [list, create, tune, mode, active, say] = a.calls;
   ok('automatic successor', a.code===0 && a.calls.length===6 && list.m==='GET' && create.b.projectId==='kumm' && create.b.permissionMode==='default' && create.b.engineId==='codex',a.log);
   ok('Auto before first assignment', mode?.p.endsWith('/full-access') && mode.b.scope==='full-access' && mode.b.confirmed===true && active?.m==='GET' && say?.p===mode.p.replace('full-access','messages') && say.b.text==='resume auto-relay continue');
   ok('coordinator settings',tune?.b.model==='gpt-6.3-astra' && tune.b.effort==='xhigh');
   ok('the key is in no log', !a.log.includes(KEY));
   for (const title of ['broken','pending','access','wrong']) {
-    const b=open({title});
+    const b=open({title, spawnedFrom:'run-2'});
     ok('no delivery for '+title, b.code===1 && b.calls.length===4 && b.calls.at(-1).p.endsWith('/full-access') && b.log.includes('Full access was not confirmed'), b.log);
   }
   const c=open({spawnedFrom:'nobody'});
@@ -118,18 +124,27 @@ try {
     ok('no helper delivery for '+title, title === 'inherit' ? r.status === 2 && !calls.length :
       r.status === 1 && calls.length === 5 && calls.at(-1).m === 'GET' && r.stdout.includes('profile was not confirmed'), r.stdout + r.stderr);
   }
-  for (const [parent,title,pass] of [['run-2','same-codex',true],['run-2','downgraded',false],['run-2','lower',false],
+  for (const [parent,title,pass,engine='same'] of [['run-2','same-codex',true],['run-2','downgraded',false],['run-2','lower',false],
+      ['run-1','default-claude',true,''],['run-1','switch-back',true,'codex'],
+      ['run-2','older',false,'claude'],['run-2','lower',false,'claude'],['run-2','restricted',false,'claude'],
+      ['run-2','deferred',false,'claude'],['run-2','switch-to-claude',true,'claude'],
       ['run-1','opus',true],['run-1','older',false],['run-1','lower',false],['run-1','restricted',false],['run-1','deferred',false]]) {
     rmSync(CALLS, {force:true});
-    const result = spawnSync(process.execPath,[join(ROOT,'tools/open_chat.mjs'),'shift','30',title,'same'],
+    const result = spawnSync(process.execPath,[join(ROOT,'tools/open_chat.mjs'),'shift','30',title,...(engine?[engine]:[])],
       {cwd:ROOT,env:env({CODEX_THREAD_ID:parent,CLAUDE_CODE_SESSION_ID:''}),encoding:'utf8'});
     const calls = lines(CALLS).map(line => JSON.parse(line));
-    const claude = parent==='run-1';
-    ok('same engine '+parent+' '+title, result.status===(pass?0:1) &&
+    const claude = engine==='claude' || (parent==='run-1' && engine!=='codex');
+    ok('engine '+parent+' '+title, result.status===(pass?0:1) &&
       calls[1]?.b.engineId===(claude?'claude':'codex') && calls[2]?.b.effort==='xhigh' &&
       calls[2]?.b.model===(claude?'opus':'gpt-6.3-astra') &&
       (claude ? calls[1].b.permissionMode==='auto' : calls[3]?.p.endsWith('/full-access')) &&
       calls.filter(c=>c.p.endsWith('/messages')).length===Number(pass) && !calls.some(c=>c.p.endsWith('/full-auto')),result.stdout);
+  }
+  for (const args of [['shift','30','typo','cluade'],[prompt,'helper override','helper','claude']]) {
+    rmSync(CALLS, {force:true});
+    const r=spawnSync(process.execPath,[join(ROOT,'tools/open_chat.mjs'),...args],
+      {cwd:ROOT,env:env({CODEX_THREAD_ID:'run-2'}),encoding:'utf8'});
+    ok('unsupported selection '+args.at(-1),r.status===2 && !lines(CALLS).length,r.stderr);
   }
   // A letter for a coordinator is what the owner forbade on 27 December 2026: one line, the rest stands in AGENT_GUIDE.md.
   rmSync(CALLS, {force:true});

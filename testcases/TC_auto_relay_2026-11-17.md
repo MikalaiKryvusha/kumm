@@ -48,6 +48,14 @@ never a key pressed into the owner's work.
 
 ### Part N · the next chat opens in RemoteLLM, 2026-12-23
 
+#### Shift engine
+
+1 January 2027 · [Decision](../PROJECT_HISTORY.md#1-january-2027--shift-engine). INTENT: the launcher selected Codex on every omitted engine. Expect continuity and explicit selection for shifts. Rule 5 permits Claude Opus 5.6 Auto xhigh and Codex Astra 6.3 full-access Auto xhigh.
+
+- [x] Check automatic and manual handovers from both parents with no override, explicit selection and same. Preserve the single assignment after active settings are confirmed.
+- [x] Reject wrong model, lower effort, pending or incorrect permissions, unknown engines and helper overrides before delivery. Retry on a fresh isolated fixture.
+- [x] Compare real RemoteLLM previews. [Results](reports/2027-01-01_shift_engine.md). The next scheduled shift will confirm actual delivery. No early launch.
+
 The VS Code route (R7, R8, L0 to L2) is gone together with `open-chat.ps1`: the owner works in RemoteLLM now. His order of 2026-12-23 03:09 stands in STATUS.md, the run block.
 
 | ID | Case | Expected | Status |

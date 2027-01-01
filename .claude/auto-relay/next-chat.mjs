@@ -33,10 +33,12 @@ async function remote(from, prompt, title, look, role, cwd, engine) {
   if (!old) return { ok: false, created: false, text: 'RemoteLLM does not know the old chat' };
   if (old.projectId !== 'kumm' || !['helper', 'coordinator'].includes(role))
     return { ok: false, created: false, text: 'Expected a KUMM team role and parent' };
-  if (engine === 'same' && role === 'helper')
-    return { ok: false, created: false, text: 'Helpers use the KUMM profile. Omit same.' };
-  const engineId = engine === 'same' ? old.engine : 'codex';
-  if (!['', 'same'].includes(engine) || !['codex', 'claude'].includes(engineId))
+  if (engine !== '' && role === 'helper')
+    return { ok: false, created: false, text: 'Helpers use the KUMM profile. Omit the engine.' };
+  // Only coordinator succession follows the parent. Rebuild and verify the full profile below.
+  const selected = engine === '' || engine === 'same' ? old.engine : engine;
+  const engineId = role === 'helper' ? 'codex' : selected;
+  if (!['codex', 'claude'].includes(engineId))
     return { ok: false, created: false, text: 'Unsupported KUMM engine' };
   // Rule 5, 28 December. Only the engine can be inherited. An empty chat has no assignment.
   const claude = engineId === 'claude';
