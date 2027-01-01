@@ -156,7 +156,7 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 > about an unlisted slug, it never refuses). The starter list below is what a field audit had already
 > measured (origin issue #69) — replace and grow it with your project's own classes.
 >
-> <!-- classes: evidence-of-something-else, expected-label-from-own-fixture, proof-in-circles, fast-sample-slow-route, counting-module-mentions-as-loads, unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
+> <!-- classes: observer-changes-eligibility, evidence-of-something-else, expected-label-from-own-fixture, proof-in-circles, fast-sample-slow-route, counting-module-mentions-as-loads, unchanged-name-stale-payload, two-stands-one-machine, remote-probe-name-collision, requested-skill-exceeds-the-base-field, secondary-effect-counted-as-one-contact, missing-decision-outcomes, untracked-worktree-debt, hook-trust-path-spelling, hook-registration-versus-trust, competing-closure-hooks, question-already-answered, guard-not-proven-against-threat, shown-as-link,
 >      measurement-of-another-state, shared-tree-reverted, test-state-left-in-the-owners-save, claim-before-evidence, owner-decision-not-applied, text-in-agents-world, parallel-curves-drift, postfix-overwrite,
 >      etalon-from-dirty-tree, shell-lied, escaping-layer, twins-missed,
 >      field-dropped-in-rebuild, tool-silent-refusal, template-not-instance, census-from-observed, cases-after-run,
@@ -212,11 +212,13 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ### EXP-0962 · 2027-01-01 · ❌→✅ · #oblivion #effects #camera #stand
 class: observer-changes-eligibility
-none-cheap: read bHidden before moving the camera and again in the same reply
+mechanized: testcases/tools/komp-scene/trial/test_portrait.lua checks the camera and the old visibility flag
 **Context:** the portrait camera hid the hero. The breath pulse checked the hero before it queried anyone nearby.
 **Result:** ❌ a portrait could show no breath even when the real view worked. ✅ portrait.lua with breath preserves the original visibility, returns the subject state and keeps the normal camera behavior in all earlier calls. Player, guard and horse had active effects in d38.
 **Lesson:** verify the camera's effect on gameplay eligibility before grading a visual change. Check the actual particle volume and the attachment bone on the live mesh.
+**Repro:** `lua testcases/tools/komp-scene/trial/test_portrait.lua`. In game, observe the same actor with the breath option and compare the two bHidden readings.
 **Trigger:** a working effect vanishes when the camera moves → compare the owner and subject flags. See testcases/reports/2027-01-01_coord58.md#breath-camera.
+**Not for:** ordinary scenic shots where hiding the player is intentional.
 
 ### EXP-0961 · 2027-01-01 · ❌→✅ · #oblivion #media #effects #not-tested #release
 class: shipped-with-NOT-TESTED-in-its-head

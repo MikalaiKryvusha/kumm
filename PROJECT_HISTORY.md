@@ -1,5 +1,35 @@
 # KUMM — Project History (the chronicle)
 
+<a id="coord58-queue"></a>
+## 1 January 2027 · Queue before closing coordinator 58
+
+## 1 January 2027 · Coordinator 58
+
+06:18 Minsk · coord58 (423f8c60-430e-4651-97ab-2a8699b5d218) accepted the primary shift from coord57. One working coordinator, no helpers. The game and machine lease were free. [Shift report and checks](testcases/reports/2027-01-01_coord58.md).
+
+📷 The public commit 6da6657 pays the media debt of 774f3d0. Horse and wolf stills are in both drafts. The release remains private pending his word.
+
+[OWNER] 31 December 2026, 23:13 Minsk · «Комп и монитор основной полностью твои» [The night](PROJECT_HISTORY.md#coordinator-55). Prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 1 January. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy, the tool lets nobody else close it.
+
+🔴 [OWNER] 03:43 · [The order of this night](PROJECT_HISTORY.md#relay-until-noon): work on your own, close a full chat softly and open the next one yourself, until 12:00 Minsk. First everything for 0.6.0, then wait for him and meanwhile take the backlog, curves of skills, generator of creatures and people, quality of things. Mechanics and numbers of a skill are still talked over with him first. No voice between 00:00 and 08:00 when he has not written for an hour, VOICE_RULES.md.
+
+1. **Installed d38, 6745e8147f57, Full RU SynthVoiceRu.** 903 files and both receipts verified at 07:06, 64 saves and settings restored. d20 is the recovery point.
+2. **Breath build 4,** [bug 336](bugs/336_komp_breath_black_squares.md). Visual pass on the player, guard and horse, 593 frames without a square, drops after rain and swimming. Check the first minute of setup against steady work in the foreground. The hidden runs gave peaks of 23–38 ms in the first minute of a scene and 5 ms in the next minute at the stable. [Run and limits](testcases/reports/2027-01-01_coord58.md#installed-build-4).
+3. **Done on d35, not to be repeated:** the pacing module in every case, [the set](testcases/TC_komp_cell_pacing.md), three laps, at the pace of a hero 56 frames and 8 long hitches against 52 and 24. The English kit whole, the rides of the coaches. Fixed is the one of d20 in every language. [Report](testcases/reports/2027-01-01_coord57.md).
+4. **Save comparison passed on d38.** [Same seed and location](testcases/reports/2027-01-01_coord58.md#save-comparison), 29,233 bytes of growth versus 22,020 in 0.5.0. Reuse if the final candidate changes only the guide. Game closed, original saves, settings and d38 verified at 07:13, lease free.
+5. **PAGE.** Three English stills missing in komp_notes_media.py. Soul gems, mod list and water setting. `TRIAL_LANG=en TRIAL_VOICE=original trial.sh start` plays English now, `trial.sh lang dNN` puts Russian back afterwards. Then print the guide, `KUIPS_ROOT=D:/work/ai_sandbox/KUIPS node docs/guide/render.cjs`, a trial print at 06:15 passed komp_guide_check.py with 193 mods in both languages, it lies in the pack, so the last candidate is composed after it, and on the day of the release run `readme_release.py 0.5.0 0.6.0 0.7.0 write` of tools/pack050, dry it finds all eight places, the text of roadmap-0.7.0.md stands in .work/coord50/media/README-at-release.patch.
+6. **Before the release:** sync_map_check.py on the last candidate, d36 has 0 missing and 0 invalid, .work/coord57/sync_d36.json, D1 to D9 of foreign/nexus_4497/people21.md, where D2 with exactly 40,000 gold passed twice this night, d35rukit57d and d35enkit57g, and D7 is answered by the laps, cut the rest by house rule 63 first, [AutoGoblinWar passed two midnights and dayCount 11](testcases/reports/2027-01-01_coord58.md#goblin-wars-and-animal-behavior). Check the milestone issues one by one, [50](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/50) is the pacing module.
+7. **Next version:** the parts that tick on things that stand still, 2.1 ms at the inn, offered to him and not decided. [Bug 334](bugs/334_komp_garbage_pass_freeze.md) and [bug 335](bugs/335_komp_hidden_twins.md).
+8. **LTSharpe has three reports of us,** [136](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/136), [137](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/137), [138](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/138). An answer of his is told to KRINIK first. The player watch asks all of them, start it from 2026-12-28T21:00:00+03:00, nothing new until 06:12.
+9. **Sources.** Private worktree .work/ft_060_d16 and its github, local branch feature/060-integration, pushed to 0.6.0 by `git push origin HEAD:0.6.0`, private eaf0482, public 6da6657. Named to him: the title over the first door of the Anvil inn loses its name, cosmetic. [A mod of our own about wild life among itself](ideas/oblivion/46_wild_life_among_itself.md), later than 0.6.0.
+
+**The stand since this night:** a far travel goes by `jump player.moveto REFERENCE`. trial/lua_once.py runs one Lua file beside a run and survives its faults, trial/recover.sh RUN dNN "WORDS" brings a broken run home in one command, portrait.lua, look_at.lua, map_click.lua, box.lua, quick.lua, shown.lua lie beside it.
+
+KNOWLEDGE: EXP-0960, EXP-0961, first lines of the [routes](games/OblivionRemastered/ROUTES.md), [what MoveTo does, arrays and wrappers](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md), [the report](testcases/reports/2027-01-01_coord57.md).
+
+2. Review the uninterrupted KIT_RU requirement against the current installed files. The PERF save and AutoGoblinWar results stand above.
+3. PAGE: both languages, 29 placements of pictures were missing on 30 December. After the roster is right, print the guide, the badges and .work/coord50/media/README-at-release.patch anew, test both language buttons and the downloads.
+
 <a id="coordinator-55"></a>
 ## 31 December 2026 · Coordinator 55, New Year's Eve
 

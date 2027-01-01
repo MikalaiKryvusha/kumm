@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+With several rats in the room face may select the last corpse. Use who and take the unique new live reference before casting. [Three verified captures](reports/2027-01-01_coord58.md#english-controls). For the English inventory use the previous tab twice from Weapons, then pick the exact charged row without activating it. For the water option focus the visible row with OnChildHovered and SetFocus without calling SelectSteps.
+
 The normal wcam hides the hero and stops the entire breath query. [Camera and pulse evidence](reports/2027-01-01_coord58.md#breath-camera). Check visibility before trusting a portrait.
 
 PowerShell 7 through Git Bash can hide Get-FileHash from Windows PowerShell. Clear PSModulePath only for the trial subprocess. [D22 protected retry](reports/2026-12-30_coord51.md#d22-protected-retry). Keep the launcher's digest check.

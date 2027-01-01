@@ -21,6 +21,70 @@
   "language": "en",
   "voice": "original"
  },
+ "KIT@full/en/original": {
+  "names": [
+   "LI_EmpireHeart",
+   "OuterSuburbs_AIO",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "fbeb9611405af56dd3194a9ecc73836a45c4d5a1e1a0fe085774266ec53e4af8",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart.esp|e3210f7589b0b46f",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_Lumiere_Patch.esp|885b3982554c3966",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_RabbitsIC_Patch.esp|899669efc49540fa",
+   "OblivionRemastered/Content/Dev/ObvData/Data/OuterSuburbs_AIO.esp|252925c7e58d0a91",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/LI_EmpireHeart.ini|c1e115309e89dffb",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/OuterSuburbs_AIO.ini|550890b8f8d81621",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|a41ceb1f8cb9963c",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|14c1140061bfd81b",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|fb541ae6760db1fc"
+  ],
+  "report": ".work/plays/d35enkit57g",
+  "build": "d35",
+  "at": "2027-01-01 05:41",
+  "edition": "full",
+  "language": "en",
+  "voice": "original",
+  "look": [
+   "kit_agni.webp",
+   "kit_agni4k.webp"
+  ],
+  "seen": "2027-01-01 07:38 Agni Strong-Arm and the reply Tell me about Reman appear in both shots. The 4K frame catches a blink."
+ },
+ "KIT_RU@full/ru/SynthVoiceRu": {
+  "names": [
+   "LI_EmpireHeart",
+   "OuterSuburbs_AIO",
+   "MagicLoader_P.",
+   "ML_LocRes_P."
+  ],
+  "digest": "56565dd8a634e71b34ac93f0e5f5cde5845794efc7d435a8d355324a70b13f58",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart.esp|e3210f7589b0b46f",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_Lumiere_Patch.esp|885b3982554c3966",
+   "OblivionRemastered/Content/Dev/ObvData/Data/LI_EmpireHeart_RabbitsIC_Patch.esp|899669efc49540fa",
+   "OblivionRemastered/Content/Dev/ObvData/Data/OuterSuburbs_AIO.esp|252925c7e58d0a91",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/LI_EmpireHeart.ini|c1e115309e89dffb",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/OuterSuburbs_AIO.ini|550890b8f8d81621",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.pak|75e7144577253917",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.ucas|7c84a385831758b4",
+   "OblivionRemastered/Content/Paks/~mods/!!!!_MagicLoader/MagicLoader_P.utoc|f0fb2d15e52ecf7d",
+   "OblivionRemastered/Content/Paks/~mods/ÿÿÿÿ_MagicLoader/ML_LocRes_P.pak|1c4d3ded957305ea"
+  ],
+  "report": ".work/plays/d39rukit58d",
+  "build": "d39",
+  "at": "2027-01-01 07:43",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu",
+  "look": [
+   "kit_ru_agni.webp",
+   "kit_ru_agni4k.webp"
+  ],
+  "seen": "2027-01-01 07:44 Both frames show Агни Крепкая Рука and Расскажите о Ремане. The 4K frame catches a blink."
+ },
  "M28": {
   "names": [
    "ORWOUnleveled",
