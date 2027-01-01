@@ -1,88 +1,124 @@
-"""Lays the ornaments over the branches and writes the table of the mod. dress_make.py IN.npy OUT.lua
+"""Lays the dress evenly over the whole tree and writes the tables of the mod. dress_make.py IN.npy OUT.lua
 
-Every place is a vertex of the spruce, so nothing floats. Neighbours are never of one kind where another is free.
-Units: centimetres in the axes of the mesh. One row: kind, x, y, z, turn round the trunk in degrees.
+By six samples of KRINIK, 1 January 2027, 13:54, and his words before: balls lead and hang about a ball apart from the lowest branches to the star, three
+sizes mixed at every height, gold ties the colours together, soul gems hang between them like icicles, nothing has its like beside it.
+How: places are thrown over the outline of the tree, the large things first, each keeps the room of its size free, so the small ones fill the gaps.
+Then the kinds are shuffled until no thing has its like among its nearest neighbours, colours that are close count too.
+Input: the vertices of one spruce, verts.py. The tree of the mod is several copies of it round one trunk, COPIES, so it is thick from every side.
+Units: centimetres and degrees in the axes of the tree, the trunk at 0 0.
 """
 import math
+import random
 import sys
 
 import numpy as np
 
-sys.argv = [sys.argv[0], sys.argv[1], sys.argv[2]]
-v = np.load(sys.argv[1])
-AXIS = np.array([-5.0, -3.0])
-d = v[:, :2] - AXIS
-r, a, z = np.hypot(d[:, 0], d[:, 1]), np.arctan2(d[:, 1], d[:, 0]), v[:, 2]
+COPIES = [(0, 1.0, 0), (128, .97, -12), (241, .94, -4)]      # turn, scale, height of its foot
+TRUNK = np.array([-5.0, -3.0, 0])
+# The order is the order of KINDS in the mod: red, green, violet, golden ball, blue and dark soul gem, Varla and Welkynd stone.
+SHARE = [19, 17, 16, 22, 10, 9, 4, 3]
+SIZES = [(60, 23), (150, 16), (330, 10.5)]      # how many at most, the half of a ball in centimetres
+GAP = 1.75                                      # the room of a thing in its own halves
+CANDLES, SPARKS = 90, 700
+NEIGHBOURS = 6
+ALIKE = {(2, 5): .35, (1, 4): .2, (4, 7): .3, (6, 7): .3}      # how much two kinds look alike, 1 is the same
+LOW, HIGH = 268, 1216
+# The outline of the needles by height, measured on m2_den_ot_vorot of run d40rutree62a against the sky.
+SHAPE = ([240, 300, 400, 500, 600, 730, 780, 830, 900, 976, 1025, 1074, 1123, 1172, 1221], [270, 300, 318, 322, 312, 288, 272, 245, 205, 170, 152, 118, 86, 60, 40])
+
+dice = np.random.default_rng(62)
 
 
-def turn(p, q):
-    return np.abs((p-q+math.pi) % (2*math.pi)-math.pi)
+def reach(h):
+    return np.interp(h, *SHAPE)
 
 
-outer, top = np.zeros(len(v), bool), np.zeros(len(v), bool)
-for i in range(len(v)):
-    if z[i] < 262 or r[i] < 22:
-        continue
-    if (np.linalg.norm(v-v[i], axis=1) < 60).sum() < 3:      # a lonely corner of the plain copy, no needles there
-        continue
-    near = (np.abs(z-z[i]) < 70) & (turn(a, a[i]) < .5)
-    outer[i] = r[i] >= .58*r[near].max()
-    close = np.linalg.norm(v[:, :2]-v[i, :2], axis=1) < 38
-    top[i] = z[i] >= z[close & (np.abs(z-z[i]) < 60)].max() - 1e-3
+def throw(count):
+    """Places over the surface, every square metre has the same chance."""
+    h = np.linspace(LOW, HIGH, 4000)
+    area = np.cumsum(reach(h)+15)
+    z, a = np.interp(dice.random(count)*area[-1], area, h), dice.random(count)*2*math.pi
+    return z, a
 
 
-def spread(idx, n, least, taken=()):
-    pts, dist, out = v[idx], np.full(len(idx), 1e9), []
-    for t in taken:
-        dist = np.minimum(dist, np.linalg.norm(pts-v[t], axis=1))
-    while len(out) < n:
-        k = int(np.argmax(dist)) if (dist < 1e8).any() else int(np.argmax(z[idx]))
-        if (out or len(taken)) and dist[k] < least:
-            break
-        out.append(int(idx[k]))
-        dist = np.minimum(dist, np.linalg.norm(pts-pts[k], axis=1))
-    return out
+def on(z, a, depth):
+    return np.column_stack([reach(z)*depth*np.cos(a), reach(z)*depth*np.sin(a), z])
 
 
-# The kinds and how many of a hundred hanging places each takes. The order is the order of KINDS in the mod.
-SHARE = {"sigil": 24, "glyph_orange": 6, "glyph_red": 6, "glyph_green": 6, "glyph_blue": 6, "soul": 10, "black": 10, "varla": 9, "welkynd": 9, "ghost": 5, "great": 3, "diamond": 3}
-candles = spread(np.flatnonzero(outer & top), 66, 30)
-places = spread(np.flatnonzero(outer), 95, 25, candles)
-names = list(SHARE)
-left = {k: s*len(places)/sum(SHARE.values()) for k, s in SHARE.items()}
-given = {}
-for i in sorted(places, key=lambda q: (q*7919) % 1009):      # a fixed mixed order, so no kind gathers at one height
-    def worth(k):
-        same = [np.linalg.norm(v[i]-v[j]) for j, n in given.items() if n.split("_")[0] == k.split("_")[0]]
-        return (left[k] > 0, min([*same, 260])*(.3+left[k]))
-    k = max(names, key=worth)
-    given[i], left[k] = k, left[k]-1
+things = np.zeros((0, 3))
+half = np.zeros(0)
+for most, size in SIZES:
+    z, a = throw(26000)
+    shell, got = on(z, a, .9), 0
+    for p in shell:
+        scale = np.interp(p[2], [900, 1216], [1, .72])      # the crown is slender, its things are a little smaller
+        if got < most and (len(half) == 0 or (np.linalg.norm(things-p, axis=1) > GAP*(half+size*scale)).all()):
+            things, half, got = np.vstack([things, p]), np.append(half, size*scale), got+1
+# Large ones lie deeper and low, small ones at the ends of the branches.
+deep = np.interp(half, [8, 23], [.97, .84])+dice.uniform(-.04, .04, len(half))
+things[:, :2] *= (deep/.9)[:, None]
 
-# The garland: a line down the cone, its radius is that of the branches at this height and side, smoothed.
-garland, turns, count = [], 7.5, 250
+
+def colours(pts):
+    """A kind for every thing in the given shares. Two things change their kinds as long as like things come apart by it."""
+    rnd, n, total = random.Random(62), len(pts), sum(SHARE)
+    kinds = [k for k, s in enumerate(SHARE) for _ in range(round(s*n/total))][:n]
+    kinds += [3]*(n-len(kinds))
+    rnd.shuffle(kinds)
+    far = np.linalg.norm(pts[:, None]-pts[None], axis=2)
+    close = [set(np.argsort(far[i])[1:NEIGHBOURS+1].tolist()) for i in range(n)]
+    for i in range(n):
+        for j in list(close[i]):
+            close[j].add(i)
+    look = [[1.0 if a == b else ALIKE.get((min(a, b), max(a, b)), 0) for b in range(len(SHARE))] for a in range(len(SHARE))]
+
+    def cost(i, k):
+        return sum(look[k][kinds[j]] for j in close[i])
+    steps = 260000
+    for step in range(steps):
+        i, j = rnd.randrange(n), rnd.randrange(n)
+        a, b = kinds[i], kinds[j]
+        if a == b:
+            continue
+        before = cost(i, a)+cost(j, b)
+        kinds[i], kinds[j] = b, a
+        if cost(i, b)+cost(j, a) > before+max(0, .5*(1-step/(steps*.8))*rnd.random()):
+            kinds[i], kinds[j] = a, b
+    return kinds, sum(kinds[i] == kinds[j] for i in range(n) for j in close[i])//2
+
+
+kind, pairs = colours(things)
+
+
+def spiral(count, low, high, shift, depth):
+    """COUNT places with the same share of the surface each, by the golden angle. DEPTH: how much of the reach, one value after another."""
+    h = np.linspace(low, high, 4000)
+    area = np.cumsum(reach(h))
+    z = np.interp((np.arange(count)+.5)/count*area[-1], area, h)
+    a = np.radians(shift+np.arange(count)*137.50776)
+    return on(z, a, np.resize(depth, count))
+
+
+candles = spiral(CANDLES, LOW+25, HIGH-60, 68, (.90, .78))
+sparks = spiral(SPARKS, LOW-15, HIGH, 29, (.95, .72, .88, .64, 1.0, .80))
+garland, turns, count = [], 8, 340      # a line down the cone with a little sag between two branches
 for n in range(count):
     t = n/(count-1)
-    h = 1175-(1175-285)*t**.82
-    w = turns*2*math.pi*t**.9
-    near = (np.abs(z-h) < 75) & (turn(a, (w+math.pi) % (2*math.pi)-math.pi) < .55) & (z > 170)
-    wide = r[near].max() if near.sum() > 2 else 0
-    garland.append([w, h, wide])
-g = np.array(garland)
-for _ in range(3):
-    line = np.interp(g[:, 1][::-1], [200, 450, 800, 1180], [265, 270, 185, 30])[::-1]
-    g[:, 2] = np.where(g[:, 2] < 25, line, g[:, 2])
-    g[:, 2] = np.convolve(np.pad(g[:, 2], 4, "edge"), np.ones(9)/9, "valid")
-sag = 6*np.abs(np.sin(np.arange(count)*math.pi/8))
-rows = ["local PLACES = {"]
-for i, k in sorted(given.items(), key=lambda q: -z[q[0]]):
-    rows.append(f"  {{{names.index(k)+1}, {v[i,0]:.0f}, {v[i,1]:.0f}, {v[i,2]:.0f}, {math.degrees(a[i]):.0f}}},")
-rows += ["}", "local CANDLES = {"]
-for i in sorted(candles, key=lambda q: -z[q]):
-    rows.append(f"  {{{v[i,0]:.0f}, {v[i,1]:.0f}, {v[i,2]:.0f}}},")
-rows += ["}", "local GARLAND = {"]
-for (w, h, wide), s in zip(g, sag):
-    rows.append(f"  {{{AXIS[0]+wide*.93*math.cos(w):.0f}, {AXIS[1]+wide*.93*math.sin(w):.0f}, {h-s:.0f}}},")
+    h = 1200-(1200-275)*t**.80
+    w, wide = turns*2*math.pi*t**.86, reach(h)*.97
+    garland.append((wide*math.cos(w), wide*math.sin(w), h-7*abs(math.sin(n*math.pi/9))))
+
+rows = ["-- Written by testcases/tools/komp-tree/dress_make.py of KUMM, do not edit. Centimetres in the axes of the tree, the trunk at 0 0.",
+        "local COPIES = {" + ", ".join(f"{{{y}, {s}, {u}}}" for y, s, u in COPIES) + "}", "-- kind, x, y, z, turn, the half of a ball", "local PLACES = {"]
+for i in np.argsort(-things[:, 2]):
+    p = things[i]
+    rows.append(f"  {{{kind[i]+1}, {p[0]:.0f}, {p[1]:.0f}, {p[2]:.0f}, {math.degrees(math.atan2(p[1], p[0])):.0f}, {half[i]:.0f}}},")
+for name, table in (("CANDLES", candles), ("GARLAND", garland), ("SPARKS", sparks)):
+    rows += ["}", f"local {name} = {{"] + [f"  {{{p[0]:.0f}, {p[1]:.0f}, {p[2]:.0f}}}," for p in table]
 rows.append("}")
 open(sys.argv[2], "w", encoding="utf8", newline="\n").write("\n".join(rows)+"\n")
-have = {k: list(given.values()).count(k) for k in names}
-print("outer", outer.sum(), "candles", len(candles), "hanging", len(places), have, "garland", count)
+band = np.histogram(things[:, 2], np.arange(250, 1251, 100))[0]
+area = np.array([2*math.pi*reach(h+50)*1.05 for h in range(250, 1250, 100)])/100
+quarter = np.bincount(((np.degrees(np.arctan2(things[:, 1], things[:, 0]))+360) % 360//90).astype(int), minlength=4)
+print(len(things), "things, sizes", [int((np.abs(half-s) < 2.4).sum()) for _, s in SIZES], "kinds", np.bincount(kind).tolist(), "like neighbours", pairs,
+      "a square metre by height", (band/area).round(1).tolist(), "quarters", quarter.tolist(), "bytes", sum(map(len, rows)))

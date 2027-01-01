@@ -19,6 +19,12 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - On the tree: the spirals of light, the Star of Azura and the candles are beautiful and stay, his words of 13:03. Coloured balls alone, the Orb of Vaermina, Savilla's Stone and the sigil stone, no clear crystal ball. More blue and dark soul gems than now.
 - Presents under the tree out of models of the game, his word of 13:08.
 
+- Inside Bruma, on the main square, his word of 13:40. Six places stand on the page mesto.html, far views of each from four sides and from the streets, 13:39.
+- The dress goes evenly from the lowest branches to the star, no two things of one colour side by side, 13:46 and 13:50.
+- The Star of Azura shines in warm gold and is not drowned in light, 13:51.
+
+- His own six samples, 13:54, .work/coord62/krinik. What they share: balls lead and hang a ball apart from the floor to the star, three sizes mixed at every height, gold ties two or three colours together, long pendants are accents, small warm lights, a golden star of moderate size, branches down to the floor, a heap of presents at their edge.
+
 ## Open, his
 
 - The place. He chooses it out of several near Bruma, each in 4K by day and at dusk, seen from the road.
@@ -52,6 +58,16 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - [ ] The mod itself, KrinikOblivionChristmasTree, by the events of KrinikOblivionBreath, with the world of Bruma or Tamriel by the place, the days, one dress for a world, an end of sight for flames and lights. 66 flames of Niagara are to be measured. Tools and table: [komp-tree](../../testcases/tools/komp-tree/README.md).
 - [ ] The issue on GitHub as an approved idea, `enhancement`, `mod pack`.
 
+## How a tree is dressed, what the guides and the photographs say
+
+Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was empty and had asked for the sources. Before that only the summaries of a search had been read, and no photograph at all.
+
+- [Christmas Central](https://www.christmascentral.com/how-to-decorate-your-christmas-tree/) and [its six steps](https://www.christmascentral.com/resources/tree-resource-center/how-to-decorate-your-christmas-tree-in-6-simple-steps/): lights first, from the trunk out to every branch tip, about 100 for a foot of height. The garland from the top down in gentle swags, 9 feet of it for a foot of height. Ornaments evenly by colour, shape and style, large ones first, small ones fill the gaps, some deep in the branches. The tree is parted into four sides with equal shares. Presents under it, the skirt ends before the lowest branches.
+- Balsam Hill, HGTV, Ace Hardware and Guided Review refused to open.
+- Photographs of Tallinn, Charlotte Square, Prague, Rockefeller Center and Zurich by Openverse: many small lights even from the ground to the star, branches that begin near the ground, no bare trunk.
+- What follows for ours: 8 rounds of garland are 110 m, the guide asks 115. 200 large things with no like one among the six nearest, `dress_make.py` counts it. 420 small lights. The trunk goes 1.3 m into the ground, so the branches begin at 1.5 m.
+
+## Acceptance
 ## Acceptance
 
 - [ ] The smoke. Full RU through Play, the way from the stable of Bruma: the tree is seen from the road, dressed, lit at dusk.
