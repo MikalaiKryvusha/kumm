@@ -10,7 +10,11 @@
 
 **Installation** · Full RU d40 02073423492f SynthVoiceRu, composed on 1 January at 10:38. Against d39 the [stones of the ruins](bugs/322_komp_stone_models_and_placements.md) came back, [KrinikOblivionCellPacing 0.1.1](bugs/338_komp_pacing_freed_queue.md) and a new print of the guide. Fixed differs in the guide alone. Game closed, lease FREE, no trial plugin in the game. [Report](testcases/reports/2027-01-01_coord60.md). The home step of trial.sh switches to d20, for a recovery only.
 
-❓ **Asked at 12:01 on 1 January in chat f57b448a:** shall 0.6.0 be published. Until his yes nothing goes out. He wrote at 12:00 and asked whether the release is being made and what the two trigger zones are, both answered.
+❓ **Three answers of KRINIK are open,** asked at 12:04 on 1 January in chat f57b448a, he is there. Until his yes nothing goes out.
+1. Does he like the breath in Bruma. Its look, size and place were chosen by us, [bug 336](bugs/336_komp_breath_black_squares.md), he has not seen it. My advice to him: look first, then publish.
+2. Shall 0.6.0 be published. On his yes a fresh chat does it by point 1 below, this window is full.
+3. May issue 51 keep the milestone 0.6.0 and the sentence about 0.5.0. I set both without his word.
+He has been told all decisions of the night, the three cosmetic things left for the next version, 51 frames against 56 of 0.5.0 on the full lap with 14 long ones against 1, and my mistake behind the English run.
 
 🟢 **Nothing known holds 0.6.0 back but his word.** One thing was tried twice and not measured, what a cloud of breath costs at its first appearance in front. Known is 23 to 38 ms once in the first minute of a scene, on the hidden desk. By rule 63 it holds nothing up.
 
