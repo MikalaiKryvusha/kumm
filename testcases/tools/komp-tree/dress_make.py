@@ -64,12 +64,11 @@ while len(candles) < CANDLES and away.max() > APART:
     k = away.argmax()
     candles = np.vstack([candles, SEATS[k, :3]])
     away = np.minimum(away, np.linalg.norm(SEATS[:, :3]-candles[-1], axis=1))
-# Looked at one by one on portraits of run d40rutree63c, KRINIK at 15:09: these still showed the lower edge, centimetres they go down, by their number in the
-# table. The numbers hold as long as seats.npy is the same, the sum says whether it is.
-BY_EYE = {2: 7, 7: 7, 8: 8, 14: 6, 18: 6, 26: 6, 29: 8, 46: 7, 47: 6, 51: 8, 54: 6, 61: 6, 63: 8}
+# Looked at one by one on portraits of run d40rutree63c, KRINIK at 15:09. These thirteen stood on thin branches: their lower edge showed, and 7 cm deeper it
+# stuck out below the branch. They go. The numbers hold as long as seats.npy is the same, the sum says whether it is.
+THIN = [2, 7, 8, 14, 18, 26, 29, 46, 47, 51, 54, 61, 63]
 assert round(float(SEATS.sum())) == SEATS_SUM, "other seats, look at every candle again"
-for number, down in BY_EYE.items():
-    candles[number-1, 2] -= down
+candles = np.delete(candles, [number-1 for number in THIN], axis=0)
 # A candle is a line from its foot to the flame, 45 cm.
 
 

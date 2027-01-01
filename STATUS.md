@@ -1,24 +1,28 @@
 # KUMM — Current Status
 
-## 1 January 2027 · Start here after coordinator 62
+## 1 January 2027 · Start here after coordinator 63
 
-**Media debt:** 8948b53 and c6f2ec1, the module of the tree, wait for the run that films it in the pack at the place KRINIK chooses, a commit with «Media-for: 8948b53 FILE» closes them. May go: .work/plays/d40rutree62a, 268 MB, the refused dress.
+**Media debt:** none for the tree, its two are closed by stills of d40rutree63c. May go: .work/plays/d40rutree61b, 62a, 63b, .work/coord63/depth, the films in .work/tmp.
 
-**Primary shift.** Coordinator 62 (63b436fd, his chat in RemoteLLM) worked from 13:13 on 1 January and hands over with a full window, one coordinator, no helpers. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+**Primary shift.** Coordinator 63 (chat «Координатор 63 · KOMP 0.6.0 · рождественская ель и выпуск») worked from 14:23 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+
+🤝 **One helper, by his word of 15:12:** gen63, Codex, chat c28ab7ab-425e-4e5a-bf92-bfc8bbc7af6d, «KOMP 0.7.0 · Генератор существ и людей · gen63». Tell him in one line who coordinates now. He holds [npc_generation], [alarm_distance] and since 15:57 [item_quality], works without the game, and waits for two runs after the release of 0.6.0: his observer .work/gen63/current/KompNpcObserver44.dll, 86c724ef, with .work/ft_creature_generator/researches/NEW_gen63.md, and the alarm of plans/NEW_alarm63.md.
 
 [OWNER] 31 December 2026, 23:13 Minsk · «Комп и монитор основной полностью твои» [The night](PROJECT_HISTORY.md#coordinator-55). Prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 1 January. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy, the tool lets nobody else close it.
 
-**Installation** · Full RU d40 02073423492f SynthVoiceRu, composed on 1 January at 10:38. Against d39 the [stones of the ruins](bugs/322_komp_stone_models_and_placements.md) came back, [KrinikOblivionCellPacing 0.1.1](bugs/338_komp_pacing_freed_queue.md) and a new print of the guide. Fixed differs in the guide alone. No trial plugin in the game. [Report](testcases/reports/2027-01-01_coord60.md). The home step of trial.sh switches to d20, for a recovery only.
+**Installation** · Full RU d40 02073423492f SynthVoiceRu, composed on 1 January at 10:38, unchanged by this shift, three protected runs with code 0. Fixed differs in the guide alone. No trial plugin in the game. [Report](testcases/reports/2027-01-01_coord63.md). The home step of trial.sh switches to d20, for a recovery only.
 
-🔴 **Start here, coordinator 63.** KRINIK writes often and sees every picture you read, read small ones, [EXP-0969](EXPERIENCE.md). HDR of the desktop is off, `hdr.ps1 on` of SvarogsDream/tools gives it back when no film is planned. A run takes no operation above 400 and none after 30 minutes, the host closes the game by itself after 35.
+🔴 **KRINIK writes often and sees every picture you read.** Say «наша сборка», never «ваша». Show a thing only after everything it can touch is measured, [EXP-0970](EXPERIENCE.md). HDR of the desktop is off, `hdr.ps1 on` of SvarogsDream/tools gives it back when no film is planned. A run takes no operation above 400 and none after 30 minutes, the host closes the game by itself after 35. After a film of tour.py wait for its end before the next operation.
 
-🎄 **1. The Christmas tree, a mod of ours for 0.6.0,** KrinikOblivionChristmasTree, [the plan with every decision of his](ideas/oblivion/47_christmas_tree.md). The tree of run d40rutree62b is «очень красиво», 14:00: 406 things even from foot to star, no like neighbours, golden star, warm lights, a heap of presents. He wants it inside Bruma on the main square and chooses the place by number on the page mesto.html of port 50991. Done: the module with its tables, build 1 in the ledger, tree_update.py for the composer, tree_test.py with eight broken versions refused. Next, in this order:
-   1. His number. The places stand in [the report](testcases/reports/2027-01-01_coord62.md#square). At 14:16 he pointed at the ground under the attic window of the large house, UE 36400 -209830, 265 cm off the path, and at 14:17 he left three places, 7 under that window, 4 by the chapel and 1 by the brazier, the page shows these three alone. He has not said yet which one it is. Number 7 stands on the same page since 14:22 by night and by day, run d40rutree62c, code 0, 64 saves, the game is closed, the lease FREE.
-   2. In a run `gifts.lua` at that place gives the heights, then `mod_make.py MAIN.lua X Y Z FACE "HEIGHTS"`, [the tools](testcases/tools/komp-tree/README.md). Stamp it.
-   3. His question of 14:06, do the citizens know of the tree: no, the lines of the path grid stand in the plugin of the game and know nothing of it. So the trunk stands a metre off every line and the presents have to keep off the lines too, `gifts_make.py` with the lines of `paths.py`, then a day of the town is played with the clock and nobody may stick. Do the presents stand in the way of citizens? `bodies.lua` reads the kinds of the capsules, SOLID of the module says whether they hold.
-      The cost beside the tree is 1.5 ms a frame, ten lamps are 0.9 of it, [the numbers](testcases/reports/2027-01-01_coord62.md#cost). A shorter reach of the lamps is untried. He has been told.
-   4. d41 with it, then the acceptance of the plan: smoke through Play, no prompt, a load, a journey, an interior, the save, the cost with cost_frames.lua with and without the tree, the flames cost next to nothing.
-   5. The card for the notes «С Рождеством и Новым Годом!» in both languages, the notes, guide and README, the issue on GitHub as an approved idea.
+🎄 **1. The Christmas tree,** [the plan with every decision of his](ideas/oblivion/47_christmas_tree.md). The look, the candles and three places are done and on the page mesto.html of port 50991. The module has the places, the lot of the year and the words for the plugin, tested outside the game and seen in it. Next, in this order:
+   1. ✉️ **His word of 15:57: 200 letters are too many, why no code that makes the letter.** One letter in the place of 200, its year and language put in by the module when it is opened. Find out first how the book window takes its text, `LOC_BK_` of ST_BookContent, and how a letter of 2027 still says 2027 a year later. In `krinik_tree.py` LETTERS holds the ten texts and the hand, in the module `letter()`. He was told it is the first work of this shift. If the code way fails, 20 letters, one a year, with the language by code, before the 200.
+   2. ❓ A fourth place, by the porch of the large house, 37000 -209670 37149, size .9, star 20, was offered to him at 14:57 and again at 15:57. Without his yes it stays out. Its presents are few, the slope is steep.
+   3. The real chest: its spot among the presents of every place on flat ground, near the front, one of the CHESTS of that place leaves `spots/*.lua` for it. SyncMap rows as in the plan. Then `krinik_tree.py` gets the places of `testcases/tools/komp-tree/spots/spots.txt` in the same order with the points 44, 36 and 79 of the grid, .work/coord63/try_esp.py shows the call.
+   4. `tree_update.py` with the plugin, its texts and the order as gates_update.py does it, the stamp of the module, a test for the plugin that is red on a broken version.
+   5. d41, then the acceptance of the plan: the chest is full when it appears, no second gift, the letter in both languages, a day of the town with the clock and nobody sticks, without the tree the ways are as before, a load, a journey, an interior.
+   6. The card for the notes «С Рождеством и Новым Годом!» in both languages, stills .work/plays/d40rutree63c/m4_noch_sprava, m1_noch_sprava, m7_noch_sprava, the notes, guide and README, the issue on GitHub as an approved idea.
+
+📊 **The lap through Bruma,** his word of 15:19: 47.9 FPS without the tree, 48.5 with it, the spread of two equal laps is two to three frames. [Table](testcases/reports/2027-01-01_coord63.md#lap). Told to him.
 
 🌬 **2. The breath of build 5** swells and melts, [bug 336](bugs/336_komp_breath_black_squares.md), pushed to 0.6.0, stamped, in no pack yet. He has the video, par.html of port 50991, his verdict is awaited.
 
@@ -26,7 +30,7 @@
 
 ❓ **Two answers of KRINIK are open,** asked at 12:04 on 1 January. Until his yes nothing goes out. The third, issue 51, is [answered at 12:08](PROJECT_HISTORY.md#issue-51-stays): the milestone 0.6.0 and the sentence about 0.5.0 stay.
 🎬 [Show him the breath as video on a page](PROJECT_HISTORY.md#breath-video-page): ✅ filmed on d40 in run d40rubreath61a and sent at 12:42, page par.html of port 50991, the hero, a guard, the horse, his own view. His answer is awaited.
-1. Does he like the breath of build 5, and the place of the tree, his number.
+1. Does he like the breath of build 5.
 2. Shall 0.6.0 be published, after the tree.
 He has been told all decisions of the night, the three cosmetic things left for the next version, 51 frames against 56 of 0.5.0 on the full lap with 14 long ones against 1, and my mistake behind the English run.
 
@@ -43,7 +47,7 @@ He has been told all decisions of the night, the three cosmetic things left for 
 
 **Keep the passes** · issue 45 actual cupboard and copy on separate slots. Lighthouse refusal, both exact payments and keys, all five retrievals after reload. Lodge drawer and merchant control. No duplicate ship key after a return via AnvilTheFocsle. The purchase of a single bottle is dropped: trade is the game's own, all 19 rows and their pictures are checked, the amounts hold over a load.
 
-KNOWLEDGE: EXP-0968 and EXP-0969, the materials and shapes for things of our own in the routes, EXP-0964 and EXP-0965, [game routes](games/OblivionRemastered/ROUTES.md), [automation](testcases/GAME_AUTOMATION.md), [prior queue](PROJECT_HISTORY.md#coord60-queue). trial/stand_by.lua for a thing with a glow. Nothing runs beside a measured lap, not even the hooks of a busy chat. Keep .work/coord59, .work/coord60, .work/coord61/mesh, .work/coord62, the pictures of .work/plays/d40rutree62b, .work/agent_tools and pre-existing unrelated changes. Shared ledger 1288 inherited entries. No blanket waiver.
+KNOWLEDGE: EXP-0968 to EXP-0970, the materials and shapes for things of our own in the routes, EXP-0964 and EXP-0965, [game routes](games/OblivionRemastered/ROUTES.md), [automation](testcases/GAME_AUTOMATION.md), [prior queue](PROJECT_HISTORY.md#coord60-queue). trial/stand_by.lua for a thing with a glow. Nothing runs beside a measured lap, not even the hooks of a busy chat. Keep .work/coord59, .work/coord60, .work/coord61/mesh, .work/coord62, the pictures of .work/plays/d40rutree62b, .work/agent_tools and pre-existing unrelated changes. Shared ledger 1288 inherited entries. No blanket waiver.
 
 ## Still open from 30 December
 

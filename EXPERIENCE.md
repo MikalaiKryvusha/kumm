@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0970 · 2027-01-01 · ❌✅ · #komp #tree #measure #eye
+
+**What happened.** A place for the tree was offered to KRINIK after one measurement, the distance to the ways of the citizens. He saw at once that the tree stood in the house. The same again with the candles: they were laid on a calculated outline of the crown and called even, and he saw feet in the air. The next try took the middle of every branch out of a depth picture, and some candles still hung beside their branch: the picture was taken while the wind moved the needles.
+
+**Lesson.** 1. Before a place or a thing is shown, list everything it can touch, wall, roof, fire, bench, way, ground, and measure each. One number that is right says nothing of the others. 2. Measure the thing in the very state in which it will be seen: the same wind, the same light, the same build. 3. What is judged by eye is looked at one by one and from the side, before he does it. A sheet of 126 small portraits took two minutes and found thirteen candles.
+
+**Mechanization.** room.py, under.lua, grid.py, crown.py and portraits.py of testcases/tools/komp-tree.
+
 ### EXP-0969 · 2027-01-01 · ❌ · #context #images #relay
 class: pictures-fill-the-window
 mechanized: none, tour.py writes the stills and a small sheet shows them
