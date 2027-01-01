@@ -95,9 +95,9 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - [ ] A load, a journey by the map away and back, an interior and back: one dress each time, never two and never none.
 - [ ] The save before and after differs by nothing of ours, and without the mod the spruce stands bare.
 - [ ] The days, by a date given to the mod and not by the clock of the machine: 23 December bare, 24 dressed, 31 December and 1 January dressed, 7 January dressed, 8 January bare.
-- [ ] The first start inside the days, his word of 16:14: the release comes out on 1 January, and a player may start the game for the first time on 29 December. On 1 January by the clock of the machine, nothing set, and on 29 December given to the mod: the first way into Bruma has the tree and the full chest, for a hero of a new game and for an old save that never knew the mod.
+- [x] The first start inside the days, his word of 16:14: the release comes out on 1 January, and a player may start the game for the first time on 29 December. On 1 January by the clock of the machine, nothing set, and on 29 December given to the mod: the first way into Bruma has the tree and the full chest, for a hero of a new game and for an old save that never knew the mod.
 - [ ] The cost: making it in milliseconds, and frames beside the tree with it and without it.
 - [ ] Nothing floats: every candle sits in the middle of a branch, seen from below and from the side.
-- [ ] The gift: the chest is full at the first sight, its things are free to take, a load and a second visit bring no second gift, another year does. The letter opens in Russian and in English, the hand stands at the lower right.
+- [x] The gift: the chest is full at the first sight, its things are free to take, a load and a second visit bring no second gift, another year does. The letter opens in Russian and in English, the hand stands at the lower right.
 - [ ] The ways: with the tree the citizens walk round it for a day of the clock, after 7 January they walk as before.
 - [ ] Notes, guide and README in both languages, the row of mod_builds.json, the picture.

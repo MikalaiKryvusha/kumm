@@ -1,24 +1,26 @@
 # KUMM — Current Status
 
-## 1 January 2027 · Start here, shift 64
+## 1 January 2027 · Start here after coordinator 64
 
-**Media debt:** private 6cc4338, the chest, the letter and the sign, and public 01d34fa, the presents off the steps of the people. Both wait for the run d44rutree64d, a commit with «Media-for: SHA FILE» closes each.
+**Media debt:** none.
 
-**Primary shift.** Coordinator 64 (chat 458e902d-92a2-4fcd-ab25-9f45366bae32) works since 16:02 on 1 January. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+**Primary shift.** Coordinator 64 (chat 458e902d-92a2-4fcd-ab25-9f45366bae32) worked from 16:02 to 17:35 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
-🎯 **His aim, 16:10 and 16:17 on 1 January: 0.6.0 comes out today,** three to five hours from then. The word «публикуй» is still his alone. Preparation only until it: no tag, no answer to players, no merge to main of the two pack repositories.
+🎯 **His aim, 16:10 and 16:17 on 1 January: 0.6.0 comes out today,** until about 21:00. The word «публикуй» is still his alone. Until it: no tag, no answer to players, no merge to main of the two pack repositories.
 
-🤝 **One helper,** gen64, Codex, chat 4b175ef9-e904-4d81-bce4-aeb87afa5f31. He has [tree_guests], [tree_ways], [release_docs] and behind the release 0.7.0 by the handover of gen63, .work/handovers/c28ab7ab-425e-4e5a-bf92-bfc8bbc7af6d/STATUS.md. He waits for three runs after the release: the observer of gen63, the alarm, and 1000 swords by .work/ft_quality/tools/quality_run/D40.md. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy.
+🔗 **A link reaches him only as the last message of a turn.** He asked for par.html three times today. Two answers are open: does he like the breath, https on port 50991, par.html, and «публикуй».
 
-**Installation** · d42 in English after run 3, the run on d44 switches to Full RU d44 by the launcher. Without that run `trial.sh lang d44` brings the Russian edition. The home step of trial.sh switches to d20, for a recovery only. Between runs the game holds the newest build.
+🤝 **One helper,** gen64, Codex, chat 4b175ef9-e904-4d81-bce4-aeb87afa5f31, fast and exact. Now [release_files], the files of d44 in F:/ai_sandbox/KUMM_TEMP/coord64/rel44, then page_body, then 0.7.0 by .work/handovers/c28ab7ab-425e-4e5a-bf92-bfc8bbc7af6d/STATUS.md. Tell him in one line who coordinates. After the release he waits for three runs: the observer of gen63, the alarm, 1000 swords by .work/ft_quality/tools/quality_run/D40.md. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy.
 
-🔴 **KRINIK writes often and sees every picture you read.** Say «наша сборка», never «ваша». A run takes no operation above 400 and none after 30 minutes, the host closes the game by itself after 35. The word «failed» in an answer of a script locks a run.
+**Installation** · Full RU d44 ff3f2a6ac6df SynthVoiceRu, the candidate of the release, played at 17:20 to 17:28, exit 0, 64 saves compared, lease FREE. The home step of trial.sh switches to d20, for a recovery only.
 
-🎄 **1. The Christmas tree,** [the plan with every decision of his](ideas/oblivion/47_christmas_tree.md), [the runs of today](testcases/reports/2027-01-01_coord64.md). Done and seen: the gift, the letter, the lot, the star to the gate, the guests, an old save, his things in the chest. Next, in this order:
-   1. d44 is d43 9f589eb72728 with the guide for build 4 of the module, composed by `bash .work/coord64/compose.sh d44 d44`, its digest in .work/komp051/d44/accepted.sha256. It is the candidate of the release. The run d44rutree64d on it is the last one: the walked cells at the chapel and the window with the moved presents (walkers.lua, walked.py with the main.lua of d44), the evening for the notes as docs/releases/media/0.6.0/tree_evening.webp with the hero out of sight.
-   2. English edition, its letter in five languages, 29 December, 8 January and the sign of the lighthouse: ✅ run 3 of [the report](testcases/reports/2027-01-01_coord64.md).
-   3. The files of the release by gen64, [release_files], F:/ai_sandbox/KUMM_TEMP/coord64/rel44 out of d44, then the rounds of the launcher on them, update from 0.5.0, repair, removal, clean Fixed, and the page out of komp_release_body.py. Issue [52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52) is the one of the tree.
-   4. Push both sources to 0.6.0, `git push origin HEAD:0.6.0` in .work/ft_060_d16 and its github. Neither is pushed since 16:00.
+🎄 **1. The Christmas tree is done,** [the plan](ideas/oblivion/47_christmas_tree.md), [four runs](testcases/reports/2027-01-01_coord64.md). Seen in both languages: gift, letter, lot, star, guests, dates, the sign of the lighthouse. Small and open, no reason to hold the release: two touches of a box at the chapel in 100 s. Notes, guide of 71 pages and README have it, pictures tree_gate and tree_evening are in the public branch 0.6.0, a7472a8, private ad3dcdc. [Issue 52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52). He was told that a letter keeps its year in itself and the plugin has 20 of them.
+
+📦 **2. What is left before his word,** in this order:
+   1. The files of gen64: 863 objects of d44, digests, weight of the update from 0.5.0, delivery.notes.md, page_body.md. A changed note wants cumulative.py again.
+   2. The rounds of the launcher on these files: update from 0.5.0, repair, removal, clean Fixed, [as for d40](testcases/reports/2027-01-01_coord60.md#release-files). Both editions start once, Fixed RU and Fixed EN differ from d40 in the guide alone.
+   3. Show him the draft of the page, then wait for «публикуй». The day of the release stands below, its numbers d40 and d62c5e8 are old, take d44 and a7472a8.
+   4. Clear .work/coord64/d4*_trial and *_full, .work/coord60 and older when the release is out.
 
 📊 **The lap through Bruma,** his word of 15:19: 47.9 FPS without the tree, 48.5 with it, the spread of two equal laps is two to three frames. [Table](testcases/reports/2027-01-01_coord63.md#lap). Told to him.
 
