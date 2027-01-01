@@ -26,9 +26,11 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - His own six samples, 13:54, .work/coord62/krinik. What they share: balls lead and hang a ball apart from the floor to the star, three sizes mixed at every height, gold ties two or three colours together, long pendants are accents, small warm lights, a golden star of moderate size, branches down to the floor, a heap of presents at their edge.
 
 - The places, 14:36: all three he left, and every player gets one of them by lot for a year. By the attic window nearer to the house, 14:45, but out of it, 14:31. The porch of the large house, offered at 14:55, is taken away again, 16:08, so the three are the window, the chapel and the campfire. His word of 16:04 had been read as the porch in the place of the chapel, that reading is withdrawn. The tree never stands at the same place two years in a row, 16:05: the lot of a year is drawn among the other places alone, counted from 2027 on, `place = (place + lot(year, n - 1)) % n`, so nothing has to be stored.
+- The window, the chapel and the campfire are accepted, 16:10. At every place the flat side of the Star of Azura looks at the main gate, so whoever enters Bruma sees it whole, 16:10.
 - The candles, 14:57 to 15:26: every foot hidden in the needles, in the middle of a branch and not at its side, each looked at by eye from below and from the side.
 - Presents and benches stand in nothing, 14:46, a present lies flat on the ground as it leans, 14:50.
 - This tree alone does not move in the wind, 15:37.
+- In the evening citizens come to the tree and admire it, 16:16, and that walk is a part of the mod, 16:20. The game knows no point of interest, so six people have it in their schedule while the tree stands, three from 18 and three from 20, tree_guests.
 - The frames of Bruma are measured with the tree and without it on his lap, 15:19, the script stays in the project.
 
 <a id="gift"></a>
@@ -74,8 +76,8 @@ The order stands at the top of [STATUS.md](../../STATUS.md). What is made on 1 J
 - [x] Candles in the middles of the branches, [63 looked at one by one](../../testcases/reports/2027-01-01_coord63.md#candles).
 - [x] Three places, the lot, the letter and the stage in the module, tree_test.py with 600 players and nine broken versions refused.
 - [x] The plugin of the gift is written and builds, [NOT-TESTED] in the game.
-- [ ] The place of the real chest in the presents of every place, flat ground, its model in SyncMap/KrinikOblivionChristmasTree.ini: `000803=/Game/Forms/worldobjects/container/PCChestClutterUpperSame01.PCChestClutterUpperSame01` and every letter `=/Game/Forms/items/book/BlankSheet.BlankSheet`.
-- [ ] tree_update.py: the module, the plugin by added() and the order as gates_update.py does it, the texts() by words_and_rooms.insert(). Then d41 and the acceptance below.
+- [x] The real chest at the front of every place, tree_update.py, sign_update.py, the guests, d41 and d42, [shift 64](../../testcases/reports/2027-01-01_coord64.md).
+- [ ] The presents at the chapel off the steps of the people, d43, then what the report names as not run.
 
 ## How a tree is dressed, what the guides and the photographs say
 
@@ -93,6 +95,7 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - [ ] A load, a journey by the map away and back, an interior and back: one dress each time, never two and never none.
 - [ ] The save before and after differs by nothing of ours, and without the mod the spruce stands bare.
 - [ ] The days, by a date given to the mod and not by the clock of the machine: 23 December bare, 24 dressed, 31 December and 1 January dressed, 7 January dressed, 8 January bare.
+- [ ] The first start inside the days, his word of 16:14: the release comes out on 1 January, and a player may start the game for the first time on 29 December. On 1 January by the clock of the machine, nothing set, and on 29 December given to the mod: the first way into Bruma has the tree and the full chest, for a hero of a new game and for an old save that never knew the mod.
 - [ ] The cost: making it in milliseconds, and frames beside the tree with it and without it.
 - [ ] Nothing floats: every candle sits in the middle of a branch, seen from below and from the side.
 - [ ] The gift: the chest is full at the first sight, its things are free to take, a load and a second visit bring no second gift, another year does. The letter opens in Russian and in English, the hand stands at the lower right.

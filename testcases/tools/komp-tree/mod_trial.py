@@ -17,5 +17,5 @@ for change in sys.argv[3:]:
 at = s.index('for _, event in ipairs({"/Script/')
 head = ("for _, k in ipairs({'KompTree', 'KompGifts'}) do if _G[k] and _G[k]:IsValid() then _G[k]:K2_DestroyActor() end _G[k] = nil end\n"
         "if arg == 'clear' then return 'cleared' end\nlocal words = {}\nlocal print = function(t) words[#words + 1] = t end\n")
-tail = "safe()\nKompTree = standing and standing.tree\nreturn table.concat(words, ' '):gsub('\\n', '') .. ' failed ' .. tostring(standing and standing.done)\n"
+tail = "safe()\nKompTree = standing and standing.tree\nreturn table.concat(words, ' '):gsub('\\n', '') .. ' over ' .. tostring(standing and standing.done)\n"
 Path(sys.argv[2]).write_text(head + s[:at] + tail, "utf8", newline="\n")

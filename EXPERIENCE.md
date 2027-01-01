@@ -19,6 +19,22 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0971 · 2027-01-01 · ❌→✅ · #oblivion #pathgrid #tree #measure
+
+**What happened.** The presents under the tree kept 50 cm to every line of the path grid and the point below the tree was switched off. The count said free, the people of Bruma walked through the presents: 9 of 126 cells of 20 cm they stood in lay on a box.
+
+**Lesson.** 1. The grid is not the way. A citizen cuts a corner by up to 120 cm, two guards walk side by side, and the game straightens the way between two points that see each other, so people walk where no line is. 2. Ask the game: look twice a second where people are, lay the cells over the things, then move the things. 3. Switch off every point within 3.3 m of a new thing, not the one under it, and count the detour.
+
+**Mechanization.** walkers.lua, walked.py, room_ways.py, gifts_move.py of testcases/tools/komp-tree.
+
+### EXP-0972 · 2027-01-01 · ❌ · #owner #relay #words
+
+**What happened.** «Вообще крыльца лучше, чем прямо на ступенях» was read by coordinator 63 as an order to put the porch in the place of the chapel, and was passed on as a decision. Four minutes later KRINIK took the porch away. His remark that citizens need not be led was answered with «then not in this version», he had meant no such thing.
+
+**Lesson.** A remark that compares is no order to replace. Pass his words on word for word and name the reading as a reading. What belongs to a mod he has ordered holds the release until he says otherwise, a helper or a later version is offered, never decided.
+
+**Mechanization.** None, a rule for the handover line.
+
 ### EXP-0970 · 2027-01-01 · ❌✅ · #komp #tree #measure #eye
 
 **What happened.** A place for the tree was offered to KRINIK after one measurement, the distance to the ways of the citizens. He saw at once that the tree stood in the house. The same again with the candles: they were laid on a calculated outline of the crown and called even, and he saw feet in the air. The next try took the middle of every branch out of a depth picture, and some candles still hung beside their branch: the picture was taken while the wind moved the needles.

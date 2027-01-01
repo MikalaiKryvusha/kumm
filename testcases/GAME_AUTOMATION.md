@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+An answer of lua_once.py with the word «failed» locks the client of a run as «ERROR» does, d42rutree64b op095: choose other words in a trial script. Where people really walk, walkers.lua `start X Y METRES`, `cells`, then walked.py. The open book, letter.lua `open`, `read`, `close`. [Shift 64](reports/2027-01-01_coord64.md).
+
 UE4SS-mcp v0.2.3 lost Cyrillic in input literals with default JSON escapes. A process-local UTF-8 serializer passed repeated round trips. [Controls](reports/2027-01-01_agent_tools.md#pipe-observations). Never carry a handle into another game process. For UEBridge on this Windows host, set PYTHONUTF8=0 and PYTHONIOENCODING=utf-8 only for the Python child when checking status via tasklist. Treat the two clients as temporary tools and retain primary checks.
 
 Verify the current speaker and active dialogue before using ButtonsVisibility.bBarter. [Agni refusal](reports/2027-01-01_agent_tools.md#agni) · the inactive model had a true flag.

@@ -1,38 +1,28 @@
 # KUMM — Current Status
 
-## 1 January 2027 · Start here after coordinator 63
+## 1 January 2027 · Start here, shift 64
 
-**Media debt:** none for the tree, its two are closed by stills of d40rutree63c. Nothing of it is left to clean but .work/coord60 and older when the release is out.
+**Primary shift.** Coordinator 64 (chat 458e902d-92a2-4fcd-ab25-9f45366bae32) works since 16:02 on 1 January. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
-**Primary shift.** Coordinator 63 (chat «Координатор 63 · KOMP 0.6.0 · рождественская ель и выпуск») worked from 14:23 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+🎯 **His aim, 16:10 and 16:17 on 1 January: 0.6.0 comes out today,** three to five hours from then. The word «публикуй» is still his alone. Preparation only until it: no tag, no answer to players, no merge to main of the two pack repositories.
 
-🤝 **One helper, by his word of 15:12:** gen63, Codex, chat c28ab7ab-425e-4e5a-bf92-bfc8bbc7af6d, «KOMP 0.7.0 · Генератор существ и людей · gen63». Tell him in one line who coordinates now. He holds [npc_generation], [alarm_distance] and since 15:57 [item_quality], works without the game, and waits for two runs after the release of 0.6.0: his observer .work/gen63/current/KompNpcObserver44.dll, 86c724ef, with .work/ft_creature_generator/researches/NEW_gen63.md, and the alarm of plans/NEW_alarm63.md.
+🤝 **One helper,** gen64, Codex, chat 4b175ef9-e904-4d81-bce4-aeb87afa5f31. He has [tree_guests], [tree_ways], [release_docs] and behind the release 0.7.0 by the handover of gen63, .work/handovers/c28ab7ab-425e-4e5a-bf92-bfc8bbc7af6d/STATUS.md. He waits for three runs after the release: the observer of gen63, the alarm, and 1000 swords by .work/ft_quality/tools/quality_run/D40.md. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy.
 
-[OWNER] 31 December 2026, 23:13 Minsk · «Комп и монитор основной полностью твои» [The night](PROJECT_HISTORY.md#coordinator-55). Prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 1 January. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy, the tool lets nobody else close it.
+**Installation** · Full RU d42 f8af30606503 SynthVoiceRu, recovered and verified at 17:06, 909 files. The home step of trial.sh switches to d20, for a recovery only. Between runs the game holds the newest build.
 
-**Installation** · Full RU d40 02073423492f SynthVoiceRu, composed on 1 January at 10:38, unchanged by this shift, three protected runs with code 0. Fixed differs in the guide alone. No trial plugin in the game. [Report](testcases/reports/2027-01-01_coord63.md). The home step of trial.sh switches to d20, for a recovery only.
+🔴 **KRINIK writes often and sees every picture you read.** Say «наша сборка», never «ваша». A run takes no operation above 400 and none after 30 minutes, the host closes the game by itself after 35. The word «failed» in an answer of a script locks a run.
 
-🔴 **KRINIK writes often and sees every picture you read.** Say «наша сборка», never «ваша». Show a thing only after everything it can touch is measured, [EXP-0970](EXPERIENCE.md). HDR of the desktop is off, `hdr.ps1 on` of SvarogsDream/tools gives it back when no film is planned. A run takes no operation above 400 and none after 30 minutes, the host closes the game by itself after 35. After a film of tour.py wait for its end before the next operation.
-
-🎄 **1. The Christmas tree,** [the plan with every decision of his](ideas/oblivion/47_christmas_tree.md). The look, the candles and three places are done and on the page mesto.html of port 50991. The module has the places, the lot of the year and the words for the plugin, tested outside the game and seen in it. Next, in this order:
-   1. ✉️ **His words of 15:57 and 15:59: no 200 letters, one letter made by code, its year out of one or two variables of the save.** So one BOOK in `krinik_tree.py`, the year is KrinikTreeGiven, a global the save keeps, the language is the one of the text at the opening. Find out how the book window takes its text, `LOC_BK_` of ST_BookContent, and put year and language in there from the module. LETTERS holds the ten texts and the hand. An old letter in the bag then shows the year of the last gift, tell him so. He was told that the engine knows no time of the world without a server and that the clock of the computer stays. If the window cannot be reached, 20 letters, one a year, before the 200.
-   2. ✅ **The three places are the window, the chapel and the campfire,** his word of 16:08 on 1 January, the porch is taken away. No place two years in a row, 16:05, [the rule of the lot](ideas/oblivion/47_christmas_tree.md).
-   3. The real chest: its spot among the presents of every place on flat ground, near the front, one of the CHESTS of that place leaves `spots/*.lua` for it. SyncMap rows as in the plan. Then `krinik_tree.py` gets the places of `testcases/tools/komp-tree/spots/spots.txt` in the same order with the points 44, 36 and 79 of the grid, .work/coord63/try_esp.py shows the call.
-   4. `tree_update.py` with the plugin, its texts and the order as gates_update.py does it, the stamp of the module, a test for the plugin that is red on a broken version.
-   5. d41, then the acceptance of the plan: the chest is full when it appears, no second gift, the letter in both languages, a day of the town with the clock and nobody sticks, without the tree the ways are as before, a load, a journey, an interior.
-   6. The card for the notes «С Рождеством и Новым Годом!» in both languages, stills .work/plays/d40rutree63c/m4_noch_sprava, m1_noch_sprava, m7_noch_sprava, the notes, guide and README, the issue on GitHub as an approved idea.
+🎄 **1. The Christmas tree,** [the plan with every decision of his](ideas/oblivion/47_christmas_tree.md), [the runs of today](testcases/reports/2027-01-01_coord64.md). Done and seen: the gift, the letter, the lot, the star to the gate, the guests, an old save, his things in the chest. Next, in this order:
+   1. The presents at the chapel, by gen64. Then `bash .work/coord64/compose.sh d43 d43`, it makes the build with the printed guide and accepts it.
+   2. One run on d43: the walked cells at the three places, 29 December and 8 January given to the mod (.work/coord64/trial_dec29.lua, trial_jan8.lua, make them again with mod_trial.py), the evening for the notes as docs/releases/media/0.6.0/tree_evening.webp with the hero out of sight, [the sign of the lighthouse](bugs/339_komp_lighthouse_sign.md) by day.
+   3. The English edition once: its letter in English, German, Polish, Japanese and Chinese by letter.lua `tongue`, the chest, the exit by route_end.py with --voice original. Then trial.sh lang.
+   4. The files of the release as rel40.py made them, the rounds of the launcher on them, the page. Issue [52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52) is the one of the tree.
 
 📊 **The lap through Bruma,** his word of 15:19: 47.9 FPS without the tree, 48.5 with it, the spread of two equal laps is two to three frames. [Table](testcases/reports/2027-01-01_coord63.md#lap). Told to him.
 
-🌬 **2. The breath of build 5** swells and melts, [bug 336](bugs/336_komp_breath_black_squares.md), pushed to 0.6.0, stamped, in no pack yet. He has the video, par.html of port 50991, his verdict is awaited.
+🌬 **2. The breath of build 5** is in d41 and later, [bug 336](bugs/336_komp_breath_black_squares.md). He asked for the video at 16:10 and has it, par.html of port 50991, his verdict is awaited.
 
-📦 **3. d41** out of both, with [the sign of the lighthouse](bugs/339_komp_lighthouse_sign.md): build_trial.py and rel40.py of .work/coord60 show the way, then the new files of the release, the notes, the guide and the README with the tree, both editions, the launcher rounds again on the new files.
-
-❓ **Two answers of KRINIK are open,** asked at 12:04 on 1 January. Until his yes nothing goes out. The third, issue 51, is [answered at 12:08](PROJECT_HISTORY.md#issue-51-stays): the milestone 0.6.0 and the sentence about 0.5.0 stay.
-🎬 [Show him the breath as video on a page](PROJECT_HISTORY.md#breath-video-page): ✅ filmed on d40 in run d40rubreath61a and sent at 12:42, page par.html of port 50991, the hero, a guard, the horse, his own view. His answer is awaited.
-1. Does he like the breath of build 5.
-2. Shall 0.6.0 be published, after the tree.
-He has been told all decisions of the night, the three cosmetic things left for the next version, 51 frames against 56 of 0.5.0 on the full lap with 14 long ones against 1, and my mistake behind the English run.
+❓ **Open to him:** does he like the breath, and «публикуй». He has been told all decisions of the night, 51 frames against 56 of 0.5.0 on the full lap with 14 long ones against 1.
 
 🟢 **0.6.0 waits for the tree and for build 5 of the breath, then for his word.** Issue 27 has its progress line about build 5 since 13:14, the tree wants an issue of its own. One thing was tried twice and not measured, what a cloud of breath costs at its first appearance in front. Known is 23 to 38 ms once in the first minute of a scene, on the hidden desk. By rule 63 it holds nothing up.
 
