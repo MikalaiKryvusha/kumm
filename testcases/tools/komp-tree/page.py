@@ -27,7 +27,7 @@ PLACES = [
     ("8", "У крыльца большого дома", "Тот же дом со стороны ворот: снежный бугор над площадью. Ель видна каждому, кто входит в город."),
     ("6", "У таверны", "На нижней площади слева от ворот, возле таверны."),
 ]
-KEEP = ("7", "4", "1", "8")      # the three KRINIK left, 1 January 2027, 14:17, 8 is offered beside 7
+KEEP = ("7", "4", "1")      # the three KRINIK left, 1 January 2027, 14:17 and 16:08
 PLACES = sorted((p for p in PLACES if p[0] in KEEP), key=lambda p: KEEP.index(p[0]))
 NOTE = sys.argv[2] if len(sys.argv) > 2 else ""
 
