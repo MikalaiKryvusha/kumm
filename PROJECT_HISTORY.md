@@ -8,6 +8,15 @@
 <a id="christmas-tree"></a>
 [OWNER] 12:05 · «В игре Обливион где-нибудь есть рождественская Ель? Чтобы снять для релиз ноутсов её и написать с Рождеством и Новым Годом!»
 
+<a id="tree-scene"></a>
+[OWNER] 12:10, to coordinator 60, on the tree · «Сможешь найти заснеженнную Ель красивую рядом с Брумой - и украсить её камнями душ, варла, тёмными камнями, сигильскими камнями, рунами? Прицепить их к ели? И на ель установить свечи, на верхушку - звезду азуры светящуюся. Сделаем такую сцену?» [AI] Yes, coordinator 61 films it on a disposable save. [/AI]
+
+<a id="issue-51-stays"></a>
+[OWNER] 12:08, to coordinator 60, on issue 51 · «"Публичное обещание" я не против» [AI] The milestone Mod Pack 0.6.0 and the sentence that 0.5.0 holds the same files stay. [/AI]
+
+<a id="lighthouse-sign"></a>
+[OWNER] 12:07, to coordinator 60 · «На табличке у маяка в Лейавине написана пословица вместо "Продаётся" Баг? Или фича?» [AI] [Bug 339](bugs/339_komp_lighthouse_sign.md), the author of Outer Suburbs chose the wrong model. [/AI]
+
 <a id="breath-video-page"></a>
 [OWNER] 12:07, on the breath he has not seen · «В новом чате откроешь страницу с видео, и в новым чате готовим релиз.этот закрывать, создавай нового клод координатора» [AI] Coordinator 61, Claude, chat 7d7790fc, was open since 12:06 and got the order. He says prepare, the yes for the publication is still open. [/AI]
 
