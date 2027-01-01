@@ -34,7 +34,9 @@ def main(name, words):
     m.originals()
     m.check(not (side/"complete").exists(), "this run ended by itself, use its cleanup")
     end = m.i.marker(run/"exit.txt")
-    m.check(m.i.restored(run, saved) == 64 and m.i.marker(run/"verified.txt") == "verified 64", "saves are not back")
+    # A game that ended before its world has no identity of a channel, d47ruloads69e. originals() has compared the saves with their digests already.
+    whole = not (run/"channel-identity.json").exists() or m.i.restored(run, saved) == 64
+    m.check(whole and m.i.marker(run/"verified.txt") == "verified 64", "saves are not back")
     if m.COPY.exists():
         m.check(m.sha(m.COPY) == m.sha(m.LAUNCH), "changed launcher")
         m.COPY.unlink()

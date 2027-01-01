@@ -140,3 +140,18 @@ Read in the executable of Steam 1.512.105.0 with .work/coord68/re/handlers.py, r
 **The counter hides the fault.** With KrinikPairProbe beside the plugins 75 loads held, d47ruloads68f and 68g, against six falls in 60 without it. It counted 4096 commands and more a load and none for an actor that had ended or whose memory was gone.
 
 OblivionPerfFix 2.1.0, read by help67 in tag v2.1.0, 760d307: no writer of RootSet of a paired actor in paired_ref, gone_object_command, preplaced_record_guard, pair_race, endplay_slice, npc_pacing, flow_overlaps_once and create_preload. Its PairReleaseOnce is about the buffer of commands and not about the pair. No issue of 137 and no release of 15 names this fault, .work/coord68/opf_issues.json.
+
+## Coordinator 69, 1 January 2027, 23:05 to 23:20
+
+Read in the executable with .work/coord69/re (clears.txt, pair2.txt, adopt.txt, level.txt), [NOT-TESTED] in the game unless said.
+
+- **Two more places of the game clear RootSet and neither touches a thing that is placed:** 4829442 in 4829150 is an arrow that leaves (Despawn_arrow_Reverse_Pairing, AActor::Destroy right behind it), 482A725 in 482A5E0 is the end of VOblivionPlayerCharacter, the hero alone, named by komp_exe_class.py. The other functions of the list of 60 belong to seamless travel, sound, the interface and loading.
+- **The adoption 472EFB0 takes the actor out of the record of the level without a look at its state.** Record +41 ready, +28 the actor, then exe+4597470 at once. No look at Unreachable, at garbage or at a begun destruction. An actor the garbage pass has already given up would get RootSet too late and die with it. A hypothesis, mode mort+ of the probe asks it.
+- **A leaving thing sends three commands into the main queue,** 6587490: Detach()_Disable_Actor, Unpair_Pre_Placed_Actor, then ReleaseEntry 4597010 clears pair+0 and sends Handler_Unpair, F5E2C0, which clears pair+10. Both pairs of the fall d47ruloads68j stood exactly there: thing 0, paired 1, three and then two and one users. So the fall is the leaving of the old things in the first frame behind the loading screen.
+- **The adoption of the same thing runs in the queue of its cell,** 4881920, another queue. Whether it can come before the third command of the old pair has been counted only in series that did not fall, 60,000 returns. A series that holds cannot refute it, the count is wanted in a run that falls.
+- pair+12, cancelled, is the way of the game for a thing without an actor, 65876D4: every later command steps over its body and lets go of the pair. Handler_Unpair is stepped over as well, so pair+10 stays 1 and such a pair never goes back to the store.
+- The engine tells a list of listeners of every object that dies, FUObjectArray +78, its lock at +88. A probe may stand there beside UE4SS without a change of the game. Run d47ruloads69b: room appears when the world is there.
+
+**The cause is proven, run d47ruloads69d, 23:36,** [the table](../../bugs/340_komp_ninth_quick_load.md#the-cause): a new pair gets the actor while the old pair still waits with three commands in the main queue, and the old one takes RootSet off when it goes back. It wants a busy processor: .work/coord69/under_load.sh RUN LOADS 12 brought the fall behind load 3, 135 loads without load held. Watching from outside by ReadProcessMemory, .work/coord69/outside.py, needs no change of the game and keeps the history of each pair.
+
+**d47ruloads69a, mode eye, 23:06 to 23:15: 45 loads of 45, 280,000 looks at 1271 pairs, none without protection.** The eye hides the fault as the other modes did, so it says nothing of the cause.

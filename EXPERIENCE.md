@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0980 · 2027-01-01 · ✅ · #oblivion #crash #threads #race #method #stand
+class: a-count-from-healthy-runs-refutes-nothing
+none-cheap: which condition a fault needs is found by comparing its falls, no tool knows the list
+**Context:** the fall of quick loads, bug 340. Shift 68 had read the right cause, a new pair before the old one has gone, and turned it down: 81,000 returns without a single case. All of them came from runs that did not fall.
+**Result:** ✅ 1. The control without anything of ours in the game held 45 loads too, so the counters had hidden nothing. 2. Set against the clock, all seven falls lay in the hours when another chat worked on the machine. 3. With 12 of 16 processors busy the fault came in the first try, 121 things, the fall behind load 3, on the first actor of the list. 4. It was seen by a program outside the game that reads its memory every 10 ms and keeps the history of each pair, no change of the game at all. 5. The order of that run, played over the functions of the game itself out of the exe, gave a test that is red without the repair in four seconds. ❌ Two slips: my own check in front of every command ended the game in the menu, and load of two refused runs woke ten minutes later and choked the next one.
+**Lesson:** a race is asked under load and never on a quiet machine. Before a hypothesis is turned down, ask whether the fault was present at all in the runs that speak against it. Before an instrument is blamed for hiding a fault, run the bare control once. A witness outside the process costs an evening less than five inside it. What a script starts in the background ends with the run it belongs to, by the process it waits for and not by a count of seconds.
+**Trigger:** «N runs and not one case» → did the fault happen in any of those N, and what was different in the hours when it did?   → link: bugs/340_komp_ninth_quick_load.md#the-cause, .work/coord69/outside.py, .work/coord69/under_load.sh
+
 ### EXP-0979 · 2027-01-01 · ❌ · #oblivion #crash #threads #method #owner
 class: a-good-reading-told-as-the-cause
 none-cheap: whether a sentence says «seen» or «read» is a judgement, the ticket now parts the two by words
