@@ -16,6 +16,7 @@
 - It is a card and no feature: the words under it promise no tree in the game. Both languages, 4K, his graphics with rays, several variants, he chooses on the phone. Put it at the top of docs/releases/0.6.0.md, then cumulative.py and komp_release_body.py again.
 
 ❓ **Three answers of KRINIK are open,** asked at 12:04 on 1 January in chat f57b448a, he is there. Until his yes nothing goes out.
+🎬 [OWNER] 12:07 · [Show him the breath as video on a page](PROJECT_HISTORY.md#breath-video-page), in the chat of coordinator 61, and prepare the release there. A direct HTTPS link by house rule 57: the hero, a passerby in Bruma and the horse at the stable, moving, with sound off or the real one, 4K source, his graphics. The normal wcam hides the hero and stops the breath, see the routes.
 1. Does he like the breath in Bruma. Its look, size and place were chosen by us, [bug 336](bugs/336_komp_breath_black_squares.md), he has not seen it. My advice to him: look first, then publish.
 2. Shall 0.6.0 be published. On his yes a fresh chat does it by point 1 below, this window is full.
 3. May issue 51 keep the milestone 0.6.0 and the sentence about 0.5.0. I set both without his word.
