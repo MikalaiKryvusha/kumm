@@ -54,7 +54,7 @@ never a key pressed into the owner's work.
 
 - [x] Check automatic and manual handovers from both parents with no override, explicit selection and same. Preserve the single assignment after active settings are confirmed.
 - [x] Reject wrong model, lower effort, pending or incorrect permissions, unknown engines and helper overrides before delivery. Retry on a fresh isolated fixture.
-- [x] Compare real RemoteLLM previews. [Results](reports/2027-01-01_shift_engine.md). The next scheduled shift will confirm actual delivery. No early launch.
+- [x] Compare real RemoteLLM previews. [Results](reports/2027-01-01_shift_engine.md). At the normal threshold, observed one confirmed handover from Codex to Claude. No early launch.
 
 The VS Code route (R7, R8, L0 to L2) is gone together with `open-chat.ps1`: the owner works in RemoteLLM now. His order of 2026-12-23 03:09 stands in STATUS.md, the run block.
 

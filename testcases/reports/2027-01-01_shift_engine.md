@@ -15,12 +15,13 @@ RemoteLLM in KUMM, live previews on the registered parents of coordinators 57 th
 - 2027-01-01 08:34 Minsk · `node tools/open_chat.mjs shift 60 KUMM claude --look` refused the new syntax before the change.
 - 2027-01-01 08:35 Minsk · `node .claude/auto-relay/e2e-remote.mjs` before and after the change. Ran the preview for claude, same and omitted selection.
 - 2027-01-01 08:36 Minsk · `node .claude/auto-relay/relay.mjs --check`, `node .claude/auto-relay/e2e.mjs`, `node testcases/tools/kaif_helper_handoff.mjs`. Read each actual parent engine via GET and called `openNext({from:parent.sessionId,look:true,role:'coordinator'})`.
+- 2027-01-01 10:07 Minsk · at the actual context handover, after the 85% signal, `node tools/open_chat.mjs shift 60 "KOMP 0.6.0 · Координатор 60 · инструменты агента и подготовка выпуска" claude --look` followed by one invocation without --look. Read the resulting chat profile and its working state. At 10:08 Minsk coordinator 60 acknowledged the shift.
 
 ## Checks
 
 Hygiene: Remote fixture 32/40 before and 40/40 after. Relay self-check 24/24, dry run 21/21, private helper and root handoff checks passed. The fixture verifies no dispatch on pending or downgraded settings and exercises both default engines.
 
-Functional run: the live read-only preview returned claude-opus-5-6 xhigh auto from Claude and gpt-6.3-astra xhigh full-access from both Codex chats. Explicit claude also selected the required Opus profile from Codex. No live creation or delivery in this check.
+Functional run: the live read-only preview returned claude-opus-5-6 xhigh auto from Claude and gpt-6.3-astra xhigh full-access from both Codex chats. Explicit claude selected the required Opus profile from Codex. At the scheduled handover one real successor opened in KUMM on claude-opus-5-6 xhigh auto with zero pending settings. Delivery and receipt confirmed.
 
 ## Found
 
@@ -33,4 +34,4 @@ Functional run: the live read-only preview returned claude-opus-5-6 xhigh auto f
 
 ## Verdict
 
-Pass for selection and isolated dispatch. Live receipt remains for the next authorized handover.
+Pass for selection, isolated dispatch and the live Codex to Claude handover. No extra test chat opened.
