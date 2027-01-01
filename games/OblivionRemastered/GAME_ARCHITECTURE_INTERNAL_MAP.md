@@ -614,6 +614,7 @@ Seen in Full RU d48 on 2 January 2027, 1.512.105.0, Bruma, the tree at the chape
 - **The grid says where to, the body of the world says how.** A way is a chain of points of the path grid, PGRD. Between two points that see each other the corner is cut, so a line of the grid is no promise where somebody steps. Points switched off by DisableLinkedPathPoints take the line away and not the cut.
 - **What stops the cut.** Anything that answers the channel of pawns, also a hidden component without a look: SetCollisionResponseToAllChannels(0), then SetCollisionResponseToChannel(2, 2). The trunk of a spruce does, its needles do not.
 - **A low box is a step.** A present of 36 cm was walked over, its collision holds the hero only from the side. A wall for people has to be higher than a step.
+- 🔴 **Never make such a body where somebody can stand.** Inside one body the engine pushes him out gently, 264 cm from the trunk. Inside two that overlap he was flung to a height of kilometres within seconds, two points of three, [bug 341](../../bugs/341_komp_tree_wall_throws.md).
 - **The hero is stopped like everybody.** His capsule and the one of a citizen have the same type and the same answers. Neither IgnoreComponentWhenMoving, 2 components in his list, nor his own answer 0 to the channel of the wall let him through, he stood at 259 to 265 cm each time. The movement asks the obstacle alone, so an obstacle for people without the hero is not to be had by these two ways.
 
 ## A single thing: its birth, its own fields, its record

@@ -99,7 +99,7 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - [ ] The cost: making it in milliseconds, and frames beside the tree with it and without it.
 - [ ] Nothing floats: every candle sits in the middle of a branch, seen from below and from the side.
 - [x] The gift: the chest is full at the first sight, its things are free to take, a load and a second visit bring no second gift, another year does. The letter opens in Russian and in English, the hand stands at the lower right.
-- [x] The ways: with the tree the citizens walk round it. Since build 7 the crown and the presents have a wall nobody sees, [the watches](../../testcases/reports/2027-01-02_coord70.md#crown): nobody nearer than 255 cm at all three places, no present stepped on. After 7 January the tree, its walls and the closed points are gone together.
+- [ ] The ways: with the tree the citizens walk round it, held up by [bug 341](../../bugs/341_komp_tree_wall_throws.md), the wall throws a hero who stands inside when it is made. Since build 7 the crown and the presents have a wall nobody sees, [the watches](../../testcases/reports/2027-01-02_coord70.md#crown): nobody nearer than 255 cm at all three places, no present stepped on. After 7 January the tree, its walls and the closed points are gone together.
 - [ ] Notes, guide and README in both languages, the row of mod_builds.json, the picture.
 
 <a id="letter"></a>

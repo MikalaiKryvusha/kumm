@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0982 · 2027-01-02 · ❌ · #oblivion #tree #collision #review #method
+class: a-body-made-where-somebody-stands
+none-cheap: which states a new thing can meet at its birth is asked, no tool lists them · the case list of bug 341 holds them for the tree
+**Context:** the wall round the tree, watched at three places, four times, nobody near, I called the row green and composed d49.
+**Result:** ❌ An auditor who had never seen the game asked one question: what if he has saved there before the season. Two points of three inside threw the hero kilometres up. Two solid bodies over the same ground push a pawn into each other.
+**Lesson:** whatever is made in the world at a load meets everything that can stand there already: the hero, a citizen, a thing he has dropped. That is the first case of every new body, before the watch of those who come later. A body for people is one body, never two that overlap. A probe that throws somebody leaves him his speed: stop it before the next point, the first control was spoilt by that. The fresh eye belongs in front of the composition and not behind it.
+**Trigger:** a collision, a trigger or a spawn is added → who can already be inside at a load, and has he been put there?   → link: bugs/341_komp_tree_wall_throws.md, testcases/reports/2027-01-02_coord70.md#inside
+
 ### EXP-0981 · 2027-01-02 · ❌→✅ · #oblivion #tree #paths #pictures #method #stand
 class: the-plan-of-a-way-told-as-the-way
 mechanized: `testcases/tools/komp-tree/crown_walk.py` counts the walked cells inside the crown, `walkers.lua paths R` names who came near and from where
