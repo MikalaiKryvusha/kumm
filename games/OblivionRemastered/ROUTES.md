@@ -1,5 +1,8 @@
 # Oblivion Remastered · start here before a game operation
 
+<!-- declared by shift 70 as: a wall nobody sees leads people round a tree --session 36cb8f81-0033-4b91-8d6f-0c10ca036adf -->
+Full RU d48, Bruma, 2 January 2027: a wall nobody sees leads people round a tree. The game takes them straight from one point of the path grid to the next wherever nothing stands in the way, and needles are nothing: 54 cm from the trunk through the crown, although no line of the grid came nearer than 377 cm. A hidden cylinder that answers the channel of pawns alone keeps them 255 cm away, nobody stood still before it. `walkers.lua «paths R»` gives the way of everyone who came near, .work/coord70/edges.py the lines of the grid round a point. [Evidence](../../testcases/reports/2027-01-02_coord70.md#crown) · [how people walk](GAME_ARCHITECTURE_INTERNAL_MAP.md#how-people-walk)
+
 <!-- declared by shift 69 as: a race of two threads is asked under load --session 51848095-471d-4695-8c1b-9d5b74f70b42 -->
 Full RU d47: a race of two threads is asked under load, `bash .work/coord69/under_load.sh RUN LOADS 12`, 12 of 16 processor threads busy, the game presses the quick load by itself through many.lua and another process watches the pairs by ReadProcessMemory. Runs d47ruloads69a to k, 1 and 2 January 2027, a race of two threads is asked under load, a witness outside the game tells it. Without load 135 loads held, with it the crash of bug 340 came behind load 3. The remote waits 45 s and is no driver under load. A run that ended before its world is brought back by recover.sh, a refusal keeps the lease. [Evidence](../../testcases/reports/2027-01-02_coord69.md) · [the cause](../../bugs/340_komp_ninth_quick_load.md#the-cause)
 

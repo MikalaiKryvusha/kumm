@@ -76,6 +76,8 @@ A single 0.5.0 file goes into the owner's installed KOMP build through [komp_ins
 
 In the private pack tools/pack050: krinik_gates.txt with krinik_gates.py makes KrinikOblivionGates.esp, krinik_ai.txt with krinik_ai.py makes KrinikOblivionAI.esp, gates_update.py and ai_update.py put them into the four Full variants in place of Nexus 4040 and 2228. testcases/tools/komp_gates50.py on the interpreter komp_gates108.py and testcases/tools/komp_ai53.py run the compiled bytes without the game. [Shift report](testcases/reports/2026-12-31_coord53.md).
 
+The record reader .work/audit65/claude/lib.py unpacks every plugin of a pack in its load order, the last record wins, and keeps the result beside itself under the digest of the catalogue. Until 2 January 2027 that name said only «new» for d45 and «old» for everything else, so check46.py on any other pack answered out of a strange one.
+
 ## The core abstractions
 
 | Abstraction | What it *is* (essence) | Responsibility |

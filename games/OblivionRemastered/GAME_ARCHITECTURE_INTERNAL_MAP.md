@@ -606,6 +606,16 @@ The Windows version resource is empty. Both tested EXEs contain a UTF-16 Release
 
 22 December 2026 · [Water reflections, pass order and what blocks the ray](../../../OblivionRemastered/researches/132_instances.md#22-december--what-stops-the-water-ray). First-person models can be removed from this trace alone. [Runs](../../testcases/reports/2026-12-22_ssrfix266.md).
 
+<a id="how-people-walk"></a>
+## How people walk
+
+Seen in Full RU d48 on 2 January 2027, 1.512.105.0, Bruma, the tree at the chapel, three watches of 65 to 75 s. [Run](../../testcases/reports/2027-01-02_coord70.md#crown).
+
+- **The grid says where to, the body of the world says how.** A way is a chain of points of the path grid, PGRD. Between two points that see each other the corner is cut, so a line of the grid is no promise where somebody steps. Points switched off by DisableLinkedPathPoints take the line away and not the cut.
+- **What stops the cut.** Anything that answers the channel of pawns, also a hidden component without a look: SetCollisionResponseToAllChannels(0), then SetCollisionResponseToChannel(2, 2). The trunk of a spruce does, its needles do not.
+- **A low box is a step.** A present of 36 cm was walked over, its collision holds the hero only from the side. A wall for people has to be higher than a step.
+- **The hero passes** such a component when his capsule is told so, IgnoreComponentWhenMoving, [NOT-TESTED] in the game at this hour.
+
 ## A single thing: its birth, its own fields, its record
 
 Read in 1.512.105.0 on 24 December 2026, not run in the game. The proofs and the addresses: [research 203](../../../OblivionRemastered/researches/203_item_instances.md).
