@@ -11,6 +11,12 @@
 <a id="tree-scene"></a>
 [OWNER] 12:10, to coordinator 60, on the tree · «Сможешь найти заснеженнную Ель красивую рядом с Брумой - и украсить её камнями душ, варла, тёмными камнями, сигильскими камнями, рунами? Прицепить их к ели? И на ель установить свечи, на верхушку - звезду азуры светящуюся. Сделаем такую сцену?» [AI] Yes, coordinator 61 films it on a disposable save. [/AI]
 
+<a id="tree-mod"></a>
+[OWNER] 12:11, to coordinator 60 · «напишем такую ель нашим модом KrinikOblivionChristmassTree» 12:12 «Только чтобы всех этих предметов 3Д модели были на ели, а не предметв. Чтобы подобрать нельзя было» 12:12 «Имя исправь мода, пожалуйста» [AI] The name is KrinikOblivionChristmasTree. [The plan](ideas/oblivion/47_christmas_tree.md). [/AI]
+
+<a id="tree-place-and-days"></a>
+[OWNER] 12:14, to coordinator 60 · «В 0.6.0 постараемся сделать. Ель стоит рядом с Брумой с 24-го декабря до 7-января по времени игрока включительно. Конкретное место ели дашь мне выбрать» 12:15, to coordinator 61 · «Название мода ели рождественской исправь, пожалуйста» 12:17 «Можно даже свою ель поставить, если красивую не найдём, можно даже внутри Брумы» 12:40 «А еще сигильских камней, и там есть еще руны какие-то цветные?» [AI] A goal for 0.6.0 and no promise. The clock of the computer of the player, every year. The name was right since 12:13. [/AI]
+
 <a id="issue-51-stays"></a>
 [OWNER] 12:08, to coordinator 60, on issue 51 · «"Публичное обещание" я не против» [AI] The milestone Mod Pack 0.6.0 and the sentence that 0.5.0 holds the same files stay. [/AI]
 

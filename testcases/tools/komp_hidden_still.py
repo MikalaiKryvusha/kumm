@@ -6,9 +6,11 @@ a hidden desktop · testcases/reports/2026-12-23_komp044_names.md]
 """
 import ctypes as ct
 import ctypes.wintypes as wt
+from pathlib import Path
 import subprocess
 
 user, gdi = ct.WinDLL("user32"), ct.WinDLL("gdi32")
+HOLD = Path(__file__).resolve().parents[2]/".work/tmp/no_snap"
 for f, r, a in ((user.GetWindowDC, wt.HDC, [wt.HWND]), (gdi.CreateCompatibleDC, wt.HDC, [wt.HDC]), (gdi.CreateCompatibleBitmap, wt.HBITMAP, [wt.HDC, ct.c_int, ct.c_int]),
                 (gdi.SelectObject, wt.HGDIOBJ, [wt.HDC, wt.HGDIOBJ]), (user.PrintWindow, wt.BOOL, [wt.HWND, wt.HDC, wt.UINT]),
                 (gdi.GetDIBits, ct.c_int, [wt.HDC, wt.HBITMAP, wt.UINT, wt.UINT, ct.c_void_p, ct.c_void_p, wt.UINT]), (gdi.DeleteObject, wt.BOOL, [wt.HGDIOBJ]),
@@ -35,6 +37,8 @@ def window(pid):
 
 
 def snap(pid, target, width=1600):
+    if HOLD.exists():      # a recording in real time runs beside, PrintWindow would cost it a frame
+        return 0, 0, 0, 0
     user.SetProcessDpiAwarenessContext(ct.c_void_p(-4))
     h = window(pid)
     r = wt.RECT()

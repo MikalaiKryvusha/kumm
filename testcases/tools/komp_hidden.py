@@ -10,6 +10,8 @@ CreateDesktop makes a second Windows desktop in the same session. A process star
 launcher, the game. Real keys and clicks do not reach it, so only cases of the remote fit. The desktop is gone when its last process has ended.
 No cost of the video card here: PresentMon gives MsGPUBusy 0 on this desktop, the frame follows the processor, and equal settings differed by 4.9 ms on
 24 December 2026, .work/sliders8, by 5.6 ms in komp-foliage/series.py. A price of graphics is taken with the game in front.
+KOMP_FRONT=1 in the environment runs the same stand on the visible desktop, for a film in real time: gfxcapture sees no window of a hidden one. Only while the
+screen is ours, house rule 16. The pictures of play.py stay those of PrintWindow. [NOT-TESTED]
 Prints the exit code, everything the program writes goes to the output file. Stills: komp_hidden_still.py, from a process on the same desktop. HighResShot of the game wrote no file.
 """
 import ctypes as ct
@@ -75,6 +77,8 @@ def run(output, command, env=None, name=None):
     kernel.CreateProcessW.argtypes = [wt.LPCWSTR, wt.LPWSTR, ct.c_void_p, ct.c_void_p, wt.BOOL, wt.DWORD, ct.c_void_p, wt.LPCWSTR, ct.POINTER(Startup), ct.POINTER(Process)]
     kernel.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
     kernel.GetExitCodeProcess.argtypes = [wt.HANDLE, ct.POINTER(wt.DWORD)]
+    if not name and os.environ.get("KOMP_FRONT") == "1":     # the visible desktop, for a recording in real time
+        name = "Default"
     if not name:
         name = "Komp" + uuid.uuid4().hex[:12]
         if not user.CreateDesktopW(name, None, None, 0, 0x1ff, None):
