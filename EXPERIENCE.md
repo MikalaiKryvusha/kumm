@@ -19,6 +19,12 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0977 · 2027-01-01 · ❌✅ · #oblivion #architecture #saves #texts #owner
+**Context:** the letter of the tree should know its year. I told KRINIK that letters with a year of their own want changes of the engine and built a single letter with a year in the save.
+**Result:** ❌ Research 203 of 24 December, chapter 4, had the factory of the game and the book among its kinds. He had to explain the mechanism himself. ✅ Forty minutes later the factory made the letter: a record by the recipe of the altar, two jumps in the writer of the save, a name with the year as an argument of the text.
+**Lesson:** the way the game does the same thing is looked up in our own researches before the first design, and a limit is named only with the place in the code. Three short readings of the executable were cheaper than the wrong variant.
+**Trigger:** the words «engine change», «cannot», «table for every case» in my own design → grep researches/ and the game map for factory, record, text first.   → link: HOUSE_RULES.md rule 56 point 4, ideas/oblivion/47_christmas_tree.md
+
 ### EXP-0976 · 2027-01-01 · ❌ · #tree #design #table #owner
 
 **What happened.** KRINIK had asked for a letter with the figure of the year put in when the tree appears. Twenty finished letters were made, 2027 to 2046, in the plugin, in both tables of text and in the model map. The audit called the end in 2046 harmless, coordinator 65 first let it be and then made the list longer, 73 years.
