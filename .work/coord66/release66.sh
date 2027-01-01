@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 exec python -B -X utf8 - "$@" <<'PY'
 import hashlib
+from datetime import date
 import json
 import os
 from pathlib import Path
@@ -59,8 +60,10 @@ def accepted():
         key, _, value = line.partition("=")
         require(key not in data and value.strip(), "empty or duplicate " + key)
         data[key] = value.strip()
-    require(data.keys() == {"PRIVATE", "PUBLIC", "CATALOG_SHA256", "PACK", "STAGE", "REVIEW", "AGREEMENT"},
+    require(data.keys() == {"PRIVATE", "PUBLIC", "CATALOG_SHA256", "PACK", "STAGE", "REVIEW", "AGREEMENT", "RELEASE_DATE"},
             "check release.env keys")
+    require(date.fromisoformat(data["RELEASE_DATE"]).isoformat() == data["RELEASE_DATE"], "bad release date")
+    os.environ["KOMP_RELEASE_DATE"] = data["RELEASE_DATE"]
     private, public, digest = (data[key] for key in ("PRIVATE", "PUBLIC", "CATALOG_SHA256"))
     require(all(re.fullmatch("[0-9a-f]{40}", s) for s in (private, public)), "need full commit IDs")
     build = f"KOMP {V} {private} {public} {digest}"
@@ -124,7 +127,11 @@ def expected_docs(public):
         (docs / "README.md").write_bytes(blob(public + ":README.md"))
         git(docs, "apply", "--no-index", "--include=" + ROAD, K / ".work/coord50/media/README-at-release.patch")
         sp.run([*PYTHON, root / tool, "0.5.0", V, "0.7.0", "write"], check=True, stdout=sp.PIPE)
-        return {name: (docs / name).read_bytes().replace(b"\r\n", b"\n") for name in ("README.md", ROAD)}
+        readme = document(docs / "README.md")
+        for language in ("english", "русский"):
+            row = f"| [{V}]({SITE}/blob/main/{NOTES}#{language}) | {os.environ['KOMP_RELEASE_DATE']} | "
+            require(readme.count(row.encode()) == 1, "check README version history and writer patch")
+        return {"README.md": readme, ROAD: (docs / ROAD).read_bytes().replace(b"\r\n", b"\n")}
 
 
 def heads(private, public, step):

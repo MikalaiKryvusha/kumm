@@ -189,7 +189,7 @@ class Rehearsal(Breaks):
         exec(compile(source or self.driver, "release66.sh", "exec"), ns)
         ns.update(ORIGINS={k: v.as_posix() for k, v in self.remotes.items()},
                   sp=SimpleNamespace(check_output=self.output, run=self.run, check_call=self.call, PIPE=sp.PIPE),
-                  os=SimpleNamespace(replace=self.replace, devnull=os.devnull))
+                  os=SimpleNamespace(replace=self.replace, devnull=os.devnull, environ=os.environ))
         self.ns = ns
         self.publish = module(publisher, "komp043_publish.py")
         self.publish.update(gh=self.gh, pictured=lambda _: True)
@@ -200,10 +200,13 @@ class Rehearsal(Breaks):
         put(self.t / WRITER, (SOURCE / WRITER).read_bytes())
         put(self.g / NOTES, "notes\n")
         # Use the actual eight places checked by the 0.6 writer, even after the working README advances.
-        put(self.g / "README.md", sp.check_output(["git", "-C", SOURCE / "github", "show", "6fce83a:README.md"]))
+        put(self.g / "README.md", sp.check_output(["git", "-C", SOURCE / "github", "show",
+                                                   "cf50c95b0b9fbd639ec69aa5a47215d8896ff0da:README.md"]))
         for repo, remote in self.remotes.items():
             git(self.root, "init", "-q", "--bare", remote)
             git(repo, "init", "-q", "-b", BRANCH)
+            if repo == self.t and b"KOMP_RELEASE_DATE" not in (repo / WRITER).read_bytes():
+                git(repo, "apply", ROOT / ".work/coord66/readme_history.patch")
             git(repo, "remote", "add", "origin", remote.as_posix())
             git(repo, "commit", "-qm", "base", "--allow-empty")
             git(repo, "push", "-q", "origin", "HEAD:main", "HEAD:0.6.0")
@@ -229,7 +232,7 @@ class Rehearsal(Breaks):
         put(self.review, build + "STRICT REVIEW: CLEAN\n")
         put(self.agreement, build + "KRINIK: APPROVED\nQUOTE=fixture only\n")
         self.inputs = dict(PRIVATE=private, PUBLIC=public, CATALOG_SHA256=digest, PACK=self.pack, STAGE=self.stage,
-                           REVIEW=self.review, AGREEMENT=self.agreement)
+                           REVIEW=self.review, AGREEMENT=self.agreement, RELEASE_DATE="2027-01-02")
         self.config()
 
     def config(self, **edits):
@@ -343,6 +346,7 @@ class Rehearsal(Breaks):
         r = lambda: self.step("readme")
         self.replay(r, ["README.md", Path(ROAD).name, "add public", "commit public"])
         need(git(self.g, "rev-parse", "HEAD^") == self.inputs["PUBLIC"], "more than one README commit")
+        need((self.g / "README.md").read_bytes().count(b"| 2027-01-02 |") == 2, "wrong publication date")
         need(b"Plans after 0.6.0" in (self.g / "README.md").read_bytes() and
              (self.g / ROAD).is_file() and not git(self.g, "status", "--porcelain"), "wrong docs")
         m = lambda: self.step("merge")
@@ -387,10 +391,16 @@ class Rehearsal(Breaks):
 
 def main():
     start = time.monotonic()
+    installation = Path(shutil.which("git")).parents[1]
+    bash = installation / "bin/bash.exe"
     env = dict(GIT_ALLOW_PROTOCOL="file", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
                GIT_AUTHOR_NAME="Fixture", GIT_AUTHOR_EMAIL="local@example.invalid",
                GIT_COMMITTER_NAME="Fixture", GIT_COMMITTER_EMAIL="local@example.invalid", GIT_CONFIG_COUNT="1",
                GIT_CONFIG_KEY_0="core.autocrlf", GIT_CONFIG_VALUE_0="true")
+    # Avoid an extra Windows launcher process per Git read on this workstation.
+    native = installation / "mingw64/bin"
+    if (native / "git.exe").is_file():
+        env["PATH"] = os.pathsep.join((str(native), str(installation / "bin"), os.environ["PATH"]))
     for key in list(os.environ):
         if key.startswith("GIT_"):
             del os.environ[key]
@@ -400,7 +410,6 @@ def main():
         sim = Rehearsal(root)
         put(sim.here / "release66.sh", SCRIPT)
         put(sim.env, "PRIVATE=\n")
-        bash = Path(shutil.which("git")).parents[1] / "bin/bash.exe"
         bash = bash if bash.is_file() else "bash"
         result = sp.run([bash, sim.here / "release66.sh", "ready"], capture_output=True)
         need(result.returncode and b"empty or duplicate PRIVATE" in result.stderr, result)

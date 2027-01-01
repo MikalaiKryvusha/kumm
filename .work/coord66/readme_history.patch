@@ -1,0 +1,31 @@
+--- a/tools/pack050/readme_release.py
++++ b/tools/pack050/readme_release.py
+@@ -5,5 +5,7 @@
+ It takes the place of a patch that went stale with every new row of the README. Nothing is changed before the word of KRINIK to publish. Pictures keep the folder
+ of the version they were made for. [NOT-TESTED] with write, only the dry way was run.
+ """
++import os
+ import sys
++from datetime import date
+ from pathlib import Path
+@@ -26,6 +28,20 @@
+     raise SystemExit("\n".join(faults))
+ for a, b in (*PLACES, GUIDE):
+     text = text.replace(a, b)
++# Use the coordinator's fixed Minsk release date on every retry.
++if new == "0.6.0":
++    released = date.fromisoformat(os.environ["KOMP_RELEASE_DATE"]).isoformat()
++    history = "https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/blob/main/docs/releases/"
++    highlights = {
++        "english": "In Bruma, townsfolk gather around the Christmas tree in the evening, and a present awaits your character.",
++        "русский": "Вечером горожане собираются у рождественской ели в Бруме, а под ёлкой героя ждёт подарок.",
++    }
++    for language, summary in highlights.items():
++        anchor = f"| [{old}]({history}{old}.md#{language}) |"
++        row = f"| [{new}]({history}{new}.md#{language}) | {released} | {summary} |"
++        if text.count(anchor) != 1 or f"| [{new}]({history}{new}.md#{language}) |" in text:
++            raise SystemExit(f"check the pack history for {language}")
++        text = text.replace(anchor, row + ("\r\n" if "\r\n" in text else "\n") + anchor)
+ left = [n for n, line in enumerate(text.splitlines(), 1) if old in line and f"/media/{old}/" not in line]
+ print(f"{len(PLACES) + 2} places, {old} still stands in the lines", left)
+ if not (README.parent / f"docs/releases/roadmap-{later}.md").exists():
