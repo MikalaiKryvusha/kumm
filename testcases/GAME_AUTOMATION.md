@@ -1,5 +1,9 @@
 # Game automation · operator entry
 
+UE4SS-mcp v0.2.3 lost Cyrillic in input literals with default JSON escapes. A process-local UTF-8 serializer passed repeated round trips. [Controls](reports/2027-01-01_agent_tools.md#pipe-observations). Never carry a handle into another game process. For UEBridge on this Windows host, set PYTHONUTF8=0 and PYTHONIOENCODING=utf-8 only for the Python child when checking status via tasklist. Treat the two clients as temporary tools and retain primary checks.
+
+Verify the current speaker and active dialogue before using ButtonsVisibility.bBarter. [Agni refusal](reports/2027-01-01_agent_tools.md#agni) · the inactive model had a true flag.
+
 A 72 by 72 theft reticle search took 0.0862 ms median on decoded 0287, compared with 14.5484 ms across the frame. [Evidence and the new offline play summary](reports/2027-01-01_agent_tools.md#play-summary). Start diagnosis with route_timing.py --changes on the play log. The last reported focus can have the right label and a different reference. [Railing case](reports/2027-01-01_agent_tools.md#barrel-and-fence).
 
 In d39 Full RU the same container widget remained allocated after Close with bIsActive false. [Three observations](reports/2027-01-01_agent_tools.md#drawer-in-withers-lodge). Keep the active widget test in screen.lua. A class search cannot prove that the window is open.

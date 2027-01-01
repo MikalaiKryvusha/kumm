@@ -1,5 +1,9 @@
 # Oblivion Remastered · start here before a game operation
 
+Nerussa offered barter on day 1 after 11:00, with SQ08 at 0. No barter was offered at about 02:00. [Wawnet](../../testcases/reports/2027-01-01_agent_tools.md#wawnet). On a fresh disposable branch use WawnetInnTavern, verify cell 31349, Nerussa BB9CC on BB9CB and no 185DCD. Pair near with dialogue before she walks away. Reject a stale name without the right reference. Check the original service and actual button.
+
+Agni has bBarter false during her opening quest conversation. After declining, the inactive dialogue model had bBarter true but an empty speaker. [Agni check](../../testcases/reports/2027-01-01_agent_tools.md#agni). Use an actual available merchant and verify all current conditions before input.
+
 On d39 approach ShipKeyBarrel 4E8A from inside AnvilTheFocsle through 4E86, then MoveTo the loaded barrel with offsets -85 0 70. [Two successful visits](../../testcases/reports/2027-01-01_agent_tools.md#barrel-and-fence). Direct cow to the quay and distant console placement by the door can leave the hero under water. Do not retry those routes.
 
 In d39 Full RU the same container widget remained allocated after Close with bIsActive false. [Drawer A9D7](../../testcases/reports/2027-01-01_agent_tools.md#drawer-in-withers-lodge). Use `go coc KrinikWitherHome`, check WithersLodge:805, separate merchant DB1D from player storage.

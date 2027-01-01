@@ -1,5 +1,9 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[Wawnet](../../testcases/reports/2027-01-01_agent_tools.md#wawnet) · d39 RU sale rows and flags. [Dialogue services](../../../OblivionRemastered/researches/132_instances.md#dialogue-services) lists the controls for training and trading.
+
+[Dialogue services](../../testcases/reports/2027-01-01_agent_tools.md#agni) · LegacyDialogMenuButtonVisibility can persist with no active seller. [Notebook](../../../OblivionRemastered/researches/132_instances.md#dialogue-services).
+
 [Anvil ship key](../../testcases/reports/2027-01-01_agent_tools.md#barrel-and-fence) · same TES reference, different UE actor names across visits. A familiar action label can accompany a different physical hit. Keep the ID and permission checks.
 
 [Drawer menu lifetime](../../testcases/reports/2027-01-01_agent_tools.md#drawer-in-withers-lodge) · UEBridge observed bIsActive while the primary remote controlled the transaction. [Notebook](../../../OblivionRemastered/researches/132_instances.md#manor-reload).
