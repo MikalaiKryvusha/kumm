@@ -8,7 +8,7 @@
 
 **Primary shift.** Coordinator 66, chat a9898e95-ca51-4c02-983d-c87f5aa15677, 19:05 to 20:10, hands over with a full window. [Engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
-🤝 **Helper `release66`,** Codex, chat 46c755d9-2524-4927-9f45-212e29be5301, works. The history of the versions is delivered, 846acd2 of feature/version-history, worktree .work/ft_history, [plan 94](plans/94_komp_version_history.md), he waits for the four pictures and goes on with [npc_generation] of 0.7.0. KRINIK writes to him himself.
+🤝 **Helper `release66`,** Codex, chat 46c755d9-2524-4927-9f45-212e29be5301, works. The history of the versions is delivered, 846acd2 of feature/version-history, worktree .work/ft_history, [plan 94](plans/94_komp_version_history.md), he waits for the four pictures and goes on with [npc_generation] of 0.7.0: 6e2a0c1 and 9d60000 of feature/creature-generator, report .work/ft_creature_generator/testcases/reports/2027-01-01_release66.md, next the refusal of a write before a transfer. KRINIK writes to him himself.
 
 🔴 **1. The crash, first work.** [Bug 340](bugs/340_komp_ninth_quick_load.md): the ninth quick load in a row at the Broken Barrel ended d47. Fresh game, same place, without Bruma, then the same on 0.5.0. Its plan stands in the bug. He knows it since 20:02.
 
@@ -18,7 +18,7 @@
    3. The English edition and German there, for the letter and the question of DeleteSpells.
    4. ❓ **Open to him:** a guard against a clock set forward. Advised: the number of the start of Windows, KUSER_SHARED_DATA.BootId, and the date of that start go into the save, the same start with another date gives no gift. His «да» puts it into 0.6.0, without it 0.7.0. Local time is decided.
 
-🔧 **3. The findings of the first review,** .work/audit65/audit.md, all six repaired. Seen in the game: Goblin Trouble with the totem, the champions, the letter. The eleven containers by the files, in the game once more with a control chest the hero has LEFT while the days run, 05494C in TimberscarHollow. The steps of the release bear a second run, .work/coord66/release66.sh with release.env, KUMM 49cdf11f.
+🔧 **3. The findings of the first review,** .work/audit65/audit.md, all six repaired. Seen in the game: Goblin Trouble with the totem, the champions, the letter. The eleven containers by the files, in the game once more with a control chest the hero has LEFT while the days run, 05494C in TimberscarHollow. The steps of the release bear a second run, .work/coord66/release66.sh with release.env, KUMM 3f1f441c.
 
 📖 **4. Into the next build:** the guide with «История версий» as text, and docs/VERSION_HISTORY.md with 24 pictures, both in 846acd2 of feature/version-history, guide 75 pages, the last print is ours. His words: history of the pack and the launcher in one order of time, pictures only in the separate document. Merge the branch into feature/060-integration, apply .work/coord66/readme_history.patch in the private half. Four pictures are to be shot, RU and EN: 0.3.0 a talk in the Imperial City with subtitles, 0.4.0 four rings worn in the inventory, into .work/coord66/history_shots, tell release66. Tell KRINIK when it is done, he asked twice.
 
