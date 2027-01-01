@@ -21,6 +21,9 @@
 <a id="reviews-before-release"></a>
 [OWNER] 21:10, on the crash of quick loads found in the module of the breath · «Вот для этого и нужны ревью и аудиты кода прежде, чем релизить.» [AI] House rule 63, point 0, holds. The crash came out of a question of the strict review. [/AI]
 
+<a id="remarks-of-two-days"></a>
+[OWNER] 21:22, on a list of 141 of his remarks on 0.6.0 · «… какой … 141 пункт.... Я имел в виду сегодняшние-вчерашние замечания по 0.6.0» [AI] The list he agrees to behind a clean round holds his words of 31 December and 1 January alone, one page on the phone, reports/komp060_remarks_ru.md. The long comparison stays a note of ours. House rule 63, point 0, says so now. [/AI]
+
 <a id="coord66-words"></a>
 ## 1 January 2027 · Coordinator 66
 

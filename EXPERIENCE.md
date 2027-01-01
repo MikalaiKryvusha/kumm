@@ -19,6 +19,12 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0978 · 2027-01-01 · ❌ · #oblivion #crash #ue4ss #control #method #owner
+**Context:** the game fell behind quick loads, bug 340. I took Lua mods out of the running game by UninstallMod and counted loads: all out, three out, one out, each time 25 of 25 held. I told KRINIK «confirmed, the breath is guilty».
+**Result:** ❌ False in 6 minutes. The same code inside the remote held as well, and so did a series with the breath in and a harmless mod out. All clean series shared one thing, the call of UninstallMod, and no fallen one had it. The one control I had made, every mod in, lacked the call too, so it could not show this.
+**Lesson:** the control of an elimination carries the intervention itself and leaves the suspect in: take a harmless part out first. Before the word «confirmed» list what ALL clean runs have in common and what ALL red runs have in common, the suspect has to be the only entry.
+**Trigger:** a part is removed by a tool and the fault goes away → one run with the tool used on something harmless, then the verdict.   → link: bugs/340_komp_ninth_quick_load.md
+
 ### EXP-0977 · 2027-01-01 · ❌✅ · #oblivion #architecture #saves #texts #owner
 **Context:** the letter of the tree should know its year. I told KRINIK that letters with a year of their own want changes of the engine and built a single letter with a year in the save.
 **Result:** ❌ Research 203 of 24 December, chapter 4, had the factory of the game and the book among its kinds. He had to explain the mechanism himself. ✅ Forty minutes later the factory made the letter: a record by the recipe of the altar, two jumps in the writer of the save, a name with the year as an argument of the text.
