@@ -22,6 +22,8 @@ A reference a plugin has placed owns two or three actors in Unreal. All but one 
 
 Again on d34 without our module, run d34ruherd56a, `go cow Tamriel 4 -2` and back to `4 10`: 1299 actors, then 2518, then 3401, 813 references with two and then three.
 
+A quick load in the same place does it too, d35rupace57a at 03:57: 615 statics of Empire Heart before, 1230 after, 1090 references with one shown and one hidden actor each, none with two shown, none missing.
+
 Others of the pack are among them, 23, 17, 10 and 4A, so 0.5.0 has it too.
 
 ## Forensics

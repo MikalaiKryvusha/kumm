@@ -16,5 +16,8 @@ world = json.loads((WORK/"coord33/runs"/run/"world19.json").read_text("utf8"))
 copies = WORK/os.environ.get("SEAT", "coord063")/("pair_" + run)
 stand = Stand(run, run[3:5], os.environ.get("TRIAL_VOICE", "SynthVoiceRu"))
 cam = quick(stand.camera(copies, digest((copies/"installation.json").read_bytes()), world["session"], world["pid"], world["started"], n))
-print(time.strftime("%H:%M:%S"), cam.lua(script.read_text("utf8"), sys.argv[4] if len(sys.argv) > 4 else ""))
+# An answer with ERROR closes the client of a run for good, d33rupacing56a and d35rupace57a were lost that way. So a fault of the script comes back
+# as the text FAULT and the run lives on. [NOT-TESTED]
+body = "local fine, said = pcall(function()\n" + script.read_text("utf8") + "\nend)\nreturn fine and tostring(said) or \"FAULT \" .. tostring(said)"
+print(time.strftime("%H:%M:%S"), cam.lua(body, sys.argv[4] if len(sys.argv) > 4 else ""))
 print("next", cam.desk.n)

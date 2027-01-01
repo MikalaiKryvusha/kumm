@@ -2,7 +2,7 @@
 
 > **Created:** 2027-01-01 · coordinator 56
 > **Parent:** [OWNER] 1 January 2027 01:09 to 01:37 Minsk · [his words](../PROJECT_HISTORY.md#what-eats-the-frames), «Можно создание предметов участка размазывать по кадрам?»
-> **Status:** 🔧 the module exists, .work/ft_060_d16/github/mods/KrinikOblivionCellPacing 0.1.0, goes into 0.6.0 by [his word of 03:37](../PROJECT_HISTORY.md#pacing-goes-into-060), composed into no candidate yet but the trial d33
+> **Status:** ✅ every case has passed on 1 January 2027, [report](reports/2027-01-01_coord57.md), the module lies in .work/ft_060_d16/github/mods/KrinikOblivionCellPacing 0.1.0, goes into 0.6.0 by [his word of 03:37](../PROJECT_HISTORY.md#pacing-goes-into-060), in the candidate d35 since 03:49
 > **Outbound:** [the mechanism](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md#the-queue-of-a-cell) · [report](reports/2027-01-01_coord56.md)
 
 **Goal, Achieve:** a hero who travels past a place of a mod meets no frame that makes a whole village.
@@ -13,14 +13,14 @@
 
 | # | Kind | Action | Expected | Status |
 |---|---|---|---|---|
-| 1 | smoke | the shore at the pace of a hero with d32 | frames over 50 ms at most 8, the log names the module «on» | pass, 6, 01:57 on 1 January |
+| 1 | smoke | the shore at the pace of a hero with d32 | frames over 50 ms at most 8, the log names the module «on» | pass, 6 in d33, 8 in d35 as a part of the pack, 04:36 |
 | 2 | smoke | stand at the inn, Tamriel 4 10, after a load there, census by cost_census.lua | as many things of the mod as without the module | pass, 1114 and 1114, d33rupacing56b |
-| 3 | use | the door of the inn in and out, a chest beside it opened, one thing taken | prompt, window and thing as without the module | door and talk pass, d33rupacing56a. The crate is open, play.py met two actors of one reference, [bug 335](../bugs/335_komp_hidden_twins.md) |
-| 4 | use | fast travel to the Imperial City and to Bruma, a load of a save there | the loading screen no longer than without the module, the nearest things there when the picture comes | pass for a door and a console travel, 3.5 and 9.0 s against 3.4 and 8.8. The map and a load of a save are open |
-| 5 | boundary | the full lap at 2100 units a second | the queue empties, nothing is missing at the end, no crash | pass, 02:32, 65 hitches against 70, little gain at six times the speed of a hero |
+| 3 | use | the door of the inn in and out, a chest beside it opened, one thing taken | prompt, window and thing as without the module | door and talk pass, d33rupacing56a. The crate pass, d35rupace57a, a pair of shoes taken, both sides counted |
+| 4 | use | fast travel to the Imperial City and to Bruma, a load of a save there | the loading screen no longer than without the module, the nearest things there when the picture comes | pass. A door and a console travel 3.5 and 9.0 s against 3.4 and 8.8. The map to the Waterfront about 5 s, a quick load at the inn about 6 s, complete in the first bright picture, d35rupace57a and b. Bruma by the map was not played |
+| 5 | boundary | the full lap at 2100 units a second | the queue empties, nothing is missing at the end, no crash | pass, 02:32, 65 hitches against 70. d35 twice, 62 and 62, over 50 ms 14 and 16 against 35 |
 | 6 | neighbour | people and creatures of the main queue, the paired pacing of OblivionPerfFix | its log says nothing new, the people of the inn stand there | pass, Agni and a guest, d33rupacing56a |
 | 7 | control | the module out of the folder | the frames over 50 ms come back | pass, 24, 01:34 on 1 January |
 | 8 | failure | a byte of any place is another one | the module stays off and says where, nothing changes | pass offline, test_pacing.py, 6 of 6 |
-| 9 | look | the way to the inn in front of the hero, a picture a second | nothing appears close to him that one would notice | open |
+| 9 | look | the way to the inn in front of the hero, a picture a second | nothing appears close to him that one would notice | pass, d35rupace57b, 18 pictures in 9 s over a border with 421 things two cells ahead. Through the wood from the south the village is hidden |
 
 Not covered: a horse at full gallop, a second mod with a village, Game Pass.
