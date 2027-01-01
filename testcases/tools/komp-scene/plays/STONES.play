@@ -1,0 +1,11 @@
+# Vilverin, the first ruin of a new hero. Mod 1895 puts stones of its own in the place of those of the game, without the model map none exists.
+# No case here, the pass is written by STONES_TAKE.play alone. Between the two halves the operator sends trial/stand_by.lua 31001EDC by lua_once.py, near finds no place beside a glowing stone. Bug 322.
+window world
+rays
+cmd tai
+cmd tcai
+have player Oblivion:191 0
+have player Oblivion:194 0
+go coc Vilverin03
+cell Oblivion:463F4
+window world

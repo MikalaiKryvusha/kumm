@@ -1,0 +1,16 @@
+# The second half of STONES.play, the hero stands beside 1EDC. One press, one stone, the thing gone. The Varla stone 1ED1 stands in a cage,
+# so the engine's own Activate of the hero takes it.
+case STONES RespawningVarlaAndWelkyndStones
+window world
+cell Oblivion:463F4
+dry
+have player Oblivion:191 0
+view stone_before
+use RespawningVarlaAndWelkyndStones:1EDC | Велкиндский камень | Активировать | gone
+have player Oblivion:191 1
+disabled RespawningVarlaAndWelkyndStones:1EDC
+have player Oblivion:194 0
+cmd "{RespawningVarlaAndWelkyndStones:1ED1}".activate player 1
+have player Oblivion:194 1
+disabled RespawningVarlaAndWelkyndStones:1ED1
+window world

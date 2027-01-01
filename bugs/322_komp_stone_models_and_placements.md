@@ -1,6 +1,6 @@
 # Bug 322 · Varla and Welkynd stone visibility and five unmatched placements
 
-**Status:** open investigation, S2 risk. No live visibility verdict. Full 0.6.0 d6 and d7, 28 December 2026. Preserve each pickup, the single reward and the agreed cell reset. Fixed is outside this change.
+**Status:** the cause is proven and repaired on the stand on 1 January 2027, d40 carries it. Severity S2, every player of Full misses 722 stones in 86 ruins. Full 0.5.0 has the same files. Fixed is outside this change. The five unmatched placements below stay open and hold nothing up.
 
 ## Evidence
 
@@ -24,6 +24,19 @@ AltarESPMain.esp also moves 05DAC3 and 0A05E0 slightly in height before the ston
 ## 28 December · Full d8 and the winning placements
 
 The table above compares against Oblivion.esm alone. The [d8 audit](../testcases/reports/2026-12-28_komp060_team30.md) found 193 AltarESPMain overrides. In Belda02 the distance from 0252E2 to 000F02 changes from zero to 6.0015. The remaining distance from 025354 is 2.5408. The nearest original for 000F02 has therefore changed. Preserve both identities for the live comparison. In Piukanda the nearest replacement for 0A05E0 lies 512.006 units away and already matches 0A05BF. The five unpaired positions are geometric evidence only. Do not infer the number of lost pickups.
+
+## 1 January 2027 · The stones did not exist, two lines bring them back
+
+INTENT: the plugin switches the stones of the game off and puts its own in their places. The player shall see, take and later find them again, the word of KRINIK in plan 180, card 1895. In d39 not one of the 722 was made.
+
+- **Cause.** Unreal makes a placed thing only when its record has an entry in TESSync.AllForms. 000ED9 and 000EDA had none. The author ships a model map and names it as a must on [his page](https://www.nexusmods.com/oblivionremastered/mods/1895), it never came into the pack. The inventory of 0.1.0 had noted the missing file, games/OblivionRemastered/FULL_010_INVENTORY.md.
+- **Control.** In one room the same console line made both stones of the game and neither of the two of the mod, [run 1](../testcases/reports/2027-01-01_coord60.md#stones).
+- **Repair.** Data/SyncMap/RespawningVarlaAndWelkyndStones.ini with VarlaStone and WelkyndStone of the game, composer row tools/pack050/stone_models.py, Full alone. MSPR reads it at the start.
+- **Seen with it.** Anutwyll02 and Vilverin03, the prompt, one stone for one press, the count kept over a load, both back after five days and taken again.
+
+TWINS: 39 records without a model in every Full variant, counted with their placements by .work/coord60/missing.py. 722 placements are the two stones. 26 activators and two trigger zones of the Unofficial Patch are placed once each and are helpers nobody is meant to see. The other records, two of Little Locations, the tome of the guild, five robes and the token of the shops, stand nowhere in the world. None of them is a thing a player misses.
+
+Fixing: this session, d40.
 
 ## Acceptance
 

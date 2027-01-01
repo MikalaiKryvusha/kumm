@@ -210,6 +210,23 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0965 · 2027-01-01 · ❌→✅ · #oblivion #mods #syncmap #testing #review
+class: inherited-remark-hides-a-missing-thing
+mechanized: play STONES.play and STONES_TAKE.play, the row stone_models of the composer refuses another plugin
+**Context:** 722 Varla and Welkynd stones of mod 1895 did not exist for the hero in any Full pack up to d39 and 0.5.0. sync_map_check.py had named both records in every run, in the list «inherited», and bug 322 stood open for four days with «no visibility verdict».
+**Tried / did:** went there. `no such object here`, a census of the room by plugin, then the control: one console line makes the stone of the game and not the stone of the mod.
+**Result:** ✅ two lines of a model map. The author asks for them on his page, our own inventory of the first pack had noted the missing file.
+**Lesson:** a remark that is old is no remark that is harmless. Ask of every inherited row how many things of it are placed, .work/coord60/missing.py did it in a second: 722 of 750 placements belonged to these two rows, the rest are triggers nobody sees. And an optional file on the page of a mod is read as a question, what is missing without it.
+**Trigger:** a check says «inherited, unchanged» → count what a player loses by it before the word «known».   → [bug 322](bugs/322_komp_stone_models_and_placements.md)
+
+### EXP-0964 · 2027-01-01 · ❌→✅ · #oblivion #cpp #hooks #review
+class: the-object-is-gone-when-the-second-hook-comes
+mechanized: test_deleted_queue and test_pause in github/mods/KrinikOblivionCellPacing/test_pacing.py
+**Context:** KrinikOblivionCellPacing holds a queue of the game from the call before a run to the call after it. All laps and ten cases had passed.
+**Result:** ❌ the run itself can end the queue, the game deletes it and the second call wrote into freed memory. ✅ The independent reviewer found it by following the answer 4 in the executable. No play can show such a fault.
+**Lesson:** a pointer kept over a call of the game needs the question «who deletes it in there», answered in the code of the game. And a state that only a further event clears, here the end of a wait, needs a test with a long pause.
+**Trigger:** two hooks around one call share a pointer → read every return of that call first.   → [bug 338](bugs/338_komp_pacing_freed_queue.md)
+
 ### EXP-0963 · 2027-01-01 · ❌ · #oblivion #localization #art
 class: proven-by-the-model-seen-by-nobody
 none-cheap: a translated interaction label cannot identify lettering painted on the object's surface.

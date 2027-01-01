@@ -515,6 +515,26 @@
   ],
   "seen": "2026-12-30 18:49 coord061: magic_delete_en.webp, 4K, the question Delete the spell Starlight with No in front, the footer Shift + LMB Delete below"
  },
+ "STONES@full/ru/SynthVoiceRu": {
+  "names": [
+   "RespawningVarlaAndWelkyndStones"
+  ],
+  "digest": "6b24f935bfd00409251aa3e8df658ccc36de1718f1acca841433be66e33e22bf",
+  "files": [
+   "OblivionRemastered/Content/Dev/ObvData/Data/RespawningVarlaAndWelkyndStones.esp|82e57c2ba0d7f5b0",
+   "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/RespawningVarlaAndWelkyndStones.ini|eda31cee0a9322c0"
+  ],
+  "report": ".work/plays/d40rufinal60d",
+  "build": "d40",
+  "at": "2027-01-01 10:43",
+  "edition": "full",
+  "language": "ru",
+  "voice": "SynthVoiceRu",
+  "look": [
+   "stone_before.webp"
+  ],
+  "seen": "2027-01-01 10:43 the stone glows in its holder, prompt and hand visible, frame stone_before"
+ },
  "WATERFRONT_EN@full/en/original": {
   "names": [
    "LI_EmpireHeart",

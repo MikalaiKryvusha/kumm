@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+D40 Full RU, Vilverin03, `go coc Vilverin03`: the Welkynd stone 1EDC and the Varla stone 1ED1 of slot 31. `near` finds no place beside a glowing stone, its sphere counts as its size, use trial/stand_by.lua 31001EDC. The Varla stone stands in a cage, `"31001ED1".activate player 1` takes it. Anutwyll02 has its stones over a pit, do not move the hero there by offsets. [Runs d39rustones60a to d40rufinal60d](../../testcases/reports/2027-01-01_coord60.md#stones).
+
 Nerussa offered barter on day 1 after 11:00, with SQ08 at 0. No barter was offered at about 02:00. [Wawnet](../../testcases/reports/2027-01-01_agent_tools.md#wawnet). On a fresh disposable branch use WawnetInnTavern, verify cell 31349, Nerussa BB9CC on BB9CB and no 185DCD. Pair near with dialogue before she walks away. Reject a stale name without the right reference. Check the original service and actual button.
 
 Agni has bBarter false during her opening quest conversation. After declining, the inactive dialogue model had bBarter true but an empty speaker. [Agni check](../../testcases/reports/2027-01-01_agent_tools.md#agni). Use an actual available merchant and verify all current conditions before input.
