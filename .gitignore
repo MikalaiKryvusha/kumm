@@ -97,3 +97,6 @@ tools/hooks/.mod-reconciliation-read.stamp
 # Private multi-round inventory photographs, answers and temporary writes.
 /interviews/decisions/KrinikOblivionIcons*.json*
 /reports/KrinikOblivionIcons*.html
+
+# Ideas of the owner that stay on this machine, his word of 1 January 2027
+ideas/private/
