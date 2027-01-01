@@ -103,16 +103,28 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - [ ] Notes, guide and README in both languages, the row of mod_builds.json, the picture.
 
 <a id="letter"></a>
-## The letter by code, open for coordinator 66
+## The letter comes out of the factory of the game
 
-**Goal.** Achieve: one letter, one text with a place for the year, one AddItem. The year is written once, when the chest gets its gift. Avoid: a list of years anywhere, in the plugin, the tables of text or the model map.
+[His order of 18:57](../../PROJECT_HISTORY.md#letter-by-code) and [of 19:23](../../PROJECT_HISTORY.md#factory-of-the-game).
 
-**What stands.** main.lua counts the year of the clock and writes KrinikTreeYear. The stage gives the gift when KrinikTreeYear > KrinikTreeGiven, both lie in the save, so a clock that is set back brings nothing twice, krinik_tree.py, changed on 1 January 19:00, its offline test passes. The Lua function letter() already writes the lines of the opened window from the words of its language with %d.
+**Goal.** Achieve: every Christmas a new thing with a number, a name and a text of its own. The letter of 2027 stays the letter of 2027. Avoid: a list of years anywhere, in the plugin, the tables of text or the model map.
 
-**The open question, research first.** Where does the single letter keep its own year, so that a letter of 2027 still says 2027 when the one of 2028 lies beside it, and how does the window learn it? Ways seen so far, none tried:
+**How, read in 1.512.105.0 on 1 January 2027.** [The factory in the game map](../../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md#factory-of-books), [research 203, chapter 4](../../../OblivionRemastered/researches/203_item_instances.md).
 
-1. ExtraTimeLeft on the item itself, the way KrinikOblivionSmartSoulGems keeps the charge of a gem: the game copies, compares, saves and loads it for any item. The same library shows the number in the name through the sentence LOC_AS_KrinikGemCharge, so «Рождественское письмо 2027» can be made the same way out of one name. main.cpp, inventoryName, timeOf.
-2. An object script on the book with a variable of its own, set once while it is 0. The engine saves it for each item. How the window in Unreal reads it is unknown.
-3. The year of the last gift alone, KrinikTreeGiven: then every letter in the bag says the last year. Shorter, and a flaw to be named to KRINIK before it is taken.
+1. The plugin holds one book, KrinikTreeLetter 000820, the model. The stage gives it when KrinikTreeYear > KrinikTreeGiven, so a clock that is set back brings nothing twice.
+2. github/mods/KrinikOblivionChristmasTree/main.cpp stands in for the one call of the script command AddItem that gives a thing. For the model it makes a new record by the recipe of the altar: make, copy, name, tell Unreal, enter into the table of forms, enter into the list of the save. Its name is «LOC_FN_KrinikTree_Letter 2027».
+3. The game itself cuts a text with LOC_ at the spaces and puts the words behind the key into {0}, {1} of the sentence, for every table. So one row serves every year and both editions.
+4. The writer of the save left out a made book without an enchantment, two jumps of it lead past the enchantment now.
+5. A book reads its text out of the file of its plugin. A made one has no file, so its text is the row LOC_BK_ of its own name.
+6. main.lua gives the open letter its look and the words of the chosen language, as before.
 
-**Acceptance.** Two letters, of 2027 and 2028, show each its year in the bag and in the window, before and after a save and a load. The year 2150 works without a change of any file. 24 December, 8 January, a clock set forward and back: one gift for a year, none twice. Russian, English and the other languages of the window as before. No table of years is found by a search for 2028 in the plugin, the texts and the model map.
+**Turned down.** A year in the save for a single letter, built at 19:15 and thrown away at 19:30: an old letter would have changed its year. ExtraTimeLeft and script variables on the thing: both would have wanted a row, a name and a window of their own.
+
+**Acceptance.**
+
+- [ ] The letter of 2027 out of the chest, its name in the chest and in the bag, its window.
+- [ ] The gift of the next year brings a second letter. Both lie in the bag in rows of their own and show their own year.
+- [ ] A save and a load in the same game, and a load in a game started anew: both letters as before.
+- [ ] A clock set back gives nothing, the year 2150 works without a change of any file.
+- [ ] English edition, and German there.
+- [x] No year stands in the plugin, the texts and the model map, tree_plugin_test.py.

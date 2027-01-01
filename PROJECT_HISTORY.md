@@ -1,5 +1,23 @@
 # KUMM — Project History (the chronicle)
 
+<a id="coord66-words"></a>
+## 1 January 2027 · Coordinator 66
+
+<a id="agreement-before-upload"></a>
+[OWNER] 19:15 · «Подними в соседней чате помощника Кодекс. Может тебе по 0.6.0 помогать, может делать беклог по 0.7.0» «Приоритет на сегодня: исправления 0.6.0 по моим замечаниям. Строгое ревью до чистого круга, согласование со мной, что всё сделали, как я сказал. Затем заливка и релиз 0.6.0.» [AI] The helper is release66, chat 46c755d9. Behind a clean round he gets the list of his remarks with what was done for each, his yes opens the upload and the release. House rule 63, point 0. [/AI]
+
+<a id="factory-of-the-game"></a>
+[OWNER] 19:23, on my words that one letter would change its year and that letters with a year of their own would want changes of the engine · «Каких … правок движка требуют письма? Почему нельзя генерировать предмет-письмо с новым уникальным ID и новым уникальным текстом???» «В игре нет что ли фабрики предметов? А как ты … качество предметов собираешься делать без этого?» 19:24 · «Почему я должен вам объяснять правильную механику, если вы с игрой работаете и должны знать её лучше меня и досконально? Я хотел бы вам фичи заказывать, а не … находить … в ваших архитектурных решениях и объяснять вам правильные!» [AI] The factory of the game makes the letter now, [the plan](ideas/oblivion/47_christmas_tree.md#letter). Research 203 of 24 December had named the factory and the book among its kinds, I had not opened its chapter 4 before I named a limit. House rule 56, point 4. [/AI]
+
+<a id="version-history"></a>
+[OWNER] 19:30 · «Зачем я спрашивал про историю релизновутсов: хотелось бы сохранять те описания "Что нового" которые делаем для каждого релиза, с картинками и гифками, как дань уважения истории. Чтобы это можно было посмотреть, как развивалась сборка. Регулярно старые релизы из гитаха буду удалять, поэтому нужна локальная копия в хранилище и в репозитории гитхаба, и где-то или в последнем релизе или в РИДМИ делать раздел История Версий, где можно будет почитать, что было Нового в каких версиях, как развивалась сборка.» 19:31 · «Планируй это» 19:35 · «И хоть у нас не сохранились релиз ноутсы 0.3.0. Что делалось в той версии и других — можно восстановить по истории коммитов и коду. Медив материалы фото и гиф можно будет снять новые если старых не сохранилось.» 19:54 · «В руководство пользователя тоже нужно добавить поближе к концу раздел История Версий, где будут текстом лаконично булет-дот списками перечисленны нововведения версий, которые были.» [AI] [Plan 94](plans/94_komp_version_history.md), seat release66. The notes of 0.3.0 were found in releases/0.3.0 of the private repository. [/AI] 19:55 · «В руководстве пользователя История Версий можно только текстом, без медиа материалов» 19:57 · «А вот в README можно было бы с медиа! Я писал, что можно будет кадры фото и гиф снять того, что потеряно - ты решил … эти мои слова послать?» [AI] I had asked the helper for a table of text in the README and had put the shoot behind the release. Every version gets its picture or film there, what is lost is filmed anew in the next runs. [/AI]
+
+<a id="letter-name-and-clock"></a>
+[OWNER] 19:39 · «Новогоднее письмо YYYY» 19:40 · «Новогоднее поздравление YYYY» [AI] The name of the letter from the next build on, in English «New Year's Greeting YYYY». [/AI] 19:41 · «Разрешаю потестировать перевод времени, но ее сломай сне систему» «Если можно на заглушке игре дату подсунуть - так лучше для тестов» [AI] The clock of the machine is never touched, the module alone gets another date. [/AI] 19:42 · «UE5 не умеет время глобально из интернета спрашивать? Будем работать с локальным временем системы?» 19:43 · «Окей, делаем на локальном. Есть идеи простой защиты от перевода времени вперед? Может хранить какие-то мета-признаки времени в предмете письма или в сейве?» [AI] Three ways named, advised: the number of the start of Windows and the date of that start go into the save, the same start with another date means a moved clock and no gift. His yes is awaited, without it the idea goes to 0.7.0. [/AI]
+
+<a id="safe-chapel"></a>
+[OWNER] 19:47 · «Хранилища часовни переделываем на безопасные, которые перманентно хранят положенный в них лут» [AI] Done in d46 and later, home_update.py, eleven containers of the Forgotten Chapel and the watchtower. [/AI]
+
 <a id="coord65-words"></a>
 ## 1 January 2027 · Coordinator 65
 

@@ -130,13 +130,18 @@ def lease():
 """
 
 
-def faster(files):
-    """Take a generated stand, give its host the kept digests and a shorter look for the next request."""
+SPELLS = "OblivionRemastered/Binaries/Win64/MSPR/mods/KrinikOblivionDeleteSpells.dll"
+SPELLS_THEN = "51868bb147a50739c92bf57074915cd57ab0f9259484db7a71d1509800fd3eac"  # written into shore_route44.py in December
+
+
+def faster(files, spells):
+    """Take a generated stand, give its host the kept digests, a shorter look for the next request and the library of DeleteSpells of this build."""
     old = files["manual19.py"]
     text = old.decode("utf8")
     end = '    return code.replace("d1743[a-z0-9]+",'
     need(text.count(end) == 1, "another generated host")
-    text = text.replace(end, "    assert code.count('def current():')==code.count('time.sleep(.15)')==1\n"
+    text = text.replace(end, f"    assert code.count({SPELLS_THEN!r})==1\n    code=code.replace({SPELLS_THEN!r},{pre.pin(spells)!r})\n"
+                        "    assert code.count('def current():')==code.count('time.sleep(.15)')==1\n"
                         "    code=code.replace('def current():'," + repr(FAST + "def current():") + ").replace('time.sleep(.15)','time.sleep(.02)')\n" + end)
     new = text.encode("utf8")
     compile(new, "manual19.py", "exec")
@@ -200,7 +205,7 @@ class Stand:
 
     def template(self):
         """Generate inert bytes in memory, without accepting or creating a receipt."""
-        return faster(self.render.scripts(self.run, self.lang, self.voice))
+        return faster(self.render.scripts(self.run, self.lang, self.voice), self.items[SPELLS]["sha256"])
 
     def installed(self, copies, sha):
         """Bind only the actual installation plus independent byte copies."""
@@ -224,7 +229,7 @@ class Stand:
 
     def bound(self, copies, sha, stage=False):
         private = self.installed(copies, sha)
-        files = faster(self.render.scripts(self.run, self.lang, self.voice, Path(copies), sha))
+        files = faster(self.render.scripts(self.run, self.lang, self.voice, Path(copies), sha), self.items[SPELLS]["sha256"])
         need(self.folder.resolve() == self.folder and self.folder.parents[3] == WORK, "bad stand folder")
         if stage:
             places = [WORK / "coord33" / p for p in (self.run, "runs/" + self.run, "control/" + self.run,

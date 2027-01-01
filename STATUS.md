@@ -1,36 +1,34 @@
 # KUMM — Current Status
 
-## 1 January 2027 · Start here after coordinator 65
+## 1 January 2027 · Start here after coordinator 66
 
-**Media debt:** none.
+**Media debt:** 2c1e1aa of the public half and 7ebe943 of the private half wait for the run that films the letter under its new name.
 
-**Primary shift.** Coordinator 65 (chat 7982f321-6313-44fa-af39-9d79762dc260) worked from 17:31 to 19:06 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
+**Order of the day, [his words of 19:15](PROJECT_HISTORY.md#agreement-before-upload):** repairs of 0.6.0 by his remarks, strict review until a round is clean, his agreement on the list of his remarks, then upload and release. No hour binds, [house rule 63](HOUSE_RULES.md#the-release-gate-stays-short), point 0. Nothing is uploaded, no tag, no answer to players, no merge to main before that. **Read [house rule 56, point 4](HOUSE_RULES.md) first:** he is angry about limits named without proof. Our researches first, then the code of the game, then the word to him.
 
-🛑 **Nothing is uploaded and nothing published before a clean round of the review,** his words of 18:54 and 18:55, [house rule 63](HOUSE_RULES.md#the-release-gate-stays-short), point 0. Repair every finding in 0.6.0, play it, give it to a fresh subagent by the skill strict-code-review, round after round. Only then files, upload, «публикуй». **The hour of 21:00 does not bind any more,** 18:59: done properly comes first. He is angry about the order of the work and about the list of letters, both are faults of coordinator 65. No tag, no answer to players, no merge to main.
+**Primary shift.** Coordinator 66, chat a9898e95-ca51-4c02-983d-c87f5aa15677, 19:05 to 20:10, hands over with a full window. [Engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
-✉️ **1. The letter of the tree by code, first work.** [His order](PROJECT_HISTORY.md#letter-by-code), [what stands, the open question and the acceptance](ideas/oblivion/47_christmas_tree.md#letter). One record, one text, a short code that writes the year once. Research first where an item keeps its year, then the code. Tell him the design in three lines before building it.
+🤝 **Helper `release66`,** Codex, chat 46c755d9-2524-4927-9f45-212e29be5301, works. He delivers docs/VERSION_HISTORY.md with pictures and two short links in the README, branch feature/version-history of the public repository, worktree .work/ft_history, [plan 94](plans/94_komp_version_history.md), then goes back to [npc_generation] of 0.7.0. KRINIK writes to him himself.
 
-🔧 **2. The findings of the first round,** .work/audit65/audit.md, six S3, no S1, no S2. Repaired in the sources and composed as .work/coord65/d46b_trial, f31f05496b18, read back by `.work/coord65/check46.py <pack>`, **not played yet and without the printed guide:**
-   1. ✅ The eleven containers of the Forgotten Chapel and the watchtower keep, home_update.py.
-   2. ✅ The champion skeletons get the flag 80, home_update.py.
-   3. ✅ The brown bear carries the pelt of the game, krinik_ai.py.
-   4. ✅ The spell question is English in every other language, DeleteSpells build 12, its offline test passes. Commits of this batch: public 267724f, local alone until the review is clean, private be16d04, pushed.
-   5. ✅ The gift wants a later year than the last one. ❌ The letters, work 1.
-   6. ❌ The steps `readme` and `publish` of .work/coord65/release65.sh, komp043_publish.py and close_issues.py have to bear a second run, finding 5 of the audit. `ready` has to ask for the verdict of a clean round.
+🔴 **1. The crash, first work.** [Bug 340](bugs/340_komp_ninth_quick_load.md): the ninth quick load in a row at the Broken Barrel ended d47. Fresh game, same place, without Bruma, then the same on 0.5.0. Its plan stands in the bug. He knows it since 20:02.
 
-   Compose: `KOMP_WILDLIFE_SOURCE=D:/work/ai_sandbox/OblivionRemastered/source python -B -X utf8 .work/coord65/build_trial.py NAME`, the folder of the Visual Studio Installer on PATH, 60 s. Then the printed guide comes in as for d44, [coord60](testcases/reports/2027-01-01_coord60.md), run 4, `build.py … --only ""`. A source that changed a library wants `pack041/mod_versions.py stamp NAME`.
+✉️ **2. The letter is done as he ordered,** [the plan](ideas/oblivion/47_christmas_tree.md#letter), [the report](testcases/reports/2027-01-01_coord66.md). The game makes a new book for every year, seen in Full RU d47. Left:
+   1. The cold start: a game started anew, `quick.lua save`, .work/coord66/two_letters.sav over quicksave.sav, `quick.lua load`, letters.lua. The file holds the old name, the key is the same.
+   2. «Новогоднее поздравление 2027», in English «New Year's Greeting 2027», [his word of 19:40](PROJECT_HISTORY.md#letter-name-and-clock). It stands in the sources and wants the new build, a picture for the notes too.
+   3. The English edition and German there, for the letter and the question of DeleteSpells.
+   4. ❓ **Open to him:** a guard against a clock set forward. Advised: the number of the start of Windows, KUSER_SHARED_DATA.BootId, and the date of that start go into the save, the same start with another date gives no gift. His «да» puts it into 0.6.0, without it 0.7.0. Local time is decided.
 
-🎮 **3. To be played on the new build,** `SEAT=coord66 KOMP_FRONT=1 trial.sh start RUN d45 dNN`: the letter and the gift, a thing in a crate of the chapel over more than three days, `player.placeatme 01E5EA` with a hero of 20, the spell question after SetCurrentLanguage de, and the three questions of the audit: Goblin Trouble MS46 with the totem 02FEC4, ten quick loads in a row at the Broken Barrel with memory and frame time, bug 335.
+🔧 **3. The findings of the first review,** .work/audit65/audit.md, all six repaired. Seen in the game: Goblin Trouble with the totem, the champions, the letter. The eleven containers by the files, in the game once more with a control chest the hero has LEFT while the days run, 05494C in TimberscarHollow. The steps of the release bear a second run, .work/coord66/release66.sh with release.env, KUMM 49cdf11f.
 
-⚖️ **4. Then the second round of the review,** a fresh subagent, the prompt of the first one in this chat, its scope: everything, the repairs first. Let it send confirmed findings while it works, he asked for that at 18:53. Its text tables of round one, .work/audit65/claude/raw_*, 50 MB, may go.
+📖 **4. Into the next build:** the guide with «История версий» as text, 588dba8 of feature/version-history, 75 pages, the last print is ours. His words: history of the pack and the launcher in one order of time, pictures only in the separate document. Merge the branch into feature/060-integration, apply .work/coord66/readme_history.patch in the private half. Four pictures are to be shot, RU and EN: 0.3.0 a talk in the Imperial City with subtitles, 0.4.0 four rings worn in the inventory, into .work/coord66/history_shots, tell release66. Tell KRINIK when it is done, he asked twice.
 
-💎 **Two spaces before the charge of a soul gem,** [his wish of 17:55](PROJECT_HISTORY.md#gem-gap), done and seen in both languages, in d45 and later.
+**Compose.** `KOMP_WILDLIFE_SOURCE=D:/work/ai_sandbox/OblivionRemastered/source python -B -X utf8 .work/coord66/build_trial.py NAME`, the folder of the Visual Studio Installer on PATH, 70 s, then .work/coord65/check46.py and tree_plugin_test.py on it, `SEAT=coord67 trial.sh accept .work/coord66/NAME_trial d48 SHA`. The guide comes in as in [coord60](testcases/reports/2027-01-01_coord60.md), run 4, `build.py … --only ""`. Steps of an open run: .work/coord66/go.sh, change its SEAT.
 
-🤝 **No helper is open.** gen64 closed at 18:32, handover .work/handovers/4b175ef9-e904-4d81-bce4-aeb87afa5f31/STATUS.md. Three runs for 0.7.0 wait behind the release: the observer, .work/ft_creature_generator/testcases/reports/2027-01-01_gen64.md, the alarm, M1 and 1000 swords by .work/ft_quality/tools/quality_run/D40.md, part D44. [The animals among themselves](ideas/oblivion/46_wild_life_among_itself.md): the page for him, reports/komp_wild_life_ru.md, is to be shown after the release. The Codex of coord52 stands still until 6 January 09:43.
+⚖️ **5. Then the second round of the review,** a fresh subagent by the skill strict-code-review, the prompt of the first is .work/coord65/audit_prompt.md. Scope: everything, the repairs and github/mods/KrinikOblivionChristmasTree/main.cpp first. Confirmed findings come while it works. Round after round until one is clean. Then the list of his remarks with what was done for each goes to him.
+
+**Installation** · Full RU d47 e3451eb34180 SynthVoiceRu, 64 saves, settings and 910 files verified at 20:02, lease FREE. The home step of trial.sh switches to d20, for a recovery only. Public 2c1e1aa is local alone, private 7ebe943 is pushed to 0.6.0.
 
 🔗 **A link reaches him only as the last message of a turn.** The page of the release stands on https port 50991, vypusk060.html.
-
-**Installation** · Full RU d45 7e1f084423b4 SynthVoiceRu, 64 saves compared at 18:13, lease FREE. The home step of trial.sh switches to d20, for a recovery only.
 
 📦 **5. After the clean round,** [what was checked for d45](testcases/reports/2027-01-01_coord65.md):
    1. Files: .work/coord65/rel45.py export and stage with the name of the new build, 17 minutes. An update from 0.5.0 costs 85 MB for Full and 74 for Fixed. The launcher on them: komp_updates_real.py.

@@ -2,7 +2,7 @@
 
 RUN is a protected run whose loaded world is checked, .work/coord33/runs/RUN/world19.json. A play is a text, one step a line,
 `#` begins a comment. Things are named PLUGIN:NUMBER, LI_EmpireHeart:4775 or Oblivion:F, the order of the installed pack gives the
-rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}.
+rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}. made:80E is what the game itself has made, FF00080E.
 
   limits VERB=SECONDS ...   report SLOW above the limit, without changing deadlines
   case ID NAME ...    the case and the files it depends on, a pass is kept in komp_evidence.json, the next case line ends it
@@ -109,6 +109,8 @@ class Player:
     # What the game says.
     def thing(self, name):
         plugin, _, number = name.strip().partition(":")
+        if plugin == "made" and re.fullmatch("[0-9A-Fa-f]{1,6}", number):
+            return 0xff << 24 | int(number, 16)
         check(plugin.lower() in self.order and re.fullmatch("[0-9A-Fa-f]{1,6}", number), "unknown thing " + name)
         return self.order.index(plugin.lower()) << 24 | int(number, 16)
 
