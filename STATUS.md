@@ -24,7 +24,7 @@
 2. Shall 0.6.0 be published, after the tree.
 He has been told all decisions of the night, the three cosmetic things left for the next version, 51 frames against 56 of 0.5.0 on the full lap with 14 long ones against 1, and my mistake behind the English run.
 
-🟢 **Nothing known holds 0.6.0 back but his word.** One thing was tried twice and not measured, what a cloud of breath costs at its first appearance in front. Known is 23 to 38 ms once in the first minute of a scene, on the hidden desk. By rule 63 it holds nothing up.
+🟢 **0.6.0 waits for the tree and for build 5 of the breath, then for his word.** Issue 27 has its progress line about build 5 since 13:14, the tree wants an issue of its own. One thing was tried twice and not measured, what a cloud of breath costs at its first appearance in front. Known is 23 to 38 ms once in the first minute of a scene, on the hidden desk. By rule 63 it holds nothing up.
 
 **Ready and not to be done again on d40.** The stones, seen, taken, kept over a load and back after five days. The laps, 11 hitches at the pace of a hero and 46 on the full lap. The one independent review of the batch, .work/coord60/review.md, both S2 repaired. Guide, 71 pages, and notes, 78 items, in both languages. The release files, 161 assets, 14,571,308,578 bytes, and the rounds of the launcher on them, update, repair, removal, clean Fixed, both editions. English d40 started and played. An update from 0.5.0 costs 85 MB for Full and 74 for Fixed.
 
