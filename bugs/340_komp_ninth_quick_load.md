@@ -38,6 +38,8 @@ The hero stands at the inn of Empire Heart, a quick save, then one quick load af
 
 Two of three broken pointers carry 3F800000 in their lower half, the number 1.0 as a float. That speaks for somebody who writes 1.0 into memory that is no longer his. It is a hypothesis until the writer is caught.
 
+**How much a clean series says.** Series j, every mod in, had passed 10 loads at 21:37. Four falls in 26 loads and those 10 make about one fall in nine loads. 25 clean loads come by chance in one series of eighteen, 15 in one of six. Count loads, two series of 25 at the least for a verdict.
+
 ## Turned down
 
 - The tree, the letter and everything done in Bruma: a and b fell without them.
