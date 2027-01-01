@@ -30,6 +30,12 @@
 <a id="yellow-is-not-done"></a>
 [OWNER] 21:29, on the line that the way at the chapel touches presents in two places · «… Проёб в том, что вы это не сделали до сих пор, хотя это состав 0.6.0» [AI] What belongs to the version is done and not reported as yellow. The presents were moved in the same minutes, 3d1aaaa. The other yellow lines go the same way before the review. [/AI]
 
+<a id="grid-not-presents"></a>
+[OWNER] 21:37, on the presents moved at the chapel · «Ты подарки убрал с дороги, а я думал ты сетку движения чуть-чуть подвинешь. Проще подарки было убрать? Менее красиво не стало?» [AI] The presents go back to where they were before 3d1aaaa, and the points of the path grid at the chapel move a little, so that people walk round them. The grid is the one of the game again when the tree is gone. A frame of the chapel goes to him. [/AI]
+
+<a id="close-67"></a>
+[OWNER] 21:34 · «Закрывай твой чат, открывай нового координатора» [AI] Coordinator 68 takes the shift. [/AI]
+
 <a id="coord66-words"></a>
 ## 1 January 2027 · Coordinator 66
 
