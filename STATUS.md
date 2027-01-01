@@ -14,7 +14,7 @@
    1. ✅ The eleven containers of the Forgotten Chapel and the watchtower keep, home_update.py.
    2. ✅ The champion skeletons get the flag 80, home_update.py.
    3. ✅ The brown bear carries the pelt of the game, krinik_ai.py.
-   4. ✅ The spell question is English in every other language, DeleteSpells build 12, its offline test passes. Commits of this batch, local and not pushed: public 267724f, private be16d04.
+   4. ✅ The spell question is English in every other language, DeleteSpells build 12, its offline test passes. Commits of this batch: public 267724f, local alone until the review is clean, private be16d04, pushed.
    5. ✅ The gift wants a later year than the last one. ❌ The letters, work 1.
    6. ❌ The steps `readme` and `publish` of .work/coord65/release65.sh, komp043_publish.py and close_issues.py have to bear a second run, finding 5 of the audit. `ready` has to ask for the verdict of a clean round.
 
