@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+Full RU d49, Bruma, 2 January 2027: two overlapping bodies throw the hero into the sky when he stands inside them, one alone pushes him out gently. inside.lua of .work/coord70 puts him at a point and takes his speed away, hero.lua reads distance and height. First case of every new body: who can already stand there at a load. [Evidence](../../testcases/reports/2027-01-02_coord70.md#inside)
+
 <!-- declared by shift 70 as: a wall nobody sees leads people round a tree --session 36cb8f81-0033-4b91-8d6f-0c10ca036adf -->
 Full RU d48, Bruma, 2 January 2027: a wall nobody sees leads people round a tree. The game takes them straight from one point of the path grid to the next wherever nothing stands in the way, and needles are nothing: 54 cm from the trunk through the crown, although no line of the grid came nearer than 377 cm. A hidden cylinder that answers the channel of pawns alone keeps them 255 cm away, nobody stood still before it. `walkers.lua «paths R»` gives the way of everyone who came near, .work/coord70/edges.py the lines of the grid round a point. [Evidence](../../testcases/reports/2027-01-02_coord70.md#crown) · [how people walk](GAME_ARCHITECTURE_INTERNAL_MAP.md#how-people-walk)
 
