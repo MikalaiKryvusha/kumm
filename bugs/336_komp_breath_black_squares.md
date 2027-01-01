@@ -69,3 +69,7 @@ Particle settings, socket selection, the longer offset below the first-person cr
 ## Links
 
 [Issue 27](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/27) · [the card of the wish](../ideas/oblivion/nexus-5868.md) · [report](../testcases/reports/2027-01-01_coord57.md) · TWINS: searched OverlapActors, K2_GetComponentsByClass, GetAllActorsOfClass, LineTraceMulti in the Lua of github/mods, five other places, every one takes its element by get().
+
+## His verdict
+
+KRINIK saw the film of build 5 and accepted it on 1 January 2027 at 17:32, [his words](../PROJECT_HISTORY.md#breath-video-page). The build is in d41 to d44, the bug closes with the release of 0.6.0.
