@@ -1,6 +1,6 @@
 # Bug 340 · Quick loads in a row at the Broken Barrel end the game
 
-**Status:** 🔴 OPEN, holds 0.6.0 until the cause is known, house rule 63
+**Status:** 🔴 OPEN, holds 0.6.0. The module is found, KrinikOblivionBreath, the place in it is not yet
 **Severity:** S1, a crash · **Fixing:** first work of coordinator 67
 **Version/build:** Steam 1.512.105.0, Full RU SynthVoiceRu d47 e3451eb34180, OblivionPerfFix 2.1.0 · **When/context:** found on 1 January 2027 at 20:00 Minsk, run d47ruletter66b, question 2 of the strict audit
 
@@ -20,6 +20,7 @@ The hero stands at the inn of Empire Heart, a quick save, then one quick load af
 | d47ruloads67c, 20:44 | fresh, 24 Lua mods taken out of the running game, all but the remote | **none, 25 of 25 passed** |
 | d47ruloads67d, 20:54 | fresh, begun with the save at the inn, KrinikOblivionBreath, KrinikOblivionChristmasTree and KrinikWildlifeStages out | none, 25 of 25 passed |
 | d47ruloads67e, 20:58 | the control: begun with the save at the inn, every mod in | **5** |
+| d47ruloads67f, 21:08 | KrinikOblivionBreath alone out | none, 25 of 25 passed |
 
 ## Forensics
 
@@ -41,15 +42,15 @@ Two of three broken pointers carry 3F800000 in their lower half, the number 1.0 
 
 ## Hypotheses, none proven
 
-1. OblivionPerfFix, it works in all three places: the pairing of references, the teardown of animation, the destruction of physics.
-2. One of our modules or of the other authors, a write through a pointer kept over a load.
-3. The game itself, by the hidden actors of [bug 335](335_komp_hidden_twins.md), 1100 more with every load.
+1. KrinikOblivionBreath is needed for the fall: four of four series fell with it, 75 loads in three series hold without it. At the inn it makes no breath and no drops, it only listens, so the fault sits in its hooks or in what they ask behind a load: three functions of VWeatherAudioPlayer, OnFadeToBlackBeginEventReceived, ready() half a second behind each event.
+2. Hooks of Lua on native functions take no lock in UE4SS 30afe5ff. A function that is called away from the game thread would run its Lua beside the game. Asked by thread.lua in run g.
+3. The module only shifts the time, and the fault is one of the game or of OblivionPerfFix. Then the same series falls again with another module of the same weight.
 
 ## Fix plan
 
-1. Take the parts out one after another by the same series: the Lua mods in the running game by UninstallMod, OblivionPerfFix by its own settings, the native plugins, last 0.5.0.
-2. Halve the part that carries it. Name the writer in the code.
-3. Repair it at its place, or tell the author with the proof. Twenty five loads hold, twice.
+1. Done: the Lua mods leave the running game by UninstallMod, all of them, three of them, one of them.
+2. The module comes back inside the remote in forms with one part left out each, .work/coord67/variants.py, `series3.sh RUN 25 out=KrinikOblivionBreath do=FORM`. Name the place.
+3. Repair it, the breath and the drops stay as KRINIK likes them. Twenty five loads hold, twice, and the breath is looked at again in Bruma.
 
 ## Decisions made without the owner
 
