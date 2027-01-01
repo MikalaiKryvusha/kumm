@@ -6,6 +6,7 @@ sync     makes the draft when there is none and brings it to the state of <stage
 check    compares names, sizes and SHA-256 of every file and the text with the stage. Exit 1 on any difference.
          Asks komp_notes_media.py too: every item of the notes has its picture or a written reason, and something moves in each language.
 publish  only on the owner's word. Refuses unless check is clean and the tag v<version> is on GitHub, then makes it public and latest.
+         A retry verifies an already public release without sending a second PATCH.
 A pack made of pieces (cumulative.json, format 3) takes files from earlier releases: check and publish also ask pack/pieces.py whether each of them
 lies there. The public tree is OblivionRemastered/github or KOMP_LAUNCHER_TREE.
 Mutating calls require the same draft. Use one publisher at a time: the API cannot lock a draft between
@@ -176,10 +177,15 @@ def main(version, action, stage):
         raise SystemExit(1)
     if action == "publish":
         release_id = found["id"]
-        require_draft(found, release_id)
+        was_public = found["draft"] is False
         if json.loads(gh("api", f"repos/{REPO}/git/ref/tags/{tag}"))["ref"] != "refs/tags/" + tag:
             raise RuntimeError("release tag missing")
         found, assets = release(tag)
+        if was_public:
+            if not found or found["id"] != release_id or found["draft"] is not False or differences(stage, found, assets):
+                raise RuntimeError("public release changed during verification")
+            print("already public", found["html_url"], found["published_at"])
+            return
         require_draft(found, release_id)
         if differences(stage, found, assets):
             raise RuntimeError("draft changed before publication")
