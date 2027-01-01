@@ -1,6 +1,6 @@
 # Bug 336 — KrinikOblivionBreath paints a black square before the hero in Bruma, and nobody else breathes
 
-**Status:** 🟡 build 2 in d36 since 05:58, no black square and no fault any more, but the breath is too faint to be seen. The numbers want one more round by eye
+**Status:** 🟡 Visual correction verified on d38, build 4. Check the first minute of cloud setup on a foreground run before performance sign-off.
 **Severity:** S2 · **Fixing:** before 0.6.0, it holds the release by [house rule 63](../HOUSE_RULES.md#the-release-gate-stays-short), 0.5.0 has no such module
 **Version/build:** KrinikOblivionBreath 1.0.0 build 1, d35, e439f8c9, the same file since 0.5.1 · **When/context:** 2027-01-01 05:55 +03:00, found by coordinator 57 while a picture of breath was wanted for the page
 
@@ -41,9 +41,21 @@ Two: a wrapper taken for an actor, and an effect chosen by its name and never lo
 - A probe with the source placed in the world was refused at 06:08 by the permission check, without a reason given, and was not run in another way. KRINIK was told.
 - Next: that place, WARM 90, SIZE 1, EMIT 900, LIFE 2400 in github/mods/KrinikOblivionBreath, `mod_versions.py stamp`, `build_trial.py d37 gates_update ai_update daedra_update heart_update pacing_update breath_update`, `trial.sh accept`, `start RUN d36 d37`, Q1.play of .work/coord57, portrait.lua "100 -60 64 62", frames.py for a sheet, black.py for the film. Then the hero in first person, a horse at the stable of Bruma, `player.moveto 0009DE86`, and the drops after a swim. The picture for the page comes out of the same run.
 
+## Build 3 · d37rubreath58a
+
+- The camera itself suppressed the query. Use portrait.lua with the extra word breath, then read the flags it returns. Use the stationary day guard 000C87B6. The patrol walks away. A strong composition on this guard was "15 72 71 68 breath". Never use the angle that shows the arms of the first person model.
+- 06:25:16–06:30:19, 592 frames, 3 flagged, all three are load screens or fades at the two moves. The reader and the pictures agree. No square in play. 06:34:40, 177 pulses and queries, 338 spawned components, zero faults. On the guard op029 proved the 30 cm vertical offset. The steam was at his collar.
+- [New evidence](../testcases/reports/2027-01-01_coord58.md#gas-cloud). The gas cloud allows control over the spread, in contrast to the food steam. With a small volume, 19 cm forward and 3 down on the guard, it is visible and fades. First person: same placement disappears near the camera, 43 cm still barely visible, 65 cm forward and 15 down at size 0.12 and rate 15 shows a transparent puff below the crosshair (op045, frame 1275). Use the longer reach only in first person. Validate visibility and cost on the installed build, without a second component.
+
+## Build 4 · d38rubreath58b
+
+- [Installed build evidence](../testcases/reports/2027-01-01_coord58.md#installed-build-4). The gas cloud, confined to 8 × 8 × 4 cm, is visible on the hero, day guard and chestnut horse. No square in 593 sampled frames. Use the actual nose bone for the horse. Place the dripping water source at the hand. Its default height was 350 cm above the component.
+- [Lake exit](../testcases/reports/2027-01-01_coord58.md#lake-and-quest) and rain stop each produced one wet event, zero faults. The hand was visible after rain. The swim evidence is the timed component read. The first minute in each scene had a slowest setup of 23–38 ms on the hidden desktop. At the stable the following minute peaked at 5 ms. Separate first load from repeated setup in a matched foreground check.
+- Hygiene: life21_build.py and its 11 rejected mutations. Functional run: Full RU d38, 6745e8147f57, logged build 4, both ray flags 1, 64 saves and settings verified after exit. Images on the bilingual draft.
+
 ## Decisions made without the owner
 
-None yet.
+Particle settings, socket selection, the longer offset below the first-person crosshair and the choice of release still. No change to the agreed weather, subjects or range.
 
 ## Links
 

@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+The normal wcam hides the hero and stops the entire breath query. [Camera and pulse evidence](reports/2027-01-01_coord58.md#breath-camera). Check visibility before trusting a portrait.
+
 PowerShell 7 through Git Bash can hide Get-FileHash from Windows PowerShell. Clear PSModulePath only for the trial subprocess. [D22 protected retry](reports/2026-12-30_coord51.md#d22-protected-retry). Keep the launcher's digest check.
 
 D20 Fixed uses the bootstrap and the live pawn check with one submitted fru1 confirmation. Full uses the loader and SDK events. [Fixed EN original and RU SynthVoiceRu both passed title, load, one spoken line and System exit](reports/2026-12-30_coord49.md#fixed-editions) · [operator commands](tools/komp-scene/ROUTE_FIXED.md). Retain the known blank Cyrillic group headings in the English menu as issue 49.

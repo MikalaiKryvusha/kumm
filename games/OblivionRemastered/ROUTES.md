@@ -1,5 +1,11 @@
 # Oblivion Remastered · start here before a game operation
 
+Use player.moveto 0006D93C for the lake by Fort Homestead. In d38 the running GoblinWarAuto quest is 640015A6, dayCount is variable 15. [Lake and quest](../../testcases/reports/2027-01-01_coord58.md#lake-and-quest).
+
+On the chestnut horse use facial_c_skin_nosetip_jnt for breath. WaterDrop_SourcePos defaults to 350 cm above the component. [Stable probes](../../testcases/reports/2027-01-01_coord58.md#stable).
+
+NS_Static_GasCloud_01 has a 400 by 400 by 150 SystemLocation by default. A vector of 8 by 8 by 4 confines the cloud to the mouth. [Guard, d37 probes](../../testcases/reports/2027-01-01_coord58.md#gas-cloud).
+
 A far travel inside Tamriel goes by `jump player.moveto REFERENCE`, never by cow or positionworld: the game holds the hero until the land is there, the console lets him fall and drown, three times on 1 January. [Seventeen rides](../../testcases/reports/2027-01-01_coord57.md#the-rides).
 
 D35 RU, 1 January, played. player.positionworld ignores its heading, the camera keeps the one it had, turn it by SetControlRotation with one argument, trial/look_at.lua X Y Z. A journey by the map without a hand: `cmd tmm 1`, `menu Map`, trial/map_click.lua NAME, trial/box.lua for the words, then `message WORDS | Да | load`. A quick save and quick load by QuickSaveInput and QuickLoadInput of the controller, control after 6 s, every thing of a plugin has a hidden twin then. Fixed of d35 is the one of d20, no file differs. [Runs d35rupace57a and b](../../testcases/reports/2027-01-01_coord57.md).

@@ -210,6 +210,14 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0962 · 2027-01-01 · ❌→✅ · #oblivion #effects #camera #stand
+class: observer-changes-eligibility
+none-cheap: read bHidden before moving the camera and again in the same reply
+**Context:** the portrait camera hid the hero. The breath pulse checked the hero before it queried anyone nearby.
+**Result:** ❌ a portrait could show no breath even when the real view worked. ✅ portrait.lua with breath preserves the original visibility, returns the subject state and keeps the normal camera behavior in all earlier calls. Player, guard and horse had active effects in d38.
+**Lesson:** verify the camera's effect on gameplay eligibility before grading a visual change. Check the actual particle volume and the attachment bone on the live mesh.
+**Trigger:** a working effect vanishes when the camera moves → compare the owner and subject flags. See testcases/reports/2027-01-01_coord58.md#breath-camera.
+
 ### EXP-0961 · 2027-01-01 · ❌→✅ · #oblivion #media #effects #not-tested #release
 class: shipped-with-NOT-TESTED-in-its-head
 none-cheap: `grep -rl NOT-TESTED` over our modules before a candidate, each hit wants one look in the game
