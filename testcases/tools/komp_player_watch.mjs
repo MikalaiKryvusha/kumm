@@ -1,5 +1,5 @@
 // Waits for a word of a stranger on GitHub: a new issue or comment in our pack repository, or an answer of LTSharpe
-// in the three issues we wrote. Prints one line per event and exits, so a background task wakes the coordinator once.
+// in the five issues we wrote. Prints one line per event and exits, so a background task wakes the coordinator once.
 //   node testcases/tools/komp_player_watch.mjs [--since <ISO>] [--minutes 115] [--every 120] [--once]
 // Exit: 0 something came, 2 nothing came in the time, 3 GitHub did not answer in the last round.
 import { execFileSync } from 'node:child_process';
@@ -18,6 +18,8 @@ const asks = [
   `repos/${FIX}/issues/123/comments?since=${since}&per_page=50`,
   `repos/${FIX}/issues/131/comments?since=${since}&per_page=50`,
   `repos/${FIX}/issues/136/comments?since=${since}&per_page=50`,
+  `repos/${FIX}/issues/137/comments?since=${since}&per_page=50`,
+  `repos/${FIX}/issues/138/comments?since=${since}&per_page=50`,
 ];
 
 function round() {

@@ -42,6 +42,14 @@
 
 [OWNER] 02:56 · «Так, замерь отдельно. Какая-то фантастика, что основную нагрузку несет 6 огней и 8 коней. Я не верю.» 03:14 · «Что там шевелится?» [AI] He was right, [the separate measurement](testcases/reports/2027-01-01_coord56.md#what-is-worth-taking-out). The wisps cost nothing and stay. [/AI]
 
+[OWNER] 03:34 · «Овец можно тоже убрать» [AI] The three sheep at the inn, Loki, Lucy and Lottie, leave with the horses. [/AI]
+
+<a id="pacing-goes-into-060"></a>
+[OWNER] 03:36, on bugs 334 and 335 · «Это LTSharpe заводи тикетом, может он сможет пофиксить» 03:37 · «Да, модуль против рывков нужен. нам важна высокая производительность, чтобы модами сборки не угробить производительность всей сборки» [AI] KrinikOblivionCellPacing goes into 0.6.0. House rule 7 now asks every mod of places for a measured lap before it enters a pack. [/AI]
+
+<a id="relay-until-noon"></a>
+[OWNER] 03:43 · «И когда чат переполнится по контексту - мягко закрывай, и открывай самостоятельно новый чат в автономном режиме. И так продолжай создавать новые чатв и в них автономно работать до переполнения контекста до 12 часов дня по минску.» «Сделаешь все по 0.6.0 - жди меня, но пока ждёшь можешь дальше делать из беклога моды,там у нас много идей. Кривые скилов, генератор NPC, качество вещей и так далее» [AI] Until 12:00 Minsk on 1 January 2027. No publication, that stays his word. [/AI]
+
 <a id="open-the-new-chat-yourself"></a>
 [OWNER] 01:06 · «Можно удалить резервные копии» 01:07, after a farewell that asked him to open the next chat · «Ты открывай новый чат, я ж просил» [AI] Coordinator 56 was opened at once, Claude, chat 6eb5b348. [/AI]
 

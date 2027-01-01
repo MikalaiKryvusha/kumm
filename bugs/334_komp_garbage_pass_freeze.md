@@ -37,7 +37,7 @@ None on demand. Three such frames in 239 measured flights, 111 minutes, `python 
 
 ## Decisions made without the owner
 
-It does not hold 0.6.0, it stood in the game before. KRINIK was told on 1 January 2027 at 01:58.
+It does not hold 0.6.0, it stood in the game before. Sent as [issue 138](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/138) by the word of KRINIK at 03:36. KRINIK was told on 1 January 2027 at 01:58.
 
 ## Links
 

@@ -20,6 +20,8 @@ A reference a plugin has placed owns two or three actors in Unreal. All but one 
 | after the first return, our module on | 2469 | 812, of them 799 of Empire Heart |
 | after the second return, the module switched off | 2904 | 824, the door 6C00494D now has three |
 
+Again on d34 without our module, run d34ruherd56a, `go cow Tamriel 4 -2` and back to `4 10`: 1299 actors, then 2518, then 3401, 813 references with two and then three.
+
 Others of the pack are among them, 23, 17, 10 and 4A, so 0.5.0 has it too.
 
 ## Forensics
@@ -40,7 +42,7 @@ A thing of the game returns with its level, its actor is a part of it. A thing o
 
 ## Decisions made without the owner
 
-It does not hold 0.6.0. KRINIK was told on 1 January 2027 at 03:28.
+It does not hold 0.6.0. Sent as [issue 137](https://github.com/LTSharpe/OblivionRemasteredPerformanceFix/issues/137) by the word of KRINIK at 03:36. KRINIK was told on 1 January 2027 at 03:28.
 
 ## Links
 

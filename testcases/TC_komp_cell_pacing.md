@@ -2,7 +2,7 @@
 
 > **Created:** 2027-01-01 · coordinator 56
 > **Parent:** [OWNER] 1 January 2027 01:09 to 01:37 Minsk · [his words](../PROJECT_HISTORY.md#what-eats-the-frames), «Можно создание предметов участка размазывать по кадрам?»
-> **Status:** 🔧 the module exists, .work/ft_060_d16/github/mods/KrinikOblivionCellPacing 0.1.0, in no pack. KRINIK has not decided about 0.6.0
+> **Status:** 🔧 the module exists, .work/ft_060_d16/github/mods/KrinikOblivionCellPacing 0.1.0, goes into 0.6.0 by [his word of 03:37](../PROJECT_HISTORY.md#pacing-goes-into-060), composed into no candidate yet but the trial d33
 > **Outbound:** [the mechanism](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md#the-queue-of-a-cell) · [report](reports/2027-01-01_coord56.md)
 
 **Goal, Achieve:** a hero who travels past a place of a mod meets no frame that makes a whole village.
