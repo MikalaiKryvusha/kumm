@@ -18,6 +18,9 @@
 <a id="new-codex-helper"></a>
 [OWNER] 20:41, on the turn of release66 that the filter of OpenAI had ended · he asks what the helper did to be flagged. 20:49 · «… Разбирать падения игры - это не киберпреступление!!! Тут нет ничего незаконного!» 20:56 · «Поднимай нового кодекс помощника себе» [AI] help67, chat 92491100-9c5a-443c-98fd-37657dcb2bf7, opened at 20:57. Reading the code of the game stays with the coordinator, who has no such filter, the helper gets sources and documents. [/AI]
 
+<a id="reviews-before-release"></a>
+[OWNER] 21:10, on the crash of quick loads found in the module of the breath · «Вот для этого и нужны ревью и аудиты кода прежде, чем релизить.» [AI] House rule 63, point 0, holds. The crash came out of a question of the strict review. [/AI]
+
 <a id="coord66-words"></a>
 ## 1 January 2027 · Coordinator 66
 

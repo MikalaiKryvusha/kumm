@@ -1,6 +1,6 @@
 # Bug 340 · Quick loads in a row at the Broken Barrel end the game
 
-**Status:** 🔴 OPEN, holds 0.6.0. The module is found, KrinikOblivionBreath, the place in it is not yet
+**Status:** 🔴 OPEN, holds 0.6.0. KrinikOblivionBreath is under suspicion and no more: every clean series had a mod taken out by UninstallMod, no fallen one had
 **Severity:** S1, a crash · **Fixing:** first work of coordinator 67
 **Version/build:** Steam 1.512.105.0, Full RU SynthVoiceRu d47 e3451eb34180, OblivionPerfFix 2.1.0 · **When/context:** found on 1 January 2027 at 20:00 Minsk, run d47ruletter66b, question 2 of the strict audit
 
@@ -21,6 +21,7 @@ The hero stands at the inn of Empire Heart, a quick save, then one quick load af
 | d47ruloads67d, 20:54 | fresh, begun with the save at the inn, KrinikOblivionBreath, KrinikOblivionChristmasTree and KrinikWildlifeStages out | none, 25 of 25 passed |
 | d47ruloads67e, 20:58 | the control: begun with the save at the inn, every mod in | **5** |
 | d47ruloads67f, 21:08 | KrinikOblivionBreath alone out | none, 25 of 25 passed |
+| d47ruloads67g, 21:15 | the breath out as a mod and the same code run inside the remote | none, 15 passed, then ended by me |
 
 ## Forensics
 
@@ -42,9 +43,10 @@ Two of three broken pointers carry 3F800000 in their lower half, the number 1.0 
 
 ## Hypotheses, none proven
 
-1. KrinikOblivionBreath is needed for the fall: four of four series fell with it, 75 loads in three series hold without it. At the inn it makes no breath and no drops, it only listens, so the fault sits in its hooks or in what they ask behind a load: three functions of VWeatherAudioPlayer, OnFadeToBlackBeginEventReceived, ready() half a second behind each event.
-2. Hooks of Lua on native functions take no lock in UE4SS 30afe5ff. A function that is called away from the game thread would run its Lua beside the game. Asked by thread.lua in run g.
-3. The module only shifts the time, and the fault is one of the game or of OblivionPerfFix. Then the same series falls again with another module of the same weight.
+1. KrinikOblivionBreath is needed for the fall: four of four series fell with it, 75 loads in three series hold without it. Against it speaks series g, the same code inside the remote held 15 loads. At the inn it makes no breath and no drops, it only listens, so the fault sits in its hooks or in what they ask behind a load: three functions of VWeatherAudioPlayer, OnFadeToBlackBeginEventReceived, ready() half a second behind each event.
+2. UninstallMod itself keeps the game alive, and the series compared two ways of starting. Read by help67 in LuaMod.cpp 30afe5ff: for all mods it clears the waiting calls of NotifyOnNewObject once, line 6160, tells every C++ mod that a Lua mod has stopped, 5939 to 5971, and takes a whole group of blueprint hooks away with its first owner, 6092 to 6113. Series h takes a harmless mod out and leaves the breath in.
+3. Turned down in run g: a hook called beside the game thread. The three functions of the weather, both fades, the end of a load and ClientRestart all came on the game thread, 21:12:04.
+4. The module only shifts the time, and the fault is one of the game or of OblivionPerfFix. Then the same series falls again with another module of the same weight.
 
 ## Fix plan
 
