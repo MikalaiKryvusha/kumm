@@ -133,7 +133,7 @@ Eight animals give 28 unordered pairs or 56 directional checks before filtering.
 
 Source for the four rows is an isolated Python integer-distance benchmark on this machine. Positions were a four-column lattice spaced 5 m apart on one floor. Visit each unordered pair once and count squared distances ≤400 m². Aggregate 101 batches of 100 screens with perf_counter_ns. The maximum is a batch mean. There was no actor lookup, scheduling, path query, combat, physics, frame measurement or game. No live budget follows. For the matched [rule 7](../../HOUSE_RULES.md) comparison, start in the foreground with normal owner settings and hold still for 30 s after load. Compare disabled and enabled on matching fresh inputs, including eight actual animals and a dense control. Log the summed cost of all mods on the game thread, worst frame, median, p95/p99, FPS, hitches, frame times above 50 ms, queries, reaction delay and save growth. Combined gameplay work must remain below 1 ms per frame including peaks.
 
-## Proposed rates for the owner's decision
+## Proposed encounter rates [AI]
 
 Every row is a **design hypothesis**, not a biological frequency, a released change or an owner decision. A chance is per newly eligible meeting between groups. Require an unobserved, reachable wild target and a free hunter. One draw survives repeated callbacks, group changes and a lost reply. For example, four independent 40% draws would start a hunt 87.04% of the time. This is why the pack rolls once.
 
