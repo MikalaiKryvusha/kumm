@@ -1,6 +1,6 @@
 # Bug 336 — KrinikOblivionBreath paints a black square before the hero in Bruma, and nobody else breathes
 
-**Status:** 🔴 OPEN, cause known, a replacement seen in the game
+**Status:** 🟡 build 2 in d36 since 05:58, no black square and no fault any more, but the breath is too faint to be seen. The numbers want one more round by eye
 **Severity:** S2 · **Fixing:** before 0.6.0, it holds the release by [house rule 63](../HOUSE_RULES.md#the-release-gate-stays-short), 0.5.0 has no such module
 **Version/build:** KrinikOblivionBreath 1.0.0 build 1, d35, e439f8c9, the same file since 0.5.1 · **When/context:** 2027-01-01 05:55 +03:00, found by coordinator 57 while a picture of breath was wanted for the page
 
@@ -32,6 +32,13 @@ Two: a wrapper taken for an actor, and an effect chosen by its name and never lo
 4. The drops after rain and a swim, `NS_Static_DrippingWater_01`, were not looked at either. Same walk.
 5. Should no effect fit, the module waits for a later version. That is the word of KRINIK, [rule 59](../HOUSE_RULES.md#preserve-the-design-when-fixing-a-defect).
 6. A new module means build 2 in mod_builds.json, a new composition d36 and the sentence of the notes, issue 27.
+
+## Build 2 in the game, d36rubreath57h, 06:02 to 06:06
+
+- `faults=0`, 13 pulses, the guard and the citizen pass every check of the module, why.lua. No black block in 258 frames but the two fades of the travels.
+- 40 steps, size 0.8: nothing to be seen at the mouth of the guard. 90 steps, size 1 or 2, 1.1 s: a white wisp, half a metre high, gone after a second.
+- The axes of the bone `head` mislead. {0, 12, -3} is the mouth, {0, 24, -32} stands behind the ear. A wisp of 90 steps has risen 40 cm already, so it has to begin below the mouth in the world: take the place of the socket, go 15 cm along the forward vector of the person and 30 cm down, spawn there with the attachment rule that keeps the world place (5th argument 1).
+- Next: that place, WARM 90, SIZE 1, EMIT 900, LIFE 2400 in github/mods/KrinikOblivionBreath, `mod_versions.py stamp`, `build_trial.py d37 gates_update ai_update daedra_update heart_update pacing_update breath_update`, `trial.sh accept`, `start RUN d36 d37`, Q1.play of .work/coord57, portrait.lua "100 -60 64 62", frames.py for a sheet, black.py for the film. Then the hero in first person, a horse at the stable of Bruma, `player.moveto 0009DE86`, and the drops after a swim. The picture for the page comes out of the same run.
 
 ## Decisions made without the owner
 
