@@ -1,6 +1,6 @@
 # Bug 340 · Quick loads in a row end the game
 
-**Status:** 🔴 OPEN, holds 0.6.0. The place is read in the executable, the plan below is next, no repair is written yet
+**Status:** 🔴 OPEN, holds 0.6.0. Seen: things in use lose their protection, and a command then meets foreign memory. Not proven: who takes it off. A repair is drafted and NOT in any build
 **Severity:** S1, a crash · **Fixing:** coordinator 68, in this session, ticket, plan, cases, code, run, review, in the order [KRINIK asked for at 22:10](../PROJECT_HISTORY.md#plan-before-code)
 **Build:** Steam 1.512.105.0, Full RU SynthVoiceRu, the unreleased 0.6.0, d47 e3451eb34180, OblivionPerfFix 2.1.0 · **Environment:** Windows 11, the machine of KRINIK, a disposable hero · **Evidence:** .work/coord66/crash, .work/coord67/crash_a, crash_b and the folders *.crash of the runs in the table
 **Found:** 1 January 2027 at 20:00 Minsk, run d47ruletter66b, question 2 of the strict audit · **Ticket:** [issue 53](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/53)
@@ -39,28 +39,31 @@ With the whole pack about one load in ten ends the game, in the first frame behi
 | 67c, 67d, 67f | Lua mods taken out by UninstallMod before the first load | none in 25, 25 and 25 | |
 | 67g, 67h | the breath as a mod out, or a harmless mod out | none in 15 and 15 | |
 | d47ruloads67i, 21:32 | KrinikOblivionBreath off on the disk | none in 25 | |
-| d47ruloads68f, 68g | every mod in and a counter of ours beside the plugins, KrinikPairProbe | none in 30 and 45 | |
+| 68f, 68g, 68i, 68k to 68o | every mod in and a counter of ours beside the plugins, KrinikPairProbe | none in 207 loads | |
+| d47ruloads68j, 22:24 | every mod in, the light counter | **5**, the loss seen | exe+49588E8, called by Detach()_Disable_Actor |
 
 Six falls in 60 loads. The counter of ours changes nothing but the time a command takes, and 75 loads held, which would come by chance once in two and a half thousand. **So a small delay hides this fault. That a series holds without one mod or another says nothing about that mod, and a series that holds with a repair says nothing about the repair.** The breath is no suspect any more.
 
 Four of six falls are commands of the old engine for an actor whose memory belongs to somebody else already. In fall j it began with a table of another class and had no class of its own, in fall e it was a row of numbers.
 
-## Root cause
+## What is known, and the hypothesis
 
-Read in the executable on 1 January 2027, [the notes](../researches/oblivion/quick_load_crash_340.md#the-protection-of-a-paired-actor). What is not seen in the game yet is named.
+Read in the executable on 1 January 2027, [the notes](../researches/oblivion/quick_load_crash_340.md#the-protection-of-a-paired-actor). The code that falls belongs to the game, to the layer between the old engine and Unreal. Whether the game falls without mods, or 0.5.0, has not been tried. Points 2 to 4 are a hypothesis, read and **not confirmed by the measurement below**.
 
-1. Every thing lives twice, in the old engine and as an actor of Unreal. A pair holds both, +0 the thing, +8 the actor, +10 paired, +12 cancelled, +14 users.
-2. Making a pair, exe+4597470, writes the actor and puts the flag RootSet on it. The garbage pass never takes an actor with that flag, so a pair may use its actor at any time.
-3. An old pair goes back to the store at exe+458F6D0 when its thing is gone, it is unpaired and nobody uses it. There, and once more in exe+4590880, the flag is taken off its actor. **Nobody asks whether a new pair holds the same actor by now.**
-4. A quick load in the same place keeps the levels of Unreal and the actors the game has laid into them. The old pairs are let go and new pairs are made for the same actors. When the new pair comes first, the old one takes the protection away from it. *Not seen in the game yet, step 1 of the plan.*
-5. An actor without protection lives on while its level lives. Once the level goes and a garbage pass comes before the command, the command finds strange memory. That is why it is rare and hangs on time.
+1. Every thing lives twice, in the old engine and as an actor of Unreal. A pair holds both, +0 the thing, +8 the actor, +10 paired, +12 cancelled, +14 users. RootSet on the actor protects it from the garbage pass while the pair lives, exe+4597470.
+2. A pair nobody needs goes back to a store, a list of free pairs. exe+458F6D0 looks whether +0, +10 and +14 are empty and then gives it back. The look is made without the lock of the store, which the giving out, exe+4590720, and the putting back, exe+4590880, both take at store+40. The game thread and the thread of the old engine both call it.
+3. Two threads that let go of the same pair in the same moment both see it empty. It goes into the list of free pairs twice, and nothing there notices. From then on one pair serves two things, and the one that goes takes the protection of the other away, or the list leads into memory that is none of its own.
+4. Under the lock the game walks through all living pairs for each one that goes back. The more things stand in the world, the longer the second thread waits with its look already made, so a pack with more things falls more often.
 
-The fault is one of the game. OblivionPerfFix 2.1.0 does not touch the flag of paired actors, read by help67 in all eight places that deal with pairs and levels, its guards catch an empty address and not a stale one. Whether 0.5.0 and the game without mods fall too has not been tried.
+**Seen in the game,** run d47ruloads68j, a fall on load 5: two pairs in use, 2A0 bytes apart, without protection in the same frame, the memory of one actor already somebody else's, no end of an actor before it. Ordinary play never showed one, 0 of 1.9 million commands.
+
+**Measured against the hypothesis,** d47ruloads68n: the first thread waited 10 µs behind its look, the second was to be counted. 8,000 pairs went back in 8 loads from two threads, **none came twice.** With 200 µs, d47ruloads68o, 13,000 in 12 loads, none either. **So points 2 and 3 are refuted as the cause,** the look without a lock is a flaw that did not show.
 
 ## Turned down
 
 - The tree, the letter and everything done in Bruma: four falls without them.
 - KrinikOblivionCellPacing as the one cause: fell with it switched off.
+- A new pair made before the old one of the same actor has gone back, my first reading of the cause: 60,000 pairs went back in 57 loads and none took the protection from another.
 - KrinikOblivionBreath as the cause: the series that spoke for it held for want of a delay, see above.
 - Memory: 23 to 27 GB in every series, no jump before a fall.
 - The address is not cleared at the end of an actor: my first reading at 22:07. The protection makes that end impossible while the pair lives, so clearing it would treat the sign and not the cause.
@@ -92,16 +95,16 @@ The fault is one of the game. OblivionPerfFix 2.1.0 does not touch the flag of p
    - Result. No more hitches and no more frames over 50 ms than without it, and the private memory behind fifty loads is within 1 GB of the run without it.
    - Check. `.work/coord56/laps.py` and the GB column of `RUN.loads`.
 
-**Steps**
+**Steps,** as they stand at 23:00
 
-- [ ] 1. **See it before any repair.** KrinikPairProbe gets two counts: an old pair goes back while the component of its actor names another pair, and pairs in use whose actor has no RootSet. Ten loads. Zero in both refutes point 4 of the cause, then the plan goes back to reading and nothing is written.
-- [ ] 2. **Cases first,** testcases/TC_komp_quick_load.md, out of the draft of help67.
-- [ ] 3. **The repair.** One look in front of exe+458F6D0: does the component of the actor, its field +120, name another pair that holds the same actor. If so the old pair forgets the actor before it goes back, and the game's own code then leaves the flag alone. A pair holds windows of the menu too, so the look asks for the class of an actor first, as the game does at exe+458F736: the counter without that question fell in the main menu, d47ruloads68h. Every other way stays as the game made it. No tick, no list of our own, no thread.
-- [ ] 4. **Its home.** A plugin of its own or KrinikOblivionCellPacing, which already works in the same queues, decided by [the list of owners](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) and by what Fixed Vanilla can carry, it starts without OBSE.
-- [ ] 5. **The test outside the game** on a copy of the executable: the known bytes, a spoiled byte switches it off, a pair of its own is freed as before, a pair that was followed keeps the flag. Each test fails on the version without the look.
-- [ ] 6. **In the game,** criteria 1 to 4, on the next build with the other repairs of the day.
-- [ ] 7. **The strict review,** round after round until one is clean, house rule 63, point 0. Then the word to KRINIK.
-- [ ] 8. **LTSharpe** gets the finding for his fix, when KRINIK allows it: Fixed Vanilla and the players without our pack would have it from him.
+- [x] 1a. Two explanations tried and refuted, [the report](../testcases/reports/2027-01-01_coord68.md): a new pair before the old one, two threads at one pair.
+- [ ] 1b. **The eye.** `bash .work/coord68/series5.sh d47ruNAME 45 probe=eye`, compiled and not run yet. A thread of its own walks the game's own list of living pairs, store+70, once a millisecond and writes LOST with the thing, the class and what went back in those milliseconds. The game thread keeps its pace, so the fault may show without a fall. Then read who touched that actor.
+- [ ] 2. **Cases:** testcases/TC_komp_quick_load.md, written. F1 to F3 speak of the refuted repair and change with the next one.
+- [ ] 3. **The check in front of a command, for 0.6.0, whatever the cause.** It rests on what was seen, and KRINIK has heard that it comes at once, 22:59. When a command of the old engine runs, all pass exe+4590FF0 or the step of a cell queue, and the actor of its pair is no object any more, its row in GUObjectArray names another one, the pair forgets the actor, pair+8 = 0. The game and the 44 guards of OblivionPerfFix step over an empty actor by themselves, and the pair then goes back in the usual way. A living actor is left alone: 0 of 1.9 million commands in ordinary play met another one.
+- [ ] 4. **The ban,** once 1b has shown who takes the protection off: there, at its source.
+- [ ] 5. **Its home.** KrinikOblivionCellPacing works in the same queues and has a fixture for spoiled bytes, .work/coord68/draft/repair1.py shows how a second part with an install of its own goes in beside the pacing. Fixed Vanilla starts without OBSE and gets it through LTSharpe alone.
+- [ ] 6. **The test outside the game,** then criteria 1 to 4 in the game, then the strict review, house rule 63, point 0.
+- [ ] 7. **LTSharpe** gets the finding when the cause is proven and the repair is seen, [his question of 22:48](../PROJECT_HISTORY.md#finding-for-ltsharpe). He has not yet said yes to sending.
 
 **Risks**
 

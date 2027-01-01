@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0979 · 2027-01-01 · ❌ · #oblivion #crash #threads #method #owner
+class: a-good-reading-told-as-the-cause
+none-cheap: whether a sentence says «seen» or «read» is a judgement, the ticket now parts the two by words
+**Context:** the fall of quick loads, bug 340. Two hours of series with mods switched off, then KRINIK asked why reading the code does not show it. Reading gave the mechanism in twelve minutes.
+**Result:** ❌ Out of the same reading I built two causes in a row and told him of each «found», at 22:10 and at 22:48. Both fitted every fact I had. 81,000 returns of pairs in the running game showed neither. ✅ What held was the thing seen, a pair in use without protection in the frame of the fall, by a counter light enough not to hide it.
+**Lesson:** the code says what can happen, only the game says what does. A cause is told to him as «I read this and go to see it», and the measurement that can refute it runs before the repair is written and before the word «found». A fault of microseconds wants a witness on a thread of its own, every counter on the game thread hid it, 207 loads of 207.
+**Trigger:** an explanation that fits everything → which number in the running game would be zero if it is wrong, and has it been counted?   → link: bugs/340_komp_ninth_quick_load.md, testcases/reports/2027-01-01_coord68.md
+
 ### EXP-0978 · 2027-01-01 · ❌ · #oblivion #crash #ue4ss #control #method #owner
 **Context:** the game fell behind quick loads, bug 340. I took Lua mods out of the running game by UninstallMod and counted loads: all out, three out, one out, each time 25 of 25 held. I told KRINIK «confirmed, the breath is guilty».
 **Result:** ❌ False in 6 minutes. The same code inside the remote held as well, and so did a series with the breath in and a harmless mod out. All clean series shared one thing, the call of UninstallMod, and no fallen one had it. The one control I had made, every mod in, lacked the call too, so it could not show this.

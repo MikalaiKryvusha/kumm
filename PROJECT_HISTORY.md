@@ -6,6 +6,12 @@
 <a id="plan-before-code"></a>
 [OWNER] 22:07, on the series of quick loads that were to find the crash · «Неужели статическим анализом кода не понятно, где баг?» «Ты же великий суппер-программист и в твоём распоряжении весь интернет мира и все инструменты мира» 22:09, on the finding that the protection of an actor is taken off too early · «Ну значит проверка и запрет на снятие раньше времени» 22:10 · «Давай ты сначала планирование проведешь» «Оформишь тикет бага» «Все по порядку по рабочим процессам» [AI] Reading the code gave in twelve minutes what ten series had not. The order of the work on a defect is the one of our processes: the reading, the ticket, the plan, the cases, the code, the run, the review. [Bug 340](bugs/340_komp_ninth_quick_load.md) holds the ticket and the plan, no repair was written before them. [/AI]
 
+<a id="close-68"></a>
+[OWNER] 22:58, on the crash · «… Как долго невозможно баг поймать, и это с кучей инструментов для дебага» 23:00 · «Начинай новый чат, этот закрывай» [AI] Told to him at 22:59: two hours went into switching mods off before the code was read, two guesses were taken for answers, the check in front of a command goes into 0.6.0 at once, the ban when the cause is on record. Coordinator 69 takes the shift. [/AI]
+
+<a id="finding-for-ltsharpe"></a>
+[OWNER] 22:48, on the crash of quick loads · «Это что-то наше? Или из модов? Или косяк нативного движка?» «Есть повод импрувмент нести LTSharpe в его Performance Fix?» [AI] Told to him at 22:49: the code that falls belongs to the game, no mod of ours touches the protection, mods may make it more frequent, the game without mods and 0.5.0 are not tried. LTSharpe is worth it, for Fixed Vanilla starts without our libraries, and only after the cause is proven and our repair is seen in the game. He was asked whether to send it then, no answer yet. At 22:55 he was told that the measurement had not confirmed the cause. [/AI]
+
 <a id="one-time-jobs"></a>
 [OWNER] 1 January 2027, 21:44 to 21:46 Minsk, to coordinator 66, on the watch of the players every coordinator had to start · «Где и … записано вести такие наблюдения?» «… отменить это и убрать из руководств. То была разовая работа тогда. Уже бог знает сколько времени прошло с тех пор, а это … осталось в проекте и портит работу агента в каждом чате - очень дурная практика так делать.» [AI] Taken out of AGENT_GUIDE.md, HOUSE_RULES.md, its reference, STATUS.md and MASTER_PLAN.md, no chat starts it any more. House rule 3a. [/AI]
 
