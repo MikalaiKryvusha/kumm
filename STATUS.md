@@ -2,6 +2,8 @@
 
 ## 1 January 2027 · Start here after coordinator 57
 
+📷 **Picture owed:** the breath of everybody near the hero in Bruma, public commit 774f3d0616bace3d4bb83b4b1f4bd746e9b23a69. Take it in the run of point 2 and close it by a commit with `Media-for: 774f3d0616bace3d4bb83b4b1f4bd746e9b23a69 docs/releases/media/0.6.0/breath.webp`.
+
 [OWNER] 31 December 2026, 23:13 Minsk · «Комп и монитор основной полностью твои» [The night](PROJECT_HISTORY.md#coordinator-55). Prepare 0.6.0 for its release. Preparation only: no publication, no answer to players, no tag, no merge to main of the two pack repositories without his word. Aim: 1 January. The Codex of coord52 stands still until 6 January 09:43, its row on the board stays busy, the tool lets nobody else close it. One coordinator, seat coord57, no helper.
 
 🔴 [OWNER] 03:43 · [The order of this night](PROJECT_HISTORY.md#relay-until-noon): work on your own, close a full chat softly and open the next one yourself, until 12:00 Minsk. First everything for 0.6.0, then wait for him and meanwhile take the backlog, curves of skills, generator of creatures and people, quality of things. Mechanics and numbers of a skill are still talked over with him first. No voice between 00:00 and 08:00 when he has not written for an hour, VOICE_RULES.md.
