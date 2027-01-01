@@ -1,5 +1,7 @@
 # Oblivion Remastered · start here before a game operation
 
+A far travel inside Tamriel goes by `jump player.moveto REFERENCE`, never by cow or positionworld: the game holds the hero until the land is there, the console lets him fall and drown, three times on 1 January. [Seventeen rides](../../testcases/reports/2027-01-01_coord57.md#the-rides).
+
 D35 RU, 1 January, played. player.positionworld ignores its heading, the camera keeps the one it had, turn it by SetControlRotation with one argument, trial/look_at.lua X Y Z. A journey by the map without a hand: `cmd tmm 1`, `menu Map`, trial/map_click.lua NAME, trial/box.lua for the words, then `message WORDS | Да | load`. A quick save and quick load by QuickSaveInput and QuickLoadInput of the controller, control after 6 s, every thing of a plugin has a hidden twin then. Fixed of d35 is the one of d20, no file differs. [Runs d35rupace57a and b](../../testcases/reports/2027-01-01_coord57.md).
 
 D33 RU, 1 January, played. An answer with ERROR closes the client of a run for good, so a new Lua read stands in pcall, and ExecuteConsoleCommand wants four arguments. After a return to a place play.py can meet two actors of one reference, the old one is hidden, [bug 335](../../bugs/335_komp_hidden_twins.md), a load through an interior clears them. At the inn the door is LI_EmpireHeart:20FE, `go cow Tamriel 4 6`, then `jump player.positionworld 15400 43805 303 0 Tamriel`. [Runs d33rupacing56a and b](../../testcases/reports/2027-01-01_coord56.md).

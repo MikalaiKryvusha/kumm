@@ -210,6 +210,22 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0961 · 2027-01-01 · ❌→✅ · #oblivion #media #effects #not-tested #release
+class: shipped-with-NOT-TESTED-in-its-head
+none-cheap: `grep -rl NOT-TESTED` over our modules before a candidate, each hit wants one look in the game
+**Context:** a picture of breath was wanted for the page of 0.6.0. The module had been in the pack since 27 December, its head said NOT-TESTED in game, its sentence stood in the notes.
+**Result:** ❌ black squares before the hero, no breath on anybody else, 20 faults in 20 searches in a log nobody had read. ❌ My number for «a clear puff» was a grey plate, only the picture showed it. ✅ A wanted picture found what 900 digests and the green runs had not.
+**Lesson:** the picture for the page is the test of the feature. And a log line with faults= is read at the end of every run.
+**Trigger:** NOT-TESTED in the head of a module of a candidate, `faults=` above 0 in UE4SS.log → look now.   → link: bugs/336_komp_breath_black_squares.md
+
+### EXP-0960 · 2027-01-01 · ✅ · #oblivion #stand #testing #control #pacing
+class: two-failures-with-one-new-thing-called-an-oddity
+none-cheap: the change off and on in one run before the word «known»
+**Context:** the hero drowned twice after far travels, both with a new module in the pack, and there was a good story why the module did it.
+**Result:** ✅ one run with the module off and on in turn answered it in twenty minutes: the console travel drops the hero either way, the way of the player, MoveTo, never does. ❌ Before that I had called the same fall a known oddity of the stand and lost a second start to it.
+**Lesson:** two failures with one new thing in common are a question for a pair, neither an oddity nor a verdict. Ask for the way the player goes there and test that one.
+**Trigger:** «known artifact of the stand» about something that kills the hero → the same travel with the change off, and the player's own command.   → link: testcases/reports/2027-01-01_coord57.md
+
 ### EXP-0959 · 2027-01-01 · ✅ · #oblivion #performance #profiler #research
 class: cause-named-by-switching-off-instead-of-by-looking
 none-cheap: one flight with the profiler before the second list of what may leave

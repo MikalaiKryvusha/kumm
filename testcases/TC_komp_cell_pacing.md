@@ -23,4 +23,6 @@
 | 8 | failure | a byte of any place is another one | the module stays off and says where, nothing changes | pass offline, test_pacing.py, 6 of 6 |
 | 9 | look | the way to the inn in front of the hero, a picture a second | nothing appears close to him that one would notice | pass, d35rupace57b, 18 pictures in 9 s over a border with 421 things two cells ahead. Through the wood from the south the village is hidden |
 
+| 10 | neighbour | a ride by coach, player.MoveTo to a stable of every town, a short loading screen | the hero stands on the ground, as without the module | pass, 8 of 8 against 9 of 9, d35enfall57f, [the rides](reports/2027-01-01_coord57.md#the-rides) |
+
 Not covered: a horse at full gallop, a second mod with a village, Game Pass.

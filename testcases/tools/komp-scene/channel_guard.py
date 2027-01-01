@@ -18,8 +18,15 @@ class NotReady(RemoteError):
     pass
 
 
-def window(exe):
-    """Find a visible top-level window belonging to this exact installation and boot."""
+# A load of an exterior and a garbage pass hold the window for seconds, bug 334. The host asks once more right after a travel whose command
+# the game has confirmed already, and two runs ended there with the game alive, d35rupace57b and d35rushots57c. So a silent window is
+# asked again for this many seconds. Nothing is sent to the game meanwhile.
+PATIENCE = 30
+
+
+def window(exe, patience=None):
+    """Find a visible top-level window belonging to this exact installation and boot. Waits while it is silent."""
+    until = time.monotonic() + (PATIENCE if patience is None else patience)
     user = ct.WinDLL("user32", use_last_error=True)
     kernel = ct.WinDLL("kernel32", use_last_error=True)
     callback = ct.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
@@ -28,6 +35,7 @@ def window(exe):
     user.IsWindowVisible.argtypes = [wt.HWND]
     user.SendMessageTimeoutW.argtypes = [wt.HWND,wt.UINT,wt.WPARAM,wt.LPARAM,wt.UINT,wt.UINT,ct.c_void_p]
     user.GetWindowTextLengthW.argtypes = [wt.HWND]
+    user.IsWindow.argtypes = [wt.HWND]
     kernel.OpenProcess.argtypes = [wt.DWORD, wt.BOOL, wt.DWORD]
     kernel.OpenProcess.restype = wt.HANDLE
     kernel.CloseHandle.argtypes = [wt.HANDLE]
@@ -56,6 +64,9 @@ def window(exe):
                     # WM_NULL has no input effect. IsHungAppWindow stayed true on a
                     # responsive UnrealWindow even while it answered in under 3 ms.
                     replied = user.SendMessageTimeoutW(hwnd,0,0,0,0x21,750,None)
+                    while not replied and time.monotonic() < until and user.IsWindow(hwnd):
+                        time.sleep(0.25)
+                        replied = user.SendMessageTimeoutW(hwnd,0,0,0,0x21,750,None)
                     found[pid.value, started] = not replied or found.get((pid.value, started), False)
         finally:
             kernel.CloseHandle(handle)

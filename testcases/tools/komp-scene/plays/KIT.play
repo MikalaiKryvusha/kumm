@@ -51,6 +51,8 @@ have player OuterSuburbs_AIO:6DD0 1
 disabled OuterSuburbs_AIO:496E
 
 # d1743ruagni44 op012, op018–025. Same world to the Waterfront, then one real door.
+# positionworld and cow over half the map find no ground yet, the hero drowned in d35rukit57d. MoveTo holds him until it is there, as with a coach.
+jump player.moveto {LI_EmpireHeart:20FE}
 jump player.positionworld 15400 43805 303 0 Tamriel
 dry
 turn LI_EmpireHeart:20FE
