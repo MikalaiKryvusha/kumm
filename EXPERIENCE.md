@@ -19,6 +19,22 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0969 · 2027-01-01 · ❌ · #context #images #relay
+class: pictures-fill-the-window
+mechanized: none, tour.py writes the stills and a small sheet shows them
+**Context:** shift 62 went from 21 to 85 percent of its window in 64 minutes, a quarter of that in pictures.
+**Result:** ❌ twenty sheets of 2400 pixels were read at full size, and one faulty line in a loop printed fifteen tracebacks.
+**Lesson:** a sheet of 36 views at 1920 pixels says which ones are good, one frame is opened large only when its detail is the question. A loop of commands stops at its first fault.
+**Trigger:** before reading a picture → what is the smallest one that answers?
+
+### EXP-0968 · 2027-01-01 · ❌→✅ · #oblivion #design #mods #owner
+class: dressed-by-the-data-at-hand
+mechanized: dress_make.py prints things a square metre for every height and counts like neighbours
+**Context:** the ornaments of the Christmas tree were hung on the vertices of the plain copy of its mesh, and only summaries of a search had been read about dressing a tree.
+**Result:** ❌ the upper half stayed empty and like balls hung side by side, KRINIK saw both at 13:46 and 13:50, two shifts had looked at the pictures and had not. ✅ After photographs and his six samples the places came from the outline of the tree, 406 things, 2.3 to 2.9 a square metre: «Вот это очень красиво». <!-- attribution-ok: PROJECT_HISTORY.md, tree-place-and-days -->
+**Lesson:** for a thing of taste look at ten photographs of good ones first and write down what they share. A distribution is judged by a number for every part of it, a total hides the empty half.
+**Trigger:** something is spread over a surface by a program → print its density by parts.   → [the plan](ideas/oblivion/47_christmas_tree.md)
+
 ### EXP-0967 · 2027-01-01 · ❌→✅ · #oblivion #film #effects #review
 class: a-cut-of-one-frame-hides-between-the-pictures-of-a-sheet
 mechanized: testcases/tools/komp-tree/puff_curve.py, the case «cut off before the last puff has melted» in life21_breath.lua
