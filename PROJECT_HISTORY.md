@@ -1,5 +1,17 @@
 # KUMM — Project History (the chronicle)
 
+<a id="coord65-words"></a>
+## 1 January 2027 · Coordinator 65
+
+[OWNER] 17:37 · «Горожан брумы научили на ёлочку смотреть?» 17:41 · «Не обязательно лицом к ёлке, могут стоять рядом и общаться» [AI] The wandering of the game stays, no order to look. [/AI]
+
+[OWNER] 17:43 · «Это будет полная сборка на 14+ гигабайт?» «Но у тех игроков, у которых 0.5.0, обновление будет небольшим, на мегабайты?» [AI] Answered: 14.6 GB, an update costs 85 MB for Full and 74 for Fixed. [/AI]
+
+[OWNER] 17:52 · «Вопрос: всех прошлых релизов релизноутсы текста, фото, гифки - навсегда потеряны? Или остались у нас локально?» [AI] Every note from 0.4.0 on and every picture in it answers on public main and lies on this machine. Of 0.3.0 no text was found. [/AI]
+
+<a id="gem-gap"></a>
+[OWNER] 17:55 · «Можем два пробела сделать между названиями камней и их зарядами в UI?» [AI] Done in d45, tools/pack050/gem_update.py of the private pack, one row of the table of texts, seen in both languages. It goes into 0.6.0. [/AI]
+
 <a id="coord60-queue"></a>
 ## 1 January 2027 · Coordinator 60
 
