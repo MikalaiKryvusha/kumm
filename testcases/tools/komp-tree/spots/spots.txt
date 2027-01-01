@@ -1,4 +1,4 @@
-# NAME X Y Z FACE SIZE GIFTS
-okno 36350 -209655 37142 0 .9 okno.lua
-chasovnya 37030 -208740 36976 330 .9 chasovnya.lua
-koster 38250 -210160 36612 90 .9 koster.lua
+# NAME X Y Z SIZE POINTS GIFTS   the order is the one of the stages of the plugin, 11 and up
+okno 36350 -209655 37142 .9 44,43,26 okno.lua
+chasovnya 37030 -208740 36976 .9 36,19,21,25 chasovnya.lua
+koster 38250 -210160 36612 .9 79,73,77 koster.lua
