@@ -1,17 +1,24 @@
 # komp-tree · the Christmas tree of Bruma, tools
 
-Parent: [the plan](../../../ideas/oblivion/47_christmas_tree.md) · Evidence: [shift 61](../../reports/2027-01-01_coord61.md#tree), [shift 62](../../reports/2027-01-01_coord62.md). Status: they run in the open game of a protected run, no part of the pack.
+Parent: [the plan](../../../ideas/oblivion/47_christmas_tree.md) · Evidence: [shift 61](../../reports/2027-01-01_coord61.md#tree), [shift 62](../../reports/2027-01-01_coord62.md), [shift 63](../../reports/2027-01-01_coord63.md). Status: they run in the open game of a protected run, no part of the pack.
 
 | File | What it does |
 |---|---|
 | `verts.py` | the vertices of a cooked mesh that retoc to-legacy took out, 966 for SM_TreeEastHemlockSnow |
 | `dress_make.py` | the places of balls, gems, candles, garland and small lights, even over the whole outline, no like neighbours, writes `table.lua` and prints its own count |
-| `gifts_make.py` | the heap of presents round the foot, writes `gifts_table.lua` |
-| `join.py` | `OUT.lua` the dress with its table, `OUT.lua gifts` the presents with theirs |
+| `ground.lua`, `under.lua` | the heights of a square of ground and the name of what lies under every point, one operation each |
+| `room.py` | where a tree of a size has room: walls, roofs at the height they hang at, fires, ways |
+| `grid.py`, `pgrl.py` | which points of the path grid a place switches off, whether anybody is cut off, the longest detour, and how the game ties points to things |
+| `gifts_make.py` | the presents of one place, flat on the ground as it leans, off ways, benches and walls |
+| `depth.lua`, `crown.py` | depth pictures of the real needles from above, layer by layer, and out of them `seats.npy`, the middles of the branches |
+| `portraits.py` | every candle from below and from the side on sheets, the camera list for tour.py with KEEP_FILM=1 |
+| `mod_make.py`, `mod_trial.py`, `mod_clear.lua` | the tables of all places into the module, the module itself in the open game, and away again |
+| `bruma_lap.py`, `lap.lua`, `lap_start.lua` | the lap of KRINIK through Bruma that measures the frames: `run`, `table`, `route` |
+| `join.py` | `OUT.lua` the dress of dress.lua with its table, for a look at single parts |
 | `dress.lua` | `X Y Z or g, TURN, top= sink= s= glow=` the whole tree, [its head](dress.lua) names the words |
-| `gifts.lua` | `X Y TOP foot=Z` the presents, paper and ribbons are clean pieces of cloths of the game |
 | `star.lua` | the star alone in another material and light, to choose by eye |
-| `paths.py`, `ground.lua` | how far a place lies off the ways of the citizens, the heights of the ground |
+| `paths.py` | how far a place lies off the ways of the citizens |
+| `sheet.py` | a small sheet of stills with Russian labels, KRINIK sees what is opened |
 | `swatch.lua`, `gifts_row.lua`, `material.lua` | a wall of cloths, a row of models, the parameters of a material |
 | `tour.py`, `tour.lua`, `views_square.txt` | eleven 4K views by one operation of the run |
 | `cams.py`, `views_fire.txt`, `face.lua`, `rec.py` | single 4K pictures, a camera before a face, a film of the game in front |

@@ -13,7 +13,7 @@ for y = Y - H, Y + H, S do
   local row = {}
   for x = X - H, X + H, S do
     local h = ray(x, y)
-    row[#row + 1] = h and h.ImpactPoint and ("%.0f"):format(h.ImpactPoint.Z) or "none"
+    row[#row + 1] = h and h.ImpactPoint and h.ImpactPoint.Z < T - 1 and ("%.0f"):format(h.ImpactPoint.Z) or "none"      -- a ray that begins inside a house has hit nothing
   end
   rows[#rows + 1] = ("%.0f:"):format(y) .. table.concat(row, " ")
 end

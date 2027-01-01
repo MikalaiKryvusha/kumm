@@ -1,6 +1,7 @@
 """Many 4K stills by one operation of the run: SEAT=seat python tour.py RUN N PREFIX VIEWS.txt TX TY TZ [STEP ms]
 
-VIEWS.txt: one view a line, NAME X Y Z [UP], Z as g170 is above the ground, UP is how far above the foot of the tree it looks (500).
+VIEWS.txt: one view a line, NAME X Y Z [UP [AX AY]], Z as g170 is above the ground, UP is how far above the foot of the tree it looks (500), AX AY the
+point it looks at when that is not the trunk.
 X and Y with a sign and a tilde, ~+900, count from the tree. tour.lua moves the camera, ffmpeg films the window, the cuts between the
 views are found in the film and the last frame before each cut is the still, .work/plays/RUN/PREFIXNAME.webp. Prints the next operation.
 """
@@ -28,10 +29,14 @@ def cut(film, step, names, out, prefix):
     best = max(range(0, max(1, len(jump)-int(every*(len(names)-1)))),
                key=lambda s: sum(jump[max(0, int(s+i*every)-1):int(s+i*every)+2].max() for i in range(len(names)) if int(s+i*every) < len(jump)))
     at = {min(len(g)-1, int(best+1+(i+1)*every)-3): name for i, name in enumerate(names)}
-    pick = "+".join(f"eq(n,{k})" for k in at)
-    sp.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", film, "-vf", f"select='{pick}'", "-fps_mode", "passthrough", "-f", "image2", "-c:v", "libwebp", "-quality", "92", f"{out}/{prefix}cut%02d.webp"], check=True)
-    for i, k in enumerate(sorted(at), 1):
-        Path(f"{out}/{prefix}cut{i:02d}.webp").replace(f"{out}/{prefix}{at[k]}.webp")
+    # One expression of ffmpeg takes about fifty terms, 120 views of one film gave no still at all.
+    frames = sorted(at)
+    for first in range(0, len(frames), 40):
+        part = frames[first:first+40]
+        sp.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", film, "-vf", "select='" + "+".join(f"eq(n,{k})" for k in part) + "'", "-fps_mode", "passthrough",
+                "-f", "image2", "-c:v", "libwebp", "-quality", "92", f"{out}/{prefix}cut%02d.webp"], check=True)
+        for i, k in enumerate(part, 1):
+            Path(f"{out}/{prefix}cut{i:02d}.webp").replace(f"{out}/{prefix}{at[k]}.webp")
     Path(film).unlink()
     Path(f"{out}/{prefix}done.txt").write_text(f"first cut {best} jump {jump[best]:.1f}", "utf8")
 
@@ -50,7 +55,8 @@ for row in file.read_text("utf8").splitlines():
     p = row.split()
     x, y = (base+float(v[1:]) if v[0] == "~" else float(v) for v, base in ((p[1], tx), (p[2], ty)))
     names.append(p[0])
-    parts.append(f"{x:.0f} {y:.0f} {p[3]} {tx:.0f} {ty:.0f} {tz+float(p[4] if len(p) > 4 else 500):.0f}")
+    at = p[5:7] if len(p) > 6 else (f"{tx:.0f}", f"{ty:.0f}")
+    parts.append(f"{x:.0f} {y:.0f} {p[3]} {at[0]} {at[1]} {tz+float(p[4] if len(p) > 4 else 500):.0f}")
 
 u = c.WinDLL("user32")
 u.SetProcessDpiAwarenessContext(c.c_void_p(-4))
@@ -89,5 +95,6 @@ finally:
     hold.unlink(missing_ok=True)
 if said.returncode or "FAULT" in said.stdout:
     sys.exit(said.stdout[-900:]+said.stderr[-900:])
-sp.Popen([sys.executable, "-B", "-X", "utf8", __file__, "cut", json.dumps([film.as_posix(), step, names, OUT.as_posix(), prefix])], creationflags=sp.CREATE_NO_WINDOW)
+if not os.environ.get("KEEP_FILM"):      # portraits.py reads the film itself
+    sp.Popen([sys.executable, "-B", "-X", "utf8", __file__, "cut", json.dumps([film.as_posix(), step, names, OUT.as_posix(), prefix])], creationflags=sp.CREATE_NO_WINDOW)
 print(said.stdout.strip().splitlines()[-1])

@@ -1,6 +1,6 @@
 # A Christmas tree stands near Bruma: KrinikOblivionChristmasTree
 
-**Created:** 2027-01-01 12:13 +03:00 · **Parent:** [the order of 1 January](../../PROJECT_HISTORY.md#tree-scene) · **Status:** in work, the look is approved on 1 January 14:00, the place is his
+**Created:** 2027-01-01 12:13 +03:00 · **Parent:** [the order of 1 January](../../PROJECT_HISTORY.md#tree-scene) · **Status:** in work, the look is approved on 1 January 14:00, three places and the gift decided by 15:14
 **Outbound:** [the breath, the nearest sister in code](nexus-5868.md) · [trees near Bruma by the files](../../.work/coord61/trees.py)
 
 His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTORY.md#christmas-tree), [the scene](../../PROJECT_HISTORY.md#tree-scene), [the mod](../../PROJECT_HISTORY.md#tree-mod).
@@ -25,9 +25,23 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 
 - His own six samples, 13:54, .work/coord62/krinik. What they share: balls lead and hang a ball apart from the floor to the star, three sizes mixed at every height, gold ties two or three colours together, long pendants are accents, small warm lights, a golden star of moderate size, branches down to the floor, a heap of presents at their edge.
 
-## Open, his
+- The places, 14:36: all three he left, and every player gets one of them by lot for a year. By the attic window nearer to the house, 14:45, but out of it, 14:31. A fourth, by the porch, is on the page since 14:55 and not decided.
+- The candles, 14:57 to 15:26: every foot hidden in the needles, in the middle of a branch and not at its side, each looked at by eye from below and from the side.
+- Presents and benches stand in nothing, 14:46, a present lies flat on the ground as it leans, 14:50.
+- This tree alone does not move in the wind, 15:37.
+- The frames of Bruma are measured with the tree and without it on his lap, 15:19, the script stays in the project.
 
-- The place. He chooses it out of several near Bruma, each in 4K by day and at dusk, seen from the road.
+<a id="gift"></a>
+## The gift, decided on 1 January, 14:35 to 15:14
+
+[His words](../../PROJECT_HISTORY.md#tree-gift).
+
+- One chest under the tree opens, once a year for every hero. It is full from the moment it appears with the tree, 15:08, not at the opening.
+- In it: three repair hammers, one grand, one greater and one common soul gem with their souls, three potions of health, three of magicka, 33 glass arrows, three lockpicks, a sweet cake. Of what was offered three bottles of mead, three potions against diseases and 33 septims, the torches are refused.
+- A letter with the number of the coming year, the same from 24 December to 7 January, in every language of the text the game has. At the lower right the hand «— Криник», in other languages «— Krinik».
+- The path grid knows the tree of the year, and when it is gone the grid is the one of the game again, 14:40.
+
+**How.** `tools/pack050/krinik_tree.py` of the private pack writes KrinikOblivionChristmasTree.esp. The module sets KrinikTreeYear and KrinikTreeLetter and calls `SetStage KrinikTree 10` for no tree, 11 and up for a place. The stage enables the chest of the place, fills it when KrinikTreeGiven is another year, and switches the points of the grid 030413 below the tree, tied to the chest by PGRL, as the game does it at gates and drawbridges, 260 grids and 76 scripts. Lines through the controller do not touch the achievements of Steam, [read and measured](../../plans/komp050_achievements.md).
 
 ## How it is built
 
@@ -56,7 +70,12 @@ The order stands at the top of [STATUS.md](../../STATUS.md). What is made on 1 J
 - [x] The presents, `gifts_make.py`, 39 boxes in cloths of the game with ribbons and bows, 4 chests.
 - [x] Six places on the main square, night and day, twelve views each.
 - [x] The module and its test outside the game.
-- [ ] The place, his number. Then the heights of the presents, d41 and the acceptance below.
+- [x] The places measured against walls, roofs, fires, benches and ways, [shift 63](../../testcases/reports/2027-01-01_coord63.md#places). The module itself stood at all four in the open game.
+- [x] Candles in the middles of the branches, [63 looked at one by one](../../testcases/reports/2027-01-01_coord63.md#candles).
+- [x] Three places, the lot, the letter and the stage in the module, tree_test.py with 600 players and nine broken versions refused.
+- [x] The plugin of the gift is written and builds, [NOT-TESTED] in the game.
+- [ ] The place of the real chest in the presents of every place, flat ground, its model in SyncMap/KrinikOblivionChristmasTree.ini: `000803=/Game/Forms/worldobjects/container/PCChestClutterUpperSame01.PCChestClutterUpperSame01` and every letter `=/Game/Forms/items/book/BlankSheet.BlankSheet`.
+- [ ] tree_update.py: the module, the plugin by added() and the order as gates_update.py does it, the texts() by words_and_rooms.insert(). Then d41 and the acceptance below.
 
 ## How a tree is dressed, what the guides and the photographs say
 
@@ -68,7 +87,6 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - What follows for ours: 8 rounds of garland are 110 m, the guide asks 115. 200 large things with no like one among the six nearest, `dress_make.py` counts it. 420 small lights. The trunk goes 1.3 m into the ground, so the branches begin at 1.5 m.
 
 ## Acceptance
-## Acceptance
 
 - [ ] The smoke. Full RU through Play, the way from the stable of Bruma: the tree is seen from the road, dressed, lit at dusk.
 - [ ] The hero looks at every kind of ornament from close by. No prompt appears, the action key gives nothing, the count of his things stays.
@@ -76,5 +94,7 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - [ ] The save before and after differs by nothing of ours, and without the mod the spruce stands bare.
 - [ ] The days, by a date given to the mod and not by the clock of the machine: 23 December bare, 24 dressed, 31 December and 1 January dressed, 7 January dressed, 8 January bare.
 - [ ] The cost: making it in milliseconds, and frames beside the tree with it and without it.
-- [ ] Nothing floats: every ornament touches a branch, seen from four sides in 4K.
+- [ ] Nothing floats: every candle sits in the middle of a branch, seen from below and from the side.
+- [ ] The gift: the chest is full at the first sight, its things are free to take, a load and a second visit bring no second gift, another year does. The letter opens in Russian and in English, the hand stands at the lower right.
+- [ ] The ways: with the tree the citizens walk round it for a day of the clock, after 7 January they walk as before.
 - [ ] Notes, guide and README in both languages, the row of mod_builds.json, the picture.

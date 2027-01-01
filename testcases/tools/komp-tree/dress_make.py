@@ -8,6 +8,7 @@ Input: the vertices of one spruce, verts.py. The tree of the mod is several copi
 Units: centimetres and degrees in the axes of the tree, the trunk at 0 0.
 """
 import math
+from pathlib import Path
 import random
 import sys
 
@@ -45,6 +46,40 @@ def on(z, a, depth):
     return np.column_stack([reach(z)*depth*np.cos(a), reach(z)*depth*np.sin(a), z])
 
 
+def spiral(count, low, high, shift, depth):
+    """COUNT places with the same share of the surface each, by the golden angle. DEPTH: how much of the reach, one value after another."""
+    h = np.linspace(low, high, 4000)
+    area = np.cumsum(reach(h))
+    z = np.interp((np.arange(count)+.5)/count*area[-1], area, h)
+    a = np.radians(shift+np.arange(count)*137.50776)
+    return on(z, a, np.resize(depth, count))
+
+
+# A candle stands in the middle of a real branch, seats.npy holds every such place, crown.py. The candles choose first, KRINIK calls them alone important, and the
+# balls keep away from them. Each next candle takes the seat that is farthest from all the others, until a seat would have a candle nearer than APART.
+SEATS, APART, SEATS_SUM = np.load(Path(__file__).with_name("seats.npy")), 64, 477158
+candles = SEATS[[SEATS[:, 3].argmax()], :3]
+away = np.linalg.norm(SEATS[:, :3]-candles[0], axis=1)
+while len(candles) < CANDLES and away.max() > APART:
+    k = away.argmax()
+    candles = np.vstack([candles, SEATS[k, :3]])
+    away = np.minimum(away, np.linalg.norm(SEATS[:, :3]-candles[-1], axis=1))
+# Looked at one by one on portraits of run d40rutree63c, KRINIK at 15:09: these still showed the lower edge, centimetres they go down, by their number in the
+# table. The numbers hold as long as seats.npy is the same, the sum says whether it is.
+BY_EYE = {2: 7, 7: 7, 8: 8, 14: 6, 18: 6, 26: 6, 29: 8, 46: 7, 47: 6, 51: 8, 54: 6, 61: 6, 63: 8}
+assert round(float(SEATS.sum())) == SEATS_SUM, "other seats, look at every candle again"
+for number, down in BY_EYE.items():
+    candles[number-1, 2] -= down
+# A candle is a line from its foot to the flame, 45 cm.
+
+
+def from_candles(p):
+    """Centimetres from a point to the nearest candle."""
+    line = candles-p
+    line[:, 2] += np.clip(-line[:, 2], 0, 45)
+    return np.linalg.norm(line, axis=1).min()
+
+
 things = np.zeros((0, 3))
 half = np.zeros(0)
 for most, size in SIZES:
@@ -52,7 +87,7 @@ for most, size in SIZES:
     shell, got = on(z, a, .9), 0
     for p in shell:
         scale = np.interp(p[2], [900, 1216], [1, .72])      # the crown is slender, its things are a little smaller
-        if got < most and (len(half) == 0 or (np.linalg.norm(things-p, axis=1) > GAP*(half+size*scale)).all()):
+        if got < most and from_candles(p) > size*scale+17 and (len(half) == 0 or (np.linalg.norm(things-p, axis=1) > GAP*(half+size*scale)).all()):
             things, half, got = np.vstack([things, p]), np.append(half, size*scale), got+1
 # Large ones lie deeper and low, small ones at the ends of the branches.
 deep = np.interp(half, [8, 23], [.97, .84])+dice.uniform(-.04, .04, len(half))
@@ -94,21 +129,6 @@ def colours(pts):
 kind, pairs = colours(things)
 
 
-def spiral(count, low, high, shift, depth):
-    """COUNT places with the same share of the surface each, by the golden angle. DEPTH: how much of the reach, one value after another."""
-    h = np.linspace(low, high, 4000)
-    area = np.cumsum(reach(h))
-    z = np.interp((np.arange(count)+.5)/count*area[-1], area, h)
-    a = np.radians(shift+np.arange(count)*137.50776)
-    return on(z, a, np.resize(depth, count))
-
-
-# A candle stands free: of many places the ones that keep away from every thing and from each other.
-candles = np.zeros((0, 3))
-for room in (30, 24, 18):
-    for p in spiral(2600, LOW+25, HIGH-60, 68, (.93, .84)):
-        if len(candles) < CANDLES and (np.linalg.norm(things-p, axis=1) > half+room*.5).all() and (np.linalg.norm(candles-p, axis=1) > 105).all():
-            candles = np.vstack([candles, p])
 sparks = spiral(SPARKS, LOW-15, HIGH, 29, (.95, .72, .88, .64, 1.0, .80))
 garland, turns, count = [], 8, 340      # a line down the cone with a little sag between two branches
 for n in range(count):

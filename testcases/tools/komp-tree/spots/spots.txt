@@ -1,0 +1,4 @@
+# NAME X Y Z FACE SIZE GIFTS
+okno 36350 -209655 37142 0 .9 okno.lua
+chasovnya 37030 -208740 36976 330 .9 chasovnya.lua
+koster 38250 -210160 36612 90 .9 koster.lua
