@@ -38,7 +38,7 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 
 - One chest under the tree opens, once a year for every hero. It is full from the moment it appears with the tree, 15:08, not at the opening.
 - In it: three repair hammers, one grand, one greater and one common soul gem with their souls, three potions of health, three of magicka, 33 glass arrows, three lockpicks, a sweet cake. Of what was offered three bottles of mead, three potions against diseases and 33 septims, the torches are refused.
-- A letter with the number of the coming year, the same from 24 December to 7 January, in every language of the text the game has. At the lower right the hand «— Криник», in other languages «— Krinik».
+- One letter, made by code and no 200 ready ones, its year out of a variable of the save, 15:57 and 15:59. It has the number of the coming year, the same from 24 December to 7 January, in every language of the text the game has. At the lower right the hand «— Криник», in other languages «— Krinik».
 - The path grid knows the tree of the year, and when it is gone the grid is the one of the game again, 14:40.
 
 **How.** `tools/pack050/krinik_tree.py` of the private pack writes KrinikOblivionChristmasTree.esp. The module sets KrinikTreeYear and KrinikTreeLetter and calls `SetStage KrinikTree 10` for no tree, 11 and up for a place. The stage enables the chest of the place, fills it when KrinikTreeGiven is another year, and switches the points of the grid 030413 below the tree, tied to the chest by PGRL, as the game does it at gates and drawbridges, 260 grids and 76 scripts. Lines through the controller do not touch the achievements of Steam, [read and measured](../../plans/komp050_achievements.md).

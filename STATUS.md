@@ -2,7 +2,7 @@
 
 ## 1 January 2027 · Start here after coordinator 63
 
-**Media debt:** none for the tree, its two are closed by stills of d40rutree63c. May go: .work/plays/d40rutree61b, 62a, 63b, .work/coord63/depth, the films in .work/tmp.
+**Media debt:** none for the tree, its two are closed by stills of d40rutree63c. Nothing of it is left to clean but .work/coord60 and older when the release is out.
 
 **Primary shift.** Coordinator 63 (chat «Координатор 63 · KOMP 0.6.0 · рождественская ель и выпуск») worked from 14:23 on 1 January and hands over with a full window. [Owner decision on the engine](PROJECT_HISTORY.md#1-january-2027--shift-engine) · Claude Opus 5.6, auto, xhigh.
 
@@ -15,7 +15,7 @@
 🔴 **KRINIK writes often and sees every picture you read.** Say «наша сборка», never «ваша». Show a thing only after everything it can touch is measured, [EXP-0970](EXPERIENCE.md). HDR of the desktop is off, `hdr.ps1 on` of SvarogsDream/tools gives it back when no film is planned. A run takes no operation above 400 and none after 30 minutes, the host closes the game by itself after 35. After a film of tour.py wait for its end before the next operation.
 
 🎄 **1. The Christmas tree,** [the plan with every decision of his](ideas/oblivion/47_christmas_tree.md). The look, the candles and three places are done and on the page mesto.html of port 50991. The module has the places, the lot of the year and the words for the plugin, tested outside the game and seen in it. Next, in this order:
-   1. ✉️ **His word of 15:57: 200 letters are too many, why no code that makes the letter.** One letter in the place of 200, its year and language put in by the module when it is opened. Find out first how the book window takes its text, `LOC_BK_` of ST_BookContent, and how a letter of 2027 still says 2027 a year later. In `krinik_tree.py` LETTERS holds the ten texts and the hand, in the module `letter()`. He was told it is the first work of this shift. If the code way fails, 20 letters, one a year, with the language by code, before the 200.
+   1. ✉️ **His words of 15:57 and 15:59: no 200 letters, one letter made by code, its year out of one or two variables of the save.** So one BOOK in `krinik_tree.py`, the year is KrinikTreeGiven, a global the save keeps, the language is the one of the text at the opening. Find out how the book window takes its text, `LOC_BK_` of ST_BookContent, and put year and language in there from the module. LETTERS holds the ten texts and the hand. An old letter in the bag then shows the year of the last gift, tell him so. He was told that the engine knows no time of the world without a server and that the clock of the computer stays. If the window cannot be reached, 20 letters, one a year, before the 200.
    2. ❓ A fourth place, by the porch of the large house, 37000 -209670 37149, size .9, star 20, was offered to him at 14:57 and again at 15:57. Without his yes it stays out. Its presents are few, the slope is steep.
    3. The real chest: its spot among the presents of every place on flat ground, near the front, one of the CHESTS of that place leaves `spots/*.lua` for it. SyncMap rows as in the plan. Then `krinik_tree.py` gets the places of `testcases/tools/komp-tree/spots/spots.txt` in the same order with the points 44, 36 and 79 of the grid, .work/coord63/try_esp.py shows the call.
    4. `tree_update.py` with the plugin, its texts and the order as gates_update.py does it, the stamp of the module, a test for the plugin that is red on a broken version.
