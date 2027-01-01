@@ -4,6 +4,14 @@
 
 ## Choose the shortest verified path
 
+### Reading a play
+
+[Epic 88](../../../plans/88_EPIC_game_automation.md) asks us to eliminate manual delays on repeated game checks. Use `python -B -X utf8 testcases/tools/komp-scene/route_timing.py --changes .work/plays/RUN/NAME.jsonl` for one or more logs. The report is diagnostic only. Read final counts, any intermediate reversals, the last screen, the failing step and the last confirmed action. The existing timing command and access checks remain separate.
+
+- [x] Compared B3, both transfer directions, failed approach, missed travel and dead hero on [36 logs](../../reports/2027-01-01_agent_tools.md#play-summary). Failed checks stay separate from successful observations.
+- [x] Checked malformed and incomplete records, post-stop input, retry and isolation in test_route_timing.py. Input files remain read-only.
+- [x] Measured report size, time and coverage. No new game call. The result is a summary of recorded checks. A complete prefix alone cannot establish completion of a case.
+
 Use the [stand binding](ROUTE_STAND.md), [load review](ROUTE_LOAD.md) and [System exit](ROUTE_EXIT.md) instead of rebuilding a private launcher per session. The d20 confirmation used the previous manual review procedure. The new load helper has replay coverage. For d20 the [combined target and quest checks](GAME_ROUTE.md) replace separate manual focus, collision and QuestAdded calls on the tested route. Keep authorized decisions separate. [Paired-client qualification](../komp-pair47/PAIR.md) has its own guard.
 
 Use the [primitive catalogue](VISUAL_CATALOG.md) and [searchable index](oblivion.tsv). After recovery run [the series reader](VISUAL_SERIES.md) once. A missing command result stays visible even if the corresponding picture exists.

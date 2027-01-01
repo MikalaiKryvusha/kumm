@@ -1,5 +1,7 @@
 # Bug 335 — things of plugins stay behind hidden when the hero leaves, and are made anew when he comes back
 
+1 January 2027 · d39 Full RU. [Manor recovery](../testcases/reports/2027-01-01_coord59.md#paid-homes). A quick load outside the house followed by a visit to TestMegan03 gave 779 duplicate references and a refusal of near on 645E. Via exterior Tamriel and back to the same house the census returned zero duplicates and both transfers succeeded. Keep the guard. This establishes a test route only.
+
 **Status:** 🔴 OPEN, research only
 **Severity:** S2 · **Fixing:** after 0.6.0, unless the walk below shows that it costs a player frames or memory he feels
 **Version/build:** Steam 1.512.105.0, Full RU d33 with OblivionPerfFix 2.1.0 · **When/context:** 1 January 2027, run d33rupacing56b, found by coordinator 56 while KrinikOblivionCellPacing was tested

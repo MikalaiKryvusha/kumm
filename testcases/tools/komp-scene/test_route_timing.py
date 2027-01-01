@@ -7,7 +7,57 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from route_timing import measure
+from route_timing import changes, measure
+
+
+class PlaySummary(unittest.TestCase):
+    """Only recorded successful assertions are observations. Never replay a command."""
+
+    def setUp(self):
+        private = tempfile.TemporaryDirectory()
+        self.addCleanup(private.cleanup)
+        self.path = Path(private.name) / "probe.jsonl"
+
+    def report(self, *rows):
+        original = "".join(json.dumps(dict(row, at="08:13:59")) + "\n" for row in rows)
+        self.path.write_bytes(original.encode())
+        result = changes(self.path)
+        self.assertEqual(self.path.read_bytes(), original.encode())
+        return result
+
+    def step(self, n, action):
+        return dict(line=n, step=action, ops=[1, 1], seconds=0, timing="ok", seen=None)
+
+    def test_return_and_stop(self):
+        data = self.report(self.step(1, "have player O:A 1"), self.step(2, "have player O:A 0"),
+                           self.step(3, "have player O:A 1"),
+                           dict(ask="read", screen=dict(window="world", dead=True, hp=0)),
+                           dict(step="have player O:A 2", line=4, stopped="wrong count", next=3))
+        self.assertEqual(data["observations"], {"have player O:A": [1, 0, 1]})
+        self.assertTrue(data["screen"]["dead"])
+        self.assertEqual(data["stop"]["line"], 4)
+        self.assertNotIn("next", data)
+
+    def test_incomplete_and_retry(self):
+        a = self.step(1, "stage A:B 50")
+        for rows in ([], [{}], [dict(step="have player O:A 2", line=1)],
+                     [dict(line=1, step="near A:B", stopped="red"), a],
+                     [a, dict(ask="read", screen={"window": "world"})]):
+            with self.assertRaises(ValueError):
+                self.report(*rows)
+        self.path.write_bytes(b'{"step":')
+        with self.assertRaises(ValueError):
+            changes(self.path)
+        self.assertEqual(self.report(a)["observations"], {"stage A:B": [50]})
+
+    def test_freshness_and_isolation(self):
+        row = dict(ask="read", screen=dict(window="world", focus=dict(ref="1234", fresh=False)))
+        data = self.report(row, self.step(1, "cell O:3E243"), self.step(2, "running O:42 0"))
+        self.assertFalse(data["screen"]["focus"]["fresh"])
+        self.assertEqual(data["observations"], {"cell": ["O:3E243"], "running O:42": [0]})
+        retry = self.report(self.step(1, "window world"))
+        self.assertNotIn("screen", retry)
+        self.assertFalse(retry["observations"])
 
 
 class Timing(unittest.TestCase):

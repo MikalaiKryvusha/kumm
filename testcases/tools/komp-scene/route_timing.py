@@ -91,15 +91,69 @@ def measure(root):
                          for r in sorted(rows, key=lambda x: -x["gap_ns"])[:3]])
 
 
+def changes(path):
+    """Summarize one play log. This is diagnostic evidence, never authority to send input.
+
+    [TESTED: 2027-01-01 · 36 live journals · testcases/reports/2027-01-01_agent_tools.md]
+    The final recorded step need not be the last one in the planned case.
+    """
+    result = {"log": path.name, "observations": {}}
+    pending = False
+    with path.open(encoding="utf-8-sig") as src:
+        for index, line in enumerate(src, 1):
+            row = json.loads(line)
+            where = f"{path.name}:{index}"
+            check(isinstance(row, dict) and row.get("at") and "stop" not in result, where)
+            pending = True
+            if "screen" in row:
+                # Do not echo inventory contents, actor lists, or process identifiers.
+                screen = row["screen"]
+                check(isinstance(screen, dict) and "ask" in row, where)
+                result["screen"] = {key: screen[key] for key in
+                                    ("window", "active", "free", "dead", "hp", "focus", "why")
+                                    if key in screen}
+                result["screen"]["time"] = row["at"]
+                continue
+            if "step" not in row:
+                check("key" in row or "late_read_s" in row, where)
+                continue
+            step = row["step"]
+            check(isinstance(step, str) and step.strip() and isinstance(row.get("line"), int), where)
+            pending = False
+            if "stopped" in row:
+                result["stop"] = {key: row[key] for key in ("line", "step", "stopped", "at")}
+                continue
+            check(row.get("timing") in ("ok", "SLOW") and "ops" in row and "seconds" in row, where)
+            result["last_step"] = step.strip()
+            fields = step.split()
+            verb = fields[0]
+            if verb in ("use", "put", "take", "enter", "go", "jump", "message", "cmd", "close"):
+                result["last_action"] = {"step": step.strip(), "at": row["at"]}
+            # play.py emits these rows only after verifying the expected value.
+            if verb in ("have", "stage", "running", "cell"):
+                check(len(fields) == {"have": 4, "stage": 3, "running": 3, "cell": 2}[verb], where)
+                key = " ".join(fields[:-1])
+                value = fields[-1] if verb == "cell" else int(fields[-1])
+                series = result["observations"].setdefault(key, [])
+                if not series or series[-1] != value:
+                    series.append(value)
+    check(not pending and ("last_step" in result or "stop" in result), f"{path.name}: incomplete play")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--changes", action="store_true", help="summarize play.py JSONL files separately")
     parser.add_argument("runs", type=Path, nargs="+")
     args = parser.parse_args()
     try:
-        result = [measure(path) for path in args.runs]
+        reader = changes if args.changes else measure
+        result = [reader(path) for path in args.runs]
     except (OSError, KeyError, TypeError, ValueError) as exc:
         sys.exit(f"Incomplete timing evidence: {exc}")
-    print(json.dumps(result, indent=2))
+    print(json.dumps(result, indent=None if args.changes else 2, ensure_ascii=not args.changes))
+    if args.changes and any("stop" in item for item in result):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -210,6 +210,15 @@ none-cheap: one command asked before a merge, it stands in plan 178 and in this 
 
 ## Entries
 
+### EXP-0963 · 2027-01-01 · ❌ · #oblivion #localization #art
+class: proven-by-the-model-seen-by-nobody
+none-cheap: a translated interaction label cannot identify lettering painted on the object's surface.
+**Context:** Full RU d39 shows the correct For Sale interaction on the Leyawiin lighthouse.
+**Tried / did:** Compared the daylight sign at 4K with the two sale activators and their placements.
+**Result:** 4B2F uses sign03 with a proverb about wine and dinner. Hillridge 496E uses SignForSale01. One reference per activator in OuterSuburbs_AIO.
+**Lesson:** Check a legible daylight view of in-world lettering separately from the interaction text. [D3](testcases/reports/2027-01-01_coord59.md#lighthouse).
+**Repro:** Inspect the sign at 4B2F before purchase or run `magick .work/plays/d39rushort59b/sign_day_4k.webp -crop 680x730+1550+825 +repage -define webp:lossless=true .work/coord59/sign_check.webp`.
+
 ### EXP-0962 · 2027-01-01 · ❌→✅ · #oblivion #effects #camera #stand
 class: observer-changes-eligibility
 mechanized: testcases/tools/komp-scene/trial/test_portrait.lua checks the camera and the old visibility flag

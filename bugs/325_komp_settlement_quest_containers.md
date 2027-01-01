@@ -1,5 +1,7 @@
 # 325 · Settlement furniture inherits Thieves Guild actions
 
+1 January 2027 · d39 Full RU. [B0](../testcases/reports/2027-01-01_coord58.md#bust) accepted one bust and advanced TG03 from 50 to 60. [B3](../testcases/reports/2027-01-01_coord59.md#copy) opened ordinary loot and kept one bust with the hero at 50. Both red prompts stopped before use. The operator granted access to the selected reference on separate fresh copies. These controls cover one pair. No theft or other copy is inferred. Issue 45 progress comment 8273631224 verified.
+
 30 December 18:45 Minsk · [First installed transfer, d20 English Full](../testcases/reports/2026-12-30_coord49.md#full-english). On a fresh disposable copy the player used Open on the original chest after controlled access setup. One diary moved from the player to Methredhel's chest, none reached the copy and the quest stayed at 40. The earlier red prompt in RU was never activated. The original transfer satisfies the D0 release decision. This does not establish a second branch, the bust or a cold reload.
 
 30 December · [Installed d20](../testcases/reports/2026-12-30_coord47.md#installed-d20) separates the D2 crate and chest in the game. Both focus and first contact agreed. TG01 stayed at 40 and the hero retained one diary through observation only. The passive pair confirmed inactive TG03 for both initial heroes. Keep the actual transfer and activation checks open.
@@ -8,7 +10,7 @@
 
 29 December · [d17 preflight and current scope](../testcases/reports/2026-12-29_coord43.md#quest-preflight). Keep D1 and B1 behind their own safe inn routes. D0, B0, D2, B2 and B3 have independent approaches. Each needs its own protected branch and the checks for that location. The historical d8 result below is the control.
 
-**Status** Open, high release risk. Full d8, all four language and voice variants. Static data, no confirmed live activation.
+**Original status on d8** Open, high release risk. All four language and voice variants. Static data, no confirmed live activation at that point. See the later controls above.
 
 29 December · [d16 source and catalogue comparison](../testcases/reports/2026-12-29_coord42.md#independent-review-and-neighbouring-controls). Both original script owners and five isolated copies retained across all four Full variants. The Anvil exit change affects only four other records. Keep the two Anvil interactions on hold pending safe access. Original recipients and other copies still require play.
 

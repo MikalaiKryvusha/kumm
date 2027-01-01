@@ -1,5 +1,13 @@
 # Oblivion Remastered · start here before a game operation
 
+On d39 approach ShipKeyBarrel 4E8A from inside AnvilTheFocsle through 4E86, then MoveTo the loaded barrel with offsets -85 0 70. [Two successful visits](../../testcases/reports/2027-01-01_agent_tools.md#barrel-and-fence). Direct cow to the quay and distant console placement by the door can leave the hero under water. Do not retry those routes.
+
+In d39 Full RU the same container widget remained allocated after Close with bIsActive false. [Drawer A9D7](../../testcases/reports/2027-01-01_agent_tools.md#drawer-in-withers-lodge). Use `go coc KrinikWitherHome`, check WithersLodge:805, separate merchant DB1D from player storage.
+
+After a quick load and return to TestMegan03, a trip via Tamriel and back cleared 779 duplicate references and allowed both cupboard transfers. [D39 Full RU](../../testcases/reports/2027-01-01_coord59.md#paid-homes). Check the current form, access and counts again after travel.
+
+Full RU d39, opening copy 30BC with staged access left TG03 active at 50 and one bust with the player. [Copy](../../testcases/reports/2027-01-01_coord59.md#copy). Use a new disposable save for each recipient.
+
 Use player.moveto 0006D93C for the lake by Fort Homestead. In d38 the running GoblinWarAuto quest is 640015A6, dayCount is variable 15. [Lake and quest](../../testcases/reports/2027-01-01_coord58.md#lake-and-quest).
 
 On the chestnut horse use facial_c_skin_nosetip_jnt for breath. WaterDrop_SourcePos defaults to 350 cm above the component. [Stable probes](../../testcases/reports/2027-01-01_coord58.md#stable).

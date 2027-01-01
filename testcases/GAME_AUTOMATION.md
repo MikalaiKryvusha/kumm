@@ -1,5 +1,11 @@
 # Game automation · operator entry
 
+A 72 by 72 theft reticle search took 0.0862 ms median on decoded 0287, compared with 14.5484 ms across the frame. [Evidence and the new offline play summary](reports/2027-01-01_agent_tools.md#play-summary). Start diagnosis with route_timing.py --changes on the play log. The last reported focus can have the right label and a different reference. [Railing case](reports/2027-01-01_agent_tools.md#barrel-and-fence).
+
+In d39 Full RU the same container widget remained allocated after Close with bIsActive false. [Three observations](reports/2027-01-01_agent_tools.md#drawer-in-withers-lodge). Keep the active widget test in screen.lua. A class search cannot prove that the window is open.
+
+After a quick load and return to TestMegan03, a trip via Tamriel and back cleared 779 duplicate references and allowed both cupboard transfers. [D39 transfer](reports/2027-01-01_coord59.md#paid-homes). Plan the world change before returning to a previously visited interior. Use `go cow Tamriel -46 -4`, verify the disabled manor sign and both keys, then `go coc TestMegan03` and check 03E243. A repeatable focus on 76C7 required turning, walking 0.3 s and aiming again at 161 cm. Keep the refusal on ambiguous objects.
+
 With several rats in the room face may select the last corpse. Use who and take the unique new live reference before casting. [Three verified captures](reports/2027-01-01_coord58.md#english-controls). For the English inventory use the previous tab twice from Weapons, then pick the exact charged row without activating it. For the water option focus the visible row with OnChildHovered and SetFocus without calling SelectSteps.
 
 The normal wcam hides the hero and stops the entire breath query. [Camera and pulse evidence](reports/2027-01-01_coord58.md#breath-camera). Check visibility before trusting a portrait.

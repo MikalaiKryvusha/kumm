@@ -1,5 +1,13 @@
 # Oblivion Remastered — Internal Architecture Map
 
+[Anvil ship key](../../testcases/reports/2027-01-01_agent_tools.md#barrel-and-fence) · same TES reference, different UE actor names across visits. A familiar action label can accompany a different physical hit. Keep the ID and permission checks.
+
+[Drawer menu lifetime](../../testcases/reports/2027-01-01_agent_tools.md#drawer-in-withers-lodge) · UEBridge observed bIsActive while the primary remote controlled the transaction. [Notebook](../../../OblivionRemastered/researches/132_instances.md#manor-reload).
+
+[Hidden actors in the manor](../../../OblivionRemastered/researches/132_instances.md#manor-reload) · d39, Steam 1.512.105.0. [Observed recovery](../../testcases/reports/2027-01-01_coord59.md#paid-homes) after leaving the persistent dungeon world.
+
+[TG03 copy](../../testcases/reports/2027-01-01_coord59.md#copy) · d39, Steam 1.512.105.0. The cupboard in IWMaroseHouse has the original display name. Check the actual reference and cell. Compare [the original recipient](../../testcases/reports/2027-01-01_coord58.md#bust).
+
 [Automatic return and passage](../../../OblivionRemastered/researches/132_instances.md#gate-enable-links) · d23 Full RU, first successful reopening at 18884F.
 
 [Story isolation](../../../OblivionRemastered/researches/132_instances.md#story-gate-ownership) · distinguish the quest's ten initially open random gates from mission-specific doors.
