@@ -119,3 +119,24 @@ With that the two numbers 1.0 of falls 66 and b lose their weight as the sign of
 **The series tell who is needed for it.** With KrinikOblivionBreath, KrinikOblivionChristmasTree and KrinikWildlifeStages out the same 25 loads hold, with them in four of four series fell by load 9.
 
 **Hooks of Lua take no lock,** read in LuaMod.cpp of UE4SS 30afe5ff, lua_unreal_script_function_hook_pre and _post: a hook on a native function calls Lua on the thread that called the function, without m_thread_actions_mutex and without a look at the thread. Hooks of blueprint functions take the lock, script_hook. The documents of UE4SS say so too, [GetGameThreadId](https://github.com/ue4ss-re/re-ue4ss/blob/main/docs/lua-api/global-functions/getgamethreadid.md). Which functions our mods listen to are called away from the game thread is asked by .work/coord67/thread.lua, not run yet.
+
+<a id="the-protection-of-a-paired-actor"></a>
+## The protection of a paired actor, coordinator 68, 22:07 to 22:12
+
+Read in the executable of Steam 1.512.105.0 with .work/coord68/re/handlers.py, root.py and komp_exe_dis.py. Seen in the game: nothing of it yet, KrinikPairProbe is to count it.
+
+| Place | What it does |
+|---|---|
+| exe+4597470 | makes a pair: writes the actor to pair+8 and sets bit 30, RootSet, in the row of the actor in GUObjectArray, 9112A70 the chunks and 9112A84 the count. Thirteen callers, four of them write the pair into the component of the actor right behind it, 48AD870, component+120. The adoption of a thing that lies in the level is one of the four, 472F17C and 472F187 |
+| exe+458F6D0 | takes a pair back into the store, slot +28 of its table at 7B02778, called behind every command and every user that lets go, 4590DD0 and 458C0BB. Only when pair+0 and pair+10 are empty and pair+14 is zero. A valid actor loses RootSet, 458F7C3 or 458F852, with pair+11 it is destroyed as well |
+| exe+4590880 | the last step of that, clears RootSet of pair+8 once more, 45908E2 |
+| exe+45973F0 | the pair forgets its actor by hand, clears RootSet and pair+8. Two callers, 4705892 and 4879A16 |
+| exe+45975A0 | sets pair+12, a cancelled pair runs no command. Used when a cell leaves and the thing has no loaded actor, 65876D4 |
+| exe+4829C10 | the end of a placed actor: the record of the level forgets the actor, Reverse_Altar_Ref_Loaded_State goes to the old engine. The pair keeps its pointer, which is harmless as long as RootSet stands |
+| 188 tables of VHandlerClass with a pair in front | every command of the old engine to Unreal, slot 1 runs it. 8616B08 with 482ACD0 runs Detach()_Disable_Actor, body 4734180, 8613400 with 4590DA0 runs Unpair_Pre_Placed_Actor, body 47370D0. Five tables lead into OblivionPerfFix in a running game |
+
+**None of the three places that clear the flag asks whether another pair holds the actor.** So two pairs on one actor, the new one made before the old one has gone back, leave the actor without protection while the new pair uses it.
+
+**The counter hides the fault.** With KrinikPairProbe beside the plugins 75 loads held, d47ruloads68f and 68g, against six falls in 60 without it. It counted 4096 commands and more a load and none for an actor that had ended or whose memory was gone.
+
+OblivionPerfFix 2.1.0, read by help67 in tag v2.1.0, 760d307: no writer of RootSet of a paired actor in paired_ref, gone_object_command, preplaced_record_guard, pair_race, endplay_slice, npc_pacing, flow_overlaps_once and create_preload. Its PairReleaseOnce is about the buffer of commands and not about the pair. No issue of 137 and no release of 15 names this fault, .work/coord68/opf_issues.json.

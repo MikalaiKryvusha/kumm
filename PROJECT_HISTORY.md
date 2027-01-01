@@ -1,5 +1,11 @@
 # KUMM — Project History (the chronicle)
 
+<a id="coord68-words"></a>
+## 1 January 2027 · Coordinator 68
+
+<a id="plan-before-code"></a>
+[OWNER] 22:07, on the series of quick loads that were to find the crash · «Неужели статическим анализом кода не понятно, где баг?» «Ты же великий суппер-программист и в твоём распоряжении весь интернет мира и все инструменты мира» 22:09, on the finding that the protection of an actor is taken off too early · «Ну значит проверка и запрет на снятие раньше времени» 22:10 · «Давай ты сначала планирование проведешь» «Оформишь тикет бага» «Все по порядку по рабочим процессам» [AI] Reading the code gave in twelve minutes what ten series had not. The order of the work on a defect is the one of our processes: the reading, the ticket, the plan, the cases, the code, the run, the review. [Bug 340](bugs/340_komp_ninth_quick_load.md) holds the ticket and the plan, no repair was written before them. [/AI]
+
 <a id="one-time-jobs"></a>
 [OWNER] 1 January 2027, 21:44 to 21:46 Minsk, to coordinator 66, on the watch of the players every coordinator had to start · «Где и … записано вести такие наблюдения?» «… отменить это и убрать из руководств. То была разовая работа тогда. Уже бог знает сколько времени прошло с тех пор, а это … осталось в проекте и портит работу агента в каждом чате - очень дурная практика так делать.» [AI] Taken out of AGENT_GUIDE.md, HOUSE_RULES.md, its reference, STATUS.md and MASTER_PLAN.md, no chat starts it any more. House rule 3a. [/AI]
 

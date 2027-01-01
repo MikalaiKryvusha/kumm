@@ -1,69 +1,118 @@
-# Bug 340 · Quick loads in a row at the Broken Barrel end the game
+# Bug 340 · Quick loads in a row end the game
 
-**Status:** 🔴 OPEN, holds 0.6.0. KrinikOblivionBreath is the first suspect, the place in it is not found. Without it on the disk 25 loads hold, series i. With it they fall by load 9, but not when any Lua mod was taken out by UninstallMod before, series h
-**Severity:** S1, a crash · **Fixing:** first work of coordinator 67
-**Version/build:** Steam 1.512.105.0, Full RU SynthVoiceRu d47 e3451eb34180, OblivionPerfFix 2.1.0 · **When/context:** found on 1 January 2027 at 20:00 Minsk, run d47ruletter66b, question 2 of the strict audit
+**Status:** 🔴 OPEN, holds 0.6.0. The place is read in the executable, the plan below is next, no repair is written yet
+**Severity:** S1, a crash · **Fixing:** coordinator 68, in this session, ticket, plan, cases, code, run, review, in the order [KRINIK asked for at 22:10](../PROJECT_HISTORY.md#plan-before-code)
+**Build:** Steam 1.512.105.0, Full RU SynthVoiceRu, the unreleased 0.6.0, d47 e3451eb34180, OblivionPerfFix 2.1.0 · **Environment:** Windows 11, the machine of KRINIK, a disposable hero · **Evidence:** .work/coord66/crash, .work/coord67/crash_a, crash_b and the folders *.crash of the runs in the table
+**Found:** 1 January 2027 at 20:00 Minsk, run d47ruletter66b, question 2 of the strict audit · **Ticket:** [issue 53](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/53)
+**Fix accepted when (observable):** see the criteria that open the plan
 
-## Symptom
+## Description
 
-The hero stands at the inn of Empire Heart, a quick save, then one quick load after another. Within ten loads the game ends. The place in the code is another one every time, the moment is the same: the load itself or the first frame behind it.
+The player loads the last quick save again and again, as one does in a hard fight. After several loads the game closes to the desktop behind the loading screen. Nothing is lost in the save.
 
-## Repro
+## Steps to reproduce
 
-`trial.sh start RUN`, .work/coord67/inn.sav over quicksave.sav, `quick.lua load`, then `python .work/coord67/loads.py RUN 25 5 12`. The place is `player.positionworld 15400 43805 303 0 Tamriel`.
+1. Stand at the Broken Barrel in Empire Heart, in front of the Imperial City, and make a quick save.
+2. Load the quick save.
+3. Wait five seconds after the picture is back and load it again, up to twenty times.
 
-| Series | What was different | Fell on load |
-|---|---|---|
-| d47ruletter66b, 20:00 | 22 minutes of play before it, Bruma among them | 9 |
-| d47ruloads67a, 20:22 | a fresh game | 5 |
-| d47ruloads67b, 20:32 | fresh, KrinikOblivionCellPacing off | 7 |
-| d47ruloads67c, 20:44 | fresh, 24 Lua mods taken out of the running game, all but the remote | **none, 25 of 25 passed** |
-| d47ruloads67d, 20:54 | fresh, begun with the save at the inn, KrinikOblivionBreath, KrinikOblivionChristmasTree and KrinikWildlifeStages out | none, 25 of 25 passed |
-| d47ruloads67e, 20:58 | the control: begun with the save at the inn, every mod in | **5** |
-| d47ruloads67f, 21:08 | KrinikOblivionBreath alone out | none, 25 of 25 passed |
-| d47ruloads67g, 21:15 | the breath out as a mod and the same code run inside the remote | none, 15 passed, then ended by me |
-| d47ruloads67h, 21:22 | the breath in, MToCloseMap taken out by UninstallMod | none, 15 passed, then ended by me |
-| d47ruloads67i, 21:32 | the breath off on the disk before the start, no UninstallMod | none, 25 of 25 passed |
-| d47ruloads67j, 21:32 | the control again, every mod in | **18**, exe+47341AF |
-| d47ruloads68a, 21:42 | every mod in, 5 s between two loads in place of 12 | **16**, exe+47341AF |
+The same by machine: `bash .work/coord68/series5.sh d47ruNAME 30`, five minutes from the start of the game to the free lease.
+
+## Expected result
+
+Every load ends in play, as many times as the player likes.
+
+## Actual result
+
+With the whole pack about one load in ten ends the game, in the first frame behind the loading screen. The report says ACCESS_VIOLATION on the game thread.
 
 ## Forensics
 
-[The reading of the executable](../researches/oblivion/quick_load_crash_340.md) by release66. The reports lie in .work/coord66/crash, .work/coord67/crash_a and crash_b.
+| Series | What was different | Fell on load | Place |
+|---|---|---|---|
+| d47ruletter66b, 20:00 | 22 minutes of play before it, Bruma among them | 9 | the garbage pass, FAnimNode_RigidBody |
+| d47ruloads67a, 20:22 | a fresh game | 5 | exe+47370D0, Unpair_Pre_Placed_Actor |
+| d47ruloads67b, 20:32 | KrinikOblivionCellPacing off | 7 | exe+67CC183, a child of a NiNode |
+| d47ruloads67e, 20:58 | begun with the save at the inn | 5 | exe+47341AF, Detach()_Disable_Actor |
+| d47ruloads67j, 21:32 | the same again | 18 | exe+47341AF |
+| d47ruloads68a, 21:42 | 5 s between two loads in place of 12 | 16 | exe+47341AF |
+| 67c, 67d, 67f | Lua mods taken out by UninstallMod before the first load | none in 25, 25 and 25 | |
+| 67g, 67h | the breath as a mod out, or a harmless mod out | none in 15 and 15 | |
+| d47ruloads67i, 21:32 | KrinikOblivionBreath off on the disk | none in 25 | |
+| d47ruloads68f, 68g | every mod in and a counter of ours beside the plugins, KrinikPairProbe | none in 30 and 45 | |
 
-| Fall | Thread, place | What was broken |
-|---|---|---|
-| 66 | game thread, the garbage pass, FAnimNode_RigidBody, the contacts of a particle | the pointer 00000000**3F800000** |
-| a | game thread, first frame behind the load, command Unpair_Pre_Placed_Actor, exe+47370D0 | the actor of the entry is no actor any more, a call to 0 |
-| b | thread of the old core, 83 ms before the screen opens, a child of a NiNode, exe+67CC183 | the pointer 0000022E**3F800000** |
+Six falls in 60 loads. The counter of ours changes nothing but the time a command takes, and 75 loads held, which would come by chance once in two and a half thousand. **So a small delay hides this fault. That a series holds without one mod or another says nothing about that mod, and a series that holds with a repair says nothing about the repair.** The breath is no suspect any more.
 
-Two of three broken pointers carry 3F800000 in their lower half, the number 1.0 as a float. That speaks for somebody who writes 1.0 into memory that is no longer his. It is a hypothesis until the writer is caught.
+Four of six falls are commands of the old engine for an actor whose memory belongs to somebody else already. In fall j it began with a table of another class and had no class of its own, in fall e it was a row of numbers.
 
-**How much a clean series says.** With every mod in six falls in 60 loads, on 9, 5, 7, 5, 18 and 16, so about one in ten. 25 clean loads come by chance in one series of eighteen, 15 in one of six. Count loads, two series of 25 at the least for a verdict.
+## Root cause
+
+Read in the executable on 1 January 2027, [the notes](../researches/oblivion/quick_load_crash_340.md#the-protection-of-a-paired-actor). What is not seen in the game yet is named.
+
+1. Every thing lives twice, in the old engine and as an actor of Unreal. A pair holds both, +0 the thing, +8 the actor, +10 paired, +12 cancelled, +14 users.
+2. Making a pair, exe+4597470, writes the actor and puts the flag RootSet on it. The garbage pass never takes an actor with that flag, so a pair may use its actor at any time.
+3. An old pair goes back to the store at exe+458F6D0 when its thing is gone, it is unpaired and nobody uses it. There, and once more in exe+4590880, the flag is taken off its actor. **Nobody asks whether a new pair holds the same actor by now.**
+4. A quick load in the same place keeps the levels of Unreal and the actors the game has laid into them. The old pairs are let go and new pairs are made for the same actors. When the new pair comes first, the old one takes the protection away from it. *Not seen in the game yet, step 1 of the plan.*
+5. An actor without protection lives on while its level lives. Once the level goes and a garbage pass comes before the command, the command finds strange memory. That is why it is rare and hangs on time.
+
+The fault is one of the game. OblivionPerfFix 2.1.0 does not touch the flag of paired actors, read by help67 in all eight places that deal with pairs and levels, its guards catch an empty address and not a stale one. Whether 0.5.0 and the game without mods fall too has not been tried.
 
 ## Turned down
 
-- The tree, the letter and everything done in Bruma: a and b fell without them.
-- KrinikOblivionCellPacing as the one cause: b fell with the four calls of the game put back from the entry on, module56.py off.
-- Memory: 23 to 25 GB in every series, no growth.
+- The tree, the letter and everything done in Bruma: four falls without them.
+- KrinikOblivionCellPacing as the one cause: fell with it switched off.
+- KrinikOblivionBreath as the cause: the series that spoke for it held for want of a delay, see above.
+- Memory: 23 to 27 GB in every series, no jump before a fall.
+- The address is not cleared at the end of an actor: my first reading at 22:07. The protection makes that end impossible while the pair lives, so clearing it would treat the sign and not the cause.
 
-## Hypotheses, none proven
+## Plan: an old pair leaves the protection to the new one
 
-1. KrinikOblivionBreath together with something one UninstallMod changes for good: series i held 25 loads without it and without UninstallMod, series h 15 with both. At the inn it makes no breath and no drops, it only listens, so the fault sits in its hooks or in what they ask behind a load: three functions of VWeatherAudioPlayer, OnFadeToBlackBeginEventReceived, ready() half a second behind each event.
-2. UninstallMod itself keeps the game alive, and the series compared two ways of starting. Read by help67 in LuaMod.cpp 30afe5ff: for all mods it clears the waiting calls of NotifyOnNewObject once, line 6160, tells every C++ mod that a Lua mod has stopped, 5939 to 5971, and takes a whole group of blueprint hooks away with its first owner, 6092 to 6113. Series h took a harmless mod out, left the breath in and held. What UninstallMod changes for good is the best trace there is. Series i switches the breath off on the disk and takes nothing out.
-3. Turned down in run g: a hook called beside the game thread. The three functions of the weather, both fades, the end of a load and ClientRestart all came on the game thread, 21:12:04.
-4. The module only shifts the time, and the fault is one of the game or of OblivionPerfFix. Then the same series falls again with another module of the same weight.
+**Goal vector.** Avoid: a pair that is in use names an actor the garbage pass may take. The player can load as often as he likes.
 
-## Fix plan
+**Acceptance criteria**
 
-1. Done: the Lua mods leave the running game by UninstallMod, all of them, three of them, one of them.
-2. The module comes back inside the remote in forms with one part left out each, .work/coord67/variants.py, `series3.sh RUN 25 out=KrinikOblivionBreath do=FORM`. Name the place.
-3. Repair it, the breath and the drops stay as KRINIK likes them. Twenty five loads hold, twice, and the breath is looked at again in Bruma.
+1. The invariant.
+   - Situation. Full 0.6.0 with every mod, the hero at the Broken Barrel, the quick save loaded ten times.
+   - Action. The counter asks all pairs in use whether their actor still has its protection.
+   - Result. Without the repair the count is above zero behind at least one of the ten loads, with the repair it is zero behind every load.
+   - Check. `RUN.probe.log`, line `unprotected`, Scale pairs · Meter KrinikPairProbe · Target 0.
+2. The crash.
+   - Situation. The same place, the whole pack with the repair, no counter of ours in the game.
+   - Action. The quick save is loaded fifty times in a row, in two starts of the game.
+   - Result. Both starts reach the fiftieth load.
+   - Check. The last line of both `RUN.loads` reads `all 50 loads passed`.
+3. The feature stays whole.
+   - Situation. The same hero after fifty loads.
+   - Action. He opens the door of the inn, takes a thing off a table, leaves by the gate and comes back.
+   - Result. Every thing stands once, opens and is solid.
+   - Check. The cases in testcases/TC_komp_quick_load.md, each with its words out of the running game.
+4. The cost.
+   - Situation. The lap round the Imperial City at the pace of a hero.
+   - Action. The lap is flown with the repair and without it.
+   - Result. No more hitches and no more frames over 50 ms than without it, and the private memory behind fifty loads is within 1 GB of the run without it.
+   - Check. `.work/coord56/laps.py` and the GB column of `RUN.loads`.
+
+**Steps**
+
+- [ ] 1. **See it before any repair.** KrinikPairProbe gets two counts: an old pair goes back while the component of its actor names another pair, and pairs in use whose actor has no RootSet. Ten loads. Zero in both refutes point 4 of the cause, then the plan goes back to reading and nothing is written.
+- [ ] 2. **Cases first,** testcases/TC_komp_quick_load.md, out of the draft of help67.
+- [ ] 3. **The repair.** One look in front of exe+458F6D0: does the component of the actor, its field +120, name another pair that holds the same actor. If so the old pair forgets the actor before it goes back, and the game's own code then leaves the flag alone. Every other way stays as the game made it. No tick, no list of our own, no thread.
+- [ ] 4. **Its home.** A plugin of its own or KrinikOblivionCellPacing, which already works in the same queues, decided by [the list of owners](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md) and by what Fixed Vanilla can carry, it starts without OBSE.
+- [ ] 5. **The test outside the game** on a copy of the executable: the known bytes, a spoiled byte switches it off, a pair of its own is freed as before, a pair that was followed keeps the flag. Each test fails on the version without the look.
+- [ ] 6. **In the game,** criteria 1 to 4, on the next build with the other repairs of the day.
+- [ ] 7. **The strict review,** round after round until one is clean, house rule 63, point 0. Then the word to KRINIK.
+- [ ] 8. **LTSharpe** gets the finding for his fix, when KRINIK allows it: Fixed Vanilla and the players without our pack would have it from him.
+
+**Risks**
+
+1. The new pair is made on one thread while the old one goes back on another, between the flag and the field +120. The counter writes down the thread of both. If they differ, the look is made under the lock the game itself uses for its pairs.
+2. An actor keeps its protection for ever and the world fills up. Criterion 4 measures it, and the last pair always takes the flag off, step 5 proves it.
+3. Another way to the same crash stays. Criterion 1 asks for the protection of all pairs and not for the falls alone.
 
 ## Decisions made without the owner
 
-None. His order of 20:29: [when it is confirmed, an audit of the code and the repair](../PROJECT_HISTORY.md#if-confirmed).
+None yet. His order of 20:29: [an audit of the code and the repair](../PROJECT_HISTORY.md#if-confirmed). His word at 22:09: [a check, and no protection taken off too early](../PROJECT_HISTORY.md#plan-before-code).
 
 ## Links
 
-[Shift 66](../testcases/reports/2027-01-01_coord66.md) · [bug 335](335_komp_hidden_twins.md) · [the audit](../.work/audit65/audit.md)
+[The reading of the executable](../researches/oblivion/quick_load_crash_340.md) · [the review of our Lua modules](../researches/oblivion/lua_load_audit_340.md) · [shift 66](../testcases/reports/2027-01-01_coord66.md) · [shift 67](../testcases/reports/2027-01-01_coord67.md) · [bug 335, hidden twins](335_komp_hidden_twins.md)
