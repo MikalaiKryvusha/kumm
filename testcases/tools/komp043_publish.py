@@ -15,6 +15,7 @@ a status read and a write. Tested with a local service substitute only (TC_quali
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path
 import subprocess as sp
 import sys
@@ -141,6 +142,14 @@ def pictured(stage):
     return sp.run([sys.executable, "-B", "-X", "utf8", Path(__file__).with_name("komp_notes_media.py"), stage / "patch.notes.md"]).returncode == 0
 
 
+def readable(version, stage):
+    """News for a player and no report of our work, KUMM bugs/357. The two releases before this one give the measure."""
+    tree = Path(os.environ.get("KOMP_LAUNCHER_TREE") or Path(__file__).resolve().parents[3] / "OblivionRemastered/github")
+    gate = Path(__file__).with_name("komp_notes_text.py")
+    older = runpy.run_path(str(gate))["before"](tree / "docs/releases" / (version + ".md"))
+    return sp.run([sys.executable, "-B", "-X", "utf8", gate, stage / "patch.notes.md", *older]).returncode == 0
+
+
 def main(version, action, stage):
     tag, stage = "v" + version, Path(stage)
     title = "Krinik Oblivion Mod Pack " + version
@@ -173,7 +182,7 @@ def main(version, action, stage):
         raise RuntimeError("no release of this tag")
     wrong = differences(stage, found, assets)
     print("draft" if found["draft"] else "public", found["id"], len(assets), "files", sum(a["size"] for a in assets.values()), "bytes", wrong or "equal to the stage")
-    if wrong or action != "sync" and not (pictured(stage) and sources(stage)):
+    if wrong or action != "sync" and not (pictured(stage) and readable(version, stage) and sources(stage)):
         raise SystemExit(1)
     if action == "publish":
         release_id = found["id"]

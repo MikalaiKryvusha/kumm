@@ -1,0 +1,30 @@
+# Bug 358 · Breath in the cold is seen in a snowfall and in Bruma alone, and not wherever snow lies
+
+**Status:** 🔴 OPEN · **Severity:** S2, a wish of KRINIK that came out half · **Found:** 2 January 2027, 17:59 Minsk, by KRINIK on the page of 0.6.0
+**Build:** KrinikOblivionBreath build 5, pack 0.6.0, Full, both languages · **Fixing:** 0.7.0, near the top of the bugs, coordinator 79 or his successor
+**Parent:** [the card of the wish](../ideas/oblivion/nexus-5868.md) · [bug 336](336_DONE_komp_breath_black_squares.md)
+
+[OWNER] 2 January 2027 17:59 Minsk · «Нужно было сделать не только в снегопад и в Бруме, а везде в игре, где есть снег.» · «Нужно было прям сделать, чтобы пар был во всех местах мира, где есть снег»
+
+## Symptom
+
+The hero stands on snow in the Jerall Mountains under a clear sky. Nobody breathes steam. In Bruma and while snow falls they do.
+
+## Cause, read in the code
+
+github/mods/KrinikOblivionBreath/Scripts/main.lua:241 lets a puff out only for `s.snow`, the snow that falls, or in the worlds L_BrumaWorld and L_PalePassWorld. Snow that lies on the ground is asked nowhere.
+
+## Goal and acceptance
+
+Achieve: wherever snow lies under the open sky the hero, people and horses near him breathe steam, at any weather. Avoid: steam indoors, on green ground and in the worlds of Oblivion.
+
+- Situation. The hero stands on lying snow by Wither's Lodge west of Bruma, clear weather, noon.
+- Action. He waits ten seconds.
+- Result. Steam is seen before the hero and before a horse beside him. The same walk down to green grass ends it within a few seconds.
+- Check. The log of the module counts breath above 0 on snow and 0 on grass, a still of each, the cost of the handler as before.
+
+## Fix plan
+
+- [ ] How does the game itself know snow? [AI] First guess, not read yet: the steps of the hero already sound of snow, so the surface under a foot is known to the game at every step, without a look of our own in a frame. Second way: the snow regions of Oblivion.esm, the mod 5868 keeps such a table. [/AI] Read it in the game map and the engine notebook before a line of code, house rule 56.
+- [ ] Code, an offline test with both answers, one run: lodge, Cloud Ruler Temple, Applewatch, a green hill, an interior.
+- [ ] The sentence of README, guide and notes of 0.7.0.

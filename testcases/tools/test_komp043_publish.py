@@ -193,7 +193,7 @@ class Rehearsal(Breaks):
                   os=SimpleNamespace(replace=self.replace, devnull=os.devnull, environ=os.environ))
         self.ns = ns
         self.publish = module(publisher, "komp043_publish.py")
-        self.publish.update(gh=self.gh, pictured=lambda _: True)
+        self.publish.update(gh=self.gh, pictured=lambda _: True, readable=lambda *_: True)
 
     def setup(self):
         for name in (".work/coord50/media/README-at-release.patch", ".work/coord65/msg_readme.txt"):

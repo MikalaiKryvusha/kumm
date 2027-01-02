@@ -49,3 +49,12 @@ They take the place of steps 2 to 6 above. Coordinator 79 carries them out, behi
 - [ ] 5. README, guide and films go the same way: sample, fresh author, check, his eye.
 
 **Why one more reminder is not enough:** at 16:19 the line «Пункт говорит, что получает игрок, и не объясняет устройство мода» stood on the screen of coordinator 78, behind his reading of the page, and he did not hold the text against it. He counted pictures, links and points.
+
+## State, 02.01.2027 17:58 Minsk, coordinator 79
+
+- [x] The page is written anew in both languages and public, 26 KB in place of 61, main and the text of the release are equal. Read by a fresh reader, nineteen lines changed by him. Six more remarks of KRINIK from 17:51 to 17:57 went in, [the pairs](../researches/oblivion/KOMP_RELEASE_NOTES.md#как-звучит-строка--слова-николая-от-2-января-2027).
+- [ ] His yes to the page, then it is the pattern and the old points of the checklist about the text are folded into it.
+- [x] The gate on the text, testcases/tools/komp_notes_text.py: 39 faults on the page of 89734f2, none on 0.5.0 and on the new one, test_komp_notes_text.py. It stands in `komp043_publish.py check` and `publish`.
+- [ ] The same gate at a commit of docs/releases in the public repository, beside media-gate.mjs commit-msg.
+- [ ] The fresh author: an order for a chat that gets the list of what a player gets, the pattern and the pictures, and no reports. A subagent is no fresh reader: the hook of KAIF makes it read the whole canon first.
+- [ ] README and guide by the same rules, 0.7.0. The guide calls the chapter «За что воюют гоблины», it has to be «Войны гоблинов».
