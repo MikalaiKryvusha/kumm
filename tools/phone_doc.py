@@ -70,6 +70,7 @@ def main():
     source = Path(source)
     when = time.strftime("%d.%m.%Y, %H:%M", time.localtime(source.stat().st_mtime))
     body = page(source.read_text("utf-8-sig"), force[0] if force else "")
+    body = body.removeprefix(f"<h1>{html.escape(title)}</h1>")  # a document that opens with the same title would say it twice
     body = pictures(body, source.parent, name)
     out = PHONE / f"{name}.html"
     text = (f'<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>'
