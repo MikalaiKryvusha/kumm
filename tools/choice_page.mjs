@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // A page for KRINIK's phone to switch between variants of one picture and to choose: one place on the screen, the variants change in it, so the eye sees the difference.
 //   node tools/choice_page.mjs <list.json> <port>      on 127.0.0.1, the door of the phone once: tailscale serve --bg --https=PORT http://127.0.0.1:PORT
-// list.json: {"title", "intro", "out": "interviews/decisions/x.json", "rows": [{"id", "title", "note", "views": ["Лицо", "Без головы"], "variants": [{"id", "name", "pictures": ["path", "path"]}]}]}
+// list.json: {"title", "intro", "out": "interviews/decisions/x.json", "rows": [{"id", "title", "note", "variants": [{"id", "name", "pictures": ["path", "path"]}]}]}
+// The pictures of a variant stand in one frame, the first one whole and every further one as a strip under it, and change together, his word of 2 January 2027, 20:23.
 // A picture that is missing shows its words «снимок готовится», the page asks for it anew at every opening. An answer is written at once, the old one goes into "history" of the file.
 // Only the addresses of this page answer a vote, a foreign origin gets 403. Work: one small file for a vote, pictures are sent as they lie.
 // [TESTED: 2027-01-02 · a vote, its change, a foreign origin and a strange variant on 127.0.0.1, then the page over HTTPS · testcases/reports/2027-01-02_coord81.md#choice]
@@ -17,20 +18,20 @@ const safe = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 
 const page = (l, v) => `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safe(l.title)}</title><style>
 body{margin:0;background:#15130f;color:#eee4cf;font:17px/1.45 Georgia,serif}main{max-width:760px;margin:0 auto;padding:14px}h1{font-size:26px;margin:6px 0}h2{font-size:21px;margin:0 0 4px}p{margin:4px 0 10px;color:#cbbb95}
-section{margin:26px 0;padding:14px;background:#1e1b15;border:1px solid #3c3527;border-radius:8px}.stage{position:relative;background:#0d0c09;border-radius:6px;overflow:hidden;aspect-ratio:16/15}.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}.stage img.on{visibility:visible}
-.stage span{position:absolute;inset:0;display:grid;place-items:center;color:#8f8467}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button{font:inherit;min-height:46px;padding:8px 14px;border-radius:6px;border:1px solid #5b5138;background:#2a251b;color:#eee4cf;flex:1 1 auto}
-button.on{background:#6b5a2e;border-color:#d8b75e}button.pick{width:100%;background:#274a2b;border-color:#5f9a63}button.pick.done{background:#3c7a42}.views button{flex:0 1 auto;min-height:38px;padding:4px 12px}textarea{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;background:#12100c;color:#eee4cf;border:1px solid #5b5138;border-radius:6px;padding:8px}
+section{margin:26px 0;padding:14px;background:#1e1b15;border:1px solid #3c3527;border-radius:8px}.stage{display:grid;background:#0d0c09;border-radius:6px;overflow:hidden}.frame{grid-area:1/1;visibility:hidden}.frame.on{visibility:visible}.part{position:relative;aspect-ratio:16/7;border-top:2px solid #3c3527}.part:first-child{aspect-ratio:16/15;border:0}.part img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.part span{position:absolute;inset:0;display:grid;place-items:center;color:#8f8467}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button{font:inherit;min-height:46px;padding:8px 14px;border-radius:6px;border:1px solid #5b5138;background:#2a251b;color:#eee4cf;flex:1 1 auto}
+button.on{background:#6b5a2e;border-color:#d8b75e}button.pick{width:100%;background:#274a2b;border-color:#5f9a63}button.pick.done{background:#3c7a42}textarea{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;background:#12100c;color:#eee4cf;border:1px solid #5b5138;border-radius:6px;padding:8px}
 </style></head><body><main><h1>${safe(l.title)}</h1><p>${safe(l.intro)}</p>${l.rows.map((r) => `<section data-row="${safe(r.id)}"><h2>${safe(r.title)}</h2><p>${safe(r.note || '')}</p>
-<div class="stage"><span>Снимок готовится</span>${r.variants.flatMap((x) => x.pictures.map((p, i) => `<img data-v="${safe(x.id)}" data-i="${i}" src="/p/${safe(r.id)}/${safe(x.id)}/${i}" alt="" onerror="this.remove()">`)).join('')}</div>
-<div class="bar variants">${r.variants.map((x) => `<button data-v="${safe(x.id)}">${safe(x.name)}</button>`).join('')}</div>${r.views.length > 1 ? `<div class="bar views">${r.views.map((w, i) => `<button data-i="${i}">${safe(w)}</button>`).join('')}</div>` : ''}
+<div class="stage">${r.variants.map((x) => `<div class="frame" data-v="${safe(x.id)}">${x.pictures.map((_, i) => `<div class="part"><span>Снимок готовится</span><img src="/p/${safe(r.id)}/${safe(x.id)}/${i}" alt="" onerror="this.remove()"></div>`).join('')}</div>`).join('')}</div>
+<div class="bar variants">${r.variants.map((x) => `<button data-v="${safe(x.id)}">${safe(x.name)}</button>`).join('')}</div>
 <div class="bar"><button class="pick"></button></div><textarea rows="1" placeholder="Замечание, если есть">${safe(v.answers[r.id]?.note || '')}</textarea></section>`).join('')}</main><script>
 const chosen=${JSON.stringify(Object.fromEntries(Object.entries(v.answers).map(([k, a]) => [k, a.choice]))).replace(/</g, '\\u003c')};
-for(const s of document.querySelectorAll('section')){const id=s.dataset.row,names={};let v,i='0';const pick=s.querySelector('.pick'),note=s.querySelector('textarea');
+for(const s of document.querySelectorAll('section')){const id=s.dataset.row,names={};let v;const pick=s.querySelector('.pick'),note=s.querySelector('textarea');
 for(const b of s.querySelectorAll('.variants button'))names[b.dataset.v]=b.textContent;
-const show=()=>{for(const m of s.querySelectorAll('img'))m.classList.toggle('on',m.dataset.v===v&&m.dataset.i===i);for(const b of s.querySelectorAll('.variants button'))b.classList.toggle('on',b.dataset.v===v);for(const b of s.querySelectorAll('.views button'))b.classList.toggle('on',b.dataset.i===i);
+const show=()=>{for(const m of s.querySelectorAll('.frame'))m.classList.toggle('on',m.dataset.v===v);for(const b of s.querySelectorAll('.variants button'))b.classList.toggle('on',b.dataset.v===v);
 const mine=chosen[id]===v;pick.classList.toggle('done',mine);pick.textContent=mine?'✓ Выбрано: '+names[v]:'Выбрать: '+names[v]};
 const send=async(c)=>{const r=await fetch('/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({row:id,choice:c,note:note.value})});if(r.ok){chosen[id]=c;show()}else pick.textContent='Не записалось, нажмите ещё раз'};
-v=chosen[id]||Object.keys(names)[0];s.querySelector('.variants').onclick=e=>{if(e.target.dataset.v){v=e.target.dataset.v;show()}};const w=s.querySelector('.views');if(w)w.onclick=e=>{if(e.target.dataset.i){i=e.target.dataset.i;show()}};
+v=chosen[id]||Object.keys(names)[0];s.querySelector('.variants').onclick=e=>{if(e.target.dataset.v){v=e.target.dataset.v;show()}};
 pick.onclick=()=>send(v).catch(()=>{pick.textContent='Нет связи, нажмите ещё раз'});note.onchange=()=>{if(chosen[id])send(chosen[id])};show()}
 </script></body></html>`;
 
