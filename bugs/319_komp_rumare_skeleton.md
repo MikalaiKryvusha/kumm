@@ -3,6 +3,12 @@
 **Status:** Two Rumare bodies repaired and checked on installed d15. Other placements and performance coverage open. **Severity:** S2.
 **Version/build:** Full RU 0.6.0 trial d5, 24c5e387fe26, d527first, 27 December 2026 21:36 Minsk.
 
+## 2 January 2027, 21:12 to 21:40 · the other thirty, seen in the game
+
+d73 carries whole poses for all thirty, checked in the files. In the game, run d73ruskel82c, most of them tear as before. 009400 lies 187 cm above a slope of 45 %, falls and its head stays 21 m behind. 009487 loses the pelvis, later a knee. 00954E is whole, reach 123 cm, longest bone 45. So a correct pose needs the real ground under it, the heights of LAND and PGRD are off by metres, and rocks are not in them at all. `.work/coord82/survey.py` asks the ground by rays of the profile Ragdoll, [ground_grid.lua](../testcases/tools/komp-scene/trial/ground_grid.lua), and measures each body bone by bone, .work/coord82/bodies.lua. Whole is reach up to 150 cm and no bone longer than 55. KRINIK, 21:14: «Да, видно как у скилетов тянутся неестественно кости, как было на пляже Румаре».
+
+[AI] The helper found one more fault of the recipe: with a slope the turn of the body round the vertical was lost in `relocate`. [/AI]
+
 ## Symptom
 
 Two strands cross the shallows between bones on the bank and the rib cage in the water. Visible **before** the test applied a velocity. Public issue 25, plan 189 item 10.

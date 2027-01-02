@@ -19,6 +19,11 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-1003 · 2027-01-02 · ❌→✅ · #oblivion #physics #files #evidence #owner
+**What happened.** Thirty torn skeletons were repaired in the files, every joint within 0.06 cm, and called ready for the release. The first stop in the game showed both bodies torn again: the real ground lay 187 cm under the one and a slope of 45 %, the heights had come from LAND and PGRD. KRINIK saw it on the same picture before I had said it.
+**Lesson.** A pose, a place or a light that the engine goes on moving is not proven by its file. The file check says what is wrong, the first look in the game says whether it is right, and it comes before the other twenty-nine. Ground is asked by rays of the profile of the body, trial/ground_grid.lua. What the game shows whole stays as it is, also when a calculation doubts it.
+**Mechanization.** .work/coord82/survey.py measures every body bone by bone and its ground, «WHOLE» or «BROKEN» in the log, [bug 319](bugs/319_komp_rumare_skeleton.md).
+
 ### EXP-1002 · 2027-01-02 · ❌→✅ · #oblivion #eyes #materials #recon #evidence
 **Two numbers that look alike are no cause.** The shadow over the eye let 0.09 to 0.17 of the light through and the white of Agni had 0.09 to 0.13, so I called it the cause, wrote it into two documents and said it aloud. In the game the layer touches the rim alone. What told the truth in one minute: one person who stands still, one change at a time, and a control with an absurd number, a red shadow, a white of 9. **Rule:** a conclusion out of files stays a hypothesis by name until the control in the game has moved the thing, and only then it goes into the map. The eye of KRINIK had it right an hour before, EXP-1001. Guard: none, the plan of a bug asks for the control row.
 

@@ -12,6 +12,11 @@
 --   level DISTANCE [DOWN]   the camera at the height of the eyes straight before the face, DOWN cm lower for more of the chest
 --   gaze DISTANCE           the camera stands on the line of sight of the two eyes, behind still
 --   lens DEGREES            the angle of the camera, 0 gives back the 78 of the stand, for every face behind it. Nearer than 40 cm the game dissolves a body before the camera, a narrow lens brings it near
+--   dark                    the lamps of the room go out, ours alone are left. «dark off» lights them again
+--   backdrop [BEHIND GLOW KELVIN]   a plain wall 250 cm behind the sitter with a lamp of its own, 0 leaves it black
+--   low KEY [SIDE ANGLE UP SHARE]   the light of a portrait photographer: one big lamp ANGLE degrees from the nose on the far SIDE of the camera, 1 or -1, UP cm above
+--                           the eyes, SHARE of it as fill beside the camera, no rim. Behind still
+--   quarter DISTANCE [ANGLE DOWN ACROSS]   the camera ANGLE degrees beside the nose at the height of the eyes, DOWN cm lower, the face ACROSS cm out of the middle
 --   next                    this person leaves the picture, for the next one
 --   close                   the lamps go out and away
 -- The lamps are rectangles of 60 cm, the kind a photographer calls a soft box. Nothing is written into the save. [TESTED: 2027-01-02 · d70rueyes81a to d72rusnow81c · testcases/reports/2027-01-02_coord81.md]
@@ -200,11 +205,88 @@ elseif what == "gaze" then
 elseif what == "lens" then
   st.lens = (a or 0) > 0 and a or nil
   return "lens " .. tostring(st.lens or 78) .. " from the next face on"
+elseif what == "dark" then
+  -- Only the lamps of this room that burn now are remembered, each once.
+  st.out = st.out or {}
+  if arg:find("off", 1, true) then
+    for _, l in ipairs(st.out) do if valid(l) then l:SetVisibility(true, false) end end
+    local n = #st.out
+    st.out = nil
+    return n .. " lamps burn again"
+  end
+  local ours = {}
+  each(function(lamp) ours[lamp.LightComponent:GetAddress()] = true end)
+  if valid(st.glow) then ours[st.glow.LightComponent:GetAddress()] = true end
+  for _, class in ipairs({"PointLightComponent", "SpotLightComponent", "RectLightComponent", "SkyLightComponent", "DirectionalLightComponent"}) do
+    for _, l in ipairs(FindAllOf(class) or {}) do
+      if valid(l) and not ours[l:GetAddress()] and l.bVisible then l:SetVisibility(false, false) st.out[#st.out + 1] = l end
+    end
+  end
+  return #st.out .. " lamps are out"
+elseif what == "backdrop" then
+  local lib = StaticFindObject("/Script/Engine.Default__GameplayStatics")
+  local far, glow, kelvin = a or 250, b or 0, c or 3200
+  local f, p = st.front, st.face
+  local yaw = math.deg(math.atan(f.Y, f.X))
+  if not valid(st.wall) then
+    local at = {Translation = p, Rotation = {X = 0, Y = 0, Z = 0, W = 1}, Scale3D = {X = .05, Y = 9, Z = 6}}
+    st.wall = lib:BeginDeferredActorSpawnFromClass(hero, StaticFindObject("/Script/Engine.StaticMeshActor"), at, 1, nil, 1)
+    st.wall.StaticMeshComponent:SetMobility(2)
+    lib:FinishSpawningActor(st.wall, at, 1)
+    LoadAsset("/Engine/BasicShapes/Cube")
+    st.wall.StaticMeshComponent:SetStaticMesh(StaticFindObject("/Engine/BasicShapes/Cube.Cube"))
+    st.wall:SetActorEnableCollision(false)
+  end
+  st.wall:K2_SetActorLocationAndRotation({X = p.X - f.X * far, Y = p.Y - f.Y * far, Z = p.Z}, {Pitch = 0, Yaw = yaw, Roll = 0}, false, {}, true)
+  st.wall:SetActorScale3D({X = .05, Y = 9, Z = 6})
+  if not valid(st.glow) then
+    local at = {Translation = p, Rotation = {X = 0, Y = 0, Z = 0, W = 1}, Scale3D = {X = 1, Y = 1, Z = 1}}
+    st.glow = lib:BeginDeferredActorSpawnFromClass(hero, StaticFindObject("/Script/Engine.SpotLight"), at, 1, nil, 1)
+    lib:FinishSpawningActor(st.glow, at, 1)
+    local l = st.glow.LightComponent
+    l:SetMobility(2) l:SetIntensityUnits(1) l:SetAttenuationRadius(600) l:SetUseTemperature(true) l:SetOuterConeAngle(62) l:SetInnerConeAngle(5)
+  end
+  -- The lamp of the wall stands low behind the back of the sitter and looks at the wall, a soft halo round the shoulders.
+  st.glow:K2_SetActorLocationAndRotation({X = p.X - f.X * 60, Y = p.Y - f.Y * 60, Z = p.Z - 45}, {Pitch = 8, Yaw = yaw + 180, Roll = 0}, false, {}, true)
+  st.glow.LightComponent:SetIntensity(glow)
+  st.glow.LightComponent:SetTemperature(kelvin)
+  return ("backdrop %.0f cm behind, glow %.1f at %.0f K"):format(far, glow, kelvin)
+elseif what == "low" then
+  local words = {}
+  for w in arg:gmatch("%S+") do words[#words + 1] = tonumber(w) end
+  local key, side, angle, up, share = words[1] or 20, words[2] or 1, words[3] or 40, words[4] or 35, words[5] or .04
+  local f, p = st.front, st.face
+  local function stand(lamp, turn, far, high, size)
+    local t = math.rad(turn)
+    local dx, dy = f.X * math.cos(t) - f.Y * math.sin(t), f.Y * math.cos(t) + f.X * math.sin(t)
+    lamp:K2_SetActorLocationAndRotation({X = p.X + dx * far, Y = p.Y + dy * far, Z = p.Z + high},
+      {Pitch = -math.deg(math.atan(high, far)), Yaw = math.deg(math.atan(-dy, -dx)), Roll = 0}, false, {}, true)
+    lamp.LightComponent:SetSourceWidth(size) lamp.LightComponent:SetSourceHeight(size)
+  end
+  stand(st.key, side * angle, 110, up, 80)
+  stand(st.fill, -side * 45, 160, 0, 120)
+  lit(key, key * share, 0)
+  return ("one lamp %.1f at %d degrees, fill %.2f"):format(key, side * angle, key * share)
+elseif what == "quarter" then
+  local words = {}
+  for w in arg:gmatch("%S+") do words[#words + 1] = tonumber(w) end
+  local _, mid = eyes_of(st.sitter)
+  if not mid then return "no eyes of a person" end
+  local far, t, down, across = words[1] or 150, math.rad(words[2] or -35), words[3] or 0, words[4] or 0
+  local f = st.front
+  local dx, dy = f.X * math.cos(t) - f.Y * math.sin(t), f.Y * math.cos(t) + f.X * math.sin(t)
+  -- The camera moves sideways with its own axis, so the lines stay straight and the face goes to the third of the picture.
+  local moved = actions.wcam(("%.2f %.2f %.2f %.3f 0"):format(mid.X + dx * far - dy * across, mid.Y + dy * far + dx * across, mid.Z - down, math.deg(math.atan(-dy, -dx))))
+  if st.lens and valid(KompPhotoCam) then KompPhotoCam.CameraComponent.FieldOfView = st.lens end
+  hero:SetActorHiddenInGame(true)
+  return tostring(moved) .. " a quarter beside the nose"
 elseif what == "next" then
   if valid(st.sitter) then st.sitter:SetActorHiddenInGame(true) st.sitter:K2_SetActorLocation({X = st.point.X, Y = st.point.Y, Z = st.point.Z - 1500}, false, {}, true) end
   st.sitter = nil
 elseif what == "close" then
   each(function(lamp) lamp:K2_DestroyActor() end)
+  if valid(st.wall) then st.wall:K2_DestroyActor() end
+  if valid(st.glow) then st.glow:K2_DestroyActor() end
   KOMP_STUDIO = {}
 else return "no such word" end
 local said = {}
