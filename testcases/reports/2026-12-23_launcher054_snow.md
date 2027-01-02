@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-The snow of [idea 38](../../ideas/oblivion/38_launcher_snow.md), the stronger peaks Nikolai ordered on 23 December 17:36, [bug 277](../../bugs/277_komp_launcher_snow_wakes_late.md) and [bug 278](../../bugs/278_komp_launcher_buttons_flicker.md).
+The snow of [idea 38](../../ideas/oblivion/38_launcher_snow.md), the stronger peaks Nikolai ordered on 23 December 17:36, [bug 277](../../bugs/277_DONE_komp_launcher_snow_wakes_late.md) and [bug 278](../../bugs/278_DONE_komp_launcher_buttons_flicker.md).
 
 ## 2. Contour
 

@@ -54,12 +54,12 @@
 
 ### Q4. Исправлены ли на ваш взгляд снег и кнопки в лаунчере?
 
-<!-- archaeology: search "лаунч|снег|кнопк|мерца" → 330 hits · read: bugs/277_komp_launcher_snow_wakes_late.md, bugs/278_komp_launcher_buttons_flicker.md · prior: both repairs are public since launcher 0.5.4, his word on them is missing -->
+<!-- archaeology: search "лаунч|снег|кнопк|мерца" → 330 hits · read: bugs/277_DONE_komp_launcher_snow_wakes_late.md, bugs/278_DONE_komp_launcher_buttons_flicker.md · prior: both repairs are public since launcher 0.5.4, his word on them is missing -->
 <!-- Origin: coordinator 80, 2 January 2027. His two remarks of 23 December 2026. It closes bugs 277 and 278. -->
 
 23 декабря вы показали, что снег в лаунчере на миг застывает, а кнопки мерцают, когда окно вновь становится активным. Исправление вышло в лаунчере 0.5.4. Сейчас у вас 0.6.0.
 
-**Адресат ответа:** [Ошибка 277](../bugs/277_komp_launcher_snow_wakes_late.md) и [ошибка 278](../bugs/278_komp_launcher_buttons_flicker.md).
+**Адресат ответа:** [Ошибка 277](../bugs/277_DONE_komp_launcher_snow_wakes_late.md) и [ошибка 278](../bugs/278_DONE_komp_launcher_buttons_flicker.md).
 
 - **A) (рекомендую)** Больше не вижу ни того, ни другого. Обе ошибки закроем.
 - **B)** Ещё вижу. Напишу в поле ниже, что именно.
