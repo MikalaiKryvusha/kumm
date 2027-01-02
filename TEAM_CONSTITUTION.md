@@ -170,4 +170,4 @@ For KOMP the coordinator names the outcome KRINIK needs next. Helpers report wha
 
 **Feature seat.** Carries one work from research to a report of a game run. Decides on the implementation inside its files. Asks before touching the files of another seat or a shared build step. Hands over nothing that has not run.
 
-**Reviewer.** One fresh subagent of the chat of the coordinator for the whole batch at the end, never a seat or a chat of its own, [house rule 31](HOUSE_RULES.md). Gets the plan, the change and the evidence, not the author's reasoning.
+**Reviewer.** One fresh helper in a chat of his own for the whole batch at the end, [house rule 31](HOUSE_RULES.md). Gets the plan, the change and the evidence, not the author's reasoning.
