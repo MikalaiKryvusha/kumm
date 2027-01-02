@@ -35,7 +35,7 @@ Statuses: pass, fail, blocked, skipped, not run.
 | Q1 | smoke | Full RU with the repair, the quick save at the inn loaded once | play, the door of the inn opens, Agni answers | pass · d51ruedit71c, behind eight loads, she stands in the room |
 | Q2 | smoke | loads with the repair, watched from outside | no pair in use loses RootSet | pass · d47ruloads69k, 0 lost |
 | Q3 | control | the bare pack under the same load | losses above 0, the game falls | pass · d47ruloads69d, 121 lost, fell |
-| Q4 | main | forty finished loads under load, two starts, every mod in | all pass in both | first start pass · d47ruloads69k · second not run |
+| Q4 | main | forty finished loads under load, two starts, every mod in | all pass in both | pass in both · d47ruloads69k and d51ruloads71e, 0 lost |
 | Q5 | neighbour | behind Q4: a thing off a table, the door in and out, the yard | every thing once, solid, the inventory counts | pass · d51ruedit71c, 266, 265, none twice |
 | Q6 | neighbour | a journey to another region and back to the inn | no hole, no double, nothing hangs in the air | pass · d51ruedit71c, Applewatch and back, 264, none twice |
 | Q7 | neighbour | the hero dies, the last save is loaded | control and speed as before, no second body | not run |
