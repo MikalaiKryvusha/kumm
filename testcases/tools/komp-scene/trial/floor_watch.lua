@@ -1,7 +1,8 @@
 -- Where the hero is and when the floor comes behind a door, frame by frame. «start X Y TOP BOTTOM [SECONDS]» in units of the game, before the press, then «read».
 -- X Y is the marker of the door. Every 50 ms until SECONDS (60) are over: the height of the hero's feet, whether he falls, and the first thing a ray from TOP to BOTTOM
 -- meets at the marker, its height and class. Only a change is kept: another floor, another way of moving, 50 units of height. One ray, nothing moves.
--- The answer: seconds since the start, feet, x and y, movement mode, floor at the marker. [NOT-TESTED]
+-- The answer: seconds since the start, feet, x and y, movement mode, floor at the marker.
+-- [TESTED: 2027-01-02 · d64 and d65, the rear door of the lighthouse of Leyawiin · testcases/reports/2027-01-02_coord76.md#lighthouse]
 local K = 1.42875
 if arg == "read" then return KompFloor and table.concat(KompFloor, " ; ") or "not started" end
 local x, y, top, bottom, seconds = arg:match("^start (%S+) (%S+) (%S+) (%S+)%s*(%S*)")

@@ -640,3 +640,8 @@ Read in 1.512.105.0 on 24 December 2026, not run in the game. The proofs and the
 - **The half of a made record in Unreal,** 24 December 2026, read. Every made weapon, armour, clothing, ammunition and book has a row `Enchant_<number>` in `VAltarSaveSystem.AltarSaveDataArray`, it holds the kind its looks come from. All rows go into the Unreal part of a save (48AB94D). 670C250, at the start of every load, forgets the made records and sends `RemoveDynamicForms`, which empties `TESSync.DynamicForms` and those rows (4760880). The next free number stands in the save (671A6C4, 6711BEE). [Research 203, 2c](../../../OblivionRemastered/researches/203_item_instances.md)
 
 29 December 2026 · [Cold debug Play on two logic stands](../../../OblivionRemastered/researches/132_instances.md#cold-debug-play-on-two-logic-stands). The two INIs alone did not establish the requested resolution or quality on Full d15.
+
+<a id="who-asks-the-mesh"></a>
+## Who asks the navigation mesh for a place
+
+1.512.105.0, read on 2 January 2027 with komp_exe_refs.py. The placement 497E050 (actor, rotation, in and out the point) has four callers: 4868E25 in 4868D70, 46CA80C in 46CA6F0, 484E892 in 484E879 and 4854EA8 in 4854E40, which 484CB13 calls. 4868D70 settles an actor behind a placement, the way of a door, and is called from 47B8EEC, 4843336, 4843534, 484353C and 489A074, [the two writes](../../bugs/327_komp_anvil_exit.md#the-second-position-write). In the log of d65 the hero asks it for a door and for a travel of the console, not for the one chair tried. Who the other three serve is not read yet. [Use](../../bugs/353_komp_balcony_of_hillridge.md#the-lighthouse)
