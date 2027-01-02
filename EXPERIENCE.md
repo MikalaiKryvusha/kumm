@@ -10065,3 +10065,11 @@ none-cheap: a window of the film opens with the keys the game has never seen, on
 **Result:** ❌ `SetControlRotation` turns the camera and leaves eyes and head of the standing hero as they are. ❌ `ObjectRefComponent.TESForm.m_formID` of a creature out of a plugin shows the form of the game that shares its model: 00000fe2 for 0e008ccd, the xivilai of the guild. For creatures of the game itself it is the base. ❌ ArenaMatchCell has no crowd one can see. (Wrong, corrected the same evening: 36 spectators stand there in the dark, EXP-0921.) ❌ The game fell while two held fighters stood on the sand, cause open.
 **Lesson:** three of four plans rested on something read in files. A name of a base is asked where the reference is made, by the number of the reference, and a model is judged by eye.
 **Trigger:** NOT-TESTED beside a key of a shot, and a window with a clock → the key first, in the rest of any other start.   → link: testcases/tools/komp-film4/README.md
+
+### EXP-1000 · 2027-01-02 18:00 +03:00 · coordinator 79 · #release #notes #review
+
+**What happened:** the notes of 0.6.0 passed every count and were refused by KRINIK within ten minutes, [bug 357](bugs/357_release_notes_as_memoirs.md). Written anew in an hour, they still got four more remarks from him, each of one kind: a line that did not say what is new and what was before.
+
+**Lesson:** a page is ready when each line answers «what did I get that I did not have». A count of pictures, links and points answers nothing of that. A subagent is no fresh reader here, a hook of KAIF makes it read the whole canon first.
+
+**Guard:** testcases/tools/komp_notes_text.py in komp043_publish.py, and five pairs in researches/oblivion/KOMP_RELEASE_NOTES.md.
