@@ -1,6 +1,6 @@
 # Anvil · the two writers of the door title
 
-Created 29 December 2026 Minsk. Parent [327](../../bugs/327_komp_anvil_exit.md). Scope KOMP Full 0.6.0 d17, game 1.512.105.0. [In-game record](../../testcases/reports/2026-12-29_coord43.md#installed-door-run). Offline evidence only. Further investigation deferred to the next relevant gameplay visit.
+Created 29 December 2026 Minsk. Parent [327](../../bugs/327_DONE_komp_anvil_exit.md). Scope KOMP Full 0.6.0 d17, game 1.512.105.0. [In-game record](../../testcases/reports/2026-12-29_coord43.md#installed-door-run). Offline evidence only. Further investigation deferred to the next relevant gameplay visit.
 
 The first entrance showed the inn name in the label. After the ordinary exit, the player saw a wooden door and the same inn name. After walking, the focus was 6E004D2A, base 0002FF95. The destination getter still named the inn. The HUD text block and screenshot said only Дверь. Looking away produced empty focus but retained both strings. Aiming back repeated the failure. No press on a generic label.
 

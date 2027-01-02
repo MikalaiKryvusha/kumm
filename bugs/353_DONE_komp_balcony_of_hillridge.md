@@ -13,7 +13,7 @@ Full RU d62. The balcony door, run d62rudoors75a: «Дверь открыта. �
 
 ## Root cause
 
-Behind a door the game sets everybody down on its navigation mesh, 497E050, read in [bug 327](327_komp_anvil_exit.md#the-second-position-write). The mesh was made for the world of the game. A quay, a deck, a tower or a balcony a plugin has placed is not on it, so the hero goes to whatever lies below. At the balcony nine rays, by the eye and by the collision profile of the hero's own capsule, met a solid floor at 7603, trial/floor_at.lua.
+Behind a door the game sets everybody down on its navigation mesh, 497E050, read in [bug 327](327_DONE_komp_anvil_exit.md#the-second-position-write). The mesh was made for the world of the game. A quay, a deck, a tower or a balcony a plugin has placed is not on it, so the hero goes to whatever lies below. At the balcony nine rays, by the eye and by the collision profile of the hero's own capsule, met a solid floor at 7603, trial/floor_at.lua.
 
 Since 29 December KrinikAnvilDock kept two such places, both quays of the inn of Anvil, as a list with measured points. The list was the fault: it repaired the example. Its second weakness, found by audit79: the third door of the same inn, 004DFA, has its marker 2.25 cm lower, the list did not know it.
 

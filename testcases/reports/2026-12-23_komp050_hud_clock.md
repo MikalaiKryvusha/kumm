@@ -1,6 +1,6 @@
 # Run report · the hour above the compass, 0.5.0
 
-> **Parent:** [cases](../TC_komp_hud_clock.md) · [bug 181](../../bugs/181_komp_clock_widget.md)
+> **Parent:** [cases](../TC_komp_hud_clock.md) · [bug 181](../../bugs/181_DONE_komp_clock_widget.md)
 
 - **Work.** The clock of KrinikOblivionHUD, build 1, against the cases C1 to C5, N1 and P1. In the same game: `KrinikAmulet.lua` of KrinikOblivionTweaks and StoneUseSound.dll, Nexus 5874.
 - **Contour.** Full RU 0.4.4 of Nikolai, Steam 1.512.105.0, 4K, hidden desktop. The archive and the module of `feature/hud-clock`, 3cf3425, laid over his three compass files, which came back byte for byte. Save: the bridge of `water_menu`.

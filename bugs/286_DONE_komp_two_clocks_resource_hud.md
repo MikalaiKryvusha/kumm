@@ -59,7 +59,7 @@ None yet, way 3 waits for the stills.
 
 ## Links
 
-[Our clock, bug 181](181_komp_clock_widget.md) · [card 5804](../ideas/oblivion/nexus-5804.md) · [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md)
+[Our clock, bug 181](181_DONE_komp_clock_widget.md) · [card 5804](../ideas/oblivion/nexus-5804.md) · [epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md)
 
 ## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
 

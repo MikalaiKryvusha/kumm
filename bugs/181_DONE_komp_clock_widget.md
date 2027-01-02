@@ -1,5 +1,7 @@
 # Date and location missing above the compass
 
+> ✅ **DONE, pack 0.6.0.** The section at the end says how it was verified, the status lines below are history.
+
 **23 December 2026: our own line of time, the second part of KrinikOblivionHUD, 0.5.0, right after the release of 0.4.4.** [OWNER] 23 December 2026 20:15 Minsk, while the compass was in the game · «мод времени получится сделать заодно?». My answer in the chat: yes, the hour under the compass, first only «14:30», the foreign DisplayDateTimeLocation leaves Full then.
 
 - [x] **The place and the author.** [OWNER] 23 December 2026 20:16 Minsk · «навай попробуем над компасом. свой мод». So our own line above the compass. MSPRResourceHUD of Full has a clock above the compass too, «18 h 21 min», a setting on its Mods page, read in its README. It has to be off, or two lines stand there. Which value it has in Full is still to be read.
@@ -16,3 +18,13 @@ Open · Full RU 27bec6e3dda6 · 15 December 02:28 Minsk. The [author](https://ww
 03:09 Minsk. Full bf1c863b0387. The UE4SS loader calls LoadMods from the first LoadMap hook and a startup actor callback on the same world. Log at 03:03:01 shows two starts for each of the three actors. In the new hero editor, two WBP_DateTimeLocation_C and two WBP_MQK_C instances coexist. Date text appears over the tabs and displays 0/0/0. In world the same invalid date appears. The original widget persists over inventory and across return to title. Direct Continue to Tamriel instead lacked the date. See editor177b/editor.webp, actual.webp, actualinv.webp. Acceptance requires no duplicate spawn per world, no header collision and accurate data. No guessed dates or time changes.
 
 03:11 Minsk. The date bundle is being returned to its original ~mods placement. This preserves the pack inventory while removing the duplicate 0/0/0 line during testing. The archived experiments under keys175b through editor177b tested UE4SS LogicMods as documented by the author. Full HUD support remains unresolved. The loader guard is independent and only suppresses repeat initialization of the same world by the startup fallback and the first map event. Keep the explicit reload key and later map events.
+
+## Decisions made without the owner
+
+None recorded in this document.
+
+## ✅ STATUS: DONE (2027-01-02 18:26 +03:00)
+
+- What was done: Our own line of the hour stands above the compass, the clock of Resource HUD is off by default, the foreign widget without effect has left Full.
+- Where: pack 0.6.0.
+- How verified: one clock in the game [report](../testcases/reports/2026-12-24_komp046_clock.md)

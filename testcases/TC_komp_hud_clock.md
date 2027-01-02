@@ -1,6 +1,6 @@
 # Cases · the hour of the game above the compass
 
-> **Created:** 2026-12-23 · **Parent:** [bug 181](../bugs/181_komp_clock_widget.md)
+> **Created:** 2026-12-23 · **Parent:** [bug 181](../bugs/181_DONE_komp_clock_widget.md)
 > **Status:** C1 to C5, N1 and P1 pass, [run](reports/2026-12-23_komp050_hud_clock.md). C6, C7, N2, N3, N4 and K1 are open
 > **Outbound:** module `github/mods/KrinikOblivionHUD`, step `tools/pack050/hud.py`, both in `feature/hud-clock` · runner `.work/compass/run_clock.py`
 

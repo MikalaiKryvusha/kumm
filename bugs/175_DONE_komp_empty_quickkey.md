@@ -30,7 +30,7 @@ After the late-widget and early-autosave fixes, 27bec6e3dda6 (keys175e) loaded t
 
 Hygiene: testcases/tools/komp040_kiss78.py with --fixed gives (0,1,1) and lifetime counts (1,5,2,11,3). The original control gives (1,2,3). No ReceiveTick in the adapted handler. Independent review exercised widget arrival before and after the load hooks. The VM also rejects stale pending operations at level change. Performance comparison and the English player path remain open.
 
-TWINS: of the three ModActor packages exactly two were in ~mods. Both now live in LogicMods for the installed BPModLoaderMod. The date actor spawns, but the time text was not seen, see [181](181_komp_clock_widget.md). The installed active Lua calls to ExecuteConsoleCommand were searched for the missing fourth argument. Only MoreQuickKeys had the obsolete call.
+TWINS: of the three ModActor packages exactly two were in ~mods. Both now live in LogicMods for the installed BPModLoaderMod. The date actor spawns, but the time text was not seen, see [181](181_DONE_komp_clock_widget.md). The installed active Lua calls to ExecuteConsoleCommand were searched for the missing fourth argument. Only MoreQuickKeys had the obsolete call.
 TWINS-MECH: consuming shared action state before checking the binding can replay the previous operation. The cooked handler has no pending command and dispatches a validated local string on the input event.
 
 ## Decisions made without the owner

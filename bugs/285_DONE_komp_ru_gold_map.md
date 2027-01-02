@@ -50,7 +50,7 @@ The colours are those of the files, the game lays its own light and shade over t
 - [x] **The look in the game,** 24 December 2026 07:55 to 08:25, [report](../testcases/reports/2026-12-24_komp046_gold_map_game.md), [still](../testcases/reports/2026-12-24_komp046_gold_map.webp), [cases](../testcases/TC_komp_gold_map285.md) G1 to G6. The province and the Isles are golden, all names are Russian.
 - [x] **The texts,** done in branch `0.4.6` on 24 December: README row 26 in both languages, `docs/guide/mods.json` 1843. ⚠️ The branch 0.4.6 still has the words of the golden map, `main` has said since 24 December that another map opens. A merge of `main` brings that sentence in without a conflict, so the texts are looked at after it.
 
-**TWINS:** searched «does nothing» in MSPR.log of run r5b, Full RU — found 1, this one. Beside it the loader names `DisplayDateTimeLocation`, whose name ends without `_P`, so the game's own files win over it, [bug 181](181_komp_clock_widget.md). GreenerGrass, [bug 282](282_DONE_komp_greener_grass_header.md), is another way to the same end.
+**TWINS:** searched «does nothing» in MSPR.log of run r5b, Full RU — found 1, this one. Beside it the loader names `DisplayDateTimeLocation`, whose name ends without `_P`, so the game's own files win over it, [bug 181](181_DONE_komp_clock_widget.md). GreenerGrass, [bug 282](282_DONE_komp_greener_grass_header.md), is another way to the same end.
 
 **Hygiene:** NONE. **Functional run:** NONE, the fault was read from stills and logs of earlier runs.
 

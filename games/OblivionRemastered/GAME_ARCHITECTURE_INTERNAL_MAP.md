@@ -64,7 +64,7 @@
 
 29 December 2026 · [Anvil placement trial 2, the dock actor and first dry walk](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). The physical sweep and navigation result refer to different support. The trial is outside the installed catalogue.
 
-29 December 2026 · [Post-load navigation relocation on the Anvil quay](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [live call sites and controls](../../bugs/327_komp_anvil_exit.md#the-second-position-write). For the exact Steam build distinguish initial XTEL placement, the subsequent game placement call and final movement in water.
+29 December 2026 · [Post-load navigation relocation on the Anvil quay](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [live call sites and controls](../../bugs/327_DONE_komp_anvil_exit.md#the-second-position-write). For the exact Steam build distinguish initial XTEL placement, the subsequent game placement call and final movement in water.
 
 29 December 2026 · [The revised Anvil exit failed in play](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). Full d16 reached the same underwater endpoint as separate d15 exterior staging. The first state and the settled position require independent evidence.
 
@@ -82,7 +82,7 @@
 
 29 December 2026 · [The measured dock component and the high marker](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions). Match the physical component to the TES placement within the current world. A loaded surface does not prove its availability during transfer.
 
-29 December 2026 · [Anvil door pairing and unsafe return](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [327](../../bugs/327_komp_anvil_exit.md). Input ownership and a reciprocal link do not establish safe ground at the destination. [A manual prison load and exterior staging](../../testcases/reports/2026-12-29_coord40.md) can reach water before any door interaction. Verify a dry control in each new process.
+29 December 2026 · [Anvil door pairing and unsafe return](../../../OblivionRemastered/researches/132_instances.md#anvil-waterfront-transitions) · [327](../../bugs/327_DONE_komp_anvil_exit.md). Input ownership and a reciprocal link do not establish safe ground at the destination. [A manual prison load and exterior staging](../../testcases/reports/2026-12-29_coord40.md) can reach water before any door interaction. Verify a dry control in each new process.
 
 29 December 2026 · [The effective stock corpse pose, return and loot interaction](../../../OblivionRemastered/researches/132_instances.md#rumare-physics-on-the-current-build). Use the interaction query for the Ragdoll profile and retain the independent obstruction check. [Game evidence](../../testcases/reports/2026-12-29_coord37.md#trial-c--native-pose-table).
 
@@ -645,4 +645,4 @@ Read in 1.512.105.0 on 24 December 2026, not run in the game. The proofs and the
 <a id="who-asks-the-mesh"></a>
 ## Who asks the navigation mesh for a place
 
-1.512.105.0, read on 2 January 2027 with komp_exe_refs.py. The placement 497E050 (actor, rotation, in and out the point) has four callers: 4868E25 in 4868D70, 46CA80C in 46CA6F0, 484E892 in 484E879 and 4854EA8 in 4854E40, which 484CB13 calls. 4868D70 settles an actor behind a placement, the way of a door, and is called from 47B8EEC, 4843336, 4843534, 484353C and 489A074, [the two writes](../../bugs/327_komp_anvil_exit.md#the-second-position-write). In the log of d65 the hero asks it for a door and for a travel of the console, not for the one chair tried. Who the other three serve is not read yet. [Use](../../bugs/353_DONE_komp_balcony_of_hillridge.md#the-lighthouse)
+1.512.105.0, read on 2 January 2027 with komp_exe_refs.py. The placement 497E050 (actor, rotation, in and out the point) has four callers: 4868E25 in 4868D70, 46CA80C in 46CA6F0, 484E892 in 484E879 and 4854EA8 in 4854E40, which 484CB13 calls. 4868D70 settles an actor behind a placement, the way of a door, and is called from 47B8EEC, 4843336, 4843534, 484353C and 489A074, [the two writes](../../bugs/327_DONE_komp_anvil_exit.md#the-second-position-write). In the log of d65 the hero asks it for a door and for a travel of the console, not for the one chair tried. Who the other three serve is not read yet. [Use](../../bugs/353_DONE_komp_balcony_of_hillridge.md#the-lighthouse)

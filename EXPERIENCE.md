@@ -68,7 +68,7 @@ mechanized: testcases/tools/komp_arrivals.py names every door of a pack whose ar
 **Context:** On 29 December a hero fell from the quay behind the inn of Anvil into the water, bug 327. The cause was read in the code: behind a door the game sets everybody down on its navigation mesh, and the mesh knows nothing a mod has built. The repair was a list with the two measured places.
 **Result:** ❌ Ten rounds of a strict review and four days later the balcony of a manor showed the same fault, and a search of one minute over the files named 40 doors of 70: an inn of the capital into the water, a tower sixteen metres down, a port. ✅ One rule in place of the list, asked once for an arrival.
 **Lesson:** a cause that is a property of the engine is never repaired at the place where it was seen. Before the fix is written, ask the files for every other place with the same property, and let the rule name the property. «Production covers both» under TWINS was the warning: two of how many?
-**Repro:** [bug 353](bugs/353_DONE_komp_balcony_of_hillridge.md), [bug 327](bugs/327_komp_anvil_exit.md).
+**Repro:** [bug 353](bugs/353_DONE_komp_balcony_of_hillridge.md), [bug 327](bugs/327_DONE_komp_anvil_exit.md).
 
 ### EXP-0992 · 2027-01-02 · ❌→✅ · #report #handover #tool #release #dry
 class: a-second-tool-beside-an-unnamed-newer-one

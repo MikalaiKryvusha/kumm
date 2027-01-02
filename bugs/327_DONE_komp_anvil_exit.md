@@ -1,5 +1,7 @@
 # 327 · The Anvil inn exit puts the player underwater
 
+> ✅ **DONE, pack 0.6.0.** The section at the end says how it was verified, the status lines below are history.
+
 **Status:** Open, partial. S2. [Installed d17 A-out](../testcases/reports/2026-12-29_coord43.md#installed-door-run) passed with a dry 1.29 m walk. Opening the inn from the pier after this walk remains untested because the visible prompt lost its destination. B and foreground cost remain open. Fixing: recheck the door title on the next inn visit. Only the two inn copies require that route. Continue [independent quest furniture](325_DONE_komp_settlement_quest_containers.md) now.
 
 **Build:** KOMP 0.6.0 Full RU SynthVoiceRu d15, catalogue c8651adc14d1.
@@ -149,3 +151,9 @@ Trace on the actual 1.512.105.0 build. The output and journal match the deployed
 Two candidates remain. The game might resolve a placement on the underwater terrain before the added dock provides support. Alternatively the door or another blocker could displace a character initially near the deck. A2 removed the overlap yet still failed, so it cannot be the only cause. The dry and wet exterior staging controls show similar times between world and pawn notifications. No delay threshold follows.
 
 Next: inspect actual movement or placement event arguments via the private operator. Compare a clean dry control with independent B on the original d15. Keep the 30 s loaded hold, allow only previously armed passive event data during transfer. If the first trustworthy position is already under the dock, follow the transfer into placement. If it is on the deck, trace the first subsequent correction. If there is no position, keep it unknown. No forced post-exit teleport, delayed rescue, repeated activation or another blind coordinate edit. No owner decision is needed for this discrimination.
+
+## ✅ STATUS: DONE (2027-01-02 18:26 +03:00)
+
+- What was done: KrinikAnvilDock sets the hero on the dry pier behind the door of the inn. The name of the door seen from the pier is GitHub issue 46.
+- Where: pack 0.6.0.
+- How verified: M37B, out and in again with dry boards [report](../testcases/reports/2026-12-30_coord061.md)

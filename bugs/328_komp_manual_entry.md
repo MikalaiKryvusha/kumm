@@ -1,6 +1,6 @@
 # 328 · Manual slot selector stops at duplicate hero names
 
-**Status:** Open, S2, development stand. Fixing: this session before the next [Anvil survey](327_komp_anvil_exit.md).
+**Status:** Open, S2, development stand. Fixing: this session before the next [Anvil survey](327_DONE_komp_anvil_exit.md).
 **Build:** KOMP d15 Full RU 0.6.0.
 **Environment:** Windows, 1.512.105.0. Private desktop, guarded Play.
 **Evidence:** [Shift report](../testcases/reports/2026-12-29_coord38.md), d153738pierb/rows_open.webp, list_open.txt and manual_1_peek.txt.
