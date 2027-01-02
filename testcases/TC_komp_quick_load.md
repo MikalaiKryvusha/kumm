@@ -40,7 +40,7 @@ Statuses: pass, fail, blocked, skipped, not run.
 | Q6 | neighbour | a journey to another region and back to the inn | no hole, no double, nothing hangs in the air | pass · d51ruedit71c, Applewatch and back, 264, none twice |
 | Q7 | neighbour | the hero dies, the last save is loaded | control and speed as before, no second body | pass · d54rucold72b, out of the menu of the death, one body, speed 1.00 |
 | Q8 | neighbour | through a gate of Oblivion and back, then the save in front of it | one gate, its door works both ways | pass · d54rucold72b, 18884F broken behind the closing, whole behind the load, in again, loaded out of Oblivion too |
-| Q9 | cost | a measured lap with the repair and without | no more hitches, no more frames over 50 ms | not run |
+| Q9 | cost | a measured lap with the repair and without | no more hitches, no more frames over 50 ms | pass · four laps on d54, 12 and 13 hitches against 18 and 21, 6 and 7 over 50 ms against 9 and 8 |
 | Q10 | edition | Full EN, the save at the inn, ten loads | play, the words of the plugin in its log | pass · d53enfull72a, ten of ten, the door and the room behind them |
 | F1 | offline | new pair before the old one goes back | the old pair forgets the actor, the flag stays | pass · test_order_of_the_fall |
 | F2 | offline | the only pair goes back | the game's own code runs as before, the flag goes | pass · test_usual_order, test_order_of_the_fall |
