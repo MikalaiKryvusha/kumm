@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+**One step of an open run and the cost of a change,** 2 January 2027. `SEAT=coordNN trial/step.sh RUN p FILE.play | l FILE.lua [ARG] | end` keeps the number of the operation and ends a run, no shift copies it any more. `komp_laps.py dNN pace:other pace pace:other pace --other FILE` measures what one file of the pack costs, it puts the file of the pack back by its digest behind every lap. Nothing runs beside it: agree with an open auditor on a stop behind a point of his list. trial/menu_rows.lua names the rows of an open load menu. [Runs](reports/2027-01-02_coord72.md#laps)
+
 <!-- declared by shift 69 as: A witness outside the game and a game that presses by itself --session 51848095-471d-4695-8c1b-9d5b74f70b42 -->
 **A witness outside the game and a game that presses by itself,** 1 and 2 January 2027, runs d47ruloads69c to k, a race of two threads is asked under load, a witness outside the game tells it. `.work/coord69/outside.py RUN 10` reads the pairs, their actors and the table of all objects every 10 ms from another process and prints the history of a pair that lost its protection, no change of the game. `.work/coord69/many.lua`, sent once by lua_once.py as «N MS», lets the game load its quick save N times, loads2.py reads the count in UE4SS.log. Load on the processor by busy.py, it ends with its run. [Shift 69](reports/2027-01-02_coord69.md).
 
