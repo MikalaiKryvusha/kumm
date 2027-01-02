@@ -1,5 +1,18 @@
 # KUMM — Project History (the chronicle)
 
+## 2 January 2027 · Coordinator 79
+
+<a id="plan-the-070"></a>
+[OWNER] 2 January 2027 18:07 Minsk, to coordinator 79 · «Закрывай этот чат, открывай новый. Работаем над 0.7.0. Делаем эпик планирование, заводим тикеты, планы, задачи, чек-листы и дорожные карты, по которым будем вести работы по 0.7.0.»
+
+<a id="page-of-060"></a>
+[OWNER] 2 January 2027 17:51 to 18:03 Minsk, on the page of 0.6.0 · his words stand beside the lines they changed in [the checklist](researches/oblivion/KOMP_RELEASE_NOTES.md#как-звучит-строка--слова-николая-от-2-января-2027). 17:59, on breath in the cold: [bug 358](bugs/358_komp_breath_only_in_snowfall.md).
+
+<a id="moved-by-coordinator-79"></a>
+### Knowledge of the shifts 72 to 75, moved word for word out of STATUS.md
+
+Shift 75 · EXP-0993 to EXP-0995, komp_arrivals.py, trial/door_walk.py and floor_at.lua, a door is tested by the way of a player, from the street, [his diagnosis of 11:22](PROJECT_HISTORY.md#teleports-and-loading). Write no code beside a measured lap, pyright and lua-language-server of the chat take eight cores. Keep .work/coord75. Shift 74 · EXP-0990 and EXP-0991, trial/settings_page.lua and shrubs_away.lua, komp_text_numbers.py. Keep .work/coord74. Shift 73 · EXP-0987 and EXP-0988, the clocks of a question and of the world in the game map, .work/coord73/rewards.sh, orders.sh, last.sh and clear.sh, qv.py reads the variables of a quest. Keep .work/coord73. Shift 72 · steps of a mod are walked by a program, EXP-0986, play.py drives a rider now, trial/line.lua, wheel.ps1, camera_now.lua, the menu of the death, a save carried into a new game, a gate draws its world at the entry, ROUTES.md, EXP-0985. Keep .work/coord72. [Shifts 67 to 71](PROJECT_HISTORY.md#moved-by-coordinator-73), keep their folders .work/coord59 to .work/coord72 and the pictures of .work/plays/d40rutree62b.
+
 ## 2 January 2027 · Coordinator 78
 
 <a id="plan-070"></a>
