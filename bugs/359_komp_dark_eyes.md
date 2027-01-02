@@ -1,7 +1,7 @@
 # Bug 359 · The whites of the eyes of people are darker than their skin
 
 **Status:** 🔴 OPEN, seen on one picture of ours, the cause is not known · **Severity:** S2, every talk shows it · **Found:** 2 January 2027, 18:35 Minsk, by KRINIK on the page of 0.6.0
-**Build:** Full 0.6.0, the picture waterfront_ru.webp, Agni in the inn «Разбитая бочка» · **Fixing:** phase 1 of 0.7.0, its place in the list is question 1 of [interview 076](../interviews/interview_076_komp070_roadmap.md)
+**Build:** Full 0.6.0, the picture waterfront_ru.webp, Agni in the inn «Разбитая бочка» · **Fixing:** 0.7.0 by [his word of 18:48](../PROJECT_HISTORY.md#eyes-into-070), coordinator 81 · **Ticket:** [67](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/67)
 **Parent:** [plan 191](../../OblivionRemastered/plans/191_epic190_phase1_bugs.md) · [his words](../PROJECT_HISTORY.md#eyes-of-people)
 
 ## Symptom

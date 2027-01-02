@@ -8,6 +8,14 @@
 <a id="eyes-of-people"></a>
 [OWNER] 2 January 2027 18:35 Minsk, with a screenshot of Agni out of the page of 0.6.0 · «Я схожу с ума, или глаза у NPC кажутся слишком тёмными? Словно их источник света не подсвечивает? Или что? Может шейдер сломан илм несовершенен? Может материал неправильный? Может свет неправильный? Можешь погуглить фото-портреты людей, и сравнить светлость глаз на реальных фото, и того, что у нас в обливионе на UE5?» [AI] [Bug 359](bugs/359_komp_dark_eyes.md). [/AI]
 
+<a id="eyes-into-070"></a>
+[OWNER] 2 January 2027 18:48 Minsk, to coordinator 80, behind 21 photographs of people sent with «Бери в референсы» · «И пора бы тебе новый чат создавать и идти в него работать, а этот мягко закрывать. Сначала этот закрывать, затем новый открывать. Улучшения по глазам хотелось бы проработать и взять в 0.7.0, если у тебя получится что-то придумать с этим.»
+
+<a id="moved-by-coordinator-80"></a>
+### Knowledge of the shifts 76 and 77, moved word for word out of STATUS.md
+
+Shift 77 · EXP-0998, komp_same_world_doors.py, komp_text_names.py, trial/aim_ray.lua, play.py `use … | moved`, .work/coord77/six.sh, seven.sh, put.lua, aim_px.lua. Keep .work/coord77. Shift 76 · EXP-0997, komp_hero_rooms.py, trial/floor_watch.lua, .work/coord76/out_of.py, one door from where the hero stands, cold or not. Keep .work/coord76. [Shifts 72 to 75](PROJECT_HISTORY.md#moved-by-coordinator-79), keep .work/coord59 to .work/coord75 and the pictures of .work/plays/d40rutree62b.
+
 <a id="questions-on-the-phone"></a>
 [OWNER] 2 January 2027 18:34 Minsk, behind four questions at the end of a message · «Давай с вопросами мне - интерактивный контур в тейлскейле» [AI] Questions to him go as a page with buttons by tools/phone_interview.mjs, never as a list in the chat. [Interview 076](interviews/interview_076_komp070_roadmap.md). [/AI]
 

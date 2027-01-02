@@ -19,6 +19,13 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-1001 · 2027-01-02 · ❌→✅ · #oblivion #graphics #measurement #owner #method
+class: a-fault-measured-against-another-light
+mechanized: no, a judgement. Bug 359 names the light of both sides in every row
+**Context:** KRINIK found the eyes of people too dark and asked for a comparison with photographs.
+**Result:** ❌ I measured Agni in a dim inn against faces in daylight and told him twice «four to nine times too dark». ✅ A portrait he sent himself, a man in dim light, has 0.18 of the cheek against her 0.09 to 0.13. The light does a part of it, the fault is smaller than I said and still there.
+**Lesson:** a picture of the game is compared with a photograph in the same kind of light, and the first number goes to him with that light beside it. One pair in another light proves that they differ and not why.
+
 ### EXP-0999 · 2027-01-02 · ❌→✅ · #komp #release #guard #github #tool
 class: a-comparison-behind-a-replacement-is-green-when-nothing-was-replaced
 mechanized: `.work/coord66/release66.sh` refuses a page of the stage with a relative picture, comments apart, seen red on the page of d70 and green on the pinned one
