@@ -19,6 +19,22 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0991 · 2027-01-02 · ❌→✅ · #oblivion #ui #settings #stand #red #method
+class: a-red-of-my-own-instrument
+mechanized: `testcases/tools/komp-scene/trial/settings_page.lua value NAME NUMBER` moves the handle with the number
+**Context:** the repair of bug 348 was asked in the game, a row of the settings got its number by ApplyNewValue from the remote.
+**Result:** ❌ 227 of 1112 groups of plants were laid and 4 s later none was, which looked like a broken repair. The row had gone back to its old number, its handle had never moved. ✅ With Slider:SetValue behind it, as our module does for a typed number, all 1112 stood right.
+**Lesson:** before a red is put down to the pack, print what the stand itself has sent and what the widget shows over time. The way of the player moves more than the one call.
+**Trigger:** a case drives a widget by one call of it → what else changes when a hand does it, and does the module do that somewhere itself?   → link: testcases/reports/2027-01-02_coord74.md#shrubs
+
+### EXP-0990 · 2027-01-02 · ✅ · #oblivion #translation #numbers #review #tool #method
+class: a-number-changed-by-translation
+mechanized: `testcases/tools/komp_text_numbers.py`
+**Context:** order 13 of the elixirs asked for three in our Russian journal and for one in the script. Several readings of the texts had passed it.
+**Result:** ✅ A program compares the numbers of every pair, words and digits. 16554 texts in 3 s, one wrong, two harmless. The same over the whole table of the game found one more in the translation of the game.
+**Lesson:** what has to be equal in two languages, numbers, cities, directions, keys, is compared by a program. The eye reads a good sentence and not its number.
+**Trigger:** a text that tells the player how many, where or which key has a second language → is there a pair to compare?   → link: bugs/349_komp_order_of_one_elixir.md
+
 ### EXP-0989 · 2027-01-02 · ❌ · #report #owner #claims #method
 class: a-result-written-before-the-run
 none-cheap: whether a sentence is ahead of its run is known to the writer alone

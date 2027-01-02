@@ -1,5 +1,7 @@
 # Game automation · operator entry
 
+**The sliders of the page of graphics without a hand,** 2 January 2027. trial/settings_page.lua `open`, `page 3`, `value NAME NUMBER`, `quit` by lua_once.py, three seconds behind `open`. A row that gets its number by ApplyNewValue alone goes back to the old one by itself, so `value` moves the handle too. `quit` gives the player his numbers back. trial/shrubs_away.lua is the case of bug 348. An order of the Mages Guild is set by setstage only when the quests of the guild already run, their start throws it away. [Shift 74](reports/2027-01-02_coord74.md#shrubs)
+
 **One step of an open run and the cost of a change,** 2 January 2027. `SEAT=coordNN trial/step.sh RUN p FILE.play | l FILE.lua [ARG] | end` keeps the number of the operation and ends a run, no shift copies it any more. `komp_laps.py dNN pace:other pace pace:other pace --other FILE` measures what one file of the pack costs, it puts the file of the pack back by its digest behind every lap. Nothing runs beside it: agree with an open auditor on a stop behind a point of his list. trial/menu_rows.lua names the rows of an open load menu. [Runs](reports/2027-01-02_coord72.md#laps)
 
 <!-- declared by shift 69 as: A witness outside the game and a game that presses by itself --session 51848095-471d-4695-8c1b-9d5b74f70b42 -->
