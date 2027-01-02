@@ -1,5 +1,10 @@
 # KUMM — Project History (the chronicle)
 
+## 2 January 2027 · Coordinator 78
+
+<a id="release-060-word"></a>
+[OWNER] 2 January 2027 16:15 Minsk, to coordinator 78, behind a status with a green table that named the files as waiting for his agreement · «Заливай файлы. Релизим🎉» [AI] His agreement and his order to publish 0.6.0: the files, both trees to main, the tag v0.6.0, the public page. At 16:14 he had asked audit83 «Почитай каждый файл», passed on by audit83. He was told that the reading goes on beside the upload and that a blocker found before the page opens stops the release. [/AI]
+
 ## 2 January 2027 · Coordinator 77
 
 <a id="severity-and-blockers"></a>
