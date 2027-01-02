@@ -22,7 +22,7 @@
 
 ## To do
 
-- [ ] 1. Rewrite the page in both languages in the form of 0.5.0 and 0.4.6, one short full line for a point. «Добавлено», «Исправлено», «Реализовано» are the form of the LINE and no sections of the page, [OWNER] 17:44 · «Не разделы …!!» For example «Исправлены рывки на дороге вдоль берега». File in main and text of the release together, the order lies in the chat of coordinator 79.
+- [ ] 1. Rewrite the page in both languages **in the style of the update notes on Steam,** his direction since December, the chapter on Valve and the studios in KOMP_RELEASE_NOTES.md. [OWNER] 17:44 · «Как ты … меня буквально воспринимать! Я тебе примеры привожу!» · «Я давно … дал направление стиля!!! Стим!» «Добавлено, исправлено, реализовано» were examples of that style, neither sections nor a formula for every line. Short, lively, what the player gets. File in main and text of the release together, the order lies in the chat of coordinator 79.
 - [ ] 2. Canon: rules 35 and 42a say together that a thing is named in ONE line, and small repairs share one. Technical detail goes to the report.
 - [ ] 3. Gate in `komp043_publish.py check` and `publish`, seen red on 0.6.0.md of 89734f2 and green on 0.5.0.md: words of a point, size against the last two releases, a list of words of our workshop and of words that frighten.
 - [ ] 4. Hook: no Write or Edit of docs/releases/*.md before the last two releases and the checklist were read whole in the last hour, the way of `style-gate.mjs`.
