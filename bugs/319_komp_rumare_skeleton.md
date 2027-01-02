@@ -7,6 +7,8 @@
 
 d73 carries whole poses for all thirty, checked in the files. In the game, run d73ruskel82c, most of them tear as before. 009400 lies 187 cm above a slope of 45 %, falls and its head stays 21 m behind. 009487 loses the pelvis, later a knee. 00954E is whole, reach 123 cm, longest bone 45. So a correct pose needs the real ground under it, the heights of LAND and PGRD are off by metres, and rocks are not in them at all. `.work/coord82/survey.py` asks the ground by rays of the profile Ragdoll, [ground_grid.lua](../testcases/tools/komp-scene/trial/ground_grid.lua), and measures each body bone by bone, .work/coord82/bodies.lua. Whole is reach up to 150 cm and no bone longer than 55. KRINIK, 21:14: «Да, видно как у скилетов тянутся неестественно кости, как было на пляже Румаре».
 
+**The walk ended at 21:38, 30 of 30.** Whole in d73: six, the lines «WHOLE» of .work/coord82/survey.log. No body near its place: 0093D0, 0C46ED, 014FBC. Torn: the other twenty-one. Three of them lie under water, the eye of the ray stops at height 0. Two places stand under a vault or a wall, 00C637 and 00BA5E. A lower grid of 00C637 still begins in the wall, the one of 00BA5E met nothing, its place was not loaded.
+
 [AI] The helper found one more fault of the recipe: with a slope the turn of the body round the vertical was lost in `relocate`. [/AI]
 
 ## Symptom

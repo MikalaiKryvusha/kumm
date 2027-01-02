@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { refusal } from './russian-texts.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const guide = join(root, 'manuals', 'README.md');
@@ -26,6 +27,9 @@ function isUiWork(event) {
 function run(event) {
     const session = event.session_id || process.env.CODEX_THREAD_ID;
     if (!session) return;
+    // The Russian texts of the product ask for their manual first, the same place because both engines run this file before every tool.
+    const closed = refusal(event);
+    if (closed) { process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: closed } })); return; }
     const key = createHash('sha256').update(JSON.stringify([session, event.agent_id || ''])).digest('hex');
     const dir = join(root, '.work', 'ui-manual-hook');
     const stamp = join(dir, key);
