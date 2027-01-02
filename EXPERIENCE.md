@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0986 · 2027-01-02 · ❌→✅ · #oblivion #mods #review #scripts #method
+class: five-rounds-read-the-sentence-and-nobody-walked-the-steps
+none-cheap: a mod that trades things by level is walked by a program over every rank and every level, test_reward_update.py is the pattern
+**Context:** row 567 «Leveled quest rewards grow along with your character» stands in 0.5.0 already. Five rounds of the review read the row, the plugin was loaded, no error anywhere.
+**Result:** ❌ The sixth auditor walked the steps: 141 wrong pairs of 1,120 for the swords of day and night, another sword falls out for ever, a deleted spell comes back. The first two are copied or forgotten lines of the author. ✅ His text is compiled first and has to give his own bytes, then one section changes, so 1,100 other lines are proven untouched.
+**Lesson:** a promise about a row of steps is checked by walking all steps with a small interpreter, never by a look at the script. Where one section is wrong the whole mod is walked before the first repair is composed.
+**Trigger:** a mod with a list «level, old thing, new thing» → start and end of every step of every family in one table, and the family names have to agree.   → link: bugs/342_komp_duskfang_grows_as_dawnfang.md
+
 ### EXP-0985 · 2027-01-02 · ❌→✅ · #oblivion #text #review #numbers #method
 class: a-rule-written-from-four-levels
 none-cheap: a sentence with «always», «the higher the», «every» is asked at every whole level by the model of the thing before it is written

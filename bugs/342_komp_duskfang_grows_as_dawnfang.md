@@ -1,4 +1,4 @@
-# Bug 342 · Duskfang becomes Dawnfang at night when the hero grows, or never grows
+# Bug 342 · Auto Upgrade Leveled Items: Duskfang grows as Dawnfang, the Sword of Jyggalag stops for ever
 
 **Status:** 🔧 repaired in the source, not in a pack and not seen in the game yet · **Severity:** S2, a reward of a quest does not do what the mod promises
 **Build:** every Full pack with Auto Upgrade Leveled Items by Zebrina (567), d55 among them, both languages · **Found:** 2 January 2027, 06:29 Minsk, by audit75, the sixth round of the review, .work/audit75/fang.log and pairs.log
@@ -19,7 +19,8 @@ tools/pack050/reward_update.py of the private repository. His text is compiled f
 
 - [ ] d56 composed with it, `python tools/pack050/test_reward_update.py <the plugin out of the payload of d55>` green
 - [ ] the run: `cmd set gamehour to 23`, `cmd player.additem 0007905F 1`, `cmd player.setlevel 5`, ten seconds in the world, `have player Oblivion:79059 1`, level 10, `Oblivion:7905A 1`, then by day 00079058 the same way
-- [ ] TWINS: the other parts of the mod, 740 pairs in five scripts, audit75 is reading them
+- [ ] **The Sword of Jyggalag, found at 06:39, not repaired.** SCPT 0015AA AutoUpgradeRewardsPartTwo, lines 55 to 82 of .work/audit75/0x15aa_AutoUpgradeRewardsPartTwo.txt: a hero of level 12 to 14 gets 000966A4, damage 20, and the script steps from 000966A6 to 000966A1, so this sword never grows. By the quest the six ranks are 966A9, 966A7, 966A6, 966A4, 966A1, 9669D at levels 1, 6, 9, 12, 15, 18. Proof .work/audit75/jygg.log:9-47, siblings.log, d55_en_pairs.tsv. The same way: his text has to give his bytes, then the missing rank goes into the text. reward_update.py takes one script now, make it take a list of scripts with a repair for each, and let test_reward_update.py walk every family
+- [ ] TWINS: audit75 reads all 740 pairs in the five scripts of the mod, the Deluxe part too. Take its whole report before the next line is written
 
 ## Decisions made without the owner
 
