@@ -13,7 +13,7 @@
 4. The balcony door 0076DE of Hillridge Manor has a lock of level 100 without any key. With the key of the manor in the bag it still says «Нужен ключ».
 
 5. Four sailors of the ship, 005AD5, 005AD6, 005B2A and 005B2B, are crew members of the quest MS93 and give its key 00A26E. By the files alone.
-6. The chest 0048AA wants the key of the captain of another ship, 0366BC, who is switched off here. By the files alone.
+6. The door 0048AA of a lower deck, 014B9A, wants the key of the captain of another ship, 0366BC, who is switched off here. By the files alone.
 
 ## Root cause
 
@@ -21,7 +21,7 @@ The author built his places out of copies of others, and a copied reference keep
 
 ## The fix
 
-tools/pack050/home_update.py. `freed`: the gate and the guard stand for copies of the records of the game without a script, K4497_Free_…, with their lines in the model map. `doors`: 0066A3 gets the door of its neighbour 006707 and a lock of level 20 without a key, 0076DE gets the lock and the key of the door below. Another base, lock or number stops the build. The sailors are copies without the key, the chest has a lock of level 80 without one. test_home_update.py, 8 tests on d20, ten broken inputs.
+tools/pack050/home_update.py. `freed`: the gate and the guard stand for copies of the records of the game without a script, K4497_Free_…, with their lines in the model map. `doors`: 0066A3 gets the door of its neighbour 006707 and a lock of level 20 without a key, 0076DE gets the lock and the key of the door below. Another base, lock or number stops the build. The sailors are copies without the key, the door of the lower deck has a lock of level 80 without one. test_home_update.py, 8 tests on d20, ten broken inputs.
 
 - [ ] seen in the game
 
