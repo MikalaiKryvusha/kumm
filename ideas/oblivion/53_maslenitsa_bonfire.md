@@ -16,7 +16,7 @@ Achieve: in the week of Maslenitsa a player finds a feast outside a town, an eff
 ## What is known
 
 - The week before the Great Lent, seven days that end 49 days before Orthodox Easter. Easter 2027 is 2 May, so Maslenitsa is 8 to 14 March 2027. The date is computed by a few lines from the rule of Easter, house rule 41, never kept as a list.
-- [AI] From memory, to be read before the plan: Tamriel has a feast of its own in those days, First Planting on the 7th of First Seed. Then the feast has a name the world knows. [/AI]
+- Tamriel has a feast of its own in those days, First Planting on the 7th of First Seed, [UESP](https://en.uesp.net/wiki/Lore:First_Planting), found on 2 January 2027. So the feast has a name the world knows.
 - The tree has already solved the season by the clock of the computer, the yearly gift with its letter, the walk of the townsfolk in the evening, the wall that leads them round a thing and the window that tells of it once.
 
 ## The place
