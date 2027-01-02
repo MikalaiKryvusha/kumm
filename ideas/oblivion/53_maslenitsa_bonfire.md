@@ -19,9 +19,18 @@ Achieve: in the week of Maslenitsa a player finds a feast outside a town, an eff
 - [AI] From memory, to be read before the plan: Tamriel has a feast of its own in those days, First Planting on the 7th of First Seed. Then the feast has a name the world knows. [/AI]
 - The tree has already solved the season by the clock of the computer, the yearly gift with its letter, the walk of the townsfolk in the evening, the wall that leads them round a thing and the window that tells of it once.
 
-## The place, proposed to him, nothing decided
+## The place
 
-1. **Chorrol, the meadow outside the north gate.** A wooden town in a forest, the snowy mountains above it, open ground for a fire, people near by.
-2. The field of the farm at Pell's Gate. A village, a field and water, but few people.
+[OWNER] 2 January 2027 · 16:57 «Нужно какое-то место, где есть NPC на улице. Чтобы можно было им прописать в распорядок дня - сходить вечером на костёр Масленицы.» · 17:11 «Ты костер Масленицы в городе хочешь жечь? Он же большой будет. Может за городом на полях и фермах?»
 
-Bruma has the tree. Not looked at in the game yet: free ground, the path grid, the new houses of Outer Suburbs beside the gate, how townsfolk go through a gate to another worldspace. The tree stands inside the city and its guests never had to leave it, this is the first question to the game.
+So: open ground outside of a town, and people who live beside it. Counted by `.work/coord78/farms.py` from the schedules of Oblivion.esm, guards apart, distance from the marker to the middle of the town:
+
+| Place | People of the place | To the town |
+|---|---|---|
+| **Fields and vineyards west of Skingrad,** Grateful Pass Stables | 11: Gaston Surilie, Tamika, Reman Broder, Uuras the Shepherd and more | about 100 m |
+| Border Watch | 8 | 130 m by the marker, to be checked, Leyawiin lies further |
+| Water's Edge | 6, two families of farmers | 255 m |
+| Weynon Priory and Odiil Farm by Chorrol | 5, a shepherd and farmers among them, the main quest attacks the priory | 150 m |
+| Pell's Gate with the farm of 0.6.0 | 3 of the game and those of the mod | 590 m |
+
+[AI] Proposed to him: the fields of Skingrad. Not seen in the game yet, the views are taken next. Bruma has the tree. The squares of four towns were filmed first, run d70rutowns78a, a fire as big as he means does not belong there.

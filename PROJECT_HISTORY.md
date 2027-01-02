@@ -5,6 +5,9 @@
 <a id="plan-070"></a>
 [OWNER] 2 January 2027 16:53 Minsk, to coordinator 78, on 0.7.0 · «продвинуться по переделке кривых скилов. Взять, например, всю магию в 0.7.0, как вариант, может ты другое предложишь что-то» · «пофиксить баги, которые есть в беклоге» · «продвинуться дальше по генератору NPC и по качеству предметов (в 0.7.0 не войдёт, но продвинуться хотя бы дальше в реализации этих механизмов)» · «Что предлагаешь ты, какой состав органично на твой взгляд, было бы хорошо брать на 0.7.0?» · 16:55, on the bonfire of Maslenitsa, [idea 53](ideas/oblivion/53_maslenitsa_bonfire.md) [AI] The generator and the quality of things leave 0.7.0 and go on beside it on their branches. The contents of 0.7.0 are talked over, nothing is decided yet. [/AI]
 
+<a id="feasts-of-the-year"></a>
+[OWNER] 2 January 2027 16:55 to 17:11 Minsk, on feasts in the world of the game · his words stand in [idea 55](ideas/oblivion/55_feasts_of_the_year.md) and [idea 53](ideas/oblivion/53_maslenitsa_bonfire.md) [AI] The bonfire of Maslenitsa has to be public before 8 March 2027, in 0.7.0 or 0.8.0, on a field outside of a town. Halloween is done without fail. Kupala, Dazhynki and the lights on the water are ideas taken. [/AI]
+
 <a id="release-060-word"></a>
 [OWNER] 2 January 2027 16:15 Minsk, to coordinator 78, behind a status with a green table that named the files as waiting for his agreement · «Заливай файлы. Релизим🎉» [AI] His agreement and his order to publish 0.6.0: the files, both trees to main, the tag v0.6.0, the public page. At 16:14 he had asked audit83 «Почитай каждый файл», passed on by audit83. He was told that the reading goes on beside the upload and that a blocker found before the page opens stops the release. [/AI]
 

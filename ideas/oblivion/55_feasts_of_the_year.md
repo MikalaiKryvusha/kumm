@@ -1,0 +1,36 @@
+# Idea 55 · A feast for every season of Cyrodiil
+
+**Created:** 2027-01-02 17:11 +03:00, coordinator 78 · **Status:** ✅ the feasts below are taken by KRINIK, versions are talked over, no code · **Parent:** [plan 189](../../../OblivionRemastered/plans/189_EPIC_next_versions.md) · **Sources:** [feasts of the year](../../researches/oblivion/festivals_of_the_year.md) · **Done already:** [the tree](47_christmas_tree.md) · **Own documents:** [Maslenitsa](53_maslenitsa_bonfire.md), [Kupala](54_kupala_night.md)
+
+[OWNER] 2 January 2027 Minsk, in one talk ·
+16:57 «Нужно какое-то место, где есть NPC на улице. Чтобы можно было им прописать в распорядок дня - сходить вечером на костёр Масленицы.» ·
+16:58 «Не если успеем, а хочу быть готовым к весте и или в 0.7.0 или в 0.8.0 сделать костёр масленицы.» ·
+17:04 «Осень, конец жатвы. Праздник урожая. Берем в идеи. Дажинки называется в Беларуси такой праздник» ·
+17:05 «Обязательно делаем 31 октября Хэллоуин, древний Самайн. Бери в идеи» · «"Ноябрь Праздник огней на воде, Таиланд" Бери в идеи.» ·
+17:06 «3D модели тыкв страшных сможешь для Хеллоуина найти, или сам сделать? Чтобы мы внутрь их свечи поставили.» ·
+17:07 «3D модели снопов сена можешь сделать или скачать?» · «День всех влюбленных сделаем? Сердечки 3Д модели сможешь сделать? Валентинки» ·
+17:10, on Diwali «Я слышал о нём. Вроде бы очень популярный праздник, да?»
+
+| Feast | Days | The things | His word |
+|---|---|---|---|
+| Valentine's Day | 14 February, Heart's Day of Tamriel is 16 Sun's Dawn | hearts, letters | asked for, told yes |
+| Maslenitsa | 8 to 14 March 2027 | effigy and fire | 🔴 has to be public before 8 March 2027, in 0.7.0 or 0.8.0 |
+| Kupala | night of 6 to 7 July | fire, wreaths on water, flower of the fern | taken |
+| Dazhynki | end of the harvest, Harvest's End in Tamriel, day to be read | figures of straw along the road, the last sheaf | taken |
+| Halloween | 31 October, Witches' Festival is 13 Frostfall | carved pumpkins with candles inside | 🔴 done without fail |
+| Lights on the water | November, the day moves | baskets with candles on a river | taken |
+| Diwali | 29 October 2027 | small oil lamps on steps, a pattern on the ground | talked over, not taken |
+
+## What was read on 2 January 2027
+
+- Oblivion.esm has HayBail01, DUNHay, TargetHay01, CropWheat01, Pumpkin01, CropPumpkin01, FlowerBouquet01, RowBoat01, twenty ferns, CRTdragonLamp01, 37 banners and 67 candles, `.work/coord78/props.py`. No lantern of paper, no scarecrow, no heart, no sheaf. Names of models of the old file, their look in the remaster was not seen.
+- People in the streets by their schedules, `testcases/tools/komp_who_is_outside.py`: in the evening six in Chorrol and in Bravil, four to six in Skingrad, three to five in Cheydinhal, nine in Bruma.
+- Twenty-five views of four towns from above, run d70rutowns78a, .work/plays/d70rutowns78a. The square at the gate of Chorrol with the statue is the largest paved one of them.
+
+## First question to the game
+
+🔴 Does a model of our own, cooked by us, show itself in the world of the remaster? Hearts, a carved pumpkin, a sheaf depend on it. One small model answers it, before anything is promised. Until then only what the things of the game can build is certain: figures of bales, an effigy, candles and lights.
+
+## [AI] One mod for all of them
+
+Days by the clock of the computer, a thing in the world, guests by their schedule, a gift once a year, a window that tells of it once: the tree has all five. They become the common part of one mod of feasts, the tree moves into it, a new feast is a row with its days, its place and its things. His saves with the present of 2027 must go on.
