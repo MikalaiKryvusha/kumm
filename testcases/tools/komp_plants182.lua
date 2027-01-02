@@ -139,6 +139,12 @@ local function run(code)
     -- A new number in the middle of a pass: the last one stands everywhere.
     Plants.set(1.5) wait(220) Plants.set(.8) wait(2000) clean("two numbers") idle("two numbers") right(.8, "two numbers")
 
+    -- Away and back before the hand has rested, while the pass is at work, and plants that come in between: the number the slider stands on is everywhere (audit77, round eight).
+    calls = 0 Plants.set(2) while calls == 0 do wait(10) end assert(next(loops), "the pass is over too early for this case")
+    Plants.set(1) wait(10) Plants.arrive(holder(DRESSING, few)) wait(20) Plants.set(2) wait(3000)
+    clean("away and back") idle("away and back") right(2, "away and back")
+    Plants.set(.8) wait(1500) right(.8, "behind away and back")
+
     -- Groups that refuse stay as they are, all others get their number, the log has one line, and the next number reaches them all.
     refuse = 3 Plants.set(1.2) wait(1500) idle("a refusal") right(1.2, "a refusal")
     assert(#errors == 1, "a refusal was told " .. #errors .. " times") errors = {}
@@ -168,15 +174,17 @@ if broken then
         ["a silent holder is missed"] = cut("        look(FOLIAGE)\n        run(Plants.world)", "        run(Plants.world)"),
         ["a journey at the pace of the hand"] = cut("    run(Plants.world)\n    Plants.coming()", "    run(Plants.hand)\n    Plants.coming()"),
         ["the second look of a cell is left out"] = cut("    run(Plants.world)\n    Plants.coming()\n", "    run(Plants.world)\n"),
-        ["shrubs work on 1"] = cut("function Plants.coming()\n    if factor == 1 then return end\n", "function Plants.coming()\n"),
+        ["shrubs work on 1"] = cut("function Plants.coming()\n    if laid == 1 then return end\n", "function Plants.coming()\n"),
         ["dead groups are touched"] = cut("if valid(group) then", "if group then"),
         ["dead holders are opened"] = cut("if valid(holder) then", "if holder then"),
         ["every refusal has a line"] = cut("if ok or told then return end", "if ok then return end"),
         ["a refusal ends the pass"] = cut("        told = true\n", "        told, holders, groups = true, {}, {}\n"),
-        ["works on 1"] = cut("    if factor == 1 then return end\n    holders", "    holders"),
+        ["works on 1"] = cut("    if laid == 1 then return end\n    holders", "    holders"),
         ["a new world is missed"] = cut("if factor ~= 1 then everything() end end", "end"),
         ["the same number once more"] = cut("    if factor == laid then return end\n", "    laid = nil\n"),
         ["the levels Low and Medium are unknown"] = cut(", 6000, 8000, 12000, 16000}", "}"),
+        ["a pass follows the moving hand"] = cut("Plants.goal(now, laid)", "Plants.goal(now, factor)"),
+        ["what comes under the moving hand is missed"] = cut("    if laid == 1 then return end\n    holders", "    if factor == 1 then return end\n    holders"),
         ["the pass never ends"] = cut("                CancelDelayedAction(loop)\n                loop = nil\n", ""),
     }
     for name, code in pairs(copies) do
