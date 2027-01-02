@@ -34,3 +34,11 @@ So: open ground outside of a town, and people who live beside it. Counted by `.w
 | Pell's Gate with the farm of 0.6.0 | 3 of the game and those of the mod | 590 m |
 
 [AI] Proposed to him: the fields of Skingrad. Seen from above on 2 January, run d70rufarms78b, UE -108356 -10927 8837: two fenced vineyards, sheds, the road, grass, the wall of the town close by. Odiil Farm is smaller and stands in a wood, Water's Edge and Pell's Gate lie under trees. His choice is open. Bruma has the tree. The squares of four towns were filmed first, run d70rutowns78a, a fire as big as he means does not belong there.
+
+## Decided, 2 January 2027
+
+✅ **The fields of Skingrad.** [OWNER] 17:34 Minsk · «По масленице - найдешь лобное место возле виноградников Скинграда. Там построим масленичный костер, поставим столы, прилавки со сдобой, скамейки, лавки, несколько уличных фонарей простых»
+
+- [ ] Find the open ground by the vineyards where people gather, seen from the road and from the gate. Free of the path grid, of trees and of the roofs of straw. [AI] The edge of the lower field by the road was my guess from above, .work/plays/d70rufarms78b/skin_3.webp, not walked. [/AI]
+- [ ] The bonfire with the effigy, tables, stalls with buns and pancakes, benches, a few plain street lanterns.
+- [ ] The people of the vineyards and of the town come in the evening, by their schedule.
