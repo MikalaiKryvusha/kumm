@@ -43,6 +43,7 @@ So a model of our own: a shell with a wall one sees in the cut, a hollow for a c
 
 - [ ] All towns, and every village and farm with people, `.work/coord78/farms.py` names them.
 - [ ] On posts, porches and steps. Many at the houses people live in, few or none at castles, guilds, chapels and offices: the people of a house have made them.
+- [ ] A part of them wears the hat of a witch. [OWNER] 2 January 2027 17:32 Minsk · «Можно будет попробовать тывкы с ведьминой шляпой сделать» [AI] It fits the Witches' Festival of Tamriel, 13 Frostfall. A draft in Blender first, then his look. [/AI]
 - [ ] [AI] Places by a rule from the doors of the game, whose house a door leads into, and not by a list written by hand. The count of lights and its cost are measured with the game in front, house rule 7. [/AI]
 
 ## First question to the game
