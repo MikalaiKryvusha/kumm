@@ -19,6 +19,22 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0988 · 2027-01-02 · ❌→✅ · #oblivion #ui #frames #timeout #native #method
+class: patience-counted-in-frames
+none-cheap: searched `maxFrames`, `frames <`, `ticks <` in our mods on 2 January, no other site · test_ui.py refuses the old limit
+**Context:** the deletion of a spell waits until the question has faded out, 24 frames at most. Seen green in four runs of December.
+**Result:** ❌ Those runs were at 60 to 110 frames a second, one of them had come through on frame 24 of 24 and its log line was read as a pass. At 160 a Yes did nothing and said nothing. ✅ 3 s by the clock.
+**Lesson:** a wait for something of the engine is counted in milliseconds. A pass whose number stands at its limit is a finding. A menu is tried without a limit of frames, the machine of a player may be faster than ours.
+**Trigger:** a constant of frames, ticks or tries in a wait → how long is it at 30, 60, 160 and 240 frames a second?   → link: bugs/344_komp_spell_deletion_by_frames.md
+
+### EXP-0987 · 2027-01-02 · ✅ · #oblivion #scripts #compiler #tool #mods #method
+class: a-slip-of-an-author-repaired-in-his-own-text
+mechanized: `tools/pack050/author_scripts.py` of the private repository, one function and one row for a slip · `testcases/tools/obscript/obscript_gates.py`
+**Context:** the seventh round of the review found slips in scripts of other authors, a copied line, a forgotten question, a variable with the wrong name.
+**Result:** ✅ The author's text is compiled first and has to give his own bytes, 841, 9,517 and 1,028 of them at the first try. Then the named lines change. A small machine runs the compiled bytes over every input, before and after. From the finding to a proven repair it took ten minutes each.
+**Lesson:** the compiler grows by what the next script needs, and test_obscript.py proves it on the scripts of the game, 325 the same and none different. The machine that runs the bytes finds a wrong reference or a branch that jumps too far, which no look at the text finds.
+**Trigger:** a fault in a script of another plugin → is the text there, does it compile to its bytes, which inputs are all there are?   → link: bugs/345_komp_mages_guild_orders.md
+
 ### EXP-0986 · 2027-01-02 · ❌→✅ · #oblivion #mods #review #scripts #method
 class: five-rounds-read-the-sentence-and-nobody-walked-the-steps
 none-cheap: a mod that trades things by level is walked by a program over every rank and every level, test_reward_update.py is the pattern

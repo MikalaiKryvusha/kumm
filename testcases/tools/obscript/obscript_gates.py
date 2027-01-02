@@ -25,7 +25,11 @@ core["FUNCTIONS"].update({
     "setweather": (0x1104, ("ref", "int")), "forceweather": (0x112D, ("ref", "int")),
     "releaseweatheroverride": (0x1158, ()), "placeatme": (0x1025, ("ref",)),
     "playgroup": (0x1013, ("group", "int")),
+    "getbuttonpressed": (0x101F, ()), "playsound": (0x1026, ("ref",)), "getlevel": (0x1050, ()),
+    "getfactionrank": (0x1049, ("ref",)), "getitemcount": (0x102F, ("ref",)), "additem": (0x1002, ("ref", "int")),
+    "removeitem": (0x1052, ("ref", "int")), "setstage": (0x1039, ("ref", "int")),
 })
+core["VALUES"].update(alteration=20, conjuration=21, destruction=22, illusion=23, mysticism=24, restoration=25)
 GROUPS = {"specialidle": 2, "forward": 3, "equip": 17}
 NO_ARGUMENT = {"enable", "disable", "enablelinkedpathpoints", "disablelinkedpathpoints",
                "releaseweatheroverride"}
@@ -39,6 +43,7 @@ class GateCompiler(core["Compiler"]):
         self.external = {name.lower(): value for name, value in fields.items()}
         self.globals = {name.lower() for name in globals_}
         self.ref_vars = set()
+        self.literals = False      # words of an author in place of a key, for a plugin whose texts stand in its scripts
         need(len(set(order)) == len(order), "duplicate reference")
         need(len(set(self.numbers.values())) == len(self.numbers), "duplicate local index")
 
@@ -95,10 +100,14 @@ class GateCompiler(core["Compiler"]):
             need(len(words) == 1, "unexpected reset argument")
             return self.emit_command(block, 0x1146)
         if name == "message" and block is not None:
-            need(len(words) == 2 and words[1].startswith('"LOC_SC_') and words[1].endswith('"'),
-                 "expected a quoted localization key")
-            key = words[1][1:-1].encode("ascii")
+            need(len(words) == 2, "expected a quoted localization key")
+            key = self.said(words[1])
             return self.emit_command(block, 0x1059, pack("<HH", 1, len(key)) + key + bytes(6))
+        if name == "messagebox" and block is not None:
+            keys = [self.said(w) for w in words[1:] if w != ","]
+            need(keys, "expected localization keys")
+            said = [pack("<HH", 1, len(key)) + key for key in keys]
+            return self.emit_command(block, 0x1000, said[0] + pack("<HH", 0, len(keys) - 1) + b"".join(said[1:]))
         if name == "ref" and block is None:
             need(len(words) == 2, "malformed reference")
             self.ref_vars.add(words[1].lower())
@@ -128,6 +137,10 @@ class GateCompiler(core["Compiler"]):
             self.code.append([0x1C, owner])
             return self.line(words[2:], block, branches)
         return super().line(words, block, branches)
+
+    def said(self, word):
+        need(word.startswith('"' if self.literals else '"LOC_SC_') and word.endswith('"') and len(word) > 2, "expected a quoted localization key")
+        return word[1:-1].encode("cp1252")
 
     def emit_command(self, block, opcode, data=b""):
         self.emit(opcode, data)

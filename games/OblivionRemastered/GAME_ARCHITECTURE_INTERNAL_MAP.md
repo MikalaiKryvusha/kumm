@@ -622,6 +622,13 @@ Seen in Full RU d48 on 2 January 2027, 1.512.105.0, Bruma, the tree at the chape
 - **Somebody can stand there already when a thing of ours comes.** A save made on the spot before the season is loaded in it, the game puts the hero down first and the events of the load come behind. So he is led out by K2_TeleportTo in front of the first solid thing, [bug 341](../../bugs/341_komp_tree_wall_throws.md).
 - **The hero is stopped like everybody.** His capsule and the one of a citizen have the same type and the same answers. Neither IgnoreComponentWhenMoving, 2 components in his list, nor his own answer 0 to the channel of the wall let him through, he stood at 259 to 265 cm each time. The movement asks the obstacle alone, so an obstacle for people without the hero is not to be had by these two ways.
 
+## Clocks: a closing question and the world (2 January 2027, 1.512.105.0, seen in the game, run d56rurewards73a)
+
+1. **A question of the game closes by the clock and not by frames.** From the press of a button to the moment tile 1001 is gone pass 80 to 151 ms, six runs. In the menu that is 7 frames at 60 and 24 at 160. Whoever waits for it counts milliseconds, [bug 344](../../bugs/344_komp_spell_deletion_by_frames.md).
+2. **GameplayStatics:GetTimeSeconds never goes back while the process lives.** 856.6 s in L_PersistentDungeon, 873.4 behind a quick load, 924.9 behind a journey to another interior, 979.0 in L_Tamriel. It counts from the start of the process, the main menu and the first load do not reset it. A mod may keep a moment over a load.
+3. **A variable of a quest takes `set Quest.variable to N` from ExecuteConsoleCommand,** the editor name of a quest out of a plugin is known to the console, and the number lies in the save. Read it back with live_qvar.py, an answer of the call proves nothing.
+4. `player.setfactionrank 00022296 7` lets the Unofficial Patch close every recommendation of the Mages Guild, nine popups one behind the other, .work/coord73/clear.sh closes them by their titles.
+
 ## A single thing: its birth, its own fields, its record
 
 Read in 1.512.105.0 on 24 December 2026, not run in the game. The proofs and the addresses: [research 203](../../../OblivionRemastered/researches/203_item_instances.md).

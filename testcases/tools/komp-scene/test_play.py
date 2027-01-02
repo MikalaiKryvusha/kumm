@@ -298,6 +298,13 @@ class PlayerChecks(unittest.TestCase):
                 self.assertLessEqual(p.act.call_count, int(answer == "No"))
                 p.do_shot.assert_not_called()
 
+    def test_spell_confirmed_and_left(self):
+        hero = dict(window="hero", page="Magic", menu="1")
+        p = client(Camera(hero, dict(window="message", labels=["Удалить заклинание «Свет»?", "Нет", "Да"]), hero, hero, WORLD))
+        p.act = Mock(side_effect=lambda verb, *_: dict(state="sent", item="7"))
+        p.do_delete("Свет | Да | leave")
+        self.assertEqual([x.args[0] for x in p.act.call_args_list], ["delete", "press", "back"])
+
     def test_spell_confirmed(self):
         hero = dict(window="hero", page="Magic", menu="1")
         for answer, question, gone in (("Да", "Удалить заклинание «Свет»?", True), ("Yes", "Delete the spell “Свет”?", True),

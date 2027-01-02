@@ -21,9 +21,10 @@ FUNCTIONS = {
 # A command without any parameter has the length 0. ForceFlee may name a cell and a thing, it stores the count of them, 0 without one.
 PLAIN = {"stopcombat"}
 SHORT = {"getav": "getactorvalue", "modav": "modactorvalue", "setav": "setactorvalue", "getbaseav": "getbaseactorvalue"}
-VALUES = {"health": 8, "aggression": 33, "confidence": 34, "energy": 35, "responsibility": 36}
+VALUES = {"strength": 0, "intelligence": 1, "willpower": 2, "agility": 3, "speed": 4, "endurance": 5, "personality": 6, "luck": 7, "magicka": 9, "fatigue": 10,
+          "health": 8, "aggression": 33, "confidence": 34, "energy": 35, "responsibility": 36}
 RANK = {"||": 1, "&&": 2, "==": 3, "!=": 3, ">": 3, "<": 3, ">=": 3, "<=": 3, "+": 4, "-": 4, "*": 5, "/": 5}
-TOKEN = re.compile(r'\s*(\|\||&&|==|!=|>=|<=|[()+\-*/<>.,]|"LOC_SC_[A-Z0-9]+"|[A-Za-z_][A-Za-z0-9_]*|\d+\.?\d*|\.\d+)')
+TOKEN = re.compile(r'\s*(\|\||&&|==|!=|>=|<=|[()+\-*/<>.,]|"[^"]*"|[A-Za-z_][A-Za-z0-9_]*|\d+\.?\d*|\.\d+)')
 
 
 class ScriptError(ValueError):
@@ -53,6 +54,8 @@ class Compiler:
         self.known = {k.lower(): v for k, v in refs.items()}
         self.numbers = numbers or {}
         self.variables, self.used, self.code = {}, list(order), []
+        self.things = set()     # names that are no globals, in small letters
+        self.tilde = False      # «-1» as «1 ~», the Construction Set Extender writes it so
 
     def reference(self, name):
         form = self.known.get(name.lower())
@@ -112,7 +115,8 @@ class Compiler:
             elif word == "-" and not value:
                 words.pop(0)
                 need(words and re.fullmatch(r"\d+\.?\d*|\.\d+", words[0]), "a sign needs a number")
-                out.append(b"-" + words.pop(0).encode())
+                number = words.pop(0).encode()
+                out += [number, b"~"] if self.tilde else [b"-" + number]     # two ways of two editors, both stand in plugins the game runs
                 value = True
             elif word in RANK:
                 words.pop(0)
@@ -136,7 +140,8 @@ class Compiler:
                     opcode, data = self.call(words)
                     out.append(b"X" + struct.pack("<HH", opcode, len(data)) + data)
                 else:
-                    out.append(b"G" + struct.pack("<H", self.reference(words.pop(0))))
+                    # A thing or a person is «Z», seen in MS40PotionEffect of the game, «GetSelf == RonaHassildorRef». A global is «G».
+                    out.append((b"Z" if low in self.things else b"G") + struct.pack("<H", self.reference(words.pop(0))))
         while stack:
             need(stack[-1] != "(", "a bracket is missing")
             out.append(stack.pop().encode())
@@ -175,11 +180,11 @@ class Compiler:
         if head in ("scn", "scriptname"):
             self.name = words[1]
             self.emit(0x1D)
-        elif head in ("float", "short", "long", "ref") and block is None:
+        elif head in ("float", "short", "long", "int", "ref") and block is None:
             low = words[1].lower()
             need(low not in self.variables, "twice declared " + low)
             index = self.numbers.get(low, len(self.variables) + 1)
-            self.variables[low] = ({"float": b"f", "short": b"s", "long": b"s", "ref": b"r"}[head], index)
+            self.variables[low] = ({"float": b"f", "short": b"s", "long": b"s", "int": b"s", "ref": b"r"}[head], index)
             need(head != "ref", "variables of the kind ref are not supported")
         elif head == "begin":
             need(block is None and len(words) in (2, 3) and words[1].lower() in BLOCKS, "unknown block")

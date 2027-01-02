@@ -1,0 +1,26 @@
+# Bug 345 · Mages Guild Infinitum: every box takes every order, order 19 takes one elixir of three, the staff of Shield is a staff of Open
+
+**Status:** 🔧 repaired in the source, in the pack d57 · **Severity:** S2 by audit76. The staff costs the player his material, the boxes only make the errand pointless
+**Build:** every Full pack with Mages Guild Infinitum by ColdTyrant (3734), both languages · **Found:** 2 January 2027, 07:03 and 07:16 Minsk, by audit76, the seventh round of the review, .work/audit76/delivery.txt, orders.tsv, staff.txt, staves-ru.tsv
+**Fixing:** this session
+**Fix accepted when (observable):** with order 19 the box of Cheydinhal says «Вам нечего доставлять.» and takes nothing, the box of Bravil takes three green elixirs and pays. An apprentice who chooses Alteration and Shield gets «Посох щита (ученик)»
+
+## Root cause
+
+1. aaElixirDropBoxScript, SCPT 0015E3: six boxes share it and it never asks which one it is. The quest names the city in the journal and in its targets. Order n belongs to box (n - 1) % 6 + 1.
+2. The same script: «delivery == 9 || delivery == 19» asks for one green elixir, the journal of order 19 names three.
+3. aaStaffCraftingAttenuatorScript, SCPT 001677: under «; Shield» the apprentice gets CraftAlteration02Type2, the line of «; Open» above it. 1 wrong of 90.
+
+## The fix
+
+tools/pack050/guild_update.py of the private repository, the way of [bug 342](342_komp_duskfang_grows_as_dawnfang.md): his text has to give his own bytes, 841 and 9,517 of them, then it is repaired and compiled again. The compiler of KUMM learned for it: MessageBox, things in an expression, «1 ~» for a negative number, twelve functions and six skills. 325 scripts of the game compile to their own bytes, 182 before, none differently.
+
+test_guild_update.py runs the compiled bytes: 1,440 presses, 1,210 wrong before and none now, 90 staves, one wrong before and none now, five broken inputs refused.
+
+- [ ] the run of d57: order 19 at two boxes, the staff
+
+TWINS: audit76 walks all other scripts of the five guilds and of the pack, its report closes this line.
+
+## Decisions made without the owner
+
+A box of another city answers with the author's line «You have nothing to deliver.», no new text. The report to ColdTyrant is not written.
