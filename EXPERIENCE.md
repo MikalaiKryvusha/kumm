@@ -10038,3 +10038,11 @@ guard: the record of play.py has the reference beside the words, see.py of .work
 **Result:** ❌ The reference beside the words was the front door, the hero stood on the ground below. The same happened to the door of a lower deck an hour later: the words belonged to a door at the other end of Cyrodiil, looked at before the travel. ✅ Both were asked again with the reference.
 **Lesson:** the prompt of the game outlives a travel. An observation of a prompt names the reference first and the words second, and a reference that is not the door in question makes it no observation at all. «Нужен ключ» also stays for a hero who has the key, only the press tells.
 **Repro:** .work/plays/d60rukey74d/BALC4_100.jsonl, .work/plays/d62rudoors75a/DECK2_167.jsonl.
+
+### EXP-0996 · 2027-01-02 · ❌→✅ · #pm2 #remotellm #environment #service
+class: a-tool-started-with-the-identity-of-its-parent
+none-cheap: one habit, `env -i` with PATH, HOME, USERPROFILE, APPDATA, LOCALAPPDATA, SYSTEMROOT, TEMP in front of every pm2 command of a chat
+**Context:** FileBrowser was to become a service of pm2, the command was given inside a chat of RemoteLLM.
+**Result:** ❌ The chat runs below RemoteLLM, which pm2 itself has started, so its shell carries pm_id=2, name and pm_exec_path. pm2 took the command for a start of remotellm and tried for four minutes to start a second server, which fell on the taken port. The real server, PID 22188, went on. ✅ With a clean environment the new service started at once, the entry remotellm was stopped after its tracked pid had been compared with the one of the server.
+**Lesson:** before a service manager is called from a chat, look at the environment for its own variables. `pm2 save` is never called in that state. The entry remotellm stays stopped until the server is started anew, and until then nobody restarts it after a fall.
+**Repro:** ~/.pm2/pm2.log, 2 January 2027, 12:07:58 to 12:11:57.

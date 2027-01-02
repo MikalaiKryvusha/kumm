@@ -1,6 +1,6 @@
 # Bug 353 · Behind a door that leads onto something a mod has built, the hero falls through it
 
-**Status:** 🔧 repaired in the sources, waits for d63 and for the game · **Severity:** S2, he lands in the water behind an inn of the Imperial City and sixteen metres under the top of a tower
+**Status:** 🔧 repaired in d63 and d64 and seen in the game by ten real doors, one branch not seen, see below · **Severity:** S2, he lands in the water behind an inn of the Imperial City and sixteen metres under the top of a tower
 **Build:** every trial of 0.6.0 with Empire Heart (4405), Outer Suburbs (4497) and Wither's Lodge (1797), d62 walked. Not in 0.5.0 and not in Fixed Vanilla, they do not have these mods · **Found:** 2 January 2027, 09:43 Minsk, by coordinator 75 at the balcony of Hillridge Manor, [bug 351](351_komp_copied_things_with_old_duties.md), the class at 10:45
 **Fixing:** this session, coordinator 75
 **Fix accepted when (observable):** the real doors of the balcony, the three doors of the inn of Anvil, the Slaughterfish, the watchtower of the Arcane University and the port of Leyawiin put the hero on the thing before the door, a hero dry and at its height, and he can go back in
@@ -21,7 +21,8 @@ github/mods/KrinikAnvilDock, landing.hpp holds one rule in place of the list. Wh
 
 testcases/tools/anvil_dock/production.cpp compiles the header of the pack itself: four measured arrivals with a small, a usual and a tall hero, walls, steep roofs, other things, no floor. tools/pack050/home_update.py has the row dock_update. [komp_arrivals.py](../testcases/tools/komp_arrivals.py) names every door of a pack whose arrival stands high, 40 of 70.
 
-- [ ] seen in the game
+- [x] seen in the game on d63, [Full RU](../testcases/reports/2027-01-02_coord75.md#doors): the third door of the inn of Anvil, which d62 did not know, and 004E85, the Slaughterfish, the southwest watchtower, the house and the ship in the port of Leyawiin, and the balcony, each by its real door, dry and at its height
+- [ ] **Not seen, S3:** d64 remembers the door for 15 seconds and sets the hero on the thing that comes, KrinikAnvilDock build 4. In four arrivals the house was there at once, so the branch has waited and ended only, [runs](../testcases/reports/2027-01-02_coord75.md#late). What it is for: when the world outside has not been loaded yet, the log says «nothing under him», the house comes a moment later and the hero stands before the front door. Seen once, the room entered by `coc` from far away. KRINIK named the cause at 11:22. By the way of a player, in through the front door and out onto the balcony, he stands on it, gap 54.70, kept 1. A player meets it behind a load of a save made inside the manor. Idea: remember the door point when nothing is under him and set him up as soon as the thing is there, as long as the loading screen lasts and he has not moved
 
 TWINS: komp_arrivals.py over all seven plugins with new places. Followers and other people go through the same placement and are left to the game.
 

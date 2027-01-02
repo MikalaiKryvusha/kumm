@@ -1,6 +1,6 @@
 # Bug 352 · Seven blind doors of Outer Suburbs stand on top of the doors of Battlehorn Castle and Deepscorn Hollow
 
-**Status:** 🔧 repaired in the sources, waits for d63 and for the game · **Severity:** S2, a hero may take the entrance of two add-ons of the game for closed
+**Status:** 🔧 repaired in d63 and seen in the game, closed with the release · **Severity:** S2, a hero may take the entrance of two add-ons of the game for closed
 **Build:** every trial of 0.6.0 with Outer Suburbs (4497), both languages, d62 read. Not in 0.5.0 and not in Fixed Vanilla, they do not have this mod · **Found:** 2 January 2027, 09:47 Minsk, by audit79 in the files, .work/audit79/dup.log, seen in the game at 09:51 by coordinator 75
 **Fixing:** this session, coordinator 75
 **Fix accepted when (observable):** before the great hall of Battlehorn Castle and before Deepscorn Hollow the game names the door of the add-on alone, from every side, and it opens
@@ -25,7 +25,8 @@ The author had built his places over the two add-ons and copied seven of their d
 
 tools/pack050/home_update.py, `shadows`: the seven references leave the plugin. Each has to stand where a door of the game stands that leads somewhere, has the same record, no target, no name of its own, and nothing may name it. Anything else stops the build. test_home_update.py, nine tests on d20, thirteen broken inputs.
 
-- [ ] seen in the game
+- [x] seen in the game on d63, [Full RU](../testcases/reports/2027-01-02_coord75.md#castle63): the great hall, both towers and both trapdoors name the door of the game alone
+- [ ] the smithy 008868 and Deepscorn Hollow 001319 were not reached by the look, by the files nothing stands before them
 
 TWINS: audit79 compared all placements of the plugin with the winners of the game, 12 stand at the same spot, 6 doors and 6 statics, .work/audit79/dup.log. The seventh door is the moved smithy. The statics cover their twins exactly and change nothing for a hero.
 

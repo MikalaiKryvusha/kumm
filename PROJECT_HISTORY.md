@@ -11,6 +11,15 @@
 <a id="code-audit"></a>
 [OWNER] 2 January 2027 Minsk, written to audit79 and passed on by him in his letter of 10:49 · 09:26 «Ищи баги и дефекты там, где раньше могли не находить и пропускать.» 09:27 «Аудитируй код на оптимальность, красоту и корректность построения его архетектуры.» [AI] His survey of the architecture lies in .work/audit79/architecture.md. [/AI]
 
+<a id="teleports-and-loading"></a>
+[OWNER] 2 January 2027 11:22 Minsk, to coordinator 75, on the doors that drop the hero · «Может твои телепортации героя не дают UE5 вовремя мир прогрузить?» [AI] Right for the balcony of Hillridge Manor: entered from the street it holds the hero, entered by a console jump it did not. Not the cause of the other doors, where the thing stood under him and the game moved him all the same, bug 353. A door is tested by the way of a player. [/AI]
+
+<a id="file-browser"></a>
+[OWNER] 2 January 2027 Minsk, to coordinator 75 · 12:04 «Сверстай мне страницу-файловый менеджер простой, или может найди на гитхабе какой-нибудь готовый проект такой хорошенький, который хвалят, быстрый, постой, функциональный, лёгкий. Прокинь в мой Хоумпейдж и тейлскейл, чтобы я мог через браузер просматривать файлы, особенно мне хочется иногда просматривать нашу галерею красивых снимков и видео по Обливиону» 12:07 «Давай квантум попробуем» 12:08 «Раз лёгкий и красивый и обновляется и 10к звёзд» [AI] FileBrowser Quantum 2.1.1, read only, https port 51060, the folders gallery and film4, a card on his home page. [/AI] 12:12 «Я бы хотел возможность вообще весь свой комп смотреть. То, что ты сделал ссылку на галерею - хорошо, но сделай и на общий файловый менеджер с доступом ко всем дискам ПК» [AI] The drives C, D, E, F and J stand beside them since 12:14, read only, without an index, a second card. [/AI]
+
+<a id="auditor-eleven"></a>
+[OWNER] 2 January 2027 11:57 Minsk, to coordinator 75 · «Твой прошлый аудитор отработал. Нового будешь запускать после твоих правок и тестов?» «Я не угадал. Я обладаю глубокой инженерной интуицией и эрудицией и системным и архетектурным мышлением.» [AI] Said to him: yes, round eleven is open. And his diagnosis is called a diagnosis, never a guess. [/AI]
+
 <a id="machine-quiet"></a>
 [OWNER] 2 January 2027 10:11 Minsk, to coordinator 75 during the laps · «Можешь лишнее на машине остановить. Хром закрой» [AI] Chrome closed by its own button, two code checkers of the coordinator's chat stopped, pyright and lua-language-server, they had taken up to eight cores during a lap. The pages for his phone, RemoteLLM and NordVPN stay. [/AI]
 
