@@ -16,7 +16,7 @@ from pathlib import Path
 import re
 import sys
 
-LONGEST, LARGER = 60, 1.3
+LONGEST, LARGER = 60, 1.6      # 1.3 until 2 January 2027 18:20, then KRINIK asked that every repair says what was wrong before. The refused page had 2.9
 INSTALL = ("### Как установить", "### Installing")
 WORKSHOP = ("скрипт", "ue4ss", "процессор", "в каждом кадре", "частоте кадров", "участок мира", "догружа", "жеребьёв", "целого файла", "запись настроек", "повторной ошибке", "чёрных квадрат",
             "script", "processor", "frame rate", "every frame", "the draw names", "intact file", "black squares", "attempt to save")
