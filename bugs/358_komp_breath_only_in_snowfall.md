@@ -23,6 +23,17 @@ Achieve: wherever snow lies under the open sky the hero, people and horses near 
 - Result. Steam is seen before the hero and before a horse beside him. The same walk down to green grass ends it within a few seconds.
 - Check. The log of the module counts breath above 0 on snow and 0 on grass, a still of each, the cost of the handler as before.
 
+## As little work as possible
+
+[OWNER] 2 January 2027 18:37 Minsk · «Для снега пара из-зо рта можно проверять сильно реже, например, каждый десятый шаг, или ещё как-то. В общем, главная идея - как можно слабее грузить дополнительной работой игру. Чем экономнее получится алгоритм, тем лучше.»
+
+[AI] What follows, cheapest first, house rules 7 and 41:
+
+1. No question at all where snow cannot lie: indoors, in the worlds of Oblivion, in every town but Bruma, and while snow falls, when the answer is known already.
+2. Elsewhere one look at the ground about every ten seconds, and none while the hero stands still. The steps are not counted, a hook at every step would itself be the work we want to spare.
+3. The answer is kept between two looks. Two equal answers in a row change it, so a stone in the snow does not switch the breath off and on.
+4. Accepted with a number: the clock of the module, looks in a minute and microseconds for one, on snow and on grass. [/AI]
+
 ## Fix plan
 
 - [ ] How does the game itself know snow? [AI] First guess, not read yet: the steps of the hero already sound of snow, so the surface under a foot is known to the game at every step, without a look of our own in a frame. Second way: the snow regions of Oblivion.esm, the mod 5868 keeps such a table. [/AI] Read it in the game map and the engine notebook before a line of code, house rule 56.

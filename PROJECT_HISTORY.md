@@ -1,5 +1,16 @@
 # KUMM — Project History (the chronicle)
 
+## 2 January 2027 · Coordinator 80
+
+<a id="least-work"></a>
+[OWNER] 2 January 2027 18:38 Minsk, to coordinator 80, behind a talk on the breath over snow · «Вообще это общий и важный принцип для всей нашей сборки - чем меньшей загрузкой CPU можно сделать желаемое поведение, не в ущерб сильный логике — тем лучше!» At 18:37, on the breath: [bug 358](bugs/358_komp_breath_only_in_snowfall.md).
+
+<a id="eyes-of-people"></a>
+[OWNER] 2 January 2027 18:35 Minsk, with a screenshot of Agni out of the page of 0.6.0 · «Я схожу с ума, или глаза у NPC кажутся слишком тёмными? Словно их источник света не подсвечивает? Или что? Может шейдер сломан илм несовершенен? Может материал неправильный? Может свет неправильный? Можешь погуглить фото-портреты людей, и сравнить светлость глаз на реальных фото, и того, что у нас в обливионе на UE5?» [AI] [Bug 359](bugs/359_komp_dark_eyes.md). [/AI]
+
+<a id="questions-on-the-phone"></a>
+[OWNER] 2 January 2027 18:34 Minsk, behind four questions at the end of a message · «Давай с вопросами мне - интерактивный контур в тейлскейле» [AI] Questions to him go as a page with buttons by tools/phone_interview.mjs, never as a list in the chat. [Interview 076](interviews/interview_076_komp070_roadmap.md). [/AI]
+
 ## 2 January 2027 · Coordinator 79
 
 <a id="plan-the-070"></a>
