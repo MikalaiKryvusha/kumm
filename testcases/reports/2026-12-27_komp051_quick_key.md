@@ -1,6 +1,6 @@
 # 0.5.1, the quick key of the worn weapon, the pictures of a sign and an inn · 27 December 2026
 
-> **Created:** 2026-12-27 15:09 +03:00 · coordinator 21 · **Parent:** [bug 206](../../bugs/206_komp_quickkey_weapon_stow.md), [plan 189](../../../OblivionRemastered/plans/189_EPIC_next_versions.md), row 3 · **Set:** [TC_komp_quick_weapon](../TC_komp_quick_weapon.md)
+> **Created:** 2026-12-27 15:09 +03:00 · coordinator 21 · **Parent:** [bug 206](../../bugs/206_DONE_komp_quickkey_weapon_stow.md), [plan 189](../../../OblivionRemastered/plans/189_EPIC_next_versions.md), row 3 · **Set:** [TC_komp_quick_weapon](../TC_komp_quick_weapon.md)
 
 ## Work
 

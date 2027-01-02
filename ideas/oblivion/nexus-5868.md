@@ -1,6 +1,6 @@
 # Wet and Cold Breath
 
-1 January 2027 · Full RU 0.6.0 d39 ships KrinikOblivionBreath 1.0.0 build 4. The installed script matched the catalog SHA-256 53bffaed2971b73c81fecd26be627591b9ea411899f04b87c0c1e0f21e311a35 and the project source after its generated build label. The original Nexus mod is neither installed nor required. Our UE4SS script uses the game's NS_Static_GasCloud_01 and NS_Static_DrippingWater_01. [Visual checks and first-minute cost still to verify in foreground](../../bugs/336_komp_breath_black_squares.md). The design notes below predate implementation.
+1 January 2027 · Full RU 0.6.0 d39 ships KrinikOblivionBreath 1.0.0 build 4. The installed script matched the catalog SHA-256 53bffaed2971b73c81fecd26be627591b9ea411899f04b87c0c1e0f21e311a35 and the project source after its generated build label. The original Nexus mod is neither installed nor required. Our UE4SS script uses the game's NS_Static_GasCloud_01 and NS_Static_DrippingWater_01. [Visual checks and first-minute cost still to verify in foreground](../../bugs/336_DONE_komp_breath_black_squares.md). The design notes below predate implementation.
 
 🎯 [OWNER] 25 December 2026 13:28 Minsk, [interview 063](../../interviews/interview_063_komp_mods42.md) · «хочу» · «пишем сами.». [AI] Proposed for 0.4.9. Our own. [/AI] [Issue 27](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/27), closed when a pack holds it.
 

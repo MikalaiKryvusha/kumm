@@ -1,7 +1,7 @@
 # Test cases — pack 0.4.4, Fixed Vanilla in step with Full
 
 > **Created:** 2026-12-23 18:25 +03:00 +03:00 Minsk · **Under test:** pack 0.4.4, branch `0.4.4-fixed-ru` of both Oblivion repositories, launcher 0.5.3
-> **Test basis:** the words of the owner of 23 December 17:58 to 18:14, verbatim in [bug 279](../bugs/279_komp_fixed_ru_voices.md) · house rules 46h and 46i
+> **Test basis:** the words of the owner of 23 December 17:58 to 18:14, verbatim in [bug 279](../bugs/279_DONE_komp_fixed_ru_voices.md) · house rules 46h and 46i
 > **Status:** open, see the rows. Results in `reports/2026-12-23_komp044_fixed.md`
 
 ## Without the game

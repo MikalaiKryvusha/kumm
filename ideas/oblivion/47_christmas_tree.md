@@ -13,7 +13,7 @@ His words of 12:05 to 12:12 stand in the history, [the tree](../../PROJECT_HISTO
 - On the tree are models alone, no thing of the game: nothing can be picked up.
 - What hangs on it: soul gems, Varla stones, black soul gems, sigil stones, glyph stones, candles, the Star of Azura on the top.
 
-- It goes into 0.6.0 when it can be done, [12:14](../../PROJECT_HISTORY.md#tree-place-and-days). That means a new composition and new files of the release, and the [sign of the lighthouse](../../bugs/339_komp_lighthouse_sign.md) goes along.
+- It goes into 0.6.0 when it can be done, [12:14](../../PROJECT_HISTORY.md#tree-place-and-days). That means a new composition and new files of the release, and the [sign of the lighthouse](../../bugs/339_DONE_komp_lighthouse_sign.md) goes along.
 - It stands from 24 December to 7 January by the clock of the player, both days included, every year.
 
 - On the tree: the spirals of light, the Star of Azura and the candles are beautiful and stay, his words of 13:03. Coloured balls alone, the Orb of Vaermina, Savilla's Stone and the sigil stone, no clear crystal ball. More blue and dark soul gems than now.
@@ -99,7 +99,7 @@ Read on 1 January 2027 at 13:53, after KRINIK had seen that the upper half was e
 - [ ] The cost: making it in milliseconds, and frames beside the tree with it and without it.
 - [ ] Nothing floats: every candle sits in the middle of a branch, seen from below and from the side.
 - [x] The gift: the chest is full at the first sight, its things are free to take, a load and a second visit bring no second gift, another year does. The letter opens in Russian and in English, the hand stands at the lower right.
-- [ ] The ways: with the tree the citizens walk round it, held up by [bug 341](../../bugs/341_komp_tree_wall_throws.md), the wall throws a hero who stands inside when it is made. Since build 7 the crown and the presents have a wall nobody sees, [the watches](../../testcases/reports/2027-01-02_coord70.md#crown): nobody nearer than 255 cm at all three places, no present stepped on. After 7 January the tree, its walls and the closed points are gone together.
+- [ ] The ways: with the tree the citizens walk round it, held up by [bug 341](../../bugs/341_DONE_komp_tree_wall_throws.md), the wall throws a hero who stands inside when it is made. Since build 7 the crown and the presents have a wall nobody sees, [the watches](../../testcases/reports/2027-01-02_coord70.md#crown): nobody nearer than 255 cm at all three places, no present stepped on. After 7 January the tree, its walls and the closed points are gone together.
 - [ ] Notes, guide and README in both languages, the row of mod_builds.json, the picture.
 
 <a id="letter"></a>

@@ -36,7 +36,7 @@ mechanized: `testcases/tools/komp_hero_rooms.py` of this project, exit 1 on a th
 **Context:** Houses of other authors are built out of pieces copied from the game. Round ten repaired nine copies with the script, the key or the lock of the place they came from, bug 351. On 29 December five copies of quest containers lost their script, bug 325.
 **Result:** ❌ Round eleven found the same pieces with the owner and with the name of that place: the buyer of a manor for 40,000 gold stole from his own box and could not sleep in his bed, and a cupboard called as the journal names it took no bust. Each round had asked for the one field in which the last fault had shown itself. ✅ The owner is taken off where the room belongs to the hero, the name comes from the common piece of the same shape, and a program of a second names every other one.
 **Lesson:** a copied reference or record has a finite list of fields that point back: script, key, lock, owner with rank and global, name, picture, enable parent, target, destination, contents. At the first fault of a copy all of them are asked at once, each by a program over all new places, and the answer «none» is written down for each.
-**Trigger:** a fault of the sort «copied from elsewhere» → which fields can still point there, and which program has asked each of them?   → link: bugs/354_komp_strangers_in_the_manor.md
+**Trigger:** a fault of the sort «copied from elsewhere» → which fields can still point there, and which program has asked each of them?   → link: bugs/354_DONE_komp_strangers_in_the_manor.md
 
 ### EXP-0996 · 2027-01-02 · ❌→✅ · #pm2 #remotellm #environment #service
 class: a-tool-started-with-the-identity-of-its-parent
@@ -68,7 +68,7 @@ mechanized: testcases/tools/komp_arrivals.py names every door of a pack whose ar
 **Context:** On 29 December a hero fell from the quay behind the inn of Anvil into the water, bug 327. The cause was read in the code: behind a door the game sets everybody down on its navigation mesh, and the mesh knows nothing a mod has built. The repair was a list with the two measured places.
 **Result:** ❌ Ten rounds of a strict review and four days later the balcony of a manor showed the same fault, and a search of one minute over the files named 40 doors of 70: an inn of the capital into the water, a tower sixteen metres down, a port. ✅ One rule in place of the list, asked once for an arrival.
 **Lesson:** a cause that is a property of the engine is never repaired at the place where it was seen. Before the fix is written, ask the files for every other place with the same property, and let the rule name the property. «Production covers both» under TWINS was the warning: two of how many?
-**Repro:** [bug 353](bugs/353_komp_balcony_of_hillridge.md), [bug 327](bugs/327_komp_anvil_exit.md).
+**Repro:** [bug 353](bugs/353_DONE_komp_balcony_of_hillridge.md), [bug 327](bugs/327_komp_anvil_exit.md).
 
 ### EXP-0992 · 2027-01-02 · ❌→✅ · #report #handover #tool #release #dry
 class: a-second-tool-beside-an-unnamed-newer-one
@@ -92,7 +92,7 @@ mechanized: `testcases/tools/komp_text_numbers.py`
 **Context:** order 13 of the elixirs asked for three in our Russian journal and for one in the script. Several readings of the texts had passed it.
 **Result:** ✅ A program compares the numbers of every pair, words and digits. 16554 texts in 3 s, one wrong, two harmless. The same over the whole table of the game found one more in the translation of the game.
 **Lesson:** what has to be equal in two languages, numbers, cities, directions, keys, is compared by a program. The eye reads a good sentence and not its number.
-**Trigger:** a text that tells the player how many, where or which key has a second language → is there a pair to compare?   → link: bugs/349_komp_order_of_one_elixir.md
+**Trigger:** a text that tells the player how many, where or which key has a second language → is there a pair to compare?   → link: bugs/349_DONE_komp_order_of_one_elixir.md
 
 ### EXP-0989 · 2027-01-02 · ❌ · #report #owner #claims #method
 class: a-result-written-before-the-run
@@ -108,7 +108,7 @@ none-cheap: searched `maxFrames`, `frames <`, `ticks <` in our mods on 2 January
 **Context:** the deletion of a spell waits until the question has faded out, 24 frames at most. Seen green in four runs of December.
 **Result:** ❌ Those runs were at 60 to 110 frames a second, one of them had come through on frame 24 of 24 and its log line was read as a pass. At 160 a Yes did nothing and said nothing. ✅ 3 s by the clock.
 **Lesson:** a wait for something of the engine is counted in milliseconds. A pass whose number stands at its limit is a finding. A menu is tried without a limit of frames, the machine of a player may be faster than ours.
-**Trigger:** a constant of frames, ticks or tries in a wait → how long is it at 30, 60, 160 and 240 frames a second?   → link: bugs/344_komp_spell_deletion_by_frames.md
+**Trigger:** a constant of frames, ticks or tries in a wait → how long is it at 30, 60, 160 and 240 frames a second?   → link: bugs/344_DONE_komp_spell_deletion_by_frames.md
 
 ### EXP-0987 · 2027-01-02 · ✅ · #oblivion #scripts #compiler #tool #mods #method
 class: a-slip-of-an-author-repaired-in-his-own-text
@@ -116,7 +116,7 @@ mechanized: `tools/pack050/author_scripts.py` of the private repository, one fun
 **Context:** the seventh round of the review found slips in scripts of other authors, a copied line, a forgotten question, a variable with the wrong name.
 **Result:** ✅ The author's text is compiled first and has to give his own bytes, 841, 9,517 and 1,028 of them at the first try. Then the named lines change. A small machine runs the compiled bytes over every input, before and after. From the finding to a proven repair it took ten minutes each.
 **Lesson:** the compiler grows by what the next script needs, and test_obscript.py proves it on the scripts of the game, 325 the same and none different. The machine that runs the bytes finds a wrong reference or a branch that jumps too far, which no look at the text finds.
-**Trigger:** a fault in a script of another plugin → is the text there, does it compile to its bytes, which inputs are all there are?   → link: bugs/345_komp_mages_guild_orders.md
+**Trigger:** a fault in a script of another plugin → is the text there, does it compile to its bytes, which inputs are all there are?   → link: bugs/345_DONE_komp_mages_guild_orders.md
 
 ### EXP-0986 · 2027-01-02 · ❌→✅ · #oblivion #mods #review #scripts #method
 class: five-rounds-read-the-sentence-and-nobody-walked-the-steps
@@ -124,7 +124,7 @@ none-cheap: a mod that trades things by level is walked by a program over every 
 **Context:** row 567 «Leveled quest rewards grow along with your character» stands in 0.5.0 already. Five rounds of the review read the row, the plugin was loaded, no error anywhere.
 **Result:** ❌ The sixth auditor walked the steps: 141 wrong pairs of 1,120 for the swords of day and night, another sword falls out for ever, a deleted spell comes back. The first two are copied or forgotten lines of the author. ✅ His text is compiled first and has to give his own bytes, then one section changes, so 1,100 other lines are proven untouched.
 **Lesson:** a promise about a row of steps is checked by walking all steps with a small interpreter, never by a look at the script. Where one section is wrong the whole mod is walked before the first repair is composed.
-**Trigger:** a mod with a list «level, old thing, new thing» → start and end of every step of every family in one table, and the family names have to agree.   → link: bugs/342_komp_duskfang_grows_as_dawnfang.md
+**Trigger:** a mod with a list «level, old thing, new thing» → start and end of every step of every family in one table, and the family names have to agree.   → link: bugs/342_DONE_komp_duskfang_grows_as_dawnfang.md
 
 ### EXP-0985 · 2027-01-02 · ❌→✅ · #oblivion #text #review #numbers #method
 class: a-rule-written-from-four-levels
@@ -148,7 +148,7 @@ mechanized: `testcases/tools` of the pack, tree_test.lua counts the bodies that 
 **Context:** bug 341, a hero thrown into the sky inside the walls of the tree. The plan said: take the columns away, one cylinder is one body.
 **Result:** ❌ The cylinder alone still threw him, for the presents and the trunk inside it are solid too, and one that only touched it from outside threw him 41 m. ✅ The control told the rest: the presents of d48, without any wall, threw him 13 m, a fault three shifts old that nobody had looked for. One sentence covers all of it, exactly one body of ours may stop people at one place, and it is one line of code. 50 points take 40 s, so four versions were judged in a quarter of an hour.
 **Lesson:** «one body» is counted over everything we put there and not over the part that was added last. Sweep every point by a program from a standing start, three hand-picked points had called half of this harmless. Sweep the old version too: the control can show that the fault is older than the change that is blamed.
-**Trigger:** «the new part is the culprit» → what does the same sweep say about the version before it?   → link: bugs/341_komp_tree_wall_throws.md, testcases/reports/2027-01-02_coord71.md#sweep
+**Trigger:** «the new part is the culprit» → what does the same sweep say about the version before it?   → link: bugs/341_DONE_komp_tree_wall_throws.md, testcases/reports/2027-01-02_coord71.md#sweep
 
 ### EXP-0982 · 2027-01-02 · ❌ · #oblivion #tree #collision #review #method
 class: a-body-made-where-somebody-stands
@@ -156,7 +156,7 @@ none-cheap: which states a new thing can meet at its birth is asked, no tool lis
 **Context:** the wall round the tree, watched at three places, four times, nobody near, I called the row green and composed d49.
 **Result:** ❌ An auditor who had never seen the game asked one question: what if he has saved there before the season. Two points of three inside threw the hero kilometres up. Two solid bodies over the same ground push a pawn into each other.
 **Lesson:** whatever is made in the world at a load meets everything that can stand there already: the hero, a citizen, a thing he has dropped. That is the first case of every new body, before the watch of those who come later. A body for people is one body, never two that overlap. A probe that throws somebody leaves him his speed: stop it before the next point, the first control was spoilt by that. The fresh eye belongs in front of the composition and not behind it.
-**Trigger:** a collision, a trigger or a spawn is added → who can already be inside at a load, and has he been put there?   → link: bugs/341_komp_tree_wall_throws.md, testcases/reports/2027-01-02_coord70.md#inside
+**Trigger:** a collision, a trigger or a spawn is added → who can already be inside at a load, and has he been put there?   → link: bugs/341_DONE_komp_tree_wall_throws.md, testcases/reports/2027-01-02_coord70.md#inside
 
 ### EXP-0981 · 2027-01-02 · ❌→✅ · #oblivion #tree #paths #pictures #method #stand
 class: the-plan-of-a-way-told-as-the-way
@@ -172,7 +172,7 @@ none-cheap: which condition a fault needs is found by comparing its falls, no to
 **Context:** the fall of quick loads, bug 340. Shift 68 had read the right cause, a new pair before the old one has gone, and turned it down: 81,000 returns without a single case. All of them came from runs that did not fall.
 **Result:** ✅ 1. The control without anything of ours in the game held 45 loads too, so the counters had hidden nothing. 2. Set against the clock, all seven falls lay in the hours when another chat worked on the machine. 3. With 12 of 16 processors busy the fault came in the first try, 121 things, the fall behind load 3, on the first actor of the list. 4. It was seen by a program outside the game that reads its memory every 10 ms and keeps the history of each pair, no change of the game at all. 5. The order of that run, played over the functions of the game itself out of the exe, gave a test that is red without the repair in four seconds. ❌ Two slips: my own check in front of every command ended the game in the menu, and load of two refused runs woke ten minutes later and choked the next one.
 **Lesson:** a race is asked under load and never on a quiet machine. Before a hypothesis is turned down, ask whether the fault was present at all in the runs that speak against it. Before an instrument is blamed for hiding a fault, run the bare control once. A witness outside the process costs an evening less than five inside it. What a script starts in the background ends with the run it belongs to, by the process it waits for and not by a count of seconds.
-**Trigger:** «N runs and not one case» → did the fault happen in any of those N, and what was different in the hours when it did?   → link: bugs/340_komp_ninth_quick_load.md#the-cause, .work/coord69/outside.py, .work/coord69/under_load.sh
+**Trigger:** «N runs and not one case» → did the fault happen in any of those N, and what was different in the hours when it did?   → link: bugs/340_DONE_komp_ninth_quick_load.md#the-cause, .work/coord69/outside.py, .work/coord69/under_load.sh
 
 ### EXP-0979 · 2027-01-01 · ❌ · #oblivion #crash #threads #method #owner
 class: a-good-reading-told-as-the-cause
@@ -180,13 +180,13 @@ none-cheap: whether a sentence says «seen» or «read» is a judgement, the tic
 **Context:** the fall of quick loads, bug 340. Two hours of series with mods switched off, then KRINIK asked why reading the code does not show it. Reading gave the mechanism in twelve minutes.
 **Result:** ❌ Out of the same reading I built two causes in a row and told him of each «found», at 22:10 and at 22:48. Both fitted every fact I had. 81,000 returns of pairs in the running game showed neither. ✅ What held was the thing seen, a pair in use without protection in the frame of the fall, by a counter light enough not to hide it.
 **Lesson:** the code says what can happen, only the game says what does. A cause is told to him as «I read this and go to see it», and the measurement that can refute it runs before the repair is written and before the word «found». A fault of microseconds wants a witness on a thread of its own, every counter on the game thread hid it, 207 loads of 207.
-**Trigger:** an explanation that fits everything → which number in the running game would be zero if it is wrong, and has it been counted?   → link: bugs/340_komp_ninth_quick_load.md, testcases/reports/2027-01-01_coord68.md
+**Trigger:** an explanation that fits everything → which number in the running game would be zero if it is wrong, and has it been counted?   → link: bugs/340_DONE_komp_ninth_quick_load.md, testcases/reports/2027-01-01_coord68.md
 
 ### EXP-0978 · 2027-01-01 · ❌ · #oblivion #crash #ue4ss #control #method #owner
 **Context:** the game fell behind quick loads, bug 340. I took Lua mods out of the running game by UninstallMod and counted loads: all out, three out, one out, each time 25 of 25 held. I told KRINIK «confirmed, the breath is guilty».
 **Result:** ❌ False in 6 minutes. The same code inside the remote held as well, and so did a series with the breath in and a harmless mod out. All clean series shared one thing, the call of UninstallMod, and no fallen one had it. The one control I had made, every mod in, lacked the call too, so it could not show this.
 **Lesson:** the control of an elimination carries the intervention itself and leaves the suspect in: take a harmless part out first. Before the word «confirmed» list what ALL clean runs have in common and what ALL red runs have in common, the suspect has to be the only entry.
-**Trigger:** a part is removed by a tool and the fault goes away → one run with the tool used on something harmless, then the verdict.   → link: bugs/340_komp_ninth_quick_load.md
+**Trigger:** a part is removed by a tool and the fault goes away → one run with the tool used on something harmless, then the verdict.   → link: bugs/340_DONE_komp_ninth_quick_load.md
 
 ### EXP-0977 · 2027-01-01 · ❌✅ · #oblivion #architecture #saves #texts #owner
 **Context:** the letter of the tree should know its year. I told KRINIK that letters with a year of their own want changes of the engine and built a single letter with a year in the save.
@@ -272,7 +272,7 @@ mechanized: testcases/tools/komp-tree/puff_curve.py, the case «cut off before t
 **Context:** the breath was filmed in 4K for KRINIK, four takes looked at by sixteen frames each, called good and sent.
 **Result:** ❌ he saw at once that the clouds vanish in one frame. ✅ The light of the cloud frame by frame showed it, 38 to 68 % gone in a single frame, and led to both causes: the component was destroyed too early, and the effect holds a still veil that comes and goes with it.
 **Lesson:** a sheet shows what stands, never what jumps. An effect that appears and goes is measured frame by frame before anybody calls it good.
-**Trigger:** a film of an effect, a fade, a spawn or an end → puff_curve.py on its part of the picture, no frame over 6 % of the highest light.   → [bug 336](bugs/336_komp_breath_black_squares.md)
+**Trigger:** a film of an effect, a fade, a spawn or an end → puff_curve.py on its part of the picture, no frame over 6 % of the highest light.   → [bug 336](bugs/336_DONE_komp_breath_black_squares.md)
 
 ### EXP-0904 · 2026-12-27 · ❌ · #film #oblivion #review #claims
 class: a-moving-thing-judged-by-its-stills
@@ -480,7 +480,7 @@ mechanized: play STONES.play and STONES_TAKE.play, the row stone_models of the c
 **Tried / did:** went there. `no such object here`, a census of the room by plugin, then the control: one console line makes the stone of the game and not the stone of the mod.
 **Result:** ✅ two lines of a model map. The author asks for them on his page, our own inventory of the first pack had noted the missing file.
 **Lesson:** a remark that is old is no remark that is harmless. Ask of every inherited row how many things of it are placed, .work/coord60/missing.py did it in a second: 722 of 750 placements belonged to these two rows, the rest are triggers nobody sees. And an optional file on the page of a mod is read as a question, what is missing without it.
-**Trigger:** a check says «inherited, unchanged» → count what a player loses by it before the word «known».   → [bug 322](bugs/322_komp_stone_models_and_placements.md)
+**Trigger:** a check says «inherited, unchanged» → count what a player loses by it before the word «known».   → [bug 322](bugs/322_DONE_komp_stone_models_and_placements.md)
 
 ### EXP-0964 · 2027-01-01 · ❌→✅ · #oblivion #cpp #hooks #review
 class: the-object-is-gone-when-the-second-hook-comes
@@ -488,7 +488,7 @@ mechanized: test_deleted_queue and test_pause in github/mods/KrinikOblivionCellP
 **Context:** KrinikOblivionCellPacing holds a queue of the game from the call before a run to the call after it. All laps and ten cases had passed.
 **Result:** ❌ the run itself can end the queue, the game deletes it and the second call wrote into freed memory. ✅ The independent reviewer found it by following the answer 4 in the executable. No play can show such a fault.
 **Lesson:** a pointer kept over a call of the game needs the question «who deletes it in there», answered in the code of the game. And a state that only a further event clears, here the end of a wait, needs a test with a long pause.
-**Trigger:** two hooks around one call share a pointer → read every return of that call first.   → [bug 338](bugs/338_komp_pacing_freed_queue.md)
+**Trigger:** two hooks around one call share a pointer → read every return of that call first.   → [bug 338](bugs/338_DONE_komp_pacing_freed_queue.md)
 
 ### EXP-0963 · 2027-01-01 · ❌ · #oblivion #localization #art
 class: proven-by-the-model-seen-by-nobody
@@ -515,7 +515,7 @@ none-cheap: `grep -rl NOT-TESTED` over our modules before a candidate, each hit 
 **Context:** a picture of breath was wanted for the page of 0.6.0. The module had been in the pack since 27 December, its head said NOT-TESTED in game, its sentence stood in the notes.
 **Result:** ❌ black squares before the hero, no breath on anybody else, 20 faults in 20 searches in a log nobody had read. ❌ My number for «a clear puff» was a grey plate, only the picture showed it. ✅ A wanted picture found what 900 digests and the green runs had not.
 **Lesson:** the picture for the page is the test of the feature. And a log line with faults= is read at the end of every run.
-**Trigger:** NOT-TESTED in the head of a module of a candidate, `faults=` above 0 in UE4SS.log → look now.   → link: bugs/336_komp_breath_black_squares.md
+**Trigger:** NOT-TESTED in the head of a module of a candidate, `faults=` above 0 in UE4SS.log → look now.   → link: bugs/336_DONE_komp_breath_black_squares.md
 
 ### EXP-0960 · 2027-01-01 · ✅ · #oblivion #stand #testing #control #pacing
 class: two-failures-with-one-new-thing-called-an-oddity
@@ -844,7 +844,7 @@ class: requested-skill-exceeds-the-base-field
 mechanized: private pack testcases/tools/komp_combat_skills.py, set_weapon_skill
 **Context:** A neutral trial could reach 200. Asking directly for 400 and adjusting the result stopped at 299.
 **Tried / did:** Read base and modified values together on a disposable hero. Changed the base by bounded increments, waited for the normal skill transfer and rechecked the effective value.
-**Result:** Reached 400 twice and returned to zero twice. Live sword and hammer contacts at 400 matched the expected damage. See [bug 323](bugs/323_komp_neutral_hit.md).
+**Result:** Reached 400 twice and returned to zero twice. Live sword and hammer contacts at 400 matched the expected damage. See [bug 323](bugs/323_DONE_komp_neutral_hit.md).
 **Lesson:** Establish what a setup command can represent before inferring a gameplay limit from its readback.
 **Trigger:** Testing a skill beyond 100 → inspect both values again after the transfer and before contact.
 **Not for:** Claims about natural training or the contents of an old save.
@@ -9919,7 +9919,7 @@ mechanized: `test_komp_queue047.py` gives `handed_over()` two pretended rosters,
 **Context:** seven chats, one batch of 0.5.1. A helper who had written none of it was free, so he became its one independent reader before the first run in the game, not after it.
 **Result:** ✅ in five minutes he showed with a stand that our button «Delete» could take another spell than the one its question named, and that a window closed without an answer counted as a yes. 81 green tests of the authors had not asked that.
 **Lesson:** a module that deletes or overwrites something of the player is read by a stranger BEFORE the first run on any save. He gets the code and the requirement, never the explanation of the author.
-**Trigger:** «remove», «delete», «overwrite», «reset» in a new module of ours → first the reader, then the game.   → link: bugs/251_komp_delete_spells_ru.md
+**Trigger:** «remove», «delete», «overwrite», «reset» in a new module of ours → first the reader, then the game.   → link: bugs/251_DONE_komp_delete_spells_ru.md
 
 ### EXP-0907 · 2026-12-27 · ❌→✅ · #owner #waiting #tooling
 class: a-foreground-wait-shuts-the-owner-out

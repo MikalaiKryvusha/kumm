@@ -68,4 +68,4 @@ The place of the mark, a file beside the script in place of the settings of the 
 - What was done: The mark of the first start lies in a file beside the script, and an opened page gives the engine the numbers of its rows, builds 31 and 32.
 - Where: pack 0.4.6.
 - How verified: Fifteen sliders over three starts, 88 of 88, [report](../testcases/reports/2026-12-24_komp046_c3_game.md).
-- Not covered: case L5 went into [bug 303](303_komp_first_start_mark_before_numbers.md), the states Medium with own numbers and Low by R of case L6 have not been run.
+- Not covered: case L5 went into [bug 303](303_DONE_komp_first_start_mark_before_numbers.md), the states Medium with own numbers and Low by R of case L6 have not been run.

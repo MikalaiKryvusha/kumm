@@ -1,6 +1,6 @@
 # Catalogue switch on the private 0.6.0 trial
 
-Created 28 December 2026. Parent [stand restoration](../bugs/324_komp_stand_restore.md) and [player storage](../bugs/316_komp_basement_chests_empty_themselves.md). Status partial. Follow the isolated installer example in komp110_settings.py. Preserve user data and require the expected profile before a transfer.
+Created 28 December 2026. Parent [stand restoration](../bugs/324_komp_stand_restore.md) and [player storage](../bugs/316_DONE_komp_basement_chests_empty_themselves.md). Status partial. Follow the isolated installer example in komp110_settings.py. Preserve user data and require the expected profile before a transfer.
 
 | Case | Action and result |
 |---|---|

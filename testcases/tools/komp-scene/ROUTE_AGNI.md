@@ -2,7 +2,7 @@
 
 30 December 2026 · Full RU d20ru48a op014 and frame 0398. The game returned Реман Капрений and Осмотреть, direct body contact at 206.041 cm before a blocker at 242.724 cm. The original expected verb was wrong. The corrected probe and visit gate require exactly the new verb. No activation in this observation. From the actual RU ST_FullNames table in d20, KEYM 004773 uses LOC_FN_AbandonedChapelKey, Ключ от часовни Аркея. NPC_ 004774 uses LOC_FN_RemanCaprenius, Реман Капрений. Its CNTO 7347000d01000000 supplies one default key. This establishes the packaged name independently of the visible loot row.
 
-[NOT-TESTED] Live body, menu and key handling. Use [the protected stand](ROUTE_STAND.md), [quest 326](../../../bugs/326_komp_agni_journal.md) and KUMM .work/coord45/npc45/release/AGNI326.md. The operator owns each input and each copy. Never add the key, synthesize a journal stage, infer the inventory from stage 50, or replay a lost action.
+[NOT-TESTED] Live body, menu and key handling. Use [the protected stand](ROUTE_STAND.md), [quest 326](../../../bugs/326_DONE_komp_agni_journal.md) and KUMM .work/coord45/npc45/release/AGNI326.md. The operator owns each input and each copy. Never add the key, synthesize a journal stage, infer the inventory from stage 50, or replay a lost action.
 
 ## Quick start from a clean fru1
 

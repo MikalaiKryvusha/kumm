@@ -8,7 +8,7 @@ One read at 11:20:24 in 6b321b144c1975d4 returned both SwitchTo handlers with Fo
 
 ## Storage and UI
 
-Reran audit180.py Storage and quest180.py on copies. No old storage reference lost in the compared Full data. Two changed desks. Six additional references in the Waterfront, LI_EmpireHeart 007CEC, 007CED, 007CEE, 007CEF, 007CF0 and 007CFB, are player-owned in Full and absent in Fixed. They broaden the warning. Runtime access and saved contents remain unverified. [Quest actions](../../bugs/325_komp_settlement_quest_containers.md) require separate controls. For magic, an artificial hover can highlight a different spell from the card. Do not consent on a mismatch. See .work/coord30/magic30/Focus.md.
+Reran audit180.py Storage and quest180.py on copies. No old storage reference lost in the compared Full data. Two changed desks. Six additional references in the Waterfront, LI_EmpireHeart 007CEC, 007CED, 007CEE, 007CEF, 007CF0 and 007CFB, are player-owned in Full and absent in Fixed. They broaden the warning. Runtime access and saved contents remain unverified. [Quest actions](../../bugs/325_DONE_komp_settlement_quest_containers.md) require separate controls. For magic, an artificial hover can highlight a different spell from the card. Do not consent on a mismatch. See .work/coord30/magic30/Focus.md.
 
 The revised 65-page bilingual guide retained 191 entries, 13 chapters and 254 verified fragments per language. The changed pages were rendered and inspected. Keep the unshipped guide distinct from the installed PDF.
 

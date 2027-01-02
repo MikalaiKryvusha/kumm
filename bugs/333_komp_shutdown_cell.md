@@ -22,7 +22,7 @@ On 30 December at 21:31:30 Minsk the game exited with code 3 after acknowledging
 
 ## Forensics
 
-The minidump's exception is at game offset 66581D8. The corresponding runtime function in the pinned image references TESObjectCELL::ClearRefList. This differs from [the previous audio worker](330_komp_shutdown_worker.md). An offset lower on the stack shared with a previous quit does not identify a package, cell or mod. Keep the dump and XML private.
+The minidump's exception is at game offset 66581D8. The corresponding runtime function in the pinned image references TESObjectCELL::ClearRefList. This differs from [the previous audio worker](330_DONE_komp_shutdown_worker.md). An offset lower on the stack shared with a previous quit does not identify a package, cell or mod. Keep the dump and XML private.
 
 ## Decisions made without the owner
 

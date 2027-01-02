@@ -9,6 +9,6 @@ Read-only scan of 78 active Plugins.txt files and the installed MagicLoader ru/G
 | Bashed Patch, 0.esp · mixed including shrines | 9 |
 | ArmorSkillsx2.esp, block_experience_2x.esp, sneak_experience_2x.esp | 20 |
 
-These are candidates, including internal records. Review visibility and intent before any translation. Separately 182 literal candidates include internal quest names. LOC_FN_pwbHorseUtilWhistleSpell was absent in this table. The English [Delete Spells confirmation](../../bugs/251_komp_delete_spells_ru.md) was present in both Delete Spells.json and LOC_HC_DeleteSpell_Confirm in the generated RU resource.
+These are candidates, including internal records. Review visibility and intent before any translation. Separately 182 literal candidates include internal quest names. LOC_FN_pwbHorseUtilWhistleSpell was absent in this table. The English [Delete Spells confirmation](../../bugs/251_DONE_komp_delete_spells_ru.md) was present in both Delete Spells.json and LOC_HC_DeleteSpell_Confirm in the generated RU resource.
 
 Unresolved owner slots excluded 675 records from AltarDeluxe.esp and 10 from Oblivion.esm. Check these independently. Extend coverage to script literals, cooked widgets and native dialogs. Compare both locales on actual screens. Do not equate an English-looking string with a player-visible bug or change unrelated data.

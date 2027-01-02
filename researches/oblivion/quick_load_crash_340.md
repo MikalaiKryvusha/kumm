@@ -1,6 +1,6 @@
 # Bug 340 · The falls of quick loads in a row
 
-1 January 2027, Minsk. [Incident](../../bugs/340_komp_ninth_quick_load.md) · [hidden actors](../../bugs/335_komp_hidden_twins.md). Read-only analysis of d47, Steam 1.512.105.0. No game, launcher, installation, player data or remote changes.
+1 January 2027, Minsk. [Incident](../../bugs/340_DONE_komp_ninth_quick_load.md) · [hidden actors](../../bugs/335_komp_hidden_twins.md). Read-only analysis of d47, Steam 1.512.105.0. No game, launcher, installation, player data or remote changes.
 
 ## Finding and limits
 
@@ -152,6 +152,6 @@ Read in the executable with .work/coord69/re (clears.txt, pair2.txt, adopt.txt, 
 - pair+12, cancelled, is the way of the game for a thing without an actor, 65876D4: every later command steps over its body and lets go of the pair. Handler_Unpair is stepped over as well, so pair+10 stays 1 and such a pair never goes back to the store.
 - The engine tells a list of listeners of every object that dies, FUObjectArray +78, its lock at +88. A probe may stand there beside UE4SS without a change of the game. Run d47ruloads69b: room appears when the world is there.
 
-**The cause is proven, run d47ruloads69d, 23:36,** [the table](../../bugs/340_komp_ninth_quick_load.md#the-cause): a new pair gets the actor while the old pair still waits with three commands in the main queue, and the old one takes RootSet off when it goes back. It wants a busy processor: .work/coord69/under_load.sh RUN LOADS 12 brought the fall behind load 3, 135 loads without load held. Watching from outside by ReadProcessMemory, .work/coord69/outside.py, needs no change of the game and keeps the history of each pair.
+**The cause is proven, run d47ruloads69d, 23:36,** [the table](../../bugs/340_DONE_komp_ninth_quick_load.md#the-cause): a new pair gets the actor while the old pair still waits with three commands in the main queue, and the old one takes RootSet off when it goes back. It wants a busy processor: .work/coord69/under_load.sh RUN LOADS 12 brought the fall behind load 3, 135 loads without load held. Watching from outside by ReadProcessMemory, .work/coord69/outside.py, needs no change of the game and keeps the history of each pair.
 
 **d47ruloads69a, mode eye, 23:06 to 23:15: 45 loads of 45, 280,000 looks at 1271 pairs, none without protection.** The eye hides the fault as the other modes did, so it says nothing of the cause.

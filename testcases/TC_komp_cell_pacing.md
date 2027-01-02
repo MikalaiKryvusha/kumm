@@ -24,7 +24,7 @@
 | 9 | look | the way to the inn in front of the hero, a picture a second | nothing appears close to him that one would notice | pass, d35rupace57b, 18 pictures in 9 s over a border with 421 things two cells ahead. Through the wood from the south the village is hidden |
 
 | 10 | neighbour | a ride by coach, player.MoveTo to a stable of every town, a short loading screen | the hero stands on the ground, as without the module | pass, 8 of 8 against 9 of 9, d35enfall57f, [the rides](reports/2027-01-01_coord57.md#the-rides) |
-| 11 | failure | the last command of a queue is the end, the game deletes the queue in the run | nothing is written into it, a queue with answer 2 or 3 gets its limit of 3 back | pass offline, test_deleted_queue, red in build 1. [Bug 338](../bugs/338_komp_pacing_freed_queue.md) |
+| 11 | failure | the last command of a queue is the end, the game deletes the queue in the run | nothing is written into it, a queue with answer 2 or 3 gets its limit of 3 back | pass offline, test_deleted_queue, red in build 1. [Bug 338](../bugs/338_DONE_komp_pacing_freed_queue.md) |
 | 12 | boundary | a village, a quiet time of 0.4, 5, 12 and 60 s, a village | the first frame there costs no more than in the first village | pass offline, test_pause, red in build 1. In the game by the laps of d40, [report](reports/2027-01-01_coord60.md#laps) |
 
 Not covered: a horse at full gallop, a second mod with a village, Game Pass.

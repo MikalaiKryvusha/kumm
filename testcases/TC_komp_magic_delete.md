@@ -1,8 +1,8 @@
 # Native spell deletion, Full 0.6.0 candidate
 
-Created 27 December 2026. Parent [visible action in Magic](../bugs/251_komp_delete_spells_ru.md). Partial [RU and EN game checks](reports/2026-12-28_komp060_live29.md). Physical navigation and the complete case matrix remain open.
+Created 27 December 2026. Parent [visible action in Magic](../bugs/251_DONE_komp_delete_spells_ru.md). Partial [RU and EN game checks](reports/2026-12-28_komp060_live29.md). Physical navigation and the complete case matrix remain open.
 
-Goal: Shift + left click on the row, the footer and View + A request deletion of exactly the indicated ordinary spell. Delete must have no effect on the spell list. No other preset or equipment changes. Source: [owner decision of 28 December](../bugs/251_komp_delete_spells_ru.md), 1.512.105.0 Full and plan 189 row 4. The legacy plugin stays excluded. No changes to Fixed.
+Goal: Shift + left click on the row, the footer and View + A request deletion of exactly the indicated ordinary spell. Delete must have no effect on the spell list. No other preset or equipment changes. Source: [owner decision of 28 December](../bugs/251_DONE_komp_delete_spells_ru.md), 1.512.105.0 Full and plan 189 row 4. The legacy plugin stays excluded. No changes to Fixed.
 
 Stand controls for D1–D4, [selection evidence](../researches/oblivion/magic_selection.md). Navigate once. Before a request and again at Yes, require the expected row, inventory index, highlighted list item, hover and selected object to agree. Reject a duplicate name, a wrong row with the same hover, a missing selection, an unrelated modal or a quick wheel. A delayed match may settle without another movement. In D3 check the second target against the original question. In D4 stop on the first unexpected modal without answering. Check fresh valid input after refusals. Physical appearance and actual deletion still require the protected run.
 

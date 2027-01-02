@@ -9,7 +9,7 @@
 - The independent reader reran the selection and stale-response cases with the new header. At 16:18 Minsk `tests/test_ui.py` also ran D11 in the controlled stand without a second row. The same-slot replacement stays blocked until Magic is closed and opened again. The real first appearance, physical Escape, routing from the controller, message text, visibility and cost remain open. No gameplay verification yet. Candidate SHA-256 3457818bd70ea2351a43ae420da019b2f10c41d96813d3574b7f28ee0268f4fb. Rebuild when the new manifest is integrated.
 
 ## Work
-[Case set](../TC_komp_magic_delete.md), [bug 251](../../bugs/251_komp_delete_spells_ru.md), 27 December 2026, helper delspell. Check the real selection, footer path, denial and retry before a separate game run.
+[Case set](../TC_komp_magic_delete.md), [bug 251](../../bugs/251_DONE_komp_delete_spells_ru.md), 27 December 2026, helper delspell. Check the real selection, footer path, denial and retry before a separate game run.
 
 ## Contour
 Existing Full RU f17 and the offline MSVC build of KrinikOblivionDeleteSpells, 00bd023 on the public feature branch. SDK 39. The existing game's developer remote was operated by the coordinator. The new DLL was never installed by this helper.

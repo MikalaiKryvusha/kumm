@@ -30,7 +30,7 @@ Exit. Reproduce the baseline, run the real readers against archived evidence and
 
 ### 2 · Validate on the installed build
 
-Enter each route with a checked implementation, matching recipe and verified recovery. Verify [case 325](../bugs/325_komp_settlement_quest_containers.md) first, with the corrected D2 placement and independent D0 control. Compare the player's view, actual quest stages, inventory and elapsed times. Compare independent branches on two clients only after the current guard qualifies. Exit with a verified improvement, complete restore and recorded remaining release risks. A rehearsal never counts as gameplay.
+Enter each route with a checked implementation, matching recipe and verified recovery. Verify [case 325](../bugs/325_DONE_komp_settlement_quest_containers.md) first, with the corrected D2 placement and independent D0 control. Compare the player's view, actual quest stages, inventory and elapsed times. Compare independent branches on two clients only after the current guard qualifies. Exit with a verified improvement, complete restore and recorded remaining release risks. A rehearsal never counts as gameplay.
 
 ### 2a · The kit of basic actions
 

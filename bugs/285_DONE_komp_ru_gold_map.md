@@ -60,7 +60,7 @@ None.
 
 ## Links
 
-[Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3 · [bug 279](279_komp_fixed_ru_voices.md)
+[Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md), phase 3 · [bug 279](279_DONE_komp_fixed_ru_voices.md)
 
 ## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
 

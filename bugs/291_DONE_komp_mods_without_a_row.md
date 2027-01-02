@@ -16,7 +16,7 @@
 | Mod | Author | What it does | Evidence that it works |
 |---|---|---|---|
 | [Xorberax's Slow Motion Shortcut Wheel](https://www.nexusmods.com/oblivionremastered/mods/1201) 0.1.3 | Xorberax | the world goes at 0.1 while the shortcut wheel is open | UE4SS.log of 24 December 08:37, «has enabled.txt, starting mod». The effect itself [NOT-TESTED] |
-| [Delete Spells](https://www.nexusmods.com/oblivionremastered/mods/2440) 1.0.3 | xConfused | left Shift and a click ask whether to delete the spell | the owner used it on 21 December, [bug 251](251_komp_delete_spells_ru.md) |
+| [Delete Spells](https://www.nexusmods.com/oblivionremastered/mods/2440) 1.0.3 | xConfused | left Shift and a click ask whether to delete the spell | the owner used it on 21 December, [bug 251](251_DONE_komp_delete_spells_ru.md) |
 | [Block Experience Multiplied](https://www.nexusmods.com/oblivionremastered/mods/2776), 2x | EliLauff | use values of Block 1.5 and 1.0 become 3.0 and 2.0 | the last record of the load order |
 | [Sneak Experience Multiplied](https://www.nexusmods.com/oblivionremastered/mods/2770), 2x | EliLauff | use values of Sneak 0.5 and 2.0 become 1.0 and 4.0 | the same |
 | [Heavy and Light Armor Skill exp multiplier](https://www.nexusmods.com/oblivionremastered/mods/4045), 2x | SoraFlamingstar | Light Armor 1.5 becomes 3.0, Heavy Armor 1.5 becomes 2.5 | the same |
@@ -25,7 +25,7 @@ The heavy armor grows 1.67 times as fast and not twice: the author has doubled t
 
 ## Root cause
 
-The list of mods was written by hand from the folders of the archives. Nothing ever compared it with the files of the pack. The three plugins stood in [bug 254](254_komp_skill_descriptions.md) and Delete Spells in [bug 251](251_komp_delete_spells_ru.md), each time nobody asked for their rows. The card of Delete Spells even said that the mod had been withdrawn.
+The list of mods was written by hand from the folders of the archives. Nothing ever compared it with the files of the pack. The three plugins stood in [bug 254](254_komp_skill_descriptions.md) and Delete Spells in [bug 251](251_DONE_komp_delete_spells_ru.md), each time nobody asked for their rows. The card of Delete Spells even said that the mod had been withdrawn.
 
 **INTENT:** the pack installs 156 mods; the README lists 151; its own sentence says that all of them and their authors are listed.
 
@@ -46,7 +46,7 @@ The five rows say what the mods do, whether a mod stays in the pack is Nikolai's
 
 ## Links
 
-[Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · [bug 251](251_komp_delete_spells_ru.md) · [bug 254](254_komp_skill_descriptions.md)
+[Epic 180](../../OblivionRemastered/plans/180_EPIC_audit_of_mods.md) · [bug 251](251_DONE_komp_delete_spells_ru.md) · [bug 254](254_komp_skill_descriptions.md)
 
 ## ✅ STATUS: DONE (2026-12-24 23:16 +03:00)
 

@@ -10,7 +10,7 @@
 | 30 | [M30](2026-12-30_coord49.md) elder mudcrab at the reeds | No deep-water sample. Same encounter mechanism. |
 | 31 | [Animal trials](2026-12-31_coord53.md) and [bear, wolf and deer](2026-12-31_coord55.md). Wolf attack pictured on d38 | No claim for every species. |
 | 32 | [Daedra](2026-12-31_coord55.md) and issue thread cover all five rates | No estimate from a short walk. |
-| 33 | [Reopening](../../bugs/332_komp_gate_reopening.md) after a week, entered and returned | One site with controlled chance. |
+| 33 | [Reopening](../../bugs/332_DONE_komp_gate_reopening.md) after a week, entered and returned | One site with controlled chance. |
 | 34 | [Totem](2026-12-30_coord063.md#totems), [two midnights and retry at 11](2027-01-01_coord58.md#goblin-wars-and-animal-behavior) | No observation of a party arriving. |
 | 36 | [Agni key and chapel](2026-12-30_coord49.md) | Staged start. Keep the real quest recipients separate under 45. |
 | 37 | Hillridge purchase, lighthouse, chapel, both Anvil exits in the thread | Keep D3 and D9 for loss risk. See below. |

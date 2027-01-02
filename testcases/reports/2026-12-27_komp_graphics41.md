@@ -4,7 +4,7 @@
 
 ## 1. Work
 
-[Bug 318](../../bugs/318_komp_sliders_file_broke_off.md), the points 1 and 2 of the reading of life21 3, `.work/team21/life21/judge_old.md`.
+[Bug 318](../../bugs/318_DONE_komp_sliders_file_broke_off.md), the points 1 and 2 of the reading of life21 3, `.work/team21/life21/judge_old.md`.
 
 ## 2. Contour
 

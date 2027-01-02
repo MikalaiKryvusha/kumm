@@ -1,7 +1,7 @@
 # A quick key on the weapon the hero wears, KrinikOblivionCombat build 5, Full 0.5.1
 
 > **Created:** 2026-12-27 14:16 +03:00 · coordinator 21
-> **Parent:** [bug 206](../bugs/206_komp_quickkey_weapon_stow.md) · [plan 189](../../OblivionRemastered/plans/189_EPIC_next_versions.md), row 3
+> **Parent:** [bug 206](../bugs/206_DONE_komp_quickkey_weapon_stow.md) · [plan 189](../../OblivionRemastered/plans/189_EPIC_next_versions.md), row 3
 > **Status:** Q0 to Q6, empty Q7 and Q10 to Q13 passed in Full RU on 27 December 2026, [run](reports/2026-12-27_komp051_quick_key.md). [Full RU d13 build 8](reports/2026-12-28_coord35.md#quick-weapon-through-a-door-and-load) passed Q8 and Q9 on 28 December. Q7 spell and potion, controller replacement and English remain open.
 > **Outbound:** runner [komp_quick_weapon.py](tools/komp_quick_weapon.py), beside an open game: `stand.py do <run> testcases/tools/komp_quick_weapon.py <case> …`
 

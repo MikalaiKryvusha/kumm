@@ -4,7 +4,7 @@
 
 28 December 2026, 19:06–19:09 Minsk · [actual game observations](../../testcases/reports/2026-12-28_coord34.md#magic-shortcut). The white focus moved onto Starlight with navigation, hovered object and BP selection all at inventory index 7. The dark band remained on Heal Minor Wounds until an ordinary click equipped Feather. Do not equate the dark band alone with the current action target. Recheck all three identities and the named confirmation. Physical mouse and controller routing still require their own runs. [Windows key state](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getasynckeystate) depends on the active desktop.
 
-28 December 2026 · [cases](../../testcases/TC_komp_magic_delete.md) · [bug 251](../../bugs/251_komp_delete_spells_ru.md). Status partial. Game 1.512.105.0. No production change.
+28 December 2026 · [cases](../../testcases/TC_komp_magic_delete.md) · [bug 251](../../bugs/251_DONE_komp_delete_spells_ru.md). Status partial. Game 1.512.105.0. No production change.
 
 INTENT: the old stand sends hover if inner list navigation has not settled. D1 requires the selected spell. D3 requires a real selection change before the stale reply. D4 must never answer an unexpected dialog.
 

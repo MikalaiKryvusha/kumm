@@ -15,7 +15,7 @@
 
 **Integration and remaining work.** Combine the two meaningful UORP record changes and test the goblin war route. The historical played list confirms the mod.
 
-**Defects and verification.** The overlapping Tamriel record fields matched in the compared copies. [Early evidence](../../testcases/reports/2026-12-10_komp_batch7.md) · [D21 theft and recovery](../../testcases/reports/2026-12-30_coord063.md#totems) · [remaining trigger case](../../bugs/331_komp_totem_return.md#d21-result-and-daily-trigger).
+**Defects and verification.** The overlapping Tamriel record fields matched in the compared copies. [Early evidence](../../testcases/reports/2026-12-10_komp_batch7.md) · [D21 theft and recovery](../../testcases/reports/2026-12-30_coord063.md#totems) · [remaining trigger case](../../bugs/331_DONE_komp_totem_return.md#d21-result-and-daily-trigger).
 
 30 December 2026. [Quest scripts](https://cs.uesp.net/wiki/Global_Scripts) run at intervals. A return does not guarantee another check on the same game day. D21 Full uses one daily counter, two tribe draws and one probability check after a distinct pair. Keep the existing quest interval and all marker choices. Compare the counter once at the existing event. Do not add a per-frame retry. Measure the combined 1 ms gameplay budget on the release candidate.
 

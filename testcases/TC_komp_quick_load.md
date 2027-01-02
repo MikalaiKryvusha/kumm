@@ -1,6 +1,6 @@
 # Test cases — quick loads in a row, an old pair leaves the protection to the new one
 
-**Created:** 1 January 2027 · **Under test:** the repair of [bug 340](../bugs/340_komp_ninth_quick_load.md) in Full 0.6.0 · **Build:** named in the report of the run
+**Created:** 1 January 2027 · **Under test:** the repair of [bug 340](../bugs/340_DONE_komp_ninth_quick_load.md) in Full 0.6.0 · **Build:** named in the report of the run
 **Test basis:** KRINIK, 1 January 2027, 22:09, [a check, and no protection taken off too early](../PROJECT_HISTORY.md#plan-before-code) · the plan in bug 340, criteria 1 to 4 · the reading of the executable, [the protection of a paired actor](../researches/oblivion/quick_load_crash_340.md#the-protection-of-a-paired-actor)
 **Sources of the guards of OblivionPerfFix beside it:** the table of help67, 44 places that look for an empty actor, .work/ft_creature_generator/_work/help67/testcases/TC_komp_quick_load.md
 
