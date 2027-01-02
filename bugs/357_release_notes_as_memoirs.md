@@ -54,6 +54,8 @@ They take the place of steps 2 to 6 above. Coordinator 79 carries them out, behi
 
 - [x] The page is written anew in both languages and public, 26 KB in place of 61, main and the text of the release are equal. Read by a fresh reader, nineteen lines changed by him. Six more remarks of KRINIK from 17:51 to 17:57 went in, [the pairs](../researches/oblivion/KOMP_RELEASE_NOTES.md#как-звучит-строка--слова-николая-от-2-января-2027).
 - [x] 18:00 to 18:02: the warning stands at the top, lines without ornament, the stills weigh half, their addresses stay when only the text changes. He saw the tree load.
+- [x] 18:03, «выросли новые дома»: 36 Russian lines written anew after the manuals were read, which should have come first. Coordinator 79 had looked for them at a wrong path and written without them.
+- [ ] Why did no hook stop that? `tools/hooks/style-gate.mjs --cyrillic` asks for the manual before Cyrillic goes into a file, and a Write of .work/coord79/ru.md passed it. Let it ask for docs/releases and for every draft of them.
 - [ ] His yes to the page, then it is the pattern and the old points of the checklist about the text are folded into it.
 - [x] The gate on the text, testcases/tools/komp_notes_text.py: 39 faults on the page of 89734f2, none on 0.5.0 and on the new one, test_komp_notes_text.py. It stands in `komp043_publish.py check` and `publish`.
 - [ ] The same gate at a commit of docs/releases in the public repository, beside media-gate.mjs commit-msg.

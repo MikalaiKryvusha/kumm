@@ -21,6 +21,7 @@ INSTALL = ("### Как установить", "### Installing")
 WORKSHOP = ("скрипт", "ue4ss", "процессор", "в каждом кадре", "частоте кадров", "участок мира", "догружа", "жеребьёв", "целого файла", "запись настроек", "повторной ошибке", "чёрных квадрат",
             "script", "processor", "frame rate", "every frame", "the draw names", "intact file", "black squares", "attempt to save")
 UNTOUCHED = ("остаются прежними", "остался прежним", "как и прежде", "ничего не меняет", "stay as they were", "stayed as they were", "changes nothing", "keeps its original")
+ORNAMENT = ("выросли нов", "новые тайны", "прибавилось опасностей", "загореться новые", "hides new secrets", "flare up")
 FRIGHTENS = ("меняют города", "меняет города", "ломает", "портит", "change the towns", "breaks the")
 
 
@@ -52,7 +53,7 @@ def faults(text, older):
             if words(line) > LONGEST and line.lstrip().startswith("- "):
                 found.append(f"{language}: a point of {words(line)} words: {line[:70]}")
             low = line.lower()
-            for kind, table in (("of our workshop", WORKSHOP), ("about what was not touched", UNTOUCHED), ("that frightens", FRIGHTENS)):
+            for kind, table in (("of our workshop", WORKSHOP), ("about what was not touched", UNTOUCHED), ("that frightens", FRIGHTENS), ("for ornament", ORNAMENT)):
                 found += [f"{language}: a word {kind}, «{w}»: {line[:70]}" for w in table if w in low and w not in allowed]
     return found
 
