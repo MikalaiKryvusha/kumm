@@ -10,6 +10,7 @@
 - 20:02 · «Король - человек старый. Погугли, что у старых людей с белками глаз происходит.» With twelve photographs of old people.
 - 20:01 · «Масленица подождет. Она у тебя по плану на каком месте?????» [AI] Fourth. It had been given to the helper too early and was taken back at once. The order is bugs, skills, hearing, Maslenitsa. [/AI]
 - 20:08 · «Джоффри его зовут! Почему ты его так называешь неправильно?!» [AI] A name is taken out of the Russian game and never translated from English by ourselves. [/AI]
+- 20:15 · «Если у глаз получились варианты на выбор, где ты сомневаешься - сверстаете мне страницу по аналогии, как я обобрял иконки предметов. Я так же отсмотрю варианты глаз в персонаже, без головы, и выберу варианты, которые мне нравятся больше.»
 - 20:11 and 20:13, a flash of light when an enchanted weapon hits a living thing, into 0.7.0 · [idea 58](ideas/oblivion/58_light_of_an_enchanted_hit.md)
 
 <a id="photo-studio"></a>
