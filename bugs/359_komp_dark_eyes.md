@@ -32,6 +32,12 @@ So the white of her eyes is four to nine times too dark beside photographs of pe
 
 Photographs: F:/ai_sandbox/KUMM_TEMP/refs/eyes, ten, with LIST.tsv for page and licence, from Wikimedia Commons by portraits.py. [OWNER] 2 January 2027 18:40 · «Накачай себе фото людей для референса … Вот туда и качай» · 18:41 «В Гугле ищи, там бесплатно и много» [AI] The next ones come from Google, grown-up people with light skin by a candle and by day, for most of the ten are children. Commons answered 429 after ten. [/AI]
 
+## Found in the names of the files, 18:44, not seen at work yet
+
+- **The game lays a layer of its own over the eye, EyeOcclusion,** one material for a race: /Game/Art/Character/Imperial/MIC_Imperial_EyeOcclusion, Breton/MIC_Breton_EyeOcclusion and more, the heads of MetaHuman have such a shell for the shadow of the lids. It is the first suspect now.
+- One picture of the white serves everybody, T_Sclera_D. H.U.E. replaces it, beside T_Iris_A, T_Iris_Orc and T_Iris_Daedroth. Its container lies unpacked from the catalogue in .work/coord80/hue.
+- A repair in the numbers of that material costs the processor nothing, his rule of 18:38.
+
 ## Hypotheses, none tested
 
 1. **The textures of H.U.E., Nexus 108,** in the pack since its first versions, [its card](../ideas/oblivion/nexus-108.md). [AI] Less likely now: the pack carries the file «Bright – Whiter Sclera», so the picture should be lighter than the one of the game. Still the cheapest to ask, by the files. [/AI]
@@ -44,5 +50,6 @@ Photographs: F:/ai_sandbox/KUMM_TEMP/refs/eyes, ten, with LIST.tsv for page and 
 - [x] First measure, above.
 - [ ] More frames of ours, six people in three kinds of light, and grown-up people on photographs, one page with the pairs for him. Photographs of people stay out of every repository, links alone.
 - [ ] By the files: the texture of the white in H.U.E. and in the game, their mean brightness.
-- [ ] In the game: the same person with and without H.U.E., then the switches of the material and of the light, one at a time.
+- [ ] Read the parameters of the EyeOcclusion materials and of their parent.
+- [ ] In the game, Agni in the same light, one change at a time by the remote: the component or slot with EyeOcclusion hidden · H.U.E. taken out · contact shadows and occlusion of Lumen off. Measured by eyes.py.
 - [ ] The repair at the layer that is to blame, house rule 59.
