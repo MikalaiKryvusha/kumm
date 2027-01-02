@@ -1,6 +1,6 @@
 # Bug 353 · Behind a door that leads onto something a mod has built, the hero falls through it
 
-**Status:** 🔧 repaired in d63 and d64, seen in the game by eleven real doors. The rear door of the lighthouse of Leyawiin fell through the rule in d64, repaired in d65 and d66 and seen four times · **Severity:** S2, he lands in the water behind an inn of the Imperial City and sixteen metres under the top of a tower
+**Status:** 🔧 repaired in d63 and d64, seen in the game by eleven real doors. The rear door of the lighthouse of Leyawiin fell through the rule in d64, repaired in d65 and d66 and seen twice by the real door and twice by the console · **Severity:** S2, he lands in the water behind an inn of the Imperial City and sixteen metres under the top of a tower
 **Build:** every trial of 0.6.0 with Empire Heart (4405), Outer Suburbs (4497) and Wither's Lodge (1797), d62 walked. Not in 0.5.0 and not in Fixed Vanilla, they do not have these mods · **Found:** 2 January 2027, 09:43 Minsk, by coordinator 75 at the balcony of Hillridge Manor, [bug 351](351_komp_copied_things_with_old_duties.md), the class at 10:45
 **Fixing:** this session, coordinator 75
 **Fix accepted when (observable):** the real doors of the balcony, the three doors of the inn of Anvil, the Slaughterfish, the watchtower of the Arcane University and the port of Leyawiin put the hero on the thing before the door, a hero dry and at its height, and he can go back in
@@ -41,9 +41,9 @@ INTENT: code keeps the door only when the game goes down by more than 150 cm; th
 
 - [x] production.cpp against the header of the pack, the measured lighthouse is a case
 - [x] the real door 004B17, d65 and d66, [runs](../testcases/reports/2027-01-02_coord76.md#lighthouse), and four more doors with a control, [d66](../testcases/reports/2027-01-02_coord76.md#doors66). About twenty high arrivals are proven by the rule and not by a walk of their own
-- [x] the wait catches the hero, «late arrival: set on it», six times on d65. Build 6 no longer gives up at the first thing that is unfit, the bridge of the capital
+- [x] the wait catches the hero, «late arrival: set on it», seven times on d65. Build 6 no longer gives up at the first thing that is unfit, the bridge of the capital
 - [ ] hardening, 0.7.0, by audit80 and the log of d66: a contact whose record MSPR does not know yet, «no placed thing», ends the question at once. Where the place of the game has no floor the wait could begin there too
-- [ ] a save made inside the manor, loaded as the first thing of a new game, then the balcony
+- [x] a save made inside the manor, loaded as the first thing of a new game, then the balcony, and a save made on the landing of the lighthouse, Full EN d66, [both stand](../testcases/reports/2027-01-02_coord76.md#cold)
 
 ## Decisions made without the owner
 

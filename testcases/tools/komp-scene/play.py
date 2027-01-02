@@ -50,7 +50,7 @@ import komp_evidence  # noqa: E402
 SCREEN = (HERE/"screen.lua").read_text("utf8")
 FILM = Path("F:/ai_sandbox/KUMM_TEMP/coord34")  # the recording of every protected run
 LOCKS = {"Очень легкий", "Очень лёгкий", "Легкий", "Лёгкий", "Средний", "Тяжелый", "Тяжёлый", "Сложный", "Очень тяжелый", "Очень тяжёлый",
-         "Очень сложный", "Нужен ключ", "Very Easy", "Easy", "Average", "Hard", "Very Hard", "Needs a Key", "Requires a Key"}
+         "Очень сложный", "Нужен ключ", "Very Easy", "Easy", "Average", "Hard", "Very Hard", "Needs a key", "Needs a Key", "Requires a Key"}
 WALK = """local pc=controller() local h=pc:K2_GetPawn() local m=h.CharacterMovement local p=h:K2_GetActorLocation()
 local s=h.OblivionActorStatePairingComponent
 return ("%.1f %.1f %.1f %d %s %s"):format(p.X,p.Y,p.Z,m.MovementMode,tostring(m.CurrentFloor.bWalkableFloor),tostring(s.bIsSwimming))"""
