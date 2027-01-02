@@ -1,6 +1,6 @@
 # Bug 356 · Behind the ladders of Leyawiin's harbor the loading screen never ends
 
-**Status:** 🔧 repaired in d69, all six ladders walked in Full RU, Full EN is open · **Severity:** S1, the player has to end the game and loses what he has not saved
+**Status:** ✅ repaired in d69, all six ladders walked in Full RU d68 and d69 and in Full EN d70 · **Severity:** S1, the player has to end the game and loses what he has not saved
 **Build:** every trial of 0.6.0 with Outer Suburbs (4497) up to d67. Not in 0.5.0 and not in Fixed Vanilla · **Found:** 2 January 2027, 14:31 Minsk, in the game, by the open question of audit81 about the descent 00494C, which coordinator 76 handed over
 **Fixing:** this session, coordinator 77
 **Fix accepted when (observable):** in d68 each of the six ladders shows a caption at the crosshair, a press takes the hero to the other end, and he can walk or swim within ten seconds, in Full RU and Full EN. KRINIK at 14:57: the captions have to be there
@@ -41,7 +41,7 @@ The game itself does `set myparent to getparentref`, `moveto myparent` in MS49Ca
 - [x] test_home_update.py, 17 cases, and komp_same_world_doors.py red on d67
 - [x] six presses, captions, place, control 4.3 to 4.8 s: five on d68, 15:14 to 15:19, and 00494D down on d69, 15:39, [run](../testcases/reports/2027-01-02_coord77.md#ladders). On d68 the game had set the hero back on the quay, the marker lay too high, `LOWER`
 - [x] a rider is asked «Сначала спешьтесь.» and stays where he is, d69, 15:43, the game itself asks for the saddle before MoveTo in Dark02CrateScript 0054A5
-- [ ] the same in Full EN
+- [x] the same in Full EN d70, 15:57 to 16:05
 
 TWINS: komp_same_world_doors.py on the whole pack, 102 plugins, 82 doors outside: these six and no other.
 
