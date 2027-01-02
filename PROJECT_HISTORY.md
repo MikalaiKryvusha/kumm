@@ -13,6 +13,9 @@
 - 20:15 · «Если у глаз получились варианты на выбор, где ты сомневаешься - сверстаете мне страницу по аналогии, как я обобрял иконки предметов. Я так же отсмотрю варианты глаз в персонаже, без головы, и выберу варианты, которые мне нравятся больше.»
 - 20:11 and 20:13, a flash of light when an enchanted weapon hits a living thing, into 0.7.0 · [idea 58](ideas/oblivion/58_light_of_an_enchanted_hit.md)
 
+<a id="thirty-skeletons"></a>
+[OWNER] 2 January 2027 Minsk, to coordinator 81 · 20:18 «Скилетов растянутых же блять уже в 0.6.0 выпустили?» · 20:20, told that two were repaired and thirty were not: «30 скилетов сломано, и это не сделали в 0.6.0?????? Почему?????» · 20:20 «Не, 0.6.1 пока не планируем. Ориентируемся на 0.7.0 без промежуточных версий пока что.» [AI] The thirty were found by the files on 29 December, written into bug 319 as candidates and kept out of the milestone of 0.6.0, no record says that he was asked. Lesson: when the class of a fault he has shown is found, its size is told to him the same day. [/AI]
+
 <a id="photo-studio"></a>
 [OWNER] 2 January 2027 19:17 to 19:23 Minsk, to coordinator 81, behind the first portrait with a light white of the eye · «мы с тобой молодцы) я визуально увидел глаза, а ты в коде))) Вместе сделаем красивых людей в нашей игре, как на фотографиях» · «Модешь найти в игре красивую комнату, сделаем из неё фотостудию) Поместишь туда NPC и нудные источники света будешь ставить, и фоткать их)» · «Есть красивые гильдии магов, красивый имперский университет магии. … административные залы имперского города. Может замки других городов. А вообще, с колоннами красиво, да» · «Нужно будет потестить на разных людях, орках, даэдра, мужчинах, женщинах, с разным цветом глаз»
 
