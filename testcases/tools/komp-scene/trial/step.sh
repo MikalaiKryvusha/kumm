@@ -3,7 +3,7 @@
 #   step.sh RUN l FILE.lua [ARG]     one Lua read or press by lua_once.py, the answer is printed
 #   step.sh RUN end                  the clean end by route_end.py, then the closing log of the start and the lease. A refusal ends it at once
 # An English run wants TRIAL_LANG=en TRIAL_VOICE=original at every step, without them it is refused with «wrong Full variant» and nothing is sent.
-# [NOT-TESTED] as this copy in a run, its refusals are seen. The same lines ran as .work/coord72/go.sh and end.sh in d53enfull72a and d54rucold72b, 195 operations, both ends with code 0, testcases/reports/2027-01-02_coord72.md
+# [TESTED: 2027-01-02 · d54ruhorse72c and d54ruride72d, steps and the end with code 0 · testcases/reports/2027-01-02_coord72.md#rider]
 cd /d/work/ai_sandbox/KUMM || exit 1
 export SEAT=${SEAT:?name the folder of the seat in .work} TEMP=D:/work/ai_sandbox/KUMM/.work/tmp TMP=D:/work/ai_sandbox/KUMM/.work/tmp
 O=.work/$SEAT S=testcases/tools/komp-scene run=$1 what=$2 file=$3
