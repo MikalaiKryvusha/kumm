@@ -1,5 +1,7 @@
 # KUMM — Current Status
 
+📷 **Picture owed:** 276f148, the altar of essence names luck, case G4, in the next run of the game, paid by a commit with `Media-for: 276f148 <file>`. The steps stand in 1d.
+
 ## 2 January 2027 · 0.6.0 is public, 0.7.0 begins · start here
 
 🎉 **[Krinik Oblivion Mod Pack 0.6.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/releases/tag/v0.6.0) is out since 2 January 2027, 16:27 Minsk,** by [his word «Заливай файлы. Релизим»](PROJECT_HISTORY.md#release-060-word). [The report](testcases/reports/2027-01-02_release060.md): the page, 157 links, an update from 0.5.0, a repair, a clean install and a removal, all from GitHub. Public main, 0.6.0 and v0.6.0 stand on 115f941, private ones on 00ba5fa. 21 issues are closed. The launcher is 0.6.0 as before.
