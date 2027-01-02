@@ -5,6 +5,9 @@
 <a id="release-today"></a>
 [OWNER] 2 January 2027 12:43 Minsk, to coordinator 76 · «Много дел у тебя в планах перед релизом 0.6.0? Я хочу понимать, мы сможем сегодня релиз выпустить, или нет.» · «Уже блять 2-е января, у нас там новогодний подарок в 0.6.0, а мы всё тянем и тенем с релизом, это пиздец грусно. Падаешь в море может опять из-за телепортаций? Ты же уже выяснил, что телепортации могут не давать движку успевать прогревать мир.» [AI] He wants the release on 2 January, the gift under the tree ends on 7 January. He was told that it can be done today and what is left, and was asked whether small findings of the next round may go into the next version. The fall at the lighthouse was then watched frame by frame: the floor was there from the first moment, the game moved the hero aside, [bug 353](bugs/353_komp_balcony_of_hillridge.md#the-lighthouse).
 
+<a id="green-before-asking"></a>
+[OWNER] 2 January 2027 13:39 Minsk, to coordinator 76, behind a status with three yellow rows and a question for his agreement · «Пожалуйста, не проси меня о согласии, пока у тебя вся таблица не зелёная. На каждом желтом этапе могут найтись баги ещё» [AI] The question whether small findings may wait for the next version is answered by it: no, rounds go on until one is clean, and he is asked once, at the end.
+
 [AI] Coordinator 75, 12:17: the file browser on port 51060 has no password. KRINIK was told and offered to ask the coordinator when he wants one.
 
 <a id="moved-by-coordinator-73"></a>
