@@ -601,6 +601,27 @@ class Travel(unittest.TestCase):
                 play.parse("rays\ncmd " + line)
         self.assertEqual(len(play.parse("go coc TestHall\njump player.positionworld 1 2 3 4 Tamriel\ncmd set cost to 1\ncmd player.getpos x")), 4)
 
+    def test_a_travel_of_the_play_before_is_waited_for(self):
+        """d60rukey74c: a play was cut behind its travel, the next one travelled at once and the host closed the run."""
+        camera = Mock()
+        with tempfile.TemporaryDirectory() as folder:
+            camera.desk.run = Path(folder)
+            player = client(camera)
+
+            def sent(n, age, *arg):
+                path = Path(folder) / f"op{n:03}.intent"
+                path.write_text(json.dumps({"op": "send", "arg": list(arg)}), "utf8")
+                os.utime(path, (1000 - age, 1000 - age))
+            self.assertEqual(player.owed(1000), 0)                      # a new run
+            sent(3, 90, "kcscmd", "coc TestXenon")
+            self.assertEqual(player.owed(1000), 0)                      # long ago
+            sent(8, 30, "kcscmd", "coc TestIst4")
+            sent(9, 20, "lua", "return 1")
+            sent(12, 5, "kcscmd", "player.setlevel 3")
+            self.assertEqual(player.owed(1000), play.PAUSE - 30)        # the newest travel, whatever came behind it
+            sent(13, 1, "kcscmd", "cow Tamriel -18 24")
+            self.assertEqual(player.owed(1000), play.PAUSE - 1)
+
 
 if __name__ == "__main__":
     unittest.main()

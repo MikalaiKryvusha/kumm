@@ -66,6 +66,7 @@ return "walking" """
 
 
 # The remote refuses a second travel within 45 s of the first and the host ends on the refusal, d21rugate63a op031.
+PAUSE = 46  # seconds from one travel to the next, one more than the host asks for
 TRAVEL = re.compile(r"(?i)(?:player\.(?:positionworld|positioncell|moveto|setpos)|coc|cow|centeronexterior|centeronworld)\b")
 
 
@@ -321,6 +322,19 @@ class Player:
         at = self.forms.form(self.thing(rest))
         check(at and self.forms.u32(at + 12) & 0x800, f"{rest} is not disabled")
 
+    def owed(self, now):
+        """Seconds until the host takes the next travel. The last one may belong to the play before this one, which was cut or has just ended, so the requests of the run
+        are asked, the newest first, no further back than the pause: d60rukey74c op012 and op016."""
+        run = getattr(self.cam.desk, "run", None)
+        for path in sorted(run.glob("op*.intent"), reverse=True) if isinstance(run, Path) else ():
+            age = now - path.stat().st_mtime
+            if age >= PAUSE:
+                break
+            arg = json.loads(path.read_text("utf8")).get("arg") or []
+            if len(arg) == 2 and arg[0] == "kcscmd" and TRAVEL.match(arg[1]):
+                return PAUSE - age
+        return 0
+
     def do_cmd(self, rest):
         check(self.cam.desk.call("send", ["kcscmd", self.fill(rest)]) == "submitted", "command not confirmed")
 
@@ -328,6 +342,7 @@ class Player:
         self.until(lambda s: s["free"], "the hero is not free")
         cell = self.forms.u64(self.forms.form(0x14) + 0x80)
         outdoors = not self.forms.read(cell + 0x79, 1)[0] & 1
+        self.sleep(self.owed(time.time()))
         if outdoors and self.forms.u32(self.forms.u64(cell + 0xC8) + 0x10) == 0x3C and "tamriel" in rest.lower().split():
             return self.do_jump(rest)
         timing = self.travel(self.cam.desk, lambda: self.do_cmd(rest))
@@ -338,6 +353,7 @@ class Player:
         """A console line to a place of the same world. The game tells no load, so the ground gets 45 s, as long as the
         remote refuses the next travel anyway."""
         old = self.until(lambda s: s["free"], "the hero is not free")
+        self.sleep(self.owed(time.time()))
         self.do_cmd(rest)
         self.sleep(45)
         new = self.until(lambda s: s["free"], "no control after the jump", 30)
