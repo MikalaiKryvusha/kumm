@@ -37,6 +37,14 @@ So a model of our own: a shell with a wall one sees in the cut, a hollow for a c
 
 [AI] First draft of 17:28, a shape of our own and not yet the pumpkin of the game: `blender -b -P .work/coord78/pumpkin.py -- OUT.png`, 24 s, hollow, rind, lid, two faces, candle, 38,500 triangles each. To repair: the light is pink, the rind too smooth. Blender 5.3.0 Beta stood in Program Files, 5.3.1 by winget. The bridge MCP of the Blender laboratory 1.0.3 lies in F:/_devtools/blender_mcp, not connected to the chats. Next: take Pumpkin01 out of the game, carve it, and cook one model for the game. The game is Unreal 5.3, the editor on this machine is the kit of Conan, 5.8.2, F:/CEUE5Devkit, so the right editor is the open question. [/AI]
 
+### Where the pumpkins stand
+
+[OWNER] 2 January 2027 17:31 Minsk · «Тыквы Хеллоуина расставим по всем городам, и по всем более-менее людным деревушкам и фермам по всему Сиродилу. На столбах, на крыльце домов, лесенках. Больше у жилых домов, так как это жильцы делают, меньше или почти без - у административных зданий и районов.»
+
+- [ ] All towns, and every village and farm with people, `.work/coord78/farms.py` names them.
+- [ ] On posts, porches and steps. Many at the houses people live in, few or none at castles, guilds, chapels and offices: the people of a house have made them.
+- [ ] [AI] Places by a rule from the doors of the game, whose house a door leads into, and not by a list written by hand. The count of lights and its cost are measured with the game in front, house rule 7. [/AI]
+
 ## First question to the game
 
 🔴 Does a model of our own, cooked by us, show itself in the world of the remaster? Hearts, a carved pumpkin, a sheaf depend on it. One small model answers it, before anything is promised. Until then only what the things of the game can build is certain: figures of bales, an effigy, candles and lights.
