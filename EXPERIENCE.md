@@ -10014,3 +10014,27 @@ none-cheap: a window of the film opens with the keys the game has never seen, on
 **Result:** ❌ `SetControlRotation` turns the camera and leaves eyes and head of the standing hero as they are. ❌ `ObjectRefComponent.TESForm.m_formID` of a creature out of a plugin shows the form of the game that shares its model: 00000fe2 for 0e008ccd, the xivilai of the guild. For creatures of the game itself it is the base. ❌ ArenaMatchCell has no crowd one can see. (Wrong, corrected the same evening: 36 spectators stand there in the dark, EXP-0921.) ❌ The game fell while two held fighters stood on the sand, cause open.
 **Lesson:** three of four plans rested on something read in files. A name of a base is asked where the reference is made, by the number of the reference, and a model is judged by eye.
 **Trigger:** NOT-TESTED beside a key of a shot, and a window with a clock → the key first, in the rest of any other start.   → link: testcases/tools/komp-film4/README.md
+
+### EXP-0993 · 2027-01-02 · ❌→✅ · #komp #doors #navmesh #class #mechanism
+class: a-list-of-places-in-place-of-the-rule
+guard: testcases/tools/komp_arrivals.py names every door of a pack whose arrival stands high over the ground, trial/door_walk.py goes through them
+**Context:** On 29 December a hero fell from the quay behind the inn of Anvil into the water, bug 327. The cause was read in the code: behind a door the game sets everybody down on its navigation mesh, and the mesh knows nothing a mod has built. The repair was a list with the two measured places.
+**Result:** ❌ Ten rounds of a strict review and four days later the balcony of a manor showed the same fault, and a search of one minute over the files named 40 doors of 70: an inn of the capital into the water, a tower sixteen metres down, a port. ✅ One rule in place of the list, asked once for an arrival.
+**Lesson:** a cause that is a property of the engine is never repaired at the place where it was seen. Before the fix is written, ask the files for every other place with the same property, and let the rule name the property. «Production covers both» under TWINS was the warning: two of how many?
+**Repro:** [bug 353](bugs/353_komp_balcony_of_hillridge.md), [bug 327](bugs/327_komp_anvil_exit.md).
+
+### EXP-0994 · 2027-01-02 · ❌→✅ · #bench #measurement #tool #machine
+class: the-measuring-seat-disturbs-its-own-lap
+guard: komp_perffix_bench.py flies a lap again by itself when other processes took more than their share
+**Context:** Four laps for KRINIK, with three sheep and without. The coordinator wrote Python and Lua files beside the first one.
+**Result:** ❌ Up to 8.3 cores were taken. They belonged to pyright and lua-language-server, which the chat itself starts at the first edit of a file and which then read the whole project. ✅ The bench refused the lap and flew it again, both checkers were stopped by their ids, the last three laps ran in silence.
+**Lesson:** «I only write text» is work for the machine when an editor or an agent checks code behind it. Before a measured lap list the processes that are children of the chat and stop the checkers, then write nothing until the lap is over. A spoiled lap is no news for KRINIK before the log of the bench has been read: it had repaired itself.
+**Repro:** F:/ai_sandbox/KUMM_TEMP/p55a/coord75paceother0952, r1 and r2.
+
+### EXP-0995 · 2027-01-02 · ❌→✅ · #komp #testing #prompt #evidence
+class: the-words-of-the-thing-looked-at-before
+guard: the record of play.py has the reference beside the words, see.py of .work/coord75 prints both
+**Context:** «The balcony says «Нужен ключ» with the key in the bag», an observation of shift 74 that stood in a bug document.
+**Result:** ❌ The reference beside the words was the front door, the hero stood on the ground below. The same happened to the door of a lower deck an hour later: the words belonged to a door at the other end of Cyrodiil, looked at before the travel. ✅ Both were asked again with the reference.
+**Lesson:** the prompt of the game outlives a travel. An observation of a prompt names the reference first and the words second, and a reference that is not the door in question makes it no observation at all. «Нужен ключ» also stays for a hero who has the key, only the press tells.
+**Repro:** .work/plays/d60rukey74d/BALC4_100.jsonl, .work/plays/d62rudoors75a/DECK2_167.jsonl.

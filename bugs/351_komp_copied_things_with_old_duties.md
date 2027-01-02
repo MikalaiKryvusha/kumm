@@ -23,7 +23,10 @@ The author built his places out of copies of others, and a copied reference keep
 
 tools/pack050/home_update.py. `freed`: the gate and the guard stand for copies of the records of the game without a script, K4497_Free_…, with their lines in the model map. `doors`: 0066A3 gets the door of its neighbour 006707 and a lock of level 20 without a key, 0076DE gets the lock and the key of the door below. Another base, lock or number stops the build. The sailors are copies without the key, the door of the lower deck has a lock of level 80 without one. test_home_update.py, 8 tests on d20, ten broken inputs.
 
-- [ ] seen in the game
+- [x] seen in the game on d62, [Full RU](../testcases/reports/2027-01-02_coord75.md#gate): the three enemies stay disabled, the guard stands in the lighthouse, the fifth house has a light lock, the key of the manor opens the balcony door. Behind that door the hero lands on the ground, [bug 353](353_komp_balcony_of_hillridge.md)
+- [ ] the door of the lower deck 0048AA, its prompt
+
+Point 4 of the symptom, corrected on 2 January 2027 at 09:44 by coordinator 75: the prompt seen on d60 was the one of the front door 0076C7, the hero stood on the ground. The lock without any key was real by the files.
 
 TWINS: audit79 walks every foreign script, key and link of the plugins with new places, .work/audit79/foreign.log and script_routes.tsv, his list is complete, all 24 borrowed locks are in copies.tsv. Suspicion left: LI_EmpireHeart 001153, 00171B and 001725, doors without a way behind them, want 00A26E too, seen from outside they say «Нужен ключ».
 

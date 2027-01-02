@@ -1,6 +1,19 @@
 # KUMM — Project History (the chronicle)
 
 <a id="moved-by-coordinator-73"></a>
+## 2 January 2027 · Coordinator 75
+
+<a id="sheep-bench"></a>
+[OWNER] 2 January 2027 09:39 Minsk, written to audit79 and passed on by him in his letter of 09:39 · «Давай-ка замеряем бенч меняя только овец, есть они или нет» [AI] Four laps of the shore on d62 at the pace of a hero, with the three sheep of Empire Heart, without, with, without. One file changes, `komp_laps.py d62 pace:other pace pace:other pace --other .work/audit79/sheep/LI_EmpireHeart.esp`. Whether the sheep come back is his decision behind the numbers, they left the pack by his word of 1 January 03:34. [/AI]
+
+[OWNER] 2 January 2027 10:42 Minsk, written to audit79 behind the numbers and passed on by him · «Убираем овец» [AI] The three sheep stay out of 0.6.0. The laps: 55.3 and 55.4 frames a second with them, 56.3 and 56.5 without, 3.2 frames less at the pen, .work/audit79/measured_delta.tsv. The ram Loki in the letter to Veeka-La becomes a memory in both languages. [/AI]
+
+<a id="code-audit"></a>
+[OWNER] 2 January 2027 Minsk, written to audit79 and passed on by him in his letter of 10:49 · 09:26 «Ищи баги и дефекты там, где раньше могли не находить и пропускать.» 09:27 «Аудитируй код на оптимальность, красоту и корректность построения его архетектуры.» [AI] His survey of the architecture lies in .work/audit79/architecture.md. [/AI]
+
+<a id="machine-quiet"></a>
+[OWNER] 2 January 2027 10:11 Minsk, to coordinator 75 during the laps · «Можешь лишнее на машине остановить. Хром закрой» [AI] Chrome closed by its own button, two code checkers of the coordinator's chat stopped, pyright and lua-language-server, they had taken up to eight cores during a lap. The pages for his phone, RemoteLLM and NordVPN stay. [/AI]
+
 ## 2 January 2027 · Sections moved out of STATUS.md by coordinator 73
 
 **Done by shift 72, [the report](testcases/reports/2027-01-02_coord72.md):** Full EN d53 and Full RU d54 started and played · the editor of the hero in English · the save on the trunk in both languages and as the first thing of a game started anew · Q7 the death of the hero, Q8 a gate of Oblivion, Q10 ten loads in English · [the camera on horseback](testcases/reports/2027-01-02_coord72.md#rider) with the real wheel, open to him since 30 December · [the cost of the repair](testcases/reports/2027-01-02_coord72.md#laps), 12 and 13 hitches with it, 18 and 21 without it, told in issue 53 · both Fixed editions hold the files of the two that were started on 30 December, the guide apart, so they are not started again. Shift 71: [its report](testcases/reports/2027-01-02_coord71.md).

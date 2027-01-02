@@ -8,11 +8,12 @@ local function yes() return true end
 
 local function run(code)
     local frame, now, loops, timers, errors, calls, busiest, looks = 0, 0, {}, {}, {}, 0, 0, 0
+    local asked, most = 0, 0        -- questions whether a group lives, the most of them in one frame
     local world = {["/Script/Altar.VDressingSwitcher"] = {}, ["/Script/Foliage.InstancedFoliageActor"] = {}}
     local all, handles, refuse = {}, 0, 0
     local function group(distance)
         local g = {alive = true, own = distance, InstanceStartCullDistance = 0, InstanceEndCullDistance = distance}
-        function g:IsValid() return self.alive end
+        function g:IsValid() asked = asked + 1 return self.alive end
         function g:SetCullDistances(from, to)
             assert(self.alive, "a dead group was touched")
             assert(math.type(to) == "integer" and math.type(from) == "integer", "the engine wants whole numbers")
@@ -57,12 +58,12 @@ local function run(code)
     local function wait(ms)
         for _ = 1, ms // 10 do
             frame, now = frame + 1, now + 10
-            local before = calls
+            local before, begin = calls, asked
             for h, t in pairs(timers) do if t.at <= now then timers[h] = nil t.f() end end
             local list = {}
             for h, f in pairs(loops) do list[#list + 1] = {h, f} end
             for _, l in ipairs(list) do if loops[l[1]] then l[2]() end end
-            busiest = math.max(busiest, calls - before)
+            busiest, most = math.max(busiest, calls - before), math.max(most, asked - begin)
         end
     end
     local function idle(what) assert(next(loops) == nil and next(timers) == nil, what .. ": something still works") end
@@ -136,6 +137,13 @@ local function run(code)
     for _, h in ipairs({world[FOLIAGE][2], world[DRESSING][1]}) do h.alive = false for _, g in ipairs(h.groups) do g.alive = false end end
     wait(1500) clean("plants that go") idle("plants that go") right(.4, "plants that go")
 
+    -- A whole forest unloaded in the middle of a journey is thrown away a part at a time, it costs a frame no more than living groups do (audit79, A3).
+    local forest = {} for n = 1, 2500 do forest[n] = 10000 end
+    local wood = holder(DRESSING, forest) Plants.arrive(wood) wait(30)
+    wood.alive = false for _, g in ipairs(wood.groups) do g.alive = false end
+    most = 0 wait(3000) clean("a forest that goes") idle("a forest that goes") assert(most <= Plants.world * 10 + 1, "one frame asked " .. most .. " groups")
+    table.remove(world[DRESSING])
+
     -- A new number in the middle of a pass: the last one stands everywhere.
     Plants.set(1.5) wait(220) Plants.set(.8) wait(2000) clean("two numbers") idle("two numbers") right(.8, "two numbers")
 
@@ -168,7 +176,8 @@ if broken then
         ["no place in the number"] = cut("* 10 + place", "* 10"),
         ["1 keeps the place"] = cut("return x == 1 and distance or ", "return "),
         ["a pass at every step of the pull"] = cut("RetriggerableExecuteInGameThreadWithDelay(resting, Plants.rest, function() if factor ~= laid then everything() end end)", "everything()"),
-        ["all in one frame"] = cut("left = left - 1\n                else", "else"),
+        ["all in one frame"] = cut("left = left - 0.9\n", "\n"),
+        ["dead groups cost nothing"] = cut("            left = left - 0.1           -- the look itself, a group that has been unloaded costs it too\n            if valid(group) then\n", "            if valid(group) then left = left - 0.1\n"),
         ["the shrubs are forgotten"] = cut("    look(FOLIAGE)\n    run(Plants.hand)", "    run(Plants.hand)"),
         ["the ferns are forgotten"] = cut("    look(DRESSING)\n", ""),
         ["a silent holder is missed"] = cut("        look(FOLIAGE)\n        run(Plants.world)", "        run(Plants.world)"),
