@@ -11,6 +11,7 @@ pwsh -NoProfile -NonInteractive -File $S/trial/close_game.ps1 "$pid" || exit 1
 [ -s $side/launcher.txt ] && pwsh -NoProfile -NonInteractive -Command "Get-Process -Id $(tr -dc 0-9 < $side/launcher.txt) -ErrorAction Ignore | Where-Object ProcessName -like 'KrinikOblivionLauncher*' | ForEach-Object { Stop-Process -Id \$_.Id -Confirm:\$false; 'launcher of the run closed' }"
 for i in $(seq 1 60); do [ -e $side/verified.txt ] && break; sleep 1; done
 python -B -X utf8 $S/route_recover.py "$1" "$3" 2>&1 | tail -1
+# The sentence in "WHAT HAPPENED" has to be a whole one, route_recover.py refuses a few words and everything behind it then fails, d71rueyes81b.
 # A refusal leaves the launcher of the run and the receiver of the stand in the game folder, so the lease stays then, d47ruloads69e.
 back=${PIPESTATUS[0]}; [ -e .work/coord33/$1/recovered.txt ] && back=0
 python -B -I -X utf8 testcases/tools/komp_settings_backup.py verify --who kumm-pack15 || exit 1
