@@ -9,6 +9,7 @@
 **House rules 56, point 4, and 63 stay:** a limit is named to him with its proof alone, a finding has a severity and the answer whether it blocks.
 
 🎯 **Next, in this order:**
+   0. 🔴 **Before all else, by his word of 17:43:** [bug 357](bugs/357_release_notes_as_memoirs.md), the page of 0.6.0 is written anew for the player, and the project gets its guards, hooks, skills and canon, so that it never happens again.
    1. A player's report on 0.6.0 goes before everything, a lost thing or save, a crash or a blocked quest is a 0.6.1. Answers to players wait for his word.
    2. 🥇 **0.7.0, first: the bugs,** [his order of 17:17](PROJECT_HISTORY.md#order-of-070), the backlog and whatever auditors find that is critical or unpleasant.
       - [ ] `python -I -X utf8 .work/coord78/open_bugs.py` names 67 open documents, 25 of them say that a build holds their repair. Read each, close it with DONE in the name and the links that lead to it. Plans of 0.6.0 the same way.
