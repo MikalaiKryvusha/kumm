@@ -7,7 +7,7 @@
 
 ## Symptom
 
-KrinikOblivionDeleteSpells lets the player delete a spell. Auto Upgrade Leveled Items by Zebrina trades two rewards of the Mages Guild, Finger of the Mountain and Wizard's Fury, for the stronger form at levels 5, 10, 15, 20, 25 and 30. It removes the old ones and adds the new one without asking whether the hero still knows the old one. So a deleted spell comes back, in its stronger form, up to six times.
+KrinikOblivionDeleteSpells lets the player delete a spell. Auto Upgrade Leveled Items by TheOneTrueRy trades two rewards of the Mages Guild, Finger of the Mountain and Wizard's Fury, for the stronger form at levels 5, 10, 15, 20, 25 and 30. It removes the old ones and adds the new one without asking whether the hero still knows the old one. So a deleted spell comes back, in its stronger form, up to six times.
 
 ## Root cause
 

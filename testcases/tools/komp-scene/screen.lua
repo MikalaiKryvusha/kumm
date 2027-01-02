@@ -292,9 +292,10 @@ if verb == "back" or verb == "delete" or verb == "pick" or verb == "picked" or v
         local button
         for i=0,box:GetChildrenCount()-1 do
             local w=box:GetChildAt(i)
-            if shown(w) and shown(w.Text_ActionName) and w.Text_ActionName:GetText():ToString()=="Delete"
+            local key = shown(w) and shown(w.Text_ActionName) and ({Delete="Shift + LMB", ["Удалить"]="Shift + ЛКМ"})[w.Text_ActionName:GetText():ToString()]
+            if key
                 and shown(w.KeyboardOverlay) and shown(w.InputKey) and shown(w.InputKey.text_block)
-                and w.InputKey.text_block:GetText():ToString()=="Shift + LMB" and valid(w.InputActionWidget) then
+                and w.InputKey.text_block:GetText():ToString()==key and valid(w.InputActionWidget) then
                 local action=w.InputActionWidget.EnhancedInputAction
                 if valid(action) and not action:GetFName():ToString():lower():find("saveload",1,true) then
                     if button then return no("duplicate Delete") end

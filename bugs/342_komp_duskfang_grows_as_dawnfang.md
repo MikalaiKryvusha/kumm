@@ -1,7 +1,7 @@
 # Bug 342 · Auto Upgrade Leveled Items: Duskfang grows as Dawnfang, the Sword of Jyggalag stops for ever
 
 **Status:** 🔧 repaired in the source, not in a pack and not seen in the game yet · **Severity:** S2, a reward of a quest does not do what the mod promises
-**Build:** every Full pack with Auto Upgrade Leveled Items by Zebrina (567), d55 among them, both languages · **Found:** 2 January 2027, 06:29 Minsk, by audit75, the sixth round of the review, .work/audit75/fang.log and pairs.log
+**Build:** every Full pack with Auto Upgrade Leveled Items by TheOneTrueRy (567), d55 among them, both languages · **Found:** 2 January 2027, 06:29 Minsk, by audit75, the sixth round of the review, .work/audit75/fang.log and pairs.log
 **Fixing:** coordinator 72, source in private aa29c0a · the pack d56 and the run by coordinator 73
 **Fix accepted when (observable):** at night a Duskfang of rank 1 is a Duskfang of rank 5 within ten seconds outside a menu behind level 5, and of rank 10 behind level 10, by day the same for Dawnfang
 
@@ -24,4 +24,4 @@ tools/pack050/reward_update.py of the private repository. His text is compiled f
 
 ## Decisions made without the owner
 
-The mistake of an author is repaired in our copy, his standing word. The report to Zebrina is not written.
+The mistake of an author is repaired in our copy, his standing word. The report to TheOneTrueRy is not written.

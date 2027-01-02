@@ -17,7 +17,7 @@ rest. In cmd and sites the same names stand in braces, {LI_EmpireHeart:4772}. ma
                                                           use THING | CAPTION | VERB | loot|dialogue|message|quest|gone|toast
   hold THING | CAPTION | steal|lock     it is seen and it is not to be touched
   menu Inventory|Magic|Map|Journal   pick EXACT NAME    back    window hero
-  delete NAME | No     photograph the English Magic question and cancel, never confirm
+  delete NAME | No     photograph the English Magic question and cancel        delete NAME | Yes or Да     confirm it, the spell leaves the book
   say [SPEAKER |] WORDS           a reply, waits for the answer       offer A | B         exactly these replies     heard WORDS   was said since
   take NAME [n]       from the container                  put NAME [n]        into it, moves the whole row, n is its count
   continue QUEST      close the quest popup               continue? QUEST     if one comes within 3 s
@@ -628,20 +628,25 @@ class Player:
         raise Stop("missing row: " + rest)
 
     def do_delete(self, rest):
-        """Use the verified Delete footer for a highlighted spell and cancel its question."""
+        """Use the verified Delete footer for a highlighted spell. No cancels its question, Yes or Да takes the spell from this disposable hero."""
         name, sep, answer = (x.strip() for x in rest.partition("|"))
-        check(sep and answer == "No" and name, "only No is allowed")
+        check(sep and answer in ("No", "Yes", "Да") and name, "only No, Yes or Да is allowed")
         screen = self.ask("read")
         check(screen["window"] == "hero" and screen["page"] == "Magic", "open Magic first")
         menu = screen["menu"]
-        if not self.checked_rays:
+        if answer == "No" and not self.checked_rays:
             self.do_rays("")
         press = self.act("delete", name, menu)
         check(press["state"] == "sent", "not selected")
-        prompt = f"Delete the spell “{name}”?"
+        prompt = f"Удалить заклинание «{name}»?" if answer == "Да" else f"Delete the spell “{name}”?"
         question = self.until(lambda s: s["window"] == "message", "no delete question")
         labels = [word.strip() for word in question["labels"]]
-        check(labels.count(prompt) == labels.count("No") == 1, "wrong deletion question")
+        check(labels.count(prompt) == labels.count(answer) == 1, "wrong deletion question")
+        if answer != "No":
+            self.act("press", answer, prompt)
+            self.until(lambda s: s["window"] == "hero" and s["page"] == "Magic" and s["menu"] == menu
+                       and not self.act("picked", name, menu).get("item"), "the spell is still in the book")
+            return prompt
         self.do_shot("magic_delete_en")
         self.act("cancel", prompt, "No")
         self.until(lambda s: s["window"] == "hero" and s["page"] == "Magic"

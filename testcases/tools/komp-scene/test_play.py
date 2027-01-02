@@ -281,7 +281,7 @@ class PlayerChecks(unittest.TestCase):
 
     def test_spell_cancel_only(self):
         hero = dict(window="hero", page="Magic", menu="1")
-        for answer, right in (("Yes", True), ("No", False), ("No", True)):
+        for answer, right in (("Maybe", True), ("No", False), ("No", True)):
             subject = "Starlight" if right else "Flare"
             msg = dict(window="message", labels=[f"Delete the spell “{subject}”?", "No", "Yes"])
             p = client(Camera(hero, msg, hero))
@@ -297,6 +297,20 @@ class PlayerChecks(unittest.TestCase):
                     p.do_delete(f"Starlight | {answer}")
                 self.assertLessEqual(p.act.call_count, int(answer == "No"))
                 p.do_shot.assert_not_called()
+
+    def test_spell_confirmed(self):
+        hero = dict(window="hero", page="Magic", menu="1")
+        for answer, question, gone in (("Да", "Удалить заклинание «Свет»?", True), ("Yes", "Delete the spell “Свет”?", True),
+                                       ("Да", "Удалить заклинание «Тьма»?", True), ("Да", "Удалить заклинание «Свет»?", False)):
+            p = client(Camera(hero, dict(window="message", labels=[question, "Нет", "No", answer]), *[hero] * 400))
+            p.act = Mock(side_effect=lambda verb, *_: dict(state="sent", item="7") if verb == "delete" else {} if verb == "press" or gone else dict(item="7"))
+            if "Свет" in question and gone:
+                self.assertEqual(p.do_delete("Свет | " + answer), question)
+                self.assertEqual(p.act.call_args_list[1].args, ("press", answer, question))
+            else:
+                with self.assertRaises(play.Stop):
+                    p.do_delete("Свет | " + answer)
+                self.assertEqual(any(x.args[0] == "press" for x in p.act.call_args_list), "Свет" in question)
 
     def test_red(self):
         self.verify(Camera(chest(red=True)), USE, False, [])
