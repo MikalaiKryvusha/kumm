@@ -26,6 +26,9 @@ export function order(words) {
     return { role: 'coordinator', title, engine, look, prompt: shiftLine(+n) };
   }
   const [title, role = 'helper', engine = ''] = rest;
+  // His word of 2 January 2027, 09:17: a strict audit is a subagent of the chat that runs the work, house rule 31.
+  if (/аудит|ревью|audit|review/i.test(title || '') && role !== 'coordinator')
+    throw new Error('A strict audit gets no chat of its own. Start a subagent in this chat, skill strict-code-review, house rule 31');
   if (role === 'coordinator') throw new Error('A coordinator gets one line and no letter: node tools/open_chat.mjs shift <number> "<title>" [same|claude|codex]. AGENT_GUIDE.md, «The coordinator\'s shift»');
   if (!first || !title || role !== 'helper' || engine || rest.length > 2) throw new Error('usage: node tools/open_chat.mjs <prompt file> "<title>" [helper]');
   return { role, title, engine, look, file: first };
