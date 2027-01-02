@@ -5,6 +5,13 @@
 --   pose                    the nearest visible person is put on the point and turned to the camera
 --   still                   a second later: it freezes, and its nose decides where camera and lamps stand
 --   face DISTANCE [SIDE UP AIM]   the camera before the face, centimetres
+--   look [DISTANCE]         the sitter turns eyes and head to the lens as in a talk, 60 cm before the eyes. Between pose and still, it needs a second of life
+--   look off                no person is told where to look any more
+--   mood KIND STRENGTH      the emotion of a talk: happy, sad, anger, fear, disgust, surprise, neutral. Between pose and still, two seconds of life
+--   away [DISTANCE]         the hero leaves the sitter, 700 cm, and the head comes up. Behind open, for the whole series
+--   level DISTANCE [DOWN]   the camera at the height of the eyes straight before the face, DOWN cm lower for more of the chest
+--   gaze DISTANCE           the camera stands on the line of sight of the two eyes, behind still
+--   lens DEGREES            the angle of the camera, 0 gives back the 78 of the stand, for every face behind it. Nearer than 40 cm the game dissolves a body before the camera, a narrow lens brings it near
 --   next                    this person leaves the picture, for the next one
 --   close                   the lamps go out and away
 -- The lamps are rectangles of 60 cm, the kind a photographer calls a soft box. Nothing is written into the save. [TESTED: 2027-01-02 · d70rueyes81a to d72rusnow81c · testcases/reports/2027-01-02_coord81.md]
@@ -41,6 +48,24 @@ local function nearest()
     end
   end
   return best
+end
+-- The head of a person: its part, the middle between the eyes and the way they look.
+local function eyes_of(who)
+  for _, e in ipairs(who:K2_GetComponentsByClass(StaticFindObject("/Script/Engine.SkeletalMeshComponent"))) do
+    local part = e.get and e:get() or e
+    if valid(part) and part:GetFName():ToString() == "Head Component" and part:DoesSocketExist(FName("FACIAL_L_Eye")) then   -- hair and lashes carry the same bones and an animation of their own
+      local mid, way = {X = 0, Y = 0, Z = 0}, {X = 0, Y = 0, Z = 0}
+      for _, bone in ipairs({"FACIAL_L_Eye", "FACIAL_R_Eye"}) do
+        local p, r = part:GetSocketLocation(FName(bone)), part:GetSocketRotation(FName(bone))
+        local P, Y, R = math.rad(r.Pitch), math.rad(r.Yaw), math.rad(r.Roll)
+        local cp, sp, cy, sy, cr, sr = math.cos(P), math.sin(P), math.cos(Y), math.sin(Y), math.cos(R), math.sin(R)
+        mid.X, mid.Y, mid.Z = mid.X + p.X / 2, mid.Y + p.Y / 2, mid.Z + p.Z / 2
+        way.X, way.Y, way.Z = way.X - cr * sp * cy - sr * sy, way.Y + cy * sr - cr * sp * sy, way.Z + cr * cp   -- the Z axis of the bone, so it is on every person
+      end
+      local n = math.sqrt(way.X ^ 2 + way.Y ^ 2 + way.Z ^ 2)
+      return part, mid, {X = way.X / n, Y = way.Y / n, Z = way.Z / n}
+    end
+  end
 end
 if what == "open" then
   local p, f = hero:K2_GetActorLocation(), hero:GetActorForwardVector()
@@ -86,7 +111,9 @@ elseif what == "still" then
   local head, nose = who.Mesh:GetSocketLocation(FName("head")), nil
   for _, e in ipairs(who:K2_GetComponentsByClass(StaticFindObject("/Script/Engine.SkeletalMeshComponent"))) do
     local part = e.get and e:get() or e
-    if valid(part) and not nose and part:DoesSocketExist(FName("facial_c_skin_nosetip_jnt")) then nose = part:GetSocketLocation(FName("facial_c_skin_nosetip_jnt")) end
+    for _, tip in ipairs({"FACIAL_C_NoseTip", "facial_c_skin_nosetip_jnt"}) do
+      if valid(part) and not nose and part:DoesSocketExist(FName(tip)) then nose = part:GetSocketLocation(FName(tip)) end
+    end
   end
   if nose then
     local x, y = nose.X - head.X, nose.Y - head.Y
@@ -95,7 +122,7 @@ elseif what == "still" then
     st.face = nose
   else st.face = head end
   place()
-  return who:GetFName():ToString() .. " sits"
+  return who:GetFName():ToString() .. " sits" .. (KOMP_MOOD and ", mood written " .. KOMP_MOOD.seen .. " times" or "")
 elseif what == "face" then
   local p, f = st.sitter.Mesh:GetSocketLocation(FName("head")), st.front
   local far, side, up, aim = a or 60, b or 0, c or 0, d or 2
@@ -103,8 +130,76 @@ elseif what == "face" then
   local dx, dy, dz = p.X - x, p.Y - y, p.Z + aim - z
   local hidden = hero.bHidden
   local moved = actions.wcam(("%.1f %.1f %.1f %.2f %.2f"):format(x, y, z, math.deg(math.atan(dy, dx)), math.deg(math.atan(dz, math.sqrt(dx * dx + dy * dy)))))
+  if st.lens and valid(KompPhotoCam) then KompPhotoCam.CameraComponent.FieldOfView = st.lens end   -- wcam puts 78 at every move
   hero:SetActorHiddenInGame(true)
   return tostring(moved) .. " hero was hidden " .. tostring(hidden)
+elseif what == "look" then
+  if arg:find("off", 1, true) then KOMP_GAZE = nil return "nobody is told where to look" end
+  local part, mid = eyes_of(st.sitter)
+  if not part then return "no eyes of a person" end
+  local far = a or 60
+  KOMP_GAZE = {anim = part:GetAnimInstance():GetAddress(), seen = 0, at = {X = mid.X + st.front.X * far, Y = mid.Y + st.front.Y * far, Z = mid.Z}}
+  if not KOMP_GAZE_HOOK then
+    -- ABP_HumanoidHead copies target and switch of the head in BlueprintUpdateAnimation, AimHead. Behind it both are ours for this one person, the pose comes later.
+    KOMP_GAZE_HOOK = RegisterHook("/Game/Dev/AnimationBlueprints/ABP_HumanoidHead.ABP_HumanoidHead_C:BlueprintUpdateAnimation", function(self)
+      local g = KOMP_GAZE
+      if not g then return end
+      local anim = self:get()
+      if anim:GetAddress() ~= g.anim then return end
+      anim.CanAim = true
+      anim.AimTarget = g.at
+      g.seen = g.seen + 1
+    end) or true
+  end
+  return ("looks at %.0f %.0f %.0f"):format(KOMP_GAZE.at.X, KOMP_GAZE.at.Y, KOMP_GAZE.at.Z)
+elseif what == "mood" then
+  -- The emotion of a talk. The person puts her own back on every frame, so ours is written behind her tick and before the face is computed, for this one sitter.
+  local part = eyes_of(st.sitter)
+  local word = (arg:match("^mood%s+(%a+)") or ""):lower()
+  local kind, all = nil, {}
+  StaticFindObject("/Script/Altar.EDialogueEmotion"):ForEachName(function(n, v)
+    local short = n:ToString():match("([^:]+)$")
+    all[#all + 1] = short .. "=" .. tostring(v)
+    if short:lower() == word then kind = v end
+  end)
+  if not part or not kind then return "no eyes of a person or no such mood: " .. table.concat(all, " ") end
+  KOMP_MOOD = {who = st.sitter:GetAddress(), part = part, kind = kind, value = b or 30, seen = 0}
+  if not KOMP_MOOD_HOOK then
+    KOMP_MOOD_HOOK = RegisterHook("/Game/Dev/NPCs/BP_Generic_NPC.BP_Generic_NPC_C:ReceiveTick", function(self)
+      local m = KOMP_MOOD
+      if not m or self:get():GetAddress() ~= m.who or not valid(m.part) then return end
+      m.part.CurrentEmotion.Emotion = m.kind
+      m.part.CurrentEmotion.Value = m.value
+      m.seen = m.seen + 1
+    end) or true
+  end
+  return ("mood %s %.0f of %s"):format(word, KOMP_MOOD.value, table.concat(all, " "))
+elseif what == "away" then
+  -- People follow the hero with the head, to the middle of the body: at 150 cm they look 30 degrees down, at 700 cm 6.
+  local far = a or 700
+  hero:K2_SetActorLocation({X = st.point.X + st.front.X * far, Y = st.point.Y + st.front.Y * far, Z = hero:K2_GetActorLocation().Z + (b or 0)}, false, {}, true)
+  return "the hero stands " .. far .. " cm away"
+elseif what == "level" then
+  -- The camera at the height of the eyes, straight before the face, never from above or below.
+  local _, mid, way = eyes_of(st.sitter)
+  if not mid then return "no eyes of a person" end
+  local far = a or 60
+  local moved = actions.wcam(("%.2f %.2f %.2f %.3f 0"):format(mid.X + st.front.X * far, mid.Y + st.front.Y * far, mid.Z - (b or 0), math.deg(math.atan(-st.front.Y, -st.front.X))))
+  if st.lens and valid(KompPhotoCam) then KompPhotoCam.CameraComponent.FieldOfView = st.lens end
+  hero:SetActorHiddenInGame(true)
+  return ("%s, the eyes look %.1f up and %.1f aside"):format(tostring(moved), math.deg(math.asin(way.Z)), math.deg(math.atan(way.Y, way.X)) - math.deg(math.atan(st.front.Y, st.front.X)))
+elseif what == "gaze" then
+  local _, mid, way = eyes_of(st.sitter)
+  if not mid then return "no eyes of a person" end
+  local far = a or 60
+  local moved = actions.wcam(("%.2f %.2f %.2f %.3f %.3f"):format(mid.X + way.X * far, mid.Y + way.Y * far, mid.Z + way.Z * far, math.deg(math.atan(-way.Y, -way.X)), math.deg(math.asin(-way.Z))))
+  if st.lens and valid(KompPhotoCam) then KompPhotoCam.CameraComponent.FieldOfView = st.lens end
+  hero:SetActorHiddenInGame(true)
+  return ("%s, the eyes look %.1f up and %.1f aside of the face, told %s times"):format(tostring(moved), math.deg(math.asin(way.Z)),
+    math.deg(math.atan(way.Y, way.X)) - math.deg(math.atan(st.front.Y, st.front.X)), KOMP_GAZE and KOMP_GAZE.seen or 0)
+elseif what == "lens" then
+  st.lens = (a or 0) > 0 and a or nil
+  return "lens " .. tostring(st.lens or 78) .. " from the next face on"
 elseif what == "next" then
   if valid(st.sitter) then st.sitter:SetActorHiddenInGame(true) st.sitter:K2_SetActorLocation({X = st.point.X, Y = st.point.Y, Z = st.point.Z - 1500}, false, {}, true) end
   st.sitter = nil

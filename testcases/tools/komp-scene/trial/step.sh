@@ -10,7 +10,7 @@ O=.work/$SEAT S=testcases/tools/komp-scene run=$1 what=$2 file=$3
 n=$(cat "$O/$run.n" 2>/dev/null || echo 1)
 case $what in
 p) bash $S/trial.sh play "$run" "$n" "$file"; code=$?; next=$(sed -n 's/^next //p' "$O/$(basename "$file" .play)_$n.log") ;;
-l) python -B -I -X utf8 $S/trial/lua_once.py "$run" "$n" "$file" "$4" > $O/lua.out 2>&1; code=$?; cut -c1-1500 $O/lua.out; next=$(sed -n 's/^next //p' $O/lua.out) ;;
+l) python -B -I -X utf8 $S/trial/lua_once.py "$run" "$n" "$file" "$4" > $O/lua.out 2>&1; code=$?; cut -c1-6000 $O/lua.out; next=$(sed -n 's/^next //p' $O/lua.out) ;;
 end)
   PYTHONPATH="$S;testcases/tools" python -B -X utf8 $S/route_end.py "$run" "$n" --copies "$O/pair_$run" --voice "${TRIAL_VOICE:-SynthVoiceRu}" || exit 1
   for i in $(seq 1 90); do [ -e "$O/${run}_start.code" ] && break; sleep 1; done

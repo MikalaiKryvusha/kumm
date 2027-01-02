@@ -50,7 +50,7 @@ In the game, `SEAT=coordNN trial.sh`, the disposable hero:
 | G1 | The lodge west of Bruma, clear weather, noon, ten seconds → breath before the hero and a horse. Down to the green grass → none | 54 | [NOT-TESTED] |
 | G2 | Cloud Ruler Temple, a guard beside the hero, clear weather → both breathe. Into the hall → none | 54 | partial, 2 January 20:02, hero and horse at the gate by night and day, [report](reports/2027-01-02_coord81.md#snow), a guard is left |
 | G3 | Full EN, the list of loads with a hero «Криник» → the heading shows the name, a Latin one looks as before | 49 | [NOT-TESTED] |
-| G4 | The altar of essence, three essences of chaos → «(Удача +1)», luck is higher by one, three essences are gone | 59 | [NOT-TESTED] |
+| G4 | The altar of essence, three essences of chaos → «(Удача +1)», luck is higher by one, three essences are gone | 59 | partial, 2 January 20:40, luck 50, 51, 52 by two gifts, three essences gone each time, [report](reports/2027-01-02_coord82.md#altar). The line «(Удача +1)» was gone before the picture, left |
 | G5 | Soul Trap at a rat, a wolf, a bandit, a skeleton and a horse, twice each, filmed at 60 frames → never a frame without the creature | 57 | [NOT-TESTED] |
 | G6 | From the pier of Anvil, aim at the door of the inn, step away, aim again → the name of the inn both times | 46 | [NOT-TESTED] |
 | G7 | GetTimeSeconds before and behind a door, then a stagger, a door, a swing and a block → the swing is cancelled | idea 50 | [NOT-TESTED] |

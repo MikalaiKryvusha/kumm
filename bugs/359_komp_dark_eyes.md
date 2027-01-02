@@ -74,10 +74,12 @@ Controls: with all shadows off, `r.ShadowQuality 0`, the face is bright and the 
 | Light | Nords, Imperials, Bretons, Redguards, Orcs 4.5 | in the build d72, portraits out of the file |
 | Warm and clean | High and Wood Elves. The artists laid amber over the whole white, ScleraCornerDarkRadius 0.1456 against 0.6, and strong veins. Both stay, [his word](../PROJECT_HISTORY.md#elves-old-men-and-light), only ScleraCornerDarkColor becomes lighter. Shades on his page glaza.html: A the game 0.497 0.262 0.150 · B 0.80 0.52 0.30 with 2.6 · **C 0.92 0.74 0.52 with 3.2, advised** · D 1.0 0.90 0.76 with 3.6, for Wood Elves 4.2, 5.2 and 5.8 | 🔴 he chooses on a page with buttons, [his order of 20:15](../PROJECT_HISTORY.md#elves-old-men-and-light), d72 has the numbers of the game |
 | The old | Uriel Septim 2.2 with power 1.0, Jauffre 3.0, both ScleraTint 1 0.93 0.80. With age the white turns darker, yellower and redder, [study of 2014](https://pubmed.ncbi.nlm.nih.gov/25244481/), [review of 2022](https://link.springer.com/10.1038/s41598-022-24403-2) | seen in the studio, in no build. d72 has Uriel 3.2 and Jauffre 4.5 |
-| Like people | Renault 3.2, her power is 1.0 | in d72, not looked at |
+| Like people | Renault, the game 1.35, d72 3.2, her power is 1.0. Seen in four numbers, 1.35, 2.2, 3.2 and 4.5, her white is clean even in the game | 🔴 a row of his page, C is the 3.2 of d72 |
+| With red veins | Umbra 026B1B, MIC_WoodElf_Sick_Eye_F, a wood elf under an ebony mask, amber over the whole white and strong veins. Seen in the four shades of the Wood Elves, the veins stay in all of them | 🔴 a row of his page |
 | Stays | Dark Elves, a black eye with a red iris, ScleraPower 134 · Dremora · Golden Saints · Dark Seducers | seen in the studio |
 | Stays | Khajiit, Argonians, the iris fills the eye · vampires, pale with a red rim | seen in the studio |
-| After a look | Sheogorath 0.8 · the sick, Umbra 026B1B, 019CE0 · ogre, goblin, minotaur, scamp, troll, dog, horse, .work/help81/creatures.tsv | not looked at |
+| Stays | Sheogorath, a yellow eye of a cat, the iris fills it, seen in the studio, run d72rueyes82a · the sick Nord 019CE0, a transparent ghost of a test hall, no player meets him |
+| After a look | ogre, goblin, minotaur, scamp, troll, dog, horse, .work/help81/creatures.tsv | not looked at |
 
 Every one of 2801 NPC records of Full leads to a material, 2281 of them are to be light and none is left without a decision, the tables of help81 in .work/help81: npc_eyes.tsv, eye_materials.tsv, npc_review.tsv.
 

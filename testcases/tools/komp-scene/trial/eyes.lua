@@ -8,8 +8,10 @@
 --   tint R G B               a colour over the white, the old have it warm
 --   human                    the corners of the white as people have them, without the warm rim and the strong veins of the elves
 --   still | alive            the person is frozen for a row of pictures, and lives again
+-- Several orders go in one call, « ; » between them: «near only ; near corner 0.92 0.74 0.52 ; near white 3.2».
 -- A change lies on a material made in the running game, for this one person, and is gone with the next load. Asked for by KUMM bug 359.
 -- [TESTED: 2027-01-02 · d70rueyes81a to d72rusnow81c · testcases/reports/2027-01-02_coord81.md]
+local function one(arg)
 local who, what, a, b, c = arg:match("^(%S+)%s+(%S+)%s*(%S*)%s*(%S*)%s*(%S*)")
 local hero = controller():K2_GetPawn()
 local best
@@ -82,3 +84,9 @@ for _, e in ipairs(parts) do
   end
 end
 return table.concat(out, " ; ")
+end
+local said = {}
+for order in (arg .. " ; "):gmatch("%s*(.-)%s+;%s") do
+  if order ~= "" then said[#said + 1] = one(order) end
+end
+return table.concat(said, " | ")

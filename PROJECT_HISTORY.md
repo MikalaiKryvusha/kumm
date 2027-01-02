@@ -1,5 +1,21 @@
 # KUMM — Project History (the chronicle)
 
+## 2 January 2027 · Coordinator 82
+
+<a id="hotfix-061"></a>
+[OWNER] 2 January 2027 20:50 Minsk, to coordinator 82 · «Если за сегодня...завтра получится пачка хотфиксов, то даю разрешение на промежуточную хотфикс сборку 0.6.1.» [AI] It goes before his word of 20:20, «0.6.1 пока не планируем». A batch of small repairs of 2 and 3 January may become 0.6.1, the rules of a release stay: review, green table, his agreement, his word for the upload. [/AI]
+
+<a id="gaze-into-the-camera"></a>
+[OWNER] 2 January 2027 Minsk, to coordinator 82 · 20:36 «Если не сильно сложно - научись обращать взгляд персонажей в камеру. Может есть в движке такие методы. В диалогах же они умеют смотреть прямо в камеру» · 20:43 «Не забывай конспектировать знания по движку игры, как сказано в твоих руководствах.» · 20:52 «Имей в виду, что камера в диалогах стоит довольно далеко от лиц персонажей - глаза может быть не рассмотреть. О, у тебя близко получилось. Хорошо» · [how it is done](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md#gaze-of-people)
+
+<a id="martin"></a>
+[OWNER] 2 January 2027 Minsk, to coordinator 82, on the pictures of the studio · 20:55 «Давай Мартина снимем. С ним игрок часто будет говорить. Важно, чтобы он красивым был.» · 21:00 «Не за яркие глаза у мартина?» at ScleraBrightness 4.5 · 21:00 «У Императора хорошие глаза получились на том кажде», the picture was the old white, 2.2 with ScleraTint 1 0.93 0.80 · 21:00 «И как-то ты камеру странно поставил, сверху вниз на людей смотришь» · 21:01 «А теперь снизу смотришь, тоже плохо» [AI] A portrait is taken at the height of the eyes, straight before the face. [/AI] · 21:02, Martin at the height of the eyes, earnest: «Вот, отличный снимок Мартина! Так держать.» · 21:03 «Можно им веселое выражение лица, дружелюбное для снимков? Игра умеет и выражением эмоции на лице управлять.» · 21:04 «Не прям смех до ушей, но приятная легкая улыбка, добрый взгляд.» · 21:08, the emotion Happy of the talks: «Дэбильное лицо у мартина. Губы улыбаются, а брови хмурятся»
+
+<a id="studio-photographs"></a>
+[OWNER] 2 January 2027 21:07 Minsk, to coordinator 82 · «Учти, что для релиз ноутсов нужно будет наснимать персонажей красиво, аля студийное фото, красиво поставленный свет и чуть под углом к лицу камера. Покажу референсы ниже.»
+
+[OWNER] 2 January 2027 20:29 Minsk, to coordinator 82 · «Работай сообща с помощником Кодекс. Ты главный, он в помощь. Регулярно с ним списывайтесь.»
+
 ## 2 January 2027 · Coordinator 81
 
 <a id="elves-old-men-and-light"></a>
