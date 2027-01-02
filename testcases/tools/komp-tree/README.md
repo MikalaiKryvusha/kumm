@@ -1,5 +1,12 @@
 # komp-tree · the Christmas tree of Bruma, tools
 
+**Who stands where a body of ours comes,** 2 January 2027, [the runs](../../reports/2027-01-02_coord71.md#sweep). In an open run, SEAT names the folder of the seat with its go.sh.
+
+- `sweep.sh RUN MAIN.lua PLACE` · the hero on every metre inside the crown and on the middle of every present, the bad points are printed, under a minute for 50 points.
+- `aside.sh RUN MAIN.lua PLACE DX DY` · he stands inside first, then the module comes.
+- `loads.sh RUN` · the real path: a save on the spot of the trunk, loaded with the tree gone, with the tree standing and out of another world.
+- `watch.sh RUN TRIAL.lua PLACE X Y LABEL` · who walks where for 65 s. guest.lua sets a citizen inside. inside.lua and hero.lua are the two probes under all of them.
+
 Parent: [the plan](../../../ideas/oblivion/47_christmas_tree.md) · Evidence: [shift 61](../../reports/2027-01-01_coord61.md#tree), [shift 62](../../reports/2027-01-01_coord62.md), [shift 63](../../reports/2027-01-01_coord63.md). Status: they run in the open game of a protected run, no part of the pack.
 
 | File | What it does |

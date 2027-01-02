@@ -1,6 +1,6 @@
 # Bug 341 · The wall round the Christmas tree throws a hero who stands inside it into the sky
 
-**Status:** 🔴 OPEN, holds 0.6.0 · **Severity:** S1, a character can be lost · **Fixing:** coordinator 71, first work of the shift
+**Status:** 🔧 repaired in d50 and d51, seen in the game, closes with the release · **Severity:** S1, a character can be lost
 **Build:** d49 e016c57fac2a, build 7 of KrinikOblivionChristmasTree, public 3e041e7. Never released, d48 and every older build do not have it · **Environment:** Steam 1.512.105.0, Full RU, a disposable hero
 **Found:** 2 January 2027, 02:09 Minsk, by the question of audit70: what happens to a hero who has saved on the spot of the tree before the season and loads in it
 **Evidence:** run d49rufinal70c, op090 to op140, .work/coord70/inside.lua, hero.lua · [the report](../testcases/reports/2027-01-02_coord70.md#inside)
@@ -29,25 +29,33 @@ He stands outside, on his feet, in front of the tree.
 
 ## Root cause
 
-Two solid bodies over the same ground. The engine takes a pawn out of a body it stands in along the shortest way, and with two of them each way leads into the other, so the pushes add up. **Seen:** the three points above. **Read and not seen:** the sentence about the adding pushes.
+**Seen, 2 January 2027, 02:27 to 02:45,** the hero put on 36 to 50 points a place from a standing start, [the table](../testcases/reports/2027-01-02_coord71.md#sweep). Wherever two solid bodies meet or overlap a person who stands in both is thrown, up to kilometres. It was more than the columns of build 7:
 
-Not reproduced yet: a real load. The hero had been flying, the game refused the quick save, and the load brought an older one. So whether the game puts the hero down before or after the tree is made is open, and so is what happens to a citizen whose day begins inside.
+1. The columns over the presents inside the cylinder, 13 bad points of 36 at the window.
+2. The presents and the trunk themselves, solid as they were, inside the cylinder or touching it: one thrown kilometres, one 41 m.
+3. Two presents beside each other without any wall, so in d48 and every older build too: one thrown 13 m.
+4. The cylinder ended at 2.7 m. From its middle the shortest way out is up, the hero stood on its roof at 263 cm.
+
+**The real load is real.** A save made on the spot without a tree, loaded in the season: the game puts the hero there first, the tree comes round him, [d49ruinside71a](../testcases/reports/2027-01-02_coord71.md#real-load).
 
 ## Fix plan
 
 **Goal vector.** Avoid: anybody stands inside a wall of ours. Maintain: nobody walks nearer than 250 cm to the trunk and nobody steps on a present.
 
-- [ ] 1. The real path first, on d49: fell.lua, walk or jump the hero to (36470, -209715), two metres from the trunk of place 1, with the ground under his feet, quick save, quick load. Then the same save out of a game started anew. Read hero.lua.
-- [ ] 2. One body and not two. **The cylinder of 235 cm alone, no columns.** audit70 has reckoned it, .work/audit70/overlap.py: 10 of 15, 18 of 22 and 22 of 29 parcels lie inside it anyway, and no single cylinder round the trunk can take in all of them and leave the chest outside, at the window the chest is 289 cm away and the last parcel 319. A parcel outside can be stepped on then, seen once in 231 cells, which hurts nobody. The places of a saved hero to try include the top of a parcel, place 1, (100, 135) from the trunk.
-- [ ] 3. Nobody inside when it is made: at the arrival the hero goes to a free place in front of the chest when he stands within the radius, K2_TeleportTo, before the cylinder is there. The citizens the same way, one pass over them at the arrival and never again. tree_test.py gets both, with a broken version each.
-- [ ] 4. Proof: points 1 m apart all over the circle at the three places, each from a standing start, a real load at two of them, a cold start, a citizen moved inside. Every one ends on his feet outside. Then walls.sh at the three places and guests.sh once more.
-- [ ] 5. **The way back,** if 2 and 3 do not hold by the morning: build 6 of the tree without walls, `git show 305268d:mods/KrinikOblivionChristmasTree/Scripts/main.lua`. People go through the lower branches then, which costs nobody anything, and KRINIK is told so in the last message. A lost hero weighs more than a citizen between branches.
+- [x] 1. The real path, on d49 and then on d50, [five loads](../testcases/reports/2027-01-02_coord71.md#loads). The game puts the hero down before the tree comes.
+- [x] 2. One body and not two. The cylinder of 235 cm alone stops people, 7 m high so that nobody is left upwards, and everything else of ours answers 0 to the channel of pawns. Presents, chests and trunk still meet an arrow.
+- [x] 3. Nobody of importance inside when it is made: the hero goes in front of the chest that opens at every load that puts him within 255 cm of the trunk, K2_TeleportTo, his face to the tree. A citizen is pushed out to the side by the one body, seen at three points.
+- [x] 4. Proof: 129 points at the three places, real loads at the window, citizens inside, the ways of the evening at all three places.
+- [x] 5. The way back was not needed.
+
+INTENT: the code made two and more solid bodies over one place, the sweep expects nobody thrown, the plan of the tree says that the citizens walk round it and the hero opens the chest.
+TWINS: searched SetCollision and AddComponentByClass in every mod of ours, audit70, .work/audit70/twins.md. No other body of ours stands where somebody can be at a load.
 
 **Risks.** A citizen who comes out of a house does so by a door and not inside the circle, but one who was saved there is. Thrown people are found by walkers.lua, their height is not read there yet.
 
 ## Decisions made without the owner
 
-The wall itself was my decision at 01:12, to keep his word that the citizens walk round the tree. He has not been told of it yet.
+The wall itself, at 01:12, to keep his word that the citizens walk round the tree. That presents let people through, for two presents beside each other threw the hero 13 m in d48 already: a citizen's foot may pass the corner of a small present at the window, once in 145 steps. Both are named to him in the last message of the night.
 
 ## Links
 

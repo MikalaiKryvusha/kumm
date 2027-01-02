@@ -14,7 +14,7 @@ if verb == "start" then
     local hero = controller():K2_GetPawn()
     mine.looks = mine.looks + 1
     for _, a in ipairs(FindAllOf("VPairedPawn") or {}) do
-      if valid(a) and a:GetAddress() ~= hero:GetAddress() and not a.bHidden then
+      if valid(a) and a:GetAddress() ~= hero:GetAddress() and not a.bHidden and not a:GetFName():ToString():find("InventoryPlayer") then      -- the doll of the inventory is nobody
         local p = a:K2_GetActorLocation()
         local dx, dy = p.X - mine.x, p.Y - mine.y
         local d = math.sqrt(dx * dx + dy * dy)

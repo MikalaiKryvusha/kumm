@@ -1,5 +1,9 @@
 # Oblivion Remastered · start here before a game operation
 
+Full RU d50, 2 January 2027: `cmd ShowRaceMenu` opens the character editor in a loaded world, six seconds, no new game needed. .work/coord71/editor.lua reads and presses its tabs and buttons. In short: a button of the character editor takes its default text back when it enters a window, and ShowRaceMenu opens the editor in a loaded world. Look at the picture too, «{ID}» stood where «Импорт» belongs and every count was right. [Evidence](../../testcases/reports/2027-01-02_coord71.md#editor)
+
+Full RU d49, Bruma, 2 January 2027: exactly one body of ours may stop people at one place, every second one that touches it throws whoever stands in both. Every new body is swept before it is composed: `bash .work/coord71/sweep.sh RUN MAIN.lua PLACE` puts the hero on 36 to 50 points, one behind the other, and prints the bad ones in under a minute. aside.sh stands him inside first and lets the module come, guest.lua does it with a citizen. K2_TeleportTo refuses a height inside the ground without a word, K2_SetActorLocation by inside.lua does not. BP_InventoryPlayer is the doll of the menu and no person. [Evidence](../../testcases/reports/2027-01-02_coord71.md#sweep) · [the rule](GAME_ARCHITECTURE_INTERNAL_MAP.md#how-people-walk)
+
 Full RU d49, Bruma, 2 January 2027: two overlapping bodies throw the hero into the sky when he stands inside them, one alone pushes him out gently. inside.lua of .work/coord70 puts him at a point and takes his speed away, hero.lua reads distance and height. First case of every new body: who can already stand there at a load. [Evidence](../../testcases/reports/2027-01-02_coord70.md#inside)
 
 <!-- declared by shift 70 as: a wall nobody sees leads people round a tree --session 36cb8f81-0033-4b91-8d6f-0c10ca036adf -->

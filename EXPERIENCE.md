@@ -19,6 +19,22 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0984 · 2027-01-02 · ❌→✅ · #oblivion #ui #umg #review #method
+class: every-count-right-and-the-words-gone
+mechanized: test_character_hooks.lua of the pack refuses a page that enters the window behind its texts
+**Context:** the finding of an auditor about the editor of the hero, one refused subscription leaves a tab missing. I moved one line, the entry of the page into the window, behind the subscriptions. His test and mine were green, 15 of 15.
+**Result:** ❌ In the game both buttons said «{ID}». A button of the game sets its default text in Construct, and Construct runs when the page enters the window. ✅ One picture showed it. The right order moved the subscriptions and left the building of the page as it was.
+**Lesson:** a repair moves what is new and leaves the order that has worked alone. A double of a widget knows nothing of Construct, so a change in the order of UMG calls is looked at in the game before it is called good. And a repair for a fault nobody has met can break what everybody meets.
+**Trigger:** a line that puts a widget into its parent changes its place → which texts, fonts and brushes were set before it, and what does the picture say?   → link: testcases/reports/2027-01-02_coord71.md#editor
+
+### EXP-0983 · 2027-01-02 · ❌→✅ · #oblivion #tree #collision #method #control
+class: a-plan-that-names-the-wrong-second-body
+mechanized: `testcases/tools` of the pack, tree_test.lua counts the bodies that stop people, exactly one may · `.work/coord71/sweep.sh` puts the hero on every point in the game
+**Context:** bug 341, a hero thrown into the sky inside the walls of the tree. The plan said: take the columns away, one cylinder is one body.
+**Result:** ❌ The cylinder alone still threw him, for the presents and the trunk inside it are solid too, and one that only touched it from outside threw him 41 m. ✅ The control told the rest: the presents of d48, without any wall, threw him 13 m, a fault three shifts old that nobody had looked for. One sentence covers all of it, exactly one body of ours may stop people at one place, and it is one line of code. 50 points take 40 s, so four versions were judged in a quarter of an hour.
+**Lesson:** «one body» is counted over everything we put there and not over the part that was added last. Sweep every point by a program from a standing start, three hand-picked points had called half of this harmless. Sweep the old version too: the control can show that the fault is older than the change that is blamed.
+**Trigger:** «the new part is the culprit» → what does the same sweep say about the version before it?   → link: bugs/341_komp_tree_wall_throws.md, testcases/reports/2027-01-02_coord71.md#sweep
+
 ### EXP-0982 · 2027-01-02 · ❌ · #oblivion #tree #collision #review #method
 class: a-body-made-where-somebody-stands
 none-cheap: which states a new thing can meet at its birth is asked, no tool lists them · the case list of bug 341 holds them for the tree

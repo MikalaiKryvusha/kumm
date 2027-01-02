@@ -325,9 +325,11 @@ if verb == "near" or verb == "aim" then
     if not s.free then return no("the hero is not free") end
     local target
     for _, o in each("VTESObjectRefComponent") do
-        if valid(o) and id(o.FormIDInstance) == one then if target then return no("two such objects") end target = o:GetOwner() end
+        -- A load into the same world leaves hidden twins of a thing behind, bug 335. The player sees one, so that one is meant, and two visible ones are a fault.
+        local a = valid(o) and id(o.FormIDInstance) == one and o:GetOwner()
+        if valid(a) and not a.bHidden then if target then return no("two such objects") end target = a end
     end
-    if not valid(target) or target.bHidden then return no("no such object here") end
+    if not valid(target) then return no("no such object here") end
     local c, e = {}, {}
     target:GetActorBounds(true, c, e, false)
     if e.X + e.Y + e.Z <= 0 then target:GetActorBounds(false, c, e, false) end
