@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0992 · 2027-01-02 · ❌→✅ · #report #handover #tool #release #dry
+class: a-second-tool-beside-an-unnamed-newer-one
+none-cheap: one search before the first line, `ls .work/coord*/release*` and `git log --oneline -- <folder>`
+**Context:** STATUS.md named release65.sh for the day of the release. A dry run showed that it stops at the README, so a new script was written in twenty minutes.
+**Result:** ❌ A tested release66.sh had been committed on 1 January, with the record of his agreement and resumed steps, and no line of STATUS.md led to it. It came to light by a reference inside another tool. ✅ The second script is deleted, STATUS.md names the one in force.
+**Lesson:** a tool that turns out stale has often been replaced already. Look for a later one of the same name in the folders of the later shifts and in git before writing. A seat that replaces a tool changes the line of STATUS.md that names the old one in the same commit.
+**Trigger:** a tool named in STATUS.md fails on its own ground → who touched this matter after the date of the tool?   → link: testcases/reports/2027-01-02_coord74.md#release-steps
+
 ### EXP-0991 · 2027-01-02 · ❌→✅ · #oblivion #ui #settings #stand #red #method
 class: a-red-of-my-own-instrument
 mechanized: `testcases/tools/komp-scene/trial/settings_page.lua value NAME NUMBER` moves the handle with the number

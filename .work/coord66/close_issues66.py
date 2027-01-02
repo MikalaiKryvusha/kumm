@@ -46,8 +46,10 @@ DONE = {
          "On two and a half minutes of the shore road by the Imperial City, frames longer than 50 ms went from 24 to 6."),
     51: ("Камни снова видны в руинах. Герой берёт камень одним нажатием, а через несколько игровых дней вдали от руин камни возвращаются.",
          "The stones are visible in the ruins again. One press takes a stone, and the stones return after several game days away from the ruin."),
-    52: ("С 24 декабря по 7 января ель стоит на площади Брумы, рундучок с подарками и письмом открывается раз в год, вечером к ели приходят горожане.",
-         "From December 24 through January 7 the tree stands on Bruma's square, the chest with gifts and a letter opens once a year, and townsfolk come in the evening."),
+    52: ("С 24 декабря по 7 января ель стоит на площади Брумы, рундучок с подарками и письмом пополняется раз в год, вечером к ели приходят горожане.",
+         "From December 24 through January 7 the tree stands on Bruma's square, the chest gets new gifts and a letter once a year, and townsfolk come in the evening."),
+    53: ("Игра выдержала 80 быстрых загрузок под нагрузкой, по 40 подряд в двух запусках. Без исправления она закрывалась не позже третьей. В «Исправленной ванили» этого исправления нет, причину мы описали автору OblivionPerfFix.",
+         "The game got through 80 quick loads under heavy load, 40 in a row in each of two sessions. Without the fix it closed by the third one. Fixed Vanilla does not have this fix. We described the cause to the author of OblivionPerfFix."),
 }
 
 
