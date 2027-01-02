@@ -66,10 +66,13 @@ def main():
         if not seen:
             row += ["not reached", said.strip().splitlines()[-2][:150] if not passed else ""]
         else:
+            # The words of the prompt come in no fixed order, the title begins with the label of the door: a portal had its verb before its name, d64ruowners76a.
             shown = [w for w in seen["focus"]["words"] if w != "E"]
-            locked = not {"Открыть", "Open"} & set(shown[1:2])
+            title = next((w for w in shown if seen["focus"].get("label") and w.startswith(seen["focus"]["label"])), shown[0])
             verb = next((w for w in shown if w in ("Открыть", "Open", "Использовать", "Use", "Активировать", "Activate")), shown[-1])
-            passed, seen, said = play("DENTER", f"enter {door} | {shown[0]} | {verb}" + (" | key" if locked else ""), "dry", "window world")
+            locked = bool(set(shown) - {title, verb})
+            shown[0] = title
+            passed, seen, said = play("DENTER", f"enter {door} | {title} | {verb}" + (" | key" if locked else ""), "dry", "window world")
             at = [round(v / UNIT) for v in seen.get("at", (0, 0, 0))]
             stop = next((s.strip() for s in said.splitlines() if "STOP" in s), "")
             row += [shown[0], f"{at[0]} {-at[1]} {at[2]}", f"{at[2] - 63 - float(height):+.0f}" if height.strip() else "", "WATER" if "dry" in stop else "", stop[:120]]

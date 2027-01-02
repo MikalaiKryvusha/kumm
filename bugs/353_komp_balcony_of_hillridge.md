@@ -1,6 +1,6 @@
 # Bug 353 · Behind a door that leads onto something a mod has built, the hero falls through it
 
-**Status:** 🔧 repaired in d63 and d64 and seen in the game by ten real doors, one branch not seen, see below · **Severity:** S2, he lands in the water behind an inn of the Imperial City and sixteen metres under the top of a tower
+**Status:** 🔧 repaired in d63 and d64, seen in the game by eleven real doors. The rear door of the lighthouse of Leyawiin fell through the rule in d64, build 5 of the module for d65, not seen in the game yet · **Severity:** S2, he lands in the water behind an inn of the Imperial City and sixteen metres under the top of a tower
 **Build:** every trial of 0.6.0 with Empire Heart (4405), Outer Suburbs (4497) and Wither's Lodge (1797), d62 walked. Not in 0.5.0 and not in Fixed Vanilla, they do not have these mods · **Found:** 2 January 2027, 09:43 Minsk, by coordinator 75 at the balcony of Hillridge Manor, [bug 351](351_komp_copied_things_with_old_duties.md), the class at 10:45
 **Fixing:** this session, coordinator 75
 **Fix accepted when (observable):** the real doors of the balcony, the three doors of the inn of Anvil, the Slaughterfish, the watchtower of the Arcane University and the port of Leyawiin put the hero on the thing before the door, a hero dry and at its height, and he can go back in
@@ -25,6 +25,23 @@ testcases/tools/anvil_dock/production.cpp compiles the header of the pack itself
 - [ ] **Not seen, S3:** d64 remembers the door for 15 seconds and sets the hero on the thing that comes, KrinikAnvilDock build 4. In four arrivals the house was there at once, so the branch has waited and ended only, [runs](../testcases/reports/2027-01-02_coord75.md#late). What it is for: when the world outside has not been loaded yet, the log says «nothing under him», the house comes a moment later and the hero stands before the front door. Seen once, the room entered by `coc` from far away. KRINIK named the cause at 11:22. By the way of a player, in through the front door and out onto the balcony, he stands on it, gap 54.70, kept 1. A player meets it behind a load of a save made inside the manor. Idea: remember the door point when nothing is under him and set him up as soon as the thing is there, as long as the loading screen lasts and he has not moved
 
 TWINS: komp_arrivals.py over all seven plugins with new places. Followers and other people go through the same placement and are left to the game.
+
+<a id="the-lighthouse"></a>
+## The lighthouse of Leyawiin, 2 January 2027, 12:34 to 12:47
+
+**Symptom.** Full RU d64, d64ruowners76a. The hero leaves the bought lighthouse, 25,000 gold, by the rear door 004B17 and lies in the sea, three times of three: once behind a `coc` into the room, twice after an entry from the street by the front door 0074BF. Inside he was set beside the rear door by a console line, the two doors are 69 m apart. Found by door_walk.py, which had not reached this door on d63, the key was missing in its prompt.
+
+**What it was not.** KRINIK asked at 12:43 whether the travels of the stand are to blame, the world may not have warmed up. So I thought too. trial/floor_watch.lua looks every 50 ms: at 12.12 s the hero stands on his marker, 299 units, and the landing 287 is there. At 14.33 s he is 250 units aside, 3.6 m, 54 lower, the landing is still there, then he falls into the sea. `.work/audit80/floor76.log`.
+
+**Root cause.** The game moves everybody onto its navigation mesh behind a door, [as above](#root-cause). Here the next piece of the mesh lies beside the landing over the sea. The rule looked at the depth alone, more than 150 cm, and let a place aside pass without a word, so MSPR.log has no line of this arrival. The offline case even said so: «a step aside or down is the business of the game». audit80 came to the same early return by himself, 12:47.
+
+INTENT: code keeps the door only when the game goes down by more than 150 cm; the player stands on the landing before the door; bug 353 says «puts the hero on the thing before the door, dry and at its height».
+
+**The fix, build 5.** The place of the game is refused when it lies on another floor or when no floor is under it, asked with the capsule of the hero. Only then the door is looked at, and it holds when a thing of a plugin carries him there. With a floor under the place of the game nothing is touched, so benches, beds and the doors of the game keep their ways. And a door with nothing under it waits for its floor also when the game has left the place as it is, its mesh has not come yet either.
+
+- [x] production.cpp against the header of the pack, the measured lighthouse is a case
+- [ ] the real door 004B17, and every high arrival of komp_arrivals.py again, 29 of 40 have never been walked with a rule
+- [ ] a save made inside the manor, loaded as the first thing of a new game, then the balcony
 
 ## Decisions made without the owner
 

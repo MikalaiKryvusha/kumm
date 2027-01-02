@@ -29,7 +29,7 @@ have player Oblivion:8032 1
 have player Oblivion:355ED 0
 have Oblivion:92A3 Oblivion:8032 0
 have LI_EmpireHeart:30BC Oblivion:8032 0
-use LI_EmpireHeart:30BC | Буфет Миврины | Открыть | loot
+use LI_EmpireHeart:30BC | Буфет | Открыть | loot
 
 # No 12F6D8 script on this copy. Preserve the active quest and the bust.
 continue? Эльфийская девица

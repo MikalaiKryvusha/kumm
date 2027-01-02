@@ -19,6 +19,46 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0997 · 2027-01-02 · ❌→✅ · #oblivion #mods #review #class #tool #method
+class: one-field-of-a-copy-repaired-and-the-next-left
+mechanized: `testcases/tools/komp_hero_rooms.py` of this project, exit 1 on a thing of a stranger in a room of the hero
+**Context:** Houses of other authors are built out of pieces copied from the game. Round ten repaired nine copies with the script, the key or the lock of the place they came from, bug 351. On 29 December five copies of quest containers lost their script, bug 325.
+**Result:** ❌ Round eleven found the same pieces with the owner and with the name of that place: the buyer of a manor for 40,000 gold stole from his own box and could not sleep in his bed, and a cupboard called as the journal names it took no bust. Each round had asked for the one field in which the last fault had shown itself. ✅ The owner is taken off where the room belongs to the hero, the name comes from the common piece of the same shape, and a program of a second names every other one.
+**Lesson:** a copied reference or record has a finite list of fields that point back: script, key, lock, owner with rank and global, name, picture, enable parent, target, destination, contents. At the first fault of a copy all of them are asked at once, each by a program over all new places, and the answer «none» is written down for each.
+**Trigger:** a fault of the sort «copied from elsewhere» → which fields can still point there, and which program has asked each of them?   → link: bugs/354_komp_strangers_in_the_manor.md
+
+### EXP-0996 · 2027-01-02 · ❌→✅ · #pm2 #remotellm #environment #service
+class: a-tool-started-with-the-identity-of-its-parent
+none-cheap: one habit, `env -i` with PATH, HOME, USERPROFILE, APPDATA, LOCALAPPDATA, SYSTEMROOT, TEMP in front of every pm2 command of a chat
+**Context:** FileBrowser was to become a service of pm2, the command was given inside a chat of RemoteLLM.
+**Result:** ❌ The chat runs below RemoteLLM, which pm2 itself has started, so its shell carries pm_id=2, name and pm_exec_path. pm2 took the command for a start of remotellm and tried for four minutes to start a second server, which fell on the taken port. The real server, PID 22188, went on. ✅ With a clean environment the new service started at once, the entry remotellm was stopped after its tracked pid had been compared with the one of the server.
+**Lesson:** before a service manager is called from a chat, look at the environment for its own variables. `pm2 save` is never called in that state. The entry remotellm stays stopped until the server is started anew, and until then nobody restarts it after a fall.
+**Repro:** ~/.pm2/pm2.log, 2 January 2027, 12:07:58 to 12:11:57.
+
+### EXP-0995 · 2027-01-02 · ❌→✅ · #komp #testing #prompt #evidence
+class: the-words-of-the-thing-looked-at-before
+mechanized: the record of play.py has the reference beside the words, see.py of .work/coord75 prints both
+**Context:** «The balcony says «Нужен ключ» with the key in the bag», an observation of shift 74 that stood in a bug document.
+**Result:** ❌ The reference beside the words was the front door, the hero stood on the ground below. The same happened to the door of a lower deck an hour later: the words belonged to a door at the other end of Cyrodiil, looked at before the travel. ✅ Both were asked again with the reference.
+**Lesson:** the prompt of the game outlives a travel. An observation of a prompt names the reference first and the words second, and a reference that is not the door in question makes it no observation at all. «Нужен ключ» also stays for a hero who has the key, only the press tells.
+**Repro:** .work/plays/d60rukey74d/BALC4_100.jsonl, .work/plays/d62rudoors75a/DECK2_167.jsonl.
+
+### EXP-0994 · 2027-01-02 · ❌→✅ · #bench #measurement #tool #machine
+class: the-measuring-seat-disturbs-its-own-lap
+mechanized: komp_perffix_bench.py flies a lap again by itself when other processes took more than their share
+**Context:** Four laps for KRINIK, with three sheep and without. The coordinator wrote Python and Lua files beside the first one.
+**Result:** ❌ Up to 8.3 cores were taken. They belonged to pyright and lua-language-server, which the chat itself starts at the first edit of a file and which then read the whole project. ✅ The bench refused the lap and flew it again, both checkers were stopped by their ids, the last three laps ran in silence.
+**Lesson:** «I only write text» is work for the machine when an editor or an agent checks code behind it. Before a measured lap list the processes that are children of the chat and stop the checkers, then write nothing until the lap is over. A spoiled lap is no news for KRINIK before the log of the bench has been read: it had repaired itself.
+**Repro:** F:/ai_sandbox/KUMM_TEMP/p55a/coord75paceother0952, r1 and r2.
+
+### EXP-0993 · 2027-01-02 · ❌→✅ · #komp #doors #navmesh #class #mechanism
+class: a-list-of-places-in-place-of-the-rule
+mechanized: testcases/tools/komp_arrivals.py names every door of a pack whose arrival stands high over the ground, trial/door_walk.py goes through them
+**Context:** On 29 December a hero fell from the quay behind the inn of Anvil into the water, bug 327. The cause was read in the code: behind a door the game sets everybody down on its navigation mesh, and the mesh knows nothing a mod has built. The repair was a list with the two measured places.
+**Result:** ❌ Ten rounds of a strict review and four days later the balcony of a manor showed the same fault, and a search of one minute over the files named 40 doors of 70: an inn of the capital into the water, a tower sixteen metres down, a port. ✅ One rule in place of the list, asked once for an arrival.
+**Lesson:** a cause that is a property of the engine is never repaired at the place where it was seen. Before the fix is written, ask the files for every other place with the same property, and let the rule name the property. «Production covers both» under TWINS was the warning: two of how many?
+**Repro:** [bug 353](bugs/353_komp_balcony_of_hillridge.md), [bug 327](bugs/327_komp_anvil_exit.md).
+
 ### EXP-0992 · 2027-01-02 · ❌→✅ · #report #handover #tool #release #dry
 class: a-second-tool-beside-an-unnamed-newer-one
 none-cheap: one search before the first line, `ls .work/coord*/release*` and `git log --oneline -- <folder>`
@@ -10014,35 +10054,3 @@ none-cheap: a window of the film opens with the keys the game has never seen, on
 **Result:** ❌ `SetControlRotation` turns the camera and leaves eyes and head of the standing hero as they are. ❌ `ObjectRefComponent.TESForm.m_formID` of a creature out of a plugin shows the form of the game that shares its model: 00000fe2 for 0e008ccd, the xivilai of the guild. For creatures of the game itself it is the base. ❌ ArenaMatchCell has no crowd one can see. (Wrong, corrected the same evening: 36 spectators stand there in the dark, EXP-0921.) ❌ The game fell while two held fighters stood on the sand, cause open.
 **Lesson:** three of four plans rested on something read in files. A name of a base is asked where the reference is made, by the number of the reference, and a model is judged by eye.
 **Trigger:** NOT-TESTED beside a key of a shot, and a window with a clock → the key first, in the rest of any other start.   → link: testcases/tools/komp-film4/README.md
-
-### EXP-0993 · 2027-01-02 · ❌→✅ · #komp #doors #navmesh #class #mechanism
-class: a-list-of-places-in-place-of-the-rule
-guard: testcases/tools/komp_arrivals.py names every door of a pack whose arrival stands high over the ground, trial/door_walk.py goes through them
-**Context:** On 29 December a hero fell from the quay behind the inn of Anvil into the water, bug 327. The cause was read in the code: behind a door the game sets everybody down on its navigation mesh, and the mesh knows nothing a mod has built. The repair was a list with the two measured places.
-**Result:** ❌ Ten rounds of a strict review and four days later the balcony of a manor showed the same fault, and a search of one minute over the files named 40 doors of 70: an inn of the capital into the water, a tower sixteen metres down, a port. ✅ One rule in place of the list, asked once for an arrival.
-**Lesson:** a cause that is a property of the engine is never repaired at the place where it was seen. Before the fix is written, ask the files for every other place with the same property, and let the rule name the property. «Production covers both» under TWINS was the warning: two of how many?
-**Repro:** [bug 353](bugs/353_komp_balcony_of_hillridge.md), [bug 327](bugs/327_komp_anvil_exit.md).
-
-### EXP-0994 · 2027-01-02 · ❌→✅ · #bench #measurement #tool #machine
-class: the-measuring-seat-disturbs-its-own-lap
-guard: komp_perffix_bench.py flies a lap again by itself when other processes took more than their share
-**Context:** Four laps for KRINIK, with three sheep and without. The coordinator wrote Python and Lua files beside the first one.
-**Result:** ❌ Up to 8.3 cores were taken. They belonged to pyright and lua-language-server, which the chat itself starts at the first edit of a file and which then read the whole project. ✅ The bench refused the lap and flew it again, both checkers were stopped by their ids, the last three laps ran in silence.
-**Lesson:** «I only write text» is work for the machine when an editor or an agent checks code behind it. Before a measured lap list the processes that are children of the chat and stop the checkers, then write nothing until the lap is over. A spoiled lap is no news for KRINIK before the log of the bench has been read: it had repaired itself.
-**Repro:** F:/ai_sandbox/KUMM_TEMP/p55a/coord75paceother0952, r1 and r2.
-
-### EXP-0995 · 2027-01-02 · ❌→✅ · #komp #testing #prompt #evidence
-class: the-words-of-the-thing-looked-at-before
-guard: the record of play.py has the reference beside the words, see.py of .work/coord75 prints both
-**Context:** «The balcony says «Нужен ключ» with the key in the bag», an observation of shift 74 that stood in a bug document.
-**Result:** ❌ The reference beside the words was the front door, the hero stood on the ground below. The same happened to the door of a lower deck an hour later: the words belonged to a door at the other end of Cyrodiil, looked at before the travel. ✅ Both were asked again with the reference.
-**Lesson:** the prompt of the game outlives a travel. An observation of a prompt names the reference first and the words second, and a reference that is not the door in question makes it no observation at all. «Нужен ключ» also stays for a hero who has the key, only the press tells.
-**Repro:** .work/plays/d60rukey74d/BALC4_100.jsonl, .work/plays/d62rudoors75a/DECK2_167.jsonl.
-
-### EXP-0996 · 2027-01-02 · ❌→✅ · #pm2 #remotellm #environment #service
-class: a-tool-started-with-the-identity-of-its-parent
-none-cheap: one habit, `env -i` with PATH, HOME, USERPROFILE, APPDATA, LOCALAPPDATA, SYSTEMROOT, TEMP in front of every pm2 command of a chat
-**Context:** FileBrowser was to become a service of pm2, the command was given inside a chat of RemoteLLM.
-**Result:** ❌ The chat runs below RemoteLLM, which pm2 itself has started, so its shell carries pm_id=2, name and pm_exec_path. pm2 took the command for a start of remotellm and tried for four minutes to start a second server, which fell on the taken port. The real server, PID 22188, went on. ✅ With a clean environment the new service started at once, the entry remotellm was stopped after its tracked pid had been compared with the one of the server.
-**Lesson:** before a service manager is called from a chat, look at the environment for its own variables. `pm2 save` is never called in that state. The entry remotellm stays stopped until the server is started anew, and until then nobody restarts it after a fall.
-**Repro:** ~/.pm2/pm2.log, 2 January 2027, 12:07:58 to 12:11:57.

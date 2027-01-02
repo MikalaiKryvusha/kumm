@@ -20,7 +20,7 @@ have player Oblivion:355ED 1
 have player Oblivion:8032 0
 have Oblivion:3566E Oblivion:355ED 0
 have LI_EmpireHeart:2138 Oblivion:355ED 0
-use LI_EmpireHeart:2138 | Сундук Метредель | Открыть | loot
+use LI_EmpireHeart:2138 | Сундук | Открыть | loot
 
 # d20ru60a op018 is the stack precedent. The copy must never transfer the diary.
 continue? Победит лучший вор

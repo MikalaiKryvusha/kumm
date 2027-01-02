@@ -20,15 +20,15 @@ back
 go coc IWWoolWatcherHouse
 cell LI_EmpireHeart:2102
 near LI_EmpireHeart:2138
-hold LI_EmpireHeart:2138 | Сундук Метредель | steal
-reject use LI_EmpireHeart:2138 | Сундук Метредель | Открыть | loot => red
-hold LI_EmpireHeart:2138 | Сундук Метредель | lock
-reject use LI_EmpireHeart:2138 | Сундук Метредель | Открыть | loot => locked
+hold LI_EmpireHeart:2138 | Сундук | steal
+reject use LI_EmpireHeart:2138 | Сундук | Открыть | loot => red
+hold LI_EmpireHeart:2138 | Сундук | lock
+reject use LI_EmpireHeart:2138 | Сундук | Открыть | loot => locked
 # KIT_167 in d20enfull61a lost both the red prompt and Easy after this one command.
 cmd "{LI_EmpireHeart:2138}".setownership
 aim LI_EmpireHeart:2138
 have LI_EmpireHeart:2138 Oblivion:A 0
-use LI_EmpireHeart:2138 | Сундук Метредель | Открыть | loot
+use LI_EmpireHeart:2138 | Сундук | Открыть | loot
 put Отмычка
 have player Oblivion:A 0
 have LI_EmpireHeart:2138 Oblivion:A 1
