@@ -35,3 +35,17 @@
 ## Done so far
 
 Public main 1698053, 5f54c22, 88c2e87, aa61749 and 8ec42fc, the page of the release with them: one picture of the tree, no list of gifts, «дополняют», the table named in full, the shore road in one line. Three rules in the checklist, 9712f12a.
+
+## ✅ The four measures, decided by KRINIK
+
+[OWNER] 2 January 2027 Minsk · 17:47 «Как исправить наш проект, чтобы ты впредь не допускал такой ошибки, а делал сразу правильно?» · on the four points below, the same minute: «Исправляй, передай координатору новому»
+
+They take the place of steps 2 to 6 above. Coordinator 79 carries them out, behind the page.
+
+- [ ] 1. **One sample in place of a pile of rules.** The page of 0.6.0 in the style of Steam, once he has approved it, and five pairs «было, стало» of 2 January. The points of the checklist on text shrink into it.
+- [ ] 2. **The notes are written by somebody who did not build.** A fresh chat gets the list of what a player receives, the sample and the pictures, no reports, no bugs. Into the canon and a skill.
+- [ ] 3. **A gate on the text itself** in `komp043_publish.py check` and `publish` and on a Write of docs/releases: length of a point, size against the last releases, words of our workshop. Seen red on 0.6.0.md of 89734f2, green on the sample.
+- [ ] 4. **He sees the page before the word «Релизим».** House rule 63, point 0: he is asked with the link to the page and never with a row «страница зелёная». A guard for it where one is possible.
+- [ ] 5. README, guide and films go the same way: sample, fresh author, check, his eye.
+
+**Why one more reminder is not enough:** at 16:19 the line «Пункт говорит, что получает игрок, и не объясняет устройство мода» stood on the screen of coordinator 78, behind his reading of the page, and he did not hold the text against it. He counted pictures, links and points.
