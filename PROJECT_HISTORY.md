@@ -5,6 +5,15 @@
 <a id="plan-070"></a>
 [OWNER] 2 January 2027 16:53 Minsk, to coordinator 78, on 0.7.0 · «продвинуться по переделке кривых скилов. Взять, например, всю магию в 0.7.0, как вариант, может ты другое предложишь что-то» · «пофиксить баги, которые есть в беклоге» · «продвинуться дальше по генератору NPC и по качеству предметов (в 0.7.0 не войдёт, но продвинуться хотя бы дальше в реализации этих механизмов)» · «Что предлагаешь ты, какой состав органично на твой взгляд, было бы хорошо брать на 0.7.0?» · 16:55, on the bonfire of Maslenitsa, [idea 53](ideas/oblivion/53_maslenitsa_bonfire.md) [AI] The generator and the quality of things leave 0.7.0 and go on beside it on their branches. The contents of 0.7.0 are talked over, nothing is decided yet. [/AI]
 
+<a id="mana-of-a-spell"></a>
+[OWNER] 2 January 2027 17:22 Minsk · «Цена заклинаний в виде манны должна быть больше от силы заклинаний, и должна уменьшаться от навыка в данной школе магии. То есть, два фактора работают в противофазе и формируют кривые и итоговую кривую.» · 17:23 «29 октября 2027 Дивали - берём» · on the pumpkins «Тыквы нужны будут хелоуинские, с вырезами страшных морд. … И внутри полость нужна будет, чтобы свечи внутрь поставили, и чтобы эти вырезы страшных морд светились. Погугли и накачай себе локально референсов.» [AI] The mana stands in epic 176, the pumpkins in idea 55. [/AI]
+
+<a id="hearing-and-three-skills"></a>
+[OWNER] 2 January 2027 17:19 Minsk, to coordinator 78 · on Block, Hand to Hand and Armorer, proposed for 0.8.0: «Я думал, мы сделали это в 0.6.0. … Берем это приоритетом #2 в 0.7.0 наравне со скилами магии.» · on the alarm distance: «Я хотел, чтобы мы придумали универсальную и мощную но простую систему трассировки пути для распространения звуков. Эта система поможет дать правильный реалистичный слух всем NPC в любых локациях, от открытой местности, до леса, пещер, городов, интерьеров домов.» [AI] The three skills stand beside magic as priority 2 of 0.7.0. That they were not in 0.6.0 stood in epic 176 since 30 December and nobody had told him. The hearing is one system for every place and not two radii. [/AI]
+
+<a id="order-of-070"></a>
+[OWNER] 2 January 2027 17:17 Minsk, to coordinator 78, on the proposed contents of 0.7.0 · «"🐞 Ошибки из беклога" это приоритет #1 для версии 0.7.0 + то, что критического и неприятного будут находить аудиторы.» · «✨ Вся магия, шесть школ сразу - это приоритет #2 на версию 0.7.0» [AI] The order of the version: first the bugs of the backlog and what auditors find that is critical or unpleasant, then all six schools of magic. Not answered yet: cheaper alone or stronger too, Diwali. [/AI]
+
 <a id="feasts-of-the-year"></a>
 [OWNER] 2 January 2027 16:55 to 17:11 Minsk, on feasts in the world of the game · his words stand in [idea 55](ideas/oblivion/55_feasts_of_the_year.md) and [idea 53](ideas/oblivion/53_maslenitsa_bonfire.md) [AI] The bonfire of Maslenitsa has to be public before 8 March 2027, in 0.7.0 or 0.8.0, on a field outside of a town. Halloween is done without fail. Kupala, Dazhynki and the lights on the water are ideas taken. [/AI]
 

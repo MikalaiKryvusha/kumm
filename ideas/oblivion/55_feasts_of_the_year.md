@@ -19,13 +19,19 @@
 | Dazhynki | end of the harvest, Harvest's End in Tamriel, day to be read | figures of straw along the road, the last sheaf | taken |
 | Halloween | 31 October, Witches' Festival is 13 Frostfall | carved pumpkins with candles inside | 🔴 done without fail |
 | Lights on the water | November, the day moves | baskets with candles on a river | taken |
-| Diwali | 29 October 2027 | small oil lamps on steps, a pattern on the ground | talked over, not taken |
+| Diwali | 29 October 2027 | small oil lamps on steps, a pattern on the ground | taken, 17:23 |
 
 ## What was read on 2 January 2027
 
 - Oblivion.esm has HayBail01, DUNHay, TargetHay01, CropWheat01, Pumpkin01, CropPumpkin01, FlowerBouquet01, RowBoat01, twenty ferns, CRTdragonLamp01, 37 banners and 67 candles, `.work/coord78/props.py`. No lantern of paper, no scarecrow, no heart, no sheaf. Names of models of the old file, their look in the remaster was not seen.
 - People in the streets by their schedules, `testcases/tools/komp_who_is_outside.py`: in the evening six in Chorrol and in Bravil, four to six in Skingrad, three to five in Cheydinhal, nine in Bruma.
 - Twenty-five views of four towns from above, run d70rutowns78a, .work/plays/d70rutowns78a. The square at the gate of Chorrol with the statue is the largest paved one of them.
+
+## The pumpkins of Halloween
+
+[OWNER] 17:23 · «Тыквы нужны будут хелоуинские, с вырезами страшных морд. … И внутри полость нужна будет, чтобы свечи внутрь поставили, и чтобы эти вырезы страшных морд светились.»
+
+So a model of our own: a shell with a wall one sees in the cut, a hollow for a candle of the game, a lid, several different faces. The light comes out of the cuts by the candle inside. 29 free photos with authors and licences lie in F:/ai_sandbox/KUMM_TEMP/refs/halloween, LIST.md, eleven photos of straw figures in refs/dazhynki, those are foreign and for the eye alone, never for a repository.
 
 ## First question to the game
 

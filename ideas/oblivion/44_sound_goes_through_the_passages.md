@@ -40,3 +40,11 @@ Capture the route and response during the gameplay check under [rule 4](../../HO
 1. Situation. Two rooms side by side, the way between them is 60 m long. Action. The hero fights in one. Result. The people of the other room, 5 m away through the wall, stay where they are, those at 14 m along the corridor come. Check. The stand reads who has joined.
 2. Situation. The same fight, a door stands between. Action. It is closed, then open. Result. The closed one swallows a part of the way the sound can go. Check. The same count, twice.
 3. Situation. The worst fight of the measuring route. Action. The frame is measured with and without the module. Result. All mods together stay below 1 ms on the game thread, peaks included, house rule 7. Check. A-B-A-B with the game in front.
+
+## The system he wants, 2 January 2027
+
+[OWNER] 17:19 Minsk · «Я хотел, чтобы мы придумали универсальную и мощную но простую систему трассировки пути для распространения звуков. Эта система поможет дать правильный реалистичный слух всем NPC в любых локациях, от открытой местности, до леса, пещер, городов, интерьеров домов.»
+
+- [ ] One rule for open land, wood, cave, town and house, no table of places.
+- [ ] Simple, and asked at a sound alone, never in every frame, house rules 7 and 41.
+- [ ] The scheme and the experiment are shown to him before the code. His 14 and 57 metres stay the measure for open ways.

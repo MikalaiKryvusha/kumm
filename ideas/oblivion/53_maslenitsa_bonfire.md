@@ -33,4 +33,4 @@ So: open ground outside of a town, and people who live beside it. Counted by `.w
 | Weynon Priory and Odiil Farm by Chorrol | 5, a shepherd and farmers among them, the main quest attacks the priory | 150 m |
 | Pell's Gate with the farm of 0.6.0 | 3 of the game and those of the mod | 590 m |
 
-[AI] Proposed to him: the fields of Skingrad. Not seen in the game yet, the views are taken next. Bruma has the tree. The squares of four towns were filmed first, run d70rutowns78a, a fire as big as he means does not belong there.
+[AI] Proposed to him: the fields of Skingrad. Seen from above on 2 January, run d70rufarms78b, UE -108356 -10927 8837: two fenced vineyards, sheds, the road, grass, the wall of the town close by. Odiil Farm is smaller and stands in a wood, Water's Edge and Pell's Gate lie under trees. His choice is open. Bruma has the tree. The squares of four towns were filmed first, run d70rutowns78a, a fire as big as he means does not belong there.
