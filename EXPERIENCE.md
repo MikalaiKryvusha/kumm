@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0989 · 2027-01-02 · ❌ · #report #owner #claims #method
+class: a-result-written-before-the-run
+none-cheap: whether a sentence is ahead of its run is known to the writer alone
+**Context:** the line about the review in the list for KRINIK, written while the last pack was still being composed.
+**Result:** ❌ It said «everything found is repaired and checked in the game». Two of ten repairs had only run on paper. The check of auto mode refused the edit.
+**Lesson:** a line for him is written behind the run it speaks of, and it names what was seen and what was only calculated. A draft for later belongs into the working folder and not into his document.
+**Trigger:** «all», «everything», «checked» in a text for him → which run shows the last of them?   → link: testcases/reports/2027-01-02_coord73.md#found
+
 ### EXP-0988 · 2027-01-02 · ❌→✅ · #oblivion #ui #frames #timeout #native #method
 class: patience-counted-in-frames
 none-cheap: searched `maxFrames`, `frames <`, `ticks <` in our mods on 2 January, no other site · test_ui.py refuses the old limit

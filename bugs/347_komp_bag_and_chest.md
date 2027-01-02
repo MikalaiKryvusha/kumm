@@ -1,6 +1,6 @@
 # Bug 347 · Little Locations: the bag ignores «Stop searching», the talking chest never asks for the best tales
 
-**Status:** 🔧 repaired in the source, in the pack d58 · **Severity:** S3, no thing and no quest is lost
+**Status:** 🔧 repaired in d58, the chest seen in the game, the bag proven by its bytes, closed with the release · **Severity:** S3, no thing and no quest is lost
 **Build:** every Full pack with Little Locations, the bag in English alone, the chest in both languages · **Found:** 2 January 2027, 07:40 Minsk, by audit76, findings 4 and 5 of round seven, .work/audit76/audit.md
 **Fixing:** this session
 **Fix accepted when (observable):** a hero with Personality 70 and Speechcraft 50 chooses «Рассказать историю» at the chest and is offered «Баллада», «Свиток», «Две луны» and not the tales of a merchant. In English «Search», then «Stop searching» at the bag gives nothing
@@ -16,7 +16,7 @@ tools/pack050/author_scripts.py, `stuffed` and `told`, the way of [bug 345](345_
 
 test_author_scripts.py: 24 of 108 tales wrong before in each language and none now, 8 of 12 looks into the bag wrong before and none now.
 
-- [ ] the run of d58: the chest in Russian. The bag is not played again, its states are all run from the compiled bytes and the bucket of the same mod was seen in d57
+- [x] the run of d58, [the chest in Russian](../testcases/reports/2027-01-02_coord73.md#last): the epic tales, a Varla stone, closed for the day. The bag is not played again, its states are all run from the compiled bytes and the bucket of the same mod was seen in d57
 
 TWINS: audit76 has walked every script of the pack that gives, takes or changes something, .work/audit76/audit.md, none left.
 

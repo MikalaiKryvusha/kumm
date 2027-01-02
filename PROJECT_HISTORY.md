@@ -1,5 +1,18 @@
 # KUMM — Project History (the chronicle)
 
+<a id="moved-by-coordinator-73"></a>
+## 2 January 2027 · Sections moved out of STATUS.md by coordinator 73
+
+**Done by shift 72, [the report](testcases/reports/2027-01-02_coord72.md):** Full EN d53 and Full RU d54 started and played · the editor of the hero in English · the save on the trunk in both languages and as the first thing of a game started anew · Q7 the death of the hero, Q8 a gate of Oblivion, Q10 ten loads in English · [the camera on horseback](testcases/reports/2027-01-02_coord72.md#rider) with the real wheel, open to him since 30 December · [the cost of the repair](testcases/reports/2027-01-02_coord72.md#laps), 12 and 13 hitches with it, 18 and 21 without it, told in issue 53 · both Fixed editions hold the files of the two that were started on 30 December, the guide apart, so they are not started again. Shift 71: [its report](testcases/reports/2027-01-02_coord71.md).
+
+📊 **The lap through Bruma,** his word of 15:19: 47.9 FPS without the tree, 48.5 with it, the spread of two equal laps is two to three frames. [Table](testcases/reports/2027-01-01_coord63.md#lap). Told to him.
+
+🌬 **2. The breath of build 5** is in d41 and later, [bug 336](bugs/336_komp_breath_black_squares.md). **KRINIK likes it,** his word of 17:32 on 1 January, so the breath is closed for 0.6.0.
+
+🟢 **0.6.0 waits for the tree and for build 5 of the breath, then for his word.** Issue 27 has its progress line about build 5 since 13:14, the tree wants an issue of its own. One thing was tried twice and not measured, what a cloud of breath costs at its first appearance in front. Known is 23 to 38 ms once in the first minute of a scene, on the hidden desk. By rule 63 it holds nothing up.
+
+KNOWLEDGE of the shifts 67 to 71, moved: Shift 71 · one body alone may stop people, a button of the editor loses its words when it enters a window, ShowRaceMenu, EXP-0983 and EXP-0984, game map, ROUTES.md, the probes in testcases/tools/komp-tree. Keep .work/coord71. Shift 70 · how people walk and what a wall does to a hero inside it, the game map, ROUTES.md, EXP-0981 and EXP-0982 · the record reader keeps its cache by the digest of the pack, the internal map. Keep .work/coord70. Shift 69 · the cause of the crash and how a race is asked, EXP-0980, bugs/340, researches/oblivion/quick_load_crash_340.md, the game map. A run without a world is recovered by recover.sh, it keeps the lease when it refuses. Keep .work/coord69. Shift 68 · a pair and its protection, [game map](games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md#the-pair-of-a-thing) and researches/oblivion/quick_load_crash_340.md#the-protection-of-a-paired-actor, a good reading is no cause, EXP-0979, recover.sh ends the waiting processes of a start. Shift 67 · a start of Windows as a mark for a moved clock, ideas/oblivion/47_christmas_tree.md#clock-guard, a save at the inn .work/coord68/inn.sav. Earlier: EXP-0968 to EXP-0970, EXP-0964 and EXP-0965, [game routes](games/OblivionRemastered/ROUTES.md), [automation](testcases/GAME_AUTOMATION.md), [prior queue](PROJECT_HISTORY.md#coord60-queue). trial/stand_by.lua for a thing with a glow. Nothing runs beside a measured lap, not even the hooks of a busy chat. Keep .work/coord59, .work/coord60, .work/coord61/mesh, .work/coord62, .work/coord66, .work/coord67, .work/coord68, the pictures of .work/plays/d40rutree62b, .work/agent_tools and pre-existing unrelated changes. Shared ledger 1288 inherited entries. No blanket waiver.
+
 <a id="coord68-words"></a>
 ## 1 January 2027 · Coordinator 68
 
