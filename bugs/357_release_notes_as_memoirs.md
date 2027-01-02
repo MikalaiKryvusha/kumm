@@ -57,7 +57,8 @@ They take the place of steps 2 to 6 above. Coordinator 79 carries them out, behi
 - [x] 18:03, «выросли новые дома»: 36 Russian lines written anew after the manuals were read, which should have come first. Coordinator 79 had looked for them at a wrong path and written without them.
 - [x] 18:16, «Разговор с Илавом начинается вовремя»: eighteen repairs in Russian and seventeen in English say where, what was before and how it is now. The limit of size in the gate went from 1.3 to 1.6 for it, the refused page had 2.9.
 - [ ] Why did no hook stop that? `tools/hooks/style-gate.mjs --cyrillic` asks for the manual before Cyrillic goes into a file, and a Write of .work/coord79/ru.md passed it. Let it ask for docs/releases and for every draft of them.
-- [ ] His yes to the page, then it is the pattern and the old points of the checklist about the text are folded into it.
+- [x] His yes to the page, [2 January, 18:53](../PROJECT_HISTORY.md#answers-076): it is the pattern.
+- [ ] The old points of the checklist about the text are folded into the pattern.
 - [x] The gate on the text, testcases/tools/komp_notes_text.py: 39 faults on the page of 89734f2, none on 0.5.0 and on the new one, test_komp_notes_text.py. It stands in `komp043_publish.py check` and `publish`.
 - [ ] The same gate at a commit of docs/releases in the public repository, beside media-gate.mjs commit-msg.
 - [ ] The fresh author: an order for a chat that gets the list of what a player gets, the pattern and the pictures, and no reports. A subagent is no fresh reader: the hook of KAIF makes it read the whole canon first.

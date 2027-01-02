@@ -1,5 +1,19 @@
 # KUMM — Project History (the chronicle)
 
+## 2 January 2027 · Coordinator 81
+
+<a id="codex-helper-81"></a>
+[OWNER] 2 January 2027 18:55 Minsk, to coordinator 81 · «Подними помощника кодекс. Работайте вдвоем. Ты главный координатор, ведёшь разработку. Он твой сотрудник, помогает тебе с исследованиями, тестированием, программированием и так далее. Регулярно общайтесь с ним.»
+
+<a id="answers-076"></a>
+[OWNER] 2 January 2027 18:53 Minsk, five answers on [interview 076](interviews/interview_076_komp070_roadmap.md)
+
+1. The order of the bugs: A, small ready repairs, steam over snow, the eyes of people, then the standstill and the load.
+2. What if not everything is ready by the end of February: «Вы успеем сделать 0.7.0 к середине Января. Не переживай.» The aim of 0.7.0 is the middle of January 2027.
+3. Reflections behind the bow with rays off: «Не чинить ни в 0.7.0 ни в других версиях. Откладываем на неопределенный срок.»
+4. Snow and buttons of the launcher: A, he sees neither fault any more.
+5. The page of 0.6.0 as the pattern for the next releases: A, yes.
+
 ## 2 January 2027 · Coordinator 80
 
 <a id="least-work"></a>

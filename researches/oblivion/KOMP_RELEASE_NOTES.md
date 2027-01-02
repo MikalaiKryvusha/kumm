@@ -9,7 +9,7 @@
 
 ## Как звучит строка · слова Николая от 2 января 2027
 
-Образец по форме: [страница 0.6.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/blob/main/docs/releases/0.6.0.md), переписанная 2 января после его замечаний. [AI] Эталоном она станет после его одобрения. [/AI] Причина и меры: [баг 357](../../bugs/357_release_notes_as_memoirs.md).
+Образец по форме: [страница 0.6.0](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/blob/main/docs/releases/0.6.0.md), переписанная 2 января после его замечаний. Николай утвердил её образцом для следующих выпусков 2 января 2027 в 18:53, [его ответ](../../PROJECT_HISTORY.md#answers-076). Причина и меры: [баг 357](../../bugs/357_release_notes_as_memoirs.md).
 
 | Правило | Было | Стало | Его слова |
 |---|---|---|---|

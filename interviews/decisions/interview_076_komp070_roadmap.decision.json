@@ -1,0 +1,37 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_076_komp070_roadmap.md",
+  "by": "Mikalai Kryvusha (KOT KRINIK)",
+  "at": "2027-01-02T15:53:41.842Z",
+  "atHuman": "2 января 2027, 18:53 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    },
+    "Q2": {
+      "choice": "D",
+      "text": "Вы успеем сделать 0.7.0 к середине Января. Не переживай.",
+      "comment": ""
+    },
+    "Q3": {
+      "choice": "D",
+      "text": "Не чинить ни в 0.7.0 ни в других версиях. Откладываем на неопределенный срок.",
+      "comment": ""
+    },
+    "Q4": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    },
+    "Q5": {
+      "choice": "A",
+      "text": "",
+      "comment": ""
+    }
+  },
+  "rev": "033c4477c462794b6770966634f55bdf8d2be2383e3594055853b419bf854b8a",
+  "revAfter": "caa859fdf38f340fc5c9b1538247c469d0941cf9d4c310a1a2b186f1bd4ac246"
+}
