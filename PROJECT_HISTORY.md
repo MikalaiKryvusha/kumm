@@ -1,5 +1,19 @@
 # KUMM — Project History (the chronicle)
 
+## 2 January 2027 · Coordinator 77
+
+<a id="severity-and-blockers"></a>
+[OWNER] 2 January 2027 15:23 Minsk, in the chat of audit83 · «Просто находки нужно уметь ранжировать по степени критичности и блокер/не блокер текущего релиза. Что-то критичное и блокирующее важный функционал - нужно чинить в текущей версии. Всякие мелочи косметические - заводятся тикетами и откладываются на будущее. Ты же знаешь это всё по ISTQB.» · 15:21 «Ну так твоя же задача как аудитора проверить ВСЮ СБОРКУ» · 15:25, passed on by audit83 «Передай это координатору. Если это не так в ваших руководствах проекта, то следует их подкорректировать» [AI] It takes the place of [his word of 13:39](#green-before-asking) in one point: a small finding no longer starts another build or another round. The rule stands in house rule 63, point 0. [/AI]
+
+<a id="quality-before-haste"></a>
+[OWNER] 2 January 2027 14:44 Minsk, to coordinator 77 · «Если мы сегодня не выпустим 0.6.0 исправную, это будет грандиозный наш провал» · 14:47 «Не торописька, делай качественно.» [AI] A working release today, and the time of day does not hurry a repair. [/AI]
+
+<a id="ladders-with-captions"></a>
+[OWNER] 2 January 2027 14:57 Minsk, on the ladders of Leyawiin · «Ну нужно чтобы были интерактивные подписи» · 14:46, on MoveTo in place of the door «Звучит логично, если это нативный способ, которым сама игра в других похожих местах пользуется.» [Bug 356](bugs/356_komp_ladders_without_an_end.md).
+
+<a id="news-of-the-tree"></a>
+[OWNER] 2 January 2027 15:19 Minsk · «может мы можем сообщить игроку при генерации ели в бруме, что "Жители Брумы нарядили новогоднюю ель" ?» · 15:21 «Не, MessageBox мне больше нравится. Покажи визуально, как это выглядит, пожалуйста.» · 15:26 «После "Ель." Напиши "Под Елью есть подарок!"» [AI] The window of the game with one button, shown to him at 15:22 with his words in it. Once in a season for every hero, under the open sky and behind the end of the loading screen: a window below a loading screen could hold the game. [/AI]
+
 ## 2 January 2027 · Coordinator 76
 
 <a id="release-today"></a>

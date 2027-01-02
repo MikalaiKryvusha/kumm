@@ -383,7 +383,7 @@ class Player:
 
     def do_use(self, rest):
         ref, words, focus = self.words(rest)
-        check(len(words) == 3 and words[2] in ("loot", "dialogue", "quest", "message", "gone", "toast"),
+        check(len(words) == 3 and words[2] in ("loot", "dialogue", "quest", "message", "gone", "toast", "moved"),
               "use requires an expected result")
         title, action, desired = words
         check(focus["words"].count(action) == 1, f"another action {focus['words']}")
@@ -395,10 +395,16 @@ class Player:
         check(not unsafe, " and ".join(unsafe))
         check(set(focus["words"]) == {"E", title, action}, "unexpected HUD text")
         check(desired != "toast" or self.after == "toast", "name the following toast")
+        start = self.ask("read") if desired == "moved" else None
         self.act("use", ref, "\t".join(sorted(focus["words"])))
         self.speaker = self.conversation = self.heard_in = None
         if desired == "toast":
             return "waiting for toast"
+        if desired == "moved":
+            # A ladder whose script moves the hero inside one world, bug 356: a loading screen of two seconds, no load event. It has to end by itself.
+            pressed = self.clock()
+            seen = self.until(lambda s: s["free"] and s["world"] == start["world"] and max(abs(a - b) for a, b in zip(s["at"], start["at"])) > 100, "the hero is not at another place or the screen stays", 20)
+            return f"{max(abs(a - b) for a, b in zip(seen['at'], start['at'])) / 100:.1f} m, control after {self.clock() - pressed:.1f} s"
 
         def arrived(s):
             check(not s.get("dead"), "hero died after use")

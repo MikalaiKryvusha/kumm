@@ -216,6 +216,15 @@ class PlayerChecks(unittest.TestCase):
             self.verify(Camera(chest(), state), USE, False, [("use", "0003566E")])
         self.verify(Camera(chest(), LOOT), USE.rsplit(" | ", 1)[0], False, [])
 
+    def test_a_ladder_moves_the_hero_and_gives_him_back(self):
+        # Bug 356: behind a door of the same world the screen stayed for good. Only another place AND a free hero is a pass.
+        line, press = USE.rsplit(" | ", 1)[0] + " | moved", [("use", "0003566E")]
+        away = dict(WORLD, at=[0, 900, 0])
+        screen = dict(away, window="other WBP_AltarHud_Fade_C", free=False)
+        self.verify(Camera(chest(), chest(), chest(), screen, screen, away), line, True, press)
+        for last in (screen, chest(), dict(away, world="L_Other"), dict(WORLD, at=[0, 60, 0])):
+            self.verify(Camera(chest(), chest(), chest(), screen, last), line, False, press)
+
     def test_no_truncated_count(self):
         p = client(Camera())
         p.forms.holds = lambda _: [(0x500+i, 1) for i in range(200)]

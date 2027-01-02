@@ -27,7 +27,7 @@ core["FUNCTIONS"].update({
     "playgroup": (0x1013, ("group", "int")),
     "getbuttonpressed": (0x101F, ()), "playsound": (0x1026, ("ref",)), "getlevel": (0x1050, ()), "getpcfame": (0x10F9, ()),
     "getfactionrank": (0x1049, ("ref",)), "getitemcount": (0x102F, ("ref",)), "additem": (0x1002, ("ref", "int")),
-    "removeitem": (0x1052, ("ref", "int")), "setstage": (0x1039, ("ref", "int")),
+    "removeitem": (0x1052, ("ref", "int")), "setstage": (0x1039, ("ref", "int")), "resurrect": (0x108C, ("int",)), "isridinghorse": (0x1147, ()),
 })
 core["VALUES"].update(alteration=20, conjuration=21, destruction=22, illusion=23, mysticism=24, restoration=25, speechcraft=32)
 GROUPS = {"specialidle": 2, "forward": 3, "equip": 17}
@@ -46,6 +46,12 @@ class GateCompiler(core["Compiler"]):
         self.literals = False      # words of an author in place of a key, for a plugin whose texts stand in its scripts
         need(len(set(order)) == len(order), "duplicate reference")
         need(len(set(self.numbers.values())) == len(self.numbers), "duplicate local index")
+
+    def reference(self, name):
+        # «Player.MoveTo target»: a local reference as a parameter, its entry in the shared table is a tagged one, as for an owner.
+        if name.lower() in self.ref_vars:
+            self.known[name.lower()] = ("local", self.variables[name.lower()][1])
+        return super().reference(name)
 
     def operand(self, name):
         name = name.lower()
