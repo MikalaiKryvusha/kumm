@@ -3,7 +3,8 @@
 #   trial.sh start RUN [FROM TO]          lease, settings copies, the switch FROM TO by the launcher, the binding, Play, the menu by its words. About 3 minutes
 #   trial.sh play RUN N FILE.play ...     plays one after another, ends at the first stop
 #   trial.sh home RUN dNN "WORDS"         after the run: recovery when it did not end by itself, dNN verified, d20 back and verified, the lease free
-#   trial.sh lang dNN                      the same build in Russian again, or as TRIAL_LANG and TRIAL_VOICE say, verified, no start of the game
+#   trial.sh lang dNN [FROM]               the same build in Russian again, or as TRIAL_LANG and TRIAL_VOICE say, verified, no start of the game. FROM: the build that is
+#                                          installed now, dNN takes its place. For a build that differs in texts alone
 # RUN is dNNru and two to twenty small letters or digits, a new name every time. End a run by route_end.py.
 # TRIAL_LANG=en TRIAL_VOICE=original plays the English edition, RUN is dNNen then. FROM and TO may be the same build, the switch changes the language alone.
 # [TESTED: 2026-12-30 · d22 accept, protected Play, words, travel, exit and verified d20 restoration · testcases/reports/2026-12-30_coord51.md]
@@ -83,7 +84,7 @@ lang)
   node $LOCK take --who kumm-pack15 --what "KOMP_lang_$2" --minutes 20 || stop lease
   { saved capture && saved verify; } || stop settings
   mkdir -p F:/ai_sandbox/KUMM_TEMP/${SEAT:-coord063}
-  switch $2 $2 F:/ai_sandbox/KUMM_TEMP/${SEAT:-coord063}/lang_$(date +%H%M%S) $O/lang_$2.log
+  switch ${3:-$2} $2 F:/ai_sandbox/KUMM_TEMP/${SEAT:-coord063}/lang_$(date +%H%M%S) $O/lang_$2.log
   python -B -I -X utf8 $T/verify_install.py $2 $L $V || stop trial
   node $LOCK release --who kumm-pack15 ;;
 *) sed -n 1,9p $S/trial.sh ;;
