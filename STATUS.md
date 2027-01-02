@@ -27,9 +27,10 @@
 📋 **The long comparison of his wishes** is a [backlog](ideas/oblivion/48_wishes_from_his_words.md), bring him one now and then.
 
 📦 **5. After the clean round,** [what was checked for d45](testcases/reports/2027-01-01_coord65.md):
-   1. Files: .work/coord65/rel45.py export and stage with the name of the new build, 17 minutes. An update from 0.5.0 costs 85 MB for Full and 74 for Fixed. The launcher on them: komp_updates_real.py.
+   0. 🟢 The steps readme and merge were run on copies of both repositories on 2 January, 08:33, [what was seen](testcases/reports/2027-01-02_coord74.md#release-steps). The script of shift 65 would have stopped at its second step. Now .work/coord74/release74.sh, its pins stand in release74.pins: a new build changes NAME, DIGEST, PRIVATE and PUBLIC there, then `bash .work/coord74/dry_release.sh` in 15 s.
+   1. Files: .work/coord74/rel74.py export and stage, it reads the same pins, 17 minutes. An update from 0.5.0 costs 85 MB for Full and 74 for Fixed. The launcher on them: komp_updates_real.py.
    2. The private draft v0.6.0, release 506569659, holds the files of d45, equal to the stage. `komp043_publish.py 0.6.0 sync <stage>` sends what differs.
-   3. Ask him for «публикуй». Then release65.sh `ready`, `readme`, `merge`, `publish`, `after`, its pins of commits and digest brought to the new build, public65.py `clean` and `update`, close_issues.py `close`. The step merge was never tried.
+   3. Ask him for «публикуй». Then release74.sh `ready`, `readme`, `merge`, `publish`, `after`, then .work/coord65/public65.py `clean` and `update`, its folder REL brought to rel_dNN, close_issues.py `close`. `publish` and `after` ask GitHub and were not tried.
    4. Behind it: the release report, komp_cards.py, DONE in the names of the plans, the folders to clear, .work/coord64/d4*_trial and *_full, .work/coord65/d4*_trial, .work/coord60 and older, F:/ai_sandbox/KUMM_TEMP/coord60/rel40, coord64/rel44 and coord65/stage.
 
 🎄 **The Christmas tree** stands in every other respect, [the plan](ideas/oblivion/47_christmas_tree.md), [four runs](testcases/reports/2027-01-01_coord64.md). [Issue 52](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/52).
