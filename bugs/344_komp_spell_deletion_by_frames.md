@@ -1,6 +1,6 @@
 # Bug 344 · A confirmed deletion of a spell does nothing in a fast menu, and the second of two spells in a row does not ask
 
-**Status:** 🔧 repaired in the source, in the pack d57 · **Severity:** S2, a promised thing answers a Yes with nothing, and only on a fast machine
+**Status:** 🔧 repaired in d57 and seen in the game, closed with the release · **Severity:** S2, a promised thing answers a Yes with nothing, and only on a fast machine
 **Build:** KrinikOblivionDeleteSpells 1.0.0 up to build 13, d56 and every Full pack since 0.5.1, both languages · **Found:** 2 January 2027, 07:03 Minsk, by coordinator 73 in the run d56rurewards73a, looking at [bug 343](343_komp_deleted_reward_spell_returns.md)
 **Fixing:** this session
 **Fix accepted when (observable):** without a limit of frames a spell is deleted by Shift + left click and «Да», and the spell below it right after that without a walk to another row
@@ -22,7 +22,7 @@
 
 Tests: test_ui.py with --mutate, 1 to 151 frames at 1 ms and 58 frames at 50 ms pass, 3.1 s do not. The old limit of 24 frames is one of the 19 broken versions and is refused. Two spells in a row are deleted without another row.
 
-- [ ] the run of d57: no limit of frames, two rewards in a row, the numbers of bug 343 behind them
+- [x] the run of d57, [Full EN](../testcases/reports/2027-01-02_coord73.md#orders): 37 and 34 frames, 216 and 220 ms, both spells in a row, both counters 9
 
 TWINS: searched `maxFrames`, `frames <`, `ticks <` in github/mods, 2 January 07:19 — found 0 other sites.
 

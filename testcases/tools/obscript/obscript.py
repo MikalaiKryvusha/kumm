@@ -55,6 +55,7 @@ class Compiler:
         self.numbers = numbers or {}
         self.variables, self.used, self.code = {}, list(order), []
         self.things = set()     # names that are no globals, in small letters
+        self.loose = False      # an author closed more branches than he opened, the game runs such a script and the editor compiled it
         self.tilde = False      # «-1» as «1 ~», the Construction Set Extender writes it so
 
     def reference(self, name):
@@ -207,7 +208,7 @@ class Compiler:
             self.emit(0x15, self.variable(words[1]) + struct.pack("<H", len(value)) + value)
         elif head in ("if", "elseif"):
             value = self.expression(words[1:])
-            if head == "elseif":
+            if head == "elseif" and (branches or not self.loose):
                 self.patch(branches[-1], len(self.code) - branches[-1] - 1)
                 branches.pop()
             branches.append(self.emit(0x16 if head == "if" else 0x18, struct.pack("<HH", 0, len(value)) + value))
@@ -215,8 +216,9 @@ class Compiler:
             self.patch(branches[-1], len(self.code) - branches[-1] - 1)
             branches[-1] = self.emit(0x17, bytes(2))
         elif head == "endif":
-            self.patch(branches[-1], len(self.code) - branches[-1] - 1)
-            branches.pop()
+            if branches or not self.loose:
+                self.patch(branches[-1], len(self.code) - branches[-1] - 1)
+                branches.pop()
             self.emit(0x19)
         elif head == "return":
             self.emit(0x1E)

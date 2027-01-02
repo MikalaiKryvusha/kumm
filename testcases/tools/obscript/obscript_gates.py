@@ -25,11 +25,11 @@ core["FUNCTIONS"].update({
     "setweather": (0x1104, ("ref", "int")), "forceweather": (0x112D, ("ref", "int")),
     "releaseweatheroverride": (0x1158, ()), "placeatme": (0x1025, ("ref",)),
     "playgroup": (0x1013, ("group", "int")),
-    "getbuttonpressed": (0x101F, ()), "playsound": (0x1026, ("ref",)), "getlevel": (0x1050, ()),
+    "getbuttonpressed": (0x101F, ()), "playsound": (0x1026, ("ref",)), "getlevel": (0x1050, ()), "getpcfame": (0x10F9, ()),
     "getfactionrank": (0x1049, ("ref",)), "getitemcount": (0x102F, ("ref",)), "additem": (0x1002, ("ref", "int")),
     "removeitem": (0x1052, ("ref", "int")), "setstage": (0x1039, ("ref", "int")),
 })
-core["VALUES"].update(alteration=20, conjuration=21, destruction=22, illusion=23, mysticism=24, restoration=25)
+core["VALUES"].update(alteration=20, conjuration=21, destruction=22, illusion=23, mysticism=24, restoration=25, speechcraft=32)
 GROUPS = {"specialidle": 2, "forward": 3, "equip": 17}
 NO_ARGUMENT = {"enable", "disable", "enablelinkedpathpoints", "disablelinkedpathpoints",
                "releaseweatheroverride"}
