@@ -42,7 +42,7 @@ A card stays a dossier of its mod and never gets a DONE in its name, the numbere
 | 234 | [NPC Socialization Tweaks](nexus-234.md) | he does not take it: 25 December |
 | 256 | [Staffed - Staves and Weapons Charge Increased](nexus-256.md) | since 0.3.0 or earlier |
 | 258 | [Adjusted Timescale](nexus-258.md) | since 0.3.0 or earlier |
-| 259 | [No Starting Map Markers](nexus-259.md) | 🎯 he wants it, in no pack: for 0.4.9, 25 December |
+| 259 | [No Starting Map Markers](nexus-259.md) | since 0.5.0 |
 | 281 | [Valuable Clutter](nexus-281.md) | since 0.3.0 or earlier |
 | 286 | [Simple Faster Horses](nexus-286.md) | in no pack, no decision written down |
 | 304 | [Ayleid Mana Wells](nexus-304.md) | in no pack, no decision written down |
@@ -50,7 +50,7 @@ A card stays a dossier of its mod and never gets a DONE in its name, the numbere
 | 321 | [Enemy's Weapon Stays on Corpse](nexus-321.md) | since 0.3.0 or earlier |
 | 353 | [Body Type Selector](nexus-353.md) | in no pack, no decision written down |
 | 377 | [Guaranteed Magic Experience](nexus-377.md) | our own: KrinikCast, 0.4.0 |
-| 384 | [Alternative Sprint](nexus-384.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December, he looks at it first |
+| 384 | [Alternative Sprint](nexus-384.md) | since 0.5.0 |
 | 445 | [Young Textures Revamped](nexus-445.md) | since 0.3.0 or earlier |
 | 473 | [NL-Tag Remover](nexus-473.md) | since 0.3.0 or earlier |
 | 479 | [Additional Map Markers](nexus-479.md) | since 0.3.0 or earlier |
@@ -62,7 +62,7 @@ A card stays a dossier of its mod and never gets a DONE in its name, the numbere
 | 673 | [Younger Dunmer Lady Head Mesh](nexus-673.md) | since 0.3.0 or earlier |
 | 698 | [Shadowmere DB Saddle Fix](nexus-698.md) | since 0.4.0 |
 | 706 | [Ascension Remastered - Vanilla-Plus Loot and Balance](nexus-706.md) | in no pack, no decision written down |
-| 732 | [Higher Thieves' Guild Fence Amounts](nexus-732.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December |
+| 732 | [Higher Thieves' Guild Fence Amounts](nexus-732.md) | since 0.5.0 |
 | 791 | [Climates Revised](nexus-791.md) | since 0.3.0 or earlier |
 | 833 | [UE4SS Game Settings Loader](nexus-833.md) | he does not take it: 25 December |
 | 855 | [Ruins of Sutch](nexus-855.md) | since 0.4.0 |
@@ -72,25 +72,25 @@ A card stays a dossier of its mod and never gets a DONE in its name, the numbere
 | 1102 | [Essential Quest NPCs](nexus-1102.md) | in no pack, no decision written down |
 | 1119 | [Auto Local Map - Smarter Map Opening](nexus-1119.md) | since 0.3.0 or earlier |
 | 1129 | [Lumen Remastered](nexus-1129.md) | in no pack, no decision written down |
-| 1201 | [Slow Motion Shortcut Wheel](nexus-1201.md) | since 0.4.1 or earlier, listed since 0.4.6 |
+| 1201 | [Slow Motion Shortcut Wheel](nexus-1201.md) | 0.4.6 to 0.4.6, left the pack |
 | 1206 | [Press Space To Confirm (Enter Rebind)](nexus-1206.md) | since 0.3.0 or earlier |
 | 1212 | [M To Close Map](nexus-1212.md) | since 0.3.0 or earlier |
 | 1228 | [Xorberax’s Attack-Cancelling](nexus-1228.md) | since 0.4.0 |
-| 1272 | [UE4SS TesSyncMapInjector](nexus-1272.md) | since 0.4.0 |
+| 1272 | [UE4SS TesSyncMapInjector](nexus-1272.md) | 0.4.0 to 0.4.6, left the pack |
 | 1284 | [Realistic High Quality Skin](nexus-1284.md) | since 0.3.0 or earlier |
 | 1365 | [More Enemies](nexus-1365.md) | he does not take it: 13 December |
 | 1414 | [Skill Leveling XP Curvature Increased](nexus-1414.md) | since 0.3.0 or earlier |
 | 1433 | [High Quality Underwear and Color Options](nexus-1433.md) | since 0.3.0 or earlier |
 | 1458 | [RaceMenu Utilities](nexus-1458.md) | our own: KrinikOblivionCharacterSaver, 0.4.0 |
 | 1464 | [A More Complete World Map 8K - 4K](nexus-1464.md) | in no pack, no decision written down |
-| 1496 | [Better Cyrodiil Travel](nexus-1496.md) | 🎯 he wants it, in no pack: for 0.4.9, 25 December |
+| 1496 | [Better Cyrodiil Travel](nexus-1496.md) | since 0.5.0 |
 | 1614 | [Ultra Quality 8K Body Textures - Imperials](nexus-1614.md) | since 0.3.0 or earlier |
 | 1659 | [Faster Sleep and Wait – OBSE](nexus-1659.md) | since 0.3.0 or earlier |
 | 1671 | [Colovian Cuts - Hairstyles with Physics](nexus-1671.md) | in no pack, no decision written down |
-| 1701 | [Not so deadly trap](nexus-1701.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December, campfires alone |
+| 1701 | [Not so deadly trap](nexus-1701.md) | since 0.5.0 |
 | 1791 | [Guards Revised](nexus-1791.md) | he does not take it: 13 December |
-| 1797 | [Wither's Lodge](nexus-1797.md) | 🎯 he wants it, in no pack: for 0.5.1, 25 December |
-| 1834 | [County Gates](nexus-1834.md) | 🎯 he wants it, in no pack: for 0.4.9, 25 December |
+| 1797 | [Wither's Lodge](nexus-1797.md) | since 0.6.0 |
+| 1834 | [County Gates](nexus-1834.md) | since 0.5.0 |
 | 1846 | [Oblivion Damage Formula And Magicka Cost Skills Scaling Uncapper (OBSE)](nexus-1846.md) | since 0.3.0 or earlier |
 | 1921 | [Better Sneak](nexus-1921.md) | our own: KrinikOblivionStealth, 0.4.3 |
 | 1962 | [Shadows Reworked (with fog reduction)](nexus-1962.md) | in no pack, no decision written down |
@@ -99,15 +99,15 @@ A card stays a dossier of its mod and never gets a DONE in its name, the numbere
 | 2118 | [Lived In - Imperial Waterfront](nexus-2118.md) | he does not take it: 4405 holds all four of Lived In |
 | 2189 | [Unchainned Textures](nexus-2189.md) | in no pack, no decision written down |
 | 2195 | [Dungeon Detection Fix](nexus-2195.md) | since 0.4.5 |
-| 2207 | [ORWO - Oblivion Remastered Wilderness Overhaul](nexus-2207.md) | 🎯 he wants it, in no pack: for 0.5.0, 25 December |
+| 2207 | [ORWO - Oblivion Remastered Wilderness Overhaul](nexus-2207.md) | since 0.6.0 |
 | 2225 | [Little Locations](nexus-2225.md) | since 0.4.0 |
 | 2228 | [Dynamic AI Behavior - Animals](nexus-2228.md) | 🎯 he wants it, in no pack: for 0.5.0, 25 December |
 | 2269 | [Descension - Vanilla-Plus Loot Balance](nexus-2269.md) | he does not take it: 25 December |
 | 2303 | [Rabbit’s Real Lights and Landscapes](nexus-2303.md) | our own: KrinikOblivionGraphics, 0.4.2 |
 | 2357 | [Sheep](nexus-2357.md) | he does not take it: 25 December, the price of a sheep |
 | 2369 | [Which Key OB64](nexus-2369.md) | in no pack, no decision written down |
-| 2440 | [Delete Spells - OBSE - ASI](nexus-2440.md) | since 0.4.1 or earlier, listed since 0.4.6 |
-| 2457 | [Unlimited Rings Redux](nexus-2457.md) | since 0.4.0 |
+| 2440 | [Delete Spells - OBSE - ASI](nexus-2440.md) | 0.4.6 to 0.5.0, left the pack |
+| 2457 | [Unlimited Rings Redux](nexus-2457.md) | 0.4.0 to 0.4.6, left the pack |
 | 2466 | [Ultimate Bandit Overhaul](nexus-2466.md) | he does not take it: 13 December |
 | 2471 | [Frostcrag Spire](nexus-2471.md) | since 0.4.0 |
 | 2499 | [Simple Creature Level Cap](nexus-2499.md) | he does not take it: 13 December, levels of our own |
@@ -115,16 +115,16 @@ A card stays a dossier of its mod and never gets a DONE in its name, the numbere
 | 2522 | [Smooth Beautiful Faces](nexus-2522.md) | in no pack, no decision written down |
 | 2570 | [Reduced Procedural Slope Leaning](nexus-2570.md) | since 0.3.0 or earlier |
 | 2656 | [Smart Souls - Enhanced Soul Trapping (Smart Soul Gems)](nexus-2656.md) | our own: KrinikOblivionSmartSoulGems, 0.4.5 |
-| 2716 | [More expensive books](nexus-2716.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December |
-| 2727 | [Cluttered Bruma](nexus-2727.md) | 🎯 he wants it, in no pack: for 0.5.1, 25 December, he looks at it first |
+| 2716 | [More expensive books](nexus-2716.md) | since 0.5.0 |
+| 2727 | [Cluttered Bruma](nexus-2727.md) | since 0.5.0 |
 | 2745 | [Bow Headshot UE4SS (fix 1x sneak damage WIP)](nexus-2745.md) | our own: KrinikOblivionCombat, 0.4.3 |
-| 2792 | [Responsive Combat AI](nexus-2792.md) | 🎯 he wants it, in no pack: for 0.5.0, 25 December |
+| 2792 | [Responsive Combat AI](nexus-2792.md) | since 0.5.0 |
 | 2821 | [Brighter Torches](nexus-2821.md) | since 0.3.0 or earlier |
 | 2852 | [Rabbit’s Real Lights Imperial City](nexus-2852.md) | since 0.3.0 or earlier |
-| 2892 | [Unmarked Locations Pack - Imperial City Isle](nexus-2892.md) | 🎯 he wants it, in no pack: for 0.5.1, 25 December |
+| 2892 | [Unmarked Locations Pack - Imperial City Isle](nexus-2892.md) | since 0.6.0 |
 | 2954 | [Alchemy Menu Enhanced](nexus-2954.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December, our own |
-| 2967 | [Valuable Clothing and Jewelry](nexus-2967.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December |
-| 2973 | [Enhanced Goblin Wars](nexus-2973.md) | 🎯 he wants it, in no pack: for 0.5.0, 25 December |
+| 2967 | [Valuable Clothing and Jewelry](nexus-2967.md) | since 0.5.0 |
+| 2973 | [Enhanced Goblin Wars](nexus-2973.md) | since 0.6.0 |
 | 2998 | [Player Camera – Stop Looking at My Back](nexus-2998.md) | since 0.3.0 or earlier |
 | 3100 | [Lumière - Lights of Cyrodiil](nexus-3100.md) | since 0.3.0 or earlier |
 | 3125 | [Lived In - Imperial Dock](nexus-3125.md) | he does not take it: 4405 holds all four of Lived In |
@@ -136,7 +136,7 @@ A card stays a dossier of its mod and never gets a DONE in its name, the numbere
 | 3354 | [KillSlowMotion](nexus-3354.md) | our own: KrinikOblivionSlowMotion, 0.4.1 |
 | 3371 | [Arena - Infinitum](nexus-3371.md) | since 0.4.0 |
 | 3395 | [HD Reworked Ebony Armor](nexus-3395.md) | since 0.3.0 or earlier |
-| 3433 | [Lanterns of Cyrodiil](nexus-3433.md) | 🎯 he wants it, in no pack: for 0.4.9, 25 December |
+| 3433 | [Lanterns of Cyrodiil](nexus-3433.md) | since 0.5.0 |
 | 3484 | [Dynamic Magic Crafting](nexus-3484.md) | our own: KrinikOblivionMagicAltars, 0.4.5 |
 | 3488 | [Lived In - Imperial Gateway](nexus-3488.md) | he does not take it: 4405 holds all four of Lived In |
 | 3529 | [Thieves Guild - Infinitum](nexus-3529.md) | since 0.4.0 |
@@ -147,33 +147,33 @@ A card stays a dossier of its mod and never gets a DONE in its name, the numbere
 | 3787 | [Longer Arrow Duration](nexus-3787.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December |
 | 3795 | [Dynamic Fog Control](nexus-3795.md) | since 0.4.0 |
 | 3858 | [Radiant Mages Guild Dungeon Quests](nexus-3858.md) | since 0.4.0 |
-| 3876 | [Pell's Gate - Quaint addon](nexus-3876.md) | 🎯 he wants it, in no pack: for 0.5.1, 25 December |
+| 3876 | [Pell's Gate - Quaint addon](nexus-3876.md) | since 0.6.0 |
 | 3904 | [HD Reworked Khajiits](nexus-3904.md) | since 0.3.0 or earlier |
-| 3944 | [Vicious Trolls Sound Replacer Remastered](nexus-3944.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December |
-| 3950 | [Playful Flame Atronach Sound Replacer Remastered](nexus-3950.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December |
+| 3944 | [Vicious Trolls Sound Replacer Remastered](nexus-3944.md) | since 0.5.0 |
+| 3950 | [Playful Flame Atronach Sound Replacer Remastered](nexus-3950.md) | since 0.5.0 |
 | 3965 | [Magic Skill Leveling Fixed](nexus-3965.md) | since 0.3.0 or earlier |
-| 3967 | [Wayshrines - Quaint addon](nexus-3967.md) | 🎯 he wants it, in no pack: for 0.4.9, 25 December |
+| 3967 | [Wayshrines - Quaint addon](nexus-3967.md) | since 0.5.0 |
 | 3987 | [Fix Character Glow](nexus-3987.md) | since 0.3.0 or earlier |
 | 4015 | [Rabbit’s Real Lights West Weald Inn](nexus-4015.md) | since 0.3.0 or earlier |
-| 4028 | [ORWO - Ghosts and Spirits](nexus-4028.md) | 🎯 he wants it, in no pack: for 0.5.0, 25 December |
+| 4028 | [ORWO - Ghosts and Spirits](nexus-4028.md) | since 0.6.0 |
 | 4040 | [Max Possible Oblivion Gates](nexus-4040.md) | 🎯 he wants it, in no pack: for 0.5.0, 25 December, a limit and seven days |
 | 4041 | [No Chameleon Visual Effect](nexus-4041.md) | our own: KrinikOblivionChameleon, 0.4.2 |
-| 4043 | [Miaura's Elven Gardens Enchanted](nexus-4043.md) | 🎯 he wants it, in no pack: for 0.5.1, 25 December, the Elven Gardens alone |
+| 4043 | [Miaura's Elven Gardens Enchanted](nexus-4043.md) | since 0.6.0 |
 | 4046 | [Master Of Oblivion Remastered](nexus-4046.md) | he does not take it: 13 December |
 | 4049 | [Lived In - Arcane University](nexus-4049.md) | he does not take it: 4405 holds all four of Lived In |
-| 4171 | [Inns - Quaint addon](nexus-4171.md) | 🎯 he wants it, in no pack: for 0.4.9, 25 December |
-| 4173 | [Dangerous Waters](nexus-4173.md) | 🎯 he wants it, in no pack: for 0.5.0, 25 December |
+| 4171 | [Inns - Quaint addon](nexus-4171.md) | since 0.5.0 |
+| 4173 | [Dangerous Waters](nexus-4173.md) | since 0.6.0 |
 | 4197 | [Rabbit’s Real Lights Cheydinhal](nexus-4197.md) | since 0.3.0 or earlier |
 | 4277 | [Little Locations - Russian](nexus-4277.md) | since 0.4.0 |
 | 4316 | [Rabbit’s Real Lights Wawnet Inn](nexus-4316.md) | since 0.3.0 or earlier |
 | 4400 | [House Basements - For Player Homes](nexus-4400.md) | since 0.4.0 |
-| 4405 | [Lived In - Empire Heart](nexus-4405.md) | 🎯 he wants it, in no pack: for 0.5.1, 25 December |
-| 4428 | [Blessings Rework](nexus-4428.md) | 🎯 he wants it, in no pack: for 0.4.8, 25 December |
+| 4405 | [Lived In - Empire Heart](nexus-4405.md) | since 0.6.0 |
+| 4428 | [Blessings Rework](nexus-4428.md) | since 0.5.0 |
 | 4433 | [Stop combat guard fix](nexus-4433.md) | since 0.4.5 |
 | 4452 | [Passive Weapon Enchantment Recharging](nexus-4452.md) | since 0.3.0 or earlier |
 | 4460 | [Rabbit’s Real Lights Bruma](nexus-4460.md) | since 0.3.0 or earlier |
 | 4475 | [Address Library for OBSE Plugins](nexus-4475.md) | since 0.3.0 or earlier |
-| 4497 | [Outer Suburbs ALL-IN-ONE](nexus-4497.md) | 🎯 he wants it, in no pack: for 0.5.1, 25 December |
+| 4497 | [Outer Suburbs ALL-IN-ONE](nexus-4497.md) | since 0.6.0 |
 | 4498 | [SpellSneak](nexus-4498.md) | our own: KrinikOblivionStealth, 0.4.3 |
 | 4518 | [Wider Single Beds](nexus-4518.md) | in no pack, no decision written down |
 | 4567 | [HD Reworked Leather Armor](nexus-4567.md) | since 0.3.0 or earlier |

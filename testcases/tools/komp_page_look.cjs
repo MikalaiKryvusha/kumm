@@ -32,10 +32,16 @@ const { chromium } = require('../../../KUIPS/node_modules/playwright');
       const other = await browser.newPage({ viewport: { width: 1280, height: 900 } });
       const there = await other.goto(new URL(href, address).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await other.locator('.markdown-body h2').first().waitFor({ timeout: 30000 }).catch(() => {});
-      await other.waitForTimeout(2500);
-      // the heading the address names has to stand in the window
-      const seen = await other.evaluate(() => [...document.querySelectorAll('.markdown-body h2')].map((h) => ({ text: h.textContent.trim(), top: h.getBoundingClientRect().top })).filter((h) => h.top > -50 && h.top < 700).map((h) => h.text));
-      say(there.ok() && seen.some((t) => wanted.test(t)), `the button «${button}»`, there.status(), decodeURI(href).slice(-40), 'headings in the window:', seen.join(' · ') || 'none');
+      // The heading the address names has to stand in the window. The pictures above it come later and push it away, and GitHub scrolls back behind the
+      // last of them, at second five on a page of 85 pictures, 2 January 2027. So it is asked each second and has to stand there twice, 15 s at most.
+      let seen = [], steady = 0, second = 0;
+      for (; second < 15 && steady < 2; second += 1) {
+        await other.waitForTimeout(1000);
+        seen = await other.evaluate(() => [...document.querySelectorAll('.markdown-body img')].every((i) => i.complete)
+          ? [...document.querySelectorAll('.markdown-body h2')].map((h) => ({ text: h.textContent.trim(), top: h.getBoundingClientRect().top })).filter((h) => h.top > -50 && h.top < 700).map((h) => h.text) : []);
+        steady = seen.some((t) => wanted.test(t)) ? steady + 1 : 0;
+      }
+      say(there.ok() && steady === 2, `the button «${button}»`, there.status(), decodeURI(href).slice(-40), `second ${second}, headings in the window:`, seen.join(' · ') || 'none');
       await other.screenshot({ path: path.join(folder, `button_${button === 'English' ? 'en' : 'ru'}.jpg`), type: 'jpeg', quality: 80 });
       await other.close();
     }

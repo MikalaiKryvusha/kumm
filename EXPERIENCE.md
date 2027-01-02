@@ -19,6 +19,13 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0999 · 2027-01-02 · ❌→✅ · #komp #release #guard #github #tool
+class: a-comparison-behind-a-replacement-is-green-when-nothing-was-replaced
+mechanized: `.work/coord66/release66.sh` refuses a page of the stage with a relative picture, comments apart, seen red on the page of d70 and green on the pinned one
+**Context:** The step `local` of the release script compared the page with the notes after turning the full addresses of the pictures back into short ones.
+**Result:** ❌ The page of d70 still had all 84 short addresses, the replacement found nothing, the two texts were equal and the step said done. On the page of a release such a picture does not open. Seen only because the output was searched for one full address. ✅ The page is made by `komp_release_body.py`, the step of the checklist that the order in STATUS.md did not name, and the script refuses the other one.
+**Lesson:** a check that normalises both sides before it compares says nothing about the thing it normalises away. Ask for that thing by itself. A release goes by the checklist of KOMP_RELEASE_NOTES.md and not by the short order of a handover alone.
+
 ### EXP-0998 · 2027-01-02 · ❌→✅ · #oblivion #mods #review #method #class
 **Ask of every new thing: what does the game itself never do?** Thirteen rounds of review read each door of the settlement mod for its key, its owner, its floor and its way back, and all were right. Six of them led from the street to the same street, no door of Oblivion does, and behind them the loading screen never ended, bug 356. It was found by the one small question about a descent into water that had been left over. **Do:** list what a mod does and the game nowhere does, by a program over all plugins, before the review, and press one sample of every such thing in the game.
 **Mechanization:** testcases/tools/komp_same_world_doors.py, red on d67. The class «not done by the game» stands first in the order of an auditor, .work/coord77/audit_prompt14.md.

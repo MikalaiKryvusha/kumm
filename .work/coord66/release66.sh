@@ -111,7 +111,7 @@ def check_stage(stage, catalog, digest, public):
     raw = f"https://raw.githubusercontent.com/{REPO}/{public}/docs/releases/media/"
     page = (stage / "patch.notes.md").read_text("utf8").strip()
     # A relative picture opens in the repository and not on the page of a release, 2 January 2027: local had passed 84 of them.
-    require("](media/" not in page, "the notes of the stage have relative pictures, pin them to the public commit")
+    require("](media/" not in re.sub("<!--.*?-->", "", page, flags=re.S), "the notes of the stage have relative pictures, komp_release_body.py pins them to the public commit")
     require(page and page.replace(raw, "media/") == git(G, "show", f"{public}:{NOTES}").strip(),
             "stage notes differ from public commit")
 
