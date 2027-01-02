@@ -17,16 +17,32 @@ Achieve: the white of an eye is as light beside the skin as on a photograph of a
 - Result. The white of the eye, divided by the skin of the cheek beside it, lies within the range of the photographs.
 - Check. A program measures both spots on the frames and on the photographs, the same spots, the same formula.
 
+## Measured, 2 January 2027, 18:39 to 18:43
+
+`python .work/coord80/eyes.py PICTURE x,y,w,h …`, median light of a spot after sRGB is taken back to linear, the white of the eye divided by the cheek below it.
+
+| Picture | White by the cheek |
+|---|---|
+| Agni, his screenshot of our page, four spots | 0.09 · 0.13 · 0.13 · 0.13 |
+| Photo 5 and 10, light skin | 0.49 · 0.83 |
+| Photo 1, 3 and 9, brown skin | 1.36 · 0.82 · 2.13 · 2.23 |
+| Photo 2, dark skin | 4.43 |
+
+So the white of her eyes is four to nine times too dark beside photographs of people with light skin. One picture of ours and seven good spots on six photographs: enough to call it a fault, too little for a target number. Two more spots fell on an iris and are left out.
+
+Photographs: F:/ai_sandbox/KUMM_TEMP/refs/eyes, ten, with LIST.tsv for page and licence, from Wikimedia Commons by portraits.py. [OWNER] 2 January 2027 18:40 · «Накачай себе фото людей для референса … Вот туда и качай» · 18:41 «В Гугле ищи, там бесплатно и много» [AI] The next ones come from Google, grown-up people with light skin by a candle and by day, for most of the ten are children. Commons answered 429 after ten. [/AI]
+
 ## Hypotheses, none tested
 
-1. **The textures of H.U.E., Nexus 108,** in the pack since its first versions, [its card](../ideas/oblivion/nexus-108.md): a grey white of the eye in the picture itself. The cheapest to ask: compare its texture with the one of the game.
+1. **The textures of H.U.E., Nexus 108,** in the pack since its first versions, [its card](../ideas/oblivion/nexus-108.md). [AI] Less likely now: the pack carries the file «Bright – Whiter Sclera», so the picture should be lighter than the one of the game. Still the cheapest to ask, by the files. [/AI]
 2. The material of the eye multiplies the white by a shadow of the lids, a number of the material.
 3. Occlusion of Lumen or the contact shadows darken the slit between the lids.
 4. The light of the remaster is so, without any mod.
 
 ## Plan
 
-- [ ] Measure: our frames against free photographs of Wikimedia Commons, white of the eye by cheek, a table and one page with the pairs for him. Photographs of people stay out of every repository, links alone.
+- [x] First measure, above.
+- [ ] More frames of ours, six people in three kinds of light, and grown-up people on photographs, one page with the pairs for him. Photographs of people stay out of every repository, links alone.
 - [ ] By the files: the texture of the white in H.U.E. and in the game, their mean brightness.
 - [ ] In the game: the same person with and without H.U.E., then the switches of the material and of the light, one at a time.
 - [ ] The repair at the layer that is to blame, house rule 59.
