@@ -27,10 +27,15 @@ Achieve: the white of an eye is as light beside the skin as on a photograph of a
 | Photo 5 and 10, light skin | 0.49 · 0.83 |
 | Photo 1, 3 and 9, brown skin | 1.36 · 0.82 · 2.13 · 2.23 |
 | Photo 2, dark skin | 4.43 |
+| His photo 1, 2, 3, studio | 0.92 · 1.10 · 1.50 · 1.28 · 1.62 · 0.85 · 1.09 |
+| His photo 8 and 12, side light, dark ground | 1.26 · 1.42 · 0.52 · 1.17 · 0.94 |
+| His photo 20, low light | 0.43 · 0.22 |
+| His photo 21, dark ground | 1.01 · 0.78 |
+| 🔴 His photo 7, a man in dim light from above | 0.17 · 0.18 · 0.19 |
 
-So the white of her eyes is four to nine times too dark beside photographs of people with light skin. One picture of ours and seven good spots on six photographs: enough to call it a fault, too little for a target number. Two more spots fell on an iris and are left out.
+✏️ **Corrected at 18:49.** «Four to nine times too dark» stood here. That holds against faces in good light. Photo 7 is taken in light like that of the inn and has 0.17 to 0.19, so beside it Agni is darker by a third to a half and not by nine times. The light of the scene does a part of it. That photo has 378 points in width, its whites are a few points large and may be mixed with the lashes. So the target has to come from photographs in the same light, and Agni has to be looked at by day too.
 
-Photographs: F:/ai_sandbox/KUMM_TEMP/refs/eyes, ten, with LIST.tsv for page and licence, from Wikimedia Commons by portraits.py. [OWNER] 2 January 2027 18:40 · «Накачай себе фото людей для референса … Вот туда и качай» · 18:41 «В Гугле ищи, там бесплатно и много» [AI] The next ones come from Google, grown-up people with light skin by a candle and by day, for most of the ten are children. Commons answered 429 after ten. [/AI]
+Photographs: F:/ai_sandbox/KUMM_TEMP/refs/eyes. Ten strips from Wikimedia Commons by portraits.py, their pages and licences were lost when Commons broke off, so they are for the eye alone. 21 of KRINIK, krinik_1 to krinik_21, sent at 18:47 with «Бери в референсы», in LIST.tsv, stock photographs, never into a repository or a release. [OWNER] 2 January 2027 18:40 · «Накачай себе фото людей для референса … Вот туда и качай» · 18:41 «В Гугле ищи, там бесплатно и много» [AI] The next ones come from Google, grown-up people with light skin by a candle and by day, for most of the ten are children. Commons answered 429 after ten. [/AI]
 
 ## Found in the names of the files, 18:44, not seen at work yet
 
