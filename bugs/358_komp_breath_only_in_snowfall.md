@@ -26,5 +26,7 @@ Achieve: wherever snow lies under the open sky the hero, people and horses near 
 ## Fix plan
 
 - [ ] How does the game itself know snow? [AI] First guess, not read yet: the steps of the hero already sound of snow, so the surface under a foot is known to the game at every step, without a look of our own in a frame. Second way: the snow regions of Oblivion.esm, the mod 5868 keeps such a table. [/AI] Read it in the game map and the engine notebook before a line of code, house rule 56.
+- [x] Names found in the files, 2 January 2027, 18:32: the game sends a ray for the ground at every step and has PM_Landscape_Snow, PM_Snow and the effect BPCI_Footstep_Snow, [the map](../games/OblivionRemastered/GAME_ARCHITECTURE_INTERNAL_MAP.md). [AI] So the first way holds on paper. Two roads: hear the birth of that effect at a step, which costs nothing of our own, or read the physical material of the ground once at the pulse of the module. A hero who stands still makes no step, so the last answer has to be kept until the next one. [/AI]
+- [ ] Seen in the game: on snow, grass and a road, which of the two roads answers, for a hero on foot and on a horse. Ticket [54](https://github.com/MikalaiKryvusha/krinik-oblivion-mod-pack/issues/54).
 - [ ] Code, an offline test with both answers, one run: lodge, Cloud Ruler Temple, Applewatch, a green hill, an interior.
 - [ ] The sentence of README, guide and notes of 0.7.0.
