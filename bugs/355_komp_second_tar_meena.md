@@ -1,6 +1,6 @@
 # Bug 355 · A man in Chorrol bears the name of Tar-Meena, whom the main quest sends the hero to
 
-**Status:** 🔧 repaired in the sources for d66, not seen in the game yet · **Severity:** S3, the quest works with the real Tar-Meena
+**Status:** 🔧 repaired in d66 and seen in Full RU · **Severity:** S3, the quest works with the real Tar-Meena
 **Build:** every trial of 0.6.0 with Outer Suburbs (4497). Not in 0.5.0 and not in Fixed Vanilla · **Found:** 2 January 2027, 13:17 Minsk, by audit81 in the files, round twelve, .work/audit81/audit.md
 **Fixing:** this session, coordinator 76
 **Fix accepted when (observable):** in d66 the man by the chair in the house of Chorrol Grove is called «Аргонианин» and Argonian, and Tar-Meena of the Mystic Archives keeps her name
@@ -18,7 +18,7 @@ suburbs.py builds the people of the new villages out of test persons of the game
 home_update.py, `namesakes`: exactly this person gets LOC_FN_Argonian, «Аргонианин» and Argonian in the table of the game, refused when he is another one. Everything else of him stays.
 
 - [x] test_home_update.py, 13 cases, exactly one person changes and exactly in the name
-- [ ] the prompt in the game
+- [x] the prompt in the game, Full RU d66: «Аргонианин · Поговорить», [run](../testcases/reports/2027-01-02_coord76.md#argonian)
 
 TWINS: audit81 has compared the names of all people of the plugin with the people quests need, no second one. Job titles repeat, as in the game.
 

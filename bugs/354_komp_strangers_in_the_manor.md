@@ -1,6 +1,6 @@
 # Bug 354 · The buyer of Hillridge Manor steals from his own box, and five pieces of furniture carry the name of a quest
 
-**Status:** 🔧 repaired in the sources for d65, not seen in the game yet · **Severity:** S3, nothing is lost and no quest stops
+**Status:** 🔧 repaired in d65 and seen in Full RU · **Severity:** S3, nothing is lost and no quest stops
 **Build:** every trial of 0.6.0 with Outer Suburbs (4497) and Empire Heart (4405), seen in d64. Not in 0.5.0 and not in Fixed Vanilla, they do not have these mods · **Found:** 2 January 2027, 12:15 to 12:21 Minsk, by audit80 in the files of the eleventh round, .work/audit80/audit.md, asked in the game by coordinator 76
 **Fixing:** this session, coordinator 76
 **Fix accepted when (observable):** in d65 the jewelry box and the bed of the manor and the chest of the Forgotten Chapel show no red prompt, the cupboard in the house of Marose is called «Буфет» and the chest of Wool-Watcher «Сундук», and the store of Herbert stays his
@@ -22,7 +22,7 @@ The five pieces were repaired on 29 December, [bug 325](325_komp_settlement_ques
 tools/pack050/home_update.py of the private repository, row home_update. `strangers` takes the field of the owner from the eight things, so the owner of the room holds for them as for the 386 around them, and refuses the plugin when one of them has another owner or the room is not the hero's. `common` gives the four copies the name and the picture of «Буфет» 005126 and «Сундук» 005128 of the game, same shape, refused when the shape differs. What lies inside, the places and the locks stay. suburbs.py stays as it is: 0.6.0 is composed out of the pinned d20, which has its result already.
 
 - [x] test_home_update.py, 12 cases, both plugins: exactly eight things lose exactly the owner, exactly four containers change exactly the name, a changed input is refused, a second pass too
-- [ ] the game, Full RU d65: the box, the bed, the chest, the cupboard of Marose, the chest of Wool-Watcher, Herbert's cupboard as the control
+- [x] the game, Full RU d65: the box, the bed, the door and the chest of the chapel without the red mark, «Буфет» at the house of Marose, «Сундук» at Wool-Watcher's, [run](../testcases/reports/2027-01-02_coord76.md#owners65). Herbert's cupboard by the files alone
 
 TWINS: every room of the pack in which something belongs to the hero, `.work/coord76/twins.py` over the table of audit80: no stranger but in these two rooms. Houses of other people keep the mixed owners of their author, there a theft is a theft by any name. Copies of quest containers with a name of their own: QUEST_FURNITURE of suburbs.py holds all five.
 
