@@ -38,10 +38,10 @@ Statuses: pass, fail, blocked, skipped, not run.
 | Q4 | main | forty finished loads under load, two starts, every mod in | all pass in both | pass in both · d47ruloads69k and d51ruloads71e, 0 lost |
 | Q5 | neighbour | behind Q4: a thing off a table, the door in and out, the yard | every thing once, solid, the inventory counts | pass · d51ruedit71c, 266, 265, none twice |
 | Q6 | neighbour | a journey to another region and back to the inn | no hole, no double, nothing hangs in the air | pass · d51ruedit71c, Applewatch and back, 264, none twice |
-| Q7 | neighbour | the hero dies, the last save is loaded | control and speed as before, no second body | not run |
-| Q8 | neighbour | through a gate of Oblivion and back, then the save in front of it | one gate, its door works both ways | not run |
+| Q7 | neighbour | the hero dies, the last save is loaded | control and speed as before, no second body | pass · d54rucold72b, out of the menu of the death, one body, speed 1.00 |
+| Q8 | neighbour | through a gate of Oblivion and back, then the save in front of it | one gate, its door works both ways | pass · d54rucold72b, 18884F broken behind the closing, whole behind the load, in again, loaded out of Oblivion too |
 | Q9 | cost | a measured lap with the repair and without | no more hitches, no more frames over 50 ms | not run |
-| Q10 | edition | Full EN, the save at the inn, ten loads | play, the words of the plugin in its log | not run |
+| Q10 | edition | Full EN, the save at the inn, ten loads | play, the words of the plugin in its log | pass · d53enfull72a, ten of ten, the door and the room behind them |
 | F1 | offline | new pair before the old one goes back | the old pair forgets the actor, the flag stays | pass · test_order_of_the_fall |
 | F2 | offline | the only pair goes back | the game's own code runs as before, the flag goes | pass · test_usual_order, test_order_of_the_fall |
 | F3 | offline | another pair with a thing of its own has the same actor | nobody loses it | pass · test_pair_in_use_keeps_its_actor |

@@ -19,6 +19,14 @@ mechanized: `testcases/tools/komp_first272.lua` drops every saved name without a
 **Lesson:** what is to outlive a restart is proven by reading it AFTER the restart, never by its arrival on the disk. A line of the log that belongs to the first start alone and stands in the second one is the fault itself, look for it. A GAP in the header of a model is an open case of the list, it gets a number and a run.
 **Repro:** [bug 301](bugs/301_DONE_komp_reset_slider_forgets.md), finding 1 of the [review of 0.4.6](testcases/reports/2026-12-24_komp046_review.md).
 
+### EXP-0985 · 2027-01-02 · ❌→✅ · #oblivion #text #review #numbers #method
+class: a-rule-written-from-four-levels
+none-cheap: a sentence with «always», «the higher the», «every» is asked at every whole level by the model of the thing before it is written
+**Context:** the list of mods promised potions four times as strong. An auditor showed 9 against 3 at Alchemy 50 and 16 against 4 at 100. I looked at 25, 50, 75 and 100 and wrote «much stronger, and the higher the skill, the bigger the difference».
+**Result:** ❌ He asked the model at 5 to 400: a beginner brews a weaker potion than in the game itself, and the difference drops from 2 to 1 between 19 and 20 by rounding. ✅ The sentence names one level and the three kinds of potions that were counted there.
+**Lesson:** a comparison that holds at the levels one has looked at is an example and not a rule. Write the example with its level, or ask all levels. Behind a correction stands the same check as behind the first sentence.
+**Trigger:** a text about a growing number → at which value is it true, and what does the smallest value give?   → link: testcases/reports/2027-01-02_coord72.md#found
+
 ### EXP-0984 · 2027-01-02 · ❌→✅ · #oblivion #ui #umg #review #method
 class: every-count-right-and-the-words-gone
 mechanized: test_character_hooks.lua of the pack refuses a page that enters the window behind its texts
