@@ -12,7 +12,7 @@
 
 **Done by shift 73, [the report](testcases/reports/2027-01-02_coord73.md):** rounds six and seven, six S2 and five S3, all repaired, and a fault of our own found in the game, [bug 344](bugs/344_komp_spell_deletion_by_frames.md): a confirmed deletion of a spell did nothing above 150 frames a second. [342](bugs/342_komp_duskfang_grows_as_dawnfang.md) and [343](bugs/343_komp_deleted_reward_spell_returns.md) the rewards, [345](bugs/345_komp_mages_guild_orders.md) the orders of the Mages Guild, [346](bugs/346_komp_bucket_of_gold.md) and [347](bugs/347_komp_bag_and_chest.md) Little Locations. Slips of other authors live in one module now, tools/pack050/author_scripts.py, one function and one row for each, EXP-0987.
 
-🔧 **Round eight so far,** audit77: [bug 348](bugs/348_komp_shrubs_half_distance.md), the shrubs, repaired in the sources, public 77150de local alone, KrinikOblivionGraphics build 43. It lies in Fixed too, so d59 wants a start of Fixed beside Full. In the next start of Full look at the armor of the Dark Seducers of bug 342, `player.additem 0007EB09 1`, levels 3, 6 and 10, and at the bag of bug 347.
+🔧 **Round eight so far,** audit77: [bug 348](bugs/348_komp_shrubs_half_distance.md), the shrubs, repaired in the sources, public 77150de local alone, KrinikOblivionGraphics build 43. Full alone has it, Fixed stays as it is. .work/coord74/build_trial.py carries the row `graphics` now. In the next start of Full look at the armor of the Dark Seducers of bug 342, `player.additem 0007EB09 1`, levels 3, 6 and 10, and at the bag of bug 347.
 
 🎯 **Left, in this order:**
    1. The report of audit77. A finding is repaired, d59 composed and seen, a fresh auditor begins the next round where the last one stopped. Without a finding the round is clean.

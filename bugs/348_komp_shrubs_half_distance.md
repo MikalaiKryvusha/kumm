@@ -1,7 +1,7 @@
 # Bug 348 · A part of the shrubs keeps a distance the slider only passed through
 
 **Status:** 🔧 repaired in the sources, waits for the next pack and for the game · **Severity:** S2 by the audit, the promised distance stays wrong until the slider moves again or the world is loaded, and nobody is told
-**Build:** KrinikOblivionGraphics, plants.lua since 05bcb34, every pack from 0.5.0 to d58, both editions and languages · **Found:** 2 January 2027, 07:57 Minsk, by audit77, round eight
+**Build:** KrinikOblivionGraphics, plants.lua since 05bcb34, every Full pack from 0.5.0 to d58, both languages. Fixed Vanilla does not have this module · **Found:** 2 January 2027, 07:57 Minsk, by audit77, round eight
 **Fixing:** this session, coordinator 74
 **Fix accepted when (observable):** «Дальность кустов» pulled away and back within the rest of the hand, while a pass is at work, leaves every group of plants on the number the slider shows
 
@@ -21,7 +21,7 @@ Tests: testcases/tools/komp_plants182.lua, the new case «away and back» with a
 
 - [ ] seen in the game
 
-TWINS: searched `RetriggerableExecuteInGameThreadWithDelay` in github/mods, 2 January 08:00 — 5 other places. Grass (`sow`) and the wheel of the camera (`store`) keep one pending number and compare with the row itself, menu.lua 478 only takes a picture back. None of them goes over many things with a number that can move.
+TWINS: searched `RetriggerableExecuteInGameThreadWithDelay` in github/mods, 2 January 07:59 — 5 other places. Grass (`sow`) and the wheel of the camera (`store`) keep one pending number and compare with the row itself, menu.lua 478 only takes a picture back. None of them goes over many things with a number that can move.
 
 ## Decisions made without the owner
 
