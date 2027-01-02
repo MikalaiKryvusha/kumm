@@ -34,8 +34,8 @@ Without the game, by the files and the offline tests:
 
 | # | Case | Technique | Status |
 |---|---|---|---|
-| F1 | recipe070 with no row → d70 byte for byte, 9feadbe9aa3f | control | [NOT-TESTED] |
-| F2 | recipe070 with an unknown row → refused, nothing written | error guess | [NOT-TESTED] |
+| F1 | recipe070 with no row → d70 byte for byte, 9feadbe9aa3f | control | pass, 2 January 2027 18:30, e0, eight variants, .work/coord80/e0.log |
+| F2 | recipe070 with an unknown row → refused, nothing written | error guess | pass, 2 January 2027 18:29, «no such row» |
 | F3 | Journal of Sanguine, stage 10, RU, both editions → «8-го уровня», and no other row of the table differs | boundary | [NOT-TESTED] |
 | F4 | The altar with 0, 2, 3 and 4 essences, chaos and swiftness, two languages, 32 presses of the compiled script → each names its own attribute and its own essence | decision table | [NOT-TESTED] |
 | F5 | The clock passes midnight of 7 January between the arrival and the look → no window | boundary | [NOT-TESTED] |

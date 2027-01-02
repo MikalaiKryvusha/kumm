@@ -18,7 +18,7 @@
    1. A player's report on 0.6.0 goes before everything, a lost thing or save, a crash or a blocked quest is a 0.6.1. Answers to players wait for his word.
    2. ❓ **Four questions on the page of the roadmap wait for him,** nothing waits for them: the order of the bugs · 21 February as the day when what is not ready leaves for 0.8.0, the hearing first · reflections behind the bow with rays off · whether he still sees the snow and the buttons of the launcher, bugs 277 and 278.
    3. 🥇 **Phase 1, the bugs, plan 191.** Branches `0.7.0` in both repositories, .work/ft_060_d16, public main merged into it.
-      - [ ] Step 1, the ground: `tools/pack070/recipe070.py` on the pinned d70, byte for byte first.
+      - [x] Step 1, the ground: `tools/pack070/recipe070.py` on the pinned d70, without a row byte for byte the same, private 9a1c46a, 18:30.
       - [ ] Step 2, the small batch without the game: tickets 60, 59, 49, ideas 49 and 52, each with a test that was red. Build e1.
       - [ ] Step 3, steam over snow, ticket 54, his word of 17:59. Research first: how does the game know snow under a foot?
       - [ ] Steps 4 to 7: the loads, the standstill, one tour of the game, its finds.
