@@ -122,7 +122,7 @@ def client(camera, cls=None):
 class PlayerChecks(unittest.TestCase):
     def test_screen_lua(self):
         for variant in ("clean", "roof", "body", "red", "stale", "faded", "ambiguous", "buy", "unnamed", "single",
-                        "magic", "inventory", "duplicate", "back", "transfer"):
+                        "magic", "inventory", "duplicate", "back", "transfer", "rider", "riderless"):
             with self.subTest(variant=variant):
                 result = subprocess.run(["lua", str(HERE/"test_screen_play.lua"), str(SCENE/"screen.lua"), variant],
                                         capture_output=True, timeout=4)

@@ -50,10 +50,13 @@ end
 local function id(n) return ("%08X"):format(n & 0xFFFFFFFF) end
 
 local pc = controller()
-local hero = pc:K2_GetPawn()
+-- In the saddle the pawn of the player is the horse: it has no eyes, and its health is not his. The rider is asked then, one search of the scene for a question.
+local hero, riding = pc:K2_GetPawn(), pc.IsHorseRiding and pc:IsHorseRiding() == true
+if riding then hero = assert(single("BP_OblivionPlayerCharacter_C"), "a horse without its rider") end
 local layout = pc.MyHUD:GetPrimaryGameLayout()
 local values = hero.ActorValuesPairingComponent
 local s = {hp=values:GetIntModifiedActorValue(8), enemies=#pc.HostileAIs, dead=hero:IsDead(), world=hero:GetWorld():GetFName():ToString()}
+if riding then s.riding = true end
 local at = hero:K2_GetActorLocation()
 s.at = {math.floor(at.X), math.floor(at.Y), math.floor(at.Z)}
 

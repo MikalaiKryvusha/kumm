@@ -86,6 +86,14 @@ if scenario=="ambiguous" then classes.VHUDReticleViewModel[2]=ret end
 local input=obj(15)
 function input:InjectInputVectorForAction() sent=sent+1 end
 classes.EnhancedInputLocalPlayerSubsystem={input}
+-- A rider: the pawn is a horse without the parts of a hero. «riderless» is the same with nobody in the saddle.
+if scenario=="rider" or scenario=="riderless" then
+    local horse=obj(60)
+    function horse:IsDead() error("the horse was asked") end
+    function pc:K2_GetPawn() return horse end
+    function pc:IsHorseRiding() return true end
+    classes.BP_OblivionPlayerCharacter_C={scenario=="rider" and hero or nil}
+end
 local function hex(s) return (s:gsub(".",function(c)return ("%02x"):format(c:byte())end)) end
 arg=("a"):rep(32).." "..(mode and "near" or "use").." "..hex("00000010").." "..hex("Chest\tE\tOpen")
 local message=scenario=="buy" or scenario=="unnamed" or scenario=="single"
@@ -182,8 +190,11 @@ if mode then
     assert(ok and placed==1 and result:find('"state":"ok"'),result)
 elseif scenario=="ambiguous" then
     assert(not ok and sent==0 and tostring(result):find("two models"),result)
-elseif scenario=="clean" or scenario=="buy" or scenario=="single" then
+elseif scenario=="riderless" then
+    assert(not ok and sent==0 and tostring(result):find("without its rider"),result)
+elseif scenario=="clean" or scenario=="buy" or scenario=="single" or scenario=="rider" then
     assert(ok and sent==1 and result:find('"state":"sent"'),result)
+    assert((scenario=="rider") == (result:find('"riding":true')~=nil),result)
 else
     assert(ok and sent==0 and result:find('"state":"refused"'),result)
 end
