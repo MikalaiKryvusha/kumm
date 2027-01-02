@@ -10,6 +10,10 @@
 
 [AI] Coordinator 75, 12:17: the file browser on port 51060 has no password. KRINIK was told and offered to ask the coordinator when he wants one.
 
+## 2 January 2027 · Moved out of STATUS.md by coordinator 76
+
+**Done by shift 74, [the report](testcases/reports/2027-01-02_coord74.md):** round eight, [348](bugs/348_komp_shrubs_half_distance.md) the shrubs and [349](bugs/349_komp_order_of_one_elixir.md) the order of one elixir. The numbers in all our Russian texts are compared with the English ones by a program, EXP-0990. The two repairs shift 73 had not seen, the armor and the bag, are seen. Round nine, [350](bugs/350_komp_chapel_key_in_three_barrels.md), a key in the wrong barrel, round ten, [351](bugs/351_komp_copied_things_with_old_duties.md), nine copied things, both in tools/pack050/home_update.py. He had a full report at 09:15 and is awake. Shift 73, [its report](testcases/reports/2027-01-02_coord73.md): rounds six and seven, [342](bugs/342_komp_duskfang_grows_as_dawnfang.md) to [347](bugs/347_komp_bag_and_chest.md).
+
 <a id="moved-by-coordinator-73"></a>
 ## 2 January 2027 · Coordinator 75
 
